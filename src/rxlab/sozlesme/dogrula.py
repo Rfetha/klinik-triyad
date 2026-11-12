@@ -7,13 +7,14 @@ Kullanım: uv run python -m rxlab.sozlesme.dogrula <şema adı> <dosya>...
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from jsonschema import Draft202012Validator
 
 from rxlab.sozlesme.sema_uret import SEMA_DIZINI
 
 
-def hatalar(sema_adi: str, belge: object) -> list[str]:
+def hatalar(sema_adi: str, belge: Any) -> list[str]:
     sema = json.loads(
         (SEMA_DIZINI / f"{sema_adi}.schema.json").read_text(encoding="utf-8")
     )
