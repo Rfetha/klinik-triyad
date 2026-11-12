@@ -34,6 +34,7 @@ Alt paket, kartı başlayınca açılır.
 
 | Alt paket | İçerik | Kart |
 |---|---|---|
+| `sozlesme/` | Pydantic sözleşme modelleri: okuma, KÜB kuralı, kural tablosu üst verisi, araç çıktısı, karar biçimi; `sema/*.schema.json` bunlardan üretilir | 1.5 |
 | `parse/` | `parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`, `parse_kub.py`, `validate_kural.py` | 1.1, 1.7 |
 | `arac/` | `lab_engine.py`, `degismezlik.py`, `kural_engine.py`, `antibiyogram_engine.py`, `skor_engine.py`, `arac_cikti.py` | 1.2 |
 | `orkestrator/` | `orchestrator.py`, `parse_karar.py`, `yazim_denetimi.py`, `prompts/` | 1.3 |
@@ -75,6 +76,8 @@ Alt paket, kartı başlayınca açılır.
 ```bash
 uv sync               # ortamı kur / güncelle
 uv run pytest         # testler
+uv run pytest -m slow # llama-server ya da GPU isteyen testler (betikler/start_server.sh açık olmalı)
+uv run python -m rxlab.sozlesme.sema_uret  # sema/*.schema.json'u modellerden yeniden üret
 uv run ruff check     # lint
 uv run ruff format    # biçimlendirme
 ```
