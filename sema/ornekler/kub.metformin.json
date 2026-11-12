@@ -1,0 +1,21 @@
+{
+  "ust": {
+    "tablo": "KÜB",
+    "kaynak": "tez §3.2 KÜB şeması örneği (kub_tarih: pilotlar/kub/data/manifest.json)",
+    "kural_surum_tarihi": "2026-08-25",
+    "gecerlilik_son": null
+  },
+  "kurallar": [
+    {
+      "etken": "metformin", "kub_tarih": "2026-08-25", "olcu": "GFR",
+      "bantlar": [
+        {"alt": null, "ust": 30, "eylem": "KONTRENDIKASYON"},
+        {"alt": 30, "ust": 45, "eylem": "DOZ_SINIRI", "maks_mg_gun": 1000},
+        {"alt": 45, "ust": 60, "eylem": "DOZ_SINIRI", "maks_mg_gun": 2000}
+      ],
+      "normal_maks_mg_gun": 3000, "endikasyon": null, "kosul": null,
+      "lab": [], "gebelik": null, "asiri_duyarlilik": [], "etkilesim": [],
+      "kaynak": "KÜB §4.2, s.N", "cakisma": []
+    }
+  ]
+}
