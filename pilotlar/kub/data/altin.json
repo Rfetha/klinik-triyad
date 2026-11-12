@@ -1,0 +1,13 @@
+{
+ "_aciklama": "Elle okunan eşikler (yalnız belgeden). kontr/azalt: '<N' anlamında N; azalt_maks: indirgenmiş günlük maks dozlar (mg); normal: genel günlük maks (mg); birim: GFR | CrCl | SCr(serum kreatinin mg/dL)",
+ "metformin_342ded9d0e221b1e":     {"kontr": 30, "azalt": 60, "azalt_maks": [2000, 1000], "normal": 3000, "birim": "GFR", "not": "GFR 45-59: 2000 mg, 30-44: 1000 mg; 60-89'da azaltım 'düşünülebilir' (yumuşak)"},
+ "metformin_4001415818f0c5f1":     {"kontr": 30, "azalt": 60, "azalt_maks": [2000, 1000], "normal": 3000, "birim": "GFR", "not": "Diaformin ile aynı tablo; yalnız biçim farkı (3.000 / 3000)"},
+ "dabigatran_d4c3140179acb4b9":    {"kontr": 30, "azalt": 50, "azalt_maks": [150, 220], "normal": 300, "birim": "CrCl", "not": "CrCl 30-50 (50 dahil). VTE profilaksi 220->150 mg/gün (önerilir); SPAF/DVT 300, kanama riski yüksekse 220 'düşünülmeli'. Cockcroft-Gault"},
+ "dabigatran_5bd83410dd4df479":    {"kontr": 30, "azalt": 50, "azalt_maks": [220], "normal": 300, "birim": "CrCl", "not": "Yalnız SPAF/DVT; CrCl 30-50'de önerilen doz yine 300, 220 koşullu. 'Hafif 50-≤80' ile '30-50' sınırı 50'de çakışıyor"},
+ "gabapentin_5d29ff6457f67300":    {"kontr": null, "azalt": 80, "azalt_maks": [1800, 900, 600, 300], "normal": 3600, "birim": "CrCl", "not": "Tablo ≥80 / 50-79 ... ; dipnot '<79 mL/dak doz azaltılmalı' tabloyla 1 birim çelişiyor. <15'te klerensle orantılı azalt; kontrendikasyon yok"},
+ "gabapentin_f66466dec0bdbb93":    {"kontr": null, "azalt": 80, "azalt_maks": [1800, 900, 600, 300], "normal": 3600, "birim": "CrCl", "not": "Gabateva ile birebir aynı tablo ve dipnot"},
+ "ibuprofen_a8468ca7d015bf59":     {"kontr": 30, "azalt": null, "azalt_maks": [], "normal": 2400, "birim": "GFR", "not": "'Renal yetmezlikte doz azaltılmalıdır' ama eşik ve doz yok"},
+ "ibuprofen_ed4eacc211abfcb2":     {"kontr": 30, "azalt": null, "azalt_maks": [], "normal": 2400, "birim": "GFR", "not": "2400 geçmemeli 'ancak gerektiğinde 3200 mg'a yükseltilebilir' (Brufen'de bu istisna yok); renal azaltım cümlesi de yok, yalnız 'en düşük doz'"},
+ "spironolakton_21c7af3d57526547": {"kontr": null, "azalt": null, "azalt_maks": [], "normal": 400, "birim": "SCr", "not": "Sayısal eGFR/CrCl yok: 'ciddi böbrek fonksiyon bozukluğu, anüri' nitel KI. KY'de başla SCr ≤2,5 mg/dL, durdur SCr >4 mg/dL (§4.4). 400 = endikasyona bağlı en yüksek günlük doz"},
+ "spironolakton_7828cad9b8a8a870": {"kontr": null, "azalt": null, "azalt_maks": [], "normal": 400, "birim": "SCr", "not": "Aldactone ile aynı içerik"}
+}

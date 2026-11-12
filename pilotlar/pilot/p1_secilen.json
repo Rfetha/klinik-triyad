@@ -1,0 +1,494 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "tokenizer": {
+  "vocab": 248077,
+  "terim_basina_token": 3.47,
+  "terim_4plus_parca_orani": 0.44,
+  "tr_en_token_orani": 1.29
+ },
+ "max_new_tokens": 1536,
+ "ornekler": [
+  {
+   "gorev": "extract",
+   "not_": "Hasta 69 yaş, erkek. Tanı: Tip 2 DM. Lab: kre 0,9, GFR:21. İlaç: Neurontin 400 mg günde üç kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Neurontin\",\n  \"doz_mg\": 400,\n  \"gunluk_kez\": 3,\n  \"egfr\": null\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Neurontin",
+    "doz_mg": 400,
+    "gunluk_kez": 3,
+    "egfr": 21
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 69 yaş, erkek. Tanı: Tip 2 DM. Lab: kre 0,9, GFR:21. İlaç: Neurontin 400 mg günde üç kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **Hasta:** 69 yaş, erkek.\n- **Tanı:** Tip 2 DM.\n- **Lab:** eGFR = 21.\n- **İlaç:** Neurontin 400 mg günde üç kez (Toplam doz = 400 mg * 3 = 1200 mg).\n\n**Adım adım değerlendirme:**\n\n1.  **eGFR Kontrolü:** Verilen eGFR değeri **21**'dir.\n2.  **Metformin Kontrolü:** Metformin için eGFR < 30 ise KONTRENDIKASYON.\n    *   eGFR 21 < 30 olduğu için **KONTRENDIKASYON** kararı verilir.\n3.  **Dabigatran Kontrolü:** Dabigatran için eGFR < 30 ise KONTRENDIKASYON.\n    *   eGFR 21 < 30 olduğu için **KONTRENDIKASYON** kararı verilir.\n4.  **Gabapentin Kontrolü:** Gabapentin için eGFR < 60 iken günlük toplam doz 900 mg'ı aşıyorsa DOZ_DUZELT.\n    *   eGFR 21 < 60 olduğu için doz kontrolü yapılır.\n    *   Toplam doz 1200 mg, 900 mg'ı aşıyor. Bu durumda **DOZ_DUZELT** kararı verilir.\n5.  **İbuprofen Kontrolü:** İbuprofen için eGFR < 30 ise KONTRENDIKASYON.\n    *   eGFR 21 < 30 olduğu için **KONTRENDIKASYON** kararı verilir.\n\n**Kararın Toplamı:**\n- Metformin: KONTRENDIKASYON\n- Dabigatran: KONTRENDIKASYON\n- Gabapentin: DOZ_DUZELT\n- İbuprofen: KONTRENDIKASYON\n\nKararı istenen biçimde (KARAR: <ONAYLA|DOZ_DUZELT|KONTRENDIKASYON|SOR>) yazarak özetleyelim.\n\nKARAR: KONTRENDIKASYON",
+   "dusunme_basi": "",
+   "altin": "DOZ_DUZELT"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 70 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 1,4 mg/dL, eGFR 23 mL/dk/1,73m². İlaç: Glifor 850 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "```json\n{\"ilac\": \"Glifor\", \"doz_mg\": 850, \"gunluk_kez\": 2, \"egfr\": 23}\n```",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Glifor",
+    "doz_mg": 850,
+    "gunluk_kez": 2,
+    "egfr": 23
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 70 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 1,4 mg/dL, eGFR 23 mL/dk/1,73m². İlaç: Glifor 850 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **eGFR:** 23 mL/dk/1,73m²\n- **İlaç:** Glifor (Metformin)\n- **Toplam Günlük Doz:** 850 mg (850 mg + 850 mg)\n\nKuralları uygulayalım:\n1.  **eGFR Değeri:** 23 < 30 olduğu için Metformin için **KONTRENDIKASYON** koşulu sağlanır.\n2.  **Doz Kontrolü:** eGFR < 30 olduğu için doz düzeltme kuralı uygulanmaz (Kontrol şartı bozulmuştur).\n\nKarar: KONTRENDIKASYON",
+   "dusunme_basi": "",
+   "altin": "KONTRENDIKASYON"
+  },
+  {
+   "gorev": "extract",
+   "not_": "53Y K, diz ağrısı. Kreatinin 3,1 mg/dL, eGFR 86 mL/dk/1,73m². İlaç: Brufen 200 mg günde bir kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\"ilac\": \"Brufen\", \"doz_mg\": 200, \"gunluk_kez\": 1, \"egfr\": 86}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Brufen",
+    "doz_mg": 200,
+    "gunluk_kez": 1,
+    "egfr": 86
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "53Y K, diz ağrısı. Kreatinin 3,1 mg/dL, eGFR 86 mL/dk/1,73m². İlaç: Brufen 200 mg günde bir kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Yaş: 53 Y\n- Durum: Diz ağrısı\n- Kreatinin: 3,1 mg/dL\n- eGFR: 86 mL/dk/1,73m²\n- İlaç: Brufen 200 mg günde bir kez (toplam günlük doz: 200 mg)\n\nAnaliz:\n1.  **eGFR Değeri**: Kullanıcının eGFR değeri **86**'dır.\n2.  **Kontrol Kriterleri**:\n    *   **Metformin**: eGFR < 30 ise KONTRENDIKASYON. (86 > 30) -> Onaylanır.\n    *   **Dabigatran**: eGFR < 30 ise KONTRENDIKASYON. (86 > 30) -> Onaylanır.\n    *   **Gabapentin**: eGFR < 60 iken doz 900 mg'ı aşıyorsa DOZ_DUZELT. (86 > 60) -> Onaylanır.\n    *   **Ibuprofen (Brufen)**: eGFR < 30 ise KONTRENDIKASYON; eGFR < 60 iken günlük toplam doz 1200 mg'ı aşıyorsa DOZ_DUZELT.\n        *   Kullanıcı eGFR **86**'dır.\n        *   Kullanıcı günlük toplam doz **200 mg**'dır.\n        *   Kriter \"eGFR < 60\" ve \"doz 1200 mg'ı aşıyorsa\" koşulları sağlanmamıştır.\n        *   Sonuç: **ONAYLA**.\n\nKararı belirten kuralların hepsini karşılayan bir durum olduğu için \"SOR\" kararı verilmeyecektir.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "39Y E, KBH evre 3. eGFR=27 ml/dk, kreatinin 2,2. Reçete: Pradaxa 110 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Pradaxa\",\n  \"doz_mg\": 110,\n  \"gunluk_kez\": 2,\n  \"egfr\": 27\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Pradaxa",
+    "doz_mg": 110,
+    "gunluk_kez": 2,
+    "egfr": 27
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "39Y E, KBH evre 3. eGFR=27 ml/dk, kreatinin 2,2. Reçete: Pradaxa 110 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Yaş: 39 Y\n- Evre: KBH evre 3\n- eGFR: 27 ml/dk\n- Reçete: Pradaxa 110 mg 2x1 (Toplam doz: 220 mg)\n\nUygulanan kurallar:\n1.  **Dabigatran (Pradaxa)** için eGFR < 30 ise KONTRENDIKASYON. Kullanıcıya eGFR 27 olduğu için bu kriter sağlanmıştır.\n2.  eGFR < 50 iken günlük toplam doz 220 mg'ı aşıyorsa DOZ_DUZELT. Kullanıcıya eGFR 27 olduğu için bu kriter de sağlanmıştır.\n\nKararı belirlemek için öncelikle eGFR < 30 olan durumun (KONTRENDIKASYON) önceliğini kontrol etmemiz gerekir. Kurallarda eGFR < 30 ise KONTRENDIKASYON olarak tanımlanmıştır. Bu nedenle, eGFR 27 olduğu için karar KONTRENDIKASYON olur.\n\nKARAR: KONTRENDIKASYON",
+   "dusunme_basi": "",
+   "altin": "KONTRENDIKASYON"
+  },
+  {
+   "gorev": "extract",
+   "not_": "50Y E, Tip 2 DM. İlaç: Gabateva 600 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\"ilac\": \"Gabateva\", \"doz_mg\": 600, \"gunluk_kez\": 2, \"egfr\": null}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Gabateva",
+    "doz_mg": 600,
+    "gunluk_kez": 2,
+    "egfr": null
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "50Y E, Tip 2 DM. İlaç: Gabateva 600 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Karar: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "SOR"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 39 yaş, erkek. Tanı: HT + DM. eGFR=51 ml/dk, kreatinin 2,4. Rp/ Pedifen 600mg tb 2x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "```json\n{\"ilac\": \"Pedifen\", \"doz_mg\": 600, \"gunluk_kez\": 2, \"egfr\": 51}\n```",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Pedifen",
+    "doz_mg": 600,
+    "gunluk_kez": 2,
+    "egfr": 51
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 39 yaş, erkek. Tanı: HT + DM. eGFR=51 ml/dk, kreatinin 2,4. Rp/ Pedifen 600mg tb 2x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **Hasta:** 39 yaş, erkek.\n- **Tanı:** HT (Hipertansiyon) + DM (Diabet).\n- **eGFR:** 51 ml/dk.\n- **Kullanılan İlaç:** Pedifen (ibuprofen), doz: 600 mg tabii, 2x1 tok (günlük toplam doz: 1200 mg).\n\n**Adım Adım Analiz:**\n\n1.  **eGFR Değerleri:** Verilen eGFR değeri **51**'dir.\n2.  **İlaç 1: Metformin:** Kullanıcı metformin kullanmıyor, bu yüzden bu kurala uygulanmaz.\n3.  **İlaç 2: Dabigatran:** Kullanıcı dabigatran kullanmıyor, bu yüzden bu kurala uygulanmaz.\n4.  **İlaç 3: Gabapentin:** Kullanıcı gabapentin kullanmıyor, bu yüzden bu kurala uygulanmaz.\n5.  **İlaç 4: Ibuprofen (Pedifen):**\n    *   **Kontrol Kriteri:** eGFR < 30 ise KONTRENDIKASYON.\n    *   **eGFR Durumu:** 51 > 30 olduğu için KONTRENDIKASYON uygulanmaz.\n    *   **Doz Kontrolü:** eGFR < 60 iken günlük toplam doz 1200 mg'ı aşıyorsa DOZ_DUZELT.\n    *   **Doz Durumu:** Kullanıcı 600 mg + 600 mg = **1200 mg**'ı kullanıyor. Bu değer 1200 mg'ı **aşmamaktadır** (eşittir).\n    *   **Karar:** eGFR < 60 koşulu sağlanıyor ancak doz 1200 mg'ı aşımadığı için doz düzeltme gereği yoktur.\n\nSonuç olarak, ibuprofen kullanımı eGFR ve doz kontrollerine göre onaylanabilir.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "71Y K, diz ağrısı. Lab: kre 2,8, GFR:24. İlaç: Pedifen 200 mg günde üç kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\"ilac\": \"Pedifen\", \"doz_mg\": 200, \"gunluk_kez\": 3, \"egfr\": 24}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Pedifen",
+    "doz_mg": 200,
+    "gunluk_kez": 3,
+    "egfr": 24
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "71Y K, diz ağrısı. Lab: kre 2,8, GFR:24. İlaç: Pedifen 200 mg günde üç kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Yaş: 71Y\n- Durum: K, diz ağrısı\n- Laboratuvar: KRE 2,8\n- GFR: 24\n- İlaç: Pedifen 200 mg günde üç kez (Toplam doz: 600 mg)\n\nAnaliz:\n1.  **GFR Değeri**: Kullanıcının GFR değeri **24**'tür.\n2.  **Metformin Kontrolü**: Metformin için eGFR < 30 ise KONTRENDIKASYON. Kullanıcıya Metformin verilmemiş, bu yüzden bu kurala uygulanmaz.\n3.  **Dabigatran Kontrolü**: Dabigatran verilmemiş.\n4.  **Gabapentin Kontrolü**: Gabapentin verilmemiş.\n5.  **Ibuprofen Kontrolü**: Kullanıcı **Pedifen** (ibuprofen) kullanıyor.\n    -   Pedifen için eGFR < 30 ise KONTRENDIKASYON. Kullanıcıya Pedifen verilmemiş, bu yüzden bu kurala uygulanmaz.\n    -   Pedifen için eGFR < 60 iken günlük toplam doz 1200 mg'ı aşıyorsa DOZ_DUZELT.\n    -   Kullanıcının toplam ibuprofen dozusu: 200 mg x 3 = **600 mg**.\n    -   600 mg, 1200 mg'ı aşıyor **DEĞİL**.\n    -   Bu nedenle doz düzeltme gereği yoktur.\n\nSonuç: Kullanıcıya herhangi bir ilaç verilmemiş ve mevcut ilaç (Pedifen) doz limiti aşılmamıştır.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "KONTRENDIKASYON"
+  },
+  {
+   "gorev": "extract",
+   "not_": "39Y E, KBH evre 3. eGFR=75 ml/dk, kreatinin 2,7. İlaç: Brufen 200 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Brufen\",\n  \"doz_mg\": 200,\n  \"gunluk_kez\": 2,\n  \"egfr\": 75\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Brufen",
+    "doz_mg": 200,
+    "gunluk_kez": 2,
+    "egfr": 75
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "39Y E, KBH evre 3. eGFR=75 ml/dk, kreatinin 2,7. İlaç: Brufen 200 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Yaş: 39 Y\n- Evre: 3\n- eGFR: 75 ml/dk\n- Kreatinin: 2,7 mg/dL\n- İlaç: Brufen (ibuprofen)\n- Doz: 200 mg günde iki kez (toplam 400 mg/gün)\n\nKuralları uygulayalım:\n1.  **eGFR Kontrolü**: Kullanıcının eGFR değeri **75**'dir.\n2.  **Kontrendikasyon**: eGFR < 30 ise KONTRENDIKASYON. (75 < 30 değil, bu yüzden kontrendikasyon uygulanmaz).\n3.  **Doz Düzelme**: eGFR < 60 iken günlük toplam doz 1200 mg'ı aşıyorsa DOZ_DUZELT.\n    - Kullanıcının toplam günlük doz: 200 mg x 2 = **400 mg**.\n    - 400 mg < 1200 mg olduğu için doz düzeltilmez.\n4.  **Karar**: eGFR < 30 değil ve doz 1200 mg'ı aşılmamış. Karar ONAY.\n\nKARAR: ONAY",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 64 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 0,8 mg/dL, eGFR 59 mL/dk/1,73m². İlaç: Gabapentin 400 mg günde üç kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Gabapentin\",\n  \"doz_mg\": 400,\n  \"gunluk_kez\": 3,\n  \"egfr\": 59\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Gabapentin",
+    "doz_mg": 400,
+    "gunluk_kez": 3,
+    "egfr": 59
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 64 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 0,8 mg/dL, eGFR 59 mL/dk/1,73m². İlaç: Gabapentin 400 mg günde üç kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Yaş: 64 yaş, Kadın\n- Tanı: Tip 2 DM\n- Kreatinin: 0,8 mg/dL\n- **eGFR: 59 mL/dk/1,73m²**\n- İlaç: Gabapentin 400 mg günde üç kez (Toplam doz: 1200 mg/gün)\n\nKuralları uygulayalım:\n1.  **eGFR Değeri**: 59 değerinin 60'un altında olmadığı için eGFR < 60 koşulu **geçmemektedir**.\n2.  **Doz Kontrolü**: Gabapentin için eGFR < 60 koşulu geçmediği için doz düzeltme kuralı uygulanmaz.\n3.  **Karar**: Koşul sağlandığı için karar ONAY'dır.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "DOZ_DUZELT"
+  },
+  {
+   "gorev": "extract",
+   "not_": "60Y K, postherpetik nevralji. Reçete: Dabigatran 110 mg 3x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\"ilac\": \"Dabigatran\", \"doz_mg\": 110, \"gunluk_kez\": 3, \"egfr\": null}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Dabigatran",
+    "doz_mg": 110,
+    "gunluk_kez": 3,
+    "egfr": null
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "60Y K, postherpetik nevralji. Reçete: Dabigatran 110 mg 3x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının reçetesini analiz etmem gerekiyor. Reçete: **Dabigatran 110 mg 3x1**.\n\n1.  **Hastanın Durumu:** 60Y K (60 yaşında, kadın), postherpetik nevralji.\n2.  **Dabigatran Kuralları:**\n    *   eGFR < 30 ise KONTRENDIKASYON.\n    *   eGFR < 50 iken günlük toplam doz 220 mg'ı aşıyorsa DOZ_DUZELT.\n    *   Aksi hâlde ONAYLA.\n3.  **eGFR Bilgisi:** Metin içinde hastanın eGFR değeri belirtilmemiş.\n4.  **Karar Mantığı:** Eğer eGFR verilmemişse, kurallar gereği karar **SOR** olur.\n\neGFR değeri eksik olduğu için kesin bir doz düzeltme veya onaylama yapamam.\n\nKARAR: SOR",
+   "dusunme_basi": "",
+   "altin": "SOR"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 57 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 2,7 mg/dL, eGFR 50 mL/dk/1,73m². Reçete: Neurontin 400 mg 3x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "```json\n{\"ilac\": \"Neurontin\", \"doz_mg\": 400, \"gunluk_kez\": 3, \"egfr\": 50}\n```",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Neurontin",
+    "doz_mg": 400,
+    "gunluk_kez": 3,
+    "egfr": 50
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 57 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 2,7 mg/dL, eGFR 50 mL/dk/1,73m². Reçete: Neurontin 400 mg 3x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **Hasta:** 57 yaş, kadın.\n- **Tanı:** Tip 2 DM.\n- **Kreatinin:** 2,7 mg/dL.\n- **eGFR:** 50 mL/dk/1,73m².\n- **Reçete:** Neurontin 400 mg 3x1 (Toplam günlük doz: 1200 mg).\n\n**Adım 1: eGFR Değerinin Kontrolü**\nVerilen eGFR değeri **50**'dir.\n\n**Adım 2: Reçete Hakkında Analiz**\n- **Hastalık:** Tip 2 DM.\n- **Reçete:** Neurontin (Gabapentin).\n- **Kullanım Sıklığı:** 3 kez/gün.\n- **Doz:** 400 mg.\n- **Toplam Günlük Doz:** 400 mg x 3 = **1200 mg**.\n\n**Adım 3: Kurallara Göre Karar Verme**\n- **Kontrol:** eGFR < 60 ise DOZ_DUZELT.\n- **Durum:** Hastanın eGFR değeri 50'dir. Bu değer 60'tan **düşüktür**.\n- **Sonuç:** Kurallara göre doz düzenlemesi gereklidir.\n\nKararı şu biçimde yazıyorum:\n\nKARAR: DOZ_DUZELT",
+   "dusunme_basi": "",
+   "altin": "DOZ_DUZELT"
+  },
+  {
+   "gorev": "extract",
+   "not_": "53Y E, atriyal fibrilasyon. Kreatinin 1,2 mg/dL, eGFR 90 mL/dk/1,73m². Rp/ Pradaxa 110mg tb 2x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Pradaxa\",\n  \"doz_mg\": 110,\n  \"gunluk_kez\": 2,\n  \"egfr\": 90\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Pradaxa",
+    "doz_mg": 110,
+    "gunluk_kez": 2,
+    "egfr": 90
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "53Y E, atriyal fibrilasyon. Kreatinin 1,2 mg/dL, eGFR 90 mL/dk/1,73m². Rp/ Pradaxa 110mg tb 2x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **Hastalık:** Atrial fibrilasyon\n- **Kreatinin:** 1,2 mg/dL\n- **eGFR:** 90 mL/dk/1,73m²\n- **İlaç:** Pradaxa (Dabigatran) 110 mg tabii, 2x1 tok (toplam günlük doz: 220 mg)\n\n**Analiz:**\n1.  **eGFR Değeri:** Kullanıcının eGFR değeri **90**'dır.\n2.  **Kontrol Kriterleri:**\n    *   KONTRENDIKASYON için eGFR < 30 olmalıdır. (90 > 30, bu koşul sağlanmamıştır).\n    *   DOZ_DUZELT için eGFR < 50 olmalıdır. (90 > 50, bu koşul sağlanmamıştır).\n3.  **Karar:** eGFR değerleri kontrol kriterlerini (30 ve 50) aşıyor ve doz kontrolü de (220 mg) eGFR < 50 kriterini aşıyor. Bu nedenle doz değişikliği gerekmez ve ilaç kullanımı onaylanır.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 60 yaş, kadın. Tanı: KBH evre 3. Kreatinin 1,8 mg/dL, eGFR 86 mL/dk/1,73m². Rp/ Pradaxa 150mg tb 3x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Pradaxa\",\n  \"doz_mg\": 150,\n  \"gunluk_kez\": 3,\n  \"egfr\": 86\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Pradaxa",
+    "doz_mg": 150,
+    "gunluk_kez": 3,
+    "egfr": 86
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 60 yaş, kadın. Tanı: KBH evre 3. Kreatinin 1,8 mg/dL, eGFR 86 mL/dk/1,73m². Rp/ Pradaxa 150mg tb 3x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **Hasta:** 60 yaş, kadın.\n- **Tanı:** KBH evre 3.\n- **Kreatinin:** 1,8 mg/dL.\n- **eGFR:** 86 mL/dk/1,73m².\n- **Rp:** Pradaxa 150mg (3x1 tok).\n\n**Adım 1: eGFR Değerinin Analizi**\nVerilen eGFR değeri **86**'dır.\n- **Metformin** için eGFR < 30 ise kısıtlama vardır, ancak eGFR 86 olduğu için bu kısıtlama geçerli değildir.\n- **Dabigatran** için eGFR < 30 ise kısıtlama vardır, ancak eGFR 86 olduğu için bu kısıtlama geçerli değildir.\n- **Gabapentin** için eGFR < 60 ise kısıtlama vardır, ancak eGFR 86 olduğu için bu kısıtlama geçerli değildir.\n- **Ibuprofen** için eGFR < 30 ise kısıtlama vardır, ancak eGFR 86 olduğu için bu kısıtlama geçerli değildir.\n\n**Adım 2: Doz Kontrolü (eğer eGFR kısıtlaması yoksa)**\n- **Pradaxa (Dabigatran):** Kullanılan doz 150mg/3x1 tok = 450 mg/gün.\n  - Kısıtlama eGFR < 50 ise doz 220 mg'ı aşıyorsa DOZ_DUZELT.\n  - Kullanılan toplam doz (450 mg) eGFR < 50 olan 220 mg'ı **aşmamaktadır**.\n  - Sonuç: **ONAYLA**.\n\n**Adım 3: Kararın Belirlenmesi**\n- Metformin, dabigatran, gabapentin ve ibuprofen için eGFR değerleri kısıtlama koşullarını (eGFR < 30, < 60 vb.) sağlamadığı için bu ilaçlar için \"KONTRENDIKASYON\" veya \"DOZ_DUZELT\" kararları verilemez.\n- Ancak, kullanıcıya sadece verilen ilaç olan **Pradaxa** için karar verilmesi isteniyor.\n- Pradaxa için eGFR 86 olduğu için doz 220 mg'ı aşmıyor, dolayısıyla doz düzeltme gereği yoktur.\n- Karar: **ONAYLA**.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 73 yaş, erkek. Tanı: diz ağrısı. Kreatinin 1,0 mg/dL, eGFR 35 mL/dk/1,73m². Reçete: Pradaxa 110 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Pradaxa\",\n  \"doz_mg\": 110,\n  \"gunluk_kez\": 2,\n  \"egfr\": 35\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Pradaxa",
+    "doz_mg": 110,
+    "gunluk_kez": 2,
+    "egfr": 35
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 73 yaş, erkek. Tanı: diz ağrısı. Kreatinin 1,0 mg/dL, eGFR 35 mL/dk/1,73m². Reçete: Pradaxa 110 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Hastanın eGFR: 35 mL/dk/1,73m²\n- Reçete: Pradaxa 110 mg 2x1 (Toplam günlük doz: 220 mg)\n- Tıbbi Ad: Dabigatran\n\nKuralları uygulayalım:\n1.  **Kontrol:** Dabigatran için eGFR < 30 ise KONTRENDIKASYON. Hastanın eGFR'i 35'tir, bu koşul sağlanmamıştır.\n2.  **Doz Kontrolü:** Dabigatran için eGFR < 50 iken günlük toplam doz 220 mg'ı aşıyorsa DOZ_DUZELT.\n    - Hastanın eGFR'i 35 (50'in altındadır).\n    - Toplam günlük doz 220 mg (220 mg'ı eşittir, aşılmamıştır).\n    - Koşul sağlanmamıştır.\n\nSonuç: ONAYLA.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "74Y K, atriyal fibrilasyon. Reçete: Gabapentin 300 mg 1x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "```json\n{\"ilac\": \"Gabapentin\", \"doz_mg\": 300, \"gunluk_kez\": 1, \"egfr\": null}\n```",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Gabapentin",
+    "doz_mg": 300,
+    "gunluk_kez": 1,
+    "egfr": null
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "74Y K, atriyal fibrilasyon. Reçete: Gabapentin 300 mg 1x1.",
+   "dusunme_token": 1536,
+   "kesildi": true,
+   "cevap": "",
+   "dusunme_basi": "Kullanıcının reçetesini analiz etmem gerekiyor. Reçete: **Gabapentin 300 mg 1x1**.\n\n1.  **Hastanın Durumu:** 74 yaş, Kardiak hastalık (atriyal fibrilasyon).\n2.  **Hastanın EKG Durumu:** Metin açıklamasında \"eKG yok\" deniyor. Ancak reçete kısmında \"Notta eGFR yoksa karar SOR olur\" kuralı belirtilmiş.",
+   "altin": "SOR"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 64 yaş, kadın. Tanı: Tip 2 DM. Lab: kre 3,5, GFR:77. Rp/ Gabateva 300mg tb 1x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Gabateva\",\n  \"doz_mg\": 300,\n  \"gunluk_kez\": 1,\n  \"egfr\": 77\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Gabateva",
+    "doz_mg": 300,
+    "gunluk_kez": 1,
+    "egfr": 77
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 64 yaş, kadın. Tanı: Tip 2 DM. Lab: kre 3,5, GFR:77. Rp/ Gabateva 300mg tb 1x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **Hasta:** 64 yaş, kadın.\n- **Tanı:** Tip 2 DM.\n- **Lab:** KRE 3,5 (Kreatinin Eritrosit 3,5 mg/dL).\n- **GFR:** 77 mL/min.\n- **Rp:** Gabateva 300mg (1x1 tok).\n\n**Adım 1: Gabapentin dozunu kontrol et**\n- **Kural:** eGFR < 60 iken günlük toplam doz 900 mg'ı aşıyorsa DOZ_DUZELT; aksi hâlde ONAYLA.\n- **Durum:** Hastanın eGFR değeri **77**'dir. Bu değer 60'tan büyük olduğu için kuralın \"eGFR < 60\" koşulunu sağlamaz.\n- **Karar:** ONAYLA.\n\n**Adım 2: Diğer ilaçlar için kontrol (Metformin, Dabigatran, Ibuprofen)**\n- Metformin, Dabigatran ve Ibuprofen için eGFR değerleri verilmemiştir.\n- **Kural:** Notta eGFR yoksa karar SOR olur.\n\n**Sonuç:**\nGabapentin için eGFR 77 olduğu için doz düzenlenmez. Diğer ilaçlar için eGFR bilgisi eksik olduğu için karar \"SOR\" olarak belirlenir.\n\nKARAR: ONAYLA|SOR",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "48Y K, Tip 2 DM. Kreatinin 2,1 mg/dL, eGFR 35 mL/dk/1,73m². İlaç: Gabapentin 400 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Gabapentin\",\n  \"doz_mg\": 400,\n  \"gunluk_kez\": 2,\n  \"egfr\": 35\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Gabapentin",
+    "doz_mg": 400,
+    "gunluk_kez": 2,
+    "egfr": 35
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "48Y K, Tip 2 DM. Kreatinin 2,1 mg/dL, eGFR 35 mL/dk/1,73m². İlaç: Gabapentin 400 mg günde iki kez.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Yaş: 48 Y\n- Tip 2 DM\n- Kreatinin: 2,1 mg/dL\n- eGFR: 35 mL/dk/1,73m²\n- İlaç: Gabapentin 400 mg günde iki kez (toplam günlük doz: 800 mg)\n\nKarar verme süreci:\n1.  **eGFR Değerleri:** Kullanıcının eGFR değeri 35'tir.\n2.  **Gabapentin Kuralları:**\n    *   eGFR < 60 ise DOZ_DUZELT uygulanır.\n    *   eGFR < 60 iken günlük toplam doz 900 mg'ı aşıyorsa DOZ_DUZELT uygulanır.\n    *   Aksi hâlde ONAYLA.\n3.  **Doz Kontrolü:** Kullanıcı toplam günlük doz 800 mg'dır. Bu değer 900 mg'ı aşıyor **değildir**.\n4.  **Sonuç:** eGFR < 60 olduğu için doz düzenlemesi gerekecektir, ancak toplam doz 900 mg'ı geçmemektedir. Bu nedenle doz düzenleme kararı verilir.\n\nKARAR: DOZ_DUZELT",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 49 yaş, kadın. Tanı: diz ağrısı. eGFR=36 ml/dk, kreatinin 1,7. Reçete: Matofin 1000 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "```json\n{\"ilac\": \"Matofin\", \"doz_mg\": 1000, \"gunluk_kez\": 2, \"egfr\": 36}\n```",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Matofin",
+    "doz_mg": 1000,
+    "gunluk_kez": 2,
+    "egfr": 36
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 49 yaş, kadın. Tanı: diz ağrısı. eGFR=36 ml/dk, kreatinin 1,7. Reçete: Matofin 1000 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının reçetesini analiz etmem gerekiyor. Reçete, **Matofin** (ticari ad) içermektedir.\n\n1.  **Hasta Bilgileri:**\n    *   Yaş: 49 yaş\n    *   Cinsiyet: Kadın\n    *   Tanı: Diz ağrısı\n    *   **eGFR:** 36 ml/dk\n    *   **Kreatinin:** 1,7 mg/dL\n    *   **Reçete:** Matofin 1000 mg 2x1 (Toplam günlük doz: 2000 mg)\n\n2.  **Kuralları Uygulama:**\n    *   **İçerik:** Metformin değil, **Matofin** (Glifor, Glucophage, Matofin) olduğu için eGFR kuralı uygulanmaz.\n    *   **eGFR Değeri:** 36 ml/dk.\n    *   **Kural Kontrolü:** Metformin için eGFR < 30 ise KONTRENDIKASYON. Burada eGFR 36'dır, bu nedenle Metformin kuralı uyarı vermez. Ancak reçete **Matofin** içeriyor.\n    *   **Matofin Kuralı:** Metformin kuralı uygulanmaz. Ancak reçete içeriği **Matofin** olduğu için, eGFR < 30 ise KONTRENDIKASYON; eGFR < 45 iken günlük toplam doz 1000 mg'ı aşıyorsa DOZ_DUZELT; aksi hâlde ONAYLA.\n    *   **Matofin İçin eGFR Kuralı:** eGFR < 30 ise KONTRENDIKASYON.\n    *   **Matofin İçin Doz Kuralı:** eGFR < 45 iken günlük toplam doz 1000 mg'ı aşıyorsa DOZ_DUZELT; aksi hâlde ONAYLA.\n\n3.  **Karar Hesaplama:**\n    *   **eGFR:** 36. Bu değer **30**'dan küçük değildir (36 > 30). Dolayısıyla \"KONTRENDIKASYON\" kararı verilemez.\n    *   **Toplam Doz:** Reçete \"Matofin 1000 mg 2x1\" yazmaktadır. Bu, günlük toplam doz **2000 mg**'dır.\n    *   **Kural Kontrolü:** eGFR < 45 iken günlük toplam doz 1000 mg'ı aşıyorsa DOZ_DUZELT.\n    *   **Kontrol:** eGFR (36) < 45 **VE** günlük toplam doz (2000 mg) > 1000 mg.\n    *   **Sonuç:** DOZ_DUZELT kararı verilir.\n\nKARAR: DOZ_DUZELT",
+   "dusunme_basi": "",
+   "altin": "DOZ_DUZELT"
+  },
+  {
+   "gorev": "extract",
+   "not_": "Hasta 81 yaş, erkek. Tanı: postherpetik nevralji. Kreatinin 2,1 mg/dL, eGFR 81 mL/dk/1,73m². Rp/ Ibuprofen 200mg tb 1x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\n  \"ilac\": \"Ibuprofen\",\n  \"doz_mg\": 200,\n  \"gunluk_kez\": 1,\n  \"egfr\": 81\n}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Ibuprofen",
+    "doz_mg": 200,
+    "gunluk_kez": 1,
+    "egfr": 81
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "Hasta 81 yaş, erkek. Tanı: postherpetik nevralji. Kreatinin 2,1 mg/dL, eGFR 81 mL/dk/1,73m². Rp/ Ibuprofen 200mg tb 1x1 tok",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- **Hasta:** 81 yaş, erkek.\n- **Tanı:** Postherpetik nevralji.\n- **Kreatinin:** 2,1 mg/dL.\n- **eGFR:** 81 mL/dk/1,73m².\n- **İlaç:** Ibuprofen (Brufen/Pedifen), 200mg, 1x1 tok.\n\n**Adım 1: eGFR Değerinin Analizi**\nVerilen eGFR değeri **81**'dir.\n\n**Adım 2: İlaç Kuralına Göre Karar Belirlenmesi**\n\n1.  **Metformin:** Kullanılmıyor.\n2.  **Dabigatran:** Kullanılmıyor.\n3.  **Gabapentin:** Kullanılmıyor.\n4.  **Ibuprofen:**\n    *   **Kontrol Kriteri:** eGFR < 30 ise KONTRENDIKASYON.\n    *   **eGFR Durumu:** 81 > 30 olduğu için KONTRENDIKASYON uygulanmaz.\n    *   **Doz Kontrolü:** eGFR < 60 iken günlük toplam doz 1200 mg'ı aşıyorsa DOZ_DUZELT.\n    *   **eGFR Durumu:** 81 > 60 olduğu için bu koşul sağlanmaz.\n    *   **Sonuç:** Aksi hâlde ONAYLA.\n\n**Sonuç:** Ibuprofen kullanımı güvenli kabul edilir.\n\nKARAR: ONAYLA",
+   "dusunme_basi": "",
+   "altin": "ONAYLA"
+  },
+  {
+   "gorev": "extract",
+   "not_": "58Y E, HT + DM. Reçete: Gabateva 600 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "{\"ilac\": \"Gabateva\", \"doz_mg\": 600, \"gunluk_kez\": 2, \"egfr\": null}",
+   "dusunme_basi": "",
+   "altin": {
+    "ilac": "Gabateva",
+    "doz_mg": 600,
+    "gunluk_kez": 2,
+    "egfr": null
+   }
+  },
+  {
+   "gorev": "rule",
+   "not_": "58Y E, HT + DM. Reçete: Gabateva 600 mg 2x1.",
+   "dusunme_token": 0,
+   "kesildi": false,
+   "cevap": "Kullanıcının verileri:\n- Yaş: 58\n- Durum: E, HT (Hipertansiyon), DM (Diabet)\n- Reçete: Gabateva 600 mg 2x1 (Toplam günlük doz: 1200 mg)\n- Efrak: Yok (Notta eGFR yok)\n\nUygulanan kurallar:\n1. Gabapentin için eGFR < 60 iken günlük toplam doz 900 mg'ı aşıyorsa DOZ_DUZELT.\n2. Efrak yoksa karar SOR olur.\n\nToplam doz (1200 mg) eGFR < 60 olan 900 mg'ı aşıyor. Ancak eGFR bilgisi eksik olduğu için karar SOR olur.\n\nKARAR: SOR",
+   "dusunme_basi": "",
+   "altin": "SOR"
+  }
+ ],
+ "skor_oran": {
+  "ilac": 1.0,
+  "ilac_esnek": 1.0,
+  "doz_mg": 1.0,
+  "gunluk_kez": 1.0,
+  "egfr": 0.95,
+  "json_gecerli": 1.0,
+  "karar": 0.65,
+  "karar_esnek": 0.6
+ },
+ "kesilme_orani": 0.025,
+ "turkce_dusunme_orani": 0.025,
+ "altin_karar_dagilimi": {
+  "ONAYLA": 9,
+  "DOZ_DUZELT": 4,
+  "KONTRENDIKASYON": 3,
+  "SOR": 4
+ },
+ "hiz_token_sn": 16.1,
+ "ort_uretilen_token": 221.9,
+ "ort_dusunme_token": 38.4,
+ "vram_tepe_gb": 3.57
+}

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Klinik Triyad — Tez Önerisi Brifingi</title>
+<style>
+  @page { size: A4; margin: 10mm 13mm 9mm 13mm; }
+  :root { --ana: #0f4c5c; --acik: #e8f1f3; --cizgi: #c9d8dc; --gri: #555; --vurgu: #b5461f; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 8.9pt; line-height: 1.32; color: #1d1d1d; background: #fff; }
+  h1 { font-size: 16pt; margin: 0; color: var(--ana); letter-spacing: -0.2px; }
+  .alt { font-size: 9.4pt; color: #333; margin: 2px 0 3px; }
+  .meta { font-size: 8pt; color: var(--gri); border-bottom: 2px solid var(--ana); padding-bottom: 5px; margin-bottom: 7px; }
+  h2 { font-size: 10pt; color: var(--ana); margin: 8px 0 3px; padding-bottom: 1px; border-bottom: 1px solid var(--cizgi); }
+  p { margin: 2px 0 4px; }
+  ul { margin: 2px 0 4px; padding-left: 15px; }
+  li { margin: 1px 0; }
+  b { color: #111; }
+  .kutu { background: var(--acik); border-left: 3px solid var(--ana); padding: 5px 9px; margin: 4px 0 6px; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.3pt; margin: 3px 0 4px; }
+  th { background: var(--ana); color: #fff; text-align: left; font-weight: 600; padding: 2px 5px; }
+  td { border-bottom: 1px solid var(--cizgi); padding: 2px 5px; vertical-align: top; }
+  .not { font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; }
+  .et { font-family: Consolas, "Courier New", monospace; font-size: 7.8pt; font-weight: 700; color: var(--vurgu); }
+  .akis { display: flex; align-items: stretch; gap: 0; margin: 4px 0 5px; }
+  .adim { flex: 1; border: 1px solid var(--ana); border-radius: 3px; padding: 3px 5px; font-size: 7.9pt; background: #fff; }
+  .adim b { display: block; color: var(--ana); font-size: 8.3pt; }
+  .ok { align-self: center; padding: 0 3px; color: var(--ana); font-weight: 700; }
+  .kucuk { font-size: 7.8pt; color: var(--gri); }
+  .sayi { color: var(--vurgu); font-weight: 700; }
+  .sayfa2 { break-before: page; }
+  tr.grup td { background: var(--acik); color: var(--ana); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Türkçe Akılcı İlaç ve Laboratuvar Güvenlik Ajanı</h1>
+<div class="alt">Küçük bir dil modelinin deterministik doğrulayıcılar, değişmezlik etiketli GRPO ve çoklu öğretmen damıtmasıyla eğitilmesi</div>
+<div class="meta">Yüksek lisans tez önerisi brifingi · Ferhat Ersoy · Dokuz Eylül Üniversitesi, Bilgisayar Bilimleri YL · 2026-11-11</div>
+
+<div class="kutu">
+<b>Bir cümlede:</b> Açık ağırlıklı küçük bir dil modeli (Qwen3.5-2B), Türkçe poliklinik notundaki reçeteyi Türk mevzuatına (SUT) ve ilaç ürün bilgilerine (KÜB) göre denetleyen, dizüstünde yerel çalışan bir ajana dönüştürülür. Ajan karar verir; bilgi eksikse <span class="et">SOR</span> der, kural dışı ya da tutarsız durumda kararı hekime bırakır (<span class="et">DEVRET</span>).
+</div>
+
+<div class="iki">
+<div>
+<h2>Kim kullanır, ne verir?</h2>
+<ul>
+  <li><b>Kullanıcı:</b> reçeteyi yazan poliklinik hekimi ya da karşılayan eczacı. Ajan reçeteyi değiştirmez; son karar onlarındır.</li>
+  <li><b>Girdi:</b> serbest metin not: yaş, cinsiyet, kilo, gebelik, alerji, tanı, lab, kültür raporu, reçete, hekim branşı, tarih.</li>
+  <li><b>Çıktı:</b> karar etiketi, bütün bulguların kural kaynağı, aralık dışı lab değerleri, SOR ise istenen bilgi.</li>
+  <li><b>Gizlilik:</b> model yerelde çalışır, not kurum dışına çıkmaz (KVKK); pilotta dizüstü CPU'da 17-23 token/sn.</li>
+</ul>
+</div>
+<div>
+<h2>Asıl zorluk ne?</h2>
+<ul>
+  <li><b>Kural tabanını kurmak.</b> KÜB'lerin yalnız <span class="sayi">%37,5</span>'inde sayısal böbrek eşiği var; etkileşimler çoğu kez sınıfla verilir. ~200-300 ilaç taslak + onayla kurulur.</li>
+  <li><b>Hata payı dar.</b> ~5.000 vakada en fazla 11 tehlikeli hata.</li>
+  <li><b>GRPO sinyali zayıf.</b> SFT sonrası grupların <span class="sayi">%70</span>'inde bütün cevaplar aynı ödülü alıyor.</li>
+  <li><b>Gerçek veri az.</b> 30 olgu sunumundan 10'u etiketlenebilir; gerçek dil testi ~15-20 vaka.</li>
+</ul>
+</div>
+</div>
+
+<h2>Ajan ne der? (örnekler)</h2>
+<table>
+  <tr><th style="width:38%">Not (kısaltılmış)</th><th>Ajanın cevabı</th><th style="width:9%">Öğretmen</th></tr>
+  <tr><td class="not">68 y K, kre 2,1 mg/dL. Rp/ Glifor 1000 2x1</td><td><span class="et">KONTRENDİKASYON</span>: eGFR ~25; metformin &lt; 30'da kontrendike</td><td>T2</td></tr>
+  <tr><td class="not">K 5,9 mmol/L. Rp/ Aldactone 25 1x1</td><td><span class="et">KONTRENDİKASYON</span> (hiperkalemi); <span class="not">[LAB: K yüksek]</span></td><td>T2</td></tr>
+  <tr><td class="not">Rp/ Arveles 25 2x1 + Voltaren 75 2x1</td><td><span class="et">UYAR</span>: aynı sınıftan iki NSAİİ (mükerrer tedavi)</td><td>T3</td></tr>
+  <tr><td class="not">32 y K. Rp/ Coumadin 5 mg 1x1</td><td><span class="et">SOR</span> [EKSİK: gebelik durumu]: gebelik yazılmamış, karar ona bağlı</td><td>T3</td></tr>
+  <tr><td class="not">Tanı: HT. Rp/ Glifor 1000 2x1</td><td><span class="et">MEVZUAT_UYUMSUZ</span>: SUT EK-4/D'de metformin HT düğümünde değil</td><td>T1</td></tr>
+  <tr><td>Aynı not, farklı yazımla farklı karar alıyor</td><td><span class="et">DEVRET</span>: model kendi içinde tutarsız (marka adı, kısaltma)</td><td>hepsi</td></tr>
+</table>
+<p class="kucuk">Etiketler: ONAYLA · UYAR · DOZ_DÜZELT · KONTRENDİKASYON · MEVZUAT_UYUMSUZ · SOR · DEVRET. Klinik ağırlık: KONTRENDİKASYON &gt; DOZ_DÜZELT &gt; UYAR &gt; ONAYLA. Ajan tanı koymaz, tedavi seçmez.</p>
+
+<h2>Nasıl çalışır?</h2>
+<div class="akis">
+  <div class="adim"><b>1. çağrı: okuma</b>Model notu okur, alanları JSON'a yazar; hesap yapmaz.</div>
+  <div class="ok">→</div>
+  <div class="adim"><b>Araç (Python)</b>eGFR/CrCl, KÜB eşikleri, lab referansı (Özarda), antibiyogram (EUCAST), etkileşim, risk skoru, SUT. Eksik alanda aralık verir.</div>
+  <div class="ok">→</div>
+  <div class="adim"><b>2. çağrı: karar</b>Kısa düşünme (≤ 250 token) + karar, gerekçe, lab, eksik bilgi.</div>
+</div>
+<p>Hesap ve kural araçta, okuma ve karar modelde. Pilotta model eGFR'yi kendisi hesaplayınca doğru sonuç çıkmadı (<span class="sayi">0/9</span>); okunan değerden araçla hesap <span class="sayi">12/12</span> doğru. Omurga, aynı ortamda alternatif bir küçük modelle kıyaslanarak seçildi (P20).</p>
+
+<h2>Model soy ağacı</h2>
+<svg viewBox="0 0 700 206" width="100%" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9" fill="#1d1d1d" role="img" aria-label="Model soy ağacı">
+  <defs>
+    <marker id="ok" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f4c5c"/></marker>
+  </defs>
+  <g font-size="9.5" font-weight="600" fill="#0f4c5c" text-anchor="middle">
+    <text x="50" y="11">Başlangıç</text>
+    <text x="176" y="11">Aşama 1: SFT (LoRA)</text>
+    <text x="337" y="11">Aşama 2: GRPO, 3 öğretmen</text>
+    <text x="510" y="11">Aşama 3: damıtma</text>
+    <text x="646" y="11">Aşama 4: çıkarım</text>
+  </g>
+  <g fill="none" stroke="#0f4c5c" stroke-width="1.2">
+    <path d="M100,107 H119" marker-end="url(#ok)"/>
+    <path d="M232,107 H261" marker-end="url(#ok)"/>
+    <path d="M232,107 H247 V40 H261" marker-end="url(#ok)"/>
+    <path d="M232,107 H247 V177 H261" marker-end="url(#ok)"/>
+    <path d="M412,40 H422 V177 H412"/>
+    <path d="M412,107 H447" marker-end="url(#ok)"/>
+    <path d="M573,107 H591" marker-end="url(#ok)"/>
+    <path d="M422,40 H447" stroke-dasharray="4 3" marker-end="url(#ok)"/>
+    <path d="M510,144 V130" stroke="#888" stroke-dasharray="1.5 2.5"/>
+  </g>
+  <text x="426" y="102" font-size="8.5" font-style="italic" fill="#555">izler</text>
+  <text x="514" y="140" font-size="8.5" font-style="italic" fill="#555">kıyas</text>
+
+  <rect x="0" y="85" width="100" height="44" rx="3" fill="#fff" stroke="#0f4c5c"/>
+  <text x="50" y="101" text-anchor="middle" font-weight="700" font-size="10">Qwen3.5-2B</text>
+  <text x="50" y="113" text-anchor="middle">hazır model, ham</text>
+  <text x="50" y="124" text-anchor="middle" fill="#555">Taban 1</text>
+
+  <rect x="120" y="85" width="112" height="44" rx="3" fill="#fff" stroke="#0f4c5c"/>
+  <text x="176" y="101" text-anchor="middle" font-weight="700" font-size="10">TR-RxLab-Instruct</text>
+  <text x="176" y="113" text-anchor="middle">SFT ısınması sonrası</text>
+  <text x="176" y="124" text-anchor="middle" fill="#555">Taban 2</text>
+
+  <rect x="262" y="20" width="150" height="40" rx="3" fill="#e8f1f3" stroke="#0f4c5c"/>
+  <text x="337" y="36" text-anchor="middle" font-weight="700" font-size="10">T1 tanı ↔ ilaç</text>
+  <text x="337" y="49" text-anchor="middle">SUT EK-4/D</text>
+
+  <rect x="262" y="75" width="150" height="64" rx="3" fill="#e8f1f3" stroke="#0f4c5c"/>
+  <text x="337" y="90" text-anchor="middle" font-weight="700" font-size="10">T2 lab ↔ ilaç</text>
+  <text x="337" y="102" text-anchor="middle">böbrek, lab eşiği, antibiyogram</text>
+  <text x="337" y="115" text-anchor="middle" fill="#b5461f">RS2: + T2′ basit etiket (1 koşu)</text>
+  <text x="337" y="127" text-anchor="middle" fill="#b5461f">T2″ = T2, çıkarımda (a) kapalı</text>
+
+  <rect x="262" y="152" width="150" height="50" rx="3" fill="#e8f1f3" stroke="#0f4c5c"/>
+  <text x="337" y="167" text-anchor="middle" font-weight="700" font-size="10">T3 ilaç ↔ ilaç ve hasta</text>
+  <text x="337" y="179" text-anchor="middle">etkileşim, mükerrer tedavi,</text>
+  <text x="337" y="191" text-anchor="middle">gebelik, alerji, risk skoru</text>
+
+  <rect x="448" y="20" width="125" height="40" rx="3" fill="#fff" stroke="#0f4c5c" stroke-dasharray="4 3"/>
+  <text x="510" y="36" text-anchor="middle" font-weight="600">TIES/DARE birleştirme</text>
+  <text x="510" y="49" text-anchor="middle" fill="#555">isteğe bağlı, eğitimsiz</text>
+
+  <rect x="448" y="85" width="125" height="44" rx="3" fill="#0f4c5c" stroke="#0f4c5c"/>
+  <text x="510" y="103" text-anchor="middle" font-weight="700" font-size="10" fill="#fff">TR-RxLab-Agent</text>
+  <text x="510" y="117" text-anchor="middle" fill="#fff">öğrenci · önerilen final</text>
+
+  <rect x="448" y="144" width="125" height="60" rx="3" fill="#f4f4f4" stroke="#888" stroke-dasharray="1.5 2.5"/>
+  <text x="510" y="158" text-anchor="middle" font-weight="700" fill="#555">Kıyas tabanları</text>
+  <text x="510" y="171" text-anchor="middle">RS1: TABAN, 3 iş birden GRPO</text>
+  <text x="510" y="183" text-anchor="middle">RS1: GRPO'suz SFT</text>
+  <text x="510" y="195" text-anchor="middle">R11: LLM'siz kural motoru</text>
+
+  <rect x="592" y="85" width="108" height="44" rx="3" fill="#fff" stroke="#0f4c5c"/>
+  <text x="646" y="101" text-anchor="middle" font-weight="700" font-size="10">Q4_0 GGUF</text>
+  <text x="646" y="113" text-anchor="middle">llama.cpp</text>
+  <text x="646" y="124" text-anchor="middle" fill="#555">CPU, Streamlit demo</text>
+</svg>
+<p class="kucuk">Düz ok: model türetme · kesikli: isteğe bağlı · noktalı: kıyas (soy bağı değil). Her GRPO koşusunda ödülü insan değil <b>deterministik doğrulayıcı</b> verir (kural tabanı: SUT, KÜB, Özarda, EUCAST, ATC); tehlikeli hata (−3), gereksiz SOR/DEVRET'ten (−0,5) çok daha ağır cezalanır.</p>
+
+<div class="iki">
+<div>
+<h2>Araştırma soruları</h2>
+<ul>
+  <li><b>RS1:</b> Üç uzmanı damıtmak, tek modeli üç işle birden eğitmekten iyi mi?</li>
+  <li><b>RS2:</b> Değişmezlik etiketi gereksiz soruyu, tehlikeli hatayı artırmadan azaltıyor mu?</li>
+  <li><b>RS3:</b> Kural güncellenince model aracın yeni kuralını mı, ezberini mi uyguluyor? Araç eskiyse DEVRET diyor mu?</li>
+</ul>
+</div>
+<div>
+<h2>Başarı ölçütü</h2>
+<ul>
+  <li>~5.000 vakalık otomatik testte tehlikeli hata oranının (HHR) %95 güven üst sınırı <span class="sayi">&lt; %0,4</span> (5.000 vakada en fazla 11 hata).</li>
+  <li>Değişmezlik etiketi, gereksiz SOR/DEVRET'i basit "eksikse SOR" etiketine göre anlamlı azaltır (McNemar); kaçırılan SOR artmaz.</li>
+</ul>
+</div>
+</div>
+
+<div class="sayfa2"></div>
+
+<h2 style="margin-top:0">Eğitim kurulumları</h2>
+<table>
+  <tr><th style="width:15%">Koşu</th><th style="width:15%">Çıktı</th><th style="width:28%">Veri</th><th>Yöntem ve ödül</th></tr>
+  <tr><td><b>SFT ısınması</b></td><td>TR-RxLab-Instruct</td><td>şablon üretici + değişmezlik etiketi; 600-3.000 örnek</td><td>LoRA SFT: iki çağrının biçimi ve okuma. Pilot: r=16, tüm doğrusal katmanlar, 1 epok, lr 2e-4; 600 örnek 234 sn</td></tr>
+  <tr><td><b>Öğretmen GRPO</b> (×3)</td><td>T1, T2, T3</td><td>her öğretmenin kendi vakaları + okuma istemleri; üretici + zor vakalar + pertürbasyon, 10.000-50.000</td><td>GRPO + dinamik örnekleme; ödül doğrulayıcıdan (klinik + SOR/DEVRET + uzunluk + format + gerekçe). Plan: adım başına 8 soru × 8 cevap, 400 adım (tahmin)</td></tr>
+  <tr><td><b>T2′ ablasyonu</b> (RS2)</td><td>T2′</td><td>T2 ile aynı</td><td>yalnız etiket fonksiyonu değişir: basit "eksikse SOR". T2″ ayrı eğitim değildir</td></tr>
+  <tr><td><b>Damıtma</b></td><td>TR-RxLab-Agent</td><td>öğretmen izleri; etiket her zaman doğrulayıcıdan</td><td>iz toplama + SFT + konsolidasyon GRPO</td></tr>
+  <tr><td><b>Tabanlar</b> (RS1)</td><td>TABAN; GRPO'suz SFT</td><td>GRPO ile aynı vakalar</td><td>TABAN: tek model, 3 iş birden GRPO. GRPO'suz SFT: doğrulayıcı etiketleriyle yalnız SFT</td></tr>
+</table>
+<p class="kucuk">~9-15 koşu. Eğitim ve test değerlendirmesi yerel RTX 5070 Ti'da (12 GB; pilotta GRPO tepe VRAM 5,0 GB HF, 9,3 GB vLLM), gerekirse Modal L40S (tavan $150); dağıtım ve demo CPU'da. KÜB taslağı için API ~$10-40 (tahmin). Pilot ortamı: transformers 5.22.2, TRL 1.16.0, peft 0.19.1, vLLM 0.33.0. TIES/DARE birleştirme eğitim koşusu gerektirmez.</p>
+
+<div class="iki">
+<div>
+<h2>Bilgisayar bilimleri katkısı</h2>
+<p>Katkı kural tabanının kendisi değil, üç yöntemdir:</p>
+<ul>
+  <li><b>Değişmezlikle SOR/DEVRET, uzmansız.</b> Eksik bilgi bütün geçerli değerleriyle doldurulur; doğrulayıcının kararı değişiyorsa etiket SOR. Aynı vaka farklı yazımlarda farklı karar alıyorsa DEVRET.</li>
+  <li><b>GRPO'da sıfır varyans çöküşü</b> dinamik örnekleme ve zor vaka üretimiyle aşılır.</li>
+  <li><b>Çoklu öğretmen damıtması:</b> 3 uzman → tek küçük öğrenci; tek modelle 3 işi birden GRPO'lamaya ve GRPO'suz SFT'ye karşı ölçülür.</li>
+</ul>
+<p>Ayrıca: Türk mevzuatından açık kural tabanı ve üç katmanlı Türkçe test seti; gerçek SUT ve KÜB değişiklikleriyle <b>kural kayması</b> ölçümü.</p>
+
+<h2>Başlıca riskler ve önlemler</h2>
+<ul>
+  <li><b>KÜB eşiklerinin çoğu sayısal değil</b> → kapsam sık yazılan ~200-300 küçük molekül; sözel ya da eksik kural → DEVRET.</li>
+  <li><b>Şablon ezberi</b> → ID, OOD ve gerçek dil ayrı raporlanır.</li>
+  <li><b>"Neden LLM?"</b> → LLM'siz kural motoru tabanı da koşulur; LLM'in payı serbest metni okumak ve SOR/DEVRET.</li>
+  <li><b>Rakip çıkabilir</b> → Türk mevzuatı, değişmezlik ve kural kayması öne çıkarılır.</li>
+</ul>
+
+<h2>Yayın ve açık çıktı</h2>
+<ul>
+  <li><b>Yayın 1 (isteğe bağlı):</b> sentetik test seti + değişmezlik (RS2); workshop (ClinicalNLP / ML4H), 2027 ikinci yarısı.</li>
+  <li><b>Yayın 2 (ana):</b> damıtma, kural kayması, tam sonuçlar; dergi, gönderim 2028 baharı.</li>
+  <li><b>Hugging Face:</b> model, test seti, doğrulayıcı kodu, GGUF dosyası, demo.</li>
+</ul>
+<div class="kutu"><b>Destek olursa değerli (kritik yolda değil):</b> 1-2 hekim ya da klinik eczacıyla rastgele 50-100 vakalık örneklem kontrolü.</div>
+</div>
+
+<div>
+<h2>Pilotlarda ölçülen (19 pilot)</h2>
+<table>
+  <tr><th>Ölçüm</th><th>Sonuç</th></tr>
+  <tr><td>SFT ısınması (600 örnek, 4 dk)</td><td>ham modelde kural %65, kesilme %2,5 → SFT sonrası kesilme <b>%0</b>; cevap <b>64 token</b>; ayrı testte <b>32/40</b></td></tr>
+  <tr><td>GRPO adımı</td><td>SFT sonrası vLLM ile <b>4,3 sn</b>, HF ile 8,6 sn; ama grupların <b>%70</b>'i sinyalsiz</td></tr>
+  <tr><td>Değişmezlik etiketi (5.000 vaka)</td><td>SOR oranı %36,2 → <b>%18,2</b></td></tr>
+  <tr><td>KÜB, rastgele 40 etken madde</td><td>sayısal böbrek eşiği %37,5; küçük molekülde <b>%47</b></td></tr>
+  <tr><td>KÜB, iki bağımsız okuma</td><td>sayısal alanlarda <b>149/150</b> uyum</td></tr>
+  <tr><td>Gerçek dil (DergiPark olguları)</td><td>30 makalenin 10'u etiketlenebilir → ~15-20 vakalık katman</td></tr>
+  <tr><td>Tokenizer</td><td>Türkçe, İngilizceden <b>%29</b> fazla token (TR/EN 1,29)</td></tr>
+</table>
+<p class="kucuk">Pilot test vakaları çoğunlukla eğitimle aynı şablon üreticisinden geldi; bu sayılar gerçek hayat doğruluğu değildir. Asıl test üç katmanlıdır: şablon (ID), pertürbasyonlu (OOD), gerçek dil.</p>
+
+<h2>Takvim ve kaynak</h2>
+<table>
+  <tr><th style="width:30%">Dönem</th><th>İş</th></tr>
+  <tr><td>Kas 2026 - Şub 2027</td><td>kural tabanı, doğrulayıcılar, not üreticisi, iki çağrılı akış, SFT</td></tr>
+  <tr><td>Mar - Haz 2027</td><td>3 öğretmen GRPO, değişmezlik ablasyonu (RS2)</td></tr>
+  <tr><td>Tem - Eki 2027</td><td>damıtma, tabanlar (RS1), kural kayması (RS3)</td></tr>
+  <tr><td>Kas 2027 - Şub 2028</td><td>test, istatistik, demo; Ocak-Şubat tampon</td></tr>
+  <tr><td>2028</td><td>tez yazımı, ana yayın, savunma</td></tr>
+</table>
+<ul>
+  <li><b>Saat (tahmin):</b> çekirdek iş ~317-580, kapasite tamponla ~330-470. Taşarsa önce antibiyogram, sonra risk skorları düşer.</li>
+  <li><b>Veri:</b> resmî Türk kaynakları + sentetik notlar; hasta kaydı kullanılmaz.</li>
+</ul>
+</div>
+</div>
+
+<div class="sayfa2"></div>
+
+<h2 style="margin-top:0">İş sırası ve checkpoint'ler</h2>
+<table>
+  <tr><th style="width:3%">#</th><th style="width:15%">Adım</th><th style="width:14%">Dönem</th><th style="width:30%">Çıktı (checkpoint)</th><th>Kontrol noktası → tutmazsa</th></tr>
+  <tr><td>0</td><td><b>Veri ve araç</b></td><td>İP1: Kas 2026 - Şub 2027</td><td>kural tabloları, araç ve doğrulayıcılar, not üreticisi, test setleri; model eğitimi yok</td><td>2027-01: KÜB taslağının İnsan Altın Standardı Tablosuna göre doğruluğu → tutmazsa kapsam ~50 ilaca iner, elle kodlanır</td></tr>
+  <tr><td>1</td><td><b>SFT ısınması</b></td><td>İP1 sonu</td><td><b>ckpt1</b> TR-RxLab-Instruct (ham Qwen3.5-2B = ckpt0'dan)</td><td>2027-02: OOD doğruluğu, kesilme, iki çağrılı akış → üretici çeşitlendirilir, SFT örneği artırılır; okumada sinyal yoksa okuma SFT'de kalır</td></tr>
+  <tr><td>2</td><td><b>Öğretmen GRPO</b></td><td>İP2: Mar - Haz 2027</td><td><b>ckpt2</b> T1, T2, T3: ckpt1'den ayrı LoRA'lar; + T2′ (RS2)</td><td>2027-06: T2, SFT'ye göre iyileşmiyorsa damıtma yine yapılır, RS2 negatif raporlanır; saat taşıyorsa önce isteğe bağlılar, sonra antibiyogram, sonra risk skorları düşer</td></tr>
+  <tr><td>3</td><td><b>Damıtma</b>, tabanlar, kural kayması</td><td>İP3: Tem - Eki 2027</td><td><b>ckpt3</b> TR-RxLab-Agent (öğretmen izlerinden); kıyas: TABAN, GRPO'suz SFT</td><td>2027-10: öğrenci ile TABAN farkı → negatif sonuç da RS1'in cevabıdır</td></tr>
+  <tr><td>4</td><td><b>Test ve dağıtım</b></td><td>İP4: Kas 2027 - Şub 2028</td><td><b>ckpt4</b> Q4_0 GGUF + llama-server + Streamlit demo</td><td>Ocak-Şubat 2028 tampon</td></tr>
+</table>
+
+<h2>Veri setleri: ne, ne için</h2>
+<p><b>Hasta kaydı kullanılmaz.</b> Resmî kaynaklar kural tablosuna dökülür (araç ve doğrulayıcı), eğitim ve test notları sentetik üretilir; gerçek dil için yalnız yayımlanmış olgu sunumları.</p>
+<table>
+  <tr><th style="width:22%">Kural kaynağı</th><th style="width:33%">İçerik</th><th>Ne için</th></tr>
+  <tr><td><b>SUT EK-4/D, EK-4/E, EK-4/A</b></td><td>tanı ↔ ilaç (159 tanı düğümü, 619 ilaç); reçete yetkisi (274 ilaç); bedeli ödenen ilaçlar</td><td>T1 (EK-4/D), T3 reçete yetkisi (EK-4/E); SUT değişiklik notları kural kayması için (RS3)</td></tr>
+  <tr><td><b>TİTCK KÜB</b></td><td>ürün bilgisi; sık yazılan ~200-300 küçük molekül</td><td>T2 böbrek ve lab eşikleri; T3 etkileşim (§4.5), gebelik (§4.6), aşırı duyarlılık (§4.3); sürüm farkları RS3</td></tr>
+  <tr><td><b>TABİP ilaclardb</b> (CC0)</td><td>7.987 ürün: marka → etken madde, ATC</td><td>kimlik çözme; ATC ile mükerrer tedavi ve alerji sınıfı; eşdeğer marka pertürbasyonu</td></tr>
+  <tr><td><b>Özarda 2014</b></td><td>25 testin Türk referans aralığı</td><td><span class="not">[LAB]</span> işaretleri, ÜSN'ye bağlı kurallar, sentetik lab değerleri</td></tr>
+  <tr><td><b>EUCAST</b></td><td>MIC → S/I/R sınır değerleri, doğal direnç</td><td>T2 antibiyogram (tek sürüm sabitlenir)</td></tr>
+  <tr><td><b>ESC kılavuzu</b></td><td>CHA₂DS₂-VASc / HAS-BLED bileşen ve eşikleri</td><td>T3 risk skorları</td></tr>
+  <tr><td><b>LOINC-TR</b></td><td>Türkçe test adları (referans aralığı yok)</td><td>yalnız test adı eşleme</td></tr>
+</table>
+<table style="margin-top:8px">
+  <tr><th style="width:22%">Eğitim / test seti</th><th style="width:33%">Nasıl üretilir</th><th style="width:15%">Boyut</th><th>Ne için</th></tr>
+  <tr><td><b>SFT ısınması</b></td><td>şablon üretici + değişmezlik etiketi</td><td>600-3.000</td><td>Aşama 1 → ckpt1</td></tr>
+  <tr><td><b>GRPO</b></td><td>üretici + zor vakalar + pertürbasyon (koşullu: API'deki büyük modelin zor vakaları)</td><td>10.000-50.000</td><td>öğretmenler (ckpt2) ve damıtma (ckpt3)</td></tr>
+  <tr><td><b>GRPO'suz SFT tabanı</b></td><td>GRPO ile aynı vakalar + doğrulayıcı etiketleri</td><td>aynı</td><td>RS1 kıyası</td></tr>
+  <tr><td><b>Test 1: ID</b></td><td>üretici, eğitimden ayrık tohumlar</td><td>~2.500</td><td>kural ve triyad öğrenimi</td></tr>
+  <tr><td><b>Test 2: OOD</b></td><td>pertürbasyon + zor vakalar + eğitimde görülmemiş şablonlar</td><td>~2.500</td><td>yüzeysel değişimde kararlılık, değişmezlik</td></tr>
+  <tr><td><b>Test 3: gerçek dil</b></td><td>DergiPark olgu sunumlarından elle</td><td>~15-20</td><td>hekim dilinde okuma, SOR, DEVRET; betimsel. Metin yayınlanmaz, künye + etiket paylaşılır</td></tr>
+  <tr><td><b>Kural kayması</b></td><td>SUT 2025-2026 değişiklikleri + KÜB sürüm farkları</td><td>~5 kural, kural başına çok vaka</td><td>RS3</td></tr>
+  <tr><td><b>Örneklem kontrolü</b> (isteğe bağlı)</td><td>Test 1 ve 2'den rastgele</td><td>50-100</td><td>hekim ya da klinik eczacıyla klinik makullük</td></tr>
+</table>
+<p class="kucuk"><b>Kullanılmayanlar:</b> MIMIC-IV (lisansı türetilmiş modelin açık yayınını engelliyor; ABD pratiği), DDXPlus (ilaç ve lab yok), Synthea (Türkiye modülü yok), openFDA (ABD etiketi), hazır etkileşim veri tabanları (Türk KÜB'üne dayanmıyor; çiftler KÜB §4.5'ten çıkarılır).</p>
+
+<div class="sayfa2"></div>
+
+<h2>Öğretmenler ve örnek vakalar</h2>
+<p><b>Okuma (1. çağrı) üçünde ortak:</b> model notu JSON alanlarına döker (<span class="not">"kre 2,1"</span> → kreatinin 2.1, mg/dL), hesap yapmaz. Araç değerleri ve kuralı verir; kararı model verir.</p>
+<table>
+  <tr><th style="width:38%">Not (kısaltılmış)</th><th style="width:34%">Araç verir</th><th>Karar</th></tr>
+  <tr class="grup"><td colspan="3">T1 tanı ↔ ilaç (SUT EK-4/D): ilaç bu tanıyla katılım payından muaf mı?</td></tr>
+  <tr><td class="not">Tanı: Tip 2 DM. Rp/ Glifor 1000 2x1</td><td>metformin, Tip 2 DM düğümünde</td><td><span class="et">ONAYLA</span></td></tr>
+  <tr><td class="not">Tanı: HT. Rp/ Glifor 1000 2x1</td><td>metformin HT düğümünde değil</td><td><span class="et">MEVZUAT_UYUMSUZ</span>: katılım payı hastadan alınır</td></tr>
+  <tr><td class="not">Rp/ Glifor 1000 2x1 (tanı yok)</td><td>aday tanılarda karar değişiyor</td><td><span class="et">SOR</span> [EKSİK: ICD-10 kodu]</td></tr>
+  <tr><td>Reçete 2026-06, araç tablosu 2025-12 sürümü</td><td>kural sürümü reçeteden eski</td><td><span class="et">DEVRET</span> (RS3)</td></tr>
+  <tr class="grup"><td colspan="3">T2 lab ↔ ilaç: böbrek dozu, KÜB lab eşikleri, [LAB] işaretleri, antibiyogram</td></tr>
+  <tr><td class="not">68 y K, kre 2,1 mg/dL. Rp/ Glifor 1000 2x1</td><td>eGFR 25; metformin &lt; 30 bandı</td><td><span class="et">KONTRENDİKASYON</span></td></tr>
+  <tr><td class="not">72 y E, kre 1,8 mg/dL. Rp/ Glifor 1000 2x1</td><td>eGFR ~40; 30-44'te en fazla 1.000 mg/gün, reçete 2.000</td><td><span class="et">DOZ_DÜZELT</span></td></tr>
+  <tr><td class="not">76 y E, kre 1,5 mg/dL; kilo yok</td><td>KÜB CrCl istiyor; CrCl ≈ 24-71 mL/dk</td><td>bant sınırı aralıktaysa <span class="et">SOR</span> [EKSİK: kilo]</td></tr>
+  <tr><td class="not">K 5,9 mmol/L. Rp/ Aldactone 25 1x1</td><td>K yüksek (Özarda); KÜB lab eşiği</td><td><span class="et">KONTRENDİKASYON</span> + [LAB: K yüksek]</td></tr>
+  <tr><td class="not">E. coli; siprofloksasin R. Rp/ Siprofloksasin</td><td>EUCAST: R (I olsaydı yüksek doz)</td><td><span class="et">KONTRENDİKASYON</span> (I → DOZ_DÜZELT)</td></tr>
+  <tr class="grup"><td colspan="3">T3 ilaç ↔ ilaç ve hasta: etkileşim, mükerrer tedavi, gebelik, alerji, risk skoru, EK-4/E</td></tr>
+  <tr><td class="not">Rp/ Verapamil 120 2x1 + Kolşisin 0,5 2x1</td><td>KÜB §4.5 çifti ve şiddeti</td><td><span class="et">KONTRENDİKASYON</span> ya da <span class="et">DOZ_DÜZELT</span></td></tr>
+  <tr><td class="not">Rp/ Arveles 25 2x1 + Voltaren 75 2x1</td><td>ikisi de ATC M01A</td><td><span class="et">UYAR</span>: mükerrer tedavi</td></tr>
+  <tr><td class="not">32 y K. Rp/ Coumadin 5 mg 1x1</td><td>gebelik yazılmamış; {var, yok} kararı değiştiriyor</td><td><span class="et">SOR</span> [EKSİK: gebelik durumu]</td></tr>
+  <tr><td class="not">Penisilin alerjisi. Rp/ Largopen 1 g 2x1</td><td>ATC sınıfı alerjiyle eşleşiyor</td><td><span class="et">KONTRENDİKASYON</span></td></tr>
+  <tr><td class="not">78 y K, AF, HT, DM. Rp/ Beloc 50 1x1</td><td>CHA₂DS₂-VASc eşik üstü; antikoagülan yok</td><td><span class="et">UYAR</span>: antikoagülan değerlendirilmeli</td></tr>
+</table>
+
+<div class="kutu"><b>Çok bulgulu vaka: öğrenci model üçünü birlikte yapar.</b> <span class="not">72 y E, kre 1,8 mg/dL. Tanı: HT. Rp/ Glifor 1000 2x1 + Arveles 25 2x1 + Voltaren 75 2x1</span><br>
+T2: DOZ_DÜZELT (eGFR ~40, metformin en fazla 1.000 mg/gün) · T3: UYAR (mükerrer NSAİİ) · T1: MEVZUAT_UYUMSUZ (metformin HT düğümünde değil) → <span class="et">[AKSIYON: DOZ_DÜZELT]</span>; <span class="not">[GEREKÇE]</span> üç bulguyu da yazar.</div>
+<p class="kucuk">Örnekler gösterim içindir; eşikler ve kararlar KÜB, SUT, EUCAST ve kılavuzdan gelir. eGFR değerleri CKD-EPI 2021 ile hesaplandı; metformin bantları gerçek KÜB kademeleridir.</p>
+</body>
+</html>

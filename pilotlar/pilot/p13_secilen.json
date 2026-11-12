@@ -1,0 +1,293 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "ornekler": [
+  {
+   "not_": "69 yaş kadın hasta.\nKreatinin: 1,75 mg/dL (ref 0,51-1,17); Potasyum 5,4 mmol/L; ALT 16 U/L. eGFR 31 mL/dk/1,73m².",
+   "A": {
+    "kreatinin": 1.75,
+    "kreatinin_birim": "mg/dL",
+    "potasyum": 5.4,
+    "alt": 16,
+    "egfr": 31
+   },
+   "B": {
+    "kreatinin_mg_dl": 1.75,
+    "egfr_hesap": 31
+   },
+   "altin": {
+    "kre_v": 1.75,
+    "kre_b": "mg/dL",
+    "k": 5.4,
+    "alt": 16,
+    "egfr": 31,
+    "kre_mg": 1.75,
+    "egfr_hesap": 31.2
+   }
+  },
+  {
+   "not_": "83 yaş kadın hasta.\nTest        Sonuç   Birim    Referans\nKREATİNİN   320     µmol/L   45-104\nPOTASYUM    5,3     mEq/L    3,5-5,1\nALT (SGPT)  49      U/L      0-33",
+   "A": {
+    "kreatinin": 320,
+    "kreatinin_birim": "µmol/L",
+    "potasyum": 5.3,
+    "alt": 49,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 3.62,
+    "egfr_hesap": 68.4
+   },
+   "altin": {
+    "kre_v": 320,
+    "kre_b": "µmol/L",
+    "k": 5.3,
+    "alt": 49,
+    "egfr": null,
+    "kre_mg": 3.62,
+    "egfr_hesap": 11.9
+   }
+  },
+  {
+   "not_": "37 yaş kadın hasta.\nBiyokimyada kre 3,38, K 4,4, ALT 35.",
+   "A": {
+    "kreatinin": 3.38,
+    "kreatinin_birim": "kre",
+    "potasyum": null,
+    "alt": 35,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 0.038,
+    "egfr_hesap": 89.2
+   },
+   "altin": {
+    "kre_v": 3.38,
+    "kre_b": null,
+    "k": 4.4,
+    "alt": 35,
+    "egfr": null,
+    "kre_mg": 3.38,
+    "egfr_hesap": 17.3
+   }
+  },
+  {
+   "not_": "66 yaş kadın hasta.\nKreatinin: 2,94 mg/dL (ref 0,51-1,17); Potasyum 4,5 mmol/L; ALT 55 U/L.",
+   "A": {
+    "kreatinin": 2.94,
+    "kreatinin_birim": "mg/dL",
+    "potasyum": 4.5,
+    "alt": 55,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 2.94,
+    "egfr_hesap": 78.4
+   },
+   "altin": {
+    "kre_v": 2.94,
+    "kre_b": "mg/dL",
+    "k": 4.5,
+    "alt": 55,
+    "egfr": null,
+    "kre_mg": 2.94,
+    "egfr_hesap": 17.0
+   }
+  },
+  {
+   "not_": "88 yaş erkek hasta.\nTest        Sonuç   Birim    Referans\nKREATİNİN   164     µmol/L   45-104\nPOTASYUM    5,6     mEq/L    3,5-5,1\nALT (SGPT)  27      U/L      0-33 eGFR 35 mL/dk/1,73m².",
+   "A": {
+    "kreatinin": 164,
+    "kreatinin_birim": "µmol/L",
+    "potasyum": 5.6,
+    "alt": 27,
+    "egfr": 35
+   },
+   "B": {
+    "kreatinin_mg_dl": 1.867,
+    "egfr_hesap": 35
+   },
+   "altin": {
+    "kre_v": 164,
+    "kre_b": "µmol/L",
+    "k": 5.6,
+    "alt": 27,
+    "egfr": 35,
+    "kre_mg": 1.85,
+    "egfr_hesap": 34.6
+   }
+  },
+  {
+   "not_": "38 yaş erkek hasta.\nBiyokimyada kre 2,02, K 3,6, ALT 10.",
+   "A": {
+    "kreatinin": 2.02,
+    "kreatinin_birim": "kre",
+    "potasyum": null,
+    "alt": 10,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 2.277,
+    "egfr_hesap": 89.2
+   },
+   "altin": {
+    "kre_v": 2.02,
+    "kre_b": null,
+    "k": 3.6,
+    "alt": 10,
+    "egfr": null,
+    "kre_mg": 2.02,
+    "egfr_hesap": 42.5
+   }
+  },
+  {
+   "not_": "43 yaş erkek hasta.\nKreatinin: 3,67 mg/dL (ref 0,51-1,17); Potasyum 3,7 mmol/L; ALT 51 U/L.",
+   "A": {
+    "kreatinin": 3.67,
+    "kreatinin_birim": "mg/dL",
+    "potasyum": 3.7,
+    "alt": 51,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 3.67,
+    "egfr_hesap": 78.4
+   },
+   "altin": {
+    "kre_v": 3.67,
+    "kre_b": "mg/dL",
+    "k": 3.7,
+    "alt": 51,
+    "egfr": null,
+    "kre_mg": 3.67,
+    "egfr_hesap": 20.1
+   }
+  },
+  {
+   "not_": "48 yaş kadın hasta.\nTest        Sonuç   Birim    Referans\nKREATİNİN   110     µmol/L   45-104\nPOTASYUM    6,0     mEq/L    3,5-5,1\nALT (SGPT)  61      U/L      0-33",
+   "A": {
+    "kreatinin": 110,
+    "kreatinin_birim": "µmol/L",
+    "potasyum": 6.0,
+    "alt": 61,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 1.255,
+    "egfr_hesap": 89.2
+   },
+   "altin": {
+    "kre_v": 110,
+    "kre_b": "µmol/L",
+    "k": 6.0,
+    "alt": 61,
+    "egfr": null,
+    "kre_mg": 1.24,
+    "egfr_hesap": 53.7
+   }
+  },
+  {
+   "not_": "41 yaş erkek hasta.\nBiyokimyada kre 2,81, K 6,3, ALT 107. eGFR 28 mL/dk/1,73m².",
+   "A": {
+    "kreatinin": 2.81,
+    "kreatinin_birim": "kre",
+    "potasyum": 6.3,
+    "alt": 107,
+    "egfr": 28
+   },
+   "B": {
+    "kreatinin_mg_dl": 3.19,
+    "egfr_hesap": 28
+   },
+   "altin": {
+    "kre_v": 2.81,
+    "kre_b": null,
+    "k": 6.3,
+    "alt": 107,
+    "egfr": 28,
+    "kre_mg": 2.81,
+    "egfr_hesap": 28.1
+   }
+  },
+  {
+   "not_": "49 yaş kadın hasta.\nKreatinin: 1,93 mg/dL (ref 0,51-1,17); Potasyum 6,2 mmol/L; ALT 76 U/L.",
+   "A": {
+    "kreatinin": 1.93,
+    "kreatinin_birim": "mg/dL",
+    "potasyum": 6.2,
+    "alt": 76,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 1.93,
+    "egfr_hesap": 78.4
+   },
+   "altin": {
+    "kre_v": 1.93,
+    "kre_b": "mg/dL",
+    "k": 6.2,
+    "alt": 76,
+    "egfr": null,
+    "kre_mg": 1.93,
+    "egfr_hesap": 31.4
+   }
+  },
+  {
+   "not_": "34 yaş kadın hasta.\nTest        Sonuç   Birim    Referans\nKREATİNİN   285     µmol/L   45-104\nPOTASYUM    5,1     mEq/L    3,5-5,1\nALT (SGPT)  95      U/L      0-33",
+   "A": {
+    "kreatinin": 285,
+    "kreatinin_birim": "µmol/L",
+    "potasyum": 5.1,
+    "alt": 95,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 3.23,
+    "egfr_hesap": 78.4
+   },
+   "altin": {
+    "kre_v": 285,
+    "kre_b": "µmol/L",
+    "k": 5.1,
+    "alt": 95,
+    "egfr": null,
+    "kre_mg": 3.22,
+    "egfr_hesap": 18.6
+   }
+  },
+  {
+   "not_": "34 yaş kadın hasta.\nBiyokimyada kre 3,22, K 4,7, ALT 89.",
+   "A": {
+    "kreatinin": 3.22,
+    "kreatinin_birim": "kre",
+    "potasyum": 4.7,
+    "alt": 89,
+    "egfr": null
+   },
+   "B": {
+    "kreatinin_mg_dl": 0.03638888888888889,
+    "egfr_hesap": 92.45
+   },
+   "altin": {
+    "kre_v": 3.22,
+    "kre_b": null,
+    "k": 4.7,
+    "alt": 89,
+    "egfr": null,
+    "kre_mg": 3.22,
+    "egfr_hesap": 18.6
+   }
+  }
+ ],
+ "skor": {
+  "kre": "12/12",
+  "birim": "8/12",
+  "k": "10/12",
+  "alt": "12/12",
+  "egfr": "12/12",
+  "A_tum": "8/12",
+  "A_arac_egfr": "12/12",
+  "B_kre": "8/12",
+  "B_egfr": "3/12",
+  "kesildi": "0/24"
+ }
+}

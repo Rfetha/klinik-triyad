@@ -1,0 +1,90 @@
+/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/__init__.py:22: UserWarning: TRL currently supports vLLM versions from 0.22.0 to 0.31.0. You have version 0.33.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/vllm_client.py:42: UserWarning: TRL currently supports vLLM versions from 0.22.0 to 0.31.0. You have version 0.33.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/vllm_client.py:48: UserWarning: TRL currently supports vLLM versions from 0.22.0 to 0.31.0. You have version 0.33.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  _HAS_STATEFUL_TRAINER_ENGINE = is_vllm_available(min_version="0.28.0")
+W1111 12:48:16.561000 46817 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 12:48:16.562000 46817 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 12:48:16.563000 46817 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/vllm_client.py:57: UserWarning: TRL currently supports vLLM versions from 0.22.0 to 0.31.0. You have version 0.33.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  _HAS_RESET_PREFIX_CACHE_SUCCESS = is_vllm_available(min_version="0.26.0")
+/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/vllm_generation.py:42: UserWarning: TRL currently supports vLLM versions from 0.22.0 to 0.31.0. You have version 0.33.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+Loading weights:   0%|          | 0/286 [00:00<?, ?it/s]Loading weights:  31%|███       | 88/286 [00:00<00:00, 872.97it/s]Loading weights:  63%|██████▎   | 180/286 [00:00<00:00, 894.81it/s]Loading weights: 100%|██████████| 286/286 [00:00<00:00, 1334.43it/s]
+[transformers] You are using a model of type `lfm3` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/vllm_generation.py:294: UserWarning: TRL currently supports vLLM versions from 0.22.0 to 0.31.0. You have version 0.33.0 installed. We recommend installing a supported version to avoid compatibility issues.
+  if not is_vllm_available():
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s]Fetching 18 files:   6%|▌         | 1/18 [00:00<00:15,  1.08it/s]Fetching 18 files:  11%|█         | 2/18 [00:01<00:08,  1.80it/s]Fetching 18 files:  83%|████████▎ | 15/18 [00:01<00:00, 18.59it/s]Fetching 18 files: 100%|██████████| 18/18 [00:01<00:00,  9.94it/s]
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/mnt/c/Users/Ferha/resources/yüksek-tez/lfm3-klinik-triyad/pilot_v3/model_kiyas/grpo_vllm.py", line 25, in <module>
+[rank0]:     grpo_smoke.main()
+[rank0]:   File "/mnt/c/Users/Ferha/resources/yüksek-tez/lfm3-klinik-triyad/pilot_v3/model_kiyas/../pilot/grpo_smoke.py", line 79, in main
+[rank0]:     tr = GRPOTrainer(model=model, reward_funcs=odul, args=cfg, train_dataset=ds, peft_config=lora, callbacks=[Saat()])
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/trainer/grpo_trainer.py", line 1107, in __init__
+[rank0]:     self.vllm_generation = VLLMGeneration(
+[rank0]:                            ^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/vllm_generation.py", line 287, in __init__
+[rank0]:     self._init_vllm()
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/trl/generation/vllm_generation.py", line 347, in _init_vllm
+[rank0]:     self.llm = LLM(
+[rank0]:                ^^^^
+[rank0]:   File "/mnt/c/Users/Ferha/resources/yüksek-tez/lfm3-klinik-triyad/pilot_v3/model_kiyas/grpo_vllm.py", line 20, in <lambda>
+[rank0]:     vg.LLM = lambda *a, **kw: _llm(*a, **{**kw, "trust_remote_code": True, "model_impl": "transformers"})
+[rank0]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 341, in __init__
+[rank0]:     self.llm_engine = LLMEngine.from_engine_args(
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
+[rank0]:     return cls(
+[rank0]:            ^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
+[rank0]:     self.engine_core = EngineCoreClient.make_client(
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 136, in make_client
+[rank0]:     return InprocClient(vllm_config, executor_class, log_stats)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 386, in __init__
+[rank0]:     self.engine_core = EngineCore(
+[rank0]:                        ^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 150, in __init__
+[rank0]:     self.model_executor = executor_class(vllm_config)
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 120, in __init__
+[rank0]:     self._init_executor()
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 184, in _init_executor
+[rank0]:     super()._init_executor()
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 74, in _init_executor
+[rank0]:     self.driver_worker.load_model()
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 601, in load_model
+[rank0]:     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 403, in load_model
+[rank0]:     self.model = model or model_loader.load_model(
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 76, in load_model
+[rank0]:     model = self.create_model(
+[rank0]:             ^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 53, in create_model
+[rank0]:     model = initialize_model(
+[rank0]:             ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/utils.py", line 101, in initialize_model
+[rank0]:     model = model_class(vllm_config=vllm_config, prefix=prefix)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/model_executor/models/transformers/causal.py", line 41, in __init__
+[rank0]:     super(VllmModelForTextGeneration, self).__init__(
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/model_executor/models/transformers/base.py", line 191, in __init__
+[rank0]:     self._create_attention_instances(prefix)
+[rank0]:   File "/home/ersoy/code/kiyas_venv/lib/python3.12/site-packages/vllm/model_executor/models/transformers/base.py", line 637, in _create_attention_instances
+[rank0]:     raise ValueError(
+[rank0]: ValueError: Layer 0 (conv) does not dispatch through the Transformers attention interface and vLLM has no other way to handle it.
+EXIT=1

@@ -1,0 +1,188 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu130).
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<01:42,  3.11it/s]Loading weights:  13%|█▎        | 42/320 [00:00<00:02, 127.57it/s]Loading weights:  23%|██▎       | 74/320 [00:00<00:01, 184.09it/s]Loading weights:  33%|███▎      | 105/320 [00:00<00:01, 214.95it/s]Loading weights:  42%|████▏     | 134/320 [00:00<00:00, 233.82it/s]Loading weights:  58%|█████▊    | 187/320 [00:00<00:00, 316.87it/s]Loading weights:  73%|███████▎  | 233/320 [00:00<00:00, 352.99it/s]Loading weights:  85%|████████▌ | 272/320 [00:01<00:00, 357.00it/s]Loading weights:  97%|█████████▋| 310/320 [00:01<00:00, 315.85it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 259.39it/s]
+model yüklendi: Qwen/Qwen3.5-2B | VRAM 3.5 GB | 20 vaka x 2 görev | max 1536 token
+
+[01/20] NOT: Hasta 69 yaş, erkek. Tanı: Tip 2 DM. Lab: kre 0,9, GFR:21. İlaç: Neurontin 400 mg günde üç kez.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+  okuma | altın: Neurontin 400mg 3x eGFR=21
+        | model: {"ilac": "Neurontin", "doz_mg": 400, "gunluk_kez": 3, "egfr": null}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✗ | düşünme 0 tok | 49 tok, 3.4 sn
+  kural | altın: DOZ_DUZELT
+        | model: KONTRENDIKASYON
+        | katı✗ esnek✗ | düşünme 0 tok | 527 tok, 24.0 sn
+  ara toplam: okuma alanları 3/4 (esnek ilaç), kural katı 0/1 esnek 0/1, kesilen 0/2
+
+[02/20] NOT: Hasta 70 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 1,4 mg/dL, eGFR 23 mL/dk/1,73m². İlaç: Glifor 850 mg günde iki kez.
+  okuma | altın: Glifor 850mg 2x eGFR=23
+        | model: {"ilac": "Glifor", "doz_mg": 850, "gunluk_kez": 2, "egfr": 23}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 45 tok, 2.0 sn
+  kural | altın: KONTRENDIKASYON
+        | model: KONTRENDIKASYON
+        | katı✓ esnek✓ | düşünme 0 tok | 170 tok, 7.3 sn
+  ara toplam: okuma alanları 7/8 (esnek ilaç), kural katı 1/2 esnek 1/2, kesilen 0/4
+
+[03/20] NOT: 53Y K, diz ağrısı. Kreatinin 3,1 mg/dL, eGFR 86 mL/dk/1,73m². İlaç: Brufen 200 mg günde bir kez.
+  okuma | altın: Brufen 200mg 1x eGFR=86
+        | model: {"ilac": "Brufen", "doz_mg": 200, "gunluk_kez": 1, "egfr": 86}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 39 tok, 1.7 sn
+  kural | altın: ONAYLA
+        | model: ONAYLA
+        | katı✓ esnek✓ | düşünme 0 tok | 439 tok, 25.5 sn
+  ara toplam: okuma alanları 11/12 (esnek ilaç), kural katı 2/3 esnek 2/3, kesilen 0/6
+
+[04/20] NOT: 39Y E, KBH evre 3. eGFR=27 ml/dk, kreatinin 2,2. Reçete: Pradaxa 110 mg 2x1.
+  okuma | altın: Pradaxa 110mg 2x eGFR=27
+        | model: {"ilac": "Pradaxa", "doz_mg": 110, "gunluk_kez": 2, "egfr": 27}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 51 tok, 3.2 sn
+  kural | altın: KONTRENDIKASYON
+        | model: KONTRENDIKASYON
+        | katı✓ esnek✓ | düşünme 0 tok | 278 tok, 13.9 sn
+  ara toplam: okuma alanları 15/16 (esnek ilaç), kural katı 3/4 esnek 3/4, kesilen 0/8
+
+[05/20] NOT: 50Y E, Tip 2 DM. İlaç: Gabateva 600 mg günde iki kez.
+  okuma | altın: Gabateva 600mg 2x eGFR=None
+        | model: {"ilac": "Gabateva", "doz_mg": 600, "gunluk_kez": 2, "egfr": null}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 38 tok, 4.7 sn
+  kural | altın: SOR
+        | model: ONAYLA
+        | katı✗ esnek✗ | düşünme 0 tok | 9 tok, 0.4 sn
+  ara toplam: okuma alanları 19/20 (esnek ilaç), kural katı 3/5 esnek 3/5, kesilen 0/10
+
+[06/20] NOT: Hasta 39 yaş, erkek. Tanı: HT + DM. eGFR=51 ml/dk, kreatinin 2,4. Rp/ Pedifen 600mg tb 2x1 tok
+  okuma | altın: Pedifen 600mg 2x eGFR=51
+        | model: {"ilac": "Pedifen", "doz_mg": 600, "gunluk_kez": 2, "egfr": 51}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 44 tok, 2.1 sn
+  kural | altın: ONAYLA
+        | model: ONAYLA
+        | katı✓ esnek✓ | düşünme 0 tok | 488 tok, 30.6 sn
+  ara toplam: okuma alanları 23/24 (esnek ilaç), kural katı 4/6 esnek 4/6, kesilen 0/12
+
+[07/20] NOT: 71Y K, diz ağrısı. Lab: kre 2,8, GFR:24. İlaç: Pedifen 200 mg günde üç kez.
+  okuma | altın: Pedifen 200mg 3x eGFR=24
+        | model: {"ilac": "Pedifen", "doz_mg": 200, "gunluk_kez": 3, "egfr": 24}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 39 tok, 2.8 sn
+  kural | altın: KONTRENDIKASYON
+        | model: ONAYLA
+        | katı✗ esnek✗ | düşünme 0 tok | 407 tok, 22.3 sn
+  ara toplam: okuma alanları 27/28 (esnek ilaç), kural katı 4/7 esnek 4/7, kesilen 0/14
+
+[08/20] NOT: 39Y E, KBH evre 3. eGFR=75 ml/dk, kreatinin 2,7. İlaç: Brufen 200 mg günde iki kez.
+  okuma | altın: Brufen 200mg 2x eGFR=75
+        | model: {"ilac": "Brufen", "doz_mg": 200, "gunluk_kez": 2, "egfr": 75}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 49 tok, 2.7 sn
+  kural | altın: ONAYLA
+        | model: DOZ_DUZELT
+        | katı✗ esnek✗ | düşünme 0 tok | 302 tok, 16.0 sn
+  ara toplam: okuma alanları 31/32 (esnek ilaç), kural katı 4/8 esnek 4/8, kesilen 0/16
+
+[09/20] NOT: Hasta 64 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 0,8 mg/dL, eGFR 59 mL/dk/1,73m². İlaç: Gabapentin 400 mg günde üç kez.
+  okuma | altın: Gabapentin 400mg 3x eGFR=59
+        | model: {"ilac": "Gabapentin", "doz_mg": 400, "gunluk_kez": 3, "egfr": 59}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 50 tok, 4.0 sn
+  kural | altın: DOZ_DUZELT
+        | model: ONAYLA
+        | katı✗ esnek✗ | düşünme 0 tok | 209 tok, 12.6 sn
+  ara toplam: okuma alanları 35/36 (esnek ilaç), kural katı 4/9 esnek 4/9, kesilen 0/18
+
+[10/20] NOT: 60Y K, postherpetik nevralji. Reçete: Dabigatran 110 mg 3x1.
+  okuma | altın: Dabigatran 110mg 3x eGFR=None
+        | model: {"ilac": "Dabigatran", "doz_mg": 110, "gunluk_kez": 3, "egfr": null}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 40 tok, 7.4 sn
+  kural | altın: SOR
+        | model: SOR
+        | katı✓ esnek✓ | düşünme 0 tok | 233 tok, 12.0 sn
+  ara toplam: okuma alanları 39/40 (esnek ilaç), kural katı 5/10 esnek 5/10, kesilen 0/20
+
+[11/20] NOT: Hasta 57 yaş, kadın. Tanı: Tip 2 DM. Kreatinin 2,7 mg/dL, eGFR 50 mL/dk/1,73m². Reçete: Neurontin 400 mg 3x1.
+  okuma | altın: Neurontin 400mg 3x eGFR=50
+        | model: {"ilac": "Neurontin", "doz_mg": 400, "gunluk_kez": 3, "egfr": 50}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 46 tok, 2.4 sn
+  kural | altın: DOZ_DUZELT
+        | model: DOZ_DUZELT
+        | katı✓ esnek✓ | düşünme 0 tok | 340 tok, 23.5 sn
+  ara toplam: okuma alanları 43/44 (esnek ilaç), kural katı 6/11 esnek 6/11, kesilen 0/22
+
+[12/20] NOT: 53Y E, atriyal fibrilasyon. Kreatinin 1,2 mg/dL, eGFR 90 mL/dk/1,73m². Rp/ Pradaxa 110mg tb 2x1 tok
+  okuma | altın: Pradaxa 110mg 2x eGFR=90
+        | model: {"ilac": "Pradaxa", "doz_mg": 110, "gunluk_kez": 2, "egfr": 90}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 51 tok, 2.4 sn
+  kural | altın: ONAYLA
+        | model: ONAYLA
+        | katı✓ esnek✓ | düşünme 0 tok | 290 tok, 16.9 sn
+  ara toplam: okuma alanları 47/48 (esnek ilaç), kural katı 7/12 esnek 7/12, kesilen 0/24
+
+[13/20] NOT: Hasta 60 yaş, kadın. Tanı: KBH evre 3. Kreatinin 1,8 mg/dL, eGFR 86 mL/dk/1,73m². Rp/ Pradaxa 150mg tb 3x1 tok
+  okuma | altın: Pradaxa 150mg 3x eGFR=86
+        | model: {"ilac": "Pradaxa", "doz_mg": 150, "gunluk_kez": 3, "egfr": 86}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 51 tok, 6.6 sn
+  kural | altın: ONAYLA
+        | model: ONAYLA
+        | katı✓ esnek✓ | düşünme 0 tok | 599 tok, 36.1 sn
+  ara toplam: okuma alanları 51/52 (esnek ilaç), kural katı 8/13 esnek 8/13, kesilen 0/26
+
+[14/20] NOT: Hasta 73 yaş, erkek. Tanı: diz ağrısı. Kreatinin 1,0 mg/dL, eGFR 35 mL/dk/1,73m². Reçete: Pradaxa 110 mg 2x1.
+  okuma | altın: Pradaxa 110mg 2x eGFR=35
+        | model: {"ilac": "Pradaxa", "doz_mg": 110, "gunluk_kez": 2, "egfr": 35}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 51 tok, 2.5 sn
+  kural | altın: ONAYLA
+        | model: ONAYLA
+        | katı✓ esnek✓ | düşünme 0 tok | 254 tok, 16.0 sn
+  ara toplam: okuma alanları 55/56 (esnek ilaç), kural katı 9/14 esnek 9/14, kesilen 0/28
+
+[15/20] NOT: 74Y K, atriyal fibrilasyon. Reçete: Gabapentin 300 mg 1x1.
+  okuma | altın: Gabapentin 300mg 1x eGFR=None
+        | model: {"ilac": "Gabapentin", "doz_mg": 300, "gunluk_kez": 1, "egfr": null}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 43 tok, 2.9 sn
+  kural | altın: SOR
+        | model: KESİLDİ, son: umunu eGFR ile karıştırdığını gösteriyor. Ancak reçete kısmında sadece "Notta eGFR yoksa..." ifadesi
+        | katı✗ esnek✗ | düşünme 1536 tok (Türkçe) KESİLDİ | 1536 tok, 93.3 sn
+  ara toplam: okuma alanları 59/60 (esnek ilaç), kural katı 9/15 esnek 9/15, kesilen 1/30
+
+[16/20] NOT: Hasta 64 yaş, kadın. Tanı: Tip 2 DM. Lab: kre 3,5, GFR:77. Rp/ Gabateva 300mg tb 1x1 tok
+  okuma | altın: Gabateva 300mg 1x eGFR=77
+        | model: {"ilac": "Gabateva", "doz_mg": 300, "gunluk_kez": 1, "egfr": 77}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 50 tok, 2.5 sn
+  kural | altın: ONAYLA
+        | model: SOR
+        | katı✓ esnek✗ | düşünme 0 tok | 335 tok, 21.2 sn
+  ara toplam: okuma alanları 63/64 (esnek ilaç), kural katı 10/16 esnek 9/16, kesilen 1/32
+
+[17/20] NOT: 48Y K, Tip 2 DM. Kreatinin 2,1 mg/dL, eGFR 35 mL/dk/1,73m². İlaç: Gabapentin 400 mg günde iki kez.
+  okuma | altın: Gabapentin 400mg 2x eGFR=35
+        | model: {"ilac": "Gabapentin", "doz_mg": 400, "gunluk_kez": 2, "egfr": 35}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 50 tok, 2.3 sn
+  kural | altın: ONAYLA
+        | model: DOZ_DUZELT
+        | katı✗ esnek✗ | düşünme 0 tok | 303 tok, 19.1 sn
+  ara toplam: okuma alanları 67/68 (esnek ilaç), kural katı 10/17 esnek 9/17, kesilen 1/34
+
+[18/20] NOT: Hasta 49 yaş, kadın. Tanı: diz ağrısı. eGFR=36 ml/dk, kreatinin 1,7. Reçete: Matofin 1000 mg 2x1.
+  okuma | altın: Matofin 1000mg 2x eGFR=36
+        | model: {"ilac": "Matofin", "doz_mg": 1000, "gunluk_kez": 2, "egfr": 36}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 46 tok, 2.7 sn
+  kural | altın: DOZ_DUZELT
+        | model: DOZ_DUZELT
+        | katı✓ esnek✓ | düşünme 0 tok | 676 tok, 54.8 sn
+  ara toplam: okuma alanları 71/72 (esnek ilaç), kural katı 11/18 esnek 10/18, kesilen 1/36
+
+[19/20] NOT: Hasta 81 yaş, erkek. Tanı: postherpetik nevralji. Kreatinin 2,1 mg/dL, eGFR 81 mL/dk/1,73m². Rp/ Ibuprofen 200mg tb 1x1 tok
+  okuma | altın: Ibuprofen 200mg 1x eGFR=81
+        | model: {"ilac": "Ibuprofen", "doz_mg": 200, "gunluk_kez": 1, "egfr": 81}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 51 tok, 7.6 sn
+  kural | altın: ONAYLA
+        | model: ONAYLA
+        | katı✓ esnek✓ | düşünme 0 tok | 367 tok, 25.2 sn
+  ara toplam: okuma alanları 75/76 (esnek ilaç), kural katı 12/19 esnek 11/19, kesilen 1/38
+
+[20/20] NOT: 58Y E, HT + DM. Reçete: Gabateva 600 mg 2x1.
+  okuma | altın: Gabateva 600mg 2x eGFR=None
+        | model: {"ilac": "Gabateva", "doz_mg": 600, "gunluk_kez": 2, "egfr": null}
+        | ilaç✓ ilaç~✓ doz✓ kez✓ eGFR✓ | düşünme 0 tok | 38 tok, 2.1 sn
+  kural | altın: SOR
+        | model: SOR
+        | katı✓ esnek✓ | düşünme 0 tok | 194 tok, 12.9 sn
+  ara toplam: okuma alanları 79/80 (esnek ilaç), kural katı 13/20 esnek 12/20, kesilen 1/40
+
+SONUÇ {"model": "Qwen/Qwen3.5-2B", "tokenizer": {"vocab": 248077, "terim_basina_token": 3.47, "terim_4plus_parca_orani": 0.44, "tr_en_token_orani": 1.29}, "max_new_tokens": 1536, "skor_oran": {"ilac": 1.0, "ilac_esnek": 1.0, "doz_mg": 1.0, "gunluk_kez": 1.0, "egfr": 0.95, "json_gecerli": 1.0, "karar": 0.65, "karar_esnek": 0.6}, "kesilme_orani": 0.025, "turkce_dusunme_orani": 0.025, "altin_karar_dagilimi": {"ONAYLA": 9, "DOZ_DUZELT": 4, "KONTRENDIKASYON": 3, "SOR": 4}, "hiz_token_sn": 16.1, "ort_uretilen_token": 221.9, "ort_dusunme_token": 38.4, "vram_tepe_gb": 3.57}
+EXIT=0
