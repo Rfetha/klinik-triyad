@@ -83,7 +83,8 @@ Alt paketler şimdi açılmaz (YAGNI); bu harita CLAUDE.md'de durur.
 1. Dizin içeren yollar §5'e göre yeniden yazılır. Dizinsiz dosya adları (`reward_core.py`, `secilen_ayar.py` ...) değişmez; yerleri §3'teki haritadan bulunur.
 2. Girişteki "Esas metin" satırı yeni yol (`docs/tez/...`) ve D7 önceliğiyle güncellenir.
 3. EPIC 1 okuma kılavuzundaki "`PILOT/` = `yüksek-tez/...`" ve "önerilen kök `rxlab/` (yalnız öneri)" cümleleri kesinleşen ağaca göre güncellenir.
-4. Çalışma Kuralları bölümünün yerine CLAUDE.md'ye giden tek satırlık bir bağlantı konur.
+4. Bölünmeyle boşa düşen konum atıfları dosya adına çevrilir: Kimlik Kuralı'ndaki "panonun sonunda" → `capraz-kesen.md`; 10. çalışma kuralındaki "aşağıdaki Riskler bölümü" → `docs/pano/riskler.md`.
+5. README'nin başına parçaları ve CLAUDE.md'yi listeleyen bir "Dosyalar" bölümü, sonuna "Yol eşleme tablosu" bölümü eklenir. Çalışma Kuralları bölümü README'den çıkar.
 
 ## 5. Yol eşleme tablosu
 
@@ -97,18 +98,21 @@ Alt paketler şimdi açılmaz (YAGNI); bu harita CLAUDE.md'de durur.
 | `rxlab/altin/` | `veri/altin/` |
 | `rxlab/kub/{pdf,txt}/` | `kaynak/kub/{pdf,txt}/` |
 | `rxlab/kub/{taslak,onayli}/`, `rxlab/kub/{cakisma,sinif_etken,liste_200_300}.json` | `kural/kub/...` |
-| `rxlab/kub/dogruluk.md`, `rxlab/orkestrator/sure_olcum.md`, `rxlab/egitim/{ortam.md,sft_rapor.json}` | `raporlar/...` |
+| `rxlab/kub/dogruluk.md`, `rxlab/orkestrator/sure_olcum.md`, `rxlab/egitim/{ortam.md,sft_rapor.json}` | `raporlar/{kub,orkestrator,egitim}/...` |
 | `rxlab/kontrol/`, `docs/ip2_kapanis.md` | `raporlar/kontrol/` |
 | `rxlab/ckpt/`, `deploy/models/` | `ckpt/` |
-| `reward/` | `src/rxlab/odul/` |
-| `distill/`, `hard_cases/*.py`, `eval/*.py` (test hariç), `baselines/`, `demo/{app.py,README.md}` | `src/rxlab/{damitma,zor_vaka,degerlendirme,taban,demo}/` |
+| `reward/<dosya>` (yalnız gerçek dosya yolları; `reward/length/zero_std/...` bir metrik listesidir, değişmez) | `src/rxlab/odul/<dosya>` |
+| `distill/`, `hard_cases/` (`api_maliyet.json` hariç), `eval/` (test hariç), `baselines/`, `demo/` | `src/rxlab/{damitma,zor_vaka,degerlendirme,taban,demo}/` |
 | `eval/test_*.py` | `tests/degerlendirme/` |
-| `hard_cases/api_maliyet.json`, `deploy/*.md` | `raporlar/...` |
+| `hard_cases/api_maliyet.json`, `deploy/*.md` | `raporlar/{zor_vaka,dagitim}/` |
 | `deploy/*.sh` | `betikler/` |
 | `demo/requirements.txt` | `pyproject.toml` içinde `demo` bağımlılık grubu |
 | `runs/<x>/` | `kosular/<x>/` |
+| `configs/` | `kosular/configs/` |
 | `results/<x>` | `raporlar/<x>` |
-| `tests/test_*.py` (dizinsiz) | `tests/<test edilen alt paket>/test_*.py` |
+| `tests/test_reward_*.py`, `tests/test_t{1,2,3}.py` | `tests/odul/` |
+| `tests/test_merge_findings.py` | `tests/damitma/` |
+| Kart 1.2 çıktılarındaki dizinsiz `tests/` (`rxlab/arac/tests/` kastediliyor) | `tests/arac/` |
 
 ## 6. Proje `CLAUDE.md`
 
@@ -124,7 +128,7 @@ Kısa tutulur:
 
 - **uv** `~/.local/bin`'e kurulur. `.python-version` = `3.12`.
 - **`pyproject.toml`:** `name = "rxlab"`, `requires-python = ">=3.12,<3.13"`, bağımlılık `jsonschema`, dev grubu `pytest` + `ruff`, `uv_build` backend (src düzeni), `[tool.pytest.ini_options] testpaths = ["tests"]`, `[tool.ruff] target-version = "py312"`.
-- **`.gitignore`:** `.venv/`, `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, `.ruff_cache/`, `kaynak/*` (`kaynak/README.md` hariç), `ckpt/`, `*.gguf`, `*.safetensors`, `*.bin`, `*.pt`, `wandb/`, `.env`, `.is-gunlugu/`, `.vscode/`, `.idea/`, `*.swp`, `.DS_Store`, `Thumbs.db`, `*:Zone.Identifier`.
+- **`.gitignore`:** `.venv/`, `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, `.ruff_cache/`, `kaynak/*` (`kaynak/README.md` hariç), `ckpt/`, `kosular/*/adapter/` (LoRA ağırlıkları), `*.gguf`, `*.safetensors`, `*.bin`, `*.pt`, `wandb/`, `.env`, `.is-gunlugu/`, `.vscode/`, `.idea/`, `*.swp`, `.DS_Store`, `Thumbs.db`, `*:Zone.Identifier`.
 - **`.gitattributes`:** `* text=auto eol=lf`; `*.docx *.pdf *.png *.gguf *.safetensors binary`; `pilotlar/** -text`.
 - **`.editorconfig`:** UTF-8, LF, son satırda newline, sondaki boşluklar silinir; `*.py` 4 boşluk; `*.md` için sondaki boşluk silme kapalı.
 - `src/rxlab/__init__.py` (yalnız docstring) ve `tests/test_paket.py` (paketin import edildiğini doğrulayan tek test).
@@ -139,7 +143,7 @@ Kısa tutulur:
 ## 9. Kabul kontrolleri
 
 1. `pilotlar/`: 159 dosya, Windows kopyasıyla byte byte aynı (`diff -r`, CR yok sayılmadan).
-2. Pano: yol eşlemesi bir betikle (§5) orijinal panoya uygulanır. Bunun çıktısı ile parçaların sırayla birleşimi arasındaki `diff` yalnız §4'teki 2-4. maddeleri gösterir (Çalışma Kuralları bölümünün çıkması dahil). Ayrıca orijinaldeki her `##`/`###` başlığı, parçalarda ya da CLAUDE.md'de tam bir kez geçer.
+2. Pano: bölme betiğinden bağımsız bir doğrulama betiği, orijinaldeki her `##` bölümünü parçalarda (ya da CLAUDE.md'de) aynı başlıklı bölümle satır satır karşılaştırır. Satır sayıları eşittir. Farklı her satır ya yalnız yol belirteçlerinde farklıdır ya da §4'teki 2-4. maddelerin listelenen satırlarındandır. Ayrıca orijinaldeki her `##`/`###` başlığı, parçalarda ya da CLAUDE.md'de tam bir kez geçer.
 3. `docs/pano/` içinde eski biçim yol kalmaz: `rxlab/` yalnız `src/rxlab/` olarak; `PILOT/`, `data/`, `runs/`, `results/`, `reward/`, `deploy/` hiç geçmez.
 4. `uv sync` başarılı; `uv run pytest` yeşil; `uv run ruff check` temiz.
 5. `git check-ignore` `kaynak/x` ve `ckpt/x` için eşleşir, `kaynak/README.md` için eşleşmez. `git ls-files --eol` bizim dosyalarımızda `i/crlf` göstermez. `git log` içinde `Co-Authored-By`, `Claude-Session`, `Generated with` geçmez.
