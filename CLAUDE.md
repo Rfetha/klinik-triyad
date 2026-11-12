@@ -24,7 +24,8 @@ Bütün yollar repo köküne görelidir. Tezdeki `PILOT/` = `pilotlar/`. Repo LF
 | `betikler/` | kabuk betikleri | evet |
 | `kaynak/` | indirilen ham kaynaklar (KÜB, ilaclardb, SUT, EUCAST); bkz. `kaynak/README.md` | hayır |
 | `ckpt/` | HF checkpoint'leri ve GGUF | hayır |
-| `docs/` | `tez/`, `pano/`, `kararlar.md` | evet |
+| `docs/` | `tez/`, `pano/`, `kararlar.md`, `plan/` (yürüyen plan; iş bitince silinir) | evet |
+| `SOZLUK.md` | alan terimleri (bulgu, eylem, karar etiketi, doğrulayıcı...); kodda ve belgede bu adlar kullanılır | evet |
 | `pilotlar/` | pilot arşivi, **salt-okunur**: değiştirme, import etme; üretim kodu buradan uyarlanır | evet |
 
 ### `src/rxlab` alt paketleri
@@ -44,7 +45,8 @@ Alt paket, kartı başlayınca açılır.
 | `degerlendirme/` | `eval_metrics.py`, `eval_rule_shift.py` | 3.7, 4.3, 4.4 |
 | `taban/` | `rule_engine.py` (LLM'siz kural motoru) | 4.5 |
 | `demo/` | `app.py` (Streamlit) | 4.2 |
-| `secilen_ayar.py` | seçilen modelin zorunlu ayarları, tek dosya (R19) | 1.4, 2.7, 4.1 |
+| `dogrulayici/` | bulgular → karar etiketi: eylem eşlemesi, K42 sırası, SOR/DEVRET koşulları, tek HHR tanımı (araçtan ayrı, K26) | 1.2, 1.8, İP2 |
+| `secilen_ayar.py` | seçilen modelin zorunlu ayarları, tek dosya (R19); düşünme bayrağı çağrı türüne göre (K53) | 1.4, 2.7, 4.1 |
 
 ## Çalışma Kuralları (ajanlar için)
 
