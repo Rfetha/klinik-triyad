@@ -6,6 +6,9 @@ Tekrarlanabilirlik için kullanılan araç ve model sürümleri (ÇK.4, R7).
 |---|---|---|
 | llama.cpp | `v0.9.0` (kararlı sürüm, 04.11.2026), commit `cd959bae99ff4bed22bef2604f45241c09bbb8c8`; CPU derlemesi (`betikler/llama_kur.sh`), `$HOME/code/rxlab-llama.cpp` | 2026-11-12 |
 | cmake | 4.4.4 (`uv tool install cmake`) | 2026-11-12 |
+| ckpt0 GGUF | `Qwen/Qwen3.5-2B` (HF snapshot `15852e8c16360a2fea060d615a32b45270f8a8fc`) → bf16 → Q4_0, `betikler/gguf_cevir.sh` (llama.cpp v0.9.0); 1.236.741.216 bayt (P3: 1,14 GiB); sha256 `8ae5bd25dd07db9c4bc1c7bb11a88afbbbc5b1b0758ca8bbc81b01c3cc1d2a16`; `ckpt/ckpt0/qwen3.5-2b-q4_0.gguf` | 2026-11-12 |
 
 Notlar:
+- Pilotun P3 GGUF'u (`~/code/kiyas_out`) artık yok ve Qwen resmî GGUF yayınlamıyor; ckpt0 bu yüzden yeniden dönüştürüldü (kullanıcı kararı 2026-11-12).
+- Dönüştürücünün transformers 4.57'si `qwen3_5` mimarisini tanımıyor, `config.json`'u doğrudan okuyarak devam ediyor. Doğrulama: 5 Türkçe tıbbi metinde llama-server `/tokenize` ile HF `tokenizer.json` token dizileri birebir aynı; sohbet şablonu `enable_thinking=false` iken boş `<think>\n\n</think>` ekliyor, `true` iken `<think>` açık bırakıyor (K53).
 - llama.cpp derlemesinde web arayüzü dosyaları indirilemedi ("UI: download dist.tar.gz.sha256 from b1 failed"). Tezde yalnız OpenAI uyumlu API kullanılır; arayüz gerekmez.
