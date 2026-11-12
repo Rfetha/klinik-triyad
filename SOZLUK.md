@@ -35,6 +35,7 @@ _Avoid_: tek başına "sürüm tarihi" (aralığın yalnız başlangıcıdır)
 
 **Eylem**:
 Bir kuralın kendi sözcüğüyle söylediği sonuç (ör. KONTRENDIKASYON, DOZ_SINIRI, UYAR). Karar etiketiyle aynı şey değildir; eylemden karar etiketine eşleme tek yerde tanımlıdır.
+Eylem değerleri: KONTRENDIKASYON, DOZ_SINIRI (bulguda: sınır aşıldı), UYAR, UYGUN (kural uygulandı, sorun yok; KÜB'de "ayar gerekmez"), VERI_SINIRLI (KÜB "veri sınırlı" diyor), MEVZUAT_UYUMSUZ, KURAL_EKSIK, KAPSAM_DISI (çocuk hasta, geçerlilik dışı tablo).
 _Avoid_: karar, aksiyon
 
 **Bulgu**:
