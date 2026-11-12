@@ -24,7 +24,7 @@ Bütün yollar repo köküne görelidir. Tezdeki `PILOT/` = `pilotlar/`. Repo LF
 | `betikler/` | kabuk betikleri | evet |
 | `kaynak/` | indirilen ham kaynaklar (KÜB, ilaclardb, SUT, EUCAST); bkz. `kaynak/README.md` | hayır |
 | `ckpt/` | HF checkpoint'leri ve GGUF | hayır |
-| `docs/` | `tez/`, `pano/`, `kararlar.md`, `superpowers/` (tasarım ve planlar) | evet |
+| `docs/` | `tez/`, `pano/`, `kararlar.md` | evet |
 | `pilotlar/` | pilot arşivi, **salt-okunur**: değiştirme, import etme; üretim kodu buradan uyarlanır | evet |
 
 ### `src/rxlab` alt paketleri
