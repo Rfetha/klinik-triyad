@@ -1,0 +1,37 @@
+"""sema/*.schema.json dosyalarını sözleşme modellerinden üretir.
+
+Kullanım: uv run python -m rxlab.sozlesme.sema_uret
+"""
+
+import json
+from pathlib import Path
+
+from pydantic import BaseModel
+
+from rxlab.sozlesme.arac_cikti import AracCiktisi
+from rxlab.sozlesme.kub import KubTablosu
+from rxlab.sozlesme.kural_tablo import TabloUstVeri
+from rxlab.sozlesme.okuma import Okuma
+
+SEMA_DIZINI = Path(__file__).resolve().parents[3] / "sema"
+SEMALAR: dict[str, type[BaseModel]] = {
+    "okuma": Okuma,
+    "kub": KubTablosu,
+    "kural_tablo": TabloUstVeri,
+    "arac_cikti": AracCiktisi,
+}
+
+
+def sema_metni(model: type[BaseModel]) -> str:
+    return json.dumps(model.model_json_schema(), ensure_ascii=False, indent=2) + "\n"
+
+
+def main() -> None:
+    for ad, model in SEMALAR.items():
+        (SEMA_DIZINI / f"{ad}.schema.json").write_text(
+            sema_metni(model), encoding="utf-8"
+        )
+
+
+if __name__ == "__main__":
+    main()

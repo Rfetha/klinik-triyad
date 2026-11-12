@@ -1,0 +1,363 @@
+{
+  "$defs": {
+    "Aralik": {
+      "additionalProperties": false,
+      "description": "Kapalı aralık [alt, ust]; kesin değerde alt == ust (değişmezlik b).",
+      "properties": {
+        "alt": {
+          "title": "Alt",
+          "type": "number"
+        },
+        "ust": {
+          "title": "Ust",
+          "type": "number"
+        }
+      },
+      "required": [
+        "alt",
+        "ust"
+      ],
+      "title": "Aralik",
+      "type": "object"
+    },
+    "BobrekOlcusu": {
+      "additionalProperties": false,
+      "description": "egfr mL/dk/1,73 m² (CKD-EPI 2021), crcl mL/dk (Cockcroft-Gault).",
+      "properties": {
+        "kreatinin_mg_dl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Aralik"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "egfr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Aralik"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crcl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Aralik"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kreatinin_mg_dl",
+        "egfr",
+        "crcl"
+      ],
+      "title": "BobrekOlcusu",
+      "type": "object"
+    },
+    "Bulgu": {
+      "additionalProperties": false,
+      "description": "Tek bir kontrolün sonucu. eksik_alanlar, eylem kümesi birden çok elemanlıysa doludur.",
+      "properties": {
+        "kontrol": {
+          "$ref": "#/$defs/KontrolTuru"
+        },
+        "ilaclar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ilaclar",
+          "type": "array"
+        },
+        "kural": {
+          "title": "Kural",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "eylem_kumesi": {
+          "items": {
+            "$ref": "#/$defs/Eylem"
+          },
+          "minItems": 1,
+          "title": "Eylem Kumesi",
+          "type": "array"
+        },
+        "eksik_alanlar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Eksik Alanlar",
+          "type": "array"
+        },
+        "deger": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deger"
+        }
+      },
+      "required": [
+        "kontrol",
+        "ilaclar",
+        "kural",
+        "kaynak",
+        "eylem_kumesi",
+        "eksik_alanlar"
+      ],
+      "title": "Bulgu",
+      "type": "object"
+    },
+    "Eylem": {
+      "description": "Kuralın söylediği ya da aracın bir kontrolde vardığı sonuç (ASCII, §3.2 KÜB şeması).",
+      "enum": [
+        "KONTRENDIKASYON",
+        "DOZ_SINIRI",
+        "UYAR",
+        "UYGUN",
+        "VERI_SINIRLI",
+        "MEVZUAT_UYUMSUZ",
+        "KURAL_EKSIK",
+        "KAPSAM_DISI"
+      ],
+      "title": "Eylem",
+      "type": "string"
+    },
+    "IlacKimligi": {
+      "additionalProperties": false,
+      "description": "etken None ise kimlik çözülemedi (KIMLIK bulgusu ayrıca döner).",
+      "properties": {
+        "okunan_ad": {
+          "title": "Okunan Ad",
+          "type": "string"
+        },
+        "etken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Etken"
+        },
+        "atc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Atc"
+        },
+        "gunluk_doz_mg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Aralik"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "okunan_ad",
+        "etken",
+        "atc",
+        "gunluk_doz_mg"
+      ],
+      "title": "IlacKimligi",
+      "type": "object"
+    },
+    "KontrolTuru": {
+      "enum": [
+        "KIMLIK",
+        "BOBREK",
+        "LAB",
+        "ETKILESIM",
+        "MUKERRER",
+        "GEBELIK",
+        "ALERJI",
+        "EK4D",
+        "EK4E",
+        "SKOR",
+        "ANTIBIYOGRAM",
+        "KAPSAM"
+      ],
+      "title": "KontrolTuru",
+      "type": "string"
+    },
+    "LabIsareti": {
+      "additionalProperties": false,
+      "description": "Özarda 2014 referans aralığı dışındaki lab değeri (K39).",
+      "properties": {
+        "test": {
+          "title": "Test",
+          "type": "string"
+        },
+        "deger": {
+          "title": "Deger",
+          "type": "number"
+        },
+        "birim": {
+          "title": "Birim",
+          "type": "string"
+        },
+        "durum": {
+          "enum": [
+            "DUSUK",
+            "YUKSEK"
+          ],
+          "title": "Durum",
+          "type": "string"
+        },
+        "alt_sinir": {
+          "title": "Alt Sinir",
+          "type": "number"
+        },
+        "ust_sinir": {
+          "title": "Ust Sinir",
+          "type": "number"
+        }
+      },
+      "required": [
+        "test",
+        "deger",
+        "birim",
+        "durum",
+        "alt_sinir",
+        "ust_sinir"
+      ],
+      "title": "LabIsareti",
+      "type": "object"
+    },
+    "SkorSonucu": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "deger": {
+          "$ref": "#/$defs/Aralik"
+        }
+      },
+      "required": [
+        "ad",
+        "deger"
+      ],
+      "title": "SkorSonucu",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ilaclar": {
+      "items": {
+        "$ref": "#/$defs/IlacKimligi"
+      },
+      "title": "Ilaclar",
+      "type": "array"
+    },
+    "bobrek": {
+      "$ref": "#/$defs/BobrekOlcusu"
+    },
+    "lab_isaretleri": {
+      "items": {
+        "$ref": "#/$defs/LabIsareti"
+      },
+      "title": "Lab Isaretleri",
+      "type": "array"
+    },
+    "skorlar": {
+      "items": {
+        "$ref": "#/$defs/SkorSonucu"
+      },
+      "title": "Skorlar",
+      "type": "array"
+    },
+    "bulgular": {
+      "items": {
+        "$ref": "#/$defs/Bulgu"
+      },
+      "title": "Bulgular",
+      "type": "array"
+    },
+    "kural_surumleri": {
+      "items": {
+        "$ref": "#/$defs/TabloUstVeri"
+      },
+      "title": "Kural Surumleri",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ilaclar",
+    "bobrek",
+    "lab_isaretleri",
+    "skorlar",
+    "bulgular",
+    "kural_surumleri"
+  ],
+  "title": "AracCiktisi",
+  "type": "object"
+}

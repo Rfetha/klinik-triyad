@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+  "properties": {
+    "tablo": {
+      "title": "Tablo",
+      "type": "string"
+    },
+    "kaynak": {
+      "title": "Kaynak",
+      "type": "string"
+    },
+    "kural_surum_tarihi": {
+      "format": "date",
+      "title": "Kural Surum Tarihi",
+      "type": "string"
+    },
+    "gecerlilik_son": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Gecerlilik Son"
+    }
+  },
+  "required": [
+    "tablo",
+    "kaynak",
+    "kural_surum_tarihi",
+    "gecerlilik_son"
+  ],
+  "title": "TabloUstVeri",
+  "type": "object"
+}

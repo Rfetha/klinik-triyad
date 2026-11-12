@@ -1,0 +1,367 @@
+{
+  "$defs": {
+    "Bant": {
+      "additionalProperties": false,
+      "description": "Yarı açık ölçü aralığı [alt, ust) ve o aralıktaki eylem; None sınırsız demektir.",
+      "properties": {
+        "alt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Alt"
+        },
+        "ust": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ust"
+        },
+        "eylem": {
+          "enum": [
+            "KONTRENDIKASYON",
+            "DOZ_SINIRI",
+            "UYAR",
+            "UYGUN",
+            "VERI_SINIRLI"
+          ],
+          "title": "Eylem",
+          "type": "string"
+        },
+        "maks_mg_gun": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maks Mg Gun"
+        }
+      },
+      "required": [
+        "alt",
+        "ust",
+        "eylem"
+      ],
+      "title": "Bant",
+      "type": "object"
+    },
+    "EtkilesimKurali": {
+      "additionalProperties": false,
+      "description": "ile: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35).",
+      "properties": {
+        "ile": {
+          "title": "Ile",
+          "type": "string"
+        },
+        "eylem": {
+          "enum": [
+            "KONTRENDIKASYON",
+            "DOZ_SINIRI",
+            "UYAR"
+          ],
+          "title": "Eylem",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ile",
+        "eylem",
+        "kaynak"
+      ],
+      "title": "EtkilesimKurali",
+      "type": "object"
+    },
+    "KubKurali": {
+      "additionalProperties": false,
+      "properties": {
+        "etken": {
+          "title": "Etken",
+          "type": "string"
+        },
+        "kub_tarih": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kub Tarih"
+        },
+        "olcu": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Olcu"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bantlar": {
+          "items": {
+            "$ref": "#/$defs/Bant"
+          },
+          "title": "Bantlar",
+          "type": "array"
+        },
+        "normal_maks_mg_gun": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normal Maks Mg Gun"
+        },
+        "endikasyon": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Endikasyon"
+        },
+        "kosul": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kosul"
+        },
+        "lab": {
+          "items": {
+            "$ref": "#/$defs/LabKurali"
+          },
+          "title": "Lab",
+          "type": "array"
+        },
+        "gebelik": {
+          "anyOf": [
+            {
+              "enum": [
+                "KONTRENDIKASYON",
+                "UYAR"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gebelik"
+        },
+        "asiri_duyarlilik": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Asiri Duyarlilik",
+          "type": "array"
+        },
+        "etkilesim": {
+          "items": {
+            "$ref": "#/$defs/EtkilesimKurali"
+          },
+          "title": "Etkilesim",
+          "type": "array"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "cakisma": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cakisma",
+          "type": "array"
+        }
+      },
+      "required": [
+        "etken",
+        "kub_tarih",
+        "olcu",
+        "bantlar",
+        "normal_maks_mg_gun",
+        "endikasyon",
+        "kosul",
+        "lab",
+        "gebelik",
+        "asiri_duyarlilik",
+        "etkilesim",
+        "kaynak",
+        "cakisma"
+      ],
+      "title": "KubKurali",
+      "type": "object"
+    },
+    "LabKurali": {
+      "additionalProperties": false,
+      "description": "KÜB'deki sayısal lab koşulu (K38); usn_kati ise sınırlar ÜSN katıdır (ör. ALT > 3 × ÜSN).",
+      "properties": {
+        "alt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Alt"
+        },
+        "ust": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ust"
+        },
+        "eylem": {
+          "enum": [
+            "KONTRENDIKASYON",
+            "DOZ_SINIRI",
+            "UYAR",
+            "UYGUN",
+            "VERI_SINIRLI"
+          ],
+          "title": "Eylem",
+          "type": "string"
+        },
+        "maks_mg_gun": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maks Mg Gun"
+        },
+        "olcu": {
+          "title": "Olcu",
+          "type": "string"
+        },
+        "usn_kati": {
+          "default": false,
+          "title": "Usn Kati",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "alt",
+        "ust",
+        "eylem",
+        "olcu"
+      ],
+      "title": "LabKurali",
+      "type": "object"
+    },
+    "Olcu": {
+      "description": "KÜB'ün böbrek kademesinde istediği ölçü (K9).",
+      "enum": [
+        "GFR",
+        "CrCl",
+        "SCr"
+      ],
+      "title": "Olcu",
+      "type": "string"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Bir KÜB kural dosyası: üst veri + etken başına bir kural (en güncel KÜB esas, K8).",
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "kurallar": {
+      "items": {
+        "$ref": "#/$defs/KubKurali"
+      },
+      "title": "Kurallar",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "kurallar"
+  ],
+  "title": "KubTablosu",
+  "type": "object"
+}

@@ -1,0 +1,353 @@
+{
+  "$defs": {
+    "AntibiyogramSonucu": {
+      "additionalProperties": false,
+      "properties": {
+        "antibiyotik": {
+          "title": "Antibiyotik",
+          "type": "string"
+        },
+        "sonuc": {
+          "anyOf": [
+            {
+              "enum": [
+                "S",
+                "I",
+                "R"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sonuc"
+        },
+        "mic": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mic"
+        }
+      },
+      "required": [
+        "antibiyotik",
+        "sonuc",
+        "mic"
+      ],
+      "title": "AntibiyogramSonucu",
+      "type": "object"
+    },
+    "IlacOkumasi": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "doz_mg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Doz Mg"
+        },
+        "kez_gun": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kez Gun"
+        }
+      },
+      "required": [
+        "ad",
+        "doz_mg",
+        "kez_gun"
+      ],
+      "title": "IlacOkumasi",
+      "type": "object"
+    },
+    "KulturSonucu": {
+      "additionalProperties": false,
+      "properties": {
+        "etken": {
+          "title": "Etken",
+          "type": "string"
+        },
+        "numune": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Numune"
+        },
+        "antibiyogram": {
+          "items": {
+            "$ref": "#/$defs/AntibiyogramSonucu"
+          },
+          "title": "Antibiyogram",
+          "type": "array"
+        }
+      },
+      "required": [
+        "etken",
+        "numune",
+        "antibiyogram"
+      ],
+      "title": "KulturSonucu",
+      "type": "object"
+    },
+    "LabSonucu": {
+      "additionalProperties": false,
+      "properties": {
+        "test": {
+          "title": "Test",
+          "type": "string"
+        },
+        "deger": {
+          "title": "Deger",
+          "type": "number"
+        },
+        "birim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Birim"
+        }
+      },
+      "required": [
+        "test",
+        "deger",
+        "birim"
+      ],
+      "title": "LabSonucu",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "yas": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Yas"
+    },
+    "cinsiyet": {
+      "anyOf": [
+        {
+          "enum": [
+            "K",
+            "E"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cinsiyet"
+    },
+    "kilo_kg": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Kilo Kg"
+    },
+    "gebelik": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Gebelik"
+    },
+    "alerjiler": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Alerjiler",
+      "type": "array"
+    },
+    "kreatinin": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Kreatinin"
+    },
+    "kreatinin_birim": {
+      "anyOf": [
+        {
+          "enum": [
+            "mg/dL",
+            "µmol/L"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Kreatinin Birim"
+    },
+    "egfr_yazili": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Egfr Yazili"
+    },
+    "lab": {
+      "items": {
+        "$ref": "#/$defs/LabSonucu"
+      },
+      "title": "Lab",
+      "type": "array"
+    },
+    "kultur": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/KulturSonucu"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Kultur"
+    },
+    "tani": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tani",
+      "type": "array"
+    },
+    "tani_icd10": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tani Icd10",
+      "type": "array"
+    },
+    "ilaclar": {
+      "items": {
+        "$ref": "#/$defs/IlacOkumasi"
+      },
+      "title": "Ilaclar",
+      "type": "array"
+    },
+    "hekim_brans": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Hekim Brans"
+    },
+    "recete_tarihi": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Recete Tarihi"
+    },
+    "gebelik_hafta": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gebelik Hafta"
+    },
+    "bobrek_normal_yazili": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bobrek Normal Yazili"
+    }
+  },
+  "required": [
+    "yas",
+    "cinsiyet",
+    "kilo_kg",
+    "gebelik",
+    "alerjiler",
+    "kreatinin",
+    "kreatinin_birim",
+    "egfr_yazili",
+    "lab",
+    "kultur",
+    "tani",
+    "tani_icd10",
+    "ilaclar",
+    "hekim_brans",
+    "recete_tarihi"
+  ],
+  "title": "Okuma",
+  "type": "object"
+}
