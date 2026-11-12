@@ -5,7 +5,9 @@ description = "TR-RxLab-Agent: Türkçe akılcı ilaç ve laboratuvar güvenlik 
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "httpx>=0.28.1",
     "jsonschema>=4.26.0",
+    "pydantic>=2.14.3",
 ]
 
 [dependency-groups]
@@ -20,6 +22,10 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not slow' --import-mode=importlib"
+markers = [
+    "slow: gerçek llama-server ya da GPU ister; varsayılan koşuda atlanır (uv run pytest -m slow)",
+]
 
 [tool.ruff]
 target-version = "py312"
