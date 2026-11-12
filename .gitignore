@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Git dışı kaynaklar ve modeller
+kaynak/*
+!kaynak/README.md
+ckpt/
+kosular/*/adapter/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+wandb/
+
+# Gizli ve yerel
+.env
+.is-gunlugu/
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

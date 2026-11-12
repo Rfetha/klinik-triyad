@@ -1,0 +1,27 @@
+[project]
+name = "rxlab"
+version = "0.1.0"
+description = "TR-RxLab-Agent: Türkçe akılcı ilaç ve laboratuvar güvenlik ajanı (yüksek lisans tezi)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jsonschema>=4.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+# Why: pilot betikleri salt-okunur arşivdir; docs/ altındaki kod blokları belge anlık görüntüsüdür
+extend-exclude = ["pilotlar", "docs"]
