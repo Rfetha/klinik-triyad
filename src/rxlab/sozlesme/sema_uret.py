@@ -21,6 +21,7 @@ from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.okuma import Okuma
+from rxlab.sozlesme.ozarda import OzardaTablosu
 
 SEMA_DIZINI = Path(__file__).resolve().parents[3] / "sema"
 SEMALAR: dict[str, type[BaseModel]] = {
@@ -35,6 +36,7 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "sinif_esleme_ek4d": SinifEslemeTaslagi,
     "ek4e": Ek4eTablosu,
     "ek4a": Ek4aTablosu,
+    "ozarda": OzardaTablosu,
 }
 
 
