@@ -14,6 +14,7 @@ from rxlab.sozlesme.sema_uret import SEMALAR
 KURAL_DIZINI = Path(__file__).resolve().parents[3] / "kural"
 
 # Why: elle hazırlanmış girdi tabloları; ayrıştırıcı çıktısı değil, şeması yok.
+# ek4e_elle.json'un şekli ek4e şemasından farklıdır (kurallar/yapilandirildi sarmalı).
 # Açıkça raporlanır (ATLA), sessizce geçilmez.
 SEMASIZ_GIRDILER = frozenset({"atc_etken_elle", "ek4e_elle"})
 
@@ -21,16 +22,28 @@ SEMASIZ_GIRDILER = frozenset({"atc_etken_elle", "ek4e_elle"})
 def dosya_hatalari(dosya: Path) -> list[str]:
     if dosya.stem not in SEMALAR:
         return ["şeması olmayan kural dosyası"]
-    belge = json.loads(dosya.read_text(encoding="utf-8"))
+    try:
+        belge = json.loads(dosya.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as hata:
+        return [f"okunamadı: {hata}"]
     return hatalar(dosya.stem, belge)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     dizin = Path(args[0]) if args else KURAL_DIZINI
+    dosyalar = sorted(dizin.glob("*.json")) if dizin.is_dir() else []
+    if not dosyalar:
+        print(
+            f"HATA {dizin}: dizin yok ya da içinde *.json yok, doğrulanacak bir şey yok"
+        )
+        return 1
     ok = atla = kotu = 0
-    for dosya in sorted(dizin.glob("*.json")):
-        if dosya.stem in SEMASIZ_GIRDILER:
+    for dosya in dosyalar:
+        if dosya.stem in SEMASIZ_GIRDILER and dosya.stem in SEMALAR:
+            kotu += 1
+            print(f"HATA {dosya.name}\n  istisna eskidi: şeması artık var")
+        elif dosya.stem in SEMASIZ_GIRDILER:
             print(f"ATLA {dosya.name}: elle girdi, şeması yok")
             atla += 1
             continue

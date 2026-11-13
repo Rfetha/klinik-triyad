@@ -28,3 +28,32 @@ def test_main_elle_girdi_atla_olarak_raporlanir(tmp_path, capsys):
 
 def test_main_gercek_kural_dizini_cikis_0(capsys):
     assert main([str(KURAL_DIZINI)]) == 0, capsys.readouterr().out
+
+
+def test_main_bozuk_json_hata_satiri_basar_ve_devam_eder(tmp_path, capsys):
+    (tmp_path / "ek4d.json").write_text("{bozuk", encoding="utf-8")
+    _yaz(tmp_path, "atc_etken_elle.json", {})
+    assert main([str(tmp_path)]) == 1
+    cikti = capsys.readouterr().out
+    assert "HATA ek4d.json" in cikti
+    assert "ATLA atc_etken_elle.json" in cikti
+    assert "1 HATA" in cikti
+
+
+def test_main_olmayan_dizin_hata_kodu_1(tmp_path, capsys):
+    assert main([str(tmp_path / "yok")]) == 1
+    assert "doğrulanacak bir şey yok" in capsys.readouterr().out
+
+
+def test_main_bos_dizin_hata_kodu_1(tmp_path, capsys):
+    assert main([str(tmp_path)]) == 1
+    assert "doğrulanacak bir şey yok" in capsys.readouterr().out
+
+
+def test_main_eskimis_istisna_hata_kodu_1(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        "rxlab.parse.validate_kural.SEMASIZ_GIRDILER", frozenset({"ek4d"})
+    )
+    _yaz(tmp_path, "ek4d.json", {})
+    assert main([str(tmp_path)]) == 1
+    assert "istisna eskidi" in capsys.readouterr().out
