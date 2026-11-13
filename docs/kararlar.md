@@ -41,3 +41,4 @@ Biçim (tezdeki kayıtla aynı):
   - Onaylanmamış tutarsız ürünün kimliği çözülmüş sayılmaz (KIMLIK → DEVRET).
   - K55'i genişletir. Kart 1.1.d, 1.2.
 - **K61** (2026-11-13, kullanıcı) Beklenen doğal direnç tablosu: S. pneumoniae ve S. pyogenes, ERP v1.2'deki 4.6 "Streptococcus spp." cins satırına bağlanır ve bu bağ "cins satırından yorum" diye işaretlenir. P. aeruginosa için aminoglikozitlerden yalnız kanamisin ve neomisin alınır (Note 5). Faz 8.2-8.3b Faz 3 ile paralel başlar. Kart 1.1.i.
+- **K62** (2026-11-13, kullanıcı) `kural/beklenen_direnc_elle.json` (10 etken, ERP v1.2 sayfa numaralarıyla; iki bağımsız PDF karşılaştırmasında birebir) ve `kural/eucast_ad_esleme.json` (75 antibiyotik; ATC kodları WHO ile doğrulandı) onaylandı. Faz 3 için yöntem: tam kodlu plan yeniden yazılmaz. Plan, başındaki düzeltme ekiyle (K59, K60, inceleme bulguları) uygulanır. Her task'ı bir uygulayıcı TDD ile yazar, ayrı bir inceleme ajanı denetler. Kart 1.1.i, 1.2.
