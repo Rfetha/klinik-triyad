@@ -144,8 +144,12 @@ def test_taslak_onekleri_ilaclardb_atc_kodlarinda_gecer():
             assert any(k.startswith(onek) for k in kodlar), (no, onek)
 
 
-def test_taslak_onaylanmadan_onay_tarihi_bos():
-    assert _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json").onay_tarihi is None
+def test_sinif_esleme_kullanici_onayli():
+    from datetime import date
+
+    assert _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json").onay_tarihi == date(
+        2026, 11, 13
+    )
 
 
 def test_esle_kural_dosyalarini_aynen_uretir():
