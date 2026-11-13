@@ -255,7 +255,12 @@ def _ek4e_satiri(
     # Why: satır sırası sabit ZIP'e (sha256 doğrulu) bağlı; elle kayıt yoksa yapılandırma eksiktir, sessiz geçilmez
     if sira not in elle.kurallar:
         raise ValueError(f"EK-4/E satır {sira}: serbest metin elle yapılandırılmamış")
-    alanlar.update(elle.kurallar[sira].model_dump())
+    kayit = elle.kurallar[sira]
+    if kayit.ilac != alanlar["ilac"]:
+        raise ValueError(
+            f"EK-4/E satır {sira}: elle kayıt {kayit.ilac!r} için yazılmış, satır {alanlar['ilac']!r}"
+        )
+    alanlar.update(kayit.model_dump(exclude={"ilac"}))
     alanlar.update(serbest_metin=True, yapilandirildi=elle.yapilandirildi)
     return Ek4eSatiri(**alanlar)
 
@@ -297,6 +302,11 @@ def ek4e_satirlari(govde: ElementTree.Element, elle: Ek4eElle) -> list[Ek4eSatir
                         )
                     )
                 sira += 1
+    yetim = set(elle.kurallar) - {s.sira for s in satirlar if s.serbest_metin}
+    if yetim:
+        raise ValueError(
+            f"EK-4/E: serbest metin satırı olmayan elle kayıtlar: {sorted(yetim)}"
+        )
     return satirlar
 
 

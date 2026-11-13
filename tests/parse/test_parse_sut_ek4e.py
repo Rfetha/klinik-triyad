@@ -105,6 +105,7 @@ def test_ek4e_satirlari_serbest_metin_elle_alanlari_ve_onay_tarihini_alir():
         yapilandirildi=date(2026, 11, 20),
         kurallar={
             0: Ek4eElleKurali(
+                ilac="X",
                 kodlar=[],
                 branslar=["göz hastalıkları"],
                 rapor_gerekli=None,
@@ -155,3 +156,31 @@ def test_oku_ek4e_kural_ek4e_json_ile_ayni():
     t = oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5))
     kayit = json.loads((KOK / "kural" / "ek4e.json").read_text(encoding="utf-8"))
     assert t.model_dump(mode="json") == kayit
+
+
+def _elle_x(ilac, sira=0):
+    return Ek4eElle(
+        yapilandirildi=None,
+        kurallar={
+            sira: Ek4eElleKurali(
+                ilac=ilac,
+                kodlar=[],
+                branslar=[],
+                rapor_gerekli=None,
+                ek_kosul=None,
+                devret=True,
+            )
+        },
+    )
+
+
+def test_ek4e_satirlari_elle_kayit_baska_ilac_icin_yazilmissa_hata_verir():
+    govde = _govde(_tablo(_duz("1", "X", "Madde 4.2.23 esaslarına göre")))
+    with pytest.raises(ValueError, match="satır 0.*'Y'"):
+        ek4e_satirlari(govde, _elle_x("Y"))
+
+
+def test_ek4e_satirlari_serbest_metin_satiri_olmayan_elle_kayit_hata_verir():
+    govde = _govde(_tablo(_duz("1", "X", "KY")))
+    with pytest.raises(ValueError, match=r"yetim|olmayan elle kayıtlar: \[0\]"):
+        ek4e_satirlari(govde, _elle_x("X"))
