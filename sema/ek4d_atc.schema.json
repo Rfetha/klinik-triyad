@@ -2,7 +2,7 @@
   "$defs": {
     "AtcBagi": {
       "additionalProperties": false,
-      "description": "Etken yaprağında atc tam ATC kodlarıdır; sınıf yaprağında ATC öneklerdir.",
+      "description": "atc: tam/onek6 yönteminde tam ATC kodları; elle yönteminde ATC önekleri (kod da olabilir).",
       "properties": {
         "no": {
           "title": "No",
@@ -23,8 +23,7 @@
           "enum": [
             "tam",
             "onek6",
-            "sinif_otomatik",
-            "sinif_elle"
+            "elle"
           ],
           "title": "Yontem",
           "type": "string"

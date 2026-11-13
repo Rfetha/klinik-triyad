@@ -6,11 +6,11 @@ from typing import Literal
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.temel import Sozlesme
 
-AtcYontemi = Literal["tam", "onek6", "sinif_otomatik", "sinif_elle"]
+AtcYontemi = Literal["tam", "onek6", "elle"]
 
 
 class AtcBagi(Sozlesme):
-    """Etken yaprağında atc tam ATC kodlarıdır; sınıf yaprağında ATC öneklerdir."""
+    """atc: tam/onek6 yönteminde tam ATC kodları; elle yönteminde ATC önekleri (kod da olabilir)."""
 
     no: str
     ad: str
@@ -26,7 +26,7 @@ class Ek4dAtcTablosu(Sozlesme):
 class Eslesmeyen(Sozlesme):
     no: str
     ad: str
-    neden: Literal["etken_bulunamadi", "sinif_eslemesi_yok"]
+    neden: str  # otomatik eşleşme olmadı ve taslak satırı boş: taslaktaki gerekçe
 
 
 class Ek4dEslesmeyenTablosu(Sozlesme):
@@ -35,7 +35,12 @@ class Ek4dEslesmeyenTablosu(Sozlesme):
 
 
 class SinifSatiri(Sozlesme):
+    """Otomatik eşleşmeyen (ya da otomatiği geçersiz kılınan) bir EK-4/D yaprağının elle eşlemesi."""
+
     ad: str
+    tur: Literal[
+        "sinif", "etken"
+    ]  # sezgisel sinif bayrağına güvenilmez; elle belirlenir
     atc_onekleri: list[str]  # boş = gerekçelendirilemedi
     gerekce: str
 

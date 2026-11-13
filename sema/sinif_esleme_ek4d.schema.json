@@ -2,9 +2,18 @@
   "$defs": {
     "SinifSatiri": {
       "additionalProperties": false,
+      "description": "Otomatik eşleşmeyen (ya da otomatiği geçersiz kılınan) bir EK-4/D yaprağının elle eşlemesi.",
       "properties": {
         "ad": {
           "title": "Ad",
+          "type": "string"
+        },
+        "tur": {
+          "enum": [
+            "sinif",
+            "etken"
+          ],
+          "title": "Tur",
           "type": "string"
         },
         "atc_onekleri": {
@@ -21,6 +30,7 @@
       },
       "required": [
         "ad",
+        "tur",
         "atc_onekleri",
         "gerekce"
       ],
