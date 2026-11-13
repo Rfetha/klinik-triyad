@@ -41,5 +41,6 @@ while True:
     if kalan == 0:
         print("\n  Bitti.")
         break
+    sys.stdout.flush()
     time.sleep(aralik)
 EOF
