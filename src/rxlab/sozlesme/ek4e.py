@@ -12,6 +12,7 @@ class Ek4eSatiri(Sozlesme):
     no: str  # değişiklik notu atılmış madde numarası
     ilac: str  # değişiklik notu atılmış ilaç adı
     ham_kural: str  # kural hücresinin metni, yalnız boşluklar sadeleştirilmiş
+    kural: str  # ham_kural'dan üstü çizili metin ve değişiklik notları atılmış hâl
     gecerli: bool  # False: üstü çizili (değişmiş/mülga) ya da kural boş
     kodlar: list[str]  # KY, UH-P, EHU, EHU**, A-72, K-AB, APAT
     branslar: list[str]  # serbest metinden okunan hekim branşları
@@ -20,6 +21,21 @@ class Ek4eSatiri(Sozlesme):
     serbest_metin: bool  # kural hücresi yalnız kod (+ parantezli koşul) değil
     devret: bool  # yapılandırılamadı: karar anında DEVRET
     yapilandirildi: date | None  # kullanıcı onay tarihi; onaydan önce None
+
+
+class Ek4eElleKurali(Sozlesme):
+    """Serbest metinli bir satırın elle yapılandırması (kural/ek4e_elle.json)."""
+
+    kodlar: list[str]
+    branslar: list[str]
+    rapor_gerekli: bool | None
+    ek_kosul: str | None
+    devret: bool
+
+
+class Ek4eElle(Sozlesme):
+    yapilandirildi: date | None  # kullanıcı onay tarihi; onaydan önce None
+    kurallar: dict[int, Ek4eElleKurali]  # anahtar: Ek4eSatiri.sira
 
 
 class Ek4eTablosu(Sozlesme):

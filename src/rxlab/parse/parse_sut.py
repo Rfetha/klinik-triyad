@@ -1,8 +1,11 @@
-"""SUT EK-4/D (docx) → kural/ek4d.json (Kart 1.1.a).
+"""SUT EK-4/D, EK-4/E (docx) → kural/ek4d.json, ek4e.json (Kart 1.1.a-b).
 
 Kullanım: bash betikler/ek4d_docx.sh && uv run python -m rxlab.parse.parse_sut
+EK-4/E doğrudan SUT ZIP'inden okunur (ZIP güvenilmez veri: açılmaz, yalnız bellekte ayrıştırılır).
 """
 
+import hashlib
+import io
 import json
 import re
 import zipfile
@@ -10,11 +13,23 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree
 
+from pydantic import BaseModel
+
 from rxlab.sozlesme.ek4d import Dugum, Ek4dTablosu, IcdSatiri
+from rxlab.sozlesme.ek4e import Ek4eElle, Ek4eSatiri, Ek4eTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KOK = Path(__file__).resolve().parents[3]
 EK4D_DOCX = KOK / "kaynak" / "sut" / "ek4d.docx"
+SUT_ZIP = (
+    KOK / "kaynak" / "sut" / "2026.10.02-Degisiklik-Teblig-Islenmis-Guncel-2013-SUT.zip"
+)
+_EK4_DIZINI = "2026.10.02-Değişiklik Tebliği İşlenmiş Güncel 2013 SUT/EK-4 LİSTELERİ/"
+EK4E_UYE = (
+    _EK4_DIZINI
+    + "EK-4E SİSTEMİK ANTİMİKROBİK VE DİĞER İLAÇLARIN REÇETELEME KURALLARI LİSTESİ.docx"
+)
+EK4E_SHA256 = "6cafffd0278c99d119bd64f43ee2359b029c897bb2c66efde48e6c358cf33009"
 
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 # Why: "9.2.1. 6-Merkaptopürin" numarası 9.2.1'dir; devam eden rakam grubunu "." ya da boşluk ya da harf izlemeli
@@ -130,7 +145,191 @@ def oku(docx: Path, kural_surum_tarihi: date) -> Ek4dTablosu:
     return Ek4dTablosu(ust=ust, satirlar=icd_satirlari(govde), dugumler=agac(govde))
 
 
+# --- EK-4/E (Kart 1.1.b) ---
+
+_DEGISIKLIK_NOTU_HER_YERDE = re.compile(
+    r"\(?\s*(?:Ek|EK|Değişik|Mülga)\s*:\s*RG[^()]*?Yürürlük\s*:\s*[\d/ ]+\)?"
+)
+_KOD = r"(?:KY|UH-P|EHU\*{0,2}|A\s*[-–]?\s*72|K-AB)"
+_KOD_SATIRI = re.compile(rf"^({_KOD}(?:\s*,\s*{_KOD})*)\s*(?:\((.*)\))?\s*$", re.DOTALL)
+_ISARETSIZ = re.compile(r"[\s();,.]+")
+# Why: AÇIKLAMALAR paragraflarının başı; kod → tanım paragrafını bulur
+_KOD_TANIMI = {
+    "KY": r"1\.\s*KY\s*:",
+    "UH-P": r"2\.\s*UH-P\s*:",
+    "EHU": r"4\.\s*EHU\s*\([^)]*\)\s*:",
+    "EHU**": r"EHU\*\*\s*:",
+    "A-72": r"5\.\s*A\s*[–-]\s*72\s*:",
+    "APAT": r"6\.\s*APAT\s*:",
+    "K-AB": r"8\.\s*K-AB[^:]*:",
+}
+
+
+def _zip_uyesi(zip_yolu: Path, uye: str, sha256: str) -> bytes:
+    with zipfile.ZipFile(zip_yolu) as z:
+        veri = z.read(uye)
+    if hashlib.sha256(veri).hexdigest() != sha256:
+        raise ValueError(f"{uye}: sha256 beklenenden farklı")
+    return veri
+
+
+def _ustu_cizili(calisma: ElementTree.Element) -> bool:
+    isaret = calisma.find(f"{_W}rPr/{_W}strike")
+    return isaret is not None and isaret.get(f"{_W}val") not in ("0", "false")
+
+
+def _hucre_metni(tc: ElementTree.Element) -> tuple[str, str]:
+    """(ham, etkin): ham bütün metin, etkin üstü çizili metin ve değişiklik notları atılmış hâl."""
+    ham, etkin = [], []
+    for p in tc.iter(f"{_W}p"):
+        for r in p.iter(f"{_W}r"):
+            metin = "".join(t.text or "" for t in r.iter(f"{_W}t"))
+            ham.append(metin)
+            if not _ustu_cizili(r):
+                etkin.append(metin)
+        ham.append(" ")
+        etkin.append(" ")
+    sade = [" ".join("".join(k).split()) for k in (ham, etkin)]
+    return sade[0], " ".join(_DEGISIKLIK_NOTU_HER_YERDE.sub(" ", sade[1]).split())
+
+
+def _baslik_duzeyi(metin: str) -> int:
+    if re.match(r"\d+\s*-", metin):
+        return 1
+    return 2 if re.match(r"[A-Z]\)", metin) else 3
+
+
+def _kodlar_ve_kosul(kural: str) -> tuple[list[str], str | None] | None:
+    m = _KOD_SATIRI.match(kural)
+    if m is None:
+        return None
+    kodlar = [
+        re.sub(r"A\s*[-–]?\s*72", "A-72", k.strip()) for k in m.group(1).split(",")
+    ]
+    return kodlar, (m.group(2) or "").strip() or None
+
+
+def kod_tanimlari(govde: ElementTree.Element) -> dict[str, str]:
+    """AÇIKLAMALAR paragraflarından kod tanımı alıntısı; üstü çizili paragraf atlanır."""
+    tanimlar = {}
+    for p in govde.findall(f"{_W}p"):
+        _, metin = _hucre_metni(p)
+        for kod, desen in _KOD_TANIMI.items():
+            m = re.match(desen, metin)
+            if m:
+                tanimlar[kod] = metin[m.end() :].strip()
+    return tanimlar
+
+
+def _ek4e_satiri(
+    sira: int, bolum: str, hucreler: list[tuple[str, str]], elle: Ek4eElle
+) -> Ek4eSatiri:
+    (ham_no, _), (ham_ilac, etkin_ilac), (ham_kural, kural) = hucreler
+    no = re.match(r"\d+(?:\.\d+)?", ham_no)
+    alanlar = {
+        "sira": sira,
+        "bolum": bolum,
+        "no": no.group() if no else "",
+        "ilac": " ".join(_DEGISIKLIK_NOTU_HER_YERDE.sub(" ", ham_ilac).split()),
+        "ham_kural": ham_kural,
+        "kural": kural,
+        "gecerli": all(_ISARETSIZ.sub("", m) for m in (etkin_ilac, kural)),
+        "kodlar": [],
+        "branslar": [],
+        "rapor_gerekli": None,
+        "ek_kosul": None,
+        "serbest_metin": False,
+        "devret": False,
+        "yapilandirildi": None,
+    }
+    if not alanlar["gecerli"]:
+        return Ek4eSatiri(**alanlar)
+    kod = _kodlar_ve_kosul(kural)
+    if kod is not None:
+        alanlar["kodlar"], alanlar["ek_kosul"] = kod
+        return Ek4eSatiri(**alanlar)
+    # Why: satır sırası sabit ZIP'e (sha256 doğrulu) bağlı; elle kayıt yoksa yapılandırma eksiktir, sessiz geçilmez
+    if sira not in elle.kurallar:
+        raise ValueError(f"EK-4/E satır {sira}: serbest metin elle yapılandırılmamış")
+    alanlar.update(elle.kurallar[sira].model_dump())
+    alanlar.update(serbest_metin=True, yapilandirildi=elle.yapilandirildi)
+    return Ek4eSatiri(**alanlar)
+
+
+def ek4e_satirlari(govde: ElementTree.Element, elle: Ek4eElle) -> list[Ek4eSatiri]:
+    satirlar: list[Ek4eSatiri] = []
+    basliklar: dict[int, str] = {}
+    sira = 0
+
+    def baslik_ekle(metin: str) -> None:
+        metin = " ".join(_DEGISIKLIK_NOTU_HER_YERDE.sub(" ", metin).split())
+        duzey = _baslik_duzeyi(metin)
+        for d in [d for d in basliklar if d >= duzey]:
+            del basliklar[d]
+        basliklar[duzey] = metin
+
+    for dugum in govde:
+        if dugum.tag == f"{_W}p":
+            ham, _ = _hucre_metni(dugum)
+            if ham.startswith("AÇIKLAMALAR"):
+                break
+            if re.match(r"\d+\s*-\s*\S", ham):
+                baslik_ekle(ham)
+        elif dugum.tag == f"{_W}tbl":
+            for tr in dugum.iter(f"{_W}tr"):
+                hucreler = [_hucre_metni(tc) for tc in tr.findall(f"{_W}tc")]
+                ham_no = hucreler[0][0]
+                if len(hucreler) < 3 or (
+                    not hucreler[2][0] and not ham_no[:1].isdigit()
+                ):
+                    baslik_ekle(" ".join(h[0] for h in hucreler if h[0]))
+                else:
+                    satirlar.append(
+                        _ek4e_satiri(
+                            sira,
+                            " / ".join(basliklar[d] for d in sorted(basliklar)),
+                            hucreler,
+                            elle,
+                        )
+                    )
+                sira += 1
+    return satirlar
+
+
+def oku_ek4e(zip_yolu: Path, elle: Ek4eElle, kural_surum_tarihi: date) -> Ek4eTablosu:
+    veri = _zip_uyesi(zip_yolu, EK4E_UYE, EK4E_SHA256)
+    with zipfile.ZipFile(io.BytesIO(veri)) as z:
+        govde = ElementTree.fromstring(z.read("word/document.xml")).find(f"{_W}body")
+    if govde is None:
+        raise ValueError("EK-4/E: word/document.xml gövdesi yok")
+    ust = TabloUstVeri(
+        tablo="ek4e",
+        kaynak=(
+            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/E (kaynak/sut/KAYNAK.txt); "
+            "son değişiklik atfı RG 29/08/2026-33355, yürürlük 05/09/2026"
+        ),
+        kural_surum_tarihi=kural_surum_tarihi,
+        gecerlilik_son=None,
+    )
+    return Ek4eTablosu(
+        ust=ust,
+        kod_tanimlari=kod_tanimlari(govde),
+        satirlar=ek4e_satirlari(govde, elle),
+    )
+
+
+def _yaz(yol: Path, model: BaseModel) -> None:
+    yol.write_text(
+        json.dumps(model.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
+    elle = Ek4eElle.model_validate_json(
+        (KOK / "kural" / "ek4e_elle.json").read_text(encoding="utf-8")
+    )
+    _yaz(KOK / "kural" / "ek4e.json", oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5)))
     tablo = oku(EK4D_DOCX, date(2026, 9, 5))
     (KOK / "kural" / "ek4d.json").write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
