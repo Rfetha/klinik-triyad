@@ -10,12 +10,16 @@ _ATILAN = frozenset(
 )  # fmt: skip
 
 
+_KATLA = str.maketrans("ıçğöşü", "icgosu")
+
+
 def _kucult(metin: str) -> str:
     # Why: str.lower() İ → "i̇" (birleşik nokta) üretir, I → "i" yapar; Türkçe kuralı elle uygulanır
     return metin.replace("İ", "i").replace("I", "ı").lower()
 
 
 def normalize_ad(metin: str) -> str:
-    sozcukler = re.findall(r"[^\W\d_]+", _kucult(metin).replace("ı", "i"))
-    # Why: veri büyük harfli ASCII ("GLIFOR" → "glıfor"); eşleşme için ı→i katlanır
+    sozcukler = re.findall(r"[^\W\d_]+", _kucult(metin).translate(_KATLA))
+    # Why: veri büyük harfli ASCII ("GLIFOR" → "glıfor"), etken adları yazım farkı taşır
+    # ("Digoxin"/"Digoksin", "klorur"/"klorür"); eşleşme için Türkçe harfler ASCII'ye katlanır
     return " ".join(s for s in sozcukler if s not in _ATILAN)

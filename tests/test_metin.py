@@ -8,11 +8,13 @@ from rxlab.metin import normalize_ad
     [
         ("BRUFEN 400 MG 20 FILM TABLET", "brufen"),
         ("Glifor 1000 mg 100 film tablet", "glifor"),
-        ("IŞIK 5 MG/ML SURUP", "işik"),
+        ("IŞIK 5 MG/ML SURUP", "isik"),
         ("GLIFOR 1000 MG", "glifor"),
         ("NEURONTIN", "neurontin"),
         ("Parasetamol, Kafein", "parasetamol kafein"),
         ("İbuprofen", "ibuprofen"),
+        ("Kalsiyum Klorür", "kalsiyum klorur"),
+        ("ÇAĞRI ÖĞÜT ŞİFA", "cagri ogut sifa"),
     ],
 )
 def test_normalize_ad_ornekler_beklenen_dondurur(ham, beklenen):
