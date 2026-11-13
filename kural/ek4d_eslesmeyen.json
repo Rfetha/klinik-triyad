@@ -1,0 +1,1520 @@
+{
+ "ust": {
+  "tablo": "ek4d_eslesmeyen",
+  "kaynak": "SUT EK-4/D (kural/ek4d.json) + ilaclardb (kural/ilac_kimlik.json); sürüm tarihi EK-4/D'ninkidir",
+  "kural_surum_tarihi": "2026-09-05",
+  "gecerlilik_son": null
+ },
+ "eslesmeyenler": [
+  {
+   "no": "1.1.1",
+   "ad": "Morfozinamid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "1.1.2",
+   "ad": "Etiyonamid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "1.2.1",
+   "ad": "Kanamisin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "1.2.5",
+   "ad": "Gatifloksasin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "1.2.8",
+   "ad": "Rifapentin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "1.2.11",
+   "ad": "Roksitromisin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "1.4",
+   "ad": "Viomisin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "2.5",
+   "ad": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla kullanılan ilaçlar",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "2.7",
+   "ad": "Radyofarmasötik müstahzarlar",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "2.8",
+   "ad": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "2.12",
+   "ad": "Cinacalcet",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "2.21",
+   "ad": "Dinutuksimab beta",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "2.26",
+   "ad": "Demir Karboksimaltoz",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "2.28",
+   "ad": "Darolutamid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "2.29",
+   "ad": "Elranatamab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "2.33",
+   "ad": "İpilimumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "2.34",
+   "ad": "İsatuksimab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.1",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.3",
+   "ad": "Antihipertansifler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.4",
+   "ad": "Antimikotik",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.9",
+   "ad": "İmmünglobulinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.14",
+   "ad": "Periton diyaliz solüsyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.16",
+   "ad": "Antikoagülanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.17",
+   "ad": "Enteral ve parenteral beslenme solüsyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.18",
+   "ad": "Karnitin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "3.19",
+   "ad": "Chlorthalidone",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.2",
+   "ad": "Digoxin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.3",
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.4",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.5",
+   "ad": "Beta blokerler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.6",
+   "ad": "Diüretikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.7",
+   "ad": "Nitratlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.8",
+   "ad": "Vasodilatatörler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.9",
+   "ad": "Alfa beta reseptör blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.1.11",
+   "ad": "Demir Karboksimaltoz",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.2.3",
+   "ad": "Beta blokerler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.2.5",
+   "ad": "Kolesterol ve lipid düşürücüler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.2.6",
+   "ad": "Nitratlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.2.8",
+   "ad": "Alfa beta reseptör blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.2.9",
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.3.2",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.3.4",
+   "ad": "Digoxin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.3.5",
+   "ad": "Beta blokerler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.4.1",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.4.3",
+   "ad": "Periferik ve serebral damar düzenleyiciler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.1",
+   "ad": "Adrenerjik nöron blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.2",
+   "ad": "Alfa adrenerjik reseptör blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.3",
+   "ad": "Alfa- beta reseptör blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.5",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.6",
+   "ad": "Beta adrenerjik reseptör blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.7",
+   "ad": "Diüretikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.8",
+   "ad": "İmidazolin reseptör agonistleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.10",
+   "ad": "Santral etkili vasodilatatörler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.5.11",
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.7.1",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.7.5",
+   "ad": "Antiaritmikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.7.6",
+   "ad": "Digoxin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.7.7",
+   "ad": "Beta blokerler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.7.8",
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.7.10",
+   "ad": "Benzatin penisilin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.7.11",
+   "ad": "Diüretikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.8.1",
+   "ad": "Fibrik asit türevleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.8.2",
+   "ad": "Niasin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.8.3",
+   "ad": "Reçineler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.8.4",
+   "ad": "Statinler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.8.6",
+   "ad": "Evolokumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.2",
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.3",
+   "ad": "Antikoagülanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.4",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.5",
+   "ad": "Antiaritmikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.6",
+   "ad": "Beta blokerler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.7",
+   "ad": "Diüretikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.8",
+   "ad": "Nitratlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.9",
+   "ad": "Vasodilatatörler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.10",
+   "ad": "Digoxin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.9.11",
+   "ad": "Alfa beta reseptör blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.10.1",
+   "ad": "Alfa adrenerjik blokerler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.10.2",
+   "ad": "Antikoagülanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.10.3",
+   "ad": "Vasodilatatörler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.10.9",
+   "ad": "Tadalafil",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.10.14",
+   "ad": "Trepostenil",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.11.1",
+   "ad": "Alfa adrenerjik blokerler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.12.1",
+   "ad": "Antikoagülanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.1",
+   "ad": "Antiagreganlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.4",
+   "ad": "Antikoagülanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.5",
+   "ad": "Antiaritmikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.6",
+   "ad": "Digoxin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.7",
+   "ad": "Beta blokerler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.8",
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.10",
+   "ad": "Benzatin penisilin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "4.13.11",
+   "ad": "Diüretikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.1.1",
+   "ad": "Antiastmatikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.1.2.1",
+   "ad": "Beta 2 agonistler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.1.2.3",
+   "ad": "Antikolinerjikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.1.3.1",
+   "ad": "Kromolin ve tuzları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.1.3.3",
+   "ad": "Lökotrien reseptör antagonistleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.1.5",
+   "ad": "Mepolizumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.2.1.1",
+   "ad": "Beta 2 agonistler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.2.1.3",
+   "ad": "Antikolinerjikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.2.3",
+   "ad": "Diprofilin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.2.4",
+   "ad": "Roflumilast",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.3.1",
+   "ad": "İmmünsupresifler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.3.4",
+   "ad": "Beta 2 agonistler, teofilin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.3.5",
+   "ad": "Sargramostim Leukine",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.4.1",
+   "ad": "Ekspektoranlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.4.2",
+   "ad": "Mukolitikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "5.4.3",
+   "ad": "Bronkodilatatörler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.1.2",
+   "ad": "Azothioprine",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.1.3",
+   "ad": "Diüretikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.2.1",
+   "ad": "Kolsisin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.2.2",
+   "ad": "Kanakinumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.3.1",
+   "ad": "İmmünsupresifler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.3.5",
+   "ad": "Olsalazin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.3.7",
+   "ad": "İnfliksimab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.3.8",
+   "ad": "Parenteral beslenme solüsyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.3.15",
+   "ad": "Tofacitinib",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.3.16",
+   "ad": "Demir Karboksimaltoz",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.4.1",
+   "ad": "Diüretikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.4.2",
+   "ad": "Ursedeoksikolikasit",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.4.4",
+   "ad": "Tauroursodeoksikolik asit",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.4.6",
+   "ad": "Antiviraller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "6.6.1",
+   "ad": "D-penisillamin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.1.2.2",
+   "ad": "Koryonik gonadotropinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.1.3.1",
+   "ad": "Pitressin ve sentetikleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.1.4.5",
+   "ad": "Kinagolit",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.1.5.3",
+   "ad": "Testelacton",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.1.6.1",
+   "ad": "Mecasermin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.1.7.1",
+   "ad": "Metyrapon",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.1.7.2",
+   "ad": "Pasireotid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.2.1.2",
+   "ad": "Oral antidiabetikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.2.1.3",
+   "ad": "Glucagon",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.2.1.4",
+   "ad": "Eksenatit",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.2.1.6",
+   "ad": "Epidermal büyüme faktörü",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.2.2.1",
+   "ad": "Diazoxide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.3.2.1",
+   "ad": "Kalsitonin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.3.2.2",
+   "ad": "Cinacalcet",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.3.2.4",
+   "ad": "Etelkalsetid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.4.1.1",
+   "ad": "Lorenzo yağı",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.4.1.2",
+   "ad": "ACTH",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.4.1.4",
+   "ad": "Mineralokortikoidler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.4.2.1.1",
+   "ad": "Aldosteron antagonistleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.4.2.1.2",
+   "ad": "Antihipertansifler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.5.1.1",
+   "ad": "Vit D ve metabolitleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.5.1.2",
+   "ad": "Fosfat preparatları",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "7.5.2.1",
+   "ad": "Bifosfonatlar ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.5.2.2",
+   "ad": "Calcitonin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.5.2.4",
+   "ad": "Vit D ve metabolitleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.5.2.5",
+   "ad": "Vosoritide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.6.1",
+   "ad": "Vit D ve metabolitleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.6.2",
+   "ad": "Fosfor preparatları",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "7.9.2.2",
+   "ad": "Beta Blokerler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "7.9.2.3",
+   "ad": "Metimazol",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "8.1.7.1",
+   "ad": "Belinostat",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "8.1.14.1.1",
+   "ad": "Elapegademase",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "8.2.3",
+   "ad": "Faktörler",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "8.2.4",
+   "ad": "Antikoagülanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "8.2.5",
+   "ad": "İmmünomodülatörler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "8.2.11",
+   "ad": "İmmünsupresifler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "8.2.12",
+   "ad": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla    kullanılan ilaçlar",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "8.2.14",
+   "ad": "Radyofarmasötik ürünler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "8.2.15",
+   "ad": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "8.2.17",
+   "ad": "Antifungaller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.2",
+   "ad": "Altın Preparatları",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "9.2.3",
+   "ad": "Antimalaryaller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.4",
+   "ad": "Azatioprin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.6",
+   "ad": "D-Penisillamine",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.10",
+   "ad": "Methotreksate",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.15",
+   "ad": "İV İmmünglobulinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.18",
+   "ad": "Rituksimab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.21",
+   "ad": "Non-steriod yapılı antiinflamatuvarlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.22",
+   "ad": "Tociluzumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.23",
+   "ad": "Abatacept",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "9.2.24",
+   "ad": "İntravenöz iloprost trometamol",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.1.1.2",
+   "ad": "3-4 Diaminopyridine-DAP",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.1.2.1",
+   "ad": "Karnitin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.1.2.2",
+   "ad": "Coenzyme Q",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.1.3.1",
+   "ad": "Hidantoin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.2.1.1",
+   "ad": "İmmünglobulinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.2.1.5",
+   "ad": "Pridostigmin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.2.2.3",
+   "ad": "Dextromethorphan hydrobromide/quinidine sulfate",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.2.4.1",
+   "ad": "3,4 diaminopyridin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.3",
+   "ad": "Trihexyphenidyl HCl",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.4",
+   "ad": "Benztropin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.8",
+   "ad": "Cabergolin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.11",
+   "ad": "Entakapon",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.12",
+   "ad": "L-Dopa+Benserazide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.13",
+   "ad": "L-Dopa+Karbidopa ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.14",
+   "ad": "Lisurid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.15",
+   "ad": "Nonergolin dopa agonistleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.16",
+   "ad": "Pergolid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.20",
+   "ad": "Selegilin hidroklorid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.1.22",
+   "ad": "Tolkapon",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.2.2",
+   "ad": "Botulismus toksini Tip A",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.2.3",
+   "ad": "Klonazepam",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.3.2.4",
+   "ad": "Tetrabenazin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.1",
+   "ad": "Asetezolamid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.2",
+   "ad": "Benzodiazepinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.3",
+   "ad": "Ethosuksimide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.4",
+   "ad": "Felbamat",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.7",
+   "ad": "Flunerazin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.13",
+   "ad": "Pirimidon",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.15",
+   "ad": "Valproatlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.17",
+   "ad": "Zorasamide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.18",
+   "ad": "Levatiracetem",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.19",
+   "ad": "Sultiam",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.20",
+   "ad": "Modafinil",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.21",
+   "ad": "Pregabalin ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.23",
+   "ad": "Sodium oxybata",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.24",
+   "ad": "Stiripentol",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.25",
+   "ad": "Rufinamide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.26",
+   "ad": "Lacosamide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.4.27",
+   "ad": "Ketojenik tıbbi mama",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.5.1",
+   "ad": "Antiepileptikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.5.3",
+   "ad": "Copolimer I",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.5.4",
+   "ad": "İmmünglobulinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.5.9",
+   "ad": "Dalfampridine",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.6.1",
+   "ad": "Antiepileptikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.6.2",
+   "ad": "Antiviraller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.6.3",
+   "ad": "İmmünglobulinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.6.5",
+   "ad": "Sitostatikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.7.3",
+   "ad": "Antipsikotikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.7.4",
+   "ad": "Galantamin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.9.2",
+   "ad": "Botulismus toksini",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.9.3",
+   "ad": "Dantrolen",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.9.4",
+   "ad": "Tetrabenazin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.10.2",
+   "ad": "Difenil hidantoin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.10.3",
+   "ad": "Oksikarbamazepin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.11.2",
+   "ad": "Botulismus toksini A",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.12.3",
+   "ad": "Pregabalin ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.12.3",
+   "ad": "Pregabalin ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.13.1",
+   "ad": "İmmunglobulinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "10.14.1",
+   "ad": "Tetrabenazine",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.1.1",
+   "ad": "Antidepresanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.1.2",
+   "ad": "Antiepileptikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.1.3",
+   "ad": "Antipsikotikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.2.3",
+   "ad": "Antipsikotikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.2.4",
+   "ad": "Galantamin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.3.1",
+   "ad": "Antidepresanlar ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.3.2",
+   "ad": "Antiepileptikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.3.3",
+   "ad": "Antipsikotikler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.4.1",
+   "ad": "Antidepresanlar ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.4.2",
+   "ad": "Antiepileptikler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.4.3",
+   "ad": "Antipsikotikler ve kombinasyonları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.5.2",
+   "ad": "Atomoksetin hidroklorür",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "11.6.1",
+   "ad": "Aripiprazol",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "12.1.1",
+   "ad": "Bu hastalıkta kullanılan tüm ilaçlar",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "12.3.1",
+   "ad": "Suni Gözyaşları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.1.3",
+   "ad": "Methotreksate",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.1.4",
+   "ad": "Retinoidler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.1.6",
+   "ad": "TNF alfa blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.1.7",
+   "ad": "Efalizumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.1.10",
+   "ad": "Pimekrolimus",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.1.12",
+   "ad": "Takrolimus",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.1.14",
+   "ad": "İksekizumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.2.1",
+   "ad": "Retinoidler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.3.2",
+   "ad": "İmmünsupresifler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.3.3",
+   "ad": "Rituksimab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.5.2",
+   "ad": "Retinoidler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.5.3",
+   "ad": "TNF-alfa blokerleri",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.6.1",
+   "ad": "Hidantoinler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.6.4",
+   "ad": "Sikatrizanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.6.5",
+   "ad": "Majistral",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.7.2",
+   "ad": "Retinoidler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.9.2",
+   "ad": "Asitretin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.11.1",
+   "ad": "Asitretin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.13.1",
+   "ad": "Dupilumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "13.13.1",
+   "ad": "Dupilumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "14.2.1",
+   "ad": "Antiviraller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "14.2.2",
+   "ad": "Antibakteriyeller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "14.2.3",
+   "ad": "Antifungaller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "14.3.1",
+   "ad": "Antifungaller",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "14.4.1",
+   "ad": "Miltefosine",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.2.1",
+   "ad": "Antikoagülanlar",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.2.6",
+   "ad": "Anti-TNF",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.1",
+   "ad": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "15.4.1.4",
+   "ad": "İyonik Magnezyum",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.6",
+   "ad": "Ketojenik tıbbi mama",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.6",
+   "ad": "Ketojenik tıbbi mama",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.7",
+   "ad": "Karnitin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.8",
+   "ad": "Nitisinon",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.10",
+   "ad": "Metreleptin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.11",
+   "ad": "Kolik asit",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.11",
+   "ad": "Kolik asit",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.12",
+   "ad": "Hydroxybutyric acid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.12",
+   "ad": "Hydroxybutyric acid",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.14",
+   "ad": "LNNA",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.15",
+   "ad": "Sodium benzoate",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.17",
+   "ad": "Vestronidase alfa",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.19",
+   "ad": "Betain anhidroz",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.1.20",
+   "ad": "Sisteamin hidroklorür",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.2.1",
+   "ad": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
+   "neden": "sinif_eslemesi_yok"
+  },
+  {
+   "no": "15.4.3.1",
+   "ad": "Danazol",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.3.3",
+   "ad": "İcatibant",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.4.3.4",
+   "ad": "Ecallantide",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.5.7",
+   "ad": "Özel formüllü besleyiciler",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.5.9",
+   "ad": "Elexacaftor/Tezacaftor/Ivacaftor and Ivacaftor",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.6.1",
+   "ad": "Yalnızca arı venom alerjisi aşıları",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.6.2",
+   "ad": "Adrenalin otoenjektör",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.11.5",
+   "ad": "Darifenasin",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.12.1",
+   "ad": "Palivizumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.13.2",
+   "ad": "Tociluzumab",
+   "neden": "etken_bulunamadi"
+  },
+  {
+   "no": "15.22.1",
+   "ad": "Kolik asit",
+   "neden": "etken_bulunamadi"
+  }
+ ]
+}
