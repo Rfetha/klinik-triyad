@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "Aralik": {
+      "additionalProperties": false,
+      "description": "Tablodaki bir parametrik RI satırı; sayfa dergi sayfasıdır (1823-1833).",
+      "properties": {
+        "cinsiyet": {
+          "enum": [
+            "E+K",
+            "E",
+            "K"
+          ],
+          "title": "Cinsiyet",
+          "type": "string"
+        },
+        "yas": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Yas"
+        },
+        "alt": {
+          "title": "Alt",
+          "type": "number"
+        },
+        "ust": {
+          "title": "Ust",
+          "type": "number"
+        },
+        "tablo": {
+          "enum": [
+            "Table 5",
+            "Table 6"
+          ],
+          "title": "Tablo",
+          "type": "string"
+        },
+        "sayfa": {
+          "title": "Sayfa",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cinsiyet",
+        "yas",
+        "alt",
+        "ust",
+        "tablo",
+        "sayfa"
+      ],
+      "title": "Aralik",
+      "type": "object"
+    },
+    "OzardaTesti": {
+      "additionalProperties": false,
+      "properties": {
+        "kod": {
+          "title": "Kod",
+          "type": "string"
+        },
+        "birim": {
+          "title": "Birim",
+          "type": "string"
+        },
+        "araliklar": {
+          "items": {
+            "$ref": "#/$defs/Aralik"
+          },
+          "title": "Araliklar",
+          "type": "array"
+        },
+        "uretici_onerisi_ham": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uretici Onerisi Ham",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kod",
+        "birim",
+        "araliklar",
+        "uretici_onerisi_ham"
+      ],
+      "title": "OzardaTesti",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "testler": {
+      "items": {
+        "$ref": "#/$defs/OzardaTesti"
+      },
+      "title": "Testler",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "testler"
+  ],
+  "title": "OzardaTablosu",
+  "type": "object"
+}
