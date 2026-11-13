@@ -36,3 +36,20 @@ def test_hedef_uret_kok_basina_en_guncel_sistemik_kub():
     ]
     assert [h["kombinasyon"] for h in s["kombinasyon"]] == ["A + B"]
     assert s["sayim"]["kok_toplam"] == 2
+
+
+def test_hedef_uret_ayni_tarihte_en_kucuk_doc_id():
+    kayit = [
+        _r("z9", "A 1 MG TABLET", "ETKEN", "2024-01-01"),
+        _r("b1", "A 2 MG TABLET", "ETKEN", "2024-01-01"),
+    ]
+    assert hedef_uret(kayit)["kok"][0]["doc_id"] == "b1"
+
+
+def test_hedef_uret_bos_tarih_en_sonda():
+    kayit = [
+        _r("a", "A TABLET", "ETKEN", None),
+        _r("b", "B TABLET", "ETKEN", "2010-01-01"),
+    ]
+    assert hedef_uret(kayit)["kok"][0]["doc_id"] == "b"
+    assert hedef_uret(kayit[:1])["kok"][0]["doc_id"] == "a"

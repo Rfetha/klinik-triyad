@@ -6,6 +6,7 @@ Kullanım: uv run --with pyarrow python -m rxlab.parse.kub_hedef <documents.parq
 """
 
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -65,7 +66,12 @@ KOMBINE = re.compile(r"[,+/;&]| VE | ILE | - ")
 
 
 def _en_guncel(urunler):
-    return max(urunler, key=lambda r: (r["kub_tarihi"] or "", r["doc_id"]))
+    # Why: pilotla aynı sıra: en yeni tarih, eşitlikte en küçük doc_id; boş tarih en sonda.
+    en_yeni = max(u["kub_tarihi"] or "" for u in urunler)
+    return min(
+        (u for u in urunler if (u["kub_tarihi"] or "") == en_yeni),
+        key=lambda u: u["doc_id"],
+    )
 
 
 def sistemik(urunler):
@@ -115,6 +121,14 @@ def hedef_uret(kayitlar):
     return {"kok": kok_hedef, "kombinasyon": komb_hedef, "sayim": sayim}
 
 
+def yaz_json_atomik(yol_, veri):
+    """Geçici dosyaya yazıp os.replace ile yerine koyar; yarım dosya kalmaz."""
+    gecici = f"{yol_}.tmp"
+    with open(gecici, "w", encoding="utf-8") as f:
+        json.dump(veri, f, ensure_ascii=False, indent=1)
+    os.replace(gecici, yol_)
+
+
 def main(parquet, cikti):
     import pyarrow.parquet as pq
 
@@ -128,8 +142,7 @@ def main(parquet, cikti):
     ]
     kayitlar = pq.read_table(parquet, columns=sutunlar).to_pylist()
     sonuc = hedef_uret(kayitlar)
-    with open(cikti, "w", encoding="utf-8") as f:
-        json.dump(sonuc, f, ensure_ascii=False, indent=1)
+    yaz_json_atomik(cikti, sonuc)
     print(json.dumps(sonuc["sayim"], ensure_ascii=False, indent=1))
 
 
