@@ -21,6 +21,9 @@ _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _NUMARA = re.compile(
     r"^(\d{1,2}(?:\.\s?\d{1,2}(?=[.\s]|[^\W\d_]))*)(?:\.\s*|\s+|(?=[^\W\d_]))(\S.*)"
 )
+_DEGISIKLIK_NOTU = re.compile(r"^(?:\(\s*(?:Ek|Değişik|Mülga)\s*:[^)]*\)\s*)+")
+_EK_NOTU_SONDA = re.compile(r"\s*\(\s*Ek\s*:[^)]*\)\s*$")
+_ICD_KODU = re.compile(r"[A-Z]\d{2}(?:\.\d{1,2})?(?:-[A-Z]\d{2}(?:\.\d{1,2})?)?")
 _ICD_PARANTEZ = re.compile(r"\(([A-Z]\d{2}(?:\.\d)?[^)]*)\)")
 _ICD_PARANTEZ_GENIS = re.compile(r"\([A-Z]\d{2}[^)]*\)")
 _AD_SONU = re.compile(r"\s*[\(*:]")
@@ -31,6 +34,14 @@ _SINIF = re.compile(
     re.IGNORECASE,
 )
 _NOT_BASLANGICI = "1- Bu liste"
+
+
+def icd_normallestir(ham: str) -> str | None:
+    """Boşluk, †/‡/* işareti ve sondaki (Ek: ...) notunu atar; ICD koduna dönmüyorsa None."""
+    kod = _EK_NOTU_SONDA.sub("", ham)
+    kod = re.sub(r"\s+", "", kod).rstrip("†‡*")
+    kod = re.sub(r"-{2,}", "-", kod)
+    return kod if _ICD_KODU.fullmatch(kod) else None
 
 
 def _metin(oge: ElementTree.Element, ayrac: str) -> str:
@@ -52,9 +63,11 @@ def icd_satirlari(govde: ElementTree.Element) -> list[IcdSatiri]:
         hucreler = [_metin(tc, " ") for tc in tr.iter(f"{_W}tc")]
         if not hucreler[0]:  # boş ayraç satırı
             continue
+        kod = icd_normallestir(hucreler[0])
         satirlar.append(
             IcdSatiri(
-                icd=hucreler[0].rstrip("†‡*"),
+                icd=kod,
+                icd_ham=[hucreler[0]] if kod is None else [],
                 ad=" ".join(h for h in hucreler[1:] if h),
             )
         )
@@ -72,23 +85,28 @@ def agac(govde: ElementTree.Element) -> list[Dugum]:
     for p in _paragraflar(govde):
         m = _NUMARA.match(p)
         if m:
-            ham.append((m.group(1).replace(" ", ""), m.group(2)))
+            ham.append(
+                (m.group(1).replace(" ", ""), _DEGISIKLIK_NOTU.sub("", m.group(2)))
+            )
     dugumler: list[Dugum] = []
     for i, (no, metin) in enumerate(ham):
-        icd = _ICD_PARANTEZ.findall(metin)
+        kodlar = [(h, icd_normallestir(h)) for h in _ICD_PARANTEZ.findall(metin)]
+        icd = [k for _, k in kodlar if k is not None]
+        icd_ham = [h for h, k in kodlar if k is None]
         yaprak = not (i + 1 < len(ham) and ham[i + 1][0].startswith(no + "."))
         atalar = [
             a
             for a, (ano, ametin) in enumerate(ham[:i])
             if no.startswith(ano + ".") and _ICD_PARANTEZ.search(ametin)
         ]
-        hastalik = ham[atalar[-1]][0] if atalar else (no if icd else None)
+        hastalik = ham[atalar[-1]][0] if atalar else (no if kodlar else None)
         ad = _AD_SONU.split(metin)[0].strip()
         dugumler.append(
             Dugum(
                 no=no,
                 ad=ad,
                 icd=icd,
+                icd_ham=icd_ham,
                 yildiz="*" in _ICD_PARANTEZ_GENIS.sub("", metin),
                 yaprak=yaprak,
                 hastalik=hastalik,

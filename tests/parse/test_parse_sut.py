@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from rxlab.parse.parse_sut import EK4D_DOCX, oku
+from rxlab.parse.parse_sut import EK4D_DOCX, icd_normallestir, oku
 
 _W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 gercek_veri = pytest.mark.skipif(
@@ -85,3 +85,53 @@ def test_oku_gercek_ek4d_sayilar_degismez():
     yapraklar = [d for d in t.dugumler if d.yaprak]
     assert (len(t.satirlar), len(t.dugumler), len(yapraklar)) == (2535, 859, 708)
     assert sum(d.yildiz for d in yapraklar) == 234
+
+
+@pytest.mark.parametrize(
+    ("ham", "beklenen"),
+    [
+        ("C00- C97", "C00-C97"),
+        ("I65 - I70", "I65-I70"),
+        ("E22. 0", "E22.0"),
+        ("G 12.0", "G12.0"),
+        ("I72 ", "I72"),
+        ("N01- N08*", "N01-N08"),
+        ("M07.0*", "M07.0"),
+        ("A17.0†", "A17.0"),
+        ("A31 (Ek: RG-23/05/2026-33262/10-a md. Yürürlük: 04/06/2026 )", "A31"),
+        ("D13.5.1", None),
+        ("G30 ve alt kodlarında endikasyon uyumu aranacaktır.", None),
+    ],
+)
+def test_icd_normallestir_mekanik_duzeltir_kod_degilse_none(ham, beklenen):
+    assert icd_normallestir(ham) == beklenen
+
+
+def test_oku_degisiklik_notu_adi_bosaltmaz(tmp_path):
+    t = _oku(
+        tmp_path,
+        [
+            "4.8.3. (Değişik: RG-28/04/2021-31468/26-b md. Yürürlük:06/05/2021) Reçineler",
+            "1- Bu liste",
+        ],
+    )
+    assert t.dugumler[0].ad == "Reçineler"
+
+
+def test_oku_kod_olmayan_parantez_icd_hamda_kalir(tmp_path):
+    t = _oku(tmp_path, ["1. X (G30 ve alt kodlarında)", "1- Bu liste"])
+    assert (t.dugumler[0].icd, t.dugumler[0].icd_ham) == ([], ["G30 ve alt kodlarında"])
+
+
+@gercek_veri
+def test_oku_gercek_ek4d_ad_bos_degil_icd_kodlari_gecerli():
+    t = oku(EK4D_DOCX, date(2026, 9, 5))
+    assert all(d.ad for d in t.dugumler)
+    assert sum(len(d.icd_ham) for d in t.dugumler) == 8
+    assert [s.icd_ham for s in t.satirlar if s.icd is None] == [
+        ["D13.5.1"],
+        ["G12.1.2"],
+        ["G12.1.3"],
+        ["G12.1.4"],
+        ["G12.1.5"],
+    ]

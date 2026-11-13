@@ -14,9 +14,17 @@
         },
         "icd": {
           "items": {
+            "pattern": "^[A-Z]\\d{2}(\\.\\d{1,2})?(-[A-Z]\\d{2}(\\.\\d{1,2})?)?$",
             "type": "string"
           },
           "title": "Icd",
+          "type": "array"
+        },
+        "icd_ham": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Icd Ham",
           "type": "array"
         },
         "yildiz": {
@@ -47,6 +55,7 @@
         "no",
         "ad",
         "icd",
+        "icd_ham",
         "yildiz",
         "yaprak",
         "hastalik",
@@ -59,8 +68,23 @@
       "additionalProperties": false,
       "properties": {
         "icd": {
-          "title": "Icd",
-          "type": "string"
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]\\d{2}(\\.\\d{1,2})?(-[A-Z]\\d{2}(\\.\\d{1,2})?)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Icd"
+        },
+        "icd_ham": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Icd Ham",
+          "type": "array"
         },
         "ad": {
           "title": "Ad",
@@ -69,6 +93,7 @@
       },
       "required": [
         "icd",
+        "icd_ham",
         "ad"
       ],
       "title": "IcdSatiri",
