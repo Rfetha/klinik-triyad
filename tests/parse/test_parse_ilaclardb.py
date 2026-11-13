@@ -61,7 +61,7 @@ def test_gercek_veri_urun_sayisi_ve_bos_etken_sayilari():
     bos = [u for u in tablo.urunler if not u.etkenler]
     elle = [u for u in tablo.urunler if u.etken_kaynagi == "elle_atc"]
     assert len(bos) + len(elle) == 2137
-    assert len(elle) == 29  # M01AE01 (Brufen, Pedifen dahil)
+    assert len(elle) == 55  # M01AE01 29 (Brufen, Pedifen) + M01AE51 26 (Pedifen Cold & Flu)
 
 
 @gercek_veri
