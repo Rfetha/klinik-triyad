@@ -1,7 +1,7 @@
-"""SUT EK-4/D, EK-4/E (docx) → kural/ek4d.json, ek4e.json (Kart 1.1.a-b).
+"""SUT EK-4/D, EK-4/E (docx) ve EK-4/A (xlsx) → kural/ek4d.json, ek4e.json, ek4a.json (Kart 1.1.a-c).
 
 Kullanım: bash betikler/ek4d_docx.sh && uv run python -m rxlab.parse.parse_sut
-EK-4/E doğrudan SUT ZIP'inden okunur (ZIP güvenilmez veri: açılmaz, yalnız bellekte ayrıştırılır).
+EK-4/E ve EK-4/A doğrudan SUT ZIP'inden okunur (ZIP güvenilmez veri: açılmaz, yalnız bellekte ayrıştırılır).
 """
 
 import hashlib
@@ -15,6 +15,8 @@ from xml.etree import ElementTree
 
 from pydantic import BaseModel
 
+from rxlab.parse.parse_ilaclardb import guc_mg
+from rxlab.sozlesme.ek4a import Ek4aSatiri, Ek4aTablosu
 from rxlab.sozlesme.ek4d import Dugum, Ek4dTablosu, IcdSatiri
 from rxlab.sozlesme.ek4e import Ek4eElle, Ek4eSatiri, Ek4eTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
@@ -30,6 +32,8 @@ EK4E_UYE = (
     + "EK-4E SİSTEMİK ANTİMİKROBİK VE DİĞER İLAÇLARIN REÇETELEME KURALLARI LİSTESİ.docx"
 )
 EK4E_SHA256 = "6cafffd0278c99d119bd64f43ee2359b029c897bb2c66efde48e6c358cf33009"
+EK4A_UYE = _EK4_DIZINI + "EK-4A BEDELİ ÖDENECEK İLAÇLAR LİSTESİ.xlsx"
+EK4A_SHA256 = "927918fa6c7459c27bc01619722a9ee6f69cf6eb49ccb7d620534788b453935a"
 
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 # Why: "9.2.1. 6-Merkaptopürin" numarası 9.2.1'dir; devam eden rakam grubunu "." ya da boşluk ya da harf izlemeli
@@ -318,6 +322,83 @@ def oku_ek4e(zip_yolu: Path, elle: Ek4eElle, kural_surum_tarihi: date) -> Ek4eTa
     )
 
 
+# --- EK-4/A (Kart 1.1.c) ---
+
+_X = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def _xlsx_satirlari(xlsx: bytes) -> list[dict[str, str]]:
+    """İlk sayfanın her satırı {sütun harfi: metin}; boş hücre yok. Sütun harfi sayfa düzenine bağlıdır."""
+    with zipfile.ZipFile(io.BytesIO(xlsx)) as z:
+        metinler = [
+            "".join(t.text or "" for t in si.iter(f"{_X}t"))
+            for si in ElementTree.fromstring(z.read("xl/sharedStrings.xml")).iter(
+                f"{_X}si"
+            )
+        ]
+        satirlar = []
+        with z.open("xl/worksheets/sheet1.xml") as sayfa:
+            for _, oge in ElementTree.iterparse(sayfa):
+                if oge.tag != f"{_X}row":
+                    continue
+                satir = {}
+                for hucre in oge.iter(f"{_X}c"):
+                    deger = hucre.find(f"{_X}v")
+                    if deger is not None and deger.text is not None:
+                        sutun = re.match(r"[A-Z]+", hucre.get("r", "")).group()
+                        satir[sutun] = (
+                            metinler[int(deger.text)]
+                            if hucre.get("t") == "s"
+                            else deger.text
+                        )
+                satirlar.append(satir)
+                oge.clear()
+    return satirlar
+
+
+def _sade(metin: str | None) -> str | None:
+    return " ".join((metin or "").split()) or None
+
+
+def ek4a_satirlari(xlsx: bytes) -> tuple[list[Ek4aSatiri], int]:
+    """(barkodlu satırlar, ham satır sayısı). Barkodlu: B sütunu rakamdan oluşur (başlık, majistral, dipnot atılır)."""
+    ham = _xlsx_satirlari(xlsx)
+    satirlar = []
+    for h in ham:
+        barkod = (h.get("B") or "").strip()
+        if not barkod.isdigit():
+            continue
+        ad = _sade(h.get("C")) or ""
+        satirlar.append(
+            Ek4aSatiri(
+                kamu_no=h["A"].strip(),
+                barkod=int(barkod),
+                ad=ad,
+                guc_mg=guc_mg(ad),
+                eski_barkodlar=[int(b) for b in (h.get("D") or "").split()],
+                giris=_sade(h.get("G")),
+                aktiflenme=_sade(h.get("H")),
+                pasiflenme=_sade(h.get("I")),
+            )
+        )
+    return satirlar, len(ham)
+
+
+def oku_ek4a(zip_yolu: Path, kural_surum_tarihi: date) -> Ek4aTablosu:
+    satirlar, _ = ek4a_satirlari(_zip_uyesi(zip_yolu, EK4A_UYE, EK4A_SHA256))
+    ust = TabloUstVeri(
+        tablo="ek4a",
+        kaynak=(
+            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/A (kaynak/sut/KAYNAK.txt); "
+            "RG 02/10/2026-33388/6 md. (xlsx dipnotu): tarihsiz ilaçlar yayım tarihinde, "
+            "giriş tarihi (*) olanlar 10/10/2026'da yürürlüğe girer"
+        ),
+        kural_surum_tarihi=kural_surum_tarihi,
+        gecerlilik_son=None,
+    )
+    return Ek4aTablosu(ust=ust, satirlar=satirlar)
+
+
 def _yaz(yol: Path, model: BaseModel) -> None:
     yol.write_text(
         json.dumps(model.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
@@ -330,6 +411,7 @@ def main() -> None:
         (KOK / "kural" / "ek4e_elle.json").read_text(encoding="utf-8")
     )
     _yaz(KOK / "kural" / "ek4e.json", oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5)))
+    _yaz(KOK / "kural" / "ek4a.json", oku_ek4a(SUT_ZIP, date(2026, 10, 2)))
     tablo = oku(EK4D_DOCX, date(2026, 9, 5))
     (KOK / "kural" / "ek4d.json").write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",

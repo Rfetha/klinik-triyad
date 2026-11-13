@@ -25,7 +25,7 @@ def _etkenler(ham: str | None) -> list[str]:
     return [e.strip() for e in _AYIRAC.split(ham) if e.strip()]
 
 
-def _guc_mg(ad: str) -> float | None:
+def guc_mg(ad: str) -> float | None:
     eslesme = _GUC.search(ad.upper())
     return float(eslesme.group(1).replace(",", ".")) if eslesme else None
 
@@ -56,7 +56,7 @@ def oku(ilac_json: Path, atc_elle: Path) -> IlacKimlikTablosu:
                 etken_kaynagi=kaynagi,
                 atc=bilgi["ATC Kodu"],
                 barkod=bilgi["Barkod"],
-                guc_mg=_guc_mg(bilgi["İlaç Adı"]),
+                guc_mg=guc_mg(bilgi["İlaç Adı"]),
             )
         )
     ust = TabloUstVeri(
