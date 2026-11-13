@@ -14,7 +14,7 @@ def test_sema_dosyasi_modelden_uretilenle_ayni(ad):
     assert dosya.read_text(encoding="utf-8") == sema_metni(SEMALAR[ad])
 
 
-def test_ornekler_dort_semanin_hepsini_kapsar():
+def test_ornekler_butun_semalari_kapsar():
     assert {p.name.split(".")[0] for p in ORNEK_DOSYALARI} == set(SEMALAR)
 
 

@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    },
+    "Urun": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "ad_normal": {
+          "title": "Ad Normal",
+          "type": "string"
+        },
+        "etkenler": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Etkenler",
+          "type": "array"
+        },
+        "etken_kaynagi": {
+          "enum": [
+            "ilaclardb",
+            "elle_atc",
+            "yok"
+          ],
+          "title": "Etken Kaynagi",
+          "type": "string"
+        },
+        "atc": {
+          "title": "Atc",
+          "type": "string"
+        },
+        "barkod": {
+          "title": "Barkod",
+          "type": "integer"
+        },
+        "guc_mg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Guc Mg"
+        }
+      },
+      "required": [
+        "ad",
+        "ad_normal",
+        "etkenler",
+        "etken_kaynagi",
+        "atc",
+        "barkod",
+        "guc_mg"
+      ],
+      "title": "Urun",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "urunler": {
+      "items": {
+        "$ref": "#/$defs/Urun"
+      },
+      "title": "Urunler",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "urunler"
+  ],
+  "title": "IlacKimlikTablosu",
+  "type": "object"
+}
