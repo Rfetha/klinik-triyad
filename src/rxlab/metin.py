@@ -16,6 +16,6 @@ def _kucult(metin: str) -> str:
 
 
 def normalize_ad(metin: str) -> str:
-    sozcukler = re.findall(r"[^\W\d_]+", _kucult(metin))
-    # Why: veri büyük harfli ASCII ("FILM" → "fılm"); atılan sözcükler ı→i katlanarak karşılaştırılır
-    return " ".join(s for s in sozcukler if s.replace("ı", "i") not in _ATILAN)
+    sozcukler = re.findall(r"[^\W\d_]+", _kucult(metin).replace("ı", "i"))
+    # Why: veri büyük harfli ASCII ("GLIFOR" → "glıfor"); eşleşme için ı→i katlanır
+    return " ".join(s for s in sozcukler if s not in _ATILAN)

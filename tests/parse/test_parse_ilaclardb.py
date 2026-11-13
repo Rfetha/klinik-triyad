@@ -76,8 +76,7 @@ def test_gercek_veri_sekiz_test_markasindan_alti_etkenli():
         "pedifen",
     ]
     bulunan = {
-        m: [u for u in tablo.urunler if u.ad_normal.split()[0].replace("ı", "i") == m]
-        for m in markalar
+        m: [u for u in tablo.urunler if u.ad_normal.split()[0] == m] for m in markalar
     }
     etkenli = {m for m, us in bulunan.items() if any(u.etkenler for u in us)}
     assert (
