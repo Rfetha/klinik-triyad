@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "EtkenSpektrumu": {
+      "additionalProperties": false,
+      "description": "sira: dardan genişe etken madde adları (normalize_ad biçimi). Listede olmayan ilaç karşılaştırılmaz.",
+      "properties": {
+        "etken": {
+          "title": "Etken",
+          "type": "string"
+        },
+        "sira": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sira",
+          "type": "array"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        }
+      },
+      "required": [
+        "etken",
+        "sira",
+        "kaynak"
+      ],
+      "title": "EtkenSpektrumu",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "etkenler": {
+      "items": {
+        "$ref": "#/$defs/EtkenSpektrumu"
+      },
+      "title": "Etkenler",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "etkenler"
+  ],
+  "title": "SpektrumTablosu",
+  "type": "object"
+}

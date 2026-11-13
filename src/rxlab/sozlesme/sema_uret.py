@@ -9,6 +9,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from rxlab.sozlesme.arac_cikti import AracCiktisi
+from rxlab.sozlesme.beklenen_direnc import BeklenenDirencTablosu
 from rxlab.sozlesme.ek4a import Ek4aTablosu
 from rxlab.sozlesme.ek4d import Ek4dTablosu
 from rxlab.sozlesme.ek4d_atc import (
@@ -17,11 +18,14 @@ from rxlab.sozlesme.ek4d_atc import (
     SinifEslemeTaslagi,
 )
 from rxlab.sozlesme.ek4e import Ek4eTablosu
+from rxlab.sozlesme.eucast import EucastTablosu
+from rxlab.sozlesme.eucast_ad_esleme import AdEslemeTablosu
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.okuma import Okuma
 from rxlab.sozlesme.ozarda import OzardaTablosu
+from rxlab.sozlesme.spektrum import SpektrumTablosu
 
 SEMA_DIZINI = Path(__file__).resolve().parents[3] / "sema"
 SEMALAR: dict[str, type[BaseModel]] = {
@@ -37,6 +41,10 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "ek4e": Ek4eTablosu,
     "ek4a": Ek4aTablosu,
     "ozarda": OzardaTablosu,
+    "spektrum_tablosu": SpektrumTablosu,
+    "eucast": EucastTablosu,
+    "eucast_ad_esleme": AdEslemeTablosu,
+    "beklenen_direnc_elle": BeklenenDirencTablosu,
 }
 
 

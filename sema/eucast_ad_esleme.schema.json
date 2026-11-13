@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "AdEsleme": {
+      "additionalProperties": false,
+      "description": "etken_yok: ilaclardb'de ürün var ama etken alanı boş (K55); urun_yok: bu ATC'li ürün yok;\nsupheli: ürünlerin etken alanı ATC ile tutarsız; atc_belirsiz: ATC kararlaştırılamadı.",
+      "properties": {
+        "eucast_ad": {
+          "title": "Eucast Ad",
+          "type": "string"
+        },
+        "atc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Atc"
+        },
+        "ilaclardb_etkenler": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ilaclardb Etkenler",
+          "type": "array"
+        },
+        "durum": {
+          "enum": [
+            "tek_etken",
+            "etken_yok",
+            "urun_yok",
+            "supheli",
+            "atc_belirsiz"
+          ],
+          "title": "Durum",
+          "type": "string"
+        }
+      },
+      "required": [
+        "eucast_ad",
+        "atc",
+        "ilaclardb_etkenler",
+        "durum"
+      ],
+      "title": "AdEsleme",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "esleme": {
+      "items": {
+        "$ref": "#/$defs/AdEsleme"
+      },
+      "title": "Esleme",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "esleme"
+  ],
+  "title": "AdEslemeTablosu",
+  "type": "object"
+}
