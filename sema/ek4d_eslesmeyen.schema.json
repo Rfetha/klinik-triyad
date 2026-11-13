@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "Eslesmeyen": {
+      "additionalProperties": false,
+      "properties": {
+        "no": {
+          "title": "No",
+          "type": "string"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "neden": {
+          "enum": [
+            "etken_bulunamadi",
+            "sinif_eslemesi_yok"
+          ],
+          "title": "Neden",
+          "type": "string"
+        }
+      },
+      "required": [
+        "no",
+        "ad",
+        "neden"
+      ],
+      "title": "Eslesmeyen",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "eslesmeyenler": {
+      "items": {
+        "$ref": "#/$defs/Eslesmeyen"
+      },
+      "title": "Eslesmeyenler",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "eslesmeyenler"
+  ],
+  "title": "Ek4dEslesmeyenTablosu",
+  "type": "object"
+}

@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "SinifSatiri": {
+      "additionalProperties": false,
+      "properties": {
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "atc_onekleri": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Atc Onekleri",
+          "type": "array"
+        },
+        "gerekce": {
+          "title": "Gerekce",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ad",
+        "atc_onekleri",
+        "gerekce"
+      ],
+      "title": "SinifSatiri",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Elle sınıf eşlemesi; onay_tarihi None iken taslaktır, kullanıcı onayı bekler.",
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "onay_tarihi": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Onay Tarihi"
+    },
+    "satirlar": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SinifSatiri"
+      },
+      "title": "Satirlar",
+      "type": "object"
+    }
+  },
+  "required": [
+    "ust",
+    "onay_tarihi",
+    "satirlar"
+  ],
+  "title": "SinifEslemeTaslagi",
+  "type": "object"
+}

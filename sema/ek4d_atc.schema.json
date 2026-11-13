@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "AtcBagi": {
+      "additionalProperties": false,
+      "description": "Etken yaprağında atc tam ATC kodlarıdır; sınıf yaprağında ATC öneklerdir.",
+      "properties": {
+        "no": {
+          "title": "No",
+          "type": "string"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "atc": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Atc",
+          "type": "array"
+        },
+        "yontem": {
+          "enum": [
+            "tam",
+            "onek6",
+            "sinif_otomatik",
+            "sinif_elle"
+          ],
+          "title": "Yontem",
+          "type": "string"
+        }
+      },
+      "required": [
+        "no",
+        "ad",
+        "atc",
+        "yontem"
+      ],
+      "title": "AtcBagi",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "baglar": {
+      "items": {
+        "$ref": "#/$defs/AtcBagi"
+      },
+      "title": "Baglar",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "baglar"
+  ],
+  "title": "Ek4dAtcTablosu",
+  "type": "object"
+}

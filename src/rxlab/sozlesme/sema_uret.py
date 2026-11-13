@@ -10,6 +10,11 @@ from pydantic import BaseModel
 
 from rxlab.sozlesme.arac_cikti import AracCiktisi
 from rxlab.sozlesme.ek4d import Ek4dTablosu
+from rxlab.sozlesme.ek4d_atc import (
+    Ek4dAtcTablosu,
+    Ek4dEslesmeyenTablosu,
+    SinifEslemeTaslagi,
+)
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
@@ -23,6 +28,9 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "arac_cikti": AracCiktisi,
     "ilac_kimlik": IlacKimlikTablosu,
     "ek4d": Ek4dTablosu,
+    "ek4d_atc": Ek4dAtcTablosu,
+    "ek4d_eslesmeyen": Ek4dEslesmeyenTablosu,
+    "sinif_esleme_ek4d": SinifEslemeTaslagi,
 }
 
 
