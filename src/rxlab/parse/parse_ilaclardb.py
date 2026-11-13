@@ -14,13 +14,15 @@ from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KOK = Path(__file__).resolve().parents[3]
 KAYNAK_DIZINI = KOK / "kaynak" / "ilaclardb"
+# Why: virgül yalnız ardından harf geliyorsa ayırır; "6B, 7F" ve "2,4-D" bölünmez
+_AYIRAC = re.compile(r"\+|,(?=\s*[^\W\d_])")
 _GUC = re.compile(r"(\d+(?:[.,]\d+)?)\s*MG\b")
 
 
 def _etkenler(ham: str | None) -> list[str]:
     if not ham or "bulunamadı" in ham:
         return []
-    return [e.strip() for e in re.split(r"[+,]", ham) if e.strip()]
+    return [e.strip() for e in _AYIRAC.split(ham) if e.strip()]
 
 
 def _guc_mg(ad: str) -> float | None:

@@ -39,16 +39,18 @@ def test_oku_etken_ayrilir_elle_tablo_bos_etkeni_doldurur(tmp_path):
         _kayit("A 850 MG TABLET", "Amoksisilin, Klavulanik Asit", "J01CR02"),
         _kayit("B 400,5 MG TABLET", "Etken maddesi bilgisi bulunamadı.", "M01AE01"),
         _kayit("C SURUP", None, "X00XX00"),
+        _kayit("D", "Serotip 6B, 7F, 9V+2,4-D", "J07AL02"),
     ]
     elle = {"M01AE01": {"etkenler": ["ibuprofen"]}}
     tablo = _kur(tmp_path, kayitlar, elle)
-    a, b, c = tablo.urunler
+    a, b, c, d = tablo.urunler
     assert (a.etkenler, a.etken_kaynagi) == (
         ["Amoksisilin", "Klavulanik Asit"],
         "ilaclardb",
     )
     assert (b.etkenler, b.etken_kaynagi, b.guc_mg) == (["ibuprofen"], "elle_atc", 400.5)
     assert (c.etkenler, c.etken_kaynagi, c.guc_mg) == ([], "yok", None)
+    assert d.etkenler == ["Serotip 6B, 7F, 9V", "2,4-D"]
     assert str(tablo.ust.kural_surum_tarihi) == "2026-10-12"
 
 
