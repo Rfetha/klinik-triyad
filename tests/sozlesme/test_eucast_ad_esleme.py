@@ -44,5 +44,5 @@ def test_esleme_siprofloksasin_ve_nitrofurantoin_ilaclardb_etkenine_baglanir(tab
     assert by["Nitrofurantoin"].ilaclardb_etkenler == ["Nitrofurantoin"]
 
 
-def test_esleme_atc_belirsiz_satirin_atcsi_dolu(tablo):
+def test_esleme_her_satirin_atcsi_dolu(tablo):
     assert all(e.atc for e in tablo.esleme)

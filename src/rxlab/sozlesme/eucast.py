@@ -36,8 +36,9 @@ class MicSinir(Sozlesme):
     @model_validator(mode="after")
     def _durum_alan_tutarli(self):
         sayili = self.durum in ("sayisal", "parantez")
-        if sayili != (self.s_en_fazla is not None and self.r_den_buyuk is not None) or (
-            not sayili and (self.s_en_fazla is not None or self.r_den_buyuk is not None)
+        if (self.s_en_fazla is not None, self.r_den_buyuk is not None) != (
+            sayili,
+            sayili,
         ):
             raise ValueError(
                 f"{self.sayfa}!{self.satir}: durum {self.durum} sayı alanlarıyla tutarsız"
