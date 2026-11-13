@@ -78,8 +78,8 @@ Tablo: "Maximum score 9" (s. 404). Alıntı: "TTR <60% in patient receiving VKA"
 **CHA₂DS₂-VA (sürüm: ESC 2024)**
 - Bileşenler ve puanlar: §1.1 tablosu (C 1, H 1, A≥75 2, D 1, S 2, V 1, A 65-74 1). Cinsiyet puanı yok.
 - Eşik ≥2: "OAK önerilir" (§1.2, Recommendation Table 6, I / C, s. 3342). AF + antikoagülan yok + skor ≥2 → UYAR bulgusu bu satıra dayanır.
-- Skor = 1: "düşünülmelidir" (IIa / C). Bulgu şiddeti ya da UYAR üretilip üretilmeyeceği **kılavuzda belirtilmemiş**; ayrıca karar gerekir (kullanıcıya sorulacak).
-- Skor 0: kılavuzda belirtilmemiş (bkz. §1.2).
+- Skor = 1: "düşünülmelidir" (IIa / C). Bulgu şiddeti **kılavuzda belirtilmemiş**; karar: UYAR, gerekçede IIa (kullanıcı 2026-11-13, K57).
+- Skor 0: kılavuzda belirtilmemiş (bkz. §1.2); karar: bulgu yok, ONAYLA (kullanıcı 2026-11-13, K57).
 - Hipertrofik KMP / amiloidoz: skordan bağımsız OAK (I / B); araç bu istisnayı uygulayacaksa bu satıra dayanır.
 - Eksik bileşen: kılavuzda belirtilmemiş; {var, yok} denemesi planın yöntemidir (kart 1.2.j).
 
