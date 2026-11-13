@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "Ek4eSatiri": {
+      "additionalProperties": false,
+      "properties": {
+        "sira": {
+          "title": "Sira",
+          "type": "integer"
+        },
+        "bolum": {
+          "title": "Bolum",
+          "type": "string"
+        },
+        "no": {
+          "title": "No",
+          "type": "string"
+        },
+        "ilac": {
+          "title": "Ilac",
+          "type": "string"
+        },
+        "ham_kural": {
+          "title": "Ham Kural",
+          "type": "string"
+        },
+        "gecerli": {
+          "title": "Gecerli",
+          "type": "boolean"
+        },
+        "kodlar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kodlar",
+          "type": "array"
+        },
+        "branslar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Branslar",
+          "type": "array"
+        },
+        "rapor_gerekli": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rapor Gerekli"
+        },
+        "ek_kosul": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ek Kosul"
+        },
+        "serbest_metin": {
+          "title": "Serbest Metin",
+          "type": "boolean"
+        },
+        "devret": {
+          "title": "Devret",
+          "type": "boolean"
+        },
+        "yapilandirildi": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Yapilandirildi"
+        }
+      },
+      "required": [
+        "sira",
+        "bolum",
+        "no",
+        "ilac",
+        "ham_kural",
+        "gecerli",
+        "kodlar",
+        "branslar",
+        "rapor_gerekli",
+        "ek_kosul",
+        "serbest_metin",
+        "devret",
+        "yapilandirildi"
+      ],
+      "title": "Ek4eSatiri",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "kod_tanimlari": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Kod Tanimlari",
+      "type": "object"
+    },
+    "satirlar": {
+      "items": {
+        "$ref": "#/$defs/Ek4eSatiri"
+      },
+      "title": "Satirlar",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "kod_tanimlari",
+    "satirlar"
+  ],
+  "title": "Ek4eTablosu",
+  "type": "object"
+}

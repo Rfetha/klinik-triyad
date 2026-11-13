@@ -9,12 +9,14 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from rxlab.sozlesme.arac_cikti import AracCiktisi
+from rxlab.sozlesme.ek4a import Ek4aTablosu
 from rxlab.sozlesme.ek4d import Ek4dTablosu
 from rxlab.sozlesme.ek4d_atc import (
     Ek4dAtcTablosu,
     Ek4dEslesmeyenTablosu,
     SinifEslemeTaslagi,
 )
+from rxlab.sozlesme.ek4e import Ek4eTablosu
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
@@ -31,6 +33,8 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "ek4d_atc": Ek4dAtcTablosu,
     "ek4d_eslesmeyen": Ek4dEslesmeyenTablosu,
     "sinif_esleme_ek4d": SinifEslemeTaslagi,
+    "ek4e": Ek4eTablosu,
+    "ek4a": Ek4aTablosu,
 }
 
 

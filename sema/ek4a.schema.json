@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "Ek4aSatiri": {
+      "additionalProperties": false,
+      "properties": {
+        "kamu_no": {
+          "title": "Kamu No",
+          "type": "string"
+        },
+        "barkod": {
+          "title": "Barkod",
+          "type": "integer"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "guc_mg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Guc Mg"
+        },
+        "eski_barkodlar": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Eski Barkodlar",
+          "type": "array"
+        },
+        "giris": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Giris"
+        },
+        "aktiflenme": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Aktiflenme"
+        },
+        "pasiflenme": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pasiflenme"
+        }
+      },
+      "required": [
+        "kamu_no",
+        "barkod",
+        "ad",
+        "guc_mg",
+        "eski_barkodlar",
+        "giris",
+        "aktiflenme",
+        "pasiflenme"
+      ],
+      "title": "Ek4aSatiri",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "satirlar": {
+      "items": {
+        "$ref": "#/$defs/Ek4aSatiri"
+      },
+      "title": "Satirlar",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "satirlar"
+  ],
+  "title": "Ek4aTablosu",
+  "type": "object"
+}
