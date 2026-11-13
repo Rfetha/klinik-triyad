@@ -127,7 +127,10 @@ def indir(
                     "url",
                 )
             }
+            tarih = h.get("kub_tarihi")
             kayit.update(
+                # Why: kullanıcı kararı 2026-11-13, 2015 öncesi KÜB indirilir ama işaretlenir
+                eski_2015_oncesi=tarih < "2015" if tarih else None,
                 dosya=yol.name,
                 sha256=hashlib.sha256(veri).hexdigest(),
                 bayt=len(veri),

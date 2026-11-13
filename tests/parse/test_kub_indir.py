@@ -57,6 +57,7 @@ def test_indir_basarili_manifest_ve_sha256(tmp_path):
     sayim, m = _calistir(tmp_path, lambda r: httpx.Response(200, content=PDF), OK)
     assert sayim == {"indirilen": 1, "atlanan": 0, "basarisiz": 0}
     assert m["indirilen"][0]["sha256"] == hashlib.sha256(PDF).hexdigest()
+    assert m["indirilen"][0]["eski_2015_oncesi"] is False
     assert (tmp_path / "pdf" / m["indirilen"][0]["dosya"]).read_bytes() == PDF
 
 
