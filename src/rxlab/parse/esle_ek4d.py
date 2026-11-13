@@ -1,8 +1,8 @@
 """EK-4/D ilaç yapraklarını ilaclardb ATC'sine bağlar (Kart 1.1.e, 1.1.f).
 
 Kullanım: uv run python -m rxlab.parse.esle_ek4d
-Etken yaprağı: etken adı tam, olmazsa ilk 6 harf. Sınıf yaprağı: elle taslak, olmazsa
-ilaclardb kategori adı eşleşmesi.
+Sıra: elle taslak satırı (doluysa, kullanıcı kararı) → tam (ad, etken sözcükleriyle başlar)
+→ onek6 (6 harf önekini yalnız tek etken taşıyorsa). Başka bir şey otomatik bağlanmaz.
 """
 
 import json
@@ -22,8 +22,13 @@ from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 
 KOK = Path(__file__).resolve().parents[3]
 ONEK_UZUNLUGU = 6
-EN_KISA_ANAHTAR = 5  # Why: 5 harften kısa önek (ör. "dapson") rastgele etkenlere uyar
-_KAYNAK = "SUT EK-4/D (kural/ek4d.json) + ilaclardb (kural/ilac_kimlik.json)"
+EN_KISA_ANAHTAR = (
+    5  # Why: 5 harften kısa ad (ör. "dapson") önekle rastgele etkenlere uyar
+)
+_KAYNAK = (
+    "SUT EK-4/D (kural/ek4d.json) + ilaclardb (kural/ilac_kimlik.json); "
+    "sürüm tarihi EK-4/D'ninkidir"
+)
 
 
 def _anahtar(ad: str) -> str:
@@ -31,40 +36,39 @@ def _anahtar(ad: str) -> str:
 
 
 def etken_indeksi(ilac: IlacKimlikTablosu) -> dict[str, set[str]]:
-    """Normalleşmiş etken adı → o etkeni taşıyan ürünlerin ATC kodları."""
+    """Normalleşmiş etken adı (sözcükler boşlukla) → o etkeni taşıyan ürünlerin ATC kodları."""
     indeks: dict[str, set[str]] = defaultdict(set)
     for urun in ilac.urunler:
         for etken in urun.etkenler:
-            indeks[_anahtar(etken)].add(urun.atc)
-    return indeks
-
-
-def kategori_indeksi(ham_ilaclar: list[dict]) -> dict[str, set[str]]:
-    """Normalleşmiş kategori adı (5 düzeyin hepsi) → ürünlerin 4 karakterli ATC önekleri."""
-    indeks: dict[str, set[str]] = defaultdict(set)
-    for kayit in ham_ilaclar:
-        atc = kayit["İlaç Bilgisi"]["ATC Kodu"][:4]
-        for i in range(1, 6):
-            ad = kayit["Kategori Bilgisi"].get(f"Category_{i}")
-            if ad and ad != "Yok":
-                indeks[_anahtar(ad)].add(atc)
+            indeks[normalize_ad(etken)].add(urun.atc)
     return indeks
 
 
 def etken_esle(
     ad: str, indeks: dict[str, set[str]]
-) -> tuple[str, list[str], list[str]] | None:
-    """(yontem, atc, aday etken anahtarları); eşleşme yoksa None."""
+) -> tuple[str, list[str], list[str]] | str:
+    """(yontem, atc, aday etkenler) ya da eşleşmeme nedeni (metin)."""
+    sozcukler = normalize_ad(ad).split()
+    # Why: tuz/biçim eki ("hcl", "sodyum") addan sonra gelebilir; baştan sözcük sözcük karşılaştırılır
+    tam = sorted(
+        e for e in indeks if e.split()[: len(sozcukler)] == sozcukler and sozcukler
+    )
+    if tam:
+        return "tam", _atc(tam, indeks), tam
     anahtar = _anahtar(ad)
-    if anahtar in indeks:
-        return "tam", sorted(indeks[anahtar]), [anahtar]
     if len(anahtar) < EN_KISA_ANAHTAR:
-        return None
+        return "etken adı çok kısa"
     onek = anahtar[:ONEK_UZUNLUGU]
-    adaylar = sorted(e for e in indeks if e.startswith(onek))
+    adaylar = sorted(e for e in indeks if "".join(e.split()).startswith(onek))
     if not adaylar:
-        return None
-    return "onek6", sorted(set().union(*(indeks[e] for e in adaylar))), adaylar
+        return "ilaclardb'de etken yok"
+    if len({"".join(e.split()) for e in adaylar}) > 1:
+        return "çoklu aday: " + ", ".join(adaylar)
+    return "onek6", _atc(adaylar, indeks), adaylar
+
+
+def _atc(etkenler: list[str], indeks: dict[str, set[str]]) -> list[str]:
+    return sorted(set().union(*(indeks[e] for e in etkenler)))
 
 
 def ilac_yapraklari(ek4d: Ek4dTablosu) -> list[Dugum]:
@@ -72,38 +76,28 @@ def ilac_yapraklari(ek4d: Ek4dTablosu) -> list[Dugum]:
 
 
 def esle(
-    ek4d: Ek4dTablosu,
-    ilac: IlacKimlikTablosu,
-    kategoriler: dict[str, set[str]],
-    taslak: SinifEslemeTaslagi,
+    ek4d: Ek4dTablosu, ilac: IlacKimlikTablosu, taslak: SinifEslemeTaslagi
 ) -> tuple[Ek4dAtcTablosu, Ek4dEslesmeyenTablosu]:
     etkenler = etken_indeksi(ilac)
     baglar: list[AtcBagi] = []
     eslesmeyenler: list[Eslesmeyen] = []
     for yaprak in ilac_yapraklari(ek4d):
-        if yaprak.sinif:
-            satir = taslak.satirlar.get(yaprak.no)
-            if (
-                satir and satir.atc_onekleri
-            ):  # Why: elle karar sezgisel kategori eşlemesinden önce gelir
-                sonuc = ("sinif_elle", sorted(satir.atc_onekleri))
-            elif _anahtar(yaprak.ad) in kategoriler:
-                sonuc = ("sinif_otomatik", sorted(kategoriler[_anahtar(yaprak.ad)]))
-            else:
-                sonuc = None
-            neden = "sinif_eslemesi_yok"
+        satir = taslak.satirlar.get(yaprak.no)
+        if (
+            satir and satir.atc_onekleri
+        ):  # Why: elle karar otomatik eşleşmeden önce gelir
+            yontem, atc = "elle", sorted(satir.atc_onekleri)
         else:
-            bulunan = etken_esle(yaprak.ad, etkenler)
-            sonuc = bulunan[:2] if bulunan else None
-            neden = "etken_bulunamadi"
-        if sonuc:
-            baglar.append(
-                AtcBagi(no=yaprak.no, ad=yaprak.ad, atc=sonuc[1], yontem=sonuc[0])
-            )
-        else:
-            eslesmeyenler.append(Eslesmeyen(no=yaprak.no, ad=yaprak.ad, neden=neden))
-    kaynak = f"{_KAYNAK}; sürüm tarihi EK-4/D'ninkidir"
-    ust = ek4d.ust.model_copy(update={"kaynak": kaynak})
+            sonuc = etken_esle(yaprak.ad, etkenler)
+            if isinstance(sonuc, str):
+                neden = satir.gerekce if satir else f"taslak satırı yok ({sonuc})"
+                eslesmeyenler.append(
+                    Eslesmeyen(no=yaprak.no, ad=yaprak.ad, neden=neden)
+                )
+                continue
+            yontem, atc, _ = sonuc
+        baglar.append(AtcBagi(no=yaprak.no, ad=yaprak.ad, atc=atc, yontem=yontem))
+    ust = ek4d.ust.model_copy(update={"kaynak": _KAYNAK})
     return (
         Ek4dAtcTablosu(ust=ust.model_copy(update={"tablo": "ek4d_atc"}), baglar=baglar),
         Ek4dEslesmeyenTablosu(
@@ -126,9 +120,6 @@ def main() -> None:
         Ek4dTablosu.model_validate_json((kural / "ek4d.json").read_text("utf-8")),
         IlacKimlikTablosu.model_validate_json(
             (kural / "ilac_kimlik.json").read_text("utf-8")
-        ),
-        kategori_indeksi(
-            json.loads((KOK / "kaynak/ilaclardb/ilac.json").read_text("utf-8"))
         ),
         SinifEslemeTaslagi.model_validate_json(
             (kural / "sinif_esleme_ek4d.json").read_text("utf-8")

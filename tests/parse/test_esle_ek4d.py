@@ -1,7 +1,4 @@
-import json
 from datetime import date
-
-import pytest
 
 from rxlab.parse.esle_ek4d import (
     KOK,
@@ -9,7 +6,6 @@ from rxlab.parse.esle_ek4d import (
     etken_esle,
     etken_indeksi,
     ilac_yapraklari,
-    kategori_indeksi,
 )
 from rxlab.sozlesme.ek4d import Dugum, Ek4dTablosu
 from rxlab.sozlesme.ek4d_atc import (
@@ -22,11 +18,6 @@ from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu, Urun
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KURAL = KOK / "kural"
-ILAC_JSON = KOK / "kaynak" / "ilaclardb" / "ilac.json"
-gercek_veri = pytest.mark.skipif(
-    not ILAC_JSON.exists(),
-    reason="kaynak/ilaclardb git dışı; betikler/indir_ilaclardb.sh ile indirilir",
-)
 UST = TabloUstVeri(
     tablo="x", kaynak="k", kural_surum_tarihi=date(2026, 9, 5), gecerlilik_son=None
 )
@@ -54,11 +45,12 @@ def _dugum(no, ad, sinif=False, icd=()):
 ILAC = IlacKimlikTablosu(
     ust=UST,
     urunler=[
-        _urun(["Levofloksasin"], "J01MA12"),
+        _urun(["Levofloksasin Hemihidrat"], "J01MA12"),
         _urun(["Biperiden HCl"], "N04AA02"),
-        _urun(["Trimetoprim"], "J01EA01"),
         _urun(["Trimetoprim"], "J01EE01"),
         _urun(["Trimetazidin Dihidroklorür"], "C01EB15"),
+        _urun(["Digoksin"], "C01AA05"),
+        _urun(["Lamotrijin"], "N03AX09"),
     ],
 )
 
@@ -68,87 +60,69 @@ def _taslak(**satirlar):
         ust=UST,
         onay_tarihi=None,
         satirlar={
-            no: SinifSatiri(ad="a", atc_onekleri=onek, gerekce="g")
+            no: SinifSatiri(ad="a", tur="sinif", atc_onekleri=onek, gerekce="g")
             for no, onek in satirlar.items()
         },
     )
 
 
-def test_etken_esle_tam_ad_tam_eslesir():
-    assert etken_esle("LEVOFLOKSASİN", etken_indeksi(ILAC)) == (
-        "tam", ["J01MA12"], ["levofloksasin"],
-    )  # fmt: skip
+def _ek4d(*dugumler):
+    return Ek4dTablosu(ust=UST, satirlar=[], dugumler=list(dugumler))
 
 
-def test_etken_esle_ilk_alti_harf_onek_eslesir():
-    yontem, atc, adaylar = etken_esle("Biperiden", etken_indeksi(ILAC))
-    assert (yontem, atc, adaylar) == ("onek6", ["N04AA02"], ["biperidenhcl"])
+def test_etken_esle_tuz_eki_sozcuk_sinirinda_tam_sayilir():
+    yontem, atc, adaylar = etken_esle("Levofloksasin", etken_indeksi(ILAC))
+    assert (yontem, atc, adaylar) == ("tam", ["J01MA12"], ["levofloksasin hemihidrat"])
 
 
-def test_etken_esle_ayni_oneki_tasiyan_farkli_etkenler_coklu_aday_verir():
-    # Why: yanlış pozitif riski; çağıran adaylar >1 ise işaretler
-    _, _, adaylar = etken_esle("Trimetazidin", etken_indeksi(ILAC))
-    assert adaylar == ["trimetazidindihidroklorür", "trimetoprim"]
+def test_etken_esle_yazim_varyanti_turkce_harf_katlanarak_eslesir():
+    assert etken_esle("Trimetazidin Dihidroklorür", etken_indeksi(ILAC))[0] == "tam"
 
 
-def test_etken_esle_bes_harften_kisa_anahtar_onekle_eslesmez():
-    assert etken_esle("Levo", etken_indeksi(ILAC)) is None
+def test_etken_esle_tek_aday_alti_harf_oneki_eslesir():
+    yontem, atc, _ = etken_esle("Lamotrigin", etken_indeksi(ILAC))
+    assert (yontem, atc) == ("onek6", ["N03AX09"])
 
 
-def test_esle_sinif_yapragi_elle_taslak_kategori_eslesmesinden_once_gelir():
-    ek4d = Ek4dTablosu(
-        ust=UST, satirlar=[], dugumler=[_dugum("1", "Antibiyotikler", True)]
-    )
-    atc, eslesmeyen = esle(
-        ek4d, ILAC, {"antibiyotikler": {"A07A"}}, _taslak(**{"1": ["J01"]})
-    )
-    assert [(b.yontem, b.atc) for b in atc.baglar] == [("sinif_elle", ["J01"])]
+def test_etken_esle_coklu_aday_eslesmez_adaylari_nedende_sayar():
+    # Why: "trimet" hem trimetazidin hem trimetoprim; yanlış pozitif yerine taslağa düşer
+    sonuc = etken_esle("Trimetazidin HCl", etken_indeksi(ILAC))
+    assert sonuc == "çoklu aday: trimetazidin dihidroklorur, trimetoprim"
+
+
+def test_etken_esle_ilaclardbde_olmayan_etken_neden_metni_doner():
+    assert isinstance(etken_esle("Viomisin", etken_indeksi(ILAC)), str)
+
+
+def test_etken_esle_bes_harften_kisa_ad_onekle_eslesmez():
+    assert etken_esle("Levo", etken_indeksi(ILAC)) == "etken adı çok kısa"
+
+
+def test_esle_dolu_taslak_satiri_otomatik_eslesmenin_onune_gecer():
+    atc, _ = esle(_ek4d(_dugum("1", "Lamotrigin")), ILAC, _taslak(**{"1": ["N03AX"]}))
+    assert [(b.yontem, b.atc) for b in atc.baglar] == [("elle", ["N03AX"])]
+
+
+def test_esle_otomatik_eslesmeyen_dolu_taslak_satiriyla_elle_baglanir():
+    ek4d = _ek4d(_dugum("1", "Digoxin", True))
+    atc, eslesmeyen = esle(ek4d, ILAC, _taslak(**{"1": ["C01AA05"]}))
+    assert [(b.yontem, b.atc) for b in atc.baglar] == [("elle", ["C01AA05"])]
     assert eslesmeyen.eslesmeyenler == []
 
 
-def test_esle_sinif_yapragi_taslak_yoksa_kategori_adiyla_otomatik_baglanir():
-    ek4d = Ek4dTablosu(
-        ust=UST, satirlar=[], dugumler=[_dugum("1", "Tiroid hormonları", True)]
+def test_esle_bos_taslak_satiri_olan_yaprak_gerekceyle_eslesmeyen_olur():
+    atc, eslesmeyen = esle(
+        _ek4d(_dugum("1", "Faktörler", True)), ILAC, _taslak(**{"1": []})
     )
-    atc, _ = esle(ek4d, ILAC, {"tiroidhormonlari": {"H03A"}}, _taslak())
-    assert [(b.yontem, b.atc) for b in atc.baglar] == [("sinif_otomatik", ["H03A"])]
-
-
-def test_esle_bos_taslak_satiri_olan_sinif_eslesmeyen_olur():
-    ek4d = Ek4dTablosu(ust=UST, satirlar=[], dugumler=[_dugum("1", "Faktörler", True)])
-    atc, eslesmeyen = esle(ek4d, ILAC, {}, _taslak(**{"1": []}))
     assert atc.baglar == []
-    assert [(e.no, e.neden) for e in eslesmeyen.eslesmeyenler] == [
-        ("1", "sinif_eslemesi_yok")
-    ]
+    assert [(e.no, e.neden) for e in eslesmeyen.eslesmeyenler] == [("1", "g")]
 
 
-def test_esle_etken_bulunamazsa_eslesmeyen_hastalik_basligi_yaprak_sayilmaz():
-    ek4d = Ek4dTablosu(
-        ust=UST,
-        satirlar=[],
-        dugumler=[_dugum("1", "Viomisin"), _dugum("2", "Tüberküloz", icd=["A15"])],
-    )
+def test_esle_taslakta_olmayan_eslesmeyen_yaprak_nedenini_yazar_hastalik_basligi_yaprak_sayilmaz():
+    ek4d = _ek4d(_dugum("1", "Viomisin"), _dugum("2", "Tüberküloz", icd=["A15"]))
     assert [d.no for d in ilac_yapraklari(ek4d)] == ["1"]
-    _, eslesmeyen = esle(ek4d, ILAC, {}, _taslak())
-    assert [(e.no, e.neden) for e in eslesmeyen.eslesmeyenler] == [
-        ("1", "etken_bulunamadi")
-    ]
-
-
-def test_kategori_indeksi_bes_duzeyi_tarar_yok_u_atlar():
-    kayit = {
-        "İlaç Bilgisi": {"ATC Kodu": "H03AA01"},
-        "Kategori Bilgisi": {
-            "Category_1": "Endokrin",
-            "Category_3": "Tiroid hormonları",
-            "Category_4": "Yok",
-        },
-    }
-    assert kategori_indeksi([kayit]) == {
-        "endokrin": {"H03A"},
-        "tiroidhormonlari": {"H03A"},
-    }
+    _, eslesmeyen = esle(ek4d, ILAC, _taslak())
+    assert eslesmeyen.eslesmeyenler[0].neden.startswith("taslak satırı yok")
 
 
 def _yukle(model, ad):
@@ -174,13 +148,17 @@ def test_taslak_onaylanmadan_onay_tarihi_bos():
     assert _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json").onay_tarihi is None
 
 
-@gercek_veri
-def test_esle_gercek_veride_kural_dosyalarini_aynen_uretir():
+def test_esle_kural_dosyalarini_aynen_uretir():
     atc, eslesmeyen = esle(
         _yukle(Ek4dTablosu, "ek4d.json"),
         _yukle(IlacKimlikTablosu, "ilac_kimlik.json"),
-        kategori_indeksi(json.loads(ILAC_JSON.read_text("utf-8"))),
         _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json"),
     )
     assert atc == _yukle(Ek4dAtcTablosu, "ek4d_atc.json")
     assert eslesmeyen == _yukle(Ek4dEslesmeyenTablosu, "ek4d_eslesmeyen.json")
+
+
+def test_eslesmeyenlerin_hepsinin_bos_taslak_satiri_var():
+    eslesmeyen = _yukle(Ek4dEslesmeyenTablosu, "ek4d_eslesmeyen.json")
+    taslak = _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json")
+    assert all(not taslak.satirlar[e.no].atc_onekleri for e in eslesmeyen.eslesmeyenler)

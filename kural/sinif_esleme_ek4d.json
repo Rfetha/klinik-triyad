@@ -1,21 +1,67 @@
 {
  "ust": {
   "tablo": "sinif_esleme_ek4d",
-  "kaynak": "Ajan taslağı: sınıf adı ↔ ATC öneki; önekler kural/ilac_kimlik.json'da geçer; kullanıcı onayı bekliyor",
+  "kaynak": "Ajan taslağı: otomatik eşleşmeyen EK-4/D yaprakları (etken ya da sınıf) ↔ ATC önekleri; önekler kural/ilac_kimlik.json'da geçer; kullanıcı onayı bekliyor",
   "kural_surum_tarihi": "2026-09-05",
   "gecerlilik_son": null
  },
  "onay_tarihi": null,
  "satirlar": {
+  "1.1.1": {
+   "ad": "Morfozinamid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "1.1.2": {
+   "ad": "Etiyonamid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "1.2.1": {
+   "ad": "Kanamisin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "1.2.5": {
+   "ad": "Gatifloksasin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "1.2.6": {
+   "ad": "Amoksisilin/klavunat",
+   "tur": "etken",
+   "atc_onekleri": [
+    "J01CR02"
+   ],
+   "gerekce": "amoksisilin+klavulanik asit kombinasyonu ATC J01CR02"
+  },
+  "1.2.8": {
+   "ad": "Rifapentin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "1.2.11": {
+   "ad": "Roksitromisin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
   "1.2.12": {
    "ad": "Kinolon grubu antibiyotikler",
+   "tur": "sinif",
    "atc_onekleri": [
     "J01M"
    ],
-   "gerekce": "Kinolon antibakteriyeller ATC J01M"
+   "gerekce": "kinolon antibakteriyeller ATC J01M"
   },
   "1.3": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -27,118 +73,223 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "1.4": {
+   "ad": "Viomisin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
   "2.1": {
    "ad": "Analjezikler ve narkotik Analjezikler",
+   "tur": "sinif",
    "atc_onekleri": [
     "N02A",
     "N02B"
    ],
-   "gerekce": "Narkotik analjezikler N02A, diğer analjezikler N02B"
+   "gerekce": "narkotik analjezikler N02A, diğer analjezikler N02B"
   },
   "2.2": {
    "ad": "Antineoplastik ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L01"
    ],
-   "gerekce": "Antineoplastik ajanlar ATC L01"
+   "gerekce": "antineoplastik ajanlar ATC L01"
   },
   "2.3": {
    "ad": "İmmünglobulin preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "J06B"
    ],
-   "gerekce": "İmmünglobülinler ATC J06B"
+   "gerekce": "immünglobülinler ATC J06B"
   },
   "2.4": {
    "ad": "İmmünsupressifler",
+   "tur": "sinif",
    "atc_onekleri": [
     "L04A"
    ],
-   "gerekce": "İmmünsupresanlar ATC L04A"
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
   "2.5": {
    "ad": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla kullanılan ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Heterojen (antiemetik, G-CSF, mesna vb.); tek ATC öneki gerekçelendirilemedi"
+   "gerekce": "heterojen (antiemetik, G-CSF, mesna vb.); tek önek gerekçelendirilemedi"
   },
   "2.6": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
   },
   "2.7": {
    "ad": "Radyofarmasötik müstahzarlar",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "V09/V10 ilaclardb'de yok; ürünler ATC'siz"
+   "gerekce": "ilaclardb'de V09/V10 yok"
   },
   "2.8": {
    "ad": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
+   "gerekce": "heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
   },
   "2.9": {
    "ad": "Parenteral Beslenme Ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "B05B",
     "B05X",
     "V06"
    ],
-   "gerekce": "İntravenöz çözeltiler B05B, katkılar B05X, besinler V06"
+   "gerekce": "intravenöz çözeltiler B05B, katkılar B05X, besinler V06"
   },
   "2.10": {
    "ad": "LH-RH analogları",
+   "tur": "sinif",
    "atc_onekleri": [
     "L02AE"
    ],
    "gerekce": "GnRH analogları ATC L02AE"
   },
+  "2.12": {
+   "ad": "Cinacalcet",
+   "tur": "etken",
+   "atc_onekleri": [
+    "H05BX01"
+   ],
+   "gerekce": "ilaclardb'de 'Sinakalset hidroklorür' (H05BX01)"
+  },
+  "2.21": {
+   "ad": "Dinutuksimab beta",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
   "2.22": {
    "ad": "Koloni stimüle edici faktörler",
+   "tur": "sinif",
    "atc_onekleri": [
     "L03AA"
    ],
-   "gerekce": "Koloni stimüle edici faktörler ATC L03AA"
+   "gerekce": "koloni stimüle edici faktörler ATC L03AA"
+  },
+  "2.26": {
+   "ad": "Demir Karboksimaltoz",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
+  },
+  "2.28": {
+   "ad": "Darolutamid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "2.29": {
+   "ad": "Elranatamab",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "2.33": {
+   "ad": "İpilimumab",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "2.34": {
+   "ad": "İsatuksimab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L01FC02"
+   ],
+   "gerekce": "ilaclardb'de 'Isatuximab' (L01FC02)"
+  },
+  "3.1": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
   },
   "3.2": {
    "ad": "Antianemik İlaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "B03"
    ],
-   "gerekce": "Antianemik preparatlar ATC B03"
+   "gerekce": "antianemik preparatlar ATC B03"
+  },
+  "3.3": {
+   "ad": "Antihipertansifler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C02",
+    "C03",
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "gerekce": "antihipertansif kullanım sınıflarının birleşimi; daraltma onaya bağlı"
+  },
+  "3.4": {
+   "ad": "Antimikotik",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J02A"
+   ],
+   "gerekce": "sistemik antimikotikler ATC J02A"
   },
   "3.5": {
    "ad": "Antiviral İlaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "J05"
    ],
-   "gerekce": "Sistemik antiviraller ATC J05"
+   "gerekce": "sistemik antiviraller ATC J05"
   },
   "3.6": {
    "ad": "Asit, baz, elektrolit, kalsiyum ve fosfat dengesini sağlamaya yönelik ilaçlar, parenteral sıvılar",
+   "tur": "sinif",
    "atc_onekleri": [
     "B05",
     "A12A"
    ],
-   "gerekce": "İntravenöz çözeltiler ve elektrolitler B05, kalsiyum A12A; fosfat için önek bulunamadı"
+   "gerekce": "intravenöz çözeltiler/elektrolitler B05, kalsiyum A12A; fosfat için önek bulunamadı"
   },
   "3.7": {
    "ad": "Diüretik ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "C03"
    ],
-   "gerekce": "Diüretikler ATC C03"
+   "gerekce": "diüretikler ATC C03"
+  },
+  "3.9": {
+   "ad": "İmmünglobulinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J06B"
+   ],
+   "gerekce": "immünglobülinler ATC J06B"
   },
   "3.10": {
    "ad": "İmmünsupresif ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L04A"
    ],
-   "gerekce": "İmmünsupresanlar ATC L04A"
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
   "3.12": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -152,35 +303,160 @@
   },
   "3.13": {
    "ad": "Kronik böbrek yetmezliğine eklenen piyelonefrit ve peritonitte kullanılan antibiyotikler",
+   "tur": "sinif",
    "atc_onekleri": [
     "J01"
    ],
-   "gerekce": "Sistemik antibakteriyeller ATC J01"
+   "gerekce": "sistemik antibakteriyeller ATC J01"
+  },
+  "3.14": {
+   "ad": "Periton diyaliz solüsyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B05D"
+   ],
+   "gerekce": "peritoneal diyaliz çözeltileri ATC B05D"
   },
   "3.15": {
    "ad": "Aktif D vitaminleri ve metabolitleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "A11CC"
    ],
    "gerekce": "D vitamini ve analogları ATC A11CC"
   },
+  "3.16": {
+   "ad": "Antikoagülanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AA",
+    "B01AB",
+    "B01AE",
+    "B01AF"
+   ],
+   "gerekce": "K vit. antagonistleri B01AA, heparinler B01AB, doğrudan trombin B01AE, Xa B01AF inhibitörleri"
+  },
+  "3.17": {
+   "ad": "Enteral ve parenteral beslenme solüsyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B05B",
+    "B05X",
+    "V06"
+   ],
+   "gerekce": "intravenöz çözeltiler B05B, katkılar B05X, besinler V06"
+  },
+  "3.18": {
+   "ad": "Karnitin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "3.19": {
+   "ad": "Chlorthalidone",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C07BB03"
+   ],
+   "gerekce": "ilaclardb'de 'Klortalidon'; yalnız atenolol+klortalidon ürünü var (C07BB03)"
+  },
+  "3.20": {
+   "ad": "Potasyum sitrat [yalnızca N25.8 ve N25.9 ICD 10 kodunda ve kalsiyum taşlı renal tübüler asidoz tanısında ayrıca N20.0 ve N20.1 ICD 10 kodunda en az bir kez girişimsel",
+   "tur": "etken",
+   "atc_onekleri": [
+    "A12BA02"
+   ],
+   "gerekce": "ilaclardb'de 'Potasyum sitrat' (A12BA02; A12BA30 kombinasyon alınmadı)"
+  },
   "3.21": {
    "ad": "Büyüme hormonu",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01AC"
    ],
-   "gerekce": "Somatropin ve agonistleri ATC H01AC"
+   "gerekce": "somatropin ve agonistleri ATC H01AC"
   },
   "4.1.1": {
    "ad": "Anjiotensin dönüştürücü enzim inhibitörleri ve kombinasyonları",
+   "tur": "sinif",
    "atc_onekleri": [
     "C09A",
     "C09B"
    ],
    "gerekce": "ACE inhibitörleri C09A, kombinasyonları C09B"
   },
+  "4.1.2": {
+   "ad": "Digoxin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C01AA05"
+   ],
+   "gerekce": "ilaclardb'de 'Digoksin' (C01AA05)"
+  },
+  "4.1.3": {
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C09C",
+    "C09D"
+   ],
+   "gerekce": "ARB C09C, kombinasyonları C09D"
+  },
+  "4.1.4": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
+  },
+  "4.1.5": {
+   "ad": "Beta blokerler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "4.1.6": {
+   "ad": "Diüretikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03"
+   ],
+   "gerekce": "diüretikler ATC C03"
+  },
+  "4.1.7": {
+   "ad": "Nitratlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C01DA"
+   ],
+   "gerekce": "organik nitratlar ATC C01DA"
+  },
+  "4.1.8": {
+   "ad": "Vasodilatatörler",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+  },
+  "4.1.9": {
+   "ad": "Alfa beta reseptör blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07AG"
+   ],
+   "gerekce": "alfa ve beta blokerler ATC C07AG"
+  },
+  "4.1.11": {
+   "ad": "Demir Karboksimaltoz",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
+  },
   "4.2.1": {
    "ad": "Anjiotensin dönüştürücü enzim inhibitörleri ve kombinasyonları",
+   "tur": "sinif",
    "atc_onekleri": [
     "C09A",
     "C09B"
@@ -189,35 +465,229 @@
   },
   "4.2.2": {
    "ad": "Antiagregan ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "B01AC"
    ],
-   "gerekce": "Trombosit agregasyon inhibitörleri ATC B01AC"
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
+  },
+  "4.2.3": {
+   "ad": "Beta blokerler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "4.2.4": {
+   "ad": "Kalsiyum kanal blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C08"
+   ],
+   "gerekce": "kalsiyum kanal blokerleri ATC C08"
+  },
+  "4.2.5": {
+   "ad": "Kolesterol ve lipid düşürücüler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C10"
+   ],
+   "gerekce": "lipid düzenleyiciler ATC C10"
+  },
+  "4.2.6": {
+   "ad": "Nitratlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C01DA"
+   ],
+   "gerekce": "organik nitratlar ATC C01DA"
+  },
+  "4.2.8": {
+   "ad": "Alfa beta reseptör blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07AG"
+   ],
+   "gerekce": "alfa ve beta blokerler ATC C07AG"
+  },
+  "4.2.9": {
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C09C",
+    "C09D"
+   ],
+   "gerekce": "ARB C09C, kombinasyonları C09D"
+  },
+  "4.2.10": {
+   "ad": "Trimetazidin HCl",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C01EB15"
+   ],
+   "gerekce": "ilaclardb'de 'Trimetazidin dihidroklorür' (C01EB15)"
   },
   "4.3.1": {
    "ad": "Antiaritmik ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "C01B"
    ],
-   "gerekce": "Antiaritmikler sınıf I ve III ATC C01B"
+   "gerekce": "antiaritmikler ATC C01B"
+  },
+  "4.3.2": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
+  },
+  "4.3.4": {
+   "ad": "Digoxin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C01AA05"
+   ],
+   "gerekce": "ilaclardb'de 'Digoksin' (C01AA05)"
+  },
+  "4.3.5": {
+   "ad": "Beta blokerler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "4.3.6": {
+   "ad": "Kalsiyum antagonistleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C08"
+   ],
+   "gerekce": "kalsiyum kanal blokerleri ATC C08"
+  },
+  "4.4.1": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
+  },
+  "4.4.3": {
+   "ad": "Periferik ve serebral damar düzenleyiciler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C04A"
+   ],
+   "gerekce": "periferik vazodilatörler ATC C04A"
   },
   "4.4.4": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "4.5.1": {
+   "ad": "Adrenerjik nöron blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "uygun ATC öneki ilaclardb'de yok"
+  },
+  "4.5.2": {
+   "ad": "Alfa adrenerjik reseptör blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C02CA",
+    "G04CA"
+   ],
+   "gerekce": "periferik alfa blokerler C02CA, prostat için G04CA"
+  },
+  "4.5.3": {
+   "ad": "Alfa- beta reseptör blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07AG"
+   ],
+   "gerekce": "alfa ve beta blokerler ATC C07AG"
   },
   "4.5.4": {
    "ad": "Anjiotensin dönüştürücü enzim inhibitörleri ve kombinasyonları",
+   "tur": "sinif",
    "atc_onekleri": [
     "C09A",
     "C09B"
    ],
    "gerekce": "ACE inhibitörleri C09A, kombinasyonları C09B"
+  },
+  "4.5.5": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
+  },
+  "4.5.6": {
+   "ad": "Beta adrenerjik reseptör blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "4.5.7": {
+   "ad": "Diüretikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03"
+   ],
+   "gerekce": "diüretikler ATC C03"
+  },
+  "4.5.8": {
+   "ad": "İmidazolin reseptör agonistleri",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "uygun ATC öneki ilaclardb'de yok"
+  },
+  "4.5.9": {
+   "ad": "Kalsiyum antagonistleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C08"
+   ],
+   "gerekce": "kalsiyum kanal blokerleri ATC C08"
+  },
+  "4.5.10": {
+   "ad": "Santral etkili vasodilatatörler",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+  },
+  "4.5.11": {
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C09C",
+    "C09D"
+   ],
+   "gerekce": "ARB C09C, kombinasyonları C09D"
+  },
+  "4.7.1": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
   },
   "4.7.3": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -228,25 +698,305 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "4.7.5": {
+   "ad": "Antiaritmikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C01B"
+   ],
+   "gerekce": "antiaritmikler ATC C01B"
+  },
+  "4.7.6": {
+   "ad": "Digoxin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C01AA05"
+   ],
+   "gerekce": "ilaclardb'de 'Digoksin' (C01AA05)"
+  },
+  "4.7.7": {
+   "ad": "Beta blokerler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "4.7.8": {
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C09C",
+    "C09D"
+   ],
+   "gerekce": "ARB C09C, kombinasyonları C09D"
   },
   "4.7.9": {
    "ad": "Anjiotensin dönüştürücü enzim inhibitörleri ve kombinasyonları",
+   "tur": "sinif",
    "atc_onekleri": [
     "C09A",
     "C09B"
    ],
    "gerekce": "ACE inhibitörleri C09A, kombinasyonları C09B"
+  },
+  "4.7.10": {
+   "ad": "Benzatin penisilin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "J01CE08"
+   ],
+   "gerekce": "benzatin benzilpenisilin ATC J01CE08; ilaclardb'de 'Penisilin' (J01CE08)"
+  },
+  "4.7.11": {
+   "ad": "Diüretikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03"
+   ],
+   "gerekce": "diüretikler ATC C03"
+  },
+  "4.8.1": {
+   "ad": "Fibrik asit türevleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C10AB"
+   ],
+   "gerekce": "fibratlar ATC C10AB"
+  },
+  "4.8.2": {
+   "ad": "Niasin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "4.8.3": {
+   "ad": "Reçineler",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "4.8.4": {
+   "ad": "Statinler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C10AA",
+    "C10BA"
+   ],
+   "gerekce": "statinler C10AA, kombinasyonları C10BA"
+  },
+  "4.8.5": {
+   "ad": "Ezetimib ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C10AX09",
+    "C10BA"
+   ],
+   "gerekce": "ezetimib C10AX09, kombinasyonlar C10BA"
+  },
+  "4.8.6": {
+   "ad": "Evolokumab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C10AX13"
+   ],
+   "gerekce": "ilaclardb'de 'Evolocumab' (C10AX13)"
   },
   "4.9.1": {
    "ad": "Anjiotensin dönüştürücü enzim inhibitörleri ve kombinasyonları",
+   "tur": "sinif",
    "atc_onekleri": [
     "C09A",
     "C09B"
    ],
    "gerekce": "ACE inhibitörleri C09A, kombinasyonları C09B"
+  },
+  "4.9.2": {
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C09C",
+    "C09D"
+   ],
+   "gerekce": "ARB C09C, kombinasyonları C09D"
+  },
+  "4.9.3": {
+   "ad": "Antikoagülanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AA",
+    "B01AB",
+    "B01AE",
+    "B01AF"
+   ],
+   "gerekce": "K vit. antagonistleri B01AA, heparinler B01AB, doğrudan trombin B01AE, Xa B01AF inhibitörleri"
+  },
+  "4.9.4": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
+  },
+  "4.9.5": {
+   "ad": "Antiaritmikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C01B"
+   ],
+   "gerekce": "antiaritmikler ATC C01B"
+  },
+  "4.9.6": {
+   "ad": "Beta blokerler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "4.9.7": {
+   "ad": "Diüretikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03"
+   ],
+   "gerekce": "diüretikler ATC C03"
+  },
+  "4.9.8": {
+   "ad": "Nitratlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C01DA"
+   ],
+   "gerekce": "organik nitratlar ATC C01DA"
+  },
+  "4.9.9": {
+   "ad": "Vasodilatatörler",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+  },
+  "4.9.10": {
+   "ad": "Digoxin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C01AA05"
+   ],
+   "gerekce": "ilaclardb'de 'Digoksin' (C01AA05)"
+  },
+  "4.9.11": {
+   "ad": "Alfa beta reseptör blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07AG"
+   ],
+   "gerekce": "alfa ve beta blokerler ATC C07AG"
+  },
+  "4.9.12": {
+   "ad": "Kalsiyum kanal blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C08"
+   ],
+   "gerekce": "kalsiyum kanal blokerleri ATC C08"
+  },
+  "4.10.1": {
+   "ad": "Alfa adrenerjik blokerler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C02CA",
+    "G04CA"
+   ],
+   "gerekce": "periferik alfa blokerler C02CA, prostat için G04CA"
+  },
+  "4.10.2": {
+   "ad": "Antikoagülanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AA",
+    "B01AB",
+    "B01AE",
+    "B01AF"
+   ],
+   "gerekce": "K vit. antagonistleri B01AA, heparinler B01AB, doğrudan trombin B01AE, Xa B01AF inhibitörleri"
+  },
+  "4.10.3": {
+   "ad": "Vasodilatatörler",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+  },
+  "4.10.7": {
+   "ad": "Kalsiyum kanal blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C08"
+   ],
+   "gerekce": "kalsiyum kanal blokerleri ATC C08"
+  },
+  "4.10.9": {
+   "ad": "Tadalafil",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C02KX54"
+   ],
+   "gerekce": "ilaclardb'de tek tadalafil ürünü yok; yalnız macitentan+tadalafil (C02KX54)"
+  },
+  "4.10.14": {
+   "ad": "Trepostenil",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "4.10.15": {
+   "ad": "Masitentan ve tadalafil kombinasyonu",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C02KX54"
+   ],
+   "gerekce": "macitentan+tadalafil (C02KX54); otomatik eşleşme yalnız masitentan almıştı"
+  },
+  "4.11.1": {
+   "ad": "Alfa adrenerjik blokerler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C02CA",
+    "G04CA"
+   ],
+   "gerekce": "periferik alfa blokerler C02CA, prostat için G04CA"
+  },
+  "4.11.2": {
+   "ad": "Kalsiyum kanal blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C08"
+   ],
+   "gerekce": "kalsiyum kanal blokerleri ATC C08"
+  },
+  "4.12.1": {
+   "ad": "Antikoagülanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AA",
+    "B01AB",
+    "B01AE",
+    "B01AF"
+   ],
+   "gerekce": "K vit. antagonistleri B01AA, heparinler B01AB, doğrudan trombin B01AE, Xa B01AF inhibitörleri"
+  },
+  "4.13.1": {
+   "ad": "Antiagreganlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AC"
+   ],
+   "gerekce": "trombosit agregasyon inhibitörleri ATC B01AC"
   },
   "4.13.3": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -258,23 +1008,117 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "4.13.4": {
+   "ad": "Antikoagülanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AA",
+    "B01AB",
+    "B01AE",
+    "B01AF"
+   ],
+   "gerekce": "K vit. antagonistleri B01AA, heparinler B01AB, doğrudan trombin B01AE, Xa B01AF inhibitörleri"
+  },
+  "4.13.5": {
+   "ad": "Antiaritmikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C01B"
+   ],
+   "gerekce": "antiaritmikler ATC C01B"
+  },
+  "4.13.6": {
+   "ad": "Digoxin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "C01AA05"
+   ],
+   "gerekce": "ilaclardb'de 'Digoksin' (C01AA05)"
+  },
+  "4.13.7": {
+   "ad": "Beta blokerler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "4.13.8": {
+   "ad": "Anjiotensin reseptör blokerleri ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C09C",
+    "C09D"
+   ],
+   "gerekce": "ARB C09C, kombinasyonları C09D"
+  },
   "4.13.9": {
    "ad": "Anjiotensin dönüştürücü enzim inhibitörleri ve kombinasyonları",
+   "tur": "sinif",
    "atc_onekleri": [
     "C09A",
     "C09B"
    ],
    "gerekce": "ACE inhibitörleri C09A, kombinasyonları C09B"
   },
+  "4.13.10": {
+   "ad": "Benzatin penisilin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "J01CE08"
+   ],
+   "gerekce": "benzatin benzilpenisilin ATC J01CE08; ilaclardb'de 'Penisilin' (J01CE08)"
+  },
+  "4.13.11": {
+   "ad": "Diüretikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03"
+   ],
+   "gerekce": "diüretikler ATC C03"
+  },
+  "5.1.1": {
+   "ad": "Antiastmatikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03"
+   ],
+   "gerekce": "obstrüktif hava yolu ilaçları ATC R03"
+  },
+  "5.1.2.1": {
+   "ad": "Beta 2 agonistler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03AC",
+    "R03CC"
+   ],
+   "gerekce": "seçici beta2 agonistler R03AC (inhaler), R03CC (sistemik)"
+  },
   "5.1.2.2": {
    "ad": "Teofilin grubu",
+   "tur": "sinif",
    "atc_onekleri": [
     "R03DA"
    ],
-   "gerekce": "Ksantinler ATC R03DA"
+   "gerekce": "ksantinler ATC R03DA"
+  },
+  "5.1.2.3": {
+   "ad": "Antikolinerjikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03BB"
+   ],
+   "gerekce": "inhaler antikolinerjikler R03BB (astım/KOAH bağlamı)"
+  },
+  "5.1.3.1": {
+   "ad": "Kromolin ve tuzları",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "R03BC ilaclardb'de yok"
   },
   "5.1.3.2": {
    "ad": "Kortikosteroid ajanlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -285,16 +1129,49 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "5.1.3.3": {
+   "ad": "Lökotrien reseptör antagonistleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03DC"
+   ],
+   "gerekce": "lökotrien antagonistleri ATC R03DC"
+  },
+  "5.1.5": {
+   "ad": "Mepolizumab",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "5.2.1.1": {
+   "ad": "Beta 2 agonistler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03AC",
+    "R03CC"
+   ],
+   "gerekce": "seçici beta2 agonistler R03AC (inhaler), R03CC (sistemik)"
   },
   "5.2.1.2": {
    "ad": "Teofilin grubu",
+   "tur": "sinif",
    "atc_onekleri": [
     "R03DA"
    ],
-   "gerekce": "Ksantinler ATC R03DA"
+   "gerekce": "ksantinler ATC R03DA"
+  },
+  "5.2.1.3": {
+   "ad": "Antikolinerjikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03BB"
+   ],
+   "gerekce": "inhaler antikolinerjikler R03BB (astım/KOAH bağlamı)"
   },
   "5.2.2": {
    "ad": "Kortikosteroid ajanlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -306,8 +1183,29 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "5.2.3": {
+   "ad": "Diprofilin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "5.2.4": {
+   "ad": "Roflumilast",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "5.3.1": {
+   "ad": "İmmünsupresifler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L04A"
+   ],
+   "gerekce": "immünsüpresanlar ATC L04A"
+  },
   "5.3.2": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -321,20 +1219,85 @@
   },
   "5.3.3": {
    "ad": "Sitostatik ajanlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L01"
    ],
-   "gerekce": "Sitostatikler antineoplastik ajanlar L01"
+   "gerekce": "antineoplastik ajanlar ATC L01"
+  },
+  "5.3.4": {
+   "ad": "Beta 2 agonistler, teofilin",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03AC",
+    "R03CC",
+    "R03DA"
+   ],
+   "gerekce": "beta2 agonistler R03AC/R03CC, ksantinler R03DA"
+  },
+  "5.3.5": {
+   "ad": "Sargramostim Leukine",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "5.4.1": {
+   "ad": "Ekspektoranlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R05CA"
+   ],
+   "gerekce": "ekspektoranlar ATC R05CA"
+  },
+  "5.4.2": {
+   "ad": "Mukolitikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R05CB"
+   ],
+   "gerekce": "mukolitikler ATC R05CB"
+  },
+  "5.4.3": {
+   "ad": "Bronkodilatatörler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "R03"
+   ],
+   "gerekce": "obstrüktif hava yolu ilaçları ATC R03"
   },
   "6.1.1": {
    "ad": "Antiviral ajanlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "J05"
    ],
-   "gerekce": "Sistemik antiviraller ATC J05"
+   "gerekce": "sistemik antiviraller ATC J05"
+  },
+  "6.1.2": {
+   "ad": "Azothioprine",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "6.1.3": {
+   "ad": "Diüretikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03"
+   ],
+   "gerekce": "diüretikler ATC C03"
+  },
+  "6.1.4": {
+   "ad": "Hepatit-B immünglobulini",
+   "tur": "etken",
+   "atc_onekleri": [
+    "J06BB04"
+   ],
+   "gerekce": "hepatit B immünglobulini ATC J06BB04 (ilaclardb 'HBs antikoru')"
   },
   "6.1.6": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -345,9 +1308,26 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "6.2.2": {
+   "ad": "Kanakinumab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AC08"
+   ],
+   "gerekce": "ilaclardb'de 'Canakinumab' (L04AC08)"
+  },
+  "6.3.1": {
+   "ad": "İmmünsupresifler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L04A"
+   ],
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
   "6.3.3": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -358,58 +1338,146 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "6.3.5": {
+   "ad": "Olsalazin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "6.3.6": {
+   "ad": "Salisilazosulfapiridin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "A07EC01"
+   ],
+   "gerekce": "sulfasalazin ATC A07EC01 (otomatik salisilik asit/sulfasetamid eşleşmesi yanlıştı)"
+  },
+  "6.3.7": {
+   "ad": "İnfliksimab",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "6.3.8": {
+   "ad": "Parenteral beslenme solüsyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B05B",
+    "B05X",
+    "V06"
+   ],
+   "gerekce": "intravenöz çözeltiler B05B, katkılar B05X, besinler V06"
   },
   "6.3.10": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "6.3.15": {
+   "ad": "Tofacitinib",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AF01"
+   ],
+   "gerekce": "ilaclardb'de 'Tofasitinib sitrat' (L04AF01)"
+  },
+  "6.3.16": {
+   "ad": "Demir Karboksimaltoz",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
+  },
+  "6.4.1": {
+   "ad": "Diüretikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03"
+   ],
+   "gerekce": "diüretikler ATC C03"
+  },
+  "6.4.2": {
+   "ad": "Ursedeoksikolikasit",
+   "tur": "etken",
+   "atc_onekleri": [
+    "A05AA02"
+   ],
+   "gerekce": "yazım hatası; ilaclardb'de 'Ursodeoksikolik asit' (A05AA02)"
+  },
+  "6.4.4": {
+   "ad": "Tauroursodeoksikolik asit",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "6.4.5": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "6.4.6": {
+   "ad": "Antiviraller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J05"
+   ],
+   "gerekce": "sistemik antiviraller ATC J05"
   },
   "6.5.1": {
    "ad": "Beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "6.6.1": {
+   "ad": "D-penisillamin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "6.6.2": {
    "ad": "Çinko preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "A12CB"
    ],
-   "gerekce": "Çinko ATC A12CB"
+   "gerekce": "çinko ATC A12CB"
   },
   "6.7.1": {
    "ad": "Enzim preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "A09A"
    ],
-   "gerekce": "Sindirim enzimleri ATC A09A"
+   "gerekce": "sindirim enzimleri ATC A09A"
   },
   "6.7.3": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
   },
   "7.1.1.1": {
    "ad": "Büyüme hormonu",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01AC"
    ],
-   "gerekce": "Somatropin ve agonistleri ATC H01AC"
+   "gerekce": "somatropin ve agonistleri ATC H01AC"
   },
   "7.1.1.2": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -421,57 +1489,185 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "7.1.1.3": {
+   "ad": "Tiroid hormonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "H03A"
+   ],
+   "gerekce": "tiroid preparatları ATC H03A"
+  },
   "7.1.2.1": {
    "ad": "FSH, LH ve FSH-LH kombine preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "G03GA"
    ],
-   "gerekce": "Gonadotropinler ATC G03GA"
+   "gerekce": "gonadotropinler ATC G03GA"
+  },
+  "7.1.2.2": {
+   "ad": "Koryonik gonadotropinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "G03GA"
+   ],
+   "gerekce": "gonadotropinler ATC G03GA"
   },
   "7.1.2.3": {
    "ad": "Gonodal steroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "G03"
    ],
-   "gerekce": "Cinsiyet hormonları ATC G03"
+   "gerekce": "cinsiyet hormonları ATC G03"
+  },
+  "7.1.3.1": {
+   "ad": "Pitressin ve sentetikleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "H01BA"
+   ],
+   "gerekce": "vazopressin ve analogları ATC H01BA"
   },
   "7.1.4.1": {
    "ad": "Somatostatin ve analogları",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01CB"
    ],
-   "gerekce": "Somatostatin ve analogları ATC H01CB"
+   "gerekce": "somatostatin ve analogları ATC H01CB"
+  },
+  "7.1.4.5": {
+   "ad": "Kinagolit",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "7.1.5.1": {
    "ad": "LH-RH analogları",
+   "tur": "sinif",
    "atc_onekleri": [
     "L02AE"
    ],
    "gerekce": "GnRH analogları ATC L02AE"
   },
+  "7.1.5.3": {
+   "ad": "Testelacton",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.1.6.1": {
+   "ad": "Mecasermin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.1.7.1": {
+   "ad": "Metyrapon",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.1.7.2": {
+   "ad": "Pasireotid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.2.1.2": {
+   "ad": "Oral antidiabetikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "A10B"
+   ],
+   "gerekce": "oral antidiyabetikler ATC A10B"
+  },
+  "7.2.1.3": {
+   "ad": "Glucagon",
+   "tur": "etken",
+   "atc_onekleri": [
+    "H04AA01"
+   ],
+   "gerekce": "ilaclardb'de 'Glukagon' (H04AA01)"
+  },
+  "7.2.1.4": {
+   "ad": "Eksenatit",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.2.1.6": {
+   "ad": "Epidermal büyüme faktörü",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.2.2.1": {
+   "ad": "Diazoxide",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
   "7.2.2.2": {
    "ad": "Somatostatin ve analogları",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01CB"
    ],
-   "gerekce": "Somatostatin ve analogları ATC H01CB"
+   "gerekce": "somatostatin ve analogları ATC H01CB"
   },
   "7.3.1.1": {
    "ad": "Kalsiyum preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "A12A"
    ],
-   "gerekce": "Kalsiyum ATC A12A"
+   "gerekce": "kalsiyum ATC A12A"
   },
   "7.3.1.2": {
    "ad": "Vitamin D ve metabolitleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "A11CC"
    ],
    "gerekce": "D vitamini ve analogları ATC A11CC"
   },
+  "7.3.2.1": {
+   "ad": "Kalsitonin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.3.2.2": {
+   "ad": "Cinacalcet",
+   "tur": "etken",
+   "atc_onekleri": [
+    "H05BX01"
+   ],
+   "gerekce": "ilaclardb'de 'Sinakalset hidroklorür' (H05BX01)"
+  },
+  "7.3.2.4": {
+   "ad": "Etelkalsetid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.4.1.1": {
+   "ad": "Lorenzo yağı",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.4.1.2": {
+   "ad": "ACTH",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
   "7.4.1.3": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -483,131 +1679,328 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "7.4.1.4": {
+   "ad": "Mineralokortikoidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "H02AA"
+   ],
+   "gerekce": "mineralokortikoidler ATC H02AA"
+  },
+  "7.4.2.1.1": {
+   "ad": "Aldosteron antagonistleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C03DA"
+   ],
+   "gerekce": "aldosteron antagonistleri ATC C03DA"
+  },
+  "7.4.2.1.2": {
+   "ad": "Antihipertansifler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C02",
+    "C03",
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "gerekce": "antihipertansif kullanım sınıflarının birleşimi; daraltma onaya bağlı"
+  },
+  "7.4.3.1": {
+   "ad": "Potasyum Klorür",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.5.1.1": {
+   "ad": "Vit D ve metabolitleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "A11CC"
+   ],
+   "gerekce": "D vitamini ve analogları ATC A11CC"
+  },
   "7.5.1.2": {
    "ad": "Fosfat preparatları",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "İlaclardb'de fosfat tuzu için sınıf öneki yok"
+   "gerekce": "ilaclardb'de fosfat tuzu için sınıf öneki yok"
   },
   "7.5.1.3": {
    "ad": "Kalsiyum preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "A12A"
    ],
-   "gerekce": "Kalsiyum ATC A12A"
+   "gerekce": "kalsiyum ATC A12A"
+  },
+  "7.5.2.1": {
+   "ad": "Bifosfonatlar ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "M05BA",
+    "M05BB"
+   ],
+   "gerekce": "bifosfonatlar M05BA, kombinasyonları M05BB"
+  },
+  "7.5.2.2": {
+   "ad": "Calcitonin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "7.5.2.3": {
    "ad": "Kalsiyum preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "A12A"
    ],
-   "gerekce": "Kalsiyum ATC A12A"
+   "gerekce": "kalsiyum ATC A12A"
+  },
+  "7.5.2.4": {
+   "ad": "Vit D ve metabolitleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "A11CC"
+   ],
+   "gerekce": "D vitamini ve analogları ATC A11CC"
+  },
+  "7.5.2.5": {
+   "ad": "Vosoritide",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "7.6.1": {
+   "ad": "Vit D ve metabolitleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "A11CC"
+   ],
+   "gerekce": "D vitamini ve analogları ATC A11CC"
   },
   "7.6.2": {
    "ad": "Fosfor preparatları",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "İlaclardb'de fosfor/fosfat için sınıf öneki yok"
+   "gerekce": "ilaclardb'de fosfat tuzu için sınıf öneki yok"
   },
   "7.7.1": {
    "ad": "Somatostatin ve analogları",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01CB"
    ],
-   "gerekce": "Somatostatin ve analogları ATC H01CB"
+   "gerekce": "somatostatin ve analogları ATC H01CB"
+  },
+  "7.9.1.1": {
+   "ad": "Tiroid hormonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "H03A"
+   ],
+   "gerekce": "tiroid preparatları ATC H03A"
+  },
+  "7.9.2.2": {
+   "ad": "Beta Blokerler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "C07"
+   ],
+   "gerekce": "beta blokerler ATC C07"
+  },
+  "7.9.2.3": {
+   "ad": "Metimazol",
+   "tur": "etken",
+   "atc_onekleri": [
+    "H03BB02"
+   ],
+   "gerekce": "ilaclardb'de 'Tiyamazol/metimazol' (H03BB02)"
   },
   "7.10.1": {
    "ad": "Büyüme hormonu",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01AC"
    ],
-   "gerekce": "Somatropin ve agonistleri ATC H01AC"
+   "gerekce": "somatropin ve agonistleri ATC H01AC"
   },
   "7.11.1": {
    "ad": "Büyüme hormonu",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01AC"
    ],
-   "gerekce": "Somatropin ve agonistleri ATC H01AC"
+   "gerekce": "somatropin ve agonistleri ATC H01AC"
+  },
+  "8.1.7.1": {
+   "ad": "Belinostat",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "8.1.14.1.1": {
+   "ad": "Elapegademase",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "8.2.1": {
    "ad": "Hemapoetik büyüme faktörleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "B03XA",
     "L03AA"
    ],
-   "gerekce": "Eritropoetin B03XA, koloni stimüle edici faktörler L03AA"
+   "gerekce": "eritropoetin B03XA, koloni stimüle edici faktörler L03AA"
   },
   "8.2.3": {
    "ad": "Faktörler",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Ad tek başına belirsiz (kanama faktörü mü büyüme faktörü mü)"
+   "gerekce": "ad tek başına belirsiz (kanama faktörü mü büyüme faktörü mü)"
+  },
+  "8.2.4": {
+   "ad": "Antikoagülanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AA",
+    "B01AB",
+    "B01AE",
+    "B01AF"
+   ],
+   "gerekce": "K vit. antagonistleri B01AA, heparinler B01AB, doğrudan trombin B01AE, Xa B01AF inhibitörleri"
+  },
+  "8.2.5": {
+   "ad": "İmmünomodülatörler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L03A",
+    "L04A"
+   ],
+   "gerekce": "immünstimülanlar L03A, immünsüpresanlar L04A"
   },
   "8.2.6": {
    "ad": "Analjezikler ve narkotik analjezikler",
+   "tur": "sinif",
    "atc_onekleri": [
     "N02A",
     "N02B"
    ],
-   "gerekce": "Narkotik analjezikler N02A, diğer analjezikler N02B"
+   "gerekce": "narkotik analjezikler N02A, diğer analjezikler N02B"
   },
   "8.2.7": {
    "ad": "Antibiyotikler –",
+   "tur": "sinif",
    "atc_onekleri": [
     "J01"
    ],
-   "gerekce": "Sistemik antibakteriyeller ATC J01"
+   "gerekce": "sistemik antibakteriyeller ATC J01"
   },
   "8.2.8": {
    "ad": "Antineoplastik ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L01"
    ],
-   "gerekce": "Antineoplastik ajanlar ATC L01"
+   "gerekce": "antineoplastik ajanlar ATC L01"
   },
   "8.2.9": {
    "ad": "Antiviral ilaçlar –",
+   "tur": "sinif",
    "atc_onekleri": [
     "J05"
    ],
-   "gerekce": "Sistemik antiviraller ATC J05"
+   "gerekce": "sistemik antiviraller ATC J05"
   },
   "8.2.10": {
    "ad": "İmmünglobulin preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "J06B"
    ],
-   "gerekce": "İmmünglobülinler ATC J06B"
+   "gerekce": "immünglobülinler ATC J06B"
+  },
+  "8.2.11": {
+   "ad": "İmmünsupresifler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L04A"
+   ],
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
   "8.2.12": {
    "ad": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla    kullanılan ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Heterojen (antiemetik, G-CSF, mesna vb.); tek ATC öneki gerekçelendirilemedi"
+   "gerekce": "heterojen (antiemetik, G-CSF, mesna vb.); tek önek gerekçelendirilemedi"
   },
   "8.2.13": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "8.2.14": {
+   "ad": "Radyofarmasötik ürünler",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de V09/V10 yok"
   },
   "8.2.15": {
    "ad": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
+   "gerekce": "heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
+  },
+  "8.2.17": {
+   "ad": "Antifungaller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J02A"
+   ],
+   "gerekce": "sistemik antimikotikler ATC J02A"
   },
   "8.2.18": {
    "ad": "Koloni stimüle edici faktörler",
+   "tur": "sinif",
    "atc_onekleri": [
     "L03AA"
    ],
-   "gerekce": "Koloni stimüle edici faktörler ATC L03AA"
+   "gerekce": "koloni stimüle edici faktörler ATC L03AA"
   },
   "9.2.2": {
    "ad": "Altın Preparatları",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Altın tuzları (M01CB) ilaclardb'de yok"
+   "gerekce": "altın tuzları (M01CB) ilaclardb'de yok"
+  },
+  "9.2.3": {
+   "ad": "Antimalaryaller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "P01B"
+   ],
+   "gerekce": "antimalaryaller ATC P01B"
+  },
+  "9.2.4": {
+   "ad": "Azatioprin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "9.2.6": {
+   "ad": "D-Penisillamine",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "9.2.8": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -619,22 +2012,89 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "9.2.10": {
+   "ad": "Methotreksate",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AX03"
+   ],
+   "gerekce": "ilaclardb'de 'Metotreksat' (L04AX03)"
+  },
+  "9.2.13": {
+   "ad": "Sulfasalazin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "A07EC01"
+   ],
+   "gerekce": "sulfasalazin ATC A07EC01 (otomatik salisilik asit/sulfasetamid eşleşmesi yanlıştı)"
+  },
   "9.2.14": {
    "ad": "Anti TNF İlaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L04AB"
    ],
    "gerekce": "TNF-alfa inhibitörleri ATC L04AB"
   },
+  "9.2.15": {
+   "ad": "İV İmmünglobulinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J06B"
+   ],
+   "gerekce": "immünglobülinler ATC J06B"
+  },
+  "9.2.18": {
+   "ad": "Rituksimab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L01FA01"
+   ],
+   "gerekce": "ilaclardb'de 'Rituximab' (L01FA01)"
+  },
   "9.2.19": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "9.2.21": {
+   "ad": "Non-steriod yapılı antiinflamatuvarlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "M01A"
+   ],
+   "gerekce": "NSAİİ ATC M01A"
+  },
+  "9.2.22": {
+   "ad": "Tociluzumab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AC07"
+   ],
+   "gerekce": "ilaclardb'de 'Tocilizumab' (L04AC07)"
+  },
+  "9.2.23": {
+   "ad": "Abatacept",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AA24"
+   ],
+   "gerekce": "ilaclardb'de 'Abatasept' (L04AA24)"
+  },
+  "9.2.24": {
+   "ad": "İntravenöz iloprost trometamol",
+   "tur": "etken",
+   "atc_onekleri": [
+    "B01AC11"
+   ],
+   "gerekce": "ilaclardb'de 'İloprost trometamol' (B01AC11)"
   },
   "10.1.1.1": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -645,30 +2105,68 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "10.1.1.2": {
+   "ad": "3-4 Diaminopyridine-DAP",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "10.1.1.3": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.1.2.1": {
+   "ad": "Karnitin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.1.2.2": {
+   "ad": "Coenzyme Q",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "10.1.2.4": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.1.3.1": {
+   "ad": "Hidantoin",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N03AB"
+   ],
+   "gerekce": "hidantoin türevleri ATC N03AB"
+  },
+  "10.2.1.1": {
+   "ad": "İmmünglobulinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J06B"
+   ],
+   "gerekce": "immünglobülinler ATC J06B"
   },
   "10.2.1.2": {
    "ad": "İmmünsupresif İlaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L04A"
    ],
-   "gerekce": "İmmünsupresanlar ATC L04A"
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
   "10.2.1.3": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -679,44 +2177,302 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "10.2.1.5": {
+   "ad": "Pridostigmin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N07AA02"
+   ],
+   "gerekce": "ilaclardb'de 'Piridostigmin bromür' (N07AA02)"
   },
   "10.2.1.6": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
   },
   "10.2.2.2": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.2.2.3": {
+   "ad": "Dextromethorphan hydrobromide/quinidine sulfate",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.2.4.1": {
+   "ad": "3,4 diaminopyridin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.1.3": {
+   "ad": "Trihexyphenidyl HCl",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.1.4": {
+   "ad": "Benztropin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.1.8": {
+   "ad": "Cabergolin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "G02CB03"
+   ],
+   "gerekce": "ilaclardb'de 'Kabergolin' (G02CB03)"
+  },
+  "10.3.1.11": {
+   "ad": "Entakapon",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.1.12": {
+   "ad": "L-Dopa+Benserazide",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N04BA02"
+   ],
+   "gerekce": "levodopa+benserazid ATC N04BA02"
+  },
+  "10.3.1.13": {
+   "ad": "L-Dopa+Karbidopa ve kombinasyonları",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N04BA"
+   ],
+   "gerekce": "levodopa+dekarboksilaz inhibitörleri N04BA"
+  },
+  "10.3.1.14": {
+   "ad": "Lisurid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.1.15": {
+   "ad": "Nonergolin dopa agonistleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N04BC"
+   ],
+   "gerekce": "dopamin agonistleri ATC N04BC"
+  },
+  "10.3.1.16": {
+   "ad": "Pergolid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.1.20": {
+   "ad": "Selegilin hidroklorid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.1.22": {
+   "ad": "Tolkapon",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "10.3.1.23": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.3.2.2": {
+   "ad": "Botulismus toksini Tip A",
+   "tur": "etken",
+   "atc_onekleri": [
+    "M03AX01"
+   ],
+   "gerekce": "ilaclardb'de 'Clostridium botulinum tip A toksin' (M03AX01)"
+  },
+  "10.3.2.3": {
+   "ad": "Klonazepam",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.3.2.4": {
+   "ad": "Tetrabenazin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "10.3.2.5": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.4.1": {
+   "ad": "Asetezolamid",
+   "tur": "etken",
+   "atc_onekleri": [
+    "S01EC01"
+   ],
+   "gerekce": "ilaclardb'de 'Asetazolamid' (S01EC01)"
+  },
+  "10.4.2": {
+   "ad": "Benzodiazepinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N05BA"
+   ],
+   "gerekce": "benzodiazepin anksiyolitikleri ATC N05BA"
+  },
+  "10.4.3": {
+   "ad": "Ethosuksimide",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.4": {
+   "ad": "Felbamat",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.7": {
+   "ad": "Flunerazin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.13": {
+   "ad": "Pirimidon",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.15": {
+   "ad": "Valproatlar",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N03AG01"
+   ],
+   "gerekce": "ilaclardb'de 'Sodyum valproat' (N03AG01)"
+  },
+  "10.4.17": {
+   "ad": "Zorasamide",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N03AX15"
+   ],
+   "gerekce": "zonisamid yazım hatası; ilaclardb'de 'Zonisamid' (N03AX15)"
+  },
+  "10.4.18": {
+   "ad": "Levatiracetem",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N03AX14"
+   ],
+   "gerekce": "ilaclardb'de 'Levetirasetam' (N03AX14)"
+  },
+  "10.4.19": {
+   "ad": "Sultiam",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.20": {
+   "ad": "Modafinil",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.21": {
+   "ad": "Pregabalin ve kombinasyonları",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de pregabalin etkeni yok"
+  },
+  "10.4.23": {
+   "ad": "Sodium oxybata",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.24": {
+   "ad": "Stiripentol",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.25": {
+   "ad": "Rufinamide",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.4.26": {
+   "ad": "Lacosamide",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N03AX18"
+   ],
+   "gerekce": "ilaclardb'de 'Lakozamid' (N03AX18)"
+  },
+  "10.4.27": {
+   "ad": "Ketojenik tıbbi mama",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
+  },
+  "10.5.1": {
+   "ad": "Antiepileptikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N03A"
+   ],
+   "gerekce": "antiepileptikler ATC N03A"
+  },
+  "10.5.3": {
+   "ad": "Copolimer I",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L03AX13"
+   ],
+   "gerekce": "glatiramer asetat = Copolymer-1; ilaclardb'de 'Glatiramer asetat' (L03AX13)"
+  },
+  "10.5.4": {
+   "ad": "İmmünglobulinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J06B"
+   ],
+   "gerekce": "immünglobülinler ATC J06B"
   },
   "10.5.5": {
    "ad": "İmmünsupresif ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L04A"
    ],
-   "gerekce": "İmmünsupresanlar ATC L04A"
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
   "10.5.7": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -727,102 +2483,276 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "10.5.9": {
+   "ad": "Dalfampridine",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N07XX07"
+   ],
+   "gerekce": "fampiridin = dalfampridin; ilaclardb'de 'Fampiridin' (N07XX07)"
   },
   "10.5.10": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.6.1": {
+   "ad": "Antiepileptikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N03A"
+   ],
+   "gerekce": "antiepileptikler ATC N03A"
+  },
+  "10.6.2": {
+   "ad": "Antiviraller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J05"
+   ],
+   "gerekce": "sistemik antiviraller ATC J05"
+  },
+  "10.6.3": {
+   "ad": "İmmünglobulinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J06B"
+   ],
+   "gerekce": "immünglobülinler ATC J06B"
   },
   "10.6.4": {
    "ad": "İmmünsupresif ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L04A"
    ],
-   "gerekce": "İmmünsupresanlar ATC L04A"
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
-  "10.6.8": {
-   "ad": "Enteral beslenme ürünleri",
-   "atc_onekleri": [
-    "V06"
-   ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
-  },
-  "10.9.5": {
-   "ad": "Enteral beslenme ürünleri",
-   "atc_onekleri": [
-    "V06"
-   ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
-  },
-  "12.1.1": {
-   "ad": "Bu hastalıkta kullanılan tüm ilaçlar",
-   "atc_onekleri": [],
-   "gerekce": "Belirli bir sınıf değil; hastalığa bağlı her ilaç"
-  },
-  "12.2.2": {
-   "ad": "Kortikosteroidler",
-   "atc_onekleri": [
-    "H02A",
-    "D07A",
-    "R03BA",
-    "R01AD",
-    "S01BA",
-    "A07EA",
-    "C05AA"
-   ],
-   "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
-  },
-  "12.3.2": {
-   "ad": "Siklosporin topikal preparatları",
-   "atc_onekleri": [
-    "S01XA18"
-   ],
-   "gerekce": "Tek etken (siklosporin); göz için S01XA18 (sınıf bayrağı yanlış olabilir)"
-  },
-  "13.1.2": {
-   "ad": "Kortikosteroidler",
-   "atc_onekleri": [
-    "H02A",
-    "D07A",
-    "R03BA",
-    "R01AD",
-    "S01BA",
-    "A07EA",
-    "C05AA"
-   ],
-   "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
-  },
-  "13.2.2": {
-   "ad": "Cildi nemlendirici ve yağlandırıcı preparatlar",
-   "atc_onekleri": [
-    "D02A"
-   ],
-   "gerekce": "Yumuşatıcılar ve koruyucular ATC D02A"
-  },
-  "13.3.1": {
-   "ad": "Kortikosteroidler",
-   "atc_onekleri": [
-    "H02A",
-    "D07A",
-    "R03BA",
-    "R01AD",
-    "S01BA",
-    "A07EA",
-    "C05AA"
-   ],
-   "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
-  },
-  "13.4.1": {
-   "ad": "Antineoplastik ajanlar",
+  "10.6.5": {
+   "ad": "Sitostatikler",
+   "tur": "sinif",
    "atc_onekleri": [
     "L01"
    ],
-   "gerekce": "Antineoplastik ajanlar ATC L01"
+   "gerekce": "antineoplastik ajanlar ATC L01"
   },
-  "13.5.1": {
+  "10.6.8": {
+   "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "V06"
+   ],
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.7.3": {
+   "ad": "Antipsikotikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N05A"
+   ],
+   "gerekce": "antipsikotikler ATC N05A"
+  },
+  "10.7.4": {
+   "ad": "Galantamin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.9.2": {
+   "ad": "Botulismus toksini",
+   "tur": "etken",
+   "atc_onekleri": [
+    "M03AX01"
+   ],
+   "gerekce": "ilaclardb'de 'Clostridium botulinum tip A toksin' (M03AX01)"
+  },
+  "10.9.3": {
+   "ad": "Dantrolen",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.9.4": {
+   "ad": "Tetrabenazin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "10.9.5": {
+   "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "V06"
+   ],
+   "gerekce": "genel besinler ATC V06"
+  },
+  "10.10.2": {
+   "ad": "Difenil hidantoin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N03AB02"
+   ],
+   "gerekce": "fenitoin = difenilhidantoin; ilaclardb'de 'Fenitoin sodyum' (N03AB02)"
+  },
+  "10.10.3": {
+   "ad": "Oksikarbamazepin",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N03AF02"
+   ],
+   "gerekce": "ilaclardb'de 'Okskarbazepin' (N03AF02)"
+  },
+  "10.11.2": {
+   "ad": "Botulismus toksini A",
+   "tur": "etken",
+   "atc_onekleri": [
+    "M03AX01"
+   ],
+   "gerekce": "ilaclardb'de 'Clostridium botulinum tip A toksin' (M03AX01)"
+  },
+  "10.12.3": {
+   "ad": "Pregabalin ve kombinasyonları",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de pregabalin etkeni yok"
+  },
+  "10.13.1": {
+   "ad": "İmmunglobulinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J06B"
+   ],
+   "gerekce": "immünglobülinler ATC J06B"
+  },
+  "10.14.1": {
+   "ad": "Tetrabenazine",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "11.1.1": {
+   "ad": "Antidepresanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N06A"
+   ],
+   "gerekce": "antidepresanlar ATC N06A"
+  },
+  "11.1.2": {
+   "ad": "Antiepileptikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N03A"
+   ],
+   "gerekce": "antiepileptikler ATC N03A"
+  },
+  "11.1.3": {
+   "ad": "Antipsikotikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N05A"
+   ],
+   "gerekce": "antipsikotikler ATC N05A"
+  },
+  "11.2.3": {
+   "ad": "Antipsikotikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N05A"
+   ],
+   "gerekce": "antipsikotikler ATC N05A"
+  },
+  "11.2.4": {
+   "ad": "Galantamin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "11.3.1": {
+   "ad": "Antidepresanlar ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N06A",
+    "N06CA"
+   ],
+   "gerekce": "antidepresanlar N06A, psikoleptik kombinasyonları N06CA"
+  },
+  "11.3.2": {
+   "ad": "Antiepileptikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N03A"
+   ],
+   "gerekce": "antiepileptikler ATC N03A"
+  },
+  "11.3.3": {
+   "ad": "Antipsikotikler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N05A",
+    "N06CA"
+   ],
+   "gerekce": "antipsikotikler N05A, antidepresan kombinasyonları N06CA"
+  },
+  "11.4.1": {
+   "ad": "Antidepresanlar ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N06A",
+    "N06CA"
+   ],
+   "gerekce": "antidepresanlar N06A, psikoleptik kombinasyonları N06CA"
+  },
+  "11.4.2": {
+   "ad": "Antiepileptikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N03A"
+   ],
+   "gerekce": "antiepileptikler ATC N03A"
+  },
+  "11.4.3": {
+   "ad": "Antipsikotikler ve kombinasyonları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N05A",
+    "N06CA"
+   ],
+   "gerekce": "antipsikotikler N05A, antidepresan kombinasyonları N06CA"
+  },
+  "11.5.1": {
+   "ad": "Metil fenidat",
+   "tur": "etken",
+   "atc_onekleri": [
+    "N06BA04"
+   ],
+   "gerekce": "ilaclardb'de 'Metilfenidat hidroklorür' (N06BA04; 'HCl' yazımı S01AE08 ile karışmış, alınmadı)"
+  },
+  "11.5.2": {
+   "ad": "Atomoksetin hidroklorür",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "11.6.1": {
+   "ad": "Aripiprazol",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "12.1.1": {
+   "ad": "Bu hastalıkta kullanılan tüm ilaçlar",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "belirli bir sınıf değil; hastalığa bağlı her ilaç"
+  },
+  "12.2.2": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -834,8 +2764,184 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "12.3.1": {
+   "ad": "Suni Gözyaşları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "S01XA20"
+   ],
+   "gerekce": "yapay gözyaşı ve yumuşatıcılar ATC S01XA20"
+  },
+  "12.3.2": {
+   "ad": "Siklosporin topikal preparatları",
+   "tur": "etken",
+   "atc_onekleri": [
+    "S01XA18"
+   ],
+   "gerekce": "tek etken (siklosporin), göz için S01XA18; otomatik L04AD01 de eklemişti"
+  },
+  "13.1.2": {
+   "ad": "Kortikosteroidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "H02A",
+    "D07A",
+    "R03BA",
+    "R01AD",
+    "S01BA",
+    "A07EA",
+    "C05AA"
+   ],
+   "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "13.1.3": {
+   "ad": "Methotreksate",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AX03"
+   ],
+   "gerekce": "ilaclardb'de 'Metotreksat' (L04AX03)"
+  },
+  "13.1.4": {
+   "ad": "Retinoidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "D05BB",
+    "D10BA"
+   ],
+   "gerekce": "sistemik retinoidler D05BB (psoriasis), D10BA (akne)"
+  },
+  "13.1.6": {
+   "ad": "TNF alfa blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L04AB"
+   ],
+   "gerekce": "TNF-alfa inhibitörleri ATC L04AB"
+  },
+  "13.1.7": {
+   "ad": "Efalizumab",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "13.1.10": {
+   "ad": "Pimekrolimus",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "13.1.12": {
+   "ad": "Takrolimus",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "13.1.14": {
+   "ad": "İksekizumab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AC13"
+   ],
+   "gerekce": "ilaclardb'de 'Ixekizumab' (L04AC13)"
+  },
+  "13.2.1": {
+   "ad": "Retinoidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "D05BB",
+    "D10BA"
+   ],
+   "gerekce": "sistemik retinoidler D05BB (psoriasis), D10BA (akne)"
+  },
+  "13.2.2": {
+   "ad": "Cildi nemlendirici ve yağlandırıcı preparatlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "D02A"
+   ],
+   "gerekce": "yumuşatıcılar ve koruyucular ATC D02A"
+  },
+  "13.3.1": {
+   "ad": "Kortikosteroidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "H02A",
+    "D07A",
+    "R03BA",
+    "R01AD",
+    "S01BA",
+    "A07EA",
+    "C05AA"
+   ],
+   "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "13.3.2": {
+   "ad": "İmmünsupresifler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L04A"
+   ],
+   "gerekce": "immünsüpresanlar ATC L04A"
+  },
+  "13.3.3": {
+   "ad": "Rituksimab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L01FA01"
+   ],
+   "gerekce": "ilaclardb'de 'Rituximab' (L01FA01)"
+  },
+  "13.4.1": {
+   "ad": "Antineoplastik ajanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L01"
+   ],
+   "gerekce": "antineoplastik ajanlar ATC L01"
+  },
+  "13.5.1": {
+   "ad": "Kortikosteroidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "H02A",
+    "D07A",
+    "R03BA",
+    "R01AD",
+    "S01BA",
+    "A07EA",
+    "C05AA"
+   ],
+   "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "13.5.2": {
+   "ad": "Retinoidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "D05BB",
+    "D10BA"
+   ],
+   "gerekce": "sistemik retinoidler D05BB (psoriasis), D10BA (akne)"
+  },
+  "13.5.3": {
+   "ad": "TNF-alfa blokerleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L04AB"
+   ],
+   "gerekce": "TNF-alfa inhibitörleri ATC L04AB"
+  },
+  "13.6.1": {
+   "ad": "Hidantoinler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "N03AB"
+   ],
+   "gerekce": "hidantoin türevleri ATC N03AB"
+  },
   "13.6.2": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -849,20 +2955,46 @@
   },
   "13.6.3": {
    "ad": "Antibiyotikli pomatlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "D06A"
    ],
-   "gerekce": "Topikal antibiyotikler ATC D06A"
+   "gerekce": "topikal antibiyotikler ATC D06A"
+  },
+  "13.6.4": {
+   "ad": "Sikatrizanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "D03A"
+   ],
+   "gerekce": "yara iyileştiriciler ATC D03A"
+  },
+  "13.6.5": {
+   "ad": "Majistral",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "13.6.6": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "13.7.2": {
+   "ad": "Retinoidler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "D05BB",
+    "D10BA"
+   ],
+   "gerekce": "sistemik retinoidler D05BB (psoriasis), D10BA (akne)"
   },
   "13.7.3": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -876,6 +3008,7 @@
   },
   "13.8.2": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -886,16 +3019,80 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "13.9.2": {
+   "ad": "Asitretin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "13.11.1": {
+   "ad": "Asitretin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "13.13.1": {
+   "ad": "Dupilumab",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "14.1": {
+   "ad": "Hepatit B, C, D",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "hastalık adı; tek ilaç sınıfı değil (antiviral/interferon/aşı)"
+  },
+  "14.2.1": {
+   "ad": "Antiviraller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J05"
+   ],
+   "gerekce": "sistemik antiviraller ATC J05"
+  },
+  "14.2.2": {
+   "ad": "Antibakteriyeller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J01"
+   ],
+   "gerekce": "sistemik antibakteriyeller ATC J01"
+  },
+  "14.2.3": {
+   "ad": "Antifungaller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J02A"
+   ],
+   "gerekce": "sistemik antimikotikler ATC J02A"
   },
   "14.2.4": {
    "ad": "Antituberküloz ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "J04A"
    ],
-   "gerekce": "Antimikobakteriyel ilaçlar ATC J04A"
+   "gerekce": "antimikobakteriyel ilaçlar ATC J04A"
+  },
+  "14.3.1": {
+   "ad": "Antifungaller",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J02A"
+   ],
+   "gerekce": "sistemik antimikotikler ATC J02A"
+  },
+  "14.4.1": {
+   "ad": "Miltefosine",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "15.1.2": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -906,16 +3103,29 @@
     "C05AA"
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
+  },
+  "15.2.1": {
+   "ad": "Antikoagülanlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "B01AA",
+    "B01AB",
+    "B01AE",
+    "B01AF"
+   ],
+   "gerekce": "K vit. antagonistleri B01AA, heparinler B01AB, doğrudan trombin B01AE, Xa B01AF inhibitörleri"
   },
   "15.2.2": {
    "ad": "İmmünsupresif ilaçlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "L04A"
    ],
-   "gerekce": "İmmünsupresanlar ATC L04A"
+   "gerekce": "immünsüpresanlar ATC L04A"
   },
   "15.2.5": {
    "ad": "Kortikosteroidler",
+   "tur": "sinif",
    "atc_onekleri": [
     "H02A",
     "D07A",
@@ -927,117 +3137,307 @@
    ],
    "gerekce": "Kortikosteroidler: sistemik H02A, topikal D07A, inhaler R03BA, nazal R01AD, oftalmik S01BA, rektal A07EA/C05AA; bağlama göre daraltma onaya bağlı"
   },
+  "15.2.6": {
+   "ad": "Anti-TNF",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "L04AB"
+   ],
+   "gerekce": "TNF-alfa inhibitörleri ATC L04AB"
+  },
   "15.4.1.1": {
    "ad": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
+   "gerekce": "heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
   },
   "15.4.1.2": {
    "ad": "Vitaminler",
+   "tur": "sinif",
    "atc_onekleri": [
     "A11"
    ],
-   "gerekce": "Vitaminler ATC A11"
+   "gerekce": "vitaminler ATC A11"
+  },
+  "15.4.1.3": {
+   "ad": "Sodyum Dikloroasetat",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.4": {
+   "ad": "İyonik Magnezyum",
+   "tur": "etken",
+   "atc_onekleri": [
+    "A12C"
+   ],
+   "gerekce": "magnezyum ATC A12C (ilaclardb 'Magnezyum' A12C)"
   },
   "15.4.1.5": {
    "ad": "Demir şelatörü ajanlar",
+   "tur": "sinif",
    "atc_onekleri": [
     "V03AC"
    ],
-   "gerekce": "Demir şelatörleri ATC V03AC"
+   "gerekce": "demir şelatörleri ATC V03AC"
+  },
+  "15.4.1.6": {
+   "ad": "Ketojenik tıbbi mama",
+   "tur": "sinif",
+   "atc_onekleri": [],
+   "gerekce": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
+  },
+  "15.4.1.7": {
+   "ad": "Karnitin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.8": {
+   "ad": "Nitisinon",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "15.4.1.9": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "15.4.1.10": {
+   "ad": "Metreleptin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.11": {
+   "ad": "Kolik asit",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.12": {
+   "ad": "Hydroxybutyric acid",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "15.4.1.13": {
    "ad": "Alfa-1-Proteinaz inhibitörü, insan",
+   "tur": "etken",
    "atc_onekleri": [
     "B02AB02"
    ],
-   "gerekce": "Tek etken; alfa-1 proteinaz inhibitörü ATC B02AB02 (sınıf bayrağı yanlış)"
+   "gerekce": "tek etken; alfa-1 proteinaz inhibitörü ATC B02AB02"
+  },
+  "15.4.1.14": {
+   "ad": "LNNA",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.15": {
+   "ad": "Sodium benzoate",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.17": {
+   "ad": "Vestronidase alfa",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.18": {
+   "ad": "Sodyum fenilbütirat",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.19": {
+   "ad": "Betain anhidroz",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.1.20": {
+   "ad": "Sisteamin hidroklorür",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "15.4.2.1": {
    "ad": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
+   "tur": "sinif",
    "atc_onekleri": [],
-   "gerekce": "Heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
+   "gerekce": "heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
   },
   "15.4.2.2": {
    "ad": "Vitaminler, Mineraller, Elektrolit çözeltileri",
+   "tur": "sinif",
    "atc_onekleri": [
     "A11",
     "A12",
     "B05X"
    ],
-   "gerekce": "Vitaminler A11, mineraller A12, elektrolit çözeltileri B05X"
+   "gerekce": "vitaminler A11, mineraller A12, elektrolit çözeltileri B05X"
+  },
+  "15.4.2.3": {
+   "ad": "Sodyum Dikloroasetat",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "15.4.2.5": {
    "ad": "Parenteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "B05B",
     "B05X",
     "V06"
    ],
-   "gerekce": "İntravenöz çözeltiler B05B, katkılar B05X, besinler V06"
+   "gerekce": "intravenöz çözeltiler B05B, katkılar B05X, besinler V06"
   },
   "15.4.2.6": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "15.4.3.1": {
+   "ad": "Danazol",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.4.3.3": {
+   "ad": "İcatibant",
+   "tur": "etken",
+   "atc_onekleri": [
+    "B06AC02"
+   ],
+   "gerekce": "ilaclardb'de 'İkatibant asetat' (B06AC02)"
+  },
+  "15.4.3.4": {
+   "ad": "Ecallantide",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   "15.5.1": {
    "ad": "Enzim preparatları",
+   "tur": "sinif",
    "atc_onekleri": [
     "A09A"
    ],
-   "gerekce": "Sindirim enzimleri ATC A09A"
+   "gerekce": "sindirim enzimleri ATC A09A"
   },
   "15.5.4": {
    "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
   },
   "15.5.5": {
    "ad": "Makrolid grubu antibiyotikler",
+   "tur": "sinif",
    "atc_onekleri": [
     "J01FA"
    ],
-   "gerekce": "Makrolidler ATC J01FA"
+   "gerekce": "makrolidler ATC J01FA"
   },
-  "15.5.8": {
-   "ad": "A,D,E,K Vitaminlerinin tamamı ile birlikte mineraller içeren kombine preparatlar",
-   "atc_onekleri": [
-    "A11A"
-   ],
-   "gerekce": "Multivitaminler kombinasyonlar ATC A11A"
-  },
-  "15.10.1": {
-   "ad": "Antibiyotikler",
-   "atc_onekleri": [
-    "J01"
-   ],
-   "gerekce": "Sistemik antibakteriyeller ATC J01"
-  },
-  "15.15.1": {
-   "ad": "Enteral beslenme ürünleri",
+  "15.5.7": {
+   "ad": "Özel formüllü besleyiciler",
+   "tur": "sinif",
    "atc_onekleri": [
     "V06"
    ],
-   "gerekce": "Genel besinler ATC V06 (enteral mamalar)"
+   "gerekce": "genel besinler ATC V06"
+  },
+  "15.5.8": {
+   "ad": "A,D,E,K Vitaminlerinin tamamı ile birlikte mineraller içeren kombine preparatlar",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "A11A"
+   ],
+   "gerekce": "multivitamin kombinasyonları ATC A11A"
+  },
+  "15.5.9": {
+   "ad": "Elexacaftor/Tezacaftor/Ivacaftor and Ivacaftor",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.6.1": {
+   "ad": "Yalnızca arı venom alerjisi aşıları",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "V01A"
+   ],
+   "gerekce": "alerjenler ATC V01A"
+  },
+  "15.6.2": {
+   "ad": "Adrenalin otoenjektör",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.10.1": {
+   "ad": "Antibiyotikler",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "J01"
+   ],
+   "gerekce": "sistemik antibakteriyeller ATC J01"
+  },
+  "15.11.5": {
+   "ad": "Darifenasin",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.12.1": {
+   "ad": "Palivizumab",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+  },
+  "15.13.2": {
+   "ad": "Tociluzumab",
+   "tur": "etken",
+   "atc_onekleri": [
+    "L04AC07"
+   ],
+   "gerekce": "ilaclardb'de 'Tocilizumab' (L04AC07)"
+  },
+  "15.15.1": {
+   "ad": "Enteral beslenme ürünleri",
+   "tur": "sinif",
+   "atc_onekleri": [
+    "V06"
+   ],
+   "gerekce": "genel besinler ATC V06"
   },
   "15.21.1": {
    "ad": "Büyüme hormonu",
+   "tur": "sinif",
    "atc_onekleri": [
     "H01AC"
    ],
-   "gerekce": "Somatropin ve agonistleri ATC H01AC"
+   "gerekce": "somatropin ve agonistleri ATC H01AC"
+  },
+  "15.22.1": {
+   "ad": "Kolik asit",
+   "tur": "etken",
+   "atc_onekleri": [],
+   "gerekce": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   }
  }
 }
