@@ -9,6 +9,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from rxlab.sozlesme.arac_cikti import AracCiktisi
+from rxlab.sozlesme.ek4d import Ek4dTablosu
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
@@ -21,6 +22,7 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "kural_tablo": TabloUstVeri,
     "arac_cikti": AracCiktisi,
     "ilac_kimlik": IlacKimlikTablosu,
+    "ek4d": Ek4dTablosu,
 }
 
 
