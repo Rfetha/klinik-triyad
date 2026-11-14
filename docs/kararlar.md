@@ -95,3 +95,11 @@ Biçim (tezdeki kayıtla aynı):
   - Karbapenem (J01DH) bir alerji sınıfı olarak eklenir: sınıf içi geçiş KONTRENDİKASYON verir. Aztreonam sınıfsız kalır. Kaynak: Khan 2022.
   - Aspirin (asetilsalisilik asit) ile M01A NSAİİ'ler arasında iki yönlü UYAR verilir (NSAİİ ile alevlenen solunum yolu hastalığı; Khan 2022).
   - Alerjen tanınıyor ama ATC'si belirlenemiyorsa (yalnız kombinasyonda geçen ya da yalnız topikal kodlu etken) araç ilaç başına ALERJI/KURAL_EKSIK verir; sessiz geçiş olmaz (K67). Naproksen gibi veri boşluklarının nedeni ayrıca araştırılır. Kart 1.2.
+- **K73** (2026-11-14, kullanıcı) Alerji ve 2.8 onay oturumu (1).
+  - Sulbaktam (J01CG01) WHO ATC'ye göre J01C sınıfındadır. Sulbaktam alerjisi penisilinlere KONTRENDİKASYON verir; güvenli yöndedir, değiştirilmez.
+  - "Sınıfı belirlenemeyen tanınan alerjen → KURAL_EKSIK" kuralı (K72) yalnız çapraz sınıfı tanımlı ailelere uygulanır: NSAİİ, penisilin, sefalosporin, karbapenem. Bu ailelere bağlanıp yalnız topikal ya da kombinasyon kodu olan etken (naproksen M02AA12, ketoprofen, flurbiprofen, piroksikam, nimesulid, bromfenak) ile ATC kümesi boş etken DEVRET olur. Diğer etkenlerin (gentamisin, siprofloksasin, klotrimazol vb.) alerjisi yalnız aynı etkeni yakalar.
+  - 2.8 bölüm A: WHO ve TİTCK ile doğrulanan 168 etken düzeltmesi onaylandı. WHO grup adı yüzünden WHO ile doğrulanamayan 22 önerinin 21'i TİTCK kanıtıyla onaylandı. NOROGRIZOVİM ("B komp vit") tutarsız kalır ve KÜB indirmesinden sonra bakılır.
+  - 2.8 bölüm A'da TİTCK kaydı olmayan 70 ürün, eksik KÜB'lerin indirilmesi ve metin çıkarımı bitince her ürünün kendi KÜB'üyle karşılaştırılır. O zamana kadar tutarsız kalır (DEVRET).
+  - 2.8 bölüm I-a: KÜB ile bulunan 45 gerçek etken hatası onaylandı. Etken listesi KÜB "Etkin madde" alıntısından temiz INN adlarıyla yazılır; ayrıştırıcının kirli çıktısı kullanılmaz.
+  - Ön-ilaç ya da ester adı yanlış yazılmış 10 ürün (SUSTANON, TESROJECT, MOFECEPT, FOSEMAZON, DIPROSPAN, DIPROVER, ARTROPAN vb.) gerçek hata grubuna taşınır (45 → 55) ve KÜB'deki doğru ester adıyla düzeltilir.
+  - 2.8 bölüm H (kub_etken 31) ile C ve F4 gruplarında ATC kodu, ürünün KÜB 5.1 bölümündeki ATC koduyla karşılaştırılır. ilaclardb, KÜB ve WHO üçünün uyuştuğu ürünler toplu onaya, uyuşmayanlar tek tek kullanıcıya gelir. Kart 1.1.d, 1.2.h.
