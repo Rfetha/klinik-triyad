@@ -58,3 +58,9 @@ def test_p13_vakasi_pilotla_ayni_egfr_verir(vaka):
         round(ckd_epi_2021(vaka["kre_mg"], vaka["yas"], vaka["cinsiyet"]), 1)
         == vaka["egfr_hesap"]
     )
+
+
+@pytest.mark.parametrize("birim", ["mmol/L", "umol/L", "mg/dl"])
+def test_kreatinin_mg_dl_bilinmeyen_birim_value_error_verir(birim):
+    with pytest.raises(ValueError, match=birim):
+        kreatinin_mg_dl(1.0, birim)

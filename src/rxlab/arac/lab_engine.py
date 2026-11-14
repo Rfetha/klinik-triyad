@@ -9,8 +9,15 @@ UMOL_BOLEN = 88.4  # tez §3.2: µmol/L ÷ 88,4
 
 
 def kreatinin_mg_dl(deger: float, birim: str | None) -> float:
-    # Why: birimsiz değer (P13: "kre 1,9") mg/dL varsayılır; µmol/L birimle gelir (µ/μ normalize)
-    return deger / UMOL_BOLEN if birim and normalize_birim(birim) == "µmol/L" else deger
+    # Why: birimsiz değer (P13: "kre 1,9") mg/dL varsayılır; bilinmeyen birim sessizce geçmez
+    if birim is None:
+        return deger
+    normal = normalize_birim(birim)
+    if normal == "µmol/L":
+        return deger / UMOL_BOLEN
+    if normal == "mg/dL":
+        return deger
+    raise ValueError(f"Bilinmeyen kreatinin birimi: {birim!r}")
 
 
 def ckd_epi_2021(scr_mg_dl: float, yas: float, cinsiyet: Cinsiyet) -> float:
