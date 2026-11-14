@@ -1,0 +1,1215 @@
+{
+ "ust": {
+  "tablo": "ilac_kub_farkli_elle",
+  "kaynak": "ilaclardb etken kümesi ↔ ürünün KÜB Bölüm 2 \"Etkin madde\" metni; elle sınıflama (K71), kullanıcı 2.8 onayına kadar onay bekliyor",
+  "kural_surum_tarihi": "2026-11-14",
+  "gecerlilik_son": null
+ },
+ "onay": "bekliyor",
+ "kararlar": [
+  {
+   "barkod": 8680131757268,
+   "ad": "PRIZIN 12,5 MG /25 MG TABLET (30 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb yalnız meklizin yazıyor; KÜB meklizin + piridoksin: piridoksin bileşeni eksik",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir tablet 12,986 mg Meklizin dihidroklorür monohidrat’a eşdeğer 12,5 mg Meklizin dihidroklorür ve 25 mg piridoksin hidroklorür içerir."
+  },
+  {
+   "barkod": 8680150650120,
+   "ad": "FERIFER 100 MG/5 ML ORAL COZELTI ICEREN 28 KASIK",
+   "sinif": "normallestirme",
+   "gerekce": "'Demri III Polimaltoz Kompleksi' = demir (III) polimaltoz kompleksi (yazım hatası + eş ad); etken demir (III) doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Demir (III) 100 mg (Demir polimaltoz kompleksi halinde)"
+  },
+  {
+   "barkod": 8680199012088,
+   "ad": "MELIMIN 450 MG/50 MG TABLET (60 ADET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb diosmin + hesperidin + askorbik asit; KÜB yalnız diosmin + hesperidin: askorbik asit KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Diosmin 450 mg Hesperidin 50 mg"
+  },
+  {
+   "barkod": 8680199093803,
+   "ad": "ROTAZAR PLUS 150MG/12.5MG FILM TABLET (28 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "'hidroklortiyazid' ↔ KÜB 'hidroklorotiyazid' yazım farkı; irbesartan + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir film kaplı tablet 150 mg irbesartan ve 12,5 mg hidroklorotiyazid içermektedir."
+  },
+  {
+   "barkod": 8680199093827,
+   "ad": "ROTAZAR PLUS 300MG/12.5MG FILM TABLET (28 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "'hidroklortiyazid' ↔ KÜB 'hidroklorotiyazid' yazım farkı; irbesartan + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir film kaplı tablet 150 mg irbesartan ve 12,5 mg hidroklorotiyazid içermektedir."
+  },
+  {
+   "barkod": 8680352001041,
+   "ad": "MEKLIFEM 12,5 MG/25 MG TABLET (30 ADET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb yalnız meklizin yazıyor; KÜB meklizin + piridoksin: piridoksin bileşeni eksik",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir tablet 12,986 mg Meklizin dihidroklorür monohidrat’a eşdeğer 12,5 mg Meklizin dihidroklorür ve 25 mg piridoksin hidroklorür içerir."
+  },
+  {
+   "barkod": 8680381900216,
+   "ad": "BUTOPAN 10 MG FILM KAPLI TABLET (20 ADET)",
+   "sinif": "normallestirme",
+   "gerekce": "hiyosin-n-butilbromür = skopolamin-n-butil bromür (aynı madde, iki ad)",
+   "kub_etkin_madde_satiri": "Etkin madde: Skopolamin-N-butil bromür….. 10 mg"
+  },
+  {
+   "barkod": 8680400770684,
+   "ad": "PARICAVER 5 MCG/1 ML IV ENJEKSIYONLUK COZELTI ICEREN AMPUL (5 AMPUL)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "KÜB ayrıştırıcısı \"1 doz (2 ml)'sinde:\" ifadesini etken adı sayıyor ('sinde'); parikalsitol doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1 doz (2 ml)’sinde: Parikalsitol 10 mikrogram"
+  },
+  {
+   "barkod": 8680400770691,
+   "ad": "PARICAVER 10 MCG/2 ML IV ENJEKSIYONLUK COZELTI ICEREN AMPUL (5 AMPUL)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "KÜB ayrıştırıcısı \"1 doz (2 ml)'sinde:\" ifadesini etken adı sayıyor ('sinde'); parikalsitol doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1 doz (2 ml)’sinde: Parikalsitol 10 mikrogram"
+  },
+  {
+   "barkod": 8680400771155,
+   "ad": "DIPROVER 2 MG + 5 MG/ML ENJEKSIYONLUK SUSPANSIYON",
+   "sinif": "normallestirme",
+   "gerekce": "betametazon sodyum fosfat + asetat (ilaclardb) ↔ betametazon sodyum fosfat + dipropionat (KÜB): etken kısım betametazon, ester farkı",
+   "kub_etkin_madde_satiri": "Etkin madde: Betametazon sodyum fosfat 2,63 mg (2,0 mg betametazona eşdeğer) Betametazon dipropionat 6,43 mg (5,0 mg betametazona eşdeğer)"
+  },
+  {
+   "barkod": 8680656080117,
+   "ad": "LUCRIN DEPOT 1 AY IM/SC 3,75 MG KULLANIMA HAZIR TOZ VE COZUCU ICEREN CIFT BOLMELI ENJEKTOR",
+   "sinif": "normallestirme",
+   "gerekce": "leuprorelin (INN) = löprolid/leuprolide (USAN/KÜB adı); aynı madde",
+   "kub_etkin_madde_satiri": "Etkin madde: Löprolid asetat 11,25 mg (her bir kullanıma hazır enjektörde)"
+  },
+  {
+   "barkod": 8680656080124,
+   "ad": "LUCRIN DEPOT 3 AY IM/SC 11,25 MG KULLANIMA HAZIR TOZ VE COZUCU ICEREN CIFT BOLMELI ENJEKTOR",
+   "sinif": "normallestirme",
+   "gerekce": "leuprorelin (INN) = löprolid/leuprolide (USAN/KÜB adı); aynı madde",
+   "kub_etkin_madde_satiri": "Etkin madde: Löprolid asetat 11,25 mg (her bir kullanıma hazır enjektörde)"
+  },
+  {
+   "barkod": 8680760092235,
+   "ad": "IBUCOLD C 200 MG/30 MG/300 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb klorfeniramin yazıyor; KÜB klorfeniramin yerine askorbik asit (ibuprofen + psödoefedrin + askorbik asit)",
+   "kub_etkin_madde_satiri": "Etkin maddeler: İbuprofen 200 mg Psödoefedrin hidroklorür 30 mg Askorbik asit (Vitamin C) 300 mg"
+  },
+  {
+   "barkod": 8680881020469,
+   "ad": "MULTICOLD 200/250/50 MG 20 EFERVESAN TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + asetilsalisilik asit + kafein: asetilsalisilik asit eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Parasetamol 200 mg Asetilsalisilik asit 250 mg Kafein Anhidrus 50 mg"
+  },
+  {
+   "barkod": 8680881035470,
+   "ad": "DEXFULL SR 75 MG 20 FILM TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "KÜB metni OCR bozuk (yardımcı madde satırı etken bloğuna taşmış); deksketoprofen doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Deksketoprofen 75 mg (75 mg deksketoprofen'e egde[er I 10,64 mg deksketoprofen trometamol) Yardrmci rnadd\"l\"., Laktoz anhidrus DC 81,36 mg Lesitin [soya (E322)] 0,175 mg Yardrmcr maddeler igin 6.1 'e bakmtz."
+  },
+  {
+   "barkod": 8680952000260,
+   "ad": "BICNU 100 MG ENJEKSIYONLUK COZELTI ICIN TOZ",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'çözeltinin' ve 'propilen glikol' (çözücü) ifadelerini etken sayıyor; karmustin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir flakon 100 mg karmustin içermektedir. Sulandırıldıktan sonra (bkz. bölüm 6.6), çözeltinin 1 mL'si 33.3 mg karmustin içerir. Her bir çözücü flakonu 3 mL (3,1125 g eşdeğeri) propilen glikol içermektedir."
+  },
+  {
+   "barkod": 8681026050297,
+   "ad": "DROSPERA 3 MG/0,02 MG (24+4) FILM KAPLI TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'Her biri ... içeren' cümlesinden 'biri' ve yalnız drospirenon çıkarıyor, etinilestradiol düşüyor; ilaclardb drospirenon + etinil estradiol doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her biri 3 mg drospirenon ve 0,02 mg etinilestradiol içeren 24 adet hormon içeren film kaplı tablet ve bunları takip eden 4 adet hormon içermeyen beyaz film kaplı tablet."
+  },
+  {
+   "barkod": 8681026050969,
+   "ad": "DROSPERA 3 MG/0,02 MG FILM KAPLI TABLET (84 TABLET)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'Her biri ... içeren' cümlesinden 'biri' ve yalnız drospirenon çıkarıyor, etinilestradiol düşüyor; ilaclardb drospirenon + etinil estradiol doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her biri 3 mg drospirenon ve 0,02 mg etinilestradiol içeren 24 adet hormon içeren film kaplı tablet ve bunları takip eden 4 adet hormon içermeyen beyaz film kaplı tablet."
+  },
+  {
+   "barkod": 8681291090431,
+   "ad": "PANADOL MIGRESTOP 24 FILM TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + asetilsalisilik asit + kafein: asetilsalisilik asit eksik",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 250 mg parasetamol, 250 mg asetil salisilik asit ve 65 mg kafein içerir."
+  },
+  {
+   "barkod": 8681428010592,
+   "ad": "VERMIDON PLUS 250/150/50 MG TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + propifenazon + kafein: propifenazon eksik",
+   "kub_etkin_madde_satiri": "Etkin madde: 250 mg parasetamol, 150 mg propifenazon, 50 mg kafein"
+  },
+  {
+   "barkod": 8681911570015,
+   "ad": "ASE-COLD 120 MG + 50 MG + 1 MG / 5 ML PEDIATRIK SURUP (100 ML)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + oksolamin + klorfeniramin: kafein KÜB'de yok, oksolamin ve klorfeniramin eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Parasetamol 120 mg Oksolamin sitrat 50 mg Klorfeniramin maleat içerir. 1 mg"
+  },
+  {
+   "barkod": 8681990009116,
+   "ad": "FUNGINAIL %5 TIRNAK CILASI, COZELTI (2,5 ML)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'tırnak cilası' ifadesini etken sayıyor; amorolfin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 1 mL tırnak cilası 50 mg amorolfine eşdeğer 55,74 mg amorolfin HCI içerir."
+  },
+  {
+   "barkod": 8682340179305,
+   "ad": "TEPAKIT 100 MG INFUZYONLUK COZELTI HAZIRLAMADA KULLANILACAK KONSANTRE ICIN TOZ",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'enjeksiyonluk su' (çözücü) ifadesini etken sayıyor; tiyotepa doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Tiyotepa…………100 mg 10 mL enjeksiyonluk su ile rekonstitüye edildikten sonra, her mL çözelti 10 mg tiyotepa (10 mg/ mL) içerir."
+  },
+  {
+   "barkod": 8682758090018,
+   "ad": "DESMONT 5MG/10 MG 30 FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb levosetirizin + montelukast; KÜB desloratadin + montelukast: levosetirizin yerine desloratadin",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Desloratadin 5 mg Montelukast 10 mg (10,40 mg Montelukast sodyum’a eşdeğer)"
+  },
+  {
+   "barkod": 8682983334048,
+   "ad": "CONTRA-K 880 MG/G GRANUL",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'granül' sözcüğünü etken sayıyor; polistiren sülfonat kalsiyum tuzu doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1 gram granül, 880 mg Polistiren sülfonat kalsiyum tuzu içerir."
+  },
+  {
+   "barkod": 8683280337039,
+   "ad": "CELESTONE CHRONODOSE 3 MG + 3 MG /1 ML ENJEKSIYONLUK SUSPANSIYON",
+   "sinif": "normallestirme",
+   "gerekce": "betametazon asetat + disodyum fosfat (KÜB); iki tuz tek 'betametazon' kümesine iniyor; etken betametazon doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 3 mg Betametazon asetat, 3,947 mg Betametazon disodyum fosfat (3 mg betametazona eşdeğer)"
+  },
+  {
+   "barkod": 8683280337084,
+   "ad": "DIPROSPAN 5 MG+2MG/ 1 ML ENJEKSIYONLUK SUSPANSIYON (1 AMPUL)",
+   "sinif": "normallestirme",
+   "gerekce": "betametazon sodyum fosfat + asetat (ilaclardb) ↔ betametazon dipropionat + sodyum fosfat (KÜB): etken kısım betametazon, ester farkı",
+   "kub_etkin_madde_satiri": "Etkin madde: Betametazon dipropionat 6,43 mg (5 mg betametazona eşdeğer) Betametazon sodyum fosfat 2,63 mg (2 mg betametazona eşdeğer)"
+  },
+  {
+   "barkod": 8683280337336,
+   "ad": "ORGAMETRIL 5 MG TABLET (30 TABLET)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'ihtiva etmektedir' sözcüğünü etken adına katıyor; linestrenol doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her tablet 5 mg linestrenol ihtiva etmektedir."
+  },
+  {
+   "barkod": 8697621220638,
+   "ad": "PICOPREP ORAL COZELTI ICIN TOZ 2x16,1 G SASE",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'hafif magnezyum oksit'ten 'hafif oksit' çıkarıyor (ad düşmesi); ilaclardb doğru; kardeş KÜB (form)",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir saşe 10 mg sodyum pikosülfat, 3.5 g hafif magnezyum oksit, 12 g anhidrik sitrik asit içerir. Ayrıca her bir saşede: Potasyum hidrojen karbonat 0.5 g [5 mmol’a (195 mg) eşdeğer potasyum] Laktoz (aromanın bileşeni olarak) bulunmaktadır. Sodyum sakkarin 60 mg"
+  },
+  {
+   "barkod": 8697637750143,
+   "ad": "TURKTIPSAN LIDOKAIN HIDROKLORUR-ADRENALIN 40 MG+0.025 MG / 2 ML ENJEKSIYONLUK COZELTI ( 20 AMPUL)",
+   "sinif": "normallestirme",
+   "gerekce": "epinefrin = adrenalin (aynı madde, iki ad)",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 2 mL’lik ampulde 40 mg Lidokain hidroklorür, 0,025 mg Adrenalin baz içerir. 1 mL’de: Lidokain hidroklorür 20 mg/mL Adrenalin baz 0.0125 mg/mL"
+  },
+  {
+   "barkod": 8697927091604,
+   "ad": "AIRCOMB 5/10 MG 30 FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb levosetirizin + montelukast; KÜB desloratadin + montelukast: levosetirizin yerine desloratadin",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Desloratadin 5 mg Montelukast 10 mg (10,4 mg Montelukast sodyum’a eşdeğer)"
+  },
+  {
+   "barkod": 8697927094261,
+   "ad": "DEXPADU 25 MG /500 MG 20 FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + deksketoprofen trometamol: kafein KÜB'de yok, deksketoprofen eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Deksketoprofen trometamol* 36,88 mg Parasetamol 500 mg *25 mg deksketoprofene eşdeğer"
+  },
+  {
+   "barkod": 8697927094292,
+   "ad": "DEXPADU 50 MG /500 MG 30 FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + deksketoprofen trometamol: kafein KÜB'de yok, deksketoprofen eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Deksketoprofen trometamol* 36,88 mg Parasetamol 500 mg *25 mg deksketoprofene eşdeğer"
+  },
+  {
+   "barkod": 8698760790327,
+   "ad": "VEKLURY 100 MG INFUZYONLUK COZELTI KONSANTRESI ICIN TOZ (1 FLAKON)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'rekonstitüsyonun ardından' ve 'remdesivir çözeltisi' ifadelerini etken sayıyor; remdesivir doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her flakon 100 mg remdesivir içerir. Rekonstitüsyonun ardından, her flakon 5 mg/mL remdesivir çözeltisi içerir."
+  },
+  {
+   "barkod": 8699228090096,
+   "ad": "SEVIKAR 20/5 MG 28 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "olmesartan medoksomil ↔ KÜB 'olmesartan' (medoksomil tuz/ester sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Olmesartan medoksomil 40 mg Amlodipin besilat 6,944 mg (5 mg amlodipine eşdeğer)"
+  },
+  {
+   "barkod": 8699228090102,
+   "ad": "SEVIKAR 40/5 MG 28 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "olmesartan medoksomil ↔ KÜB 'olmesartan' (medoksomil tuz/ester sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Olmesartan medoksomil 40 mg Amlodipin besilat 6,944 mg (5 mg amlodipine eşdeğer)"
+  },
+  {
+   "barkod": 8699228090119,
+   "ad": "SEVIKAR 40/10 MG 28 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "olmesartan medoksomil ↔ KÜB 'olmesartan' (medoksomil tuz/ester sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Olmesartan medoksomil 40 mg Amlodipin besilat 6,944 mg (5 mg amlodipine eşdeğer)"
+  },
+  {
+   "barkod": 8699262010289,
+   "ad": "TANSIFA PLUS 32 MG/5 MG/12.5 MG TABLET (28 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "'hidroklortiyazid' ↔ KÜB 'hidroklorotiazid mikronize' yazım farkı; kandesartan + amlodipin + hidroklorotiyazid doğru; kardeş KÜB",
+   "kub_etkin_madde_satiri": "Etkin madde: Kandesartan sileksetil 32 mg Amlodipin besilat 13,89 mg (10 mg amlodipin’e eşdeğer) Hidroklorotiazid mikronize 25 mg"
+  },
+  {
+   "barkod": 8699262010296,
+   "ad": "TANSIFA PLUS 32 MG/10 MG/12.5 MG TABLET (28 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "'hidroklortiyazid' ↔ KÜB 'hidroklorotiazid mikronize' yazım farkı; kandesartan + amlodipin + hidroklorotiyazid doğru; kardeş KÜB",
+   "kub_etkin_madde_satiri": "Etkin madde: Kandesartan sileksetil 32 mg Amlodipin besilat 13,89 mg (10 mg amlodipin’e eşdeğer) Hidroklorotiazid mikronize 25 mg"
+  },
+  {
+   "barkod": 8699262090649,
+   "ad": "IRDAPIN PLUS 150/5/12,5 MG 28 FİLM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "KÜB'ün kendi yazım hatası 'amlodopin' (amlodipin); irbesartan + amlodipin + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: İrbesartan 300 mg Amlodopin Besilat 13,89 mg (10 mg Amlodopin’e eşdeğer) Hidroklorotiyazid 12,5 mg"
+  },
+  {
+   "barkod": 8699262090656,
+   "ad": "IRDAPIN PLUS 150/10/12,5 MG 28 FİLM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "KÜB'ün kendi yazım hatası 'amlodopin' (amlodipin); irbesartan + amlodipin + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: İrbesartan 300 mg Amlodopin Besilat 13,89 mg (10 mg Amlodopin’e eşdeğer) Hidroklorotiyazid 12,5 mg"
+  },
+  {
+   "barkod": 8699262090663,
+   "ad": "IRDAPIN PLUS 300/5/12,5 MG 28 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "KÜB'ün kendi yazım hatası 'amlodopin' (amlodipin); irbesartan + amlodipin + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: İrbesartan 300 mg Amlodopin Besilat 13,89 mg (10 mg Amlodopin’e eşdeğer) Hidroklorotiyazid 12,5 mg"
+  },
+  {
+   "barkod": 8699262090670,
+   "ad": "IRDAPIN PLUS 300/10/12,5 MG 28 FİLM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "KÜB'ün kendi yazım hatası 'amlodopin' (amlodipin); irbesartan + amlodipin + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: İrbesartan 300 mg Amlodopin Besilat 13,89 mg (10 mg Amlodopin’e eşdeğer) Hidroklorotiyazid 12,5 mg"
+  },
+  {
+   "barkod": 8699293168539,
+   "ad": "GENFEROL 100 MG GASTROREZISTAN SERT KAPSUL (30 KAPSUL)",
+   "sinif": "normallestirme",
+   "gerekce": "'ferrous glycine sulfate' = KÜB 'demir (II) glisin sülfat kompleksi' (EN ↔ TR ad); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir kapsül içeriği; demir (II) glisin sülfat kompleksi 490 mg (100 mg Fe+2’ye eşdeğer)"
+  },
+  {
+   "barkod": 8699502093584,
+   "ad": "SEMPRIBAN 150 MG 3 TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'monosodyum' ve 'monohidrat' sözcüklerini etken sayıyor; ibandronik asit doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Bir film kaplı tablet 150 mg ibandronik aside eşdeğer miktarda 168,75 mg ibandronik asit, monosodyum tuzu, monohidrat içerir."
+  },
+  {
+   "barkod": 8699505092645,
+   "ad": "COTELLIC 20 MG 63 FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "kobimetinib hemifumarat ↔ KÜB 'kobimetinib' (tuz sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Kobimetinib 20 mg Her tablet, 20 mg kobimetinibe eşdeğer 22 mg kobimetinib hemifumarat içerir."
+  },
+  {
+   "barkod": 8699505593210,
+   "ad": "EVRYSDI 0,75 MG/ML ORAL COZELTI HAZIRLAMAK ICIN TOZ (80 ML)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'şişe' ve 'sulandırmanın ardından' ifadelerini etken sayıyor; risdiplam doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir şişe 60 mg risdiplam içerir. Sulandırmanın ardından, her 1 mL çözelti 0,75 mg risdiplam içerir."
+  },
+  {
+   "barkod": 8699508090020,
+   "ad": "AVMIGRAN 325 MG 20 TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb ergotamin + parasetamol + kafein; KÜB mekloksamin dihidrojen sitrat da içeriyor (TİTCK kaydı da dört madde): mekloksamin eksik; kardeş KÜB (form)",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet; Ergotamin tartarat 0,75 mg Mekloksamin dihidrojen sitrat 20 mg Kafein 80 mg Parasetamol 325 mg"
+  },
+  {
+   "barkod": 8699508790067,
+   "ad": "TAZERACIN 2,25 G IV ENJEKSIYON VE INFUZYON ICIN LIYOFILIZE TOZ ICEREN 1 FLAKON",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb 'Piperasilin sodyum Tazobaktam sodyum' ayraçsız tek dizge; piperasilin + tazobaktam doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir flakon, 2 g piperasiline eşdeğer 2,084 g piperasilin sodyum 250 mg tazobaktama eşdeğer 268 mg tazobaktam sodyum içerir."
+  },
+  {
+   "barkod": 8699508790074,
+   "ad": "TAZERACIN 4,5 G IV ENJEKSIYON VE INFUZYON ICIN LIYOFILIZE TOZ ICEREN 1 FLAKON",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb 'Piperasilin sodyum Tazobaktam sodyum' ayraçsız tek dizge; piperasilin + tazobaktam doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir flakon, 2 g piperasiline eşdeğer 2,084 g piperasilin sodyum 250 mg tazobaktama eşdeğer 268 mg tazobaktam sodyum içerir."
+  },
+  {
+   "barkod": 8699511010329,
+   "ad": "PERILOPIN 8 MG/5 MG TABLET (30 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril tert-butilamin: tuz farkı, etken perindopril doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Perindopril tert-butilamin: 8,14 mg (6,79 mg perindoprile karşılık gelen) Amlodipin besilat: 13,87 mg (10 mg amlodipine karşılık gelen)"
+  },
+  {
+   "barkod": 8699511010336,
+   "ad": "PERILOPIN 8 MG/10 MG TABLET (30 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril tert-butilamin: tuz farkı, etken perindopril doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Perindopril tert-butilamin: 8,14 mg (6,79 mg perindoprile karşılık gelen) Amlodipin besilat: 13,87 mg (10 mg amlodipine karşılık gelen)"
+  },
+  {
+   "barkod": 8699511010343,
+   "ad": "PERILOPIN 4 MG/5 MG TABLET (30 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril tert-butilamin: tuz farkı, etken perindopril doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Perindopril tert-butilamin: 8,14 mg (6,79 mg perindoprile karşılık gelen) Amlodipin besilat: 13,87 mg (10 mg amlodipine karşılık gelen)"
+  },
+  {
+   "barkod": 8699511010350,
+   "ad": "PERILOPIN 4 MG/10 MG TABLET (30 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril tert-butilamin: tuz farkı, etken perindopril doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Perindopril tert-butilamin: 8,14 mg (6,79 mg perindoprile karşılık gelen) Amlodipin besilat: 13,87 mg (10 mg amlodipine karşılık gelen)"
+  },
+  {
+   "barkod": 8699511170665,
+   "ad": "DOMIRPA HBS 100 MG/25 MG SERT KAPSUL (30 KAPSUL)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "KÜB metninde Yardımcı madde/Bölüm 3 başlıkları bozuk; etken bloğu bölüm 4'e taşıyor; levodopa + benserazid doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Levodopa 100 mg 28,54 mg ( ) maddeler: Y 3. sert mara sert beyaz-krem 4. 4.1 ndikasyonlar aydalanma 4.2 Pozoloji Dozaj ve uygulama Dozaj ve uygulama edilmelidir. HBS sert HBS sert fakat antiasit ile levodopa/benserazid dozunun kademeli olarak iki adet 125 mg levodopa/benserazid Bu belge"
+  },
+  {
+   "barkod": 8699514020110,
+   "ad": "AXIVOL PLUS 60/2,5 MG 20 EFERVESAN TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb akrivastin + psödoefedrin; KÜB desloratadin + psödoefedrin: akrivastin yerine desloratadin",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Desloratadin 2.50 mg Psödoefedrin 120.00 mg"
+  },
+  {
+   "barkod": 8699514020127,
+   "ad": "AXIVOL PLUS 120/2,5 MG 20 EFERVESAN TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb akrivastin + psödoefedrin; KÜB desloratadin + psödoefedrin: akrivastin yerine desloratadin",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Desloratadin 2.50 mg Psödoefedrin 120.00 mg"
+  },
+  {
+   "barkod": 8699514093923,
+   "ad": "DESCASE 5/10 MG 30 FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb levosetirizin + montelukast; KÜB desloratadin + montelukast: levosetirizin yerine desloratadin",
+   "kub_etkin_madde_satiri": "Etkin madde: Desloratadin 5 mg Montelukast 10 mg (10,40 mg Montelukast sodyuma eşdeğer)"
+  },
+  {
+   "barkod": 8699514094357,
+   "ad": "COLDAWAY C 200 MG/30 MG/300 MG FİLM TABLET (30 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb klorfeniramin yazıyor; KÜB klorfeniramin yerine askorbik asit (ibuprofen + psödoefedrin + askorbik asit)",
+   "kub_etkin_madde_satiri": "Etkin madde: İbuprofen 200 mg Psödoefedrin hidroklorür 30 mg Askorbik asit (vitamin C) 300 mg"
+  },
+  {
+   "barkod": 8699514094760,
+   "ad": "THYROMAZOL 10 MG FILM KAPLI TABLET (50 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "tiyamazol = metimazol (aynı madde, iki ad)",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 10 mg metimazol (tiyamazol) içerir."
+  },
+  {
+   "barkod": 8699514095514,
+   "ad": "RUDISTA 85 MG/500 MG FILM KAPLI TABLET (6 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb 'sumatriptan and naproxen' İngilizce adlar; KÜB sumatriptan süksinat + naproksen sodyum; etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir film kaplı tablet etkin madde olarak 85 mg sumatriptan’a eşdeğer 119 mg sumatriptan süksinat ve 500 mg naproksen sodyum içerir."
+  },
+  {
+   "barkod": 8699514151340,
+   "ad": "REXAPIN PRO 3 MG / 25 MG KAPSUL (30 KAPSUL)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb etkeni 'fluoxetine and psycholeptics' (WHO sınıf adı); KÜB olanzapin + fluoksetin: olanzapin etken olarak yazılmamış",
+   "kub_etkin_madde_satiri": "Etkin Madde: Her bir kapsül, etkin madde olarak 3 mg olanzapin ve 25 mg fluoksetin içerir."
+  },
+  {
+   "barkod": 8699514151364,
+   "ad": "REXAPIN PRO 6 MG/25 MG KAPSUL (30 KAPSUL)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb etkeni 'fluoxetine and psycholeptics' (WHO sınıf adı); KÜB olanzapin + fluoksetin: olanzapin etken olarak yazılmamış",
+   "kub_etkin_madde_satiri": "Etkin Madde: Her bir kapsül, etkin madde olarak 3 mg olanzapin ve 25 mg fluoksetin içerir."
+  },
+  {
+   "barkod": 8699514151388,
+   "ad": "REXAPIN PRO 6 MG/50 MG KAPSUL (30 KAPSUL)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb etkeni 'fluoxetine and psycholeptics' (WHO sınıf adı); KÜB olanzapin + fluoksetin: olanzapin etken olarak yazılmamış",
+   "kub_etkin_madde_satiri": "Etkin Madde: Her bir kapsül, etkin madde olarak 3 mg olanzapin ve 25 mg fluoksetin içerir."
+  },
+  {
+   "barkod": 8699514151401,
+   "ad": "REXAPIN PRO 12 MG / 25 MG KAPSUL (30 KAPSUL)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb etkeni 'fluoxetine and psycholeptics' (WHO sınıf adı); KÜB olanzapin + fluoksetin: olanzapin etken olarak yazılmamış",
+   "kub_etkin_madde_satiri": "Etkin Madde: Her bir kapsül, etkin madde olarak 3 mg olanzapin ve 25 mg fluoksetin içerir."
+  },
+  {
+   "barkod": 8699514151425,
+   "ad": "REXAPIN PRO 12 MG / 50 MG KAPSUL (30 KAPSUL)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb etkeni 'fluoxetine and psycholeptics' (WHO sınıf adı); KÜB olanzapin + fluoksetin: olanzapin etken olarak yazılmamış",
+   "kub_etkin_madde_satiri": "Etkin Madde: Her bir kapsül, etkin madde olarak 3 mg olanzapin ve 25 mg fluoksetin içerir."
+  },
+  {
+   "barkod": 8699514159162,
+   "ad": "CONTRAMAL 50 MG 20 KAPSUL",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'damla' sözcüğünü etken sayıyor; tramadol doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 20 damla (0,5 ml’ye eşdeğer) 50 mg tramadol hidroklorür içerir."
+  },
+  {
+   "barkod": 8699514599197,
+   "ad": "CONTRAMAL 100 MG 10 ML DAMLA",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'damla' sözcüğünü etken sayıyor; tramadol doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 20 damla (0,5 ml’ye eşdeğer) 50 mg tramadol hidroklorür içerir."
+  },
+  {
+   "barkod": 8699514759188,
+   "ad": "CONTRAMAL 100 MG 5 AMPUL",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'damla' sözcüğünü etken sayıyor; tramadol doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 20 damla (0,5 ml’ye eşdeğer) 50 mg tramadol hidroklorür içerir."
+  },
+  {
+   "barkod": 8699522099573,
+   "ad": "DOVIPSA 50 MG/300 MG FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb 'lamivudine and dolutegravir' İngilizce adlar; KÜB dolutegravir sodyum + lamivudin; etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her film kaplı tablet, 50 mg dolutegravire eşdeğer 52,6 mg dolutegravir sodyum ve 300 mg lamivudin içerir."
+  },
+  {
+   "barkod": 8699522285754,
+   "ad": "AUGMENTIN 200 MG+28,5 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 70 ML",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'hammadde kullanılmaktadır' dipnotunu etken sayıyor; amoksisilin + klavulanik asit doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her saşe içerisinde: Amoksisilin (472,81 mg amoksisilin trihidrat olarak)*.............................. 400 mg Klavulanik asit (67,94 mg potasyum klavulanat olarak)*......................... 57 mg *üretiminde inek sütünden elde edilen hammadde kullanılmaktadır."
+  },
+  {
+   "barkod": 8699522285792,
+   "ad": "AUGMENTIN 400 MG+57 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 70 ML",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'hammadde kullanılmaktadır' dipnotunu etken sayıyor; amoksisilin + klavulanik asit doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her saşe içerisinde: Amoksisilin (472,81 mg amoksisilin trihidrat olarak)*.............................. 400 mg Klavulanik asit (67,94 mg potasyum klavulanat olarak)*......................... 57 mg *üretiminde inek sütünden elde edilen hammadde kullanılmaktadır."
+  },
+  {
+   "barkod": 8699522285808,
+   "ad": "AUGMENTIN 400 MG+57 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 100 ML",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'hammadde kullanılmaktadır' dipnotunu etken sayıyor; amoksisilin + klavulanik asit doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her saşe içerisinde: Amoksisilin (472,81 mg amoksisilin trihidrat olarak)*.............................. 400 mg Klavulanik asit (67,94 mg potasyum klavulanat olarak)*......................... 57 mg *üretiminde inek sütünden elde edilen hammadde kullanılmaktadır."
+  },
+  {
+   "barkod": 8699525096791,
+   "ad": "REVOPAG 25 MG FILM KAPLI TABLET (28 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "eltrombopag olamin = eltrombopag seskietanolamin (olamin ↔ seskietanolamin); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 25 mg eltrombopaga eş değer 30,18 mg eltrombopag seskietanolamin içerir."
+  },
+  {
+   "barkod": 8699525098238,
+   "ad": "REVOPAG 25 MG 14 FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "eltrombopag olamin = eltrombopag seskietanolamin (olamin ↔ seskietanolamin); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 25 mg eltrombopaga eş değer 30,18 mg eltrombopag seskietanolamin içerir."
+  },
+  {
+   "barkod": 8699525098245,
+   "ad": "REVOPAG 50 MG 14 FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "eltrombopag olamin = eltrombopag seskietanolamin (olamin ↔ seskietanolamin); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 25 mg eltrombopaga eş değer 30,18 mg eltrombopag seskietanolamin içerir."
+  },
+  {
+   "barkod": 8699527573788,
+   "ad": "ALLERSET 1 MG/1 ML SURUP (200ML)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'şurupta' sözcüğünü etken sayıyor; setirizin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1 ml şurupta, 1 mg setirizin dihidroklorür bulunur."
+  },
+  {
+   "barkod": 8699540014503,
+   "ad": "KONVERIL PLUS 20 MG 20 TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb etkeni 'enalapril ve diüretikler' (sınıf adı); KÜB enalapril maleat + hidroklorotiyazid: hidroklorotiyazid etken olarak yazılmamış",
+   "kub_etkin_madde_satiri": "Etkin madde: Her tablet Enalapril maleat 20 mg Hidroklorotiyazid 12,5 mg içerir."
+  },
+  {
+   "barkod": 8699540090637,
+   "ad": "LORCLAST 5/10 MG 30 FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb levosetirizin + montelukast; KÜB desloratadin + montelukast: levosetirizin yerine desloratadin",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Desloratadin 5 mg Montelukast 10 mg (10,4 mg montelukast sodyum olarak)"
+  },
+  {
+   "barkod": 8699540250130,
+   "ad": "TYLOL HOT C TEK KULLANIMLIK ORAL COZELTI HAZIRLAMAK ICIN TOZ (12 ADET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + kafein + klorfeniramin + askorbik asit: klorfeniramin ve askorbik asit eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Parasetamol kristal.............................400 mg Kafein susuz…….................................50 mg Klorfeniramin maleat.............................5 mg Askorbik asit………………………..300 mg"
+  },
+  {
+   "barkod": 8699543030043,
+   "ad": "FLUBEST SR 1,5 MG 30 UZATILMIS SALIMLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "'İndepamid' yazım hatası; indapamid doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1,5 mg indapamid"
+  },
+  {
+   "barkod": 8699543150437,
+   "ad": "RELIXAN 12 MG/50 MG SERT KAPSUL",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb etkeni 'fluoxetine and psycholeptics' (WHO sınıf adı); KÜB olanzapin + fluoksetin: olanzapin etken olarak yazılmamış",
+   "kub_etkin_madde_satiri": "Etkin Madde: Her bir kapsül, etkin madde olarak 12 mg olanzapin ve 50 mg fluoksetine eşdeğer 55,893 mg fluoksetin hidroklorür içerir."
+  },
+  {
+   "barkod": 8699546090051,
+   "ad": "YAZZ 3 MG/0.02 MG FILM KAPLI TABLET, 28 (24+4) ADET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'Her biri ... içeren' cümlesinden 'biri' ve yalnız drospirenon çıkarıyor, etinilestradiol düşüyor; ilaclardb drospirenon + etinil estradiol doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her biri 3 mg drospirenon ve 0,02 mg etinilestradiol (betadeks klatrat olarak) içeren 24 adet hormon içeren film kaplı tablet ve bunları takip eden 4 adet hormon içermeyen beyaz film kaplı tablet."
+  },
+  {
+   "barkod": 8699546090068,
+   "ad": "QLAIRISTA 28 FILM KAPLI TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı çok fazlı ambalaj cümlesinden çöp adlar çıkarıyor; estradiol valerat + dienogest doğru",
+   "kub_etkin_madde_satiri": "Etkin madde(ler): Hormon içeren 26 adet ve hormon içermeyen 2 adet film kaplı tablet, aşağıdaki sırayla ambalajda bulunmaktadır; Her biri 3 mg estradiol valerat içeren 2 adet koyu sarı renkli tablet, Her biri 2 mg estradiol valerat ve 2 mg dienogest içeren 5 adet kırmızı renkli tablet, Her biri 2 mg"
+  },
+  {
+   "barkod": 8699546093977,
+   "ad": "YASMIN PLUS 3 MG/30 MCG/451 MCG+451 MCG FILM KAPLI TABLET (28 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb drospirenon + etinil estradiol; KÜB ayrıca levomefolat kalsiyum içeriyor: levomefolat eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 21 adet hormon içeren, turuncu film kaplı tablet: Her bir film kaplı tablet 3 mg drospirenon, 0,03 mg etinilestradiol (betadeks klatrat olarak) ve 0,451 mg levomefolat kalsiyum (0,4 mg folik asite eşmolar) içerir. 7 adet hormon içermeyen, açık turuncu film kaplı tablet: Her film kapl"
+  },
+  {
+   "barkod": 8699546094189,
+   "ad": "YAZZ 3 MG/0.02 MG FILM KAPLI TABLET, 84 (3x(24+4)) ADET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'Her biri ... içeren' cümlesinden 'biri' ve yalnız drospirenon çıkarıyor, etinilestradiol düşüyor; ilaclardb drospirenon + etinil estradiol doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her biri 3 mg drospirenon ve 0,02 mg etinilestradiol (betadeks klatrat olarak) içeren 24 adet hormon içeren film kaplı tablet ve bunları takip eden 4 adet hormon içermeyen beyaz film kaplı tablet."
+  },
+  {
+   "barkod": 8699548093050,
+   "ad": "TARKA FORTE 240/4 28 FILM TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'sürekli salım formunda verapamil' ifadesini tek ad sayıyor; verapamil hidroklorür + trandolapril doğru (ilaclardb dizgesi ayraçsız)",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her film tablet, 240 mg sürekli salım formunda verapamil hidroklorür ve 4 mg trandolapril içerir."
+  },
+  {
+   "barkod": 8699552010524,
+   "ad": "HYPERIUM 1 MG 30 TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "rilmenidin ↔ KÜB 'rilmenidin dihidrojen (fosfat)' (tuz); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1mg Rilmenidin baz miktarına eşdeğer olarak 1.544 mg Rilmenidin(INN) dihidrojen fosfat."
+  },
+  {
+   "barkod": 8699552010562,
+   "ad": "COVERSYL PLUS 4/1,25 MG 30 TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril tert-butilamin ↔ KÜB perindopril (tuz sözcüğü); perindopril + indapamid doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Perindopril tert-bütilamin 4 mg (3,338 mg perindoprile eşdeğer) İndapamid 1,25 mg."
+  },
+  {
+   "barkod": 8699552010616,
+   "ad": "COVERAM 5 MG + 5 MG 30 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril (tuz sözcüğü); perindopril + amlodipin doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Perindopril arjinin 3,5 mg (2,378 mg perindoprile karşılık gelen) Amlodipin 2,5 mg (3,4675 mg amlodipin besilata karşılık gelen)"
+  },
+  {
+   "barkod": 8699552010623,
+   "ad": "COVERAM 5 MG + 10 MG 30 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril (tuz sözcüğü); perindopril + amlodipin doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Perindopril arjinin 3,5 mg (2,378 mg perindoprile karşılık gelen) Amlodipin 2,5 mg (3,4675 mg amlodipin besilata karşılık gelen)"
+  },
+  {
+   "barkod": 8699552010630,
+   "ad": "COVERAM 10 MG + 5 MG 30 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril (tuz sözcüğü); perindopril + amlodipin doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Perindopril arjinin 3,5 mg (2,378 mg perindoprile karşılık gelen) Amlodipin 2,5 mg (3,4675 mg amlodipin besilata karşılık gelen)"
+  },
+  {
+   "barkod": 8699552010647,
+   "ad": "COVERAM 10 MG + 10 MG 30 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril arjinin ↔ KÜB perindopril (tuz sözcüğü); perindopril + amlodipin doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Perindopril arjinin 3,5 mg (2,378 mg perindoprile karşılık gelen) Amlodipin 2,5 mg (3,4675 mg amlodipin besilata karşılık gelen)"
+  },
+  {
+   "barkod": 8699552090472,
+   "ad": "COVERSYL PLUS 5 MG/1,25 MG 30 FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril tert-butilamin ↔ KÜB perindopril (tuz sözcüğü); perindopril + indapamid doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Perindopril tert-bütilamin 4 mg (3,338 mg perindoprile eşdeğer) İndapamid 1,25 mg."
+  },
+  {
+   "barkod": 8699552090489,
+   "ad": "COVERSYL PLUS 10 MG/2,5 MG 30 FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "perindopril tert-butilamin ↔ KÜB perindopril (tuz sözcüğü); perindopril + indapamid doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Perindopril tert-bütilamin 4 mg (3,338 mg perindoprile eşdeğer) İndapamid 1,25 mg."
+  },
+  {
+   "barkod": 8699559210033,
+   "ad": "PURINOL EFERVESAN 70 GR GRANUL",
+   "sinif": "normallestirme",
+   "gerekce": "metenamin hippurat ↔ KÜB metenamin + metenamin anhidrometilensitrat: iki ayrı tuz, etken kısım metenamin; kardeş KÜB (form)",
+   "kub_etkin_madde_satiri": "Etkin madde: Bir ölçek için (5 gram) Metenamin 250 mg Metenamin anhidrometilensitrat 615 mg"
+  },
+  {
+   "barkod": 8699559210040,
+   "ad": "PURINOL EFERVESAN 140 GR GRANUL",
+   "sinif": "normallestirme",
+   "gerekce": "metenamin hippurat ↔ KÜB metenamin + metenamin anhidrometilensitrat: iki ayrı tuz, etken kısım metenamin; kardeş KÜB (form)",
+   "kub_etkin_madde_satiri": "Etkin madde: Bir ölçek için (5 gram) Metenamin 250 mg Metenamin anhidrometilensitrat 615 mg"
+  },
+  {
+   "barkod": 8699566093131,
+   "ad": "FORFLU 200 MG / 30 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb klorfeniramin yazıyor; KÜB yalnız ibuprofen + psödoefedrin: klorfeniramin KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Her film kaplı tablet İbuprofen 200 mg Psödoefedrin hidroklorür 30 mg içerir."
+  },
+  {
+   "barkod": 8699566096286,
+   "ad": "SANTAFER FORT 100 MG / 0.35 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "'Demir III  Folik asit' ayraçsız tek dizge; KÜB demir (III) hidroksit polimaltoz kompleksi + folik asit; etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 1 film kaplı tablette, 100 mg elementer demir’e eşdeğer 322,58 mg demir III hidroksit polimaltoz kompleksi ve 0.35 mg folik asit içerir."
+  },
+  {
+   "barkod": 8699569090458,
+   "ad": "KLAMOKS 625 MG 10 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "KÜB 'amoksisilin trihidrat DC' (DC = üretim kalitesi); amoksisilin + klavulanik asit doğru; kardeş KÜB (form)",
+   "kub_etkin_madde_satiri": "Etkin madde: Her tablette; 500 mg amoksisiline eşdeğer 588,2 mg amoksisilin trihidrat DC (buzağı kaynaklı) ve 125 mg klavulanik aside eşdeğer 151,15 mg potasyum klavulanat içerir."
+  },
+  {
+   "barkod": 8699570090119,
+   "ad": "A-FERIN SINUS 20 FILM TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + psödoefedrin + triprolidin: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Parasetamol 500 mg Psödoefedrin hidroklorür 30 mg Triprolidin hidroklorür 1,25 mg"
+  },
+  {
+   "barkod": 8699570570147,
+   "ad": "A-FERIN PLUS 1 MG+15 MG+160MG/5 ML PEDIYATRIK SURUP (100 ML)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + klorfeniramin + psödoefedrin: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 1 ölçek (5 mL'de); Parasetamol 160 mg Klorfeniramin maleat 1 mg Psödoefedrin HCl 15 mg"
+  },
+  {
+   "barkod": 8699578092214,
+   "ad": "KATARIN FORTE 650 MG/200 MG/60 MG/4 MG 20 FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + oksolamin + klorfeniramin + psödoefedrin: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Parasetamol 650 mg Oksolamin sitrat 200 mg Klorfeniramin maleat 4 mg Psödoefedrin HCl 60 mg"
+  },
+  {
+   "barkod": 8699578572211,
+   "ad": "KATARIN 120 MG + 50 MG +1 MG/5 ML PEDIATRIK SURUP, 100 ML",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + oksolamin + klorfeniramin: kafein KÜB'de yok, oksolamin ve klorfeniramin eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Parasetamol 240 mg Oksolamin sitrat 100 mg Klorfeniramin maleat 2 mg"
+  },
+  {
+   "barkod": 8699580090628,
+   "ad": "VARIDOS 450 MG/50 MG FILM KAPLI TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb askorbik asit de yazıyor; KÜB yalnız diosmin + hesperidin (flavonoid fraksiyonu): askorbik asit KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Tablet başına; Saflaştırılmış mikronize flavonoid fraksiyonu 500 mg Bir fraksiyon: - Diosmin (% 90): 450 mg - Hesperidin şeklinde ifade edilen flavonoid (%10): 50 mg içermektedir."
+  },
+  {
+   "barkod": 8699580210019,
+   "ad": "OLEDRO HOT TEK DOZLUK EFERVESAN GRANUL ICEREN 12 POSET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + fenilefrin + klorfeniramin + oksolamin: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir poşet, Parasetamol ……………………… 500 mg Fenilefrin hidroklorür …………… 10 mg Klorfeniramin maleat ……………. 2 mg Oksolamin sitrat…………………. 100 mg içerir."
+  },
+  {
+   "barkod": 8699580570144,
+   "ad": "BICANA 1,5 MG/5 ML + 66,5 MG/5 ML SURUP (100 ML)",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb dizgesi 'Terbütalin Sülfat, 66,5 Mg Guaifenasin (gayakol Gliseril)' kirli; guaifenasin = guaifenesin; terbütalin + guaifenesin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 5 ml şurup 1,5 mg terbütalin sülfat ve 66,5 mg guaifenesin (gayakol gliseril eter) içerir."
+  },
+  {
+   "barkod": 8699586090271,
+   "ad": "LARGACTIL 100 MG KAPLI TABLET (30 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "klorpromazin ↔ KÜB klorpromazin klorhidrat (tuz); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 100 mg klorpromazin’e eşdeğer 111,52 mg klorpromazin klorhidrat içermektedir."
+  },
+  {
+   "barkod": 8699586750137,
+   "ad": "LARGACTIL 25 MG ENJEKSIYONLUK/INFUZYONLUK COZELTI ICEREN AMPUL (10 AMPUL)",
+   "sinif": "normallestirme",
+   "gerekce": "klorpromazin ↔ KÜB klorpromazin klorhidrat (tuz); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 100 mg klorpromazin’e eşdeğer 111,52 mg klorpromazin klorhidrat içermektedir."
+  },
+  {
+   "barkod": 8699587161116,
+   "ad": "FERRO SANOL DUODENAL 100 MG KAPSUL",
+   "sinif": "normallestirme",
+   "gerekce": "'ferrous glycine sulfate' = KÜB 'demir (II) glisin sülfat kompleksi' (EN ↔ TR ad); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir kapsül içeriği; Demir(II)-glisin-sülfat-kompleksi 567.7 mg (100 mg Fe+2’ye eşdeğer)"
+  },
+  {
+   "barkod": 8699587352187,
+   "ad": "ZALAIN % 2 20 GR KREM",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'zalain®' marka adını etken sayıyor; sertakonazol nitrat doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 1 ml ZALAİN® ; Sertakonazol nitrat....................20 mg •"
+  },
+  {
+   "barkod": 8699587654069,
+   "ad": "ZALAIN % 2 COZELTI 30 ML",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'zalain®' marka adını etken sayıyor; sertakonazol nitrat doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 1 ml ZALAİN® ; Sertakonazol nitrat....................20 mg •"
+  },
+  {
+   "barkod": 8699587751065,
+   "ad": "PERLINGANIT 10 MG/ 10 ML INFUZYONLUK COZELTI",
+   "sinif": "normallestirme",
+   "gerekce": "nitrogliserin = gliseril trinitrat (aynı madde, iki ad)",
+   "kub_etkin_madde_satiri": "Etkin madde: Gliseril trinitrat 10 mg"
+  },
+  {
+   "barkod": 8699591090112,
+   "ad": "ASEKET 25/500 MG 20 FILM TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + deksketoprofen trometamol: kafein KÜB'de yok, deksketoprofen eksik",
+   "kub_etkin_madde_satiri": "Etkin madde: Parasetamol 500 mg Deksketoprofen trometamol* 36,9 mg *25 mg deksketoprofene eşdeğer"
+  },
+  {
+   "barkod": 8699591650279,
+   "ad": "FERIFER-40 ORAL COZELTI 40 MG/5 ML 28 KASIK",
+   "sinif": "normallestirme",
+   "gerekce": "'Demri III Polimaltoz Kompleksi' = demir (III) polimaltoz kompleksi (yazım hatası + eş ad); etken demir (III) doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Demir (III) 100 mg (Demir polimaltoz kompleksi halinde)"
+  },
+  {
+   "barkod": 8699591650293,
+   "ad": "FERIFER 100 MG/5 ML ORAL COZELTI ICEREN 28 KASIK",
+   "sinif": "normallestirme",
+   "gerekce": "'Demri III Polimaltoz Kompleksi' = demir (III) polimaltoz kompleksi (yazım hatası + eş ad); etken demir (III) doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Demir (III) 100 mg (Demir polimaltoz kompleksi halinde)"
+  },
+  {
+   "barkod": 8699593095290,
+   "ad": "PREZISTA 400 MG 60 FILM KAPLI TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'darunavire karşılık gelen' ifadesini etken sayıyor; darunavir doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 400 mg darunavire karşılık gelen 433,64 mg darunavir etanolat içerir."
+  },
+  {
+   "barkod": 8699593095306,
+   "ad": "PREZISTA 600 MG 60 FILM KAPLI TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'darunavire karşılık gelen' ifadesini etken sayıyor; darunavir doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 400 mg darunavire karşılık gelen 433,64 mg darunavir etanolat içerir."
+  },
+  {
+   "barkod": 8699593095672,
+   "ad": "OPSYNVI 10 MG/40 MG FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb 'macitentan and tadalafil' (EN); KÜB masitentan + tadalafil; etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir tablet 10 mg masitentan ve 40 mg tadalafil içerir."
+  },
+  {
+   "barkod": 8699593270024,
+   "ad": "VELETRI 1,5 MG INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ (1 FLAKON)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'olan' ve 'sulandırılmış çözeltinin' ifadelerini etken sayıyor; epoprostenol doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir flakon 1,5 mg epoprostenole eşdeğer olan 1,593 mg epoprostenol sodyum içerir. Sulandırılmış çözeltinin 1 ml’si 0,3 mg epoprostenol (epoprostenol sodyum olarak) içerir."
+  },
+  {
+   "barkod": 8699593950209,
+   "ad": "BYANNLI 1000 MG ENJEKSIYONLUK UZATILMIS SALIMLI SUSPANSIYON ICEREN KULLANIMA HAZIR ENJEKTOR (1 ADET)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'kullanıma hazır enjektörün' ve 'sinde' ifadelerini etken sayıyor; paliperidon (palmitat) doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir kullanıma hazır enjektörün 5 mL’sinde 1000 mg paliperidona eşdeğer 1560 mg paliperidon palmitat içerir."
+  },
+  {
+   "barkod": 8699606795391,
+   "ad": "VANKOPOL 500 MG IV INFUZYONLUK VE ORAL COZELTI HAZIRLAMAK ICIN LIYOFILIZE TOZ, 1 FLAKON",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'liyofilize vankomisin', 'enjeksiyonluk su' ve 'solüsyon' ifadelerini etken sayıyor; vankomisin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her flakon 1000 mg vankomisin baza eşdeğer miktarda 1050 mg liyofilize vankomisin hidroklorür (1.000.000 IU) içerir. 20 mL enjeksiyonluk su ile sulandırıldığında solüsyon 50 mg/mL vankomisin içerir."
+  },
+  {
+   "barkod": 8699606795407,
+   "ad": "VANKOPOL 1000 MG IV INFUZYONLUK VE ORAL COZELTI HAZIRLAMAK ICIN LIYOFILIZE TOZ, 1 FLAKON",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'liyofilize vankomisin', 'enjeksiyonluk su' ve 'solüsyon' ifadelerini etken sayıyor; vankomisin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her flakon 1000 mg vankomisin baza eşdeğer miktarda 1050 mg liyofilize vankomisin hidroklorür (1.000.000 IU) içerir. 20 mL enjeksiyonluk su ile sulandırıldığında solüsyon 50 mg/mL vankomisin içerir."
+  },
+  {
+   "barkod": 8699606866688,
+   "ad": "FOSEMAZON 150 MG I.V. INFUZYONLUK COZELTI HAZIRLAMADA KULLANILACAK KONSANTRE ICIN TOZ",
+   "sinif": "normallestirme",
+   "gerekce": "aprepitant ↔ KÜB fosaprepitant dimeglumin (aprepitantın ön-ilacı, aynı ATC A04AD12); etken kısım aprepitant; ön-ilaç sınırı, onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde: Her flakon, 150 mg fosaprepitanta eşdeğer (=130,5 mg aprepitant) 245,32 mg fosaprepitant dimeglumin içerir. Çözünme ve seyreltme işlemleri sonrası 1 mL çözelti 1 mg fosaprepitant (1 mg/mL) içerir."
+  },
+  {
+   "barkod": 8699638154258,
+   "ad": "TETRADOX 100 MG 14 KAPSUL",
+   "sinif": "normallestirme",
+   "gerekce": "'Doksisilin' yazım hatası; KÜB doksisiklin hiklat; ayrıca KÜB dipnotu etken sayılıyor",
+   "kub_etkin_madde_satiri": "Etkin madde Miktarı Eksez doz (%5) Doksisiklin hiklat 110.864 mg*1 5.543*1 (100 mg doksisiklin baza eşdeğer) *1 : 902 mcg/mg potens üzerinden hesaplanmıştır."
+  },
+  {
+   "barkod": 8699671020015,
+   "ad": "AFEBRYL 16 EFERVESAN TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB asetilsalisilik asit + askorbik asit + parasetamol: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Formül Asetilsalisilik asit (aspirin) 300 mg Askorbik asit (vitamin C) 300 mg Parasetamol (asetaminofen) 200 mg"
+  },
+  {
+   "barkod": 8699673098715,
+   "ad": "BIMIERE 100 MG FİLM KAPLI TABLET (2 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "lasmiditan hemisüksinat ↔ KÜB lasmiditan (tuz); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 100 mg lasmiditan (115,65 mg lasmiditan hemisüksinata eşdeğer) içerir."
+  },
+  {
+   "barkod": 8699676951048,
+   "ad": "RYZODEG PENFILL 100 U/ML ENJEKSIYONLUK COZELTI ICEREN KARTUS (5 KARTUS)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "KÜB metni bozuk; ayrıştırıcı çok sayıda çöp ad çıkarıyor; insülin degludek/insülin aspart doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: nsülin degludek/insülin aspart 100 ünite/mL insülin degludek/insülin aspart* (70/30 içerir (2,56 mg insülin degludek ve 1,05 mg insülin asparta *Saccharomyces cerevisiae mL çözelti içinde 300 ünite insülin degludek/insülin aspart maddeler: Sodyum klorür 0,58 mg/mL Sodyum hidroksit (pH E"
+  },
+  {
+   "barkod": 8699680030173,
+   "ad": "DOPADEX SR 25 MG/100 MG UZATILMIS SALIMLI 100 TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb levodopa + benserazid; KÜB levodopa + karbidopa: benserazid yerine karbidopa",
+   "kub_etkin_madde_satiri": "Etken madde: Her bir tablet 25 mg karbidopaya eşdeğer 27,1 mg karbidopa monohidrat ve 100 mg levodopa içerir."
+  },
+  {
+   "barkod": 8699680030197,
+   "ad": "DOPADEX SR 50 MG/200 MG UZATILMIS SALIMLI 100 TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb levodopa + benserazid; KÜB levodopa + karbidopa: benserazid yerine karbidopa",
+   "kub_etkin_madde_satiri": "Etken madde: Her bir tablet 25 mg karbidopaya eşdeğer 27,1 mg karbidopa monohidrat ve 100 mg levodopa içerir."
+  },
+  {
+   "barkod": 8699680090771,
+   "ad": "VERAPIN FORTE 240 MG/4 MG 28 FILM TABLET",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'sürekli salım formunda verapamil' ifadesini tek ad sayıyor; verapamil hidroklorür + trandolapril doğru (ilaclardb dizgesi ayraçsız)",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her film tablet, 240 mg sürekli salÕm formunda verapamil hidroklorür ve 4 mg trandolapril içerir. YardÕmcÕ maddeler: Laktoz monohidrat…......151.00 mg Sodyum aljinat…………150.00 mg Sodyum stearil fumarat...2.00 mg YardÕmcÕ maddeler için 6.1’e bakÕQÕz."
+  },
+  {
+   "barkod": 8699680091914,
+   "ad": "GRIPORT COLD 650 MG / 4 MG / 30 MG FILM KAPLI TABLET (20 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + klorfeniramin + psödoefedrin: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Parasetamol………………….650 mg Klorfeniramin maleat..................4 mg Psödoefedrin HCl......................30 mg"
+  },
+  {
+   "barkod": 8699680091921,
+   "ad": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (30 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb ibuprofen + psödoefedrin + klorfeniramin; KÜB ibuprofen + famotidin",
+   "kub_etkin_madde_satiri": "Etkin madde: İbuprofen 800 mg Famotidin 26,6 mg"
+  },
+  {
+   "barkod": 8699680092102,
+   "ad": "SUVALEN 85 MG/500 MG FILM KAPLI TABLET (6 ADET)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "KÜB metninde '31T' OCR artığı etken adı sayılıyor; sumatriptan + naproksen doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 31T Her bir tablette 85 mg sumatriptana eşdeğer 119 mg sumatriptan süksinat ve 500 mg naproksen sodyum bulunur. 31T"
+  },
+  {
+   "barkod": 8699680092218,
+   "ad": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (14 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb ibuprofen + psödoefedrin + klorfeniramin; KÜB ibuprofen + famotidin",
+   "kub_etkin_madde_satiri": "Etkin madde: İbuprofen 800 mg Famotidin 26,6 mg"
+  },
+  {
+   "barkod": 8699693090133,
+   "ad": "GLYXAMBI 10/ 5 MG FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb adlarında '[vandf]' kaynak etiketi; empagliflozin + linagliptin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet 10 mg empagliflozin ve 5 mg linagliptin içerir."
+  },
+  {
+   "barkod": 8699693150059,
+   "ad": "PRADAXA 110 MG 60 SERT KAPSUL",
+   "sinif": "normallestirme",
+   "gerekce": "dabigatran ↔ KÜB dabigatran eteksilat (ön-ilaç/ester); etken kısım dabigatran, onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde: Her kapsül, 150 mg dabigatran eteksilat (mesilat şeklinde) içermektedir."
+  },
+  {
+   "barkod": 8699693150127,
+   "ad": "PRADAXA 150 MG 60 SERT KAPSUL",
+   "sinif": "normallestirme",
+   "gerekce": "dabigatran ↔ KÜB dabigatran eteksilat (ön-ilaç/ester); etken kısım dabigatran, onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde: Her kapsül, 150 mg dabigatran eteksilat (mesilat şeklinde) içermektedir."
+  },
+  {
+   "barkod": 8699705590057,
+   "ad": "ZATIFEX 1 MG/ML ORAL DAMLA, COZELTI",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'bazda' sözcüğünü etken sayıyor; ketotifen doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir mL çözelti 1 mg ketotifene eşdeğer bazda 1,375 mg ketotifen hidrojen fumarat içerir."
+  },
+  {
+   "barkod": 8699708011481,
+   "ad": "CAFERGOT 1 MG/100 MG TABLET(30 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb ergotamin + parasetamol + kafein; KÜB yalnız ergotamin tartarat + kafein: parasetamol KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Ergotamin tartarat 1 mg Kafein 100 mg"
+  },
+  {
+   "barkod": 8699708240249,
+   "ad": "ANTI-POTASIUM 880 MG/G GRANUL",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'granül' sözcüğünü etken sayıyor; polistiren sülfonat kalsiyum tuzu doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1 gram granül, 880 mg Polistiren sülfonat kalsiyum tuzu içerir."
+  },
+  {
+   "barkod": 8699715030024,
+   "ad": "MIKOTU 180 MG GASTRO REZISTAN TABLET (120 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "mikofenolik asit ↔ KÜB mikofenolat sodyum (tuz); etken kısım mikofenolik asit",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir gastro rezistan tablet 180 mg mikofenolik asit (MPA) eşdeğer 192,35 mg mikofenolat sodium içerir."
+  },
+  {
+   "barkod": 8699715772115,
+   "ad": "SKANITU 5 MMOL/10 ML ENJEKSIYONLUK COZELTI (1 FLAKON)",
+   "sinif": "normallestirme",
+   "gerekce": "gadoterik asit ↔ KÜB gadoterat meglumin (asit ↔ tuz adı; K71 gadoksetik asit emsali)",
+   "kub_etkin_madde_satiri": "Etkin madde: Her 1 mL çözelti 279,32 mg gadoterik aside (0,5 mmoL/mL’ye eşdeğer) eşdeğer 376,9 mg gadoterat meglumin içerir. Karşılığı: DOTA (Dodekan tetraasetik asit) 202,46 mg Gadolinyum oksit 90,62 mg"
+  },
+  {
+   "barkod": 8699715791345,
+   "ad": "BLEOMITU 15 MG ENJEKSIYONLUK/INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'olacak şekilde]' ifadesini etken sayıyor; bleomisin doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Bleomisin sülfat 15 mg [15.000 (15x103) IU’ya eşdeğer olacak şekilde] (Üretim prosesinde reaktif olarak diğer hayvansal kaynaklı ürünler sınıfına giren balık tozu ve domuz peptonu kullanılmıştır.)"
+  },
+  {
+   "barkod": 8699717010116,
+   "ad": "PAROL PLUS 30 TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + propifenazon + kafein: propifenazon eksik",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 250 mg parasetamol, 150 mg propifenazon, 50 mg kafein"
+  },
+  {
+   "barkod": 8699717700079,
+   "ad": "PAROL 250 MG/5 ML 150 ML PLUS SUSPANSIYON",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "kanıt yolu hatası: ürün PAROL süspansiyon (yalnız parasetamol); ad eşlemesi 'PLUS' sözcüğüyle PAROL PLUS tablet KÜB'üne gitti (kardeş KÜB, başka ürün); ilaclardb parasetamol ürünle uyumlu görünüyor",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 250 mg parasetamol, 150 mg propifenazon, 50 mg kafein"
+  },
+  {
+   "barkod": 8699726156102,
+   "ad": "ZEPOSIA 0,23 MG VE 0,46 MG SERT KAPSUL TEDAVIYE BASLANGIC PAKETI (7 KAPSUL)",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'zeposia 0' (marka + doz) ifadesini etken sayıyor; ozanimod doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir ZEPOSIA 0,23 sert kapsül, 0,23 mg ozanimoda eşdeğer ozanimod hidroklorür içerir. Her bir ZEPOSIA 0,46 sert kapsül, 0,46 mg ozanimoda eşdeğer ozanimod hidroklorür içerir."
+  },
+  {
+   "barkod": 8699769090227,
+   "ad": "XADAGO 50 MG FILM KAPLI TABLET (30 TABLET)",
+   "sinif": "normallestirme",
+   "gerekce": "safinamid metansülfonat ↔ KÜB safinamid (tuz sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Safinamid metansülfonat 65,88 mg (50 mg safinamide eşdeğer)"
+  },
+  {
+   "barkod": 8699769950064,
+   "ad": "HIBOR 7500 IU/0,3 ML KULLANIMA HAZIR 2 ENJEKTOR",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'edilmiştir potens' ve 'verilmiştir' dipnot parçalarını etken sayıyor; bemiparin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Bemiparin sodyum (anti Faktör Xa*): 12.500 IU/mL Bemiparin sodyum, domuz bağırsak mukoza zarından elde edilmiştir. *Potens, DSÖ’nün 1. Uluslararası Düşük Molekül Ağırlıklı Heparin (DMAH) Referansı’nın Uluslararası anti-faktör Xa aktivite birimi (IU) olarak verilmiştir."
+  },
+  {
+   "barkod": 8699769950071,
+   "ad": "HIBOR 10000 IU/0,4 ML KULLANIMA HAZIR 2 ENJEKTOR",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'edilmiştir potens' ve 'verilmiştir' dipnot parçalarını etken sayıyor; bemiparin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Bemiparin sodyum (anti Faktör Xa*): 12.500 IU/mL Bemiparin sodyum, domuz bağırsak mukoza zarından elde edilmiştir. *Potens, DSÖ’nün 1. Uluslararası Düşük Molekül Ağırlıklı Heparin (DMAH) Referansı’nın Uluslararası anti-faktör Xa aktivite birimi (IU) olarak verilmiştir."
+  },
+  {
+   "barkod": 8699769950101,
+   "ad": "HIBOR 5000 IU/0,2 ML KULLANIMA HAZIR 2 ENJEKTOR",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'edilmiştir potens' ve 'verilmiştir' dipnot parçalarını etken sayıyor; bemiparin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Bemiparin sodyum (anti Faktör Xa*): 12.500 IU/mL Bemiparin sodyum, domuz bağırsak mukoza zarından elde edilmiştir. *Potens, DSÖ’nün 1. Uluslararası Düşük Molekül Ağırlıklı Heparin (DMAH) Referansı’nın Uluslararası anti-faktör Xa aktivite birimi (IU) olarak verilmiştir."
+  },
+  {
+   "barkod": 8699772157054,
+   "ad": "FERAMAT 100 MG 30 KAPSUL",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'pellet formunda ferro' tek ad sayıyor (fumarat düşüyor); ferro fumarat doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her kapsül 100 mg demire eşdeğer miktarda 304,2 mg pellet formunda ferro fumarat içerir."
+  },
+  {
+   "barkod": 8699783090463,
+   "ad": "CABOMETYX 60 MG FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "kabozantinib (S)-malat ↔ KÜB kabozantinib malat (stereokimya gösterimi); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her film kaplı tablette 60 mg kabozantinibe eşdeğer 76,03 mg kabozantinib (S)-malat bulunur."
+  },
+  {
+   "barkod": 8699783240011,
+   "ad": "CONTRA-K 880 MG/G GRANUL",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'granül' sözcüğünü etken sayıyor; polistiren sülfonat kalsiyum tuzu doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 1 gram granül, 880 mg Polistiren sülfonat kalsiyum tuzu içerir."
+  },
+  {
+   "barkod": 8699786570214,
+   "ad": "BRICANYL DUO 1,5 MG/5 ML + 66,5 MG/5 ML SURUP (100 ML)",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb dizgesi 'Terbütalin Sülfat, 66,5 Mg Guaifenasin (gayakol Gliseril)' kirli; guaifenasin = guaifenesin; terbütalin + guaifenesin doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 5 mL’lik her ölçekte etkin madde olarak: Terbütalin sülfat 1,5 mg Guaifenesin (gayakol gliseril eter) 66,5 mg"
+  },
+  {
+   "barkod": 8699809097711,
+   "ad": "KARVEZIDE 150 MG/12,5 MG 28 TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "'hidroklortiyazid' ↔ KÜB 'hidroklorotiyazid' yazım farkı; irbesartan + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir film kaplı tablet 150 mg irbesartan ve 12,5 mg hidroklorotiyazid içermektedir."
+  },
+  {
+   "barkod": 8699809097728,
+   "ad": "KARVEZIDE 300 MG/12,5 MG 28 FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "'hidroklortiyazid' ↔ KÜB 'hidroklorotiyazid' yazım farkı; irbesartan + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir film kaplı tablet 150 mg irbesartan ve 12,5 mg hidroklorotiyazid içermektedir."
+  },
+  {
+   "barkod": 8699809097865,
+   "ad": "KARVEZIDE 300 MG/25 MG 28 FILM KAPLI TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "'hidroklortiyazid' ↔ KÜB 'hidroklorotiyazid' yazım farkı; irbesartan + hidroklorotiyazid doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: Her bir film kaplı tablet 150 mg irbesartan ve 12,5 mg hidroklorotiyazid içermektedir."
+  },
+  {
+   "barkod": 8699819150376,
+   "ad": "URSODIN 250 MG 100 KAPSUL",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'ursodin' marka adını etken sayıyor; ursodeoksikolik asit doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir URSODİN, etkin madde olarak sığır safrasından elde edilen, 250 mg Ursodeoksikolik asit içerir."
+  },
+  {
+   "barkod": 8699828010050,
+   "ad": "PARASINUS 500/30 MG TABLET (30 TABLET)",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + psödoefedrin: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir tablet 500 mg parasetamol ve 30 mg psödoefedrin hidroklorür içerir."
+  },
+  {
+   "barkod": 8699828010418,
+   "ad": "GRIPAMOL TABLET",
+   "sinif": "gercek_etken_hatasi",
+   "gerekce": "ilaclardb parasetamol + kafein; KÜB parasetamol + klorfeniramin + psödoefedrin + dekstrometorfan: kafein KÜB'de yok",
+   "kub_etkin_madde_satiri": "Etkin madde: Parasetamol 325 mg Klorfeniramin maleat 2 mg Psödoefedrin hidroklorür 30 mg Dekstrometorfan hidrobromür 15 mg"
+  },
+  {
+   "barkod": 8699828090670,
+   "ad": "DECAVIT PRONATAL 30 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "ilaclardb genel ad 'Multivitamin-mineral Kompleksi'; KÜB vitamin/mineral listesi; etken türü doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: 12 vitamin A vitamini (retinol) 4000 I.U. (1201.2 ug) Bi vitamini (tiamin hidrokloriir) 1.6 mg B2 vitamini (riboflavin) 1.8 mg B6 vitamini (piridoksin hidroklortir) 2.6 mg B12 vitamini (siyanokobalamin) 4 ug C vitamini (askorbik asit) 100 mg D2 vitamini (ergokalsiferol) 500 I.U. E vitam"
+  },
+  {
+   "barkod": 8699828090908,
+   "ad": "MOFECEPT 250 MG 100 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "mikofenolik asit ↔ KÜB mikofenolat mofetil (ön-ilaç/ester); etken kısım mikofenolik asit, onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet, 250 mg mikofenolat mofetil içerir."
+  },
+  {
+   "barkod": 8699828090915,
+   "ad": "MOFECEPT 500 MG 50 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "mikofenolik asit ↔ KÜB mikofenolat mofetil (ön-ilaç/ester); etken kısım mikofenolik asit, onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir film kaplı tablet, 250 mg mikofenolat mofetil içerir."
+  },
+  {
+   "barkod": 8699828150053,
+   "ad": "LITHURIL 300 MG 100 KAPSUL",
+   "sinif": "normallestirme",
+   "gerekce": "'Lityum Karbanot' yazım hatası; lityum karbonat doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: Lityum karbonat 300 mg"
+  },
+  {
+   "barkod": 8699828750345,
+   "ad": "ARTROPAN 20 MG/ML ENJEKSIYONLUK SUSPANSIYON (1 AMPUL)",
+   "sinif": "normallestirme",
+   "gerekce": "triamsinolon asetonid ↔ KÜB triamsinolon hekzasetonid (ester farkı); etken kısım triamsinolon, onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde: Triamsinolon hekzasetonid 20 mg"
+  },
+  {
+   "barkod": 8699832090635,
+   "ad": "EXCALIBA 20/5 MG 28 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "olmesartan medoksomil ↔ KÜB 'olmesartan' (medoksomil tuz/ester sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 40 mg Olmesartan medoksomil 10 mg Amlodipine eşdeğer 13,888 mg amlodipin besilat"
+  },
+  {
+   "barkod": 8699832090642,
+   "ad": "EXCALIBA 40/5 MG 28 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "olmesartan medoksomil ↔ KÜB 'olmesartan' (medoksomil tuz/ester sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 40 mg Olmesartan medoksomil 10 mg Amlodipine eşdeğer 13,888 mg amlodipin besilat"
+  },
+  {
+   "barkod": 8699832090659,
+   "ad": "EXCALIBA 40/10 MG 28 FILM TABLET",
+   "sinif": "normallestirme",
+   "gerekce": "olmesartan medoksomil ↔ KÜB 'olmesartan' (medoksomil tuz/ester sözcüğü); etken doğru",
+   "kub_etkin_madde_satiri": "Etkin maddeler: 40 mg Olmesartan medoksomil 10 mg Amlodipine eşdeğer 13,888 mg amlodipin besilat"
+  },
+  {
+   "barkod": 8699844770785,
+   "ad": "MYOCRON 50 MG/5 ML IV ENJEKSIYONLUK COZELTI ICEREN 1 FLAKON",
+   "sinif": "ayristirici_hatasi",
+   "gerekce": "ayrıştırıcı 'roküronyum ihtiva etmektedir' tek ad sayıyor; roküronyum bromür doğru",
+   "kub_etkin_madde_satiri": "Etkin madde: MYOCRON'un her 1 mL’si 10 mg roküronyum bromür ihtiva etmektedir."
+  },
+  {
+   "barkod": 8699844772536,
+   "ad": "TESROJECT 250 MG/ML I.M. ENJEKSIYONLUK COZELTI",
+   "sinif": "normallestirme",
+   "gerekce": "testosteron undekanoat (ilaclardb) ↔ KÜB dört testosteron esteri (propiyonat, fenilpropiyonat, izokaproat, dekanoat): etken kısım testosteron, ester farkı; onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde(ler): Her bir flakon; Testosteron propiyonat……………..30 mg/mL Testosteron fenilpropiyonat………...60 mg/mL Testosteron izokaproat……………...60 mg/mL Testosteron dekanoat………………..100 mg/mL Bu dört bileşiğin tümü doğal testosteron hormonunun esterleridir. Her 1 mL’deki toplam 176 mg testosterona eş"
+  },
+  {
+   "barkod": 8699874080359,
+   "ad": "SUSTANON 250 MG 1 AMPUL",
+   "sinif": "normallestirme",
+   "gerekce": "testosteron undekanoat (ilaclardb) ↔ KÜB dört testosteron esteri (propiyonat, fenilpropiyonat, izokaproat, dekanoat): etken kısım testosteron, ester farkı; onayınıza",
+   "kub_etkin_madde_satiri": "Etkin madde: Her bir ampul SUSTANON 1 mL yer fıstığı yağı içerisinde aşağıdaki etkin maddeleri içerir: - 30 mg testosteron propiyonat - 60 mg testosteron fenilpropiyonat - 60 mg testosteron izokaproat - 100 mg testosteron dekanoat Bu dört bileşiğin tümü doğal testosteron hormonunun esterleridir. Her"
+  }
+ ]
+}
