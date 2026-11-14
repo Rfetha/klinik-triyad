@@ -207,3 +207,12 @@ def test_ek4d_icd_araligi_alt_kod_duzeyinde_varfarin(taban, okuma_yap, icd, bekl
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=[icd])
     (b,) = _ek4d(taban, o)
     assert b.eylem_kumesi == [beklenen]
+
+
+@pytest.mark.parametrize("icd", ["D47.3", "D70", "D81.1", "M31.1", "T86.0", "D61"])
+def test_ek4d_k67_8_2_antikoagulan_8_1_numarasiz_baslik_icdleriyle_uygun(
+    taban, okuma_yap, icd
+):
+    o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=[icd])
+    (b,) = _ek4d(taban, o)
+    assert b.eylem_kumesi == [Eylem.UYGUN]

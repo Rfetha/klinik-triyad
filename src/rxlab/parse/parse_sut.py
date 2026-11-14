@@ -132,12 +132,29 @@ def agac(govde: ElementTree.Element) -> list[Dugum]:
                 sinif=bool(_SINIF.search(ad)),
             )
         )
-    return _kan_hastaliklari_birlestir(dugumler)
+    return _kan_hastaliklari_birlestir(
+        dugumler, _bolum_icdleri(_paragraflar(govde), "8.1", "8.2")
+    )
 
 
-def _kan_hastaliklari_birlestir(dugumler: list[Dugum]) -> list[Dugum]:
-    """8.2 "Yalnızca bu hastalıkların tedavisine yönelik..." düğümüne 8.1'de sayılan hastalıkların ICD
-    birleşimini verir; ICD'siz 8.2.x yaprakları bu düğümün hastalığına bağlanır (K66).
+def _bolum_icdleri(paragraflar: list[str], bas: str, son: str) -> list[str]:
+    """`bas` başlıklı paragraftan `son` başlıklı paragrafa kadar, numarasız alt başlıklar dahil bütün ICD kodları."""
+    numara = lambda p: m.group(1).replace(" ", "") if (m := _NUMARA.match(p)) else None
+    i = next((i for i, p in enumerate(paragraflar) if numara(p) == bas), None)
+    j = next((j for j, p in enumerate(paragraflar) if numara(p) == son), None)
+    if i is None or j is None:
+        return []
+    kodlar = (
+        icd_normallestir(h) for p in paragraflar[i:j] for h in _ICD_PARANTEZ.findall(p)
+    )
+    return list(dict.fromkeys(k for k in kodlar if k is not None))
+
+
+def _kan_hastaliklari_birlestir(
+    dugumler: list[Dugum], birlesim: list[str]
+) -> list[Dugum]:
+    """8.2 "Yalnızca bu hastalıkların tedavisine yönelik..." düğümüne 8.1 bölümündeki (numarasız alt başlıklar
+    dahil) bütün ICD kodlarının birleşimini verir (K66, K67); ICD'siz 8.2.x yaprakları bu düğümün hastalığına bağlanır (K66).
 
     Why: SUT 8.2, 8.1 hastalıklarını gösterir ama ICD yazmaz; ICD'siz yaprak denetimde hep KURAL_EKSIK
     kalırdı. Kendi ICD'si olan 8.2.x yaprağı (Şelatörler) olduğu gibi kalır.
@@ -146,9 +163,6 @@ def _kan_hastaliklari_birlestir(dugumler: list[Dugum]) -> list[Dugum]:
     hedef = next((d for d in dugumler if d.no == "8.2"), None)
     if kaynak is None or hedef is None:
         return dugumler
-    birlesim = list(
-        dict.fromkeys(kod for d in dugumler if d.no.startswith("8.1.") for kod in d.icd)
-    )
     sonuc = []
     for d in dugumler:
         if d is hedef:

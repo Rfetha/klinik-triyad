@@ -86,6 +86,25 @@ def test_oku_k66_8_2_yapraklari_8_1_kan_hastaliklari_icd_birlesimini_alir(tmp_pa
     assert d["8.1.1"].hastalik == "8.1.1"
 
 
+def test_oku_k67_8_2_birlesimi_8_1_numarasiz_alt_basliklarin_icdsini_de_alir(tmp_path):
+    # Ö3: "Nötropeniler (D70)" gibi numarasız 8.1 başlıkları düğüm olmaz ama 8.1 hastalığıdır
+    t = _oku(
+        tmp_path,
+        [
+            "8.1. Hastalıklar",
+            "8.1.1. Aplastik anemi (D61)",
+            "Nötropeniler (D70)",
+            "8.1.14.1.1. Elapegademase",
+            "(D80- D81)",
+            "8.2. Yalnızca bu hastalıkların tedavisine yönelik kullanılan ilaçlar",
+            "Başka bölüm (Z99)",
+            "1- Bu liste",
+        ],
+    )
+    d = {x.no: x for x in t.dugumler}
+    assert d["8.2"].icd == ["D61", "D70", "D80-D81"]
+
+
 def test_oku_icd_satiri_isaret_atar_bos_satiri_atlar(tmp_path):
     t = _oku(
         tmp_path,
