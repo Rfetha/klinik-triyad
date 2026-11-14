@@ -10,6 +10,19 @@ from rxlab.sozlesme.temel import Sozlesme
 Sinif = Literal["tutarli", "tutarsiz", "belirsiz", "denetim_disi", "denetlenmedi"]
 
 
+KubDurumu = Literal["esit", "farkli", "kanit_disi", "bulunamadi", "ulasilamadi"]
+
+
+class KubKaniti(Sozlesme):
+    """Ürünün KENDİ KÜB'ünün "Etkin madde" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır."""
+
+    durum: KubDurumu
+    adim: str = ""  # TİTCK ürün adı eşlemesinin adımı (tam | onek | marka_form)
+    dosya: str = ""  # kullanılan KÜB txt dosyası; birden çok belgede ilki
+    kume: list[str] = Field(default_factory=list)  # KÜB'ten çıkan etkin madde adları
+    neden: str = ""
+
+
 class UrunSonucu(Sozlesme):
     barkod: int
     ad: str
@@ -24,6 +37,16 @@ class UrunSonucu(Sozlesme):
     titck_etken: list[str] = Field(
         default_factory=list
     )  # TİTCK etkin maddeleri; eşleşme yoksa boş
+    kub: KubKaniti | None = None  # KÜB kanıtı hesaplandıysa (kaynak/kub varken)
+
+
+class KubSonucu(Sozlesme):
+    """Sınıfı KÜB ile değişen ya da listede yer almayan (tutarlı/denetlenmedi) ürünün KÜB kanıtı."""
+
+    barkod: int
+    ad: str
+    onceki_sinif: Sinif
+    kub: KubKaniti
 
 
 AtcDurumu = Literal[
@@ -71,3 +94,12 @@ class IlacTutarlilikTablosu(Sozlesme):
     kisayola_dayanan: dict[str, list[int]] = Field(
         default_factory=dict
     )  # yöntem kısayolu (WHO eşanlamı değil, K67) → tutarlı sayılan ürün barkodları
+    kub_kaniti: Literal["var", "yok"] = (
+        "yok"  # "yok": kaynak/kub bulunamadı, adım atlandı
+    )
+    kub_sonuclari: list[KubSonucu] = Field(
+        default_factory=list
+    )  # sınıfı KÜB ile tutarlı olan + denetlenmedi ürünler; tutarsız/belirsiz/denetim_disi listelerinde kub alanı
+    kub_olcum: dict[str, dict[str, int]] = Field(
+        default_factory=dict
+    )  # önceki sınıf → KÜB durumu → ürün sayısı (kapsam)

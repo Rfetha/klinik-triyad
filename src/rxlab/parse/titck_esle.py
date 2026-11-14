@@ -19,13 +19,13 @@ def _ad(metin: str) -> str:
     return re.sub(r"\s+", " ", metin).strip()
 
 
-def titck_indeksi(kayitlar: list[dict]) -> dict[str, list[tuple[str, str]]]:
-    """İlk sözcüğe göre (normalize ad, etkin madde) listesi."""
-    indeks: dict[str, list[tuple[str, str]]] = defaultdict(list)
+def titck_indeksi(kayitlar: list[dict]) -> dict[str, list[tuple[str, str, dict]]]:
+    """İlk sözcüğe göre (normalize ad, etkin madde, ham kayıt) listesi."""
+    indeks: dict[str, list[tuple[str, str, dict]]] = defaultdict(list)
     for k in kayitlar:
         ad = _ad(k["name"])
         if ad:
-            indeks[ad.split()[0]].append((ad, k["element"]))
+            indeks[ad.split()[0]].append((ad, k["element"], k))
     return indeks
 
 
@@ -90,13 +90,13 @@ def _ayirt_edici(sozcuk: str) -> bool:
 ADIMLAR = ("tam", "onek", "marka_form", "marka_ikinci", "marka")
 
 
-def titck_etken(
-    ad: str, indeks: dict[str, list[tuple[str, str]]]
-) -> tuple[str, str] | None:
-    """(etkin madde, eşleme adımı); eşleşme yoksa ya da etkin madde farklıysa None.
+def titck_eslesme(
+    ad: str, indeks: dict[str, list[tuple[str, str, dict]]]
+) -> tuple[str, list[dict]] | None:
+    """(eşleme adımı, eşleşen ham kayıtlar); eşleşme yoksa ya da etkin madde farklıysa None.
 
     Adımlar: tam ad; "(" öncesi önek; marka_form (adayın ad dışı sözcükleri yalnız form/doz, üründeki ayırt edici sözcükler adayda);
-    marka_ikinci (marka + ikinci sözcük); marka (yalnız ilk sözcük, zayıf kanıt).
+    marka_ikinci (marka + ikinci sözcük); marka (yalnız ilk sözcük, zayıf kanıt). Eşleşen kayıtların hepsi aynı etkin maddeyi taşır.
     """
     tam, onek = _ad(ad), _ad(re.sub(r"\(.*", "", ad))
     sozcukler = tam.split()
@@ -118,7 +118,16 @@ def titck_etken(
         lambda a: True,
     )
     for adim, uygun in zip(ADIMLAR, uygunlar):
-        etkenler = {_ad(e) or e: e for a, e in adaylar if uygun(a)}
-        if etkenler:
-            return (next(iter(etkenler.values())), adim) if len(etkenler) == 1 else None
+        eslesen = [(e, k) for a, e, k in adaylar if uygun(a)]
+        if eslesen:
+            etkenler = {_ad(e) or e for e, _ in eslesen}
+            return (adim, [k for _, k in eslesen]) if len(etkenler) == 1 else None
     return None
+
+
+def titck_etken(
+    ad: str, indeks: dict[str, list[tuple[str, str, dict]]]
+) -> tuple[str, str] | None:
+    """(etkin madde, eşleme adımı); eşleşme yoksa ya da etkin madde farklıysa None."""
+    eslesme = titck_eslesme(ad, indeks)
+    return (eslesme[1][-1]["element"], eslesme[0]) if eslesme else None
