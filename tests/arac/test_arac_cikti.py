@@ -114,31 +114,17 @@ def test_calistir_vaka_basina_sure_ms_olculur(taban, okuma_yap, capsys):
 P13 = json.loads((KOK / "tests" / "fikstur" / "p13.json").read_text(encoding="utf-8"))
 
 
-# Why: pilot eGFR'yi 2 basamağa yuvarlanmış kre_mg ile hesaplar (110 µmol/L → 1,24; araç tam
-# 1,2443 kullanır) ve bir vakada fark 0,24 olur; tez ±0,2 der. Beklenti gevşetilmedi,
-# kullanıcı kararına bırakıldı.
-_PILOT_YUVARLAMA = pytest.mark.xfail(
-    strict=True, reason="pilot kre_mg yuvarlaması: fark 0,24 > 0,2"
-)
-
-
 @pytest.mark.parametrize(
     "v",
-    [
-        pytest.param(
-            v,
-            marks=_PILOT_YUVARLAMA if v["kre_v"] == 110 else (),
-            id=f"{v['yas']}{v['cinsiyet']}-{v['kre_v']}",
-        )
-        for v in P13
-    ],
+    [pytest.param(v, id=f"{v['yas']}{v['cinsiyet']}-{v['kre_v']}") for v in P13],
 )
 def test_calistir_p13_vakasinda_egfr_alt_pilot_degerinden_0_2_icinde(
     taban, okuma_yap, v
 ):
+    # pilot girdisi 2 basamağa yuvarlanmış (K65): kre_mg mg/dL olarak verilir, araç yuvarlamaz
     o = okuma_yap(
         yas=v["yas"], cinsiyet=v["cinsiyet"],
-        kreatinin=v["kre_v"], kreatinin_birim=v["kre_b"],
+        kreatinin=v["kre_mg"], kreatinin_birim="mg/dL",
     )  # fmt: skip
     egfr = calistir(o, taban).bobrek.egfr
     assert egfr.alt == pytest.approx(v["egfr_hesap"], abs=0.2), v
