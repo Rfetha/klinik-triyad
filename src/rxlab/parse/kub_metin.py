@@ -63,6 +63,14 @@ class EtkinMaddeBulunamadi:
     neden: str
 
 
+@dataclass(frozen=True)
+class EtkinMaddeKanitDisi:
+    """Ad ayrıştırması bu sınıfta güvenilmez; adlar bilgi içindir, tutarlılık kanıtı sayılmaz."""
+
+    neden: str
+    adlar: list[str]
+
+
 # 1:1 harf eşlemesi: indeks korunur. Đ/đ, OCR'da İ yerine çıkan karakterdir.
 _KATLA = str.maketrans("İIıÎîĐđŞşÇçĞğÖöÜü", "iiiiiiissccggoouu")
 _BOLUM2 = re.compile(
@@ -84,11 +92,15 @@ _ISKELET = frozenset(
     "suspansiyon enjektor steril cozucu toplam sulandirildiginda adi miktari excess "
     "flakonda flakonu icinde tablette kapsulde ampulde "
     "surup surubun olcekte sonrasinda sonra basina elde edilir edildiginde edildikten "
-    "ml mg mcg rekonstitue seyreltme nominal muhtevasi edilen sunlari yaklasik bulunmaktadir bulunur".split()
+    "ml mg mcg ise rekonstitue seyreltme nominal muhtevasi edilen sunlari yaklasik bulunmaktadir bulunur".split()
 )
 # Why: "Flakon B:" kit biçiminde ikinci kap tampon/çözücüdür; etkin madde ilk kaptadır (korpusta tek belge)
 _IKINCI_KAP = re.compile(r"(?i:flakon)\s*[B-Z]\s*:")
 # Why: cümle sonu nokta (önünde küçük harf ya da ")", ardında büyük harf); "I.U." ve "2,5" bölünmez
+_FIIL = re.compile(
+    r"i[çc]er(?:ir|mektedir)|bulun(?:ur|maktad[ıi]r)|ta[şs][ıi]r", re.IGNORECASE
+)
+_FIIL_ICERIR = re.compile(r"i[çc]er(?:ir|mektedir)", re.IGNORECASE)
 _CUMLE_SONU = re.compile(r"(?<=[a-zçğıöşü)])\.\s+(?=[A-ZÇĞİÖŞÜ])")
 _EK_TUZ = frozenset(
     {
@@ -111,15 +123,61 @@ _KOFORMER_ASIT = re.compile(r"(?<=\w) fumarik asit$")
 _KLAVULANAT = re.compile(r"^(?:um )?klavul[ao]n(?:at|ik)\b.*$")
 
 
+# Kanıt dışı işaretleri (Etkin madde bloğunda, harf katlamalı metinde aranır). Ölçüt KÜB metnindeki
+# belirgin ifadelerdir; ürün adı ya da tahmin yok.
+_KANIT_DISI_ISARET = (
+    (
+        re.compile(r"\basi\b|\basisi\b|\bvirus"),
+        "aşı (aşı/virüs ifadesi)",
+    ),
+    (
+        re.compile(r"rekombinant|monoklonal|biyobenzer|dna teknolojisi"),
+        "biyolojik ürün (rekombinant/monoklonal)",
+    ),
+    (
+        re.compile(r"insan plazma|plazma kaynakli|plazmasindan|immunoglobulin"),
+        "plazma ürünü (insan plazması/immünoglobulin)",
+    ),
+    (re.compile(r"ekstre|ekstrak"), "bitkisel ürün (ekstre)"),
+    (re.compile(r"parenteral beslen"), "parenteral beslenme çözeltisi"),
+)
+# KÜB 5.1 "ATC kodu" satırı; ön ekler WHO ATC dizininden (WHO Collaborating Centre for Drug Statistics
+# Methodology, atcddd.fhi.no): J07 Vaccines, J06 Immune sera and immunoglobulins, B05BA Solutions for
+# parenteral nutrition, B05AA Blood substitutes and plasma protein fractions, B02BD Blood coagulation factors,
+# V09 Diagnostic radiopharmaceuticals, V10 Therapeutic radiopharmaceuticals.
+_ATC = re.compile(r"ATC\s*kodu\s*:?\s*([A-Z]\d{2}[A-Z]{0,2}\d{0,2})")
+_KANIT_DISI_ATC = {
+    "J07": "aşı",
+    "J06": "bağışıklık serumu/immünoglobulin",
+    "B05BA": "parenteral beslenme çözeltisi",
+    "B05AA": "kan ikamesi/plazma protein fraksiyonu",
+    "B02BD": "kan pıhtılaşma faktörü",
+    # Not: istekte sayılmayan ek sınıf; radyofarmasötik KÜB'lerinde "kalibrasyon saatinde", "kev" gibi
+    # cümle artıkları ad oluyor (V09 belgelerinin yaklaşık yarısı).
+    "V09": "tanısal radyofarmasötik",
+    "V10": "tedavi edici radyofarmasötik",
+}
+
+
 def _katla(s):
     return s.translate(_KATLA).lower()
 
 
 def _ilk_cumle(blok):
-    """İlk miktardan sonraki ilk cümle sonunda keser: sonraki cümleler (seyreltme, güç, kaynak) ad değildir."""
+    """İlk miktardan sonra, fiille biten bir cümlenin ardından gelen açıklama cümlelerini keser.
+
+    Sonraki cümle de "içerir" diyorsa (beyaz/pembe tablet) kardeş cümledir, kesilmez; açıklama
+    cümleleri (seyreltme, güç, kaynak, "... bulunmaktadır") ad üretmesin diye atılır."""
     miktar = _MIKTAR.search(blok)
-    sonu = _CUMLE_SONU.search(blok, miktar.end()) if miktar else None
-    return blok[: sonu.start()] if sonu else blok
+    if not miktar:
+        return blok
+    sinirlar = list(_CUMLE_SONU.finditer(blok, miktar.end()))
+    for sinir, sonraki in zip(sinirlar, [*sinirlar[1:], None]):
+        biten = blok[: sinir.start()]
+        sonraki_cumle = blok[sinir.end() : sonraki.start() if sonraki else None]
+        if _FIIL.search(biten) and not _FIIL_ICERIR.search(sonraki_cumle):
+            return biten
+    return blok
 
 
 def _kucuk(s):
@@ -161,10 +219,8 @@ def _adi_temizle(parca):
     return ad if len(ad) >= 3 and not re.fullmatch(r"[\d.,]+", ad) else None
 
 
-def kub_etkin_maddeler(metin: str) -> list[str] | EtkinMaddeBulunamadi:
-    """KÜB metninin Bölüm 2 "Etkin madde" bloğundan etkin madde adlarını (tuz/eşdeğer ayrılmış) çıkarır.
-
-    Bulamazsa boş liste değil EtkinMaddeBulunamadi döner (K64: sessiz boş liste yok)."""
+def _ham_blok(metin):
+    """(blok, etiketli) ya da EtkinMaddeBulunamadi: Bölüm 2 "Etkin madde" bloğu, "Yardımcı madde"ye kadar."""
     katli = _katla(metin)
     b2 = _BOLUM2.search(katli)
     if b2:
@@ -179,8 +235,11 @@ def kub_etkin_maddeler(metin: str) -> list[str] | EtkinMaddeBulunamadi:
             return EtkinMaddeBulunamadi("Bölüm 2 başlığı ve Etkin madde etiketi yok")
         bas = e.end()
     son = _BLOK_SONU.search(katli, bas)
-    blok = metin[bas : son.start() if son else bas + 1500]
-    if not e and (ilk := re.search(r"\bi[çc]erir", blok, re.IGNORECASE)):
+    return metin[bas : son.start() if son else bas + 1500], bool(e)
+
+
+def _adlari_ayikla(blok, etiketli):
+    if not etiketli and (ilk := re.search(r"\bi[çc]erir", blok, re.IGNORECASE)):
         blok = blok[
             : ilk.end()
         ]  # etiketsiz bloğun ilk cümlesi ("Her flakon 100 mg X içerir")
@@ -197,7 +256,43 @@ def kub_etkin_maddeler(metin: str) -> list[str] | EtkinMaddeBulunamadi:
             ad = _adi_temizle(parca)
             if ad and ad not in adlar:
                 adlar.append(ad)
+    return adlar
+
+
+def _kanit_disi_nedeni(metin, blok):
+    """Kanıt dışı sınıfın gerekçesi ya da None. Önce bloktaki metin işareti, sonra KÜB'ün kendi ATC kodu."""
+    katli = _katla(blok)
+    for desen, neden in _KANIT_DISI_ISARET:
+        if desen.search(katli):
+            return neden
+    if atc := _ATC.search(metin):
+        for onek, neden in _KANIT_DISI_ATC.items():
+            if atc.group(1).startswith(onek):
+                return f"ATC {atc.group(1)}: {neden}"
+    return None
+
+
+def kub_etkin_maddeler(
+    metin: str,
+) -> list[str] | EtkinMaddeKanitDisi | EtkinMaddeBulunamadi:
+    """KÜB metninin Bölüm 2 "Etkin madde" bloğundan etkin madde adlarını (tuz/eşdeğer ayrılmış) çıkarır.
+
+    Bulamazsa boş liste değil EtkinMaddeBulunamadi döner (K64: sessiz boş liste yok). Aşı, biyolojik,
+    plazma ürünü, bitkisel ve parenteral beslenme belgelerinde adlar EtkinMaddeKanitDisi içinde gelir:
+    ölçümde bu sınıfın doğruluğu %10 idi, ad kanıt olarak kullanılmaz."""
+    ham = _ham_blok(metin)
+    if isinstance(ham, EtkinMaddeBulunamadi):
+        return ham
+    blok, etiketli = ham
+    adlar = _adlari_ayikla(blok, etiketli)
+    if neden := _kanit_disi_nedeni(metin, blok):
+        return EtkinMaddeKanitDisi(neden, adlar)
     return adlar or EtkinMaddeBulunamadi("Etkin madde bloğundan ad çıkmadı")
+
+
+def supheli_mi(adlar: list[str]) -> bool:
+    """Ad listesi gürültü taşıyor olabilir mi: bir ad 4 kelimeden uzun ya da hem "/" hem rakam içeriyor."""
+    return any(len(a.split()) > 4 or ("/" in a and re.search(r"\d", a)) for a in adlar)
 
 
 if __name__ == "__main__":

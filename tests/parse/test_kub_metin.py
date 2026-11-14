@@ -6,8 +6,10 @@ import pytest
 
 from rxlab.parse.kub_metin import (
     EtkinMaddeBulunamadi,
+    EtkinMaddeKanitDisi,
     kub_etkin_maddeler,
     metin_cikar_dizin,
+    supheli_mi,
 )
 
 SAYFA_METNI = "1. BESERI TIBBI URUNUN ADI ORNEK 500 mg tablet " * 5
@@ -58,6 +60,11 @@ def test_metin_cikar_dizin_kesik_pdf_hatali_sayilir(tmp_path):
 
     assert "tam.pdf" in ozet["metinli"]
     assert [h["dosya"] for h in ozet["hatali"]] == ["kesik.pdf"]
+
+
+def _adlar(sonuc):
+    """Kanıt dışı belgede de adlar bilgi olarak döner; ad testleri ikisini aynı okur."""
+    return sonuc.adlar if isinstance(sonuc, EtkinMaddeKanitDisi) else sonuc
 
 
 # Fikstürler: gerçek KÜB metinlerinden Bölüm 2 parçaları (tests/fikstur/kub/etkin_madde/); beklenenler metinden okundu.
@@ -130,6 +137,14 @@ FIKSTUR = Path(__file__).parent.parent / "fikstur" / "kub" / "etkin_madde"
         ("povidon", ["povidon iyot"]),  # "Her mL'de Povidon iyot: 100 mg"
         ("siponimod", ["siponimod"]),  # "Siponimod fumarik asit": fumarik asit koformer
         ("gadopentetik", ["gadopentetik asit"]),  # "gadopentetik asit dimeglumin tuzu"
+        (
+            "sitagliptin_metformin",
+            ["sitagliptin", "metformin"],
+        ),  # ")." cümle sonu sayılmaz (fiil yok)
+        (
+            "estradiol_valerat_siproteron",
+            ["estradiol", "siproteron"],
+        ),  # iki "içerir" cümlesi (beyaz/pembe tablet) ikisi de okunur
         ("estradiol_drospirenon", ["estradiol", "drospirenon"]),  # "…" dolgu karakteri
         (
             "potasyum_sitrat",
@@ -139,7 +154,7 @@ FIKSTUR = Path(__file__).parent.parent / "fikstur" / "kub" / "etkin_madde"
 )
 def test_kub_etkin_maddeler_gercek_parca_beklenen_adlari_verir(dosya, beklenen):
     metin = (FIKSTUR / f"{dosya}.txt").read_text(encoding="utf-8")
-    assert kub_etkin_maddeler(metin) == beklenen
+    assert _adlar(kub_etkin_maddeler(metin)) == beklenen
 
 
 def test_kub_etkin_maddeler_bolum_2_yoksa_bulunamadi_doner():
@@ -190,3 +205,58 @@ def test_kub_etkin_maddeler_buyuk_i_kucuk_i_olur(satir, beklenen):
 )
 def test_kub_etkin_maddeler_tuz_ve_esdeger_tek_kanonik_ada_iner(satir, beklenen):
     assert kub_etkin_maddeler(_bolum_2(satir)) == beklenen
+
+
+def _fikstur(ad):
+    return (FIKSTUR / f"{ad}.txt").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("dosya", "neden_parcasi"),
+    [
+        ("hepatit_b_asisi", "aşı"),  # "bu aşı üretim prosesinde"
+        ("faktor_viii", "plazma"),  # "insan plazma kaynaklı"
+        ("bitkisel_karisim", "bitkisel"),  # "kuru ekstre", "Ekstraksiyon çözücüsü"
+        ("amino_asit", "parenteral beslenme"),  # "Parenteral beslenmede ... asetat"
+        ("daratumumab", "biyolojik"),  # "rekombinant DNA teknolojisi", "monoklonal"
+        ("efmoroktokog", "biyolojik"),
+    ],
+)
+def test_kub_etkin_maddeler_belirgin_isaretli_belge_kanit_disi_doner(
+    dosya, neden_parcasi
+):
+    sonuc = kub_etkin_maddeler(_fikstur(dosya))
+    assert isinstance(sonuc, EtkinMaddeKanitDisi)
+    assert neden_parcasi in sonuc.neden
+    assert sonuc.adlar  # adlar bilgi olarak durur, kanıt sayılmaz
+
+
+@pytest.mark.parametrize(
+    ("atc", "neden_parcasi"),
+    [
+        ("J07BC01", "aşı"),  # WHO ATC J07 Vaccines
+        ("J06BB04", "immünoglobulin"),  # J06 Immune sera and immunoglobulins
+        ("B05BA01", "parenteral beslenme"),  # B05BA Solutions for parenteral nutrition
+        ("B02BD02", "pıhtılaşma faktörü"),  # B02BD Blood coagulation factors
+        ("V09IX04", "radyofarmasötik"),  # V09 Diagnostic radiopharmaceuticals
+    ],
+)
+def test_kub_etkin_maddeler_atc_kanit_disi_grubundaysa_isaretler(atc, neden_parcasi):
+    metin = _bolum_2("Ornek madde 5 mg") + f"5.1 Farmakodinamik\nATC kodu: {atc}\n"
+    sonuc = kub_etkin_maddeler(metin)
+    assert isinstance(sonuc, EtkinMaddeKanitDisi)
+    assert neden_parcasi in sonuc.neden
+
+
+def test_kub_etkin_maddeler_kucuk_molekul_atc_ile_kanit_disi_olmaz():
+    metin = _bolum_2("Glimepirid 2 mg") + "ATC kodu: A10BB12\n"
+    assert kub_etkin_maddeler(metin) == ["glimepirid"]
+
+
+def test_supheli_mi_bes_kelimeli_ya_da_bolu_ve_rakamli_ad_supheli_sayilir():
+    assert supheli_mi(["a b c d e"])  # 5 kelime
+    assert supheli_mi(["a/victoria/4897/2022 benzeri"])  # "/" ve rakam
+    assert not supheli_mi(
+        ["a b c d", "amlodipin", "meq/l"]
+    )  # 4 kelime sınırda; "/" tek başına değil
+    assert not supheli_mi([])
