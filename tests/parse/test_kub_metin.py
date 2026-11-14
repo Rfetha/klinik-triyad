@@ -145,6 +145,12 @@ FIKSTUR = Path(__file__).parent.parent / "fikstur" / "kub" / "etkin_madde"
             "estradiol_valerat_siproteron",
             ["estradiol", "siproteron"],
         ),  # iki "içerir" cümlesi (beyaz/pembe tablet) ikisi de okunur
+        ("iopamidol", ["iopamidol"]),  # "... iopamidol bulunmaktadır." fiil ad değil
+        ("migalastat", ["migalastat"]),  # "... migalastat hidroklorür bulunmaktadır."
+        (
+            "vitamin_d3_yun",
+            ["vitamin d3"],
+        ),  # "Vitamin D3 (koyun yününden elde edilir)": parantez kaynak, eş ad değil
         ("estradiol_drospirenon", ["estradiol", "drospirenon"]),  # "…" dolgu karakteri
         (
             "potasyum_sitrat",

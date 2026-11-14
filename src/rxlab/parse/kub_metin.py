@@ -180,6 +180,10 @@ _KANIT_DISI_ATC = {
 }
 
 
+# "Vitamin B1 (Tiamin HCl)" parantezi eş addır; "Vitamin D3 (koyun yününden elde edilir)" kaynak notudur.
+_KAYNAK_PARANTEZ = re.compile(r"elde|üretil|kaynak", re.IGNORECASE)
+
+
 def _katla(s):
     return s.translate(_KATLA).lower()
 
@@ -219,7 +223,12 @@ def _adi_temizle(parca):
     parca = re.sub(r"^\s*miktarda\b", "", parca)
     kelimeler = [re.sub(r"[’'].*$", "", k.strip("*.,;:-’'")) for k in parca.split()]
     kelimeler = [k for k in kelimeler if k and not re.fullmatch(r"\d*H2O", k)]
-    if not kelimeler or kelimeler[-1].lower() in ("içerir", "içermektedir", "bulunur"):
+    if not kelimeler or kelimeler[-1].lower() in (
+        "içerir",
+        "içermektedir",
+        "bulunur",
+        "bulunmaktadır",
+    ):
         kelimeler = kelimeler[:-1]
     # Cümle iskeleti kelimelerinden (Her, Adı, Miktarı...) sonraki uç parça addır.
     while kelimeler and any(_iskelet_mi(k) for k in kelimeler):
@@ -267,7 +276,12 @@ def _adlari_ayikla(blok, etiketli):
     blok = _ilk_cumle(_IKINCI_KAP.split(blok)[0])
     blok = re.sub(r"^\s*(?:\(ler\)|ler)?\s*:?", "", blok)
     blok = re.sub(r"[.…_]{3,}|[…\uf000-\uf0ff•−–]+", " ", blok)
-    blok = re.sub(r"\bVitamin\s+\S+\s*\(([^()]+)\)", r"\1", blok, flags=re.IGNORECASE)
+    blok = re.sub(
+        r"\bVitamin\s+\S+\s*\(([^()]+)\)",
+        lambda m: m[0] if _KAYNAK_PARANTEZ.search(m[1]) else m[1],
+        blok,
+        flags=re.IGNORECASE,
+    )
     while (yeni := re.sub(r"\([^()]*\)", " ", blok)) != blok:
         blok = yeni
     blok = re.sub(r"[()]", " ", blok)  # eşsiz kalan parantez (kesilmiş blok, OCR)
