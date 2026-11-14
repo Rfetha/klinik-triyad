@@ -95,6 +95,11 @@
           "default": "",
           "title": "Neden",
           "type": "string"
+        },
+        "kardes": {
+          "default": false,
+          "title": "Kardes",
+          "type": "boolean"
         }
       },
       "required": [
@@ -121,7 +126,8 @@
             "tutarsiz",
             "belirsiz",
             "denetim_disi",
-            "denetlenmedi"
+            "denetlenmedi",
+            "kub_etken"
           ],
           "title": "Onceki Sinif",
           "type": "string"
@@ -264,7 +270,8 @@
           "tutarsiz",
           "belirsiz",
           "denetim_disi",
-          "denetlenmedi"
+          "denetlenmedi",
+          "kub_etken"
         ]
       },
       "title": "Sayim",
