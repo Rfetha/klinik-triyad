@@ -490,9 +490,41 @@ def alerji_bulgulari(
     return bulgular
 
 
-def _ek4e_etken_parcalari(ilac: str) -> set[str]:
+_EK4E_YOLLAR = frozenset({"oral", "parenteral", "topikal", "topik"})
+_EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari"}
+# Aynı madde, tuz adı: EK-4/E "Klavulanat", ilaclardb/KÜB "klavulanik asit"
+_EK4E_ESANLAMLI = {"klavulanat": "klavulanik asit"}
+
+
+def _ek4e_satir_ayristir(ilac: str) -> tuple[list[frozenset[str]], str | None]:
+    """Satır ilaç adı → (alternatifler, uygulama yolu). ',' ve '/' alternatif, '+' ve '-' bileşim ayırır.
+
+    Parantez içi (koşul, "formları") bileşen sayılmaz; yol parantez dahil adın her yerinden okunur.
+    """
+    yol = next((y for y in normalize_ad(ilac).split() if y in _EK4E_YOLLAR), None)
     sade = re.sub(r"\([^)]*\)", " ", ilac)
-    return {normalize_ad(p) for p in re.split(r"[,/+]", sade)}
+    alternatifler = []
+    for alt in re.split(r"[,/]", sade):
+        parcalar = {
+            _EK4E_ESANLAMLI.get(ad, ad)
+            for p in re.split(r"\+|(?<!\d)\s*-\s*", alt)
+            if (ad := " ".join(w for w in normalize_ad(p).split() if w not in _EK4E_GURULTU))
+        }  # fmt: skip
+        if parcalar:
+            alternatifler.append(frozenset(parcalar))
+    return alternatifler, yol
+
+
+def _bilesen_eslesir(a: str, b: str) -> bool:
+    """Tam eşitlik ya da sözcük öneki ("sefuroksim" ↔ "sefuroksim aksetil")."""
+    return a == b or a.startswith(b + " ") or b.startswith(a + " ")
+
+
+def _alternatif_kapsar(alt: frozenset[str], etkenler: Sequence[str]) -> bool:
+    """Ürünün bütün etkenleri satır bileşeni, satırın bütün bileşenleri ürün etkeni (çift yönlü)."""
+    return all(any(_bilesen_eslesir(e, c) for c in alt) for e in etkenler) and all(
+        any(_bilesen_eslesir(e, c) for e in etkenler) for c in alt
+    )
 
 
 def ek4e_bulgulari(
@@ -519,22 +551,42 @@ def ek4e_bulgulari(
             )
         return Eylem.KURAL_EKSIK
 
+    satirlar_ayri = [
+        (s, *_ek4e_satir_ayristir(s.ilac)) for s in taban.ek4e.satirlar if s.gecerli
+    ]
     for c in cozumler:
-        for etken in c.etkenler:
-            satirlar = [
-                s for s in taban.ek4e.satirlar
-                if s.gecerli and etken in _ek4e_etken_parcalari(s.ilac)
-            ]  # fmt: skip
-            if not satirlar:
-                continue
-            sirali, belirsiz = eylem_kumesi(
-                {"hekim_brans": brans_adaylari},
-                lambda hekim_brans, satirlar=satirlar: _birlestir(
-                    [satir_durumu(s, hekim_brans) for s in satirlar]
-                ),
-            )
-            bulgular.append(_bulgu(
-                KontrolTuru.EK4E, [c.ad], "EK-4/E satır " + ", ".join(s.no for s in satirlar),
-                taban.ek4e.ust.kaynak, sirali, belirsiz,
-            ))  # fmt: skip
+        if not c.etkenler:
+            continue
+        tam = [
+            (s, yol) for s, alts, yol in satirlar_ayri
+            if any(_alternatif_kapsar(alt, c.etkenler) for alt in alts)
+        ]  # fmt: skip
+        if not tam:
+            # K59-5: kombinasyon ürününün yalnız bir bileşeni satırlıysa bu sessiz geçilmez
+            kismi = len(c.etkenler) > 1 and any(
+                _bilesen_eslesir(e, comp)
+                for _, alts, _ in satirlar_ayri for alt in alts
+                for comp in alt for e in c.etkenler
+            )  # fmt: skip
+            if kismi:
+                bulgular.append(_bulgu(
+                    KontrolTuru.EK4E, [c.ad],
+                    "EK-4/E: kombinasyonun tüm bileşenlerini kapsayan satır yok",
+                    taban.ek4e.ust.kaynak, [Eylem.KURAL_EKSIK],
+                ))  # fmt: skip
+            continue
+
+        def ilac_durumu(hekim_brans, tam=tam) -> Eylem:
+            yollar = {}
+            for s, yol in tam:
+                yollar.setdefault(yol, []).append(satir_durumu(s, hekim_brans))
+            durumlar = {_birlestir(d) for d in yollar.values()}
+            # Why: satırlar yola göre ayrılıyor ve ilacın yolu bilinmiyor; sonuç yola bağlıysa kural eksik
+            return durumlar.pop() if len(durumlar) == 1 else Eylem.KURAL_EKSIK
+
+        sirali, belirsiz = eylem_kumesi({"hekim_brans": brans_adaylari}, ilac_durumu)
+        bulgular.append(_bulgu(
+            KontrolTuru.EK4E, [c.ad], "EK-4/E satır " + ", ".join(s.no for s, _ in tam),
+            taban.ek4e.ust.kaynak, sirali, belirsiz,
+        ))  # fmt: skip
     return bulgular

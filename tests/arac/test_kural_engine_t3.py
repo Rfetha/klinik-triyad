@@ -159,3 +159,75 @@ def test_ek4e_faz3_disi_kosullar_kural_eksik_sentetik_satir(taban, okuma_yap, al
 def test_ek4e_satiri_olmayan_etken_bulgu_uretmez(taban, okuma_yap):
     t = _tek_satirli_ek4e(taban)
     assert _ek4e(t, okuma_yap([("Glifor", 1000, 2)])) == []
+
+
+def _satirli_ek4e(taban, *satirlar):
+    """SENTETİK EK-4/E: (no, ilac, kodlar) satırları."""
+    tam = [
+        Ek4eSatiri(
+            sira=i, bolum="sentetik", no=no, ilac=ilac, ham_kural="x", kural="x",
+            gecerli=True, kodlar=kodlar, branslar=[], rapor_gerekli=None, ek_kosul=None,
+            serbest_metin=False, devret=False, yapilandirildi=date(2026, 11, 14),
+        )
+        for i, (no, ilac, kodlar) in enumerate(satirlar)
+    ]  # fmt: skip
+    e = Ek4eTablosu(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=tam)
+    return replace(taban, ek4e=e)
+
+
+def test_ek4e_gercek_tablo_augmentin_kombinasyon_satirina_baglanir_yola_gore_kural_eksik(
+    taban, okuma_yap
+):
+    # Satır 1 yalnız "Amoksisilin" (KY); Augmentin'e UYGUN verilmez (K59-5)
+    (b,) = _ek4e(taban, okuma_yap([("Augmentin", 1000, 2)]))
+    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert b.kural == "EK-4/E satır 2, 2.1"
+
+
+def test_ek4e_gercek_tablo_tek_etken_amoksisilin_satir_1_uygun(taban, okuma_yap):
+    (b,) = _ek4e(taban, okuma_yap([("Largopen", 1000, 2)]))
+    assert b.eylem_kumesi == [Eylem.UYGUN] and b.kural == "EK-4/E satır 1"
+
+
+def test_ek4e_bicim_eki_oral_satiri_eslesir(taban, okuma_yap):
+    t = _satirli_ek4e(taban, ("1", "Klaritromisin Oral", ["KY"]))
+    (b,) = _ek4e(t, okuma_yap([("Klacid", 500, 2)]))
+    assert b.eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4e_yola_gore_ayrilan_satirlar_yol_bilinmiyorsa_kural_eksik(taban, okuma_yap):
+    t = _satirli_ek4e(
+        taban,
+        ("1", "Klaritromisin Oral", ["KY"]),
+        ("1.1", "Klaritromisin Parenteral", ["UH-P"]),
+    )
+    assert _ek4e(t, okuma_yap([("Klacid", 500, 2)]))[0].eylem_kumesi == [
+        Eylem.KURAL_EKSIK
+    ]
+
+
+def test_ek4e_yola_gore_ayrilan_satirlar_ayni_sonucu_veriyorsa_yol_gerekmez(
+    taban, okuma_yap
+):
+    t = _satirli_ek4e(
+        taban,
+        ("1", "Klaritromisin Oral", ["KY"]),
+        ("1.1", "Klaritromisin Parenteral", ["KY"]),
+    )
+    assert _ek4e(t, okuma_yap([("Klacid", 500, 2)]))[0].eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4e_kombinasyon_urunu_yalniz_tek_bilesen_satirina_baglanmaz(taban, okuma_yap):
+    t = _satirli_ek4e(taban, ("1", "Amoksisilin", ["KY"]))
+    (b,) = _ek4e(t, okuma_yap([("Augmentin", 1000, 2)]))
+    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+def test_ek4e_kombinasyon_satiri_tek_etkenli_urune_baglanmaz(taban, okuma_yap):
+    t = _satirli_ek4e(taban, ("2", "Amoksisilin-Klavulanat (Oral)", ["KY"]))
+    assert _ek4e(t, okuma_yap([("Largopen", 1000, 2)])) == []
+
+
+def test_ek4e_virgullu_alternatif_listesi_her_etkene_baglanir(taban, okuma_yap):
+    t = _satirli_ek4e(taban, ("1", "Klaritromisin, Amoksisilin", ["KY"]))
+    assert _ek4e(t, okuma_yap([("Largopen", 1000, 2)]))[0].eylem_kumesi == [Eylem.UYGUN]
