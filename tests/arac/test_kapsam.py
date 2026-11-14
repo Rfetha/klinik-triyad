@@ -1,5 +1,5 @@
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 
 from rxlab.arac.kapsam import kapsam_bulgulari
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
@@ -56,3 +56,28 @@ def test_kapsam_biten_tablo_yoksa_recete_tarihi_olmadan_bulgu_uretmez(
         kapsam_bulgulari(okuma_yap(recete_tarihi=date(2030, 1, 1)), taban_ornek) == []
     )
     assert kapsam_bulgulari(okuma_yap(), taban_ornek) == []
+
+
+def test_kapsam_recete_kural_surum_tarihinden_once_bulgu_uretmez(
+    okuma_yap, taban_ornek
+):
+    onceki = min(u.kural_surum_tarihi for u in taban_ornek.ust_veriler()) - timedelta(
+        days=1
+    )
+    assert kapsam_bulgulari(okuma_yap(recete_tarihi=onceki), taban_ornek) == []
+    assert (
+        kapsam_bulgulari(okuma_yap(recete_tarihi=onceki), _eski_ek4d(taban_ornek)) == []
+    )
+
+
+def test_kapsam_yas_17_kapsam_disi(okuma_yap, taban_ornek):
+    b = kapsam_bulgulari(okuma_yap(yas=17), taban_ornek)
+    assert [x.eylem_kumesi for x in b] == [[Eylem.KAPSAM_DISI]]
+
+
+def test_kapsam_cocuk_ve_biten_tablo_iki_bulgu_uretir(okuma_yap, taban_ornek):
+    b = kapsam_bulgulari(
+        okuma_yap(yas=12, recete_tarihi=date(2026, 6, 15)), _eski_ek4d(taban_ornek)
+    )
+    assert b[0].kaynak == "K49"
+    assert {x.kaynak for x in b} == {"K49", "K52"}
