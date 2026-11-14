@@ -6,6 +6,7 @@ import pytest
 from rxlab.arac import kural_engine as ke
 from rxlab.arac.kimlik import KimlikCozucu
 from rxlab.metin import normalize_ad
+from rxlab.sozlesme.arac_cikti import mevzuat_bulgusu_mu
 from rxlab.sozlesme.ek4e import Ek4eSatiri, Ek4eTablosu
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
 
@@ -231,3 +232,65 @@ def test_ek4e_kombinasyon_satiri_tek_etkenli_urune_baglanmaz(taban, okuma_yap):
 def test_ek4e_virgullu_alternatif_listesi_her_etkene_baglanir(taban, okuma_yap):
     t = _satirli_ek4e(taban, ("1", "Klaritromisin, Amoksisilin", ["KY"]))
     assert _ek4e(t, okuma_yap([("Largopen", 1000, 2)]))[0].eylem_kumesi == [Eylem.UYGUN]
+
+
+def _cozum(ad, etkenler, atc):
+    from rxlab.arac.cozum import Cozum
+
+    return Cozum(ad, etkenler, atc, 0.0, float("inf"), (), ())
+
+
+@pytest.mark.parametrize(
+    "metin",
+    [
+        "Penisilinler",
+        "penisilin alerjisi",
+        "Penisiline alerjisi var",
+        "PENİSİLİN",
+        "Beta-laktam",
+        "Beta laktam antibiyotikler",
+    ],
+)
+def test_alerji_yazim_varyantlari_largopen_kontrendikasyon(taban, okuma_yap, metin):
+    o = okuma_yap([("Largopen", 1000, 2)], alerjiler=[metin])
+    (b,) = ke.alerji_bulgulari(taban, o, _c(taban, o))
+    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON], metin
+
+
+@pytest.mark.parametrize("metin", ["Sefalosporin", "Sefalosporinler", "Beta-laktam"])
+def test_alerji_sefalosporin_ve_beta_laktam_atc_j01d_ile_eslesir(
+    taban, okuma_yap, metin
+):
+    o = okuma_yap(alerjiler=[metin])
+    c = [_cozum("Zinnat", ("sefuroksim",), "J01DC02")]
+    (b,) = ke.alerji_bulgulari(taban, o, c)
+    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON]
+
+
+def test_alerji_sinif_arasi_capraz_reaksiyon_eklenmez_penisilin_sefalosporine_degil(
+    taban, okuma_yap
+):
+    # Çapraz reaksiyon kaynaksız klinik karar: kullanıcıya soru (rapor)
+    o = okuma_yap(alerjiler=["Penisilin"])
+    c = [_cozum("Zinnat", ("sefuroksim",), "J01DC02")]
+    assert ke.alerji_bulgulari(taban, o, c) == []
+    o2 = okuma_yap(alerjiler=["Sefalosporin"])
+    assert (
+        ke.alerji_bulgulari(taban, o2, _c(taban, okuma_yap([("Largopen", 1000, 2)])))
+        == []
+    )
+
+
+def test_alerji_taninmayan_metin_sessiz_gecmez_kural_eksik(taban, okuma_yap):
+    o = okuma_yap([("Largopen", 1000, 2), ("Glifor", 1000, 2)], alerjiler=["Lateks"])
+    bulgular = ke.alerji_bulgulari(taban, o, _c(taban, o))
+    assert [b.ilaclar for b in bulgular] == [["amoksisilin"], ["metformin"]]
+    assert all(
+        b.eylem_kumesi == [Eylem.KURAL_EKSIK] and "Lateks" in b.kural for b in bulgular
+    )
+    assert not any(mevzuat_bulgusu_mu(b) for b in bulgular)
+
+
+def test_alerji_bilinen_etken_baska_ilac_icin_kural_eksik_degil(taban, okuma_yap):
+    o = okuma_yap([("Glifor", 1000, 2)], alerjiler=["Varfarin"])
+    assert ke.alerji_bulgulari(taban, o, _c(taban, o)) == []

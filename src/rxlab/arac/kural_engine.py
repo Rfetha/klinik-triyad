@@ -467,25 +467,86 @@ def gebelik_bulgulari(
     return bulgular
 
 
+# Alerji sınıf adı → ATC önekleri. Kaynak: WHO ATC/DDD Index (kaynak/who_atc/J01*.html):
+# J01C "Beta-lactam antibacterials, penicillins"; J01D "Other beta-lactam antibacterials" (J01DB-DE
+# 1.-4. kuşak sefalosporinler, J01DH karbapenemler, J01DI "Other cephalosporins and penems").
+# "Beta-laktam" WHO adlarına göre J01C + J01D'dir. Sınıflar arası çapraz reaksiyon (penisilin →
+# sefalosporin) kaynaksız klinik karar olduğundan EKLENMEDİ.
+_ALERJI_SINIF_ATC = {
+    "penisilin": ("J01C",),
+    "sefalosporin": ("J01DB", "J01DC", "J01DD", "J01DE", "J01DI"),
+    "beta laktam": ("J01C", "J01D"),
+    "betalaktam": ("J01C", "J01D"),
+}
+_ALERJI_EK_SOZCUK = frozenset({
+    "alerji", "alerjisi", "alerjik", "allerjisi", "duyarlilik", "duyarliligi", "hassasiyet",
+    "hassasiyeti", "var", "antibiyotik", "antibiyotikler", "antibiyotigi",
+})  # fmt: skip
+
+
+def _alerji_adaylari(metin: str) -> list[str]:
+    """Normalize alerji metni ve ek soyulmuş biçimleri: "Penisiline alerjisi" → "penisiline", "penisilin"."""
+    sozcukler = [w for w in normalize_ad(metin).split() if w not in _ALERJI_EK_SOZCUK]
+    if not sozcukler:
+        return []
+    bas, son = " ".join(sozcukler[:-1]), sozcukler[-1]
+    bicimler = [son]
+    bicimler += [son[: -len(ek)] for ek in ("ler", "lar") if son.endswith(ek)]
+    bicimler += [
+        b[:-1] for b in list(bicimler) if len(b) > 3 and b.endswith(("e", "a"))
+    ]
+    return list(dict.fromkeys(f"{bas} {b}".strip() for b in bicimler))
+
+
+def _alerji_taninir(taban: KuralTabani, x: str) -> bool:
+    """x bir etken, sınıf ya da KÜB aşırı duyarlılık adı mı (bilinen alerjen; bu ilaçla ilgisi sorulmaz)."""
+    return (
+        x in taban.kub_etkenleri()
+        or x in taban.sinif_etken.siniflar
+        or x in _ALERJI_SINIF_ATC
+        or any(x == normalize_ad(d) for k in taban.kub.kurallar for d in k.asiri_duyarlilik)
+        or any(
+            n == x or n.startswith(x + " ")
+            for u in taban.ilac_kimlik.urunler for e in u.etkenler
+            if (n := normalize_ad(e))
+        )
+    )  # fmt: skip
+
+
 def alerji_bulgulari(
     taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
 ) -> list[Bulgu]:
-    """Alerji eşleşmesi KONTRENDIKASYON (K43): etken, sınıf (etken ya da ATC öneki) ya da KÜB aşırı duyarlılık."""
+    """Alerji eşleşmesi KONTRENDIKASYON (K43): etken, sınıf (tablo ya da WHO ATC öneki) ya da KÜB aşırı duyarlılık.
+
+    Tanınmayan alerjen (etken/sınıf/aşırı duyarlılık değil) sessiz geçilmez: her ilaç için KURAL_EKSIK.
+    """
     bulgular = []
     for alerji in okuma.alerjiler:
-        a = normalize_ad(alerji)
+        adaylar = _alerji_adaylari(alerji)
+        taninir = any(_alerji_taninir(taban, x) for x in adaylar)
         for c in cozumler:
             kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
-            if (
-                a in c.etkenler
-                or _hedefe_uyar(taban, a, c)
+            if any(
+                x in c.etkenler
+                or _hedefe_uyar(taban, x, c)
                 or any(
-                    a == normalize_ad(x) for k in kurallar for x in k.asiri_duyarlilik
+                    x == normalize_ad(d) for k in kurallar for d in k.asiri_duyarlilik
                 )
+                or (
+                    c.atc is not None
+                    and any(c.atc.startswith(o) for o in _ALERJI_SINIF_ATC.get(x, ()))
+                )
+                for x in adaylar
             ):
                 bulgular.append(_bulgu(
                     KontrolTuru.ALERJI, [c.ad], f"alerji: {alerji}", "okuma.alerjiler ve KÜB (K43)",
                     [Eylem.KONTRENDIKASYON],
+                ))  # fmt: skip
+            elif not taninir:
+                bulgular.append(_bulgu(
+                    KontrolTuru.ALERJI, [c.ad], f"alerji metni tanınmadı: {alerji}",
+                    "okuma.alerjiler: etken, sınıf (ATC) ya da KÜB aşırı duyarlılıkla eşlenemedi",
+                    [Eylem.KURAL_EKSIK],
                 ))  # fmt: skip
     return bulgular
 
