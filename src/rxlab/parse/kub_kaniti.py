@@ -24,6 +24,17 @@ _HREF = re.compile(r'href="(https?://[^"]+)"')
 _KLAVULANAT = re.compile(r"klavulanat", re.IGNORECASE)
 
 
+# Why: ilaclardb bazı ürünlerde birden çok etkeni tek dizgede yazar ("A HCl/B HCl", "A ve B", satır sonu
+# "_x000D_") ve eş adı parantezde verir ("Makrogol 4000 (polietilen glikol 4000)"); karşılaştırmadan önce ayrılır.
+_AYIRAC = re.compile(r"\s*/\s*|\s+ve\s+|_x000D_|\n")
+_PARANTEZ = re.compile(r"\s*\([^()]*\)")
+
+
+def _ayir(adlar: list[str]) -> list[str]:
+    parcalar = (p for a in adlar for p in _AYIRAC.split(_PARANTEZ.sub("", a)))
+    return [p for p in parcalar if p.strip()]
+
+
 def _kanonik_kume(adlar: list[str]) -> frozenset[frozenset[str]]:
     # Why: KÜB ayrıştırıcısı klavulanat -> klavulanik asit yapar; ilaclardb iki biçimi de yazar (K68)
     return frozenset(
@@ -88,7 +99,7 @@ class KubKaynagi:
                 neden=adlar.neden,
             )
         ortak = {"adim": adim, "dosya": dosya, "kume": adlar}
-        if not etkenler or _kanonik_kume(adlar) != _kanonik_kume(etkenler):
+        if not etkenler or _kanonik_kume(adlar) != _kanonik_kume(_ayir(etkenler)):
             return KubKaniti(durum="farkli", **ortak)
         # Why: KÜB'ten adlar sessizce düşmüş olabilir (SİMGAST, POROKS-D3, PAXLOVID); TİTCK'te daha çok etken varsa eşitlik kanıt değil
         if _etken_sayisi(element) > len(adlar):

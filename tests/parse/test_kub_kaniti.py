@@ -85,6 +85,32 @@ def test_kub_kaniti_klavulanat_ve_klavulanik_asit_tek_bicimdir(ortam):
     assert k.durum == "esit"
 
 
+@pytest.mark.parametrize(
+    ("etkenler", "satir"),
+    [
+        (
+            ["Foomolol HCl/barmolol HCl"],
+            "Foomolol 5 mg\nBarmolol 2 mg",
+        ),  # "/" ile tek dizge
+        (["foomolol ve barmolol"], "Foomolol 5 mg\nBarmolol 2 mg"),
+        (["foomolol sileksetil_x000D_\nbarmolol"], "Foomolol 5 mg\nBarmolol 2 mg"),
+        (
+            ["Foomolol 4000 (polietilen Glikol 4000)"],
+            "Foomolol 4000 4 g",
+        ),  # parantez eş ad
+    ],
+)
+def test_kub_kaniti_ilaclardb_tek_dizgeli_coklu_etken_ayrilarak_karsilastirilir(
+    ortam, etkenler, satir
+):
+    belge, _ = ortam
+    belge("foo", _bolum_2(satir), "u1")
+    element = " + ".join(["FOOMOLOL", "BARMOLOL"][: satir.count("\n") + 1])
+    liste = [_kayit("FOO 5 MG TABLET", element, "u1")]
+    k = _kanit(ortam, liste, "FOO 5 MG TABLET", etkenler)
+    assert k.durum == "esit"
+
+
 def test_kub_kaniti_alt_kume_kanit_degildir(ortam):
     belge, _ = ortam
     belge("foo", _bolum_2("Foomolol 5 mg"), "u1")
