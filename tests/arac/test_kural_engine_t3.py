@@ -702,7 +702,7 @@ def test_alerji_k71_nsaii_ayni_etken_kontrendikasyon_m01a_baska_etken_uyar(
 
 
 # K72: tanınan ama ATC'si belirlenemeyen alerjen sessiz geçmez (gerçek kural/ilac_kimlik.json)
-@pytest.mark.parametrize("alerji", ["sefoperazon", "naproksen"])
+@pytest.mark.parametrize("alerji", ["sefoperazon", "ketoprofen"])
 def test_alerji_k72_atc_siz_taninan_etken_ilac_basina_kural_eksik(
     taban, okuma_yap, alerji
 ):
@@ -807,7 +807,6 @@ def test_alerji_k73_ailelere_baglanmayan_etken_yalniz_ayni_etken_yakalar(
 @pytest.mark.parametrize(
     "alerji",
     [
-        "naproksen",
         "ketoprofen",
         "flurbiprofen",
         "piroksikam",
@@ -823,3 +822,23 @@ def test_alerji_k73_ailelere_yalniz_topikal_ya_da_kombinasyon_koduyla_bagli_devr
         _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_AMOKSISILIN, _VOLTAREN])
         == [[Eylem.KURAL_EKSIK]] * 2
     )
+
+
+@pytest.mark.parametrize(
+    ("ilac", "beklenen"),
+    [
+        ("Voltaren", [[Eylem.UYAR]]),
+        pytest.param(
+            "Aleve",
+            [[Eylem.KONTRENDIKASYON]],
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="aynı etken eşleşmesi tuz adını (naproksen sodyum) tanımıyor, UYAR çıkıyor; K71 KONTRENDİKASYON bekler, karar bekliyor",
+            ),
+        ),
+    ],
+)
+def test_alerji_k71_naproksen_gercek_kimlikle_m01a_uyar_ayni_etken_kontrendikasyon(
+    taban, okuma_yap, ilac, beklenen
+):
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, "Naproksen", ilac) == beklenen
