@@ -9,6 +9,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from rxlab.sozlesme.arac_cikti import AracCiktisi
+from rxlab.sozlesme.atc_who import AtcWhoTablosu
 from rxlab.sozlesme.beklenen_direnc import BeklenenDirencTablosu
 from rxlab.sozlesme.ek4a import Ek4aTablosu
 from rxlab.sozlesme.ek4d import Ek4dTablosu
@@ -45,6 +46,7 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "eucast": EucastTablosu,
     "eucast_ad_esleme": AdEslemeTablosu,
     "beklenen_direnc_elle": BeklenenDirencTablosu,
+    "atc_who": AtcWhoTablosu,
 }
 
 
