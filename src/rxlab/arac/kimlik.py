@@ -46,6 +46,19 @@ class KimlikCozucu:
             if len(etkenler := self._atc_etkenler(u)[1]) == 1 and etkenler[0] == ad
         ]  # fmt: skip
 
+    def atc_kumesi(self, etken: str) -> frozenset[str]:
+        """Etkeni ("etken tuz" kökü dahil) tek etken taşıyan geçerli ürünlerin ATC kodları; ad bilinmiyorsa boş."""
+        kumeler = (
+            self._atc_etkenler(u)
+            for u in self._urunler
+            if not self._taban.onaysiz_tutarsiz_mi(u.barkod)
+            and not self._taban.denetim_disi_mi(u.barkod)
+        )  # fmt: skip
+        return frozenset(
+            atc for atc, kokler in kumeler
+            if len(kokler) == 1 and (kokler[0] == etken or kokler[0].startswith(etken + " "))
+        )  # fmt: skip
+
     def coz(self, ilac: IlacOkumasi) -> Cozum:
         ad = normalize_ad(ilac.ad)
         bulunan = self._adaylar(ad) if ad else []

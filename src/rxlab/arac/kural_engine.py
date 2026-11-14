@@ -13,6 +13,7 @@ from math import inf, nextafter
 
 from rxlab.arac.cozum import Cozum
 from rxlab.arac.degismezlik import BobrekAraliklari
+from rxlab.arac.kimlik import KimlikCozucu
 from rxlab.arac.lab_engine import kreatinin_mg_dl
 from rxlab.arac.taban import KuralTabani
 from rxlab.arac.tarama import GEBELIK_YAS_ARALIGI, YAS_UCLARI, eylem_kumesi
@@ -516,6 +517,25 @@ _ALERJI_SINIF_ATC = {
     "beta laktam": ("J01C", "J01D"),
     "betalaktam": ("J01C", "J01D"),
 }
+# Üyelik hedefi yalnız penisilin ve sefalosporin: "beta laktam" üyelik sınıfı değildir, ampisilin
+# alerjisi sefalosporine sıçrardı (K66: sınıflar arası geçiş yok). Karbapenem vb. için sınıf tanımsız.
+_ALERJI_UYELIK_SINIFLARI = ("penisilin", "sefalosporin")
+_NSAII_ATC = (
+    "M01A"  # K71: WHO ATC "Antiinflammatory and antirheumatic products, non-steroids"
+)
+
+# İlaç dışı alerjen (K71, kullanıcı onayı bekler): normalize_ad edilmiş tam eşleşme; bulgu üretmez.
+# iyot (kontrast, povidon iyot), sülfa (sülfonamid ilaç sınıfı), "gıda" ve "ilaç" BİLEREK yok (K67: DEVRET).
+_ILAC_DISI_ALERJENLER = frozenset({
+    "lateks",  # doğal kauçuk lateksi: ilaç etkeni değil, ATC yok
+    "yumurta",  # besin; ŞÜPHELİ: yumurta lesitini/ovalbümin içeren ürünler (propofol, bazı aşılar)
+    "polen",  # çevresel solunum alerjeni
+    "fistik",  # besin; ŞÜPHELİ: yer fıstığı yağı içeren yardımcı maddeli ürünler
+    "deniz urunleri",  # besin; ŞÜPHELİ: iyotlu kontrast ile karıştırılan yanlış inanış, iyot ayrı öğe
+    "ev tozu",  # çevresel solunum alerjeni
+})  # fmt: skip
+# Resmî ad çifti: WHO ATC N02BA01 adı "acetylsalicylic acid"; "aspirin" K71'in onayladığı yaygın ad.
+_ALERJI_ESANLAM = {"aspirin": "asetilsalisilik asit"}
 _ALERJI_EK_ONEKLERI = (
     "alerji", "allerji", "alerjik", "antibiyotik", "grup", "grub", "duyarlilik", "hassasiyet", "bilinen",
 )  # fmt: skip
@@ -610,10 +630,25 @@ def alerji_bulgulari(
     Tanınmayan alerjen (etken/sınıf/aşırı duyarlılık değil) sessiz geçilmez: her ilaç için KURAL_EKSIK.
     """
     bulgular = []
+    cozucu = KimlikCozucu(taban)
     for parca, adaylar in (
         p for a in okuma.alerjiler for p in _alerji_adaylari(taban, a)
     ):
+        adaylar = [_ALERJI_ESANLAM.get(x, x) for x in adaylar]
+        if any(x in _ILAC_DISI_ALERJENLER for x in adaylar):
+            continue
         taninir = any(_alerji_taninir(taban, x) for x in adaylar)
+        alerjen_atc = {
+            atc
+            for x in adaylar
+            if x not in _ALERJI_SINIF_ATC
+            for atc in cozucu.atc_kumesi(x)
+        }
+        uyelik = [
+            sinif for sinif in _ALERJI_UYELIK_SINIFLARI
+            if any(atc.startswith(o) for atc in alerjen_atc for o in _ALERJI_SINIF_ATC[sinif])
+        ]  # fmt: skip
+        nsaii = any(atc.startswith(_NSAII_ATC) for atc in alerjen_atc)
         for c in cozumler:
             kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
             if any(
@@ -631,6 +666,20 @@ def alerji_bulgulari(
                 bulgular.append(_bulgu(
                     KontrolTuru.ALERJI, [c.ad], f"alerji: {parca}", "okuma.alerjiler ve KÜB (K43)",
                     [Eylem.KONTRENDIKASYON],
+                ))  # fmt: skip
+            elif c.atc is not None and any(
+                c.atc.startswith(o)
+                for sinif in uyelik
+                for o in _ALERJI_SINIF_ATC[sinif]
+            ):
+                bulgular.append(_bulgu(
+                    KontrolTuru.ALERJI, [c.ad], f"alerji: {parca} (aynı sınıf)",
+                    "okuma.alerjiler, WHO ATC sınıf üyeliği (K71)", [Eylem.KONTRENDIKASYON],
+                ))  # fmt: skip
+            elif nsaii and c.atc is not None and c.atc.startswith(_NSAII_ATC):
+                bulgular.append(_bulgu(
+                    KontrolTuru.ALERJI, [c.ad], f"alerji: {parca} (NSAİİ, farklı etken)",
+                    "okuma.alerjiler, ATC M01A, Khan 2022 (K71)", [Eylem.UYAR],
                 ))  # fmt: skip
             elif not taninir:
                 bulgular.append(_bulgu(
