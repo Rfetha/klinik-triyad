@@ -260,3 +260,58 @@ def test_supheli_mi_bes_kelimeli_ya_da_bolu_ve_rakamli_ad_supheli_sayilir():
         ["a b c d", "amlodipin", "meq/l"]
     )  # 4 kelime sınırda; "/" tek başına değil
     assert not supheli_mi([])
+
+
+def test_metin_cikar_dizin_yeniden_kosuda_eski_txt_ozetle_celismez(tmp_path):
+    pdf, txt = tmp_path / "pdf", tmp_path / "txt"
+    pdf.mkdir()
+    _metinli_pdf(pdf / "a.pdf")
+    _metinli_pdf(pdf / "silinecek.pdf")
+    metin_cikar_dizin(pdf, txt)
+    assert (txt / "a.txt").exists() and (txt / "silinecek.txt").exists()
+    (txt / "elle_not.txt").write_text("hattın ürünü değil", encoding="utf-8")
+
+    _taranmis_pdf(pdf / "a.pdf")  # artık metinsiz
+    (pdf / "silinecek.pdf").unlink()  # PDF dizinden kalktı
+    ozet = metin_cikar_dizin(pdf, txt)
+
+    assert ozet["metinli"] == [] and ozet["taranmis"] == ["a.pdf"]
+    assert not (txt / "a.txt").exists()
+    assert not (txt / "silinecek.txt").exists()
+    assert (txt / "elle_not.txt").exists()  # hattın yazmadığı dosyaya dokunulmaz
+    kalan = {p.stem for p in txt.glob("*.txt")}
+    assert kalan == {"elle_not"}
+
+
+def test_metin_cikar_dizin_buyuk_harf_uzanti_alinir(tmp_path):
+    pdf, txt = tmp_path / "pdf", tmp_path / "txt"
+    pdf.mkdir()
+    _metinli_pdf(pdf / "BUYUK.PDF")
+
+    ozet = metin_cikar_dizin(pdf, txt)
+
+    assert ozet["toplam"] == 1 and ozet["metinli"] == ["BUYUK.PDF"]
+    assert (txt / "BUYUK.txt").exists()
+
+
+def test_metin_cikar_dizin_sembolik_bagi_izlemez(tmp_path):
+    pdf, txt, disarida = tmp_path / "pdf", tmp_path / "txt", tmp_path / "disarida"
+    pdf.mkdir()
+    txt.mkdir()
+    disarida.mkdir()
+    _metinli_pdf(disarida / "gercek.pdf")
+    (pdf / "bag.pdf").symlink_to(disarida / "gercek.pdf")  # PDF bağı
+    _metinli_pdf(pdf / "b.pdf")
+    korunan = disarida / "korunan.txt"
+    korunan.write_text("dokunma", encoding="utf-8")
+    (txt / "b.txt").symlink_to(korunan)  # hedef txt bağı
+
+    ozet = metin_cikar_dizin(pdf, txt)
+
+    assert [h["dosya"] for h in ozet["hatali"]] == ["bag.pdf"]
+    assert "sembolik" in ozet["hatali"][0]["neden"]
+    assert not (txt / "bag.txt").exists()
+    assert korunan.read_text(encoding="utf-8") == "dokunma"
+    assert not (txt / "b.txt").is_symlink() and "BESERI" in (txt / "b.txt").read_text(
+        encoding="utf-8"
+    )

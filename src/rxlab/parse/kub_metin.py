@@ -35,13 +35,34 @@ def _metni_oku(yol):
     return "metinli", sayfalar, ""
 
 
+def _onceki_txt_adlari(txt_dizini):
+    """Önceki koşunun `_ozet.json`unda metinli görünen PDF'lerin txt adları (hattın ürettiği dosyalar)."""
+    try:
+        onceki = json.loads((txt_dizini / "_ozet.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return set()
+    return {f"{Path(ad).stem}.txt" for ad in onceki.get("metinli", [])}
+
+
 def metin_cikar_dizin(pdf_dizini, txt_dizini):
-    """Dizindeki her PDF için metinliyse <ad>.txt yazar; `_ozet.json` yazıp özeti döndürür."""
+    """Dizindeki her PDF için metinliyse <ad>.txt yazar; `_ozet.json` yazıp özeti döndürür.
+
+    Koşu başında yalnız hattın önceki koşuda ürettiği ve bu koşuda PDF'i olan txt'ler silinir (eski metin
+    özetle çelişmesin); elle konmuş dosyaya dokunulmaz. Sembolik bağlı PDF okunmaz, hatalı listesine girer."""
     txt_dizini = Path(txt_dizini)
     txt_dizini.mkdir(parents=True, exist_ok=True)
+    pdfler = sorted(p for p in Path(pdf_dizini).iterdir() if p.suffix.lower() == ".pdf")
+    eski = _onceki_txt_adlari(txt_dizini) | {f"{p.stem}.txt" for p in pdfler}
+    for ad in eski:
+        (txt_dizini / ad).unlink(
+            missing_ok=True
+        )  # bağsa bağın kendisi silinir, hedefi değil
     ozet = {"toplam": 0, "metinli": [], "taranmis": [], "hatali": []}
-    for pdf in sorted(Path(pdf_dizini).glob("*.pdf")):
+    for pdf in pdfler:
         ozet["toplam"] += 1
+        if pdf.is_symlink():
+            ozet["hatali"].append({"dosya": pdf.name, "neden": "sembolik bağ izlenmez"})
+            continue
         durum, sayfalar, ayrinti = _metni_oku(pdf)
         if durum == "hatali":
             ozet["hatali"].append({"dosya": pdf.name, "neden": ayrinti})
