@@ -20,6 +20,22 @@ Esas metin: `docs/tez/tez_klinik_triyad_v0.md` (tez §, P, R, K atıfları o met
 
 `[TODO]`, `[IN PROGRESS]`, `[BLOCKED]`, `[DONE]`
 
+Kart başlığı, `Durum` satırındaki etiketi kutu ve büyük etiketle gösterir (2026-11-14):
+
+| `Durum` | Başlık |
+|---|---|
+| `[DONE]` | `### [x] 📝 KART N.Y: … — ✅ BİTTİ` |
+| `[IN PROGRESS]` | `### [~] 📝 KART N.Y: … — 🔄 DEVAM EDİYOR` |
+| `[TODO]` | `### [ ] 📝 KART N.Y: … — ⏳ SIRADA` |
+| `[BLOCKED]` | `### [!] 📝 KART N.Y: … — ⛔ BLOKLU` |
+
+Kompakt yazım kuralı:
+- Biten kart kısa özete iner: ne üretildi, DoD kanıtı, sapmalar.
+- Biten alt görev (`- [x]`) tek satıra iner: ne yapıldı + kanıt (commit, test ya da sayı).
+- Bitmemiş alt görevler ve kartlar bütün alanlarıyla geniş kalır.
+- Devam eden kartın `Durum` satırı "Güncel" paragrafıyla başlar. Ardından "Geçmiş (özet)" gelir.
+- Anlık ayrıntı yürüyen plandadır (`docs/plan/`, Durum tablosu) ve iş günlüğündedir.
+
 ## Kimlik Kuralı
 
 - **Epic:** `EPIC N` (N = İP numarası, 1-4).
@@ -47,12 +63,12 @@ Her kartta şu alanlar bulunur (boşsa "yok" yaz, alanı silme):
 
 ## Epic Özet Tablosu
 
-| Epic | Dönem | Kart | Ana çıktı | Kontrol noktası |
-|---|---|---|---|---|
-| EPIC 1: İP1, Veri, Araçlar ve SFT | Kasım 2026 - Şubat 2027 | 1.1-1.9 | KÜB/SUT/EUCAST kural tabanı, araç katmanı, iki çağrılı akış, ckpt1 `TR-RxLab-Instruct` | 2027-01 (KÜB taslağı doğruluğu); 2027-02 (OOD doğruluk, kesilme, uçtan uca akış; okuma GRPO'da kalır mı) |
-| EPIC 2: İP2, Doğrulayıcılar ve Öğretmen GRPO | Mart - Haziran 2027 | 2.1-2.14 | T1, T2, T3, T2′ (ckpt2), ödül fonksiyonları | 2027-06 (T2 GRPO'nun SFT'ye göre HHR/USR iyileşmesi; harcanan saat) |
-| EPIC 3: İP3, Çoklu Öğretmen Damıtması | Temmuz - Ekim 2027 | 3.1-3.8 | ckpt3 `TR-RxLab-Agent`, TABAN, GRPO'suz SFT tabanı, kural kayması sonuçları | 2027-10 (öğrenci ile TABAN farkı) |
-| EPIC 4: İP4, Dağıtım ve Arayüz | Kasım 2027 - Şubat 2028 (Ocak-Şubat tampon) | 4.1-4.9 | ckpt4 GGUF, Streamlit demo, üç katmanlı test ve istatistik | Ayrı kontrol noktası tezde belirtilmemiş |
+| Epic | Durum (2026-11-14) | Dönem | Kart | Ana çıktı | Kontrol noktası |
+|---|---|---|---|---|---|
+| EPIC 1: İP1, Veri, Araçlar ve SFT | [~] DEVAM EDİYOR. 1.5 bitti. 1.1, 1.2 ve 1.7 sürüyor; 1.2'de a-d, f, g, h, j bitti, e, k, l 8.4'e bağlı. 1.3 ve 1.9 sırada. 1.4, 1.6 ve 1.8 pilot dayanağıyla IN PROGRESS, üretim işi başlamadı (1.8 Faz 4'te) | Kasım 2026 - Şubat 2027 | 1.1-1.9 | KÜB/SUT/EUCAST kural tabanı, araç katmanı, iki çağrılı akış, ckpt1 `TR-RxLab-Instruct` | 2027-01 (KÜB taslağı doğruluğu); 2027-02 (OOD doğruluk, kesilme, uçtan uca akış; okuma GRPO'da kalır mı) |
+| EPIC 2: İP2, Doğrulayıcılar ve Öğretmen GRPO | [ ] SIRADA | Mart - Haziran 2027 | 2.1-2.14 | T1, T2, T3, T2′ (ckpt2), ödül fonksiyonları | 2027-06 (T2 GRPO'nun SFT'ye göre HHR/USR iyileşmesi; harcanan saat) |
+| EPIC 3: İP3, Çoklu Öğretmen Damıtması | [ ] SIRADA | Temmuz - Ekim 2027 | 3.1-3.8 | ckpt3 `TR-RxLab-Agent`, TABAN, GRPO'suz SFT tabanı, kural kayması sonuçları | 2027-10 (öğrenci ile TABAN farkı) |
+| EPIC 4: İP4, Dağıtım ve Arayüz | [ ] SIRADA | Kasım 2027 - Şubat 2028 (Ocak-Şubat tampon) | 4.1-4.9 | ckpt4 GGUF, Streamlit demo, üç katmanlı test ve istatistik | Ayrı kontrol noktası tezde belirtilmemiş |
 
 Not: Tez §5.1'e göre 2028 Ocak-Şubat tampon planın parçasıdır; 2028'de tez yazımı, Yayın 2 (gönderim 2028 baharı) ve savunma vardır (kart karşılığı: ÇK.3).
 
