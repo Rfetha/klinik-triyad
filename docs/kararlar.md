@@ -88,3 +88,10 @@ Biçim (tezdeki kayıtla aynı):
   - KÜB kanıtında aynı markanın başka güç ya da formdaki KÜB'ü (marka_form adımı) kanıt sayılır; etken kümesi güç ve formdan bağımsızdır. Kanıt yolunda "kardeş KÜB" işareti tutulur ve tezde ayrı sayılır.
   - KÜB etken eşitliği ATC'yi doğrulamaz. KÜB ile yükselen ürünler (eski sınıfı belirsiz, denetim dışı ya da denetlenmedi) yeni bir sınıfa girer: "etken KÜB ile doğrulandı, ATC doğrulanmadı". Araç bu ürünlerin etkenini kullanır; ATC'si 2.8 onayında ayrıca sorulur.
   - Tutarlı sınıfta olup KÜB etken kümesi farklı çıkan ürünlerin tamamı (172) KÜB Bölüm 2'ye karşı sınıflanır ve 2.8 onay oturumuna gelir. Gerçek hata adayları onaylanana kadar tutarsız sayılır (K60 → DEVRET). 100'lük örneklem yalnız KÜB'üne ulaşılan alt evrenden çekildi (5/100, Wilson %95 [%2,2; %11,2]); ulaşılamayan tutarlı ürünlere genelleme yapılmaz (raporlar/2.8-kub-orneklem.md). Kart 1.1.d, 1.2.h.
+- **K72** (2026-11-14, kullanıcı) Alerji ayrıntıları (K71 uygulaması ve incelemesi).
+  - İlaç dışı alerjen listesi yalnız lateks, polen ve ev tozundan oluşur. Yumurta (propofol ve yumurta kaynaklı içerik), fıstık (yer fıstığı yağı içeren yardımcı madde) ve deniz ürünleri listede yer almaz; bu öğeler K67'ye göre DEVRET olur.
+  - "X ve Y" biçimindeki alerji öğesi parçalara bölünür ve her parça kendi kuralıyla değerlendirilir.
+  - Birden çok ATC kodu olan etkende sınıf üyeliği için kodlardan birinin sınıfa girmesi yeter (diklofenak: M01AB05 → NSAİİ). Alerjen adı tuz ya da ester ekli ürün etkeniyle önekinden eşleşir (sefuroksim = sefuroksim aksetil).
+  - Karbapenem (J01DH) bir alerji sınıfı olarak eklenir: sınıf içi geçiş KONTRENDİKASYON verir. Aztreonam sınıfsız kalır. Kaynak: Khan 2022.
+  - Aspirin (asetilsalisilik asit) ile M01A NSAİİ'ler arasında iki yönlü UYAR verilir (NSAİİ ile alevlenen solunum yolu hastalığı; Khan 2022).
+  - Alerjen tanınıyor ama ATC'si belirlenemiyorsa (yalnız kombinasyonda geçen ya da yalnız topikal kodlu etken) araç ilaç başına ALERJI/KURAL_EKSIK verir; sessiz geçiş olmaz (K67). Naproksen gibi veri boşluklarının nedeni ayrıca araştırılır. Kart 1.2.
