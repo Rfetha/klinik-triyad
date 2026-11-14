@@ -70,6 +70,13 @@ class KimlikCozucu:
             return cozum(
                 "K64 denetim dışı ürün: ATC doğrulanamadı, düzeltme onaylanmadı"
             )
+        # K69: denetlenen (K64 dışı) ürünlerin yarısından fazlası onaysız tutarsızsa tutarlı azınlık yanlış olabilir.
+        # Denetim dışı ürünler sayıma girmez: ATC'leri doğrulanamamıştır, tutarsızlık kanıtı da tutarlılık kanıtı da değildir.
+        denetlenen = [u for u in bulunan if not self._taban.denetim_disi_mi(u.barkod)]
+        if 2 * (len(denetlenen) - len(adaylar)) > len(denetlenen):
+            return cozum(
+                "K69 çoğunluk tutarsız: aynı adlı ürünlerin yarısından fazlası etken ↔ ATC tutarsız"
+            )
         cifter = {self._atc_etkenler(u) for u in adaylar}
         if len(cifter) > 1:
             return cozum(f"ilaç adı belirsiz: ATC {sorted({a for a, _ in cifter})}")

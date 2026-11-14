@@ -214,3 +214,37 @@ def test_coz_karisik_marka_denetim_disi_urun_cikarilir_tutarli_urun_cozer(tmp_pa
     taban = _taban(tmp_path, denetim_disi=[UROTREXIN[0]])
     c = _coz(KimlikCozucu(taban), "Urotrexin", 50, 1)
     assert c.etkenler == ("mirabegron",) and not c.bulgular
+
+
+SANOSITA = (
+    8699536093703,
+    8699536093697,
+    8699536093710,
+)  # aynı ad, 3 ürün, aynı etken/ATC
+
+
+def test_coz_k69_adaylarin_yarisindan_fazlasi_tutarsizsa_cozulmez(tmp_path):
+    taban = _taban(tmp_path, tutarsiz=list(SANOSITA[:2]))
+    c = _coz(KimlikCozucu(taban), "Sanosita Plus Kapli", 50, 1)
+    assert c.atc is None and "K69 çoğunluk tutarsız" in c.bulgular[0].kural
+    assert c.bulgular[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+def test_coz_k69_tutarsiz_azinlik_tutarli_cogunlukla_cozulur(tmp_path):
+    taban = _taban(tmp_path, tutarsiz=[SANOSITA[0]])
+    c = _coz(KimlikCozucu(taban), "Sanosita Plus Kapli", 50, 1)
+    assert c.atc == "A10BD07" and not c.bulgular
+
+
+def test_coz_k69_tam_yarisi_tutarsizsa_mevcut_davranis_tutarli_komsu_cozer(tmp_path):
+    taban = _taban(tmp_path, tutarsiz=[UROTREXIN[0]])  # 1 / 2: "fazlası" değil
+    c = _coz(KimlikCozucu(taban), "Urotrexin", 50, 1)
+    assert c.etkenler == ("mirabegron",) and not c.bulgular
+
+
+def test_coz_k69_denetim_disi_urunler_sayima_girmez(tmp_path):
+    # 1 tutarsız + 2 denetim dışı (K64): denetim dışılar sayıma girmez; tutarsız ürün çıkınca kalan aday yok,
+    # sonuç K60/K64 bulgusudur, K69 çoğunluk gerekçesi değil
+    taban = _taban(tmp_path, tutarsiz=[SANOSITA[0]], denetim_disi=list(SANOSITA[1:]))
+    c = _coz(KimlikCozucu(taban), "Sanosita Plus Kapli", 50, 1)
+    assert c.atc is None and "K69" not in c.bulgular[0].kural
