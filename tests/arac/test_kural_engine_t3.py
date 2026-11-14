@@ -267,6 +267,29 @@ def test_alerji_sefalosporin_ve_beta_laktam_atc_j01d_ile_eslesir(
     assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON]
 
 
+@pytest.mark.parametrize(
+    ("atc", "kontr"),
+    [
+        ("J01DB01", True),
+        ("J01DC02", True),
+        ("J01DD01", True),
+        ("J01DE01", True),
+        ("J01DI54", True),  # seftolozan: sefalosporin
+        ("J01DI03", False),  # faropenem: penem, K66 dışında bırakır
+        ("J01DH02", False),  # karbapenem
+    ],
+)
+def test_alerji_sefalosporin_sinifi_k66_j01di_yalniz_sefalosporin(
+    taban, okuma_yap, atc, kontr
+):
+    o = okuma_yap(alerjiler=["Sefalosporin"])
+    bulgular = ke.alerji_bulgulari(taban, o, [_cozum("X", ("x",), atc)])
+    assert (
+        [b.eylem_kumesi for b in bulgular if "tanınmadı" not in b.kural]
+        == [[Eylem.KONTRENDIKASYON]]
+    ) is kontr
+
+
 def test_alerji_sinif_arasi_capraz_reaksiyon_eklenmez_penisilin_sefalosporine_degil(
     taban, okuma_yap
 ):
