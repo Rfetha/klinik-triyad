@@ -85,6 +85,7 @@ def test_denetle_denetlenmeyenleri_nedeniyle_ayirir():
         "belirsiz": 0,
         "denetim_disi": 0,
         "denetlenmedi": 3,
+        "kub_etken": 0,
     }
     assert t.denetlenmedi_nedenleri == {
         "etken_yok": 1,

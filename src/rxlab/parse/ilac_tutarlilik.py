@@ -18,6 +18,8 @@ from rxlab.metin import normalize_ad
 from rxlab.parse.titck_esle import titck_etken, titck_indeksi
 from rxlab.sozlesme.ilac_tutarlilik import (
     IlacTutarlilikTablosu,
+    KubFarkliElleTablosu,
+    KubFarkliKarar,
     KubSonucu,
     UrunSonucu,
 )
@@ -554,8 +556,9 @@ def _titck_etkenler(ad: str, indeks: dict | None) -> tuple[list[str], str]:
     return re.split(r"\s*[+/;]\s*", eslesme[0]), eslesme[1]
 
 
-# KÜB eşitliği bu sınıflardaki ürünü "tutarlı" yapar (K64); tutarsız ürünlerde yalnız kanıt eklenir
-_KUB_ILE_TUTARLI_OLABILIR = ("belirsiz", "denetim_disi", "denetlenmedi")
+# KÜB eşitliği bu sınıflardaki ürünü "kub_etken" yapar (K64, K71: etken doğrulanır, ATC doğrulanmaz);
+# tutarsız ürünlerde yalnız kanıt eklenir
+_KUB_ILE_DOGRULANABILIR = ("belirsiz", "denetim_disi", "denetlenmedi")
 
 
 def denetle(
@@ -564,12 +567,21 @@ def denetle(
     titck_liste: list[dict],
     bugun: date | None = None,
     kub: "KubKaynagi | None" = None,
+    kub_elle: dict[int, KubFarkliKarar] | None = None,
 ) -> IlacTutarlilikTablosu:
     adlar = who["adlar"]
     indeks = titck_indeksi(titck_liste)
     sozluk = madde_sozlugu(adlar)
     sayim = dict.fromkeys(
-        ("tutarli", "tutarsiz", "belirsiz", "denetim_disi", "denetlenmedi"), 0
+        (
+            "tutarli",
+            "tutarsiz",
+            "belirsiz",
+            "denetim_disi",
+            "denetlenmedi",
+            "kub_etken",
+        ),
+        0,
     )
     nedenler: dict[str, int] = {}
     tutarli_kanit: dict[str, int] = {}
@@ -596,26 +608,33 @@ def denetle(
                 u["etkenler"], adlar[u["atc"]], titck, adim, sozluk
             )
         kub_kanit = None
-        if kub and sinif != "tutarli":
+        if kub:
+            onceki = sinif
             kub_kanit = kub.kanit(u["ad"], u["etkenler"], indeks)
             olcum = kub_olcum.setdefault(sinif, {})
             olcum[kub_kanit.durum] = olcum.get(kub_kanit.durum, 0) + 1
-            if kub_kanit.durum == "esit" and sinif in _KUB_ILE_TUTARLI_OLABILIR:
-                kub_sonuclari.append(
-                    KubSonucu(
-                        barkod=u["barkod"],
-                        ad=u["ad"],
-                        onceki_sinif=sinif,
-                        kub=kub_kanit,
-                    )
+            if onceki == "tutarli":
+                elle_karar = (kub_elle or {}).get(u["barkod"])
+                kaydet = kub_kanit.durum == "farkli" or (
+                    kub_kanit.durum == "esit" and kub_kanit.kardes
                 )
-                sinif, neden, kanit = "tutarli", "", "kub"
-            elif sinif == "denetlenmedi" and kub_kanit.durum != "ulasilamadi":
+                if (
+                    kub_kanit.durum == "farkli"
+                    and elle_karar
+                    and elle_karar.sinif == "gercek_etken_hatasi"
+                ):
+                    sinif, neden, kanit = "tutarsiz", "kub_etken_farkli", "kub"
+            elif kub_kanit.durum == "esit" and onceki in _KUB_ILE_DOGRULANABILIR:
+                kaydet = True
+                sinif, neden, kanit = "kub_etken", "", "kub"
+            else:
+                kaydet = onceki == "denetlenmedi" and kub_kanit.durum != "ulasilamadi"
+            if kaydet:
                 kub_sonuclari.append(
                     KubSonucu(
                         barkod=u["barkod"],
                         ad=u["ad"],
-                        onceki_sinif=sinif,
+                        onceki_sinif=onceki,
                         kub=kub_kanit,
                     )
                 )
@@ -626,14 +645,13 @@ def denetle(
         if sinif == "tutarli":
             kisayol = kisayol_adi(u["etkenler"] + titck)
             anahtar = (
-                "kub" if kanit == "kub"
-                else f"kisayol:{kisayol}" if kisayol
+                f"kisayol:{kisayol}" if kisayol
                 else "who" if kanit == "who" else f"titck:{adim}"
             )  # fmt: skip
-            if kisayol and kanit != "kub":
+            if kisayol:
                 kisayola_dayanan.setdefault(kisayol, []).append(u["barkod"])
             tutarli_kanit[anahtar] = tutarli_kanit.get(anahtar, 0) + 1
-        if sinif != "tutarli":
+        if sinif in liste:
             liste[sinif].append(
                 UrunSonucu(
                     barkod=u["barkod"], ad=u["ad"], atc=u["atc"], etkenler=u["etkenler"],
@@ -683,11 +701,23 @@ if __name__ == "__main__":
             for ad in ("manifest", "manifest_guncel", "manifest_elle")
         ]
         kub = KubKaynagi(manifestler, kub_dizini / "txt")
+    elle_yolu = Path("kural/ilac_kub_farkli_elle.json")
+    kub_elle = (
+        {
+            x.barkod: x
+            for x in KubFarkliElleTablosu.model_validate_json(
+                elle_yolu.read_text(encoding="utf-8")
+            ).kararlar
+        }
+        if elle_yolu.is_file()
+        else None
+    )
     tablo = denetle(
         json.loads(Path(k).read_text(encoding="utf-8")),
         json.loads(Path(w).read_text(encoding="utf-8")),
         json.loads(Path(t).read_text(encoding="utf-8"))["data"],
         kub=kub,
+        kub_elle=kub_elle,
     )
     Path(c).write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",

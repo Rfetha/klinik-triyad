@@ -15,7 +15,7 @@ from rxlab.parse.kub_metin import (
     EtkinMaddeKanitDisi,
     kub_etkin_maddeler,
 )
-from rxlab.parse.titck_esle import titck_eslesme
+from rxlab.parse.titck_esle import _ad, titck_eslesme
 from rxlab.sozlesme.ilac_tutarlilik import KubKaniti
 
 # marka ve marka_ikinci zayıf eşlemedir: başka ürünün KÜB'üne götürebilir
@@ -54,6 +54,41 @@ def _etken_sayisi(element: str) -> int:
     )
 
 
+# Güç: birime bağlı sayılar ("5/10 MG", "5MG/6,25 MG", "%1,5"); paket sayısı ("30 TABLET") ve parantez içi dışarıda
+_SAYI = r"\d[\d.,]*"
+_GUC = re.compile(
+    rf"{_SAYI}(?:\s*(?:MG|MCG|IU|G)?\s*[/+]\s*{_SAYI})*\s*(?:MG|MCG|MIKROGRAM|I\.?U\.?|GR|G)\b|%\s*{_SAYI}"
+)
+# Çekirdek form sözcükleri (eş yazımlar tek anahtarda); film/kaplı/salımlı gibi alt tür sözcükleri form farkı sayılmaz
+_FORM = {
+    "TABLET": "TABLET", "TB": "TABLET", "KAPSUL": "KAPSUL", "SURUP": "SURUP", "KREM": "KREM",
+    "JEL": "JEL", "POMAD": "POMAD", "MERHEM": "MERHEM", "ENJEKSIYONLUK": "ENJ", "ENJ": "ENJ",
+    "ENJEKTABL": "ENJ", "COZELTI": "COZELTI", "COZ": "COZELTI", "SUSPANSIYON": "SUSP",
+    "DAMLA": "DAMLA", "SPREY": "SPREY", "GRANUL": "GRANUL", "TOZ": "TOZ", "INFUZYON": "INF",
+}  # fmt: skip
+
+
+def _guc(ad: str) -> set[str]:
+    ad = _ad(re.sub(r"\([^)]*\)", "", ad))
+    return {
+        x.replace(",", ".").rstrip(".")
+        for m in _GUC.finditer(ad)
+        for x in re.findall(_SAYI, m.group(0))
+    }
+
+
+def _form(ad: str) -> set[str]:
+    return {_FORM[x] for x in _ad(ad).split() if x in _FORM}
+
+
+def _kardes_mi(urun_adi: str, kayitlar: list[dict]) -> bool:
+    """Hiçbir eşleşen kaydın gücü ve formu ürününkini kapsamıyorsa kayıt kardeş üründür."""
+    return not any(
+        _guc(urun_adi) <= _guc(k["name"]) and _form(urun_adi) <= _form(k["name"])
+        for k in kayitlar
+    )
+
+
 class KubKaynagi:
     """manifest url -> txt dosyası eşlemesi ve ürün başına KÜB kanıtı."""
 
@@ -83,11 +118,18 @@ class KubKaynagi:
             self._bir_belge(b, adim, etkenler, kayitlar[0]["element"]) for b in belgeler
         ]
         # Esit yalnız bütün ulaşılan belgeler eşitse; aksi halde en kötü durum gösterilir
-        for durum in ("farkli", "kanit_disi", "bulunamadi"):
-            for s in sonuclar:
-                if s.durum == durum:
-                    return s
-        return sonuclar[0]
+        secilen = next(
+            (
+                s
+                for durum in ("farkli", "kanit_disi", "bulunamadi")
+                for s in sonuclar
+                if s.durum == durum
+            ),
+            sonuclar[0],
+        )
+        if adim == "marka_form" and _kardes_mi(urun_adi, kayitlar):
+            return secilen.model_copy(update={"kardes": True})
+        return secilen
 
     def _bir_belge(
         self, dosya: str, adim: str, etkenler: list[str], element: str

@@ -2,12 +2,15 @@
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.temel import Sozlesme
 
-Sinif = Literal["tutarli", "tutarsiz", "belirsiz", "denetim_disi", "denetlenmedi"]
+# kub_etken: etken KÜB ile doğrulandı, ATC doğrulanmadı (K71); araç etkeni kullanır, ATC'si onay oturumunda sorulur
+Sinif = Literal[
+    "tutarli", "tutarsiz", "belirsiz", "denetim_disi", "denetlenmedi", "kub_etken"
+]
 
 
 KubDurumu = Literal["esit", "farkli", "kanit_disi", "bulunamadi", "ulasilamadi"]
@@ -21,6 +24,7 @@ class KubKaniti(Sozlesme):
     dosya: str = ""  # kullanılan KÜB txt dosyası; birden çok belgede ilki
     kume: list[str] = Field(default_factory=list)  # KÜB'ten çıkan etkin madde adları
     neden: str = ""
+    kardes: bool = False  # marka_form adımında ürünün gücü ya da formu eşleşen kayıtla tutmuyor: kardeş KÜB (K71)
 
 
 class UrunSonucu(Sozlesme):
@@ -103,3 +107,32 @@ class IlacTutarlilikTablosu(Sozlesme):
     kub_olcum: dict[str, dict[str, int]] = Field(
         default_factory=dict
     )  # önceki sınıf → KÜB durumu → ürün sayısı (kapsam)
+
+
+KubFarkliSinif = Literal["gercek_etken_hatasi", "ayristirici_hatasi", "normallestirme"]
+
+
+class KubFarkliKarar(Sozlesme):
+    """ "Tutarlı ama KÜB farklı" ürünün KÜB Bölüm 2'ye karşı elle sınıfı (K71)."""
+
+    barkod: int
+    ad: str
+    sinif: KubFarkliSinif  # gercek_etken_hatasi | ayristirici_hatasi | normallestirme (tuz/eş ad, etken doğru)
+    gerekce: str
+    kub_etkin_madde_satiri: str = ""  # KÜB'den alıntı; gercek_etken_hatasi için zorunlu
+
+    @model_validator(mode="after")
+    def _alinti_zorunlu(self) -> "KubFarkliKarar":
+        if self.sinif == "gercek_etken_hatasi" and not self.kub_etkin_madde_satiri:
+            raise ValueError(
+                "gercek_etken_hatasi için KÜB etkin madde alıntısı gerekir"
+            )
+        return self
+
+
+class KubFarkliElleTablosu(Sozlesme):
+    """kural/ilac_kub_farkli_elle.json; kullanıcı 2.8 onayına kadar `onay` bekliyor kalır."""
+
+    ust: TabloUstVeri
+    onay: Literal["bekliyor", "onaylandi"] = "bekliyor"
+    kararlar: list[KubFarkliKarar]

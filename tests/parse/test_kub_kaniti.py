@@ -5,6 +5,7 @@ import pytest
 from rxlab.parse.ilac_tutarlilik import denetle
 from rxlab.parse.kub_kaniti import KubKaynagi
 from rxlab.parse.titck_esle import titck_eslesme, titck_indeksi
+from rxlab.sozlesme.ilac_tutarlilik import KubFarkliKarar, KubKaniti
 
 
 def _bolum_2(satir):
@@ -216,7 +217,7 @@ def _kaynak(ortam):
     return KubKaynagi([manifest], txt)
 
 
-def test_denetle_kub_esit_belirsizi_tutarliya_cevirir(ortam):
+def test_denetle_kub_esit_belirsizi_kub_etken_sinifina_cevirir(ortam):
     belge, _ = ortam
     belge("foo", _bolum_2("Foomolol 5 mg\nBarmolol 2 mg"), "u1")
     liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL", "u1")]
@@ -229,8 +230,8 @@ def test_denetle_kub_esit_belirsizi_tutarliya_cevirir(ortam):
 
     t = denetle(kimlik, who, liste, kub=_kaynak(ortam))
 
-    assert (t.sayim["tutarli"], t.sayim["belirsiz"]) == (1, 0)
-    assert t.tutarli_kanit == {"kub": 1}
+    assert (t.sayim["kub_etken"], t.sayim["tutarli"], t.sayim["belirsiz"]) == (1, 0, 0)
+    assert t.tutarli_kanit == {}
     assert t.kub_kaniti == "var"
     assert t.kub_sonuclari[0].onceki_sinif == "belirsiz"
     assert t.kub_sonuclari[0].kub.dosya == "foo.txt"
@@ -269,13 +270,17 @@ def test_denetle_kub_tutarli_urune_dokunmaz(ortam):
     assert t.tutarli_kanit == {"who": 1} and t.kub_sonuclari == []
 
 
-def test_denetle_kub_atc_eksik_denetlenmedi_urunu_tutarliya_cevirir(ortam):
+def test_denetle_kub_atc_eksik_denetlenmedi_urunu_kub_etken_sinifina_cevirir(ortam):
     belge, _ = ortam
     belge("foo", _bolum_2("Foomolol 5 mg"), "u1")
     liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     kimlik = _kimlik((1, "FOO 5 MG TABLET", "C07", ["Foomolol"]))
     t = denetle(kimlik, {"adlar": {}}, liste, kub=_kaynak(ortam))
-    assert (t.sayim["tutarli"], t.sayim["denetlenmedi"]) == (1, 0)
+    assert (t.sayim["kub_etken"], t.sayim["tutarli"], t.sayim["denetlenmedi"]) == (
+        1,
+        0,
+        0,
+    )
     assert t.denetlenmedi_nedenleri == {}
     assert t.kub_sonuclari[0].onceki_sinif == "denetlenmedi"
 
@@ -294,3 +299,106 @@ def test_denetle_kub_etkeni_olmayan_denetlenmedi_urunde_kume_yalniz_gosterilir(o
 def test_denetle_kub_yoksa_kaniti_yok_yazar():
     t = denetle(_kimlik(), {"adlar": {}}, [])
     assert t.kub_kaniti == "yok" and t.kub_olcum == {}
+
+
+def _marka_form_kanit(ortam, urun, kayit_adi):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol 5 mg"), "u1")
+    liste = [_kayit(kayit_adi, "FOOMOLOL", "u1")]
+    return _kanit(ortam, liste, urun, ["Foomolol"])
+
+
+@pytest.mark.parametrize(
+    ("urun", "kayit", "kardes"),
+    [
+        ("FOO 25 MG TABLET (30 ADET)", "FOO 50 MG TABLET", True),  # güç farklı
+        ("FOO 5 MG/10 MG TABLET", "FOO 5/10 MG TABLET", False),  # yazım farkı
+        ("FOO %1 MERHEM", "FOO % 1 KREM", True),  # form farklı
+        (
+            "FOO 5 MG 30 FILM TABLET",
+            "FOO 5 MG FILM KAPLI TABLET",
+            False,
+        ),  # paket sayısı
+        ("FOO 5 MG TABLET", "FOO 5 MG TABLET", False),  # tam eşleşme
+    ],
+)
+def test_kub_kaniti_kardes_guc_ya_da_form_kayitla_tutmuyorsa_isaretlenir(
+    ortam, urun, kayit, kardes
+):
+    k = _marka_form_kanit(ortam, urun, kayit)
+    assert k.durum == "esit"  # kardeş KÜB kanıt sayılmaya devam eder
+    assert k.kardes is kardes
+
+
+def test_kub_kaniti_kardes_varsayilani_yanlistir():
+    assert KubKaniti(durum="ulasilamadi").kardes is False
+
+
+def _farkli_tutarli(ortam):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol 5 mg"), "u1")
+    belge("bar", _bolum_2("Foomolol 5 mg"), "u2")
+    liste = [
+        _kayit("FOO 5 MG TABLET", "FOOMOLOL", "u1"),
+        _kayit("BAR 5 MG TABLET", "FOOMOLOL", "u2"),
+    ]
+    kimlik = _kimlik(
+        (1, "FOO 5 MG TABLET", "C07AB99", ["Barmolol"]),
+        (2, "BAR 5 MG TABLET", "C07AB99", ["Barmolol"]),
+    )
+    who = {"adlar": {"C07AB99": "barmolol"}}
+    return kimlik, who, liste
+
+
+def _karar(barkod, sinif):
+    return KubFarkliKarar(
+        barkod=barkod,
+        ad="X",
+        sinif=sinif,
+        gerekce="g",
+        kub_etkin_madde_satiri="Foomolol 5 mg",
+    )
+
+
+def test_denetle_tutarli_ama_kub_farkli_urun_kaydedilir_sinif_degismez(ortam):
+    kimlik, who, liste = _farkli_tutarli(ortam)
+    t = denetle(kimlik, who, liste, kub=_kaynak(ortam))
+    assert t.sayim["tutarli"] == 2 and t.sayim["tutarsiz"] == 0
+    assert [(s.barkod, s.onceki_sinif) for s in t.kub_sonuclari] == [
+        (1, "tutarli"),
+        (2, "tutarli"),
+    ]
+    assert t.kub_olcum == {"tutarli": {"farkli": 2}}
+
+
+def test_denetle_kub_farkli_gercek_etken_hatasi_tutarsiz_sayilir_digerleri_tutarli(
+    ortam,
+):
+    kimlik, who, liste = _farkli_tutarli(ortam)
+    elle = {1: _karar(1, "gercek_etken_hatasi"), 2: _karar(2, "normallestirme")}
+    t = denetle(kimlik, who, liste, kub=_kaynak(ortam), kub_elle=elle)
+    assert (t.sayim["tutarsiz"], t.sayim["tutarli"]) == (1, 1)
+    u = t.tutarsiz[0]
+    assert (u.barkod, u.neden, u.kanit) == (1, "kub_etken_farkli", "kub")
+    assert u.kub.kume == ["foomolol"]  # düzeltme önerisi: KÜB etkeni
+
+
+def test_denetle_kub_elle_karari_kub_yoksa_uygulanmaz():
+    kimlik = _kimlik((1, "FOO 5 MG TABLET", "C07AB99", ["Barmolol"]))
+    t = denetle(
+        kimlik,
+        {"adlar": {"C07AB99": "barmolol"}},
+        [],
+        kub_elle={1: _karar(1, "gercek_etken_hatasi")},
+    )
+    assert t.sayim["tutarli"] == 1 and t.sayim["tutarsiz"] == 0
+
+
+def test_denetle_kardes_esit_tutarli_urun_kaydedilir(ortam):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol 5 mg"), "u1")
+    liste = [_kayit("FOO 50 MG TABLET", "FOOMOLOL", "u1")]
+    kimlik = _kimlik((1, "FOO 25 MG TABLET", "C07AB99", ["Foomolol"]))
+    t = denetle(kimlik, {"adlar": {"C07AB99": "foomolol"}}, liste, kub=_kaynak(ortam))
+    assert t.sayim["tutarli"] == 1
+    assert t.kub_sonuclari[0].kub.kardes is True
