@@ -978,3 +978,8 @@ def test_alerji_k74_diklofenak_dietilamin_bugun_kural_eksik(taban, okuma_yap):
 
 def test_alerji_k74_ibuprofen_alerjisi_parol_bulgu_yok(taban, okuma_yap):
     assert _gercek_alerji_eylemleri(taban, okuma_yap, "Ibuprofen", "Parol") == []
+
+
+def test_alerji_k74_ibuprofen_alerjisi_flexo_im_m01ag_yoluyla_uyar(taban, okuma_yap):
+    ad = "FLEXO 1 G / 2 ML I.M. ENJEKSIYONLUK COZELTI ICEREN AMPUL (1 AMPUL)"
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, "Ibuprofen", ad) == [[Eylem.UYAR]]

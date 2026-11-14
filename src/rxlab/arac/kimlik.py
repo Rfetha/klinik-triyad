@@ -33,6 +33,11 @@ class KimlikCozucu:
             return d.atc, tuple(self._kok(e) for e in d.etkenler)
         return urun.atc, tuple(self._kok(e) for e in urun.etkenler)
 
+    def _ek_atc(self, urun: Urun) -> tuple[str, ...]:
+        """Onaylı düzeltmenin ek ATC kodları (K74); düzeltme yoksa boş."""
+        d = self._taban.duzeltme(urun.barkod)
+        return () if d is None else tuple(d.ek_atc)
+
     def _adaylar(self, ad: str) -> list[Urun]:
         tam = [u for u in self._urunler if u.ad_normal == ad]
         if tam:
@@ -49,13 +54,14 @@ class KimlikCozucu:
     def atc_kumesi(self, etken: str) -> frozenset[str]:
         """Etkeni ("etken tuz" kökü dahil) tek etken taşıyan geçerli ürünlerin ATC kodları; ad bilinmiyorsa boş."""
         kumeler = (
-            self._atc_etkenler(u)
+            ((atc, *self._ek_atc(u)), kokler)
             for u in self._urunler
             if not self._taban.onaysiz_tutarsiz_mi(u.barkod)
             and not self._taban.denetim_disi_mi(u.barkod)
+            for atc, kokler in [self._atc_etkenler(u)]
         )  # fmt: skip
         return frozenset(
-            atc for atc, kokler in kumeler
+            kod for kodlar, kokler in kumeler for kod in kodlar
             if len(kokler) == 1 and (kokler[0] == etken or kokler[0].startswith(etken + " "))
         )  # fmt: skip
 

@@ -27,7 +27,7 @@ def _coz(cozucu, ad, doz=None, kez=None):
     return cozucu.coz(IlacOkumasi(ad=ad, doz_mg=doz, kez_gun=kez))
 
 
-def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=()):
+def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=(), ek_atc=()):
     for ad in ZORUNLU:
         shutil.copy(KOK / "kural" / ad, tmp_path / ad)
     if tutarsiz or denetim_disi:
@@ -56,7 +56,7 @@ def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=()):
             "onay_tarihi": "2026-11-14",
             "duzeltmeler": [
                 {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Dapagliflozin"],
-                 "gerekce": "test"}
+                 "ek_atc": list(ek_atc), "gerekce": "test"}
                 for b in duzeltme
             ],
         }  # fmt: skip
@@ -248,3 +248,38 @@ def test_coz_k69_denetim_disi_urunler_sayima_girmez(tmp_path):
     taban = _taban(tmp_path, tutarsiz=[SANOSITA[0]], denetim_disi=list(SANOSITA[1:]))
     c = _coz(KimlikCozucu(taban), "Sanosita Plus Kapli", 50, 1)
     assert c.atc is None and "K69" not in c.bulgular[0].kural
+
+
+# K74: ek_atc ve grup_kodu, gerçek taban (kural/ilac_duzeltme_elle.json)
+def test_atc_kumesi_k74_flexo_etofenamat_m01ag_ve_m02aa06(taban):
+    assert {"M01AG", "M02AA06"} <= KimlikCozucu(taban).atc_kumesi("etofenamat")
+
+
+def test_atc_kumesi_k74_ek_atc_kumeye_eklenir_birincil_atc_degismez(tmp_path):
+    taban = _taban(
+        tmp_path, tutarsiz=[FORZIGA_BARKOD], duzeltme=[FORZIGA_BARKOD], ek_atc=["A10BK99"]
+    )
+    kimlik = KimlikCozucu(taban)
+    assert kimlik.atc_kumesi("dapagliflozin") == {"A10BK01", "A10BK99"}
+    assert _coz(kimlik, "Forziga", 10, 1).atc == "A10BK01"
+
+
+def test_coz_k74_flexo_im_tam_adla_birincil_atc_m01ag(taban):
+    # "Flexo" tek başına jel/sprey (M02AA06) ile belirsizdir; tam ad IM ürünü seçer
+    c = _coz(KimlikCozucu(taban), "FLEXO 1 G / 2 ML I.M. ENJEKSIYONLUK COZELTI ICEREN AMPUL (1 AMPUL)", 1000, 1)
+    assert c.atc == "M01AG" and c.etkenler == ("etofenamat",) and not c.bulgular
+
+
+def test_coz_k74_grup_kodlu_telmodip_plus_cozulur(taban):
+    c = _coz(KimlikCozucu(taban), "Telmodip Plus", 80, 1)
+    assert c.atc == "C09DX" and "telmisartan" in c.etkenler and not c.bulgular
+
+
+def test_coz_k74_tenoretic_c07cb03(taban):
+    c = _coz(KimlikCozucu(taban), "Tenoretic", 100, 1)
+    assert c.atc == "C07CB03" and c.etkenler == ("atenolol", "klortalidon")
+
+
+def test_duzeltme_k74_grup_kodu_okunur_ve_araca_davranis_eklemez(taban):
+    d = taban.duzeltme(8697927014498)  # TELMODIP PLUS: C09DX grup kodu
+    assert d.grup_kodu is True and d.atc == "C09DX"
