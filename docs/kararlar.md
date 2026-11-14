@@ -52,3 +52,7 @@ Biçim (tezdeki kayıtla aynı):
   - ATC'si 7 karakter olmayan ürünler tamamlanmaya çalışılır: tek etkenli üründe WHO ATC dizininde verilen öneke uyan tek bir kod varsa önerilen düzeltme olarak taslağa girer; kullanıcı onayıyla `kural/ilac_duzeltme_elle.json`'a yazılır. Birden çok kod uyuyorsa (ör. farklı uygulama yolu) belirsiz kalır.
   - Belirsiz kayıtlar ek kanıtla daraltılır: yakın yazım kanıt sayılmaz (tur 3); yalnız sistematik ve negatif kümede çakışma üretmeyen yazım farkları kural olarak eklenir. Doğrulamadan sonra kalan belirsizlerin araçtaki davranışı ayrıca sorulur.
   - Bağımsız üçüncü kanıt KÜB'ün "Etkin madde" satırıdır: belirsiz, denetim dışı ve ATC'si eksik ürünlerin tamamı KÜB ile denetlenir; tutarlı ürünlerden rastgele 100'lük örneklem alınır, hata oranı güven aralığıyla raporlanır. Uyuşmayanlar onay oturumunda kullanıcıya sorulur. Kart 1.1.d, 1.2.
+- **K65** (2026-11-14, kullanıcı) Faz 3 inceleme soruları (2).
+  - EK-4/D denetiminde ICD kodu yazılıysa yalnız ICD esas alınır; serbest metin tanı yalnız ICD yokken K28 benzerliğiyle kullanılır (K28'in boş bıraktığı durum).
+  - KÜB metin çıkarımı için PyMuPDF bağımlılığı eklenir (pilotlar kub ve kub_genis ile aynı araç; ölçümler buna göre). Kart 1.1.d (K64 KÜB kanıtı), 1.7.b.
+  - PENTİN-LA 1.2M'nin KÜB'ü TİTCK'te boş dosyadır (0 bayt, güncel karşılığı yok). Yerine aynı etkenli PENTİN-LA 2.4M'in KÜB'ü hedefe eklenir; manifestte "kardeş ürün" notu bulunur. Doz kuralı çıkarılırken güç farkı dikkate alınır.
