@@ -592,6 +592,9 @@ _ALERJI_HAL_EKLERI = (
     "e",
     "a",
 )
+# K75: etken kısım metalin kendisi olduğundan alerjen tarafında tuz eki atılmaz. Liste: _EK4E_TUZ'daki metal adları
+# (sodyum, potasyum, kalsiyum, magnezyum) ve K75'in andığı demir, çinko.
+_ALERJI_METAL_KOKLERI = frozenset({"demir", "cinko", "kalsiyum", "magnezyum", "sodyum", "potasyum"})
 _ALERJI_OGE_AYIRAC = re.compile(r",|;")
 _ALERJI_VE = re.compile(r"\s+ve\s+", re.IGNORECASE)
 
@@ -652,7 +655,11 @@ def _alerji_parcasi(parca: str) -> tuple[str, list[str]]:
     bas, son = " ".join(adlar[:-1]), adlar[-1]
     bicimler = [f"{bas} {b}".strip() for b in _alerji_bicimleri(son)]
     # K74: alerjen tuz/ester eki ("diklofenak sodyum") atılmış biçim de aday; ürün tarafıyla aynı _EK4E_TUZ
-    tuzsuz = [" ".join(w for w in b.split() if w not in _EK4E_TUZ) for b in bicimler]
+    tuzsuz = [
+        " ".join(w for w in b.split() if w not in _EK4E_TUZ)
+        for b in bicimler
+        if b.split()[0] not in _ALERJI_METAL_KOKLERI
+    ]
     return parca.strip(), bicimler + [t for t in tuzsuz if t and t not in bicimler]
 
 

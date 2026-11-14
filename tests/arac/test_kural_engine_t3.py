@@ -983,3 +983,33 @@ def test_alerji_k74_ibuprofen_alerjisi_parol_bulgu_yok(taban, okuma_yap):
 def test_alerji_k74_ibuprofen_alerjisi_flexo_im_m01ag_yoluyla_uyar(taban, okuma_yap):
     ad = "FLEXO 1 G / 2 ML I.M. ENJEKSIYONLUK COZELTI ICEREN AMPUL (1 AMPUL)"
     assert _gercek_alerji_eylemleri(taban, okuma_yap, "Ibuprofen", ad) == [[Eylem.UYAR]]
+
+
+# K75: alerjen kökü metalse tuz eki atılmaz ("demir sülfat" demir sukrozu tutmaz)
+@pytest.mark.parametrize(
+    ("alerji", "etken", "kontrendikasyon_mu"),
+    [
+        ("Demir sülfat", "demir sukroz", False),
+        ("Demir sülfat", "demir", False),
+        ("Demir sülfat", "demir sulfat", True),
+        ("Kalsiyum karbonat", "kalsiyum asetat", False),
+        ("Kalsiyum karbonat", "kalsiyum karbonat", True),
+        ("Çinko sülfat", "cinko", False),
+        ("Diklofenak sodyum", "diklofenak", True),  # metal kök değil: K74 sürer
+    ],
+)
+def test_alerji_k75_metal_kokte_alerjen_tuz_eki_atilmaz(
+    taban, okuma_yap, alerji, etken, kontrendikasyon_mu
+):
+    eylemler = _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken)
+    assert ([Eylem.KONTRENDIKASYON] in eylemler) is kontrendikasyon_mu
+
+
+@pytest.mark.parametrize("ilac", ["Oroferon Depo", "Tardyferon"])
+def test_alerji_k75_demir_sulfat_gercek_urunde_kontrendikasyon_vermez(
+    taban, okuma_yap, ilac
+):
+    # Ürün etkeni "demir ii sulfat"; alerjen "demir sulfat" tanınmıyor: KURAL_EKSIK, sessiz geçiş yok
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, "Demir sülfat", ilac) == [
+        [Eylem.KURAL_EKSIK]
+    ]
