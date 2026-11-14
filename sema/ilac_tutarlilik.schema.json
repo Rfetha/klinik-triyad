@@ -69,6 +69,11 @@
           "title": "Neden",
           "type": "string"
         },
+        "titck_adim": {
+          "default": "",
+          "title": "Titck Adim",
+          "type": "string"
+        },
         "kanit": {
           "default": "who",
           "title": "Kanit",
@@ -135,6 +140,13 @@
       },
       "title": "Belirsiz",
       "type": "array"
+    },
+    "tutarli_kanit": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Tutarli Kanit",
+      "type": "object"
     },
     "denetim_disi": {
       "items": {

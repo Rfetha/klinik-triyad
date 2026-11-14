@@ -17,6 +17,9 @@ class UrunSonucu(Sozlesme):
     etkenler: list[str]
     who_adi: str  # ATC kodunun WHO adı
     neden: str  # hic_eslesme | kismi_eslesme | yakin_eslesme | ...
+    titck_adim: str = (
+        ""  # tam | onek | marka_form | marka_ikinci | marka; eşleşme yoksa boş
+    )
     kanit: str = "who"  # kararı veren kaynak: "who" | "titck" | "yok"
     titck_etken: list[str] = Field(
         default_factory=list
@@ -31,6 +34,9 @@ class IlacTutarlilikTablosu(Sozlesme):
     ]  # etken_yok | atc_7_karakter_degil | who_adi_yok
     tutarsiz: list[UrunSonucu]
     belirsiz: list[UrunSonucu]
+    tutarli_kanit: dict[str, int] = Field(
+        default_factory=dict
+    )  # who | titck:<adim> → kayıt
     denetim_disi: list[UrunSonucu] = Field(
         default_factory=list
     )  # WHO adı grup adı, TİTCK da karar veremedi
