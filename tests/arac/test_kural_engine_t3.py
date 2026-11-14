@@ -847,7 +847,7 @@ def _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken):
     ("alerji", "etken", "kontrendikasyon_mu"),
     [
         ("naproksen", "naproksen sodyum", True),
-        ("naproksen sodyum", "naproksen", False),  # önek kuralı tek yönlü: kısa etken uzun alerjeni tutmaz
+        ("naproksen sodyum", "naproksen", True),  # K74: alerjen tuz eki atılır
         ("naproks", "naproksen sodyum", False),  # sözcük sınırı
         ("naproksen", "naproksenat", False),
     ],
@@ -857,3 +857,98 @@ def test_alerji_ayni_etken_tuz_oneki_sozcuk_sinirinda_eslesir(
 ):
     eylemler = _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken)
     assert ([Eylem.KONTRENDIKASYON] in eylemler) is kontrendikasyon_mu
+
+
+# K74: alerjen tuz/ester eki
+@pytest.mark.parametrize(
+    ("alerji", "ilac"),
+    [
+        ("Diklofenak sodyum", "Voltaren"),
+        ("Diklofenak sodyum", "Cataflam"),
+        ("Diklofenak potasyum", "Voltaren"),
+        ("Diklofenak potasyum", "Cataflam"),
+        ("Diklofenak potasyuma alerjisi", "Cataflam"),
+    ],
+)
+def test_alerji_k74_alerjen_tuz_eki_atilir_ayni_etken_kontrendikasyon(
+    taban, okuma_yap, alerji, ilac
+):
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac) == [
+        [Eylem.KONTRENDIKASYON]
+    ]
+
+
+# K74: NSAİİ çapraz UYAR bileşen etkenin ATC'sine bakar
+@pytest.mark.parametrize(
+    ("alerji", "ilac", "beklenen"),
+    [
+        ("Ibuprofen", "Apranax Plus", [[Eylem.UYAR]]),  # naproksen + kodein, N02AJ09
+        ("Aspirin", "Apranax Plus", [[Eylem.UYAR]]),
+        ("Ibuprofen", "Voltaren Emulgel", [[Eylem.UYAR]]),  # M02AA15
+        ("Ibuprofen", "Dolphin", [[Eylem.UYAR]]),  # diflunisal N02BA11
+        ("Aspirin", "Dolphin", [[Eylem.UYAR]]),
+        ("Aspirin", "Voltaren Emulgel", [[Eylem.UYAR]]),
+        ("Diflunisal", "Voltaren", [[Eylem.UYAR]]),
+        ("Naproksen", "Apranax Plus", [[Eylem.KONTRENDIKASYON]]),
+        ("Diflunisal", "Dolphin", [[Eylem.KONTRENDIKASYON]]),
+        ("Diklofenak", "Voltaren Emulgel", [[Eylem.KONTRENDIKASYON]]),
+        ("Ibuprofen", "Glifor", []),
+    ],
+)
+def test_alerji_k74_nsaii_capraz_uyar_bilesen_etkenle(
+    taban, okuma_yap, alerji, ilac, beklenen
+):
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac) == beklenen
+
+
+# K74: "X ve Y" yalnız bütün parçalar tanınırsa bölünür
+@pytest.mark.parametrize(
+    "metin",
+    [
+        "Penisilin ve sefalosporin alerjisi yok",
+        "Penisilin ve bilinmeyenmadde",
+        "Penisilin alerjisi ve alerji yok",
+    ],
+)
+def test_alerji_k74_taninmayan_parcali_ve_ogesi_tamami_kural_eksik(
+    taban, okuma_yap, metin
+):
+    assert _alerji_tum_eylemler(taban, okuma_yap, [metin]) == [[Eylem.KURAL_EKSIK]]
+
+
+def test_alerji_k74_butun_parcalar_taninirsa_iki_sinif_calisir(taban, okuma_yap):
+    ilaclar = (("Largopen", 1000, 2), ("Cefaks", 500, 2))
+    assert _alerji_tum_eylemler(
+        taban, okuma_yap, ["Penisilin ve sefalosporin"], ilaclar
+    ) == _alerji_tum_eylemler(taban, okuma_yap, ["Penisilin", "Sefalosporin"], ilaclar)
+
+
+# K72/K73 inceleme boşlukları
+@pytest.mark.parametrize(
+    ("atc", "beklenen"),
+    [
+        ("N02BA49", False),
+        ("N02BA50", True),
+        ("N02BA51", True),
+        ("N02AJ09", True),
+        ("N02AJ01", True),
+        ("M01AE02", False),
+        ("N02BA", False),
+        ("J01CR02", False),
+    ],
+)
+def test_kombinasyon_kodu_mu_5_duzey_50_siniri_ve_n02aj(atc, beklenen):
+    assert ke._kombinasyon_kodu_mu(atc) is beklenen
+
+
+@pytest.mark.parametrize(
+    ("ilac", "beklenen"),
+    [
+        ("Ekiperta", [[Eylem.KONTRENDIKASYON]]),  # J01DH03; alerjenin tek kodu J01DH51 (kombinasyon)
+        ("Aklav", [[Eylem.KURAL_EKSIK]]),  # sınıf dışı: K73 ilaç başına DEVRET
+    ],
+)
+def test_alerji_k73_alerjen_yalniz_kombinasyon_kodlu_sinif_uyeligi_korunur(
+    taban, okuma_yap, ilac, beklenen
+):
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, "Imipenem", ilac) == beklenen

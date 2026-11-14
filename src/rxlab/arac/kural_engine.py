@@ -559,9 +559,11 @@ def _aspirin_mi(ad: str) -> bool:
     return "asetilsalisilikasit" in normalize_ad(ad).replace(" ", "")
 
 
-_NSAII_ATC = (
-    "M01A"  # K71: WHO ATC "Antiinflammatory and antirheumatic products, non-steroids"
-)
+# K71/K74: WHO ATC M01A "Antiinflammatory and antirheumatic products, non-steroids"; M02AA topikal NSAİİ;
+# N02BA salisilatlar (diflunisal N02BA11).
+_NSAII_ATC = ("M01A", "M02AA", "N02BA")
+# Alerjen tarafı sistemik kodlarla sınırlı: yalnız topikal kodlu alerjen sınıf belirlenemez (K73, DEVRET).
+_NSAII_ALERJEN_ATC = ("M01A", "N02BA")
 
 # İlaç dışı alerjen (K71, K72 onaylı): normalize_ad edilmiş tam eşleşme; bulgu üretmez.
 # iyot (kontrast, povidon iyot), sülfa (sülfonamid ilaç sınıfı), "gıda", "ilaç", yumurta (propofol),
@@ -590,7 +592,8 @@ _ALERJI_HAL_EKLERI = (
     "e",
     "a",
 )
-_ALERJI_AYIRAC = re.compile(r",|;|\s+ve\s+", re.IGNORECASE)
+_ALERJI_OGE_AYIRAC = re.compile(r",|;")
+_ALERJI_VE = re.compile(r"\s+ve\s+", re.IGNORECASE)
 
 
 def _alerji_bicimleri(sozcuk: str) -> list[str]:
@@ -617,31 +620,47 @@ _ALERJI_OLUMSUZ_ONEKLERI = (
 
 
 def _alerji_adaylari(taban: KuralTabani, metin: str) -> list[tuple[str, list[str]]]:
-    """Alerji öğesi → (parça, aday alerjen adları) listesi (K67).
+    """Alerji öğesi → (parça, aday alerjen adları) listesi (K67, K74).
 
     Araç olumsuzluk aramaz: olumsuz ifade taşıyan ("yok", "değil", "hayır", "(-)" vb.) ya da ad
     çıkarılamayan parçanın aday listesi boştur (tanınmayan, KURAL_EKSIK); sessizce atlanan parça yok.
-    Parçalar "ve", ',' ve ';' ile bölünür; ek, çoğul ve grup sözcükleri soyulur.
+    ',' ve ';' öğeyi böler; "X ve Y" yalnız bütün parçalar tanınırsa bölünür, yoksa öğenin tamamı tanınmaz.
     """
     sonuc = []
-    for parca in _ALERJI_AYIRAC.split(metin):
-        sozcukler = normalize_ad(parca).split()
-        adlar = [
-            w for w in sozcukler
-            if w not in _ALERJI_POZITIF and not w.startswith(_ALERJI_EK_ONEKLERI)
-        ]  # fmt: skip
-        olumsuz = re.search(r"\(\s*-\s*\)", parca) or any(
-            w.startswith(_ALERJI_OLUMSUZ_ONEKLERI) for w in sozcukler
-        )
-        if olumsuz or not adlar:
-            sonuc.append((parca.strip(), []))
-            continue
-        # normalize_ad "beta-laktam" yazımını "beta laktam" yapar; "betalaktam" ayrı anahtardır (_ALERJI_SINIF_ATC)
-        bas, son = " ".join(adlar[:-1]), adlar[-1]
-        sonuc.append(
-            (parca.strip(), [f"{bas} {b}".strip() for b in _alerji_bicimleri(son)])
-        )
+    for oge in _ALERJI_OGE_AYIRAC.split(metin):
+        parcalar = [_alerji_parcasi(p) for p in _ALERJI_VE.split(oge)]
+        if len(parcalar) > 1 and not all(
+            _alerji_parcasi_taninir(taban, a) for _, a in parcalar
+        ):
+            parcalar = [(oge.strip(), [])]
+        sonuc += parcalar
     return sonuc
+
+
+def _alerji_parcasi(parca: str) -> tuple[str, list[str]]:
+    sozcukler = normalize_ad(parca).split()
+    adlar = [
+        w for w in sozcukler
+        if w not in _ALERJI_POZITIF and not w.startswith(_ALERJI_EK_ONEKLERI)
+    ]  # fmt: skip
+    olumsuz = re.search(r"\(\s*-\s*\)", parca) or any(
+        w.startswith(_ALERJI_OLUMSUZ_ONEKLERI) for w in sozcukler
+    )
+    if olumsuz or not adlar:
+        return parca.strip(), []
+    # normalize_ad "beta-laktam" yazımını "beta laktam" yapar; "betalaktam" ayrı anahtardır (_ALERJI_SINIF_ATC)
+    bas, son = " ".join(adlar[:-1]), adlar[-1]
+    bicimler = [f"{bas} {b}".strip() for b in _alerji_bicimleri(son)]
+    # K74: alerjen tuz/ester eki ("diklofenak sodyum") atılmış biçim de aday; ürün tarafıyla aynı _EK4E_TUZ
+    tuzsuz = [" ".join(w for w in b.split() if w not in _EK4E_TUZ) for b in bicimler]
+    return parca.strip(), bicimler + [t for t in tuzsuz if t and t not in bicimler]
+
+
+def _alerji_parcasi_taninir(taban: KuralTabani, adaylar: list[str]) -> bool:
+    return any(
+        x in _ILAC_DISI_ALERJENLER or _alerji_taninir(taban, _ALERJI_ESANLAM.get(x, x))
+        for x in adaylar
+    )
 
 
 def _alerji_taninir(taban: KuralTabani, x: str) -> bool:
@@ -657,6 +676,16 @@ def _alerji_taninir(taban: KuralTabani, x: str) -> bool:
             if (n := normalize_ad(e))
         )
     )  # fmt: skip
+
+
+def _nsaii_ilac_mi(cozucu: KimlikCozucu, c: Cozum) -> bool:
+    """Ürün kodu ya da bileşen etkenlerden biri NSAİİ ATC'sinde mi (K74): kombinasyon (N02AJ09) bileşenden yakalanır."""
+    return (c.atc is not None and c.atc.startswith(_NSAII_ATC)) or any(
+        atc.startswith(_NSAII_ATC)
+        for etken in c.etkenler
+        for bilesen in _ALERJI_VE.split(etken)
+        for atc in cozucu.atc_kumesi(bilesen)
+    )
 
 
 def alerji_bulgulari(
@@ -684,7 +713,7 @@ def alerji_bulgulari(
             sinif for sinif in _ALERJI_UYELIK_SINIFLARI
             if any(atc.startswith(o) for atc in alerjen_atc for o in _ALERJI_SINIF_ATC[sinif])
         ]  # fmt: skip
-        nsaii = any(atc.startswith(_NSAII_ATC) for atc in alerjen_atc)
+        nsaii = any(atc.startswith(_NSAII_ALERJEN_ATC) for atc in alerjen_atc)
         aspirin = any(
             _aspirin_mi(x) for x in adaylar
         )  # K72: aspirin ↔ M01A iki yönlü UYAR (Khan 2022)
@@ -725,13 +754,12 @@ def alerji_bulgulari(
                     "okuma.alerjiler, WHO ATC sınıf üyeliği (K71)", [Eylem.KONTRENDIKASYON],
                 ))  # fmt: skip
             elif (
-                (nsaii and c.atc is not None and c.atc.startswith(_NSAII_ATC))
-                or (aspirin and c.atc is not None and c.atc.startswith(_NSAII_ATC))
+                ((nsaii or aspirin) and _nsaii_ilac_mi(cozucu, c))
                 or (nsaii and any(_aspirin_mi(e) for e in c.etkenler))
             ):
                 bulgular.append(_bulgu(
                     KontrolTuru.ALERJI, [c.ad], f"alerji: {parca} (NSAİİ/aspirin, farklı etken)",
-                    "okuma.alerjiler, ATC M01A, Khan 2022 (K71)", [Eylem.UYAR],
+                    "okuma.alerjiler, ATC M01A/M02AA/N02BA, Khan 2022 (K71, K74)", [Eylem.UYAR],
                 ))  # fmt: skip
             elif not taninir or atc_belirsiz:
                 bulgular.append(_bulgu(
