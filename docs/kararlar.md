@@ -67,3 +67,8 @@ Biçim (tezdeki kayıtla aynı):
   - `kural/sinif_esleme_ek4d.json`'a K66 ile eklenen 5 satır onaylandı: 4.2.7, 4.3.3, 4.4.2, 4.7.4 "Antikoagülanlar" = B01AA, B01AB, B01AE, B01AF; 10.7.6 "Enteral beslenme" = V06.
   - EK-4/E tuz/su sözcük listesi kullanılmaya devam eder; her sözcük WHO INN tuz ve radikal adlandırma kaynağına karşı denetlenir, kaynakta olmayan çıkarılır, kaynak kod yorumuna yazılır.
   - Kolistimetat = kolistin (J01XB01) kabul edilir: kolistimetat kolistinin öncülüdür (prodrug) ve aynı ATC'de sınıflanır. Kısayol ayrı işaretli kalır; KÜB kanıtı varsa onunla da doğrulanır. Kart 1.1.d, 1.2.h.
+- **K68** (2026-11-14, kullanıcı) Faz 3 kapanış soruları (2).
+  - Klavulanik asit = beta-laktamaz inhibitörü, benserazid = dekarboksilaz inhibitörü olarak küçük, kaynaklı bir elle sınıf üyeliği tablosuna yazılır (kaynak: WHO ATC J01CR02 "amoxicillin and beta-lactamase inhibitor", N04BA02 "levodopa and decarboxylase inhibitor"; ürün KÜB'ü varsa "Etkin madde" satırı). Bu kombinasyonlar tutarlı sayılır.
+  - Aynı maddenin resmî ad çiftleri (WHO INN ↔ USAN/BAN; ör. pramokain = pramoksin, nitrofural = nitrofurazon, klorfenamin = klorfeniramin) kaynak notuyla eşanlam tablosuna girer. Yalnız resmî ad çiftleri; benzer yazımlar değil.
+  - Birimsiz kreatinin değeri 0,2-20 aralığındaysa mg/dL sayılır; dışındaysa birim belirsizdir → SOR (eksik alan kreatinin birimi). Sınırlar yayımlanmış bir eşik değildir; literatür denetimindeki pratik aralıklardan (mg/dL ~0,3-15, µmol/L ~30-1300) türetilmiştir.
+  - HAS-BLED böbrek bileşeninin ICD listesine N18.6 (ICD-10-CM, son dönem böbrek hastalığı) eklenir; not üreticisi ya da gerçek not bu kodu yazarsa yakalanır. Kart 1.1.d, 1.2.a, 1.2.j.
