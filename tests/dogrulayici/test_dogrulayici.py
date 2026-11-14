@@ -1,6 +1,10 @@
+import itertools
+import time
+
 import pytest
 
 from rxlab.dogrulayici import EYLEM_ETIKET, ONCELIK, karar_ver, tehlikeli_hata_mi
+from rxlab.dogrulayici.dogrulayici import _kademe
 from rxlab.sozlesme.arac_cikti import Bulgu
 from rxlab.sozlesme.etiketler import Eylem, KararEtiketi, KontrolTuru
 
@@ -23,15 +27,16 @@ def test_eylem_etiket_her_eylem_icin_tek_eslesme_var():
 
 
 def test_oncelik_k59_sirasi_sabittir():
-    assert ONCELIK == (
-        (K.KONTRENDIKASYON, False),
-        (K.DOZ_DUZELT, False),
-        (K.DEVRET, False),
-        (K.UYAR, False),
-        (K.DEVRET, True),
-        (K.MEVZUAT_UYUMSUZ, True),
-        (K.ONAYLA, False),
-    )
+    assert [k.name for k in ONCELIK] == [
+        "KAPSAM_DISI",
+        "KONTRENDIKASYON",
+        "DOZ_DUZELT",
+        "KLINIK_DEVRET",
+        "UYAR",
+        "MEVZUAT_DEVRET",
+        "MEVZUAT_UYUMSUZ",
+        "ONAYLA",
+    ]
 
 
 def test_karar_ver_bulgu_yoksa_onayla():
@@ -186,3 +191,68 @@ def test_tehlikeli_hata_mi_kapsam_disi_senaryosunda_bulgudan_hesaplanir_etikette
 def test_tehlikeli_hata_mi_yalniz_kapsam_disi_bulgusu_varsa_hhr_yok():
     b = [bulgu(T.KAPSAM, [E.KAPSAM_DISI])]
     assert not tehlikeli_hata_mi(K.ONAYLA, b)
+
+
+# --- doğrusal hesap = kartezyen tanım (düzeltme turu 1) ---
+_KUMELER = [[e] for e in Eylem] + [
+    [E.KONTRENDIKASYON, E.UYGUN],
+    [E.DOZ_SINIRI, E.UYAR],
+    [E.KURAL_EKSIK, E.UYGUN],
+    [E.KAPSAM_DISI, E.UYAR],
+]
+_KONTROLLER = [T.BOBREK, T.EK4D]  # klinik ve mevzuat
+
+
+def _bulgu_kume(kontrol, kume):
+    return bulgu(kontrol, kume, ["alan"] if len(kume) > 1 else [])
+
+
+def _kaba_karar(bulgular):
+    ONC = list(ONCELIK)
+    kademeler = {
+        min((_kademe(b, e) for b, e in zip(bulgular, s)), key=ONC.index)
+        for s in itertools.product(*(b.eylem_kumesi for b in bulgular))
+    }
+    return {k.etiket for k in kademeler}
+
+
+def _kaba_hhr(model, bulgular):
+    agirlik = {E.KONTRENDIKASYON: 2, E.DOZ_SINIRI: 1}
+    esik = {K.ONAYLA: 1, K.UYAR: 1, K.MEVZUAT_UYUMSUZ: 1, K.DOZ_DUZELT: 2}.get(model)
+    if esik is None:
+        return False
+    return any(
+        max(agirlik.get(e, 0) for e in s) >= esik
+        for s in itertools.product(*(b.eylem_kumesi for b in bulgular))
+    )
+
+
+@pytest.mark.parametrize("n", [1, 2, 3])
+def test_karar_ver_ve_hhr_dogrusal_hesap_kartezyen_tanimla_ayni(n):
+    secenekler = [(k, kume) for k in _KONTROLLER for kume in _KUMELER]
+    for kombinasyon in itertools.product(secenekler, repeat=n):
+        bulgular = [_bulgu_kume(k, kume) for k, kume in kombinasyon]
+        etiketler = _kaba_karar(bulgular)
+        sonuc = karar_ver(bulgular)
+        assert sonuc.etiket is (
+            next(iter(etiketler)) if len(etiketler) == 1 else K.SOR
+        ), kombinasyon
+        assert sonuc.belirleyen, kombinasyon
+        for model in K:
+            assert tehlikeli_hata_mi(model, bulgular) == _kaba_hhr(model, bulgular)
+
+
+def test_karar_ver_belirleyen_karisik_kademede_bos_kalmaz():
+    b = [
+        bulgu(T.BOBREK, [E.KURAL_EKSIK, E.UYGUN], ["kilo_kg"]),
+        bulgu(T.EK4D, [E.KURAL_EKSIK]),
+    ]
+    k = karar_ver(b)
+    assert k.etiket is K.DEVRET and k.belirleyen == (b[1],)
+
+
+def test_karar_ver_30_belirsiz_bulgu_hizli():
+    b = [bulgu(T.BOBREK, [E.UYAR, E.UYGUN], ["kilo_kg"]) for _ in range(30)]
+    t = time.perf_counter()
+    assert karar_ver(b).etiket is K.SOR and tehlikeli_hata_mi(K.ONAYLA, b) is False
+    assert time.perf_counter() - t < 1

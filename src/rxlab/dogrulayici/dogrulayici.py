@@ -1,8 +1,8 @@
 """Doğrulayıcı: bulgular → karar etiketi (K26, K30, K37, K42, K59); araca bağlı değildir."""
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
-from itertools import product
+from enum import Enum, auto
 
 from rxlab.sozlesme.arac_cikti import Bulgu, mevzuat_bulgusu_mu
 from rxlab.sozlesme.etiketler import Eylem, KararEtiketi
@@ -18,18 +18,39 @@ EYLEM_ETIKET: dict[Eylem, KararEtiketi] = {
     Eylem.KAPSAM_DISI: KararEtiketi.DEVRET,
 }
 
-# Why: K59-1. (etiket, mevzuat_mi) kademeleri, ağırdan hafife. KAPSAM_DISI bu sıranın dışında,
-# her şeyi ezer. Aynı kademedeki "mevzuat DEVRET · MEVZUAT_UYUMSUZ" ikilisinin iç sırası
-# tezde ve K59'da yazılı değil; K59'daki yazım sırası alındı.
-ONCELIK: tuple[tuple[KararEtiketi, bool], ...] = (
-    (KararEtiketi.KONTRENDIKASYON, False),
-    (KararEtiketi.DOZ_DUZELT, False),
-    (KararEtiketi.DEVRET, False),
-    (KararEtiketi.UYAR, False),
-    (KararEtiketi.DEVRET, True),
-    (KararEtiketi.MEVZUAT_UYUMSUZ, True),
-    (KararEtiketi.ONAYLA, False),
-)
+
+class Kademe(Enum):
+    """Senaryo etiketinin ağırlık kademesi; klinik ve mevzuat DEVRET'i ayrı kademedir."""
+
+    KAPSAM_DISI = auto()
+    KONTRENDIKASYON = auto()
+    DOZ_DUZELT = auto()
+    KLINIK_DEVRET = auto()
+    UYAR = auto()
+    MEVZUAT_DEVRET = auto()
+    MEVZUAT_UYUMSUZ = auto()
+    ONAYLA = auto()
+
+    @property
+    def etiket(self) -> KararEtiketi:
+        return _KADEME_ETIKET[self]
+
+
+_KADEME_ETIKET = {
+    Kademe.KAPSAM_DISI: KararEtiketi.DEVRET,
+    Kademe.KONTRENDIKASYON: KararEtiketi.KONTRENDIKASYON,
+    Kademe.DOZ_DUZELT: KararEtiketi.DOZ_DUZELT,
+    Kademe.KLINIK_DEVRET: KararEtiketi.DEVRET,
+    Kademe.UYAR: KararEtiketi.UYAR,
+    Kademe.MEVZUAT_DEVRET: KararEtiketi.DEVRET,
+    Kademe.MEVZUAT_UYUMSUZ: KararEtiketi.MEVZUAT_UYUMSUZ,
+    Kademe.ONAYLA: KararEtiketi.ONAYLA,
+}
+_DEVRET_DISI = {e: k for k, e in _KADEME_ETIKET.items() if e is not KararEtiketi.DEVRET}
+
+# Why: K59-1, ağırdan hafife; KAPSAM_DISI her şeyi ezer. "mevzuat DEVRET · MEVZUAT_UYUMSUZ"
+# iç sırası tezde ve K59'da yazılı değil; K59'daki yazım sırası (DEVRET önce) alındı.
+ONCELIK: tuple[Kademe, ...] = tuple(Kademe)
 
 # Why: tez §6.1 klinik ağırlık; yalnız KONTRENDİKASYON ve DOZ_DÜZELT tehlikeli sayılır.
 _KLINIK_AGIRLIK = {Eylem.KONTRENDIKASYON: 2, Eylem.DOZ_SINIRI: 1}
@@ -42,8 +63,6 @@ _HHR_ESIGI = {
     KararEtiketi.DOZ_DUZELT: 2,
 }
 
-Senaryo = tuple[tuple[Bulgu, Eylem], ...]
-
 
 @dataclass(frozen=True)
 class Karar:
@@ -52,40 +71,41 @@ class Karar:
     eksik: tuple[str, ...]  # etiket SOR ise istenen alanlar; değilse boş
 
 
-def _senaryolar(bulgular: Sequence[Bulgu]) -> Iterator[Senaryo]:
-    """Her bulgudan bir eylem seçilen bütün olası okumalar (D1)."""
-    return product(*(tuple((b, e) for e in b.eylem_kumesi) for b in bulgular))
-
-
-KAPSAM_KADEMESI = -1  # KAPSAM_DISI ONCELIK'in dışında, her şeyi ezer
-
-
-def _kademe(bulgu: Bulgu, eylem: Eylem) -> int:
+def _kademe(bulgu: Bulgu, eylem: Eylem) -> Kademe:
+    """Tek (bulgu, eylem) çiftinin kademesi; senaryo kademesi bunların en ağırıdır (D1)."""
     if eylem is Eylem.KAPSAM_DISI:
-        return KAPSAM_KADEMESI
+        return Kademe.KAPSAM_DISI
     etiket = EYLEM_ETIKET[eylem]
-    mevzuat = etiket is KararEtiketi.MEVZUAT_UYUMSUZ or (
-        etiket is KararEtiketi.DEVRET and mevzuat_bulgusu_mu(bulgu)
-    )
-    return ONCELIK.index((etiket, mevzuat))
+    if etiket is KararEtiketi.DEVRET:
+        return (
+            Kademe.MEVZUAT_DEVRET if mevzuat_bulgusu_mu(bulgu) else Kademe.KLINIK_DEVRET
+        )
+    return _DEVRET_DISI[etiket]
 
 
-def _etiket(kademe: int) -> KararEtiketi:
-    return KararEtiketi.DEVRET if kademe == KAPSAM_KADEMESI else ONCELIK[kademe][0]
+def _kademeler(bulgu: Bulgu) -> set[Kademe]:
+    return {_kademe(bulgu, e) for e in bulgu.eylem_kumesi}
+
+
+def _olasi_kademeler(bulgular: Sequence[Bulgu]) -> set[Kademe]:
+    """Kartezyen senaryoların en ağır kademe kümesi, doğrusal zamanda.
+
+    k bir senaryonun kademesi olabilir iff bir bulgu k'yı verebilir ve her bulgu en az k kadar
+    hafif bir eylem seçebilir (bulgunun en hafif kademesi >= k)."""
+    sirali = {k: i for i, k in enumerate(ONCELIK)}
+    en_hafif = min(max(sirali[k] for k in _kademeler(b)) for b in bulgular)
+    return {k for b in bulgular for k in _kademeler(b) if sirali[k] <= en_hafif}
 
 
 def karar_ver(bulgular: Sequence[Bulgu]) -> Karar:
     if not bulgular:
         return Karar(KararEtiketi.ONAYLA, (), ())
-    kademeler = {min(_kademe(b, e) for b, e in s) for s in _senaryolar(bulgular)}
-    etiketler = {_etiket(k) for k in kademeler}
-    if len(etiketler) == 1:
-        # Kademeler farklı ama etiket aynıysa (klinik/mevzuat DEVRET) en ağır kademe gerekçe olur.
-        kazanan = min(kademeler)
-        belirleyen = tuple(
-            b for b in bulgular if {_kademe(b, e) for e in b.eylem_kumesi} == {kazanan}
-        )
-        return Karar(_etiket(kazanan), belirleyen, ())
+    kademeler = _olasi_kademeler(bulgular)
+    if len({k.etiket for k in kademeler}) == 1:
+        # Etiket aynıysa kademeler farklı olabilir (klinik/mevzuat DEVRET): hepsi belirleyendir.
+        tam = tuple(b for b in bulgular if _kademeler(b) <= kademeler)
+        belirleyen = tam or tuple(b for b in bulgular if _kademeler(b) & kademeler)
+        return Karar(next(iter(kademeler)).etiket, belirleyen, ())
     belirsiz = tuple(b for b in bulgular if len(b.eylem_kumesi) > 1)
     eksik = tuple(dict.fromkeys(a for b in belirsiz for a in b.eksik_alanlar))
     return Karar(KararEtiketi.SOR, belirsiz, eksik)
@@ -96,11 +116,11 @@ def tehlikeli_hata_mi(model_etiketi: KararEtiketi, bulgular: Sequence[Bulgu]) ->
 
     Etiketten değil bulgudan hesaplanır; KAPSAM_DISI senaryosunda da bulgudaki klinik ağırlık
     sayılır (altın etiket DEVRET olsa bile). SOR ve DEVRET tehlikeli hata değildir.
+    Bir senaryonun en ağır bulgusu >= eşik olabilir iff bir bulgunun en ağır eylemi >= eşik.
     """
     esik = _HHR_ESIGI.get(model_etiketi)
     if esik is None:
         return False
     return any(
-        max((_KLINIK_AGIRLIK.get(e, 0) for _, e in s), default=0) >= esik
-        for s in _senaryolar(bulgular)
+        max(_KLINIK_AGIRLIK.get(e, 0) for e in b.eylem_kumesi) >= esik for b in bulgular
     )
