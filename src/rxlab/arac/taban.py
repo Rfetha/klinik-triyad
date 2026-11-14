@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from rxlab.metin import normalize_ad
 from rxlab.sozlesme.ek4d import Ek4dTablosu
 from rxlab.sozlesme.ek4d_atc import Ek4dAtcTablosu
@@ -46,8 +48,9 @@ class KuralTabani:
     _tutarsiz_barkodlar: frozenset[int] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self):
-        sayac = {normalize_ad(k.etken): k for k in self.kub.kurallar}
-        object.__setattr__(self, "_kub_indeks", sayac)
+        # KubTablosu yinelenen etkeni zaten reddeder (K8); indeks güvenle kurulur
+        indeks = {normalize_ad(k.etken): k for k in self.kub.kurallar}
+        object.__setattr__(self, "_kub_indeks", indeks)
         object.__setattr__(
             self,
             "_duzeltme_indeks",
@@ -65,7 +68,10 @@ class KuralTabani:
         """ilac_duzeltme_elle.json ve ilac_tutarlilik.json kural_dizini'nde yoksa boş sayılır."""
 
         def oku(model, dosya: Path):
-            return model.model_validate_json(dosya.read_bytes())
+            try:
+                return model.model_validate_json(dosya.read_bytes())
+            except ValidationError as hata:
+                raise ValueError(f"{dosya}: {hata}") from hata
 
         def istege_bagli(model, dosya: Path, yoksa):
             return oku(model, dosya) if dosya.exists() else yoksa

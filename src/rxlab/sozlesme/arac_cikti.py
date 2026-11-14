@@ -84,9 +84,9 @@ class Bulgu(Sozlesme):
 class Celiski(Sozlesme):
     """Aynı ilaç çiftine iki KÜB'ün farklı şiddet vermesi; Bulgu'da ağır olan alınır (§3.2, K8)."""
 
-    ilaclar: list[str]
+    ilaclar: list[str] = Field(min_length=2, max_length=2)
     siddetler: list[Eylem]
-    kaynaklar: list[str]
+    kaynaklar: list[str] = Field(min_length=1)
 
     @model_validator(mode="after")
     def _celisir(self):

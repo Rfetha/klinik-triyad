@@ -110,11 +110,35 @@ def test_onaysiz_tutarsiz_mi_onayli_duzeltmesi_olan_false_ve_duzeltme_doner(
     assert taban.ilac_duzeltme.onay_tarihi == date(2026, 11, 14)
 
 
-def test_taban_gercek_kural_dizininde_tutarsiz_listesi_okunur():
-    taban = KuralTabani.yukle(KOK / "kural", ORNEK_KUB, ORNEK_SINIF)
-    ham = json.loads((KOK / "kural" / "ilac_tutarlilik.json").read_text("utf-8"))
-    ilk = ham["tutarsiz"][0]["barkod"]
-    assert taban.onaysiz_tutarsiz_mi(ilk) == (taban.duzeltme(ilk) is None)
+def test_onaysiz_tutarsiz_mi_gercek_kural_dizini_kopyasi_duzeltmeyle_false(tmp_path):
+    shutil.copytree(KOK / "kural", tmp_path, dirs_exist_ok=True)
+    ham = json.loads((tmp_path / "ilac_tutarlilik.json").read_text("utf-8"))
+    duzeltilen, digeri = (u["barkod"] for u in ham["tutarsiz"][:2])
+    _yaz_duzeltme(tmp_path, [duzeltilen])
+    taban = _yukle(tmp_path)
+    assert not taban.onaysiz_tutarsiz_mi(duzeltilen)
+    assert taban.onaysiz_tutarsiz_mi(digeri)
+
+
+def test_yukle_eksik_dosya_dosya_adini_soyler(kural_dizini):
+    (kural_dizini / "ozarda.json").unlink()
+    with pytest.raises(FileNotFoundError, match="ozarda.json"):
+        _yukle(kural_dizini)
+
+
+def test_yukle_bozuk_json_dosya_adini_soyler(kural_dizini):
+    (kural_dizini / "ek4e.json").write_text("{bozuk", encoding="utf-8")
+    with pytest.raises(ValueError, match="ek4e.json"):
+        _yukle(kural_dizini)
+
+
+def test_yukle_yinelenen_kub_etkeni_acik_hata_verir(kural_dizini, tmp_path_factory):
+    belge = json.loads(ORNEK_KUB.read_text("utf-8"))
+    belge["kurallar"].append(belge["kurallar"][0])
+    kub = tmp_path_factory.mktemp("kub") / "kub_yinelenen.json"
+    kub.write_text(json.dumps(belge), encoding="utf-8")
+    with pytest.raises(ValueError, match="kub_yinelenen.json"):
+        KuralTabani.yukle(kural_dizini, kub, ORNEK_SINIF)
 
 
 def test_cozum_kimlik_doz_ust_sonsuzsa_aralik_none():

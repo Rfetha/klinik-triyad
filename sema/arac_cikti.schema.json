@@ -132,6 +132,8 @@
           "items": {
             "type": "string"
           },
+          "maxItems": 2,
+          "minItems": 2,
           "title": "Ilaclar",
           "type": "array"
         },
@@ -146,6 +148,7 @@
           "items": {
             "type": "string"
           },
+          "minItems": 1,
           "title": "Kaynaklar",
           "type": "array"
         }

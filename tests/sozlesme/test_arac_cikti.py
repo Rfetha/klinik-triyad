@@ -103,3 +103,13 @@ def test_mevzuat_bulgusu_mu_ek4d_ek4e_mevzuattir(kontrol):
 )
 def test_mevzuat_bulgusu_mu_diger_kontroller_klinik(kontrol):
     assert not mevzuat_bulgusu_mu(_bulgu_kontrol(kontrol))
+
+
+def test_celiski_ilac_cifti_tam_iki_ilac_ister():
+    with pytest.raises(ValidationError):
+        Celiski(ilaclar=["a"], siddetler=["UYAR", "UYGUN"], kaynaklar=["x"])
+
+
+def test_celiski_kaynaksiz_reddedilir():
+    with pytest.raises(ValidationError):
+        Celiski(ilaclar=["a", "b"], siddetler=["UYAR", "UYGUN"], kaynaklar=[])
