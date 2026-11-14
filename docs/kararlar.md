@@ -42,3 +42,8 @@ Biçim (tezdeki kayıtla aynı):
   - K55'i genişletir. Kart 1.1.d, 1.2.
 - **K61** (2026-11-13, kullanıcı) Beklenen doğal direnç tablosu: S. pneumoniae ve S. pyogenes, ERP v1.2'deki 4.6 "Streptococcus spp." cins satırına bağlanır ve bu bağ "cins satırından yorum" diye işaretlenir. P. aeruginosa için aminoglikozitlerden yalnız kanamisin ve neomisin alınır (Note 5). Faz 8.2-8.3b Faz 3 ile paralel başlar. Kart 1.1.i.
 - **K62** (2026-11-13, kullanıcı) `kural/beklenen_direnc_elle.json` (10 etken, ERP v1.2 sayfa numaralarıyla; iki bağımsız PDF karşılaştırmasında birebir) ve `kural/eucast_ad_esleme.json` (75 antibiyotik; ATC kodları WHO ile doğrulandı) onaylandı. Faz 3 için yöntem: tam kodlu plan yeniden yazılmaz. Plan, başındaki düzeltme ekiyle (K59, K60, inceleme bulguları) uygulanır. Her task'ı bir uygulayıcı TDD ile yazar, ayrı bir inceleme ajanı denetler. Kart 1.1.i, 1.2.
+- **K63** (2026-11-14, kullanıcı) Faz 3 inceleme soruları.
+  - Not yalnız "böbrek fonksiyonu normal" diyorsa ve kreatinin yazılı değilse yalnız eGFR ≥ 60 kabul edilir (K21, K47). CrCl bilinmiyor sayılır: tez aralığı 5-120 kullanılır, eksik alan `kreatinin` olur. "CrCl = eGFR" varsayımının kaynağı yoktur.
+  - Aynı reçetede mevzuat DEVRET ile MEVZUAT_UYUMSUZ birlikte çıkarsa DEVRET önce gelir (K59-1 sırasının iç düzeni; klinik taraftaki "bilinmeyen > bilinen" ilkesiyle simetrik). İkisi de HHR'ye girmez.
+  - K60 ürün düzeyinde uygulanır: düzeltmesi onaylanmamış tutarsız ürün kimlik çözümünde aday kümesinden çıkarılır; ilaç aynı adın tutarlı ürünlerinden çözülür. Bütün adaylar tutarsızsa KIMLIK → klinik DEVRET.
+  - Düzeltilen etken adları Türkçe yazılır, TİTCK KÜB listesindeki etkin madde alanından alınır. Belirsiz kayıtlar ikinci kanıtla (TİTCK) çözülür. Kart 1.1.d, 1.2.
