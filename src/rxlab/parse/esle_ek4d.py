@@ -71,8 +71,17 @@ def _atc(etkenler: list[str], indeks: dict[str, set[str]]) -> list[str]:
     return sorted(set().union(*(indeks[e] for e in etkenler)))
 
 
+def _kendi_hastaligi(d: Dugum) -> bool:
+    return bool(d.icd) and d.hastalik == d.no
+
+
 def ilac_yapraklari(ek4d: Ek4dTablosu) -> list[Dugum]:
-    return [d for d in ek4d.dugumler if d.yaprak and not d.icd]
+    """Kesin ilaç yaprakları: ICD'siz ya da kendi ICD'si olup hastalığı bir ata olan (4.3.3 AF, K66).
+
+    Kendi hastalığı olan ICD'li yapraklar (hastalik == no) ayrıdır: çoğu hastalık satırıdır
+    (8.1.1 Aplastik anemi), bazısı ilaçtır (9.2.28 Ustekinumab); `esle` yalnız eşleşenleri bağlar.
+    """
+    return [d for d in ek4d.dugumler if d.yaprak and not _kendi_hastaligi(d)]
 
 
 def esle(
@@ -81,7 +90,8 @@ def esle(
     etkenler = etken_indeksi(ilac)
     baglar: list[AtcBagi] = []
     eslesmeyenler: list[Eslesmeyen] = []
-    for yaprak in ilac_yapraklari(ek4d):
+    kesin = {d.no for d in ilac_yapraklari(ek4d)}
+    for yaprak in (d for d in ek4d.dugumler if d.yaprak):
         satir = taslak.satirlar.get(yaprak.no)
         if (
             satir and satir.atc_onekleri
@@ -90,12 +100,16 @@ def esle(
         else:
             sonuc = etken_esle(yaprak.ad, etkenler)
             if isinstance(sonuc, str):
+                if yaprak.no not in kesin:  # hastalık satırı olabilir: listelenmez
+                    continue
                 neden = satir.gerekce if satir else f"taslak satırı yok ({sonuc})"
                 eslesmeyenler.append(
                     Eslesmeyen(no=yaprak.no, ad=yaprak.ad, neden=neden)
                 )
                 continue
             yontem, atc, _ = sonuc
+            if yontem == "onek6" and yaprak.no not in kesin:
+                continue  # Why: hastalık adı önekle ilaca uyar (Paroksismal → paroksetin)
         baglar.append(AtcBagi(no=yaprak.no, ad=yaprak.ad, atc=atc, yontem=yontem))
     ust = ek4d.ust.model_copy(update={"kaynak": _KAYNAK})
     return (

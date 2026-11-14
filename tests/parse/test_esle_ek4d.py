@@ -35,10 +35,10 @@ def _urun(etkenler, atc):
     )
 
 
-def _dugum(no, ad, sinif=False, icd=()):
+def _dugum(no, ad, sinif=False, icd=(), hastalik="1"):
     return Dugum(
         no=no, ad=ad, icd=list(icd), icd_ham=[], yildiz=False,
-        yaprak=True, hastalik="1", sinif=sinif,
+        yaprak=True, hastalik=hastalik, sinif=sinif,
     )  # fmt: skip
 
 
@@ -119,10 +119,33 @@ def test_esle_bos_taslak_satiri_olan_yaprak_gerekceyle_eslesmeyen_olur():
 
 
 def test_esle_taslakta_olmayan_eslesmeyen_yaprak_nedenini_yazar_hastalik_basligi_yaprak_sayilmaz():
-    ek4d = _ek4d(_dugum("1", "Viomisin"), _dugum("2", "Tüberküloz", icd=["A15"]))
+    ek4d = _ek4d(
+        _dugum("1", "Viomisin"), _dugum("2", "Tüberküloz", icd=["A15"], hastalik="2")
+    )
     assert [d.no for d in ilac_yapraklari(ek4d)] == ["1"]
     _, eslesmeyen = esle(ek4d, ILAC, _taslak())
     assert eslesmeyen.eslesmeyenler[0].neden.startswith("taslak satırı yok")
+
+
+def test_esle_k66_kendi_icdsi_olan_ilac_yapragi_baglanir_hastalik_yapragi_atlanir():
+    # 4.3.3 gibi: yaprağın kendi ICD'si var, hastalık düğümü başka (hastalik != no) → ilaç yaprağı
+    ilac_yaprak = _dugum("4.3.3", "Digoksin", icd=["I48"], hastalik="4.3")
+    # hastalık yaprağı (hastalik == no): eşleşmezse sessizce atlanır, eşleşmeyen listesine girmez
+    hastalik_yaprak = _dugum("8.1.1", "Aplastik anemi", icd=["D61"], hastalik="8.1.1")
+    # kendi ICD'si olup etken adıyla eşleşen ilaç yaprağı (ör. 9.2.28 Ustekinumab) bağlanır
+    etkenli = _dugum("9.2.28", "Digoksin", icd=["M07.0"], hastalik="9.2.28")
+    ek4d = _ek4d(ilac_yaprak, hastalik_yaprak, etkenli)
+    assert [d.no for d in ilac_yapraklari(ek4d)] == ["4.3.3"]
+    atc, eslesmeyen = esle(ek4d, ILAC, _taslak(**{"4.3.3": ["C01AA"]}))
+    assert {b.no for b in atc.baglar} == {"4.3.3", "9.2.28"}
+    assert eslesmeyen.eslesmeyenler == []
+
+
+def test_esle_k66_kendi_hastaligi_olan_yaprak_onek_eslesmesiyle_baglanmaz():
+    # "Lamotriginemi" önekle lamotrijine uyar; hastalık adı ilaca bağlanmamalı
+    ek4d = _ek4d(_dugum("8.1.9", "Lamotriginemi", icd=["D61"], hastalik="8.1.9"))
+    atc, eslesmeyen = esle(ek4d, ILAC, _taslak())
+    assert atc.baglar == [] and eslesmeyen.eslesmeyenler == []
 
 
 def _yukle(model, ad):
@@ -133,7 +156,13 @@ def test_kural_dosyalari_ek4d_yapraklarinin_tamamini_kapsar():
     ek4d = _yukle(Ek4dTablosu, "ek4d.json")
     atc = _yukle(Ek4dAtcTablosu, "ek4d_atc.json")
     eslesmeyen = _yukle(Ek4dEslesmeyenTablosu, "ek4d_eslesmeyen.json")
-    assert len(atc.baglar) + len(eslesmeyen.eslesmeyenler) == len(ilac_yapraklari(ek4d))
+    kesin = {d.no for d in ilac_yapraklari(ek4d)}
+    islenen = {b.no for b in atc.baglar} | {e.no for e in eslesmeyen.eslesmeyenler}
+    assert kesin <= islenen
+    # kalan: kendi ICD'si olan, etken adıyla eşleşen yapraklar (hastalık yaprağı mı ilaç mı ayırt edilemeyenler)
+    assert all(
+        d.icd and d.hastalik == d.no for d in ek4d.dugumler if d.no in islenen - kesin
+    )
 
 
 def test_taslak_onekleri_ilaclardb_atc_kodlarinda_gecer():
