@@ -166,7 +166,7 @@ _KANIT_DISI_ISARET = (
 # Methodology, atcddd.fhi.no): J07 Vaccines, J06 Immune sera and immunoglobulins, B05BA Solutions for
 # parenteral nutrition, B05AA Blood substitutes and plasma protein fractions, B02BD Blood coagulation factors,
 # V09 Diagnostic radiopharmaceuticals, V10 Therapeutic radiopharmaceuticals.
-_ATC = re.compile(r"ATC\s*kodu\s*:?\s*([A-Z]\d{2}[A-Z]{0,2}\d{0,2})")
+_ATC = re.compile(r"ATC\s*kodu\s*:?\s*([A-Z]\d{2}[A-Z]{0,2}\d{0,2})", re.IGNORECASE)
 _KANIT_DISI_ATC = {
     "J07": "aşı",
     "J06": "bağışıklık serumu/immünoglobulin",
@@ -287,9 +287,10 @@ def _kanit_disi_nedeni(metin, blok):
         if desen.search(katli):
             return neden
     if atc := _ATC.search(metin):
+        kod = atc.group(1).upper()
         for onek, neden in _KANIT_DISI_ATC.items():
-            if atc.group(1).startswith(onek):
-                return f"ATC {atc.group(1)}: {neden}"
+            if kod.startswith(onek):
+                return f"ATC {kod}: {neden}"
     return None
 
 

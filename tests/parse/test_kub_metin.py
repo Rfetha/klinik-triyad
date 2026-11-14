@@ -248,6 +248,11 @@ def test_kub_etkin_maddeler_atc_kanit_disi_grubundaysa_isaretler(atc, neden_parc
     assert neden_parcasi in sonuc.neden
 
 
+def test_kub_etkin_maddeler_atc_kodu_buyuk_k_ile_yazilsa_da_okunur():
+    metin = _bolum_2("Insan koagulasyon faktor 500 IU") + "ATC Kodu: B02BD06\n"
+    assert isinstance(kub_etkin_maddeler(metin), EtkinMaddeKanitDisi)
+
+
 def test_kub_etkin_maddeler_kucuk_molekul_atc_ile_kanit_disi_olmaz():
     metin = _bolum_2("Glimepirid 2 mg") + "ATC kodu: A10BB12\n"
     assert kub_etkin_maddeler(metin) == ["glimepirid"]
