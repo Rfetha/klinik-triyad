@@ -198,6 +198,8 @@ GRUP_SOZCUKLERI = frozenset(
 # Her satır ilaclardb'de görülen bir yanlış alarmdan gelir.
 SINONIMLER = (
     (r"valproat", "valproic"),
+    (r"kolsisin", "colchicine"),  # ş ↔ ch: kanonik ikisini birleştirmez
+    (r"tiyokolsikosid", "thiocolchicoside"),
     (r"hiyosin n butil\w*", "butylscopolamine"),
     (r"asetil salisilik", "acetylsalicylic"),
     (r"kolistimetat", "colistin"),

@@ -424,3 +424,8 @@ def test_atc_who_ayni_dorduncu_duzeyde_farkli_tek_madde_kodlari_uyumsuz():
     assert cift > 3000
     # yakın yazım kanıt değil: tutarli sonucu 0; yakin_eslesme yalnız belirsiz
     assert uyumlu == 0, kotu[:10]
+
+
+def test_siniflandir_kolsisin_colchicine_tutarli_ama_yakin_yazim_kanit_degil():
+    assert siniflandir(["Kolşisin"], "colchicine") == ("tutarli", "")
+    assert siniflandir(["Temozolamid"], "temozolomide") == ("belirsiz", "yakin_eslesme")
