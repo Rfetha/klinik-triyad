@@ -828,17 +828,32 @@ def test_alerji_k73_ailelere_yalniz_topikal_ya_da_kombinasyon_koduyla_bagli_devr
     ("ilac", "beklenen"),
     [
         ("Voltaren", [[Eylem.UYAR]]),
-        pytest.param(
-            "Aleve",
-            [[Eylem.KONTRENDIKASYON]],
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="aynı etken eşleşmesi tuz adını (naproksen sodyum) tanımıyor, UYAR çıkıyor; K71 KONTRENDİKASYON bekler, karar bekliyor",
-            ),
-        ),
+        ("Aleve", [[Eylem.KONTRENDIKASYON]]),
     ],
 )
 def test_alerji_k71_naproksen_gercek_kimlikle_m01a_uyar_ayni_etken_kontrendikasyon(
     taban, okuma_yap, ilac, beklenen
 ):
     assert _gercek_alerji_eylemleri(taban, okuma_yap, "Naproksen", ilac) == beklenen
+
+
+def _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken):
+    o = okuma_yap([("X", 100, 1)], alerjiler=[alerji])
+    c = replace(_c(taban, o)[0], etkenler=(etken,))
+    return [b.eylem_kumesi for b in ke.alerji_bulgulari(taban, o, [c])]
+
+
+@pytest.mark.parametrize(
+    ("alerji", "etken", "kontrendikasyon_mu"),
+    [
+        ("naproksen", "naproksen sodyum", True),
+        ("naproksen sodyum", "naproksen", False),  # önek kuralı tek yönlü: kısa etken uzun alerjeni tutmaz
+        ("naproks", "naproksen sodyum", False),  # sözcük sınırı
+        ("naproksen", "naproksenat", False),
+    ],
+)
+def test_alerji_ayni_etken_tuz_oneki_sozcuk_sinirinda_eslesir(
+    taban, okuma_yap, alerji, etken, kontrendikasyon_mu
+):
+    eylemler = _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken)
+    assert ([Eylem.KONTRENDIKASYON] in eylemler) is kontrendikasyon_mu

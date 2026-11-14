@@ -697,7 +697,7 @@ def alerji_bulgulari(
         for c in cozumler:
             kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
             if any(
-                x in c.etkenler
+                any(e == x or e.startswith(x + " ") for e in c.etkenler)  # K72: tuz/ester ekli etken
                 or (aspirin and any(_aspirin_mi(e) for e in c.etkenler))
                 or _hedefe_uyar(taban, x, c)
                 or any(
