@@ -952,3 +952,29 @@ def test_alerji_k73_alerjen_yalniz_kombinasyon_kodlu_sinif_uyeligi_korunur(
     taban, okuma_yap, ilac, beklenen
 ):
     assert _gercek_alerji_eylemleri(taban, okuma_yap, "Imipenem", ilac) == beklenen
+
+
+def test_alerji_k74_butun_parcalar_taninirsa_sabit_beklenen(taban, okuma_yap):
+    ilaclar = (("Largopen", 1000, 2), ("Cefaks", 500, 2))
+    assert _alerji_tum_eylemler(
+        taban, okuma_yap, ["Penisilin ve sefalosporin"], ilaclar
+    ) == [[Eylem.KONTRENDIKASYON], [Eylem.KONTRENDIKASYON]]
+
+
+@pytest.mark.parametrize("alerji", ["Sodyum", "Magnezyum", "Kalsiyum"])
+@pytest.mark.parametrize("ilac", ["Voltaren", "Glifor", "Parol", "Largopen"])
+def test_alerji_k74_yalniz_tuz_eki_alerjen_rastgele_urunle_eslesmez(
+    taban, okuma_yap, alerji, ilac
+):
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac) == []
+
+
+def test_alerji_k74_diklofenak_dietilamin_bugun_kural_eksik(taban, okuma_yap):
+    # Bugünkü davranış sabitlenir: dietilamin tuz eki listesinde yok.
+    assert _gercek_alerji_eylemleri(
+        taban, okuma_yap, "Diklofenak dietilamin", "Voltaren"
+    ) == [[Eylem.KURAL_EKSIK]]
+
+
+def test_alerji_k74_ibuprofen_alerjisi_parol_bulgu_yok(taban, okuma_yap):
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, "Ibuprofen", "Parol") == []
