@@ -5,11 +5,15 @@ Kullanım: python -m rxlab.parse.kub_metin <pdf_dizini> <txt_dizini>
 """
 
 import json
+import re
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 import pymupdf
+
+from rxlab.parse.kub_hedef import TUZ, norm
 
 # Why: 2818 PDF'in sayfa başı karakter dağılımı iki modlu: 107 dosya 0, sonra 28,9 (7 sayfalık
 # taramanın 3 sayfasındaki etiket), sonraki 146. 29-146 arası her eşik aynı sonucu verir; 50 seçildi.
@@ -52,6 +56,106 @@ def metin_cikar_dizin(pdf_dizini, txt_dizini):
         json.dumps(ozet, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     return ozet
+
+
+@dataclass(frozen=True)
+class EtkinMaddeBulunamadi:
+    neden: str
+
+
+# 1:1 harf eşlemesi: indeks korunur. Đ/đ, OCR'da İ yerine çıkan karakterdir.
+_KATLA = str.maketrans("İIıÎîĐđŞşÇçĞğÖöÜü", "iiiiiiissccggoouu")
+_BOLUM2 = re.compile(
+    r"kal\w?ta\w{1,3}f\W{1,6}(?:\w{0,2}e\W+)?kan\w{1,6}f", re.IGNORECASE
+)
+_ETKIN = re.compile(r"etk[ie]n\s+madde", re.IGNORECASE)
+_BLOK_SONU = re.compile(r"yard\S{0,3}c\S?\s+madde|3\.?\s*farmas", re.IGNORECASE)
+_ETIKET_MESAFE = 400
+_BASLIK_YOK_MESAFE = 6000
+_BIRIM = (
+    r"(?:mg|mcg|µg|μg|ug|kg|g|gram|ml|l|iu|i\.u\.|ıu|ie|i\.e\.|iü|i\.ü\.|ü|%|mmol|meq|"
+    r"mikrogram|miligram|mikrokuri|mci|mbq|gbq|milyon|mıu|miu)"
+)
+_MIKTAR = re.compile(rf"\d[\d.,]*\s*{_BIRIM}(?![a-zçğıöşü])", re.IGNORECASE)
+# Why: segment başı/içi bu kelimeler adın değil cümle iskeletinin parçasıdır.
+_ISKELET = frozenset(
+    "her bir etkin madde maddeler olarak icin icerir icerisinde icermektedir "  # noqa: SIM905
+    "tablet flakon ampul kapsul sase olcek siringa kalem doz dozunda de da cozelti cozeltide "
+    "suspansiyon enjektor steril cozucu toplam sulandirildiginda adi miktari excess "
+    "flakonda flakonu icinde tablette kapsulde ampulde".split()
+)
+_EK_TUZ = frozenset(
+    {"MONONITRAT", "HCI", "HEKZAHIDRAT", "HIDRATE", "DIBAZIK", "MONOBAZIK"}
+)
+
+
+def _katla(s):
+    return s.translate(_KATLA).lower()
+
+
+def _kucuk(s):
+    return s.replace("İ", "i").replace("I", "ı").lower()
+
+
+def _adi_temizle(parca):
+    """Tek bir segment parçasından etkin madde adı (tuz ve rakamsız uç ayrılır) ya da None."""
+    # "500 mg imipeneme eşdeğer 542,5 mg imipenem monohidrat": eşdeğer'den önceki ifade çekim ekli addır.
+    parca = re.split(r"e[şs]\s*de[ğg]er\w*", parca, flags=re.IGNORECASE)[-1]
+    parca = re.sub(r"^\s*miktarda\b", "", parca)
+    kelimeler = [k.strip("*.,;:-’'") for k in parca.split()]
+    kelimeler = [k for k in kelimeler if k and not re.fullmatch(r"\d*H2O", k)]
+    if not kelimeler or kelimeler[-1].lower() in ("içerir", "içermektedir", "bulunur"):
+        kelimeler = kelimeler[:-1]
+    # Cümle iskeleti kelimelerinden (Her, Adı, Miktarı...) sonraki uç parça addır.
+    while kelimeler and any(_katla(k) in _ISKELET for k in kelimeler):
+        kelimeler = kelimeler[
+            [_katla(k) in _ISKELET for k in kelimeler].index(True) + 1 :
+        ]
+    while len(kelimeler) > 1 and re.match(r"[%\d]", kelimeler[0]):
+        kelimeler = kelimeler[1:]
+    if not kelimeler:
+        return None
+    govde = [k for k in kelimeler if norm(k) not in TUZ | _EK_TUZ] or kelimeler
+    govde = [govde[0]] + [k for k in govde[1:] if k != kelimeler[0]]
+    ad = _kucuk(" ".join(govde))
+    return ad if len(ad) >= 3 and not ad.isdigit() else None
+
+
+def kub_etkin_maddeler(metin: str) -> list[str] | EtkinMaddeBulunamadi:
+    """KÜB metninin Bölüm 2 "Etkin madde" bloğundan etkin madde adlarını (tuz/eşdeğer ayrılmış) çıkarır.
+
+    Bulamazsa boş liste değil EtkinMaddeBulunamadi döner (K64: sessiz boş liste yok)."""
+    katli = _katla(metin)
+    b2 = _BOLUM2.search(katli)
+    if b2:
+        e = _ETKIN.search(katli, b2.end(), b2.end() + _ETIKET_MESAFE)
+        bas = (
+            e.end() if e else b2.end()
+        )  # etiket yoksa tüm Bölüm 2 gövdesi (düşük güven)
+    else:
+        # Bozuk başlıkta (OCR) etiket KÜB'ün başında aranır; Bölüm 2 en başta gelir.
+        e = _ETKIN.search(katli, 0, _BASLIK_YOK_MESAFE)
+        if not e:
+            return EtkinMaddeBulunamadi("Bölüm 2 başlığı ve Etkin madde etiketi yok")
+        bas = e.end()
+    son = _BLOK_SONU.search(katli, bas)
+    blok = metin[bas : son.start() if son else bas + 1500]
+    if not e and (ilk := re.search(r"\bi[çc]erir", blok, re.IGNORECASE)):
+        blok = blok[
+            : ilk.end()
+        ]  # etiketsiz bloğun ilk cümlesi ("Her flakon 100 mg X içerir")
+    blok = re.sub(r"^\s*(?:\(ler\)|ler)?\s*:?", "", blok)
+    blok = re.sub(r"[.…_]{3,}|[\uf000-\uf0ff•−–]+", " ", blok)
+    blok = re.sub(r"\bVitamin\s+\S+\s*\(([^()]+)\)", r"\1", blok, flags=re.IGNORECASE)
+    while (yeni := re.sub(r"\([^()]*\)", " ", blok)) != blok:
+        blok = yeni
+    adlar = []
+    for segment in _MIKTAR.split(re.sub(r"\s+", " ", blok)):
+        for parca in re.split(r"[:;,+]| ve | ile ", segment):
+            ad = _adi_temizle(parca)
+            if ad and ad not in adlar:
+                adlar.append(ad)
+    return adlar or EtkinMaddeBulunamadi("Etkin madde bloğundan ad çıkmadı")
 
 
 if __name__ == "__main__":

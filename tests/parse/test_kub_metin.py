@@ -1,8 +1,14 @@
 import json
+from pathlib import Path
 
 import pymupdf
+import pytest
 
-from rxlab.parse.kub_metin import metin_cikar_dizin
+from rxlab.parse.kub_metin import (
+    EtkinMaddeBulunamadi,
+    kub_etkin_maddeler,
+    metin_cikar_dizin,
+)
 
 SAYFA_METNI = "1. BESERI TIBBI URUNUN ADI ORNEK 500 mg tablet " * 5
 
@@ -52,3 +58,67 @@ def test_metin_cikar_dizin_kesik_pdf_hatali_sayilir(tmp_path):
 
     assert "tam.pdf" in ozet["metinli"]
     assert [h["dosya"] for h in ozet["hatali"]] == ["kesik.pdf"]
+
+
+# Fikstürler: gerçek KÜB metinlerinden Bölüm 2 parçaları (tests/fikstur/kub/etkin_madde/); beklenenler metinden okundu.
+FIKSTUR = Path(__file__).parent.parent / "fikstur" / "kub" / "etkin_madde"
+
+
+@pytest.mark.parametrize(
+    ("dosya", "beklenen"),
+    [
+        (
+            "metilfenidat",
+            ["metilfenidat"],
+        ),  # tuz: hidroklorür; "metilfenidata eşdeğer" parantezde
+        ("bupropiyon", ["bupropiyon"]),  # "Ad: miktar" biçimi
+        (
+            "gestoden",
+            ["gestoden", "etinilestradiol"],
+        ),  # cümle içinde miktar-önce kombinasyon
+        (
+            "metenamin",
+            ["metenamin", "metenamin anhidrometilensitrat"],
+        ),  # ad satırı, miktar ayrı satır
+        (
+            "amoklavin",
+            ["amoksisilin", "klavulanat"],
+        ),  # trihidrat, potasyum ayrılır; eşdeğer parantezde
+        (
+            "vitamin_b",
+            ["tiamin", "piridoksin", "siyanokobalamin", "tioktik asit"],
+        ),  # Vitamin B1 (Tiamin HCl)
+        (
+            "imipenem",
+            ["imipenem", "silastatin"],
+        ),  # "500 mg imipeneme eşdeğer 542,5 mg imipenem monohidrat"
+        (
+            "alogliptin",
+            ["alogliptin"],
+        ),  # "12.5 mg alogliptine eşdeğer alogliptin benzoat"
+        ("klindamisin", ["klindamisin"]),  # "Etken madde", "eş değer", fosfat
+        ("sefaleksin", ["sefaleksin"]),  # "Etken Madde Adı | Miktarı | Excess" tablosu
+        (
+            "levosetirizin",
+            ["levosetirizin", "montelukast"],
+        ),  # etiket "Her bir ...; Etkin madde:"
+        ("lauromakrogol", ["lauromakrogol 400"]),  # parantezli eş ad ve noktalı dolgu
+        (
+            "normotri",
+            ["amlodipin", "indapamid", "perindopril"],
+        ),  # "karşılık gelen" parantezi
+        (
+            "daratumumab",
+            ["daratumumab"],
+        ),  # "Etkin madde" etiketi yok, "100 mg daratumumab içerir"
+    ],
+)
+def test_kub_etkin_maddeler_gercek_parca_beklenen_adlari_verir(dosya, beklenen):
+    metin = (FIKSTUR / f"{dosya}.txt").read_text(encoding="utf-8")
+    assert kub_etkin_maddeler(metin) == beklenen
+
+
+def test_kub_etkin_maddeler_bolum_2_yoksa_bulunamadi_doner():
+    sonuc = kub_etkin_maddeler("KULLANMA TALİMATI\nBu ilacı kullanmadan önce...")
+    assert isinstance(sonuc, EtkinMaddeBulunamadi)
+    assert "Bölüm 2" in sonuc.neden
