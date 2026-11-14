@@ -290,6 +290,70 @@ def test_alerji_sefalosporin_sinifi_k66_j01di_yalniz_sefalosporin(
     ) is kontr
 
 
+_AMOKSISILIN = ("Largopen", ("amoksisilin",), "J01CA04")
+_SEFUROKSIM = ("Zinnat", ("sefuroksim",), "J01DC02")
+_METFORMIN = ("Glifor", ("metformin",), "A10BA02")
+
+
+def _alerji_eylemleri(taban, okuma_yap, metin):
+    o = okuma_yap(alerjiler=[metin])
+    c = [_cozum(*x) for x in (_AMOKSISILIN, _SEFUROKSIM, _METFORMIN)]
+    return {b.ilaclar[0]: b.eylem_kumesi for b in ke.alerji_bulgulari(taban, o, c)}
+
+
+@pytest.mark.parametrize(
+    ("metin", "beklenen"),
+    [
+        ("Penisilinlere alerjisi", {"amoksisilin"}),
+        ("Penisilinlere alerjisi var", {"amoksisilin"}),
+        ("Sefalosporinlere", {"sefuroksim"}),
+        ("Beta laktam antibiyotiklere", {"amoksisilin", "sefuroksim"}),
+        ("Beta-laktamlara", {"amoksisilin", "sefuroksim"}),
+        ("Betalaktamlara alerji", {"amoksisilin", "sefuroksim"}),
+        ("Sefalosporin grubu", {"sefuroksim"}),
+        ("Penisilin grubuna alerjisi", {"amoksisilin"}),
+        ("penisilin ve sefalosporin", {"amoksisilin", "sefuroksim"}),
+        ("Penisilinler, sefalosporinler", {"amoksisilin", "sefuroksim"}),
+        ("Penisilin alerjisi var, lateks yok", {"amoksisilin"}),
+    ],
+)
+def test_alerji_turkce_ekler_ve_liste_k66_kontrendikasyon(
+    taban, okuma_yap, metin, beklenen
+):
+    sonuc = _alerji_eylemleri(taban, okuma_yap, metin)
+    assert {k for k, v in sonuc.items() if v == [Eylem.KONTRENDIKASYON]} == beklenen
+    assert not any(v == [Eylem.KURAL_EKSIK] for v in sonuc.values()), sonuc
+
+
+@pytest.mark.parametrize(
+    "metin",
+    [
+        "",
+        "   ",
+        "yok",
+        "Yok",
+        "alerji yok",
+        "Alerji yok",
+        "bilinen alerji yok",
+        "Bilinen ilaç alerjisi yok",
+        "Penisilin alerjisi yok",
+        "Lateks alerjisi yok",
+    ],
+)
+def test_alerji_olumsuz_ifade_bulgu_uretmez(taban, okuma_yap, metin):
+    assert _alerji_eylemleri(taban, okuma_yap, metin) == {}
+
+
+@pytest.mark.parametrize(
+    "metin",
+    ["var yok", "yok var", "Penisilin yok alerjisi", "alerjisi var", "Lateks"],
+)
+def test_alerji_belirsiz_metin_sessiz_gecmez_kural_eksik(taban, okuma_yap, metin):
+    sonuc = _alerji_eylemleri(taban, okuma_yap, metin)
+    assert set(sonuc) == {"amoksisilin", "sefuroksim", "metformin"}, metin
+    assert all(v == [Eylem.KURAL_EKSIK] for v in sonuc.values()), metin
+
+
 def test_alerji_sinif_arasi_capraz_reaksiyon_eklenmez_penisilin_sefalosporine_degil(
     taban, okuma_yap
 ):

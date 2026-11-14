@@ -500,24 +500,63 @@ _ALERJI_SINIF_ATC = {
     "beta laktam": ("J01C", "J01D"),
     "betalaktam": ("J01C", "J01D"),
 }
-_ALERJI_EK_SOZCUK = frozenset({
-    "alerji", "alerjisi", "alerjik", "allerjisi", "duyarlilik", "duyarliligi", "hassasiyet",
-    "hassasiyeti", "var", "antibiyotik", "antibiyotikler", "antibiyotigi",
-})  # fmt: skip
+_ALERJI_EK_ONEKLERI = (
+    "alerji", "allerji", "alerjik", "antibiyotik", "grup", "grub", "duyarlilik", "hassasiyet", "bilinen",
+)  # fmt: skip
+_ALERJI_HAL_EKLERI = (
+    "lerden",
+    "lardan",
+    "lere",
+    "lara",
+    "ler",
+    "lar",
+    "den",
+    "dan",
+    "ye",
+    "ya",
+    "e",
+    "a",
+)
+_ALERJI_AYIRAC = re.compile(r",|;|\s+ve\s+", re.IGNORECASE)
 
 
-def _alerji_adaylari(metin: str) -> list[str]:
-    """Normalize alerji metni ve ek soyulmuş biçimleri: "Penisiline alerjisi" → "penisiline", "penisilin"."""
-    sozcukler = [w for w in normalize_ad(metin).split() if w not in _ALERJI_EK_SOZCUK]
-    if not sozcukler:
-        return []
-    bas, son = " ".join(sozcukler[:-1]), sozcukler[-1]
-    bicimler = [son]
-    bicimler += [son[: -len(ek)] for ek in ("ler", "lar") if son.endswith(ek)]
-    bicimler += [
-        b[:-1] for b in list(bicimler) if len(b) > 3 and b.endswith(("e", "a"))
-    ]
-    return list(dict.fromkeys(f"{bas} {b}".strip() for b in bicimler))
+def _alerji_bicimleri(sozcuk: str) -> list[str]:
+    """Hal/çoğul ekleri soyulmuş bicimler: "penisilinlere" → "penisilinlere", "penisilinler", "penisilin"."""
+    bicimler = [sozcuk]
+    for f in bicimler:
+        bicimler += [
+            k for ek in _ALERJI_HAL_EKLERI
+            if f.endswith(ek) and len(k := f[: -len(ek)]) > 3 and k not in bicimler
+        ]  # fmt: skip
+    return bicimler
+
+
+def _alerji_adaylari(metin: str) -> list[tuple[str, list[str]]]:
+    """Alerji metni → (parça, aday alerjen adları) listesi; olumsuz ve boş parçalar atılır.
+
+    Parçalar "ve", ',' ve ';' ile bölünür. Parçanın SON sözcüğü "yok" ise (ve "var" yoksa) alerji
+    yoktur. "yok" başka yerdeyse ya da "var" ile birlikteyse belirsizdir; alerjen adı çıkarılamayan
+    parça da öyle: aday listesi boş döner (tanınmayan, KURAL_EKSIK).
+    """
+    sonuc = []
+    for parca in _ALERJI_AYIRAC.split(metin):
+        sozcukler = normalize_ad(parca).split()
+        if not sozcukler:
+            continue
+        if sozcukler[-1] == "yok" and "var" not in sozcukler:
+            continue
+        adlar = [
+            w for w in sozcukler if w != "var" and not w.startswith(_ALERJI_EK_ONEKLERI)
+        ]
+        if "yok" in adlar or not adlar:
+            sonuc.append((parca.strip(), []))
+            continue
+        # normalize_ad "beta-laktam" yazımını "beta laktam" yapar; "betalaktam" ayrı anahtardır (_ALERJI_SINIF_ATC)
+        bas, son = " ".join(adlar[:-1]), adlar[-1]
+        sonuc.append(
+            (parca.strip(), [f"{bas} {b}".strip() for b in _alerji_bicimleri(son)])
+        )
+    return sonuc
 
 
 def _alerji_taninir(taban: KuralTabani, x: str) -> bool:
@@ -543,8 +582,7 @@ def alerji_bulgulari(
     Tanınmayan alerjen (etken/sınıf/aşırı duyarlılık değil) sessiz geçilmez: her ilaç için KURAL_EKSIK.
     """
     bulgular = []
-    for alerji in okuma.alerjiler:
-        adaylar = _alerji_adaylari(alerji)
+    for parca, adaylar in (p for a in okuma.alerjiler for p in _alerji_adaylari(a)):
         taninir = any(_alerji_taninir(taban, x) for x in adaylar)
         for c in cozumler:
             kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
@@ -561,12 +599,12 @@ def alerji_bulgulari(
                 for x in adaylar
             ):
                 bulgular.append(_bulgu(
-                    KontrolTuru.ALERJI, [c.ad], f"alerji: {alerji}", "okuma.alerjiler ve KÜB (K43)",
+                    KontrolTuru.ALERJI, [c.ad], f"alerji: {parca}", "okuma.alerjiler ve KÜB (K43)",
                     [Eylem.KONTRENDIKASYON],
                 ))  # fmt: skip
             elif not taninir:
                 bulgular.append(_bulgu(
-                    KontrolTuru.ALERJI, [c.ad], f"alerji metni tanınmadı: {alerji}",
+                    KontrolTuru.ALERJI, [c.ad], f"alerji metni tanınmadı: {parca}",
                     "okuma.alerjiler: etken, sınıf (ATC) ya da KÜB aşırı duyarlılıkla eşlenemedi",
                     [Eylem.KURAL_EKSIK],
                 ))  # fmt: skip
