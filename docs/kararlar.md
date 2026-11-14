@@ -123,3 +123,12 @@ Biçim (tezdeki kayıtla aynı):
   - "X ve Y" alerji öğesi yalnız bütün parçalar tanınırsa bölünür. Tanınmayan parça varsa öğenin tamamı KURAL_EKSIK verir. Olumsuzluk aranmaz (K67); "Penisilin ve sefalosporin alerjisi yok" yanlış KONTRENDİKASYON vermez.
   - Literatürdeki 4 kaynağı (Pisters 2010, Quan 2005, Inker 2021, Kondrak & Dorr 2006) kullanıcı bulup kaynak/literatur'e koyacak.
   - Push, Faz 3 durağında özet görüldükten sonra ayrıca onaylanır. Kart 1.1.d, 1.2.
+- **K75** (2026-11-14, kullanıcı) Faz 3 durağı kararları.
+  - Kimlik çözücü kombinasyon etken adlarını "ve", "+" ve "/" işaretlerinden bileşenlere böler; her bileşen ayrı bir kök olur. Kombinasyonun ATC kodu tek etkenin ATC kümesine karışmaz (202 etken adı; ör. AMLIPIN amlodipin + lisinopril). Kart 1.2.h.
+  - Metal tuzlarında (demir, kalsiyum, magnezyum, çinko vb.) alerjen tarafında tuz eki atılmaz, çünkü etken kısım metalin kendisidir. "Demir sülfat" alerjisi yalnız demir sülfatı tutar, demir sukrozu tutmaz; tanınmazsa KURAL_EKSIK olur (K74'ün istisnası).
+  - Virgülle ayrılmış alerji öğesine de K74'ün bölme kuralı uygulanır: bütün parçalar tanınırsa bölünür, tanınmayan parça varsa öğenin tamamı KURAL_EKSIK verir. Ayrı liste öğeleri bundan etkilenmez.
+  - ASPIRIN 500'ün boş etken alanı, ürünün KÜB ya da TİTCK kaydından alıntıyla elle düzeltilir; kaynakta yoksa yazılmaz, sorulur.
+  - BIOFLEKS DEKSTRAN 40 %5 DEKSTROZ'un etkeni KÜB'e göre dekstran + dekstroz olur. NEOVEN onaylı kayıttan çıkarılır ve tutarsız kalır; gerçek etkeni KÜB indirmesinden sonra sorulur.
+  - K74'ün "topikal M02AA NSAİİ sayılır" maddesi yalnız reçetedeki ürüne uygulanır. Alerjen yalnız topikal ya da kombinasyon kodluysa (ketoprofen, flurbiprofen vb.) K73 geçerlidir ve DEVRET verir.
+  - "KÜB farklı" elle tablosunun 117 ürünü (68 ad normalleştirme farkı, 49 ayrıştırıcı hatası; gerçek fark yok, ürün tutarlı) onaylandı. Tablonun tamamı onaylıdır: 55 ürün K73'le, 117 ürün K75'le.
+  - Push onaylandı: Faz 3 durağı, 152 commit.
