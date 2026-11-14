@@ -60,7 +60,7 @@
 ---
 
 ### [~] 📝 KART 1.2: Python Araç Katmanı (Tool Layer) — 🔄 DEVAM EDİYOR
-- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-14 akşam, PARK):** Faz 3 durağı yapıldı ve push edildi (`b26f71d`, `5a11f51`). 1.2.a-d, f, g, h, j DoD kanıtıyla [x] (`faz3-durak-kanit.md`). 1.2.e, k ve l, 1.2.i (8.4, antibiyogram) bitene kadar KISMİ; 8.4 başladı, yarım, `git stash` ile park edildi. Durak sonrası K75 kod commit'leri: kombinasyon etken adı bileşen köklerine bölünür (`52f1d68`), metal kökte alerjen tuz eki atılmaz (`4e8e3ca`), virgüllü alerji öğesine bölme kuralı (`9e36a26`). Bunlar bağımsız olarak İNCELENMEDİ ve push edilmedi. pytest 1.247 geçti, 1 xfail (Forziga); ruff temiz. Kart `[DONE]` olmaz: 1.1, 1.7 ve 1.2.i açık.
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-14 akşam, PARK):** Faz 3 durağı yapıldı ve push edildi (`b26f71d`, `5a11f51`). 1.2.a-d, f, g, h, j DoD kanıtıyla [x] (`faz3-durak-kanit.md`). 1.2.e, k ve l, 1.2.i (8.4, antibiyogram) bitene kadar KISMİ; 8.4 başladı, yarım, `git stash` ile park edildi. Durak sonrası K75 kod commit'leri: kombinasyon etken adı bileşen köklerine bölünür (`52f1d68`), metal kökte alerjen tuz eki atılmaz (`4e8e3ca`), virgüllü alerji öğesine bölme kuralı (`9e36a26`). Bunlar bağımsız olarak İNCELENMEDİ; kullanıcı onayıyla push edildi (2026-11-14). pytest 1.247 geçti, 1 xfail (Forziga); ruff temiz. Kart `[DONE]` olmaz: 1.1, 1.7 ve 1.2.i açık.
   - Geçmiş: `raporlar/epic1-kanit.md` §Kart 1.2 geçmiş
 - **Tez referansı:** §3.1 (çıkarım akışı, K25, K26), §3.2 (T1-T3 "Araç ne yapar"), §3.3 (değişmezlik b), §3.5 (araç çıktısı), §5.2 (saat kalemleri).
 - **Hedef:** Modelin yerine hesapları ve kural taramalarını yapan, kararı değil değerleri ve kuralı döndüren (K26) deterministik Python motorunu yazmak.
