@@ -595,8 +595,9 @@ _ALERJI_HAL_EKLERI = (
 # K75: etken kısım metalin kendisi olduğundan alerjen tarafında tuz eki atılmaz. Liste: _EK4E_TUZ'daki metal adları
 # (sodyum, potasyum, kalsiyum, magnezyum) ve K75'in andığı demir, çinko.
 _ALERJI_METAL_KOKLERI = frozenset({"demir", "cinko", "kalsiyum", "magnezyum", "sodyum", "potasyum"})
-_ALERJI_OGE_AYIRAC = re.compile(r",|;")
+_ALERJI_OGE_AYIRAC = re.compile(r";")
 _ALERJI_VE = re.compile(r"\s+ve\s+", re.IGNORECASE)
+_ALERJI_PARCA_AYIRAC = re.compile(r",|\s+ve\s+", re.IGNORECASE)
 
 
 def _alerji_bicimleri(sozcuk: str) -> list[str]:
@@ -627,11 +628,11 @@ def _alerji_adaylari(taban: KuralTabani, metin: str) -> list[tuple[str, list[str
 
     Araç olumsuzluk aramaz: olumsuz ifade taşıyan ("yok", "değil", "hayır", "(-)" vb.) ya da ad
     çıkarılamayan parçanın aday listesi boştur (tanınmayan, KURAL_EKSIK); sessizce atlanan parça yok.
-    ',' ve ';' öğeyi böler; "X ve Y" yalnız bütün parçalar tanınırsa bölünür, yoksa öğenin tamamı tanınmaz.
+    ';' öğeyi böler; "X ve Y" ve "X, Y" yalnız bütün parçalar tanınırsa bölünür, yoksa öğenin tamamı tanınmaz.
     """
     sonuc = []
     for oge in _ALERJI_OGE_AYIRAC.split(metin):
-        parcalar = [_alerji_parcasi(p) for p in _ALERJI_VE.split(oge)]
+        parcalar = [_alerji_parcasi(p) for p in _ALERJI_PARCA_AYIRAC.split(oge)]
         if len(parcalar) > 1 and not all(
             _alerji_parcasi_taninir(taban, a) for _, a in parcalar
         ):

@@ -1013,3 +1013,27 @@ def test_alerji_k75_demir_sulfat_gercek_urunde_kontrendikasyon_vermez(
     assert _gercek_alerji_eylemleri(taban, okuma_yap, "Demir sülfat", ilac) == [
         [Eylem.KURAL_EKSIK]
     ]
+
+
+# K75: virgülle ayrılmış alerji öğesine de K74 bölme kuralı uygulanır
+def test_alerji_k75_virgullu_oge_taninmayan_parca_tamami_kural_eksik(taban, okuma_yap):
+    assert _alerji_tum_eylemler(
+        taban, okuma_yap, ["Penisilin, sefalosporin alerjisi yok"]
+    ) == [[Eylem.KURAL_EKSIK]]
+
+
+def test_alerji_k75_virgullu_butun_parcalar_taninirsa_iki_sinif_kontrendikasyon(
+    taban, okuma_yap
+):
+    ilaclar = (("Largopen", 1000, 2), ("Cefaks", 500, 2))
+    assert _alerji_tum_eylemler(taban, okuma_yap, ["Penisilin, sefalosporin"], ilaclar) == [
+        [Eylem.KONTRENDIKASYON],
+        [Eylem.KONTRENDIKASYON],
+    ]
+
+
+def test_alerji_k75_ayri_liste_ogeleri_degismez(taban, okuma_yap):
+    assert _alerji_tum_eylemler(taban, okuma_yap, ["penisilin", "alerji yok"]) == [
+        [Eylem.KONTRENDIKASYON],
+        [Eylem.KURAL_EKSIK],
+    ]
