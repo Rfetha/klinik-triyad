@@ -531,24 +531,45 @@ def _alerji_bicimleri(sozcuk: str) -> list[str]:
     return bicimler
 
 
+_ALERJI_ISTISNA_ONEKLERI = ("disin", "haric", "harici", "baska", "digerleri")
+
+
 def _alerji_adaylari(metin: str) -> list[tuple[str, list[str]]]:
     """Alerji metni → (parça, aday alerjen adları) listesi; olumsuz ve boş parçalar atılır.
 
-    Parçalar "ve", ',' ve ';' ile bölünür. Parçanın SON sözcüğü "yok" ise (ve "var" yoksa) alerji
-    yoktur. "yok" başka yerdeyse ya da "var" ile birlikteyse belirsizdir; alerjen adı çıkarılamayan
-    parça da öyle: aday listesi boş döner (tanınmayan, KURAL_EKSIK).
+    Parçalar "ve", ',' ve ';' ile bölünür. Parçanın SON sözcüğü "yok" ise (ve "var" ya da istisna
+    sözcüğü: "dışında", "hariç", "başka" yoksa) o parçadaki alerji yoktur. İstisna sözcüğü varsa
+    ("Penisilin dışında alerjisi yok") kalan ad alerjendir. Son parça "alerji(si) yok" ile bitiyorsa
+    yüklem önceki parçalara da aittir ("A ve B alerjisi yok"); yüklemsiz liste ("A, B yok") belirsiz
+    olduğundan olumsuzluk yalnız son parçaya uygulanır (fail-safe: A alerjen sayılır).
+    "yok" başka yerdeyse, "var" ile birlikteyse ya da alerjen adı çıkarılamıyorsa aday listesi boş
+    döner (tanınmayan, KURAL_EKSIK).
     """
+    parcalar = [(p, normalize_ad(p).split()) for p in _ALERJI_AYIRAC.split(metin)]
+    parcalar = [(p, w) for p, w in parcalar if w]
+
+    def istisnali(w):
+        return any(x.startswith(_ALERJI_ISTISNA_ONEKLERI) for x in w)
+
+    def olumsuz(w):
+        return w[-1] == "yok" and "var" not in w and not istisnali(w)
+
+    ortak_yuklem = (
+        bool(parcalar)
+        and olumsuz(parcalar[-1][1])
+        and any(x.startswith("alerji") for x in parcalar[-1][1])
+        and not any("var" in w or "yok" in w or istisnali(w) for _, w in parcalar[:-1])
+    )
     sonuc = []
-    for parca in _ALERJI_AYIRAC.split(metin):
-        sozcukler = normalize_ad(parca).split()
-        if not sozcukler:
-            continue
-        if sozcukler[-1] == "yok" and "var" not in sozcukler:
+    for i, (parca, sozcukler) in enumerate(parcalar):
+        if olumsuz(sozcukler) or (ortak_yuklem and i < len(parcalar) - 1):
             continue
         adlar = [
-            w for w in sozcukler if w != "var" and not w.startswith(_ALERJI_EK_ONEKLERI)
-        ]
-        if "yok" in adlar or not adlar:
+            w for w in sozcukler
+            if w not in ("var", "yok")
+            and not w.startswith(_ALERJI_EK_ONEKLERI + _ALERJI_ISTISNA_ONEKLERI)
+        ]  # fmt: skip
+        if ("yok" in sozcukler and not istisnali(sozcukler)) or not adlar:
             sonuc.append((parca.strip(), []))
             continue
         # normalize_ad "beta-laktam" yazımını "beta laktam" yapar; "betalaktam" ayrı anahtardır (_ALERJI_SINIF_ATC)
