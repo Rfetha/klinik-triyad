@@ -1,0 +1,91 @@
+"""Kimlik çözümü: okunan ilaç adı → etken(ler) + ATC + günlük doz aralığı (SOZLUK: kimlik çözümü, D5, K60)."""
+
+from math import inf
+
+from rxlab.arac.cozum import Cozum
+from rxlab.arac.taban import KuralTabani
+from rxlab.metin import normalize_ad
+from rxlab.sozlesme.arac_cikti import Bulgu
+from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from rxlab.sozlesme.ilac_kimlik import Urun
+from rxlab.sozlesme.okuma import IlacOkumasi
+
+_KAYNAK = "kural/ilac_kimlik.json (ilaclardb)"
+
+
+class KimlikCozucu:
+    def __init__(self, taban: KuralTabani):
+        self._taban = taban
+        self._urunler = taban.ilac_kimlik.urunler
+        self._bilinen = taban.kub_etkenleri()
+
+    def _kok(self, ham_etken: str) -> str:
+        """'metformin hcl' → 'metformin': en uzun sözcük öneki bilinen KÜB etkeniyse o."""
+        sozcukler = normalize_ad(ham_etken).split()
+        for i in range(len(sozcukler), 0, -1):
+            if (aday := " ".join(sozcukler[:i])) in self._bilinen:
+                return aday
+        return " ".join(sozcukler)
+
+    def _atc_etkenler(self, urun: Urun) -> tuple[str, tuple[str, ...]]:
+        """Onaylı düzeltme varsa düzeltilmiş (atc, etken kökleri) (K60)."""
+        if (d := self._taban.duzeltme(urun.barkod)) is not None:
+            return d.atc, tuple(self._kok(e) for e in d.etkenler)
+        return urun.atc, tuple(self._kok(e) for e in urun.etkenler)
+
+    def _adaylar(self, ad: str) -> list[Urun]:
+        tam = [u for u in self._urunler if u.ad_normal == ad]
+        if tam:
+            return tam
+        onek = [u for u in self._urunler if u.ad_normal.startswith(ad + " ")]
+        if onek:
+            return onek
+        return [
+            u for u in self._urunler
+            if len(u.etkenler) == 1 and self._kok(u.etkenler[0]) == ad
+        ]  # fmt: skip
+
+    def coz(self, ilac: IlacOkumasi) -> Cozum:
+        ad = normalize_ad(ilac.ad)
+        adaylar = self._adaylar(ad) if ad else []
+        doz_alt, doz_ust, doz_eksik = _gunluk_doz(ilac, adaylar)
+
+        def cozum(neden, etkenler=(), atc=None) -> Cozum:
+            bulgular = () if neden is None else (_kimlik_bulgusu(ilac.ad, neden),)
+            return Cozum(ilac.ad, etkenler, atc, doz_alt, doz_ust, doz_eksik, bulgular)
+
+        if not adaylar:
+            return cozum("ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)")
+        if any(self._taban.onaysiz_tutarsiz_mi(u.barkod) for u in adaylar):
+            return cozum("K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi")
+        cifter = {self._atc_etkenler(u) for u in adaylar}
+        if len(cifter) > 1:
+            return cozum(f"ilaç adı belirsiz: ATC {sorted({a for a, _ in cifter})}")
+        ((atc, kokler),) = cifter
+        if not kokler:
+            return cozum("etken yok (ilaclardb etken alanı boş, K55); ATC var", atc=atc)
+        return cozum(None, kokler, atc)
+
+
+def _kimlik_bulgusu(ad: str, neden: str) -> Bulgu:
+    return Bulgu(
+        kontrol=KontrolTuru.KIMLIK, ilaclar=[ad], kural=neden, kaynak=_KAYNAK,
+        eylem_kumesi=[Eylem.KURAL_EKSIK], eksik_alanlar=[],
+    )  # fmt: skip
+
+
+def _gunluk_doz(
+    ilac: IlacOkumasi, adaylar: list[Urun]
+) -> tuple[float, float, tuple[str, ...]]:
+    """(alt, ust, eksik alanlar). kez yoksa üst sınır sonsuz: doz × 1 alt sınırdır."""
+    eksik: list[str] = []
+    if ilac.doz_mg is not None:
+        dozlar = [ilac.doz_mg]
+    else:
+        dozlar = [u.guc_mg for u in adaylar if u.guc_mg is not None]
+        eksik.append("doz_mg")
+    if not dozlar:
+        return 0.0, inf, tuple(eksik)
+    if ilac.kez_gun is None:
+        return min(dozlar), inf, (*eksik, "kez_gun")
+    return min(dozlar) * ilac.kez_gun, max(dozlar) * ilac.kez_gun, tuple(eksik)

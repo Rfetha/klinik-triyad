@@ -1,0 +1,148 @@
+import json
+import shutil
+from math import inf
+from types import SimpleNamespace
+
+import pytest
+
+from rxlab.arac.kimlik import KimlikCozucu
+from rxlab.arac.taban import KuralTabani
+from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from rxlab.sozlesme.okuma import IlacOkumasi
+
+from .conftest import KOK
+
+ZORUNLU = ("ilac_kimlik.json", "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json")
+UST = {"kaynak": "test", "kural_surum_tarihi": "2026-11-14", "gecerlilik_son": None}
+# Gerçek ilaclardb satırı: A10BK01 (dapagliflozin) ATC'li ama etken alanı "Flurbiprofen" (K60 tutarsızlığı)
+FORZIGA_BARKOD = 8699786092730
+
+
+@pytest.fixture(scope="module")
+def cozucu(taban_ornek):
+    return KimlikCozucu(taban_ornek)
+
+
+def _coz(cozucu, ad, doz=None, kez=None):
+    return cozucu.coz(IlacOkumasi(ad=ad, doz_mg=doz, kez_gun=kez))
+
+
+def _taban(tmp_path, tutarsiz=(), duzeltme=()):
+    for ad in ZORUNLU:
+        shutil.copy(KOK / "kural" / ad, tmp_path / ad)
+    if tutarsiz:
+        belge = {
+            "ust": {"tablo": "ilac_tutarlilik", **UST},
+            "sayim": {"tutarli": 0, "tutarsiz": len(tutarsiz), "belirsiz": 0, "denetlenmedi": 0},
+            "denetlenmedi_nedenleri": {},
+            "tutarsiz": [
+                {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Flurbiprofen"],
+                 "who_adi": "dapagliflozin", "neden": "hic_eslesme"}
+                for b in tutarsiz
+            ],
+            "belirsiz": [],
+        }  # fmt: skip
+        (tmp_path / "ilac_tutarlilik.json").write_text(
+            json.dumps(belge), encoding="utf-8"
+        )
+    if duzeltme:
+        belge = {
+            "ust": {"tablo": "ilac_duzeltme_elle", **UST},
+            "onay_tarihi": "2026-11-14",
+            "duzeltmeler": [
+                {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Dapagliflozin"],
+                 "gerekce": "test"}
+                for b in duzeltme
+            ],
+        }  # fmt: skip
+        (tmp_path / "ilac_duzeltme_elle.json").write_text(
+            json.dumps(belge), encoding="utf-8"
+        )
+    return KuralTabani.yukle(
+        tmp_path,
+        KOK / "sema" / "ornekler" / "kub.metformin.json",
+        KOK / "sema" / "ornekler" / "sinif_etken.ornek.json",
+    )
+
+
+def test_coz_glifor_metformin_a10ba02(cozucu):
+    c = _coz(cozucu, "Glifor", 1000, 2)
+    assert (c.etkenler, c.atc, c.bulgular) == (("metformin",), "A10BA02", ())
+    assert (c.doz_alt, c.doz_ust) == (2000, 2000)
+
+
+def test_coz_arveles_deksketoprofen_m01ae17_k54(cozucu):
+    c = _coz(cozucu, "Arveles", 25, 2)
+    assert (c.etkenler, c.atc) == (("deksketoprofen trometamol",), "M01AE17")
+
+
+def test_coz_beloc_sozcuk_oneki_ile_metoprolol(cozucu):
+    c = _coz(cozucu, "Beloc", 50, 1)
+    assert c.atc == "C07AB02" and c.etkenler == ("metoprolol tartarat",)
+
+
+def test_coz_etken_adi_kolsisin_ve_klaritromisin(cozucu):
+    assert _coz(cozucu, "Kolşisin", 0.5, 2).atc == "M04AC01"
+    assert _coz(cozucu, "Klaritromisin", 500, 2).atc == "J01FA09"
+
+
+def test_coz_etken_adi_kok_bilinen_kub_etkeninden_bulunur(kimlik_tablosu):
+    taban = SimpleNamespace(
+        ilac_kimlik=kimlik_tablosu,
+        kub_etkenleri=lambda: frozenset({"verapamil", "metformin"}),
+        duzeltme=lambda _: None,
+        onaysiz_tutarsiz_mi=lambda _: False,
+    )
+    c = _coz(KimlikCozucu(taban), "Metformin")
+    assert c.etkenler == ("metformin",) and c.atc == "A10BA02"
+    # etken adıyla ATC belirsiz: C08DA01 ve kombinasyon C09BB10
+    v = _coz(KimlikCozucu(taban), "Verapamil", 120, 2)
+    assert v.etkenler == () and v.atc is None
+    assert v.bulgular[0].kontrol is KontrolTuru.KIMLIK
+    assert v.bulgular[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+def test_coz_largopen_etken_elle_atc_ile_amoksisilin_j01ca04_k55(cozucu):
+    c = _coz(cozucu, "Largopen", 1000, 2)
+    assert (c.etkenler, c.atc, c.bulgular) == (("amoksisilin",), "J01CA04", ())
+
+
+def test_coz_bilinmeyen_ad_kimlik_bulgusu_doner(cozucu):
+    c = _coz(cozucu, "Zzyxqol")
+    assert c.atc is None and c.bulgular[0].kontrol is KontrolTuru.KIMLIK
+    assert c.bulgular[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+def test_coz_yakin_yazim_cozulmez_bulanik_esleme_yok(cozucu):
+    assert _coz(cozucu, "Glifr").atc is None
+
+
+def test_coz_doz_yok_urun_gucleri_ve_kez_bir_aralik_verir(cozucu):
+    c = _coz(cozucu, "Neurontin", None, 1)
+    assert c.doz_eksik == ("doz_mg",) and 0 < c.doz_alt <= c.doz_ust < inf
+
+
+def test_coz_kez_yok_ust_sinir_sonsuz_ve_eksik_kez(cozucu):
+    c = _coz(cozucu, "Glifor", 1000, None)
+    assert (c.doz_alt, c.doz_ust, c.doz_eksik) == (1000, inf, ("kez_gun",))
+    assert c.kimlik.gunluk_doz_mg is None
+
+
+def test_coz_forziga_duzeltmesiz_tutarsiz_onay_bekler_kimlik_bulgusu(tmp_path):
+    c = _coz(
+        KimlikCozucu(_taban(tmp_path, tutarsiz=[FORZIGA_BARKOD])), "Forziga", 10, 1
+    )
+    assert c.etkenler == () and c.atc is None
+    assert c.bulgular[0].kontrol is KontrolTuru.KIMLIK
+    assert "K60 onay bekleyen tutarsızlık" in c.bulgular[0].kural
+
+
+def test_coz_forziga_onayli_duzeltmeyle_dapagliflozin_a10bk01(tmp_path):
+    taban = _taban(tmp_path, tutarsiz=[FORZIGA_BARKOD], duzeltme=[FORZIGA_BARKOD])
+    c = _coz(KimlikCozucu(taban), "Forziga", 10, 1)
+    assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
+
+
+def test_coz_forziga_tutarsizlik_dosyasi_yoksa_ilaclardb_degeriyle_cozulur(tmp_path):
+    c = _coz(KimlikCozucu(_taban(tmp_path)), "Forziga", 10, 1)
+    assert c.atc == "A10BK01" and c.etkenler == ("flurbiprofen",) and not c.bulgular
