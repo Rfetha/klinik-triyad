@@ -103,3 +103,23 @@ Biçim (tezdeki kayıtla aynı):
   - 2.8 bölüm I-a: KÜB ile bulunan 45 gerçek etken hatası onaylandı. Etken listesi KÜB "Etkin madde" alıntısından temiz INN adlarıyla yazılır; ayrıştırıcının kirli çıktısı kullanılmaz.
   - Ön-ilaç ya da ester adı yanlış yazılmış 10 ürün (SUSTANON, TESROJECT, MOFECEPT, FOSEMAZON, DIPROSPAN, DIPROVER, ARTROPAN vb.) gerçek hata grubuna taşınır (45 → 55) ve KÜB'deki doğru ester adıyla düzeltilir.
   - 2.8 bölüm H (kub_etken 31) ile C ve F4 gruplarında ATC kodu, ürünün KÜB 5.1 bölümündeki ATC koduyla karşılaştırılır. ilaclardb, KÜB ve WHO üçünün uyuştuğu ürünler toplu onaya, uyuşmayanlar tek tek kullanıcıya gelir. Kart 1.1.d, 1.2.h.
+- **K74** (2026-11-14, kullanıcı) 2.8 onay oturumu (2) ve alerji incelemesi.
+  - 2.8 ATC uyuşmazlıkları (task-2.8-atc-kub.md):
+    - TENORETIC ×4 C07CB03 alır (KÜB; klortalidon WHO'da tiyazid değil).
+    - Etofenamat IM ürünleri (FLEXO ve KÜB'süz 7 ürün) M01AG ile M02AA06'yı birlikte taşır. M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını tutar (K72 "herhangi biri").
+    - KARBIDOZ B05XA02 alır (KÜB); IECILLINE ×2 J01CE01 alır (KÜB).
+    - MESIGYNA G03AA grup kodunda kalır. KÜB'ün G03AA05'i WHO'da etinilestradiol kombinasyonudur, üründe estradiol valerat vardır.
+    - ELREXFIO ×2 L01FX32 alır ve etkeni elranatamab olur (WHO ve KÜB aynı).
+    - APRANAX PLUS N02AJ09'da kalır.
+    - İki kaynağın uyuştuğu grup kodları kabul edilir ve "yalnız grup kodu" diye işaretlenir: BROKSIN R03CK, CANEPHRON G04BX, MAGNEZINC ve ZINOMAG A12C, TELMODIP PLUS ×2 C09DX, NEOVEN C05B.
+  - Üç kaynakta (ilaclardb, KÜB 5.1, WHO) aynı ATC'yi taşıyan 29 ürün toplu onaylandı.
+  - Ad ve sınıf eşlemeleri eklenir:
+    - Karbidopa, benserazid gibi dekarboksilaz inhibitörü sayılır (N04BA02).
+    - Fosaprepitant → aprepitant; mikofenolat mofetil → mikofenolik asit (ön-ilaç; K67 kolistimetat emsali).
+    - DOPADEX SR ×2, FOSEMAZON ve MOFECEPT ×2 ardından KÜB etkeniyle yazılır.
+  - Elle kayıtlardaki kirli etken adları temizlenir: hidrat eki, çift boşluk, birleşik ad ("Dekstran 70 ve hipromelloz" bölünür). Yazım KÜB'e uyar: "betametazon dipropionat". Etken kısım değişmez.
+  - Alerjen tarafındaki tuz ya da ester eki de atılır: "diklofenak sodyum" alerjisi diklofenak alerjisidir. Ürün tarafıyla aynı tuz sözlüğü kullanılır (K72'nin ters yönü).
+  - NSAİİ çapraz UYAR ürün kodu yerine her bileşen etkenin kendi ATC'sine bakar. Kombinasyonun NSAİİ bileşeni (APRANAX PLUS naproksen) UYAR verir. Topikal M02AA ve salisilatlar (N02BA, ör. diflunisal) NSAİİ sayılır.
+  - "X ve Y" alerji öğesi yalnız bütün parçalar tanınırsa bölünür. Tanınmayan parça varsa öğenin tamamı KURAL_EKSIK verir. Olumsuzluk aranmaz (K67); "Penisilin ve sefalosporin alerjisi yok" yanlış KONTRENDİKASYON vermez.
+  - Literatürdeki 4 kaynağı (Pisters 2010, Quan 2005, Inker 2021, Kondrak & Dorr 2006) kullanıcı bulup kaynak/literatur'e koyacak.
+  - Push, Faz 3 durağında özet görüldükten sonra ayrıca onaylanır. Kart 1.1.d, 1.2.
