@@ -121,3 +121,41 @@ def test_ek4d_ek4dde_olmayan_ilac_bulgu_uretmez(taban, okuma_yap):
 
 def test_ek4d_atc_bagi_olan_ama_kimligi_cozulmeyen_ilac_bulgu_uretmez(taban, okuma_yap):
     assert _ek4d(taban, okuma_yap([("Bilinmeyenilac", 1, 1)])) == []
+
+
+def test_ek4d_icd_yazili_serbest_metin_tani_yok_sayilir_k65(taban, okuma_yap):
+    o = okuma_yap([("Glifor", 1000, 2)], tani=["Hipertansiyon"], tani_icd10=["I10"])
+    (b,) = _ek4d(taban, o)
+    assert b.eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ] and b.eksik_alanlar == []
+
+
+def test_ek4d_icd_yazili_eslesmeyen_kisaltma_sahte_sor_uretmez_k65(taban, okuma_yap):
+    o = okuma_yap([("Glifor", 1000, 2)], tani=["Tip 2 DM"], tani_icd10=["I10"])
+    assert _ek4d(taban, o)[0].eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ]
+
+
+def test_ek4d_icd_bos_serbest_metin_yolu_k28_eskisi_gibi(taban, okuma_yap):
+    o = okuma_yap([("Glifor", 1000, 2)], tani=["Hipertansiyon"])
+    (b,) = _ek4d(taban, o)
+    assert b.eksik_alanlar == ["tani_icd10"]
+
+
+def test_ek4d_kucuk_harfli_icd_buyutulur(taban, okuma_yap):
+    o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=["e11"])
+    assert _ek4d(taban, o)[0].eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4d_bicimi_gecersiz_icd_cokmez_eslenemeyen_tani_sor(taban, okuma_yap):
+    # "E119" noktasız yazım: tezde/kararlarda yok, geçersiz sayılır (kullanıcıya soru)
+    for kod in ("E119", "xyz", ""):
+        o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[kod])
+        (b,) = _ek4d(taban, o)
+        assert set(b.eylem_kumesi) == {Eylem.UYGUN, Eylem.MEVZUAT_UYUMSUZ}, kod
+        assert b.eksik_alanlar == ["tani_icd10"]
+
+
+def test_tani_adaylari_ayni_adli_butun_ek4d_kodlari_aday_olur(taban, okuma_yap):
+    from rxlab.arac.kural_engine import _tani_adaylari
+
+    o = okuma_yap(tani=["Nefritik sendrom, tanımlanmamış"])
+    assert set(_tani_adaylari(taban, o)["tani_0"]) >= {"N05", "N05.9"}

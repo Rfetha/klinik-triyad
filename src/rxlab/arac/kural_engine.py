@@ -277,20 +277,37 @@ def lab_bulgulari(
 _KAPSAR, _KAPSAMAZ = "kapsar", "kapsamaz"  # bilinmeyen tanının iki temsilcisi
 
 
+_ICD_BICIMI = re.compile(r"[A-Z]\d{2}(\.\d{1,2})?")
+
+
 def _tani_adaylari(taban: KuralTabani, okuma: Okuma) -> dict[str, list[str]]:
-    """Tanı başına aday ICD kodları. Kesin kod ve EK-4/D adıyla tam eşleşme tek adaylıdır (K28)."""
-    adaylar = {f"icd_{i}": [kod] for i, kod in enumerate(okuma.tani_icd10)}
+    """Tanı başına aday ICD kodları.
+
+    ICD yazılıysa yalnız ICD esas alınır (K65); biçimi geçersiz kod eşlenemeyen tanıdır (sınırda
+    büyük harfe çevrilir, noktasız "E119" geçersiz sayılır). ICD yoksa serbest metin K28 ile:
+    EK-4/D adıyla tam eşleşme (aynı adlı bütün kodlar) ya da yakın ad; eşleşmezse bilinmeyen tanı.
+    """
+    if okuma.tani_icd10:
+        return {
+            f"icd_{i}": [kod] if _ICD_BICIMI.fullmatch(kod := ham.strip().upper()) else [_KAPSAR, _KAPSAMAZ]
+            for i, ham in enumerate(okuma.tani_icd10)
+        }  # fmt: skip
     ad_kod: dict[str, list[str]] = {}
     for s in taban.ek4d.satirlar:
         if s.icd:
             ad_kod.setdefault(normalize_ad(s.ad), []).append(s.icd)
+    adaylar = {}
     for i, metin in enumerate(okuma.tani):
         n = normalize_ad(metin)
         if n in ad_kod:
-            adaylar[f"tani_{i}"] = ad_kod[n][:1]
+            adaylar[f"tani_{i}"] = ad_kod[n]
         else:
+            # cutoff=0.8, n=5: tezde belirtilmemiş (K28 yalnız difflib der); değeri değiştirme
             yakin = difflib.get_close_matches(n, ad_kod, n=5, cutoff=0.8)
-            adaylar[f"tani_{i}"] = [ad_kod[y][0] for y in yakin] or [_KAPSAR, _KAPSAMAZ]
+            adaylar[f"tani_{i}"] = [k for y in yakin for k in ad_kod[y]] or [
+                _KAPSAR,
+                _KAPSAMAZ,
+            ]
     return adaylar or {"tani_yok": [_KAPSAR, _KAPSAMAZ]}
 
 
