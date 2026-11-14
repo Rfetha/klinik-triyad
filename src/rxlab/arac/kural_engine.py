@@ -207,37 +207,48 @@ def _lab_olcumleri(taban: KuralTabani, okuma: Okuma) -> list[_LabOlcumu]:
 
 
 def lab_isaretleri(taban: KuralTabani, okuma: Okuma) -> list[LabIsareti]:
-    """Özarda referans aralığı dışındaki değerler (K39). Cinsiyet bilinmiyorsa aralık dışı = tüm adayların dışı."""
+    """Özarda referans aralığı dışındaki değerler (K39).
+
+    Cinsiyet bilinmiyorsa değer hiçbir adayın aralığında değilse işaretlenir; iki cinsiyet
+    aralığı ayrıksa aradaki boşluk da işarettir (en yakın aralığa göre DUSUK/YUKSEK).
+    """
     isaretler = []
     for o in _lab_olcumleri(taban, okuma):
-        if o.deger is None:
+        if o.deger is None or any(a <= o.deger <= u for a, u in o.satirlar):
             continue
-        alt, ust = min(a for a, _ in o.satirlar), max(u for _, u in o.satirlar)
-        if o.deger < alt or o.deger > ust:
-            isaretler.append(LabIsareti(
-                test=o.kod, deger=o.deger, birim=o.birim,
-                durum="DUSUK" if o.deger < alt else "YUKSEK", alt_sinir=alt, ust_sinir=ust,
-            ))  # fmt: skip
+        alt, ust = min(
+            o.satirlar, key=lambda r: min(abs(o.deger - r[0]), abs(o.deger - r[1]))
+        )
+        isaretler.append(LabIsareti(
+            test=o.kod, deger=o.deger, birim=o.birim,
+            durum="DUSUK" if o.deger < alt else "YUKSEK", alt_sinir=alt, ust_sinir=ust,
+        ))  # fmt: skip
     return isaretler
 
 
 def lab_bulgulari(
     taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
 ) -> list[Bulgu]:
-    """Çevrilemeyen birim LAB KURAL_EKSIK'tir (sessiz geçilmez); KÜB'de eşiği olmayan test bulgu üretmez (K39)."""
+    """KÜB'de eşiği olmayan test bulgu üretmez (K39). Birimi çevrilemeyen değer, yalnız reçetedeki
+    bir etkenin KÜB kuralı o testi kullanıyorsa LAB KURAL_EKSIK olur.
+
+    Ö7/K59-7: spironolakton "K > ÜSN" yorumu fikstürdedir; bant [alt, ust) olduğundan K = ÜSN
+    (oran tam 1,0) da kuralı uygular (KONTRENDIKASYON). KÜB "> 3 × ÜSN" yazan kuralda da tam
+    3,0 × ÜSN uygulanır; sınır değeri yorumu kullanıcı onayına bağlıdır.
+    """
     bulgular = []
     for o in _lab_olcumleri(taban, okuma):
-        if o.deger is None:
-            bulgular.append(_bulgu(
-                KontrolTuru.LAB, [], f"{o.test}: birim çevrilemedi", "kural/ozarda.json",
-                [Eylem.KURAL_EKSIK],
-            ))  # fmt: skip
-            continue
         for c in cozumler:
             for etken in c.etkenler:
                 kural = taban.kub_kurali(etken)
                 bantlar = [k for k in kural.lab if k.olcu == o.kod] if kural else []
                 if not bantlar:
+                    continue
+                if o.deger is None:
+                    bulgular.append(_bulgu(
+                        KontrolTuru.LAB, [etken], f"{o.test}: birim çevrilemedi",
+                        "kural/ozarda.json", [Eylem.KURAL_EKSIK],
+                    ))  # fmt: skip
                     continue
                 # ÜSN cinsiyet adayına göre değişir; usn_kati olmayan kuralda değer olduğu gibi
                 usnler = (
