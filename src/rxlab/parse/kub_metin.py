@@ -99,6 +99,8 @@ _BOLUM2 = re.compile(
 )
 _ETKIN = re.compile(r"etk[ie]n\s+madde", re.IGNORECASE)
 _BLOK_SONU = re.compile(r"yard\S{0,3}c\S?\s+madde|3\.?\s*farmas", re.IGNORECASE)
+# Why: "Yardımcı madde" başlığı metinden düşmüşse ("Etkin madde: ... / (ler): ...") yetim "(ler):" bloğu bitirir
+_YETIM_ETIKET = re.compile(r"\n\s*\(ler\)\s*:")
 _ETIKET_MESAFE = 400
 _BASLIK_YOK_MESAFE = 6000
 _BIRIM = (
@@ -293,7 +295,11 @@ def _ham_blok(metin):
             return EtkinMaddeBulunamadi("Bölüm 2 başlığı ve Etkin madde etiketi yok")
         bas = e.end()
     son = _BLOK_SONU.search(katli, bas)
-    return metin[bas : son.start() if son else bas + 1500], bool(e)
+    yetim = _YETIM_ETIKET.search(
+        katli, bas + len(katli[bas:]) - len(katli[bas:].lstrip()) + 1
+    )
+    uc = min((m.start() for m in (son, yetim) if m), default=bas + 1500)
+    return metin[bas:uc], bool(e)
 
 
 def _adlari_ayikla(blok, etiketli):

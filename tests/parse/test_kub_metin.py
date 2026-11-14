@@ -382,3 +382,13 @@ def test_kub_etkin_maddeler_atc_satiri_olmayan_biyolojik_metin_isareti_kanit_dis
     satir,
 ):
     assert isinstance(kub_etkin_maddeler(_bolum_2(satir)), EtkinMaddeKanitDisi)
+
+
+def test_kub_etkin_maddeler_yardimci_madde_basligi_bozuksa_yetim_etiketten_sonrasi_alinmaz():
+    # Bölüm 3 başlığı da yok: blok, yetim "(ler):" etiketinden sonra 4.2 metnine taşmamalı
+    metin = (
+        "2. KALİTATİF VE KANTİTATİF BİLEŞİM\nEtkin madde:\nHer flakonda 59,88 mg foomolol\n \n"
+        "(ler):\nSodyum sitrat tamponu (pH7) 30 mg\n\n3.\nBeyaz toz\n"
+        "4.2 Pozoloji\nTetanoz immünglobülin tedavisine ek olarak 100 IU\n"
+    )
+    assert kub_etkin_maddeler(metin) == ["foomolol"]
