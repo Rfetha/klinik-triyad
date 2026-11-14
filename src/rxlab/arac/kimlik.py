@@ -1,5 +1,6 @@
 """Kimlik çözümü: okunan ilaç adı → etken(ler) + ATC + günlük doz aralığı (SOZLUK: kimlik çözümü, D5, K60)."""
 
+import re
 from math import inf
 
 from rxlab.arac.cozum import Cozum
@@ -10,6 +11,7 @@ from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
 from rxlab.sozlesme.ilac_kimlik import Urun
 from rxlab.sozlesme.okuma import IlacOkumasi
 
+_BILESEN_AYIRAC = re.compile(r"\s+ve\s+|\+|/", re.IGNORECASE)
 _KAYNAK = "kural/ilac_kimlik.json (ilaclardb)"
 
 
@@ -27,11 +29,18 @@ class KimlikCozucu:
                 return aday
         return " ".join(sozcukler)
 
+    def _kokler(self, ham_etken: str) -> tuple[str, ...]:
+        """Kombinasyon adını 've', '+', '/' sınırında bileşenlere böler; her bileşen ayrı kök (K75).
+
+        Bölme normalize_ad'dan önce yapılır: normalize noktalamayı atar.
+        """
+        return tuple(self._kok(b) for b in _BILESEN_AYIRAC.split(ham_etken) if b.strip())
+
     def _atc_etkenler(self, urun: Urun) -> tuple[str, tuple[str, ...]]:
         """Onaylı düzeltme varsa düzeltilmiş (atc, etken kökleri) (K60)."""
         if (d := self._taban.duzeltme(urun.barkod)) is not None:
-            return d.atc, tuple(self._kok(e) for e in d.etkenler)
-        return urun.atc, tuple(self._kok(e) for e in urun.etkenler)
+            return d.atc, tuple(k for e in d.etkenler for k in self._kokler(e))
+        return urun.atc, tuple(k for e in urun.etkenler for k in self._kokler(e))
 
     def _ek_atc(self, urun: Urun) -> tuple[str, ...]:
         """Onaylı düzeltmenin ek ATC kodları (K74); düzeltme yoksa boş."""

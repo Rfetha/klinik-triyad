@@ -283,3 +283,30 @@ def test_coz_k74_tenoretic_c07cb03(taban):
 def test_duzeltme_k74_grup_kodu_okunur_ve_araca_davranis_eklemez(taban):
     d = taban.duzeltme(8697927014498)  # TELMODIP PLUS: C09DX grup kodu
     assert d.grup_kodu is True and d.atc == "C09DX"
+
+
+# K75: kombinasyon etken adı bileşenlere bölünür; kombinasyon ATC'si tek etkene karışmaz
+def test_atc_kumesi_k75_kombinasyon_kodu_tek_etkene_karismaz(taban):
+    # AMLIPIN 8680199094190: amlodipin + lisinopril, C09BB03
+    assert "C09BB03" not in KimlikCozucu(taban).atc_kumesi("amlodipin")
+
+
+def test_coz_k75_amlipin_iki_bilesen_koku(taban):
+    c = _coz(KimlikCozucu(taban), "Amlipin", 5, 1)
+    assert c.etkenler == ("amlodipin besilat", "lisinopril dihidrat") and c.atc == "C09BB03"
+
+
+@pytest.mark.parametrize(
+    ("ham", "beklenen"),
+    [
+        ("Amlodipin Besilat/lisinopril Dihidrat", ("amlodipin besilat", "lisinopril dihidrat")),
+        ("Empagliflozin / Metformin Hidroklorür", ("empagliflozin", "metformin")),
+        ("didrogesteron ve östrojen", ("didrogesteron", "ostrojen")),
+        ("a + b", ("a", "b")),
+        # "ve" sözcük sınırında bölünür: Veris, Vera gibi sözcük içi/başı "ve" bölmez
+        ("Primula Veris L. ve Primula Elatior", ("primula veris l", "primula elatior")),
+        ("Veratrin", ("veratrin",)),
+    ],
+)
+def test_kokler_k75_ve_arti_egik_cizgi_sozcuk_sinirinda_boler(taban, ham, beklenen):
+    assert KimlikCozucu(taban)._kokler(ham) == beklenen
