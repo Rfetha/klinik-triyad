@@ -322,6 +322,11 @@ YONTEM_KISAYOLLARI = (
     # formu (ayrı INN, aynı ATC J01XB01); WHO sayfası colistimethate'i anmaz. Dayanan ürünler çıktıda
     # `kisayola_dayanan` ve `tutarli_kanit["kisayol:kolistimetat"]` ile görünür.
     (r"kolistimetat", "colistin"),
+    # K74 (2026-11-14, kullanıcı onayı): ön-ilaçlar aktif forma iner (K67 emsali). Fosaprepitant
+    # aprepitant'ın IV ön-ilacı (WHO A04AD12 aprepitant), mikofenolat mofetil mikofenolik asidin
+    # (WHO L04AA06 mycophenolic acid). Dayanan ürünler `kisayola_dayanan` ve `tutarli_kanit`ta görünür.
+    (r"fosaprepitant", "aprepitant"),
+    (r"mikofenolat mofetil", "mikofenolik asit"),
 )
 
 # Çok sözcüklü sınıf ifadeleri tek jetona iner (WHO adı "X and beta-lactamase inhibitor")
@@ -373,8 +378,8 @@ _SINIF_UYELERI_HAM = {
         "clavulanic acid",
         "klavulanat",
     ],
-    # K68: benserazid (WHO N04BA02 sınıf adı). Karbidopa K68 kapsamında değildir.
-    "decarboxylaseinhibitor": ["benserazide"],
+    # K68: benserazid, K74 (kullanıcı onayı): karbidopa (WHO N04BA02 sınıf adı)
+    "decarboxylaseinhibitor": ["benserazide", "carbidopa"],
 }
 
 # Tuz değil etkenin biçimini değiştiren sözcükler: ürün adında olup WHO adında yoksa uyum olmaz
@@ -618,9 +623,11 @@ def denetle(
                 kaydet = kub_kanit.durum == "farkli" or (
                     kub_kanit.durum == "esit" and kub_kanit.kardes
                 )
-                if (
+                if kub_kanit.durum == "farkli" and elle_karar is None:
+                    # K71: sınıflanıp onaylanana kadar tutarsız (onay bekliyor); sessizce tutarlı kalmaz
+                    sinif, neden, kanit = "tutarsiz", "kub_farkli_siniflanmamis", "kub"
+                elif (
                     kub_kanit.durum == "farkli"
-                    and elle_karar
                     and elle_karar.sinif == "gercek_etken_hatasi"
                 ):
                     sinif, neden, kanit = "tutarsiz", "kub_etken_farkli", "kub"
@@ -723,4 +730,6 @@ if __name__ == "__main__":
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
+    bekleyen = sum(u.neden == "kub_farkli_siniflanmamis" for u in tablo.tutarsiz)
     print(tablo.sayim, tablo.denetlenmedi_nedenleri, f"kub_kaniti: {tablo.kub_kaniti}")
+    print(f"KÜB farklı, elle tabloda yok (onay bekliyor): {bekleyen}")

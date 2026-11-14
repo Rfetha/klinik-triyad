@@ -861,3 +861,31 @@ def test_denetle_who_grup_kodu_gecerli_atc_onerisinde_isaretlenir():
     assert [(o.durum, o.grup_adi) for o in t.atc_onerileri] == [
         ("who_grup_kodu_gecerli", "iron, parenteral preparations")
     ]
+
+
+# K74: karbidopa dekarboksilaz inhibitörü; ön-ilaç adları yöntem kısayolu
+def test_siniflandir_k74_karbidopa_dekarboksilaz_inhibitoru_uyesi_tutarli():
+    who = "levodopa and decarboxylase inhibitor"
+    assert siniflandir(["Levodopa", "Karbidopa"], who) == ("tutarli", "")
+    assert siniflandir(["Levodopa", "Klavulanik Asit"], who)[0] != "tutarli"
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who", "kisayol"),
+    [
+        (["Fosaprepitant Dimeglumin"], "aprepitant", "fosaprepitant"),
+        (["Mikofenolat Mofetil"], "mycophenolic acid", "mikofenolat mofetil"),
+    ],
+)
+def test_siniflandir_k74_on_ilac_kisayolu_tutarli_ve_isaretlenir(
+    etkenler, who, kisayol
+):
+    assert siniflandir(etkenler, who) == ("tutarli", "")
+    assert kisayol_adi(etkenler) == kisayol
+
+
+def test_siniflandir_k74_on_ilac_kisayolu_aktif_formu_ve_baska_etkeni_etkilemez():
+    assert kisayol_adi(["Aprepitant"]) is None
+    assert kisayol_adi(["Mikofenolik Asit"]) is None
+    assert siniflandir(["Mikofenolik Asit"], "mycophenolic acid") == ("tutarli", "")
+    assert siniflandir(["Fosaprepitant"], "ondansetron")[0] != "tutarli"

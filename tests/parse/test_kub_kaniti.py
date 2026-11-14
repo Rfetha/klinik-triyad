@@ -360,15 +360,33 @@ def _karar(barkod, sinif):
     )
 
 
-def test_denetle_tutarli_ama_kub_farkli_urun_kaydedilir_sinif_degismez(ortam):
+def test_denetle_tutarli_ama_kub_farkli_urun_elle_karari_yoksa_tutarsiz_siniflanmamis(
+    ortam,
+):
+    # K71: onaylanana kadar tutarsız; elle tabloda olmayan "farkli" ürün sessizce tutarlı kalmaz
     kimlik, who, liste = _farkli_tutarli(ortam)
     t = denetle(kimlik, who, liste, kub=_kaynak(ortam))
-    assert t.sayim["tutarli"] == 2 and t.sayim["tutarsiz"] == 0
+    assert t.sayim["tutarli"] == 0 and t.sayim["tutarsiz"] == 2
+    assert {(u.neden, u.kanit) for u in t.tutarsiz} == {
+        ("kub_farkli_siniflanmamis", "kub")
+    }
     assert [(s.barkod, s.onceki_sinif) for s in t.kub_sonuclari] == [
         (1, "tutarli"),
         (2, "tutarli"),
     ]
     assert t.kub_olcum == {"tutarli": {"farkli": 2}}
+
+
+def test_denetle_kub_farkli_yalniz_elle_tablosunda_olmayan_urun_siniflanmamis_olur(
+    ortam,
+):
+    kimlik, who, liste = _farkli_tutarli(ortam)
+    elle = {1: _karar(1, "normallestirme")}
+    t = denetle(kimlik, who, liste, kub=_kaynak(ortam), kub_elle=elle)
+    assert (t.sayim["tutarli"], t.sayim["tutarsiz"]) == (1, 1)
+    assert [(u.barkod, u.neden) for u in t.tutarsiz] == [
+        (2, "kub_farkli_siniflanmamis")
+    ]
 
 
 def test_denetle_kub_farkli_gercek_etken_hatasi_tutarsiz_sayilir_digerleri_tutarli(
