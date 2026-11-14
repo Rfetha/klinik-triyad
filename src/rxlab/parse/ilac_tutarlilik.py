@@ -604,7 +604,7 @@ def denetle(
 
     return IlacTutarlilikTablosu(
         ust=ust,
-        atc_onerileri=atc_tamamla(kimlik, adlar),
+        atc_onerileri=atc_tamamla(kimlik, adlar, who.get("grup_adlari", {})),
         sayim=sayim,
         denetlenmedi_nedenleri=nedenler,
         tutarli_kanit=tutarli_kanit,

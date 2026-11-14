@@ -49,3 +49,17 @@ def test_atc_tamamla_cok_etkenli_ve_etkensiz_ve_ilac_olmayan_ayri():
 
 def test_atc_tamamla_yedi_karakterli_atc_listeye_girmez():
     assert atc_tamamla({"urunler": [urun("M01AE01", ["İbuprofen"])]}, ADLAR) == []
+
+
+def test_atc_tamamla_who_grup_kodu_gecerliyse_eksik_sayilmaz():
+    kimlik = {"urunler": [urun("B03AC", ["Demir sükroz"], "DEMROSE")]}
+    o = atc_tamamla(kimlik, ADLAR, {"B03AC": "iron, parenteral preparations"})[0]
+    assert (o.durum, o.grup_adi, o.kodlar) == (
+        "who_grup_kodu_gecerli",
+        "iron, parenteral preparations",
+        {},
+    )
+
+
+def test_atc_tamamla_grup_tablosunda_olmayan_kod_eskisi_gibi_isler():
+    assert durum("A01AD", ["Flurbiprofen"]).durum == "eslesen_kod_yok"

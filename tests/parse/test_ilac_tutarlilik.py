@@ -849,3 +849,14 @@ def test_titck_etken_marka_form_adayda_fazladan_yol_ve_harf_rakam_sozcugu_marka(
 )
 def test_titck_etken_marka_form_ayni_yol_ve_harf_rakam_sozcugu_eslesir(ad, aday):
     assert _marka_adim(ad, aday) == "marka_form"
+
+
+def test_denetle_who_grup_kodu_gecerli_atc_onerisinde_isaretlenir():
+    kimlik = {
+        "urunler": [{"barkod": 1, "ad": "X", "atc": "B03AC", "etkenler": ["Demir"]}]
+    }
+    who = {"adlar": {}, "grup_adlari": {"B03AC": "iron, parenteral preparations"}}
+    t = denetle(kimlik, who, [])
+    assert [(o.durum, o.grup_adi) for o in t.atc_onerileri] == [
+        ("who_grup_kodu_gecerli", "iron, parenteral preparations")
+    ]

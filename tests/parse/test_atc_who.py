@@ -1,6 +1,6 @@
 import httpx
 
-from rxlab.parse.atc_who import ayristir, indir
+from rxlab.parse.atc_who import ayristir, ayristir_grup, indir
 
 SAYFA = (
     "<table><tr><td>ATC code&nbsp;&nbsp;</td><td>Name&nbsp;&nbsp;</td></tr>"
@@ -38,3 +38,30 @@ def test_indir_onbellekteki_kodu_istemez_ve_gecici_hatada_geri_ceker(tmp_path):
     n = indir(["A10BK01", "A10BK02"], tmp_path, client=client, sleep=bekle.append)
     assert n == 1 and cagrilar == ["A10BK02", "A10BK02"]
     assert (tmp_path / "A10BK02.html").exists() and bekle == [2]
+
+
+def _grup_sayfasi(kod, govde):
+    return (
+        f'<p>x</p><br/>\n{kod} <b><a href="./?code={kod}&showdescription=no">Antacids with sodium bicarbonate</a></b><br/>'
+        f"\n{govde}"
+    ).encode("latin-1")
+
+
+def test_ayristir_grup_besinci_duzeyi_olmayan_kodun_adini_dondurur():
+    ham = _grup_sayfasi("A02AH", "<p>No ATC 5th levels are assigned in this group.</p>")
+    assert ayristir_grup(ham, "A02AH") == "antacids with sodium bicarbonate"
+
+
+def test_ayristir_grup_alt_kodlu_ya_da_satirli_sayfa_none():
+    satirli = _grup_sayfasi(
+        "A01AD", "<tr><td>A01AD01&nbsp;</td><td>epinephrine</td></tr>"
+    )
+    cocuklu = _grup_sayfasi(
+        "C05B", '<p>C05BA <b><a href="./?code=C05BA">Heparins</a></b>'
+    )
+    assert ayristir_grup(satirli, "A01AD") is None
+    assert ayristir_grup(cocuklu, "C05B") is None
+
+
+def test_ayristir_grup_baska_kodun_sayfasi_none():
+    assert ayristir_grup(_grup_sayfasi("A02AH", ""), "A02AG") is None

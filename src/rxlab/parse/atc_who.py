@@ -21,6 +21,7 @@ from rxlab.sozlesme.kural_tablo import TabloUstVeri
 URL = "https://atcddd.fhi.no/atc_ddd_index/?code={kod}"
 DENEME_SAYISI = 4
 KOD_DESENI = re.compile(r"[A-Z]\d\d[A-Z]{2}\d\d")
+GRUP_DESENI = re.compile(r"[A-Z]\d\d[A-Z]{1,2}")
 
 
 def ayristir(ham: bytes, kod: str) -> str | None:
@@ -32,6 +33,15 @@ def ayristir(ham: bytes, kod: str) -> str | None:
         sayfa,
     )
     return html.unescape(m.group(1)).strip().lower() if m else None
+
+
+def ayristir_grup(ham: bytes, kod: str) -> str | None:
+    """4./5. düzey `kod` WHO'da 5. düzeyi olmayan geçerli bir koddur: adı; alt kodlu ya da yoksa None."""
+    sayfa = ham.decode("latin-1")
+    m = re.search(rf"{kod} <b><a [^>]*>([^<]+)</a></b>", sayfa)
+    if not m or re.search(rf"<td>{kod}\w|{kod}\w+ <b>", sayfa):
+        return None
+    return html.unescape(m.group(1)).strip().lower()
 
 
 def _getir(client, kod, sleep) -> bytes:
@@ -76,6 +86,14 @@ def uret(kimlik_yolu, dizin, cikti_yolu, *, istek_sayisi=0, bugun: date | None =
     kodlar = sorted(
         {u["atc"] for u in kimlik["urunler"] if KOD_DESENI.fullmatch(u["atc"])}
     )
+    # Why: grup sayfaları yalnız önbellekteyse okunur (atc_tamamla'nın gereksindiği kodlar elle indirilir)
+    grup_adlari = {}
+    for kod in sorted(
+        {u["atc"] for u in kimlik["urunler"] if GRUP_DESENI.fullmatch(u["atc"])}
+    ):
+        yol = Path(dizin) / f"{kod}.html"
+        if yol.exists() and (ad := ayristir_grup(yol.read_bytes(), kod)):
+            grup_adlari[kod] = ad
     adlar, yok = {}, []
     for kod in kodlar:
         ad = ayristir((Path(dizin) / f"{kod}.html").read_bytes(), kod)
@@ -89,7 +107,9 @@ def uret(kimlik_yolu, dizin, cikti_yolu, *, istek_sayisi=0, bugun: date | None =
         kural_surum_tarihi=bugun or date.today(),
         gecerlilik_son=None,
     )
-    tablo = AtcWhoTablosu(ust=ust, adlar=adlar, bulunamayan=yok)
+    tablo = AtcWhoTablosu(
+        ust=ust, adlar=adlar, bulunamayan=yok, grup_adlari=grup_adlari
+    )
     Path(cikti_yolu).write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
