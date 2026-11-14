@@ -82,8 +82,14 @@ _ISKELET = frozenset(
     "her bir etkin madde maddeler olarak icin icerir icerisinde icermektedir "  # noqa: SIM905
     "tablet flakon ampul kapsul sase olcek siringa kalem doz dozunda de da cozelti cozeltide "
     "suspansiyon enjektor steril cozucu toplam sulandirildiginda adi miktari excess "
-    "flakonda flakonu icinde tablette kapsulde ampulde".split()
+    "flakonda flakonu icinde tablette kapsulde ampulde "
+    "surup surubun olcekte sonrasinda sonra basina elde edilir edildiginde edildikten "
+    "ml mg mcg rekonstitue seyreltme nominal muhtevasi edilen sunlari yaklasik bulunmaktadir bulunur".split()
 )
+# Why: "Flakon B:" kit biçiminde ikinci kap tampon/çözücüdür; etkin madde ilk kaptadır (korpusta tek belge)
+_IKINCI_KAP = re.compile(r"(?i:flakon)\s*[B-Z]\s*:")
+# Why: cümle sonu nokta (önünde küçük harf ya da ")", ardında büyük harf); "I.U." ve "2,5" bölünmez
+_CUMLE_SONU = re.compile(r"(?<=[a-zçğıöşü)])\.\s+(?=[A-ZÇĞİÖŞÜ])")
 _EK_TUZ = frozenset(
     {"MONONITRAT", "HCI", "HEKZAHIDRAT", "HIDRATE", "DIBAZIK", "MONOBAZIK"}
 )
@@ -93,8 +99,19 @@ def _katla(s):
     return s.translate(_KATLA).lower()
 
 
+def _ilk_cumle(blok):
+    """İlk miktardan sonraki ilk cümle sonunda keser: sonraki cümleler (seyreltme, güç, kaynak) ad değildir."""
+    miktar = _MIKTAR.search(blok)
+    sonu = _CUMLE_SONU.search(blok, miktar.end()) if miktar else None
+    return blok[: sonu.start()] if sonu else blok
+
+
 def _kucuk(s):
     return s.replace("İ", "i").replace("I", "ı").lower()
+
+
+def _iskelet_mi(kelime):
+    return _katla(kelime) in _ISKELET or kelime.startswith("/")  # "/ml": birim artığı
 
 
 def _adi_temizle(parca):
@@ -102,15 +119,13 @@ def _adi_temizle(parca):
     # "500 mg imipeneme eşdeğer 542,5 mg imipenem monohidrat": eşdeğer'den önceki ifade çekim ekli addır.
     parca = re.split(r"e[şs]\s*de[ğg]er\w*", parca, flags=re.IGNORECASE)[-1]
     parca = re.sub(r"^\s*miktarda\b", "", parca)
-    kelimeler = [k.strip("*.,;:-’'") for k in parca.split()]
+    kelimeler = [re.sub(r"[’'].*$", "", k.strip("*.,;:-’'")) for k in parca.split()]
     kelimeler = [k for k in kelimeler if k and not re.fullmatch(r"\d*H2O", k)]
     if not kelimeler or kelimeler[-1].lower() in ("içerir", "içermektedir", "bulunur"):
         kelimeler = kelimeler[:-1]
     # Cümle iskeleti kelimelerinden (Her, Adı, Miktarı...) sonraki uç parça addır.
-    while kelimeler and any(_katla(k) in _ISKELET for k in kelimeler):
-        kelimeler = kelimeler[
-            [_katla(k) in _ISKELET for k in kelimeler].index(True) + 1 :
-        ]
+    while kelimeler and any(_iskelet_mi(k) for k in kelimeler):
+        kelimeler = kelimeler[[_iskelet_mi(k) for k in kelimeler].index(True) + 1 :]
     while len(kelimeler) > 1 and re.match(r"[%\d]", kelimeler[0]):
         kelimeler = kelimeler[1:]
     if not kelimeler:
@@ -118,7 +133,7 @@ def _adi_temizle(parca):
     govde = [k for k in kelimeler if norm(k) not in TUZ | _EK_TUZ] or kelimeler
     govde = [govde[0]] + [k for k in govde[1:] if k != kelimeler[0]]
     ad = _kucuk(" ".join(govde))
-    return ad if len(ad) >= 3 and not ad.isdigit() else None
+    return ad if len(ad) >= 3 and not re.fullmatch(r"[\d.,]+", ad) else None
 
 
 def kub_etkin_maddeler(metin: str) -> list[str] | EtkinMaddeBulunamadi:
@@ -144,11 +159,13 @@ def kub_etkin_maddeler(metin: str) -> list[str] | EtkinMaddeBulunamadi:
         blok = blok[
             : ilk.end()
         ]  # etiketsiz bloğun ilk cümlesi ("Her flakon 100 mg X içerir")
+    blok = _ilk_cumle(_IKINCI_KAP.split(blok)[0])
     blok = re.sub(r"^\s*(?:\(ler\)|ler)?\s*:?", "", blok)
-    blok = re.sub(r"[.…_]{3,}|[\uf000-\uf0ff•−–]+", " ", blok)
+    blok = re.sub(r"[.…_]{3,}|[…\uf000-\uf0ff•−–]+", " ", blok)
     blok = re.sub(r"\bVitamin\s+\S+\s*\(([^()]+)\)", r"\1", blok, flags=re.IGNORECASE)
     while (yeni := re.sub(r"\([^()]*\)", " ", blok)) != blok:
         blok = yeni
+    blok = re.sub(r"[()]", " ", blok)  # eşsiz kalan parantez (kesilmiş blok, OCR)
     adlar = []
     for segment in _MIKTAR.split(re.sub(r"\s+", " ", blok)):
         for parca in re.split(r"[:;,+]| ve | ile ", segment):

@@ -111,6 +111,28 @@ FIKSTUR = Path(__file__).parent.parent / "fikstur" / "kub" / "etkin_madde"
             "daratumumab",
             ["daratumumab"],
         ),  # "Etkin madde" etiketi yok, "100 mg daratumumab içerir"
+        # Cümle sızması (Tur 2): ad sınırı ilk cümlede biter, iskelet sözcükleri ad olmaz
+        (
+            "setroreliks",
+            ["setroreliks"],
+        ),  # 2. cümle "mL başına ... etkin madde elde edilir"
+        ("bicisate", ["bicisate"]),  # Flakon B tampon tuzları etkin madde değil
+        (
+            "efmoroktokog",
+            ["efmoroktokog alfa"],
+        ),  # "Rekonstitüye edildikten sonra ... mL'si"
+        ("hidroksizin", ["hidroksizin"]),  # "Şurubun her bir mL'sinde:"
+        (
+            "busulfan",
+            ["busulfan"],
+        ),  # "Seyreltme sonrasında: 1 ml çözelti 0,5 mg busulfan"
+        ("terbutalin", ["terbütalin", "guaifenesin"]),  # "Her 5 ml şurup"
+        ("povidon", ["povidon iyot"]),  # "Her mL'de Povidon iyot: 100 mg"
+        ("estradiol_drospirenon", ["estradiol", "drospirenon"]),  # "…" dolgu karakteri
+        (
+            "potasyum_sitrat",
+            ["potasyum sitrat monohidrat", "potasyum hidrojen karbonat", "sitrik asit"],
+        ),  # 2. paragraf "... şeklinde, ... en az 13,3 mmol sitrat iyonları"
     ],
 )
 def test_kub_etkin_maddeler_gercek_parca_beklenen_adlari_verir(dosya, beklenen):
