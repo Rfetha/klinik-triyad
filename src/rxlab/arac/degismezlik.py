@@ -53,7 +53,9 @@ def bobrek_araliklari(okuma: Okuma) -> BobrekAraliklari:
         yazili = (okuma.egfr_yazili, okuma.egfr_yazili)
         return BobrekAraliklari(None, (yazili,), (OLCU_ARALIGI,), ("kreatinin",))
     if okuma.bobrek_normal_yazili:
-        return BobrekAraliklari(None, ((60.0, 120.0),), ((60.0, 120.0),), ())  # K21
+        return BobrekAraliklari(
+            None, ((60.0, 120.0),), (OLCU_ARALIGI,), ("kreatinin",)
+        )  # K21, K63
     return BobrekAraliklari(None, (OLCU_ARALIGI,), (OLCU_ARALIGI,), ("kreatinin",))
 
 

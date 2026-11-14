@@ -36,7 +36,9 @@ def test_bobrek_araliklari_cinsiyet_yok_iki_ayri_aralik(okuma_yap):
 
 def test_bobrek_araliklari_bobrek_normal_yazili_egfr_60_120_k21(okuma_yap):
     a = bobrek_araliklari(okuma_yap(bobrek_normal_yazili=True))
-    assert a.egfr == ((60.0, 120.0),) and a.crcl == ((60.0, 120.0),) and a.eksik == ()
+    # K63: yalnız eGFR >= 60 bilinir; CrCl bilinmiyor sayılır
+    assert a.egfr == ((60.0, 120.0),) and a.crcl == ((5.0, 120.0),)
+    assert a.eksik == ("kreatinin",)
 
 
 def test_bobrek_araliklari_egfr_yazili_kesin_crcl_olcu_araligi(okuma_yap):
