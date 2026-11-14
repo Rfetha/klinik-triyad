@@ -68,6 +68,18 @@
         "neden": {
           "title": "Neden",
           "type": "string"
+        },
+        "kanit": {
+          "default": "who",
+          "title": "Kanit",
+          "type": "string"
+        },
+        "titck_etken": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Titck Etken",
+          "type": "array"
         }
       },
       "required": [
@@ -96,6 +108,7 @@
           "tutarli",
           "tutarsiz",
           "belirsiz",
+          "denetim_disi",
           "denetlenmedi"
         ]
       },
@@ -121,6 +134,13 @@
         "$ref": "#/$defs/UrunSonucu"
       },
       "title": "Belirsiz",
+      "type": "array"
+    },
+    "denetim_disi": {
+      "items": {
+        "$ref": "#/$defs/UrunSonucu"
+      },
+      "title": "Denetim Disi",
       "type": "array"
     }
   },

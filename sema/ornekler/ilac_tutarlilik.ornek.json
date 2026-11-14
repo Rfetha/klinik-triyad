@@ -5,7 +5,7 @@
     "kural_surum_tarihi": "2026-11-13",
     "gecerlilik_son": null
   },
-  "sayim": {"tutarli": 1, "tutarsiz": 1, "belirsiz": 0, "denetlenmedi": 1},
+  "sayim": {"tutarli": 1, "tutarsiz": 1, "belirsiz": 0, "denetim_disi": 0, "denetlenmedi": 1},
   "denetlenmedi_nedenleri": {"etken_yok": 1},
   "tutarsiz": [
     {
@@ -14,8 +14,11 @@
       "atc": "A10BK01",
       "etkenler": ["Flurbiprofen"],
       "who_adi": "dapagliflozin",
-      "neden": "hic_eslesme"
+      "neden": "etken_titck_ile_celisiyor",
+      "kanit": "titck",
+      "titck_etken": ["DAPAGLİFLOZİN"]
     }
   ],
-  "belirsiz": []
+  "belirsiz": [],
+  "denetim_disi": []
 }

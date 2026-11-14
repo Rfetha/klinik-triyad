@@ -2,10 +2,12 @@
 
 from typing import Literal
 
+from pydantic import Field
+
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.temel import Sozlesme
 
-Sinif = Literal["tutarli", "tutarsiz", "belirsiz", "denetlenmedi"]
+Sinif = Literal["tutarli", "tutarsiz", "belirsiz", "denetim_disi", "denetlenmedi"]
 
 
 class UrunSonucu(Sozlesme):
@@ -14,7 +16,11 @@ class UrunSonucu(Sozlesme):
     atc: str
     etkenler: list[str]
     who_adi: str  # ATC kodunun WHO adı
-    neden: str  # "hic_eslesme" | "kismi_eslesme" | "yakin_eslesme"
+    neden: str  # hic_eslesme | kismi_eslesme | yakin_eslesme | ...
+    kanit: str = "who"  # kararı veren kaynak: "who" | "titck" | "yok"
+    titck_etken: list[str] = Field(
+        default_factory=list
+    )  # TİTCK etkin maddeleri; eşleşme yoksa boş
 
 
 class IlacTutarlilikTablosu(Sozlesme):
@@ -25,3 +31,6 @@ class IlacTutarlilikTablosu(Sozlesme):
     ]  # etken_yok | atc_7_karakter_degil | who_adi_yok
     tutarsiz: list[UrunSonucu]
     belirsiz: list[UrunSonucu]
+    denetim_disi: list[UrunSonucu] = Field(
+        default_factory=list
+    )  # WHO adı grup adı, TİTCK da karar veremedi
