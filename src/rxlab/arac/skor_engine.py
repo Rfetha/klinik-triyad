@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from itertools import product
 
 from rxlab.arac.cozum import Cozum
+from rxlab.arac.lab_engine import UMOL_BOLEN, kreatinin_mg_dl
 from rxlab.arac.tarama import YAS_UCLARI, eylem_kumesi
 from rxlab.metin import normalize_ad
 from rxlab.parse.icd import icd_kapsar
@@ -15,17 +16,22 @@ from rxlab.sozlesme.okuma import Okuma
 # planın seçimidir (Ö6). normalize_ad rakamı atar ("Tip 2 DM" → "tip dm").
 _ICD = {
     "af": ["I48"], "ky": ["I50"], "ht": ["I10-I15"], "dm": ["E10-E14"],
-    "inme": ["I63", "I64", "G45", "I74"], "damar": ["I20-I25", "I70-I73"],
-    "kanama": ["D50-D64", "K92"], "siroz": ["K74"], "bobrek_ileri": ["N18.5", "Z49", "Z94"],
+    "inme": ["I63", "I64", "G45", "I74"],  # CHA2DS2-VA S: inme/TIA/arteriyel tromboembolizm
+    "inme_hs": ["I60-I62", "I63", "I64"],  # HAS-BLED S: "ischaemic or haemorrhagic stroke" (ehaa612 Table 10, s.404)
+    "damar": ["I20-I25", "I70-I73"],
+    "kanama": ["D50-D64", "D69.6", "K92", "I60-I62"],  # B: anaemia, thrombocytopenia (D69.6), kanama; dipnot a: hemorajik inme B de alır (s.409)
+    "siroz": ["K70.3", "K74"],  # A karaciğer: "cirrhosis"
+    "bobrek_ileri": ["Z49", "Z99.2", "Z94.0"],  # A böbrek: "dialysis" (Z49, Z99.2), "transplant" = böbrek nakli (Z94.0; Z94.1 kalp nakli değil)
 }  # fmt: skip
 _AD = {
     "af": {"af", "atriyal fibrilasyon", "atrial fibrilasyon"},
     "ky": {"ky", "kalp yetmezligi"}, "ht": {"ht", "hipertansiyon"},
     "dm": {"dm", "diabetes mellitus", "diyabet", "tip dm"},
     "inme": {"inme", "tia", "sve"},
+    "inme_hs": {"inme", "sve", "hemorajik inme"},
     "damar": {"kah", "koroner arter hastaligi", "periferik arter hastaligi"},
-    "kanama": {"kanama", "anemi", "trombositopeni"}, "siroz": {"siroz"},
-    "bobrek_ileri": {"diyaliz", "transplant"},
+    "kanama": {"kanama", "anemi", "trombositopeni", "hemorajik inme"}, "siroz": {"siroz"},
+    "bobrek_ileri": {"diyaliz", "bobrek nakli"},
 }  # fmt: skip
 _ANTIKOAGULAN = (
     "B01AA",
@@ -34,9 +40,12 @@ _ANTIKOAGULAN = (
 )  # WHO ATC: VKA, direkt trombin ve Xa inhibitörleri
 _VKA = "B01AA"
 _NSAI_ANTIPLATELET = ("M01A", "B01AC")
-_KRE_ESIK_MG_DL = 200 / 88.4  # Table 10: >200 µmol/L = 2,262 mg/dL
-_KRE_ESIK_UMOL_L = 200.0
+_KRE_ESIK_MG_DL = 200 / UMOL_BOLEN  # Table 10: >200 µmol/L = 2,262 mg/dL
 
+_CHA_KURAL = {
+    2: "CHA2DS2-VA >= 2: OAK önerilir (I/C, s.3342)",
+    1: "CHA2DS2-VA 1: IIa/C: OAK düşünülmelidir (s.3342)",
+}
 _KAYNAK_CHA = "ESC 2024 Table 10 / Rec. Table 6, s.3342 (kural/skor_kilavuz.md §1)"
 _KAYNAK_HAS = "ESC 2020 s.409 IIa/B (kural/skor_kilavuz.md §2.2); K56"
 
@@ -76,10 +85,10 @@ def _cha2ds2_va(okuma: Okuma) -> tuple[SkorSonucu, list[Bulgu]]:
     )
     if kume == [Eylem.UYGUN]:  # K57: skor 0 → bulgu yok
         return skor, []
-    kural = (
-        "CHA2DS2-VA >= 2: OAK önerilir (I/C, s.3342)"
-        if skor.deger.ust >= 2
-        else "CHA2DS2-VA 1: IIa/C: OAK düşünülmelidir (s.3342)"
+    kural = "; ".join(
+        _CHA_KURAL[basamak]
+        for basamak in (2, 1)
+        if any(min(p, 2) == basamak for p in puanlar)
     )
     deger = f"CHA2DS2-VA {skor.deger.alt:g}" + (
         f"-{skor.deger.ust:g}" if skor.deger.alt != skor.deger.ust else ""
@@ -88,11 +97,10 @@ def _cha2ds2_va(okuma: Okuma) -> tuple[SkorSonucu, list[Bulgu]]:
 
 
 def _kreatinin_yuksek(okuma: Okuma) -> bool:
-    # shortcut: birimi yazılmamış kreatinin sayılmaz, Okuma birimi doldurmadıkça yükseltilmez
-    esik = {"mg/dL": _KRE_ESIK_MG_DL, "µmol/L": _KRE_ESIK_UMOL_L}.get(
-        okuma.kreatinin_birim or ""
-    )
-    return okuma.kreatinin is not None and esik is not None and okuma.kreatinin > esik
+    # Why: çeviri lab_engine ile tek yerde; birimsiz değer mg/dL sayılır, bilinmeyen birim ValueError
+    if okuma.kreatinin is None:
+        return False
+    return kreatinin_mg_dl(okuma.kreatinin, okuma.kreatinin_birim) > _KRE_ESIK_MG_DL
 
 
 def _has_bled(
@@ -102,7 +110,7 @@ def _has_bled(
     sabit = (
         (_var(okuma, "bobrek_ileri") or _kreatinin_yuksek(okuma))
         + _var(okuma, "siroz")
-        + _var(okuma, "inme")
+        + _var(okuma, "inme_hs")
         + _var(okuma, "kanama")
         + _atc_var(cozumler, _NSAI_ANTIPLATELET)
     )

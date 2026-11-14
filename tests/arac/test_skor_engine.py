@@ -128,7 +128,7 @@ def test_skor_has_bled_hipertansiyon_yoksa_sbp_denenmez(okuma_yap):
         (2.2, "mg/dL", 0),
         (201, "µmol/L", 1),
         (199, "µmol/L", 0),
-        (3.0, None, 0),
+        (3.0, None, 1),
     ],
 )
 def test_skor_has_bled_kreatinin_200_umol_esigi(okuma_yap, kre, birim, beklenen_alt):
@@ -138,7 +138,7 @@ def test_skor_has_bled_kreatinin_200_umol_esigi(okuma_yap, kre, birim, beklenen_
 
 
 def test_skor_has_bled_siroz_ve_ileri_bobrek_ayri_puan(okuma_yap):
-    o = okuma_yap(yas=40, tani=["AF"], tani_icd10=["K74.6", "N18.5"])
+    o = okuma_yap(yas=40, tani=["AF"], tani_icd10=["K74.6", "Z99.2"])
     skorlar, _ = skor_bulgulari(o, [APIKSABAN])
     assert skorlar[0].deger.alt == 2  # A böbrek 1 + A karaciğer 1
 
@@ -149,3 +149,51 @@ def test_skor_has_bled_antiplatelet_ve_nsai_tek_puan(okuma_yap):
         okuma_yap(yas=40, tani=["AF"]), [APIKSABAN, klopidogrel, IBUPROFEN]
     )
     assert skorlar[0].deger.alt == 1  # Table 10 D: antiplatelet ya da NSAİİ
+
+
+def test_skor_has_bled_hemorajik_inme_s_ve_b_den_puan_alir(okuma_yap):
+    # ESC 2020 Table 10 S + dipnot a (B); E 1 → 3 kesin
+    _, b = skor_bulgulari(okuma_yap(yas=70, tani_icd10=["I48", "I61"]), [VARFARIN])
+    assert b[0].eylem_kumesi == [Eylem.UYAR] and b[0].eksik_alanlar == []
+
+
+@pytest.mark.parametrize("kod", ["G45", "I74.0"])
+def test_skor_has_bled_tia_ve_arteriyel_emboli_s_puani_vermez(okuma_yap, kod):
+    skorlar, _ = skor_bulgulari(okuma_yap(yas=40, tani_icd10=["I48", kod]), [APIKSABAN])
+    assert skorlar[0].deger.alt == 0
+    skorlar, _ = skor_bulgulari(okuma_yap(yas=40, tani_icd10=["I48", kod]), [BELOC])
+    assert skorlar[0].deger.ust == 2  # CHA2DS2-VA S yine sayılır
+
+
+def test_skor_has_bled_birimsiz_kreatinin_mg_dl_sayilir_bilinmeyen_birim_hata(
+    okuma_yap,
+):
+    skorlar, _ = skor_bulgulari(
+        okuma_yap(yas=40, tani=["AF"], kreatinin=250.0), [APIKSABAN]
+    )
+    assert skorlar[0].deger.alt == 1
+    with pytest.raises(ValueError):
+        o = okuma_yap(yas=40, tani=["AF"], kreatinin=2.0)
+        object.__setattr__(o, "kreatinin_birim", "mmol/L")
+        skor_bulgulari(o, [APIKSABAN])
+
+
+@pytest.mark.parametrize(
+    "kod, beklenen",
+    [
+        ("Z94.0", 1),
+        ("Z94.1", 0),
+        ("Z99.2", 1),
+        ("N18.6", 0),
+        ("D69.6", 1),
+        ("K70.3", 1),
+    ],
+)
+def test_skor_has_bled_icd_table_10_metniyle_sinirli(okuma_yap, kod, beklenen):
+    skorlar, _ = skor_bulgulari(okuma_yap(yas=40, tani_icd10=["I48", kod]), [APIKSABAN])
+    assert skorlar[0].deger.alt == beklenen
+
+
+def test_skor_cha2ds2_va_yas_eksik_alt_bir_ust_iki_kural_iia_ve_i_c(okuma_yap):
+    _, b = skor_bulgulari(okuma_yap(tani=["AF", "HT"]), [BELOC])  # 18 y → 1, 90 y → 3
+    assert "IIa" in b[0].kural and "I/C" in b[0].kural
