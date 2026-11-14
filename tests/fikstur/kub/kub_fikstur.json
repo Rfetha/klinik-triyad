@@ -1,0 +1,321 @@
+{
+ "ust": {
+  "tablo": "KÜB",
+  "kaynak": "tests/fikstur/kub/README.md (fikstür; kural tabanı değil)",
+  "kural_surum_tarihi": "2026-08-25",
+  "gecerlilik_son": null
+ },
+ "kurallar": [
+  {
+   "etken": "metformin",
+   "kub_tarih": "2026-08-25",
+   "olcu": "GFR",
+   "bantlar": [
+    {
+     "alt": null,
+     "ust": 30,
+     "eylem": "KONTRENDIKASYON",
+     "maks_mg_gun": null
+    },
+    {
+     "alt": 30,
+     "ust": 45,
+     "eylem": "DOZ_SINIRI",
+     "maks_mg_gun": 1000
+    },
+    {
+     "alt": 45,
+     "ust": 60,
+     "eylem": "DOZ_SINIRI",
+     "maks_mg_gun": 2000
+    }
+   ],
+   "normal_maks_mg_gun": 3000,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "pilotlar/kub/data/altin.json metformin_342ded9d0e221b1e (Diaformin KÜB 2026-08-25): §4.2 'GFR 45-59: 2000 mg, 30-44: 1000 mg', §4.3 GFR<30 kontrendike; sayfa 2 (metformin_342ded9d0e221b1e.txt satır 86)",
+   "cakisma": []
+  },
+  {
+   "etken": "gabapentin",
+   "kub_tarih": "2026-08-11",
+   "olcu": "CrCl",
+   "bantlar": [
+    {
+     "alt": null,
+     "ust": 15,
+     "eylem": "DOZ_SINIRI",
+     "maks_mg_gun": 300
+    },
+    {
+     "alt": 15,
+     "ust": 30,
+     "eylem": "DOZ_SINIRI",
+     "maks_mg_gun": 600
+    },
+    {
+     "alt": 30,
+     "ust": 50,
+     "eylem": "DOZ_SINIRI",
+     "maks_mg_gun": 900
+    },
+    {
+     "alt": 50,
+     "ust": 80,
+     "eylem": "DOZ_SINIRI",
+     "maks_mg_gun": 1800
+    }
+   ],
+   "normal_maks_mg_gun": 3600,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "pilotlar/kub/data/altin.json gabapentin_5d29ff6457f67300 (Gabateva KÜB 2026-08-11): §4.2 Tablo 2 (sayfa 3, txt satır 154-170); bantlar sınır metninden okundu",
+   "cakisma": [
+    "Tablo 2 '≥80' normal, '50-79' 1800; dipnot a '<79 mL/dak doz azaltılmalıdır' (sayfa 4): 79-80 arası tabloyla 1 birim çelişir; bant sınırı olarak tablo (80) esas alındı"
+   ]
+  },
+  {
+   "etken": "ibuprofen",
+   "kub_tarih": "2020-02-06",
+   "olcu": "GFR",
+   "bantlar": [
+    {
+     "alt": null,
+     "ust": 30,
+     "eylem": "KONTRENDIKASYON",
+     "maks_mg_gun": null
+    }
+   ],
+   "normal_maks_mg_gun": 2400,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "pilotlar/kub/data/altin.json ibuprofen_ed4eacc211abfcb2 (Dufen KÜB 2020-02-06): §4.3 'glomerular filtrasyon<30 mL/dak' kontrendike (sayfa 2, txt satır 99)",
+   "cakisma": []
+  },
+  {
+   "etken": "spironolakton",
+   "kub_tarih": "2022-05-13",
+   "olcu": "SCr",
+   "bantlar": [],
+   "normal_maks_mg_gun": 400,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [
+    {
+     "olcu": "K",
+     "alt": 1.0,
+     "ust": null,
+     "eylem": "KONTRENDIKASYON",
+     "maks_mg_gun": null,
+     "usn_kati": true
+    }
+   ],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı; spironolakton_21c7af3d57526547.txt (Aldactone-A KÜB 2022-05-13) §4.3 (sayfa 3, satır 132) 'Hiperkalemisi olan hastalarda ... kontrendikedir', sayısal K eşiği yok; 'K > ÜSN' yorumu örnek amaçlıdır (Ö7); normal_maks 400 altin.json",
+   "cakisma": []
+  },
+  {
+   "etken": "dabigatran",
+   "kub_tarih": "2022-06-23",
+   "olcu": "CrCl",
+   "bantlar": [
+    {
+     "alt": null,
+     "ust": 30,
+     "eylem": "KONTRENDIKASYON",
+     "maks_mg_gun": null
+    }
+   ],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": "CrCl 30-50: koşullu doz azaltma (altin.json notu)",
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "pilotlar/kub/data/altin.json dabigatran_d4c3140179acb4b9 (Pradaxa KÜB 2022-06-23): kontr 30 (CrCl)",
+   "cakisma": []
+  },
+  {
+   "etken": "dapagliflozin",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": [
+    "kalp yetmezliği",
+    "tip 2 diabetes mellitus",
+    "kronik böbrek hastalığı"
+   ],
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı (KÜB metni yok); K48 endikasyon testi için",
+   "cakisma": []
+  },
+  {
+   "etken": "varfarin",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": "KONTRENDIKASYON",
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı (KÜB metni yok)",
+   "cakisma": []
+  },
+  {
+   "etken": "kolsisin",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [
+    {
+     "ile": "verapamil",
+     "eylem": "DOZ_SINIRI",
+     "kaynak": "örnek amaçlı (tez §3.2 T3 örneği)"
+    },
+    {
+     "ile": "güçlü CYP3A4 inhibitörleri",
+     "eylem": "KONTRENDIKASYON",
+     "kaynak": "örnek amaçlı (tez §3.2 T3 örneği)"
+    }
+   ],
+   "kaynak": "örnek amaçlı (tez §3.2 T3 örneği, KÜB metni yok)",
+   "cakisma": []
+  },
+  {
+   "etken": "klaritromisin",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [
+    {
+     "ile": "kolşisin",
+     "eylem": "UYAR",
+     "kaynak": "örnek amaçlı; kolşisin kuralıyla çelişir (T3 satırı 3)"
+    }
+   ],
+   "kaynak": "örnek amaçlı (KÜB metni yok)",
+   "cakisma": []
+  },
+  {
+   "etken": "verapamil",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı (KÜB metni yok); boş kural",
+   "cakisma": []
+  },
+  {
+   "etken": "amoksisilin",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [
+    "penisilin"
+   ],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı (KÜB metni yok)",
+   "cakisma": []
+  },
+  {
+   "etken": "deksketoprofen",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı (KÜB metni yok); boş kural",
+   "cakisma": []
+  },
+  {
+   "etken": "diklofenak",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [
+    {
+     "olcu": "ALT",
+     "alt": 3.0,
+     "ust": null,
+     "eylem": "KONTRENDIKASYON",
+     "maks_mg_gun": null,
+     "usn_kati": true
+    }
+   ],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı (KÜB metni yok); T2 'ALT > 3 × ÜSN' satırı için",
+   "cakisma": []
+  },
+  {
+   "etken": "metoprolol",
+   "kub_tarih": null,
+   "olcu": null,
+   "bantlar": [],
+   "normal_maks_mg_gun": null,
+   "endikasyon": null,
+   "kosul": null,
+   "lab": [],
+   "gebelik": null,
+   "asiri_duyarlilik": [],
+   "etkilesim": [],
+   "kaynak": "örnek amaçlı (KÜB metni yok); boş kural",
+   "cakisma": []
+  }
+ ]
+}
