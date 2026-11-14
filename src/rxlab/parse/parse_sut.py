@@ -132,7 +132,31 @@ def agac(govde: ElementTree.Element) -> list[Dugum]:
                 sinif=bool(_SINIF.search(ad)),
             )
         )
-    return dugumler
+    return _kan_hastaliklari_birlestir(dugumler)
+
+
+def _kan_hastaliklari_birlestir(dugumler: list[Dugum]) -> list[Dugum]:
+    """8.2 "Yalnızca bu hastalıkların tedavisine yönelik..." düğümüne 8.1'de sayılan hastalıkların ICD
+    birleşimini verir; ICD'siz 8.2.x yaprakları bu düğümün hastalığına bağlanır (K66).
+
+    Why: SUT 8.2, 8.1 hastalıklarını gösterir ama ICD yazmaz; ICD'siz yaprak denetimde hep KURAL_EKSIK
+    kalırdı. Kendi ICD'si olan 8.2.x yaprağı (Şelatörler) olduğu gibi kalır.
+    """
+    kaynak = next((d for d in dugumler if d.no == "8.1"), None)
+    hedef = next((d for d in dugumler if d.no == "8.2"), None)
+    if kaynak is None or hedef is None:
+        return dugumler
+    birlesim = list(
+        dict.fromkeys(kod for d in dugumler if d.no.startswith("8.1.") for kod in d.icd)
+    )
+    sonuc = []
+    for d in dugumler:
+        if d is hedef:
+            d = d.model_copy(update={"icd": birlesim, "hastalik": hedef.no})
+        elif d.no.startswith("8.2.") and d.hastalik is None:
+            d = d.model_copy(update={"hastalik": hedef.no})
+        sonuc.append(d)
+    return sonuc
 
 
 def oku(docx: Path, kural_surum_tarihi: date) -> Ek4dTablosu:

@@ -61,6 +61,31 @@ def test_oku_hastalik_ve_yaprak_ata_icd_sinden_gelir(tmp_path):
     assert (yaprak.yaprak, yaprak.hastalik) == (True, "1")
 
 
+def test_oku_k66_8_2_yapraklari_8_1_kan_hastaliklari_icd_birlesimini_alir(tmp_path):
+    # K66: 8.2 "yalnızca bu hastalıkların tedavisine yönelik" = 8.1'de sayılan hastalıklar
+    t = _oku(
+        tmp_path,
+        [
+            "8. Kan hastalıkları",
+            "8.1. Hastalıklar",
+            "8.1.1. Aplastik anemi (D60-D61)",
+            "8.1.2. Talasemiler (D56) (D61)",
+            "8.2. Yalnızca bu hastalıkların tedavisine yönelik kullanılan ilaçlar",
+            "8.2.1. Faktörler",
+            "8.2.2. Şelatörler (D50)",
+            "1- Bu liste",
+        ],
+    )
+    d = {x.no: x for x in t.dugumler}
+    assert d["8.2"].icd == ["D60-D61", "D56", "D61"]
+    assert d["8.2.1"].hastalik == "8.2"
+    assert (d["8.2.2"].hastalik, d["8.2.2"].icd) == (
+        "8.2.2",
+        ["D50"],
+    )  # kendi ICD'si korunur
+    assert d["8.1.1"].hastalik == "8.1.1"
+
+
 def test_oku_icd_satiri_isaret_atar_bos_satiri_atlar(tmp_path):
     t = _oku(
         tmp_path,
