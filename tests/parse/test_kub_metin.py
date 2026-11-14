@@ -1,0 +1,54 @@
+import json
+
+import pymupdf
+
+from rxlab.parse.kub_metin import metin_cikar_dizin
+
+SAYFA_METNI = "1. BESERI TIBBI URUNUN ADI ORNEK 500 mg tablet " * 5
+
+
+def _metinli_pdf(yol, sayfa_sayisi=2):
+    doc = pymupdf.open()
+    for i in range(sayfa_sayisi):
+        doc.new_page().insert_text((72, 72), f"{SAYFA_METNI[:60]} s{i}")
+    doc.save(yol)
+
+
+def _taranmis_pdf(yol):
+    # Metin katmansız sayfa: yalnız çizim (tarama benzeri)
+    doc = pymupdf.open()
+    doc.new_page().draw_rect(pymupdf.Rect(50, 50, 300, 300), fill=(0.5, 0.5, 0.5))
+    doc.save(yol)
+
+
+def test_metin_cikar_dizin_siniflar_ve_txt_yazar(tmp_path):
+    pdf, txt = tmp_path / "pdf", tmp_path / "txt"
+    pdf.mkdir()
+    _metinli_pdf(pdf / "a.pdf")
+    _taranmis_pdf(pdf / "b.pdf")
+    (pdf / "c.pdf").write_bytes(b"")  # boş dosya
+    (pdf / "d.pdf").write_bytes(b"%PDF-1.4 bozuk bayt dizisi")  # ayrıştırılamaz
+
+    ozet = metin_cikar_dizin(pdf, txt)
+
+    assert ozet["toplam"] == 4
+    assert ozet["metinli"] == ["a.pdf"]
+    assert ozet["taranmis"] == ["b.pdf"]
+    assert sorted(h["dosya"] for h in ozet["hatali"]) == ["c.pdf", "d.pdf"]
+    assert json.loads((txt / "_ozet.json").read_text(encoding="utf-8")) == ozet
+    metin = (txt / "a.txt").read_text(encoding="utf-8")
+    assert "<<<SAYFA 1>>>" in metin and "<<<SAYFA 2>>>" in metin and "BESERI" in metin
+    assert not (txt / "b.txt").exists() and not (txt / "c.txt").exists()
+
+
+def test_metin_cikar_dizin_kesik_pdf_hatali_sayilir(tmp_path):
+    pdf, txt = tmp_path / "pdf", tmp_path / "txt"
+    pdf.mkdir()
+    _metinli_pdf(pdf / "tam.pdf", sayfa_sayisi=3)
+    veri = (pdf / "tam.pdf").read_bytes()
+    (pdf / "kesik.pdf").write_bytes(veri[: len(veri) // 2])
+
+    ozet = metin_cikar_dizin(pdf, txt)
+
+    assert "tam.pdf" in ozet["metinli"]
+    assert [h["dosya"] for h in ozet["hatali"]] == ["kesik.pdf"]
