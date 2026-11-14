@@ -132,3 +132,8 @@ Biçim (tezdeki kayıtla aynı):
   - K74'ün "topikal M02AA NSAİİ sayılır" maddesi yalnız reçetedeki ürüne uygulanır. Alerjen yalnız topikal ya da kombinasyon kodluysa (ketoprofen, flurbiprofen vb.) K73 geçerlidir ve DEVRET verir.
   - "KÜB farklı" elle tablosunun 117 ürünü (68 ad normalleştirme farkı, 49 ayrıştırıcı hatası; gerçek fark yok, ürün tutarlı) onaylandı. Tablonun tamamı onaylıdır: 55 ürün K73'le, 117 ürün K75'le.
   - Push onaylandı: Faz 3 durağı, 152 commit.
+- **K76** (2026-11-14, kullanıcı) Faz 4 öncesi plan onayı.
+  - 8.4 (antibiyogram motoru, Kart 1.2.i) Faz 4'ten önce yapılır. Üreticideki kültür ve I kategorisi zor vakası Faz 4'te (4.1, 4.2) eklenir.
+  - Faz 4 planının 4.1-4.4 adımları olduğu gibi onaylandı. 4.5 (sft_ilk 600, dogrulama 400 veri üretimi), KÜB'e bağlı 2.8 onayları bitene kadar bekler; üretici ve etiketleyici önce yazılır.
+  - 4.1'deki "20 not elle okunur" ölçütü: bağımsız ajan 20 notu altla karşılaştırır, kullanıcı rastgele 5 not ve altlarına durakta bakar.
+  - 4.4'teki düşünme metni token sınırı llama-server tokenize uç noktasıyla (gerçek Qwen tokenizer) slow test olarak ölçülür. Kart 1.8.
