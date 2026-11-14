@@ -615,3 +615,16 @@ def test_sistematik_yazim_kurallari_konumludur():
 )
 def test_siniflandir_kaynakli_es_anlam_tur4_tutarli(etkenler, who):
     assert siniflandir(etkenler, who)[0] == "tutarli"
+
+
+def test_denetle_atc_tamamlama_onerisi_sinifi_degistirmez():
+    kimlik = {
+        "urunler": [
+            {"barkod": 1, "ad": "X", "atc": "A10B", "etkenler": ["Dapagliflozin"]}
+        ]
+    }
+    t = denetle(kimlik, {"adlar": {"A10BK01": "dapagliflozin"}}, [])
+    assert t.sayim["denetlenmedi"] == 1 and t.sayim["tutarli"] == 0
+    assert [(o.durum, list(o.kodlar)) for o in t.atc_onerileri] == [
+        ("tek_kod", ["A10BK01"])
+    ]

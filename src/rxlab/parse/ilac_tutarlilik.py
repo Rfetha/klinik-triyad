@@ -545,8 +545,12 @@ def denetle(
         kural_surum_tarihi=bugun or date.today(),
         gecerlilik_son=None,
     )
+    # Why: atc_tamamla siniflandir'ı kullanır; modül düzeyinde içe aktarma döngü yaratır
+    from rxlab.parse.atc_tamamla import atc_tamamla
+
     return IlacTutarlilikTablosu(
         ust=ust,
+        atc_onerileri=atc_tamamla(kimlik, adlar),
         sayim=sayim,
         denetlenmedi_nedenleri=nedenler,
         tutarli_kanit=tutarli_kanit,

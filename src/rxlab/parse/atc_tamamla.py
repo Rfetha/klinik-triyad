@@ -1,0 +1,51 @@
+"""ATC'si 7 karakter olmayan ürünler için WHO dizininden tamamlama önerisi (K64).
+
+Öneri yalnız taslağa girer; kullanıcı onayı olmadan düzeltme tablosuna yazılmaz. Tek etkenli ürünün
+etken adı (yakın yazım kanıt değil) eksik ATC önekiyle başlayan tek maddeli WHO adlarıyla karşılaştırılır.
+"""
+
+import re
+
+from rxlab.parse.ilac_tutarlilik import _tek_madde, siniflandir
+from rxlab.sozlesme.ilac_tutarlilik import AtcOnerisi
+
+# V06 genel besinler, V07 tedavi dışı ürünler (iğne ucu...): etken adı olsa da ilaç değil
+_ILAC_DEGIL = ("V06", "V07")
+
+
+def _durum(u: dict, adlar: dict[str, str]) -> tuple[str, dict[str, str]]:
+    if u["atc"].startswith(_ILAC_DEGIL):
+        return "ilac_degil", {}
+    if not u["etkenler"]:
+        return "etken_yok", {}
+    if len(u["etkenler"]) > 1 or re.search(r"[/+;,]| ve ", u["etkenler"][0]):
+        return "cok_etkenli", {}
+    kodlar = {
+        kod: ad
+        for kod, ad in adlar.items()
+        if kod.startswith(u["atc"])
+        and _tek_madde(ad)
+        and siniflandir(u["etkenler"], ad)[0] == "tutarli"
+    }
+    return (
+        "tek_kod" if len(kodlar) == 1 else "cok_kod" if kodlar else "eslesen_kod_yok"
+    ), kodlar
+
+
+def atc_tamamla(kimlik: dict, adlar: dict[str, str]) -> list[AtcOnerisi]:
+    sonuc = []
+    for u in kimlik["urunler"]:
+        if len(u["atc"]) == 7:
+            continue
+        durum, kodlar = _durum(u, adlar)
+        sonuc.append(
+            AtcOnerisi(
+                barkod=u["barkod"],
+                ad=u["ad"],
+                atc=u["atc"],
+                etkenler=u["etkenler"],
+                durum=durum,
+                kodlar=kodlar,
+            )
+        )
+    return sonuc

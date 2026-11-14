@@ -26,6 +26,24 @@ class UrunSonucu(Sozlesme):
     )  # TİTCK etkin maddeleri; eşleşme yoksa boş
 
 
+AtcDurumu = Literal[
+    "tek_kod", "cok_kod", "eslesen_kod_yok", "cok_etkenli", "etken_yok", "ilac_degil"
+]
+
+
+class AtcOnerisi(Sozlesme):
+    """ATC'si 7 karakter olmayan ürün için önerilen tamamlama (K64); onaysız, düzeltme tablosuna yazılmaz."""
+
+    barkod: int
+    ad: str
+    atc: str  # ilaclardb'deki eksik ATC (4 ya da 5 karakter)
+    etkenler: list[str]
+    durum: AtcDurumu
+    kodlar: dict[str, str] = Field(
+        default_factory=dict
+    )  # önekle başlayan ve etken adına uyan WHO kodu → WHO adı
+
+
 class IlacTutarlilikTablosu(Sozlesme):
     ust: TabloUstVeri
     sayim: dict[Sinif, int]
@@ -40,3 +58,6 @@ class IlacTutarlilikTablosu(Sozlesme):
     denetim_disi: list[UrunSonucu] = Field(
         default_factory=list
     )  # WHO adı grup adı, TİTCK da karar veremedi
+    atc_onerileri: list[AtcOnerisi] = Field(
+        default_factory=list
+    )  # atc_7_karakter_degil ve etkensiz ürünler için tamamlama önerisi

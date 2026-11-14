@@ -1,5 +1,58 @@
 {
   "$defs": {
+    "AtcOnerisi": {
+      "additionalProperties": false,
+      "description": "ATC'si 7 karakter olmayan ürün için önerilen tamamlama (K64); onaysız, düzeltme tablosuna yazılmaz.",
+      "properties": {
+        "barkod": {
+          "title": "Barkod",
+          "type": "integer"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "atc": {
+          "title": "Atc",
+          "type": "string"
+        },
+        "etkenler": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Etkenler",
+          "type": "array"
+        },
+        "durum": {
+          "enum": [
+            "tek_kod",
+            "cok_kod",
+            "eslesen_kod_yok",
+            "cok_etkenli",
+            "etken_yok",
+            "ilac_degil"
+          ],
+          "title": "Durum",
+          "type": "string"
+        },
+        "kodlar": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Kodlar",
+          "type": "object"
+        }
+      },
+      "required": [
+        "barkod",
+        "ad",
+        "atc",
+        "etkenler",
+        "durum"
+      ],
+      "title": "AtcOnerisi",
+      "type": "object"
+    },
     "TabloUstVeri": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
@@ -153,6 +206,13 @@
         "$ref": "#/$defs/UrunSonucu"
       },
       "title": "Denetim Disi",
+      "type": "array"
+    },
+    "atc_onerileri": {
+      "items": {
+        "$ref": "#/$defs/AtcOnerisi"
+      },
+      "title": "Atc Onerileri",
       "type": "array"
     }
   },
