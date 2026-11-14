@@ -55,4 +55,5 @@ Biçim (tezdeki kayıtla aynı):
 - **K65** (2026-11-14, kullanıcı) Faz 3 inceleme soruları (2).
   - EK-4/D denetiminde ICD kodu yazılıysa yalnız ICD esas alınır; serbest metin tanı yalnız ICD yokken K28 benzerliğiyle kullanılır (K28'in boş bıraktığı durum).
   - KÜB metin çıkarımı için PyMuPDF bağımlılığı eklenir (pilotlar kub ve kub_genis ile aynı araç; ölçümler buna göre). Kart 1.1.d (K64 KÜB kanıtı), 1.7.b.
+  - P13 karşılaştırma testinde araca pilotun kullandığı girdi verilir (kreatinin mg/dL'ye çevrilip 2 basamağa yuvarlanmış). Araç yuvarlama yapmaz; ±0,2 sınırı korunur. 48 y K, 110 µmol/L vakasındaki 0,24'lük fark yalnız pilot yuvarlamasındandır.
   - PENTİN-LA 1.2M'nin KÜB'ü TİTCK'te boş dosyadır (0 bayt, güncel karşılığı yok). Yerine aynı etkenli PENTİN-LA 2.4M'in KÜB'ü hedefe eklenir; manifestte "kardeş ürün" notu bulunur. Doz kuralı çıkarılırken güç farkı dikkate alınır.
