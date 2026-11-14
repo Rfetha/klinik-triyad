@@ -21,12 +21,14 @@ from rxlab.sozlesme.ek4d_atc import (
 from rxlab.sozlesme.ek4e import Ek4eTablosu
 from rxlab.sozlesme.eucast import EucastTablosu
 from rxlab.sozlesme.eucast_ad_esleme import AdEslemeTablosu
+from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltmeTablosu
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.ilac_tutarlilik import IlacTutarlilikTablosu
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.okuma import Okuma
 from rxlab.sozlesme.ozarda import OzardaTablosu
+from rxlab.sozlesme.sinif_etken import SinifEtkenTablosu
 from rxlab.sozlesme.spektrum import SpektrumTablosu
 
 SEMA_DIZINI = Path(__file__).resolve().parents[3] / "sema"
@@ -49,6 +51,8 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "beklenen_direnc_elle": BeklenenDirencTablosu,
     "atc_who": AtcWhoTablosu,
     "ilac_tutarlilik": IlacTutarlilikTablosu,
+    "sinif_etken": SinifEtkenTablosu,
+    "ilac_duzeltme_elle": IlacDuzeltmeTablosu,
 }
 
 

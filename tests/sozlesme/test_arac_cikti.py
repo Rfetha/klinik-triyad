@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.sozlesme.arac_cikti import AracCiktisi, Aralik, Bulgu
+from rxlab.sozlesme.arac_cikti import AracCiktisi, Aralik, Bulgu, Celiski
 from rxlab.sozlesme.etiketler import Eylem
 
 ORNEKLER = Path(__file__).resolve().parents[2] / "sema" / "ornekler"
@@ -56,3 +56,24 @@ def test_arac_ciktisi_tez_t2_ornegi_gecer():
     cikti = AracCiktisi.model_validate(belge)
     assert cikti.bulgular[0].eylem_kumesi == [Eylem.KONTRENDIKASYON]
     assert cikti.bobrek.egfr == Aralik.kesin(25.2)
+
+
+def test_celiski_cift_siddet_ve_kaynak_tasir():
+    c = Celiski(
+        ilaclar=["kolsisin", "verapamil"],
+        siddetler=["KONTRENDIKASYON", "UYAR"],
+        kaynaklar=["KÜB kolşisin §4.5", "KÜB verapamil §4.5"],
+    )
+    assert c.siddetler == [Eylem.KONTRENDIKASYON, Eylem.UYAR]
+
+
+def test_celiski_tek_siddetle_celiski_degildir():
+    with pytest.raises(ValidationError, match="şiddet"):
+        Celiski(ilaclar=["a", "b"], siddetler=["UYAR"], kaynaklar=["x"])
+
+
+def test_arac_ciktisi_celiskiler_zorunludur():
+    belge = json.loads((ORNEKLER / "arac_cikti.ornek.json").read_text(encoding="utf-8"))
+    del belge["celiskiler"]
+    with pytest.raises(ValidationError, match="celiskiler"):
+        AracCiktisi.model_validate(belge)

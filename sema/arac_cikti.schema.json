@@ -124,6 +124,40 @@
       "title": "Bulgu",
       "type": "object"
     },
+    "Celiski": {
+      "additionalProperties": false,
+      "description": "Aynı ilaç çiftine iki KÜB'ün farklı şiddet vermesi; Bulgu'da ağır olan alınır (§3.2, K8).",
+      "properties": {
+        "ilaclar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ilaclar",
+          "type": "array"
+        },
+        "siddetler": {
+          "items": {
+            "$ref": "#/$defs/Eylem"
+          },
+          "title": "Siddetler",
+          "type": "array"
+        },
+        "kaynaklar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kaynaklar",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ilaclar",
+        "siddetler",
+        "kaynaklar"
+      ],
+      "title": "Celiski",
+      "type": "object"
+    },
     "Eylem": {
       "description": "Kuralın söylediği ya da aracın bir kontrolde vardığı sonuç (ASCII, §3.2 KÜB şeması).",
       "enum": [
@@ -342,6 +376,13 @@
       "title": "Bulgular",
       "type": "array"
     },
+    "celiskiler": {
+      "items": {
+        "$ref": "#/$defs/Celiski"
+      },
+      "title": "Celiskiler",
+      "type": "array"
+    },
     "kural_surumleri": {
       "items": {
         "$ref": "#/$defs/TabloUstVeri"
@@ -356,6 +397,7 @@
     "lab_isaretleri",
     "skorlar",
     "bulgular",
+    "celiskiler",
     "kural_surumleri"
   ],
   "title": "AracCiktisi",

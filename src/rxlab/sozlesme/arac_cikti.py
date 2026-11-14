@@ -81,10 +81,25 @@ class Bulgu(Sozlesme):
         return self
 
 
+class Celiski(Sozlesme):
+    """Aynı ilaç çiftine iki KÜB'ün farklı şiddet vermesi; Bulgu'da ağır olan alınır (§3.2, K8)."""
+
+    ilaclar: list[str]
+    siddetler: list[Eylem]
+    kaynaklar: list[str]
+
+    @model_validator(mode="after")
+    def _celisir(self):
+        if len(set(self.siddetler)) < 2:
+            raise ValueError("çelişki en az iki farklı şiddet taşımalı")
+        return self
+
+
 class AracCiktisi(Sozlesme):
     ilaclar: list[IlacKimligi]
     bobrek: BobrekOlcusu
     lab_isaretleri: list[LabIsareti]
     skorlar: list[SkorSonucu]
     bulgular: list[Bulgu]
+    celiskiler: list[Celiski]
     kural_surumleri: list[TabloUstVeri]

@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "Sinif": {
+      "additionalProperties": false,
+      "description": "etkenler: sınıfın üyesi etken adları; atc_onekleri: ATC öneki taşıyan her ilaç üyedir.",
+      "properties": {
+        "etkenler": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Etkenler",
+          "type": "array"
+        },
+        "atc_onekleri": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Atc Onekleri",
+          "type": "array"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        }
+      },
+      "required": [
+        "etkenler",
+        "atc_onekleri",
+        "kaynak"
+      ],
+      "title": "Sinif",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "siniflar": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Sinif"
+      },
+      "title": "Siniflar",
+      "type": "object"
+    }
+  },
+  "required": [
+    "ust",
+    "siniflar"
+  ],
+  "title": "SinifEtkenTablosu",
+  "type": "object"
+}

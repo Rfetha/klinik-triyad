@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "IlacDuzeltme": {
+      "additionalProperties": false,
+      "description": "atc ve etkenler DÜZELTİLMİŞ değerlerdir.",
+      "properties": {
+        "barkod": {
+          "title": "Barkod",
+          "type": "integer"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "atc": {
+          "title": "Atc",
+          "type": "string"
+        },
+        "etkenler": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Etkenler",
+          "type": "array"
+        },
+        "gerekce": {
+          "title": "Gerekce",
+          "type": "string"
+        }
+      },
+      "required": [
+        "barkod",
+        "ad",
+        "atc",
+        "etkenler",
+        "gerekce"
+      ],
+      "title": "IlacDuzeltme",
+      "type": "object"
+    },
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "onay_tarihi": {
+      "format": "date",
+      "title": "Onay Tarihi",
+      "type": "string"
+    },
+    "duzeltmeler": {
+      "items": {
+        "$ref": "#/$defs/IlacDuzeltme"
+      },
+      "title": "Duzeltmeler",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "onay_tarihi",
+    "duzeltmeler"
+  ],
+  "title": "IlacDuzeltmeTablosu",
+  "type": "object"
+}
