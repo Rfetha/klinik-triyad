@@ -82,8 +82,8 @@ FIKSTUR = Path(__file__).parent.parent / "fikstur" / "kub" / "etkin_madde"
         ),  # ad satırı, miktar ayrı satır
         (
             "amoklavin",
-            ["amoksisilin", "klavulanat"],
-        ),  # trihidrat, potasyum ayrılır; eşdeğer parantezde
+            ["amoksisilin", "klavulanik asit"],
+        ),  # trihidrat, potasyum ayrılır; "Potasyum klavulanat" kanonik "klavulanik asit" olur
         (
             "vitamin_b",
             ["tiamin", "piridoksin", "siyanokobalamin", "tioktik asit"],
@@ -128,6 +128,8 @@ FIKSTUR = Path(__file__).parent.parent / "fikstur" / "kub" / "etkin_madde"
         ),  # "Seyreltme sonrasında: 1 ml çözelti 0,5 mg busulfan"
         ("terbutalin", ["terbütalin", "guaifenesin"]),  # "Her 5 ml şurup"
         ("povidon", ["povidon iyot"]),  # "Her mL'de Povidon iyot: 100 mg"
+        ("siponimod", ["siponimod"]),  # "Siponimod fumarik asit": fumarik asit koformer
+        ("gadopentetik", ["gadopentetik asit"]),  # "gadopentetik asit dimeglumin tuzu"
         ("estradiol_drospirenon", ["estradiol", "drospirenon"]),  # "…" dolgu karakteri
         (
             "potasyum_sitrat",
@@ -170,4 +172,21 @@ def _bolum_2(etkin_madde_satiri):
     ],
 )
 def test_kub_etkin_maddeler_buyuk_i_kucuk_i_olur(satir, beklenen):
+    assert kub_etkin_maddeler(_bolum_2(satir)) == beklenen
+
+
+@pytest.mark.parametrize(
+    ("satir", "beklenen"),
+    [
+        ("Potasyum klavulanat 51,1 mg", ["klavulanik asit"]),
+        (
+            "Klavulanik asit 125 mg",
+            ["klavulanik asit"],
+        ),  # ilaclardb: "Klavulanik Asit" (WHO INN: clavulanic acid)
+        ("Perindopril tert-bütilamin tuzu 5 mg", ["perindopril"]),
+        ("Ibandronik asit monosodyum tuzu monohidrat 150 mg", ["ibandronik asit"]),
+        ("Sitrik asit 2 g", ["sitrik asit"]),  # asit tek başına etkin maddeyse korunur
+    ],
+)
+def test_kub_etkin_maddeler_tuz_ve_esdeger_tek_kanonik_ada_iner(satir, beklenen):
     assert kub_etkin_maddeler(_bolum_2(satir)) == beklenen

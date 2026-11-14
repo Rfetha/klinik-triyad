@@ -91,8 +91,24 @@ _IKINCI_KAP = re.compile(r"(?i:flakon)\s*[B-Z]\s*:")
 # Why: cümle sonu nokta (önünde küçük harf ya da ")", ardında büyük harf); "I.U." ve "2,5" bölünmez
 _CUMLE_SONU = re.compile(r"(?<=[a-zçğıöşü)])\.\s+(?=[A-ZÇĞİÖŞÜ])")
 _EK_TUZ = frozenset(
-    {"MONONITRAT", "HCI", "HEKZAHIDRAT", "HIDRATE", "DIBAZIK", "MONOBAZIK"}
+    {
+        "MONONITRAT",
+        "HCI",
+        "HEKZAHIDRAT",
+        "HIDRATE",
+        "DIBAZIK",
+        "MONOBAZIK",
+        "TUZ",
+        "TUZU",
+    }
 )
+# Why: "Siponimod fumarik asit" bir ortak kristaldir (siponimod fumaric acid, EMA); koformer asit ad değildir.
+# Yalnız önünde başka ad varken atılır; "pentetik asit", "sitrik asit" etkin madde olarak kalır.
+_KOFORMER_ASIT = re.compile(r"(?<=\w) fumarik asit$")
+# Takma ad: klavulanat -> klavulanik asit. Kaynak: WHO INN "clavulanic acid" (Türkçe: klavulanik asit);
+# ilaclardb hem "Klavulanik Asit" hem "Potasyum Klavulanat" yazar, KÜB'ler iki biçimi de kullanır.
+# Önek eşleşir: OCR/yan sözcük artıkları ("klavulanat syloid", "um klavulanat" - "potas yum" kırığı) ad olmaz.
+_KLAVULANAT = re.compile(r"^(?:um )?klavul[ao]n(?:at|ik)\b.*$")
 
 
 def _katla(s):
@@ -133,9 +149,15 @@ def _adi_temizle(parca):
         kelimeler = kelimeler[1:]
     if not kelimeler:
         return None
-    govde = [k for k in kelimeler if norm(k) not in TUZ | _EK_TUZ] or kelimeler
+    govde = [k for k in kelimeler if norm(k) not in TUZ | _EK_TUZ]
+    # Hepsi tuz sözcüğüyse ("sodyum klorür") ad kendisidir; yalnız "tuzu" ad değildir.
+    govde = govde or [k for k in kelimeler if norm(k) not in ("TUZ", "TUZU")]
+    if not govde:
+        return None
     govde = [govde[0]] + [k for k in govde[1:] if k != kelimeler[0]]
     ad = _kucuk(" ".join(govde))
+    ad = _KOFORMER_ASIT.sub("", ad)
+    ad = _KLAVULANAT.sub("klavulanik asit", ad)
     return ad if len(ad) >= 3 and not re.fullmatch(r"[\d.,]+", ad) else None
 
 
