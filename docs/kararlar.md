@@ -72,3 +72,7 @@ Biçim (tezdeki kayıtla aynı):
   - Aynı maddenin resmî ad çiftleri (WHO INN ↔ USAN/BAN; ör. pramokain = pramoksin, nitrofural = nitrofurazon, klorfenamin = klorfeniramin) kaynak notuyla eşanlam tablosuna girer. Yalnız resmî ad çiftleri; benzer yazımlar değil.
   - Birimsiz kreatinin değeri 0,2-20 aralığındaysa mg/dL sayılır; dışındaysa birim belirsizdir → SOR (eksik alan kreatinin birimi). Sınırlar yayımlanmış bir eşik değildir; literatür denetimindeki pratik aralıklardan (mg/dL ~0,3-15, µmol/L ~30-1300) türetilmiştir.
   - HAS-BLED böbrek bileşeninin ICD listesine N18.6 (ICD-10-CM, son dönem böbrek hastalığı) eklenir; not üreticisi ya da gerçek not bu kodu yazarsa yakalanır. Kart 1.1.d, 1.2.a, 1.2.j.
+- **K69** (2026-11-14, kullanıcı) Faz 3 kapanış soruları (3).
+  - Lab birimi IU/L ile U/L eşdeğerdir (enzim aktivitesi; 1 IU = 1 U = 1 µmol/dk); birim eşleştirmesinde aynı birim sayılır.
+  - K60 çoğunluk kuralı: aynı ilaç adına karşılık gelen ürünlerin yarısından fazlası onaysız tutarsızsa ilaç çözülmüş sayılmaz → KIMLIK, klinik DEVRET. "Yarısından fazla" tasarım seçimidir, kaynakta eşik yoktur (literatür denetimi: tutarlı azınlık yanlış olabilir).
+  - Reçete tarihi kural tablosunun başlangıç tarihinden önceyse güncel tablo uygulanır, bulgu üretilmez (K52 yalnız bitiş sonrasını DEVRET sayar; tez T1 satırı "reçete 2026-06" ONAYLA bekler). Kart 1.2.g, 1.2.h.
