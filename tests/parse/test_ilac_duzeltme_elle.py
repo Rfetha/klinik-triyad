@@ -11,6 +11,10 @@ from rxlab.sozlesme.ilac_tutarlilik import KubFarkliElleTablosu
 KURAL = Path(__file__).resolve().parents[2] / "kural"
 ONAY = "kullanıcı onayı 2026-11-14 (K73)"
 ONAY_K74 = "kullanıcı onayı 2026-11-14 (K74)"
+ONAY_K75 = "kullanıcı onayı 2026-11-14 (K75)"
+NEOVEN = 8699717150126
+ASPIRIN_500 = 8699546010011
+BIOFLEKS_DEKSTRAN = {8699788694178, 8699788698220}
 NOROGRIZOVIM = 8699525757685
 ESTER_ON_ILAC = {  # K73: (b) → (a), ester/ön-ilaç adı yanlış
     8699874080359, 8699844772536, 8699828090908, 8699828090915, 8699606866688,
@@ -35,9 +39,9 @@ ATC_DEGISEN = TENORETIC | {
     8681308771100,
 }
 # KARBIDOZ, IECILLINE x2, ELREXFIO x2
-GRUP_KODU = {  # BROKSIN, CANEPHRON, MAGNEZINC, ZINOMAG, TELMODIP PLUS x2, NEOVEN, MESIGYNA
+GRUP_KODU = {  # BROKSIN, CANEPHRON, MAGNEZINC, ZINOMAG, TELMODIP PLUS x2, MESIGYNA (NEOVEN K75'te çıkarıldı)
     8699772570525, 8680952381918, 8699591010363, 8680150090018,
-    8697927014498, 8697927014528, 8699717150126, 8699546959334,
+    8697927014498, 8697927014528, 8699546959334,
 }  # fmt: skip
 TOPLU_ONAY = {  # ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyan 29 ürün
     8699543030579, 8680131758296, 8699591190034, 8699591570423, 8699525704054, 8699772020044,
@@ -77,7 +81,10 @@ def test_ilac_duzeltme_elle_onay_tarihi_ve_barkod_tekil():
 
 def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_onayi_tasir_norogrizovim_yok():
     t = _duzeltme()
-    assert all(ONAY in d.gerekce or ONAY_K74 in d.gerekce for d in t.duzeltmeler)
+    assert all(
+        ONAY in d.gerekce or ONAY_K74 in d.gerekce or ONAY_K75 in d.gerekce
+        for d in t.duzeltmeler
+    )
     assert NOROGRIZOVIM not in {d.barkod for d in t.duzeltmeler}
 
 
@@ -168,7 +175,7 @@ def test_ilac_duzeltme_elle_toplu_onay_29_urun_ilaclardb_atc_ve_etkeniyle_yazild
         8680150570121,
         8699591570423,
     }  # "A/ B" birleşik adı iki etkene ayrıldı
-    for b in TOPLU_ONAY - levodropropizin:
+    for b in TOPLU_ONAY - levodropropizin - BIOFLEKS_DEKSTRAN:
         assert (d[b].atc, d[b].etkenler) == (kimlik[b]["atc"], kimlik[b]["etkenler"])
     for b in levodropropizin:
         assert d[b].etkenler == ["Levodropropizin", "Klorfeniramin Maleat"]
@@ -182,7 +189,7 @@ def test_ilac_duzeltme_elle_etken_adlari_temiz():
     etkenler = {x.barkod: x.etkenler for x in d.values()}
     tum = [e for es in etkenler.values() for e in es]
     assert not [e for e in tum if "  " in e or e != e.strip()]
-    assert not [e for e in tum if "dipropiyonat" in e.lower()]
+    assert not [e for e in tum if "propiyonat" in e.lower()]
     assert not [e for e in tum if re.search(r"\.h | ve | - |/", e)]
     assert etkenler[8699514344421] == [
         "lidokain hidroklorür",
@@ -224,3 +231,30 @@ def test_ilac_duzeltme_elle_taban_onaysiz_tutarsiz_kapisi_yazilanlari_disarida_b
 def test_ilac_duzeltme_elle_sozlesme_ek_alanlari_varsayilan_bos():
     d = _duzeltme().duzeltmeler[0]
     assert d.ek_atc == [] and d.grup_kodu is False
+
+
+def test_ilac_duzeltme_elle_aspirin_500_etkeni_titck_ve_kub_alintisiyla_yazildi():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}[ASPIRIN_500]
+    assert (d.atc, d.etkenler) == ("N02BA01", ["asetilsalisilik asit"])
+    assert ONAY_K75 in d.gerekce
+    assert "Etkin madde: 500 mg asetilsalisilik asit" in d.gerekce
+    assert "ASPİRİN 500 MG TABLET" in d.gerekce and "ASETİLSALİSİLİK ASİT" in d.gerekce
+
+
+def test_ilac_duzeltme_elle_bifleks_dekstran_etkeni_kub_dekstran_ve_dekstroz():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    for b in BIOFLEKS_DEKSTRAN:
+        assert d[b].etkenler == ["Dekstran", "Dekstroz"]
+        assert d[b].atc == "B05AA05"
+        assert ONAY_K75 in d[b].gerekce and ONAY_K74 in d[b].gerekce
+        assert "Dekstroz monohidrat: 5 g" in d[b].gerekce
+
+
+def test_ilac_duzeltme_elle_neoven_onayli_kayitta_yok_gercek_etkeni_kub_indirmesinden_sonra_sorulur():
+    # NEOVEN tutarlılık tablosunda "denetlenmedi" (ATC 5 karakter), "tutarsiz" değil: kapı onu işaretlemez
+    assert NEOVEN not in {d.barkod for d in _duzeltme().duzeltmeler}
+    ornek = KURAL.parent / "sema" / "ornekler"
+    taban = KuralTabani.yukle(
+        KURAL, ornek / "kub.metformin.json", ornek / "sinif_etken.ornek.json"
+    )
+    assert taban.duzeltme(NEOVEN) is None
