@@ -46,7 +46,9 @@ def _etken_sayisi(element: str) -> int:
     return len(
         [
             p
-            for p in re.split(r"\s*[+/;,]\s*|\s+ve\s+", element, flags=re.IGNORECASE)
+            for p in re.split(
+                r"\s*[+/;]\s*|(?<!\d),(?!\d)\s*|\s+ve\s+", element, flags=re.IGNORECASE
+            )
             if p.strip()
         ]
     )

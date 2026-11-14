@@ -148,6 +148,14 @@ def test_kub_kaniti_titck_etken_sayisi_virgul_ve_ve_ayirac_sayilir(ortam, elemen
     assert "titck_etken_sayisi" in k.neden
 
 
+def test_kub_kaniti_titck_etken_ondalik_virgul_ayirac_degildir(ortam):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol 5 mg"), "u1")
+    liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL (0,5 MG VITAMIN D3)", "u1")]
+    k = _kanit(ortam, liste, "FOO 5 MG TABLET", ["Foomolol"])
+    assert k.durum == "esit"
+
+
 def test_kub_kaniti_kanit_disi_belge_kanit_degildir(ortam):
     belge, _ = ortam
     belge("asi", _bolum_2("Hepatit B aşısı 20 mcg"), "u1")
