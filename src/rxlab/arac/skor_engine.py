@@ -21,7 +21,7 @@ _ICD = {
     "damar": ["I20-I25", "I70-I73"],
     "kanama": ["D50-D64", "D69.6", "K92", "I60-I62"],  # B: anaemia, thrombocytopenia (D69.6), kanama; dipnot a: hemorajik inme B de alır (Table 10 ile aynı sayfa, s.404)
     "siroz": ["K70.3", "K74.3", "K74.4", "K74.5", "K74.6"],  # A karaciğer: "cirrhosis"
-    "bobrek_ileri": ["Z49.1", "Z49.2", "Z99.2", "Z94.0"],  # A böbrek: "dialysis" (Z49.1, Z49.2, Z99.2; Z49.0 diyaliz öncesi hazırlık değil), "transplant" = böbrek nakli (Z94.0; Z94.1 kalp nakli değil)
+    "bobrek_ileri": ["Z49.1", "Z49.2", "Z99.2", "Z94.0", "N18.6"],  # N18.6: ICD-10-CM son dönem böbrek hastalığı; WHO ICD-10'da yok, K68; A böbrek: "dialysis" (Z49.1, Z49.2, Z99.2; Z49.0 diyaliz öncesi hazırlık değil), "transplant" = böbrek nakli (Z94.0; Z94.1 kalp nakli değil)
 }  # fmt: skip
 _AD = {
     "af": {"af", "atriyal fibrilasyon", "atrial fibrilasyon"},
