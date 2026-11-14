@@ -103,3 +103,13 @@ class AracCiktisi(Sozlesme):
     bulgular: list[Bulgu]
     celiskiler: list[Celiski]
     kural_surumleri: list[TabloUstVeri]
+
+
+# Why: SUT EK-4/D (muafiyet) ve EK-4/E (yetki) mevzuattır, klinik değildir (CLAUDE.md kural 4,
+# K23); KURAL_EKSIK bu kontrollerden geliyorsa mevzuat DEVRET'i olur. Tek tanım burada;
+# doğrulayıcı araca bağlanmadan buradan alır (K26).
+MEVZUAT_KONTROLLERI = frozenset({KontrolTuru.EK4D, KontrolTuru.EK4E})
+
+
+def mevzuat_bulgusu_mu(bulgu: Bulgu) -> bool:
+    return bulgu.kontrol in MEVZUAT_KONTROLLERI

@@ -4,8 +4,14 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.sozlesme.arac_cikti import AracCiktisi, Aralik, Bulgu, Celiski
-from rxlab.sozlesme.etiketler import Eylem
+from rxlab.sozlesme.arac_cikti import (
+    AracCiktisi,
+    Aralik,
+    Bulgu,
+    Celiski,
+    mevzuat_bulgusu_mu,
+)
+from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
 
 ORNEKLER = Path(__file__).resolve().parents[2] / "sema" / "ornekler"
 
@@ -77,3 +83,23 @@ def test_arac_ciktisi_celiskiler_zorunludur():
     del belge["celiskiler"]
     with pytest.raises(ValidationError, match="celiskiler"):
         AracCiktisi.model_validate(belge)
+
+
+def _bulgu_kontrol(kontrol: KontrolTuru, eylem: Eylem = Eylem.KURAL_EKSIK) -> Bulgu:
+    return Bulgu(
+        kontrol=kontrol, ilaclar=["x"], kural="k", kaynak="s",
+        eylem_kumesi=[eylem], eksik_alanlar=[],
+    )  # fmt: skip
+
+
+@pytest.mark.parametrize("kontrol", [KontrolTuru.EK4D, KontrolTuru.EK4E])
+def test_mevzuat_bulgusu_mu_ek4d_ek4e_mevzuattir(kontrol):
+    assert mevzuat_bulgusu_mu(_bulgu_kontrol(kontrol))
+
+
+@pytest.mark.parametrize(
+    "kontrol",
+    [k for k in KontrolTuru if k not in (KontrolTuru.EK4D, KontrolTuru.EK4E)],
+)
+def test_mevzuat_bulgusu_mu_diger_kontroller_klinik(kontrol):
+    assert not mevzuat_bulgusu_mu(_bulgu_kontrol(kontrol))
