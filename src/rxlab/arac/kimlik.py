@@ -40,23 +40,26 @@ class KimlikCozucu:
         onek = [u for u in self._urunler if u.ad_normal.startswith(ad + " ")]
         if onek:
             return onek
+        # Etken adı: düzeltilmiş etkene bakılır (K60); ham etiket tutarsız ürünlerde yanlış olabilir.
         return [
             u for u in self._urunler
-            if len(u.etkenler) == 1 and self._kok(u.etkenler[0]) == ad
+            if len(etkenler := self._atc_etkenler(u)[1]) == 1 and etkenler[0] == ad
         ]  # fmt: skip
 
     def coz(self, ilac: IlacOkumasi) -> Cozum:
         ad = normalize_ad(ilac.ad)
-        adaylar = self._adaylar(ad) if ad else []
+        bulunan = self._adaylar(ad) if ad else []
+        # K60 vetosu ürün düzeyinde: onaysız tutarsız ürün kanıt sayılmaz, tutarlı komşular çözer.
+        adaylar = [u for u in bulunan if not self._taban.onaysiz_tutarsiz_mi(u.barkod)]
         doz_alt, doz_ust, doz_eksik = _gunluk_doz(ilac, adaylar)
 
         def cozum(neden, etkenler=(), atc=None) -> Cozum:
             bulgular = () if neden is None else (_kimlik_bulgusu(ilac.ad, neden),)
             return Cozum(ilac.ad, etkenler, atc, doz_alt, doz_ust, doz_eksik, bulgular)
 
-        if not adaylar:
+        if not bulunan:
             return cozum("ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)")
-        if any(self._taban.onaysiz_tutarsiz_mi(u.barkod) for u in adaylar):
+        if not adaylar:
             return cozum("K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi")
         cifter = {self._atc_etkenler(u) for u in adaylar}
         if len(cifter) > 1:

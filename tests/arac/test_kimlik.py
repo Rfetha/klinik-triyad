@@ -146,3 +146,44 @@ def test_coz_forziga_onayli_duzeltmeyle_dapagliflozin_a10bk01(tmp_path):
 def test_coz_forziga_tutarsizlik_dosyasi_yoksa_ilaclardb_degeriyle_cozulur(tmp_path):
     c = _coz(KimlikCozucu(_taban(tmp_path)), "Forziga", 10, 1)
     assert c.atc == "A10BK01" and c.etkenler == ("flurbiprofen",) and not c.bulgular
+
+
+# Aynı markanın iki gerçek ürünü (ikisi de Mirabegron, aynı ATC)
+UROTREXIN = (8699527030076, 8699527030069)
+
+
+def test_coz_karisik_marka_tutarsiz_urun_cikarilir_tutarli_urun_cozer(tmp_path):
+    taban = _taban(tmp_path, tutarsiz=[UROTREXIN[0]])
+    c = _coz(KimlikCozucu(taban), "Urotrexin", 50, 1)
+    assert c.etkenler == ("mirabegron",) and not c.bulgular
+
+
+def test_coz_butun_adaylar_tutarsiz_kimlik_bulgusu(tmp_path):
+    c = _coz(
+        KimlikCozucu(_taban(tmp_path, tutarsiz=list(UROTREXIN))), "Urotrexin", 50, 1
+    )
+    assert c.atc is None and "K60 onay bekleyen tutarsızlık" in c.bulgular[0].kural
+
+
+def test_coz_etken_adi_karisik_durumda_tutarsiz_urunler_kanit_sayilmaz(
+    tmp_path, kimlik_tablosu
+):
+    # Flurbiprofen etiketli ürünlerin A10BK01'lileri yanlış etiketli (K60); çıkınca yalnız A01AD kalır
+    yanlis = [
+        u.barkod
+        for u in kimlik_tablosu.urunler
+        if u.etkenler == ["Flurbiprofen"] and u.atc == "A10BK01"
+    ]
+    c = _coz(KimlikCozucu(_taban(tmp_path, tutarsiz=yanlis)), "Flurbiprofen", 10, 1)
+    assert (c.etkenler, c.atc, c.bulgular) == (("flurbiprofen",), "A01AD", ())
+
+
+def test_coz_etken_adi_dapagliflozin_onayli_duzeltmeyle_forziga_bulunur(tmp_path):
+    taban = _taban(tmp_path, tutarsiz=[FORZIGA_BARKOD], duzeltme=[FORZIGA_BARKOD])
+    c = _coz(KimlikCozucu(taban), "Dapagliflozin", 10, 1)
+    assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
+
+
+def test_coz_kombinasyon_urunu_butun_etkenleri_doner(cozucu):
+    c = _coz(cozucu, "Metigast")
+    assert len(c.etkenler) == 2 and c.atc == "A03AX13" and not c.bulgular
