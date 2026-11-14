@@ -136,6 +136,18 @@ def test_kub_kaniti_titck_etken_sayisi_kub_adindan_fazlaysa_esit_sayilmaz(ortam)
     assert "titck_etken_sayisi" in k.neden
 
 
+@pytest.mark.parametrize(
+    "element", ["FOOMOLOL, BARMOLOL", "FOOMOLOL ve BARMOLOL", "FOOMOLOL VE BARMOLOL"]
+)
+def test_kub_kaniti_titck_etken_sayisi_virgul_ve_ve_ayirac_sayilir(ortam, element):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol 5 mg"), "u1")
+    liste = [_kayit("FOO 5 MG TABLET", element, "u1")]
+    k = _kanit(ortam, liste, "FOO 5 MG TABLET", ["Foomolol"])
+    assert k.durum == "farkli"
+    assert "titck_etken_sayisi" in k.neden
+
+
 def test_kub_kaniti_kanit_disi_belge_kanit_degildir(ortam):
     belge, _ = ortam
     belge("asi", _bolum_2("Hepatit B aşısı 20 mcg"), "u1")

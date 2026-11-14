@@ -43,7 +43,13 @@ def _kanonik_kume(adlar: list[str]) -> frozenset[frozenset[str]]:
 
 
 def _etken_sayisi(element: str) -> int:
-    return len([p for p in re.split(r"\s*[+/;]\s*", element) if p.strip()])
+    return len(
+        [
+            p
+            for p in re.split(r"\s*[+/;,]\s*|\s+ve\s+", element, flags=re.IGNORECASE)
+            if p.strip()
+        ]
+    )
 
 
 class KubKaynagi:

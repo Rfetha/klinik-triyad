@@ -162,10 +162,10 @@ _KANIT_DISI_ISARET = (
     (re.compile(r"ekstre|ekstrak"), "bitkisel ürün (ekstre)"),
     # ATC satırı olmayan aşı/serum/lizat belgeleri (tur 2 incelemesi; "immünglobülin" yazımı dahil)
     (
-        re.compile(r"toksoid|lizat|lysat|antiserum|antikuduz"),
+        re.compile(r"\b(?:toksoid|lizat|lysat|antiserum|antikuduz)"),
         "aşı/serum/bakteri lizatı",
     ),
-    (re.compile(r"imm?unglobulin"), "plazma ürünü (immünoglobulin)"),
+    (re.compile(r"\bimm?unglobulin"), "plazma ürünü (immünoglobulin)"),
     (re.compile(r"parenteral beslen"), "parenteral beslenme çözeltisi"),
 )
 # KÜB 5.1 "ATC kodu" satırı; ön ekler WHO ATC dizininden (WHO Collaborating Centre for Drug Statistics

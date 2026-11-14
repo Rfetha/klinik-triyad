@@ -364,6 +364,11 @@ def test_kub_etkin_maddeler_kucuk_molekul_atc_sinifi_kanit_disi_olmaz(atc):
     assert kub_etkin_maddeler(metin) == ["glimepirid"]
 
 
+def test_kub_etkin_maddeler_isaret_sozcuk_ortasinda_kanit_disi_yapmaz():
+    sonuc = kub_etkin_maddeler(_bolum_2("Diyalizat çözeltisi, hidrolizat 5 mg"))
+    assert not isinstance(sonuc, EtkinMaddeKanitDisi)
+
+
 @pytest.mark.parametrize(
     "satir",
     [
