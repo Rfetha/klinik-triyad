@@ -583,8 +583,7 @@ def _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, ilaclar):
 
 @pytest.mark.parametrize(
     "metin",
-    ["Lateks", "lateks alerjisi", "Yumurta", "Yumurtaya alerjisi var", "Polen", "Polenler",
-     "Fıstık", "Deniz ürünleri", "Ev tozu"],
+    ["Lateks", "lateks alerjisi", "Polen", "Polenler", "Ev tozu"],
 )  # fmt: skip
 def test_alerji_k71_ilac_disi_liste_bulgu_uretmez(taban, okuma_yap, metin):
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, metin, [_AMOKSISILIN]) == [], metin
@@ -597,6 +596,9 @@ def test_alerji_k71_ilac_disi_liste_bulgu_uretmez(taban, okuma_yap, metin):
         "Sülfa",
         "Gıda",
         "İlaç",
+        "Yumurta",
+        "Fıstık",
+        "Deniz ürünleri",
         "Lateks penisilin",
         "Lateks yok",
         "Lateks alerjisi yok",
@@ -628,7 +630,9 @@ def test_alerji_k71_aspirin_asetilsalisilik_asit_esanlami(taban, okuma_yap):
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, "Aspirin", [_ASPIRIN]) == [
         [Eylem.KONTRENDIKASYON]
     ]
-    assert _alerji_bulgu_eylemleri(taban, okuma_yap, "Aspirin", [_VOLTAREN]) == []
+    assert _alerji_bulgu_eylemleri(taban, okuma_yap, "Aspirin", [_VOLTAREN]) == [
+        [Eylem.UYAR]
+    ]
 
 
 @pytest.mark.parametrize(
@@ -649,7 +653,19 @@ def test_alerji_k71_aspirin_asetilsalisilik_asit_esanlami(taban, okuma_yap):
         ("Sefuroksim", _AMOKSISILIN, []),
         ("Ampisilin", _METFORMIN, []),
         ("Ampisilin", ("Meronem", ("meropenem",), "J01DH02"), []),
-        ("Meropenem", _SEFUROKSIM, []),  # karbapenem sınıfı tanımsız: yalnız aynı etken
+        ("Meropenem", _SEFUROKSIM, []),
+        (
+            "Meropenem",
+            ("Tienam", ("imipenem", "silastatin"), "J01DH51"),
+            [[Eylem.KONTRENDIKASYON]],
+        ),
+        (
+            "Karbapenem",
+            ("Tienam", ("imipenem", "silastatin"), "J01DH51"),
+            [[Eylem.KONTRENDIKASYON]],
+        ),
+        ("Meropenem", ("Azactam", ("aztreonam",), "J01DF01"), []),  # aztreonam sınıfsız
+        ("Meropenem", _AMOKSISILIN, []),
     ],
 )
 def test_alerji_k71_sinif_uyeligi_ayni_sinif_kontrendikasyon_capraz_yok(
@@ -665,9 +681,17 @@ def test_alerji_k71_sinif_uyeligi_ayni_sinif_kontrendikasyon_capraz_yok(
         ("Ibuprofen", _VOLTAREN, [[Eylem.UYAR]]),
         ("Diklofenak", _BRUFEN, [[Eylem.UYAR]]),
         ("Ibuprofene alerjisi", _VOLTAREN, [[Eylem.UYAR]]),
-        ("Ibuprofen", _ASPIRIN, []),  # M01A dışı
+        ("Ibuprofen", _ASPIRIN, [[Eylem.UYAR]]),  # K72: aspirin ↔ M01A iki yönlü
         ("Ibuprofen", _METAMIZOL, []),  # M01A dışı
-        ("Aspirin", _VOLTAREN, []),  # asetilsalisilik asit M01A'da değil
+        ("Aspirin", _VOLTAREN, [[Eylem.UYAR]]),  # K72
+        ("Aspirin", _BRUFEN, [[Eylem.UYAR]]),
+        ("Aspirin", _ASPIRIN, [[Eylem.KONTRENDIKASYON]]),
+        ("Aspirin", _METAMIZOL, []),
+        (
+            "Ibuprofen",
+            ("Tikagrelor ASA", ("tikagrelor", "asetilsalisilik asit"), "B01AC30"),
+            [[Eylem.UYAR]],
+        ),
         ("Ibuprofen", _METFORMIN, []),
     ],
 )
@@ -675,3 +699,47 @@ def test_alerji_k71_nsaii_ayni_etken_kontrendikasyon_m01a_baska_etken_uyar(
     taban, okuma_yap, alerji, ilac, beklenen
 ):
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [ilac]) == beklenen
+
+
+# K72: tanınan ama ATC'si belirlenemeyen alerjen sessiz geçmez (gerçek kural/ilac_kimlik.json)
+@pytest.mark.parametrize("alerji", ["sefoperazon", "naproksen"])
+def test_alerji_k72_atc_siz_taninan_etken_ilac_basina_kural_eksik(
+    taban, okuma_yap, alerji
+):
+    eylemler = _alerji_bulgu_eylemleri(
+        taban, okuma_yap, alerji, [_SEFUROKSIM, _VOLTAREN]
+    )
+    assert eylemler == [[Eylem.KURAL_EKSIK]] * 2
+
+
+@pytest.mark.parametrize("alerji", ["ketoprofen", "flurbiprofen", "piroksikam"])
+def test_alerji_k72_veri_bosluklu_nsaii_sessiz_gecmez(taban, okuma_yap, alerji):
+    # kimlik tablosunda yalnız topikal ATC (M02AA/A01AD): sınıf üyeliği belirlenemez
+    assert _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_VOLTAREN]) == [
+        [Eylem.KURAL_EKSIK]
+    ]
+
+
+def test_alerji_k72_aspirin_alerjisi_ilgisiz_ilac_kural_eksik_degil(taban, okuma_yap):
+    assert _alerji_bulgu_eylemleri(taban, okuma_yap, "Aspirin", [_METFORMIN]) == []
+
+
+def test_alerji_k72_sinif_adi_atc_kumesi_bos_olsa_da_kural_eksik_uretmez(
+    taban, okuma_yap
+):
+    assert _alerji_bulgu_eylemleri(taban, okuma_yap, "Penisilin", [_SEFUROKSIM]) == []
+
+
+@pytest.mark.parametrize("alerjen", ["lateks", "polen"])
+def test_alerji_k72_ilacin_kub_asiri_duyarlilik_listesi_ilac_disi_atlamadan_once(
+    taban, okuma_yap, alerjen
+):
+    kurallar = [
+        k.model_copy(update={"asiri_duyarlilik": [*k.asiri_duyarlilik, alerjen]})
+        if k.etken == "amoksisilin" else k
+        for k in taban.kub.kurallar
+    ]  # fmt: skip
+    t = replace(taban, kub=taban.kub.model_copy(update={"kurallar": kurallar}))
+    assert _alerji_bulgu_eylemleri(
+        t, okuma_yap, alerjen, [_AMOKSISILIN, _METFORMIN]
+    ) == [[Eylem.KONTRENDIKASYON]]

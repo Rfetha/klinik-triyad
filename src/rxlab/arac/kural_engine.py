@@ -514,24 +514,27 @@ _ALERJI_SINIF_ATC = {
     "penisilin": ("J01C",),
     "sefalosporin": ("J01DB", "J01DC", "J01DD", "J01DE")
     + ("J01DI01", "J01DI02", "J01DI04", "J01DI54"),
+    "karbapenem": ("J01DH",),  # K72, Khan 2022; aztreonam (J01DF) sınıfsız
     "beta laktam": ("J01C", "J01D"),
     "betalaktam": ("J01C", "J01D"),
 }
-# Üyelik hedefi yalnız penisilin ve sefalosporin: "beta laktam" üyelik sınıfı değildir, ampisilin
-# alerjisi sefalosporine sıçrardı (K66: sınıflar arası geçiş yok). Karbapenem vb. için sınıf tanımsız.
-_ALERJI_UYELIK_SINIFLARI = ("penisilin", "sefalosporin")
+# Üyelik hedefi: penisilin, sefalosporin, karbapenem. "beta laktam" üyelik sınıfı değildir, ampisilin
+# alerjisi sefalosporine sıçrardı (K66: sınıflar arası geçiş yok).
+_ALERJI_UYELIK_SINIFLARI = ("penisilin", "sefalosporin", "karbapenem")
+# Yalnız bu ATC gruplarındaki etkenin sistemik sınıfı bilinmez: A01A ağız boşluğu, D deri, M02 topikal
+# kas-iskelet, R01 nazal, S duyu organları (WHO ATC ana grupları); N02AJ kodlu kombinasyonlar.
+_ATC_TOPIKAL_ONEKLERI = ("A01A", "D", "M02", "N02AJ", "R01", "S")
+_ASA = "asetilsalisilik asit"  # K72: aspirin ↔ M01A iki yönlü UYAR (Khan 2022)
 _NSAII_ATC = (
     "M01A"  # K71: WHO ATC "Antiinflammatory and antirheumatic products, non-steroids"
 )
 
-# İlaç dışı alerjen (K71, kullanıcı onayı bekler): normalize_ad edilmiş tam eşleşme; bulgu üretmez.
-# iyot (kontrast, povidon iyot), sülfa (sülfonamid ilaç sınıfı), "gıda" ve "ilaç" BİLEREK yok (K67: DEVRET).
+# İlaç dışı alerjen (K71, K72 onaylı): normalize_ad edilmiş tam eşleşme; bulgu üretmez.
+# iyot (kontrast, povidon iyot), sülfa (sülfonamid ilaç sınıfı), "gıda", "ilaç", yumurta (propofol),
+# fıstık (yer fıstığı yağı yardımcı madde) ve deniz ürünleri BİLEREK yok (K67/K72: DEVRET).
 _ILAC_DISI_ALERJENLER = frozenset({
     "lateks",  # doğal kauçuk lateksi: ilaç etkeni değil, ATC yok
-    "yumurta",  # besin; ŞÜPHELİ: yumurta lesitini/ovalbümin içeren ürünler (propofol, bazı aşılar)
     "polen",  # çevresel solunum alerjeni
-    "fistik",  # besin; ŞÜPHELİ: yer fıstığı yağı içeren yardımcı maddeli ürünler
-    "deniz urunleri",  # besin; ŞÜPHELİ: iyotlu kontrast ile karıştırılan yanlış inanış, iyot ayrı öğe
     "ev tozu",  # çevresel solunum alerjeni
 })  # fmt: skip
 # Resmî ad çifti: WHO ATC N02BA01 adı "acetylsalicylic acid"; "aspirin" K71'in onayladığı yaygın ad.
@@ -635,8 +638,7 @@ def alerji_bulgulari(
         p for a in okuma.alerjiler for p in _alerji_adaylari(taban, a)
     ):
         adaylar = [_ALERJI_ESANLAM.get(x, x) for x in adaylar]
-        if any(x in _ILAC_DISI_ALERJENLER for x in adaylar):
-            continue
+        ilac_disi = any(x in _ILAC_DISI_ALERJENLER for x in adaylar)
         taninir = any(_alerji_taninir(taban, x) for x in adaylar)
         alerjen_atc = {
             atc
@@ -649,6 +651,14 @@ def alerji_bulgulari(
             if any(atc.startswith(o) for atc in alerjen_atc for o in _ALERJI_SINIF_ATC[sinif])
         ]  # fmt: skip
         nsaii = any(atc.startswith(_NSAII_ATC) for atc in alerjen_atc)
+        aspirin = _ASA in adaylar
+        # K72: tanınan etken ama sınıf üyeliği belirlenemiyor (ATC kümesi boş: yalnız kombinasyonda geçer;
+        # ya da yalnız topikal kodlu): ilaç başına KURAL_EKSIK. Sınıf adı ve aspirin (ATC bilinir) hariç.
+        atc_belirsiz = (
+            taninir and not aspirin
+            and all(atc.startswith(_ATC_TOPIKAL_ONEKLERI) for atc in alerjen_atc)
+            and not any(x in _ALERJI_SINIF_ATC or x in taban.sinif_etken.siniflar for x in adaylar)
+        )  # fmt: skip
         for c in cozumler:
             kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
             if any(
@@ -667,6 +677,8 @@ def alerji_bulgulari(
                     KontrolTuru.ALERJI, [c.ad], f"alerji: {parca}", "okuma.alerjiler ve KÜB (K43)",
                     [Eylem.KONTRENDIKASYON],
                 ))  # fmt: skip
+            elif ilac_disi:
+                continue
             elif c.atc is not None and any(
                 c.atc.startswith(o)
                 for sinif in uyelik
@@ -676,15 +688,19 @@ def alerji_bulgulari(
                     KontrolTuru.ALERJI, [c.ad], f"alerji: {parca} (aynı sınıf)",
                     "okuma.alerjiler, WHO ATC sınıf üyeliği (K71)", [Eylem.KONTRENDIKASYON],
                 ))  # fmt: skip
-            elif nsaii and c.atc is not None and c.atc.startswith(_NSAII_ATC):
+            elif (
+                (nsaii and c.atc is not None and c.atc.startswith(_NSAII_ATC))
+                or (aspirin and c.atc is not None and c.atc.startswith(_NSAII_ATC))
+                or (nsaii and _ASA in c.etkenler)
+            ):
                 bulgular.append(_bulgu(
-                    KontrolTuru.ALERJI, [c.ad], f"alerji: {parca} (NSAİİ, farklı etken)",
+                    KontrolTuru.ALERJI, [c.ad], f"alerji: {parca} (NSAİİ/aspirin, farklı etken)",
                     "okuma.alerjiler, ATC M01A, Khan 2022 (K71)", [Eylem.UYAR],
                 ))  # fmt: skip
-            elif not taninir:
+            elif not taninir or atc_belirsiz:
                 bulgular.append(_bulgu(
                     KontrolTuru.ALERJI, [c.ad], f"alerji metni tanınmadı: {parca}",
-                    "okuma.alerjiler: etken, sınıf (ATC) ya da KÜB aşırı duyarlılıkla eşlenemedi",
+                    "okuma.alerjiler: etken, sınıf (ATC) ya da KÜB aşırı duyarlılıkla eşlenemedi (K67, K72)",
                     [Eylem.KURAL_EKSIK],
                 ))  # fmt: skip
     return bulgular
