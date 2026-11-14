@@ -326,3 +326,54 @@ def test_metin_cikar_dizin_sembolik_bagi_izlemez(tmp_path):
     assert not (txt / "b.txt").is_symlink() and "BESERI" in (txt / "b.txt").read_text(
         encoding="utf-8"
     )
+
+
+@pytest.mark.parametrize(
+    "atc",
+    [
+        "B06AC01",  # c1-inhibitor, plasma derived
+        "B02BB01",  # fibrinogen, human
+        "B02BC30",  # fibrinogen + aprotinin (doku yapıştırıcısı)
+        "L03AB07",  # interferon beta-1a
+        "H01AB01",  # thyrotropin alfa
+        "G03GA02",  # human menopausal gonadotrophin
+        "A16AB03",  # agalsidase alfa
+        "A16AB09",  # idursulfase
+        "B01AD01",  # streptokinase
+        "B03XA02",  # darbepoetin alfa
+        "L04AA04",  # antithymocyte immunoglobulin
+        "L04AB02",  # infliximab
+        "L04AC05",  # ustekinumab
+        "L04AG03",  # natalizumab
+        "L01FA01",  # rituximab
+        "A10AB01",  # insulin (human)
+        "JO6BB05",  # OCR: sıfır yerine O harfi; J06BB05 anti-rabies immunoglobulin
+    ],
+)
+def test_kub_etkin_maddeler_biyolojik_atc_sinifi_kanit_disi_doner(atc):
+    metin = _bolum_2("Ornek madde 5 mg") + f"5.1 Farmakodinamik\nATC kodu: {atc}\n"
+    assert isinstance(kub_etkin_maddeler(metin), EtkinMaddeKanitDisi)
+
+
+@pytest.mark.parametrize(
+    "atc", ["B03XA05", "A10BB12", "B06AC02", "L04AA06", "G03GB02", "H01CB02"]
+)
+def test_kub_etkin_maddeler_kucuk_molekul_atc_sinifi_kanit_disi_olmaz(atc):
+    # roxadustat, glimepirid, icatibant, mikofenolat, klomifen, oktreotid: B06AC02 yalnız B06AC01 değil
+    metin = _bolum_2("Glimepirid 2 mg") + f"5.1 Farmakodinamik\nATC kodu: {atc}\n"
+    assert kub_etkin_maddeler(metin) == ["glimepirid"]
+
+
+@pytest.mark.parametrize(
+    "satir",
+    [
+        "Difteri toksoidi en az 30 IU\nTetanoz toksoidi en az 40 IU",
+        "Liyofilize bakteri lizatı 7 mg",
+        "Antikuduz serum 1000 IU",
+        "Immünglobülin G 50 mg",  # "immünglobülin" yazımı
+    ],
+)
+def test_kub_etkin_maddeler_atc_satiri_olmayan_biyolojik_metin_isareti_kanit_disi_doner(
+    satir,
+):
+    assert isinstance(kub_etkin_maddeler(_bolum_2(satir)), EtkinMaddeKanitDisi)

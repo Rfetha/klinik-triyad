@@ -160,13 +160,20 @@ _KANIT_DISI_ISARET = (
         "plazma ürünü (insan plazması/immünoglobulin)",
     ),
     (re.compile(r"ekstre|ekstrak"), "bitkisel ürün (ekstre)"),
+    # ATC satırı olmayan aşı/serum/lizat belgeleri (tur 2 incelemesi; "immünglobülin" yazımı dahil)
+    (
+        re.compile(r"toksoid|lizat|lysat|antiserum|antikuduz"),
+        "aşı/serum/bakteri lizatı",
+    ),
+    (re.compile(r"imm?unglobulin"), "plazma ürünü (immünoglobulin)"),
     (re.compile(r"parenteral beslen"), "parenteral beslenme çözeltisi"),
 )
 # KÜB 5.1 "ATC kodu" satırı; ön ekler WHO ATC dizininden (WHO Collaborating Centre for Drug Statistics
 # Methodology, atcddd.fhi.no): J07 Vaccines, J06 Immune sera and immunoglobulins, B05BA Solutions for
 # parenteral nutrition, B05AA Blood substitutes and plasma protein fractions, B02BD Blood coagulation factors,
 # V09 Diagnostic radiopharmaceuticals, V10 Therapeutic radiopharmaceuticals.
-_ATC = re.compile(r"ATC\s*kodu\s*:?\s*([A-Z]\d{2}[A-Z]{0,2}\d{0,2})", re.IGNORECASE)
+# Why: taranmış KÜB'lerde OCR "J06" yerine "JO6" yazar; [O0] kabul edilip 0'a çevrilir.
+_ATC = re.compile(r"ATC\s*kodu\s*:?\s*([A-Z][\dO]{2}[A-Z]{0,2}\d{0,2})", re.IGNORECASE)
 _KANIT_DISI_ATC = {
     "J07": "aşı",
     "J06": "bağışıklık serumu/immünoglobulin",
@@ -177,6 +184,27 @@ _KANIT_DISI_ATC = {
     # cümle artıkları ad oluyor (V09 belgelerinin yaklaşık yarısı).
     "V09": "tanısal radyofarmasötik",
     "V10": "tedavi edici radyofarmasötik",
+    # Biyolojik sınıflar (tur 6, inceleme koşulu b); WHO ATC dizini sınıf adları. Küçük molekül içeren
+    # sınıflar (B03XA roksadustat, B06AC ikatibant, L04AA mikofenolat, G03GB klomifen) yalnız biyolojik
+    # üyelerin koduyla ya da hiç alınmadı; fazla işaret güvenli yöndedir (kanıt eksikliği), eksik işaret değil.
+    "B06AC01": "C1-esteraz inhibitörü (insan plazması)",
+    "B02BB": "fibrinojen",
+    "B02BC": "doku yapıştırıcısı (fibrinojen/trombin)",
+    "L03AB": "interferon",
+    "H01AB": "tirotropin",
+    "G03GA": "gonadotropin",
+    "A16AB": "enzim (enzim replasman tedavisi)",
+    "B01AD": "enzim (fibrinolitik)",
+    "B03XA01": "eritropoetin",
+    "B03XA02": "darbepoetin",
+    "B03XA03": "metoksi polietilen glikol-epoetin beta",
+    "B03XA06": "lüspatersept",
+    "A10A": "insülin",
+    "L01F": "monoklonal antikor",
+    "L04AA04": "antitimosit immünoglobulin",
+    "L04AB": "TNF-alfa inhibitörü (biyolojik)",
+    "L04AC": "interlökin inhibitörü (biyolojik)",
+    "L04AG": "monoklonal antikor",
 }
 
 
@@ -301,7 +329,11 @@ def _kanit_disi_nedeni(metin, blok):
         if desen.search(katli):
             return neden
     if atc := _ATC.search(metin):
-        kod = atc.group(1).upper()
+        kod = re.sub(
+            r"(?<=^[A-Z])O|(?<=^[A-Z]\d)O|(?<=^[A-Z]\d{2}[A-Z]{2})O",
+            "0",
+            atc.group(1).upper(),
+        )
         for onek, neden in _KANIT_DISI_ATC.items():
             if kod.startswith(onek):
                 return f"ATC {kod}: {neden}"
