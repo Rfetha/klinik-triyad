@@ -103,6 +103,35 @@ _TUZ_HAM = [
     "anhidr",
     "anhidrus",
     "dihidroklorur",
+    "furoat",
+    "furoate",
+    "aksetil",
+    "axetil",
+    "olamin",
+    "olamine",
+    "trometamol",
+    "tromethamine",
+    "sileksetil",
+    "cilexetil",
+    "malat",
+    "malate",
+    "undekanoat",
+    "undecanoate",
+    "proksetil",
+    "proxetil",
+    "tosilat",
+    "tosylate",
+    "etabonat",
+    "etabonate",
+    "hipurat",
+    "hippurate",
+    "asetonid",
+    "acetonide",
+    "hidrojen",
+    "hydrogen",
+    "dimaleat",
+    "karbonat",
+    "carbonate",
     "tuz",
     "salt",
     "acid",
@@ -122,21 +151,9 @@ _DURAK_HAM = [
     "combination",
     "preparations",
     "plain",
-    # eşlenen ortağı adıyla vermeyen WHO sınıf sözcükleri ("losartan and diuretics")
-    "diuretics",
-    "thiazides",
-    "antiinfectives",
-    "antibiotics",
-    "antiseptics",
-    "analgesics",
-    "estrogen",
     "excl",
     "incl",
     "psycholeptics",
-    "beta",
-    "lactamase",
-    "inhibitor",
-    "decarboxylase",
     # WHO tanımlayıcı sözcükleri
     "human",
     "normal",
@@ -199,6 +216,7 @@ SINONIMLER = (
     (r"triiodotironin", "liothyronine"),
     (r"hbs antikoru", "hepatitis b immunoglobulin"),
     (r"\bure\b", "carbamide"),
+    (r"(beta lactamase|decarboxylase) inhibitors?", "diuretics"),  # ortak sınıfı
     (r"faktor", "factor"),
     (r"etinil\s*estradiol", "ethinylestradiol"),
     (r"tocopherol vit e|vitamin e|alfa tokoferol", "tocopherol"),
@@ -210,6 +228,21 @@ SINONIMLER = (
     (r"gumus", "silver"),
 )
 
+# WHO'nun kombinasyon ortağını adıyla vermeyen sınıf sözcükleri ("losartan and diuretics"):
+# ürün adında ek bir etken varsa karşılanmış sayılır, yoksa tek etkenli ürün kombinasyon ATC'si taşır
+_SINIF_HAM = [
+    "diuretics",
+    "thiazides",
+    "antiinfectives",
+    "antibiotics",
+    "antiseptics",
+    "analgesics",
+    "estrogen",
+]
+# Tuz değil etkenin biçimini değiştiren sözcükler: ürün adında olup WHO adında yoksa uyum olmaz
+_NITELEYICI_HAM = ("benzathine", "procaine")
+
+# Yakın eşleşme yalnız "belirsiz" sonucudur, hiçbir yerde kanıt sayılmaz (dapagliflozin/empagliflozin 0,85)
 EN_YAKIN_ESIK = 0.8
 
 
@@ -219,6 +252,8 @@ def kanonik(sozcuk: str) -> str:
     return sozcuk
 
 
+SINIF_ORTAGI = frozenset(kanonik(s) for s in _SINIF_HAM)
+NITELEYICILER = frozenset(kanonik(s) for s in _NITELEYICI_HAM)
 _DURAK = frozenset(kanonik(s) for s in _DURAK_HAM)
 _ATILAN = frozenset(kanonik(s) for s in _TUZ_HAM + _DURAK_HAM)
 
@@ -239,12 +274,40 @@ def jetonlar(metin: str) -> set[str]:
     return icerik or {k for k in sozcukler if k not in _DURAK}
 
 
-def siniflandir(etkenler: list[str], who_adi: str) -> tuple[str, str]:
-    """(sinif, neden). sinif: tutarli | tutarsiz | belirsiz."""
+def _tek_madde(who_adi: str) -> bool:
+    return not re.search(r" and |,|combination|/|various|\bwith\b", who_adi)
+
+
+# Madde adı olmayan tanımlayıcılar (vitamin D3, kompleksi...)
+_TANIMLAYICI = frozenset(
+    kanonik(s) for s in ["vitamin", "vitamini", "vit", "kompleks", "kompleksi", "tip"]
+)
+
+
+def madde_sozlugu(adlar: dict[str, str]) -> frozenset[str]:
+    """Tek maddeli WHO adlarındaki içerik jetonları (ürün etkenindeki fazla madde adını tanımak için)."""
+    sozluk = frozenset().union(
+        *(jetonlar(ad) for ad in adlar.values() if _tek_madde(ad))
+    )
+    return sozluk - _TANIMLAYICI
+
+
+def siniflandir(
+    etkenler: list[str], who_adi: str, sozluk: frozenset[str] = frozenset()
+) -> tuple[str, str]:
+    """(sinif, neden). sinif: tutarli | tutarsiz | belirsiz.
+
+    `sozluk` verilirse: tek maddeli WHO adına karşı üründe sözlükte geçen fazladan madde adı
+    (insulin lispro ↔ "insulin") kısmi eşleşmedir.
+    """
     if GRUP_SOZCUKLERI & set(normalize_ad(who_adi).split()):
         return "belirsiz", "who_adi_grup"
     who = jetonlar(who_adi)
     urun = set().union(*(jetonlar(e) for e in etkenler))
+    if not who:
+        return "belirsiz", "who_adi_grup"
+    sinif = who & SINIF_ORTAGI
+    who -= sinif
     if not who:
         return "belirsiz", "who_adi_grup"
     tam = {w for w in who if w in urun}
@@ -253,6 +316,15 @@ def siniflandir(etkenler: list[str], who_adi: str) -> tuple[str, str]:
         for w in who - tam
         if any(SequenceMatcher(None, w, u).ratio() >= EN_YAKIN_ESIK for u in urun)
     }
+    if tam == who and sinif and not urun - tam - SINIF_ORTAGI:
+        return (
+            "belirsiz",
+            "kismi_eslesme",
+        )  # ortak adı yok: tek etken, kombinasyon ATC'si
+    if tam == who and urun & NITELEYICILER - who:
+        return "belirsiz", "kismi_eslesme"
+    if tam == who and not sinif and _tek_madde(who_adi) and (urun - who) & sozluk:
+        return "belirsiz", "kismi_eslesme"
     if tam == who:
         return "tutarli", ""
     if tam | yakin == who:
@@ -263,35 +335,58 @@ def siniflandir(etkenler: list[str], who_adi: str) -> tuple[str, str]:
 
 
 def _uyumlu(sonuc: tuple[str, str]) -> bool:
-    return sonuc[0] == "tutarli" or sonuc == ("belirsiz", "yakin_eslesme")
+    # Why: yakın yazım kanıt değildir; dapagliflozin/empagliflozin gibi farklı etkenler benzer
+    return sonuc[0] == "tutarli"
 
 
 def karar(
-    etkenler: list[str], who_adi: str, titck: list[str] | None
+    etkenler: list[str],
+    who_adi: str,
+    titck: list[str] | None,
+    adim: str | None = None,
+    sozluk: frozenset[str] = frozenset(),
 ) -> tuple[str, str, str]:
     """(sinif, neden, kanit). sinif: tutarli | tutarsiz | belirsiz | denetim_disi.
 
     WHO adı birincil kanıt. TİTCK etkin maddesi (varsa) ikinci kanıttır: ilaclardb etkeniyle
     uyumluysa ürünün bilinen etkenleri iki kaynağın birleşimidir ve WHO adı onunla
-    karşılaştırılır (eşanlamlı, yazım, sınıf sözcüğü farkları kapanır); çelişiyorsa etken yanlıştır.
+    karşılaştırılır (eşanlamlı, sınıf sözcüğü farkları kapanır); çelişiyorsa etken yanlıştır.
+    `adim` TİTCK eşlemesinin adımıdır; "marka" zayıf kanıttır, tek başına karar vermez.
     """
-    sinif, neden = siniflandir(etkenler, who_adi)
+    sinif, neden = siniflandir(etkenler, who_adi, sozluk)
     if sinif == "tutarli":
         return sinif, "", "who"
     if not titck:
         if neden == "who_adi_grup":
             return "denetim_disi", neden, "yok"
         return sinif, neden, "who"
+    if adim == "marka" and sinif == "tutarsiz":
+        return sinif, neden, "who"
+    sonuc = _titck_ile_karar(etkenler, who_adi, titck, sinif, neden, sozluk)
+    if adim == "marka" and sonuc[0] in ("tutarli", "tutarsiz", "denetim_disi"):
+        return "belirsiz", "titck_yalniz_marka_eslemesi", "titck"
+    return sonuc
+
+
+def _titck_ile_karar(
+    etkenler: list[str],
+    who_adi: str,
+    titck: list[str],
+    sinif: str,
+    neden: str,
+    sozluk: frozenset[str],
+) -> tuple[str, str, str]:
     etken_titck = siniflandir(etkenler, ", ".join(titck))
     if etken_titck[0] == "tutarsiz":
         if sinif == "tutarsiz" or neden == "who_adi_grup":
             return "tutarsiz", "etken_titck_ile_celisiyor", "titck"
         return sinif, neden, "who"
     if neden == "who_adi_grup":
-        return ("tutarli", "", "titck") if _uyumlu(etken_titck) else (
-            "belirsiz", "titck_kismi_eslesme", "titck"
-        )  # fmt: skip
-    birlesim = siniflandir(etkenler + titck, who_adi)
+        # Why: grup adı ATC'yi doğrulamaz; yalnız ilaclardb ile TİTCK'in uyuştuğunu söyler
+        if _uyumlu(etken_titck):
+            return "denetim_disi", "who_adi_grup_titck_uyumlu", "titck"
+        return "belirsiz", "titck_kismi_eslesme", "titck"
+    birlesim = siniflandir(etkenler + titck, who_adi, sozluk)
     if _uyumlu(birlesim):
         return "tutarli", "", "titck"
     if birlesim[0] == "tutarsiz" and _uyumlu(etken_titck):
@@ -299,9 +394,11 @@ def karar(
     return birlesim[0], birlesim[1], "titck"
 
 
-def _titck_etkenler(ad: str, indeks: dict | None) -> list[str]:
-    etken = titck_etken(ad, indeks) if indeks else None
-    return re.split(r"\s*[+/;]\s*", etken) if etken else []
+def _titck_etkenler(ad: str, indeks: dict | None) -> tuple[list[str], str]:
+    eslesme = titck_etken(ad, indeks) if indeks else None
+    if not eslesme:
+        return [], ""
+    return re.split(r"\s*[+/;]\s*", eslesme[0]), eslesme[1]
 
 
 def denetle(
@@ -309,10 +406,12 @@ def denetle(
 ) -> IlacTutarlilikTablosu:
     adlar = who["adlar"]
     indeks = titck_indeksi(titck_liste)
+    sozluk = madde_sozlugu(adlar)
     sayim = dict.fromkeys(
         ("tutarli", "tutarsiz", "belirsiz", "denetim_disi", "denetlenmedi"), 0
     )
     nedenler: dict[str, int] = {}
+    tutarli_kanit: dict[str, int] = {}
     liste: dict[str, list[UrunSonucu]] = {
         "tutarsiz": [], "belirsiz": [], "denetim_disi": []
     }  # fmt: skip
@@ -329,14 +428,17 @@ def denetle(
             sayim["denetlenmedi"] += 1
             nedenler[red] = nedenler.get(red, 0) + 1
             continue
-        titck = _titck_etkenler(u["ad"], indeks)
-        sinif, neden, kanit = karar(u["etkenler"], adlar[u["atc"]], titck)
+        titck, adim = _titck_etkenler(u["ad"], indeks)
+        sinif, neden, kanit = karar(u["etkenler"], adlar[u["atc"]], titck, adim, sozluk)
         sayim[sinif] += 1
+        if sinif == "tutarli":
+            anahtar = "who" if kanit == "who" else f"titck:{adim}"
+            tutarli_kanit[anahtar] = tutarli_kanit.get(anahtar, 0) + 1
         if sinif != "tutarli":
             liste[sinif].append(
                 UrunSonucu(
                     barkod=u["barkod"], ad=u["ad"], atc=u["atc"], etkenler=u["etkenler"],
-                    who_adi=adlar[u["atc"]], neden=neden, kanit=kanit, titck_etken=titck,
+                    who_adi=adlar[u["atc"]], neden=neden, kanit=kanit, titck_etken=titck, titck_adim=adim,
                 )
             )  # fmt: skip
     ust = TabloUstVeri(
@@ -346,7 +448,11 @@ def denetle(
         gecerlilik_son=None,
     )
     return IlacTutarlilikTablosu(
-        ust=ust, sayim=sayim, denetlenmedi_nedenleri=nedenler, **liste
+        ust=ust,
+        sayim=sayim,
+        denetlenmedi_nedenleri=nedenler,
+        tutarli_kanit=tutarli_kanit,
+        **liste,
     )
 
 

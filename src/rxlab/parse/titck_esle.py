@@ -26,23 +26,80 @@ def titck_indeksi(kayitlar: list[dict]) -> dict[str, list[tuple[str, str]]]:
     return indeks
 
 
-def titck_etken(ad: str, indeks: dict[str, list[tuple[str, str]]]) -> str | None:
-    """Eşleşen ürünlerin tek etkin maddesi; eşleşme yok ya da etkin madde farklıysa None."""
+# Form ve doz sözcükleri: marka eşlemesinde aday adda fazladan bulunmasına izin verilir
+_FORM = frozenset(
+    [
+        "MG",
+        "MCG",
+        "ML",
+        "G",
+        "GR",
+        "IU",
+        "FILM",
+        "KAPLI",
+        "TABLET",
+        "TB",
+        "KAPSUL",
+        "SERT",
+        "YUMUSAK",
+        "SURUP",
+        "KREM",
+        "JEL",
+        "POMAD",
+        "MERHEM",
+        "AMPUL",
+        "FLAKON",
+        "ENJEKSIYONLUK",
+        "COZELTI",
+        "COZ",
+        "ENJ",
+        "ENJEKTABL",
+        "IV",
+        "IM",
+        "SC",
+        "INFUZYON",
+        "SUSPANSIYON",
+        "DAMLA",
+        "SPREY",
+        "SASE",
+        "GRANUL",
+        "TOZ",
+        "EFERVESAN",
+        "CIGNEME",
+        "UZATILMIS",
+        "SALIMLI",
+        "ADET",
+        "ICEREN",
+    ]
+)
+
+ADIMLAR = ("tam", "onek", "marka_form", "marka_ikinci", "marka")
+
+
+def titck_etken(
+    ad: str, indeks: dict[str, list[tuple[str, str]]]
+) -> tuple[str, str] | None:
+    """(etkin madde, eşleme adımı); eşleşme yoksa ya da etkin madde farklıysa None.
+
+    Adımlar: tam ad; "(" öncesi önek; marka_form (adayın ad dışı sözcükleri yalnız form/doz);
+    marka_ikinci (marka + ikinci sözcük); marka (yalnız ilk sözcük, zayıf kanıt).
+    """
     tam, onek = _ad(ad), _ad(re.sub(r"\(.*", "", ad))
     sozcukler = tam.split()
     if not sozcukler:
         return None
+    kume = set(sozcukler)
     adaylar = indeks.get(sozcukler[0], [])
-    asamalar = (
+    ikinci = sozcukler[1] if len(sozcukler) > 1 and sozcukler[1].isalpha() else None
+    uygunlar = (
         lambda a: a == tam,
         lambda a: bool(onek) and a.startswith(onek),
-        lambda a: (
-            len(sozcukler) > 1 and sozcukler[1].isalpha() and sozcukler[1] in a.split()
-        ),
+        lambda a: all(not k.isalpha() or k in kume or k in _FORM for k in a.split()),
+        lambda a: ikinci is not None and ikinci in a.split(),
         lambda a: True,
     )
-    for uygun in asamalar:
+    for adim, uygun in zip(ADIMLAR, uygunlar):
         etkenler = {_ad(e) or e: e for a, e in adaylar if uygun(a)}
         if etkenler:
-            return next(iter(etkenler.values())) if len(etkenler) == 1 else None
+            return (next(iter(etkenler.values())), adim) if len(etkenler) == 1 else None
     return None
