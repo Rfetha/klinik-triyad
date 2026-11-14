@@ -70,3 +70,34 @@ def test_denetle_denetlenmeyenleri_nedeniyle_ayirir():
         "who_adi_yok": 1,
     }
     assert t.tutarsiz[0].barkod == 1
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Sodyum Valproat"], "valproic acid"),
+        (["Hiyosin-n-butilbromür"], "butylscopolamine"),
+        (["Asetil Salisilik Asit"], "acetylsalicylic acid"),
+        (["Kolistimetat Sodyum"], "colistin"),
+        (["Nitrogliserin"], "glyceryl trinitrate"),
+        (["Penisilin G potasyum"], "benzylpenicillin"),
+        (["Epoetin zeta"], "erythropoietin"),
+        (["Aktif Kömür"], "medicinal charcoal"),
+    ],
+)
+def test_siniflandir_bilinen_es_anlamli_ad_tutarli(etkenler, who):
+    assert siniflandir(etkenler, who)[0] == "tutarli"
+
+
+@pytest.mark.parametrize(
+    "who",
+    [
+        "various",
+        "ordinary salt combinations",
+        "contact laxatives in combination",
+        "artificial tears and other indifferent preparations",
+        "silicones",
+    ],
+)
+def test_siniflandir_who_adi_grup_adiysa_belirsiz(who):
+    assert siniflandir(["Parasetamol"], who) == ("belirsiz", "who_adi_grup")

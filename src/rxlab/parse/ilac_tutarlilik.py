@@ -93,6 +93,9 @@ _TUZ_HAM = [
     "dipropionate",
     "tuz",
     "salt",
+    "acid",
+    "asit",
+    "medicinal",
 ]
 # İngilizce bağlaç ve genel sözcükler (WHO kombinasyon adları)
 _DURAK_HAM = [
@@ -109,6 +112,47 @@ _DURAK_HAM = [
     "plain",
 ]
 
+# WHO adı etken değil ATC grubu adıysa karşılaştırma anlamsız (belirsiz, who_adi_grup)
+GRUP_SOZCUKLERI = frozenset(
+    [
+        "various",
+        "preparations",
+        "salt",
+        "salts",
+        "laxatives",
+        "silicones",
+        "derivatives",
+        "multienzymes",
+        "emulsions",
+        "inhibitors",
+        "natural",
+        "plastic",
+        "ring",
+    ]
+)
+
+# Aynı etkenin Türkçe/WHO adı farklıysa (yazım denkliğiyle kapanmayan); iki yanda uygulanır.
+# Her satır ilaclardb'de görülen bir yanlış alarmdan gelir.
+SINONIMLER = (
+    (r"valproat", "valproic"),
+    (r"hiyosin n butil\w*", "butylscopolamine"),
+    (r"asetil salisilik", "acetylsalicylic"),
+    (r"kolistimetat", "colistin"),
+    (r"nitrogliserin", "glyceryl trinitrate"),
+    (r"glyceryl trinitrate", "nitroglycerin"),
+    (r"penisilin", "benzylpenicillin"),
+    (r"epoetin", "erythropoietin"),
+    (r"aktif komur", "charcoal"),
+    (r"metilen mavisi", "methylthioninium"),
+    (r"hidroksiure", "hydroxycarbamide"),
+    (r"gliserin", "glycerol"),
+    (r"fusidat", "fusidic"),
+    (r"metilergonovin", "methylergometrine"),
+    (r"triiodotironin", "liothyronine"),
+    (r"hbs antikoru", "hepatitis immunoglobulin"),
+    (r"\bure\b", "carbamide"),
+)
+
 EN_YAKIN_ESIK = 0.8
 
 
@@ -122,11 +166,16 @@ _ATILAN = frozenset(kanonik(s) for s in _TUZ_HAM + _DURAK_HAM)
 
 
 def jetonlar(metin: str) -> set[str]:
-    return {k for s in normalize_ad(metin).split() if (k := kanonik(s)) not in _ATILAN}
+    ad = normalize_ad(metin)
+    for desen, yerine in SINONIMLER:
+        ad = re.sub(desen, yerine, ad)
+    return {k for s in ad.split() if (k := kanonik(s)) not in _ATILAN}
 
 
 def siniflandir(etkenler: list[str], who_adi: str) -> tuple[str, str]:
     """(sinif, neden). sinif: tutarli | tutarsiz | belirsiz."""
+    if GRUP_SOZCUKLERI & set(normalize_ad(who_adi).split()):
+        return "belirsiz", "who_adi_grup"
     who = jetonlar(who_adi)
     urun = set().union(*(jetonlar(e) for e in etkenler))
     if not who:
