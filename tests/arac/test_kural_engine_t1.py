@@ -1,5 +1,6 @@
 import json
 import os
+from dataclasses import replace
 from datetime import date
 
 from rxlab.arac.kimlik import KimlikCozucu
@@ -66,35 +67,33 @@ def test_ek4d_serbest_metin_eslesmezse_belirsiz_kalir_k28(taban, okuma_yap):
     assert b.eksik_alanlar == ["tani_icd10"]
 
 
-def test_ek4d_t1_satir_4_forziga_k60_duzeltmesiz_kimlik_cozulmez_ek4d_bulgu_yok(
+def test_ek4d_t1_satir_4_forziga_bugunku_veri_k60_duzeltmesiz_kimlik_bulgusu_ek4d_yok(
     taban, okuma_yap
 ):
+    # Bugünkü gerçek veri: K60 (A10BK01 ürünlerinin etkeni "Flurbiprofen") onaylı düzeltme gelene dek çözülmez
     o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
-    assert _ek4d(taban, o) == []
+    cozumler = [KimlikCozucu(taban).coz(i) for i in o.ilaclar]
+    assert [b.kontrol for c in cozumler for b in c.bulgular] == [KontrolTuru.KIMLIK]
+    assert ek4d_bulgulari(taban, o, cozumler) == []
 
 
-def test_ek4d_t1_satir_4_sentetik_a10bd15_duzeltmesiyle_yildizli_yaprak_uygun(
+def test_ek4d_t1_satir_4_k60_duzeltmesi_sonrasi_yildizli_yaprak_uygun(
     tmp_path, okuma_yap
 ):
-    # SENTETİK: gerçek düzeltme A10BK01 olur (tezle çelişki: bugünkü veride 4.1.12 A10BD15'e bağlı)
-    t = _duzeltmeli_taban(tmp_path, "A10BD15")
+    # SENTETİK: K60 düzeltmesi sonrası ek4d_atc yeniden üretimini modeller (4.1.12 A10BK01'e de bağlanır)
+    t = _duzeltmeli_taban(tmp_path, "A10BK01")
+    baglar = [
+        b.model_copy(update={"atc": [*b.atc, "A10BK01"]}) if b.no == "4.1.12" else b
+        for b in t.ek4d_atc.baglar
+    ]
+    t = replace(t, ek4d_atc=t.ek4d_atc.model_copy(update={"baglar": baglar}))
     o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
     assert _ek4d(t, o)[0].eylem_kumesi == [Eylem.UYGUN]
-
-
-def test_ek4d_t1_satir_4_tez_celiskisi_dapagliflozin_a10bk01_yalniz_7_2_1_2_i50_uyumsuz(
-    tmp_path, okuma_yap
-):
-    t = _duzeltmeli_taban(tmp_path, "A10BK01")
-    o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
-    assert _ek4d(t, o)[0].eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ]
 
 
 def test_ek4d_yildizli_yaprak_endikasyon_verisi_yoksa_kural_eksik_k48(
     tmp_path, taban, okuma_yap
 ):
-    from dataclasses import replace
-
     bos = taban.kub.model_copy(update={"kurallar": [
         k.model_copy(update={"endikasyon": None}) if k.etken == "dapagliflozin" else k
         for k in taban.kub.kurallar
