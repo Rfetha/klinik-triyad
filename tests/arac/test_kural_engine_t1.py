@@ -216,3 +216,26 @@ def test_ek4d_k67_8_2_antikoagulan_8_1_numarasiz_baslik_icdleriyle_uygun(
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=[icd])
     (b,) = _ek4d(taban, o)
     assert b.eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4d_k67_8_2_yildizli_yaprak_birlesim_dugumu_endikasyon_denenmez_kural_eksik(
+    taban, okuma_yap
+):
+    # Ö1: 8.2.x yaprağının hastalık düğümü ("Yalnızca bu hastalıkların...") hastalık adı değildir;
+    # KÜB endikasyonu olsa bile ad eşleşmesi denenmez (K59-5): MEVZUAT_UYUMSUZ değil KURAL_EKSIK
+    from rxlab.arac.cozum import Cozum
+
+    ornek = next(k for k in taban.kub.kurallar if k.etken == "dapagliflozin")
+    filgrastim = ornek.model_copy(
+        update={"etken": "filgrastim", "endikasyon": ["Nötropeni"]}
+    )
+    t = replace(
+        taban,
+        kub=taban.kub.model_copy(
+            update={"kurallar": [*taban.kub.kurallar, filgrastim]}
+        ),
+    )
+    c = Cozum("Granocyte", ("filgrastim",), "L03AA02", 0.0, float("inf"), (), ())
+    o = okuma_yap(tani_icd10=["D61"])
+    (b,) = ek4d_bulgulari(t, o, [c])
+    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]

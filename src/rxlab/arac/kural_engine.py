@@ -330,6 +330,9 @@ def _birlestir(durumlar: Sequence[Eylem]) -> Eylem:
     return Eylem.MEVZUAT_UYUMSUZ
 
 
+_BIRLESIM_DUGUMU_AD = "yalnizca bu hastaliklarin"
+
+
 def ek4d_bulgulari(
     taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
 ) -> list[Bulgu]:
@@ -359,6 +362,9 @@ def ek4d_bulgulari(
             # K66: yaprağın kendi ICD'si (ör. 4.3.3 AF: I48, I49.5) hastalık düğümününkinden önce gelir
             icd = y.icd or (hastalik.icd if hastalik else [])
             if hastalik is None or not icd or (y.yildiz and not endikasyonlar):
+                return Eylem.KURAL_EKSIK
+            # K67: birleşim düğümü ("Yalnızca bu hastalıkların...") hastalık adı değildir; endikasyon eşleşmesi denenmez
+            if y.yildiz and normalize_ad(hastalik.ad).startswith(_BIRLESIM_DUGUMU_AD):
                 return Eylem.KURAL_EKSIK
             uyumlu = not y.yildiz or any(
                 set(normalize_ad(hastalik.ad).split()) == set(normalize_ad(e).split())
