@@ -533,17 +533,20 @@ def _alerji_bicimleri(sozcuk: str) -> list[str]:
     return bicimler
 
 
+_ALERJI_POZITIF = frozenset({"var", "mevcut", "pozitif", "olan", "hasta"})
 _ALERJI_ISTISNA_ONEKLERI = ("disin", "haric", "harici", "baska", "digerleri")
 
 
-def _alerji_adaylari(metin: str) -> list[tuple[str, list[str]]]:
+def _alerji_adaylari(taban: KuralTabani, metin: str) -> list[tuple[str, list[str]]]:
     """Alerji metni → (parça, aday alerjen adları) listesi; olumsuz ve boş parçalar atılır.
 
     Parçalar "ve", ',' ve ';' ile bölünür. Parçanın SON sözcüğü "yok" ise (ve "var" ya da istisna
     sözcüğü: "dışında", "hariç", "başka" yoksa) o parçadaki alerji yoktur. İstisna sözcüğü varsa
     ("Penisilin dışında alerjisi yok") kalan ad alerjendir. Son parça "alerji(si) yok" ile bitiyorsa
-    yüklem önceki parçalara da aittir ("A ve B alerjisi yok"); yüklemsiz liste ("A, B yok") belirsiz
-    olduğundan olumsuzluk yalnız son parçaya uygulanır (fail-safe: A alerjen sayılır).
+    yüklem önceki parçalara da aittir ("A ve B alerjisi yok") ama yalnız her önceki parça TAM bir
+    tanınan alerjen adıysa (başka sözcük yok: "mevcut", "pozitif", "alerjisi var" paylaşılmaz);
+    yoksa o parça kendi başına değerlendirilir. Yüklemsiz liste ("A, B yok") belirsiz olduğundan
+    olumsuzluk yalnız son parçaya uygulanır (fail-safe: A alerjen sayılır).
     "yok" başka yerdeyse, "var" ile birlikteyse ya da alerjen adı çıkarılamıyorsa aday listesi boş
     döner (tanınmayan, KURAL_EKSIK).
     """
@@ -554,13 +557,24 @@ def _alerji_adaylari(metin: str) -> list[tuple[str, list[str]]]:
         return any(x.startswith(_ALERJI_ISTISNA_ONEKLERI) for x in w)
 
     def olumsuz(w):
-        return w[-1] == "yok" and "var" not in w and not istisnali(w)
+        return w[-1] == "yok" and not _ALERJI_POZITIF & set(w) and not istisnali(w)
+
+    def yalniz_alerjen(w):
+        """Parça yalnız tanınan bir alerjen adı: dolgu, yüklem ya da niteleyici sözcük yok."""
+        if "yok" in w or _ALERJI_POZITIF & set(w) or istisnali(w):
+            return False
+        if any(x.startswith(_ALERJI_EK_ONEKLERI) for x in w):
+            return False
+        return any(
+            _alerji_taninir(taban, " ".join(w[:-1] + [b]))
+            for b in _alerji_bicimleri(w[-1])
+        )
 
     ortak_yuklem = (
         bool(parcalar)
         and olumsuz(parcalar[-1][1])
         and any(x.startswith("alerji") for x in parcalar[-1][1])
-        and not any("var" in w or "yok" in w or istisnali(w) for _, w in parcalar[:-1])
+        and all(yalniz_alerjen(w) for _, w in parcalar[:-1])
     )
     sonuc = []
     for i, (parca, sozcukler) in enumerate(parcalar):
@@ -568,7 +582,7 @@ def _alerji_adaylari(metin: str) -> list[tuple[str, list[str]]]:
             continue
         adlar = [
             w for w in sozcukler
-            if w not in ("var", "yok")
+            if w != "yok" and w not in _ALERJI_POZITIF
             and not w.startswith(_ALERJI_EK_ONEKLERI + _ALERJI_ISTISNA_ONEKLERI)
         ]  # fmt: skip
         if ("yok" in sozcukler and not istisnali(sozcukler)) or not adlar:
@@ -605,7 +619,9 @@ def alerji_bulgulari(
     Tanınmayan alerjen (etken/sınıf/aşırı duyarlılık değil) sessiz geçilmez: her ilaç için KURAL_EKSIK.
     """
     bulgular = []
-    for parca, adaylar in (p for a in okuma.alerjiler for p in _alerji_adaylari(a)):
+    for parca, adaylar in (
+        p for a in okuma.alerjiler for p in _alerji_adaylari(taban, a)
+    ):
         taninir = any(_alerji_taninir(taban, x) for x in adaylar)
         for c in cozumler:
             kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]

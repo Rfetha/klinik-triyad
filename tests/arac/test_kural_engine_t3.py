@@ -420,6 +420,37 @@ def test_alerji_ortak_yuklemsiz_liste_olumsuzu_yalniz_son_parcaya_uygular(
     assert sonuc == {"amoksisilin": [Eylem.KONTRENDIKASYON]}
 
 
+@pytest.mark.parametrize(
+    "metin",
+    [
+        "Penisilin alerjisi mevcut, sefalosporin alerjisi yok",
+        "Penisilin pozitif, sefalosporin alerjisi yok",
+        "Penisilin alerjisi olan hasta, sefalosporin alerjisi yok",
+    ],
+)
+def test_alerji_ortak_olumsuzluk_yuklemli_onceki_parcayi_atlamaz(
+    taban, okuma_yap, metin
+):
+    sonuc = _alerji_eylemleri(taban, okuma_yap, metin)
+    assert sonuc["amoksisilin"] == [Eylem.KONTRENDIKASYON], metin
+
+
+def test_alerji_ortak_olumsuzluk_belirsiz_onceki_parca_sessiz_atlanmaz(
+    taban, okuma_yap
+):
+    sonuc = _alerji_eylemleri(
+        taban, okuma_yap, "Penisilin anafilaksi, sefalosporin yok"
+    )
+    assert sonuc["amoksisilin"] in ([Eylem.KONTRENDIKASYON], [Eylem.KURAL_EKSIK])
+
+
+def test_alerji_ortak_olumsuzluk_virgullu_liste_alerjisi_yok(taban, okuma_yap):
+    assert (
+        _alerji_eylemleri(taban, okuma_yap, "Penisilin, sefalosporin alerjisi yok")
+        == {}
+    )
+
+
 def test_alerji_sinif_arasi_capraz_reaksiyon_eklenmez_penisilin_sefalosporine_degil(
     taban, okuma_yap
 ):
