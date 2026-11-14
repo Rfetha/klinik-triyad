@@ -15,8 +15,9 @@ KURAL_DIZINI = Path(__file__).resolve().parents[3] / "kural"
 
 # Why: elle hazırlanmış girdi tabloları; ayrıştırıcı çıktısı değil, şeması yok.
 # ek4e_elle.json'un şekli ek4e şemasından farklıdır (kurallar/yapilandirildi sarmalı).
+# ilac_kub_farkli_elle.json pydantic modeliyle (KubFarkliElleTablosu) yüklenirken doğrulanır.
 # Açıkça raporlanır (ATLA), sessizce geçilmez.
-SEMASIZ_GIRDILER = frozenset({"atc_etken_elle", "ek4e_elle"})
+SEMASIZ_GIRDILER = frozenset({"atc_etken_elle", "ek4e_elle", "ilac_kub_farkli_elle"})
 
 
 def dosya_hatalari(dosya: Path) -> list[str]:
