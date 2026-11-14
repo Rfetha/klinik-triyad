@@ -76,3 +76,24 @@ def test_bobrek_olcusu_birlesim_sozlesme_nesnesi_verir(okuma_yap):
 
 def test_bobrek_olcusu_kreatinin_yok_kreatinin_alani_none(okuma_yap):
     assert bobrek_olcusu(bobrek_araliklari(okuma_yap())).kreatinin_mg_dl is None
+
+
+def test_bobrek_araliklari_uc_alan_yok_hepsi_eksik_iki_cinsiyet_aralik(okuma_yap):
+    a = bobrek_araliklari(okuma_yap(kreatinin=1.0, kreatinin_birim="mg/dL"))
+    assert a.eksik == ("yas", "cinsiyet", "kilo_kg")
+    assert len(a.egfr) == 2 and len(a.crcl) == 2
+
+
+def test_bobrek_araliklari_normal_ve_egfr_yazili_birlikte_yazili_sayi_esas(okuma_yap):
+    a = bobrek_araliklari(okuma_yap(bobrek_normal_yazili=True, egfr_yazili=45.0))
+    assert a.egfr == ((45.0, 45.0),)
+
+
+def test_bobrek_araliklari_k_ve_e_kopuk_aralik_arada_bosluk(okuma_yap):
+    a = bobrek_araliklari(okuma_yap(yas=90, kreatinin=1.0, kreatinin_birim="mg/dL"))
+    (k_alt, k_ust), (e_alt, e_ust) = a.egfr
+    assert k_ust == pytest.approx(53.5, abs=0.1) and e_alt == pytest.approx(
+        71.5, abs=0.1
+    )
+    assert k_ust < e_alt
+    assert bobrek_olcusu(a).egfr.alt == k_alt and bobrek_olcusu(a).egfr.ust == e_ust

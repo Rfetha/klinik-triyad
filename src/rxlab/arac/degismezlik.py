@@ -49,11 +49,11 @@ def bobrek_araliklari(okuma: Okuma) -> BobrekAraliklari:
             if bilinen is None
         )
         return BobrekAraliklari((scr, scr), egfr, crcl, eksik)
-    if okuma.bobrek_normal_yazili:
-        return BobrekAraliklari(None, ((60.0, 120.0),), ((60.0, 120.0),), ())  # K21
     if okuma.egfr_yazili is not None:
         yazili = (okuma.egfr_yazili, okuma.egfr_yazili)
         return BobrekAraliklari(None, (yazili,), (OLCU_ARALIGI,), ("kreatinin",))
+    if okuma.bobrek_normal_yazili:
+        return BobrekAraliklari(None, ((60.0, 120.0),), ((60.0, 120.0),), ())  # K21
     return BobrekAraliklari(None, (OLCU_ARALIGI,), (OLCU_ARALIGI,), ("kreatinin",))
 
 
