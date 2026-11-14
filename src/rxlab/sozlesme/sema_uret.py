@@ -22,6 +22,7 @@ from rxlab.sozlesme.ek4e import Ek4eTablosu
 from rxlab.sozlesme.eucast import EucastTablosu
 from rxlab.sozlesme.eucast_ad_esleme import AdEslemeTablosu
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
+from rxlab.sozlesme.ilac_tutarlilik import IlacTutarlilikTablosu
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.okuma import Okuma
@@ -47,6 +48,7 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "eucast_ad_esleme": AdEslemeTablosu,
     "beklenen_direnc_elle": BeklenenDirencTablosu,
     "atc_who": AtcWhoTablosu,
+    "ilac_tutarlilik": IlacTutarlilikTablosu,
 }
 
 

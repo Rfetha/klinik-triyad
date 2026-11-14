@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "TabloUstVeri": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TabloUstVeri",
+      "type": "object"
+    },
+    "UrunSonucu": {
+      "additionalProperties": false,
+      "properties": {
+        "barkod": {
+          "title": "Barkod",
+          "type": "integer"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "atc": {
+          "title": "Atc",
+          "type": "string"
+        },
+        "etkenler": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Etkenler",
+          "type": "array"
+        },
+        "who_adi": {
+          "title": "Who Adi",
+          "type": "string"
+        },
+        "neden": {
+          "title": "Neden",
+          "type": "string"
+        }
+      },
+      "required": [
+        "barkod",
+        "ad",
+        "atc",
+        "etkenler",
+        "who_adi",
+        "neden"
+      ],
+      "title": "UrunSonucu",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ust": {
+      "$ref": "#/$defs/TabloUstVeri"
+    },
+    "sayim": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "tutarli",
+          "tutarsiz",
+          "belirsiz",
+          "denetlenmedi"
+        ]
+      },
+      "title": "Sayim",
+      "type": "object"
+    },
+    "denetlenmedi_nedenleri": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Denetlenmedi Nedenleri",
+      "type": "object"
+    },
+    "tutarsiz": {
+      "items": {
+        "$ref": "#/$defs/UrunSonucu"
+      },
+      "title": "Tutarsiz",
+      "type": "array"
+    },
+    "belirsiz": {
+      "items": {
+        "$ref": "#/$defs/UrunSonucu"
+      },
+      "title": "Belirsiz",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ust",
+    "sayim",
+    "denetlenmedi_nedenleri",
+    "tutarsiz",
+    "belirsiz"
+  ],
+  "title": "IlacTutarlilikTablosu",
+  "type": "object"
+}
