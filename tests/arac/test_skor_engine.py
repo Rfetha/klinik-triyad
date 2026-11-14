@@ -169,7 +169,7 @@ def test_skor_has_bled_birimsiz_kreatinin_mg_dl_sayilir_bilinmeyen_birim_hata(
     okuma_yap,
 ):
     skorlar, _ = skor_bulgulari(
-        okuma_yap(yas=40, tani=["AF"], kreatinin=250.0), [APIKSABAN]
+        okuma_yap(yas=40, tani=["AF"], kreatinin=2.5), [APIKSABAN]
     )
     assert skorlar[0].deger.alt == 1
     with pytest.raises(ValueError):
@@ -203,3 +203,13 @@ def test_skor_has_bled_icd_table_10_metniyle_sinirli(okuma_yap, kod, beklenen):
 def test_skor_cha2ds2_va_yas_eksik_alt_bir_ust_iki_kural_iia_ve_i_c(okuma_yap):
     _, b = skor_bulgulari(okuma_yap(tani=["AF", "HT"]), [BELOC])  # 18 y → 1, 90 y → 3
     assert "IIa" in b[0].kural and "I/C" in b[0].kural
+
+
+def test_skor_has_bled_birimsiz_kreatinin_birim_belirsiz_bilesen_bilinmiyor_k68(
+    okuma_yap,
+):
+    o = okuma_yap(yas=40, tani=["AF"], kreatinin=250.0, tani_icd10=["K74.6", "D69.6"])
+    skorlar, bulgular = skor_bulgulari(o, [APIKSABAN])
+    assert (skorlar[0].deger.alt, skorlar[0].deger.ust) == (2, 4)
+    assert set(bulgular[0].eylem_kumesi) == {Eylem.UYGUN, Eylem.UYAR}
+    assert "kreatinin_birim" in bulgular[0].eksik_alanlar

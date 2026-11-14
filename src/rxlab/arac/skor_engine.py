@@ -96,19 +96,22 @@ def _cha2ds2_va(okuma: Okuma) -> tuple[SkorSonucu, list[Bulgu]]:
     return skor, [_bulgu(kural, _KAYNAK_CHA, deger, kume, eksik)]
 
 
-def _kreatinin_yuksek(okuma: Okuma) -> bool:
-    # Why: çeviri lab_engine ile tek yerde; birimsiz değer mg/dL sayılır, bilinmeyen birim ValueError
+def _kreatinin_yuksek(okuma: Okuma) -> bool | None:
+    # Why: çeviri lab_engine ile tek yerde; None = birim belirsiz (K68), bileşen bilinmiyor
     if okuma.kreatinin is None:
         return False
-    return kreatinin_mg_dl(okuma.kreatinin, okuma.kreatinin_birim) > _KRE_ESIK_MG_DL
+    mg_dl = kreatinin_mg_dl(okuma.kreatinin, okuma.kreatinin_birim)
+    return None if mg_dl is None else mg_dl > _KRE_ESIK_MG_DL
 
 
 def _has_bled(
     okuma: Okuma, cozumler: Sequence[Cozum]
 ) -> tuple[SkorSonucu, list[Bulgu]]:
     # Table 10 (ESC 2020 s.404): yalnız Okuma'dan türetilebilen kesin bileşenler
+    kre_yuksek = _kreatinin_yuksek(okuma)
+    bobrek_belirsiz = kre_yuksek is None and not _var(okuma, "bobrek_ileri")
     sabit = (
-        (_var(okuma, "bobrek_ileri") or _kreatinin_yuksek(okuma))
+        (_var(okuma, "bobrek_ileri") or bool(kre_yuksek))
         + _var(okuma, "siroz")
         + _var(okuma, "inme_hs")
         + _var(okuma, "kanama")
@@ -122,10 +125,11 @@ def _has_bled(
         else [0],  # H yalnız HT tanısında
         "inr_ttr": [0, 1] if vka else [0],
         "alkol": [0, 1],
+        "kreatinin_birim": [0, 1] if bobrek_belirsiz else [0],
     }
 
-    def puan(yas, kan_basinci_sbp, inr_ttr, alkol):
-        return sabit + (yas > 65) + kan_basinci_sbp + inr_ttr + alkol
+    def puan(yas, kan_basinci_sbp, inr_ttr, alkol, kreatinin_birim):
+        return sabit + (yas > 65) + kan_basinci_sbp + inr_ttr + alkol + kreatinin_birim
 
     def degerlendir(**secim):
         return Eylem.UYAR if puan(**secim) >= 3 else Eylem.UYGUN  # ESC 2020 s.409 eşiği

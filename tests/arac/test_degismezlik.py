@@ -99,3 +99,47 @@ def test_bobrek_araliklari_k_ve_e_kopuk_aralik_arada_bosluk(okuma_yap):
     )
     assert k_ust < e_alt
     assert bobrek_olcusu(a).egfr.alt == k_alt and bobrek_olcusu(a).egfr.ust == e_ust
+
+
+def test_bobrek_araliklari_birimsiz_110_birim_belirsiz_olcu_bilinmiyor_k68(okuma_yap):
+    a = bobrek_araliklari(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=110.0))
+    assert a.kreatinin_mg_dl is None
+    assert "kreatinin_birim" in a.eksik
+
+
+def test_bobrek_araliklari_birimsiz_0_1_birim_belirsiz_k68(okuma_yap):
+    a = bobrek_araliklari(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=0.1))
+    assert a.kreatinin_mg_dl is None and "kreatinin_birim" in a.eksik
+
+
+def test_bobrek_araliklari_birimsiz_1_8_mg_dl_sayilir_k68(okuma_yap):
+    a = bobrek_araliklari(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=1.8))
+    assert a.kreatinin_mg_dl == (1.8, 1.8) and a.eksik == ()
+
+
+def test_bobrek_araliklari_birimsiz_20_mg_dl_sayilir_k68(okuma_yap):
+    a = bobrek_araliklari(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=20.0))
+    assert a.kreatinin_mg_dl == (20.0, 20.0)
+
+
+def test_bobrek_araliklari_umol_110_cevrilir_k68(okuma_yap):
+    a = bobrek_araliklari(
+        okuma_yap(
+            yas=60, cinsiyet="E", kilo_kg=70, kreatinin=110.0, kreatinin_birim="µmol/L"
+        )
+    )
+    assert a.kreatinin_mg_dl[0] == pytest.approx(110 / 88.4)
+
+
+def test_bobrek_bulgulari_birimsiz_110_olcu_bilinmiyor_sor_k68(taban, okuma_yap):
+    from rxlab.arac.kimlik import KimlikCozucu
+    from rxlab.arac.kural_engine import bobrek_bulgulari
+
+    o = okuma_yap(
+        [("Glifor", 1000, 2)], yas=68, cinsiyet="K", kilo_kg=70, kreatinin=110.0
+    )
+    cozucu = KimlikCozucu(taban)
+    cozumler = [cozucu.coz(i) for i in o.ilaclar]
+    (b,) = bobrek_bulgulari(taban, cozumler, bobrek_araliklari(o))
+    # kural_engine "kreatinin_birim" adını eksik listesine taşımaz (_BOBREK_ILGILI_EKSIK); "kreatinin" taşır
+    assert len(b.eylem_kumesi) > 1 and "kreatinin" in b.eksik_alanlar

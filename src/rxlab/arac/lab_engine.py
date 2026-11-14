@@ -8,10 +8,12 @@ Cinsiyet = Literal["K", "E"]
 UMOL_BOLEN = 88.4  # tez §3.2: µmol/L ÷ 88,4
 
 
-def kreatinin_mg_dl(deger: float, birim: str | None) -> float:
-    # Why: birimsiz değer (P13: "kre 1,9") mg/dL varsayılır; bilinmeyen birim sessizce geçmez
+def kreatinin_mg_dl(deger: float, birim: str | None) -> float | None:
+    """None: birimsiz değer mg/dL aralığının dışında, birim belirsiz (K68)."""
+    # Why: K68: birimsiz değer 0,2-20 (iki uç dahil) ise mg/dL sayılır (P13: "kre 1,9");
+    # dışındaysa sessizce çevrilmez, çağıran böbrek ölçüsünü bilinmiyor sayar. Bilinmeyen birim ValueError.
     if birim is None:
-        return deger
+        return deger if 0.2 <= deger <= 20 else None
     normal = normalize_birim(birim)
     if normal == "µmol/L":
         return deger / UMOL_BOLEN

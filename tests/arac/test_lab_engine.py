@@ -26,6 +26,20 @@ def test_kreatinin_mg_dl_birimsiz_deger_mg_dl_varsayilir():
     assert kreatinin_mg_dl(1.9, None) == 1.9
 
 
+@pytest.mark.parametrize("deger", [0.2, 1.8, 20.0])
+def test_kreatinin_mg_dl_birimsiz_0_2_ile_20_arasi_dahil_mg_dl_sayilir_k68(deger):
+    assert kreatinin_mg_dl(deger, None) == deger
+
+
+@pytest.mark.parametrize("deger", [0.1, 110.0])
+def test_kreatinin_mg_dl_birimsiz_aralik_disi_birim_belirsiz_none_k68(deger):
+    assert kreatinin_mg_dl(deger, None) is None
+
+
+def test_kreatinin_mg_dl_umol_birimli_110_cevrilir_k68():
+    assert kreatinin_mg_dl(110.0, "µmol/L") == pytest.approx(110 / 88.4)
+
+
 def test_ckd_epi_2021_tez_t2_68_y_kadin_kre_2_1_25_19():
     assert ckd_epi_2021(2.1, 68, "K") == pytest.approx(25.19, abs=0.01)
 

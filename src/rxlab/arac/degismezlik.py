@@ -27,8 +27,19 @@ def _uclar(degerler) -> Uc:
 
 def bobrek_araliklari(okuma: Okuma) -> BobrekAraliklari:
     """Hesaplanan ölçü yazılı eGFR'ye üstündür (K9). Formüller yaş ve kiloda monoton: uçlar yeter (§3.3)."""
-    if okuma.kreatinin is not None:
-        scr = kreatinin_mg_dl(okuma.kreatinin, okuma.kreatinin_birim)
+    scr = (
+        kreatinin_mg_dl(okuma.kreatinin, okuma.kreatinin_birim)
+        if okuma.kreatinin is not None
+        else None
+    )
+    # Why: K68: birimi belirsiz kreatinin böbrek ölçüsünü bilinmiyor kılar. "kreatinin" da eksik
+    # sayılır: kural_engine yalnız bu adı ölçü ekseninin eksiği olarak tanır.
+    eksik_olcu = (
+        ("kreatinin", "kreatinin_birim")
+        if okuma.kreatinin is not None
+        else ("kreatinin",)
+    )
+    if scr is not None:
         yaslar = (okuma.yas,) if okuma.yas is not None else YAS_UCLARI
         cinsiyetler = (okuma.cinsiyet,) if okuma.cinsiyet else ("K", "E")
         kilolar = (okuma.kilo_kg,) if okuma.kilo_kg is not None else KILO_UCLARI
@@ -51,12 +62,12 @@ def bobrek_araliklari(okuma: Okuma) -> BobrekAraliklari:
         return BobrekAraliklari((scr, scr), egfr, crcl, eksik)
     if okuma.egfr_yazili is not None:
         yazili = (okuma.egfr_yazili, okuma.egfr_yazili)
-        return BobrekAraliklari(None, (yazili,), (OLCU_ARALIGI,), ("kreatinin",))
+        return BobrekAraliklari(None, (yazili,), (OLCU_ARALIGI,), eksik_olcu)
     if okuma.bobrek_normal_yazili:
         return BobrekAraliklari(
-            None, ((60.0, 120.0),), (OLCU_ARALIGI,), ("kreatinin",)
+            None, ((60.0, 120.0),), (OLCU_ARALIGI,), eksik_olcu
         )  # K21, K63
-    return BobrekAraliklari(None, (OLCU_ARALIGI,), (OLCU_ARALIGI,), ("kreatinin",))
+    return BobrekAraliklari(None, (OLCU_ARALIGI,), (OLCU_ARALIGI,), eksik_olcu)
 
 
 def _birlesim(araliklar: tuple[Uc, ...]) -> Aralik:
