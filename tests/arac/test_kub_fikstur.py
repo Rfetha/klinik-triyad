@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from rxlab.metin import normalize_ad
 from rxlab.sozlesme.dogrula import hatalar
 from rxlab.sozlesme.kub import KubTablosu
 from rxlab.sozlesme.sinif_etken import SinifEtkenTablosu
@@ -58,3 +59,18 @@ def test_kub_fikstur_gabapentin_bantlari_tablo2_ile_ayni():
 
 def test_taban_fikstur_yuklenir(taban):
     assert {"metformin", "gabapentin", "diklofenak"} <= set(taban.kub_etkenleri())
+
+
+def test_kub_fikstur_sinif_anahtarlari_ve_basvurulari_normalize_ad_ile_ayni():
+    # Why: normalize_ad rakamları atar ("cyp3a4" → "cyp a"); üreten ve arayan aynı fonksiyon olmalı.
+    siniflar = _belge("sinif_etken_fikstur.json")["siniflar"]
+    kub = _belge("kub_fikstur.json")["kurallar"]
+    basvurular = {
+        e["ile"]
+        for k in kub
+        for e in k["etkilesim"]
+        if e["ile"] in siniflar or e["ile"] not in {x["etken"] for x in kub}
+    }
+    basvurular |= {a for k in kub for a in k["asiri_duyarlilik"]}
+    for ad in [*siniflar, *basvurular]:
+        assert normalize_ad(ad) == ad
