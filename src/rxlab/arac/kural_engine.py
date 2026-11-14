@@ -533,6 +533,8 @@ _ALERJI_AILELERI = (
     (_ALERJI_SINIF_ATC["sefalosporin"], ()),
     (_ALERJI_SINIF_ATC["karbapenem"], ()),
 )
+_AILE_ONEKLERI = tuple(o for sist, top in _ALERJI_AILELERI for o in sist + top)
+_AILE_SISTEMIK_ONEKLERI = tuple(o for sist, _ in _ALERJI_AILELERI for o in sist)
 
 
 def _kombinasyon_kodu_mu(atc: str) -> bool:
@@ -546,10 +548,8 @@ def _aileye_baglanamiyor(alerjen_atc: set[str]) -> bool:
     """ATC kümesi boş ya da aileye bağlı ama hiçbir kod sistemik ve kombinasyon dışı değil (K72, K73)."""
     if not alerjen_atc:
         return True
-    tum = [o for sist, top in _ALERJI_AILELERI for o in sist + top]
-    sistemik = [o for sist, _ in _ALERJI_AILELERI for o in sist]
-    return any(a.startswith(tuple(tum)) for a in alerjen_atc) and not any(
-        a.startswith(tuple(sistemik)) and not _kombinasyon_kodu_mu(a)
+    return any(a.startswith(_AILE_ONEKLERI) for a in alerjen_atc) and not any(
+        a.startswith(_AILE_SISTEMIK_ONEKLERI) and not _kombinasyon_kodu_mu(a)
         for a in alerjen_atc
     )
 
