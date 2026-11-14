@@ -294,3 +294,55 @@ def test_alerji_taninmayan_metin_sessiz_gecmez_kural_eksik(taban, okuma_yap):
 def test_alerji_bilinen_etken_baska_ilac_icin_kural_eksik_degil(taban, okuma_yap):
     o = okuma_yap([("Glifor", 1000, 2)], alerjiler=["Varfarin"])
     assert ke.alerji_bulgulari(taban, o, _c(taban, o)) == []
+
+
+def test_etkilesim_tek_kub_dogrudan_ve_sinif_satiri_farkli_sidet_celiski_degil_agir_alinir(
+    taban, okuma_yap
+):
+    from rxlab.sozlesme.kub import EtkilesimKurali
+
+    kurallar = []
+    for k in taban.kub.kurallar:
+        if k.etken == "klaritromisin":
+            k = k.model_copy(update={"etkilesim": []})
+        elif k.etken == "kolsisin":
+            ek = EtkilesimKurali(
+                ile="klaritromisin", eylem=Eylem.UYAR, kaynak="sentetik"
+            )
+            k = k.model_copy(update={"etkilesim": [*k.etkilesim, ek]})
+        kurallar.append(k)
+    t = replace(taban, kub=taban.kub.model_copy(update={"kurallar": kurallar}))
+    c = _c(t, okuma_yap([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]))
+    (b,) = ke.etkilesim_bulgulari(t, c)
+    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON]
+    assert ke.etkilesim_celiskileri(t, c) == []
+
+
+def test_ek4d_k63_kural_eksik_ve_mevzuat_uyumsuz_ayni_recetede_birlikte_uretilir(
+    taban, okuma_yap
+):
+    # Glifor: EK-4/D, I10 ile MEVZUAT_UYUMSUZ; Voltaren: hastalık alanı boş yaprak KURAL_EKSIK (K63)
+    from rxlab.arac.kural_engine import ek4d_bulgulari
+
+    o = okuma_yap([("Glifor", 1000, 2), ("Voltaren", 75, 2)], tani_icd10=["I10"])
+    b = ek4d_bulgulari(taban, o, _c(taban, o))
+    assert sorted(x.eylem_kumesi[0].value for x in b) == [
+        "KURAL_EKSIK",
+        "MEVZUAT_UYUMSUZ",
+    ]
+    assert all(mevzuat_bulgusu_mu(x) for x in b)
+
+
+def test_ek4d_birlestir_alternatif_yapraklardan_biri_uygunsa_uygun_yoksa_kural_eksik_once():
+    from rxlab.arac.kural_engine import _birlestir
+
+    assert _birlestir([Eylem.MEVZUAT_UYUMSUZ, Eylem.UYGUN]) is Eylem.UYGUN
+    assert _birlestir([Eylem.MEVZUAT_UYUMSUZ, Eylem.KURAL_EKSIK]) is Eylem.KURAL_EKSIK
+    assert _birlestir([Eylem.MEVZUAT_UYUMSUZ]) is Eylem.MEVZUAT_UYUMSUZ
+
+
+def test_alerji_bulgusu_mevzuat_degildir(taban, okuma_yap):
+    o = okuma_yap([("Largopen", 1000, 2)], alerjiler=["Penisilin"])
+    assert not any(
+        mevzuat_bulgusu_mu(b) for b in ke.alerji_bulgulari(taban, o, _c(taban, o))
+    )

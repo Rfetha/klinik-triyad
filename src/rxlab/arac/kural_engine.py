@@ -400,24 +400,30 @@ def _etkilesimler(
 ) -> list[tuple[Bulgu, Celiski | None]]:
     sonuc = []
     for a, b in combinations(cozumler, 2):
-        verenler = []  # (eylem, kaynak): her iki ilacın KÜB'ünden gelen eşleşmeler
+        verenler = []  # (eylem, kaynak, KÜB etkeni): her iki ilacın KÜB'ünden gelen eşleşmeler
         for kaynak_ilac, hedef in ((a, b), (b, a)):
             for etken in kaynak_ilac.etkenler:
                 kural = taban.kub_kurali(etken)
                 for e in kural.etkilesim if kural else []:
                     if _hedefe_uyar(taban, e.ile, hedef):
-                        verenler.append((e.eylem, e.kaynak))
+                        verenler.append((e.eylem, e.kaynak, etken))
         if not verenler:
             continue
-        siddetler = sorted({e for e, _ in verenler}, key=list(Eylem).index)
+        siddetler = sorted({e for e, _, _ in verenler}, key=list(Eylem).index)
+        # Why: çelişki iki KÜB'ün ayrışmasıdır; aynı KÜB'ün doğrudan etken ve sınıf satırları ayrışırsa
+        # o KÜB'ün ağır şiddeti sayılır, çelişki üretilmez
+        kub_siddeti: dict[str, Eylem] = {}
+        for e, _, kub in verenler:
+            kub_siddeti[kub] = min(e, kub_siddeti.get(kub, e), key=list(Eylem).index)
+        kub_farki = sorted(set(kub_siddeti.values()), key=list(Eylem).index)
         bulgu = _bulgu(
-            KontrolTuru.ETKILESIM, [a.ad, b.ad], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k in verenler)),
+            KontrolTuru.ETKILESIM, [a.ad, b.ad], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k, _ in verenler)),
             [siddetler[0]], deger=f"{a.ad} + {b.ad}",
         )  # fmt: skip
         celiski = (
-            Celiski(ilaclar=[a.ad, b.ad], siddetler=siddetler,
-                    kaynaklar=list(dict.fromkeys(k for _, k in verenler)))
-            if len(siddetler) > 1 else None
+            Celiski(ilaclar=[a.ad, b.ad], siddetler=kub_farki,
+                    kaynaklar=list(dict.fromkeys(k for _, k, _ in verenler)))
+            if len(kub_farki) > 1 else None
         )  # fmt: skip
         sonuc.append((bulgu, celiski))
     return sonuc
