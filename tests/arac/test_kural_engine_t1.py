@@ -3,6 +3,8 @@ import os
 from dataclasses import replace
 from datetime import date
 
+import pytest
+
 from rxlab.arac.kimlik import KimlikCozucu
 from rxlab.arac.kural_engine import ek4d_bulgulari
 from rxlab.arac.taban import KuralTabani
@@ -189,3 +191,19 @@ def test_ek4d_k66_varfarin_ilgisiz_icd_mevzuat_uyumsuz(taban, okuma_yap):
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=["E11"])
     (b,) = _ek4d(taban, o)
     assert b.eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ]
+
+
+@pytest.mark.parametrize(
+    ("icd", "beklenen"),
+    [
+        ("I25.1", Eylem.MEVZUAT_UYUMSUZ),  # SUT 4.2.7 yalnız I25.2-I25.5
+        ("Z95.0", Eylem.MEVZUAT_UYUMSUZ),  # SUT 4.2.7 yalnız Z95.1-Z95.9
+        ("Z950", Eylem.MEVZUAT_UYUMSUZ),
+        ("I25.3", Eylem.UYGUN),
+        ("Z95.1", Eylem.UYGUN),
+    ],
+)
+def test_ek4d_icd_araligi_alt_kod_duzeyinde_varfarin(taban, okuma_yap, icd, beklenen):
+    o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=[icd])
+    (b,) = _ek4d(taban, o)
+    assert b.eylem_kumesi == [beklenen]
