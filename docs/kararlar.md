@@ -47,3 +47,8 @@ Biçim (tezdeki kayıtla aynı):
   - Aynı reçetede mevzuat DEVRET ile MEVZUAT_UYUMSUZ birlikte çıkarsa DEVRET önce gelir (K59-1 sırasının iç düzeni; klinik taraftaki "bilinmeyen > bilinen" ilkesiyle simetrik). İkisi de HHR'ye girmez.
   - K60 ürün düzeyinde uygulanır: düzeltmesi onaylanmamış tutarsız ürün kimlik çözümünde aday kümesinden çıkarılır; ilaç aynı adın tutarlı ürünlerinden çözülür. Bütün adaylar tutarsızsa KIMLIK → klinik DEVRET.
   - Düzeltilen etken adları Türkçe yazılır, TİTCK KÜB listesindeki etkin madde alanından alınır. Belirsiz kayıtlar ikinci kanıtla (TİTCK) çözülür. Kart 1.1.d, 1.2.
+- **K64** (2026-11-14, kullanıcı) İlaç kimliği doğrulaması (K60 devamı).
+  - Denetim dışı ürünler (WHO adı grup adı; ATC doğrulanamıyor) doğrulanana kadar K60'taki onaysız tutarsızlar gibi kimlik çözümünde aday kümesinden çıkarılır (KIMLIK → klinik DEVRET). Doğrulanan ya da onaylı düzeltmesi olan ürün geri alınır.
+  - ATC'si 7 karakter olmayan ürünler tamamlanmaya çalışılır: tek etkenli üründe WHO ATC dizininde verilen öneke uyan tek bir kod varsa önerilen düzeltme olarak taslağa girer; kullanıcı onayıyla `kural/ilac_duzeltme_elle.json`'a yazılır. Birden çok kod uyuyorsa (ör. farklı uygulama yolu) belirsiz kalır.
+  - Belirsiz kayıtlar ek kanıtla daraltılır: yakın yazım kanıt sayılmaz (tur 3); yalnız sistematik ve negatif kümede çakışma üretmeyen yazım farkları kural olarak eklenir. Doğrulamadan sonra kalan belirsizlerin araçtaki davranışı ayrıca sorulur.
+  - Bağımsız üçüncü kanıt KÜB'ün "Etkin madde" satırıdır: belirsiz, denetim dışı ve ATC'si eksik ürünlerin tamamı KÜB ile denetlenir; tutarlı ürünlerden rastgele 100'lük örneklem alınır, hata oranı güven aralığıyla raporlanır. Uyuşmayanlar onay oturumunda kullanıcıya sorulur. Kart 1.1.d, 1.2.
