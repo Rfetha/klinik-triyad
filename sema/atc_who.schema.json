@@ -58,6 +58,13 @@
       },
       "title": "Bulunamayan",
       "type": "array"
+    },
+    "grup_adlari": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Grup Adlari",
+      "type": "object"
     }
   },
   "required": [

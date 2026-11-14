@@ -30,7 +30,8 @@
             "eslesen_kod_yok",
             "cok_etkenli",
             "etken_yok",
-            "ilac_degil"
+            "ilac_degil",
+            "who_grup_kodu_gecerli"
           ],
           "title": "Durum",
           "type": "string"
@@ -41,6 +42,11 @@
           },
           "title": "Kodlar",
           "type": "object"
+        },
+        "grup_adi": {
+          "default": "",
+          "title": "Grup Adi",
+          "type": "string"
         }
       },
       "required": [
@@ -214,6 +220,16 @@
       },
       "title": "Atc Onerileri",
       "type": "array"
+    },
+    "kisayola_dayanan": {
+      "additionalProperties": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "title": "Kisayola Dayanan",
+      "type": "object"
     }
   },
   "required": [
