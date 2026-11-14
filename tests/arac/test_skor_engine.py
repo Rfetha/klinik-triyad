@@ -183,6 +183,12 @@ def test_skor_has_bled_birimsiz_kreatinin_mg_dl_sayilir_bilinmeyen_birim_hata(
     [
         ("Z94.0", 1),
         ("Z94.1", 0),
+        ("Z49.0", 0),
+        ("Z49.1", 1),
+        ("Z49.2", 1),
+        ("K74.0", 0),
+        ("K74.1", 0),
+        ("K74.6", 1),
         ("Z99.2", 1),
         ("N18.6", 0),
         ("D69.6", 1),
