@@ -59,6 +59,86 @@
       "title": "AtcOnerisi",
       "type": "object"
     },
+    "KubKaniti": {
+      "additionalProperties": false,
+      "description": "Ürünün KENDİ KÜB'ünün \"Etkin madde\" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır.",
+      "properties": {
+        "durum": {
+          "enum": [
+            "esit",
+            "farkli",
+            "kanit_disi",
+            "bulunamadi",
+            "ulasilamadi"
+          ],
+          "title": "Durum",
+          "type": "string"
+        },
+        "adim": {
+          "default": "",
+          "title": "Adim",
+          "type": "string"
+        },
+        "dosya": {
+          "default": "",
+          "title": "Dosya",
+          "type": "string"
+        },
+        "kume": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kume",
+          "type": "array"
+        },
+        "neden": {
+          "default": "",
+          "title": "Neden",
+          "type": "string"
+        }
+      },
+      "required": [
+        "durum"
+      ],
+      "title": "KubKaniti",
+      "type": "object"
+    },
+    "KubSonucu": {
+      "additionalProperties": false,
+      "description": "Sınıfı KÜB ile değişen ya da listede yer almayan (tutarlı/denetlenmedi) ürünün KÜB kanıtı.",
+      "properties": {
+        "barkod": {
+          "title": "Barkod",
+          "type": "integer"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "onceki_sinif": {
+          "enum": [
+            "tutarli",
+            "tutarsiz",
+            "belirsiz",
+            "denetim_disi",
+            "denetlenmedi"
+          ],
+          "title": "Onceki Sinif",
+          "type": "string"
+        },
+        "kub": {
+          "$ref": "#/$defs/KubKaniti"
+        }
+      },
+      "required": [
+        "barkod",
+        "ad",
+        "onceki_sinif",
+        "kub"
+      ],
+      "title": "KubSonucu",
+      "type": "object"
+    },
     "TabloUstVeri": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
@@ -144,6 +224,17 @@
           },
           "title": "Titck Etken",
           "type": "array"
+        },
+        "kub": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KubKaniti"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -229,6 +320,32 @@
         "type": "array"
       },
       "title": "Kisayola Dayanan",
+      "type": "object"
+    },
+    "kub_kaniti": {
+      "default": "yok",
+      "enum": [
+        "var",
+        "yok"
+      ],
+      "title": "Kub Kaniti",
+      "type": "string"
+    },
+    "kub_sonuclari": {
+      "items": {
+        "$ref": "#/$defs/KubSonucu"
+      },
+      "title": "Kub Sonuclari",
+      "type": "array"
+    },
+    "kub_olcum": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "title": "Kub Olcum",
       "type": "object"
     }
   },
