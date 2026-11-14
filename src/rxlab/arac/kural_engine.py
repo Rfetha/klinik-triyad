@@ -637,6 +637,12 @@ def alerji_bulgulari(
 
 _EK4E_YOLLAR = frozenset({"oral", "parenteral", "topikal", "topik"})
 _EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari"}
+# Why: kaynak WHO INN "Names for radicals, groups & others" (WHO/EMP/RHT/TSN/2015.1, kaynak/who_inn/, K67).
+# Kitapta KARŞILIĞI VAR (sözcük başlığı): sodyum, potasyum, sulfat, asetat, asetonit (acetonide), tartarat,
+# bromur, besilat, mesilat, valerat, aksetil (axetil). nitrat ve fosfat yalnız bileşik radikal adlarında geçer.
+# Kitapta YOK: kalsiyum, magnezyum, hidroklorur, hcl, hidrobromur, maleat, fumarat, suksinat, sitrat,
+# propiyonat, dipropiyonat ve hidrat sözcükleri. Kitap (s.3) "tuz ve ester adları kullanıcıya bırakılır,
+# normal kimya uygulamasıyla türetilir" der; sözcükler tutuldu, çıkarma kararı kullanıcıda (K67 raporu).
 # Tek dizgideki kombinasyonu bölerken atılan tuz sözcükleri ("Piperasilin sodyum Tazobaktam sodyum")
 _EK4E_TUZ = frozenset({
     "sodyum", "potasyum", "kalsiyum", "magnezyum", "hidroklorur", "hcl", "sulfat", "nitrat", "asetat",
