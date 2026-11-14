@@ -13,6 +13,9 @@ _TR = str.maketrans("İIıŞşĞğÜüÖöÇç", "IIISSGGUUOOCC")
 
 def _ad(metin: str) -> str:
     metin = re.sub(r"[^A-Z0-9%,./ ]", " ", metin.translate(_TR).upper())
+    # Why: uygulama yolu yazımları tek biçime iner: I.V. / I.M. / S.C. → IV / IM / SC, IM/IV → IM IV
+    metin = re.sub(r"\b([ISM])\.([VCM])\b\.?", r"\1\2", metin)
+    metin = re.sub(r"\b(IM|IV|SC)/(?=IM|IV|SC\b)", r"\1 ", metin)
     return re.sub(r"\s+", " ", metin).strip()
 
 
@@ -76,6 +79,14 @@ _FORM = frozenset(
 # Uygulama yolu sözcükleri form listesinde olsa da ayırt edicidir (IV infüzyon ≠ film tablet)
 _YOL = frozenset(["IV", "IM", "SC"])
 
+
+def _ayirt_edici(sozcuk: str) -> bool:
+    """Marka adının parçası: alfabetik (form dışı ya da uygulama yolu) ve harf+rakam (B12, D3)."""
+    if sozcuk.isalpha():
+        return sozcuk not in _FORM or sozcuk in _YOL
+    return re.fullmatch(r"[A-Z]+\d+", sozcuk) is not None
+
+
 ADIMLAR = ("tam", "onek", "marka_form", "marka_ikinci", "marka")
 
 
@@ -93,7 +104,7 @@ def titck_etken(
         return None
     kume = set(sozcukler)
     # Why: ürün adındaki ayırt edici sözcük (PLUS, FORT, IV) adayda yoksa aday başka üründür
-    ayirt = {k for k in kume if k.isalpha() and (k not in _FORM or k in _YOL)}
+    ayirt = {k for k in kume if _ayirt_edici(k)}
     adaylar = indeks.get(sozcukler[0], [])
     ikinci = sozcukler[1] if len(sozcukler) > 1 and sozcukler[1].isalpha() else None
     uygunlar = (
@@ -101,7 +112,7 @@ def titck_etken(
         lambda a: bool(onek) and a.startswith(onek),
         lambda a: (
             ayirt <= set(a.split())
-            and all(not k.isalpha() or k in kume or k in _FORM for k in a.split())
+            and all(k in kume or not _ayirt_edici(k) for k in a.split())
         ),
         lambda a: ikinci is not None and ikinci in a.split(),
         lambda a: True,

@@ -803,3 +803,49 @@ def test_sistematik_yazim_who_ilaclardb_titck_dagarciginda_cakisma_yok():
     for g in birlesen:
         siniflar = sorted({_eski_kanonik(x) for x in g})
         assert all(_kenar_farki(siniflar[0], x) <= 2 for x in siniflar[1:]), g
+
+
+# Tur 5: marka_form ayırt edici sözcükler: uygulama yolu yazımları, harf+rakam sözcükleri, simetri
+def _marka_adim(ad, aday):
+    kayit = [{"name": aday, "element": "X"}]
+    return titck_etken(ad, titck_indeksi(kayit))[1]
+
+
+@pytest.mark.parametrize(
+    "ad",
+    [
+        "TESTX IM/IV 750 MG 1 FLAKON",
+        "TESTX I.V. 500 MG FLAKON",
+        "TESTX I.M. 500 MG FLAKON",
+        "TESTX S.C. 500 MG FLAKON",
+        "TESTX IM / IV 500 MG FLAKON",
+        "TESTX B12 500 MG FILM TABLET",
+        "TESTX D3 500 MG FILM TABLET",
+    ],
+)
+def test_titck_etken_marka_form_yol_ve_harf_rakam_sozcugu_adayda_yoksa_marka(ad):
+    assert _marka_adim(ad, "TESTX 500 MG FILM KAPLI TABLET") == "marka"
+
+
+@pytest.mark.parametrize(
+    "aday",
+    [
+        "TESTX IM ENJEKSIYONLUK COZELTI 500 MG",
+        "TESTX I.V. 500 MG FLAKON",
+        "TESTX B12 500 MG FILM TABLET",
+    ],
+)
+def test_titck_etken_marka_form_adayda_fazladan_yol_ve_harf_rakam_sozcugu_marka(aday):
+    assert _marka_adim("TESTX 500 MG 28 TABLET", aday) == "marka"
+
+
+@pytest.mark.parametrize(
+    ("ad", "aday"),
+    [
+        ("TESTX I.V. 500 MG FLAKON", "TESTX IV 500 MG 1 FLAKON"),
+        ("AKSEF IM/IV 750 MG 1 FLAKON", "AKSEF IM IV 750 MG FLAKON"),
+        ("TESTX B12 250 MG FILM TABLET", "TESTX B12 250 MG FILM KAPLI TABLET"),
+    ],
+)
+def test_titck_etken_marka_form_ayni_yol_ve_harf_rakam_sozcugu_eslesir(ad, aday):
+    assert _marka_adim(ad, aday) == "marka_form"
