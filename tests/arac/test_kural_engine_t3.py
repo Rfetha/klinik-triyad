@@ -611,7 +611,7 @@ def test_alerji_k71_listede_olmayan_ya_da_karisik_oge_kural_eksik(
 
 
 def test_alerji_k71_ilac_disi_ve_ilac_ayri_parcalar_ilac_islenir(taban, okuma_yap):
-    # "ve" parçalar: lateks sessiz, penisilin KONTRENDIKASYON (olumsuz parça ayrıca KURAL_EKSIK)
+    # "ve" parçalar: lateks sessiz, penisilin KONTRENDIKASYON; başka bulgu çıkmaz (K72)
     assert _alerji_bulgu_eylemleri(
         taban, okuma_yap, "Lateks ve penisilin", [_AMOKSISILIN]
     ) == [[Eylem.KONTRENDIKASYON]]
