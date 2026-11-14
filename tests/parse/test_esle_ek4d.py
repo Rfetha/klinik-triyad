@@ -177,7 +177,7 @@ def test_sinif_esleme_kullanici_onayli():
     from datetime import date
 
     assert _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json").onay_tarihi == date(
-        2026, 11, 13
+        2026, 11, 14
     )
 
 
