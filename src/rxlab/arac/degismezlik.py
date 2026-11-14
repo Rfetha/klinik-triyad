@@ -1,0 +1,72 @@
+"""Değişmezlik (b) için böbrek ölçüsü aralıkları (tez §3.3, K9, K21, K49)."""
+
+from dataclasses import dataclass
+
+from rxlab.arac.lab_engine import ckd_epi_2021, cockcroft_gault, kreatinin_mg_dl
+from rxlab.arac.tarama import KILO_UCLARI, OLCU_ARALIGI, YAS_UCLARI
+from rxlab.sozlesme.arac_cikti import Aralik, BobrekOlcusu
+from rxlab.sozlesme.okuma import Okuma
+
+Uc = tuple[float, float]
+
+
+@dataclass(frozen=True)
+class BobrekAraliklari:
+    """egfr ve crcl: cinsiyet adayı başına bir aralık (K ve E kopuk olabilir). eksik: Okuma alan adları."""
+
+    kreatinin_mg_dl: Uc | None
+    egfr: tuple[Uc, ...]
+    crcl: tuple[Uc, ...]
+    eksik: tuple[str, ...]
+
+
+def _uclar(degerler) -> Uc:
+    degerler = list(degerler)
+    return (min(degerler), max(degerler))
+
+
+def bobrek_araliklari(okuma: Okuma) -> BobrekAraliklari:
+    """Hesaplanan ölçü yazılı eGFR'ye üstündür (K9). Formüller yaş ve kiloda monoton: uçlar yeter (§3.3)."""
+    if okuma.kreatinin is not None:
+        scr = kreatinin_mg_dl(okuma.kreatinin, okuma.kreatinin_birim)
+        yaslar = (okuma.yas,) if okuma.yas is not None else YAS_UCLARI
+        cinsiyetler = (okuma.cinsiyet,) if okuma.cinsiyet else ("K", "E")
+        kilolar = (okuma.kilo_kg,) if okuma.kilo_kg is not None else KILO_UCLARI
+        egfr = tuple(
+            _uclar(ckd_epi_2021(scr, y, c) for y in yaslar) for c in cinsiyetler
+        )
+        crcl = tuple(
+            _uclar(cockcroft_gault(scr, y, k, c) for y in yaslar for k in kilolar)
+            for c in cinsiyetler
+        )
+        eksik = tuple(
+            ad
+            for ad, bilinen in (
+                ("yas", okuma.yas),
+                ("cinsiyet", okuma.cinsiyet),
+                ("kilo_kg", okuma.kilo_kg),
+            )
+            if bilinen is None
+        )
+        return BobrekAraliklari((scr, scr), egfr, crcl, eksik)
+    if okuma.bobrek_normal_yazili:
+        return BobrekAraliklari(None, ((60.0, 120.0),), ((60.0, 120.0),), ())  # K21
+    if okuma.egfr_yazili is not None:
+        yazili = (okuma.egfr_yazili, okuma.egfr_yazili)
+        return BobrekAraliklari(None, (yazili,), (OLCU_ARALIGI,), ("kreatinin",))
+    return BobrekAraliklari(None, (OLCU_ARALIGI,), (OLCU_ARALIGI,), ("kreatinin",))
+
+
+def _birlesim(araliklar: tuple[Uc, ...]) -> Aralik:
+    return Aralik(alt=min(a for a, _ in araliklar), ust=max(u for _, u in araliklar))
+
+
+def bobrek_olcusu(a: BobrekAraliklari) -> BobrekOlcusu:
+    """Çıktı gösterimi: cinsiyet aralıklarının birleşimi (boşluk dahil); karar kümesi bunu kullanmaz."""
+    return BobrekOlcusu(
+        kreatinin_mg_dl=Aralik(alt=a.kreatinin_mg_dl[0], ust=a.kreatinin_mg_dl[1])
+        if a.kreatinin_mg_dl
+        else None,
+        egfr=_birlesim(a.egfr),
+        crcl=_birlesim(a.crcl),
+    )
