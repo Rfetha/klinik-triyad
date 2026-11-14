@@ -60,4 +60,5 @@ Biçim (tezdeki kayıtla aynı):
 - **K66** (2026-11-14, kullanıcı) Faz 3 inceleme soruları (3).
   - Noktasız ICD-10 kodu (harf + en az 3 rakam, ör. E119) 3. karakterden sonra nokta eklenerek okunur (E11.9). Sonuç geçerli bir kod değilse tanı eşlenemez sayılır → SOR.
   - Alerji sınıfı "sefalosporin" = ATC J01DB, J01DC, J01DD, J01DE ve J01DI'daki sefalosporinler. J01DI'daki penem (faropenem) bu sınıfa girmez. Penisilin → sefalosporin çapraz reaksiyonu eklenmez; ancak kaynaklı ayrı bir kararla gelir.
+  - EK-4/E'de kombinasyon ürününün kendi satırı yoksa (yalnız bir bileşeninin satırı varsa) KURAL_EKSIK → mevzuat DEVRET. Bileşenin kısıtı kombinasyona uygulanmaz; SUT bunu açıkça yazmaz.
   - SUT EK-4/D 8.2 ("yalnızca bu hastalıkların tedavisine yönelik kullanılan ilaçlar") yapraklarının hastalık kümesi 8.1'de sayılan kan hastalıklarının ICD birleşimidir. Ayrıca kendi ICD'si olan EK-4/D yaprakları (ör. 4.3.3 AF: I48, I49.5) ilaç-ATC eşlemesine bağlanır ve yaprağın kendi ICD'si kullanılır (ayrıştırma hatası düzeltmesi). Kart 1.1.a, 1.2.h.
