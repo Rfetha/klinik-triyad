@@ -144,3 +144,30 @@ def test_kub_etkin_maddeler_bolum_2_yoksa_bulunamadi_doner():
     sonuc = kub_etkin_maddeler("KULLANMA TALİMATI\nBu ilacı kullanmadan önce...")
     assert isinstance(sonuc, EtkinMaddeBulunamadi)
     assert "Bölüm 2" in sonuc.neden
+
+
+def _bolum_2(etkin_madde_satiri):
+    return (
+        "2. KALİTATİF VE KANTİTATİF BİLEŞİM\nEtkin madde:\n"
+        f"{etkin_madde_satiri}\nYardımcı maddeler:\nLaktoz 5 mg\n3. FARMASÖTİK FORM\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("satir", "beklenen"),
+    [
+        ("Indometazin 25 mg", ["indometazin"]),  # ASCII I -> i (ı değil)
+        ("İbuprofen 400 mg", ["ibuprofen"]),
+        ("INDOMETAZIN 25 mg", ["indometazin"]),
+        (
+            "Demir III hidroksit polimaltoz kompleksi 100 mg",
+            ["demir iii hidroksit polimaltoz kompleksi"],
+        ),
+        (
+            "Kuzukulağı toprak üstü kısımları 10 mg",
+            ["kuzukulağı toprak üstü kısımları"],
+        ),  # kaynakta ı varsa korunur
+    ],
+)
+def test_kub_etkin_maddeler_buyuk_i_kucuk_i_olur(satir, beklenen):
+    assert kub_etkin_maddeler(_bolum_2(satir)) == beklenen

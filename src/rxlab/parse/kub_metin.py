@@ -107,7 +107,10 @@ def _ilk_cumle(blok):
 
 
 def _kucuk(s):
-    return s.replace("İ", "i").replace("I", "ı").lower()
+    # Why: KÜB metinleri latince ilaç adlarını ASCII "I" ile yazar (Indometazin, Demir III, IgG);
+    # Türkçe kuralı (I -> ı) "ındometazin", "demir ııı" üretir. Kaynakta küçük "ı" varsa korunur.
+    # rxlab.metin.normalize_ad kullanılamaz: rakamı atar ("vitamin d3") ve ç/ö/ü'yü ASCII'ye katlar.
+    return s.replace("İ", "i").replace("I", "i").lower()
 
 
 def _iskelet_mi(kelime):
