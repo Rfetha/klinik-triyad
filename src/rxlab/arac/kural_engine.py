@@ -176,10 +176,13 @@ def _ozarda_testi(taban: KuralTabani, ad: str) -> OzardaTesti | None:
 
 
 def _cevir(deger: float, birim: str | None, test: OzardaTesti) -> float | None:
-    hedef = normalize_birim(test.birim).casefold()
-    if birim is None or normalize_birim(birim).casefold() == hedef:
+    # K69: enzim aktivitesinde IU/L ≡ U/L (1 IU = 1 U = 1 µmol/dk)
+    hedef = normalize_birim(test.birim).casefold().replace("iu/l", "u/l")
+    if birim is None:
         return deger
-    kaynak = normalize_birim(birim).casefold()
+    kaynak = normalize_birim(birim).casefold().replace("iu/l", "u/l")
+    if kaynak == hedef:
+        return deger
     if kaynak == "meq/l" and hedef == "mmol/l" and test.kod in _TEK_DEGERLIKLI:
         return deger
     if kaynak == "mg/dl" and hedef == "µmol/l".casefold() and test.kod == "CRE":

@@ -119,18 +119,19 @@ def test_lab_isaretleri_cinsiyet_yok_iki_satir_birlesim_disinda_isaret(
     assert lab_isaretleri(taban, o) == []
 
 
+# K69: IU/L artık çevrilebilir (≡ U/L); çevrilemeyen birim örneği nkat/L
 def test_lab_bulgulari_cevrilemeyen_birim_kurali_olmayan_ilac_bulgu_yok(
     taban, okuma_yap
 ):
     o = okuma_yap(
-        [("Glifor", 1000, 1)], lab=[LabSonucu(test="ALT", deger=40, birim="IU/L")]
+        [("Glifor", 1000, 1)], lab=[LabSonucu(test="ALT", deger=40, birim="nkat/L")]
     )
     assert _lab(taban, o)[1] == []
 
 
 def test_lab_bulgulari_cevrilemeyen_birim_ilacsiz_okuma_bulgu_yok(taban, okuma_yap):
     assert (
-        _lab(taban, okuma_yap(lab=[LabSonucu(test="ALT", deger=40, birim="IU/L")]))[1]
+        _lab(taban, okuma_yap(lab=[LabSonucu(test="ALT", deger=40, birim="nkat/L")]))[1]
         == []
     )
 
@@ -139,7 +140,7 @@ def test_lab_bulgulari_cevrilemeyen_birim_kurali_olan_ilac_lab_kural_eksik(
     taban, okuma_yap
 ):
     o = okuma_yap(
-        [("Voltaren", 75, 2)], lab=[LabSonucu(test="ALT", deger=40, birim="IU/L")]
+        [("Voltaren", 75, 2)], lab=[LabSonucu(test="ALT", deger=40, birim="nkat/L")]
     )
     isaretler, bulgular = _lab(taban, o)
     assert isaretler == []
@@ -196,3 +197,15 @@ def test_lab_bulgulari_potasyum_usn_e_esit_kontrendikasyon_o7(taban, okuma_yap):
         [("Aldactone", 25, 1)], lab=[LabSonucu(test="K", deger=4.9, birim="mmol/L")]
     )
     assert _lab(taban, o)[1][0].eylem_kumesi == [Eylem.KONTRENDIKASYON]
+
+
+def test_lab_k69_iu_l_ile_u_l_ayni_birim_alt_karsilastirilir(taban, okuma_yap):
+    # K69: enzim aktivitesinde IU/L ≡ U/L; birim farkı yüzünden KURAL_EKSIK çıkmaz
+    o = okuma_yap(
+        [("Voltaren", 75, 2)],
+        cinsiyet="E",
+        lab=[LabSonucu(test="ALT", deger=85, birim="IU/L")],
+    )
+    isaretler, bulgular = _lab(taban, o)
+    assert [i.durum for i in isaretler] == ["YUKSEK"]  # ÜSN(E) 57
+    assert bulgular[0].eylem_kumesi == [Eylem.UYGUN]  # 85 < 3×57
