@@ -23,3 +23,8 @@ def normalize_ad(metin: str) -> str:
     # Why: veri büyük harfli ASCII ("GLIFOR" → "glıfor"), etken adları yazım farkı taşır
     # ("Digoxin"/"Digoksin", "klorur"/"klorür"); eşleşme için Türkçe harfler ASCII'ye katlanır
     return " ".join(s for s in sozcukler if s not in _ATILAN)
+
+
+def normalize_birim(birim: str) -> str:
+    # Why: Özarda PDF'i Yunanca mu (U+03BC), Okuma sözleşmesi mikro işareti (U+00B5) kullanır
+    return birim.replace("μ", "µ")
