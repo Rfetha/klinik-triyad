@@ -501,3 +501,25 @@ def test_alerji_bulgusu_mevzuat_degildir(taban, okuma_yap):
     assert not any(
         mevzuat_bulgusu_mu(b) for b in ke.alerji_bulgulari(taban, o, _c(taban, o))
     )
+
+
+def test_ek4e_k67_tuz_atildiktan_sonra_satirla_eslesmeyen_etken_sozcugu_kalirsa_kural_eksik(
+    taban, okuma_yap
+):
+    # Ö4: "imipenem monohidrat silastatin sodyum" (CILAPEM): silastatin satırı yok, "Imipenem" KY satırına UYGUN bağlanmaz
+    t = _satirli_ek4e(taban, ("1", "Imipenem", ["KY"]))
+    (b,) = _ek4e(t, okuma_yap([("Cilapem", 500, 3)]))
+    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+def test_ek4e_k67_tuz_atildiktan_sonra_etken_sozcugu_kalirsa_amoksisilin_klavulanat_kural_eksik(
+    taban, okuma_yap
+):
+    from rxlab.arac.cozum import Cozum
+
+    t = _satirli_ek4e(taban, ("1", "Amoksisilin", ["KY"]))
+    c = Cozum(
+        "X", ("amoksisilin potasyum klavulanat",), "J01CR02", 0.0, float("inf"), (), ()
+    )
+    (b,) = ke.ek4e_bulgulari(t, okuma_yap(), [c])
+    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]

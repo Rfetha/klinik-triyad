@@ -642,8 +642,9 @@ _EK4E_TUZ = frozenset({
     "sodyum", "potasyum", "kalsiyum", "magnezyum", "hidroklorur", "hcl", "sulfat", "nitrat", "asetat",
     "asetonit", "fosfat", "maleat", "tartarat", "bromur", "hidrobromur", "besilat", "mesilat",
     "fumarat", "suksinat", "sitrat", "valerat", "propiyonat", "dipropiyonat", "monohidrat",
-    "dihidrat", "trihidrat", "pentahidrat", "ve",
+    "dihidrat", "trihidrat", "pentahidrat", "aksetil",
 })  # fmt: skip
+_EK4E_BAGLAC = frozenset({"ve"})
 # Aynı madde, tuz adı: EK-4/E "Klavulanat", ilaclardb/KÜB "klavulanik asit"
 _EK4E_ESANLAMLI = {"klavulanat": "klavulanik asit"}
 
@@ -667,9 +668,21 @@ def _ek4e_satir_ayristir(ilac: str) -> tuple[list[frozenset[str]], str | None]:
     return alternatifler, yol
 
 
+def _onek_artigi(a: str, b: str) -> list[str] | None:
+    """Biri ötekinin sözcük öneki ise uzun olanın artık sözcükleri ([] = eşit); önek değilse None."""
+    if a == b:
+        return []
+    uzun, kisa = (a, b) if len(a) > len(b) else (b, a)
+    return uzun[len(kisa) + 1 :].split() if uzun.startswith(kisa + " ") else None
+
+
 def _bilesen_eslesir(a: str, b: str) -> bool:
-    """Tam eşitlik ya da sözcük öneki ("sefuroksim" ↔ "sefuroksim aksetil")."""
-    return a == b or a.startswith(b + " ") or b.startswith(a + " ")
+    """Tam eşitlik ya da yalnız tuz/bağlaç sözcüğü artığı ("sefuroksim" ↔ "sefuroksim aksetil").
+
+    K67: etken sözcüğü artığı ("imipenem monohidrat silastatin sodyum" ↔ "imipenem") eşleşme sayılmaz.
+    """
+    artik = _onek_artigi(a, b)
+    return artik is not None and not set(artik) - _EK4E_TUZ - _EK4E_BAGLAC
 
 
 def _alternatif_kapsar(alt: frozenset[str], etkenler: Sequence[str]) -> bool:
@@ -685,7 +698,7 @@ def _kombinasyon_sozcukleri(
 ) -> frozenset[str] | None:
     """Tek etken dizgisi (ilaclardb bazen kombinasyonu tek dizgi tutar) en az iki ayrı tek sözcüklü
     EK-4/E bileşen adı ("piperasilin", "tazobaktam") taşıyorsa tuz sözcükleri atılmış sözcük kümesi, değilse None (K66)."""
-    sozcukler = frozenset(etken.split()) - _EK4E_TUZ
+    sozcukler = frozenset(etken.split()) - _EK4E_TUZ - _EK4E_BAGLAC
     tek_sozcukler = {
         c for _, alts, _ in satirlar_ayri for a in alts for c in a if " " not in c
     }
@@ -740,10 +753,13 @@ def ek4e_bulgulari(
             ]  # fmt: skip
         if not tam:
             # K59-5, K66: kombinasyon ürününün yalnız bir bileşeni satırlıysa bu sessiz geçilmez
-            kismi = kombinasyon is not None or len(c.etkenler) > 1 and any(
-                _bilesen_eslesir(e, comp)
-                for _, alts, _ in satirlar_ayri for alt in alts
-                for comp in alt for e in c.etkenler
+            bilesenler = [
+                comp for _, alts, _ in satirlar_ayri for alt in alts for comp in alt
+            ]
+            kismi = (
+                kombinasyon is not None
+                or (len(c.etkenler) > 1 and any(_bilesen_eslesir(e, k) for k in bilesenler for e in c.etkenler))
+                or any(_onek_artigi(e, k) for k in bilesenler for e in c.etkenler)  # K67: artık etken sözcüğü
             )  # fmt: skip
             if kismi:
                 bulgular.append(_bulgu(
