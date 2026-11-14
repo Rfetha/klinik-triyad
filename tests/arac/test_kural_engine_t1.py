@@ -169,3 +169,23 @@ def test_tani_adaylari_ayni_adli_butun_ek4d_kodlari_aday_olur(taban, okuma_yap):
 
     o = okuma_yap(tani=["Nefritik sendrom, tanımlanmamış"])
     assert set(_tani_adaylari(taban, o)["tani_0"]) >= {"N05", "N05.9"}
+
+
+def test_ek4d_k66_af_varfarin_kendi_icdsi_olan_yaprak_uygun(taban, okuma_yap):
+    # 4.3.3 Antikoagülanlar (I48, I49.5): yaprağın kendi ICD'si, hastalık düğümününki (I47-I49) değil
+    o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=["I48"])
+    (b,) = _ek4d(taban, o)
+    assert b.eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4d_k66_8_2_antikoagulan_kan_hastaligi_icdsiyle_uygun(taban, okuma_yap):
+    # 8.2.4 Antikoagülanlar: hastalık kümesi 8.1'deki kan hastalıkları (D61 aplastik anemi)
+    o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=["D61"])
+    (b,) = _ek4d(taban, o)
+    assert b.eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4d_k66_varfarin_ilgisiz_icd_mevzuat_uyumsuz(taban, okuma_yap):
+    o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=["E11"])
+    (b,) = _ek4d(taban, o)
+    assert b.eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ]

@@ -356,14 +356,16 @@ def ek4d_bulgulari(
 
         def yaprak_durumu(y, kodlar, endikasyonlar=endikasyonlar) -> Eylem:
             hastalik = dugumler.get(y.hastalik) if y.hastalik else None
-            if hastalik is None or not hastalik.icd or (y.yildiz and not endikasyonlar):
+            # K66: yaprağın kendi ICD'si (ör. 4.3.3 AF: I48, I49.5) hastalık düğümününkinden önce gelir
+            icd = y.icd or (hastalik.icd if hastalik else [])
+            if hastalik is None or not icd or (y.yildiz and not endikasyonlar):
                 return Eylem.KURAL_EKSIK
             uyumlu = not y.yildiz or any(
                 set(normalize_ad(hastalik.ad).split()) == set(normalize_ad(e).split())
                 for liste in endikasyonlar for e in liste
             )  # fmt: skip
             kapsar = uyumlu and any(
-                k == _KAPSAR or (k != _KAPSAMAZ and any(icd_kapsar(i, k) for i in hastalik.icd))
+                k == _KAPSAR or (k != _KAPSAMAZ and any(icd_kapsar(i, k) for i in icd))
                 for k in kodlar
             )  # fmt: skip
             return Eylem.UYGUN if kapsar else Eylem.MEVZUAT_UYUMSUZ

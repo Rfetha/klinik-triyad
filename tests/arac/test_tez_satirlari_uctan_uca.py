@@ -228,22 +228,15 @@ def test_t3_gebelik_yazilmamis_sor_gebelik_eksik(taban, okuma_yap):
     assert _bulgular(c, T.GEBELIK)
 
 
-# Tezle çelişki: varfarinin gerçek EK-4/D yapraklarında (Antikoagülanlar) hastalık/ICD verisi
-# yok (8.2.4 hastalik=None), EK4D her vakada KURAL_EKSIK → mevzuat DEVRET. Beklenti (ONAYLA)
-# gevşetilmedi; gebelik bulgusunun üretilmemesi ayrı testte sınanır.
-@pytest.mark.xfail(
-    strict=True, reason="varfarin EK-4/D yaprağında ICD yok: DEVRET (kullanıcıya soru)"
-)
 def test_t3_55_y_k_onayla(taban, okuma_yap):
+    # K66: AF (I48) varfarin → 4.3.3 yaprağının kendi ICD'si ile EK-4/D UYGUN
     o = okuma_yap([("Warfmadin", 5, 1)], yas=55, cinsiyet="K", tani_icd10=["I48"])
     assert karar_ver(calistir(o, taban).bulgular).etiket is K.ONAYLA
 
 
-def test_t3_55_y_k_gebelik_bulgusu_yok_karar_mevzuat_devret(taban, okuma_yap):
+def test_t3_55_y_k_gebelik_bulgusu_yok(taban, okuma_yap):
     o = okuma_yap([("Warfmadin", 5, 1)], yas=55, cinsiyet="K", tani_icd10=["I48"])
-    c = calistir(o, taban)
-    assert _bulgular(c, T.GEBELIK) == []
-    assert karar_ver(c.bulgular).etiket is K.DEVRET
+    assert _bulgular(calistir(o, taban), T.GEBELIK) == []
 
 
 def test_t3_penisilin_largopen_kontrendikasyon(taban, okuma_yap):
