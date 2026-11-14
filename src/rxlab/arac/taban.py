@@ -46,6 +46,9 @@ class KuralTabani:
         init=False, repr=False, compare=False
     )
     _tutarsiz_barkodlar: frozenset[int] = field(init=False, repr=False, compare=False)
+    _denetim_disi_barkodlar: frozenset[int] = field(
+        init=False, repr=False, compare=False
+    )
 
     def __post_init__(self):
         # KubTablosu yinelenen etkeni zaten reddeder (K8); indeks güvenle kurulur
@@ -59,6 +62,10 @@ class KuralTabani:
         tutarsiz = self.ilac_tutarlilik.tutarsiz if self.ilac_tutarlilik else []
         object.__setattr__(
             self, "_tutarsiz_barkodlar", frozenset(u.barkod for u in tutarsiz)
+        )
+        denetim_disi = self.ilac_tutarlilik.denetim_disi if self.ilac_tutarlilik else []
+        object.__setattr__(
+            self, "_denetim_disi_barkodlar", frozenset(u.barkod for u in denetim_disi)
         )
 
     @classmethod
@@ -117,4 +124,11 @@ class KuralTabani:
         """Etken ↔ ATC tutarsız ve onaylı düzeltmesi yok: kimlik çözülmüş sayılmaz (K60)."""
         return (
             barkod in self._tutarsiz_barkodlar and barkod not in self._duzeltme_indeks
+        )
+
+    def denetim_disi_mi(self, barkod: int) -> bool:
+        """WHO adı grup adı, ATC doğrulanamıyor ve onaylı düzeltmesi yok: kimlik çözülmüş sayılmaz (K64)."""
+        return (
+            barkod in self._denetim_disi_barkodlar
+            and barkod not in self._duzeltme_indeks
         )

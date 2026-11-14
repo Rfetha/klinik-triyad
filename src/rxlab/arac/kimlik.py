@@ -49,8 +49,13 @@ class KimlikCozucu:
     def coz(self, ilac: IlacOkumasi) -> Cozum:
         ad = normalize_ad(ilac.ad)
         bulunan = self._adaylar(ad) if ad else []
-        # K60 vetosu ürün düzeyinde: onaysız tutarsız ürün kanıt sayılmaz, tutarlı komşular çözer.
-        adaylar = [u for u in bulunan if not self._taban.onaysiz_tutarsiz_mi(u.barkod)]
+        # K60/K64 vetosu ürün düzeyinde: onaysız tutarsız ya da denetim dışı ürün kanıt sayılmaz,
+        # tutarlı komşular çözer.
+        adaylar = [
+            u for u in bulunan
+            if not self._taban.onaysiz_tutarsiz_mi(u.barkod)
+            and not self._taban.denetim_disi_mi(u.barkod)
+        ]  # fmt: skip
         doz_alt, doz_ust, doz_eksik = _gunluk_doz(ilac, adaylar)
 
         def cozum(neden, etkenler=(), atc=None) -> Cozum:
@@ -60,7 +65,11 @@ class KimlikCozucu:
         if not bulunan:
             return cozum("ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)")
         if not adaylar:
-            return cozum("K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi")
+            if any(self._taban.onaysiz_tutarsiz_mi(u.barkod) for u in bulunan):
+                return cozum("K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi")
+            return cozum(
+                "K64 denetim dışı ürün: ATC doğrulanamadı, düzeltme onaylanmadı"
+            )
         cifter = {self._atc_etkenler(u) for u in adaylar}
         if len(cifter) > 1:
             return cozum(f"ilaç adı belirsiz: ATC {sorted({a for a, _ in cifter})}")

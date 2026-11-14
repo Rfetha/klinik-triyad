@@ -33,7 +33,7 @@ def _yukle(dizin) -> KuralTabani:
     return KuralTabani.yukle(dizin, ORNEK_KUB, ORNEK_SINIF)
 
 
-def _yaz_tutarsiz(dizin, barkodlar):
+def _yaz_tutarsiz(dizin, barkodlar, denetim_disi=()):
     belge = {
         "ust": {"tablo": "ilac_tutarlilik", **UST},
         "sayim": {"tutarli": 0, "tutarsiz": len(barkodlar), "belirsiz": 0, "denetlenmedi": 0},
@@ -44,6 +44,11 @@ def _yaz_tutarsiz(dizin, barkodlar):
             for b in barkodlar
         ],
         "belirsiz": [],
+        "denetim_disi": [
+            {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Flurbiprofen"],
+             "who_adi": "grup adi", "neden": "who_adi_grup"}
+            for b in denetim_disi
+        ],
     }  # fmt: skip
     (dizin / "ilac_tutarlilik.json").write_text(json.dumps(belge), encoding="utf-8")
 
@@ -118,6 +123,25 @@ def test_onaysiz_tutarsiz_mi_gercek_kural_dizini_kopyasi_duzeltmeyle_false(tmp_p
     taban = _yukle(tmp_path)
     assert not taban.onaysiz_tutarsiz_mi(duzeltilen)
     assert taban.onaysiz_tutarsiz_mi(digeri)
+
+
+def test_denetim_disi_mi_onaysiz_denetim_disi_barkod_true(kural_dizini):
+    _yaz_tutarsiz(kural_dizini, [111], denetim_disi=[333, 444])
+    taban = _yukle(kural_dizini)
+    assert taban.denetim_disi_mi(333) and taban.denetim_disi_mi(444)
+    assert not taban.denetim_disi_mi(111) and not taban.denetim_disi_mi(555)
+    assert not taban.onaysiz_tutarsiz_mi(333)
+
+
+def test_denetim_disi_mi_onayli_duzeltmesi_olan_false(kural_dizini):
+    _yaz_tutarsiz(kural_dizini, [], denetim_disi=[333, 444])
+    _yaz_duzeltme(kural_dizini, [333])
+    taban = _yukle(kural_dizini)
+    assert not taban.denetim_disi_mi(333) and taban.denetim_disi_mi(444)
+
+
+def test_denetim_disi_mi_tutarlilik_dosyasi_yoksa_false(kural_dizini):
+    assert not _yukle(kural_dizini).denetim_disi_mi(8680199597189)
 
 
 def test_yukle_eksik_dosya_dosya_adini_soyler(kural_dizini):

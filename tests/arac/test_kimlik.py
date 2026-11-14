@@ -27,10 +27,10 @@ def _coz(cozucu, ad, doz=None, kez=None):
     return cozucu.coz(IlacOkumasi(ad=ad, doz_mg=doz, kez_gun=kez))
 
 
-def _taban(tmp_path, tutarsiz=(), duzeltme=()):
+def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=()):
     for ad in ZORUNLU:
         shutil.copy(KOK / "kural" / ad, tmp_path / ad)
-    if tutarsiz:
+    if tutarsiz or denetim_disi:
         belge = {
             "ust": {"tablo": "ilac_tutarlilik", **UST},
             "sayim": {"tutarli": 0, "tutarsiz": len(tutarsiz), "belirsiz": 0, "denetlenmedi": 0},
@@ -41,6 +41,11 @@ def _taban(tmp_path, tutarsiz=(), duzeltme=()):
                 for b in tutarsiz
             ],
             "belirsiz": [],
+            "denetim_disi": [
+                {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Flurbiprofen"],
+                 "who_adi": "grup adi", "neden": "who_adi_grup"}
+                for b in denetim_disi
+            ],
         }  # fmt: skip
         (tmp_path / "ilac_tutarlilik.json").write_text(
             json.dumps(belge), encoding="utf-8"
@@ -92,6 +97,7 @@ def test_coz_etken_adi_kok_bilinen_kub_etkeninden_bulunur(kimlik_tablosu):
         kub_etkenleri=lambda: frozenset({"verapamil", "metformin"}),
         duzeltme=lambda _: None,
         onaysiz_tutarsiz_mi=lambda _: False,
+        denetim_disi_mi=lambda _: False,
     )
     c = _coz(KimlikCozucu(taban), "Metformin")
     assert c.etkenler == ("metformin",) and c.atc == "A10BA02"
@@ -185,5 +191,26 @@ def test_coz_etken_adi_dapagliflozin_onayli_duzeltmeyle_forziga_bulunur(tmp_path
 
 
 def test_coz_kombinasyon_urunu_butun_etkenleri_doner(cozucu):
-    c = _coz(cozucu, "Metigast")
-    assert len(c.etkenler) == 2 and c.atc == "A03AX13" and not c.bulgular
+    c = _coz(cozucu, "Exforge")
+    assert len(c.etkenler) == 2 and c.atc == "C09DB01" and not c.bulgular
+
+
+def test_coz_forziga_denetim_disi_onay_bekler_k64_kimlik_bulgusu(tmp_path):
+    taban = _taban(tmp_path, denetim_disi=[FORZIGA_BARKOD])
+    c = _coz(KimlikCozucu(taban), "Forziga", 10, 1)
+    assert c.etkenler == () and c.atc is None
+    assert c.bulgular[0].kontrol is KontrolTuru.KIMLIK
+    assert "K64 denetim dışı" in c.bulgular[0].kural
+    assert "K60" not in c.bulgular[0].kural
+
+
+def test_coz_forziga_denetim_disi_onayli_duzeltmeyle_geri_alinir(tmp_path):
+    taban = _taban(tmp_path, denetim_disi=[FORZIGA_BARKOD], duzeltme=[FORZIGA_BARKOD])
+    c = _coz(KimlikCozucu(taban), "Forziga", 10, 1)
+    assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
+
+
+def test_coz_karisik_marka_denetim_disi_urun_cikarilir_tutarli_urun_cozer(tmp_path):
+    taban = _taban(tmp_path, denetim_disi=[UROTREXIN[0]])
+    c = _coz(KimlikCozucu(taban), "Urotrexin", 50, 1)
+    assert c.etkenler == ("mirabegron",) and not c.bulgular
