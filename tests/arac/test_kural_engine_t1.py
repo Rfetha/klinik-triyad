@@ -146,12 +146,22 @@ def test_ek4d_kucuk_harfli_icd_buyutulur(taban, okuma_yap):
 
 
 def test_ek4d_bicimi_gecersiz_icd_cokmez_eslenemeyen_tani_sor(taban, okuma_yap):
-    # "E119" noktasız yazım: tezde/kararlarda yok, geçersiz sayılır (kullanıcıya soru)
-    for kod in ("E119", "xyz", ""):
+    for kod in ("E11.", "E1", "xyz", "", "E11999"):
         o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[kod])
         (b,) = _ek4d(taban, o)
         assert set(b.eylem_kumesi) == {Eylem.UYGUN, Eylem.MEVZUAT_UYUMSUZ}, kod
         assert b.eksik_alanlar == ["tani_icd10"]
+
+
+def test_ek4d_noktasiz_icd_k66_noktali_okunur(taban, okuma_yap):
+    # K66: harf + en az 3 rakam, 3. karakterden sonra nokta: E119 -> E11.9
+    for kod in ("E119", " e119 "):
+        o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[kod])
+        (b,) = _ek4d(taban, o)
+        assert b.eylem_kumesi == [Eylem.UYGUN], kod
+    from rxlab.arac.kural_engine import _tani_adaylari
+
+    assert _tani_adaylari(taban, okuma_yap(tani_icd10=["E119"])) == {"icd_0": ["E11.9"]}
 
 
 def test_tani_adaylari_ayni_adli_butun_ek4d_kodlari_aday_olur(taban, okuma_yap):

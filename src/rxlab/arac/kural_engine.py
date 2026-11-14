@@ -278,18 +278,29 @@ _KAPSAR, _KAPSAMAZ = "kapsar", "kapsamaz"  # bilinmeyen tanının iki temsilcisi
 
 
 _ICD_BICIMI = re.compile(r"[A-Z]\d{2}(\.\d{1,2})?")
+_NOKTASIZ_ICD = re.compile(r"([A-Z]\d{2})(\d+)")
+
+
+def _icd_normalize(ham: str) -> str:
+    """Büyük harf; noktasız "E119" 3. karakterden sonra noktalanır (K66). Geçersizse olduğu gibi döner."""
+    kod = ham.strip().upper()
+    return (
+        _NOKTASIZ_ICD.sub(r"\1.\2", kod, count=1)
+        if _NOKTASIZ_ICD.fullmatch(kod)
+        else kod
+    )
 
 
 def _tani_adaylari(taban: KuralTabani, okuma: Okuma) -> dict[str, list[str]]:
     """Tanı başına aday ICD kodları.
 
     ICD yazılıysa yalnız ICD esas alınır (K65); biçimi geçersiz kod eşlenemeyen tanıdır (sınırda
-    büyük harfe çevrilir, noktasız "E119" geçersiz sayılır). ICD yoksa serbest metin K28 ile:
+    büyük harfe çevrilir, noktasız "E119" K66 ile E11.9 okunur). ICD yoksa serbest metin K28 ile:
     EK-4/D adıyla tam eşleşme (aynı adlı bütün kodlar) ya da yakın ad; eşleşmezse bilinmeyen tanı.
     """
     if okuma.tani_icd10:
         return {
-            f"icd_{i}": [kod] if _ICD_BICIMI.fullmatch(kod := ham.strip().upper()) else [_KAPSAR, _KAPSAMAZ]
+            f"icd_{i}": [kod] if _ICD_BICIMI.fullmatch(kod := _icd_normalize(ham)) else [_KAPSAR, _KAPSAMAZ]
             for i, ham in enumerate(okuma.tani_icd10)
         }  # fmt: skip
     ad_kod: dict[str, list[str]] = {}
