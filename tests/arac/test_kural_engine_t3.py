@@ -234,6 +234,35 @@ def test_ek4e_virgullu_alternatif_listesi_her_etkene_baglanir(taban, okuma_yap):
     assert _ek4e(t, okuma_yap([("Largopen", 1000, 2)]))[0].eylem_kumesi == [Eylem.UYGUN]
 
 
+def test_ek4e_gercek_tablo_tek_dizgi_kombinasyon_tazeracin_piperasilin_tazobaktam_satirina(
+    taban, okuma_yap
+):
+    # ilaclardb etkeni tek dizgi: "Piperasilin sodyum Tazobaktam sodyum"; satır 9 (yalnız Piperasilin) değil
+    (b,) = _ek4e(taban, okuma_yap([("Tazeracin", 4500, 3)]))
+    assert b.kural == "EK-4/E satır 10"
+
+
+def test_ek4e_gercek_tablo_tek_dizgi_kombinasyon_sulbaksit_ampisilin_satirina_baglanmaz(
+    taban, okuma_yap
+):
+    (b,) = _ek4e(taban, okuma_yap([("Sulbaksit", 1000, 3)]))
+    assert b.kural == "EK-4/E satır 4, 4.1"  # satır 3 (yalnız Ampisilin) yok
+
+
+def test_ek4e_tek_dizgi_kombinasyonun_kendi_satiri_varsa_uygun(taban, okuma_yap):
+    t = _satirli_ek4e(taban, ("1", "Piperasilin-Tazobaktam", ["KY"]))
+    assert _ek4e(t, okuma_yap([("Tazeracin", 4500, 3)]))[0].eylem_kumesi == [
+        Eylem.UYGUN
+    ]
+
+
+def test_ek4e_tek_dizgi_kombinasyonun_satiri_yoksa_kural_eksik_k66(taban, okuma_yap):
+    # Yalnız bir bileşenin KY satırı var: kombinasyona uygulanmaz, sessiz geçilmez
+    t = _satirli_ek4e(taban, ("1", "Piperasilin", ["KY"]), ("2", "Tazobaktam", ["KY"]))
+    (b,) = _ek4e(t, okuma_yap([("Tazeracin", 4500, 3)]))
+    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
 def _cozum(ad, etkenler, atc):
     from rxlab.arac.cozum import Cozum
 

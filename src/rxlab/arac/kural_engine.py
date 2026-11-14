@@ -613,6 +613,13 @@ def alerji_bulgulari(
 
 _EK4E_YOLLAR = frozenset({"oral", "parenteral", "topikal", "topik"})
 _EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari"}
+# Tek dizgideki kombinasyonu bölerken atılan tuz sözcükleri ("Piperasilin sodyum Tazobaktam sodyum")
+_EK4E_TUZ = frozenset({
+    "sodyum", "potasyum", "kalsiyum", "magnezyum", "hidroklorur", "hcl", "sulfat", "nitrat", "asetat",
+    "asetonit", "fosfat", "maleat", "tartarat", "bromur", "hidrobromur", "besilat", "mesilat",
+    "fumarat", "suksinat", "sitrat", "valerat", "propiyonat", "dipropiyonat", "monohidrat",
+    "dihidrat", "trihidrat", "pentahidrat", "ve",
+})  # fmt: skip
 # Aynı madde, tuz adı: EK-4/E "Klavulanat", ilaclardb/KÜB "klavulanik asit"
 _EK4E_ESANLAMLI = {"klavulanat": "klavulanik asit"}
 
@@ -648,6 +655,19 @@ def _alternatif_kapsar(alt: frozenset[str], etkenler: Sequence[str]) -> bool:
     )
 
 
+def _kombinasyon_sozcukleri(
+    etken: str,
+    satirlar_ayri: Sequence[tuple[Ek4eSatiri, list[frozenset[str]], str | None]],
+) -> frozenset[str] | None:
+    """Tek etken dizgisi (ilaclardb bazen kombinasyonu tek dizgi tutar) en az iki ayrı tek sözcüklü
+    EK-4/E bileşen adı ("piperasilin", "tazobaktam") taşıyorsa tuz sözcükleri atılmış sözcük kümesi, değilse None (K66)."""
+    sozcukler = frozenset(etken.split()) - _EK4E_TUZ
+    tek_sozcukler = {
+        c for _, alts, _ in satirlar_ayri for a in alts for c in a if " " not in c
+    }
+    return sozcukler if len(sozcukler & tek_sozcukler) >= 2 else None
+
+
 def ek4e_bulgulari(
     taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
 ) -> list[Bulgu]:
@@ -678,13 +698,25 @@ def ek4e_bulgulari(
     for c in cozumler:
         if not c.etkenler:
             continue
-        tam = [
-            (s, yol) for s, alts, yol in satirlar_ayri
-            if any(_alternatif_kapsar(alt, c.etkenler) for alt in alts)
-        ]  # fmt: skip
+        kombinasyon = (
+            _kombinasyon_sozcukleri(c.etkenler[0], satirlar_ayri)
+            if len(c.etkenler) == 1
+            else None
+        )
+        if kombinasyon is not None:
+            # Why: bileşenlerin sözcükleri ürünün sözcüklerini tam örtmeli ("ampisilin sulbaktam" tek bileşen de olabilir)
+            tam = [
+                (s, yol) for s, alts, yol in satirlar_ayri
+                if any(frozenset(w for b in alt for w in b.split()) == kombinasyon for alt in alts)
+            ]  # fmt: skip
+        else:
+            tam = [
+                (s, yol) for s, alts, yol in satirlar_ayri
+                if any(_alternatif_kapsar(alt, c.etkenler) for alt in alts)
+            ]  # fmt: skip
         if not tam:
-            # K59-5: kombinasyon ürününün yalnız bir bileşeni satırlıysa bu sessiz geçilmez
-            kismi = len(c.etkenler) > 1 and any(
+            # K59-5, K66: kombinasyon ürününün yalnız bir bileşeni satırlıysa bu sessiz geçilmez
+            kismi = kombinasyon is not None or len(c.etkenler) > 1 and any(
                 _bilesen_eslesir(e, comp)
                 for _, alts, _ in satirlar_ayri for alt in alts
                 for comp in alt for e in c.etkenler
