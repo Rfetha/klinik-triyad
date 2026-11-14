@@ -1,14 +1,18 @@
+import json
 import re
+from pathlib import Path
 
 import pytest
 
 from rxlab.parse.ilac_tutarlilik import (
     HARF_DENKLIKLERI,
     SISTEMATIK_YAZIM,
+    _katla,
     denetle,
     jetonlar,
     kanonik,
     karar,
+    kisayol_adi,
     madde_sozlugu,
     siniflandir,
 )
@@ -468,11 +472,8 @@ def test_siniflandir_kolsisin_colchicine_tutarli_ama_yakin_yazim_kanit_degil():
         (["Losartan", "Amlodipin"], "losartan and diuretics"),  # amlodipin C08CA01
         (["Hidrokortizon", "Asiklovir"], "hydrocortisone and antibiotics"),  # J05AB01
         (["Atenolol", "Klortalidon"], "atenolol and thiazides"),  # C03BA: tiyazit değil
-        (
-            ["Amoksisilin", "Klavulanik asit"],
-            "amoxicillin and beta-lactamase inhibitor",
-        ),
-        (["Levodopa", "Benserazid"], "levodopa and decarboxylase inhibitor"),
+        (["Amoksisilin", "Sefaklor"], "amoxicillin and beta-lactamase inhibitor"),
+        (["Levodopa", "Entakapon"], "levodopa and decarboxylase inhibitor"),
     ],
 )
 def test_siniflandir_sinif_ortagi_who_atc_sinifinda_degilse_tutarli_degil(
@@ -628,3 +629,177 @@ def test_denetle_atc_tamamlama_onerisi_sinifi_degistirmez():
     assert [(o.durum, list(o.kodlar)) for o in t.atc_onerileri] == [
         ("tek_kod", ["A10BK01"])
     ]
+
+
+# Tur 5: K68 sınıf üyeliği (klavulanik asit, benserazid)
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (
+            ["Amoksisilin", "Klavulanik Asit"],
+            "amoxicillin and beta-lactamase inhibitor",
+        ),
+        (
+            ["Amoksisilin Trihidrat", "Potasyum Klavulanat"],
+            "amoxicillin and beta-lactamase inhibitor",
+        ),
+        (
+            ["Levodopa", "Benserazid Hidroklorür"],
+            "levodopa and decarboxylase inhibitor",
+        ),
+    ],
+)
+def test_siniflandir_k68_sinif_uyesi_tutarli(etkenler, who):
+    assert siniflandir(etkenler, who) == ("tutarli", "")
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        # sınıf üyeliği yalnız kendi WHO sınıfı için: ampisilin ≠ amoksisilin
+        (["Amoksisilin", "Klavulanik Asit"], "ampicillin and beta-lactamase inhibitor"),
+        # klavulanik asit dekarboksilaz inhibitörü değildir
+        (["Levodopa", "Klavulanik Asit"], "levodopa and decarboxylase inhibitor"),
+        (["Amoksisilin", "Benserazid"], "amoxicillin and beta-lactamase inhibitor"),
+        (["Levodopa", "Entakapon"], "levodopa and decarboxylase inhibitor"),
+    ],
+)
+def test_siniflandir_k68_sinif_uyeligi_baska_sinifa_gecmez(etkenler, who):
+    assert siniflandir(etkenler, who)[0] != "tutarli"
+
+
+# Tur 5: K68 INN ↔ USAN/BAN eşanlamları
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Pramoksin Hidroklorür"], "pramocaine"),
+        (["Pramokain"], "pramocaine"),
+        (["Nitrofurazon"], "nitrofural"),
+        (["Nitrofural"], "nitrofural"),
+        (["Klorfenamin"], "chlorphenamine"),
+        (["Klorfeniramin Maleat"], "chlorphenamine"),
+        (["Tetrahidrozolin HCl"], "tetryzoline"),
+        (["Meklizin Dihidroklorür"], "meclozine"),
+        (["Gadoksetat Disodyum"], "gadoxetic acid"),
+    ],
+)
+def test_siniflandir_k68_inn_usan_ad_cifti_tutarli(etkenler, who):
+    assert siniflandir(etkenler, who)[0] == "tutarli"
+
+
+def test_jetonlar_k68_klorfenamin_ve_klorfeniramin_ayni_madde():
+    assert (
+        jetonlar("Klorfenamin")
+        == jetonlar("Klorfeniramin")
+        == jetonlar("chlorphenamine")
+    )
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Nitrofurantoin"], "nitrofural"),  # farklı madde, benzer yazım
+        (["Pramipeksol"], "pramocaine"),
+        (["Meklizin"], "meclofenoxate"),
+        (["Tetrahidrozolin"], "xylometazoline"),
+        (["Klorfenamin"], "chlorpromazine"),
+    ],
+)
+def test_siniflandir_k68_benzer_yazimli_farkli_madde_tutarli_degil(etkenler, who):
+    assert siniflandir(etkenler, who)[0] != "tutarli"
+
+
+# Tur 5: K67 yöntem kısayolu çıktıda görünür
+def test_kisayol_adi_kolistimetat_isaretlenir_digerleri_yok():
+    assert kisayol_adi(["Kolistimetat Sodyum"]) == "kolistimetat"
+    assert kisayol_adi(["Kolistin Sülfat"]) is None
+    assert kisayol_adi(["Amoksisilin"]) is None
+
+
+def test_denetle_kisayola_dayanan_urun_ayri_anahtarla_ve_barkodla_listelenir():
+    u = lambda b, et: {"barkod": b, "ad": "X", "atc": "J01XB01", "etkenler": et}
+    kimlik = {"urunler": [u(1, ["Kolistimetat Sodyum"]), u(2, ["Kolistin"])]}
+    t = denetle(kimlik, {"adlar": {"J01XB01": "colistin"}}, [])
+    assert t.sayim["tutarli"] == 2
+    assert t.tutarli_kanit == {"kisayol:kolistimetat": 1, "who": 1}
+    assert t.kisayola_dayanan == {"kolistimetat": [1]}
+
+
+# Tur 5: son [ie]d → t yalnız kapalı kök listesinde
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        ("nitrit", "nitrid"),
+        ("sulfit", "sulfid"),
+        ("klorit", "klorid"),
+        ("amid", "amit"),
+        ("selenit", "selenid"),
+        ("bromit", "bromid"),
+    ],
+)
+def test_kanonik_son_d_t_kapali_listede_olmayan_ciftler_ayri_kalir(a, b):
+    assert kanonik(a) != kanonik(b)
+
+
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        ("oksid", "oksit"),
+        ("pemetreksed", "pemetrekset"),
+        ("apalutamid", "apalutamit"),
+        ("polisakkarid", "polisakkarit"),
+        ("asetonid", "asetonit"),
+        ("furosemid", "furosemit"),
+        ("isosorbid", "isosorbit"),
+        ("sennosid", "sennozit"),
+        ("hidroklorotiyazid", "hidroklorotiyazit"),
+        ("tiyokolsikosid", "tiyokolsikosit"),
+    ],
+)
+def test_kanonik_son_d_t_gerekli_koklerde_esitler(a, b):
+    assert kanonik(a) == kanonik(b)
+
+
+def _sozcuk_dagarcigi():
+    """(WHO sözcükleri, ilaclardb + TİTCK sözcükleri); TİTCK listesi git dışıdır, yoksa atlanır."""
+    who = json.loads(Path("kural/atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    kimlik = json.loads(Path("kural/ilac_kimlik.json").read_text(encoding="utf-8"))
+    metinler = [e for u in kimlik["urunler"] for e in u["etkenler"]]
+    yol = Path("kaynak/kub/titck_liste/liste.json")
+    if yol.exists():
+        metinler += [
+            k["element"] for k in json.loads(yol.read_text(encoding="utf-8"))["data"]
+        ]
+    ayir = lambda ms: {s for m in ms for s in _katla(m).split()}
+    return ayir(who.values()), ayir(metinler)
+
+
+def _kenar_farki(a, b):
+    ortak_bas = next(
+        (i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))
+    )
+    a, b = a[ortak_bas:], b[ortak_bas:]
+    ortak_son = next(
+        (i for i, (x, y) in enumerate(zip(a[::-1], b[::-1])) if x != y),
+        min(len(a), len(b)),
+    )
+    return max(len(a), len(b)) - ortak_son
+
+
+def test_sistematik_yazim_who_ilaclardb_titck_dagarciginda_cakisma_yok():
+    who, diger = _sozcuk_dagarcigi()
+    gruplar: dict[str, set[str]] = {}
+    for s in who | diger:
+        gruplar.setdefault(kanonik(s), set()).add(s)
+    birlesen = [g for g in gruplar.values() if len({_eski_kanonik(x) for x in g}) > 1]
+    # aynı kanonik gruptaki iki farklı WHO sözcüğü: biri tekil/çoğul olmadıkça aynı madde değil
+    who_cakisan = [
+        sorted(x for x in g if x in who)
+        for g in birlesen
+        if len({_eski_kanonik(x) for x in g if x in who}) > 1
+    ]
+    assert who_cakisan in ([], [["immunoglobulin", "immunoglobulins"]])
+    # birleşme yalnız sözcük başı/sonunda: sözcük ortasında fark birleşmez
+    for g in birlesen:
+        siniflar = sorted({_eski_kanonik(x) for x in g})
+        assert all(_kenar_farki(siniflar[0], x) <= 2 for x in siniflar[1:]), g

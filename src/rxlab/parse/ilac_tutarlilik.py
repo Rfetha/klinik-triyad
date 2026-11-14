@@ -49,7 +49,12 @@ SISTEMATIK_YAZIM = (
         r"(faktor|virus|toksoid|fibrinogen|imunoglobulin|kompleks)[iu]$",
         r"\1",
     ),  # Türkçe iyelik, kapalı kök listesi
-    (r"(?<=[ie])d$", "t"),  # oksid ↔ oksit, pemetreksed ↔ pemetrekset
+    # Why: genel [ie]d→t nitrit/nitrid, sülfit/sülfid, klorit/klorid, amid/amit'i birleştirir; yalnız
+    # TR/EN çiftinin birlikte görüldüğü kökler (WHO + ilaclardb + TİTCK dağarcığı taraması, tur 5)
+    (
+        r"(oksi|sorbi|kosi|sakari|tiasi|asetoni|senosi|furosemi|apalutami|pemetrekse)d$",
+        r"\1t",
+    ),
     (r"(?<=in|al)s$", ""),  # immunoglobulins, minerals, multivitamins: çoğul -s
     (r"(?<=ks)es$", ""),  # complexes çoğulu
 )
@@ -283,8 +288,19 @@ SINONIMLER = (
     (r"hydroxyethylstarch", "hidroksietil nisasta"),
     # WHO J06BA02 immunoglobulins ↔ immünglobülin (yazım)
     (r"imm?unglobulin", "immunoglobulin"),
-    # WHO R06AB04 chlorphenamine ↔ klorfeniramin (USAN chlorpheniramine, aynı bileşik)
-    (r"klorfeniramin", "chlorphenamine"),
+    # K68 INN ↔ USAN/BAN ad çiftleri (aynı bileşik). Kaynak notu: "WHO INN: x; USAN/BAN: y".
+    # WHO INN: chlorphenamine (R06AB04); USAN/BAN: chlorpheniramine. TR klorfenamin kanonikte INN'e iner.
+    (r"klorfeniramin|chlorpheniramine", "chlorphenamine"),
+    # WHO INN: pramocaine (C05AD07); USAN: pramoxine. TR "pramoksin" USAN adından
+    (r"pramoksin|pramoxine", "pramocaine"),
+    # WHO INN: nitrofural (D08AF01); USAN: nitrofurazone
+    (r"nitrofurazon(?:e)?", "nitrofural"),
+    # WHO INN: tetryzoline (S01GA02); USAN: tetrahydrozoline
+    (r"tetrahidrozolin|tetrahydrozoline", "tetryzoline"),
+    # WHO INN: meclozine (R06AE05); USAN: meclizine
+    (r"meklizin|meclizine", "meclozine"),
+    # WHO INN: gadoxetic acid (V08CA10); USAN: gadoxetate disodium
+    (r"gadoksetat|gadoxetate", "gadoxetic"),
     # TİTCK Omegaven etkin maddeleri EPA+DHA ↔ ilaclardb "Balık Yağı" (aynı ürün; TİTCK etkin madde listesi)
     (r"balik yagi", "eikozapentaenoik"),
 )
@@ -292,7 +308,9 @@ SINONIMLER = (
 
 # Yöntem kısayolu: WHO eşanlamı DEĞİL. Kullanıcı onayı bekler (kaldırılırsa etkisi taslakta sayılır).
 YONTEM_KISAYOLLARI = (
-    # colistimethate colistin'in prodrug/tuz formu (ayrı INN); WHO J01XB01 sayfası colistimethate'i anmaz
+    # K67 (2026-11-14, kullanıcı onayı): kolistimetat = kolistin. Colistimethate colistin'in prodrug/tuz
+    # formu (ayrı INN, aynı ATC J01XB01); WHO sayfası colistimethate'i anmaz. Dayanan ürünler çıktıda
+    # `kisayola_dayanan` ve `tutarli_kanit["kisayol:kolistimetat"]` ile görünür.
     (r"kolistimetat", "colistin"),
 )
 
@@ -302,20 +320,32 @@ _SINIF_IFADELERI = (
     (r"decarboxylase inhibitors?", "decarboxylaseinhibitor"),
 )
 
-# WHO ATC sınıf sözcüğü ("losartan and diuretics") → o sınıfta WHO'da kodlanmış tek maddeler
-# (WHO ATC/DDD dizini, 2026-11-14). Ortak etken bu kümede değilse WHO sınıfta doğrulayamaz: belirsiz.
+# WHO ATC sınıf sözcüğü ("losartan and diuretics") → o sınıfta kabul edilen tek maddeler.
+# Kaynak: WHO ATC/DDD dizini (kaynak/who_atc/ altındaki sayfalar, 2026-11-14): C03AA, C03BA, C03BC,
+# C03BD, C03BX, C03CA, C03CC, C03CD, C03CX, C03DA, C03DB, C03XA tek madde satırları; S01A, D08A, N02,
+# G03C, J01CG ilgili grup sayfaları. Ortak etken bu kümede değilse WHO sınıfta doğrulayamaz: belirsiz.
+# K68 (2026-11-14, kullanıcı onayı): klavulanik asit ve benserazid WHO'da tek başına kodsuzdur; üyelikleri
+# WHO J01CR02 "amoxicillin and beta-lactamase inhibitor" ve N04BA02 "levodopa and decarboxylase
+# inhibitor" adlarındaki sınıf sözcüğünden elle yazıldı (ürün KÜB'ü varsa "Etkin madde" satırı ayrıca kanıt).
 # Sınıf adının Türkçesi (diuretikler, antinfektifler, ostrogen) ilaclardb'de etken yerine yazılmıştır.
+_TIYAZITLER = [
+    "bendroflumethiazide", "hydroflumethiazide", "hydrochlorothiazide", "hidroklortiyazid",
+    "chlorothiazide", "polythiazide", "trichlormethiazide", "cyclopenthiazide",
+    "methyclothiazide", "cyclothiazide", "mebutizide",
+]  # fmt: skip
+_TIYAZIT_DISI_DIURETIKLER = [
+    "quinethazone", "clopamide", "chlortalidone", "mefruside", "clofenamide", "metolazone",
+    "meticrane", "xipamide", "indapamide", "clorexolone", "fenquizone", "mersalyl", "theobromine",
+    "cicletanine", "furosemide", "bumetanide", "piretanide", "torasemide", "etacrynic acid",
+    "tienilic acid", "muzolimine", "etozolin", "spironolactone", "potassium canrenoate",
+    "canrenone", "eplerenone", "finerenone", "amiloride", "triamterene", "tolvaptan", "conivaptan",
+    # WHO adı değil, ilaclardb'deki Türkçe yazımlar (kanonikte eşleşmeyenler)
+    "furosemid", "spironolakton", "torasemid", "eplerenon", "finerenon", "diuretikler",
+]  # fmt: skip
 _SINIF_UYELERI_HAM = {
-    # C03 Diuretics: C03AA03, C03BA04, C03BA11; hidroklortiyazid ilaclardb'deki Türkçe yazım
-    "diuretics": [
-        "hydrochlorothiazide",
-        "hidroklortiyazid",
-        "chlortalidone",
-        "indapamide",
-        "diuretikler",
-    ],
-    # C03A Thiazides; klortalidon C03BA "Sulfonamides" (C03B: excl. thiazides)
-    "thiazides": ["hydrochlorothiazide", "hidroklortiyazid"],
+    "diuretics": _TIYAZITLER + _TIYAZIT_DISI_DIURETIKLER,
+    # C03A Thiazides; klortalidon C03BA (C03B: excl. thiazides)
+    "thiazides": _TIYAZITLER,
     # D06AX01 / J01XC01 / S01AA13 fusidic acid; S01AA23 netilmicin
     "antibiotics": ["fusidic acid", "netilmicin"],
     # S01A Antiinfectives: S01AA23, S01AB04
@@ -326,10 +356,15 @@ _SINIF_UYELERI_HAM = {
     "analgesics": ["paracetamol"],
     # G03CA01, G03CA03 (G03C Estrogens)
     "estrogen": ["ethinylestradiol", "estradiol", "ostrogen"],
-    # WHO yalnız sulbactam ve tazobactam'ı J01CG'de tek başına kodlar (J01CG01, J01CG02);
-    # klavulanik asit, benserazid ve karbidopa tek başına kodsuz: doğrulanamaz, belirsiz kalır
-    "betalactamaseinhibitor": ["sulbactam", "tazobactam"],
-    "decarboxylaseinhibitor": [],
+    # WHO J01CG: sulbactam, tazobactam; K68: klavulanik asit
+    "betalactamaseinhibitor": [
+        "sulbactam",
+        "tazobactam",
+        "clavulanic acid",
+        "klavulanat",
+    ],
+    # K68: benserazid (WHO N04BA02 sınıf adı). Karbidopa K68 kapsamında değildir.
+    "decarboxylaseinhibitor": ["benserazide"],
 }
 
 # Tuz değil etkenin biçimini değiştiren sözcükler: ürün adında olup WHO adında yoksa uyum olmaz
@@ -353,11 +388,23 @@ _ATILAN = frozenset(kanonik(s) for s in _TUZ_HAM + _DURAK_HAM)
 _KATLA = str.maketrans("ıçğöşü", "icgosu")
 
 
+def _katla(metin: str) -> str:
+    ad = re.sub(r"[\W_]+", " ", metin.replace("İ", "i").replace("I", "ı").lower())
+    return ad.translate(_KATLA)
+
+
+def kisayol_adi(etkenler: list[str]) -> str | None:
+    """Etken adlarında geçen yöntem kısayolu (K67); yoksa None. Tutarlılığın ona dayandığını işaretler."""
+    ad = _katla(" ".join(etkenler))
+    return next(
+        (desen for desen, _ in YONTEM_KISAYOLLARI if re.search(desen, ad)), None
+    )
+
+
 def jetonlar(metin: str) -> set[str]:
     # Why: sinonimler normalize_ad'dan ÖNCE işler; normalize_ad "g" gibi tek harf birimleri
     # atar ("Penisilin G" → "penisilin")
-    ad = re.sub(r"[\W_]+", " ", metin.replace("İ", "i").replace("I", "ı").lower())
-    ad = ad.translate(_KATLA)
+    ad = _katla(metin)
     for desen, yerine in SINONIMLER + YONTEM_KISAYOLLARI + _SINIF_IFADELERI:
         ad = re.sub(desen, yerine, ad)
     sozcukler = [kanonik(s) for s in normalize_ad(ad).split()]
@@ -510,6 +557,7 @@ def denetle(
     )
     nedenler: dict[str, int] = {}
     tutarli_kanit: dict[str, int] = {}
+    kisayola_dayanan: dict[str, list[int]] = {}
     liste: dict[str, list[UrunSonucu]] = {
         "tutarsiz": [], "belirsiz": [], "denetim_disi": []
     }  # fmt: skip
@@ -530,7 +578,13 @@ def denetle(
         sinif, neden, kanit = karar(u["etkenler"], adlar[u["atc"]], titck, adim, sozluk)
         sayim[sinif] += 1
         if sinif == "tutarli":
-            anahtar = "who" if kanit == "who" else f"titck:{adim}"
+            kisayol = kisayol_adi(u["etkenler"] + titck)
+            anahtar = (
+                f"kisayol:{kisayol}" if kisayol
+                else "who" if kanit == "who" else f"titck:{adim}"
+            )  # fmt: skip
+            if kisayol:
+                kisayola_dayanan.setdefault(kisayol, []).append(u["barkod"])
             tutarli_kanit[anahtar] = tutarli_kanit.get(anahtar, 0) + 1
         if sinif != "tutarli":
             liste[sinif].append(
@@ -554,6 +608,7 @@ def denetle(
         sayim=sayim,
         denetlenmedi_nedenleri=nedenler,
         tutarli_kanit=tutarli_kanit,
+        kisayola_dayanan=kisayola_dayanan,
         **liste,
     )
 
