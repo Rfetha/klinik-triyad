@@ -85,9 +85,9 @@ def _kume(
 # --- böbrek (3.5) --------------------------------------------------------------------
 
 _BOBREK_ILGILI_EKSIK = {
-    Olcu.GFR: ("yas", "cinsiyet", "kreatinin"),
-    Olcu.CRCL: ("yas", "cinsiyet", "kilo_kg", "kreatinin"),
-    Olcu.SCR: ("kreatinin",),
+    Olcu.GFR: ("yas", "cinsiyet", "kreatinin", "kreatinin_birim"),
+    Olcu.CRCL: ("yas", "cinsiyet", "kilo_kg", "kreatinin", "kreatinin_birim"),
+    Olcu.SCR: ("kreatinin", "kreatinin_birim"),
 }
 
 

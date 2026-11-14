@@ -141,5 +141,5 @@ def test_bobrek_bulgulari_birimsiz_110_olcu_bilinmiyor_sor_k68(taban, okuma_yap)
     cozucu = KimlikCozucu(taban)
     cozumler = [cozucu.coz(i) for i in o.ilaclar]
     (b,) = bobrek_bulgulari(taban, cozumler, bobrek_araliklari(o))
-    # kural_engine "kreatinin_birim" adını eksik listesine taşımaz (_BOBREK_ILGILI_EKSIK); "kreatinin" taşır
     assert len(b.eylem_kumesi) > 1 and "kreatinin" in b.eksik_alanlar
+    assert "kreatinin_birim" in b.eksik_alanlar
