@@ -1,19 +1,24 @@
 """Kural motoru: KÜB bantları, lab, mükerrer, etkileşim, gebelik, alerji, EK-4/D, EK-4/E.
 
 Her işlev bulgu listesi döner; karar vermez (K26). Eksik alan taraması `arac.tarama` ile.
-Bölümler: ortak, böbrek (3.5), lab (3.5); T1 ve T3 bölümleri (3.6) dosyanın sonuna eklenir.
+Bölümler: ortak, böbrek (3.5), lab (3.5), T1 (EK-4/D), T3 (mükerrer, etkileşim, gebelik, alerji, EK-4/E).
 """
 
+import difflib
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import combinations
 from math import inf, nextafter
 
 from rxlab.arac.cozum import Cozum
 from rxlab.arac.degismezlik import BobrekAraliklari
 from rxlab.arac.taban import KuralTabani
-from rxlab.arac.tarama import eylem_kumesi
+from rxlab.arac.tarama import GEBELIK_YAS_ARALIGI, YAS_UCLARI, eylem_kumesi
 from rxlab.metin import normalize_ad, normalize_birim
-from rxlab.sozlesme.arac_cikti import Bulgu, LabIsareti
+from rxlab.parse.icd import icd_kapsar
+from rxlab.sozlesme.arac_cikti import Bulgu, Celiski, LabIsareti
+from rxlab.sozlesme.ek4e import Ek4eSatiri
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru, Olcu
 from rxlab.sozlesme.kub import Bant
 from rxlab.sozlesme.okuma import Okuma
@@ -264,4 +269,255 @@ def lab_bulgulari(
                     KontrolTuru.LAB, [etken], f"KÜB lab kuralı ({o.kod})", kural.kaynak, sirali, eksik,
                     deger=f"{o.kod} {o.deger:g} {o.birim}",
                 ))  # fmt: skip
+    return bulgular
+
+
+# --- T1: EK-4/D (3.6) ----------------------------------------------------------------
+
+_KAPSAR, _KAPSAMAZ = "kapsar", "kapsamaz"  # bilinmeyen tanının iki temsilcisi
+
+
+def _tani_adaylari(taban: KuralTabani, okuma: Okuma) -> dict[str, list[str]]:
+    """Tanı başına aday ICD kodları. Kesin kod ve EK-4/D adıyla tam eşleşme tek adaylıdır (K28)."""
+    adaylar = {f"icd_{i}": [kod] for i, kod in enumerate(okuma.tani_icd10)}
+    ad_kod: dict[str, list[str]] = {}
+    for s in taban.ek4d.satirlar:
+        if s.icd:
+            ad_kod.setdefault(normalize_ad(s.ad), []).append(s.icd)
+    for i, metin in enumerate(okuma.tani):
+        n = normalize_ad(metin)
+        if n in ad_kod:
+            adaylar[f"tani_{i}"] = ad_kod[n][:1]
+        else:
+            yakin = difflib.get_close_matches(n, ad_kod, n=5, cutoff=0.8)
+            adaylar[f"tani_{i}"] = [ad_kod[y][0] for y in yakin] or [_KAPSAR, _KAPSAMAZ]
+    return adaylar or {"tani_yok": [_KAPSAR, _KAPSAMAZ]}
+
+
+def _birlestir(durumlar: Sequence[Eylem]) -> Eylem:
+    """Alternatif yapraklar/satırlar: biri UYGUN ise UYGUN; değilse biri KURAL_EKSIK ise o; değilse MEVZUAT_UYUMSUZ."""
+    for e in (Eylem.UYGUN, Eylem.KURAL_EKSIK):
+        if e in durumlar:
+            return e
+    return Eylem.MEVZUAT_UYUMSUZ
+
+
+def ek4d_bulgulari(
+    taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
+) -> list[Bulgu]:
+    """İlaç başına en çok bir EK-4/D bulgusu (mevzuat, K23). EK-4/D'de bağı olmayan ilaç bulgu üretmez.
+
+    Yaprak ATC bağı: ilacın ATC'si bağın ATC önekiyle başlar. Hastalık düğümünün ICD'si yoksa,
+    ya da (*) yaprakta KÜB endikasyonu yoksa (K48) yaprak KURAL_EKSIK'tir.
+    """
+    dugumler = {d.no: d for d in taban.ek4d.dugumler}
+    adaylar = _tani_adaylari(taban, okuma)
+    bulgular = []
+    for c in cozumler:
+        if c.atc is None:
+            continue
+        yapraklar = {
+            b.no: dugumler[b.no] for b in taban.ek4d_atc.baglar
+            if b.no in dugumler and any(c.atc.startswith(o) for o in b.atc)
+        }  # fmt: skip
+        if not yapraklar:
+            continue
+        endikasyonlar = [
+            k.endikasyon for e in c.etkenler if (k := taban.kub_kurali(e)) and k.endikasyon
+        ]  # fmt: skip
+
+        def yaprak_durumu(y, kodlar, endikasyonlar=endikasyonlar) -> Eylem:
+            hastalik = dugumler.get(y.hastalik) if y.hastalik else None
+            if hastalik is None or not hastalik.icd or (y.yildiz and not endikasyonlar):
+                return Eylem.KURAL_EKSIK
+            uyumlu = not y.yildiz or any(
+                set(normalize_ad(hastalik.ad).split()) == set(normalize_ad(e).split())
+                for liste in endikasyonlar for e in liste
+            )  # fmt: skip
+            kapsar = uyumlu and any(
+                k == _KAPSAR or (k != _KAPSAMAZ and any(icd_kapsar(i, k) for i in hastalik.icd))
+                for k in kodlar
+            )  # fmt: skip
+            return Eylem.UYGUN if kapsar else Eylem.MEVZUAT_UYUMSUZ
+
+        sirali, belirsiz = eylem_kumesi(
+            adaylar,
+            lambda yapraklar=yapraklar, **secim: _birlestir(
+                [yaprak_durumu(y, list(secim.values())) for y in yapraklar.values()]
+            ),
+        )
+        bulgular.append(_bulgu(
+            KontrolTuru.EK4D, [c.ad], "EK-4/D yaprak " + ", ".join(yapraklar),
+            taban.ek4d.ust.kaynak, sirali, ["tani_icd10"] if belirsiz else [],
+        ))  # fmt: skip
+    return bulgular
+
+
+# --- T3: mükerrer, etkileşim, gebelik, alerji, EK-4/E (3.6) --------------------------
+
+
+def mukerrer_bulgulari(cozumler: Sequence[Cozum]) -> list[Bulgu]:
+    """ATC 3. düzey (ilk 4 karakter) aynı olan her çift UYAR (K50)."""
+    return [
+        _bulgu(KontrolTuru.MUKERRER, [a.ad, b.ad], f"ATC {a.atc[:4]} tekrarı",
+               "ATC 3. düzey (K50)", [Eylem.UYAR])
+        for a, b in combinations(cozumler, 2)
+        if a.atc is not None and b.atc is not None and a.atc[:4] == b.atc[:4]
+    ]  # fmt: skip
+
+
+def _hedefe_uyar(taban: KuralTabani, ile: str, hedef: Cozum) -> bool:
+    """KÜB etkileşim `ile` öğesi hedef ilacın etkeni ya da sınıfı mı (sınıf anahtarı normalize_ad, K35)."""
+    n = normalize_ad(ile)
+    if n in hedef.etkenler:
+        return True
+    sinif = taban.sinif_etken.siniflar.get(n)
+    return sinif is not None and (
+        any(normalize_ad(e) in hedef.etkenler for e in sinif.etkenler)
+        or (hedef.atc is not None and any(hedef.atc.startswith(o) for o in sinif.atc_onekleri))
+    )  # fmt: skip
+
+
+def _etkilesimler(
+    taban: KuralTabani, cozumler: Sequence[Cozum]
+) -> list[tuple[Bulgu, Celiski | None]]:
+    sonuc = []
+    for a, b in combinations(cozumler, 2):
+        verenler = []  # (eylem, kaynak): her iki ilacın KÜB'ünden gelen eşleşmeler
+        for kaynak_ilac, hedef in ((a, b), (b, a)):
+            for etken in kaynak_ilac.etkenler:
+                kural = taban.kub_kurali(etken)
+                for e in kural.etkilesim if kural else []:
+                    if _hedefe_uyar(taban, e.ile, hedef):
+                        verenler.append((e.eylem, e.kaynak))
+        if not verenler:
+            continue
+        siddetler = sorted({e for e, _ in verenler}, key=list(Eylem).index)
+        bulgu = _bulgu(
+            KontrolTuru.ETKILESIM, [a.ad, b.ad], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k in verenler)),
+            [siddetler[0]], deger=f"{a.ad} + {b.ad}",
+        )  # fmt: skip
+        celiski = (
+            Celiski(ilaclar=[a.ad, b.ad], siddetler=siddetler,
+                    kaynaklar=list(dict.fromkeys(k for _, k in verenler)))
+            if len(siddetler) > 1 else None
+        )  # fmt: skip
+        sonuc.append((bulgu, celiski))
+    return sonuc
+
+
+def etkilesim_bulgulari(taban: KuralTabani, cozumler: Sequence[Cozum]) -> list[Bulgu]:
+    """Çift başına tek bulgu; iki KÜB farklı şiddet verirse ağır olan (KONTRENDIKASYON > DOZ_SINIRI > UYAR)."""
+    return [b for b, _ in _etkilesimler(taban, cozumler)]
+
+
+def etkilesim_celiskileri(
+    taban: KuralTabani, cozumler: Sequence[Cozum]
+) -> list[Celiski]:
+    """İki KÜB'ün aynı çifte farklı şiddet verdiği çiftler; AracCiktisi.celiskiler'e konur (§3.2)."""
+    return [c for _, c in _etkilesimler(taban, cozumler) if c is not None]
+
+
+def gebelik_bulgulari(
+    taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
+) -> list[Bulgu]:
+    """K43: yalnız K cinsiyet ve yaş adaylarından biri 15-49 ise; gebelik bilinmiyorsa {True, False} denenir."""
+    if okuma.cinsiyet != "K":
+        return []
+    yaslar = [okuma.yas] if okuma.yas is not None else list(YAS_UCLARI)
+    if not any(GEBELIK_YAS_ARALIGI[0] <= y <= GEBELIK_YAS_ARALIGI[1] for y in yaslar):
+        return []
+    bulgular = []
+    for c in cozumler:
+        for etken in c.etkenler:
+            kural = taban.kub_kurali(etken)
+            if kural is None or kural.gebelik is None:
+                continue
+            sirali, belirsiz = eylem_kumesi(
+                {
+                    "yas": yaslar,
+                    "gebelik": [okuma.gebelik] if okuma.gebelik is not None else [True, False],
+                },
+                lambda yas, gebelik, kural=kural: (
+                    kural.gebelik
+                    if gebelik and GEBELIK_YAS_ARALIGI[0] <= yas <= GEBELIK_YAS_ARALIGI[1]
+                    else Eylem.UYGUN
+                ),
+            )  # fmt: skip
+            bulgular.append(_bulgu(
+                KontrolTuru.GEBELIK, [c.ad], "KÜB gebelik (K43)", kural.kaynak, sirali, belirsiz,
+            ))  # fmt: skip
+    return bulgular
+
+
+def alerji_bulgulari(
+    taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
+) -> list[Bulgu]:
+    """Alerji eşleşmesi KONTRENDIKASYON (K43): etken, sınıf (etken ya da ATC öneki) ya da KÜB aşırı duyarlılık."""
+    bulgular = []
+    for alerji in okuma.alerjiler:
+        a = normalize_ad(alerji)
+        for c in cozumler:
+            kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
+            if (
+                a in c.etkenler
+                or _hedefe_uyar(taban, a, c)
+                or any(
+                    a == normalize_ad(x) for k in kurallar for x in k.asiri_duyarlilik
+                )
+            ):
+                bulgular.append(_bulgu(
+                    KontrolTuru.ALERJI, [c.ad], f"alerji: {alerji}", "okuma.alerjiler ve KÜB (K43)",
+                    [Eylem.KONTRENDIKASYON],
+                ))  # fmt: skip
+    return bulgular
+
+
+def _ek4e_etken_parcalari(ilac: str) -> set[str]:
+    sade = re.sub(r"\([^)]*\)", " ", ilac)
+    return {normalize_ad(p) for p in re.split(r"[,/+]", sade)}
+
+
+def ek4e_bulgulari(
+    taban: KuralTabani, okuma: Okuma, cozumler: Sequence[Cozum]
+) -> list[Bulgu]:
+    """EK-4/E reçete yetkisi (mevzuat, K23). Faz 3 yalnız KY (UYGUN) ve saf branş koşulunu hükme bağlar (Ö5);
+    rapor, ek koşul, devret ve diğer kodlar KURAL_EKSIK. Satırı olmayan etken bulgu üretmez."""
+    bulgular = []
+    brans_adaylari = (
+        [normalize_ad(okuma.hekim_brans)] if okuma.hekim_brans else [_KAPSAR, _KAPSAMAZ]
+    )  # branş yoksa iki temsilci: satırın branşı / başka branş
+
+    def satir_durumu(s: Ek4eSatiri, brans: str) -> Eylem:
+        if s.devret or s.rapor_gerekli is not None or s.ek_kosul is not None:
+            return Eylem.KURAL_EKSIK
+        if s.kodlar == ["KY"]:
+            return Eylem.UYGUN
+        if s.branslar and not s.kodlar:
+            izinli = {normalize_ad(b) for b in s.branslar}
+            return (
+                Eylem.UYGUN
+                if brans == _KAPSAR or brans in izinli
+                else Eylem.MEVZUAT_UYUMSUZ
+            )
+        return Eylem.KURAL_EKSIK
+
+    for c in cozumler:
+        for etken in c.etkenler:
+            satirlar = [
+                s for s in taban.ek4e.satirlar
+                if s.gecerli and etken in _ek4e_etken_parcalari(s.ilac)
+            ]  # fmt: skip
+            if not satirlar:
+                continue
+            sirali, belirsiz = eylem_kumesi(
+                {"hekim_brans": brans_adaylari},
+                lambda hekim_brans, satirlar=satirlar: _birlestir(
+                    [satir_durumu(s, hekim_brans) for s in satirlar]
+                ),
+            )
+            bulgular.append(_bulgu(
+                KontrolTuru.EK4E, [c.ad], "EK-4/E satır " + ", ".join(s.no for s in satirlar),
+                taban.ek4e.ust.kaynak, sirali, belirsiz,
+            ))  # fmt: skip
     return bulgular

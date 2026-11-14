@@ -1,0 +1,124 @@
+import json
+import os
+from datetime import date
+
+from rxlab.arac.kimlik import KimlikCozucu
+from rxlab.arac.kural_engine import ek4d_bulgulari
+from rxlab.arac.taban import KuralTabani
+from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from tests.arac.conftest import KOK
+
+FORZIGA_BARKOD = 8699786092730  # kural/ilac_kimlik.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
+
+
+def _ek4d(taban, okuma):
+    cozucu = KimlikCozucu(taban)
+    return ek4d_bulgulari(taban, okuma, [cozucu.coz(i) for i in okuma.ilaclar])
+
+
+def _duzeltmeli_taban(tmp_path, atc):
+    """SENTETİK onaylı düzeltme (K60): gerçek kural/ilac_duzeltme_elle.json değil."""
+    kural = tmp_path / "kural"
+    kural.mkdir()
+    for f in (KOK / "kural").glob("*.json"):
+        if f.name != "ilac_duzeltme_elle.json":
+            os.symlink(f, kural / f.name)
+    (kural / "ilac_duzeltme_elle.json").write_text(json.dumps({
+        "ust": {"tablo": "ilac_duzeltme_elle", "kaynak": "sentetik test",
+                "kural_surum_tarihi": "2026-11-14", "gecerlilik_son": None},
+        "onay_tarihi": str(date(2026, 11, 14)),
+        "duzeltmeler": [{"barkod": FORZIGA_BARKOD, "ad": "FORZIGA 10 MG", "atc": atc,
+                         "etkenler": ["dapagliflozin"], "gerekce": "sentetik"}],
+    }), encoding="utf-8")  # fmt: skip
+    fikstur = KOK / "tests" / "fikstur" / "kub"
+    return KuralTabani.yukle(
+        kural, fikstur / "kub_fikstur.json", fikstur / "sinif_etken_fikstur.json"
+    )
+
+
+def test_ek4d_t1_satir_1_tip_2_dm_glifor_uygun(taban, okuma_yap):
+    o = okuma_yap([("Glifor", 1000, 2)], tani=["Tip 2 DM"], tani_icd10=["E11"])
+    (b,) = _ek4d(taban, o)
+    assert (b.kontrol, b.eylem_kumesi) == (KontrolTuru.EK4D, [Eylem.UYGUN])
+
+
+def test_ek4d_serbest_metin_ek4d_adiyla_kesin_eslesir_k28(taban, okuma_yap):
+    o = okuma_yap(
+        [("Glifor", 1000, 2)], tani=["İnsülin-bağımlı olmayan Diyabetes mellitüs"]
+    )
+    assert _ek4d(taban, o)[0].eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4d_t1_satir_2_i10_glifor_mevzuat_uyumsuz(taban, okuma_yap):
+    o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=["I10"])
+    assert _ek4d(taban, o)[0].eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ]
+
+
+def test_ek4d_t1_satir_3_tani_yok_belirsiz_kume_tani_icd10_eksik_k28(taban, okuma_yap):
+    (b,) = _ek4d(taban, okuma_yap([("Glifor", 1000, 2)]))
+    assert set(b.eylem_kumesi) == {Eylem.UYGUN, Eylem.MEVZUAT_UYUMSUZ}
+    assert b.eksik_alanlar == ["tani_icd10"]
+
+
+def test_ek4d_serbest_metin_eslesmezse_belirsiz_kalir_k28(taban, okuma_yap):
+    # "Tip 2 DM" EK-4/D adına 0,8 oranında bile benzemez; ICD'ye kaynaksız eşleme yapılmaz
+    (b,) = _ek4d(taban, okuma_yap([("Glifor", 1000, 2)], tani=["Tip 2 DM"]))
+    assert b.eksik_alanlar == ["tani_icd10"]
+
+
+def test_ek4d_t1_satir_4_forziga_k60_duzeltmesiz_kimlik_cozulmez_ek4d_bulgu_yok(
+    taban, okuma_yap
+):
+    o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
+    assert _ek4d(taban, o) == []
+
+
+def test_ek4d_t1_satir_4_sentetik_a10bd15_duzeltmesiyle_yildizli_yaprak_uygun(
+    tmp_path, okuma_yap
+):
+    # SENTETİK: gerçek düzeltme A10BK01 olur (tezle çelişki: bugünkü veride 4.1.12 A10BD15'e bağlı)
+    t = _duzeltmeli_taban(tmp_path, "A10BD15")
+    o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
+    assert _ek4d(t, o)[0].eylem_kumesi == [Eylem.UYGUN]
+
+
+def test_ek4d_t1_satir_4_tez_celiskisi_dapagliflozin_a10bk01_yalniz_7_2_1_2_i50_uyumsuz(
+    tmp_path, okuma_yap
+):
+    t = _duzeltmeli_taban(tmp_path, "A10BK01")
+    o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
+    assert _ek4d(t, o)[0].eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ]
+
+
+def test_ek4d_yildizli_yaprak_endikasyon_verisi_yoksa_kural_eksik_k48(
+    tmp_path, taban, okuma_yap
+):
+    from dataclasses import replace
+
+    bos = taban.kub.model_copy(update={"kurallar": [
+        k.model_copy(update={"endikasyon": None}) if k.etken == "dapagliflozin" else k
+        for k in taban.kub.kurallar
+    ]})  # fmt: skip
+    t = _duzeltmeli_taban(tmp_path, "A10BD15")
+    t = replace(t, kub=bos)
+    o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
+    assert _ek4d(t, o)[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+def test_ek4d_hastalik_alani_bos_yaprak_kural_eksik(taban, okuma_yap):
+    # Voltaren M01AB05 → 9.2.21 (M01A), hastalik alanı boş
+    o = okuma_yap([("Voltaren", 75, 2)], tani_icd10=["M54"])
+    assert _ek4d(taban, o)[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+def test_ek4d_ek4dde_olmayan_ilac_bulgu_uretmez(taban, okuma_yap):
+    # Nexium (A02BC05): ek4d_atc.json'da hiçbir bağın öneki değil (aşağıda dosyadan doğrulanır)
+    atc = next(
+        u.atc for u in taban.ilac_kimlik.urunler if u.ad_normal.startswith("nexium")
+    )
+    assert not any(atc.startswith(o) for b in taban.ek4d_atc.baglar for o in b.atc)
+    assert _ek4d(taban, okuma_yap([("Nexium", 40, 1)], tani_icd10=["K21"])) == []
+
+
+def test_ek4d_atc_bagi_olan_ama_kimligi_cozulmeyen_ilac_bulgu_uretmez(taban, okuma_yap):
+    assert _ek4d(taban, okuma_yap([("Bilinmeyenilac", 1, 1)])) == []
