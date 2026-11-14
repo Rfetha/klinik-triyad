@@ -19,9 +19,9 @@ _ICD = {
     "inme": ["I63", "I64", "G45", "I74"],  # CHA2DS2-VA S: inme/TIA/arteriyel tromboembolizm
     "inme_hs": ["I60-I62", "I63", "I64"],  # HAS-BLED S: "ischaemic or haemorrhagic stroke" (ehaa612 Table 10, s.404)
     "damar": ["I20-I25", "I70-I73"],
-    "kanama": ["D50-D64", "D69.6", "K92", "I60-I62"],  # B: anaemia, thrombocytopenia (D69.6), kanama; dipnot a: hemorajik inme B de alır (s.409)
-    "siroz": ["K70.3", "K74"],  # A karaciğer: "cirrhosis"
-    "bobrek_ileri": ["Z49", "Z99.2", "Z94.0"],  # A böbrek: "dialysis" (Z49, Z99.2), "transplant" = böbrek nakli (Z94.0; Z94.1 kalp nakli değil)
+    "kanama": ["D50-D64", "D69.6", "K92", "I60-I62"],  # B: anaemia, thrombocytopenia (D69.6), kanama; dipnot a: hemorajik inme B de alır (Table 10 ile aynı sayfa, s.404)
+    "siroz": ["K70.3", "K74.3", "K74.4", "K74.5", "K74.6"],  # A karaciğer: "cirrhosis"
+    "bobrek_ileri": ["Z49.1", "Z49.2", "Z99.2", "Z94.0"],  # A böbrek: "dialysis" (Z49.1, Z49.2, Z99.2; Z49.0 diyaliz öncesi hazırlık değil), "transplant" = böbrek nakli (Z94.0; Z94.1 kalp nakli değil)
 }  # fmt: skip
 _AD = {
     "af": {"af", "atriyal fibrilasyon", "atrial fibrilasyon"},
