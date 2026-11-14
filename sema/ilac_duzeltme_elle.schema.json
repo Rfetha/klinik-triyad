@@ -2,7 +2,7 @@
   "$defs": {
     "IlacDuzeltme": {
       "additionalProperties": false,
-      "description": "atc ve etkenler DÜZELTİLMİŞ değerlerdir.",
+      "description": "atc ve etkenler DÜZELTİLMİŞ değerlerdir.\n\nek_atc: ürünün atc'ye ek taşıdığı kodlar (K74: IM etofenamat M01AG + M02AA06).\ngrup_kodu: atc 4-5 karakterlik WHO grup kodudur, tam kod yoktur; kabul edilmiştir (K74).",
       "properties": {
         "barkod": {
           "title": "Barkod",
@@ -15,6 +15,18 @@
         "atc": {
           "title": "Atc",
           "type": "string"
+        },
+        "ek_atc": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ek Atc",
+          "type": "array"
+        },
+        "grup_kodu": {
+          "default": false,
+          "title": "Grup Kodu",
+          "type": "boolean"
         },
         "etkenler": {
           "items": {
