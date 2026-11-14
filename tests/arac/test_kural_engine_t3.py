@@ -523,3 +523,48 @@ def test_ek4e_k67_tuz_atildiktan_sonra_etken_sozcugu_kalirsa_amoksisilin_klavula
     )
     (b,) = ke.ek4e_bulgulari(t, okuma_yap(), [c])
     assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+
+
+@pytest.mark.parametrize("metin", ["-", "?", "", "  ", "...", "123", "(-)", "+", "!!!"])
+def test_alerji_k67_alerjen_adi_icermeyen_oge_kural_eksik_atlanmaz(
+    taban, okuma_yap, metin
+):
+    o = okuma_yap([("Largopen", 1000, 2)], alerjiler=[metin])
+    (b,) = ke.alerji_bulgulari(taban, o, _c(taban, o))
+    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK], repr(metin)
+
+
+@pytest.mark.parametrize("ilac", ["Fucidin", "THIOCILLINE 30 GR DERI POMADI"])
+def test_ek4e_k67_tuzlari_kombinasyonlari_sozcugu_gurultu_satira_baglanir(
+    taban, okuma_yap, ilac
+):
+    o = okuma_yap([(ilac, 1, 1)])
+    (b,) = _ek4e(taban, o)
+    assert b.eylem_kumesi == [Eylem.UYGUN], ilac
+
+
+@pytest.mark.parametrize("ilac", ["Devapen 400", "Devapen 800", "Fenopen 1.200.000"])
+def test_ek4e_k70_form_sozcugu_satir_parantezinde_sayiliysa_satir_8e_baglanir(
+    taban, okuma_yap, ilac
+):
+    o = okuma_yap([(ilac, 1, 1)])
+    (b,) = _ek4e(taban, o)
+    assert (b.kural, b.eylem_kumesi) == ("EK-4/E satır 8", [Eylem.UYGUN]), ilac
+
+
+def test_ek4e_k70_lipozomal_amfoterisin_satir_9a_baglanir_klasige_degil(
+    taban, okuma_yap
+):
+    o = okuma_yap([("Ambisome", 1, 1)])
+    (b,) = _ek4e(taban, o)
+    assert (b.kural, b.eylem_kumesi) == (
+        "EK-4/E satır 9",
+        [Eylem.KURAL_EKSIK],
+    )  # 10-ANTİFUNGAL satır 9, Klasik satır 1 değil
+
+
+def test_ek4e_k67_yalniz_tuz_artigi_kismi_eslesme_sayilmaz_heparin_sodyum_bulgu_yok(
+    taban, okuma_yap
+):
+    o = okuma_yap([("Biemparin", 1, 1)])
+    assert _ek4e(taban, o) == []

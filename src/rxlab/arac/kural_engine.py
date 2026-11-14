@@ -13,6 +13,7 @@ from math import inf, nextafter
 
 from rxlab.arac.cozum import Cozum
 from rxlab.arac.degismezlik import BobrekAraliklari
+from rxlab.arac.lab_engine import kreatinin_mg_dl
 from rxlab.arac.taban import KuralTabani
 from rxlab.arac.tarama import GEBELIK_YAS_ARALIGI, YAS_UCLARI, eylem_kumesi
 from rxlab.metin import normalize_ad, normalize_birim
@@ -179,6 +180,10 @@ def _cevir(deger: float, birim: str | None, test: OzardaTesti) -> float | None:
     # K69: enzim aktivitesinde IU/L ≡ U/L (1 IU = 1 U = 1 µmol/dk)
     hedef = normalize_birim(test.birim).casefold().replace("iu/l", "u/l")
     if birim is None:
+        # K68: birimsiz kreatinin 0,2-20 ise mg/dL (lab_engine.kreatinin_mg_dl ile aynı), dışı çevrilemez
+        if test.kod == "CRE":
+            mg_dl = kreatinin_mg_dl(deger, None)
+            return None if mg_dl is None else mg_dl * _UMOL_CARPAN
         return deger
     kaynak = normalize_birim(birim).casefold().replace("iu/l", "u/l")
     if kaynak == hedef:
@@ -564,8 +569,6 @@ def _alerji_adaylari(taban: KuralTabani, metin: str) -> list[tuple[str, list[str
     sonuc = []
     for parca in _ALERJI_AYIRAC.split(metin):
         sozcukler = normalize_ad(parca).split()
-        if not sozcukler:
-            continue
         adlar = [
             w for w in sozcukler
             if w not in _ALERJI_POZITIF and not w.startswith(_ALERJI_EK_ONEKLERI)
@@ -639,7 +642,7 @@ def alerji_bulgulari(
 
 
 _EK4E_YOLLAR = frozenset({"oral", "parenteral", "topikal", "topik"})
-_EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari"}
+_EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari", "tuzlari", "kombinasyonlari"}
 # Why: kaynak WHO INN "Names for radicals, groups & others" (WHO/EMP/RHT/TSN/2015.1, kaynak/who_inn/, K67).
 # Kitapta KARŞILIĞI VAR (sözcük başlığı): sodyum, potasyum, sulfat, asetat, asetonit (acetonide), tartarat,
 # bromur, besilat, mesilat, valerat, aksetil (axetil). nitrat ve fosfat yalnız bileşik radikal adlarında geçer.
@@ -685,20 +688,51 @@ def _onek_artigi(a: str, b: str) -> list[str] | None:
     return uzun[len(kisa) + 1 :].split() if uzun.startswith(kisa + " ") else None
 
 
-def _bilesen_eslesir(a: str, b: str) -> bool:
-    """Tam eşitlik ya da yalnız tuz/bağlaç sözcüğü artığı ("sefuroksim" ↔ "sefuroksim aksetil").
+def _ek4e_formlar(ilac: str) -> frozenset[str]:
+    """Satır adının bütün sözcükleri (parantez içi dahil): K70 form sözcüğü yalnız satır sayıyorsa eşlenir."""
+    return frozenset(normalize_ad(ilac).split())
+
+
+def _bilesen_eslesir(a: str, b: str, formlar: frozenset[str] = frozenset()) -> bool:
+    """a ürün etkeni, b satır bileşeni. Tam eşitlik ya da yalnız tuz/bağlaç sözcüğü artığı
+    ("sefuroksim" ↔ "sefuroksim aksetil").
 
     K67: etken sözcüğü artığı ("imipenem monohidrat silastatin sodyum" ↔ "imipenem") eşleşme sayılmaz.
+    K70: artık sözcük satırın `formlar` kümesindeyse eşleşir ("penisilin prokain", "fenoksimetilpenisilin"
+    ↔ "penisilin"; "amfoterisin b lipozomal" ↔ "lipozomal ... amfoterisin b"); satır o formu saymıyorsa eşleşmez.
     """
     artik = _onek_artigi(a, b)
-    return artik is not None and not set(artik) - _EK4E_TUZ - _EK4E_BAGLAC
-
-
-def _alternatif_kapsar(alt: frozenset[str], etkenler: Sequence[str]) -> bool:
-    """Ürünün bütün etkenleri satır bileşeni, satırın bütün bileşenleri ürün etkeni (çift yönlü)."""
-    return all(any(_bilesen_eslesir(e, c) for c in alt) for e in etkenler) and all(
-        any(_bilesen_eslesir(e, c) for e in etkenler) for c in alt
+    if artik is not None:
+        return (
+            not set(artik)
+            - _EK4E_TUZ
+            - _EK4E_BAGLAC
+            - (formlar if len(a) > len(b) else frozenset())
+        )
+    govde = [w for w in a.split() if w not in _EK4E_TUZ and w not in _EK4E_BAGLAC]
+    bw = b.split()
+    # kaynaşık form ("fenoksimetilpenisilin" = fenoksimetil + penisilin) ayrılır
+    govde = [x for w in govde for x in next(
+        ((w[: -len(k)], k) for k in bw if w.endswith(k) and w[: -len(k)] in formlar), (w,)
+    )]  # fmt: skip
+    if "veya" in bw:
+        # shortcut: "A veya B C kök" satırında yalnız A (veya'dan önceki sözcükler) form sayılır, B C değil
+        return set(govde) <= set(bw) and bool(set(govde) & set(bw[: bw.index("veya")]))
+    ekstra = [w for w in govde if w in formlar and w not in bw]
+    return (
+        bool(ekstra)
+        and all(w in bw or w in ekstra for w in govde)
+        and any(w in bw for w in govde)
     )
+
+
+def _alternatif_kapsar(
+    alt: frozenset[str], etkenler: Sequence[str], formlar: frozenset[str] = frozenset()
+) -> bool:
+    """Ürünün bütün etkenleri satır bileşeni, satırın bütün bileşenleri ürün etkeni (çift yönlü)."""
+    return all(
+        any(_bilesen_eslesir(e, c, formlar) for c in alt) for e in etkenler
+    ) and all(any(_bilesen_eslesir(e, c, formlar) for e in etkenler) for c in alt)
 
 
 def _kombinasyon_sozcukleri(
@@ -758,7 +792,7 @@ def ek4e_bulgulari(
         else:
             tam = [
                 (s, yol) for s, alts, yol in satirlar_ayri
-                if any(_alternatif_kapsar(alt, c.etkenler) for alt in alts)
+                if any(_alternatif_kapsar(alt, c.etkenler, _ek4e_formlar(s.ilac)) for alt in alts)
             ]  # fmt: skip
         if not tam:
             # K59-5, K66: kombinasyon ürününün yalnız bir bileşeni satırlıysa bu sessiz geçilmez
@@ -768,7 +802,11 @@ def ek4e_bulgulari(
             kismi = (
                 kombinasyon is not None
                 or (len(c.etkenler) > 1 and any(_bilesen_eslesir(e, k) for k in bilesenler for e in c.etkenler))
-                or any(_onek_artigi(e, k) for k in bilesenler for e in c.etkenler)  # K67: artık etken sözcüğü
+                # K67: artık etken sözcüğü; yalnız tuz/bağlaç artığı (heparin sodyum ↔ heparin) kısmi sayılmaz
+                or any(
+                    set(artik) - _EK4E_TUZ - _EK4E_BAGLAC
+                    for k in bilesenler for e in c.etkenler if (artik := _onek_artigi(e, k))
+                )
             )  # fmt: skip
             if kismi:
                 bulgular.append(_bulgu(

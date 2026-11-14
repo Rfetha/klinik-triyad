@@ -1,5 +1,7 @@
 from dataclasses import replace
 
+import pytest
+
 from rxlab.arac.kimlik import KimlikCozucu
 from rxlab.arac.kural_engine import lab_bulgulari, lab_isaretleri
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
@@ -209,3 +211,13 @@ def test_lab_k69_iu_l_ile_u_l_ayni_birim_alt_karsilastirilir(taban, okuma_yap):
     isaretler, bulgular = _lab(taban, o)
     assert [i.durum for i in isaretler] == ["YUKSEK"]  # ÜSN(E) 57
     assert bulgular[0].eylem_kumesi == [Eylem.UYGUN]  # 85 < 3×57
+
+
+@pytest.mark.parametrize(
+    ("deger", "durum"), [(1.9, "YUKSEK"), (0.19, None), (110, None)]
+)
+def test_lab_k68_birimsiz_kre_mg_dl_sayilir_aralik_disi_cevrilmez(
+    taban, okuma_yap, deger, durum
+):
+    o = okuma_yap(cinsiyet="K", lab=[LabSonucu(test="kre", deger=deger, birim=None)])
+    assert [i.durum for i in lab_isaretleri(taban, o)] == ([durum] if durum else [])
