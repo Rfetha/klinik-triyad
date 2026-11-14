@@ -330,7 +330,7 @@ def _kanit_disi_nedeni(metin, blok):
             return neden
     if atc := _ATC.search(metin):
         kod = re.sub(
-            r"(?<=^[A-Z])O|(?<=^[A-Z]\d)O|(?<=^[A-Z]\d{2}[A-Z]{2})O",
+            r"(?<=^[A-Z])O|(?<=^[A-Z]\d)O",
             "0",
             atc.group(1).upper(),
         )
