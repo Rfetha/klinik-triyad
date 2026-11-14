@@ -1,23 +1,50 @@
 import json
+import re
 from datetime import date
 from pathlib import Path
 
+from rxlab.arac.taban import KuralTabani
 from rxlab.parse.ilac_tutarlilik import siniflandir
 from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltmeTablosu
 from rxlab.sozlesme.ilac_tutarlilik import KubFarkliElleTablosu
 
 KURAL = Path(__file__).resolve().parents[2] / "kural"
 ONAY = "kullanıcı onayı 2026-11-14 (K73)"
+ONAY_K74 = "kullanıcı onayı 2026-11-14 (K74)"
 NOROGRIZOVIM = 8699525757685
 ESTER_ON_ILAC = {  # K73: (b) → (a), ester/ön-ilaç adı yanlış
     8699874080359, 8699844772536, 8699828090908, 8699828090915, 8699606866688,
     8683280337084, 8680400771155, 8699828750345, 8699693150059, 8699693150127,
 }  # fmt: skip
-# siniflandir (WHO adı) etken kümesini tutarlı bulmaz: yazılmadı, onaysız tutarsız kalır
-YAZILAMAYAN = {
-    8699606866688,  # FOSEMAZON: WHO aprepitant, KÜB fosaprepitant dimeglumin
-    8699828090908, 8699828090915,  # MOFECEPT: WHO mycophenolic acid, KÜB mikofenolat mofetil
-    8699680030173, 8699680030197,  # DOPADEX SR: WHO "decarboxylase inhibitor" üyesi tablosunda karbidopa yok
+# K73'te siniflandir tutarlı bulmadığı için yazılamayan 5 ürün; K74 ad/sınıf eşlemeleriyle yazıldı
+K73_YAZILAMAYAN = {
+    8699606866688,  # FOSEMAZON
+    8699828090908, 8699828090915,  # MOFECEPT
+    8699680030173, 8699680030197,  # DOPADEX SR
+}  # fmt: skip
+TENORETIC = {8699514096788, 8699786090224, 8699514096764, 8699786090217}
+ETOFENAMAT_IM = {  # EFAMAT, DOLINE-IM, ETOFAST, ETOVER, FLEXO, RESTAFEN, RHEUMON IM
+    8699525756275, 8699772750439, 8699587753472, 8681085010621,
+    8699566755107, 8699844750480, 8698856750167,
+}  # fmt: skip
+ATC_DEGISEN = TENORETIC | {
+    8699844192785,
+    8699508270088,
+    8699508270095,
+    8681308771117,
+    8681308771100,
+}
+# KARBIDOZ, IECILLINE x2, ELREXFIO x2
+GRUP_KODU = {  # BROKSIN, CANEPHRON, MAGNEZINC, ZINOMAG, TELMODIP PLUS x2, NEOVEN, MESIGYNA
+    8699772570525, 8680952381918, 8699591010363, 8680150090018,
+    8697927014498, 8697927014528, 8699717150126, 8699546959334,
+}  # fmt: skip
+TOPLU_ONAY = {  # ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyan 29 ürün
+    8699543030579, 8680131758296, 8699591190034, 8699591570423, 8699525704054, 8699772020044,
+    8680881023545, 8680881023569, 8697927024367, 8697927024343, 8680150570121, 8699546085767,
+    8699514095422, 8699578653873, 8682897260020, 8699772040080, 8681801570866, 8681801570873,
+    8683873408054, 8699593083013, 8684269940035, 8699828140030, 8699749140010, 8683280337374,
+    8680400771186, 8680952380997, 8699540091436, 8699788694178, 8699788698220,
 }  # fmt: skip
 
 
@@ -25,6 +52,13 @@ def _duzeltme() -> IlacDuzeltmeTablosu:
     return IlacDuzeltmeTablosu.model_validate_json(
         (KURAL / "ilac_duzeltme_elle.json").read_text(encoding="utf-8")
     )
+
+
+def _kimlik() -> dict[int, dict]:
+    urunler = json.loads((KURAL / "ilac_kimlik.json").read_text(encoding="utf-8"))[
+        "urunler"
+    ]
+    return {u["barkod"]: u for u in urunler}
 
 
 def _gercek_etken_hatalari():
@@ -41,9 +75,9 @@ def test_ilac_duzeltme_elle_onay_tarihi_ve_barkod_tekil():
     assert len(barkodlar) == len(set(barkodlar))
 
 
-def test_ilac_duzeltme_elle_her_kayit_k73_onayi_tasir_norogrizovim_yok():
+def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_onayi_tasir_norogrizovim_yok():
     t = _duzeltme()
-    assert all(ONAY in d.gerekce for d in t.duzeltmeler)
+    assert all(ONAY in d.gerekce or ONAY_K74 in d.gerekce for d in t.duzeltmeler)
     assert NOROGRIZOVIM not in {d.barkod for d in t.duzeltmeler}
 
 
@@ -61,10 +95,132 @@ def test_ilac_kub_farkli_elle_ester_on_ilac_on_urun_gercek_etken_hatasi():
 def test_ilac_duzeltme_elle_gercek_etken_hatalari_kub_alintili_ve_who_ile_tutarli():
     who = json.loads((KURAL / "atc_who.json").read_text(encoding="utf-8"))["adlar"]
     duzeltme = {d.barkod: d for d in _duzeltme().duzeltmeler}
-    assert not YAZILAMAYAN & duzeltme.keys()
+    assert {k.barkod for k in _gercek_etken_hatalari()} <= duzeltme.keys()
     for k in _gercek_etken_hatalari():
-        if k.barkod in YAZILAMAYAN:
-            continue
         d = duzeltme[k.barkod]
         assert ".txt" in d.gerekce and k.kub_etkin_madde_satiri in d.gerekce
         assert siniflandir(d.etkenler, who[d.atc])[0] == "tutarli", d.ad
+
+
+def test_ilac_duzeltme_elle_yazilamayan_bes_urun_k74_ile_kub_etkeniyle_yazildi():
+    duzeltme = {d.barkod: d for d in _duzeltme().duzeltmeler}
+    assert K73_YAZILAMAYAN <= duzeltme.keys()
+    assert all(ONAY_K74 in duzeltme[b].gerekce for b in K73_YAZILAMAYAN)
+    assert {b: duzeltme[b].etkenler for b in K73_YAZILAMAYAN} == {
+        8699606866688: ["fosaprepitant"],
+        8699828090908: ["mikofenolat mofetil"],
+        8699828090915: ["mikofenolat mofetil"],
+        8699680030173: ["levodopa", "karbidopa"],
+        8699680030197: ["levodopa", "karbidopa"],
+    }
+
+
+def test_ilac_duzeltme_elle_atc_yalniz_k74_kararlarinda_degisir():
+    kimlik = _kimlik()
+    degisen = {
+        d.barkod for d in _duzeltme().duzeltmeler if d.atc != kimlik[d.barkod]["atc"]
+    }
+    assert degisen == ATC_DEGISEN
+
+
+def test_ilac_duzeltme_elle_k74_atc_kararlari():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    assert {d[b].atc for b in TENORETIC} == {"C07CB03"}
+    assert d[8699844192785].atc == "B05XA02"
+    assert {d[b].atc for b in (8699508270088, 8699508270095)} == {"J01CE01"}
+    for b in (8681308771117, 8681308771100):
+        assert (d[b].atc, d[b].etkenler) == ("L01FX32", ["elranatamab"])
+    assert all(ONAY_K74 in d[b].gerekce for b in ATC_DEGISEN)
+
+
+def test_ilac_duzeltme_elle_etofenamat_im_iki_atc_tasir_ve_atc_who_adini_bulur():
+    who = json.loads((KURAL / "atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    assert all(
+        (d[b].atc, d[b].ek_atc, d[b].etkenler) == ("M01AG", ["M02AA06"], ["etofenamat"])
+        for b in ETOFENAMAT_IM
+    )
+    assert all(ONAY_K74 in d[b].gerekce for b in ETOFENAMAT_IM)
+    assert who["M02AA06"] == "etofenamate"
+    # ilaclardb'de M01AG taşıyan etofenamat ürünlerinin hepsi kapsanır
+    kimlik = _kimlik()
+    assert ETOFENAMAT_IM == {
+        b
+        for b, u in kimlik.items()
+        if u["atc"] == "M01AG" and u["etkenler"] == ["Etofenamat"]
+    }
+
+
+def test_ilac_duzeltme_elle_grup_kodlari_kabul_edilir_ve_isaretlenir():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    assert {b for b, x in d.items() if x.grup_kodu} == GRUP_KODU
+    for b in GRUP_KODU:
+        assert d[b].atc == kimlik[b]["atc"] and len(d[b].atc) < 7
+        assert ONAY_K74 in d[b].gerekce
+
+
+def test_ilac_duzeltme_elle_toplu_onay_29_urun_ilaclardb_atc_ve_etkeniyle_yazildi():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    assert len(TOPLU_ONAY) == 29 and TOPLU_ONAY <= d.keys()
+    levodropropizin = {
+        8680150570121,
+        8699591570423,
+    }  # "A/ B" birleşik adı iki etkene ayrıldı
+    for b in TOPLU_ONAY - levodropropizin:
+        assert (d[b].atc, d[b].etkenler) == (kimlik[b]["atc"], kimlik[b]["etkenler"])
+    for b in levodropropizin:
+        assert d[b].etkenler == ["Levodropropizin", "Klorfeniramin Maleat"]
+    for b in TOPLU_ONAY:
+        assert d[b].atc == kimlik[b]["atc"]
+        assert ONAY_K74 in d[b].gerekce and not d[b].grup_kodu
+
+
+def test_ilac_duzeltme_elle_etken_adlari_temiz():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    etkenler = {x.barkod: x.etkenler for x in d.values()}
+    tum = [e for es in etkenler.values() for e in es]
+    assert not [e for e in tum if "  " in e or e != e.strip()]
+    assert not [e for e in tum if "dipropiyonat" in e.lower()]
+    assert not [e for e in tum if re.search(r"\.h | ve | - |/", e)]
+    assert etkenler[8699514344421] == [
+        "lidokain hidroklorür",
+        "Hidroksipolietoksidodekan 600",
+        "Kamomil tentürü",
+    ]
+    assert etkenler[8699760610233] == ["Dekstran 70", "hipromelloz"]
+    assert all(
+        "betametazon dipropionat" in etkenler[b] for b in (8680400771155, 8683280337084)
+    )
+    assert all(
+        ONAY_K74 in d[b].gerekce for b in (8699514344421, 8699760610233, 8680400771155)
+    )
+
+
+def test_ilac_duzeltme_elle_titcksiz_tutarsiz_urunler_yazilmadi_onaysiz_kalir():
+    t = json.loads((KURAL / "ilac_tutarlilik.json").read_text(encoding="utf-8"))
+    duzeltme = {d.barkod for d in _duzeltme().duzeltmeler}
+    # K73: TİTCK kaydı olmayan ya da yalnız marka eşlemeli ürünler KÜB indirmesi bitene kadar tutarsız kalır
+    titcksiz = {u["barkod"] for u in t["tutarsiz"] if u["titck_adim"] in ("", "marka")}
+    assert titcksiz and not titcksiz & duzeltme
+    assert not K73_YAZILAMAYAN & {u["barkod"] for u in t["tutarsiz"]} - duzeltme
+    assert NOROGRIZOVIM in {u["barkod"] for u in t["tutarsiz"]} - duzeltme
+
+
+def test_ilac_duzeltme_elle_taban_onaysiz_tutarsiz_kapisi_yazilanlari_disarida_birakir():
+    ornek = KURAL.parent / "sema" / "ornekler"
+    taban = KuralTabani.yukle(
+        KURAL, ornek / "kub.metformin.json", ornek / "sinif_etken.ornek.json"
+    )
+    t = taban.ilac_tutarlilik
+    onaysiz = {u.barkod for u in t.tutarsiz if taban.onaysiz_tutarsiz_mi(u.barkod)}
+    yazilan = {d.barkod for d in _duzeltme().duzeltmeler}
+    assert onaysiz == {u.barkod for u in t.tutarsiz} - yazilan
+    assert 8699786092730 in onaysiz  # Forziga: TİTCK'siz, KÜB bekliyor
+    assert not (onaysiz & (TOPLU_ONAY | ATC_DEGISEN | ETOFENAMAT_IM | K73_YAZILAMAYAN))
+
+
+def test_ilac_duzeltme_elle_sozlesme_ek_alanlari_varsayilan_bos():
+    d = _duzeltme().duzeltmeler[0]
+    assert d.ek_atc == [] and d.grup_kodu is False

@@ -6,8 +6,8 @@
   "gecerlilik_son": null
  },
  "sayim": {
-  "tutarli": 4829,
-  "tutarsiz": 329,
+  "tutarli": 4831,
+  "tutarsiz": 327,
   "belirsiz": 251,
   "denetim_disi": 67,
   "denetlenmedi": 2480,
@@ -4674,56 +4674,6 @@
     "dosya": "",
     "kume": [],
     "neden": "kub_dosyasi_yok",
-    "kardes": false
-   }
-  },
-  {
-   "barkod": 8699828090908,
-   "ad": "MOFECEPT 250 MG 100 FILM TABLET",
-   "atc": "L04AA06",
-   "etkenler": [
-    "Mikofenolik Asit"
-   ],
-   "who_adi": "mycophenolic acid",
-   "neden": "kub_etken_farkli",
-   "titck_adim": "marka_form",
-   "kanit": "kub",
-   "titck_etken": [
-    "MIKOFENOLAT MOFETIL"
-   ],
-   "kub": {
-    "durum": "farkli",
-    "adim": "marka_form",
-    "dosya": "mikofenolat-mofetil_abb19abaaa3df34f.txt",
-    "kume": [
-     "mikofenolat mofetil"
-    ],
-    "neden": "",
-    "kardes": false
-   }
-  },
-  {
-   "barkod": 8699828090915,
-   "ad": "MOFECEPT 500 MG 50 FILM TABLET",
-   "atc": "L04AA06",
-   "etkenler": [
-    "Mikofenolik Asit"
-   ],
-   "who_adi": "mycophenolic acid",
-   "neden": "kub_etken_farkli",
-   "titck_adim": "marka_form",
-   "kanit": "kub",
-   "titck_etken": [
-    "MIKOFENOLAT MOFETIL"
-   ],
-   "kub": {
-    "durum": "farkli",
-    "adim": "marka_form",
-    "dosya": "mikofenolat-mofetil_abb19abaaa3df34f.txt",
-    "kume": [
-     "mikofenolat mofetil"
-    ],
-    "neden": "",
     "kardes": false
    }
   },
@@ -13924,9 +13874,10 @@
   }
  ],
  "tutarli_kanit": {
-  "who": 4791,
+  "who": 4788,
   "titck:onek": 6,
   "titck:tam": 3,
+  "kisayol:mikofenolat mofetil": 5,
   "kisayol:kolistimetat": 5,
   "titck:marka_form": 23,
   "titck:marka_ikinci": 1
@@ -23471,6 +23422,13 @@
   }
  ],
  "kisayola_dayanan": {
+  "mikofenolat mofetil": [
+   8699715090011,
+   8699715090035,
+   8699828090908,
+   8699828090915,
+   8699516092863
+  ],
   "kolistimetat": [
    8699828790440,
    8681735790255,
@@ -27887,36 +27845,6 @@
    }
   },
   {
-   "barkod": 8699828090908,
-   "ad": "MOFECEPT 250 MG 100 FILM TABLET",
-   "onceki_sinif": "tutarli",
-   "kub": {
-    "durum": "farkli",
-    "adim": "marka_form",
-    "dosya": "mikofenolat-mofetil_abb19abaaa3df34f.txt",
-    "kume": [
-     "mikofenolat mofetil"
-    ],
-    "neden": "",
-    "kardes": false
-   }
-  },
-  {
-   "barkod": 8699828090915,
-   "ad": "MOFECEPT 500 MG 50 FILM TABLET",
-   "onceki_sinif": "tutarli",
-   "kub": {
-    "durum": "farkli",
-    "adim": "marka_form",
-    "dosya": "mikofenolat-mofetil_abb19abaaa3df34f.txt",
-    "kume": [
-     "mikofenolat mofetil"
-    ],
-    "neden": "",
-    "kardes": false
-   }
-  },
-  {
    "barkod": 8699519700109,
    "ad": "MUCAINE 200 ML SUSPANSIYON",
    "onceki_sinif": "denetlenmedi",
@@ -31407,9 +31335,9 @@
  "kub_olcum": {
   "tutarli": {
    "ulasilamadi": 4039,
-   "esit": 570,
+   "esit": 572,
    "kanit_disi": 102,
-   "farkli": 172,
+   "farkli": 170,
    "bulunamadi": 1
   },
   "belirsiz": {

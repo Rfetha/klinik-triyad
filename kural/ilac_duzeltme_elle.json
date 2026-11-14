@@ -1,7 +1,7 @@
 {
  "ust": {
   "tablo": "ilac_duzeltme_elle",
-  "kaynak": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73)",
+  "kaynak": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73, K74)",
   "kural_surum_tarihi": "2026-11-14",
   "gecerlilik_son": null
  },
@@ -42,10 +42,10 @@
    "ad": "DIPROVER 2 MG + 5 MG/ML ENJEKSIYONLUK SUSPANSIYON",
    "atc": "H02AB01",
    "etkenler": [
-    "betametazon dipropiyonat",
+    "betametazon dipropionat",
     "betametazon sodyum fosfat"
    ],
-   "gerekce": "K73 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB betametazon-dipropionat-betame_e1f0a205e47eb795.txt: \"Etkin madde: Betametazon sodyum fosfat 2,63 mg (2,0 mg betametazona eşdeğer) Betametazon dipropionat 6,43 mg (5,0 mg betametazona eşdeğer)\"; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "K73 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB betametazon-dipropionat-betame_e1f0a205e47eb795.txt: \"Etkin madde: Betametazon sodyum fosfat 2,63 mg (2,0 mg betametazona eşdeğer) Betametazon dipropionat 6,43 mg (5,0 mg betametazona eşdeğer)\"; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8680760092235,
@@ -117,10 +117,10 @@
    "ad": "DIPROSPAN 5 MG+2MG/ 1 ML ENJEKSIYONLUK SUSPANSIYON (1 AMPUL)",
    "atc": "H02AB01",
    "etkenler": [
-    "betametazon dipropiyonat",
+    "betametazon dipropionat",
     "betametazon sodyum fosfat"
    ],
-   "gerekce": "K73 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB betametazon-dipropiyonat-betam_bae5f0e23f823468.txt: \"Etkin madde: Betametazon dipropionat 6,43 mg (5 mg betametazona eşdeğer) Betametazon sodyum fosfat 2,63 mg (2 mg betametazona eşdeğer)\"; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "K73 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB betametazon-dipropiyonat-betam_bae5f0e23f823468.txt: \"Etkin madde: Betametazon dipropionat 6,43 mg (5 mg betametazona eşdeğer) Betametazon sodyum fosfat 2,63 mg (2 mg betametazona eşdeğer)\"; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8697927091604,
@@ -1332,9 +1332,10 @@
    "ad": "TEARS NATURALE 15 ML OFT. SOL",
    "atc": "S01XA20",
    "etkenler": [
-    "Dekstran 70 ve hipromelloz"
+    "Dekstran 70",
+    "hipromelloz"
    ],
-   "gerekce": "TİTCK etkin madde ['DEKSTRAN 70 VE HIPROMELLOZ   (HIDROKSIPROPILMETILSELüLOZ)'] (adım marka_ikinci); WHO ATC S01XA20 = artificial tears and other indifferent preparations; ilaclardb etkeni 'Sodyum Hiyalüronat' ürünle uyumsuz; doğrulama: dogrulanamadi (WHO 'artificial tears and other indifferent preparations' ile doğrulanamadı: belirsiz/who_adi_grup); kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['DEKSTRAN 70 VE HIPROMELLOZ   (HIDROKSIPROPILMETILSELüLOZ)'] (adım marka_ikinci); WHO ATC S01XA20 = artificial tears and other indifferent preparations; ilaclardb etkeni 'Sodyum Hiyalüronat' ürünle uyumsuz; doğrulama: dogrulanamadi (WHO 'artificial tears and other indifferent preparations' ile doğrulanamadı: belirsiz/who_adi_grup); kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (iki etken ayrıldı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8680199009538,
@@ -1503,67 +1504,68 @@
    "ad": "FASTAIR 100 MCG/6 MCG INHALASYON TOZU, SERT KAPSUL (120 KAPSUL)",
    "atc": "R03AK08",
    "etkenler": [
-    "Beklometazon dipropiyonat",
+    "Beklometazon dipropionat",
     "Formoterol fumarat"
    ],
-   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DİPROPİYONAT', 'FORMOTEROL FUMARAT'] (adım marka_form); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DİPROPİYONAT', 'FORMOTEROL FUMARAT'] (adım marka_form); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699525558930,
    "ad": "FOREBEC 100 MCG/ 6 MCG INHALASYON TOZU, SERT KAPSUL (120 KAPSUL)",
    "atc": "R03AK08",
    "etkenler": [
-    "Beklometazon dipropiyonat",
+    "Beklometazon dipropionat",
     "Formoterol fumarat dihidrat"
    ],
-   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DIPROPIYONAT, FORMOTEROL FUMARAT DIHIDRAT'] (adım marka_form); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DIPROPIYONAT, FORMOTEROL FUMARAT DIHIDRAT'] (adım marka_form); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699822550316,
    "ad": "FOSTER NEXTHALER 100/6 MCG KURU TOZ INHALER",
    "atc": "R03AK08",
    "etkenler": [
-    "Beklometazon dipropiyonat - formoterol fumarat dihidrat"
+    "beklometazon dipropionat",
+    "formoterol fumarat dihidrat"
    ],
-   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DİPROPİYONAT - FORMOTEROL FUMARAT DİHİDRAT'] (adım tam); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DİPROPİYONAT - FORMOTEROL FUMARAT DİHİDRAT'] (adım tam); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (iki etken ayrıldı, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699525520111,
    "ad": "FOTEROL-B 6MCG/100 MCG AEROSOL INHALER 120 DOZ",
    "atc": "R03AK08",
    "etkenler": [
-    "Beklometazon dipropiyonat",
-    "Formoterol fumarat  dihidrat"
+    "Beklometazon dipropionat",
+    "Formoterol fumarat dihidrat"
    ],
-   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DIPROPIYONAT, FORMOTEROL FUMARAT  DIHIDRAT'] (adım marka_ikinci); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DIPROPIYONAT, FORMOTEROL FUMARAT  DIHIDRAT'] (adım marka_ikinci); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699844525842,
    "ad": "FRONTAIR 100 MCG/6 MCG INHALASYON TOZU, SERT KAPSUL(120 KAPSUL)",
    "atc": "R03AK08",
    "etkenler": [
-    "Beklometazon dipropiyonat",
+    "Beklometazon dipropionat",
     "Formoterol fumarat dihidrat"
    ],
-   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DIPROPIYONAT, FORMOTEROL FUMARAT DIHIDRAT'] (adım onek); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['BEKLOMETAZON DIPROPIYONAT, FORMOTEROL FUMARAT DIHIDRAT'] (adım onek); WHO ATC R03AK08 = formoterol and beclometasone; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699511098945,
    "ad": "BENIPIN 4 MG 30 FİLM TABLET",
    "atc": "C08CA15",
    "etkenler": [
-    "Benidipin  hidroklorür"
+    "Benidipin hidroklorür"
    ],
-   "gerekce": "TİTCK etkin madde ['BENİDİPİN  HİDROKLORÜR'] (adım marka_form); WHO ATC C08CA15 = benidipine; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['BENİDİPİN  HİDROKLORÜR'] (adım marka_form); WHO ATC C08CA15 = benidipine; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699511098952,
    "ad": "BENIPIN 8 MG 30 FILM TABLET",
    "atc": "C08CA15",
    "etkenler": [
-    "Benidipin  hidroklorür"
+    "Benidipin hidroklorür"
    ],
-   "gerekce": "TİTCK etkin madde ['BENİDİPİN  HİDROKLORÜR'] (adım marka_form); WHO ATC C08CA15 = benidipine; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['BENİDİPİN  HİDROKLORÜR'] (adım marka_form); WHO ATC C08CA15 = benidipine; ilaclardb etkeni 'Meropenem Trihidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699514095675,
@@ -1795,11 +1797,11 @@
    "ad": "DENTINOX DIS JELI",
    "atc": "A01AD11",
    "etkenler": [
-    "Lidokain hidroklorür.h 2 o",
+    "lidokain hidroklorür",
     "Hidroksipolietoksidodekan 600",
-    "Kamomil  tentürü"
+    "Kamomil tentürü"
    ],
-   "gerekce": "TİTCK etkin madde ['LIDOKAIN HIDROKLORüR.H 2 O', 'HIDROKSIPOLIETOKSIDODEKAN 600', 'KAMOMIL  TENTüRü'] (adım onek); WHO ATC A01AD11 = various; ilaclardb etkeni 'Klorheksidin glukonat   Benzidamin HCl' ürünle uyumsuz; doğrulama: dogrulanamadi (WHO 'various' ile doğrulanamadı: belirsiz/who_adi_grup); kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['LIDOKAIN HIDROKLORüR.H 2 O', 'HIDROKSIPOLIETOKSIDODEKAN 600', 'KAMOMIL  TENTüRü'] (adım onek); WHO ATC A01AD11 = various; ilaclardb etkeni 'Klorheksidin glukonat   Benzidamin HCl' ürünle uyumsuz; doğrulama: dogrulanamadi (WHO 'various' ile doğrulanamadı: belirsiz/who_adi_grup); kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (hidrat eki ve çift boşluk); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699828650010,
@@ -2073,12 +2075,12 @@
    "ad": "DUOVITA-B IM ENJEKSIYONLUK COZELTI",
    "atc": "B03BA53",
    "etkenler": [
-    "Hidroksokobalamin  hidroklorür",
-    "Piridoksin  hidroklorür",
-    "Tiamin  hidroklorür",
+    "Hidroksokobalamin hidroklorür",
+    "Piridoksin hidroklorür",
+    "Tiamin hidroklorür",
     "Lidokain hidroklorür"
    ],
-   "gerekce": "TİTCK etkin madde ['HIDROKSOKOBALAMIN  HIDROKLORüR,  PIRIDOKSIN  HIDROKLORüR,  TIAMIN  HIDROKLORüR, LIDOKAIN HIDROKLORüR'] (adım marka_ikinci); WHO ATC B03BA53 = hydroxocobalamin, combinations; ilaclardb etkeni 'KÜB içeriğine bakınız' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['HIDROKSOKOBALAMIN  HIDROKLORüR,  PIRIDOKSIN  HIDROKLORüR,  TIAMIN  HIDROKLORüR, LIDOKAIN HIDROKLORüR'] (adım marka_ikinci); WHO ATC B03BA53 = hydroxocobalamin, combinations; ilaclardb etkeni 'KÜB içeriğine bakınız' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (çift boşluk, dipropionat yazımı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8680008350004,
@@ -2188,9 +2190,10 @@
    "etkenler": [
     "Elvitegravir",
     "Kobisistat",
-    "Emtrisitabin ve tenofovir disoproksil"
+    "emtrisitabin",
+    "tenofovir disoproksil"
    ],
-   "gerekce": "TİTCK etkin madde ['ELVİTEGRAVİR, KOBİSİSTAT, EMTRİSİTABİN VE TENOFOVİR DİSOPROKSİL'] (adım marka_form); WHO ATC J05AR09 = emtricitabine, tenofovir disoproxil, elvitegravir and cobicistat; ilaclardb etkeni 'Gentamisin' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+   "gerekce": "TİTCK etkin madde ['ELVİTEGRAVİR, KOBİSİSTAT, EMTRİSİTABİN VE TENOFOVİR DİSOPROKSİL'] (adım marka_form); WHO ATC J05AR09 = emtricitabine, tenofovir disoproxil, elvitegravir and cobicistat; ilaclardb etkeni 'Gentamisin' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73); K74 etken adı temizlendi (birleşik ad ayrıldı); kullanıcı onayı 2026-11-14 (K74)"
   },
   {
    "barkod": 8699636091524,
@@ -2259,6 +2262,591 @@
     "Prednisolon asetat"
    ],
    "gerekce": "TİTCK etkin madde ['PREDNİSOLON ASETAT'] (adım marka_ikinci); WHO ATC S01BA04 = prednisolone; ilaclardb etkeni 'Zoledronik Asit Monohidrat' ürünle uyumsuz; doğrulama: dogrulandi; kullanıcı onayı 2026-11-14 (K73)"
+  },
+  {
+   "barkod": 8699514096764,
+   "ad": "TENORETIC 50 MG/12,5 MG 28 FILM TABLET",
+   "atc": "C07CB03",
+   "etkenler": [
+    "atenolol",
+    "klortalidon"
+   ],
+   "gerekce": "K74 ATC: KÜB 5.1 C07CB03 (ilaclardb C07BB03; klortalidon WHO'da tiyazid değil, C07C grubunda); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699514096788,
+   "ad": "TENORETIC 100 MG/25 MG 28 FILM TABLET",
+   "atc": "C07CB03",
+   "etkenler": [
+    "atenolol",
+    "klortalidon"
+   ],
+   "gerekce": "K74 ATC: KÜB 5.1 C07CB03 (ilaclardb C07BB03; klortalidon WHO'da tiyazid değil, C07C grubunda); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699786090217,
+   "ad": "TENORETIC 50 MG/12,5 MG 28 FILM TABLET",
+   "atc": "C07CB03",
+   "etkenler": [
+    "atenolol",
+    "klortalidon"
+   ],
+   "gerekce": "K74 ATC: KÜB 5.1 C07CB03 (ilaclardb C07BB03; klortalidon WHO'da tiyazid değil, C07C grubunda); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699786090224,
+   "ad": "TENORETIC 100 MG/25 MG 28 FILM TABLET",
+   "atc": "C07CB03",
+   "etkenler": [
+    "atenolol",
+    "klortalidon"
+   ],
+   "gerekce": "K74 ATC: KÜB 5.1 C07CB03 (ilaclardb C07BB03; klortalidon WHO'da tiyazid değil, C07C grubunda); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8681085010621,
+   "ad": "ETOVER 1 G/2 ML IM ENJEKSIYONLUK COZELTI ICEREN AMPUL",
+   "atc": "M01AG",
+   "ek_atc": [
+    "M02AA06"
+   ],
+   "etkenler": [
+    "etofenamat"
+   ],
+   "gerekce": "K74 ATC: IM etofenamat M01AG ve M02AA06 birlikte (ürünün KÜB'ü yok); M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını (etofenamate) taşır; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8698856750167,
+   "ad": "RHEUMON IM 1G/2 ML ENJEKSIYONLUK COZELTI ICEREN AMPUL",
+   "atc": "M01AG",
+   "ek_atc": [
+    "M02AA06"
+   ],
+   "etkenler": [
+    "etofenamat"
+   ],
+   "gerekce": "K74 ATC: IM etofenamat M01AG ve M02AA06 birlikte (ürünün KÜB'ü yok); M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını (etofenamate) taşır; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699525756275,
+   "ad": "EFAMAT 1 GR/2 ML IM ENJ. COZELTI ICEREN AMPUL",
+   "atc": "M01AG",
+   "ek_atc": [
+    "M02AA06"
+   ],
+   "etkenler": [
+    "etofenamat"
+   ],
+   "gerekce": "K74 ATC: IM etofenamat M01AG ve M02AA06 birlikte (ürünün KÜB'ü yok); M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını (etofenamate) taşır; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699566755107,
+   "ad": "FLEXO 1 G / 2 ML I.M. ENJEKSIYONLUK COZELTI ICEREN AMPUL (1 AMPUL)",
+   "atc": "M01AG",
+   "ek_atc": [
+    "M02AA06"
+   ],
+   "etkenler": [
+    "etofenamat"
+   ],
+   "gerekce": "K74 ATC: IM etofenamat M01AG ve M02AA06 birlikte (KÜB 5.1 M02AA06); M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını (etofenamate) taşır; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699587753472,
+   "ad": "ETOFAST 1 GR/2 ML IM ENJEKSIYONLUK COZELTI",
+   "atc": "M01AG",
+   "ek_atc": [
+    "M02AA06"
+   ],
+   "etkenler": [
+    "etofenamat"
+   ],
+   "gerekce": "K74 ATC: IM etofenamat M01AG ve M02AA06 birlikte (ürünün KÜB'ü yok); M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını (etofenamate) taşır; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699772750439,
+   "ad": "DOLINE- IM 1000 MG 1 AMPUL",
+   "atc": "M01AG",
+   "ek_atc": [
+    "M02AA06"
+   ],
+   "etkenler": [
+    "etofenamat"
+   ],
+   "gerekce": "K74 ATC: IM etofenamat M01AG ve M02AA06 birlikte (ürünün KÜB'ü yok); M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını (etofenamate) taşır; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699844750480,
+   "ad": "RESTAFEN 1 G/2 ML IM ENJEKSIYONLUK COZELTI ICEREN 1 AMPUL",
+   "atc": "M01AG",
+   "ek_atc": [
+    "M02AA06"
+   ],
+   "etkenler": [
+    "etofenamat"
+   ],
+   "gerekce": "K74 ATC: IM etofenamat M01AG ve M02AA06 birlikte (ürünün KÜB'ü yok); M01AG NSAİİ alerji UYAR'ını, M02AA06 WHO adını (etofenamate) taşır; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699844192785,
+   "ad": "KARBIDOZ 500 MG YUMUŞAK KAPSÜL",
+   "atc": "B05XA02",
+   "etkenler": [
+    "sodyum bikarbonat"
+   ],
+   "gerekce": "K74 ATC: KÜB 5.1 B05XA02 (ilaclardb A02AH grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699508270088,
+   "ad": "IECILLINE 400.000 IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ (1 FLAKON)",
+   "atc": "J01CE01",
+   "etkenler": [
+    "penisilin g potasyum",
+    "penisilin g prokain"
+   ],
+   "gerekce": "K74 ATC: KÜB 5.1 J01CE01 (ilaclardb J01CE30); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699508270095,
+   "ad": "IECILLINE 800.000 IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ (1 FLAKON)",
+   "atc": "J01CE01",
+   "etkenler": [
+    "penisilin g potasyum",
+    "penisilin g prokain"
+   ],
+   "gerekce": "K74 ATC: KÜB 5.1 J01CE01 (ilaclardb J01CE30); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8681308771117,
+   "ad": "ELREXFIO 44 MG/1,1 ML ENJEKSIYONLUK COZELTI (1 ADET)",
+   "atc": "L01FX32",
+   "etkenler": [
+    "elranatamab"
+   ],
+   "gerekce": "K74 ATC ve etken: WHO ve KÜB 5.1 L01FX32 elranatamab (ilaclardb L01FX grup adı etken yazmış); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8681308771100,
+   "ad": "ELREXFIO 76 MG/1,9 ML ENJEKSIYONLUK COZELTI (1 ADET)",
+   "atc": "L01FX32",
+   "etkenler": [
+    "elranatamab"
+   ],
+   "gerekce": "K74 ATC ve etken: WHO ve KÜB 5.1 L01FX32 elranatamab (ilaclardb L01FX grup adı etken yazmış); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680150090018,
+   "ad": "ZINOMAG 30 MG/300 MG FILM KAPLI TABLET (40 TABLET)",
+   "atc": "A12C",
+   "grup_kodu": true,
+   "etkenler": [
+    "Çinko",
+    "magnezyum"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (ilaclardb ve KÜB 5.1 aynı grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680952381918,
+   "ad": "CANEPHRON KAPLI TABLET (60 TABLET)",
+   "atc": "G04BX",
+   "grup_kodu": true,
+   "etkenler": [
+    "Kirmizi Kantaron (centaurium Erythraea Rafn S.l.) Toprak Üstü Kismi",
+    "Selamotu (levisticum Officinale Koch.) Kökü",
+    "Biberiye (rosmarinus Officinalis L.) Yapraği"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (ilaclardb ve KÜB 5.1 aynı grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8697927014498,
+   "ad": "TELMODIP PLUS 80 MG / 5 MG / 12,5 MG TABLET (30 TABLET)",
+   "atc": "C09DX",
+   "grup_kodu": true,
+   "etkenler": [
+    "telmisartan",
+    "amlodipin besilat",
+    "hidroklorotiyazid"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (ilaclardb ve KÜB 5.1 aynı grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8697927014528,
+   "ad": "TELMODIP PLUS 80 MG /10 MG / 25 MG TABLET (30 TABLET)",
+   "atc": "C09DX",
+   "grup_kodu": true,
+   "etkenler": [
+    "telmisartan",
+    "amlodipin besilat",
+    "hidroklorotiyazid"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (ilaclardb ve KÜB 5.1 aynı grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699546959334,
+   "ad": "MESIGYNA KULLANIMA HAZIR ENJEKTOR",
+   "atc": "G03AA",
+   "grup_kodu": true,
+   "etkenler": [
+    "noretisteron enantat",
+    "estradiol valerat"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (KÜB 5.1 G03AA05 WHO'da etinilestradiol kombinasyonudur, üründe estradiol valerat var; G03AA grup kodunda kalır); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699591010363,
+   "ad": "MAGNEZINC 40 FILM TABLET",
+   "atc": "A12C",
+   "grup_kodu": true,
+   "etkenler": [
+    "Çinko",
+    "magnezyum"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (ilaclardb ve KÜB 5.1 aynı grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699717150126,
+   "ad": "NEOVEN 225 MG KAPSUL (60 KAPSUL)",
+   "atc": "C05B",
+   "grup_kodu": true,
+   "etkenler": [
+    "antivaricose therapy"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (ilaclardb ve KÜB 5.1 aynı grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699772570525,
+   "ad": "BROKSIN 150 ML SURUP",
+   "atc": "R03CK",
+   "grup_kodu": true,
+   "etkenler": [
+    "Guaifenesin",
+    "Efedrin Hcl"
+   ],
+   "gerekce": "K74 ATC: yalnız grup kodu kabul edildi (ilaclardb ve KÜB 5.1 aynı grup kodu); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680131758296,
+   "ad": "D-COLEFOR 50.000 I.U. YUMUSAK KAPSUL (8 KAPSUL)",
+   "atc": "A11CC05",
+   "etkenler": [
+    "Kolekalsiferol (vitamin D3)"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680150570121,
+   "ad": "PULMOTUS 30 MG + 2 MG / 5 ML SURUP",
+   "atc": "R05DB20",
+   "etkenler": [
+    "Levodropropizin",
+    "Klorfeniramin Maleat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74); K74 etken adı temizlendi (iki etken ayrıldı); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680400771186,
+   "ad": "FOSFAVER 2,4 G + 0,9 G/ 5 ML ORAL COZELTI",
+   "atc": "A06AD17",
+   "etkenler": [
+    "Sodyum Dihidrojen Fosfat Dihidrat",
+    "Disodyum Hidrojen Fosfat Dodekahidrat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680881023545,
+   "ad": "MUCOVIT-C 1200/400 MG 30 EFERVESAN TABLET",
+   "atc": "R05CB10",
+   "etkenler": [
+    "Asetilsistein",
+    "askorbik asit"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680881023569,
+   "ad": "MUCOVIT-C 900/300 MG 30 EFERVESAN TABLET",
+   "atc": "R05CB10",
+   "etkenler": [
+    "Asetilsistein",
+    "askorbik asit"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8680952380997,
+   "ad": "KLIMADYNON FILM TABLET (60 TABLET)",
+   "atc": "G02CX04",
+   "etkenler": [
+    "Yilan Kökü (actaea Racemosa) Rizomu (5-10:1) Kuru Ekstresi"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8681801570866,
+   "ad": "X-M DIET COZELTI (150 ML)",
+   "atc": "A06AB06",
+   "etkenler": [
+    "Sennozid A",
+    "b Kalsiyum"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8681801570873,
+   "ad": "X-M DIET COZELTI (250 ML)",
+   "atc": "A06AB06",
+   "etkenler": [
+    "Sennozid A",
+    "b Kalsiyum"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8682897260020,
+   "ad": "SOLARVIT 20.000 I.U. YUMUSAK KAPSUL (14 KPS)",
+   "atc": "A11CC05",
+   "etkenler": [
+    "Kolekalsiferol (vitamin D3)"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8683280337374,
+   "ad": "PUREGON 600 IU/ 0.72 ML S.C. ENJ.ICIN SOL. ICEREN 1 KARTUS",
+   "atc": "G03GA06",
+   "etkenler": [
+    "Rekombinant Folikül Stimülan Hormon (fsh)"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8683873408054,
+   "ad": "KOMPENSAN 60 TABLET",
+   "atc": "A02AB04",
+   "etkenler": [
+    "Dihidroksi Alüminyum Sodyum Karbonat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8684269940035,
+   "ad": "GOLYTELY 236 G ORAL COZELTI HAZIRLAMAK ICIN TOZ (4000 ML)",
+   "atc": "A06AD65",
+   "etkenler": [
+    "Polietilen Glikol 3350"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8697927024343,
+   "ad": "NAC-C 900-300 MG EFERVESAN TABLET (30 EFERVESAN TABLET)",
+   "atc": "R05CB10",
+   "etkenler": [
+    "Asetilsistein",
+    "askorbik asit"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8697927024367,
+   "ad": "NAC-C 1200-400 MG 30 EFERVESAN TABLET",
+   "atc": "R05CB10",
+   "etkenler": [
+    "Asetilsistein",
+    "askorbik asit"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699514095422,
+   "ad": "SIMFLAT 30 FILM TABLET",
+   "atc": "A03AX13",
+   "etkenler": [
+    "Otilonyum Bromür",
+    "Simetikon"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699525704054,
+   "ad": "MAGCAR 100ML SUSPANSIYON",
+   "atc": "A02AD01",
+   "etkenler": [
+    "Kalsiyum karbonat",
+    "magnezyum karbonat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699540091436,
+   "ad": "NIKITABS 1,5 MG FILM KAPLI TABLET (100 ADET)",
+   "atc": "N07BA04",
+   "etkenler": [
+    "Sitizin"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699543030579,
+   "ad": "ARTIME 10 MG UZATILMIS SALIMLI TABLET",
+   "atc": "N07XX07",
+   "etkenler": [
+    "Fampiridin"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699546085767,
+   "ad": "RENNIE 680 MG 48 CIGNEME TABLETI",
+   "atc": "A02AD01",
+   "etkenler": [
+    "Kalsiyum karbonat",
+    "magnezyum karbonat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699578653873,
+   "ad": "SOKOL 200 ML COZELTI",
+   "atc": "A06AA01",
+   "etkenler": [
+    "Vazelin Likid"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699591190034,
+   "ad": "DESIFEROL FORT 20.000 IU YUMUSAK KAPSUL (14 KAPSUL)",
+   "atc": "A11CC05",
+   "etkenler": [
+    "Kolekalsiferol (vitamin D3)"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699591570423,
+   "ad": "DROPOLEV SURUP 150 ML",
+   "atc": "R05DB20",
+   "etkenler": [
+    "Levodropropizin",
+    "Klorfeniramin Maleat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74); K74 etken adı temizlendi (iki etken ayrıldı); kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699593083013,
+   "ad": "KOMPENSAN 60 TABLET",
+   "atc": "A02AB04",
+   "etkenler": [
+    "Dihidroksi Alüminyum Sodyum Karbonat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699749140010,
+   "ad": "TARDYFERON 80 MG UZATILMIS SALIMLI KAPLI TABLET",
+   "atc": "B03AA07",
+   "etkenler": [
+    "Demir Ii Sülfat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699772020044,
+   "ad": "MUCONEX- C 600 MG/200 MG  30 EFERVESAN TABLET",
+   "atc": "R05CB10",
+   "etkenler": [
+    "Asetilsistein",
+    "askorbik asit"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699772040080,
+   "ad": "SENNALAX 20 MG ENTERIK TABLET (20 TABLET)",
+   "atc": "A06AB06",
+   "etkenler": [
+    "Sennozid A",
+    "b Kalsiyum"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699788694178,
+   "ad": "BIOFLEKS DEKSTRAN 40 %5 DEKSTROZ SOL (PVC TORBA) 500 ML SETLI",
+   "atc": "B05AA05",
+   "etkenler": [
+    "Dekstran",
+    "sodyum Klorür"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699788698220,
+   "ad": "BIOFLEKS DEKSTRAN 40 %5 DEKSTROZ SOL (PVC TORBA) 500 ML SETSIZ",
+   "atc": "B05AA05",
+   "etkenler": [
+    "Dekstran",
+    "sodyum Klorür"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699828140030,
+   "ad": "OROFERON DEPO 80 MG KAPLI TABLET (30 KAPLI TABLET)",
+   "atc": "B03AA07",
+   "etkenler": [
+    "Demir Ii Sülfat"
+   ],
+   "gerekce": "K74 toplu onay: ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyor; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699606866688,
+   "ad": "FOSEMAZON 150 MG I.V. INFUZYONLUK COZELTI HAZIRLAMADA KULLANILACAK KONSANTRE ICIN TOZ",
+   "atc": "A04AD12",
+   "etkenler": [
+    "fosaprepitant"
+   ],
+   "gerekce": "K74 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB fosaprepitant_f917861e0d38fef6.txt: \"Etkin madde: Her flakon, 150 mg fosaprepitanta eşdeğer (=130,5 mg aprepitant) 245,32 mg fosaprepitant dimeglumin içerir. Çözünme ve seyreltme işlemleri sonrası 1 mL çözelti 1 mg fosaprepitant (1 mg/mL) içerir.\"; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699680030173,
+   "ad": "DOPADEX SR 25 MG/100 MG UZATILMIS SALIMLI 100 TABLET",
+   "atc": "N04BA02",
+   "etkenler": [
+    "levodopa",
+    "karbidopa"
+   ],
+   "gerekce": "K74 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB levodopa-karbidopa-monohidrat_d593566d2885a00a.txt: \"Etken madde: Her bir tablet 25 mg karbidopaya eşdeğer 27,1 mg karbidopa monohidrat ve 100 mg levodopa içerir.\"; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699680030197,
+   "ad": "DOPADEX SR 50 MG/200 MG UZATILMIS SALIMLI 100 TABLET",
+   "atc": "N04BA02",
+   "etkenler": [
+    "levodopa",
+    "karbidopa"
+   ],
+   "gerekce": "K74 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB levodopa-karbidopa-monohidrat_d593566d2885a00a.txt: \"Etken madde: Her bir tablet 25 mg karbidopaya eşdeğer 27,1 mg karbidopa monohidrat ve 100 mg levodopa içerir.\"; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699828090908,
+   "ad": "MOFECEPT 250 MG 100 FILM TABLET",
+   "atc": "L04AA06",
+   "etkenler": [
+    "mikofenolat mofetil"
+   ],
+   "gerekce": "K74 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB mikofenolat-mofetil_abb19abaaa3df34f.txt: \"Etkin madde: Her bir film kaplı tablet, 250 mg mikofenolat mofetil içerir.\"; kullanıcı onayı 2026-11-14 (K74)"
+  },
+  {
+   "barkod": 8699828090915,
+   "ad": "MOFECEPT 500 MG 50 FILM TABLET",
+   "atc": "L04AA06",
+   "etkenler": [
+    "mikofenolat mofetil"
+   ],
+   "gerekce": "K74 (a): ilaclardb etkeni KÜB ile çelişiyor; KÜB mikofenolat-mofetil_abb19abaaa3df34f.txt: \"Etkin madde: Her bir film kaplı tablet, 250 mg mikofenolat mofetil içerir.\"; kullanıcı onayı 2026-11-14 (K74)"
   }
  ]
 }
