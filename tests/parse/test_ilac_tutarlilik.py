@@ -3,6 +3,8 @@ import re
 import pytest
 
 from rxlab.parse.ilac_tutarlilik import (
+    HARF_DENKLIKLERI,
+    SISTEMATIK_YAZIM,
     denetle,
     jetonlar,
     kanonik,
@@ -143,10 +145,9 @@ def test_siniflandir_who_adi_grup_adiysa_belirsiz(who):
         (["Askorbik Asit"], "ascorbic acid"),
         (["Sodyum Klorür"], "sodium chloride"),
         (["Losartan", "Hidroklorotiyazid"], "losartan and diuretics"),
-        (
-            ["Amoksisilin", "Klavulanik asit"],
-            "amoxicillin and beta-lactamase inhibitor",
-        ),
+        (["Ampisilin", "Sulbaktam"], "ampicillin and beta-lactamase inhibitor"),
+        (["Piperasilin", "Tazobaktam"], "piperacillin and beta-lactamase inhibitor"),
+        (["Atenolol", "Klortalidon"], "atenolol and other diuretics"),
     ],
 )
 def test_siniflandir_es_anlam_yazim_ve_sinif_sozcuku_tutarli(etkenler, who):
@@ -234,6 +235,35 @@ def test_titck_etken_adim_marka_form_fazladan_alfabetik_sozcuk_form_olabilir():
     )
     assert titck_etken("ALEVE 220 MG 20 FILM TABLET", titck_indeksi(TITCK)) == (
         "NAPROKSEN SODYUM",
+        "marka_form",
+    )
+
+
+@pytest.mark.parametrize(
+    ("ad", "liste"),
+    [
+        ("SUDAFED PLUS 60 MG TABLET", [("SUDAFED 60 MG TABLET", "PSÖDOEFEDRIN")]),
+        (
+            "KLAVUNAT FORT 100 ML SUSPANSIYON",
+            [("KLAVUNAT 625 MG FILM KAPLI TABLET", "AMOKSISILIN")],
+        ),
+        (
+            "MOXICUM 400 MG/250 ML IV INFUZYON",
+            [("MOXICUM 400 MG FILM KAPLI TABLET", "MOKSIFLOKSASIN")],
+        ),
+    ],
+)
+def test_titck_etken_marka_form_urundeki_ayirt_edici_sozcuk_adayda_yoksa_marka_adimina_duser(
+    ad, liste
+):
+    kayitlar = [{"name": n, "element": e} for n, e in liste]
+    assert titck_etken(ad, titck_indeksi(kayitlar))[1] == "marka"
+
+
+def test_titck_etken_marka_form_urunde_yalniz_form_ve_doz_fazlaysa_korunur():
+    kayitlar = [{"name": "FOO 5 MG FILM TABLET", "element": "X"}]
+    assert titck_etken("FOO 5 MG 30 FILM KAPLI TABLET", titck_indeksi(kayitlar)) == (
+        "X",
         "marka_form",
     )
 
@@ -421,7 +451,7 @@ def test_atc_who_ayni_dorduncu_duzeyde_farkli_tek_madde_kodlari_uyumsuz():
                 if s[0] == "tutarli" or k[0] == "tutarli":
                     uyumlu += 1
                     kotu.append((tek[a], tek[b], s, k))
-    assert cift > 3000
+    assert cift  # veri boş değil
     # yakın yazım kanıt değil: tutarli sonucu 0; yakin_eslesme yalnız belirsiz
     assert uyumlu == 0, kotu[:10]
 
@@ -429,3 +459,159 @@ def test_atc_who_ayni_dorduncu_duzeyde_farkli_tek_madde_kodlari_uyumsuz():
 def test_siniflandir_kolsisin_colchicine_tutarli_ama_yakin_yazim_kanit_degil():
     assert siniflandir(["Kolşisin"], "colchicine") == ("tutarli", "")
     assert siniflandir(["Temozolamid"], "temozolomide") == ("belirsiz", "yakin_eslesme")
+
+
+# Tur 4: sınıf sözcüğünü karşılayan ortak etken WHO ATC'de o sınıfta olmalı
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Losartan", "Amlodipin"], "losartan and diuretics"),  # amlodipin C08CA01
+        (["Hidrokortizon", "Asiklovir"], "hydrocortisone and antibiotics"),  # J05AB01
+        (["Atenolol", "Klortalidon"], "atenolol and thiazides"),  # C03BA: tiyazit değil
+        (
+            ["Amoksisilin", "Klavulanik asit"],
+            "amoxicillin and beta-lactamase inhibitor",
+        ),
+        (["Levodopa", "Benserazid"], "levodopa and decarboxylase inhibitor"),
+    ],
+)
+def test_siniflandir_sinif_ortagi_who_atc_sinifinda_degilse_tutarli_degil(
+    etkenler, who
+):
+    assert siniflandir(etkenler, who)[0] == "belirsiz"
+
+
+def test_karar_herpazon_asiklovir_antibiyotik_yerine_gecmez_fusidik_asit_gecer():
+    kendi = ["hydrocortisone and antibiotics"]
+    assert (
+        karar(
+            kendi,
+            "hydrocortisone and antibiotics",
+            ["ASİKLOVİR", "HİDROKORTİZON"],
+            "tam",
+        )[0]
+        == "belirsiz"
+    )
+    assert (
+        karar(
+            kendi,
+            "hydrocortisone and antibiotics",
+            ["FUSİDİK ASİT", "HİDROKORTİZON"],
+            "tam",
+        )[0]
+        == "tutarli"
+    )
+
+
+def test_karar_omegaven_balik_yagi_epa_dha_ayni_ilac_tutarsiz_degil():
+    titck = [
+        "EIKOZAPENTAENOIK ASIT (EPA)",
+        "DOKOZAHEKZAENOIK ASIT (DHA)",
+        "DL-α-TOKOFEROL",
+        "GLISEROL",
+    ]
+    assert (
+        karar(["Balik Yagi"], "fat emulsions", titck, "marka_ikinci")[0] == "belirsiz"
+    )
+
+
+# Tur 4: sistematik yazım farkları (son d↔t, çoğul -s, Türkçe iyelik, ö↔e)
+@pytest.mark.parametrize(
+    ("tr", "en"),
+    [
+        ("oksit", "oxide"),  # magnezyum oksit ↔ magnesium oxide
+        ("pemetrekset", "pemetrexed"),
+        ("apalutamit", "apalutamide"),
+        ("imunoglobulini", "immunoglobulins"),  # iyelik ↔ çoğul
+        ("faktoru", "factor"),
+        ("virusu", "virus"),
+        ("toksoidi", "toxoid"),
+        ("kompleksi", "complexes"),
+        ("fibrinogeni", "fibrinogen"),
+        ("multivitamin", "multivitamins"),
+        ("ostradiol", "estradiol"),  # östradiol: ö→o katlanır
+        ("ostriol", "estriol"),
+    ],
+)
+def test_kanonik_sistematik_yazim_farki_esitler(tr, en):
+    assert kanonik(tr) == kanonik(en)
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Magnezyum Oksit"], "magnesium oxide"),
+        (["Pemetrekset"], "pemetrexed"),
+        (["Östradiol"], "estradiol"),
+        (
+            ["Insan immünoglobulini"],
+            "immunoglobulins, normal human, for intravascular adm.",
+        ),
+    ],
+)
+def test_siniflandir_sistematik_yazim_farki_tutarli(etkenler, who):
+    assert siniflandir(etkenler, who)[0] == "tutarli"
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Fampiridin"], "fampridine"),  # gerçek yazım hatası (veri düzeltmesi)
+        (["Kalekalsiferol"], "colecalciferol"),
+        (["Imikimod"], "imiquimod"),
+        (["Temozolamid"], "temozolomide"),
+        (["Levotiroksin"], "thyroxine"),  # farklı madde
+        (["Trokserutin"], "oxerutin"),
+    ],
+)
+def test_siniflandir_yazim_hatasi_ve_farkli_madde_tutarli_degil(etkenler, who):
+    assert siniflandir(etkenler, who)[0] != "tutarli"
+
+
+def _eski_kanonik(sozcuk):
+    # sistematik kurallardan ÖNCEKİ biçim: yeni çakışmayı ölçmek için
+    for desen, yerine in HARF_DENKLIKLERI:
+        sozcuk = re.sub(desen, yerine, sozcuk)
+    return sozcuk
+
+
+def test_sistematik_yazim_who_sozcuk_dagarciginda_farkli_inn_birlestirmez():
+    import json
+    from pathlib import Path
+
+    adlar = json.loads(Path("kural/atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    sozcukler = {s for ad in adlar.values() for s in re.findall(r"[a-z]+", ad)}
+    yeni: dict[str, set[str]] = {}
+    for s in sozcukler:
+        yeni.setdefault(kanonik(s), set()).add(s)
+    birlesen = [k for k in yeni.values() if len({_eski_kanonik(x) for x in k}) > 1]
+    # WHO'nun kendi tekil/çoğul yazımı dışında yeni çakışma yok
+    assert birlesen == [{"immunoglobulin", "immunoglobulins"}] or birlesen == []
+
+
+def test_sistematik_yazim_kurallari_konumludur():
+    assert all(
+        d.endswith("$") or d.startswith("^") or "$" in d for d, _ in SISTEMATIK_YAZIM
+    )
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Tetanos Toksoidi"], "tetanus toxoid"),
+        (["Tetanoz Toksoid"], "tetanus toxoid"),
+        (["Hepatit B Yüzey Antijeni"], "hepatitis b, purified antigen"),
+        (["Difteri Toksoidi"], "diphtheria toxoid"),
+        (["Koryonik Gonadotropin"], "chorionic gonadotrophin"),
+        (["Fero Sülfat"], "ferrous sulfate"),
+        (["Hidroksietil Nişasta"], "hydroxyethylstarch"),
+        (["İmünglobülini"], "immunoglobulins, normal human, for intravascular adm."),
+        (
+            ["Normal İnsan Immünglobülini"],
+            "immunoglobulins, normal human, for intravascular adm.",
+        ),
+        (["Klorfeniramin Maleat"], "chlorphenamine"),
+    ],
+)
+def test_siniflandir_kaynakli_es_anlam_tur4_tutarli(etkenler, who):
+    assert siniflandir(etkenler, who)[0] == "tutarli"

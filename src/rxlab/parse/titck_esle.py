@@ -73,6 +73,9 @@ _FORM = frozenset(
     ]
 )
 
+# Uygulama yolu sözcükleri form listesinde olsa da ayırt edicidir (IV infüzyon ≠ film tablet)
+_YOL = frozenset(["IV", "IM", "SC"])
+
 ADIMLAR = ("tam", "onek", "marka_form", "marka_ikinci", "marka")
 
 
@@ -81,7 +84,7 @@ def titck_etken(
 ) -> tuple[str, str] | None:
     """(etkin madde, eşleme adımı); eşleşme yoksa ya da etkin madde farklıysa None.
 
-    Adımlar: tam ad; "(" öncesi önek; marka_form (adayın ad dışı sözcükleri yalnız form/doz);
+    Adımlar: tam ad; "(" öncesi önek; marka_form (adayın ad dışı sözcükleri yalnız form/doz, üründeki ayırt edici sözcükler adayda);
     marka_ikinci (marka + ikinci sözcük); marka (yalnız ilk sözcük, zayıf kanıt).
     """
     tam, onek = _ad(ad), _ad(re.sub(r"\(.*", "", ad))
@@ -89,12 +92,17 @@ def titck_etken(
     if not sozcukler:
         return None
     kume = set(sozcukler)
+    # Why: ürün adındaki ayırt edici sözcük (PLUS, FORT, IV) adayda yoksa aday başka üründür
+    ayirt = {k for k in kume if k.isalpha() and (k not in _FORM or k in _YOL)}
     adaylar = indeks.get(sozcukler[0], [])
     ikinci = sozcukler[1] if len(sozcukler) > 1 and sozcukler[1].isalpha() else None
     uygunlar = (
         lambda a: a == tam,
         lambda a: bool(onek) and a.startswith(onek),
-        lambda a: all(not k.isalpha() or k in kume or k in _FORM for k in a.split()),
+        lambda a: (
+            ayirt <= set(a.split())
+            and all(not k.isalpha() or k in kume or k in _FORM for k in a.split())
+        ),
         lambda a: ikinci is not None and ikinci in a.split(),
         lambda a: True,
     )

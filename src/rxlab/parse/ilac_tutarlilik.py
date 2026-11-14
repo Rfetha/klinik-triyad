@@ -39,6 +39,21 @@ HARF_DENKLIKLERI = (
     (r"(?<=...)e$", ""),  # sonda -in ↔ -ine, -ol ↔ -ole, -id ↔ -ide
 )
 
+# Sistematik TR↔EN yazım farkları: her kural sözcük başına ya da sonuna bağlıdır, genel harf denkliği
+# değil. Kaynak: tur 3 incelemesi (yakin_eslesme'nin typo olmayan kısmı); kural eklenince negatif küme
+# (aynı 4. düzey farklı INN çiftleri) 0 "tutarli" ve WHO sözcük dağarcığında 0 yeni INN çakışması
+# testle korunur.
+SISTEMATIK_YAZIM = (
+    (r"^ostr", "estr"),  # östradiol/östriol/östrojen ↔ estradiol (ö→o katlanır)
+    (
+        r"(faktor|virus|toksoid|fibrinogen|imunoglobulin|kompleks)[iu]$",
+        r"\1",
+    ),  # Türkçe iyelik, kapalı kök listesi
+    (r"(?<=[ie])d$", "t"),  # oksid ↔ oksit, pemetreksed ↔ pemetrekset
+    (r"(?<=in|al)s$", ""),  # immunoglobulins, minerals, multivitamins: çoğul -s
+    (r"(?<=ks)es$", ""),  # complexes çoğulu
+)
+
 # Tuz/hidrat/yapı sözcükleri; iki dilde de atılır (kanonik biçimleriyle)
 _TUZ_HAM = [
     "hidroklorur",
@@ -195,52 +210,128 @@ GRUP_SOZCUKLERI = frozenset(
 )
 
 # Aynı etkenin Türkçe/WHO adı farklıysa (yazım denkliğiyle kapanmayan); iki yanda uygulanır.
-# Her satır ilaclardb'de görülen bir yanlış alarmdan gelir.
+# Her giriş: WHO ATC/DDD adı (kod; atcddd.fhi.no) ↔ TİTCK/ilaclardb adı. Yorum satırı girişin kaynağıdır.
+# fmt: off
 SINONIMLER = (
+    # WHO N03AG01 valproic acid ↔ "Sodyum Valproat" (tuz, aynı aktif kısım)
     (r"valproat", "valproic"),
-    (r"kolsisin", "colchicine"),  # ş ↔ ch: kanonik ikisini birleştirmez
+    # WHO M04AC01 colchicine ↔ kolşisin (ş→s katlanır; ch→k ile birleşmez)
+    (r"kolsisin", "colchicine"),
+    # WHO M03BX05 thiocolchicoside ↔ tiyokolşikosid
     (r"tiyokolsikosid", "thiocolchicoside"),
+    # WHO A03BB01 butylscopolamine ↔ hiyosin-N-butilbromür (INN hyoscine butylbromide)
     (r"hiyosin n butil\w*", "butylscopolamine"),
+    # WHO B01AC06 acetylsalicylic acid ↔ asetil salisilik asit
     (r"asetil salisilik", "acetylsalicylic"),
-    (r"kolistimetat", "colistin"),
-    (r"nitrogliserin", "glyceryl trinitrate"),
-    (r"glyceryl trinitrate", "nitroglycerin"),
+    # WHO C01DA02 glyceryl trinitrate ↔ nitrogliserin (aynı bileşik)
+    (r"nitrogliserin|glyceryl trinitrate", "nitroglycerin"),
+    # WHO J01CE08 benzathine benzylpenicillin ↔ benzatin penisilin
     (r"benzatin penisilin( g)?", "benzathine benzylpenicillin"),
+    # WHO J01CE01 benzylpenicillin ↔ penisilin G (INN benzylpenicillin)
     (r"penisilin g", "benzylpenicillin"),
+    # WHO J01CE02 phenoxymethylpenicillin ↔ penisilin V
     (r"penisilin v", "phenoxymethylpenicillin"),
+    # WHO B03XA01 erythropoietin ↔ epoetin (zeta, alfa...: INN ailesi)
     (r"epoetin", "erythropoietin"),
+    # WHO A07BA01 medicinal charcoal ↔ aktif kömür
     (r"aktif komur", "charcoal"),
+    # WHO V03AB17 methylthioninium chloride ↔ metilen mavisi
     (r"metilen mavisi", "methylthioninium"),
+    # WHO L01XX05 hydroxycarbamide ↔ hidroksiüre (hydroxyurea)
     (r"hidroksiure", "hydroxycarbamide"),
+    # WHO A06AG04 glycerol ↔ gliserin
     (r"gliserin", "glycerol"),
+    # WHO D06AX01 fusidic acid ↔ sodyum fusidat (tuz)
     (r"fusidat", "fusidic"),
+    # WHO G02AB01 methylergometrine ↔ metilergonovin (USAN adı)
     (r"metilergonovin", "methylergometrine"),
+    # WHO H03AA02 liothyronine ↔ triiodotironin (T3)
     (r"triiodotironin", "liothyronine"),
+    # WHO J06BB04 hepatitis B immunoglobulin ↔ Hbs antikoru
     (r"hbs antikoru", "hepatitis b immunoglobulin"),
+    # WHO D02AE01 carbamide ↔ üre
     (r"\bure\b", "carbamide"),
-    (r"(beta lactamase|decarboxylase) inhibitors?", "diuretics"),  # ortak sınıfı
+    # WHO B02BD coagulation factor ... ↔ faktör
     (r"faktor", "factor"),
+    # WHO G03CA01 ethinylestradiol ↔ etinil estradiol
     (r"etinil\s*estradiol", "ethinylestradiol"),
+    # WHO A11HA03 tocopherol ↔ vitamin E / alfa tokoferol
     (r"tocopherol vit e|vitamin e|alfa tokoferol", "tocopherol"),
+    # WHO B03AB05 ferric oxide polymaltose complexes ↔ demir (III) hidroksit polimaltoz
     (r"dem\w+ iii", "ferric oxide"),
+    # WHO A12CB zinc ↔ çinko
     (r"cinko", "zinc"),
+    # WHO H02AB04 methylprednisolone ↔ metil prednisolon
     (r"metil prednisolon", "methylprednisolone"),
+    # WHO R01BA02 pseudoephedrine ↔ psödoefedrin
     (r"psodoefedrin", "pseudoephedrine"),
+    # WHO D08AG02 povidone-iodine ↔ povidon iyot
     (r"povidon iyo\w*", "povidone iodine"),
+    # WHO D06BA01 silver sulfadiazine ↔ gümüş sülfadiazin
     (r"gumus", "silver"),
+    # WHO J07AM01 tetanus toxoid ↔ tetanos toksoidi
+    (r"tetano[sz]", "tetanus"),
+    # WHO J07BC01 hepatitis b, purified antigen ↔ hepatit B antijeni
+    (r"hepatitis", "hepatit"),
+    # WHO J07AM51 ... diphtheria toxoid ↔ difteri toksoidi
+    (r"diphtheria", "difteri"),
+    # WHO G03GA01 chorionic gonadotrophin ↔ koryonik gonadotropin
+    (r"gonadotrophin", "gonadotropin"),
+    # WHO B03AA07 ferrous sulfate ↔ fero sülfat
+    (r"ferrous", "fero"),
+    # WHO B05AA07 hydroxyethylstarch ↔ hidroksietil nişasta
+    (r"hydroxyethylstarch", "hidroksietil nisasta"),
+    # WHO J06BA02 immunoglobulins ↔ immünglobülin (yazım)
+    (r"imm?unglobulin", "immunoglobulin"),
+    # WHO R06AB04 chlorphenamine ↔ klorfeniramin (USAN chlorpheniramine, aynı bileşik)
+    (r"klorfeniramin", "chlorphenamine"),
+    # TİTCK Omegaven etkin maddeleri EPA+DHA ↔ ilaclardb "Balık Yağı" (aynı ürün; TİTCK etkin madde listesi)
+    (r"balik yagi", "eikozapentaenoik"),
+)
+# fmt: on
+
+# Yöntem kısayolu: WHO eşanlamı DEĞİL. Kullanıcı onayı bekler (kaldırılırsa etkisi taslakta sayılır).
+YONTEM_KISAYOLLARI = (
+    # colistimethate colistin'in prodrug/tuz formu (ayrı INN); WHO J01XB01 sayfası colistimethate'i anmaz
+    (r"kolistimetat", "colistin"),
 )
 
-# WHO'nun kombinasyon ortağını adıyla vermeyen sınıf sözcükleri ("losartan and diuretics"):
-# ürün adında ek bir etken varsa karşılanmış sayılır, yoksa tek etkenli ürün kombinasyon ATC'si taşır
-_SINIF_HAM = [
-    "diuretics",
-    "thiazides",
-    "antiinfectives",
-    "antibiotics",
-    "antiseptics",
-    "analgesics",
-    "estrogen",
-]
+# Çok sözcüklü sınıf ifadeleri tek jetona iner (WHO adı "X and beta-lactamase inhibitor")
+_SINIF_IFADELERI = (
+    (r"beta lactamase inhibitors?", "betalactamaseinhibitor"),
+    (r"decarboxylase inhibitors?", "decarboxylaseinhibitor"),
+)
+
+# WHO ATC sınıf sözcüğü ("losartan and diuretics") → o sınıfta WHO'da kodlanmış tek maddeler
+# (WHO ATC/DDD dizini, 2026-11-14). Ortak etken bu kümede değilse WHO sınıfta doğrulayamaz: belirsiz.
+# Sınıf adının Türkçesi (diuretikler, antinfektifler, ostrogen) ilaclardb'de etken yerine yazılmıştır.
+_SINIF_UYELERI_HAM = {
+    # C03 Diuretics: C03AA03, C03BA04, C03BA11; hidroklortiyazid ilaclardb'deki Türkçe yazım
+    "diuretics": [
+        "hydrochlorothiazide",
+        "hidroklortiyazid",
+        "chlortalidone",
+        "indapamide",
+        "diuretikler",
+    ],
+    # C03A Thiazides; klortalidon C03BA "Sulfonamides" (C03B: excl. thiazides)
+    "thiazides": ["hydrochlorothiazide", "hidroklortiyazid"],
+    # D06AX01 / J01XC01 / S01AA13 fusidic acid; S01AA23 netilmicin
+    "antibiotics": ["fusidic acid", "netilmicin"],
+    # S01A Antiinfectives: S01AA23, S01AB04
+    "antiinfectives": ["netilmicin", "sulfacetamide", "antinfektifler"],
+    # D08A Antiseptics: D08AH02, D08AH30; "qu" harf denkliği yok, Türkçe yazımlar ayrıca
+    "antiseptics": ["chlorquinaldol", "clioquinol", "klorkinaldol", "kliokinol"],
+    # N02BE01 (N02 Analgesics)
+    "analgesics": ["paracetamol"],
+    # G03CA01, G03CA03 (G03C Estrogens)
+    "estrogen": ["ethinylestradiol", "estradiol", "ostrogen"],
+    # WHO yalnız sulbactam ve tazobactam'ı J01CG'de tek başına kodlar (J01CG01, J01CG02);
+    # klavulanik asit, benserazid ve karbidopa tek başına kodsuz: doğrulanamaz, belirsiz kalır
+    "betalactamaseinhibitor": ["sulbactam", "tazobactam"],
+    "decarboxylaseinhibitor": [],
+}
+
 # Tuz değil etkenin biçimini değiştiren sözcükler: ürün adında olup WHO adında yoksa uyum olmaz
 _NITELEYICI_HAM = ("benzathine", "procaine")
 
@@ -249,12 +340,11 @@ EN_YAKIN_ESIK = 0.8
 
 
 def kanonik(sozcuk: str) -> str:
-    for desen, yerine in HARF_DENKLIKLERI:
+    for desen, yerine in HARF_DENKLIKLERI + SISTEMATIK_YAZIM:
         sozcuk = re.sub(desen, yerine, sozcuk)
     return sozcuk
 
 
-SINIF_ORTAGI = frozenset(kanonik(s) for s in _SINIF_HAM)
 NITELEYICILER = frozenset(kanonik(s) for s in _NITELEYICI_HAM)
 _DURAK = frozenset(kanonik(s) for s in _DURAK_HAM)
 _ATILAN = frozenset(kanonik(s) for s in _TUZ_HAM + _DURAK_HAM)
@@ -268,12 +358,19 @@ def jetonlar(metin: str) -> set[str]:
     # atar ("Penisilin G" → "penisilin")
     ad = re.sub(r"[\W_]+", " ", metin.replace("İ", "i").replace("I", "ı").lower())
     ad = ad.translate(_KATLA)
-    for desen, yerine in SINONIMLER:
+    for desen, yerine in SINONIMLER + YONTEM_KISAYOLLARI + _SINIF_IFADELERI:
         ad = re.sub(desen, yerine, ad)
     sozcukler = [kanonik(s) for s in normalize_ad(ad).split()]
     icerik = {k for k in sozcukler if k not in _ATILAN}
     # Why: ad tuz sözcüklerinden ibaretse ("sodyum klorür") sözcükler adın kendisidir
     return icerik or {k for k in sozcukler if k not in _DURAK}
+
+
+SINIF_UYELERI = {
+    kanonik(sinif): frozenset().union(*(jetonlar(ad) for ad in adlar))
+    for sinif, adlar in _SINIF_UYELERI_HAM.items()
+}
+SINIF_ORTAGI = frozenset(SINIF_UYELERI)
 
 
 def _tek_madde(who_adi: str) -> bool:
@@ -318,11 +415,10 @@ def siniflandir(
         for w in who - tam
         if any(SequenceMatcher(None, w, u).ratio() >= EN_YAKIN_ESIK for u in urun)
     }
-    if tam == who and sinif and not urun - tam - SINIF_ORTAGI:
-        return (
-            "belirsiz",
-            "kismi_eslesme",
-        )  # ortak adı yok: tek etken, kombinasyon ATC'si
+    uyeler = frozenset().union(*(SINIF_UYELERI[x] for x in sinif))
+    if tam == who and sinif and not (urun - tam) & uyeler:
+        # ortak WHO'da o sınıfta değil ya da yok: tek etken, kombinasyon ATC'si
+        return "belirsiz", "kismi_eslesme"
     if tam == who and urun & NITELEYICILER - who:
         return "belirsiz", "kismi_eslesme"
     if tam == who and not sinif and _tek_madde(who_adi) and (urun - who) & sozluk:
