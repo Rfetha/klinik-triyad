@@ -743,3 +743,83 @@ def test_alerji_k72_ilacin_kub_asiri_duyarlilik_listesi_ilac_disi_atlamadan_once
     assert _alerji_bulgu_eylemleri(
         t, okuma_yap, alerjen, [_AMOKSISILIN, _METFORMIN]
     ) == [[Eylem.KONTRENDIKASYON]]
+
+
+# K73: gerçek ürün adları ve gerçek kimlik tablosu (kural/ilac_kimlik.json)
+def _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac):
+    o = okuma_yap([(ilac, 100, 1)], alerjiler=[alerji])
+    return [b.eylem_kumesi for b in ke.alerji_bulgulari(taban, o, _c(taban, o))]
+
+
+@pytest.mark.parametrize(
+    ("alerji", "ilac", "beklenen"),
+    [
+        (
+            "Aspirin",
+            "Coraspin",
+            [[Eylem.KONTRENDIKASYON]],
+        ),  # etken "Asetil Salisilik Asit", B01AC06
+        ("Asetil salisilik asit", "Coraspin", [[Eylem.KONTRENDIKASYON]]),
+        ("Asetilsalisilik asit", "Coraspin", [[Eylem.KONTRENDIKASYON]]),
+        ("Ibuprofen", "Coraspin", [[Eylem.UYAR]]),
+        ("Diklofenak", "Coraspin", [[Eylem.UYAR]]),
+        ("Aspirin", "Voltaren", [[Eylem.UYAR]]),
+        ("Aspirin", "Glifor", []),
+        # Tienam ve Meronem kimlik tablosunda yok (KIMLIK DEVRET); gerçek karbapenem ürünleri:
+        ("Meropenem", "Cilapem", [[Eylem.KONTRENDIKASYON]]),
+        ("Imipenem", "Maxipen", [[Eylem.KONTRENDIKASYON]]),
+        ("Karbapenem", "Merosid", [[Eylem.KONTRENDIKASYON]]),
+        ("Ertapenem", "Maxipen", [[Eylem.KONTRENDIKASYON]]),
+        ("Meropenem", "Largopen", []),
+    ],
+)
+def test_alerji_k73_gercek_urun_adlariyla_aspirin_ve_karbapenem(
+    taban, okuma_yap, alerji, ilac, beklenen
+):
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac) == beklenen
+
+
+@pytest.mark.parametrize(
+    "etken", ["tikagrelor ve asetilsalisilik asit", "asetil salisilik asit"]
+)
+def test_alerji_k73_aspirin_tanima_yazima_bagli_degil(taban, okuma_yap, etken):
+    assert _alerji_bulgu_eylemleri(
+        taban, okuma_yap, "Ibuprofen", [("X", (etken,), "B01AC30")]
+    ) == [[Eylem.UYAR]]
+    assert _alerji_bulgu_eylemleri(
+        taban, okuma_yap, "Aspirin", [("X", (etken,), "B01AC30")]
+    ) == [[Eylem.KONTRENDIKASYON]]
+
+
+@pytest.mark.parametrize(
+    "alerji",
+    ["gentamisin", "siprofloksasin", "klotrimazol", "mupirosin", "povidon iyod"],
+)
+def test_alerji_k73_ailelere_baglanmayan_etken_yalniz_ayni_etken_yakalar(
+    taban, okuma_yap, alerji
+):
+    assert (
+        _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_AMOKSISILIN, _VOLTAREN])
+        == []
+    )
+
+
+@pytest.mark.parametrize(
+    "alerji",
+    [
+        "naproksen",
+        "ketoprofen",
+        "flurbiprofen",
+        "piroksikam",
+        "bromfenak",
+        "nimesulid lidokain hcl",
+        "sefoperazon",
+    ],
+)
+def test_alerji_k73_ailelere_yalniz_topikal_ya_da_kombinasyon_koduyla_bagli_devret(
+    taban, okuma_yap, alerji
+):
+    assert (
+        _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_AMOKSISILIN, _VOLTAREN])
+        == [[Eylem.KURAL_EKSIK]] * 2
+    )

@@ -521,10 +521,44 @@ _ALERJI_SINIF_ATC = {
 # Üyelik hedefi: penisilin, sefalosporin, karbapenem. "beta laktam" üyelik sınıfı değildir, ampisilin
 # alerjisi sefalosporine sıçrardı (K66: sınıflar arası geçiş yok).
 _ALERJI_UYELIK_SINIFLARI = ("penisilin", "sefalosporin", "karbapenem")
-# Yalnız bu ATC gruplarındaki etkenin sistemik sınıfı bilinmez: A01A ağız boşluğu, D deri, M02 topikal
-# kas-iskelet, R01 nazal, S duyu organları (WHO ATC ana grupları); N02AJ kodlu kombinasyonlar.
-_ATC_TOPIKAL_ONEKLERI = ("A01A", "D", "M02", "N02AJ", "R01", "S")
-_ASA = "asetilsalisilik asit"  # K72: aspirin ↔ M01A iki yönlü UYAR (Khan 2022)
+# K73: çapraz sınıfı tanımlı aile → (sistemik önekler, topikal önekler). Tanınan alerjenin ATC'si aileye
+# yalnız topikal ya da kombinasyon koduyla bağlanıyorsa sınıf üyeliği belirlenemez (KURAL_EKSIK).
+# WHO ATC/DDD Index (kaynak/who_atc): M01A "Antiinflammatory and antirheumatic products, non-steroids";
+# M02AA "Antiinflammatory preparations, non-steroids for topical use"; S01BC "Antiinflammatory agents,
+# non-steroids" (göz; S01BC11 bromfenak); A01AD "Other agents for local oral treatment" (flurbiprofen
+# ağız spreyi/pastili). Beta-laktam ailelerinde yerel WHO kopyasında topikal kod yok: yalnız kombinasyon kuralı.
+_ALERJI_AILELERI = (
+    (("M01A",), ("M02AA", "S01BC", "A01AD")),
+    (_ALERJI_SINIF_ATC["penisilin"], ()),
+    (_ALERJI_SINIF_ATC["sefalosporin"], ()),
+    (_ALERJI_SINIF_ATC["karbapenem"], ()),
+)
+
+
+def _kombinasyon_kodu_mu(atc: str) -> bool:
+    """WHO ATC 50-serisi: 5. düzeyde 50 ve üstü kombinasyon ürünü (N02BA01 notu "50-series"; N02AJ de kombinasyon grubudur)."""
+    return atc.startswith("N02AJ") or (
+        len(atc) == 7 and atc[5:].isdigit() and int(atc[5:]) >= 50
+    )
+
+
+def _aileye_baglanamiyor(alerjen_atc: set[str]) -> bool:
+    """ATC kümesi boş ya da aileye bağlı ama hiçbir kod sistemik ve kombinasyon dışı değil (K72, K73)."""
+    if not alerjen_atc:
+        return True
+    tum = [o for sist, top in _ALERJI_AILELERI for o in sist + top]
+    sistemik = [o for sist, _ in _ALERJI_AILELERI for o in sist]
+    return any(a.startswith(tuple(tum)) for a in alerjen_atc) and not any(
+        a.startswith(tuple(sistemik)) and not _kombinasyon_kodu_mu(a)
+        for a in alerjen_atc
+    )
+
+
+def _aspirin_mi(ad: str) -> bool:
+    """Yazım farkı (boşluk, tire, büyük/küçük harf) fark etmez; tek dizgi kombinasyon etkeni de aspirin içerir."""
+    return "asetilsalisilikasit" in normalize_ad(ad).replace(" ", "")
+
+
 _NSAII_ATC = (
     "M01A"  # K71: WHO ATC "Antiinflammatory and antirheumatic products, non-steroids"
 )
@@ -651,18 +685,20 @@ def alerji_bulgulari(
             if any(atc.startswith(o) for atc in alerjen_atc for o in _ALERJI_SINIF_ATC[sinif])
         ]  # fmt: skip
         nsaii = any(atc.startswith(_NSAII_ATC) for atc in alerjen_atc)
-        aspirin = _ASA in adaylar
+        aspirin = any(
+            _aspirin_mi(x) for x in adaylar
+        )  # K72: aspirin ↔ M01A iki yönlü UYAR (Khan 2022)
         # K72: tanınan etken ama sınıf üyeliği belirlenemiyor (ATC kümesi boş: yalnız kombinasyonda geçer;
         # ya da yalnız topikal kodlu): ilaç başına KURAL_EKSIK. Sınıf adı ve aspirin (ATC bilinir) hariç.
         atc_belirsiz = (
-            taninir and not aspirin
-            and all(atc.startswith(_ATC_TOPIKAL_ONEKLERI) for atc in alerjen_atc)
+            taninir and not aspirin and _aileye_baglanamiyor(alerjen_atc)
             and not any(x in _ALERJI_SINIF_ATC or x in taban.sinif_etken.siniflar for x in adaylar)
         )  # fmt: skip
         for c in cozumler:
             kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
             if any(
                 x in c.etkenler
+                or (aspirin and any(_aspirin_mi(e) for e in c.etkenler))
                 or _hedefe_uyar(taban, x, c)
                 or any(
                     x == normalize_ad(d) for k in kurallar for d in k.asiri_duyarlilik
@@ -691,7 +727,7 @@ def alerji_bulgulari(
             elif (
                 (nsaii and c.atc is not None and c.atc.startswith(_NSAII_ATC))
                 or (aspirin and c.atc is not None and c.atc.startswith(_NSAII_ATC))
-                or (nsaii and _ASA in c.etkenler)
+                or (nsaii and any(_aspirin_mi(e) for e in c.etkenler))
             ):
                 bulgular.append(_bulgu(
                     KontrolTuru.ALERJI, [c.ad], f"alerji: {parca} (NSAİİ/aspirin, farklı etken)",
