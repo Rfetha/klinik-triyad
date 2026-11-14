@@ -7,6 +7,8 @@ None olabilir); K47 ile eklenen alanlar isteğe bağlıdır, böylece §3.5 örn
 from datetime import date
 from typing import Literal
 
+from pydantic import Field
+
 from rxlab.sozlesme.temel import Sozlesme
 
 
@@ -39,7 +41,9 @@ class Okuma(Sozlesme):
     cinsiyet: Literal["K", "E"] | None
     kilo_kg: float | None
     gebelik: bool | None
-    alerjiler: list[str]
+    alerjiler: list[str] = Field(
+        description="Yalnız alerjen adları (etken ya da sınıf); alerji yoksa ya da yazılmamışsa boş liste; olumsuz ifade yazılmaz (K67)."
+    )
     kreatinin: float | None
     kreatinin_birim: Literal["mg/dL", "µmol/L"] | None
     egfr_yazili: float | None

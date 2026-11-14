@@ -534,58 +534,37 @@ def _alerji_bicimleri(sozcuk: str) -> list[str]:
 
 
 _ALERJI_POZITIF = frozenset({"var", "mevcut", "pozitif", "olan", "hasta"})
-_ALERJI_ISTISNA_ONEKLERI = ("disin", "haric", "harici", "baska", "digerleri")
+_ALERJI_OLUMSUZ_ONEKLERI = (
+    "yok",
+    "degil",
+    "hayir",
+    "olmad",
+    "olmay",
+    "bulunmam",
+    "nkda",
+)
 
 
 def _alerji_adaylari(taban: KuralTabani, metin: str) -> list[tuple[str, list[str]]]:
-    """Alerji metni → (parça, aday alerjen adları) listesi; olumsuz ve boş parçalar atılır.
+    """Alerji öğesi → (parça, aday alerjen adları) listesi (K67).
 
-    Parçalar "ve", ',' ve ';' ile bölünür. Parçanın SON sözcüğü "yok" ise (ve "var" ya da istisna
-    sözcüğü: "dışında", "hariç", "başka" yoksa) o parçadaki alerji yoktur. İstisna sözcüğü varsa
-    ("Penisilin dışında alerjisi yok") kalan ad alerjendir. Son parça "alerji(si) yok" ile bitiyorsa
-    yüklem önceki parçalara da aittir ("A ve B alerjisi yok") ama yalnız her önceki parça TAM bir
-    tanınan alerjen adıysa (başka sözcük yok: "mevcut", "pozitif", "alerjisi var" paylaşılmaz);
-    yoksa o parça kendi başına değerlendirilir. Yüklemsiz liste ("A, B yok") belirsiz olduğundan
-    olumsuzluk yalnız son parçaya uygulanır (fail-safe: A alerjen sayılır).
-    "yok" başka yerdeyse, "var" ile birlikteyse ya da alerjen adı çıkarılamıyorsa aday listesi boş
-    döner (tanınmayan, KURAL_EKSIK).
+    Araç olumsuzluk aramaz: olumsuz ifade taşıyan ("yok", "değil", "hayır", "(-)" vb.) ya da ad
+    çıkarılamayan parçanın aday listesi boştur (tanınmayan, KURAL_EKSIK); sessizce atlanan parça yok.
+    Parçalar "ve", ',' ve ';' ile bölünür; ek, çoğul ve grup sözcükleri soyulur.
     """
-    parcalar = [(p, normalize_ad(p).split()) for p in _ALERJI_AYIRAC.split(metin)]
-    parcalar = [(p, w) for p, w in parcalar if w]
-
-    def istisnali(w):
-        return any(x.startswith(_ALERJI_ISTISNA_ONEKLERI) for x in w)
-
-    def olumsuz(w):
-        return w[-1] == "yok" and not _ALERJI_POZITIF & set(w) and not istisnali(w)
-
-    def yalniz_alerjen(w):
-        """Parça yalnız tanınan bir alerjen adı: dolgu, yüklem ya da niteleyici sözcük yok."""
-        if "yok" in w or _ALERJI_POZITIF & set(w) or istisnali(w):
-            return False
-        if any(x.startswith(_ALERJI_EK_ONEKLERI) for x in w):
-            return False
-        return any(
-            _alerji_taninir(taban, " ".join(w[:-1] + [b]))
-            for b in _alerji_bicimleri(w[-1])
-        )
-
-    ortak_yuklem = (
-        bool(parcalar)
-        and olumsuz(parcalar[-1][1])
-        and any(x.startswith("alerji") for x in parcalar[-1][1])
-        and all(yalniz_alerjen(w) for _, w in parcalar[:-1])
-    )
     sonuc = []
-    for i, (parca, sozcukler) in enumerate(parcalar):
-        if olumsuz(sozcukler) or (ortak_yuklem and i < len(parcalar) - 1):
+    for parca in _ALERJI_AYIRAC.split(metin):
+        sozcukler = normalize_ad(parca).split()
+        if not sozcukler:
             continue
         adlar = [
             w for w in sozcukler
-            if w != "yok" and w not in _ALERJI_POZITIF
-            and not w.startswith(_ALERJI_EK_ONEKLERI + _ALERJI_ISTISNA_ONEKLERI)
+            if w not in _ALERJI_POZITIF and not w.startswith(_ALERJI_EK_ONEKLERI)
         ]  # fmt: skip
-        if ("yok" in sozcukler and not istisnali(sozcukler)) or not adlar:
+        olumsuz = re.search(r"\(\s*-\s*\)", parca) or any(
+            w.startswith(_ALERJI_OLUMSUZ_ONEKLERI) for w in sozcukler
+        )
+        if olumsuz or not adlar:
             sonuc.append((parca.strip(), []))
             continue
         # normalize_ad "beta-laktam" yazımını "beta laktam" yapar; "betalaktam" ayrı anahtardır (_ALERJI_SINIF_ATC)

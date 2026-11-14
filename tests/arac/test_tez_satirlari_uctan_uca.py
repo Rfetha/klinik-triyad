@@ -246,6 +246,7 @@ def test_t3_penisilin_largopen_kontrendikasyon(taban, okuma_yap):
 
 
 def test_t3_alerji_yok_alerji_bulgusu_yok(taban, okuma_yap):
+    # K67: alerji yokluğu modelde: alerji yoksa liste boş, araç olumsuz metin ayrıştırmaz
     c = calistir(okuma_yap([("Largopen", 1000, 2)], alerjiler=[]), taban)
     assert _bulgular(c, T.ALERJI) == []
 

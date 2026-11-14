@@ -343,7 +343,6 @@ def _alerji_eylemleri(taban, okuma_yap, metin):
         ("Penisilin grubuna alerjisi", {"amoksisilin"}),
         ("penisilin ve sefalosporin", {"amoksisilin", "sefuroksim"}),
         ("Penisilinler, sefalosporinler", {"amoksisilin", "sefuroksim"}),
-        ("Penisilin alerjisi var, lateks yok", {"amoksisilin"}),
     ],
 )
 def test_alerji_turkce_ekler_ve_liste_k66_kontrendikasyon(
@@ -356,25 +355,6 @@ def test_alerji_turkce_ekler_ve_liste_k66_kontrendikasyon(
 
 @pytest.mark.parametrize(
     "metin",
-    [
-        "",
-        "   ",
-        "yok",
-        "Yok",
-        "alerji yok",
-        "Alerji yok",
-        "bilinen alerji yok",
-        "Bilinen ilaç alerjisi yok",
-        "Penisilin alerjisi yok",
-        "Lateks alerjisi yok",
-    ],
-)
-def test_alerji_olumsuz_ifade_bulgu_uretmez(taban, okuma_yap, metin):
-    assert _alerji_eylemleri(taban, okuma_yap, metin) == {}
-
-
-@pytest.mark.parametrize(
-    "metin",
     ["var yok", "yok var", "Penisilin yok alerjisi", "alerjisi var", "Lateks"],
 )
 def test_alerji_belirsiz_metin_sessiz_gecmez_kural_eksik(taban, okuma_yap, metin):
@@ -383,72 +363,63 @@ def test_alerji_belirsiz_metin_sessiz_gecmez_kural_eksik(taban, okuma_yap, metin
     assert all(v == [Eylem.KURAL_EKSIK] for v in sonuc.values()), metin
 
 
+def _alerji_tum_eylemler(taban, okuma_yap, alerjiler, ilaclar=(("Largopen", 1000, 2),)):
+    o = okuma_yap(list(ilaclar), alerjiler=alerjiler)
+    return [b.eylem_kumesi for b in ke.alerji_bulgulari(taban, o, _c(taban, o))]
+
+
+# K67: araç alerji metninde olumsuzluk aramaz; tanımadığı her öğe KURAL_EKSIK. Sessiz yanlış negatif yok.
 @pytest.mark.parametrize(
     "metin",
     [
+        "Penisilinle anafilaksi. Diğer alerji yok.",
+        "Penisilin alerjisi. Diğer ilaç alerjisi yok",
+        "Penisilin allerjisi: döküntü. Sefalosporin yok",
+        "amoksisilin: ürtiker. sefalosporin yok",
+        "Penisilin - anafilaksi. Sulfa yok",
+        "Alerji öyküsü: penisilin. Lateks alerjisi yok",
+        "Penisilin\nAlerji yok",
+        "Penisilin. Alerji yok",
+        "Penisilin, alerji yok",
+        "Penisilin; alerjisi yok",
+        "Penisilin alerjisi yok",
+        "penisilin alerjisi (-)",
         "Penisilin dışında alerjisi yok",
-        "Penisilin haricinde alerji yok",
         "Penisilin hariç alerjisi yok",
+        "Penisilin alerjisi var, lateks yok",
+        "Penisilin alerjisi olmadığını belirtiyor",
+        "penisilin değil",
+        "Penisilin alerjisi bulunmamaktadır",
+        "penisilin alerjisi yok, amoksisilin alerjisi var",
+        "Penisilin alerjisi yok fakat amoksisilinle döküntü",
     ],
 )
-def test_alerji_istisna_sozcuklu_olumsuzluk_alerjeni_korur(taban, okuma_yap, metin):
-    # "X dışında alerjisi yok" → X'e alerji VAR (fail-open olmamalı)
-    o = okuma_yap([("Largopen", 1000, 2)], alerjiler=[metin])
-    (b,) = ke.alerji_bulgulari(taban, o, _c(taban, o))
-    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON], metin
-
-
-def test_alerji_istisna_sozcuklu_taninmayan_ad_kural_eksik(taban, okuma_yap):
-    o = okuma_yap([("Largopen", 1000, 2)], alerjiler=["Lateks dışında alerjisi yok"])
-    (b,) = ke.alerji_bulgulari(taban, o, _c(taban, o))
-    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
-
-
-def test_alerji_ortak_olumsuz_yuklem_butun_listeyi_olumsuzlar(taban, okuma_yap):
-    # "A ve B alerjisi yok": yüklem ("alerjisi yok") listenin tamamına ait
-    sonuc = _alerji_eylemleri(
-        taban, okuma_yap, "Penisilin ve sefalosporin alerjisi yok"
+def test_alerji_k67_olumsuz_metin_asla_bulgusuz_degil(taban, okuma_yap, metin):
+    eylemler = _alerji_tum_eylemler(taban, okuma_yap, [metin])
+    assert eylemler, metin
+    assert all(e in ([Eylem.KONTRENDIKASYON], [Eylem.KURAL_EKSIK]) for e in eylemler), (
+        metin
     )
-    assert sonuc == {}
-
-
-def test_alerji_ortak_yuklemsiz_liste_olumsuzu_yalniz_son_parcaya_uygular(
-    taban, okuma_yap
-):
-    # "Penisilin, sefalosporin yok": belirsiz; fail-safe: ilk parça alerjen sayılır
-    sonuc = _alerji_eylemleri(taban, okuma_yap, "Penisilin, sefalosporin yok")
-    assert sonuc == {"amoksisilin": [Eylem.KONTRENDIKASYON]}
 
 
 @pytest.mark.parametrize(
     "metin",
-    [
-        "Penisilin alerjisi mevcut, sefalosporin alerjisi yok",
-        "Penisilin pozitif, sefalosporin alerjisi yok",
-        "Penisilin alerjisi olan hasta, sefalosporin alerjisi yok",
-    ],
+    ["alerji yok", "yok", "Alerjisi yoktur", "NKDA", "Hayır", "penisilin alerjisi yok"],
 )
-def test_alerji_ortak_olumsuzluk_yuklemli_onceki_parcayi_atlamaz(
-    taban, okuma_yap, metin
-):
-    sonuc = _alerji_eylemleri(taban, okuma_yap, metin)
-    assert sonuc["amoksisilin"] == [Eylem.KONTRENDIKASYON], metin
+def test_alerji_k67_yalniz_olumsuz_ifade_kural_eksik(taban, okuma_yap, metin):
+    assert _alerji_tum_eylemler(taban, okuma_yap, [metin]) == [[Eylem.KURAL_EKSIK]]
 
 
-def test_alerji_ortak_olumsuzluk_belirsiz_onceki_parca_sessiz_atlanmaz(
-    taban, okuma_yap
-):
-    sonuc = _alerji_eylemleri(
-        taban, okuma_yap, "Penisilin anafilaksi, sefalosporin yok"
-    )
-    assert sonuc["amoksisilin"] in ([Eylem.KONTRENDIKASYON], [Eylem.KURAL_EKSIK])
+def test_alerji_k67_bos_liste_bulgu_yok(taban, okuma_yap):
+    assert _alerji_tum_eylemler(taban, okuma_yap, []) == []
 
 
-def test_alerji_ortak_olumsuzluk_virgullu_liste_alerjisi_yok(taban, okuma_yap):
-    assert (
-        _alerji_eylemleri(taban, okuma_yap, "Penisilin, sefalosporin alerjisi yok")
-        == {}
-    )
+def test_alerji_k67_alerjen_adi_ve_olumsuz_oge_ikisi_de_islenir(taban, okuma_yap):
+    # Model K67'ye göre ["penisilin"] yazar; olumsuz öğe gelirse yanında yine tanınan ad işlenir
+    assert _alerji_tum_eylemler(taban, okuma_yap, ["penisilin", "alerji yok"]) == [
+        [Eylem.KONTRENDIKASYON],
+        [Eylem.KURAL_EKSIK],
+    ]
 
 
 def test_alerji_sinif_arasi_capraz_reaksiyon_eklenmez_penisilin_sefalosporine_degil(
