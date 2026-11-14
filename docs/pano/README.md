@@ -31,9 +31,9 @@ Kart başlığı, `Durum` satırındaki etiketi kutu ve büyük etiketle göster
 
 Kompakt yazım kuralı:
 - Biten kart kısa özete iner: ne üretildi, DoD kanıtı, sapmalar.
-- Biten alt görev (`- [x]`) tek satıra iner: ne yapıldı + kanıt (commit, test ya da sayı).
+- Biten alt görev (`- [x]`) tek satıra iner: çıktı + commit + kanıt atfı (`raporlar/epic1-kanit.md` §madde). Tam metin oraya değiştirilmeden taşınır.
 - Bitmemiş alt görevler ve kartlar bütün alanlarıyla geniş kalır.
-- Devam eden kartın `Durum` satırı "Güncel" paragrafıyla başlar. Ardından "Geçmiş (özet)" gelir.
+- Devam eden kartın `Durum` satırı "Güncel" paragrafıyla başlar. Geçmiş kayıtlar kanıt arşivine taşınır, kartta tek satır atıf kalır.
 - Anlık ayrıntı yürüyen plandadır (`docs/plan/`, Durum tablosu) ve iş günlüğündedir.
 
 ## Kimlik Kuralı
