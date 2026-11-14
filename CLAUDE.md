@@ -35,8 +35,8 @@ Alt paket, kartı başlayınca açılır.
 | Alt paket | İçerik | Kart |
 |---|---|---|
 | `sozlesme/` | Pydantic sözleşme modelleri: okuma, KÜB kuralı, kural tablosu üst verisi, araç çıktısı, karar biçimi; `sema/*.schema.json` bunlardan üretilir | 1.5 |
-| `parse/` | `parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`, `parse_kub.py`, `validate_kural.py` | 1.1, 1.7 |
-| `arac/` | `lab_engine.py`, `degismezlik.py`, `kural_engine.py`, `antibiyogram_engine.py`, `skor_engine.py`, `arac_cikti.py` | 1.2 |
+| `parse/` | kaynak ayrıştırıcıları `parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`; ilaç kimliği ve tutarlılık `atc_who.py`, `atc_tamamla.py`, `icd.py`, `esle_ek4d.py`, `titck_esle.py`, `ilac_tutarlilik.py`; KÜB hattı `kub_hedef.py`, `kub_indir.py`, `kub_metin.py`, `kub_kaniti.py`, `kub_orneklem.py` (KÜB kural ayrıştırıcısı 1.7'de açılır); `validate_kural.py` | 1.1, 1.7 |
+| `arac/` | `lab_engine.py`, `degismezlik.py`, `kural_engine.py` (T1-T3, alerji, EK-4/D-E), `skor_engine.py`, `arac_cikti.py` (`calistir` giriş noktası), `kimlik.py` (ilaç adı → etken/ATC, çalışma anı elle düzeltme), `taban.py` (kural tabanı yükleme), `cozum.py`, `kapsam.py`, `tarama.py`; `antibiyogram_engine.py` 1.2.i'de açılır | 1.2 |
 | `orkestrator/` | `orchestrator.py`, `parse_karar.py`, `yazim_denetimi.py`, `prompts/` | 1.3 |
 | `uretici/` | `not_uretici.py`, pertürbasyon, değişmezlik etiketleyicisi | 1.8 |
 | `egitim/` | `train_sft.py`, `train_grpo.py`, `dynamic_sampling.py`, `train_*` | 1.4, 2.7, 2.8, 3.3-3.5 |
