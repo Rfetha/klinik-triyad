@@ -702,7 +702,7 @@ def test_alerji_k71_nsaii_ayni_etken_kontrendikasyon_m01a_baska_etken_uyar(
 
 
 # K72: tanınan ama ATC'si belirlenemeyen alerjen sessiz geçmez (gerçek kural/ilac_kimlik.json)
-@pytest.mark.parametrize("alerji", ["sefoperazon", "ketoprofen"])
+@pytest.mark.parametrize("alerji", ["sefoperazon", "ketorolak trometamin"])
 def test_alerji_k72_atc_siz_taninan_etken_ilac_basina_kural_eksik(
     taban, okuma_yap, alerji
 ):
@@ -712,11 +712,28 @@ def test_alerji_k72_atc_siz_taninan_etken_ilac_basina_kural_eksik(
     assert eylemler == [[Eylem.KURAL_EKSIK]] * 2
 
 
-@pytest.mark.parametrize("alerji", ["ketoprofen", "flurbiprofen", "piroksikam"])
+@pytest.mark.parametrize(
+    "alerji",
+    [
+        "ketorolak trometamin",
+        "dietilamin salisilat",
+        "klorheksidin glukonat benzidamin hcl",
+    ],
+)
 def test_alerji_k72_veri_bosluklu_nsaii_sessiz_gecmez(taban, okuma_yap, alerji):
     # kimlik tablosunda yalnız topikal ATC (M02AA/A01AD): sınıf üyeliği belirlenemez
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_VOLTAREN]) == [
         [Eylem.KURAL_EKSIK]
+    ]
+
+
+# K93: bu etkenlerin sistemik ürünleri (ALGOPET, BI-PROFENID, CYCLADOL) kimlik tablosuna eklendi: sınıf belirlenir
+@pytest.mark.parametrize("alerji", ["ketoprofen", "flurbiprofen", "piroksikam"])
+def test_alerji_k93_sistemik_urunu_olan_nsaii_alerjisi_voltaren_icin_uyar(
+    taban, okuma_yap, alerji
+):
+    assert _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_VOLTAREN]) == [
+        [Eylem.UYAR]
     ]
 
 
@@ -807,9 +824,9 @@ def test_alerji_k73_ailelere_baglanmayan_etken_yalniz_ayni_etken_yakalar(
 @pytest.mark.parametrize(
     "alerji",
     [
-        "ketoprofen",
-        "flurbiprofen",
-        "piroksikam",
+        "ketorolak trometamin",
+        "dietilamin salisilat",
+        "klorheksidin glukonat benzidamin hcl",
         "bromfenak",
         "nimesulid lidokain hcl",
         "sefoperazon",
@@ -946,7 +963,10 @@ def test_kombinasyon_kodu_mu_5_duzey_50_siniri_ve_n02aj(atc, beklenen):
 @pytest.mark.parametrize(
     ("ilac", "beklenen"),
     [
-        ("Ekiperta", [[Eylem.KONTRENDIKASYON]]),  # J01DH03; alerjenin tek kodu J01DH51 (kombinasyon)
+        (
+            "Ekiperta",
+            [[Eylem.KONTRENDIKASYON]],
+        ),  # J01DH03; alerjenin tek kodu J01DH51 (kombinasyon)
         ("Aklav", [[Eylem.KURAL_EKSIK]]),  # sınıf dışı: K73 ilaç başına DEVRET
     ],
 )
@@ -1028,7 +1048,9 @@ def test_alerji_k75_virgullu_butun_parcalar_taninirsa_iki_sinif_kontrendikasyon(
     taban, okuma_yap
 ):
     ilaclar = (("Largopen", 1000, 2), ("Cefaks", 500, 2))
-    assert _alerji_tum_eylemler(taban, okuma_yap, ["Penisilin, sefalosporin"], ilaclar) == [
+    assert _alerji_tum_eylemler(
+        taban, okuma_yap, ["Penisilin, sefalosporin"], ilaclar
+    ) == [
         [Eylem.KONTRENDIKASYON],
         [Eylem.KONTRENDIKASYON],
     ]
