@@ -20,6 +20,22 @@ K77_SUPHELI = {
     8699559330014: ["lidokain", "tribenosid"],  # PROCTO-GLYVENOL
 }
 ONAY_K80 = "kullanıcı onayı 2026-11-15 (K80)"
+ONAY_K81 = "kullanıcı onayı 2026-11-15 (K81)"
+K81_ETKEN = {  # 7 etken düzeltmesi; ATC değişmez
+    8699673955049: ["mirikizumab"],  # MISUVYA 100 MG
+    8699673765235: ["mirikizumab"],  # MISUVYA 300 MG
+    8680199094640: ["bisoprolol fumarat"],  # RIZOPROL
+    8699788699043: ["teofilin"],  # BIOFLEKS TEOSEL-200 (dekstroz yazılmaz)
+    8699788693041: ["teofilin"],
+    8699561340094: ["mikonazol nitrat", "triamsinolon asetonid"],  # EKZE-MANT
+    8699525757685: [  # NOROGRIZOVIM (ATC B03BA53 kalır)
+        "hidroksokobalamin",
+        "piridoksin hidroklorür",
+        "tiamin hidroklorür",
+        "lidokain hidroklorür",
+    ],
+}
+GLUTAMINE = 8690632990194  # ilaç değil: yazılmaz
 K80 = {  # 57 etken düzeltmesi: 51 etken değişir, 6 yalnız yazım normalleştirilir
     8681801561321, 8699586096563, 8699511796056, 8699511796063, 8699514091516,
     8699514091523, 8699514091530, 8699543010274, 8699543010250, 8681689395001,
@@ -34,14 +50,9 @@ K80 = {  # 57 etken düzeltmesi: 51 etken değişir, 6 yalnız yazım normalleş
     8699540170308, 8699540170407, 8699540170506, 8681735790095, 8698760090014,
     8681801010928, 8681308261007,
 }  # fmt: skip
-K80_YAZILMAYAN = {
+K80_YAZILMAYAN = {  # K81'de yazılan 7 etken düzeltmesi (K81_ETKEN) çıkarıldı
     8699717150126,  # NEOVEN (K75'te çıkarıldı)
-    8699525757685,  # NOROGRIZOVIM (belirsiz)
-    8699561340094,  # EKZE-MANT (belirsiz)
-    8699673955049, 8699673765235,  # MISUVYA (tek kaynak)
-    8699788699043, 8699788693041,  # BIOFLEKS TEOSEL (tek kaynak)
-    8680199094640,  # RIZOPROL (tek kaynak)
-    8690632990194,  # RESOURCE GLUTAMINE (tek kaynak)
+    8690632990194,  # RESOURCE GLUTAMINE (ilaç değil)
     8699541350013, 8699541380010,  # PREDNOL (belirsiz)
     8681801350949, 8699772350073, 8699792353818, 8680131752447, 8680760350014,
     8699566355901, 8699525350015, 8699569350040, 8680771491065, 8699514350194,
@@ -119,12 +130,17 @@ def test_ilac_duzeltme_elle_k77_65_kayit_kub_alintili_atc_ayni_ayra_yok():
     k77 = {
         d.barkod: d
         for d in _duzeltme().duzeltmeler
-        if ONAY_K77 in d.gerekce and ONAY_K80 not in d.gerekce
+        if ONAY_K77 in d.gerekce
+        and ONAY_K80 not in d.gerekce
+        and ONAY_K81 not in d.gerekce
     }
-    assert len(k77) == 65 and len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80)
+    assert len(k77) == 65
+    assert len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80) + len(K81_ETKEN)
     assert AYRA_8 not in {d.barkod for d in _duzeltme().duzeltmeler}
     assert not any("bekliyor" in d.gerekce for d in k77.values())
-    assert all(".txt" in d.gerekce and d.atc == kimlik[b]["atc"] for b, d in k77.items())
+    assert all(
+        ".txt" in d.gerekce and d.atc == kimlik[b]["atc"] for b, d in k77.items()
+    )
     assert {b: k77[b].etkenler for b in K77_SUPHELI} == K77_SUPHELI
 
 
@@ -135,7 +151,7 @@ def test_ilac_duzeltme_elle_onay_tarihi_ve_barkod_tekil():
     assert len(barkodlar) == len(set(barkodlar))
 
 
-def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_onayi_tasir_norogrizovim_yok():
+def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_ya_da_k81_onayi_tasir():
     t = _duzeltme()
     assert all(
         ONAY in d.gerekce
@@ -143,9 +159,9 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_onayi_tasir_norogrizovim_yok
         or ONAY_K75 in d.gerekce
         or ONAY_K77 in d.gerekce
         or ONAY_K80 in d.gerekce
+        or ONAY_K81 in d.gerekce
         for d in t.duzeltmeler
     )
-    assert NOROGRIZOVIM not in {d.barkod for d in t.duzeltmeler}
 
 
 def test_ilac_kub_farkli_elle_ester_on_ilac_on_urun_gercek_etken_hatasi():
@@ -271,9 +287,8 @@ def test_ilac_duzeltme_elle_titcksiz_tutarsiz_urunler_yazilmadi_onaysiz_kalir():
     # K73: TİTCK kaydı olmayan ya da yalnız marka eşlemeli ürünler KÜB indirmesi bitene kadar tutarsız kalır
     titcksiz = {u["barkod"] for u in t["tutarsiz"] if u["titck_adim"] in ("", "marka")}
     # K80: KÜB alıntısı ve kullanıcı onayıyla yazılan 57 kayıt bu kuralın dışındadır
-    assert titcksiz and not titcksiz & duzeltme - K80
+    assert titcksiz and not titcksiz & duzeltme - K80 - K81_ETKEN.keys()
     assert not K73_YAZILAMAYAN & {u["barkod"] for u in t["tutarsiz"]} - duzeltme
-    assert NOROGRIZOVIM in {u["barkod"] for u in t["tutarsiz"]} - duzeltme
 
 
 def test_ilac_duzeltme_elle_taban_onaysiz_tutarsiz_kapisi_yazilanlari_disarida_birakir():
@@ -286,9 +301,17 @@ def test_ilac_duzeltme_elle_taban_onaysiz_tutarsiz_kapisi_yazilanlari_disarida_b
     yazilan = {d.barkod for d in _duzeltme().duzeltmeler}
     assert onaysiz == {u.barkod for u in t.tutarsiz} - yazilan
     assert 8699786092730 not in onaysiz  # Forziga: K80 ile KÜB alıntısıyla yazıldı
-    assert NOROGRIZOVIM in onaysiz
+    assert NOROGRIZOVIM not in onaysiz  # K81: etkenler yazıldı
     assert not (
-        onaysiz & (TOPLU_ONAY | ATC_DEGISEN | ETOFENAMAT_IM | K73_YAZILAMAYAN | K80)
+        onaysiz
+        & (
+            TOPLU_ONAY
+            | ATC_DEGISEN
+            | ETOFENAMAT_IM
+            | K73_YAZILAMAYAN
+            | K80
+            | K81_ETKEN.keys()
+        )
     )
 
 
@@ -343,3 +366,20 @@ def test_ilac_duzeltme_elle_k80_novoseven_gerekcesi_kendi_kub_yok_demez():
     d = {x.barkod: x for x in _duzeltme().duzeltmeler}
     for b in (8699676790883, 8699676790890):
         assert "KÜB'ü yok" not in d[b].gerekce and "kendi" not in d[b].gerekce
+
+
+def test_ilac_duzeltme_elle_k81_7_etken_duzeltmesi_atc_ayni_kaynakli_glutamine_yok():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    k81 = {b for b, x in d.items() if ONAY_K81 in x.gerekce}
+    assert k81 == K81_ETKEN.keys()
+    assert {b: d[b].etkenler for b in K81_ETKEN} == K81_ETKEN
+    assert all(d[b].atc == kimlik[b]["atc"] for b in K81_ETKEN)
+    ikincil = K81_ETKEN.keys() - {NOROGRIZOVIM}  # NOROGRIZOVIM yerel KÜB alıntılı
+    assert all("TİTCK KÜB satırı bulunamadı" in d[b].gerekce for b in ikincil)
+    assert all("https://" in d[b].gerekce for b in K81_ETKEN)
+    assert GLUTAMINE not in d
+    # NOROGRIZOVIM: yerel KÜB alıntısı, ATC B03BA53 kalır, KÜB'deki A11EA gerekçede
+    n = d[NOROGRIZOVIM]
+    assert n.atc == "B03BA53" and "A11EA" in n.gerekce
+    assert "b-komp-vit_7bf13f5387106cb3.txt" in n.gerekce

@@ -1,7 +1,7 @@
 {
  "ust": {
   "tablo": "ilac_duzeltme_elle",
-  "kaynak": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73, K74, K75)",
+  "kaynak": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73, K74, K75, K80, K81)",
   "kural_surum_tarihi": "2026-11-14",
   "gecerlilik_son": null
  },
@@ -4035,6 +4035,73 @@
     "avibaktam sodyum"
    ],
    "gerekce": "K80: ilaclardb etkeni ürünle eşleşmiyor; KÜB seftazidim-avibaktam_a3af85d93dea40d5.txt: \"Etkin madde: Her flakon; Seftazidim pentahidrat\"; TİTCK \"ZAVICEFTA 2 G/ 0,5 G INFüZYONLUK ÇÖZELTI HAZıRLAMAK IÇIN TOZ\" etkin madde \"SEFTAZIDIM/AVIBAKTAM\"; kullanıcı onayı 2026-11-15 (K80)"
+  },
+  {
+   "barkod": 8699673955049,
+   "ad": "MISUVYA 100 MG/1 ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR KALEM, 2 ADET",
+   "atc": "L04AC24",
+   "etkenler": [
+    "mirikizumab"
+   ],
+   "gerekce": "K81: ilaclardb etkeni ürünle eşleşmiyor; TİTCK KÜB satırı bulunamadı; kaynak: https://www.ema.europa.eu/en/medicines/human/EPAR/omvoh (EMA, resmi: \"Omvoh contains the active substance mirikizumab.\"); https://atcddd.fhi.no/atc_ddd_index/?code=L04AC24 (WHO ATC/DDD, resmi: \"L04AC24 mirikizumab\"); https://www.ilacabak.com/misuvya-100-mg-1-ml-enjeksiyonluk-cozelti-iceren-kullanima-hazir-kalem-2-adet-32230 (ilacabak, ikincil: \"Etkin madde: mirikizumab\"); kullanıcı onayı 2026-11-15 (K81)"
+  },
+  {
+   "barkod": 8699673765235,
+   "ad": "MISUVYA 300 MG/15 ML INFUZYONLUK COZELTI HAZIRLAMAK ICIN KONSANTRE",
+   "atc": "L04AC24",
+   "etkenler": [
+    "mirikizumab"
+   ],
+   "gerekce": "K81: ilaclardb etkeni ürünle eşleşmiyor; TİTCK KÜB satırı bulunamadı; kaynak: https://www.ema.europa.eu/en/medicines/human/EPAR/omvoh (EMA, resmi: \"Omvoh contains the active substance mirikizumab.\"); https://atcddd.fhi.no/atc_ddd_index/?code=L04AC24 (WHO ATC/DDD, resmi: \"L04AC24 mirikizumab\"); https://www.ilacabak.com/misuvya-300-mg-15-ml-infuzyonluk-cozelti-hazirlamak-icin-konsantre-32231 (ilacabak, ikincil: \"Etkin madde: mirikizumab\"); kullanıcı onayı 2026-11-15 (K81)"
+  },
+  {
+   "barkod": 8680199094640,
+   "ad": "RIZOPROL 5 MG 30 FILM TABLET",
+   "atc": "C07AB07",
+   "etkenler": [
+    "bisoprolol fumarat"
+   ],
+   "gerekce": "K81: ilaclardb etkeni ürünle eşleşmiyor; TİTCK KÜB satırı bulunamadı; kaynak: https://atcddd.fhi.no/atc_ddd_index/?code=C07AB07 (WHO ATC/DDD, resmi: \"C07AB07\" bisoprolol); https://ilacabak.com/rizoprol-5-mg-film-kapli-tablet-30-film-tablet-19790 (ilacabak, ikincil: \"5 mg bisoprolol fumarat etkin maddesi barındıran bir ilaçtır\"); kullanıcı onayı 2026-11-15 (K81)"
+  },
+  {
+   "barkod": 8699788699043,
+   "ad": "BIOFLEKS TEOSEL-200 ENJEKTABL SOLUSYONU 100 ML SETLI",
+   "atc": "R03DA04",
+   "etkenler": [
+    "teofilin"
+   ],
+   "gerekce": "K81: ilaclardb etkeni ürünle eşleşmiyor; TİTCK KÜB satırı bulunamadı; kaynak: https://ilacabak.com/biofleks-teosel-200-enjektabl-solusyonu-100-ml-setli-11701 (ilacabak, ikincil: \"Etkin madde: teofilin\"); https://www.ilacrehberi.com/ilac-fiyatlari/8699788699043/ (ilacrehberi, ikincil: \"Teofilin Osel\"); dekstroz (%5 çözücü) etken olarak yazılmaz; kullanıcı onayı 2026-11-15 (K81)"
+  },
+  {
+   "barkod": 8699788693041,
+   "ad": "BIOFLEKS TEOSEL-200 ENJEKTABL SOLUSYONU 100 ML SETSIZ",
+   "atc": "R03DA04",
+   "etkenler": [
+    "teofilin"
+   ],
+   "gerekce": "K81: ilaclardb etkeni ürünle eşleşmiyor; TİTCK KÜB satırı bulunamadı; kaynak: https://ilacabak.com/biofleks-teosel-200-enjektabl-solusyonu-100-ml-setli-11701 (ilacabak, ikincil: \"Etkin madde: teofilin\"; 8699788699043 barkodlu kardeş ürün, bu barkod için kaynakta eşleşme yok); dekstroz (%5 çözücü) etken olarak yazılmaz; kullanıcı onayı 2026-11-15 (K81)"
+  },
+  {
+   "barkod": 8699561340094,
+   "ad": "EKZE-MANT EMULSIYOJEL 30 GR",
+   "atc": "D01AC20",
+   "etkenler": [
+    "mikonazol nitrat",
+    "triamsinolon asetonid"
+   ],
+   "gerekce": "K81: ilaclardb etkeni ürünle eşleşmiyor; TİTCK KÜB satırı bulunamadı; kaynak: https://www.ilacrehberi.com/v/ekzemant-emulsiyojel-a7b8/ (ilacrehberi, ikincil: \"Mikonazol Nitrat + Triamsinolon Asetonid\"); https://ilacabak.com/ekze-mant-0-1-2-emulsiyon-jel-6925 (ilacabak, ikincil: \"mikonazol nitrat + triamsinolon asetonat\"); kaynaklar asetonid/asetonat diye ayrışıyor, Türkçe INN triamsinolon asetonid yazıldı; kullanıcı onayı 2026-11-15 (K81)"
+  },
+  {
+   "barkod": 8699525757685,
+   "ad": "NOROGRIZOVIM 1 MG/ML + 100/100 MG/2 ML IM ENJEKSIYONLUK COZELTI",
+   "atc": "B03BA53",
+   "etkenler": [
+    "hidroksokobalamin",
+    "piridoksin hidroklorür",
+    "tiamin hidroklorür",
+    "lidokain hidroklorür"
+   ],
+   "gerekce": "K81: ilaclardb etkeni (\"KÜB içeriğine bakınız\") ürünle eşleşmiyor; KÜB b-komp-vit_7bf13f5387106cb3.txt: \"Etkin madde: Ampul Tip I Her 1 mL enjeksiyonluk çözeltide; Hidroksokobalamin (B12 vitamini) 1 mg Ampul Tip II Her 2 mL enjeksiyonluk çözeltide; Piridoksin hidroklorür (B6 vitamini) 100 mg Tiamin hidroklorür (B1 vitamini) 100 mg Lidokain hidroklorür 10 mg\"; ATC B03BA53 kalır (WHO \"hydroxocobalamin, combinations\"; KÜB 5.1 A11EA \"Vitamin B-kompleks\" farklı, bu not düşüldü); TİTCK KÜB satırında etkin madde \"B KOMP VİT\"; kaynak: https://www.ilacrehberi.com/v/norogrizovim-1-gr-5-ampul-bc23/ (ilacrehberi, ikincil: ATC B03BA53); kullanıcı onayı 2026-11-15 (K81)"
   }
  ]
 }

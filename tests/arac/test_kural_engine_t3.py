@@ -534,7 +534,7 @@ def test_alerji_k67_alerjen_adi_icermeyen_oge_kural_eksik_atlanmaz(
     assert b.eylem_kumesi == [Eylem.KURAL_EKSIK], repr(metin)
 
 
-@pytest.mark.parametrize("ilac", ["Fucidin", "THIOCILLINE 30 GR DERI POMADI"])
+@pytest.mark.parametrize("ilac", ["Fucidin", "Metrolynx 500"])
 def test_ek4e_k67_tuzlari_kombinasyonlari_sozcugu_gurultu_satira_baglanir(
     taban, okuma_yap, ilac
 ):
