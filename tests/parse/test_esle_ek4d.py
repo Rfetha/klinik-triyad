@@ -14,6 +14,7 @@ from rxlab.sozlesme.ek4d_atc import (
     SinifEslemeTaslagi,
     SinifSatiri,
 )
+from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltmeTablosu
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu, Urun
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
@@ -165,9 +166,20 @@ def test_kural_dosyalari_ek4d_yapraklarinin_tamamini_kapsar():
     )
 
 
+def test_ek4d_atc_4_1_12_dapagliflozin_a10bk01_icerir_k83():
+    baglar = {b.no: b.atc for b in _yukle(Ek4dAtcTablosu, "ek4d_atc.json").baglar}
+    assert "A10BK01" in baglar["4.1.12"]
+    assert "A10BK01" not in baglar["4.1.13"]
+
+
 def test_taslak_onekleri_ilaclardb_atc_kodlarinda_gecer():
     taslak = _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json")
     kodlar = [u.atc for u in _yukle(IlacKimlikTablosu, "ilac_kimlik.json").urunler]
+    # K83: ilaclardb'de olmayan tek etkenli ürünler onaylı elle düzeltmede (K60)
+    kodlar += [
+        d.atc
+        for d in _yukle(IlacDuzeltmeTablosu, "ilac_duzeltme_elle.json").duzeltmeler
+    ]
     for no, satir in taslak.satirlar.items():
         for onek in satir.atc_onekleri:
             assert any(k.startswith(onek) for k in kodlar), (no, onek)
