@@ -137,3 +137,11 @@ Biçim (tezdeki kayıtla aynı):
   - Faz 4 planının 4.1-4.4 adımları olduğu gibi onaylandı. 4.5 (sft_ilk 600, dogrulama 400 veri üretimi), KÜB'e bağlı 2.8 onayları bitene kadar bekler; üretici ve etiketleyici önce yazılır.
   - 4.1'deki "20 not elle okunur" ölçütü: bağımsız ajan 20 notu altla karşılaştırır, kullanıcı rastgele 5 not ve altlarına durakta bakar.
   - 4.4'teki düşünme metni token sınırı llama-server tokenize uç noktasıyla (gerçek Qwen tokenizer) slow test olarak ölçülür. Kart 1.8.
+- **K77** (2026-11-14, kullanıcı) KÜB sonrası 2.8 onayları.
+  - "KÜB farklı" elle tablosuna 452 kayıt eklendi (toplam 624); 65 ürünün etken düzeltmesi `ilac_duzeltme_elle.json`'a yazıldı. Onay ürün grubu grubu, açıklamalı sorularla alındı. Kart 1.2.
+- **K78** (2026-11-14, kullanıcı) Kombinasyon ATC'li ürünler için ayrı muafiyet gerekmedi: denetim `X, combinations` adını bileşen jetonlarıyla zaten kıyaslıyor; muafiyet KÜB denetimini (K71) delerdi. Kod değişmedi.
+- **K79** (2026-11-14, kullanıcı) İlaç olmayan ürünler (ATC V07AY, V04CL) `denetim_dışı/ilac_degil` olur; KÜB kanıtı dışı kalan ve denetlenmeyen ürünler `denetim_dışı/kub_kanit_disi` olur. Denetim dışı ürün onaylı düzeltmesi yoksa kimlik çözülmüş sayılmaz (DEVRET, K64). Kart 1.2.
+- **K80** (2026-11-14, kullanıcı) 80 ürünün etken düzeltmesi (ikinci ajan doğrulamasından sonra) `ilac_duzeltme_elle.json`'a yazıldı; tablo 357 → 426 değil, 437'ye K82 ile tamamlandı.
+- **K81** (2026-11-14, kullanıcı) 11 "KÜB farklı" kaydı ve 7 etken düzeltmesi onaylandı; Forziga ve THIOCILLINE uçtan uca testleri eklendi.
+- **K82** (2026-11-15, kullanıcı) 11 D01AC20 ürünün etken düzeltmesi onaylı. "Polietilen glikol 3350" adı makrogol sinonimi olur (GOLYTELY, PEGDIN tutarlı). WHO adı sınıf sözcüğü ("imidazoles", "corticosteroids") olan ürünler onaysız sayılmaz ama tutarlı da sayılmaz; sınıf üyesi eklemesi ayrı karardır.
+- **K83** (2026-11-15, kullanıcı) EK-4/D 4.1.12 (kalp yetmezliği, dapagliflozin) düğümü A10BK01'e de eşlenir (`kural/sinif_esleme_ek4d.json`, yöntem `elle`); A10BD15 geriye dönük uyum için kalır. Forziga ONAYLA verir, xfail kalktı. 3.24 düğümü aynı kök nedenle hâlâ yalnız A10BD15 (Kart 1.1).
