@@ -315,6 +315,58 @@ SINONIMLER = (
     (r"balik yagi", "eikozapentaenoik"),
     # WHO A06AD65 macrogol, combinations ↔ ilaclardb/KÜB "polietilen glikol 3350" (makrogol = polietilen glikol)
     (r"polietilen glikol 3350", "macrogol"),
+    # K90 (K88 onayı; bağımsız doğrulama dogrulama-sinonim-106): TR yazım/ad farkı ↔ WHO adı, aynı bileşik
+    # WHO A11CC05 colecalciferol ↔ vitamin D3
+    (r"\bvitamin d ?3\b", "kolekalsiferol"),
+    # WHO R05CA12 hederae helicis folium ↔ Hedera helix yaprak ekstresi
+    (r"hedera helix", "hederae helicis folium"),
+    # WHO D06BB10 imiquimod ↔ imikimod
+    (r"imikimod", "imiquimod"),
+    # WHO H03AA03 levothyroxine and liothyronine ↔ L-tiroksin; sınırsız "tiroksin" levotiroksin'i bozar
+    (r"\btiroksin\b", "levothyroxine"),
+    # WHO M03AX01 botulinum toxin ↔ Clostridium botulinum tip A toksin / botulinum toksini
+    (r"clostridium botulinum tip a toksin\w*|botulinum toksini", "botulinum toxin"),
+    # WHO B03BA01 cyanocobalamin ↔ vitamin B12
+    (r"vit b12|vitamin b12|b12 vitamini", "siyanokobalamin"),
+    # WHO L01FG02 ramucirumab ↔ ramisirumab (TİTCK yazımı)
+    (r"ramisirumab", "ramucirumab"),
+    # WHO L01DB02 daunorubicin ↔ daunorubusin (TİTCK yazımı)
+    (r"daunorubusin", "daunorubicin"),
+    # WHO N05CM18 dexmedetomidine ↔ deksmetomidin/deksmedetomidin
+    (r"deksmetomidin|deksmedetomidin", "dexmedetomidine"),
+    # WHO D07AB01 clobetasone ↔ klobetazon 17-bütirat; dar çift: butirat tuz listesine eklenmez (D07AB02 ayrımı)
+    (r"klobetazon 17 butirat", "clobetasone"),
+    # WHO B03AB09 ferric proteinsuccinylate ↔ demir proteinsüksinilat; "demir" genel ferric yapılmaz
+    (r"demir proteinsuksinilat", "ferric proteinsuccinylate"),
+    # WHO B03AB05/B03AD04 ferric oxide polymaltose complexes ↔ demir (III) hidroksit polimaltoz kompleksi
+    (r"ferric oxide polymaltose complexes", "ferric oxide"),
+    # WHO S01BA07 fluorometholone ↔ florometalon/florometolon
+    (r"florometalon|florometolon", "fluorometholone"),
+    # WHO M05BB03 alendronic acid and colecalciferol ↔ ilaclardb yazım hatası "Kalekalsiferol"
+    (r"kalekalsiferol", "kolekalsiferol"),
+    # WHO B03AE01 iron, vitamin b12 and folic acid ↔ demir; sınırlı: "dem\w+ iii" önce işler
+    (r"\bdemir\b", "iron"),
+    # WHO J06BB01 anti-D (rh) immunoglobulin ↔ anti-D immünoglobulini
+    (r"anti d immunoglobulini", "anti d rh immunoglobulin"),
+    # WHO C10AB11 choline fenofibrate ↔ fenofibrik asit (kolin tuzu, aynı aktif kısım)
+    (r"kolin fenofibrat|choline fenofibrate", "fenofibrik asit"),
+    # WHO V08AD01 ethyl esters of iodised fatty acids ↔ iyodize yağ asitleri etil esterleri
+    (r"iyodize yag asitleri etil esterleri", "ethyl esters of iodised fatty acids"),
+    # WHO J01AA02 doxycycline ↔ ilaclardb/TİTCK yazım hatası "Doksisilin"
+    (r"doksisilin", "doxycycline"),
+    # WHO D01AC11 oxiconazole ↔ oksinazol/oksikonazol
+    (r"oksinazol|oksikonazol", "oxiconazole"),
+    # WHO R05CB13 dornase alfa (desoxyribonuclease) ↔ dornaz alfa; parantez aynı enzimin adı
+    (r"dornaz alfa", "dornase alfa"),
+    (r"desoxyribonuclease", ""),
+    # WHO N01BB03 mepivacaine ↔ mepivakin/mepivakain
+    (r"mepivakin|mepivakain", "mepivacaine"),
+    # WHO B02BA01 phytomenadione ↔ vitamin K1 / fitomenadion
+    (r"vitamin k ?1|k1 vitamini|fitomenadion", "phytomenadione"),
+    # WHO J07AM01 tetanus toxoid ↔ TİTCK adsorbe niteleyicisi; dar: antasit alüminyum hidroksitine dokunmaz
+    (r"aluminyum hidroksite adsorbe", ""),
+    # WHO A16AX01 thioctic acid ↔ alfa lipoik asit
+    (r"tioktik|alfa lipoik", "thioctic"),
 )
 # fmt: on
 

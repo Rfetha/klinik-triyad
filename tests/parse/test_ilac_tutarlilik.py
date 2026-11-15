@@ -585,9 +585,8 @@ def test_siniflandir_sistematik_yazim_farki_tutarli(etkenler, who):
 @pytest.mark.parametrize(
     ("etkenler", "who"),
     [
+        # Kalekalsiferol ve Imikimod K90'da (K88 onayı) onaylı sinonim oldu
         (["Fampiridin"], "fampridine"),  # gerçek yazım hatası (veri düzeltmesi)
-        (["Kalekalsiferol"], "colecalciferol"),
-        (["Imikimod"], "imiquimod"),
         (["Temozolamid"], "temozolomide"),
         (["Levotiroksin"], "thyroxine"),  # farklı madde
         (["Trokserutin"], "oxerutin"),
@@ -953,3 +952,59 @@ def test_denetle_k85_v06_besin_urunu_ilac_degil_ilac_atc_si_etkilenmez():
         (1, "ilac_degil"),
         (2, "ilac_degil"),
     }
+
+
+# K90: bağımsız doğrulanmış TR↔WHO sinonim çiftleri (etkenler, WHO adı, TİTCK etkenleri)
+@pytest.mark.parametrize(
+    ("etkenler", "who", "titck"),
+    [
+        (["Kolekalsiferol (vitamin D3)"], "colecalciferol", ["VİTAMİN D3"]),
+        (["Kurutulmuş Hedera Helix L. Yaprak Ekstresi (4-8:1)"], "hederae helicis folium", []),
+        (["Imikimod"], "imiquimod", []),
+        (["L-triiodotironin sodyum(T3)", "L-tiroksin sodyum(T4)"], "combinations of levothyroxine and liothyronine", []),
+        (["Clostridium botulinum tip A toksin-hemaglutinin kompleksi"], "botulinum toxin", []),
+        (["Siyanokobalamin (vit. B12)"], "cyanocobalamin", ["B12 VİTAMİNİ"]),
+        (["Ramisirumab"], "ramucirumab", []),
+        (["Daunorubusin Hidroklorür"], "daunorubicin", []),
+        (["Deksmetomidin Hidroklorür"], "dexmedetomidine", []),
+        (["Klobetazon 17-bütirat"], "clobetasone", []),
+        (["Demir proteinsüksinilat"], "ferric proteinsuccinylate", []),
+        (["Demir III hidroksit polimaltoz kompleksi", "folik asit"], "ferric oxide polymaltose complexes and folic acid", []),
+        (["Florometalon Asetat"], "fluorometholone", []),
+        (["Alendronat Monosodyum Trihidrat", "Kalekalsiferol"], "alendronic acid and colecalciferol", []),
+        (["demir", "vitamin B12 ve folik asit"], "iron, vitamin b12 and folic acid", []),
+        (["İnsan Anti-d İmmunoglobulini"], "anti-d (rh) immunoglobulin", []),
+        (["Fenofibrik Asit"], "choline fenofibrate", []),
+        (["Iyodize Yağ Asitleri Etil Esterleri"], "ethyl esters of iodised fatty acids", []),
+        (["Doksisilin"], "doxycycline", []),
+        (["Oksinazol nitrat"], "oxiconazole", []),
+        (["Dornaz alfa"], "dornase alfa (desoxyribonuclease)", []),
+        (["Mepivakin Hidroklorür"], "mepivacaine", []),
+        (["Vitamin K1 (fitomenadion)"], "phytomenadione", []),
+        (["aritilmiş tetanoz toksoidi (alüminyum hidroksite adsorbe)"], "tetanus toxoid", []),
+        (["Alfa Lipoik Asit (tioktik Asit)"], "thioctic acid", []),
+    ],
+)  # fmt: skip
+def test_karar_k90_dogrulanmis_sinonim_tutarli(etkenler, who, titck):
+    assert karar(etkenler, who, titck)[0] == "tutarli"
+
+
+def test_jetonlar_k90_levotiroksin_tiroksin_sinonimiyle_bozulmaz():
+    assert jetonlar("Levotiroksin sodyum") == jetonlar("levothyroxine")
+
+
+def test_karar_k90_alumunyum_magnezyum_hidroksit_antasit_tutarli_kalir():
+    etkenler = ["Alüminyum hidroksit", "Magnezyum hidroksit"]
+    who = "aluminium hydroxide and magnesium hydroxide"
+    assert karar(etkenler, who, [])[0] == "tutarli"
+
+
+@pytest.mark.parametrize(
+    ("etkenler", "who"),
+    [
+        (["Hidroksokobalamin"], "cyanocobalamin"),
+        (["Metformin"], "iron"),
+    ],
+)
+def test_karar_k90_dar_sinonim_baska_etkeni_tutarli_yapmaz(etkenler, who):
+    assert karar(etkenler, who, [])[0] != "tutarli"
