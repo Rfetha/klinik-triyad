@@ -65,8 +65,8 @@ def test_oku_dipnotlu_hucre_ana_sayiyi_dondurur(satirlar):
 
 
 @gercek_veri
-def test_tablo_uret_gecerlilik_son_k46_tarihidir():
-    assert str(tablo_uret().ust.gecerlilik_son) == "2026-12-31"
+def test_tablo_uret_gecerlilik_son_k52_guncel_tabloda_bostur():
+    assert tablo_uret().ust.gecerlilik_son is None
 
 
 def _sinir(durum, s=None, r=None):

@@ -103,7 +103,7 @@ def tablo_uret(xlsx: Path = XLSX) -> EucastTablosu:
         tablo="eucast",
         kaynak="EUCAST Breakpoint Tables v16.1 (K46); kaynak/eucast/KAYNAK.txt",
         kural_surum_tarihi=date(2026, 6, 24),
-        gecerlilik_son=date(2026, 12, 31),
+        gecerlilik_son=None,
     )
     return EucastTablosu(ust=ust, siniri=oku(xlsx))
 

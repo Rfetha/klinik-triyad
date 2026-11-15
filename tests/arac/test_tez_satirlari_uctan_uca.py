@@ -176,7 +176,7 @@ def test_t2_na_dusuk_isaret_var_lab_bulgusu_yok(taban, okuma_yap):
 def _antibiyogram_okuma(okuma_yap, ilac, *sonuclar):
     # Plandan sapma: karar yalnız ANTIBIYOGRAM bulgularından verilir (_karar); fikstürde
     # siprofloksasin KÜB'ü yok, BOBREK KURAL_EKSIK ve EK4D tani_icd10 eksiği sonucu bulandırır.
-    # recete_tarihi: EUCAST tablosunun geçerlilik sonu (2026-12-31) K52 ile denetlenir
+    # recete_tarihi: EUCAST tablosu güncel (gecerlilik_son boş, K52); geçerlilik penceresi içinde kalır
     kultur = KulturSonucu(
         etken="E. coli", numune="idrar",
         antibiyogram=[

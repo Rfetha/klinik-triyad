@@ -5,6 +5,7 @@ nitrofurantoin J01XE01). EUCAST v16.1 Enterobacterales: nitrofurantoin E. coli S
 (xlsx satır 151, kaynaktan doğrulandı).
 """
 
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -180,6 +181,9 @@ def test_calistir_kulturlu_okuma_yorumlari_ve_kaynaklari_doldurur(taban, okuma_y
 def test_calistir_eucast_gecerlilik_sonrasi_recete_kapsam_disi_yalniz_kulturluyse(
     taban, okuma_yap
 ):
+    # Güncel tabloda geçerlilik sonu boş (K52); biten tablo fikstür olarak yerelde kurulur
+    ust = taban.eucast.ust.model_copy(update={"gecerlilik_son": date(2026, 12, 31)})
+    taban = replace(taban, eucast=taban.eucast.model_copy(update={"ust": ust}))
     kultur = _kultur(("siprofloksasin", "R", None))
     kulturlu = calistir(
         okuma_yap([CIPRO], kultur=kultur, recete_tarihi=date(2027, 1, 1)), taban
