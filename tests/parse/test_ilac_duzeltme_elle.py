@@ -22,6 +22,13 @@ K77_SUPHELI = {
 ONAY_K80 = "kullanıcı onayı 2026-11-15 (K80)"
 ONAY_K81 = "kullanıcı onayı 2026-11-15 (K81)"
 ONAY_K82 = "kullanıcı onayı 2026-11-15 (K82)"
+ONAY_K88 = "kullanıcı onayı 2026-11-15 (K88)"
+K88_MEVCUT = 7  # BENPAIN x2, BIOFLEKS DEKSTRAN x2, TANFLEX x2, TANTUM VERDE: önceden tabloda
+K88_ORNEK = {
+    8680199610277: ["travoprost"],  # TRAVOCOM
+    8699569900061: ["tiokonazol", "tinidazol", "lidokain"],  # TRIVAG (KÜB: lidokain baz)
+    8699622380106: ["lidokain hidroklorür"],  # LOKALEN
+}
 K82_IZOKONAZOL = {  # 10 ürün: izokonazol nitrat + diflukortolon valerat; ATC D01AC20 kalır
     8680131752447, 8680760350014, 8680771491065, 8699514350194, 8699525350015,
     8699566355901, 8699569350040, 8699690350094, 8699772350073, 8699792353818,
@@ -138,11 +145,12 @@ def test_ilac_duzeltme_elle_k77_65_kayit_kub_alintili_atc_ayni_ayra_yok():
         and ONAY_K80 not in d.gerekce
         and ONAY_K81 not in d.gerekce
         and ONAY_K82 not in d.gerekce
+        and ONAY_K88 not in d.gerekce
     }
     assert len(k77) == 65
     assert len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80) + len(K81_ETKEN) + len(
         K82
-    )
+    ) + (44 - K88_MEVCUT)
     assert AYRA_8 not in {d.barkod for d in _duzeltme().duzeltmeler}
     assert not any("bekliyor" in d.gerekce for d in k77.values())
     assert all(
@@ -168,6 +176,7 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_ya_da_k81_onayi_tasir():
         or ONAY_K80 in d.gerekce
         or ONAY_K81 in d.gerekce
         or ONAY_K82 in d.gerekce
+        or ONAY_K88 in d.gerekce
         for d in t.duzeltmeler
     )
 
@@ -407,3 +416,17 @@ def test_ilac_duzeltme_elle_k82_11_d01ac20_etken_duzeltmesi_atc_ayni_kub_alintil
     assert all(".txt" in d[b].gerekce and "Etkin madde" in d[b].gerekce for b in K82)
     assert not any("bekliyor" in d[b].gerekce for b in K82)
     assert 8699561340094 in d and ONAY_K81 in d[8699561340094].gerekce  # EKZE-MANT K81
+
+
+def test_ilac_duzeltme_elle_k88_37_yeni_kayit_kub_alintili_atc_ayni_klogel_a_yok():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    k88 = {b for b, x in d.items() if ONAY_K88 in x.gerekce}
+    assert len(k88) == 44 - K88_MEVCUT
+    assert all(d[b].atc == kimlik[b]["atc"] for b in k88)
+    assert all(".txt" in d[b].gerekce and "K88" in d[b].gerekce for b in k88)
+    assert 8680881155192 not in d  # KLOGEL-A 75/75: DOĞRULANAMADI
+    assert {b: d[b].etkenler for b in K88_ORNEK} == K88_ORNEK
+    deposilin = [x for x in d.values() if x.ad.startswith("DEPOSILIN")]
+    assert len(deposilin) == 2
+    assert all(x.etkenler == ["benzatin benzilpenisilin"] for x in deposilin)
