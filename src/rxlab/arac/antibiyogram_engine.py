@@ -37,14 +37,20 @@ _KANONIK = {
 _KAYNAK = (
     "kural/eucast.json, kural/eucast_ad_esleme.json, kural/spektrum_tablosu.json (K40)"
 )
+_ANTIBIYOTIK_ATC = ("J01", "J04AB")
 _KAYNAK_ERP = "kural/beklenen_direnc_elle.json (EUCAST ERP v1.2, K40)"
 
 
 class _Olcum(NamedTuple):
-    kategori: Kategori
-    kaynak: Literal["kultur", "mic"]
+    """kategori None: MIC var ama EUCAST satırı tek kategoriye varmıyor (kaynak test_edilmedi)."""
+
+    kategori: Kategori | None
+    kaynak: Literal["kultur", "mic", "test_edilmedi"]
     mic: float | None
     sinir: MicSinir | None
+
+
+_AGIRLIK = {"S": 0, "I": 1, "R": 2}
 
 
 def _adlar(e: AdEsleme) -> frozenset[str]:
@@ -57,7 +63,10 @@ def _adlar(e: AdEsleme) -> frozenset[str]:
 def _sinir_kategori(
     taban: KuralTabani, etken: str, esleme: AdEsleme, mic: float
 ) -> tuple[Kategori, MicSinir | None] | None:
-    """Tek bir kategoriye varan sınır satırlarından; belirsizse (satır yok ya da farklı sonuç) None.
+    """Tek bir kategoriye varan sınır satırlarından; belirsizse None.
+
+    Belirsiz: ilgili satır yok, satırlardan biri sayısal değil (parantez/IE/not) ya da
+    sayısal satırlar farklı kategori veriyor (endikasyon belli değil).
 
     shortcut: türe özgü satır kapsamın son ", " sonrasından okunur; parantez içi virgül
     (N.meningitidis gibi) yanlış dışlar, bu etkenler _SAYFA'da yok; eklenirken gözden geçir.
@@ -66,9 +75,10 @@ def _sinir_kategori(
     adaylar = [
         s for s in taban.eucast.siniri
         if s.sayfa == _SAYFA.get(etken) and s.antibiyotik == esleme.eucast_ad
-        and s.durum == "sayisal"
         and ("," not in s.kapsam or kisa in s.kapsam.rpartition(",")[2])
     ]  # fmt: skip
+    if not adaylar or any(s.durum != "sayisal" for s in adaylar):
+        return None
     kategoriler = {s.sinif(mic) for s in adaylar}
     if len(kategoriler) != 1:
         return None
@@ -78,15 +88,26 @@ def _sinir_kategori(
 def _olcum(
     taban: KuralTabani, kultur: KulturSonucu, etken: str, esleme: AdEsleme
 ) -> _Olcum | None:
-    """Kültürde yazılı kategori, yoksa MIC'in EUCAST çevirisi; ikisi de yoksa None (test edilmedi)."""
+    """Aynı ilaç için birden çok satırda en ağır kategori (R > I > S). Kültürde yazılı kategori,
+    yoksa MIC'in EUCAST çevirisi; MIC çevrilemezse kategori None; satır yoksa None (test edilmedi)."""
+    olcumler = []
     for a in kultur.antibiyogram:
         if normalize_ad(a.antibiyotik) not in _adlar(esleme):
             continue
         if a.sonuc is not None:
-            return _Olcum(a.sonuc, "kultur", a.mic, None)
-        if a.mic is not None and (c := _sinir_kategori(taban, etken, esleme, a.mic)):
-            return _Olcum(c[0], "mic", a.mic, c[1])
-    return None
+            olcumler.append(_Olcum(a.sonuc, "kultur", a.mic, None))
+        elif a.mic is not None:
+            c = _sinir_kategori(taban, etken, esleme, a.mic)
+            olcumler.append(
+                _Olcum(c[0], "mic", a.mic, c[1])
+                if c
+                else _Olcum(None, "test_edilmedi", a.mic, None)
+            )
+    # Why: belirsiz (None) satır kesin kategoriyle birlikteyse kesin olan en az o kadar ağır sayılır
+    kesin = [o for o in olcumler if o.kategori]
+    if kesin:
+        return max(kesin, key=lambda o: _AGIRLIK[o.kategori])
+    return olcumler[0] if olcumler else None
 
 
 def _daha_dar_duyarli(
@@ -138,11 +159,19 @@ def _yorum(
     )  # fmt: skip
 
 
+def _kural_eksik(c: Cozum, etken: str, neden: str) -> Bulgu:
+    return _bulgu(c, etken, neden, _KAYNAK, [Eylem.KURAL_EKSIK], [])
+
+
 def _ilac(
     taban: KuralTabani, kultur: KulturSonucu, etken: str, c: Cozum
-) -> tuple[EucastYorumu, Bulgu | None] | None:
-    if c.atc is None:
-        return None
+) -> tuple[EucastYorumu | None, list[Bulgu]]:
+    if c.atc is None or not c.atc.startswith(_ANTIBIYOTIK_ATC):
+        return None, []
+    ek = []
+    if etken not in _SAYFA:
+        # Why: K58 liste dışı etken: doğal direnç ve de-eskalasyon denetlenemedi, sessiz geçilmez
+        ek.append(_kural_eksik(c, etken, "etken EUCAST tablolarında tanımlı değil"))
     if _beklenen_direnc_mi(taban, etken, c.atc):
         bulgu = _bulgu(
             c,
@@ -152,47 +181,53 @@ def _ilac(
             [Eylem.KONTRENDIKASYON],
             [],
         )
-        return _yorum(etken, c, "R", "beklenen_direnc", []), bulgu
+        return _yorum(etken, c, "R", "beklenen_direnc", []), [bulgu, *ek]
     esleme = next((e for e in taban.eucast_ad_esleme.esleme if e.atc == c.atc), None)
     if esleme is None:
-        return None
+        return None, [
+            *ek,
+            _kural_eksik(c, etken, "antibiyotik EUCAST ad eşlemesinde yok"),
+        ]
     dar = _daha_dar_duyarli(taban, kultur, etken, c.ad)
     olcum = _olcum(taban, kultur, etken, esleme)
-    if olcum is None:
-        # Why: test edilmemiş; S, I ve R denenir (değişmezlik b), karar kümesi belirsiz kalır
-        kume, eksik = eylem_kumesi(
+    if olcum is None or olcum.kategori is None:
+        # Why: test edilmemiş ya da MIC çevrilemedi; S, I ve R denenir (değişmezlik b)
+        eksik = "kultur" if olcum is None else "endikasyon"
+        kume, belirsiz = eylem_kumesi(
             {"kategori": ("S", "I", "R")}, lambda kategori: _eylem(kategori, dar)
         )
-        bulgu = _bulgu(
-            c,
-            etken,
-            "kültürde test edilmedi",
-            _KAYNAK,
-            kume,
-            ["kultur"] if eksik else [],
+        neden = (
+            "kültürde test edilmedi"
+            if olcum is None
+            else f"MIC {olcum.mic} EUCAST'te tek kategoriye çevrilemedi"
         )
-        return _yorum(etken, c, None, "test_edilmedi", dar), bulgu
+        bulgu = _bulgu(c, etken, neden, _KAYNAK, kume, [eksik] if belirsiz else [])
+        return _yorum(etken, c, None, "test_edilmedi", dar, olcum), [bulgu, *ek]
     yorum = _yorum(etken, c, olcum.kategori, olcum.kaynak, dar, olcum)
     eylem = _eylem(olcum.kategori, dar)
     if eylem is Eylem.UYGUN:
-        return yorum, None
-    return yorum, _bulgu(
-        c, etken, f"{olcum.kategori} ({olcum.kaynak})", _KAYNAK, [eylem], []
-    )
+        return yorum, ek
+    return yorum, [
+        _bulgu(c, etken, f"{olcum.kategori} ({olcum.kaynak})", _KAYNAK, [eylem], []),
+        *ek,
+    ]
 
 
 def antibiyogram_bulgulari(
     taban: KuralTabani, okuma: Okuma, cozumler: list[Cozum]
 ) -> tuple[list[EucastYorumu], list[Bulgu]]:
-    """Kültürdeki her etken × reçetedeki her antibiyotik. Kültür yoksa boş.
+    """Kültürdeki her etken × reçetedeki her antibiyotik (ATC J01, J04AB). Kültür yoksa boş.
 
-    Etkenin beklenen doğal direnci, kültürde yazılandan önce gelir (R sayılır).
+    Etkenin beklenen doğal direnci, kültürde yazılandan önce gelir (R sayılır). Kural bulunamayan
+    durumlar KURAL_EKSIK bulgusudur, sessiz atlanmaz.
     """
     sonuclar = [
-        s
+        _ilac(taban, kultur, etken, c)
         for kultur in okuma.kultur or []
         for etken in [_KANONIK.get(normalize_ad(kultur.etken), kultur.etken.strip())]
         for c in cozumler
-        if (s := _ilac(taban, kultur, etken, c)) is not None
     ]
-    return [y for y, _ in sonuclar], [b for _, b in sonuclar if b is not None]
+    return (
+        [y for y, _ in sonuclar if y is not None],
+        [b for _, bs in sonuclar for b in bs],
+    )

@@ -7,6 +7,8 @@ nitrofurantoin J01XE01). EUCAST v16.1 Enterobacterales: nitrofurantoin E. coli S
 
 from datetime import date
 
+import pytest
+
 from rxlab.arac.antibiyogram_engine import antibiyogram_bulgulari
 from rxlab.arac.arac_cikti import calistir
 from rxlab.dogrulayici import karar_ver
@@ -150,7 +152,11 @@ def test_antibiyogram_bilinmeyen_etken_yazili_kategoriyle_calisir(taban, okuma_y
         _kultur(("siprofloksasin", "R", None), etken="Citrobacter freundii"),
     )  # fmt: skip
     assert yorumlar[0].etken == "Citrobacter freundii"
-    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+    # KURAL_EKSIK: etken tabloda tanımlı değil, doğal direnç/UYAR denetlenemedi
+    assert [b.eylem_kumesi for b in bulgular] == [
+        [Eylem.KONTRENDIKASYON],
+        [Eylem.KURAL_EKSIK],
+    ]
 
 
 def test_antibiyogram_antibiyotik_olmayan_ilac_yok_sayilir(taban, okuma_yap):
@@ -182,3 +188,77 @@ def test_calistir_eucast_gecerlilik_sonrasi_recete_kapsam_disi_yalniz_kulturluys
     kapsam = lambda c: [b.kural for b in c.bulgular if b.kontrol is KontrolTuru.KAPSAM]
     assert any("eucast" in k for k in kapsam(kulturlu))
     assert not any("eucast" in k for k in kapsam(kultursuz))
+
+
+# --- inceleme düzeltmeleri (fail-open kapatıldı) ---
+@pytest.mark.parametrize("sira", [("S", "R"), ("R", "S"), ("S", "I"), ("I", "S")])
+def test_antibiyogram_yinelenen_satir_en_kotu_kategori_kazanir(taban, okuma_yap, sira):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO],
+        _kultur(*[("siprofloksasin", k, None) for k in sira]),
+    )  # fmt: skip
+    en_kotu = "R" if "R" in sira else "I"
+    assert yorumlar[0].kategori == en_kotu
+    assert [b.eylem_kumesi for b in bulgular] == [
+        [Eylem.KONTRENDIKASYON if en_kotu == "R" else Eylem.DOZ_SINIRI]
+    ]
+
+
+@pytest.mark.parametrize(
+    "ilac, ab, mic",
+    [
+        (("Amikozit", 500, 1), "amikacin", 4.0),  # sistemik satır parantezli (ECOFF)
+        (CIPRO, "siprofloksasin", 0.25),  # menenjit satırı farklı kategori verir
+    ],
+)
+def test_antibiyogram_mic_belirsiz_satir_kategori_cikarilmaz_endikasyon_sorulur(
+    taban, okuma_yap, ilac, ab, mic
+):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [ilac], _kultur((ab, None, mic))
+    )
+    assert [(y.kategori, y.kaynak, y.mic) for y in yorumlar] == [
+        (None, "test_edilmedi", mic)
+    ]
+    (b,) = bulgular
+    assert b.eksik_alanlar == ["endikasyon"]
+    assert karar_ver(bulgular).etiket is KararEtiketi.SOR
+
+
+def _kural_eksik(bulgular):
+    return [b for b in bulgular if b.eylem_kumesi == [Eylem.KURAL_EKSIK]]
+
+
+def test_antibiyogram_etken_taninmiyor_kural_eksik_bulgusu_de_uretilir(
+    taban, okuma_yap
+):
+    _, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO],
+        _kultur(("siprofloksasin", "S", None), etken="Citrobacter freundii"),
+    )  # fmt: skip
+    assert len(_kural_eksik(bulgular)) == 1
+    assert karar_ver(bulgular).etiket is KararEtiketi.DEVRET
+
+
+def test_antibiyogram_tanimli_etken_kural_eksik_uretmez(taban, okuma_yap):
+    _, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO], _kultur(("siprofloksasin", "R", None))
+    )
+    assert _kural_eksik(bulgular) == []
+
+
+def test_antibiyogram_antibiyotik_eslemede_yok_kulturluyse_kural_eksik(
+    taban, okuma_yap
+):
+    # J01CE02 (fenoksimetilpenisilin) eucast_ad_esleme'de yok
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [("Fenopen", 1200000, 2)], _kultur(("siprofloksasin", "R", None))
+    )  # fmt: skip
+    assert yorumlar == [] and len(_kural_eksik(bulgular)) == 1
+
+
+def test_antibiyogram_antibiyotik_eslemede_yok_kultursuzse_bulgu_yok(taban, okuma_yap):
+    assert _calistir_motor(taban, okuma_yap, [("Fenopen", 1200000, 2)], None) == (
+        [],
+        [],
+    )
