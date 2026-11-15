@@ -15,9 +15,9 @@ def test_main_semasiz_dosya_hata_kodu_1(tmp_path, capsys):
 
 
 def test_main_gecersiz_belge_hata_kodu_1(tmp_path, capsys):
-    _yaz(tmp_path, "ilac_kimlik.json", {"yanlis": 1})
+    _yaz(tmp_path, "ilac_ilaclardb_ham.json", {"yanlis": 1})
     assert main([str(tmp_path)]) == 1
-    assert "HATA ilac_kimlik.json" in capsys.readouterr().out
+    assert "HATA ilac_ilaclardb_ham.json" in capsys.readouterr().out
 
 
 def test_main_elle_girdi_atla_olarak_raporlanir(tmp_path, capsys):

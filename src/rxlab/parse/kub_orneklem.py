@@ -77,7 +77,7 @@ def _aday(urun: dict) -> str:
 
 
 def uret() -> dict:
-    kimlik = json.loads(Path("kural/ilac_kimlik.json").read_text(encoding="utf-8"))
+    kimlik = json.loads(Path("kural/ilac_ilaclardb_ham.json").read_text(encoding="utf-8"))
     who = json.loads(Path("kural/atc_who.json").read_text(encoding="utf-8"))
     adlar = who["adlar"]
     liste = json.loads(

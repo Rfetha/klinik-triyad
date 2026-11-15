@@ -3,7 +3,7 @@
 Karşılaştırma jeton kümesi üzerindedir: WHO adındaki her içerik jetonu, ürünün etken
 adlarındaki bir jetonla (harf denklikleri uygulanmış biçimde) eşleşmelidir. Tek etkenli ve
 kombinasyon ürünlerinde aynı kural işler; kombinasyonda eksik jeton `kismi_eslesme` (belirsiz) verir.
-Kullanım: python -I -m rxlab.parse.ilac_tutarlilik [ilac_kimlik.json] [atc_who.json] [titck liste.json] [cikti.json]
+Kullanım: python -I -m rxlab.parse.ilac_tutarlilik [ilac_ilaclardb_ham.json] [atc_who.json] [titck liste.json] [cikti.json]
 """
 
 import json
@@ -799,7 +799,7 @@ def denetle(
             )  # fmt: skip
     ust = TabloUstVeri(
         tablo="ilac_tutarlilik",
-        kaynak="ilac_kimlik.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
+        kaynak="ilac_ilaclardb_ham.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
         kural_surum_tarihi=bugun or date.today(),
         gecerlilik_son=None,
     )
@@ -823,10 +823,10 @@ def denetle(
 if __name__ == "__main__":
     k, w, t, c = (sys.argv[1:] + [None] * 4)[:4]
     k, w, t, c = (
-        k or "kural/ilac_kimlik.json",
+        k or "kural/ilac_ilaclardb_ham.json",
         w or "kural/atc_who.json",
         t or "kaynak/kub/titck_liste/liste.json",
-        c or "kural/ilac_tutarlilik.json",
+        c or "kural/ilac_tutarlilik_denetim.json",
     )
     kub_dizini = Path("kaynak/kub")
     kub = None
@@ -844,7 +844,7 @@ if __name__ == "__main__":
             )
         ]
         kub = KubKaynagi(manifestler, kub_dizini / "txt")
-    elle_yolu = Path("kural/ilac_kub_farkli_elle.json")
+    elle_yolu = Path("kural/ilac_kub_farkli_onayli.json")
     kub_elle = (
         {
             x.barkod: x

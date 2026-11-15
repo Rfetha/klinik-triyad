@@ -701,7 +701,7 @@ def test_alerji_k71_nsaii_ayni_etken_kontrendikasyon_m01a_baska_etken_uyar(
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [ilac]) == beklenen
 
 
-# K72: tanınan ama ATC'si belirlenemeyen alerjen sessiz geçmez (gerçek kural/ilac_kimlik.json)
+# K72: tanınan ama ATC'si belirlenemeyen alerjen sessiz geçmez (gerçek kural/ilac_ilaclardb_ham.json)
 @pytest.mark.parametrize("alerji", ["sefoperazon", "ketorolak trometamin"])
 def test_alerji_k72_atc_siz_taninan_etken_ilac_basina_kural_eksik(
     taban, okuma_yap, alerji
@@ -762,7 +762,7 @@ def test_alerji_k72_ilacin_kub_asiri_duyarlilik_listesi_ilac_disi_atlamadan_once
     ) == [[Eylem.KONTRENDIKASYON]]
 
 
-# K73: gerçek ürün adları ve gerçek kimlik tablosu (kural/ilac_kimlik.json)
+# K73: gerçek ürün adları ve gerçek kimlik tablosu (kural/ilac_ilaclardb_ham.json)
 def _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac):
     o = okuma_yap([(ilac, 100, 1)], alerjiler=[alerji])
     return [b.eylem_kumesi for b in ke.alerji_bulgulari(taban, o, _c(taban, o))]

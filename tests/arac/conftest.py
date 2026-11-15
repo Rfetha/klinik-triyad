@@ -18,7 +18,7 @@ _BOS = {
 @pytest.fixture(scope="session")
 def kimlik_tablosu() -> IlacKimlikTablosu:
     return IlacKimlikTablosu.model_validate_json(
-        (KOK / "kural" / "ilac_kimlik.json").read_bytes()
+        (KOK / "kural" / "ilac_ilaclardb_ham.json").read_bytes()
     )
 
 

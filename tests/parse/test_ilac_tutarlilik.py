@@ -791,7 +791,7 @@ def test_kanonik_son_d_t_gerekli_koklerde_esitler(a, b):
 def _sozcuk_dagarcigi():
     """(WHO sözcükleri, ilaclardb + TİTCK sözcükleri); TİTCK listesi git dışıdır, yoksa atlanır."""
     who = json.loads(Path("kural/atc_who.json").read_text(encoding="utf-8"))["adlar"]
-    kimlik = json.loads(Path("kural/ilac_kimlik.json").read_text(encoding="utf-8"))
+    kimlik = json.loads(Path("kural/ilac_ilaclardb_ham.json").read_text(encoding="utf-8"))
     metinler = [e for u in kimlik["urunler"] for e in u["etkenler"]]
     yol = Path("kaynak/kub/titck_liste/liste.json")
     if yol.exists():

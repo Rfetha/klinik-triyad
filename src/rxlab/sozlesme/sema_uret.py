@@ -37,7 +37,7 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "kub": KubTablosu,
     "kural_tablo": TabloUstVeri,
     "arac_cikti": AracCiktisi,
-    "ilac_kimlik": IlacKimlikTablosu,
+    "ilac_ilaclardb_ham": IlacKimlikTablosu,
     "ek4d": Ek4dTablosu,
     "ek4d_atc": Ek4dAtcTablosu,
     "ek4d_eslesmeyen": Ek4dEslesmeyenTablosu,
@@ -50,9 +50,9 @@ SEMALAR: dict[str, type[BaseModel]] = {
     "eucast_ad_esleme": AdEslemeTablosu,
     "beklenen_direnc_elle": BeklenenDirencTablosu,
     "atc_who": AtcWhoTablosu,
-    "ilac_tutarlilik": IlacTutarlilikTablosu,
+    "ilac_tutarlilik_denetim": IlacTutarlilikTablosu,
     "sinif_etken": SinifEtkenTablosu,
-    "ilac_duzeltme_elle": IlacDuzeltmeTablosu,
+    "ilac_etken_duzeltme_onayli": IlacDuzeltmeTablosu,
 }
 
 

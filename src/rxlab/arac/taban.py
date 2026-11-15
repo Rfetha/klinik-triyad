@@ -81,7 +81,7 @@ class KuralTabani:
     def yukle(
         cls, kural_dizini: Path, kub_dosyasi: Path, sinif_etken_dosyasi: Path
     ) -> "KuralTabani":
-        """ilac_duzeltme_elle.json ve ilac_tutarlilik.json kural_dizini'nde yoksa boş sayılır."""
+        """ilac_etken_duzeltme_onayli.json ve ilac_tutarlilik_denetim.json kural_dizini'nde yoksa boş sayılır."""
 
         def oku(model, dosya: Path):
             try:
@@ -93,7 +93,7 @@ class KuralTabani:
             return oku(model, dosya) if dosya.exists() else yoksa
 
         return cls(
-            ilac_kimlik=oku(IlacKimlikTablosu, kural_dizini / "ilac_kimlik.json"),
+            ilac_kimlik=oku(IlacKimlikTablosu, kural_dizini / "ilac_ilaclardb_ham.json"),
             ek4d=oku(Ek4dTablosu, kural_dizini / "ek4d.json"),
             ek4d_atc=oku(Ek4dAtcTablosu, kural_dizini / "ek4d_atc.json"),
             ek4e=oku(Ek4eTablosu, kural_dizini / "ek4e.json"),
@@ -102,11 +102,11 @@ class KuralTabani:
             sinif_etken=oku(SinifEtkenTablosu, sinif_etken_dosyasi),
             ilac_duzeltme=istege_bagli(
                 IlacDuzeltmeTablosu,
-                kural_dizini / "ilac_duzeltme_elle.json",
+                kural_dizini / "ilac_etken_duzeltme_onayli.json",
                 _BOS_DUZELTME,
             ),
             ilac_tutarlilik=istege_bagli(
-                IlacTutarlilikTablosu, kural_dizini / "ilac_tutarlilik.json", None
+                IlacTutarlilikTablosu, kural_dizini / "ilac_tutarlilik_denetim.json", None
             ),
             eucast=oku(EucastTablosu, kural_dizini / "eucast.json"),
             eucast_ad_esleme=oku(

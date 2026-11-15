@@ -26,7 +26,7 @@ EN_KISA_ANAHTAR = (
     5  # Why: 5 harften kısa ad (ör. "dapson") önekle rastgele etkenlere uyar
 )
 _KAYNAK = (
-    "SUT EK-4/D (kural/ek4d.json) + ilaclardb (kural/ilac_kimlik.json); "
+    "SUT EK-4/D (kural/ek4d.json) + ilaclardb (kural/ilac_ilaclardb_ham.json); "
     "sürüm tarihi EK-4/D'ninkidir"
 )
 
@@ -133,7 +133,7 @@ def main() -> None:
     atc, eslesmeyen = esle(
         Ek4dTablosu.model_validate_json((kural / "ek4d.json").read_text("utf-8")),
         IlacKimlikTablosu.model_validate_json(
-            (kural / "ilac_kimlik.json").read_text("utf-8")
+            (kural / "ilac_ilaclardb_ham.json").read_text("utf-8")
         ),
         SinifEslemeTaslagi.model_validate_json(
             (kural / "sinif_esleme_ek4d.json").read_text("utf-8")
