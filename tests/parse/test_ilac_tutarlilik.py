@@ -153,6 +153,18 @@ def test_siniflandir_who_adi_grup_adiysa_belirsiz(who):
         (["Ampisilin", "Sulbaktam"], "ampicillin and beta-lactamase inhibitor"),
         (["Piperasilin", "Tazobaktam"], "piperacillin and beta-lactamase inhibitor"),
         (["Atenolol", "Klortalidon"], "atenolol and other diuretics"),
+        (
+            ["Mikonazol Nitrat-triamsinolon Asetonit"],
+            "imidazoles/triazoles in combination with corticosteroids",
+        ),
+        (
+            ["izokonazol nitrat", "diflukortolon valerat"],
+            "imidazoles/triazoles in combination with corticosteroids",
+        ),
+        (
+            ["tiokonazol", "hidrokortizon asetat"],
+            "imidazoles/triazoles in combination with corticosteroids",
+        ),
     ],
 )
 def test_siniflandir_es_anlam_yazim_ve_sinif_sozcuku_tutarli(etkenler, who):
@@ -175,6 +187,12 @@ def test_siniflandir_es_anlam_yazim_ve_sinif_sozcuku_tutarli(etkenler, who):
 )
 def test_siniflandir_gercek_tutarsizlik_tutarsiz_kalir(etkenler, who):
     assert siniflandir(etkenler, who)[0] == "tutarsiz"
+
+
+def test_siniflandir_imidazol_kortikosteroid_sinifinda_uye_olmayan_belirsiz():
+    who = "imidazoles/triazoles in combination with corticosteroids"
+    assert siniflandir(["Flukonazol", "Triamsinolon"], who)[0] == "belirsiz"
+    assert siniflandir(["Mikonazol", "Parasetamol"], who)[0] != "tutarli"
 
 
 @pytest.mark.parametrize(

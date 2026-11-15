@@ -335,6 +335,8 @@ YONTEM_KISAYOLLARI = (
 _SINIF_IFADELERI = (
     (r"beta lactamase inhibitors?", "betalactamaseinhibitor"),
     (r"decarboxylase inhibitors?", "decarboxylaseinhibitor"),
+    # D01AC20 adı; triazol üyesi eklenmedi, yalnız imidazol (K86)
+    (r"imidazoles triazoles", "imidazoles"),
 )
 
 # WHO ATC sınıf sözcüğü ("losartan and diuretics") → o sınıfta kabul edilen tek maddeler.
@@ -382,6 +384,26 @@ _SINIF_UYELERI_HAM = {
     ],
     # K68: benserazid, K74 (kullanıcı onayı): karbidopa (WHO N04BA02 sınıf adı)
     "decarboxylaseinhibitor": ["benserazide", "carbidopa"],
+    # K86 (kullanıcı onayı): D01AC20 "imidazoles/triazoles in combination with corticosteroids".
+    # Kaynak (kaynak/who_atc/): G01AF04 miconazole, D01AC05 isoconazole, D01AC07 tioconazole (imidazol
+    # türevleri); D07AB09 triamcinolone, D07AC06 diflucortolone, D07AA02 hydrocortisone (kortikosteroid).
+    # Yalnız K82 ürünlerinin düzeltilmiş etkenleri; tam sınıf listesi değil.
+    "imidazoles": [
+        "miconazole",
+        "isoconazole",
+        "tioconazole",
+        "mikonazol",
+        "izokonazol",
+        "tiokonazol",
+    ],
+    "corticosteroids": [
+        "triamcinolone",
+        "diflucortolone",
+        "hydrocortisone",
+        "triamsinolon",
+        "diflukortolon",
+        "hidrokortizon",
+    ],
 }
 
 # Tuz değil etkenin biçimini değiştiren sözcükler: ürün adında olup WHO adında yoksa uyum olmaz
@@ -471,7 +493,11 @@ def siniflandir(
         return "belirsiz", "who_adi_grup"
     sinif = who & SINIF_ORTAGI
     who -= sinif
+    uyeler = frozenset().union(*(SINIF_UYELERI[x] for x in sinif))
     if not who:
+        # Ad yalnız sınıf sözcüklerinden oluşur: her sınıftan üye var, fazla madde yok
+        if all(urun & SINIF_UYELERI[x] for x in sinif) and urun <= uyeler:
+            return "tutarli", ""
         return "belirsiz", "who_adi_grup"
     tam = {w for w in who if w in urun}
     yakin = {
@@ -479,7 +505,6 @@ def siniflandir(
         for w in who - tam
         if any(SequenceMatcher(None, w, u).ratio() >= EN_YAKIN_ESIK for u in urun)
     }
-    uyeler = frozenset().union(*(SINIF_UYELERI[x] for x in sinif))
     if tam == who and sinif and not (urun - tam) & uyeler:
         # ortak WHO'da o sınıfta değil ya da yok: tek etken, kombinasyon ATC'si
         return "belirsiz", "kismi_eslesme"
