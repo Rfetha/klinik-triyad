@@ -22,10 +22,10 @@ from rxlab.contracts.drug_identity import (
 from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable
 from rxlab.contracts.table_meta import TableMeta
 
-KOK = Path(__file__).resolve().parents[3]
-ARSIV = KOK / "rules" / "archive"
-CIKTI = KOK / "data" / "drug_identity.json"
-KAYNAKLAR = {
+ROOT = Path(__file__).resolve().parents[3]
+ARCHIVE = ROOT / "rules" / "archive"
+OUTPUT = ROOT / "data" / "drug_identity.json"
+SOURCES = {
     "drug_ilaclardb_raw.json": DrugIdentityRawTable,
     "drug_ingredient_correction_approved.json": DrugCorrectionTable,
     "drug_kub_mismatch_approved.json": KubMismatchManualTable,
@@ -35,89 +35,89 @@ KAYNAKLAR = {
 _K = re.compile(r"\bK\d{2,}\b(?! emsali)")
 
 
-def _kararlar(gerekce: str) -> list[str]:
-    return _K.findall(gerekce)
+def _decisions(rationale: str) -> list[str]:
+    return _K.findall(rationale)
 
 
-def birlestir(
-    ham: DrugIdentityRawTable,
-    duzeltme: DrugCorrectionTable,
-    kub_farkli: KubMismatchManualTable,
-    denetim: DrugConsistencyTable,
+def combine(
+    raw: DrugIdentityRawTable,
+    correction: DrugCorrectionTable,
+    kub_different: KubMismatchManualTable,
+    audit_result: DrugConsistencyTable,
 ) -> DrugIdentityTable:
     """Ürün başına bir satır; tablolar birbiriyle tutmuyorsa ValueError."""
-    duzeltmeler = {d.barkod: d for d in duzeltme.duzeltmeler}
-    farkli = {k.barkod: k for k in kub_farkli.kararlar}
-    denetimler = {d.barkod: d for d in denetim.urunler}
-    kub = {s.barkod: s.kub for s in denetim.kub_sonuclari}
-    for liste in (denetim.tutarsiz, denetim.belirsiz, denetim.denetim_disi):
-        kub.update({u.barkod: u.kub for u in liste if u.kub})
-    barkodlar = [u.barkod for u in ham.urunler]
-    if len(set(barkodlar)) != len(barkodlar):
+    corrections = {d.barkod: d for d in correction.duzeltmeler}
+    different = {k.barkod: k for k in kub_different.kararlar}
+    audits = {d.barkod: d for d in audit_result.urunler}
+    kub = {s.barkod: s.kub for s in audit_result.kub_sonuclari}
+    for items in (audit_result.tutarsiz, audit_result.belirsiz, audit_result.denetim_disi):
+        kub.update({u.barkod: u.kub for u in items if u.kub})
+    barcodes = [u.barkod for u in raw.urunler]
+    if len(set(barcodes)) != len(barcodes):
         raise ValueError("ilaclardb ham tablosunda yinelenen barkod")
-    for ad, kume in (
-        ("denetim", denetimler), ("düzeltme", duzeltmeler), ("KÜB farklı", farkli)
+    for name, item_set in (
+        ("denetim", audits), ("düzeltme", corrections), ("KÜB farklı", different)
     ):  # fmt: skip
-        if (eksik := set(kume) - set(barkodlar)) or (
-            ad == "denetim" and set(barkodlar) - set(kume)
+        if (missing := set(item_set) - set(barcodes)) or (
+            name == "denetim" and set(barcodes) - set(item_set)
         ):
-            raise ValueError(f"{ad} tablosu ham tabloyla tutmuyor: {sorted(eksik)[:5]}")
-    urunler = []
-    for u in ham.urunler:
-        d, f, den = (
-            duzeltmeler.get(u.barkod),
-            farkli.get(u.barkod),
-            denetimler[u.barkod],
+            raise ValueError(f"{name} tablosu ham tabloyla tutmuyor: {sorted(missing)[:5]}")
+    products = []
+    for u in raw.urunler:
+        d, f, manual_audit = (
+            corrections.get(u.barkod),
+            different.get(u.barkod),
+            audits[u.barkod],
         )
-        urunler.append(
+        products.append(
             DrugIdentityProduct(
                 barkod=u.barkod, ad=u.ad, ad_normal=u.ad_normal, guc_mg=u.guc_mg,
                 ham_etkenler=u.etkenler, etken_kaynagi=u.etken_kaynagi, ham_atc=u.atc,
                 onayli=d and ApprovedCorrection(
                     ad=d.ad, etkenler=d.etkenler, atc=d.atc, ek_atc=d.ek_atc,
                     grup_kodu=d.grup_kodu, gerekce=d.gerekce,
-                    karar=(_kararlar(d.gerekce) or [None])[0],
+                    karar=(_decisions(d.gerekce) or [None])[0],
                 ),
                 atc=d.atc if d else u.atc,
-                sinif=den.ham.sinif, neden=den.ham.neden,
-                ham_denetim=den.ham, duzeltilmis_denetim=den.duzeltilmis,
+                sinif=manual_audit.ham.sinif, neden=manual_audit.ham.neden,
+                ham_denetim=manual_audit.ham, duzeltilmis_denetim=manual_audit.duzeltilmis,
                 kub=kub.get(u.barkod),
                 kub_farkli=f and KubMismatchApproval(
                     sinif=f.sinif, gerekce=f.gerekce,
                     kub_etkin_madde_satiri=f.kub_etkin_madde_satiri,
-                    karar=(_kararlar(f.gerekce) or [None])[-1],
+                    karar=(_decisions(f.gerekce) or [None])[-1],
                 ),
             )
         )  # fmt: skip
     return DrugIdentityTable(
         ust=TableMeta(
             tablo="ilac_kimlik_birlesik",
-            kaynak="rules/archive/: " + ", ".join(KAYNAKLAR),
-            kural_surum_tarihi=ham.ust.kural_surum_tarihi,
+            kaynak="rules/archive/: " + ", ".join(SOURCES),
+            kural_surum_tarihi=raw.ust.kural_surum_tarihi,
             gecerlilik_son=None,
         ),
         kaynak_surumleri={
-            "drug_ilaclardb_raw.json": ham.ust.kural_surum_tarihi,
-            "drug_ingredient_correction_approved.json": duzeltme.ust.kural_surum_tarihi,
-            "drug_kub_mismatch_approved.json": kub_farkli.ust.kural_surum_tarihi,
-            "drug_consistency_audit.json": denetim.ust.kural_surum_tarihi,
+            "drug_ilaclardb_raw.json": raw.ust.kural_surum_tarihi,
+            "drug_ingredient_correction_approved.json": correction.ust.kural_surum_tarihi,
+            "drug_kub_mismatch_approved.json": kub_different.ust.kural_surum_tarihi,
+            "drug_consistency_audit.json": audit_result.ust.kural_surum_tarihi,
         },
-        onay_tarihi=duzeltme.onay_tarihi,
-        urunler=urunler,
+        onay_tarihi=correction.onay_tarihi,
+        urunler=products,
     )
 
 
 def main() -> None:
-    ham, duz, farkli, den = (
-        m.model_validate_json((ARSIV / ad).read_bytes()) for ad, m in KAYNAKLAR.items()
+    raw, flat, different, manual_audit = (
+        m.model_validate_json((ARCHIVE / name).read_bytes()) for name, m in SOURCES.items()
     )
-    tablo = birlestir(ham, duz, farkli, den)
-    CIKTI.parent.mkdir(exist_ok=True)
-    CIKTI.write_text(
-        json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
+    table = combine(raw, flat, different, manual_audit)
+    OUTPUT.parent.mkdir(exist_ok=True)
+    OUTPUT.write_text(
+        json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    print(f"{CIKTI}: {len(tablo.urunler)} ürün")
+    print(f"{OUTPUT}: {len(table.urunler)} ürün")
 
 
 if __name__ == "__main__":

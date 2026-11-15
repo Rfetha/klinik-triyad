@@ -9,57 +9,57 @@ import re
 
 from rxlab.contracts.drug_consistency import AtcSuggestion
 from rxlab.parsers.drug_consistency import (
-    ILAC_OLMAYAN_ATC_ONEKI,
-    _tek_madde,
-    siniflandir,
+    NON_DRUG_ATC_PREFIX,
+    _single_ingredient,
+    classify,
 )
 
 # Etken adı olsa da ilaç değil (V06 besin, V07AY, V04CL): ortak sabit
-_ILAC_DEGIL = ILAC_OLMAYAN_ATC_ONEKI
+_NOT_DRUG = NON_DRUG_ATC_PREFIX
 
 
-def _durum(
-    u: dict, adlar: dict[str, str], grup_adlari: dict[str, str]
+def _status(
+    u: dict, names: dict[str, str], group_names: dict[str, str]
 ) -> tuple[str, dict[str, str]]:
-    if u["atc"].startswith(_ILAC_DEGIL):
+    if u["atc"].startswith(_NOT_DRUG):
         return "ilac_degil", {}
-    if u["atc"] in grup_adlari:
+    if u["atc"] in group_names:
         return "who_grup_kodu_gecerli", {}
     if not u["etkenler"]:
         return "etken_yok", {}
     if len(u["etkenler"]) > 1 or re.search(r"[/+;,]| ve ", u["etkenler"][0]):
         return "cok_etkenli", {}
-    kodlar = {
-        kod: ad
-        for kod, ad in adlar.items()
-        if kod.startswith(u["atc"])
-        and _tek_madde(ad)
-        and siniflandir(u["etkenler"], ad)[0] == "tutarli"
+    codes = {
+        code: name
+        for code, name in names.items()
+        if code.startswith(u["atc"])
+        and _single_ingredient(name)
+        and classify(u["etkenler"], name)[0] == "tutarli"
     }
     return (
-        "tek_kod" if len(kodlar) == 1 else "cok_kod" if kodlar else "eslesen_kod_yok"
-    ), kodlar
+        "tek_kod" if len(codes) == 1 else "cok_kod" if codes else "eslesen_kod_yok"
+    ), codes
 
 
-def atc_tamamla(
-    kimlik: dict, adlar: dict[str, str], grup_adlari: dict[str, str] | None = None
+def complete_atc(
+    identity: dict, names: dict[str, str], group_names: dict[str, str] | None = None
 ) -> list[AtcSuggestion]:
     """`grup_adlari`: WHO'da 4./5. düzeyde sonlanan geçerli kod → grup adı (tamamlanması gerekmez)."""
-    grup_adlari = grup_adlari or {}
-    sonuc = []
-    for u in kimlik["urunler"]:
+    group_names = group_names or {}
+    result = []
+    for u in identity["urunler"]:
         if len(u["atc"]) == 7:
             continue
-        durum, kodlar = _durum(u, adlar, grup_adlari)
-        sonuc.append(
+        status, codes = _status(u, names, group_names)
+        result.append(
             AtcSuggestion(
                 barkod=u["barkod"],
                 ad=u["ad"],
                 atc=u["atc"],
                 etkenler=u["etkenler"],
-                durum=durum,
-                kodlar=kodlar,
-                grup_adi=grup_adlari.get(u["atc"], ""),
+                durum=status,
+                kodlar=codes,
+                grup_adi=group_names.get(u["atc"], ""),
             )
         )
-    return sonuc
+    return result

@@ -25,14 +25,14 @@ from rxlab.contracts.drug_consistency import (
 )
 from rxlab.contracts.drug_correction import DrugCorrection, DrugCorrectionTable
 from rxlab.contracts.table_meta import TableMeta
-from rxlab.parsers.titck_match import titck_etken, titck_indeksi
-from rxlab.text import normalize_ad
+from rxlab.parsers.titck_match import titck_index, titck_ingredient
+from rxlab.text import normalize_name
 
 if TYPE_CHECKING:
-    from rxlab.parsers.kub_evidence import KubKaynagi
+    from rxlab.parsers.kub_evidence import KubSource
 
 # Türkçe-İngilizce yazım denklikleri; sırayla uygulanır. Her satır testle sabitlenir.
-HARF_DENKLIKLERI = (
+LETTER_EQUIVALENTS = (
     (r"ph", "f"),
     (r"th", "t"),
     (r"ch", "k"),
@@ -56,7 +56,7 @@ HARF_DENKLIKLERI = (
 # değil. Kaynak: tur 3 incelemesi (yakin_eslesme'nin typo olmayan kısmı); kural eklenince negatif küme
 # (aynı 4. düzey farklı INN çiftleri) 0 "tutarli" ve WHO sözcük dağarcığında 0 yeni INN çakışması
 # testle korunur.
-SISTEMATIK_YAZIM = (
+SYSTEMATIC_SPELLING = (
     (r"^ostr", "estr"),  # östradiol/östriol/östrojen ↔ estradiol (ö→o katlanır)
     (
         r"(faktor|virus|toksoid|fibrinogen|imunoglobulin|kompleks)[iu]$",
@@ -73,7 +73,7 @@ SISTEMATIK_YAZIM = (
 )
 
 # Tuz/hidrat/yapı sözcükleri; iki dilde de atılır (kanonik biçimleriyle)
-_TUZ_HAM = [
+_SALT_RAW = [
     "hidroklorur",
     "hydrochloride",
     "hcl",
@@ -172,7 +172,7 @@ _TUZ_HAM = [
     "medicinal",
 ]
 # İngilizce bağlaç ve genel sözcükler (WHO kombinasyon adları)
-_DURAK_HAM = [
+_STOP_RAW = [
     "and",
     "with",
     "in",
@@ -209,7 +209,7 @@ _DURAK_HAM = [
 ]
 
 # WHO adı etken değil ATC grubu adıysa karşılaştırma anlamsız (belirsiz, who_adi_grup)
-GRUP_SOZCUKLERI = frozenset(
+GROUP_WORDS = frozenset(
     [
         "various",
         "preparations",
@@ -230,7 +230,7 @@ GRUP_SOZCUKLERI = frozenset(
 # Aynı etkenin Türkçe/WHO adı farklıysa (yazım denkliğiyle kapanmayan); iki yanda uygulanır.
 # Her giriş: WHO ATC/DDD adı (kod; atcddd.fhi.no) ↔ TİTCK/ilaclardb adı. Yorum satırı girişin kaynağıdır.
 # fmt: off
-SINONIMLER = (
+SYNONYMS = (
     # WHO N03AG01 valproic acid ↔ "Sodyum Valproat" (tuz, aynı aktif kısım)
     (r"valproat", "valproic"),
     # WHO M04AC01 colchicine ↔ kolşisin (ş→s katlanır; ch→k ile birleşmez)
@@ -373,7 +373,7 @@ SINONIMLER = (
 # fmt: on
 
 # Yöntem kısayolu: WHO eşanlamı DEĞİL. Kullanıcı onayı bekler (kaldırılırsa etkisi taslakta sayılır).
-YONTEM_KISAYOLLARI = (
+METHOD_SHORTCUTS = (
     # K67 (2026-11-14, kullanıcı onayı): kolistimetat = kolistin. Colistimethate colistin'in prodrug/tuz
     # formu (ayrı INN, aynı ATC J01XB01); WHO sayfası colistimethate'i anmaz. Dayanan ürünler çıktıda
     # `kisayola_dayanan` ve `tutarli_kanit["kisayol:kolistimetat"]` ile görünür.
@@ -386,7 +386,7 @@ YONTEM_KISAYOLLARI = (
 )
 
 # Çok sözcüklü sınıf ifadeleri tek jetona iner (WHO adı "X and beta-lactamase inhibitor")
-_SINIF_IFADELERI = (
+_CLASS_EXPRESSIONS = (
     (r"beta lactamase inhibitors?", "betalactamaseinhibitor"),
     (r"decarboxylase inhibitors?", "decarboxylaseinhibitor"),
     # D01AC20 adı; triazol üyesi eklenmedi, yalnız imidazol (K86)
@@ -401,12 +401,12 @@ _SINIF_IFADELERI = (
 # WHO J01CR02 "amoxicillin and beta-lactamase inhibitor" ve N04BA02 "levodopa and decarboxylase
 # inhibitor" adlarındaki sınıf sözcüğünden elle yazıldı (ürün KÜB'ü varsa "Etkin madde" satırı ayrıca kanıt).
 # Sınıf adının Türkçesi (diuretikler, antinfektifler, ostrogen) ilaclardb'de etken yerine yazılmıştır.
-_TIYAZITLER = [
+_THIAZIDES = [
     "bendroflumethiazide", "hydroflumethiazide", "hydrochlorothiazide", "hidroklortiyazid",
     "chlorothiazide", "polythiazide", "trichlormethiazide", "cyclopenthiazide",
     "methyclothiazide", "cyclothiazide", "mebutizide",
 ]  # fmt: skip
-_TIYAZIT_DISI_DIURETIKLER = [
+_NON_THIAZIDE_DIURETICS = [
     "quinethazone", "clopamide", "chlortalidone", "mefruside", "clofenamide", "metolazone",
     "meticrane", "xipamide", "indapamide", "clorexolone", "fenquizone", "mersalyl", "theobromine",
     "cicletanine", "furosemide", "bumetanide", "piretanide", "torasemide", "etacrynic acid",
@@ -415,10 +415,10 @@ _TIYAZIT_DISI_DIURETIKLER = [
     # WHO adı değil, ilaclardb'deki Türkçe yazımlar (kanonikte eşleşmeyenler)
     "furosemid", "spironolakton", "torasemid", "eplerenon", "finerenon", "diuretikler",
 ]  # fmt: skip
-_SINIF_UYELERI_HAM = {
-    "diuretics": _TIYAZITLER + _TIYAZIT_DISI_DIURETIKLER,
+_CLASS_MEMBERS_RAW = {
+    "diuretics": _THIAZIDES + _NON_THIAZIDE_DIURETICS,
     # C03A Thiazides; klortalidon C03BA (C03B: excl. thiazides)
-    "thiazides": _TIYAZITLER,
+    "thiazides": _THIAZIDES,
     # D06AX01 / J01XC01 / S01AA13 fusidic acid; S01AA23 netilmicin
     "antibiotics": ["fusidic acid", "netilmicin"],
     # S01A Antiinfectives: S01AA23, S01AB04
@@ -461,151 +461,151 @@ _SINIF_UYELERI_HAM = {
 }
 
 # Tuz değil etkenin biçimini değiştiren sözcükler: ürün adında olup WHO adında yoksa uyum olmaz
-_NITELEYICI_HAM = ("benzathine", "procaine")
+_QUALIFIER_RAW = ("benzathine", "procaine")
 
 # Yakın eşleşme yalnız "belirsiz" sonucudur, hiçbir yerde kanıt sayılmaz (dapagliflozin/empagliflozin 0,85)
-EN_YAKIN_ESIK = 0.8
+NEAREST_THRESHOLD = 0.8
 
 
-def kanonik(sozcuk: str) -> str:
-    for desen, yerine in HARF_DENKLIKLERI + SISTEMATIK_YAZIM:
-        sozcuk = re.sub(desen, yerine, sozcuk)
-    return sozcuk
+def canonical(word: str) -> str:
+    for pattern, instead in LETTER_EQUIVALENTS + SYSTEMATIC_SPELLING:
+        word = re.sub(pattern, instead, word)
+    return word
 
 
-NITELEYICILER = frozenset(kanonik(s) for s in _NITELEYICI_HAM)
-_DURAK = frozenset(kanonik(s) for s in _DURAK_HAM)
-_ATILAN = frozenset(kanonik(s) for s in _TUZ_HAM + _DURAK_HAM)
+QUALIFIERS = frozenset(canonical(s) for s in _QUALIFIER_RAW)
+_STOP = frozenset(canonical(s) for s in _STOP_RAW)
+_DROPPED = frozenset(canonical(s) for s in _SALT_RAW + _STOP_RAW)
 
 
-_KATLA = str.maketrans("ıçğöşü", "icgosu")
+_FOLD = str.maketrans("ıçğöşü", "icgosu")
 
 
-def _katla(metin: str) -> str:
-    ad = re.sub(r"[\W_]+", " ", metin.replace("İ", "i").replace("I", "ı").lower())
-    return ad.translate(_KATLA)
+def _fold(text: str) -> str:
+    name = re.sub(r"[\W_]+", " ", text.replace("İ", "i").replace("I", "ı").lower())
+    return name.translate(_FOLD)
 
 
-def kisayol_adi(etkenler: list[str]) -> str | None:
+def shortcut_name(ingredients: list[str]) -> str | None:
     """Etken adlarında geçen yöntem kısayolu (K67); yoksa None. Tutarlılığın ona dayandığını işaretler."""
-    ad = _katla(" ".join(etkenler))
+    name = _fold(" ".join(ingredients))
     return next(
-        (desen for desen, _ in YONTEM_KISAYOLLARI if re.search(desen, ad)), None
+        (pattern for pattern, _ in METHOD_SHORTCUTS if re.search(pattern, name)), None
     )
 
 
-def jetonlar(metin: str) -> set[str]:
-    # Why: sinonimler normalize_ad'dan ÖNCE işler; normalize_ad "g" gibi tek harf birimleri
+def tokens(text: str) -> set[str]:
+    # Why: sinonimler normalize_name'dan ÖNCE işler; normalize_name "g" gibi tek harf birimleri
     # atar ("Penisilin G" → "penisilin")
-    ad = _katla(metin)
-    for desen, yerine in SINONIMLER + YONTEM_KISAYOLLARI + _SINIF_IFADELERI:
-        ad = re.sub(desen, yerine, ad)
-    sozcukler = [kanonik(s) for s in normalize_ad(ad).split()]
-    icerik = {k for k in sozcukler if k not in _ATILAN}
+    name = _fold(text)
+    for pattern, instead in SYNONYMS + METHOD_SHORTCUTS + _CLASS_EXPRESSIONS:
+        name = re.sub(pattern, instead, name)
+    words = [canonical(s) for s in normalize_name(name).split()]
+    content = {k for k in words if k not in _DROPPED}
     # Why: ad tuz sözcüklerinden ibaretse ("sodyum klorür") sözcükler adın kendisidir
-    return icerik or {k for k in sozcukler if k not in _DURAK}
+    return content or {k for k in words if k not in _STOP}
 
 
-SINIF_UYELERI = {
-    kanonik(sinif): frozenset().union(*(jetonlar(ad) for ad in adlar))
-    for sinif, adlar in _SINIF_UYELERI_HAM.items()
+CLASS_MEMBERS = {
+    canonical(drug_class): frozenset().union(*(tokens(name) for name in names))
+    for drug_class, names in _CLASS_MEMBERS_RAW.items()
 }
-SINIF_ORTAGI = frozenset(SINIF_UYELERI)
+CLASS_MAJORITY = frozenset(CLASS_MEMBERS)
 
 
-def _tek_madde(who_adi: str) -> bool:
-    return not re.search(r" and |,|combination|/|various|\bwith\b", who_adi)
+def _single_ingredient(who_name: str) -> bool:
+    return not re.search(r" and |,|combination|/|various|\bwith\b", who_name)
 
 
 # Madde adı olmayan tanımlayıcılar (vitamin D3, kompleksi...)
-_TANIMLAYICI = frozenset(
-    kanonik(s) for s in ["vitamin", "vitamini", "vit", "kompleks", "kompleksi", "tip"]
+_IDENTIFIER = frozenset(
+    canonical(s) for s in ["vitamin", "vitamini", "vit", "kompleks", "kompleksi", "tip"]
 )
 
 
-def madde_sozlugu(adlar: dict[str, str]) -> frozenset[str]:
+def ingredient_dictionary(names: dict[str, str]) -> frozenset[str]:
     """Tek maddeli WHO adlarındaki içerik jetonları (ürün etkenindeki fazla madde adını tanımak için)."""
-    sozluk = frozenset().union(
-        *(jetonlar(ad) for ad in adlar.values() if _tek_madde(ad))
+    dictionary = frozenset().union(
+        *(tokens(name) for name in names.values() if _single_ingredient(name))
     )
-    return sozluk - _TANIMLAYICI
+    return dictionary - _IDENTIFIER
 
 
-def siniflandir(
-    etkenler: list[str], who_adi: str, sozluk: frozenset[str] = frozenset()
+def classify(
+    ingredients: list[str], who_name: str, dictionary: frozenset[str] = frozenset()
 ) -> tuple[str, str]:
     """(sinif, neden). sinif: tutarli | tutarsiz | belirsiz.
 
     `sozluk` verilirse: tek maddeli WHO adına karşı üründe sözlükte geçen fazladan madde adı
     (insulin lispro ↔ "insulin") kısmi eşleşmedir.
     """
-    if GRUP_SOZCUKLERI & set(normalize_ad(who_adi).split()):
+    if GROUP_WORDS & set(normalize_name(who_name).split()):
         return "belirsiz", "who_adi_grup"
-    who = jetonlar(who_adi)
-    urun = set().union(*(jetonlar(e) for e in etkenler))
+    who = tokens(who_name)
+    product = set().union(*(tokens(e) for e in ingredients))
     if not who:
         return "belirsiz", "who_adi_grup"
-    sinif = who & SINIF_ORTAGI
-    who -= sinif
-    uyeler = frozenset().union(*(SINIF_UYELERI[x] for x in sinif))
+    drug_class = who & CLASS_MAJORITY
+    who -= drug_class
+    members = frozenset().union(*(CLASS_MEMBERS[x] for x in drug_class))
     if not who:
         # Ad yalnız sınıf sözcüklerinden oluşur: her sınıftan üye var, fazla madde yok
-        if all(urun & SINIF_UYELERI[x] for x in sinif) and urun <= uyeler:
+        if all(product & CLASS_MEMBERS[x] for x in drug_class) and product <= members:
             return "tutarli", ""
         return "belirsiz", "who_adi_grup"
-    tam = {w for w in who if w in urun}
-    yakin = {
+    full_match = {w for w in who if w in product}
+    near = {
         w
-        for w in who - tam
-        if any(SequenceMatcher(None, w, u).ratio() >= EN_YAKIN_ESIK for u in urun)
+        for w in who - full_match
+        if any(SequenceMatcher(None, w, u).ratio() >= NEAREST_THRESHOLD for u in product)
     }
-    if tam == who and sinif and not (urun - tam) & uyeler:
+    if full_match == who and drug_class and not (product - full_match) & members:
         # ortak WHO'da o sınıfta değil ya da yok: tek etken, kombinasyon ATC'si
         return "belirsiz", "kismi_eslesme"
-    if tam == who and urun & NITELEYICILER - who:
+    if full_match == who and product & QUALIFIERS - who:
         return "belirsiz", "kismi_eslesme"
-    if tam == who and not sinif and _tek_madde(who_adi) and (urun - who) & sozluk:
+    if full_match == who and not drug_class and _single_ingredient(who_name) and (product - who) & dictionary:
         return "belirsiz", "kismi_eslesme"
-    if tam == who:
+    if full_match == who:
         return "tutarli", ""
-    if tam | yakin == who:
+    if full_match | near == who:
         return "belirsiz", "yakin_eslesme"
-    if tam or yakin:
+    if full_match or near:
         return "belirsiz", "kismi_eslesme"
     return "tutarsiz", "hic_eslesme"
 
 
-def atc_tek_bilesen_kombinasyonda(
-    etkenler: list[str], who_adi: str, sozluk: frozenset[str]
+def atc_single_component_in_combination(
+    ingredients: list[str], who_name: str, dictionary: frozenset[str]
 ) -> bool:
     """WHO adı tek bir maddedir; ürün onu ve en az bir başka bilinen maddeyi taşır (K90).
 
     Yalnız ATC kodu kombinasyonun bir bileşenini adlandırırsa doğru; KÜB eşitliği ayrıca aranır.
     """
-    who = jetonlar(who_adi)
-    urun = set().union(*(jetonlar(e) for e in etkenler))
+    who = tokens(who_name)
+    product = set().union(*(tokens(e) for e in ingredients))
     return bool(
         who
-        and _tek_madde(who_adi)
-        and not GRUP_SOZCUKLERI & set(normalize_ad(who_adi).split())
-        and not who & SINIF_ORTAGI
-        and who <= urun
-        and not urun & NITELEYICILER - who
-        and (urun - who) & sozluk
+        and _single_ingredient(who_name)
+        and not GROUP_WORDS & set(normalize_name(who_name).split())
+        and not who & CLASS_MAJORITY
+        and who <= product
+        and not product & QUALIFIERS - who
+        and (product - who) & dictionary
     )
 
 
-def _uyumlu(sonuc: tuple[str, str]) -> bool:
+def _compatible(result: tuple[str, str]) -> bool:
     # Why: yakın yazım kanıt değildir; dapagliflozin/empagliflozin gibi farklı etkenler benzer
-    return sonuc[0] == "tutarli"
+    return result[0] == "tutarli"
 
 
-def karar(
-    etkenler: list[str],
-    who_adi: str,
+def verdict(
+    ingredients: list[str],
+    who_name: str,
     titck: list[str] | None,
-    adim: str | None = None,
-    sozluk: frozenset[str] = frozenset(),
+    step: str | None = None,
+    dictionary: frozenset[str] = frozenset(),
 ) -> tuple[str, str, str]:
     """(sinif, neden, kanit). sinif: tutarli | tutarsiz | belirsiz | denetim_disi.
 
@@ -614,100 +614,100 @@ def karar(
     karşılaştırılır (eşanlamlı, sınıf sözcüğü farkları kapanır); çelişiyorsa etken yanlıştır.
     `adim` TİTCK eşlemesinin adımıdır; "marka" zayıf kanıttır, tek başına karar vermez.
     """
-    sinif, neden = siniflandir(etkenler, who_adi, sozluk)
-    if sinif == "tutarli":
-        return sinif, "", "who"
+    drug_class, reason = classify(ingredients, who_name, dictionary)
+    if drug_class == "tutarli":
+        return drug_class, "", "who"
     if not titck:
-        if neden == "who_adi_grup":
-            return "denetim_disi", neden, "yok"
-        return sinif, neden, "who"
-    if adim == "marka" and sinif == "tutarsiz":
-        return sinif, neden, "who"
-    sonuc = _titck_ile_karar(etkenler, who_adi, titck, sinif, neden, sozluk)
-    if adim == "marka" and sonuc[0] in ("tutarli", "tutarsiz", "denetim_disi"):
+        if reason == "who_adi_grup":
+            return "denetim_disi", reason, "yok"
+        return drug_class, reason, "who"
+    if step == "marka" and drug_class == "tutarsiz":
+        return drug_class, reason, "who"
+    result = _decide_with_titck(ingredients, who_name, titck, drug_class, reason, dictionary)
+    if step == "marka" and result[0] in ("tutarli", "tutarsiz", "denetim_disi"):
         return "belirsiz", "titck_yalniz_marka_eslemesi", "titck"
-    return sonuc
+    return result
 
 
-def _titck_ile_karar(
-    etkenler: list[str],
-    who_adi: str,
+def _decide_with_titck(
+    ingredients: list[str],
+    who_name: str,
     titck: list[str],
-    sinif: str,
-    neden: str,
-    sozluk: frozenset[str],
+    drug_class: str,
+    reason: str,
+    dictionary: frozenset[str],
 ) -> tuple[str, str, str]:
-    etken_titck = siniflandir(etkenler, ", ".join(titck))
-    if etken_titck[0] == "tutarsiz":
-        if sinif == "tutarsiz" or neden == "who_adi_grup":
+    ingredient_titck = classify(ingredients, ", ".join(titck))
+    if ingredient_titck[0] == "tutarsiz":
+        if drug_class == "tutarsiz" or reason == "who_adi_grup":
             return "tutarsiz", "etken_titck_ile_celisiyor", "titck"
-        return sinif, neden, "who"
-    if neden == "who_adi_grup":
+        return drug_class, reason, "who"
+    if reason == "who_adi_grup":
         # Why: grup adı ATC'yi doğrulamaz; yalnız ilaclardb ile TİTCK'in uyuştuğunu söyler
-        if _uyumlu(etken_titck):
+        if _compatible(ingredient_titck):
             return "denetim_disi", "who_adi_grup_titck_uyumlu", "titck"
         return "belirsiz", "titck_kismi_eslesme", "titck"
-    birlesim = siniflandir(etkenler + titck, who_adi, sozluk)
-    if _uyumlu(birlesim):
+    union = classify(ingredients + titck, who_name, dictionary)
+    if _compatible(union):
         return "tutarli", "", "titck"
-    if birlesim[0] == "tutarsiz" and _uyumlu(etken_titck):
+    if union[0] == "tutarsiz" and _compatible(ingredient_titck):
         return "tutarsiz", "atc_etken_titck_ile_celisiyor", "titck"
-    return birlesim[0], birlesim[1], "titck"
+    return union[0], union[1], "titck"
 
 
-def _titck_etkenler(ad: str, indeks: dict | None) -> tuple[list[str], str]:
-    eslesme = titck_etken(ad, indeks) if indeks else None
-    if not eslesme:
+def _titck_ingredients(name: str, index: dict | None) -> tuple[list[str], str]:
+    matched = titck_ingredient(name, index) if index else None
+    if not matched:
         return [], ""
-    return re.split(r"\s*[+/;]\s*", eslesme[0]), eslesme[1]
+    return re.split(r"\s*[+/;]\s*", matched[0]), matched[1]
 
 
 # K79, K85: ilaç değil (tanı/yardımcı madde, V06 besin/mama/diyet ürünü); ATC'si 7 karakter olmasa da denetim dışı
-ILAC_OLMAYAN_ATC_ONEKI = ("V07AY", "V04CL", "V06")
+NON_DRUG_ATC_PREFIX = ("V07AY", "V04CL", "V06")
 
 # KÜB eşitliği bu sınıflardaki ürünü "kub_etken" yapar (K64, K71: etken doğrulanır, ATC doğrulanmaz);
 # tutarsız ürünlerde yalnız kanıt eklenir
-_KUB_ILE_DOGRULANABILIR = ("belirsiz", "denetim_disi", "denetlenmedi")
+_KUB_VERIFIABLE = ("belirsiz", "denetim_disi", "denetlenmedi")
 
 
-def _duzeltilmis_denetim(
-    d: DrugCorrection, adlar: dict, grup_adlari: dict, indeks, sozluk: frozenset[str]
+def _corrected_audit(
+    d: DrugCorrection, names: dict, group_names: dict, index, dictionary: frozenset[str]
 ) -> Audit:
     """Onaylı düzeltmenin etken + ATC çifti; ham denetimle aynı kurallar, KÜB adımı yok."""
-    who_adi = adlar.get(d.atc, grup_adlari.get(d.atc, ""))
+    who_name = names.get(d.atc, group_names.get(d.atc, ""))
     if len(d.atc) != 7:
-        ilac_degil = d.atc.startswith(ILAC_OLMAYAN_ATC_ONEKI)
-        sinif, neden = (
-            ("denetim_disi", "ilac_degil") if ilac_degil
+        drug_not = d.atc.startswith(NON_DRUG_ATC_PREFIX)
+        drug_class, reason = (
+            ("denetim_disi", "ilac_degil") if drug_not
             else ("denetlenmedi", "atc_7_karakter_degil")
         )  # fmt: skip
-        return Audit(sinif=sinif, neden=neden, kanit="yok", who_adi=who_adi)
-    if d.atc not in adlar:
+        return Audit(sinif=drug_class, neden=reason, kanit="yok", who_adi=who_name)
+    if d.atc not in names:
         return Audit(
-            sinif="denetlenmedi", neden="who_adi_yok", kanit="yok", who_adi=who_adi
+            sinif="denetlenmedi", neden="who_adi_yok", kanit="yok", who_adi=who_name
         )
-    titck, adim = _titck_etkenler(d.ad, indeks)
-    sinif, neden, kanit = karar(d.etkenler, adlar[d.atc], titck, adim, sozluk)
+    titck, step = _titck_ingredients(d.ad, index)
+    drug_class, reason, evidence = verdict(d.etkenler, names[d.atc], titck, step, dictionary)
     return Audit(
-        sinif=sinif, neden=neden, kanit=kanit, who_adi=who_adi,
-        titck_etken=titck, titck_adim=adim,
+        sinif=drug_class, neden=reason, kanit=evidence, who_adi=who_name,
+        titck_etken=titck, titck_adim=step,
     )  # fmt: skip
 
 
-def denetle(
-    kimlik: dict,
+def audit(
+    identity: dict,
     who: dict,
-    titck_liste: list[dict],
-    bugun: date | None = None,
-    kub: "KubKaynagi | None" = None,
-    kub_elle: dict[int, KubMismatchDecision] | None = None,
-    duzeltme: dict[int, DrugCorrection] | None = None,
+    titck_list: list[dict],
+    today: date | None = None,
+    kub: "KubSource | None" = None,
+    kub_manual: dict[int, KubMismatchDecision] | None = None,
+    correction: dict[int, DrugCorrection] | None = None,
 ) -> DrugConsistencyTable:
-    adlar = who["adlar"]
-    indeks = titck_indeksi(titck_liste)
-    sozluk = madde_sozlugu(adlar)
-    grup_adlari = who.get("grup_adlari", {})
-    sayim = dict.fromkeys(
+    names = who["adlar"]
+    index = titck_index(titck_list)
+    dictionary = ingredient_dictionary(names)
+    group_names = who.get("grup_adlari", {})
+    count = dict.fromkeys(
         (
             "tutarli",
             "tutarsiz",
@@ -718,28 +718,28 @@ def denetle(
         ),
         0,
     )
-    nedenler: dict[str, int] = {}
-    tutarli_kanit: dict[str, int] = {}
-    kisayola_dayanan: dict[str, list[int]] = {}
-    kub_sonuclari: list[KubResult] = []
-    kub_olcum: dict[str, dict[str, int]] = {}
-    urunler: list[ProductAudit] = []
-    liste: dict[str, list[ProductResult]] = {
+    reasons: dict[str, int] = {}
+    consistent_evidence: dict[str, int] = {}
+    shortcut_based: dict[str, list[int]] = {}
+    kub_results: list[KubResult] = []
+    kub_measurement: dict[str, dict[str, int]] = {}
+    products: list[ProductAudit] = []
+    items: dict[str, list[ProductResult]] = {
         "tutarsiz": [], "belirsiz": [], "denetim_disi": []
     }  # fmt: skip
-    for u in kimlik["urunler"]:
+    for u in identity["urunler"]:
         if not u["etkenler"]:
             red = "etken_yok"
         elif len(u["atc"]) != 7:
             red = "atc_7_karakter_degil"
-        elif u["atc"] not in adlar:
+        elif u["atc"] not in names:
             red = "who_adi_yok"
         else:
             red = None
         if red == "atc_7_karakter_degil" and u["atc"].startswith(
-            ILAC_OLMAYAN_ATC_ONEKI
+            NON_DRUG_ATC_PREFIX
         ):
-            sinif, neden, kanit, titck, adim = (
+            drug_class, reason, evidence, titck, step = (
                 "denetim_disi",
                 "ilac_degil",
                 "yok",
@@ -747,118 +747,118 @@ def denetle(
                 "",
             )
         elif red:
-            sinif, neden, kanit, titck, adim = "denetlenmedi", red, "yok", [], ""
+            drug_class, reason, evidence, titck, step = "denetlenmedi", red, "yok", [], ""
         else:
-            titck, adim = _titck_etkenler(u["ad"], indeks)
-            sinif, neden, kanit = karar(
-                u["etkenler"], adlar[u["atc"]], titck, adim, sozluk
+            titck, step = _titck_ingredients(u["ad"], index)
+            drug_class, reason, evidence = verdict(
+                u["etkenler"], names[u["atc"]], titck, step, dictionary
             )
-        kub_kanit = None
+        kub_evidence = None
         if kub:
-            onceki = sinif
-            kub_kanit = kub.kanit(u["ad"], u["etkenler"], indeks)
-            olcum = kub_olcum.setdefault(sinif, {})
-            olcum[kub_kanit.durum] = olcum.get(kub_kanit.durum, 0) + 1
-            if onceki == "tutarli":
-                elle_karar = (kub_elle or {}).get(u["barkod"])
-                kaydet = kub_kanit.durum == "farkli" or (
-                    kub_kanit.durum == "esit" and kub_kanit.kardes
+            previous = drug_class
+            kub_evidence = kub.evidence(u["ad"], u["etkenler"], index)
+            measurement = kub_measurement.setdefault(drug_class, {})
+            measurement[kub_evidence.durum] = measurement.get(kub_evidence.durum, 0) + 1
+            if previous == "tutarli":
+                manual_decision = (kub_manual or {}).get(u["barkod"])
+                save = kub_evidence.durum == "farkli" or (
+                    kub_evidence.durum == "esit" and kub_evidence.kardes
                 )
-                if kub_kanit.durum == "farkli" and elle_karar is None:
+                if kub_evidence.durum == "farkli" and manual_decision is None:
                     # K71: sınıflanıp onaylanana kadar tutarsız (onay bekliyor); sessizce tutarlı kalmaz
-                    sinif, neden, kanit = "tutarsiz", "kub_farkli_siniflanmamis", "kub"
+                    drug_class, reason, evidence = "tutarsiz", "kub_farkli_siniflanmamis", "kub"
                 elif (
-                    kub_kanit.durum == "farkli"
-                    and elle_karar.sinif == "gercek_etken_hatasi"
+                    kub_evidence.durum == "farkli"
+                    and manual_decision.sinif == "gercek_etken_hatasi"
                 ):
-                    sinif, neden, kanit = "tutarsiz", "kub_etken_farkli", "kub"
-            elif kub_kanit.durum == "esit" and onceki in _KUB_ILE_DOGRULANABILIR:
-                kaydet = True
+                    drug_class, reason, evidence = "tutarsiz", "kub_etken_farkli", "kub"
+            elif kub_evidence.durum == "esit" and previous in _KUB_VERIFIABLE:
+                save = True
                 if (
-                    onceki == "belirsiz"
-                    and neden == "kismi_eslesme"
-                    and not kub_kanit.kardes
-                    and atc_tek_bilesen_kombinasyonda(
-                        u["etkenler"], adlar[u["atc"]], sozluk
+                    previous == "belirsiz"
+                    and reason == "kismi_eslesme"
+                    and not kub_evidence.kardes
+                    and atc_single_component_in_combination(
+                        u["etkenler"], names[u["atc"]], dictionary
                     )
                 ):
                     # K90: ATC kombinasyonun bir bileşenini adlandırır, KÜB kümesi ilaclardb'ye eşit
-                    sinif, neden, kanit = "tutarli", "", "kub"
+                    drug_class, reason, evidence = "tutarli", "", "kub"
                 else:
-                    sinif, neden, kanit = "kub_etken", "", "kub"
+                    drug_class, reason, evidence = "kub_etken", "", "kub"
             elif (
                 red == "atc_7_karakter_degil"
-                and onceki == "denetlenmedi"
-                and kub_kanit.durum == "kanit_disi"
+                and previous == "denetlenmedi"
+                and kub_evidence.durum == "kanit_disi"
             ):
                 # K79: KÜB etkeni karşılaştırılamaz (bitkisel, biyolojik, aşı)
-                kaydet = True
-                sinif, neden, kanit = "denetim_disi", "kub_kanit_disi", "kub"
+                save = True
+                drug_class, reason, evidence = "denetim_disi", "kub_kanit_disi", "kub"
             else:
-                kaydet = onceki == "denetlenmedi" and kub_kanit.durum != "ulasilamadi"
-            if kaydet:
-                kub_sonuclari.append(
+                save = previous == "denetlenmedi" and kub_evidence.durum != "ulasilamadi"
+            if save:
+                kub_results.append(
                     KubResult(
                         barkod=u["barkod"],
                         ad=u["ad"],
-                        onceki_sinif=onceki,
-                        kub=kub_kanit,
+                        onceki_sinif=previous,
+                        kub=kub_evidence,
                     )
                 )
-        sayim[sinif] += 1
-        d = (duzeltme or {}).get(u["barkod"])
-        urunler.append(
+        count[drug_class] += 1
+        d = (correction or {}).get(u["barkod"])
+        products.append(
             ProductAudit(
                 barkod=u["barkod"],
                 ham=Audit(
-                    sinif=sinif, neden=neden, kanit=kanit,
-                    who_adi=adlar.get(u["atc"], grup_adlari.get(u["atc"], "")),
-                    titck_etken=titck, titck_adim=adim,
+                    sinif=drug_class, neden=reason, kanit=evidence,
+                    who_adi=names.get(u["atc"], group_names.get(u["atc"], "")),
+                    titck_etken=titck, titck_adim=step,
                 ),
-                duzeltilmis=d and _duzeltilmis_denetim(d, adlar, grup_adlari, indeks, sozluk),
+                duzeltilmis=d and _corrected_audit(d, names, group_names, index, dictionary),
             )
         )  # fmt: skip
-        if sinif == "denetlenmedi":
-            nedenler[neden] = nedenler.get(neden, 0) + 1
+        if drug_class == "denetlenmedi":
+            reasons[reason] = reasons.get(reason, 0) + 1
             continue
-        if sinif == "tutarli":
-            kisayol = kisayol_adi(u["etkenler"] + titck)
-            anahtar = (
-                f"kisayol:{kisayol}" if kisayol
-                else kanit if kanit in ("who", "kub") else f"titck:{adim}"
+        if drug_class == "tutarli":
+            shortcut = shortcut_name(u["etkenler"] + titck)
+            key = (
+                f"kisayol:{shortcut}" if shortcut
+                else evidence if evidence in ("who", "kub") else f"titck:{step}"
             )  # fmt: skip
-            if kisayol:
-                kisayola_dayanan.setdefault(kisayol, []).append(u["barkod"])
-            tutarli_kanit[anahtar] = tutarli_kanit.get(anahtar, 0) + 1
-        if sinif in liste:
-            liste[sinif].append(
+            if shortcut:
+                shortcut_based.setdefault(shortcut, []).append(u["barkod"])
+            consistent_evidence[key] = consistent_evidence.get(key, 0) + 1
+        if drug_class in items:
+            items[drug_class].append(
                 ProductResult(
                     barkod=u["barkod"], ad=u["ad"], atc=u["atc"], etkenler=u["etkenler"],
-                    who_adi=adlar.get(u["atc"], grup_adlari.get(u["atc"], "")), neden=neden, kanit=kanit, titck_etken=titck, titck_adim=adim,
-                    kub=kub_kanit,
+                    who_adi=names.get(u["atc"], group_names.get(u["atc"], "")), neden=reason, kanit=evidence, titck_etken=titck, titck_adim=step,
+                    kub=kub_evidence,
                 )
             )  # fmt: skip
-    ust = TableMeta(
+    upper = TableMeta(
         tablo="ilac_tutarlilik",
         kaynak="drug_ilaclardb_raw.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
-        kural_surum_tarihi=bugun or date.today(),
+        kural_surum_tarihi=today or date.today(),
         gecerlilik_son=None,
     )
-    # Why: atc_tamamla siniflandir'ı kullanır; modül düzeyinde içe aktarma döngü yaratır
-    from rxlab.parsers.atc_complete import atc_tamamla
+    # Why: complete_atc siniflandir'ı kullanır; modül düzeyinde içe aktarma döngü yaratır
+    from rxlab.parsers.atc_complete import complete_atc
 
     return DrugConsistencyTable(
-        ust=ust,
-        atc_onerileri=atc_tamamla(kimlik, adlar, grup_adlari),
-        sayim=sayim,
-        denetlenmedi_nedenleri=nedenler,
-        tutarli_kanit=tutarli_kanit,
-        kisayola_dayanan=kisayola_dayanan,
+        ust=upper,
+        atc_onerileri=complete_atc(identity, names, group_names),
+        sayim=count,
+        denetlenmedi_nedenleri=reasons,
+        tutarli_kanit=consistent_evidence,
+        kisayola_dayanan=shortcut_based,
         kub_kaniti="var" if kub else "yok",
-        kub_sonuclari=kub_sonuclari,
-        kub_olcum=kub_olcum,
-        urunler=urunler,
-        **liste,
+        kub_sonuclari=kub_results,
+        kub_olcum=kub_measurement,
+        urunler=products,
+        **items,
     )
 
 
@@ -870,52 +870,52 @@ if __name__ == "__main__":
         t or "sources/kub/titck_liste/liste.json",
         c or "rules/archive/drug_consistency_audit.json",
     )
-    kub_dizini = Path("sources/kub")
+    kub_dir = Path("sources/kub")
     kub = None
-    if (kub_dizini / "txt").is_dir():
-        from rxlab.parsers.kub_evidence import KubKaynagi
+    if (kub_dir / "txt").is_dir():
+        from rxlab.parsers.kub_evidence import KubSource
 
         # manifest_dry.json yalnız deneme koşusudur; indirilen belge değil
-        manifestler = [
-            kub_dizini / f"{ad}.json"
-            for ad in (
+        manifests = [
+            kub_dir / f"{name}.json"
+            for name in (
                 "manifest",
                 "manifest_guncel",
                 "manifest_elle",
                 "manifest_birlesik",
             )
         ]
-        kub = KubKaynagi(manifestler, kub_dizini / "txt")
-    elle_yolu = Path("rules/archive/drug_kub_mismatch_approved.json")
-    kub_elle = (
+        kub = KubSource(manifests, kub_dir / "txt")
+    manual_path = Path("rules/archive/drug_kub_mismatch_approved.json")
+    kub_manual = (
         {
             x.barkod: x
             for x in KubMismatchManualTable.model_validate_json(
-                elle_yolu.read_text(encoding="utf-8")
+                manual_path.read_text(encoding="utf-8")
             ).kararlar
         }
-        if elle_yolu.is_file()
+        if manual_path.is_file()
         else None
     )
-    duzeltme_yolu = Path("rules/archive/drug_ingredient_correction_approved.json")
-    duzeltme = {
+    correction_path = Path("rules/archive/drug_ingredient_correction_approved.json")
+    correction = {
         x.barkod: x
         for x in DrugCorrectionTable.model_validate_json(
-            duzeltme_yolu.read_text(encoding="utf-8")
+            correction_path.read_text(encoding="utf-8")
         ).duzeltmeler
     }
-    tablo = denetle(
+    table = audit(
         json.loads(Path(k).read_text(encoding="utf-8")),
         json.loads(Path(w).read_text(encoding="utf-8")),
         json.loads(Path(t).read_text(encoding="utf-8"))["data"],
         kub=kub,
-        kub_elle=kub_elle,
-        duzeltme=duzeltme,
+        kub_manual=kub_manual,
+        correction=correction,
     )
     Path(c).write_text(
-        json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
+        json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    bekleyen = sum(u.neden == "kub_farkli_siniflanmamis" for u in tablo.tutarsiz)
-    print(tablo.sayim, tablo.denetlenmedi_nedenleri, f"kub_kaniti: {tablo.kub_kaniti}")
-    print(f"KÜB farklı, elle tabloda yok (onay bekliyor): {bekleyen}")
+    pending = sum(u.neden == "kub_farkli_siniflanmamis" for u in table.tutarsiz)
+    print(table.sayim, table.denetlenmedi_nedenleri, f"kub_kaniti: {table.kub_kaniti}")
+    print(f"KÜB farklı, elle tabloda yok (onay bekliyor): {pending}")

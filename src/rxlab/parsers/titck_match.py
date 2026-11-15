@@ -11,22 +11,22 @@ from collections import defaultdict
 _TR = str.maketrans("İIıŞşĞğÜüÖöÇç", "IIISSGGUUOOCC")
 
 
-def _ad(metin: str) -> str:
-    metin = re.sub(r"[^A-Z0-9%,./ ]", " ", metin.translate(_TR).upper())
+def _name(text: str) -> str:
+    text = re.sub(r"[^A-Z0-9%,./ ]", " ", text.translate(_TR).upper())
     # Why: uygulama yolu yazımları tek biçime iner: I.V. / I.M. / S.C. → IV / IM / SC, IM/IV → IM IV
-    metin = re.sub(r"\b([ISM])\.([VCM])\b\.?", r"\1\2", metin)
-    metin = re.sub(r"\b(IM|IV|SC)/(?=IM|IV|SC\b)", r"\1 ", metin)
-    return re.sub(r"\s+", " ", metin).strip()
+    text = re.sub(r"\b([ISM])\.([VCM])\b\.?", r"\1\2", text)
+    text = re.sub(r"\b(IM|IV|SC)/(?=IM|IV|SC\b)", r"\1 ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def titck_indeksi(kayitlar: list[dict]) -> dict[str, list[tuple[str, str, dict]]]:
+def titck_index(records: list[dict]) -> dict[str, list[tuple[str, str, dict]]]:
     """İlk sözcüğe göre (normalize ad, etkin madde, ham kayıt) listesi."""
-    indeks: dict[str, list[tuple[str, str, dict]]] = defaultdict(list)
-    for k in kayitlar:
-        ad = _ad(k["name"])
-        if ad:
-            indeks[ad.split()[0]].append((ad, k["element"], k))
-    return indeks
+    index: dict[str, list[tuple[str, str, dict]]] = defaultdict(list)
+    for k in records:
+        name = _name(k["name"])
+        if name:
+            index[name.split()[0]].append((name, k["element"], k))
+    return index
 
 
 # Form ve doz sözcükleri: marka eşlemesinde aday adda fazladan bulunmasına izin verilir
@@ -77,57 +77,57 @@ _FORM = frozenset(
 )
 
 # Uygulama yolu sözcükleri form listesinde olsa da ayırt edicidir (IV infüzyon ≠ film tablet)
-_YOL = frozenset(["IV", "IM", "SC"])
+_PATH = frozenset(["IV", "IM", "SC"])
 
 
-def _ayirt_edici(sozcuk: str) -> bool:
+def _distinguishing(word: str) -> bool:
     """Marka adının parçası: alfabetik (form dışı ya da uygulama yolu) ve harf+rakam (B12, D3)."""
-    if sozcuk.isalpha():
-        return sozcuk not in _FORM or sozcuk in _YOL
-    return re.fullmatch(r"[A-Z]+\d+", sozcuk) is not None
+    if word.isalpha():
+        return word not in _FORM or word in _PATH
+    return re.fullmatch(r"[A-Z]+\d+", word) is not None
 
 
-ADIMLAR = ("tam", "onek", "marka_form", "marka_ikinci", "marka")
+STEPS = ("tam", "onek", "marka_form", "marka_ikinci", "marka")
 
 
-def titck_eslesme(
-    ad: str, indeks: dict[str, list[tuple[str, str, dict]]]
+def titck_match(
+    name: str, index: dict[str, list[tuple[str, str, dict]]]
 ) -> tuple[str, list[dict]] | None:
     """(eşleme adımı, eşleşen ham kayıtlar); eşleşme yoksa ya da etkin madde farklıysa None.
 
     Adımlar: tam ad; "(" öncesi önek; marka_form (adayın ad dışı sözcükleri yalnız form/doz, üründeki ayırt edici sözcükler adayda);
     marka_ikinci (marka + ikinci sözcük); marka (yalnız ilk sözcük, zayıf kanıt). Eşleşen kayıtların hepsi aynı etkin maddeyi taşır.
     """
-    tam, onek = _ad(ad), _ad(re.sub(r"\(.*", "", ad))
-    sozcukler = tam.split()
-    if not sozcukler:
+    full_match, prefix = _name(name), _name(re.sub(r"\(.*", "", name))
+    words = full_match.split()
+    if not words:
         return None
-    kume = set(sozcukler)
+    item_set = set(words)
     # Why: ürün adındaki ayırt edici sözcük (PLUS, FORT, IV) adayda yoksa aday başka üründür
-    ayirt = {k for k in kume if _ayirt_edici(k)}
-    adaylar = indeks.get(sozcukler[0], [])
-    ikinci = sozcukler[1] if len(sozcukler) > 1 and sozcukler[1].isalpha() else None
-    uygunlar = (
-        lambda a: a == tam,
-        lambda a: bool(onek) and a.startswith(onek),
+    distinguish = {k for k in item_set if _distinguishing(k)}
+    candidates = index.get(words[0], [])
+    second = words[1] if len(words) > 1 and words[1].isalpha() else None
+    predicates = (
+        lambda a: a == full_match,
+        lambda a: bool(prefix) and a.startswith(prefix),
         lambda a: (
-            ayirt <= set(a.split())
-            and all(k in kume or not _ayirt_edici(k) for k in a.split())
+            distinguish <= set(a.split())
+            and all(k in item_set or not _distinguishing(k) for k in a.split())
         ),
-        lambda a: ikinci is not None and ikinci in a.split(),
+        lambda a: second is not None and second in a.split(),
         lambda a: True,
     )
-    for adim, uygun in zip(ADIMLAR, uygunlar):
-        eslesen = [(e, k) for a, e, k in adaylar if uygun(a)]
-        if eslesen:
-            etkenler = {_ad(e) or e for e, _ in eslesen}
-            return (adim, [k for _, k in eslesen]) if len(etkenler) == 1 else None
+    for step, predicate in zip(STEPS, predicates):
+        matched = [(e, k) for a, e, k in candidates if predicate(a)]
+        if matched:
+            ingredients = {_name(e) or e for e, _ in matched}
+            return (step, [k for _, k in matched]) if len(ingredients) == 1 else None
     return None
 
 
-def titck_etken(
-    ad: str, indeks: dict[str, list[tuple[str, str, dict]]]
+def titck_ingredient(
+    name: str, index: dict[str, list[tuple[str, str, dict]]]
 ) -> tuple[str, str] | None:
     """(etkin madde, eşleme adımı); eşleşme yoksa ya da etkin madde farklıysa None."""
-    eslesme = titck_eslesme(ad, indeks)
-    return (eslesme[1][-1]["element"], eslesme[0]) if eslesme else None
+    matched = titck_match(name, index)
+    return (matched[1][-1]["element"], matched[0]) if matched else None

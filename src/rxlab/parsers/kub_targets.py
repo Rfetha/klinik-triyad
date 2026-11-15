@@ -12,7 +12,7 @@ import sys
 import unicodedata
 
 
-def norm(s):
+def normalize(s):
     s = (s or "").replace("İ", "I").replace("ı", "i").upper()
     s = "".join(
         c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)
@@ -20,7 +20,7 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-HARIC = {
+EXCLUDED = {
     "goz": r"\bGOZ\b|OFTALM",
     "deri/topikal": r"\bKREM|\bPOMAD|\bMERHEM|\bJEL\b|\bJELI\b|LOSYON|SAMPUAN|TOPIKAL|DERMAL|KUTANOZ|HARICEN|\bKOPUK|PUDRA|\bOJE\b|FLASTER|TRANSDERMAL|\bBANT\b|EMPLASTR|KOLODYON|POMAT|\bTTS\b|\bCILT",
     "kulak/burun/agiz": r"\bKULAK|\bBURUN|NAZAL|GARGARA|AGIZ (?:ICI|SPREY|GARGARA|BAKIM|YIKAMA)|\bDIS\b|PASTIL",
@@ -28,12 +28,12 @@ HARIC = {
     "vajinal/rektal": r"VAJINAL|\bOVUL|REKTAL|SUPP?OZITU|LAVMAN|ENEMA",
     "diger yerel": r"PERITON|DIYALIZ|IRRIGASYON|\bMESANE|INTRAVEZIKAL|INTRAVITREAL|INTRAOKULER",
 }
-DAHIL = (
+INCLUDED = (
     r"TABLET|KAPSUL|DRAJE|SURUP|\bORAL\b|\bSASE|GRANUL|EFERVESAN|ENJEKS|ENJEKTABL|ENJEKTOR|INFUZYON|"
     r"\bAMPUL|FLAKON|SIRINGA|\bKALEM|LIYOFILIZE|\bI\.?V\.?\b|\bI\.?M\.?\b|\bS\.?C\.?\b|KARTUS|PELLET|SUSPANSIYON|"
     r"\bTOZ\b|\bTOZU\b|COZELTI|SOLUSYON|EMULSIYON|DAMLA|ELIKSIR|KONSANTRE|\bTB\b|TABLE|TABET|\bFILM\b|INJECTION|PEN\b|MIKROKURE|RADYOFARMASOTIK|JENERATOR"
 )
-TUZ = frozenset(
+SALT = frozenset(
     """HIDROKLORUR HCL HIDROKLORID DIHIDROKLORUR HIDROBROMUR SODYUM POTASYUM KALSIYUM MAGNEZYUM LITYUM
 MALEAT FUMARAT HEMIFUMARAT TARTARAT BITARTARAT HIDROJEN SUKSINAT BESILAT BEZILAT MESILAT METANSULFONAT SULFAT FOSFAT
 ASETAT SITRAT MONOHIDRAT DIHIDRAT TRIHIDRAT TETRAHIDRAT SESKIHIDRAT HEMIHIDRAT HEPTAHIDRAT HIDRAT ANHIDR ANHIDRUS
@@ -43,49 +43,49 @@ DIPROPIYONAT VALERAT BENZOAT PAMOAT EMBONAT ESILAT IZETIONAT LAURIL OLAMIN DIETI
 )
 
 
-def kok(ai):
+def root(ai):
     """Tuz/hidrat kelimelerini atıp molekül kökünü verir; hepsi tuz kelimesiyse (SODYUM KLORUR) dizgenin kendisi."""
-    kelime = [w for w in re.split(r"[\s()]+", ai) if w and w not in TUZ]
-    return " ".join(kelime) or ai
+    term = [w for w in re.split(r"[\s()]+", ai) if w and w not in SALT]
+    return " ".join(term) or ai
 
 
 # Why: "IM/IV/REKTAL ENJEKSIYON", "I.M./I.V./INTRAOKULER" gibi çok yollu parenteral ürünler sistemik sayılır.
 PARENTERAL = r"\bI\.?V\b|\bI\.?M\b|\bS\.?C\b|INTRAVENOZ|INTRAMUSKULER|SUBKUTAN"
 
 
-def yol(ad):
-    if re.search(PARENTERAL, ad):
+def path(name):
+    if re.search(PARENTERAL, name):
         return "sistemik"
-    for k, p in HARIC.items():
-        if re.search(p, ad):
+    for k, p in EXCLUDED.items():
+        if re.search(p, name):
             return k
-    return "sistemik" if re.search(DAHIL, ad) else "belirsiz"
+    return "sistemik" if re.search(INCLUDED, name) else "belirsiz"
 
 
-KOMBINE = re.compile(r"[,+/;&]| VE | ILE | - ")
+COMBINATION = re.compile(r"[,+/;&]| VE | ILE | - ")
 
 
-def _en_guncel(urunler):
+def _latest(products):
     # Why: pilotla aynı sıra: en yeni tarih, eşitlikte en küçük doc_id; boş tarih en sonda.
-    en_yeni = max(u["kub_tarihi"] or "" for u in urunler)
+    newest = max(u["kub_tarihi"] or "" for u in products)
     return min(
-        (u for u in urunler if (u["kub_tarihi"] or "") == en_yeni),
+        (u for u in products if (u["kub_tarihi"] or "") == newest),
         key=lambda u: u["doc_id"],
     )
 
 
-def sistemik(urunler):
-    return [u for u in urunler if u["yol"] == "sistemik"]
+def is_systemic(products):
+    return [u for u in products if u["yol"] == "sistemik"]
 
 
-def hedef_uret(kayitlar):
+def generate_targets(records):
     """kayitlar: dict listesi (documents.parquet satırları). Kök başına ve kombinasyon dizgesi başına
     en güncel KÜB'lü sistemik ürünü seçer (kub_url boşsa ürün elenir)."""
-    kok_urun, komb_urun, yol_sayim = {}, {}, {}
-    for r in kayitlar:
-        ai, ad = norm(r["active_ingredient"]), norm(r["titck_name"])
-        y = yol(ad)
-        yol_sayim[y] = yol_sayim.get(y, 0) + 1
+    root_product, combo_product, path_count = {}, {}, {}
+    for r in records:
+        ai, name = normalize(r["active_ingredient"]), normalize(r["titck_name"])
+        y = path(name)
+        path_count[y] = path_count.get(y, 0) + 1
         if not r["kub_url"]:
             continue
         u = {
@@ -97,42 +97,42 @@ def hedef_uret(kayitlar):
             "url": r["kub_url"],
             "yol": y,
         }
-        if KOMBINE.search(ai):
-            komb_urun.setdefault(ai, []).append(u)
+        if COMBINATION.search(ai):
+            combo_product.setdefault(ai, []).append(u)
         else:
-            kok_urun.setdefault(kok(ai), []).append(u)
-    kok_hedef = [
-        {**_en_guncel(sistemik(us)), "kok": k, "urun_sayisi": len(us)}
-        for k, us in sorted(kok_urun.items())
-        if sistemik(us)
+            root_product.setdefault(root(ai), []).append(u)
+    root_target = [
+        {**_latest(is_systemic(us)), "kok": k, "urun_sayisi": len(us)}
+        for k, us in sorted(root_product.items())
+        if is_systemic(us)
     ]
-    komb_hedef = [
-        {**_en_guncel(sistemik(us)), "kombinasyon": k, "urun_sayisi": len(us)}
-        for k, us in sorted(komb_urun.items())
-        if sistemik(us)
+    combo_target = [
+        {**_latest(is_systemic(us)), "kombinasyon": k, "urun_sayisi": len(us)}
+        for k, us in sorted(combo_product.items())
+        if is_systemic(us)
     ]
-    sayim = {
-        "urun": len(kayitlar),
-        "kok_toplam": len(kok_urun),
-        "kok_sistemik": len(kok_hedef),
-        "kombinasyon_sistemik": len(komb_hedef),
-        "urun_yol": yol_sayim,
+    count = {
+        "urun": len(records),
+        "kok_toplam": len(root_product),
+        "kok_sistemik": len(root_target),
+        "kombinasyon_sistemik": len(combo_target),
+        "urun_yol": path_count,
     }
-    return {"kok": kok_hedef, "kombinasyon": komb_hedef, "sayim": sayim}
+    return {"kok": root_target, "kombinasyon": combo_target, "sayim": count}
 
 
-def yaz_json_atomik(yol_, veri):
+def write_json_atomic(path_, data):
     """Geçici dosyaya yazıp os.replace ile yerine koyar; yarım dosya kalmaz."""
-    gecici = f"{yol_}.tmp"
-    with open(gecici, "w", encoding="utf-8") as f:
-        json.dump(veri, f, ensure_ascii=False, indent=1)
-    os.replace(gecici, yol_)
+    temp_path = f"{path_}.tmp"
+    with open(temp_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(temp_path, path_)
 
 
-def main(parquet, cikti):
+def main(parquet, output):
     import pyarrow.parquet as pq
 
-    sutunlar = [
+    columns = [
         "doc_id",
         "titck_name",
         "active_ingredient",
@@ -140,10 +140,10 @@ def main(parquet, cikti):
         "kub_date",
         "kub_url",
     ]
-    kayitlar = pq.read_table(parquet, columns=sutunlar).to_pylist()
-    sonuc = hedef_uret(kayitlar)
-    yaz_json_atomik(cikti, sonuc)
-    print(json.dumps(sonuc["sayim"], ensure_ascii=False, indent=1))
+    records = pq.read_table(parquet, columns=columns).to_pylist()
+    result = generate_targets(records)
+    write_json_atomic(output, result)
+    print(json.dumps(result["sayim"], ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

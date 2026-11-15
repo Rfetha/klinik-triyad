@@ -18,129 +18,129 @@ from rxlab.contracts.ek4d_atc import (
     Ek4dUnmatchedTable,
     Unmatched,
 )
-from rxlab.text import normalize_ad
+from rxlab.text import normalize_name
 
-KOK = Path(__file__).resolve().parents[3]
-ONEK_UZUNLUGU = 6
-EN_KISA_ANAHTAR = (
+ROOT = Path(__file__).resolve().parents[3]
+PREFIX_LENGTH = 6
+SHORTEST_KEY = (
     5  # Why: 5 harften kısa ad (ör. "dapson") önekle rastgele etkenlere uyar
 )
-_KAYNAK = (
+_SOURCE = (
     "SUT EK-4/D (rules/ek4d.json) + ilaclardb (rules/archive/drug_ilaclardb_raw.json); "
     "sürüm tarihi EK-4/D'ninkidir"
 )
 
 
-def _anahtar(ad: str) -> str:
-    return "".join(normalize_ad(ad).split())
+def _key(name: str) -> str:
+    return "".join(normalize_name(name).split())
 
 
-def etken_indeksi(ilac: DrugIdentityRawTable) -> dict[str, set[str]]:
+def ingredient_index(drug: DrugIdentityRawTable) -> dict[str, set[str]]:
     """Normalleşmiş etken adı (sözcükler boşlukla) → o etkeni taşıyan ürünlerin ATC kodları."""
-    indeks: dict[str, set[str]] = defaultdict(set)
-    for urun in ilac.urunler:
-        for etken in urun.etkenler:
-            indeks[normalize_ad(etken)].add(urun.atc)
-    return indeks
+    index: dict[str, set[str]] = defaultdict(set)
+    for product in drug.urunler:
+        for ingredient in product.etkenler:
+            index[normalize_name(ingredient)].add(product.atc)
+    return index
 
 
-def etken_esle(
-    ad: str, indeks: dict[str, set[str]]
+def match_ingredient(
+    name: str, index: dict[str, set[str]]
 ) -> tuple[str, list[str], list[str]] | str:
     """(yontem, atc, aday etkenler) ya da eşleşmeme nedeni (metin)."""
-    sozcukler = normalize_ad(ad).split()
+    words = normalize_name(name).split()
     # Why: tuz/biçim eki ("hcl", "sodyum") addan sonra gelebilir; baştan sözcük sözcük karşılaştırılır
-    tam = sorted(
-        e for e in indeks if e.split()[: len(sozcukler)] == sozcukler and sozcukler
+    full_match = sorted(
+        e for e in index if e.split()[: len(words)] == words and words
     )
-    if tam:
-        return "tam", _atc(tam, indeks), tam
-    anahtar = _anahtar(ad)
-    if len(anahtar) < EN_KISA_ANAHTAR:
+    if full_match:
+        return "tam", _atc(full_match, index), full_match
+    key = _key(name)
+    if len(key) < SHORTEST_KEY:
         return "etken adı çok kısa"
-    onek = anahtar[:ONEK_UZUNLUGU]
-    adaylar = sorted(e for e in indeks if "".join(e.split()).startswith(onek))
-    if not adaylar:
+    prefix = key[:PREFIX_LENGTH]
+    candidates = sorted(e for e in index if "".join(e.split()).startswith(prefix))
+    if not candidates:
         return "ilaclardb'de etken yok"
-    if len({"".join(e.split()) for e in adaylar}) > 1:
-        return "çoklu aday: " + ", ".join(adaylar)
-    return "onek6", _atc(adaylar, indeks), adaylar
+    if len({"".join(e.split()) for e in candidates}) > 1:
+        return "çoklu aday: " + ", ".join(candidates)
+    return "onek6", _atc(candidates, index), candidates
 
 
-def _atc(etkenler: list[str], indeks: dict[str, set[str]]) -> list[str]:
-    return sorted(set().union(*(indeks[e] for e in etkenler)))
+def _atc(ingredients: list[str], index: dict[str, set[str]]) -> list[str]:
+    return sorted(set().union(*(index[e] for e in ingredients)))
 
 
-def _kendi_hastaligi(d: Node) -> bool:
+def _own_disease(d: Node) -> bool:
     return bool(d.icd) and d.hastalik == d.no
 
 
-def ilac_yapraklari(ek4d: Ek4dTable) -> list[Node]:
+def drug_leaves(ek4d: Ek4dTable) -> list[Node]:
     """Kesin ilaç yaprakları: ICD'siz ya da kendi ICD'si olup hastalığı bir ata olan (4.3.3 AF, K66).
 
     Kendi hastalığı olan ICD'li yapraklar (hastalik == no) ayrıdır: çoğu hastalık satırıdır
     (8.1.1 Aplastik anemi), bazısı ilaçtır (9.2.28 Ustekinumab); `esle` yalnız eşleşenleri bağlar.
     """
-    return [d for d in ek4d.dugumler if d.yaprak and not _kendi_hastaligi(d)]
+    return [d for d in ek4d.dugumler if d.yaprak and not _own_disease(d)]
 
 
-def esle(
-    ek4d: Ek4dTable, ilac: DrugIdentityRawTable, taslak: DrugClassMappingDraft
+def match(
+    ek4d: Ek4dTable, drug: DrugIdentityRawTable, draft: DrugClassMappingDraft
 ) -> tuple[Ek4dAtcTable, Ek4dUnmatchedTable]:
-    etkenler = etken_indeksi(ilac)
-    baglar: list[AtcLink] = []
-    eslesmeyenler: list[Unmatched] = []
-    kesin = {d.no for d in ilac_yapraklari(ek4d)}
-    for yaprak in (d for d in ek4d.dugumler if d.yaprak):
-        satir = taslak.satirlar.get(yaprak.no)
+    ingredients = ingredient_index(drug)
+    links: list[AtcLink] = []
+    unmatched_items: list[Unmatched] = []
+    exact = {d.no for d in drug_leaves(ek4d)}
+    for leaf in (d for d in ek4d.dugumler if d.yaprak):
+        row = draft.satirlar.get(leaf.no)
         if (
-            satir and satir.atc_onekleri
+            row and row.atc_onekleri
         ):  # Why: elle karar otomatik eşleşmeden önce gelir
-            yontem, atc = "elle", sorted(satir.atc_onekleri)
+            method, atc = "elle", sorted(row.atc_onekleri)
         else:
-            sonuc = etken_esle(yaprak.ad, etkenler)
-            if isinstance(sonuc, str):
-                if yaprak.no not in kesin:  # hastalık satırı olabilir: listelenmez
+            result = match_ingredient(leaf.ad, ingredients)
+            if isinstance(result, str):
+                if leaf.no not in exact:  # hastalık satırı olabilir: listelenmez
                     continue
-                neden = satir.gerekce if satir else f"taslak satırı yok ({sonuc})"
-                eslesmeyenler.append(
-                    Unmatched(no=yaprak.no, ad=yaprak.ad, neden=neden)
+                reason = row.gerekce if row else f"taslak satırı yok ({result})"
+                unmatched_items.append(
+                    Unmatched(no=leaf.no, ad=leaf.ad, neden=reason)
                 )
                 continue
-            yontem, atc, _ = sonuc
-            if yontem == "onek6" and yaprak.no not in kesin:
+            method, atc, _ = result
+            if method == "onek6" and leaf.no not in exact:
                 continue  # Why: hastalık adı önekle ilaca uyar (Paroksismal → paroksetin)
-        baglar.append(AtcLink(no=yaprak.no, ad=yaprak.ad, atc=atc, yontem=yontem))
-    ust = ek4d.ust.model_copy(update={"kaynak": _KAYNAK})
+        links.append(AtcLink(no=leaf.no, ad=leaf.ad, atc=atc, yontem=method))
+    upper = ek4d.ust.model_copy(update={"kaynak": _SOURCE})
     return (
-        Ek4dAtcTable(ust=ust.model_copy(update={"tablo": "ek4d_atc"}), baglar=baglar),
+        Ek4dAtcTable(ust=upper.model_copy(update={"tablo": "ek4d_atc"}), baglar=links),
         Ek4dUnmatchedTable(
-            ust=ust.model_copy(update={"tablo": "ek4d_eslesmeyen"}),
-            eslesmeyenler=eslesmeyenler,
+            ust=upper.model_copy(update={"tablo": "ek4d_eslesmeyen"}),
+            eslesmeyenler=unmatched_items,
         ),
     )
 
 
-def _yaz(yol: Path, model) -> None:
-    yol.write_text(
+def _write(path: Path, model) -> None:
+    path.write_text(
         json.dumps(model.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
 
 
 def main() -> None:
-    kural = KOK / "rules"
-    atc, eslesmeyen = esle(
-        Ek4dTable.model_validate_json((kural / "ek4d.json").read_text("utf-8")),
+    rule = ROOT / "rules"
+    atc, unmatched = match(
+        Ek4dTable.model_validate_json((rule / "ek4d.json").read_text("utf-8")),
         DrugIdentityRawTable.model_validate_json(
-            (kural / "archive" / "drug_ilaclardb_raw.json").read_text("utf-8")
+            (rule / "archive" / "drug_ilaclardb_raw.json").read_text("utf-8")
         ),
         DrugClassMappingDraft.model_validate_json(
-            (kural / "drug_class_mapping_ek4d.json").read_text("utf-8")
+            (rule / "drug_class_mapping_ek4d.json").read_text("utf-8")
         ),
     )
-    _yaz(kural / "ek4d_atc.json", atc)
-    _yaz(kural / "ek4d_unmatched.json", eslesmeyen)
+    _write(rule / "ek4d_atc.json", atc)
+    _write(rule / "ek4d_unmatched.json", unmatched)
 
 
 if __name__ == "__main__":

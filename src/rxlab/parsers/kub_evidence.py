@@ -10,39 +10,39 @@ import re
 from pathlib import Path
 
 from rxlab.contracts.drug_consistency import KubEvidence
-from rxlab.parsers.drug_consistency import jetonlar
+from rxlab.parsers.drug_consistency import tokens
 from rxlab.parsers.kub_text import (
-    EtkinMaddeBulunamadi,
-    EtkinMaddeKanitDisi,
-    kub_etkin_maddeler,
+    ActiveIngredientNotFound,
+    ActiveIngredientOutOfEvidence,
+    kub_active_ingredients,
 )
-from rxlab.parsers.titck_match import _ad, titck_eslesme
+from rxlab.parsers.titck_match import _name, titck_match
 
 # marka ve marka_ikinci zayıf eşlemedir: başka ürünün KÜB'üne götürebilir
-_GUVENILIR_ADIMLAR = ("tam", "onek", "marka_form")
+_RELIABLE_STEPS = ("tam", "onek", "marka_form")
 _HREF = re.compile(r'href="(https?://[^"]+)"')
-_KLAVULANAT = re.compile(r"klavulanat", re.IGNORECASE)
+_CLAVULANATE = re.compile(r"klavulanat", re.IGNORECASE)
 
 
 # Why: ilaclardb bazı ürünlerde birden çok etkeni tek dizgede yazar ("A HCl/B HCl", "A ve B", satır sonu
 # "_x000D_") ve eş adı parantezde verir ("Makrogol 4000 (polietilen glikol 4000)"); karşılaştırmadan önce ayrılır.
-_AYIRAC = re.compile(r"\s*/\s*|\s+ve\s+|_x000D_|\n")
-_PARANTEZ = re.compile(r"\s*\([^()]*\)")
+_SEPARATOR = re.compile(r"\s*/\s*|\s+ve\s+|_x000D_|\n")
+_PARENTHESIS = re.compile(r"\s*\([^()]*\)")
 
 
-def _ayir(adlar: list[str]) -> list[str]:
-    parcalar = (p for a in adlar for p in _AYIRAC.split(_PARANTEZ.sub("", a)))
-    return [p for p in parcalar if p.strip()]
+def _split(names: list[str]) -> list[str]:
+    parts = (p for a in names for p in _SEPARATOR.split(_PARENTHESIS.sub("", a)))
+    return [p for p in parts if p.strip()]
 
 
-def _kanonik_kume(adlar: list[str]) -> frozenset[frozenset[str]]:
+def _canonical_set(names: list[str]) -> frozenset[frozenset[str]]:
     # Why: KÜB ayrıştırıcısı klavulanat -> klavulanik asit yapar; ilaclardb iki biçimi de yazar (K68)
     return frozenset(
-        frozenset(jetonlar(_KLAVULANAT.sub("klavulanik asit", a))) for a in adlar
+        frozenset(tokens(_CLAVULANATE.sub("klavulanik asit", a))) for a in names
     )
 
 
-def _etken_sayisi(element: str) -> int:
+def _ingredient_count(element: str) -> int:
     return len(
         [
             p
@@ -55,9 +55,9 @@ def _etken_sayisi(element: str) -> int:
 
 
 # Güç: birime bağlı sayılar ("5/10 MG", "5MG/6,25 MG", "%1,5"); paket sayısı ("30 TABLET") ve parantez içi dışarıda
-_SAYI = r"\d[\d.,]*"
-_GUC = re.compile(
-    rf"{_SAYI}(?:\s*(?:MG|MCG|IU|G)?\s*[/+]\s*{_SAYI})*\s*(?:MG|MCG|MIKROGRAM|I\.?U\.?|GR|G)\b|%\s*{_SAYI}"
+_NUMBER = r"\d[\d.,]*"
+_STRENGTH = re.compile(
+    rf"{_NUMBER}(?:\s*(?:MG|MCG|IU|G)?\s*[/+]\s*{_NUMBER})*\s*(?:MG|MCG|MIKROGRAM|I\.?U\.?|GR|G)\b|%\s*{_NUMBER}"
 )
 # Çekirdek form sözcükleri (eş yazımlar tek anahtarda); film/kaplı/salımlı gibi alt tür sözcükleri form farkı sayılmaz
 _FORM = {
@@ -68,90 +68,90 @@ _FORM = {
 }  # fmt: skip
 
 
-def _guc(ad: str) -> set[str]:
-    ad = _ad(re.sub(r"\([^)]*\)", "", ad))
+def _strength(name: str) -> set[str]:
+    name = _name(re.sub(r"\([^)]*\)", "", name))
     return {
         x.replace(",", ".").rstrip(".")
-        for m in _GUC.finditer(ad)
-        for x in re.findall(_SAYI, m.group(0))
+        for m in _STRENGTH.finditer(name)
+        for x in re.findall(_NUMBER, m.group(0))
     }
 
 
-def _form(ad: str) -> set[str]:
-    return {_FORM[x] for x in _ad(ad).split() if x in _FORM}
+def _form(name: str) -> set[str]:
+    return {_FORM[x] for x in _name(name).split() if x in _FORM}
 
 
-def _kardes_mi(urun_adi: str, kayitlar: list[dict]) -> bool:
+def _is_sibling(product_name: str, records: list[dict]) -> bool:
     """Hiçbir eşleşen kaydın gücü ve formu ürününkini kapsamıyorsa kayıt kardeş üründür."""
     return not any(
-        _guc(urun_adi) <= _guc(k["name"]) and _form(urun_adi) <= _form(k["name"])
-        for k in kayitlar
+        _strength(product_name) <= _strength(k["name"]) and _form(product_name) <= _form(k["name"])
+        for k in records
     )
 
 
-class KubKaynagi:
+class KubSource:
     """manifest url -> txt dosyası eşlemesi ve ürün başına KÜB kanıtı."""
 
-    def __init__(self, manifestler: list[Path], txt_dizini: Path):
-        self._txt = Path(txt_dizini)
+    def __init__(self, manifests: list[Path], txt_dir: Path):
+        self._txt = Path(txt_dir)
         self._dosya: dict[str, str] = {}
-        for yol in manifestler:
-            for g in json.loads(Path(yol).read_text(encoding="utf-8"))["indirilen"]:
+        for path in manifests:
+            for g in json.loads(Path(path).read_text(encoding="utf-8"))["indirilen"]:
                 self._dosya[g["url"]] = f"{Path(g['dosya']).stem}.txt"
 
-    def _belge(self, kayit: dict) -> str | None:
-        eslesme = _HREF.search(kayit.get("documentPathKub") or "")
-        ad = self._dosya.get(eslesme.group(1)) if eslesme else None
-        return ad if ad and (self._txt / ad).is_file() else None
+    def _document(self, record: dict) -> str | None:
+        matched = _HREF.search(record.get("documentPathKub") or "")
+        name = self._dosya.get(matched.group(1)) if matched else None
+        return name if name and (self._txt / name).is_file() else None
 
-    def kanit(self, urun_adi: str, etkenler: list[str], indeks: dict) -> KubEvidence:
-        eslesme = titck_eslesme(urun_adi, indeks)
-        if not eslesme:
+    def evidence(self, product_name: str, ingredients: list[str], index: dict) -> KubEvidence:
+        matched = titck_match(product_name, index)
+        if not matched:
             return KubEvidence(durum="ulasilamadi", neden="titck_eslesmesi_yok")
-        adim, kayitlar = eslesme
-        if adim not in _GUVENILIR_ADIMLAR:
-            return KubEvidence(durum="ulasilamadi", adim=adim, neden="zayif_eslesme")
-        belgeler = sorted({b for k in kayitlar if (b := self._belge(k))})
-        if not belgeler:
-            return KubEvidence(durum="ulasilamadi", adim=adim, neden="kub_dosyasi_yok")
-        sonuclar = [
-            self._bir_belge(b, adim, etkenler, kayitlar[0]["element"]) for b in belgeler
+        step, records = matched
+        if step not in _RELIABLE_STEPS:
+            return KubEvidence(durum="ulasilamadi", adim=step, neden="zayif_eslesme")
+        documents = sorted({b for k in records if (b := self._document(k))})
+        if not documents:
+            return KubEvidence(durum="ulasilamadi", adim=step, neden="kub_dosyasi_yok")
+        results = [
+            self._one_document(b, step, ingredients, records[0]["element"]) for b in documents
         ]
         # Esit yalnız bütün ulaşılan belgeler eşitse; aksi halde en kötü durum gösterilir
-        secilen = next(
+        chosen = next(
             (
                 s
-                for durum in ("farkli", "kanit_disi", "bulunamadi")
-                for s in sonuclar
-                if s.durum == durum
+                for status in ("farkli", "kanit_disi", "bulunamadi")
+                for s in results
+                if s.durum == status
             ),
-            sonuclar[0],
+            results[0],
         )
-        if adim == "marka_form" and _kardes_mi(urun_adi, kayitlar):
-            return secilen.model_copy(update={"kardes": True})
-        return secilen
+        if step == "marka_form" and _is_sibling(product_name, records):
+            return chosen.model_copy(update={"kardes": True})
+        return chosen
 
-    def _bir_belge(
-        self, dosya: str, adim: str, etkenler: list[str], element: str
+    def _one_document(
+        self, file: str, step: str, ingredients: list[str], element: str
     ) -> KubEvidence:
-        metin = (self._txt / dosya).read_text(encoding="utf-8")
-        adlar = kub_etkin_maddeler(metin)
-        if isinstance(adlar, EtkinMaddeBulunamadi):
+        text = (self._txt / file).read_text(encoding="utf-8")
+        names = kub_active_ingredients(text)
+        if isinstance(names, ActiveIngredientNotFound):
             return KubEvidence(
-                durum="bulunamadi", adim=adim, dosya=dosya, neden=adlar.neden
+                durum="bulunamadi", adim=step, dosya=file, neden=names.neden
             )
-        if isinstance(adlar, EtkinMaddeKanitDisi):
+        if isinstance(names, ActiveIngredientOutOfEvidence):
             return KubEvidence(
                 durum="kanit_disi",
-                adim=adim,
-                dosya=dosya,
-                kume=adlar.adlar,
-                neden=adlar.neden,
+                adim=step,
+                dosya=file,
+                kume=names.adlar,
+                neden=names.neden,
             )
-        ortak = {"adim": adim, "dosya": dosya, "kume": adlar}
-        if not etkenler or _kanonik_kume(adlar) != _kanonik_kume(_ayir(etkenler)):
-            return KubEvidence(durum="farkli", **ortak)
+        shared = {"adim": step, "dosya": file, "kume": names}
+        if not ingredients or _canonical_set(names) != _canonical_set(_split(ingredients)):
+            return KubEvidence(durum="farkli", **shared)
         # Why: KÜB'ten adlar sessizce düşmüş olabilir (SİMGAST, POROKS-D3, PAXLOVID); TİTCK'te daha çok etken varsa eşitlik kanıt değil
-        if _etken_sayisi(element) > len(adlar):
-            return KubEvidence(durum="farkli", neden="titck_etken_sayisi_fazla", **ortak)
-        return KubEvidence(durum="esit", **ortak)
+        if _ingredient_count(element) > len(names):
+            return KubEvidence(durum="farkli", neden="titck_etken_sayisi_fazla", **shared)
+        return KubEvidence(durum="esit", **shared)

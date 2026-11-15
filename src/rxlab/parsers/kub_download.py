@@ -15,112 +15,112 @@ from urllib.parse import urlparse
 
 import httpx
 
-IZINLI_SUNUCULAR = {"titck.gov.tr", "www.titck.gov.tr"}
-DENEME_SAYISI = 4
+ALLOWED_HOSTS = {"titck.gov.tr", "www.titck.gov.tr"}
+RETRY_COUNT = 4
 
 
-def url_izinli_mi(url):
+def is_url_allowed(url):
     u = urlparse(url)
     return (
         u.scheme == "https"
-        and u.hostname in IZINLI_SUNUCULAR
+        and u.hostname in ALLOWED_HOSTS
         and u.path.startswith("/storage/")
     )
 
 
-def url_kodla(url):
+def encode_url(url):
     """Hex çiftiyle devam etmeyen '%' harfini '%25' yapar; geçerli %XX kodlarına dokunmaz."""
     return re.sub(r"%(?![0-9A-Fa-f]{2})", "%25", url)
 
 
-def dosya_adi(hedef):
-    ad = hedef.get("kok") or hedef["kombinasyon"]
+def file_name(target):
+    name = target.get("kok") or target["kombinasyon"]
     return (
-        re.sub(r"[^a-z0-9]+", "-", ad.lower()).strip("-")[:30]
-        + f"_{hedef['doc_id']}.pdf"
+        re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:30]
+        + f"_{target['doc_id']}.pdf"
     )
 
 
-def _yaz_atomik(yol, veri: bytes):
-    gecici = f"{yol}.tmp"
-    with open(gecici, "wb") as f:
-        f.write(veri)
-    os.replace(gecici, yol)
+def _write_atomic(path, data: bytes):
+    temp_path = f"{path}.tmp"
+    with open(temp_path, "wb") as f:
+        f.write(data)
+    os.replace(temp_path, path)
 
 
-def _getir(client, url, sleep):
+def _get(client, url, sleep):
     """(bayt, None) ya da (None, hata_nedeni). Geçici hatada geri çekilerek yeniden dener."""
-    neden = ""
-    for deneme in range(DENEME_SAYISI):
-        if deneme:
-            sleep(2**deneme)
+    reason = ""
+    for attempt in range(RETRY_COUNT):
+        if attempt:
+            sleep(2**attempt)
         try:
-            r = client.get(url_kodla(url))
+            r = client.get(encode_url(url))
         except httpx.TransportError as e:  # zaman aşımı, bağlantı kopması
-            neden = f"{type(e).__name__}"
+            reason = f"{type(e).__name__}"
             continue
         if r.status_code == 429 or r.status_code >= 500:
-            neden = f"HTTP {r.status_code}"
+            reason = f"HTTP {r.status_code}"
             continue
         if r.status_code != 200:
             return None, f"HTTP {r.status_code}"
         if not r.content.startswith(b"%PDF-"):
             return None, "PDF değil"
         return r.content, None
-    return None, f"{neden} ({DENEME_SAYISI} deneme)"
+    return None, f"{reason} ({RETRY_COUNT} deneme)"
 
 
-def indir(
-    hedef_yolu,
-    pdf_dizini,
-    manifest_yolu,
+def download(
+    target_path,
+    pdf_dir,
+    manifest_path,
     *,
     limit=None,
-    aralik=1.0,
+    interval=1.0,
     client=None,
     sleep=time.sleep,
 ):
     """Hedefleri sırayla indirir. Manifestte sha256'sı tutan, dosyası duran kayıtlar atlanır.
     Her dosyadan sonra manifest atomik yazılır. Dönüş: (indirilen, atlanan, basarisiz) sayıları."""
-    hedef = json.loads(Path(hedef_yolu).read_text(encoding="utf-8"))
-    hedefler = hedef["kok"] + hedef["kombinasyon"]
+    target = json.loads(Path(target_path).read_text(encoding="utf-8"))
+    targets = target["kok"] + target["kombinasyon"]
     manifest = {"indirilen": [], "basarisiz": []}
-    if os.path.exists(manifest_yolu):
-        manifest = json.loads(Path(manifest_yolu).read_text(encoding="utf-8"))
-    tamam = {m["doc_id"]: m for m in manifest["indirilen"]}
-    Path(pdf_dizini).mkdir(parents=True, exist_ok=True)
+    if os.path.exists(manifest_path):
+        manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    complete = {m["doc_id"]: m for m in manifest["indirilen"]}
+    Path(pdf_dir).mkdir(parents=True, exist_ok=True)
     client = client or httpx.Client(timeout=120, headers={"User-Agent": "Mozilla/5.0"})
-    sayim = {"indirilen": 0, "atlanan": 0, "basarisiz": 0}
-    son_istek = None
-    for h in hedefler[:limit]:
-        yol = Path(pdf_dizini) / dosya_adi(h)
-        eski = tamam.get(h["doc_id"])
+    count = {"indirilen": 0, "atlanan": 0, "basarisiz": 0}
+    last_request = None
+    for h in targets[:limit]:
+        path = Path(pdf_dir) / file_name(h)
+        old = complete.get(h["doc_id"])
         if (
-            eski
-            and yol.exists()
-            and hashlib.sha256(yol.read_bytes()).hexdigest() == eski["sha256"]
+            old
+            and path.exists()
+            and hashlib.sha256(path.read_bytes()).hexdigest() == old["sha256"]
         ):
-            sayim["atlanan"] += 1
+            count["atlanan"] += 1
             continue
         manifest["basarisiz"] = [
             b for b in manifest["basarisiz"] if b["doc_id"] != h["doc_id"]
         ]
-        if not url_izinli_mi(h["url"]):
-            veri, neden = None, "URL izinli değil"
+        if not is_url_allowed(h["url"]):
+            data, reason = None, "URL izinli değil"
         else:
-            if son_istek is not None:
-                sleep(max(0.0, aralik - (time.monotonic() - son_istek)))
+            if last_request is not None:
+                sleep(max(0.0, interval - (time.monotonic() - last_request)))
             t0 = time.monotonic()
-            veri, neden = _getir(client, h["url"], sleep)
-            son_istek = time.monotonic()
-        if veri is None:
+            data, reason = _get(client, h["url"], sleep)
+            last_request = time.monotonic()
+        if data is None:
             manifest["basarisiz"].append(
-                {"doc_id": h["doc_id"], "url": h["url"], "neden": neden}
+                {"doc_id": h["doc_id"], "url": h["url"], "neden": reason}
             )
-            sayim["basarisiz"] += 1
+            count["basarisiz"] += 1
         else:
-            _yaz_atomik(yol, veri)
-            kayit = {
+            _write_atomic(path, data)
+            record = {
                 k: h.get(k)
                 for k in (
                     "kok",
@@ -132,28 +132,28 @@ def indir(
                     "url",
                 )
             }
-            tarih = h.get("kub_tarihi")
-            kayit.update(
+            date = h.get("kub_tarihi")
+            record.update(
                 # Why: kullanıcı kararı 2026-11-13, 2015 öncesi KÜB indirilir ama işaretlenir
-                eski_2015_oncesi=tarih < "2015" if tarih else None,
-                dosya=yol.name,
-                sha256=hashlib.sha256(veri).hexdigest(),
-                bayt=len(veri),
-                sure_sn=round(son_istek - t0, 2),
+                eski_2015_oncesi=date < "2015" if date else None,
+                dosya=path.name,
+                sha256=hashlib.sha256(data).hexdigest(),
+                bayt=len(data),
+                sure_sn=round(last_request - t0, 2),
             )
-            tamam[h["doc_id"]] = kayit
-            manifest["indirilen"] = list(tamam.values())
-            sayim["indirilen"] += 1
-        _yaz_json(manifest_yolu, manifest)
-    return sayim
+            complete[h["doc_id"]] = record
+            manifest["indirilen"] = list(complete.values())
+            count["indirilen"] += 1
+        _write_json(manifest_path, manifest)
+    return count
 
 
-def _yaz_json(yol, veri):
-    _yaz_atomik(yol, json.dumps(veri, ensure_ascii=False, indent=1).encode("utf-8"))
+def _write_json(path, data):
+    _write_atomic(path, json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8"))
 
 
 if __name__ == "__main__":
     limit = (
         int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
     )
-    print(indir(sys.argv[1], sys.argv[2], sys.argv[3], limit=limit))
+    print(download(sys.argv[1], sys.argv[2], sys.argv[3], limit=limit))
