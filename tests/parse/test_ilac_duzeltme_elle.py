@@ -19,6 +19,41 @@ K77_SUPHELI = {
     8699708340475: ["heparin", "allantoin", "soğan özütü"],  # CONTRACTUBEX
     8699559330014: ["lidokain", "tribenosid"],  # PROCTO-GLYVENOL
 }
+ONAY_K80 = "kullanıcı onayı 2026-11-15 (K80)"
+K80 = {  # 57 etken düzeltmesi: 51 etken değişir, 6 yalnız yazım normalleştirilir
+    8681801561321, 8699586096563, 8699511796056, 8699511796063, 8699514091516,
+    8699514091523, 8699514091530, 8699543010274, 8699543010250, 8681689395001,
+    8699856712278, 8699525610126, 8680972609160, 8699650772430, 8699650772447,
+    8699702611533, 8699844340995, 8699525529695, 8699525529701, 8699522521500,
+    8699522521517, 8680741521549, 8680741520306, 8699786092730, 8699822520173,
+    8699522967360, 8699512008806, 8699527341523, 8699828760122, 8699525349620,
+    8680400770332, 8699514890058, 8697637691750, 8699676790883, 8699676790890,
+    8699844751012, 8699819251127, 8699606693482, 8699606693499, 8699606693505,
+    8699606693512, 8699844750961, 8683280337367, 8683280337381, 8699636790380,
+    8680614140112, 8699828691150, 8699828691167, 8699828691174, 8699828691181,
+    8699540170308, 8699540170407, 8699540170506, 8681735790095, 8698760090014,
+    8681801010928, 8681308261007,
+}  # fmt: skip
+K80_YAZILMAYAN = {
+    8699717150126,  # NEOVEN (K75'te çıkarıldı)
+    8699525757685,  # NOROGRIZOVIM (belirsiz)
+    8699561340094,  # EKZE-MANT (belirsiz)
+    8699673955049, 8699673765235,  # MISUVYA (tek kaynak)
+    8699788699043, 8699788693041,  # BIOFLEKS TEOSEL (tek kaynak)
+    8680199094640,  # RIZOPROL (tek kaynak)
+    8690632990194,  # RESOURCE GLUTAMINE (tek kaynak)
+    8699541350013, 8699541380010,  # PREDNOL (belirsiz)
+    8681801350949, 8699772350073, 8699792353818, 8680131752447, 8680760350014,
+    8699566355901, 8699525350015, 8699569350040, 8680771491065, 8699514350194,
+    8699690350094,  # D01AC20 (ayrı onay bekliyor)
+    8699536011424,  # AYRA 8 (K77 kuralı: düzeltmeye yazılmaz)
+}  # fmt: skip
+K80_ETKEN = {
+    8699636790380: ["infliximab"],
+    8680614140112: ["infliximab"],
+    8680400770332: ["Sennozid A", "b Kalsiyum"],
+    8681801010928: ["Sennozid A", "b Kalsiyum"],
+}
 NEOVEN = 8699717150126
 ASPIRIN_500 = 8699546010011
 BIOFLEKS_DEKSTRAN = {8699788694178, 8699788698220}
@@ -81,8 +116,12 @@ def _gercek_etken_hatalari():
 
 def test_ilac_duzeltme_elle_k77_65_kayit_kub_alintili_atc_ayni_ayra_yok():
     kimlik = _kimlik()
-    k77 = {d.barkod: d for d in _duzeltme().duzeltmeler if ONAY_K77 in d.gerekce}
-    assert len(k77) == 65 and len(_duzeltme().duzeltmeler) == 297 + 65
+    k77 = {
+        d.barkod: d
+        for d in _duzeltme().duzeltmeler
+        if ONAY_K77 in d.gerekce and ONAY_K80 not in d.gerekce
+    }
+    assert len(k77) == 65 and len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80)
     assert AYRA_8 not in {d.barkod for d in _duzeltme().duzeltmeler}
     assert not any("bekliyor" in d.gerekce for d in k77.values())
     assert all(".txt" in d.gerekce and d.atc == kimlik[b]["atc"] for b, d in k77.items())
@@ -103,6 +142,7 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_onayi_tasir_norogrizovim_yok
         or ONAY_K74 in d.gerekce
         or ONAY_K75 in d.gerekce
         or ONAY_K77 in d.gerekce
+        or ONAY_K80 in d.gerekce
         for d in t.duzeltmeler
     )
     assert NOROGRIZOVIM not in {d.barkod for d in t.duzeltmeler}
@@ -230,7 +270,8 @@ def test_ilac_duzeltme_elle_titcksiz_tutarsiz_urunler_yazilmadi_onaysiz_kalir():
     duzeltme = {d.barkod for d in _duzeltme().duzeltmeler}
     # K73: TİTCK kaydı olmayan ya da yalnız marka eşlemeli ürünler KÜB indirmesi bitene kadar tutarsız kalır
     titcksiz = {u["barkod"] for u in t["tutarsiz"] if u["titck_adim"] in ("", "marka")}
-    assert titcksiz and not titcksiz & duzeltme
+    # K80: KÜB alıntısı ve kullanıcı onayıyla yazılan 57 kayıt bu kuralın dışındadır
+    assert titcksiz and not titcksiz & duzeltme - K80
     assert not K73_YAZILAMAYAN & {u["barkod"] for u in t["tutarsiz"]} - duzeltme
     assert NOROGRIZOVIM in {u["barkod"] for u in t["tutarsiz"]} - duzeltme
 
@@ -244,8 +285,11 @@ def test_ilac_duzeltme_elle_taban_onaysiz_tutarsiz_kapisi_yazilanlari_disarida_b
     onaysiz = {u.barkod for u in t.tutarsiz if taban.onaysiz_tutarsiz_mi(u.barkod)}
     yazilan = {d.barkod for d in _duzeltme().duzeltmeler}
     assert onaysiz == {u.barkod for u in t.tutarsiz} - yazilan
-    assert 8699786092730 in onaysiz  # Forziga: TİTCK'siz, KÜB bekliyor
-    assert not (onaysiz & (TOPLU_ONAY | ATC_DEGISEN | ETOFENAMAT_IM | K73_YAZILAMAYAN))
+    assert 8699786092730 not in onaysiz  # Forziga: K80 ile KÜB alıntısıyla yazıldı
+    assert NOROGRIZOVIM in onaysiz
+    assert not (
+        onaysiz & (TOPLU_ONAY | ATC_DEGISEN | ETOFENAMAT_IM | K73_YAZILAMAYAN | K80)
+    )
 
 
 def test_ilac_duzeltme_elle_sozlesme_ek_alanlari_varsayilan_bos():
@@ -278,3 +322,24 @@ def test_ilac_duzeltme_elle_neoven_onayli_kayitta_yok_gercek_etkeni_kub_indirmes
         KURAL, ornek / "kub.metformin.json", ornek / "sinif_etken.ornek.json"
     )
     assert taban.duzeltme(NEOVEN) is None
+
+
+def test_ilac_duzeltme_elle_k80_57_kayit_onayli_atc_ayni_yazilmayanlar_tabloda_yok():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    assert {b for b, x in d.items() if ONAY_K80 in x.gerekce} == K80 and len(K80) == 57
+    assert not K80_YAZILMAYAN & d.keys()
+    assert not any("bekliyor" in d[b].gerekce for b in K80)
+    assert all(d[b].atc == kimlik[b]["atc"] for b in K80)
+    # kaynak biçimi: KÜB alıntısı (.txt) ya da yalnız TİTCK dayanağı (NEOFLEKS: KÜB yok)
+    assert all(".txt" in d[b].gerekce or "TİTCK" in d[b].gerekce for b in K80)
+    assert (
+        "KÜB yok" in d[8697637691750].gerekce and ".txt" not in d[8697637691750].gerekce
+    )
+    assert {b: d[b].etkenler for b in K80_ETKEN} == K80_ETKEN
+
+
+def test_ilac_duzeltme_elle_k80_novoseven_gerekcesi_kendi_kub_yok_demez():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    for b in (8699676790883, 8699676790890):
+        assert "KÜB'ü yok" not in d[b].gerekce and "kendi" not in d[b].gerekce
