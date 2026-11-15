@@ -1,4 +1,4 @@
-"""rules/archive/ kaynak tablolarından data/ilac_kimlik_birlesik.json (K89).
+"""rules/archive/ kaynak tablolarından data/drug_identity.json (K89).
 
 Kullanım: uv run python -m rxlab.parse.ilac_kimlik_birlesik
 Çıktı deterministiktir (tarih alanları kaynaklardan gelir); onay yazılınca yeniden üretilir.
@@ -21,12 +21,12 @@ from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KOK = Path(__file__).resolve().parents[3]
 ARSIV = KOK / "rules" / "archive"
-CIKTI = KOK / "data" / "ilac_kimlik_birlesik.json"
+CIKTI = KOK / "data" / "drug_identity.json"
 KAYNAKLAR = {
-    "ilac_ilaclardb_ham.json": IlacKimlikTablosu,
-    "ilac_etken_duzeltme_onayli.json": IlacDuzeltmeTablosu,
-    "ilac_kub_farkli_onayli.json": KubFarkliElleTablosu,
-    "ilac_tutarlilik_denetim.json": IlacTutarlilikTablosu,
+    "drug_ilaclardb_raw.json": IlacKimlikTablosu,
+    "drug_ingredient_correction_approved.json": IlacDuzeltmeTablosu,
+    "drug_kub_mismatch_approved.json": KubFarkliElleTablosu,
+    "drug_consistency_audit.json": IlacTutarlilikTablosu,
 }
 # Why: iki haneli ve üstü; "K1" (vitamin K1) karar numarası değildir
 _K = re.compile(r"\bK\d{2,}\b(?! emsali)")
@@ -94,10 +94,10 @@ def birlestir(
             gecerlilik_son=None,
         ),
         kaynak_surumleri={
-            "ilac_ilaclardb_ham.json": ham.ust.kural_surum_tarihi,
-            "ilac_etken_duzeltme_onayli.json": duzeltme.ust.kural_surum_tarihi,
-            "ilac_kub_farkli_onayli.json": kub_farkli.ust.kural_surum_tarihi,
-            "ilac_tutarlilik_denetim.json": denetim.ust.kural_surum_tarihi,
+            "drug_ilaclardb_raw.json": ham.ust.kural_surum_tarihi,
+            "drug_ingredient_correction_approved.json": duzeltme.ust.kural_surum_tarihi,
+            "drug_kub_mismatch_approved.json": kub_farkli.ust.kural_surum_tarihi,
+            "drug_consistency_audit.json": denetim.ust.kural_surum_tarihi,
         },
         onay_tarihi=duzeltme.onay_tarihi,
         urunler=urunler,

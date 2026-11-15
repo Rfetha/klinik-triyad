@@ -156,7 +156,7 @@ def _yukle(model, ad):
 def test_kural_dosyalari_ek4d_yapraklarinin_tamamini_kapsar():
     ek4d = _yukle(Ek4dTablosu, "ek4d.json")
     atc = _yukle(Ek4dAtcTablosu, "ek4d_atc.json")
-    eslesmeyen = _yukle(Ek4dEslesmeyenTablosu, "ek4d_eslesmeyen.json")
+    eslesmeyen = _yukle(Ek4dEslesmeyenTablosu, "ek4d_unmatched.json")
     kesin = {d.no for d in ilac_yapraklari(ek4d)}
     islenen = {b.no for b in atc.baglar} | {e.no for e in eslesmeyen.eslesmeyenler}
     assert kesin <= islenen
@@ -173,12 +173,12 @@ def test_ek4d_atc_4_1_12_dapagliflozin_a10bk01_icerir_k83():
 
 
 def test_taslak_onekleri_ilaclardb_atc_kodlarinda_gecer():
-    taslak = _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json")
-    kodlar = [u.atc for u in _yukle(IlacKimlikTablosu, "archive/ilac_ilaclardb_ham.json").urunler]
+    taslak = _yukle(SinifEslemeTaslagi, "drug_class_mapping_ek4d.json")
+    kodlar = [u.atc for u in _yukle(IlacKimlikTablosu, "archive/drug_ilaclardb_raw.json").urunler]
     # K83: ilaclardb'de olmayan tek etkenli ürünler onaylı elle düzeltmede (K60)
     kodlar += [
         d.atc
-        for d in _yukle(IlacDuzeltmeTablosu, "archive/ilac_etken_duzeltme_onayli.json").duzeltmeler
+        for d in _yukle(IlacDuzeltmeTablosu, "archive/drug_ingredient_correction_approved.json").duzeltmeler
     ]
     for no, satir in taslak.satirlar.items():
         for onek in satir.atc_onekleri:
@@ -188,7 +188,7 @@ def test_taslak_onekleri_ilaclardb_atc_kodlarinda_gecer():
 def test_sinif_esleme_kullanici_onayli():
     from datetime import date
 
-    assert _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json").onay_tarihi == date(
+    assert _yukle(SinifEslemeTaslagi, "drug_class_mapping_ek4d.json").onay_tarihi == date(
         2026, 11, 14
     )
 
@@ -196,14 +196,14 @@ def test_sinif_esleme_kullanici_onayli():
 def test_esle_kural_dosyalarini_aynen_uretir():
     atc, eslesmeyen = esle(
         _yukle(Ek4dTablosu, "ek4d.json"),
-        _yukle(IlacKimlikTablosu, "archive/ilac_ilaclardb_ham.json"),
-        _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json"),
+        _yukle(IlacKimlikTablosu, "archive/drug_ilaclardb_raw.json"),
+        _yukle(SinifEslemeTaslagi, "drug_class_mapping_ek4d.json"),
     )
     assert atc == _yukle(Ek4dAtcTablosu, "ek4d_atc.json")
-    assert eslesmeyen == _yukle(Ek4dEslesmeyenTablosu, "ek4d_eslesmeyen.json")
+    assert eslesmeyen == _yukle(Ek4dEslesmeyenTablosu, "ek4d_unmatched.json")
 
 
 def test_eslesmeyenlerin_hepsinin_bos_taslak_satiri_var():
-    eslesmeyen = _yukle(Ek4dEslesmeyenTablosu, "ek4d_eslesmeyen.json")
-    taslak = _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json")
+    eslesmeyen = _yukle(Ek4dEslesmeyenTablosu, "ek4d_unmatched.json")
+    taslak = _yukle(SinifEslemeTaslagi, "drug_class_mapping_ek4d.json")
     assert all(not taslak.satirlar[e.no].atc_onekleri for e in eslesmeyen.eslesmeyenler)

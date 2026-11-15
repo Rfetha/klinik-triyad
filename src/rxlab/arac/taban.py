@@ -103,11 +103,11 @@ class KuralTabani:
             sinif_etken=oku(SinifEtkenTablosu, sinif_etken_dosyasi),
             eucast=oku(EucastTablosu, kural_dizini / "eucast.json"),
             eucast_ad_esleme=oku(
-                AdEslemeTablosu, kural_dizini / "eucast_ad_esleme.json"
+                AdEslemeTablosu, kural_dizini / "eucast_name_mapping.json"
             ),
-            spektrum=oku(SpektrumTablosu, kural_dizini / "spektrum_tablosu.json"),
+            spektrum=oku(SpektrumTablosu, kural_dizini / "spectrum_table.json"),
             beklenen_direnc=oku(
-                BeklenenDirencTablosu, kural_dizini / "beklenen_direnc_elle.json"
+                BeklenenDirencTablosu, kural_dizini / "expected_resistance_manual.json"
             ),
         )
 

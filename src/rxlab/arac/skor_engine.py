@@ -1,4 +1,4 @@
-"""Risk skorları (K51, K56, K57): CHA₂DS₂-VA ve HAS-BLED. Kaynak: rules/skor_kilavuz.md."""
+"""Risk skorları (K51, K56, K57): CHA₂DS₂-VA ve HAS-BLED. Kaynak: rules/score_guideline.md."""
 
 from collections.abc import Sequence
 from itertools import product
@@ -46,8 +46,8 @@ _CHA_KURAL = {
     2: "CHA2DS2-VA >= 2: OAK önerilir (I/C, s.3342)",
     1: "CHA2DS2-VA 1: IIa/C: OAK düşünülmelidir (s.3342)",
 }
-_KAYNAK_CHA = "ESC 2024 Table 10 / Rec. Table 6, s.3342 (rules/skor_kilavuz.md §1)"
-_KAYNAK_HAS = "ESC 2020 s.409 IIa/B (rules/skor_kilavuz.md §2.2); K56"
+_KAYNAK_CHA = "ESC 2024 Table 10 / Rec. Table 6, s.3342 (rules/score_guideline.md §1)"
+_KAYNAK_HAS = "ESC 2020 s.409 IIa/B (rules/score_guideline.md §2.2); K56"
 
 
 def _var(okuma: Okuma, bilesen: str) -> bool:

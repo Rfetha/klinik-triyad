@@ -15,11 +15,11 @@ KOK = Path(__file__).resolve().parents[2]
 
 ZORUNLU = (
     "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
-    "eucast.json", "eucast_ad_esleme.json", "spektrum_tablosu.json",
-    "beklenen_direnc_elle.json",
+    "eucast.json", "eucast_name_mapping.json", "spectrum_table.json",
+    "expected_resistance_manual.json",
 )  # fmt: skip
 ORNEK_KUB = KOK / "schemas" / "examples" / "kub.metformin.json"
-ORNEK_SINIF = KOK / "schemas" / "examples" / "sinif_etken.ornek.json"
+ORNEK_SINIF = KOK / "schemas" / "examples" / "drug_class_ingredients.example.json"
 
 
 @pytest.fixture

@@ -8,7 +8,7 @@ from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.okuma import IlacOkumasi, Okuma
 
 KOK = Path(__file__).resolve().parents[2]
-ILAC_DOSYASI = KOK / "data" / "ilac_kimlik_birlesik.json"
+ILAC_DOSYASI = KOK / "data" / "drug_identity.json"
 _BOS = {
     "yas": None, "cinsiyet": None, "kilo_kg": None, "gebelik": None, "alerjiler": [],
     "kreatinin": None, "kreatinin_birim": None, "egfr_yazili": None, "lab": [],
@@ -20,7 +20,7 @@ _BOS = {
 @pytest.fixture(scope="session")
 def kimlik_tablosu() -> IlacKimlikTablosu:
     return IlacKimlikTablosu.model_validate_json(
-        (KOK / "rules" / "archive" / "ilac_ilaclardb_ham.json").read_bytes()
+        (KOK / "rules" / "archive" / "drug_ilaclardb_raw.json").read_bytes()
     )
 
 
@@ -30,7 +30,7 @@ def taban_ornek() -> KuralTabani:
     return KuralTabani.yukle(
         KOK / "rules",
         KOK / "schemas" / "examples" / "kub.metformin.json",
-        KOK / "schemas" / "examples" / "sinif_etken.ornek.json",
+        KOK / "schemas" / "examples" / "drug_class_ingredients.example.json",
         ILAC_DOSYASI,
     )
 
@@ -41,8 +41,8 @@ def taban() -> KuralTabani:
     fikstur = KOK / "tests" / "fixtures" / "kub"
     return KuralTabani.yukle(
         KOK / "rules",
-        fikstur / "kub_fikstur.json",
-        fikstur / "sinif_etken_fikstur.json",
+        fikstur / "kub_fixture.json",
+        fikstur / "drug_class_ingredient_fixture.json",
         ILAC_DOSYASI,
     )
 

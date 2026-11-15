@@ -1,15 +1,15 @@
 {
  "ust": {
   "tablo": "ilac_kimlik_birlesik",
-  "kaynak": "rules/archive/: ilac_ilaclardb_ham.json, ilac_etken_duzeltme_onayli.json, ilac_kub_farkli_onayli.json, ilac_tutarlilik_denetim.json",
+  "kaynak": "rules/archive/: drug_ilaclardb_raw.json, drug_ingredient_correction_approved.json, drug_kub_mismatch_approved.json, drug_consistency_audit.json",
   "kural_surum_tarihi": "2026-10-12",
   "gecerlilik_son": null
  },
  "kaynak_surumleri": {
-  "ilac_ilaclardb_ham.json": "2026-10-12",
-  "ilac_etken_duzeltme_onayli.json": "2026-11-14",
-  "ilac_kub_farkli_onayli.json": "2026-11-14",
-  "ilac_tutarlilik_denetim.json": "2026-11-15"
+  "drug_ilaclardb_raw.json": "2026-10-12",
+  "drug_ingredient_correction_approved.json": "2026-11-14",
+  "drug_kub_mismatch_approved.json": "2026-11-14",
+  "drug_consistency_audit.json": "2026-11-15"
  },
  "onay_tarihi": "2026-11-14",
  "urunler": [

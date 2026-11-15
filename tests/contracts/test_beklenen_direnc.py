@@ -6,7 +6,7 @@ import pytest
 
 from rxlab.sozlesme.beklenen_direnc import BeklenenDirencTablosu
 
-YOL = Path(__file__).resolve().parents[2] / "rules" / "beklenen_direnc_elle.json"
+YOL = Path(__file__).resolve().parents[2] / "rules" / "expected_resistance_manual.json"
 ETKENLER = [
     "Escherichia coli", "Klebsiella pneumoniae", "Proteus mirabilis", "Enterococcus faecalis",
     "Pseudomonas aeruginosa", "Staphylococcus aureus", "Streptococcus pyogenes",

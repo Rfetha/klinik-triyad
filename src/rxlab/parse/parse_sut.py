@@ -456,7 +456,7 @@ def _yaz(yol: Path, model: BaseModel) -> None:
 
 def main() -> None:
     elle = Ek4eElle.model_validate_json(
-        (KOK / "rules" / "ek4e_elle.json").read_text(encoding="utf-8")
+        (KOK / "rules" / "ek4e_manual.json").read_text(encoding="utf-8")
     )
     _yaz(KOK / "rules" / "ek4e.json", oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5)))
     _yaz(KOK / "rules" / "ek4a.json", oku_ek4a(SUT_ZIP, date(2026, 10, 2)))

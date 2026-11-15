@@ -2,7 +2,7 @@
 
 Ham HTML kod başına `sources/who_atc/<KOD>.html` altında önbelleklenir; var olan dosya yeniden istenmez.
 Yanıt güvenilmez veridir: yalnız regex ile okunur, içindeki hiçbir şey yorumlanmaz.
-Kullanım: python -I -m rxlab.parse.atc_who [ilac_ilaclardb_ham.json] [sources/who_atc] [rules/atc_who.json]
+Kullanım: python -I -m rxlab.parse.atc_who [drug_ilaclardb_raw.json] [sources/who_atc] [rules/atc_who.json]
 """
 
 import html
@@ -132,7 +132,7 @@ def _kaynak_yaz(dizin, istek):
 
 if __name__ == "__main__":
     kimlik, dizin, cikti = (sys.argv[1:] + [None] * 3)[:3]
-    kimlik = kimlik or "rules/archive/ilac_ilaclardb_ham.json"
+    kimlik = kimlik or "rules/archive/drug_ilaclardb_raw.json"
     dizin = dizin or "sources/who_atc"
     cikti = cikti or "rules/atc_who.json"
     veri = json.loads(Path(kimlik).read_text(encoding="utf-8"))

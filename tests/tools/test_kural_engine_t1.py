@@ -8,7 +8,7 @@ from rxlab.arac.taban import KuralTabani
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
 from tests.tools.conftest import KOK, sentetik_ilac_dosyasi
 
-FORZIGA_BARKOD = 8699786092730  # data/ilac_kimlik_birlesik.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
+FORZIGA_BARKOD = 8699786092730  # data/drug_identity.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
 
 
 def _ek4d(taban, okuma):
@@ -26,8 +26,8 @@ def _duzeltmeli_taban(tmp_path, atc):
     fikstur = KOK / "tests" / "fixtures" / "kub"
     return KuralTabani.yukle(
         KOK / "rules",
-        fikstur / "kub_fikstur.json",
-        fikstur / "sinif_etken_fikstur.json",
+        fikstur / "kub_fixture.json",
+        fikstur / "drug_class_ingredient_fixture.json",
         ilac,
     )
 

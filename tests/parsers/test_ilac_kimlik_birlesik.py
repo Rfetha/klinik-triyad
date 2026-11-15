@@ -9,7 +9,7 @@ from rxlab.sozlesme.ilac_kimlik_birlesik import BirlesikTablo
 
 KOK = Path(__file__).resolve().parents[2]
 KUB = KOK / "schemas" / "examples" / "kub.metformin.json"
-SINIF = KOK / "schemas" / "examples" / "sinif_etken.ornek.json"
+SINIF = KOK / "schemas" / "examples" / "drug_class_ingredients.example.json"
 
 
 @pytest.fixture(scope="module")

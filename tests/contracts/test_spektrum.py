@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from rxlab.sozlesme.spektrum import EtkenSpektrumu, SpektrumTablosu
 
-YOL = Path(__file__).resolve().parents[2] / "rules" / "spektrum_tablosu.json"
+YOL = Path(__file__).resolve().parents[2] / "rules" / "spectrum_table.json"
 
 
 @pytest.fixture(scope="module")

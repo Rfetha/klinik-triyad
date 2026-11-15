@@ -506,7 +506,7 @@ def gebelik_bulgulari(
 # 1.-4. kuşak sefalosporinler, J01DH karbapenemler, J01DI "Other cephalosporins and penems").
 # Sefalosporin (K66) = J01DB-DE + J01DI'daki sefalosporinler; J01DI'daki penem faropenem (J01DI03)
 # dışarıda. Yerel WHO html'i yalnız J01DI54'ü taşır ("ceftolozane ... Refers to ceftolozane");
-# J01DI01 ceftobiprole, 02 ceftaroline, 04 cefiderocol rules/eucast_ad_esleme.json'dan (K62, WHO
+# J01DI01 ceftobiprole, 02 ceftaroline, 04 cefiderocol rules/eucast_name_mapping.json'dan (K62, WHO
 # ile doğrulanmış). Yeni J01DI kodu çıkarsa listeye elle eklenir.
 # "Beta-laktam" WHO adlarına göre J01C + J01D'dir. Sınıflar arası çapraz reaksiyon (penisilin →
 # sefalosporin) kaynaksız klinik karar olduğundan EKLENMEDİ.

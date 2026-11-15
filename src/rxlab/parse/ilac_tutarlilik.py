@@ -3,7 +3,7 @@
 Karşılaştırma jeton kümesi üzerindedir: WHO adındaki her içerik jetonu, ürünün etken
 adlarındaki bir jetonla (harf denklikleri uygulanmış biçimde) eşleşmelidir. Tek etkenli ve
 kombinasyon ürünlerinde aynı kural işler; kombinasyonda eksik jeton `kismi_eslesme` (belirsiz) verir.
-Kullanım: python -I -m rxlab.parse.ilac_tutarlilik [ilac_ilaclardb_ham.json] [atc_who.json] [titck liste.json] [cikti.json]
+Kullanım: python -I -m rxlab.parse.ilac_tutarlilik [drug_ilaclardb_raw.json] [atc_who.json] [titck liste.json] [cikti.json]
 """
 
 import json
@@ -840,7 +840,7 @@ def denetle(
             )  # fmt: skip
     ust = TabloUstVeri(
         tablo="ilac_tutarlilik",
-        kaynak="ilac_ilaclardb_ham.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
+        kaynak="drug_ilaclardb_raw.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
         kural_surum_tarihi=bugun or date.today(),
         gecerlilik_son=None,
     )
@@ -865,10 +865,10 @@ def denetle(
 if __name__ == "__main__":
     k, w, t, c = (sys.argv[1:] + [None] * 4)[:4]
     k, w, t, c = (
-        k or "rules/archive/ilac_ilaclardb_ham.json",
+        k or "rules/archive/drug_ilaclardb_raw.json",
         w or "rules/atc_who.json",
         t or "sources/kub/titck_liste/liste.json",
-        c or "rules/archive/ilac_tutarlilik_denetim.json",
+        c or "rules/archive/drug_consistency_audit.json",
     )
     kub_dizini = Path("sources/kub")
     kub = None
@@ -886,7 +886,7 @@ if __name__ == "__main__":
             )
         ]
         kub = KubKaynagi(manifestler, kub_dizini / "txt")
-    elle_yolu = Path("rules/archive/ilac_kub_farkli_onayli.json")
+    elle_yolu = Path("rules/archive/drug_kub_mismatch_approved.json")
     kub_elle = (
         {
             x.barkod: x
@@ -897,7 +897,7 @@ if __name__ == "__main__":
         if elle_yolu.is_file()
         else None
     )
-    duzeltme_yolu = Path("rules/archive/ilac_etken_duzeltme_onayli.json")
+    duzeltme_yolu = Path("rules/archive/drug_ingredient_correction_approved.json")
     duzeltme = {
         x.barkod: x
         for x in IlacDuzeltmeTablosu.model_validate_json(

@@ -67,7 +67,7 @@ def test_oku_ek4a_gercek_sayilar_ve_ilaclardb_eslesmesi_pilotla_ayni():
     assert len(t.satirlar) == 8183
     assert len({s.barkod for s in t.satirlar}) == 8183
     kimlik = json.loads(
-        (KOK / "rules" / "archive" / "ilac_ilaclardb_ham.json").read_text(encoding="utf-8")
+        (KOK / "rules" / "archive" / "drug_ilaclardb_raw.json").read_text(encoding="utf-8")
     )
     kayitli = {u["barkod"] for u in kimlik["urunler"]}
     assert sum(s.barkod in kayitli for s in t.satirlar) == 6515

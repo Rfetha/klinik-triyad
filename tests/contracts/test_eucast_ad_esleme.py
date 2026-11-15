@@ -6,7 +6,7 @@ import pytest
 from rxlab.parse.parse_eucast import XLSX, oku
 from rxlab.sozlesme.eucast_ad_esleme import AdEslemeTablosu
 
-YOL = Path(__file__).resolve().parents[2] / "rules" / "eucast_ad_esleme.json"
+YOL = Path(__file__).resolve().parents[2] / "rules" / "eucast_name_mapping.json"
 ONAYLI_SAYFALAR = {
     "Enterobacterales", "Enterococcus", "Pseudomonas", "Staphylococcus",
     "Streptococcus A,B,C,G", "S.pneumoniae", "H.influenzae", "M.catarrhalis",

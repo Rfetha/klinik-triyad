@@ -60,7 +60,7 @@ def cikti(taban, okuma_yap):
 
 
 def test_calistir_cikti_sema_gecer(cikti):
-    assert hatalar("arac_cikti", cikti.model_dump(mode="json")) == []
+    assert hatalar("tool_output", cikti.model_dump(mode="json")) == []
 
 
 @pytest.mark.parametrize("ad", [a for a in OGELER if a != "ek4e_yetki_kosulu"])

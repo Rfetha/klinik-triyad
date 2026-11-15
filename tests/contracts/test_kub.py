@@ -67,7 +67,7 @@ def test_tablo_gecerlilik_sonu_bossa_her_recete_gecerli():
 
 def test_tablo_recete_gecerlilik_sonundan_sonraysa_gecersiz():
     ust = TabloUstVeri.model_validate(
-        json.loads((ORNEKLER / "kural_tablo.ornek.json").read_text(encoding="utf-8"))
+        json.loads((ORNEKLER / "table_meta.example.json").read_text(encoding="utf-8"))
     )
     assert ust.gecerli_mi(date(2026, 4, 16))
     assert not ust.gecerli_mi(date(2026, 6, 1))

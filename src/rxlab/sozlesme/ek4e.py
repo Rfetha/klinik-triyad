@@ -24,7 +24,7 @@ class Ek4eSatiri(Sozlesme):
 
 
 class Ek4eElleKurali(Sozlesme):
-    """Serbest metinli bir satırın elle yapılandırması (rules/ek4e_elle.json)."""
+    """Serbest metinli bir satırın elle yapılandırması (rules/ek4e_manual.json)."""
 
     ilac: str  # kaydın yazıldığı satırın ilaç adı; sıra kaymasına karşı koruma
     kodlar: list[str]

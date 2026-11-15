@@ -10,7 +10,7 @@ ORNEKLER = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 
 
 def _tez_ornegi() -> dict:
-    return json.loads((ORNEKLER / "okuma.tez.json").read_text(encoding="utf-8"))
+    return json.loads((ORNEKLER / "reading.thesis.json").read_text(encoding="utf-8"))
 
 
 def test_okuma_tez_ornegi_gecer_ve_k47_alanlari_bos_kalir():

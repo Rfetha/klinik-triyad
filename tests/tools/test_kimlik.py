@@ -13,8 +13,8 @@ from .conftest import KOK, sentetik_ilac_dosyasi
 
 ZORUNLU = (
     "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
-    "eucast.json", "eucast_ad_esleme.json", "spektrum_tablosu.json",
-    "beklenen_direnc_elle.json",
+    "eucast.json", "eucast_name_mapping.json", "spectrum_table.json",
+    "expected_resistance_manual.json",
 )  # fmt: skip
 # Gerçek ilaclardb satırı: A10BK01 (dapagliflozin) ATC'li ama etken alanı "Flurbiprofen" (K60 tutarsızlığı)
 FORZIGA_BARKOD = 8699786092730
@@ -44,7 +44,7 @@ def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=(), ek_atc=()):
     return KuralTabani.yukle(
         tmp_path,
         KOK / "schemas" / "examples" / "kub.metformin.json",
-        KOK / "schemas" / "examples" / "sinif_etken.ornek.json",
+        KOK / "schemas" / "examples" / "drug_class_ingredients.example.json",
         ilac,
     )
 
@@ -229,7 +229,7 @@ def test_coz_k69_denetim_disi_urunler_sayima_girmez(tmp_path):
     assert c.atc is None and "K69" not in c.bulgular[0].kural
 
 
-# K74: ek_atc ve grup_kodu, gerçek taban (rules/archive/ilac_etken_duzeltme_onayli.json)
+# K74: ek_atc ve grup_kodu, gerçek taban (rules/archive/drug_ingredient_correction_approved.json)
 def test_atc_kumesi_k74_flexo_etofenamat_m01ag_ve_m02aa06(taban):
     assert {"M01AG", "M02AA06"} <= KimlikCozucu(taban).atc_kumesi("etofenamat")
 

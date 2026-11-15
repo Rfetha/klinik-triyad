@@ -15,7 +15,7 @@ VARFARIN = _cozum("varfarin", "B01AA03")
 APIKSABAN = _cozum("apiksaban", "B01AF02")
 IBUPROFEN = _cozum("ibuprofen", "M01AE01")
 
-# (yas, tani, beklenen CHA2DS2-VA): ESC 2024 Table 10 (rules/skor_kilavuz.md §1.1) ile elle hesaplandı
+# (yas, tani, beklenen CHA2DS2-VA): ESC 2024 Table 10 (rules/score_guideline.md §1.1) ile elle hesaplandı
 CHA2DS2_VA = [
     (78, ["AF", "HT", "DM"], 4),  # A>=75 2 + H 1 + D 1
     (70, ["AF"], 1),  # 65-74: 1

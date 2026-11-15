@@ -1,4 +1,4 @@
-"""ilaclardb ilac.json → rules/archive/ilac_ilaclardb_ham.json (Kart 1.1.d).
+"""ilaclardb ilac.json → rules/archive/drug_ilaclardb_raw.json (Kart 1.1.d).
 
 Kullanım: uv run python -m rxlab.parse.parse_ilaclardb
 """
@@ -69,8 +69,8 @@ def oku(ilac_json: Path, atc_elle: Path) -> IlacKimlikTablosu:
 
 
 def main() -> None:
-    tablo = oku(KAYNAK_DIZINI / "ilac.json", KOK / "rules" / "atc_etken_elle.json")
-    (KOK / "rules" / "archive" / "ilac_ilaclardb_ham.json").write_text(
+    tablo = oku(KAYNAK_DIZINI / "ilac.json", KOK / "rules" / "atc_ingredient_manual.json")
+    (KOK / "rules" / "archive" / "drug_ilaclardb_raw.json").write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )

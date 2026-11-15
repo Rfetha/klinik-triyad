@@ -58,7 +58,7 @@ def test_bulgu_eylem_tekrari_reddedilir():
 
 
 def test_arac_ciktisi_tez_t2_ornegi_gecer():
-    belge = json.loads((ORNEKLER / "arac_cikti.ornek.json").read_text(encoding="utf-8"))
+    belge = json.loads((ORNEKLER / "tool_output.example.json").read_text(encoding="utf-8"))
     cikti = AracCiktisi.model_validate(belge)
     assert cikti.bulgular[0].eylem_kumesi == [Eylem.KONTRENDIKASYON]
     assert cikti.bobrek.egfr == Aralik.kesin(25.2)
@@ -79,7 +79,7 @@ def test_celiski_tek_siddetle_celiski_degildir():
 
 
 def test_arac_ciktisi_celiskiler_zorunludur():
-    belge = json.loads((ORNEKLER / "arac_cikti.ornek.json").read_text(encoding="utf-8"))
+    belge = json.loads((ORNEKLER / "tool_output.example.json").read_text(encoding="utf-8"))
     del belge["celiskiler"]
     with pytest.raises(ValidationError, match="celiskiler"):
         AracCiktisi.model_validate(belge)

@@ -14,10 +14,10 @@ from rxlab.sozlesme.sema_uret import SEMALAR
 KURAL_DIZINI = Path(__file__).resolve().parents[3] / "rules"
 
 # Why: elle hazırlanmış girdi tabloları; ayrıştırıcı çıktısı değil, şeması yok.
-# ek4e_elle.json'un şekli ek4e şemasından farklıdır (kurallar/yapilandirildi sarmalı).
-# ilac_kub_farkli_onayli.json pydantic modeliyle (KubFarkliElleTablosu) yüklenirken doğrulanır.
+# ek4e_manual.json'un şekli ek4e şemasından farklıdır (kurallar/yapilandirildi sarmalı).
+# drug_kub_mismatch_approved.json pydantic modeliyle (KubFarkliElleTablosu) yüklenirken doğrulanır.
 # Açıkça raporlanır (ATLA), sessizce geçilmez.
-SEMASIZ_GIRDILER = frozenset({"atc_etken_elle", "ek4e_elle", "ilac_kub_farkli_onayli"})
+SEMASIZ_GIRDILER = frozenset({"atc_ingredient_manual", "ek4e_manual", "drug_kub_mismatch_approved"})
 
 
 def dosya_hatalari(dosya: Path) -> list[str]:

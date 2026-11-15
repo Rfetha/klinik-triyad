@@ -14,7 +14,7 @@ from rxlab.sozlesme.okuma import KulturSonucu, Okuma
 
 Kategori = Literal["S", "I", "R"]
 
-# Why: MIC sınıflaması EUCAST sayfa adı ister; beklenen_direnc_elle.json'daki 10 etken için
+# Why: MIC sınıflaması EUCAST sayfa adı ister; expected_resistance_manual.json'daki 10 etken için
 # sayfalar xlsx'ten alındı. Listede olmayan etkenin MIC'i çevrilmez (test edilmemiş sayılır).
 _SAYFA = {
     "Escherichia coli": "Enterobacterales",
@@ -35,10 +35,10 @@ _KANONIK = {
     for yazim in (etken, f"{etken[0]}. {etken.split()[1]}")
 }
 _KAYNAK = (
-    "rules/eucast.json, rules/eucast_ad_esleme.json, rules/spektrum_tablosu.json (K40)"
+    "rules/eucast.json, rules/eucast_name_mapping.json, rules/spectrum_table.json (K40)"
 )
 _ANTIBIYOTIK_ATC = ("J01", "J04AB")
-_KAYNAK_ERP = "rules/beklenen_direnc_elle.json (EUCAST ERP v1.2, K40)"
+_KAYNAK_ERP = "rules/expected_resistance_manual.json (EUCAST ERP v1.2, K40)"
 
 
 class _Olcum(NamedTuple):

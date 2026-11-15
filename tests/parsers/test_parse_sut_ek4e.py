@@ -133,7 +133,7 @@ def test_zip_uyesi_sha256_uyusmazsa_hata_verir(tmp_path):
 @gercek_veri
 def test_oku_ek4e_gercek_sayilar_pilotla_aciklanir():
     elle = Ek4eElle.model_validate_json(
-        (KOK / "rules" / "ek4e_elle.json").read_text(encoding="utf-8")
+        (KOK / "rules" / "ek4e_manual.json").read_text(encoding="utf-8")
     )
     t = oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5))
     gecerli = [s for s in t.satirlar if s.gecerli]
@@ -151,7 +151,7 @@ def test_oku_ek4e_gercek_sayilar_pilotla_aciklanir():
 @gercek_veri
 def test_oku_ek4e_kural_ek4e_json_ile_ayni():
     elle = Ek4eElle.model_validate_json(
-        (KOK / "rules" / "ek4e_elle.json").read_text(encoding="utf-8")
+        (KOK / "rules" / "ek4e_manual.json").read_text(encoding="utf-8")
     )
     t = oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5))
     kayit = json.loads((KOK / "rules" / "ek4e.json").read_text(encoding="utf-8"))

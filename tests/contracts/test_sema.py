@@ -26,10 +26,10 @@ def test_ornek_belge_kendi_semasindan_gecer(dosya):
 
 def test_dogrula_eksik_zorunlu_alani_reddeder(tmp_path, capsys):
     belge = json.loads(
-        (SEMA_DIZINI / "examples" / "okuma.tez.json").read_text(encoding="utf-8")
+        (SEMA_DIZINI / "examples" / "reading.thesis.json").read_text(encoding="utf-8")
     )
     del belge["ilaclar"]
     bozuk = tmp_path / "bozuk.json"
     bozuk.write_text(json.dumps(belge), encoding="utf-8")
-    assert main(["okuma", str(bozuk)]) == 1
+    assert main(["reading", str(bozuk)]) == 1
     assert "ilaclar" in capsys.readouterr().out
