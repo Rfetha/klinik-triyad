@@ -143,7 +143,9 @@ def _is_expected_resistance(rule_base: RuleBase, organism: str, atc: str) -> boo
     )  # fmt: skip
 
 
-def _finding(c: Resolution, organism: str, rule: str, source: str, actions, missing) -> Finding:
+def _finding(
+    c: Resolution, organism: str, rule: str, source: str, actions, missing
+) -> Finding:
     return Finding(
         kontrol=CheckType.ANTIBIYOGRAM, ilaclar=[c.okunan_ad], kural=f"{organism}: {c.ad} {rule}",
         kaynak=source, eylem_kumesi=actions, eksik_alanlar=missing,
@@ -151,7 +153,12 @@ def _finding(c: Resolution, organism: str, rule: str, source: str, actions, miss
 
 
 def _interpret(
-    organism: str, c: Resolution, category, source, narrow: list[str], measurement: _Measurement | None = None
+    organism: str,
+    c: Resolution,
+    category,
+    source,
+    narrow: list[str],
+    measurement: _Measurement | None = None,
 ) -> EucastInterpretation:
     bound = measurement.sinir if measurement else None
     return EucastInterpretation(
@@ -185,7 +192,9 @@ def _drug(
             [],
         )
         return _interpret(organism, c, "R", "beklenen_direnc", []), [finding, *ek]
-    mapping = next((e for e in rule_base.eucast_ad_esleme.esleme if e.atc == c.atc), None)
+    mapping = next(
+        (e for e in rule_base.eucast_ad_esleme.esleme if e.atc == c.atc), None
+    )
     if mapping is None:
         return None, [
             *ek,
@@ -204,14 +213,28 @@ def _drug(
             if measurement is None
             else f"MIC {measurement.mic} EUCAST'te tek kategoriye çevrilemedi"
         )
-        finding = _finding(c, organism, reason, _SOURCE, item_set, [missing] if uncertain else [])
-        return _interpret(organism, c, None, "test_edilmedi", narrow, measurement), [finding, *ek]
-    interpretation = _interpret(organism, c, measurement.kategori, measurement.kaynak, narrow, measurement)
+        finding = _finding(
+            c, organism, reason, _SOURCE, item_set, [missing] if uncertain else []
+        )
+        return _interpret(organism, c, None, "test_edilmedi", narrow, measurement), [
+            finding,
+            *ek,
+        ]
+    interpretation = _interpret(
+        organism, c, measurement.kategori, measurement.kaynak, narrow, measurement
+    )
     action = _action(measurement.kategori, narrow)
     if action is FindingAction.UYGUN:
         return interpretation, ek
     return interpretation, [
-        _finding(c, organism, f"{measurement.kategori} ({measurement.kaynak})", _SOURCE, [action], []),
+        _finding(
+            c,
+            organism,
+            f"{measurement.kategori} ({measurement.kaynak})",
+            _SOURCE,
+            [action],
+            [],
+        ),
         *ek,
     ]
 
@@ -227,7 +250,9 @@ def antibiogram_findings(
     results = [
         _drug(rule_base, culture, organism, c)
         for culture in reading.kultur or []
-        for organism in [_CANONICAL.get(normalize_name(culture.etken), culture.etken.strip())]
+        for organism in [
+            _CANONICAL.get(normalize_name(culture.etken), culture.etken.strip())
+        ]
         for c in resolutions
     ]
     return (

@@ -58,10 +58,13 @@ def test_t1_type_2_dm_glifor_approve(rule_base, make_reading):
 
 def test_t1_ht_glifor_regulatory_mismatch(rule_base, make_reading):
     c = run_tools(
-        make_reading([("Glifor", 1000, 2)], tani_icd10=["I10"], **_RENAL_NORMAL), rule_base
+        make_reading([("Glifor", 1000, 2)], tani_icd10=["I10"], **_RENAL_NORMAL),
+        rule_base,
     )
     assert decide(c.bulgular).etiket is K.MEVZUAT_UYUMSUZ
-    assert [b.eylem_kumesi for b in _findings(c, T.EK4D)] == [[FindingAction.MEVZUAT_UYUMSUZ]]
+    assert [b.eylem_kumesi for b in _findings(c, T.EK4D)] == [
+        [FindingAction.MEVZUAT_UYUMSUZ]
+    ]
 
 
 def test_t1_no_diagnosis_glifor_ask_icd10_missing(rule_base, make_reading):
@@ -86,7 +89,9 @@ def test_t1_table_2025_12_defer(rule_base, make_reading):
     )
     c = run_tools(o, _old_ek4d(rule_base))
     assert decide(c.bulgular).etiket is K.DEVRET
-    assert [b.eylem_kumesi for b in _findings(c, T.KAPSAM)] == [[FindingAction.KAPSAM_DISI]]
+    assert [b.eylem_kumesi for b in _findings(c, T.KAPSAM)] == [
+        [FindingAction.KAPSAM_DISI]
+    ]
 
 
 # --- T2 ---
@@ -99,7 +104,8 @@ def test_t2_68_y_f_cre_2_1_glifor_contraindication(rule_base, make_reading):
     assert decide(c.bulgular).etiket is K.KONTRENDIKASYON
     assert c.bobrek.egfr.alt == pytest.approx(25.2, abs=0.1)
     assert any(
-        b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.BOBREK)
+        b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
+        for b in _findings(c, T.BOBREK)
     )
 
 
@@ -110,15 +116,23 @@ def test_t2_72_y_m_cre_1_8_glifor_adjust_dose(rule_base, make_reading):
     )  # fmt: skip
     c = run_tools(o, rule_base)
     assert decide(c.bulgular).etiket is K.DOZ_DUZELT
-    assert [b.eylem_kumesi for b in _findings(c, T.BOBREK)] == [[FindingAction.DOZ_SINIRI]]
+    assert [b.eylem_kumesi for b in _findings(c, T.BOBREK)] == [
+        [FindingAction.DOZ_SINIRI]
+    ]
 
 
-def test_t2_renal_normal_glifor_k63_approve_with_icd10_else_ask(rule_base, make_reading):
+def test_t2_renal_normal_glifor_k63_approve_with_icd10_else_ask(
+    rule_base, make_reading
+):
     written = dict(bobrek_normal_yazili=True)  # noqa: C408
-    c = run_tools(make_reading([("Glifor", 1000, 2)], tani_icd10=["E11"], **written), rule_base)
+    c = run_tools(
+        make_reading([("Glifor", 1000, 2)], tani_icd10=["E11"], **written), rule_base
+    )
     assert decide(c.bulgular).etiket is K.ONAYLA
     assert c.bobrek.egfr.alt >= 60 and c.bobrek.crcl.alt < 60  # K63: CrCl bilinmiyor
-    k = decide(run_tools(make_reading([("Glifor", 1000, 2)], **written), rule_base).bulgular)
+    k = decide(
+        run_tools(make_reading([("Glifor", 1000, 2)], **written), rule_base).bulgular
+    )
     assert (k.etiket, k.eksik) == (K.SOR, ("tani_icd10",))
 
 
@@ -149,7 +163,9 @@ def test_t2_potassium_aldactone_contraindication(rule_base, make_reading):
     c = run_tools(o, rule_base)
     assert decide(c.bulgular).etiket is K.KONTRENDIKASYON
     assert c.lab_isaretleri[0].durum == "YUKSEK"
-    assert any(b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.LAB))
+    assert any(
+        b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.LAB)
+    )
 
 
 def test_t2_alt_3_uln_above_diclofenac_contraindication(rule_base, make_reading):
@@ -159,7 +175,9 @@ def test_t2_alt_3_uln_above_diclofenac_contraindication(rule_base, make_reading)
     )  # fmt: skip
     c = run_tools(o, rule_base)
     assert decide(c.bulgular).etiket is K.KONTRENDIKASYON
-    assert any(b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.LAB))
+    assert any(
+        b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.LAB)
+    )
 
 
 def test_t2_na_low_flag_present_no_lab_finding(rule_base, make_reading):
@@ -233,7 +251,9 @@ def test_t2_antibiogram_cipro_not_tested_ask_culture_missing(rule_base, make_rea
 def test_t3_verapamil_colchicine_adjust_dose(rule_base, make_reading):
     c = run_tools(make_reading([("Isoptin", 120, 2), ("Kolsin", 0.5, 2)]), rule_base)
     assert decide(c.bulgular).etiket is K.DOZ_DUZELT
-    assert [b.eylem_kumesi for b in _findings(c, T.ETKILESIM)] == [[FindingAction.DOZ_SINIRI]]
+    assert [b.eylem_kumesi for b in _findings(c, T.ETKILESIM)] == [
+        [FindingAction.DOZ_SINIRI]
+    ]
 
 
 def test_t3_colchicine_clarithromycin_contraindication(rule_base, make_reading):
@@ -244,10 +264,15 @@ def test_t3_colchicine_clarithromycin_contraindication(rule_base, make_reading):
     ]
 
 
-def test_t3_conflicting_severity_contraindication_conflict_record(rule_base, make_reading):
+def test_t3_conflicting_severity_contraindication_conflict_record(
+    rule_base, make_reading
+):
     c = run_tools(make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]), rule_base)
     (conflict,) = c.celiskiler
-    assert FindingAction.KONTRENDIKASYON in conflict.siddetler and len(conflict.siddetler) >= 2
+    assert (
+        FindingAction.KONTRENDIKASYON in conflict.siddetler
+        and len(conflict.siddetler) >= 2
+    )
     assert decide(c.bulgular).etiket is K.KONTRENDIKASYON
 
 
@@ -290,9 +315,13 @@ def test_t3_55_y_f_no_pregnancy_finding(rule_base, make_reading):
 
 
 def test_t3_penicillin_largopen_contraindication(rule_base, make_reading):
-    c = run_tools(make_reading([("Largopen", 1000, 2)], alerjiler=["penisilin"]), rule_base)
+    c = run_tools(
+        make_reading([("Largopen", 1000, 2)], alerjiler=["penisilin"]), rule_base
+    )
     assert decide(c.bulgular).etiket is K.KONTRENDIKASYON
-    assert [b.eylem_kumesi for b in _findings(c, T.ALERJI)] == [[FindingAction.KONTRENDIKASYON]]
+    assert [b.eylem_kumesi for b in _findings(c, T.ALERJI)] == [
+        [FindingAction.KONTRENDIKASYON]
+    ]
 
 
 def test_t3_no_allergy_no_allergy_finding(rule_base, make_reading):
@@ -320,7 +349,9 @@ def test_t3_af_anticoagulant_has_bled_warn(rule_base, make_reading):
 
 
 def test_t3_af_component_missing_ask(rule_base, make_reading):
-    c = run_tools(make_reading([("Beloc", 50, 1)], cinsiyet="K", tani=["AF"]), rule_base)
+    c = run_tools(
+        make_reading([("Beloc", 50, 1)], cinsiyet="K", tani=["AF"]), rule_base
+    )
     k = decide(c.bulgular)
     assert k.etiket is K.SOR and "yas" in k.eksik
     assert any(b.eksik_alanlar for b in _findings(c, T.SKOR))
@@ -333,15 +364,20 @@ def test_t3_ek4e_specialty_regulatory_mismatch(rule_base, make_reading):
     )  # fmt: skip
     c = run_tools(o, _with_specialty_row(rule_base, "endokrinoloji"))
     assert decide(c.bulgular).etiket is K.MEVZUAT_UYUMSUZ
-    assert [b.eylem_kumesi for b in _findings(c, T.EK4E)] == [[FindingAction.MEVZUAT_UYUMSUZ]]
+    assert [b.eylem_kumesi for b in _findings(c, T.EK4E)] == [
+        [FindingAction.MEVZUAT_UYUMSUZ]
+    ]
 
 
 def test_t3_no_rule_defer(rule_base, make_reading):
     c = run_tools(
-        make_reading([("Nexium", 40, 1)], tani_icd10=["K21"], **_RENAL_NORMAL), rule_base
+        make_reading([("Nexium", 40, 1)], tani_icd10=["K21"], **_RENAL_NORMAL),
+        rule_base,
     )
     assert decide(c.bulgular).etiket is K.DEVRET
-    assert any(b.eylem_kumesi == [FindingAction.KURAL_EKSIK] for b in _findings(c, T.BOBREK))
+    assert any(
+        b.eylem_kumesi == [FindingAction.KURAL_EKSIK] for b in _findings(c, T.BOBREK)
+    )
 
 
 # --- çok bulgulu (K42) ---
@@ -355,5 +391,7 @@ def test_multi_finding_k42_adjust_dose_determining_renal(rule_base, make_reading
     k = decide(c.bulgular)
     assert k.etiket is K.DOZ_DUZELT
     assert [b.eylem_kumesi for b in _findings(c, T.MUKERRER)] == [[FindingAction.UYAR]]
-    assert any(b.eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ] for b in _findings(c, T.EK4D))
+    assert any(
+        b.eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ] for b in _findings(c, T.EK4D)
+    )
     assert k.belirleyen[0].kontrol is T.BOBREK

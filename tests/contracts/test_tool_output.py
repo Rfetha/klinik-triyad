@@ -58,7 +58,9 @@ def test_finding_duplicate_action_rejected():
 
 
 def test_tool_output_thesis_t2_example_passes():
-    document = json.loads((EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8"))
+    document = json.loads(
+        (EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8")
+    )
     output = ToolOutput.model_validate(document)
     assert output.bulgular[0].eylem_kumesi == [FindingAction.KONTRENDIKASYON]
     assert output.bobrek.egfr == Range.exact(25.2)
@@ -79,13 +81,17 @@ def test_conflict_single_severity_is_not_conflict():
 
 
 def test_tool_output_conflicts_required():
-    document = json.loads((EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8"))
+    document = json.loads(
+        (EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8")
+    )
     del document["celiskiler"]
     with pytest.raises(ValidationError, match="celiskiler"):
         ToolOutput.model_validate(document)
 
 
-def _finding_check(check: CheckType, action: FindingAction = FindingAction.KURAL_EKSIK) -> Finding:
+def _finding_check(
+    check: CheckType, action: FindingAction = FindingAction.KURAL_EKSIK
+) -> Finding:
     return Finding(
         kontrol=check, ilaclar=["x"], kural="k", kaynak="s",
         eylem_kumesi=[action], eksik_alanlar=[],

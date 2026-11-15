@@ -42,10 +42,10 @@ def renal_ranges(reading: Reading) -> RenalRanges:
     if scr is not None:
         ages = (reading.yas,) if reading.yas is not None else AGE_ENDPOINTS
         sexes = (reading.cinsiyet,) if reading.cinsiyet else ("K", "E")
-        weights = (reading.kilo_kg,) if reading.kilo_kg is not None else WEIGHT_ENDPOINTS
-        egfr = tuple(
-            _endpoints(ckd_epi_2021(scr, y, c) for y in ages) for c in sexes
+        weights = (
+            (reading.kilo_kg,) if reading.kilo_kg is not None else WEIGHT_ENDPOINTS
         )
+        egfr = tuple(_endpoints(ckd_epi_2021(scr, y, c) for y in ages) for c in sexes)
         crcl = tuple(
             _endpoints(cockcroft_gault(scr, y, k, c) for y in ages for k in weights)
             for c in sexes

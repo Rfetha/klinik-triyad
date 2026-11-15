@@ -81,7 +81,9 @@ def _candidate(product: dict) -> str:
 
 
 def generate() -> dict:
-    identity = json.loads(Path("rules/archive/drug_ilaclardb_raw.json").read_text(encoding="utf-8"))
+    identity = json.loads(
+        Path("rules/archive/drug_ilaclardb_raw.json").read_text(encoding="utf-8")
+    )
     who = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))
     names = who["adlar"]
     items = json.loads(
@@ -102,7 +104,9 @@ def generate() -> dict:
         if not u["etkenler"] or len(u["atc"]) != 7 or u["atc"] not in names:
             continue
         titck, step = _titck_ingredients(u["ad"], index)
-        sinif, _, kanit = verdict(u["etkenler"], names[u["atc"]], titck, step, dictionary)
+        sinif, _, kanit = verdict(
+            u["etkenler"], names[u["atc"]], titck, step, dictionary
+        )
         if sinif != "tutarli":
             continue
         consistent += 1
@@ -174,9 +178,7 @@ def _cell(x) -> str:
 
 def _table(rows: list[dict], columns: list[str]) -> str:
     output = ["| " + " | ".join(columns) + " |", "|" + "---|" * len(columns)]
-    output += [
-        "| " + " | ".join(_cell(s[c]) for c in columns) + " |" for s in rows
-    ]
+    output += ["| " + " | ".join(_cell(s[c]) for c in columns) + " |" for s in rows]
     return "\n".join(output)
 
 

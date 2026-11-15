@@ -13,7 +13,9 @@ FORZIGA_BARCODE = 8699786092730  # data/drug_identity.json: etken "Flurbiprofen"
 
 def _ek4d(rule_base, reading):
     resolver = IdentityResolver(rule_base)
-    return ek4d_findings(rule_base, reading, [resolver.resolve(i) for i in reading.ilaclar])
+    return ek4d_findings(
+        rule_base, reading, [resolver.resolve(i) for i in reading.ilaclar]
+    )
 
 
 def _corrected_rule_base(tmp_path, atc):
@@ -50,7 +52,9 @@ def test_ek4d_t1_row_2_i10_glifor_regulatory_mismatch(rule_base, make_reading):
     assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ]
 
 
-def test_ek4d_t1_row_3_no_diagnosis_uncertain_set_diagnosis_icd10_missing_k28(rule_base, make_reading):
+def test_ek4d_t1_row_3_no_diagnosis_uncertain_set_diagnosis_icd10_missing_k28(
+    rule_base, make_reading
+):
     (b,) = _ek4d(rule_base, make_reading([("Glifor", 1000, 2)]))
     assert set(b.eylem_kumesi) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}
     assert b.eksik_alanlar == ["tani_icd10"]
@@ -69,7 +73,9 @@ def test_ek4d_t1_row_4_forziga_real_data_k83_starred_leaf_compliant(
     o = make_reading([("Forziga", 10, 1)], tani_icd10=["I50"])
     resolutions = [IdentityResolver(rule_base).resolve(i) for i in o.ilaclar]
     assert [b for c in resolutions for b in c.bulgular] == []
-    assert ek4d_findings(rule_base, o, resolutions)[0].eylem_kumesi == [FindingAction.UYGUN]
+    assert ek4d_findings(rule_base, o, resolutions)[0].eylem_kumesi == [
+        FindingAction.UYGUN
+    ]
 
 
 def test_ek4d_t1_row_4_after_k60_correction_starred_leaf_compliant(
@@ -114,7 +120,9 @@ def test_ek4d_drug_absent_from_ek4d_produces_no_finding(rule_base, make_reading)
     assert _ek4d(rule_base, make_reading([("Nexium", 40, 1)], tani_icd10=["K21"])) == []
 
 
-def test_ek4d_drug_with_atc_link_but_unresolved_identity_produces_no_finding(rule_base, make_reading):
+def test_ek4d_drug_with_atc_link_but_unresolved_identity_produces_no_finding(
+    rule_base, make_reading
+):
     assert _ek4d(rule_base, make_reading([("Bilinmeyenilac", 1, 1)])) == []
 
 
@@ -124,7 +132,9 @@ def test_ek4d_free_text_diagnosis_with_icd_written_ignored_k65(rule_base, make_r
     assert b.eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ] and b.eksik_alanlar == []
 
 
-def test_ek4d_icd_written_unmatched_abbreviation_produces_no_false_ask_k65(rule_base, make_reading):
+def test_ek4d_icd_written_unmatched_abbreviation_produces_no_false_ask_k65(
+    rule_base, make_reading
+):
     o = make_reading([("Glifor", 1000, 2)], tani=["Tip 2 DM"], tani_icd10=["I10"])
     assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ]
 
@@ -140,11 +150,16 @@ def test_ek4d_lowercase_icd_uppercased(rule_base, make_reading):
     assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
-def test_ek4d_invalid_format_icd_does_not_crash_unmatchable_diagnosis_ask(rule_base, make_reading):
+def test_ek4d_invalid_format_icd_does_not_crash_unmatchable_diagnosis_ask(
+    rule_base, make_reading
+):
     for code in ("E11.", "E1", "xyz", "", "E11999"):
         o = make_reading([("Glifor", 1000, 2)], tani_icd10=[code])
         (b,) = _ek4d(rule_base, o)
-        assert set(b.eylem_kumesi) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}, code
+        assert set(b.eylem_kumesi) == {
+            FindingAction.UYGUN,
+            FindingAction.MEVZUAT_UYUMSUZ,
+        }, code
         assert b.eksik_alanlar == ["tani_icd10"]
 
 
@@ -156,10 +171,14 @@ def test_ek4d_dotless_icd_k66_read_as_dotted(rule_base, make_reading):
         assert b.eylem_kumesi == [FindingAction.UYGUN], code
     from rxlab.tools.rule_checks import _diagnosis_candidates
 
-    assert _diagnosis_candidates(rule_base, make_reading(tani_icd10=["E119"])) == {"icd_0": ["E11.9"]}
+    assert _diagnosis_candidates(rule_base, make_reading(tani_icd10=["E119"])) == {
+        "icd_0": ["E11.9"]
+    }
 
 
-def test_diagnosis_candidates_all_ek4d_codes_with_same_name_become_candidates(rule_base, make_reading):
+def test_diagnosis_candidates_all_ek4d_codes_with_same_name_become_candidates(
+    rule_base, make_reading
+):
     from rxlab.tools.rule_checks import _diagnosis_candidates
 
     o = make_reading(tani=["Nefritik sendrom, tanımlanmamış"])
@@ -173,7 +192,9 @@ def test_ek4d_k66_af_warfarin_leaf_with_own_icd_compliant(rule_base, make_readin
     assert b.eylem_kumesi == [FindingAction.UYGUN]
 
 
-def test_ek4d_k66_8_2_anticoagulant_compliant_by_blood_disease_icd(rule_base, make_reading):
+def test_ek4d_k66_8_2_anticoagulant_compliant_by_blood_disease_icd(
+    rule_base, make_reading
+):
     # 8.2.4 Antikoagülanlar: hastalık kümesi 8.1'deki kan hastalıkları (D61 aplastik anemi)
     o = make_reading([("Warfmadin", 5, 1)], tani_icd10=["D61"])
     (b,) = _ek4d(rule_base, o)
@@ -196,7 +217,9 @@ def test_ek4d_k66_warfarin_unrelated_icd_regulatory_mismatch(rule_base, make_rea
         ("Z95.1", FindingAction.UYGUN),
     ],
 )
-def test_ek4d_icd_range_at_subcode_level_warfarin(rule_base, make_reading, icd, expected):
+def test_ek4d_icd_range_at_subcode_level_warfarin(
+    rule_base, make_reading, icd, expected
+):
     o = make_reading([("Warfmadin", 5, 1)], tani_icd10=[icd])
     (b,) = _ek4d(rule_base, o)
     assert b.eylem_kumesi == [expected]

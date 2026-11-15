@@ -53,7 +53,8 @@ def test_scope_no_expired_table_without_prescription_date_produces_no_finding(
     make_reading, example_rule_base
 ):
     assert (
-        scope_findings(make_reading(recete_tarihi=date(2030, 1, 1)), example_rule_base) == []
+        scope_findings(make_reading(recete_tarihi=date(2030, 1, 1)), example_rule_base)
+        == []
     )
     assert scope_findings(make_reading(), example_rule_base) == []
 
@@ -61,12 +62,15 @@ def test_scope_no_expired_table_without_prescription_date_produces_no_finding(
 def test_scope_prescription_before_rule_version_date_produces_no_finding(
     make_reading, example_rule_base
 ):
-    previous = min(u.kural_surum_tarihi for u in example_rule_base.table_metas()) - timedelta(
-        days=1
-    )
+    previous = min(
+        u.kural_surum_tarihi for u in example_rule_base.table_metas()
+    ) - timedelta(days=1)
     assert scope_findings(make_reading(recete_tarihi=previous), example_rule_base) == []
     assert (
-        scope_findings(make_reading(recete_tarihi=previous), _old_ek4d(example_rule_base)) == []
+        scope_findings(
+            make_reading(recete_tarihi=previous), _old_ek4d(example_rule_base)
+        )
+        == []
     )
 
 
@@ -75,9 +79,12 @@ def test_scope_age_17_out_of_scope(make_reading, example_rule_base):
     assert [x.eylem_kumesi for x in b] == [[FindingAction.KAPSAM_DISI]]
 
 
-def test_scope_pediatric_and_expired_table_produce_two_findings(make_reading, example_rule_base):
+def test_scope_pediatric_and_expired_table_produce_two_findings(
+    make_reading, example_rule_base
+):
     b = scope_findings(
-        make_reading(yas=12, recete_tarihi=date(2026, 6, 15)), _old_ek4d(example_rule_base)
+        make_reading(yas=12, recete_tarihi=date(2026, 6, 15)),
+        _old_ek4d(example_rule_base),
     )
     assert b[0].kaynak == "K49"
     assert {x.kaynak for x in b} == {"K49", "K52"}

@@ -50,7 +50,9 @@ def test_kub_fixture_spironolactone_source_is_example_only():
 
 def test_kub_fixture_gabapentin_bands_same_as_table2():
     rule = next(
-        k for k in _document("kub_fixture.json")["kurallar"] if k["etken"] == "gabapentin"
+        k
+        for k in _document("kub_fixture.json")["kurallar"]
+        if k["etken"] == "gabapentin"
     )
     assert [(b["alt"], b["ust"], b["maks_mg_gun"]) for b in rule["bantlar"]] == [
         (None, 15, 300), (15, 30, 600), (30, 50, 900), (50, 80, 1800),

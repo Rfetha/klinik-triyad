@@ -132,7 +132,9 @@ class DrugConsistencyTable(Contract):
     )  # ürün başına son sınıf (K89); sayim bunun özetidir
 
 
-KubMismatchClass = Literal["gercek_etken_hatasi", "ayristirici_hatasi", "normallestirme"]
+KubMismatchClass = Literal[
+    "gercek_etken_hatasi", "ayristirici_hatasi", "normallestirme"
+]
 
 
 class KubMismatchDecision(Contract):

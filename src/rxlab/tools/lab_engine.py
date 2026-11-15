@@ -27,12 +27,12 @@ def ckd_epi_2021(scr_mg_dl: float, age: float, sex: Sex) -> float:
     kappa, alpha = (0.7, -0.241) if sex == "K" else (0.9, -0.302)
     ratio = scr_mg_dl / kappa
     coefficient = 1.012 if sex == "K" else 1.0
-    return 142 * min(ratio, 1) ** alpha * max(ratio, 1) ** -1.2 * 0.9938**age * coefficient
+    return (
+        142 * min(ratio, 1) ** alpha * max(ratio, 1) ** -1.2 * 0.9938**age * coefficient
+    )
 
 
-def cockcroft_gault(
-    scr_mg_dl: float, age: float, weight_kg: float, sex: Sex
-) -> float:
+def cockcroft_gault(scr_mg_dl: float, age: float, weight_kg: float, sex: Sex) -> float:
     """CrCl, mL/dk. Kadın için 0,85 çarpanı K59-8 (Cockcroft ve Gault 1976)."""
     crcl = (140 - age) * weight_kg / (72 * scr_mg_dl)
     return crcl * 0.85 if sex == "K" else crcl

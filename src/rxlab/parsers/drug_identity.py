@@ -50,7 +50,11 @@ def combine(
     different = {k.barkod: k for k in kub_different.kararlar}
     audits = {d.barkod: d for d in audit_result.urunler}
     kub = {s.barkod: s.kub for s in audit_result.kub_sonuclari}
-    for items in (audit_result.tutarsiz, audit_result.belirsiz, audit_result.denetim_disi):
+    for items in (
+        audit_result.tutarsiz,
+        audit_result.belirsiz,
+        audit_result.denetim_disi,
+    ):
         kub.update({u.barkod: u.kub for u in items if u.kub})
     barcodes = [u.barkod for u in raw.urunler]
     if len(set(barcodes)) != len(barcodes):
@@ -61,7 +65,9 @@ def combine(
         if (missing := set(item_set) - set(barcodes)) or (
             name == "denetim" and set(barcodes) - set(item_set)
         ):
-            raise ValueError(f"{name} tablosu ham tabloyla tutmuyor: {sorted(missing)[:5]}")
+            raise ValueError(
+                f"{name} tablosu ham tabloyla tutmuyor: {sorted(missing)[:5]}"
+            )
     products = []
     for u in raw.urunler:
         d, f, manual_audit = (
@@ -109,7 +115,8 @@ def combine(
 
 def main() -> None:
     raw, flat, different, manual_audit = (
-        m.model_validate_json((ARCHIVE / name).read_bytes()) for name, m in SOURCES.items()
+        m.model_validate_json((ARCHIVE / name).read_bytes())
+        for name, m in SOURCES.items()
     )
     table = combine(raw, flat, different, manual_audit)
     OUTPUT.parent.mkdir(exist_ok=True)

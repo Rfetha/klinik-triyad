@@ -81,7 +81,9 @@ def download(codes, directory, *, interval=1.0, client=None, sleep=time.sleep) -
     return request
 
 
-def generate(identity_path, directory, output_path, *, request_count=0, today: date | None = None):
+def generate(
+    identity_path, directory, output_path, *, request_count=0, today: date | None = None
+):
     identity = json.loads(Path(identity_path).read_text(encoding="utf-8"))
     codes = sorted(
         {u["atc"] for u in identity["urunler"] if CODE_PATTERN.fullmatch(u["atc"])}

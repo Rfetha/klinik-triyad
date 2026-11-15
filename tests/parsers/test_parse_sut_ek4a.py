@@ -22,9 +22,7 @@ def _xlsx(rows: list[dict[str, str]]) -> bytes:
             texts.append(value)
             cells.append(f'<c r="{column}{no}" t="s"><v>{len(texts) - 1}</v></c>')
         xml_rows.append(f'<row r="{no}">{"".join(cells)}</row>')
-    page = (
-        f"<worksheet {_NS}><sheetData>{''.join(xml_rows)}</sheetData></worksheet>"
-    )
+    page = f"<worksheet {_NS}><sheetData>{''.join(xml_rows)}</sheetData></worksheet>"
     ss = "".join(f"<si><t>{m}</t></si>" for m in texts)
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as z:
@@ -67,7 +65,9 @@ def test_read_ek4a_real_numbers_and_ilaclardb_match_same_as_pilot():
     assert len(t.satirlar) == 8183
     assert len({s.barkod for s in t.satirlar}) == 8183
     identity = json.loads(
-        (ROOT / "rules" / "archive" / "drug_ilaclardb_raw.json").read_text(encoding="utf-8")
+        (ROOT / "rules" / "archive" / "drug_ilaclardb_raw.json").read_text(
+            encoding="utf-8"
+        )
     )
     recorded = {u["barkod"] for u in identity["urunler"]}
     assert sum(s.barkod in recorded for s in t.satirlar) == 6515

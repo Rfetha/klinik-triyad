@@ -36,13 +36,15 @@ def _body(*body_items):
 
 
 def _table(*rows):
-    return (
-        "<w:tbl>" + "".join(f"<w:tr>{''.join(s)}</w:tr>" for s in rows) + "</w:tbl>"
-    )
+    return "<w:tbl>" + "".join(f"<w:tr>{''.join(s)}</w:tr>" for s in rows) + "</w:tbl>"
 
 
 def _flat(no, drug, rule):
-    return [_cell(_run_scenario(no)), _cell(_run_scenario(drug)), _cell(_run_scenario(rule))]
+    return [
+        _cell(_run_scenario(no)),
+        _cell(_run_scenario(drug)),
+        _cell(_run_scenario(rule)),
+    ]
 
 
 def test_ek4e_rows_code_row_splits_codes_and_parenthesized_condition():

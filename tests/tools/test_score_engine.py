@@ -89,12 +89,16 @@ def test_score_no_age_component_range_and_uncertain_set_age_missing(make_reading
 
 def test_score_has_bled_three_definite_points_with_anticoagulant_warn(make_reading):
     # E (yaş>65) 1 + S (inme) 1 + D (NSAİİ) 1 = en az 3
-    _, b = score_findings(make_reading(yas=80, tani=["AF", "inme"]), [VARFARIN, IBUPROFEN])
+    _, b = score_findings(
+        make_reading(yas=80, tani=["AF", "inme"]), [VARFARIN, IBUPROFEN]
+    )
     assert b[0].eylem_kumesi == [FindingAction.UYAR] and "OAK" in b[0].kural
     assert "kesme" in b[0].kural and "s.409" in b[0].kaynak  # K56: kesme önerisi yok
 
 
-def test_score_has_bled_uncertain_ttr_and_alcohol_gives_missing_field_for_ask(make_reading):
+def test_score_has_bled_uncertain_ttr_and_alcohol_gives_missing_field_for_ask(
+    make_reading,
+):
     _, b = score_findings(
         make_reading(yas=70, tani=["AF"]), [VARFARIN]
     )  # E 1; L, alkol bilinmiyor
@@ -131,7 +135,9 @@ def test_score_has_bled_no_hypertension_sbp_not_tried(make_reading):
         (3.0, None, 1),
     ],
 )
-def test_score_has_bled_creatinine_200_umol_threshold(make_reading, creatinine, unit, expected_lower):
+def test_score_has_bled_creatinine_200_umol_threshold(
+    make_reading, creatinine, unit, expected_lower
+):
     o = make_reading(yas=40, tani=["AF"], kreatinin=creatinine, kreatinin_birim=unit)
     scores, _ = score_findings(o, [APIXABAN])
     assert scores[0].deger.alt == expected_lower  # 200 µmol/L = 2,262 mg/dL
@@ -159,7 +165,9 @@ def test_score_has_bled_hemorrhagic_stroke_scores_from_s_and_b(make_reading):
 
 @pytest.mark.parametrize("code", ["G45", "I74.0"])
 def test_score_has_bled_tia_and_arterial_embolism_give_no_s_point(make_reading, code):
-    scores, _ = score_findings(make_reading(yas=40, tani_icd10=["I48", code]), [APIXABAN])
+    scores, _ = score_findings(
+        make_reading(yas=40, tani_icd10=["I48", code]), [APIXABAN]
+    )
     assert scores[0].deger.alt == 0
     scores, _ = score_findings(make_reading(yas=40, tani_icd10=["I48", code]), [BELOC])
     assert scores[0].deger.ust == 2  # CHA2DS2-VA S yine sayılır
@@ -196,19 +204,27 @@ def test_score_has_bled_unitless_creatinine_counted_mg_dl_unknown_unit_error(
     ],
 )
 def test_score_has_bled_icd_limited_to_table_10_text(make_reading, code, expected):
-    scores, _ = score_findings(make_reading(yas=40, tani_icd10=["I48", code]), [APIXABAN])
+    scores, _ = score_findings(
+        make_reading(yas=40, tani_icd10=["I48", code]), [APIXABAN]
+    )
     assert scores[0].deger.alt == expected
 
 
-def test_score_cha2ds2_va_age_missing_lower_one_upper_two_rule_iia_and_i_c(make_reading):
-    _, b = score_findings(make_reading(tani=["AF", "HT"]), [BELOC])  # 18 y → 1, 90 y → 3
+def test_score_cha2ds2_va_age_missing_lower_one_upper_two_rule_iia_and_i_c(
+    make_reading,
+):
+    _, b = score_findings(
+        make_reading(tani=["AF", "HT"]), [BELOC]
+    )  # 18 y → 1, 90 y → 3
     assert "IIa" in b[0].kural and "I/C" in b[0].kural
 
 
 def test_score_has_bled_unitless_creatinine_unit_uncertain_component_unknown_k68(
     make_reading,
 ):
-    o = make_reading(yas=40, tani=["AF"], kreatinin=250.0, tani_icd10=["K74.6", "D69.6"])
+    o = make_reading(
+        yas=40, tani=["AF"], kreatinin=250.0, tani_icd10=["K74.6", "D69.6"]
+    )
     scores, findings = score_findings(o, [APIXABAN])
     assert (scores[0].deger.alt, scores[0].deger.ust) == (2, 4)
     assert set(findings[0].eylem_kumesi) == {FindingAction.UYGUN, FindingAction.UYAR}

@@ -61,7 +61,9 @@ def extract_text_dir(pdf_dir, txt_dir):
     for pdf in pdfs:
         summary["toplam"] += 1
         if pdf.is_symlink():
-            summary["hatali"].append({"dosya": pdf.name, "neden": "sembolik bağ izlenmez"})
+            summary["hatali"].append(
+                {"dosya": pdf.name, "neden": "sembolik bağ izlenmez"}
+            )
             continue
         status, pages, detail = _read_text(pdf)
         if status == "hatali":
@@ -292,7 +294,9 @@ def _raw_block(text):
         # Bozuk başlıkta (OCR) etiket KÜB'ün başında aranır; Bölüm 2 en başta gelir.
         e = _ACTIVE.search(fold, 0, _NO_HEADING_DISTANCE)
         if not e:
-            return ActiveIngredientNotFound("Bölüm 2 başlığı ve Etkin madde etiketi yok")
+            return ActiveIngredientNotFound(
+                "Bölüm 2 başlığı ve Etkin madde etiketi yok"
+            )
         start = e.end()
     last = _BLOCK_END.search(fold, start)
     orphan = _ORPHAN_LABEL.search(

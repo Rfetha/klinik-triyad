@@ -41,7 +41,9 @@ class RuleBase:
     _correction_index: dict[int, DrugCorrection] = field(
         init=False, repr=False, compare=False
     )
-    _inconsistent_barcodes: frozenset[int] = field(init=False, repr=False, compare=False)
+    _inconsistent_barcodes: frozenset[int] = field(
+        init=False, repr=False, compare=False
+    )
     _out_of_audit_barcodes: frozenset[int] = field(
         init=False, repr=False, compare=False
     )
@@ -142,7 +144,8 @@ class RuleBase:
     def is_unapproved_inconsistent(self, barcode: int) -> bool:
         """Etken ↔ ATC tutarsız ve onaylı düzeltmesi yok: kimlik çözülmüş sayılmaz (K60)."""
         return (
-            barcode in self._inconsistent_barcodes and barcode not in self._correction_index
+            barcode in self._inconsistent_barcodes
+            and barcode not in self._correction_index
         )
 
     def is_out_of_audit(self, barcode: int) -> bool:

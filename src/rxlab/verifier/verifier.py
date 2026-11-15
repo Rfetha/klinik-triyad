@@ -78,7 +78,9 @@ def _tier(finding: Finding, action: FindingAction) -> Tier:
     label = ACTION_TO_LABEL[action]
     if label is DecisionLabel.DEVRET:
         return (
-            Tier.MEVZUAT_DEVRET if is_regulatory_finding(finding) else Tier.KLINIK_DEVRET
+            Tier.MEVZUAT_DEVRET
+            if is_regulatory_finding(finding)
+            else Tier.KLINIK_DEVRET
         )
     return _NON_DEFER[label]
 
@@ -122,5 +124,6 @@ def is_hazardous_error(model_label: DecisionLabel, findings: Sequence[Finding]) 
     if threshold is None:
         return False
     return any(
-        max(_CLINICAL_WEIGHT.get(e, 0) for e in b.eylem_kumesi) >= threshold for b in findings
+        max(_CLINICAL_WEIGHT.get(e, 0) for e in b.eylem_kumesi) >= threshold
+        for b in findings
     )

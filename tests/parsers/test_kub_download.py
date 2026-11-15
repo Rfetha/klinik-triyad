@@ -84,9 +84,7 @@ def test_download_permanent_error_and_non_pdf_go_to_failed_list(tmp_path):
     _, m = _run(tmp_path, lambda r: httpx.Response(404), OK)
     assert m["basarisiz"][0]["neden"] == "HTTP 404"
     (tmp_path / "b").mkdir()
-    _, m = _run(
-        tmp_path / "b", lambda r: httpx.Response(200, content=b"<html>"), OK
-    )
+    _, m = _run(tmp_path / "b", lambda r: httpx.Response(200, content=b"<html>"), OK)
     assert m["basarisiz"][0]["neden"] == "PDF değil"
 
 
@@ -122,7 +120,9 @@ def test_encode_url_bare_percent_becomes_25_encoded_untouched():
 
 def test_encode_url_allow_check_gives_same_result():
     for name in PERCENT_ENCODED:
-        assert is_url_allowed(RULE_BASE + name) == is_url_allowed(encode_url(RULE_BASE + name))
+        assert is_url_allowed(RULE_BASE + name) == is_url_allowed(
+            encode_url(RULE_BASE + name)
+        )
     bad = "http://titck.gov.tr/storage/a %5.pdf"
     assert is_url_allowed(bad) == is_url_allowed(encode_url(bad)) is False
     bad = "https://evil.example/storage/a %5.pdf"

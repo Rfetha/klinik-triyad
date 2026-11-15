@@ -51,9 +51,7 @@ def rows():
 
 @real_data
 @pytest.mark.parametrize("page, row, mic, expected", TEN_MIC)
-def test_interpret_hand_picked_mic_returns_expected(
-    rows, page, row, mic, expected
-):
+def test_interpret_hand_picked_mic_returns_expected(rows, page, row, mic, expected):
     assert rows[(page, row)].interpret(mic) == expected
 
 

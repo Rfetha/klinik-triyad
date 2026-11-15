@@ -82,10 +82,15 @@ def test_real_data_eight_test_brands_six_with_ingredients():
         m: [u for u in table.urunler if u.ad_normal.split()[0] == m] for m in brands
     }
     with_ingredient = {m for m, us in found.items() if any(u.etkenler for u in us)}
-    assert (
-        not found["glucophage"] and not found["gabateva"]
-    )  # ilaclardb'de yok (K55)
-    assert with_ingredient == {"glifor", "matofin", "pradaxa", "neurontin", "brufen", "pedifen"}
+    assert not found["glucophage"] and not found["gabateva"]  # ilaclardb'de yok (K55)
+    assert with_ingredient == {
+        "glifor",
+        "matofin",
+        "pradaxa",
+        "neurontin",
+        "brufen",
+        "pedifen",
+    }
     key = normalize_name("BRUFEN 400 MG 20 FILM TABLET")
     brufen = [u for u in table.urunler if u.ad_normal == key]
     assert len(brufen) == 2 and all(u.etkenler == ["ibuprofen"] for u in brufen)

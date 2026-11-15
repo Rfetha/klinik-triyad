@@ -81,14 +81,16 @@ def _cha2ds2_va(reading: Reading) -> tuple[ScoreResult, list[Finding]]:
     score = ScoreResult(ad="CHA2DS2-VA", deger=Range(alt=min(points), ust=max(points)))
     item_set, missing = action_set(
         {"yas": ages},
-        lambda yas: FindingAction.UYAR if _cha2ds2_va_points(reading, yas) else FindingAction.UYGUN,
+        lambda yas: (
+            FindingAction.UYAR
+            if _cha2ds2_va_points(reading, yas)
+            else FindingAction.UYGUN
+        ),
     )
     if item_set == [FindingAction.UYGUN]:  # K57: skor 0 → bulgu yok
         return score, []
     rule = "; ".join(
-        _CHA_RULE[digit]
-        for digit in (2, 1)
-        if any(min(p, 2) == digit for p in points)
+        _CHA_RULE[digit] for digit in (2, 1) if any(min(p, 2) == digit for p in points)
     )
     value = f"CHA2DS2-VA {score.deger.alt:g}" + (
         f"-{score.deger.ust:g}" if score.deger.alt != score.deger.ust else ""
@@ -129,10 +131,14 @@ def _has_bled(
     }
 
     def point(yas, kan_basinci_sbp, inr_ttr, alkol, kreatinin_birim):
-        return constant + (yas > 65) + kan_basinci_sbp + inr_ttr + alkol + kreatinin_birim
+        return (
+            constant + (yas > 65) + kan_basinci_sbp + inr_ttr + alkol + kreatinin_birim
+        )
 
     def evaluate(**selection):
-        return FindingAction.UYAR if point(**selection) >= 3 else FindingAction.UYGUN  # ESC 2020 s.409 eşiği
+        return (
+            FindingAction.UYAR if point(**selection) >= 3 else FindingAction.UYGUN
+        )  # ESC 2020 s.409 eşiği
 
     points = [point(*s) for s in product(*candidates.values())]
     score = ScoreResult(ad="HAS-BLED", deger=Range(alt=min(points), ust=max(points)))
@@ -155,7 +161,11 @@ def _has_bled(
 
 
 def _finding(
-    rule: str, source: str, value: str, item_set: list[FindingAction], missing: list[str]
+    rule: str,
+    source: str,
+    value: str,
+    item_set: list[FindingAction],
+    missing: list[str],
 ) -> Finding:
     return Finding(
         kontrol=CheckType.SKOR, ilaclar=[], kural=rule, kaynak=source,

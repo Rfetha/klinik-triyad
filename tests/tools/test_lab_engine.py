@@ -27,7 +27,9 @@ def test_creatinine_mg_dl_unitless_value_assumed_mg_dl():
 
 
 @pytest.mark.parametrize("value", [0.2, 1.8, 20.0])
-def test_creatinine_mg_dl_unitless_between_0_2_and_20_inclusive_counted_mg_dl_k68(value):
+def test_creatinine_mg_dl_unitless_between_0_2_and_20_inclusive_counted_mg_dl_k68(
+    value,
+):
     assert creatinine_mg_dl(value, None) == value
 
 

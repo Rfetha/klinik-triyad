@@ -71,11 +71,17 @@ def test_load_unapproved_combined_file_has_no_correction_and_inconsistent(rule_d
     assert not any(rule_base.is_unapproved_inconsistent(b) for b in _barcodes(50))
 
 
-def test_is_unapproved_inconsistent_inconsistent_barcode_without_correction_true(rule_dir):
+def test_is_unapproved_inconsistent_inconsistent_barcode_without_correction_true(
+    rule_dir,
+):
     a, b, c = _barcodes(3)
     rule_base = _synthetic(rule_dir, inconsistent=[a, b])
-    assert rule_base.is_unapproved_inconsistent(a) and rule_base.is_unapproved_inconsistent(b)
-    assert not rule_base.is_unapproved_inconsistent(c) and not rule_base.is_unapproved_inconsistent(111)
+    assert rule_base.is_unapproved_inconsistent(
+        a
+    ) and rule_base.is_unapproved_inconsistent(b)
+    assert not rule_base.is_unapproved_inconsistent(
+        c
+    ) and not rule_base.is_unapproved_inconsistent(111)
 
 
 def test_is_unapproved_inconsistent_with_approved_correction_false_and_correction_returned(
@@ -142,7 +148,9 @@ def test_load_duplicate_kub_ingredient_raises_clear_error(rule_dir, tmp_path_fac
 
 
 def test_resolution_identity_dose_upper_infinite_range_none():
-    c = Resolution("Glifor", ("metformin",), "A10BA02", 0.0, float("inf"), ("doz_mg",), ())
+    c = Resolution(
+        "Glifor", ("metformin",), "A10BA02", 0.0, float("inf"), ("doz_mg",), ()
+    )
     assert c.kimlik.gunluk_doz_mg is None and c.ad == "metformin"
 
 

@@ -73,11 +73,18 @@ def _ek4d(*nodes):
 
 def test_match_ingredient_salt_suffix_at_word_boundary_counts_as_exact():
     method, atc, candidates = match_ingredient("Levofloksasin", ingredient_index(DRUG))
-    assert (method, atc, candidates) == ("tam", ["J01MA12"], ["levofloksasin hemihidrat"])
+    assert (method, atc, candidates) == (
+        "tam",
+        ["J01MA12"],
+        ["levofloksasin hemihidrat"],
+    )
 
 
 def test_match_ingredient_spelling_variant_matches_by_folding_turkish_letters():
-    assert match_ingredient("Trimetazidin Dihidroklorür", ingredient_index(DRUG))[0] == "tam"
+    assert (
+        match_ingredient("Trimetazidin Dihidroklorür", ingredient_index(DRUG))[0]
+        == "tam"
+    )
 
 
 def test_match_ingredient_single_candidate_six_letter_prefix_matches():
@@ -174,11 +181,16 @@ def test_ek4d_atc_4_1_12_contains_dapagliflozin_a10bk01_k83():
 
 def test_draft_prefixes_appear_in_ilaclardb_atc_codes():
     draft = _load(DrugClassMappingDraft, "drug_class_mapping_ek4d.json")
-    codes = [u.atc for u in _load(DrugIdentityRawTable, "archive/drug_ilaclardb_raw.json").urunler]
+    codes = [
+        u.atc
+        for u in _load(DrugIdentityRawTable, "archive/drug_ilaclardb_raw.json").urunler
+    ]
     # K83: ilaclardb'de olmayan tek etkenli ürünler onaylı elle düzeltmede (K60)
     codes += [
         d.atc
-        for d in _load(DrugCorrectionTable, "archive/drug_ingredient_correction_approved.json").duzeltmeler
+        for d in _load(
+            DrugCorrectionTable, "archive/drug_ingredient_correction_approved.json"
+        ).duzeltmeler
     ]
     for no, row in draft.satirlar.items():
         for prefix in row.atc_onekleri:
@@ -188,9 +200,9 @@ def test_draft_prefixes_appear_in_ilaclardb_atc_codes():
 def test_class_mapping_user_approved():
     from datetime import date
 
-    assert _load(DrugClassMappingDraft, "drug_class_mapping_ek4d.json").onay_tarihi == date(
-        2026, 11, 14
-    )
+    assert _load(
+        DrugClassMappingDraft, "drug_class_mapping_ek4d.json"
+    ).onay_tarihi == date(2026, 11, 14)
 
 
 def test_match_regenerates_rule_files_exactly():

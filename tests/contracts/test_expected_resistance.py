@@ -63,9 +63,15 @@ def test_table_streptococcus_interpretation_flagged_from_genus_row(table, name):
 
 
 def test_table_other_ingredients_link_directly(table):
-    interpretation = {"Escherichia coli", "Streptococcus pyogenes", "Streptococcus pneumoniae"}
+    interpretation = {
+        "Escherichia coli",
+        "Streptococcus pyogenes",
+        "Streptococcus pneumoniae",
+    }
     assert all(
-        e.erp_baglama == "dogrudan" for e in table.etkenler if e.etken not in interpretation
+        e.erp_baglama == "dogrudan"
+        for e in table.etkenler
+        if e.etken not in interpretation
     )
 
 

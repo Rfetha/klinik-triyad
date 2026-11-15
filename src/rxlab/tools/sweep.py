@@ -23,5 +23,7 @@ def action_set(
     names = list(candidates)
     item_set = {evaluate(**dict(zip(names, s))) for s in product(*candidates.values())}
     sorted_items = [e for e in FindingAction if e in item_set]
-    missing = [a for a in names if len(candidates[a]) > 1] if len(sorted_items) > 1 else []
+    missing = (
+        [a for a in names if len(candidates[a]) > 1] if len(sorted_items) > 1 else []
+    )
     return sorted_items, missing

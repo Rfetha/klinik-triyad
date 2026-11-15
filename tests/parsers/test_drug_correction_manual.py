@@ -30,10 +30,16 @@ APPROVAL_K94 = "K94 (K86): ilaclardb etkeni boş; KÜB "
 K94_COUNT = 72  # 67 ilaç + 5 aşı; 3 bitkisel/takviye yazılmadı
 STRENGTH_NOTE = "kuvvet/form farkı: KÜB başlığındaki kuvvet ürünle farklı olabilir"
 BOTULINUM = (8684172950008, 8680869372016)  # BOCOUTURE, NABOTA
-K88_EXISTING = 7  # BENPAIN x2, BIOFLEKS DEKSTRAN x2, TANFLEX x2, TANTUM VERDE: önceden tabloda
+K88_EXISTING = (
+    7  # BENPAIN x2, BIOFLEKS DEKSTRAN x2, TANFLEX x2, TANTUM VERDE: önceden tabloda
+)
 K88_EXAMPLE = {
     8680199610277: ["travoprost"],  # TRAVOCOM
-    8699569900061: ["tiokonazol", "tinidazol", "lidokain"],  # TRIVAG (KÜB: lidokain baz)
+    8699569900061: [
+        "tiokonazol",
+        "tinidazol",
+        "lidokain",
+    ],  # TRIVAG (KÜB: lidokain baz)
     8699622380106: ["lidokain hidroklorür"],  # LOKALEN
 }
 K82_ISOCONAZOLE = {  # 10 ürün: izokonazol nitrat + diflukortolon valerat; ATC D01AC20 kalır
@@ -125,20 +131,24 @@ BULK_APPROVAL = {  # ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyan 29 ürün
 
 def _correction() -> DrugCorrectionTable:
     return DrugCorrectionTable.model_validate_json(
-        (RULE / "archive" / "drug_ingredient_correction_approved.json").read_text(encoding="utf-8")
+        (RULE / "archive" / "drug_ingredient_correction_approved.json").read_text(
+            encoding="utf-8"
+        )
     )
 
 
 def _identity() -> dict[int, dict]:
-    products = json.loads((RULE / "archive" / "drug_ilaclardb_raw.json").read_text(encoding="utf-8"))[
-        "urunler"
-    ]
+    products = json.loads(
+        (RULE / "archive" / "drug_ilaclardb_raw.json").read_text(encoding="utf-8")
+    )["urunler"]
     return {u["barkod"]: u for u in products}
 
 
 def _genuine_ingredient_errors():
     manual = KubMismatchManualTable.model_validate_json(
-        (RULE / "archive" / "drug_kub_mismatch_approved.json").read_text(encoding="utf-8")
+        (RULE / "archive" / "drug_kub_mismatch_approved.json").read_text(
+            encoding="utf-8"
+        )
     )
     return [k for k in manual.kararlar if k.sinif == "gercek_etken_hatasi"]
 
@@ -158,9 +168,18 @@ def test_drug_correction_manual_k77_65_records_kub_quoted_atc_same_ayra_absent()
         and APPROVAL_K94 not in d.gerekce
     }
     assert len(k77) == 65
-    assert len(_correction().duzeltmeler) == 297 + 65 + len(K80) + len(K81_INGREDIENT) + len(
-        K82
-    ) + (44 - K88_EXISTING) + len(BOTULINUM) + K93_COUNT + K94_COUNT
+    assert (
+        len(_correction().duzeltmeler)
+        == 297
+        + 65
+        + len(K80)
+        + len(K81_INGREDIENT)
+        + len(K82)
+        + (44 - K88_EXISTING)
+        + len(BOTULINUM)
+        + K93_COUNT
+        + K94_COUNT
+    )
     assert AYRA_8 not in {d.barkod for d in _correction().duzeltmeler}
     assert not any("bekliyor" in d.gerekce for d in k77.values())
     assert all(
@@ -196,7 +215,9 @@ def test_drug_correction_manual_every_record_carries_k73_or_k74_or_k81_approval(
 
 def test_drug_kub_mismatch_manual_ester_prodrug_ten_products_genuine_ingredient_error():
     manual = KubMismatchManualTable.model_validate_json(
-        (RULE / "archive" / "drug_kub_mismatch_approved.json").read_text(encoding="utf-8")
+        (RULE / "archive" / "drug_kub_mismatch_approved.json").read_text(
+            encoding="utf-8"
+        )
     )
     chosen = [k for k in manual.kararlar if k.barkod in ESTER_PRODRUG]
     assert len(chosen) == 10
@@ -231,7 +252,9 @@ def test_drug_correction_manual_five_unwritable_products_written_with_k74_kub_in
 def test_drug_correction_manual_atc_changes_only_in_k74_decisions():
     identity = _identity()
     changed = {
-        d.barkod for d in _correction().duzeltmeler if d.atc != identity[d.barkod]["atc"]
+        d.barkod
+        for d in _correction().duzeltmeler
+        if d.atc != identity[d.barkod]["atc"]
     }
     assert changed == ATC_CHANGED
 
@@ -282,7 +305,10 @@ def test_drug_correction_manual_bulk_approval_29_products_written_with_ilaclardb
         8699591570423,
     }  # "A/ B" birleşik adı iki etkene ayrıldı
     for b in BULK_APPROVAL - levodropropizin - BIOFLEKS_DEXTRAN:
-        assert (d[b].atc, d[b].etkenler) == (identity[b]["atc"], identity[b]["etkenler"])
+        assert (d[b].atc, d[b].etkenler) == (
+            identity[b]["atc"],
+            identity[b]["etkenler"],
+        )
     for b in levodropropizin:
         assert d[b].etkenler == ["Levodropropizin", "Klorfeniramin Maleat"]
     for b in BULK_APPROVAL:
@@ -304,15 +330,19 @@ def test_drug_correction_manual_ingredient_names_clean():
     ]
     assert ingredients[8699760610233] == ["Dekstran 70", "hipromelloz"]
     assert all(
-        "betametazon dipropionat" in ingredients[b] for b in (8680400771155, 8683280337084)
+        "betametazon dipropionat" in ingredients[b]
+        for b in (8680400771155, 8683280337084)
     )
     assert all(
-        APPROVAL_K74 in d[b].gerekce for b in (8699514344421, 8699760610233, 8680400771155)
+        APPROVAL_K74 in d[b].gerekce
+        for b in (8699514344421, 8699760610233, 8680400771155)
     )
 
 
 def test_drug_correction_manual_inconsistent_products_without_titck_not_written_stay_unapproved():
-    t = json.loads((RULE / "archive" / "drug_consistency_audit.json").read_text(encoding="utf-8"))
+    t = json.loads(
+        (RULE / "archive" / "drug_consistency_audit.json").read_text(encoding="utf-8")
+    )
     correction = {d.barkod for d in _correction().duzeltmeler}
     # K73: TİTCK kaydı olmayan ya da yalnız marka eşlemeli ürünler KÜB indirmesi bitene kadar tutarsız kalır
     titcksiz = {u["barkod"] for u in t["tutarsiz"] if u["titck_adim"] in ("", "marka")}
@@ -387,7 +417,9 @@ def test_drug_correction_manual_neoven_not_in_approved_records_real_ingredient_a
 def test_drug_correction_manual_k80_57_records_approved_atc_same_unwritten_absent_from_table():
     d = {x.barkod: x for x in _correction().duzeltmeler}
     identity = _identity()
-    assert {b for b, x in d.items() if APPROVAL_K80 in x.gerekce} == K80 and len(K80) == 57
+    assert {b for b, x in d.items() if APPROVAL_K80 in x.gerekce} == K80 and len(
+        K80
+    ) == 57
     assert not K80_UNWRITTEN & d.keys()
     assert not any("bekliyor" in d[b].gerekce for b in K80)
     assert all(d[b].atc == identity[b]["atc"] for b in K80)
@@ -412,7 +444,9 @@ def test_drug_correction_manual_k81_7_ingredient_corrections_atc_same_sourced_gl
     assert k81 == K81_INGREDIENT.keys()
     assert {b: d[b].etkenler for b in K81_INGREDIENT} == K81_INGREDIENT
     assert all(d[b].atc == identity[b]["atc"] for b in K81_INGREDIENT)
-    secondary = K81_INGREDIENT.keys() - {NOROGRIZOVIM}  # NOROGRIZOVIM yerel KÜB alıntılı
+    secondary = K81_INGREDIENT.keys() - {
+        NOROGRIZOVIM
+    }  # NOROGRIZOVIM yerel KÜB alıntılı
     assert all("TİTCK KÜB satırı bulunamadı" in d[b].gerekce for b in secondary)
     assert all("https://" in d[b].gerekce for b in K81_INGREDIENT)
     assert GLUTAMINE not in d
@@ -434,7 +468,9 @@ def test_drug_correction_manual_k82_11_d01ac20_ingredient_correction_atc_same_ku
     assert d[DERMO_REST].etkenler == ["tiokonazol", "hidrokortizon asetat"]
     assert all(".txt" in d[b].gerekce and "Etkin madde" in d[b].gerekce for b in K82)
     assert not any("bekliyor" in d[b].gerekce for b in K82)
-    assert 8699561340094 in d and APPROVAL_K81 in d[8699561340094].gerekce  # EKZE-MANT K81
+    assert (
+        8699561340094 in d and APPROVAL_K81 in d[8699561340094].gerekce
+    )  # EKZE-MANT K81
 
 
 def test_drug_correction_manual_k88_37_new_records_kub_quoted_atc_same_klogel_a_absent():
@@ -471,7 +507,7 @@ def test_drug_correction_manual_k93_743_records_empty_ingredient_product_kub_quo
         for b, x in k93.items()
     )
     assert all(
-        ".txt: \"" in x.gerekce and "; kullanıcı onayı 2026-11-15" in x.gerekce
+        '.txt: "' in x.gerekce and "; kullanıcı onayı 2026-11-15" in x.gerekce
         for x in k93.values()
     )
     assert d[8681308091246].etkenler == ["sultamisilin tosilat"]  # DUOCID
@@ -483,11 +519,19 @@ def test_drug_correction_manual_k93_743_records_empty_ingredient_product_kub_quo
 def test_drug_correction_manual_k93_sibling_153_strength_form_noted_clobetasol_saltless():
     d = {x.barkod: x for x in _correction().duzeltmeler}
     strength_noted = [
-        x for x in d.values() if APPROVAL_K93 in x.gerekce and "kuvvet/form farkı" in x.gerekce
+        x
+        for x in d.values()
+        if APPROVAL_K93 in x.gerekce and "kuvvet/form farkı" in x.gerekce
     ]
     assert len(strength_noted) == 152  # 153 kardeş riski, AMETIK (OCR) yazılmadı
-    klobetazol = [x for x in d.values() if APPROVAL_K93 in x.gerekce and "klobetazol" in " ".join(x.etkenler)]
-    assert len(klobetazol) == 12  # 10 propiyonat + 2 propionat (+ "merhem" etkeni atıldı)
+    klobetazol = [
+        x
+        for x in d.values()
+        if APPROVAL_K93 in x.gerekce and "klobetazol" in " ".join(x.etkenler)
+    ]
+    assert (
+        len(klobetazol) == 12
+    )  # 10 propiyonat + 2 propionat (+ "merhem" etkeni atıldı)
     assert all(x.etkenler == ["klobetazol"] and x.atc == "D07AD01" for x in klobetazol)
     assert {8680760350076, 8699522386307, 8699522490738, 8699580310047} <= d.keys()
 
@@ -508,22 +552,32 @@ def test_drug_correction_manual_k94_72_records_empty_ingredient_out_of_evidence_
         for b, x in k94.items()
     )
     assert all(
-        ".txt: \"" in x.gerekce and "; kullanıcı onayı 2026-11-15" in x.gerekce
+        '.txt: "' in x.gerekce and "; kullanıcı onayı 2026-11-15" in x.gerekce
         for x in k94.values()
     )
     form = {"merhem", "krem", "tablet", "çözelti", "flakon", "jel"}
     assert not [b for b, x in k94.items() for e in x.etkenler if e in form]
-    assert d[8680150570169].etkenler[:2] == ["vitamin A palmitat", "vitamin D3 (kolekalsiferol)"]
+    assert d[8680150570169].etkenler[:2] == [
+        "vitamin A palmitat",
+        "vitamin D3 (kolekalsiferol)",
+    ]
     assert len(d[8680150570169].etkenler) == 8  # BERAVIT; KÜB yazımı "Pridoksin"
     assert "pridoksin hidroklorür" in d[8680150570169].etkenler
     assert d[8681429550363].etkenler == [  # FEIBA
         "insan plazma proteini (faktör VIII inhibitör by-pass aktivitesine sahip)"
     ]
     assert d[8681308961211].atc == "J07AL02"  # PREVENAR 20: KÜB serotip listesi
-    assert d[8681308961211].etkenler[0].startswith("pnömokokal polisakkarid (serotip 1,")
+    assert (
+        d[8681308961211].etkenler[0].startswith("pnömokokal polisakkarid (serotip 1,")
+    )
     assert d[8681308277435].etkenler == ["etanersept"]  # ENBREL: KÜB "Etanersept"
     assert d[8681428951420].etkenler == ["etanercept"]  # ERELZI: KÜB "Etanercept"
     assert "methiyonin" in d[8681413880667].etkenler  # NUTRINEAL: KÜB yazımı
     assert d[8681807005409].etkenler == ["insan albümini"]
     strength_noted = {b for b, x in k94.items() if STRENGTH_NOTE in x.gerekce}
-    assert strength_noted == {8681807005416, 8681624980248, 8681624980125, 8681429550141}
+    assert strength_noted == {
+        8681807005416,
+        8681624980248,
+        8681624980125,
+        8681429550141,
+    }

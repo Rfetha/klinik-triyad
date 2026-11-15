@@ -57,7 +57,11 @@ def test_read_star_in_icd_parenthesis_not_counted(tmp_path):
 def test_read_disease_and_leaf_get_icd_from_ancestor(tmp_path):
     t = _read(tmp_path, ["1. Tüberküloz (A15-A19)", "1.1. Morfozinamid", "1- Bu liste"])
     ancestor, leaf = t.dugumler
-    assert (ancestor.yaprak, ancestor.hastalik, ancestor.icd) == (False, "1", ["A15-A19"])
+    assert (ancestor.yaprak, ancestor.hastalik, ancestor.icd) == (
+        False,
+        "1",
+        ["A15-A19"],
+    )
     assert (leaf.yaprak, leaf.hastalik) == (True, "1")
 
 

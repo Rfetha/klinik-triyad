@@ -10,7 +10,9 @@ def icd_covers(rule_code: str, diagnosis_code: str) -> bool:
     if "-" in rule_code:
         start, last = rule_code.split("-")
         return (
-            _order(start, upper=False) <= _order(diagnosis_code, upper=False) <= _order(last, upper=True)
+            _order(start, upper=False)
+            <= _order(diagnosis_code, upper=False)
+            <= _order(last, upper=True)
         )
     k, t = _CODE.fullmatch(rule_code), _CODE.fullmatch(diagnosis_code)
     if k is None or t is None:

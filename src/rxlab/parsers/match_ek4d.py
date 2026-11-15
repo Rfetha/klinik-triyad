@@ -22,9 +22,7 @@ from rxlab.text import normalize_name
 
 ROOT = Path(__file__).resolve().parents[3]
 PREFIX_LENGTH = 6
-SHORTEST_KEY = (
-    5  # Why: 5 harften kısa ad (ör. "dapson") önekle rastgele etkenlere uyar
-)
+SHORTEST_KEY = 5  # Why: 5 harften kısa ad (ör. "dapson") önekle rastgele etkenlere uyar
 _SOURCE = (
     "SUT EK-4/D (rules/ek4d.json) + ilaclardb (rules/archive/drug_ilaclardb_raw.json); "
     "sürüm tarihi EK-4/D'ninkidir"
@@ -50,9 +48,7 @@ def match_ingredient(
     """(yontem, atc, aday etkenler) ya da eşleşmeme nedeni (metin)."""
     words = normalize_name(name).split()
     # Why: tuz/biçim eki ("hcl", "sodyum") addan sonra gelebilir; baştan sözcük sözcük karşılaştırılır
-    full_match = sorted(
-        e for e in index if e.split()[: len(words)] == words and words
-    )
+    full_match = sorted(e for e in index if e.split()[: len(words)] == words and words)
     if full_match:
         return "tam", _atc(full_match, index), full_match
     key = _key(name)
@@ -93,9 +89,7 @@ def match(
     exact = {d.no for d in drug_leaves(ek4d)}
     for leaf in (d for d in ek4d.dugumler if d.yaprak):
         row = draft.satirlar.get(leaf.no)
-        if (
-            row and row.atc_onekleri
-        ):  # Why: elle karar otomatik eşleşmeden önce gelir
+        if row and row.atc_onekleri:  # Why: elle karar otomatik eşleşmeden önce gelir
             method, atc = "elle", sorted(row.atc_onekleri)
         else:
             result = match_ingredient(leaf.ad, ingredients)
@@ -103,9 +97,7 @@ def match(
                 if leaf.no not in exact:  # hastalık satırı olabilir: listelenmez
                     continue
                 reason = row.gerekce if row else f"taslak satırı yok ({result})"
-                unmatched_items.append(
-                    Unmatched(no=leaf.no, ad=leaf.ad, neden=reason)
-                )
+                unmatched_items.append(Unmatched(no=leaf.no, ad=leaf.ad, neden=reason))
                 continue
             method, atc, _ = result
             if method == "onek6" and leaf.no not in exact:

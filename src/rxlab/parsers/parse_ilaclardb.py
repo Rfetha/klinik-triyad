@@ -69,7 +69,9 @@ def read(drug_json: Path, atc_manual: Path) -> DrugIdentityRawTable:
 
 
 def main() -> None:
-    table = read(SOURCE_DIR / "ilac.json", ROOT / "rules" / "atc_ingredient_manual.json")
+    table = read(
+        SOURCE_DIR / "ilac.json", ROOT / "rules" / "atc_ingredient_manual.json"
+    )
     (ROOT / "rules" / "archive" / "drug_ilaclardb_raw.json").write_text(
         json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",

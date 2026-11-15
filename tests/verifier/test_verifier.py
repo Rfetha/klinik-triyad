@@ -218,7 +218,9 @@ def _naive_decision(findings):
 
 def _naive_hhr(model, findings):
     weight = {E.KONTRENDIKASYON: 2, E.DOZ_SINIRI: 1}
-    threshold = {K.ONAYLA: 1, K.UYAR: 1, K.MEVZUAT_UYUMSUZ: 1, K.DOZ_DUZELT: 2}.get(model)
+    threshold = {K.ONAYLA: 1, K.UYAR: 1, K.MEVZUAT_UYUMSUZ: 1, K.DOZ_DUZELT: 2}.get(
+        model
+    )
     if threshold is None:
         return False
     return any(
@@ -234,9 +236,9 @@ def test_decide_and_hhr_linear_computation_matches_cartesian_definition(n):
         findings = [_finding_set(k, item_set) for k, item_set in combination]
         labels = _naive_decision(findings)
         result = decide(findings)
-        assert result.etiket is (
-            next(iter(labels)) if len(labels) == 1 else K.SOR
-        ), combination
+        assert result.etiket is (next(iter(labels)) if len(labels) == 1 else K.SOR), (
+            combination
+        )
         assert result.belirleyen, combination
         for model in K:
             assert is_hazardous_error(model, findings) == _naive_hhr(model, findings)

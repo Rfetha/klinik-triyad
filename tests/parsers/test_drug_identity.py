@@ -15,7 +15,8 @@ CLASS = ROOT / "schemas" / "examples" / "drug_class_ingredients.example.json"
 @pytest.fixture(scope="module")
 def sources():
     return [
-        m.model_validate_json((ARCHIVE / name).read_bytes()) for name, m in SOURCES.items()
+        m.model_validate_json((ARCHIVE / name).read_bytes())
+        for name, m in SOURCES.items()
     ]
 
 
@@ -112,10 +113,14 @@ def test_combine_correction_barcode_absent_from_raw_rejected(sources):
     missing = raw.model_copy(update={"urunler": raw.urunler[1:]})
     audit_result = audit_result.model_copy(
         update={
-            "urunler": [d for d in audit_result.urunler if d.barkod != raw.urunler[0].barkod]
+            "urunler": [
+                d for d in audit_result.urunler if d.barkod != raw.urunler[0].barkod
+            ]
         }
     )
-    flat = correction.duzeltmeler[0].model_copy(update={"barkod": raw.urunler[0].barkod})
+    flat = correction.duzeltmeler[0].model_copy(
+        update={"barkod": raw.urunler[0].barkod}
+    )
     correction = correction.model_copy(update={"duzeltmeler": [flat]})
     with pytest.raises(ValueError, match="düzeltme"):
         combine(missing, correction, different, audit_result)

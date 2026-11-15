@@ -24,7 +24,10 @@ from rxlab.parsers.parse_ilaclardb import strength_mg
 ROOT = Path(__file__).resolve().parents[3]
 EK4D_DOCX = ROOT / "sources" / "sut" / "ek4d.docx"
 SUT_ZIP = (
-    ROOT / "sources" / "sut" / "2026.10.02-Degisiklik-Teblig-Islenmis-Guncel-2013-SUT.zip"
+    ROOT
+    / "sources"
+    / "sut"
+    / "2026.10.02-Degisiklik-Teblig-Islenmis-Guncel-2013-SUT.zip"
 )
 _EK4_DIR = "2026.10.02-Değişiklik Tebliği İşlenmiş Güncel 2013 SUT/EK-4 LİSTELERİ/"
 EK4E_MEMBER = (
@@ -104,9 +107,7 @@ def tree(body: ElementTree.Element) -> list[Node]:
     for p in _paragraphs(body):
         m = _SERIAL.match(p)
         if m:
-            raw.append(
-                (m.group(1).replace(" ", ""), _CHANGE_NOTE.sub("", m.group(2)))
-            )
+            raw.append((m.group(1).replace(" ", ""), _CHANGE_NOTE.sub("", m.group(2))))
     nodes: list[Node] = []
     for i, (no, text) in enumerate(raw):
         codes = [(h, icd_normalize(h)) for h in _ICD_PARENTHESIS.findall(text)]
@@ -132,9 +133,7 @@ def tree(body: ElementTree.Element) -> list[Node]:
                 sinif=bool(_DRUG_CLASS.search(name)),
             )
         )
-    return _merge_blood_diseases(
-        nodes, _section_icds(_paragraphs(body), "8.1", "8.2")
-    )
+    return _merge_blood_diseases(nodes, _section_icds(_paragraphs(body), "8.1", "8.2"))
 
 
 def _section_icds(paragraphs: list[str], start: str, last: str) -> list[str]:
@@ -150,9 +149,7 @@ def _section_icds(paragraphs: list[str], start: str, last: str) -> list[str]:
     return list(dict.fromkeys(k for k in codes if k is not None))
 
 
-def _merge_blood_diseases(
-    nodes: list[Node], union: list[str]
-) -> list[Node]:
+def _merge_blood_diseases(nodes: list[Node], union: list[str]) -> list[Node]:
     """8.2 "Yalnızca bu hastalıkların tedavisine yönelik..." düğümüne 8.1 bölümündeki (numarasız alt başlıklar
     dahil) bütün ICD kodlarının birleşimini verir (K66, K67); ICD'siz 8.2.x yaprakları bu düğümün hastalığına bağlanır (K66).
 
@@ -326,9 +323,7 @@ def ek4e_rows(body: ElementTree.Element, manual: Ek4eManual) -> list[Ek4eRow]:
             for tr in node.iter(f"{_W}tr"):
                 cells = [_cell_text(tc) for tc in tr.findall(f"{_W}tc")]
                 raw_no = cells[0][0]
-                if len(cells) < 3 or (
-                    not cells[2][0] and not raw_no[:1].isdigit()
-                ):
+                if len(cells) < 3 or (not cells[2][0] and not raw_no[:1].isdigit()):
                     add_heading(" ".join(h[0] for h in cells if h[0]))
                 else:
                     rows.append(

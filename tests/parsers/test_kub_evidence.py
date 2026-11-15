@@ -75,7 +75,9 @@ def test_kub_evidence_canonical_set_equal_gives_equal_and_records_path(env):
 
 def test_kub_evidence_clavulanate_and_clavulanic_acid_single_form(env):
     document, _ = env
-    document("ak", _section_2("Amoksisilin trihidrat 875 mg\nKlavulanik asit 125 mg"), "u1")
+    document(
+        "ak", _section_2("Amoksisilin trihidrat 875 mg\nKlavulanik asit 125 mg"), "u1"
+    )
     items = [_record("AK 1000 MG TABLET", "AMOKSISILIN + KLAVULANIK ASIT", "u1")]
     k = _evidence(
         env,
@@ -140,7 +142,9 @@ def test_kub_evidence_titck_ingredient_count_above_kub_names_not_counted_equal(e
 @pytest.mark.parametrize(
     "element", ["FOOMOLOL, BARMOLOL", "FOOMOLOL ve BARMOLOL", "FOOMOLOL VE BARMOLOL"]
 )
-def test_kub_evidence_titck_ingredient_count_comma_and_ve_count_as_separators(env, element):
+def test_kub_evidence_titck_ingredient_count_comma_and_ve_count_as_separators(
+    env, element
+):
     document, _ = env
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", element, "u1")]

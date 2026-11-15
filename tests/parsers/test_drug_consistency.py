@@ -416,7 +416,11 @@ def test_verdict_brand_only_step_inconsistency_already_proven_by_who():
 
 def test_verdict_brand_only_step_titck_evidence_gives_no_verdict():
     args = (["Metformin"], "metformin and vildagliptin", ["METFORMİN", "VİLDAGLİPTİN"])
-    assert verdict(*args, "marka") == ("belirsiz", "titck_yalniz_marka_eslemesi", "titck")
+    assert verdict(*args, "marka") == (
+        "belirsiz",
+        "titck_yalniz_marka_eslemesi",
+        "titck",
+    )
     assert verdict(*args, "tam") == ("tutarli", "", "titck")
     assert verdict(["Benzidamin"], "various", ["BENZİDAMİN"], "marka")[0] == "belirsiz"
 
@@ -437,14 +441,15 @@ def test_verdict_group_name_titck_compatible_atc_unverified_out_of_audit():
         (["Benzatin penisilin"], "benzylpenicillin"),
     ],
 )
-def test_classify_combination_partner_absent_in_product_not_consistent(ingredients, who):
+def test_classify_combination_partner_absent_in_product_not_consistent(
+    ingredients, who
+):
     assert classify(ingredients, who)[0] != "tutarli"
 
 
 def test_classify_benzathine_present_in_who_name_consistent():
     assert (
-        classify(["Benzatin penisilin"], "benzathine benzylpenicillin")[0]
-        == "tutarli"
+        classify(["Benzatin penisilin"], "benzathine benzylpenicillin")[0] == "tutarli"
     )
 
 
@@ -472,7 +477,9 @@ def test_atc_who_same_fourth_level_different_single_ingredient_codes_mismatch():
             for a, b in ((x, y), (y, x)):
                 pair += 1
                 s = classify([single[a]], single[b], dictionary)
-                k = verdict([single[a]], single[b], [single[a].upper()], "tam", dictionary)
+                k = verdict(
+                    [single[a]], single[b], [single[a].upper()], "tam", dictionary
+                )
                 if s[0] == "tutarli" or k[0] == "tutarli":
                     compatible += 1
                     bad.append((single[a], single[b], s, k))
@@ -497,9 +504,7 @@ def test_classify_kolsisin_colchicine_consistent_but_near_spelling_not_evidence(
         (["Levodopa", "Entakapon"], "levodopa and decarboxylase inhibitor"),
     ],
 )
-def test_classify_class_partner_not_in_who_atc_class_not_consistent(
-    ingredients, who
-):
+def test_classify_class_partner_not_in_who_atc_class_not_consistent(ingredients, who):
     assert classify(ingredients, who)[0] == "belirsiz"
 
 
@@ -717,11 +722,7 @@ def test_classify_k68_inn_usan_name_pair_consistent(ingredients, who):
 
 
 def test_tokens_k68_chlorphenamine_and_chlorpheniramine_same_ingredient():
-    assert (
-        tokens("Klorfenamin")
-        == tokens("Klorfeniramin")
-        == tokens("chlorphenamine")
-    )
+    assert tokens("Klorfenamin") == tokens("Klorfeniramin") == tokens("chlorphenamine")
 
 
 @pytest.mark.parametrize(
@@ -734,7 +735,9 @@ def test_tokens_k68_chlorphenamine_and_chlorpheniramine_same_ingredient():
         (["Klorfenamin"], "chlorpromazine"),
     ],
 )
-def test_classify_k68_similarly_spelled_different_ingredient_not_consistent(ingredients, who):
+def test_classify_k68_similarly_spelled_different_ingredient_not_consistent(
+    ingredients, who
+):
     assert classify(ingredients, who)[0] != "tutarli"
 
 
@@ -792,7 +795,9 @@ def test_canonical_final_d_t_equates_in_required_roots(a, b):
 def _word_pool():
     """(WHO sözcükleri, ilaclardb + TİTCK sözcükleri); TİTCK listesi git dışıdır, yoksa atlanır."""
     who = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["adlar"]
-    identity = json.loads(Path("rules/archive/drug_ilaclardb_raw.json").read_text(encoding="utf-8"))
+    identity = json.loads(
+        Path("rules/archive/drug_ilaclardb_raw.json").read_text(encoding="utf-8")
+    )
     texts = [e for u in identity["urunler"] for e in u["etkenler"]]
     path = Path("sources/kub/titck_liste/liste.json")
     if path.exists():
@@ -852,7 +857,9 @@ def _brand_step(name, candidate):
         "TESTX D3 500 MG FILM TABLET",
     ],
 )
-def test_titck_ingredient_brand_form_route_and_letter_digit_word_missing_in_candidate_brand(name):
+def test_titck_ingredient_brand_form_route_and_letter_digit_word_missing_in_candidate_brand(
+    name,
+):
     assert _brand_step(name, "TESTX 500 MG FILM KAPLI TABLET") == "marka"
 
 
@@ -864,7 +871,9 @@ def test_titck_ingredient_brand_form_route_and_letter_digit_word_missing_in_cand
         "TESTX B12 500 MG FILM TABLET",
     ],
 )
-def test_titck_ingredient_brand_form_extra_route_and_letter_digit_word_in_candidate_brand(candidate):
+def test_titck_ingredient_brand_form_extra_route_and_letter_digit_word_in_candidate_brand(
+    candidate,
+):
     assert _brand_step("TESTX 500 MG 28 TABLET", candidate) == "marka"
 
 
@@ -876,7 +885,9 @@ def test_titck_ingredient_brand_form_extra_route_and_letter_digit_word_in_candid
         ("TESTX B12 250 MG FILM TABLET", "TESTX B12 250 MG FILM KAPLI TABLET"),
     ],
 )
-def test_titck_ingredient_brand_form_same_route_and_letter_digit_word_matches(name, candidate):
+def test_titck_ingredient_brand_form_same_route_and_letter_digit_word_matches(
+    name, candidate
+):
     assert _brand_step(name, candidate) == "marka_form"
 
 
@@ -1002,7 +1013,9 @@ def test_verdict_k90_aluminium_magnesium_hydroxide_antacid_stays_consistent():
         (["Metformin"], "iron"),
     ],
 )
-def test_verdict_k90_narrow_synonym_does_not_make_other_ingredient_consistent(ingredients, who):
+def test_verdict_k90_narrow_synonym_does_not_make_other_ingredient_consistent(
+    ingredients, who
+):
     assert verdict(ingredients, who, [])[0] != "tutarli"
 
 
@@ -1021,9 +1034,14 @@ def test_verdict_k90_narrow_synonym_does_not_make_other_ingredient_consistent(in
         (["Alfa Lipoik Asit (tioktik Asit)"], "thioctic acid", ["ALFA LİPOİK ASİT"], "marka_form"),  # ALATAB
     ],
 )  # fmt: skip
-def test_verdict_k90_synonym_real_product_consistent_with_titck(ingredients, who, titck, step):
+def test_verdict_k90_synonym_real_product_consistent_with_titck(
+    ingredients, who, titck, step
+):
     names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["adlar"]
-    assert verdict(ingredients, who, titck, step, ingredient_dictionary(names))[0] == "tutarli"
+    assert (
+        verdict(ingredients, who, titck, step, ingredient_dictionary(names))[0]
+        == "tutarli"
+    )
 
 
 _COMBO_DICTIONARY = ingredient_dictionary(
@@ -1054,8 +1072,12 @@ def test_atc_single_component_in_combination_single_ingredient_name_and_known_pa
         (["Foomolol", "Zedmolol"], "foomolol"),  # fazlalık sözlükte yok
     ],
 )  # fmt: skip
-def test_atc_single_component_in_combination_one_condition_broken_false(ingredients, who_name):
-    assert not atc_single_component_in_combination(ingredients, who_name, _COMBO_DICTIONARY)
+def test_atc_single_component_in_combination_one_condition_broken_false(
+    ingredients, who_name
+):
+    assert not atc_single_component_in_combination(
+        ingredients, who_name, _COMBO_DICTIONARY
+    )
 
 
 def test_audit_products_carry_raw_and_corrected_audit_separately_same_count():

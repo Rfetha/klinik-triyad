@@ -113,9 +113,14 @@ def test_resolve_no_times_upper_bound_infinite_and_missing_times(resolver):
     assert c.kimlik.gunluk_doz_mg is None
 
 
-def test_resolve_forziga_inconsistent_without_correction_awaits_approval_identity_finding(tmp_path):
+def test_resolve_forziga_inconsistent_without_correction_awaits_approval_identity_finding(
+    tmp_path,
+):
     c = _resolve(
-        IdentityResolver(_rule_base(tmp_path, inconsistent=[FORZIGA_BARCODE])), "Forziga", 10, 1
+        IdentityResolver(_rule_base(tmp_path, inconsistent=[FORZIGA_BARCODE])),
+        "Forziga",
+        10,
+        1,
     )
     assert c.etkenler == () and c.atc is None
     assert c.bulgular[0].kontrol is CheckType.KIMLIK
@@ -123,12 +128,16 @@ def test_resolve_forziga_inconsistent_without_correction_awaits_approval_identit
 
 
 def test_resolve_forziga_with_approved_correction_dapagliflozin_a10bk01(tmp_path):
-    rule_base = _rule_base(tmp_path, inconsistent=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE])
+    rule_base = _rule_base(
+        tmp_path, inconsistent=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE]
+    )
     c = _resolve(IdentityResolver(rule_base), "Forziga", 10, 1)
     assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
 
 
-def test_resolve_forziga_without_inconsistency_file_resolved_with_ilaclardb_value(tmp_path):
+def test_resolve_forziga_without_inconsistency_file_resolved_with_ilaclardb_value(
+    tmp_path,
+):
     c = _resolve(IdentityResolver(_rule_base(tmp_path)), "Forziga", 10, 1)
     assert c.atc == "A10BK01" and c.etkenler == ("flurbiprofen",) and not c.bulgular
 
@@ -137,7 +146,9 @@ def test_resolve_forziga_without_inconsistency_file_resolved_with_ilaclardb_valu
 UROTREXIN = (8699527030076, 8699527030069)
 
 
-def test_resolve_mixed_brand_inconsistent_product_excluded_consistent_product_resolves(tmp_path):
+def test_resolve_mixed_brand_inconsistent_product_excluded_consistent_product_resolves(
+    tmp_path,
+):
     rule_base = _rule_base(tmp_path, inconsistent=[UROTREXIN[0]])
     c = _resolve(IdentityResolver(rule_base), "Urotrexin", 50, 1)
     assert c.etkenler == ("mirabegron",) and not c.bulgular
@@ -145,7 +156,10 @@ def test_resolve_mixed_brand_inconsistent_product_excluded_consistent_product_re
 
 def test_resolve_all_candidates_inconsistent_identity_finding(tmp_path):
     c = _resolve(
-        IdentityResolver(_rule_base(tmp_path, inconsistent=list(UROTREXIN))), "Urotrexin", 50, 1
+        IdentityResolver(_rule_base(tmp_path, inconsistent=list(UROTREXIN))),
+        "Urotrexin",
+        50,
+        1,
     )
     assert c.atc is None and "K60 onay bekleyen tutarsızlık" in c.bulgular[0].kural
 
@@ -159,12 +173,21 @@ def test_resolve_ingredient_name_mixed_case_inconsistent_products_not_counted_ev
         for u in identity_table.urunler
         if u.etkenler == ["Flurbiprofen"] and u.atc == "A10BK01"
     ]
-    c = _resolve(IdentityResolver(_rule_base(tmp_path, inconsistent=wrong)), "Flurbiprofen", 10, 1)
+    c = _resolve(
+        IdentityResolver(_rule_base(tmp_path, inconsistent=wrong)),
+        "Flurbiprofen",
+        10,
+        1,
+    )
     assert (c.etkenler, c.atc, c.bulgular) == (("flurbiprofen",), "A01AD", ())
 
 
-def test_resolve_ingredient_name_dapagliflozin_forziga_found_via_approved_correction(tmp_path):
-    rule_base = _rule_base(tmp_path, inconsistent=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE])
+def test_resolve_ingredient_name_dapagliflozin_forziga_found_via_approved_correction(
+    tmp_path,
+):
+    rule_base = _rule_base(
+        tmp_path, inconsistent=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE]
+    )
     c = _resolve(IdentityResolver(rule_base), "Dapagliflozin", 10, 1)
     assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
 
@@ -184,12 +207,16 @@ def test_resolve_forziga_out_of_audit_awaits_approval_k64_identity_finding(tmp_p
 
 
 def test_resolve_forziga_out_of_audit_recovered_by_approved_correction(tmp_path):
-    rule_base = _rule_base(tmp_path, out_of_audit=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE])
+    rule_base = _rule_base(
+        tmp_path, out_of_audit=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE]
+    )
     c = _resolve(IdentityResolver(rule_base), "Forziga", 10, 1)
     assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
 
 
-def test_resolve_mixed_brand_out_of_audit_product_excluded_consistent_product_resolves(tmp_path):
+def test_resolve_mixed_brand_out_of_audit_product_excluded_consistent_product_resolves(
+    tmp_path,
+):
     rule_base = _rule_base(tmp_path, out_of_audit=[UROTREXIN[0]])
     c = _resolve(IdentityResolver(rule_base), "Urotrexin", 50, 1)
     assert c.etkenler == ("mirabegron",) and not c.bulgular
@@ -215,8 +242,12 @@ def test_resolve_k69_inconsistent_minority_resolved_by_consistent_majority(tmp_p
     assert c.atc == "A10BD07" and not c.bulgular
 
 
-def test_resolve_k69_exactly_half_inconsistent_existing_behavior_consistent_neighbor_resolves(tmp_path):
-    rule_base = _rule_base(tmp_path, inconsistent=[UROTREXIN[0]])  # 1 / 2: "fazlası" değil
+def test_resolve_k69_exactly_half_inconsistent_existing_behavior_consistent_neighbor_resolves(
+    tmp_path,
+):
+    rule_base = _rule_base(
+        tmp_path, inconsistent=[UROTREXIN[0]]
+    )  # 1 / 2: "fazlası" değil
     c = _resolve(IdentityResolver(rule_base), "Urotrexin", 50, 1)
     assert c.etkenler == ("mirabegron",) and not c.bulgular
 
@@ -224,7 +255,9 @@ def test_resolve_k69_exactly_half_inconsistent_existing_behavior_consistent_neig
 def test_resolve_k69_out_of_audit_products_not_counted(tmp_path):
     # 1 tutarsız + 2 denetim dışı (K64): denetim dışılar sayıma girmez; tutarsız ürün çıkınca kalan aday yok,
     # sonuç K60/K64 bulgusudur, K69 çoğunluk gerekçesi değil
-    rule_base = _rule_base(tmp_path, inconsistent=[SANOSITA[0]], out_of_audit=list(SANOSITA[1:]))
+    rule_base = _rule_base(
+        tmp_path, inconsistent=[SANOSITA[0]], out_of_audit=list(SANOSITA[1:])
+    )
     c = _resolve(IdentityResolver(rule_base), "Sanosita Plus Kapli", 50, 1)
     assert c.atc is None and "K69" not in c.bulgular[0].kural
 

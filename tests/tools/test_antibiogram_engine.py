@@ -27,8 +27,7 @@ def _culture(*results, ingredient="E. coli"):
             etken=ingredient,
             numune="idrar",
             antibiyogram=[
-                AntibiogramResult(antibiyotik=a, sonuc=s, mic=m)
-                for a, s, m in results
+                AntibiogramResult(antibiyotik=a, sonuc=s, mic=m) for a, s, m in results
             ],
         )
     ]
@@ -47,7 +46,9 @@ def _resolutions(rule_base, reading):
     return [resolver.resolve(i) for i in reading.ilaclar]
 
 
-def test_antibiogram_no_culture_no_interpretation_and_no_finding(rule_base, make_reading):
+def test_antibiogram_no_culture_no_interpretation_and_no_finding(
+    rule_base, make_reading
+):
     assert _run_engine(rule_base, make_reading, [CIPRO], None) == ([], [])
 
 
@@ -78,9 +79,9 @@ def test_antibiogram_narrowest_drug_s_no_finding(rule_base, make_reading):
         _culture(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
     assert findings == []
-    assert [(y.antibiyotik, y.kategori, y.daha_dar_duyarli) for y in interpretations] == [
-        ("nitrofurantoin", "S", [])
-    ]
+    assert [
+        (y.antibiyotik, y.kategori, y.daha_dar_duyarli) for y in interpretations
+    ] == [("nitrofurantoin", "S", [])]
 
 
 def test_antibiogram_s_and_narrower_also_s_warn_de_escalation(rule_base, make_reading):
@@ -100,13 +101,21 @@ def test_antibiogram_s_and_narrower_r_no_finding(rule_base, make_reading):
     assert interpretations[0].daha_dar_duyarli == [] and findings == []
 
 
-def test_antibiogram_absent_from_culture_not_tested_and_uncertain_set(rule_base, make_reading):
+def test_antibiogram_absent_from_culture_not_tested_and_uncertain_set(
+    rule_base, make_reading
+):
     interpretations, findings = _run_engine(
         rule_base, make_reading, [CIPRO], _culture(("nitrofurantoin", "S", None))
     )
-    assert [(y.kategori, y.kaynak) for y in interpretations] == [(None, "test_edilmedi")]
+    assert [(y.kategori, y.kaynak) for y in interpretations] == [
+        (None, "test_edilmedi")
+    ]
     (b,) = findings
-    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR]
+    assert b.eylem_kumesi == [
+        FindingAction.KONTRENDIKASYON,
+        FindingAction.DOZ_SINIRI,
+        FindingAction.UYAR,
+    ]
     assert b.eksik_alanlar == ["kultur"]
     assert decide(findings).etiket is DecisionLabel.SOR
 
@@ -122,7 +131,9 @@ def test_antibiogram_mic_only_s_by_eucast_breakpoint(rule_base, make_reading):
     assert findings == []
 
 
-def test_antibiogram_mic_only_above_breakpoint_r_contraindication(rule_base, make_reading):
+def test_antibiogram_mic_only_above_breakpoint_r_contraindication(
+    rule_base, make_reading
+):
     interpretations, findings = _run_engine(
         rule_base, make_reading, [NITRO], _culture(("nitrofurantoin", None, 128.0))
     )
@@ -137,17 +148,23 @@ def test_antibiogram_written_category_outranks_mic(rule_base, make_reading):
     assert (interpretations[0].kategori, interpretations[0].kaynak) == ("S", "kultur")
 
 
-def test_antibiogram_expected_resistance_r_even_if_culture_says_s(rule_base, make_reading):
+def test_antibiogram_expected_resistance_r_even_if_culture_says_s(
+    rule_base, make_reading
+):
     # EUCAST ERP v1.2: Proteus mirabilis nitrofurantoine doğal dirençli
     interpretations, findings = _run_engine(
         rule_base, make_reading, [NITRO],
         _culture(("nitrofurantoin", "S", None), ingredient="Proteus mirabilis"),
     )  # fmt: skip
-    assert [(y.kategori, y.kaynak) for y in interpretations] == [("R", "beklenen_direnc")]
+    assert [(y.kategori, y.kaynak) for y in interpretations] == [
+        ("R", "beklenen_direnc")
+    ]
     assert [b.eylem_kumesi for b in findings] == [[FindingAction.KONTRENDIKASYON]]
 
 
-def test_antibiogram_unknown_organism_works_with_written_category(rule_base, make_reading):
+def test_antibiogram_unknown_organism_works_with_written_category(
+    rule_base, make_reading
+):
     interpretations, findings = _run_engine(
         rule_base, make_reading, [CIPRO],
         _culture(("siprofloksasin", "R", None), ingredient="Citrobacter freundii"),
@@ -162,11 +179,16 @@ def test_antibiogram_unknown_organism_works_with_written_category(rule_base, mak
 
 def test_antibiogram_non_antibiotic_drug_ignored(rule_base, make_reading):
     assert _run_engine(
-        rule_base, make_reading, [("Glifor", 1000, 2)], _culture(("siprofloksasin", "R", None))
+        rule_base,
+        make_reading,
+        [("Glifor", 1000, 2)],
+        _culture(("siprofloksasin", "R", None)),
     ) == ([], [])
 
 
-def test_run_tools_reading_with_culture_fills_interpretations_and_sources(rule_base, make_reading):
+def test_run_tools_reading_with_culture_fills_interpretations_and_sources(
+    rule_base, make_reading
+):
     o = make_reading(
         [CIPRO], kultur=_culture(("siprofloksasin", "R", None)),
         recete_tarihi=date(2026, 11, 1),
@@ -182,13 +204,19 @@ def test_run_tools_prescription_after_eucast_validity_out_of_scope_only_if_cultu
     rule_base, make_reading
 ):
     # Güncel tabloda geçerlilik sonu boş (K52); biten tablo fikstür olarak yerelde kurulur
-    upper = rule_base.eucast.ust.model_copy(update={"gecerlilik_son": date(2026, 12, 31)})
-    rule_base = replace(rule_base, eucast=rule_base.eucast.model_copy(update={"ust": upper}))
+    upper = rule_base.eucast.ust.model_copy(
+        update={"gecerlilik_son": date(2026, 12, 31)}
+    )
+    rule_base = replace(
+        rule_base, eucast=rule_base.eucast.model_copy(update={"ust": upper})
+    )
     culture = _culture(("siprofloksasin", "R", None))
     with_culture = run_tools(
         make_reading([CIPRO], kultur=culture, recete_tarihi=date(2027, 1, 1)), rule_base
     )
-    without_culture = run_tools(make_reading([CIPRO], recete_tarihi=date(2027, 1, 1)), rule_base)
+    without_culture = run_tools(
+        make_reading([CIPRO], recete_tarihi=date(2027, 1, 1)), rule_base
+    )
     scope = lambda c: [b.kural for b in c.bulgular if b.kontrol is CheckType.KAPSAM]
     assert any("eucast" in k for k in scope(with_culture))
     assert not any("eucast" in k for k in scope(without_culture))
@@ -261,7 +289,9 @@ def test_antibiogram_antibiotic_absent_from_mapping_with_culture_missing_rule(
     assert interpretations == [] and len(_rule_missing(findings)) == 1
 
 
-def test_antibiogram_antibiotic_absent_from_mapping_without_culture_no_finding(rule_base, make_reading):
+def test_antibiogram_antibiotic_absent_from_mapping_without_culture_no_finding(
+    rule_base, make_reading
+):
     assert _run_engine(rule_base, make_reading, [("Fenopen", 1200000, 2)], None) == (
         [],
         [],
@@ -277,7 +307,10 @@ def test_antibiogram_definite_s_or_i_with_uncertain_mic_row_ask_indication(
     rule_base, make_reading, drug, ab, uncertain_mic, exact
 ):
     interpretations, findings = _run_engine(
-        rule_base, make_reading, [drug], _culture((ab, exact, None), (ab, None, uncertain_mic))
+        rule_base,
+        make_reading,
+        [drug],
+        _culture((ab, exact, None), (ab, None, uncertain_mic)),
     )
     assert [(y.kategori, y.kaynak, y.mic) for y in interpretations] == [
         (None, "test_edilmedi", uncertain_mic)

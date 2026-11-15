@@ -34,7 +34,11 @@ class IdentityResolver:
 
         Bölme normalize_name'dan önce yapılır: normalize noktalamayı atar.
         """
-        return tuple(self._root(b) for b in _COMPONENT_SEPARATOR.split(raw_ingredient) if b.strip())
+        return tuple(
+            self._root(b)
+            for b in _COMPONENT_SEPARATOR.split(raw_ingredient)
+            if b.strip()
+        )
 
     def _atc_ingredients(self, product: Product) -> tuple[str, tuple[str, ...]]:
         """Onaylı düzeltme varsa düzeltilmiş (atc, etken kökleri) (K60)."""
@@ -88,13 +92,19 @@ class IdentityResolver:
 
         def resolution(neden, etkenler=(), atc=None) -> Resolution:
             findings = () if neden is None else (_identity_finding(drug.ad, neden),)
-            return Resolution(drug.ad, etkenler, atc, dose_lower, dose_upper, dose_missing, findings)
+            return Resolution(
+                drug.ad, etkenler, atc, dose_lower, dose_upper, dose_missing, findings
+            )
 
         if not found:
-            return resolution("ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)")
+            return resolution(
+                "ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)"
+            )
         if not candidates:
             if any(self._rule_base.is_unapproved_inconsistent(u.barkod) for u in found):
-                return resolution("K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi")
+                return resolution(
+                    "K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi"
+                )
             return resolution(
                 "K64 denetim dışı ürün: ATC doğrulanamadı, düzeltme onaylanmadı"
             )
@@ -110,7 +120,9 @@ class IdentityResolver:
             return resolution(f"ilaç adı belirsiz: ATC {sorted({a for a, _ in pairs})}")
         ((atc, roots),) = pairs
         if not roots:
-            return resolution("etken yok (ilaclardb etken alanı boş, K55); ATC var", atc=atc)
+            return resolution(
+                "etken yok (ilaclardb etken alanı boş, K55); ATC var", atc=atc
+            )
         return resolution(None, roots, atc)
 
 

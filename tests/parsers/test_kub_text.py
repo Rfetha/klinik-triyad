@@ -209,7 +209,9 @@ def test_kub_active_ingredients_capital_i_lowercases_to_dotless_i(row, expected)
         ("Sitrik asit 2 g", ["sitrik asit"]),  # asit tek başına etkin maddeyse korunur
     ],
 )
-def test_kub_active_ingredients_salt_and_equivalent_reduce_to_single_canonical_name(row, expected):
+def test_kub_active_ingredients_salt_and_equivalent_reduce_to_single_canonical_name(
+    row, expected
+):
     assert kub_active_ingredients(_section_2(row)) == expected
 
 
@@ -381,7 +383,9 @@ def test_kub_active_ingredients_flag_mid_word_does_not_make_out_of_evidence():
 def test_kub_active_ingredients_biological_text_flag_without_atc_row_returns_out_of_evidence(
     row,
 ):
-    assert isinstance(kub_active_ingredients(_section_2(row)), ActiveIngredientOutOfEvidence)
+    assert isinstance(
+        kub_active_ingredients(_section_2(row)), ActiveIngredientOutOfEvidence
+    )
 
 
 def test_kub_active_ingredients_broken_excipient_heading_orphan_label_onward_not_taken():

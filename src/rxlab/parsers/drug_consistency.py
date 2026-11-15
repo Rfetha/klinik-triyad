@@ -557,14 +557,21 @@ def classify(
     near = {
         w
         for w in who - full_match
-        if any(SequenceMatcher(None, w, u).ratio() >= NEAREST_THRESHOLD for u in product)
+        if any(
+            SequenceMatcher(None, w, u).ratio() >= NEAREST_THRESHOLD for u in product
+        )
     }
     if full_match == who and drug_class and not (product - full_match) & members:
         # ortak WHO'da o sınıfta değil ya da yok: tek etken, kombinasyon ATC'si
         return "belirsiz", "kismi_eslesme"
     if full_match == who and product & QUALIFIERS - who:
         return "belirsiz", "kismi_eslesme"
-    if full_match == who and not drug_class and _single_ingredient(who_name) and (product - who) & dictionary:
+    if (
+        full_match == who
+        and not drug_class
+        and _single_ingredient(who_name)
+        and (product - who) & dictionary
+    ):
         return "belirsiz", "kismi_eslesme"
     if full_match == who:
         return "tutarli", ""
@@ -623,7 +630,9 @@ def verdict(
         return drug_class, reason, "who"
     if step == "marka" and drug_class == "tutarsiz":
         return drug_class, reason, "who"
-    result = _decide_with_titck(ingredients, who_name, titck, drug_class, reason, dictionary)
+    result = _decide_with_titck(
+        ingredients, who_name, titck, drug_class, reason, dictionary
+    )
     if step == "marka" and result[0] in ("tutarli", "tutarsiz", "denetim_disi"):
         return "belirsiz", "titck_yalniz_marka_eslemesi", "titck"
     return result
@@ -687,7 +696,9 @@ def _corrected_audit(
             sinif="denetlenmedi", neden="who_adi_yok", kanit="yok", who_adi=who_name
         )
     titck, step = _titck_ingredients(d.ad, index)
-    drug_class, reason, evidence = verdict(d.etkenler, names[d.atc], titck, step, dictionary)
+    drug_class, reason, evidence = verdict(
+        d.etkenler, names[d.atc], titck, step, dictionary
+    )
     return Audit(
         sinif=drug_class, neden=reason, kanit=evidence, who_adi=who_name,
         titck_etken=titck, titck_adim=step,
@@ -736,9 +747,7 @@ def audit(
             red = "who_adi_yok"
         else:
             red = None
-        if red == "atc_7_karakter_degil" and u["atc"].startswith(
-            NON_DRUG_ATC_PREFIX
-        ):
+        if red == "atc_7_karakter_degil" and u["atc"].startswith(NON_DRUG_ATC_PREFIX):
             drug_class, reason, evidence, titck, step = (
                 "denetim_disi",
                 "ilac_degil",
@@ -747,7 +756,13 @@ def audit(
                 "",
             )
         elif red:
-            drug_class, reason, evidence, titck, step = "denetlenmedi", red, "yok", [], ""
+            drug_class, reason, evidence, titck, step = (
+                "denetlenmedi",
+                red,
+                "yok",
+                [],
+                "",
+            )
         else:
             titck, step = _titck_ingredients(u["ad"], index)
             drug_class, reason, evidence = verdict(
@@ -766,7 +781,11 @@ def audit(
                 )
                 if kub_evidence.durum == "farkli" and manual_decision is None:
                     # K71: sınıflanıp onaylanana kadar tutarsız (onay bekliyor); sessizce tutarlı kalmaz
-                    drug_class, reason, evidence = "tutarsiz", "kub_farkli_siniflanmamis", "kub"
+                    drug_class, reason, evidence = (
+                        "tutarsiz",
+                        "kub_farkli_siniflanmamis",
+                        "kub",
+                    )
                 elif (
                     kub_evidence.durum == "farkli"
                     and manual_decision.sinif == "gercek_etken_hatasi"
@@ -795,7 +814,9 @@ def audit(
                 save = True
                 drug_class, reason, evidence = "denetim_disi", "kub_kanit_disi", "kub"
             else:
-                save = previous == "denetlenmedi" and kub_evidence.durum != "ulasilamadi"
+                save = (
+                    previous == "denetlenmedi" and kub_evidence.durum != "ulasilamadi"
+                )
             if save:
                 kub_results.append(
                     KubResult(

@@ -21,10 +21,10 @@ def test_renal_ranges_thesis_76_y_m_no_weight_crcl_24_71(make_reading):
     assert a.crcl == ((pytest.approx(23.7, abs=0.1), pytest.approx(71.1, abs=0.1)),)
 
 
-def test_renal_ranges_no_age_and_weight_both_missing_egfr_age_90_endpoint_87_5(make_reading):
-    a = renal_ranges(
-        make_reading(cinsiyet="E", kreatinin=0.7, kreatinin_birim="mg/dL")
-    )
+def test_renal_ranges_no_age_and_weight_both_missing_egfr_age_90_endpoint_87_5(
+    make_reading,
+):
+    a = renal_ranges(make_reading(cinsiyet="E", kreatinin=0.7, kreatinin_birim="mg/dL"))
     assert a.eksik == ("yas", "kilo_kg")
     assert a.egfr[0][0] == pytest.approx(87.5, abs=0.1) and a.egfr[0][1] > a.egfr[0][0]
 
@@ -86,7 +86,9 @@ def test_renal_ranges_three_fields_missing_all_missing_two_sex_ranges(make_readi
     assert len(a.egfr) == 2 and len(a.crcl) == 2
 
 
-def test_renal_ranges_normal_and_written_egfr_together_written_number_prevails(make_reading):
+def test_renal_ranges_normal_and_written_egfr_together_written_number_prevails(
+    make_reading,
+):
     a = renal_ranges(make_reading(bobrek_normal_yazili=True, egfr_yazili=45.0))
     assert a.egfr == ((45.0, 45.0),)
 
@@ -98,7 +100,10 @@ def test_renal_ranges_k_and_e_disjoint_range_gap_between(make_reading):
         71.5, abs=0.1
     )
     assert k_upper < e_lower
-    assert renal_measurement(a).egfr.alt == k_lower and renal_measurement(a).egfr.ust == e_upper
+    assert (
+        renal_measurement(a).egfr.alt == k_lower
+        and renal_measurement(a).egfr.ust == e_upper
+    )
 
 
 def test_renal_ranges_unitless_110_unit_uncertain_measure_unknown_k68(make_reading):

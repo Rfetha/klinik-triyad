@@ -81,7 +81,9 @@ def _set(
         {"olcu": list(candidate_points), "doz": doses},
         lambda olcu, doz: _point_action(bands, normal_max, olcu, doz),
     )
-    return sorted_items, list(dict.fromkeys(n for a in uncertain for n in missing_names[a]))
+    return sorted_items, list(
+        dict.fromkeys(n for a in uncertain for n in missing_names[a])
+    )
 
 
 # --- böbrek (3.5) --------------------------------------------------------------------
@@ -300,7 +302,9 @@ def _icd_normalize(raw: str) -> str:
     )
 
 
-def _diagnosis_candidates(rule_base: RuleBase, reading: Reading) -> dict[str, list[str]]:
+def _diagnosis_candidates(
+    rule_base: RuleBase, reading: Reading
+) -> dict[str, list[str]]:
     """Tanı başına aday ICD kodları.
 
     ICD yazılıysa yalnız ICD esas alınır (K65); biçimi geçersiz kod eşlenemeyen tanıdır (sınırda
@@ -442,7 +446,9 @@ def _interactions(
         # o KÜB'ün ağır şiddeti sayılır, çelişki üretilmez
         kub_severity: dict[str, FindingAction] = {}
         for e, _, kub in matches:
-            kub_severity[kub] = min(e, kub_severity.get(kub, e), key=list(FindingAction).index)
+            kub_severity[kub] = min(
+                e, kub_severity.get(kub, e), key=list(FindingAction).index
+            )
         kub_diff = sorted(set(kub_severity.values()), key=list(FindingAction).index)
         finding = _finding(
             CheckType.ETKILESIM, [a.ad, b.ad], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k, _ in matches)),
@@ -457,7 +463,9 @@ def _interactions(
     return result
 
 
-def interaction_findings(rule_base: RuleBase, resolutions: Sequence[Resolution]) -> list[Finding]:
+def interaction_findings(
+    rule_base: RuleBase, resolutions: Sequence[Resolution]
+) -> list[Finding]:
     """Çift başına tek bulgu; iki KÜB farklı şiddet verirse ağır olan (KONTRENDIKASYON > DOZ_SINIRI > UYAR)."""
     return [b for b, _ in _interactions(rule_base, resolutions)]
 
@@ -533,8 +541,12 @@ _ALLERGY_FAMILIES = (
     (_ALLERGY_DRUG_CLASS_ATC["sefalosporin"], ()),
     (_ALLERGY_DRUG_CLASS_ATC["karbapenem"], ()),
 )
-_FAMILY_PREFIXES = tuple(o for systemic, topical in _ALLERGY_FAMILIES for o in systemic + topical)
-_FAMILY_SYSTEMIC_PREFIXES = tuple(o for systemic, _ in _ALLERGY_FAMILIES for o in systemic)
+_FAMILY_PREFIXES = tuple(
+    o for systemic, topical in _ALLERGY_FAMILIES for o in systemic + topical
+)
+_FAMILY_SYSTEMIC_PREFIXES = tuple(
+    o for systemic, _ in _ALLERGY_FAMILIES for o in systemic
+)
 
 
 def _is_combination_code(atc: str) -> bool:
@@ -594,7 +606,9 @@ _ALLERGY_CASE_SUFFIXES = (
 )
 # K75: etken kısım metalin kendisi olduğundan alerjen tarafında tuz eki atılmaz. Liste: _EK4E_SALT'daki metal adları
 # (sodyum, potasyum, kalsiyum, magnezyum) ve K75'in andığı demir, çinko.
-_ALLERGY_METAL_ROOTS = frozenset({"demir", "cinko", "kalsiyum", "magnezyum", "sodyum", "potasyum"})
+_ALLERGY_METAL_ROOTS = frozenset(
+    {"demir", "cinko", "kalsiyum", "magnezyum", "sodyum", "potasyum"}
+)
 _ALLERGY_ITEM_SEPARATOR = re.compile(r";")
 _ALLERGY_AND = re.compile(r"\s+ve\s+", re.IGNORECASE)
 _ALLERGY_PART_SEPARATOR = re.compile(r",|\s+ve\s+", re.IGNORECASE)
@@ -666,7 +680,8 @@ def _allergy_part(part: str) -> tuple[str, list[str]]:
 
 def _allergy_part_recognized(rule_base: RuleBase, candidates: list[str]) -> bool:
     return any(
-        x in _NON_DRUG_ALLERGENS or _allergy_recognized(rule_base, _ALLERGY_SYNONYM.get(x, x))
+        x in _NON_DRUG_ALLERGENS
+        or _allergy_recognized(rule_base, _ALLERGY_SYNONYM.get(x, x))
         for x in candidates
     )
 
@@ -734,7 +749,9 @@ def allergy_findings(
         for c in resolutions:
             rules = [k for e in c.etkenler if (k := rule_base.kub_rule(e))]
             if any(
-                any(e == x or e.startswith(x + " ") for e in c.etkenler)  # K72: tuz/ester ekli etken
+                any(
+                    e == x or e.startswith(x + " ") for e in c.etkenler
+                )  # K72: tuz/ester ekli etken
                 or (aspirin and any(_is_aspirin(e) for e in c.etkenler))
                 or _matches_target(rule_base, x, c)
                 or any(
@@ -742,7 +759,9 @@ def allergy_findings(
                 )
                 or (
                     c.atc is not None
-                    and any(c.atc.startswith(o) for o in _ALLERGY_DRUG_CLASS_ATC.get(x, ()))
+                    and any(
+                        c.atc.startswith(o) for o in _ALLERGY_DRUG_CLASS_ATC.get(x, ())
+                    )
                 )
                 for x in candidates
             ):
@@ -761,9 +780,8 @@ def allergy_findings(
                     CheckType.ALERJI, [c.ad], f"alerji: {part} (aynı sınıf)",
                     "okuma.alerjiler, WHO ATC sınıf üyeliği (K71)", [FindingAction.KONTRENDIKASYON],
                 ))  # fmt: skip
-            elif (
-                ((nsaii or aspirin) and _is_nsaii_drug(resolver, c))
-                or (nsaii and any(_is_aspirin(e) for e in c.etkenler))
+            elif ((nsaii or aspirin) and _is_nsaii_drug(resolver, c)) or (
+                nsaii and any(_is_aspirin(e) for e in c.etkenler)
             ):
                 findings.append(_finding(
                     CheckType.ALERJI, [c.ad], f"alerji: {part} (NSAİİ/aspirin, farklı etken)",
@@ -854,7 +872,9 @@ def _component_matches(a: str, b: str, forms: frozenset[str] = frozenset()) -> b
     )]  # fmt: skip
     if "veya" in words_b:
         # shortcut: "A veya B C kök" satırında yalnız A (veya'dan önceki sözcükler) form sayılır, B C değil
-        return set(body) <= set(words_b) and bool(set(body) & set(words_b[: words_b.index("veya")]))
+        return set(body) <= set(words_b) and bool(
+            set(body) & set(words_b[: words_b.index("veya")])
+        )
     extra = [w for w in body if w in forms and w not in words_b]
     return (
         bool(extra)
@@ -864,7 +884,9 @@ def _component_matches(a: str, b: str, forms: frozenset[str] = frozenset()) -> b
 
 
 def _alternative_covers(
-    lower: frozenset[str], ingredients: Sequence[str], forms: frozenset[str] = frozenset()
+    lower: frozenset[str],
+    ingredients: Sequence[str],
+    forms: frozenset[str] = frozenset(),
 ) -> bool:
     """Ürünün bütün etkenleri satır bileşeni, satırın bütün bileşenleri ürün etkeni (çift yönlü)."""
     return all(
@@ -892,7 +914,9 @@ def ek4e_findings(
     rapor, ek koşul, devret ve diğer kodlar KURAL_EKSIK. Satırı olmayan etken bulgu üretmez."""
     findings = []
     specialty_candidates = (
-        [normalize_name(reading.hekim_brans)] if reading.hekim_brans else [_COVERS, _NOT_COVERS]
+        [normalize_name(reading.hekim_brans)]
+        if reading.hekim_brans
+        else [_COVERS, _NOT_COVERS]
     )  # branş yoksa iki temsilci: satırın branşı / başka branş
 
     def row_status(s: Ek4eRow, brans: str) -> FindingAction:
@@ -961,7 +985,9 @@ def ek4e_findings(
             # Why: satırlar yola göre ayrılıyor ve ilacın yolu bilinmiyor; sonuç yola bağlıysa kural eksik
             return statuses.pop() if len(statuses) == 1 else FindingAction.KURAL_EKSIK
 
-        sorted_items, uncertain = action_set({"hekim_brans": specialty_candidates}, drug_status)
+        sorted_items, uncertain = action_set(
+            {"hekim_brans": specialty_candidates}, drug_status
+        )
         findings.append(_finding(
             CheckType.EK4E, [c.ad], "EK-4/E satır " + ", ".join(s.no for s, _ in tam),
             rule_base.ek4e.ust.kaynak, sorted_items, uncertain,

@@ -7,7 +7,9 @@ from rxlab.tools.rule_base import RuleBase
 from rxlab.tools.sweep import AGE_ENDPOINTS
 
 
-def _finding(rule: str, source: str, actions: list[FindingAction], missing: list[str]) -> Finding:
+def _finding(
+    rule: str, source: str, actions: list[FindingAction], missing: list[str]
+) -> Finding:
     return Finding(kontrol=CheckType.KAPSAM, ilaclar=[], kural=rule, kaynak=source,
                  eylem_kumesi=actions, eksik_alanlar=missing)  # fmt: skip
 
@@ -20,7 +22,11 @@ def scope_findings(reading: Reading, rule_base: RuleBase) -> list[Finding]:
             "yaş < 18: çocuk hasta kapsam dışı (CKD-EPI 2021 erişkin içindir)",
             "K49", [FindingAction.KAPSAM_DISI], [],
         ))  # fmt: skip
-    ending = [u for u in rule_base.reading_table_metas(reading) if u.gecerlilik_son is not None]
+    ending = [
+        u
+        for u in rule_base.reading_table_metas(reading)
+        if u.gecerlilik_son is not None
+    ]
     if reading.recete_tarihi is None and ending:
         findings.append(_finding(
             f"reçete tarihi yok; geçerlilik aralığı biten tablo: {[u.tablo for u in ending]}",

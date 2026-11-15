@@ -17,7 +17,9 @@ RULES_DIR = Path(__file__).resolve().parents[3] / "rules"
 # ek4e_manual.json'un şekli ek4e şemasından farklıdır (kurallar/yapilandirildi sarmalı).
 # drug_kub_mismatch_approved.json pydantic modeliyle (KubMismatchManualTable) yüklenirken doğrulanır.
 # Açıkça raporlanır (ATLA), sessizce geçilmez.
-SCHEMALESS_ENTRIES = frozenset({"atc_ingredient_manual", "ek4e_manual", "drug_kub_mismatch_approved"})
+SCHEMALESS_ENTRIES = frozenset(
+    {"atc_ingredient_manual", "ek4e_manual", "drug_kub_mismatch_approved"}
+)
 
 
 def file_errors(file: Path) -> list[str]:
@@ -33,7 +35,11 @@ def file_errors(file: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     directory = Path(args[0]) if args else RULES_DIR
-    files = sorted([*directory.glob("*.json"), *directory.glob("archive/*.json")]) if directory.is_dir() else []
+    files = (
+        sorted([*directory.glob("*.json"), *directory.glob("archive/*.json")])
+        if directory.is_dir()
+        else []
+    )
     if not files:
         print(
             f"HATA {directory}: dizin yok ya da içinde *.json yok, doğrulanacak bir şey yok"

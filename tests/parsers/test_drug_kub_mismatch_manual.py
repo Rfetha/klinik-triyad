@@ -2,7 +2,12 @@ from pathlib import Path
 
 from rxlab.contracts.drug_consistency import KubMismatchManualTable
 
-PATH = Path(__file__).resolve().parents[2] / "rules" / "archive" / "drug_kub_mismatch_approved.json"
+PATH = (
+    Path(__file__).resolve().parents[2]
+    / "rules"
+    / "archive"
+    / "drug_kub_mismatch_approved.json"
+)
 APPROVAL_K77 = "kullanıcı onayı 2026-11-15"
 APPROVAL_K81 = "kullanıcı onayı 2026-11-15 (K81)"
 # K81: sınıflanmamış 12 üründen 11'i; AYRA 8 (KÜB başka ürüne ait) K84'te yazıldı

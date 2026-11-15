@@ -10,7 +10,11 @@ from rxlab.contracts.enums import FindingAction, RenalMeasure
 from rxlab.contracts.table_meta import TableMeta
 
 BandAction = Literal[
-    FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR, FindingAction.UYGUN, FindingAction.VERI_SINIRLI
+    FindingAction.KONTRENDIKASYON,
+    FindingAction.DOZ_SINIRI,
+    FindingAction.UYAR,
+    FindingAction.UYGUN,
+    FindingAction.VERI_SINIRLI,
 ]
 
 
@@ -42,7 +46,9 @@ class InteractionRule(Contract):
     """ile: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35)."""
 
     ile: str
-    eylem: Literal[FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR]
+    eylem: Literal[
+        FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR
+    ]
     kaynak: str
 
 

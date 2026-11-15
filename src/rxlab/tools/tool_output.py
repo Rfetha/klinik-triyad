@@ -18,7 +18,9 @@ def run_tools(reading: Reading, rule_base: RuleBase) -> ToolOutput:
     resolutions = [resolver.resolve(i) for i in reading.ilaclar]
     interval = renal_ranges(reading)
     scores, score_b = score_findings(reading, resolutions)
-    eucast_interpretations, antibiogram_b = antibiogram_findings(rule_base, reading, resolutions)
+    eucast_interpretations, antibiogram_b = antibiogram_findings(
+        rule_base, reading, resolutions
+    )
     findings = [
         *scope_findings(reading, rule_base),
         *(b for c in resolutions for b in c.bulgular),

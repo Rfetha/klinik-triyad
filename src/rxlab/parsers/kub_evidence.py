@@ -84,7 +84,8 @@ def _form(name: str) -> set[str]:
 def _is_sibling(product_name: str, records: list[dict]) -> bool:
     """Hiçbir eşleşen kaydın gücü ve formu ürününkini kapsamıyorsa kayıt kardeş üründür."""
     return not any(
-        _strength(product_name) <= _strength(k["name"]) and _form(product_name) <= _form(k["name"])
+        _strength(product_name) <= _strength(k["name"])
+        and _form(product_name) <= _form(k["name"])
         for k in records
     )
 
@@ -104,7 +105,9 @@ class KubSource:
         name = self._dosya.get(matched.group(1)) if matched else None
         return name if name and (self._txt / name).is_file() else None
 
-    def evidence(self, product_name: str, ingredients: list[str], index: dict) -> KubEvidence:
+    def evidence(
+        self, product_name: str, ingredients: list[str], index: dict
+    ) -> KubEvidence:
         matched = titck_match(product_name, index)
         if not matched:
             return KubEvidence(durum="ulasilamadi", neden="titck_eslesmesi_yok")
@@ -115,7 +118,8 @@ class KubSource:
         if not documents:
             return KubEvidence(durum="ulasilamadi", adim=step, neden="kub_dosyasi_yok")
         results = [
-            self._one_document(b, step, ingredients, records[0]["element"]) for b in documents
+            self._one_document(b, step, ingredients, records[0]["element"])
+            for b in documents
         ]
         # Esit yalnız bütün ulaşılan belgeler eşitse; aksi halde en kötü durum gösterilir
         chosen = next(
@@ -149,9 +153,13 @@ class KubSource:
                 neden=names.neden,
             )
         shared = {"adim": step, "dosya": file, "kume": names}
-        if not ingredients or _canonical_set(names) != _canonical_set(_split(ingredients)):
+        if not ingredients or _canonical_set(names) != _canonical_set(
+            _split(ingredients)
+        ):
             return KubEvidence(durum="farkli", **shared)
         # Why: KÜB'ten adlar sessizce düşmüş olabilir (SİMGAST, POROKS-D3, PAXLOVID); TİTCK'te daha çok etken varsa eşitlik kanıt değil
         if _ingredient_count(element) > len(names):
-            return KubEvidence(durum="farkli", neden="titck_etken_sayisi_fazla", **shared)
+            return KubEvidence(
+                durum="farkli", neden="titck_etken_sayisi_fazla", **shared
+            )
         return KubEvidence(durum="esit", **shared)

@@ -27,12 +27,8 @@ ITEMS = {
         b.kontrol in (CheckType.GEBELIK, CheckType.ALERJI) for b in c.bulgular
     ),
     "risk_skorlari": lambda c: len(c.skorlar) >= 1,
-    "ek4d_dugum_sonucu": lambda c: any(
-        b.kontrol is CheckType.EK4D for b in c.bulgular
-    ),
-    "ek4e_yetki_kosulu": lambda c: any(
-        b.kontrol is CheckType.EK4E for b in c.bulgular
-    ),
+    "ek4d_dugum_sonucu": lambda c: any(b.kontrol is CheckType.EK4D for b in c.bulgular),
+    "ek4e_yetki_kosulu": lambda c: any(b.kontrol is CheckType.EK4E for b in c.bulgular),
     "kural_surum_tarihi": lambda c: len(c.kural_surumleri) >= 5,
 }
 
@@ -81,7 +77,8 @@ def test_run_tools_ek4e_item_filled_with_synthetic_row(rule_base, make_reading):
         ek_kosul=None, serbest_metin=True, devret=False, yapilandirildi=date(2026, 11, 14),
     )  # fmt: skip
     t = replace(
-        rule_base, ek4e=Ek4eTable(ust=rule_base.ek4e.ust, kod_tanimlari={}, satirlar=[row])
+        rule_base,
+        ek4e=Ek4eTable(ust=rule_base.ek4e.ust, kod_tanimlari={}, satirlar=[row]),
     )
     assert ITEMS["ek4e_yetki_kosulu"](run_tools(_case(make_reading), t))
 

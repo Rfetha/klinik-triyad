@@ -102,7 +102,9 @@ def test_renal_findings_t2_row_5_band_not_exceeded_that_bands_decision_k9(
     assert _renal(rule_base, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
-def test_renal_findings_egfr_rule_no_weight_weight_not_counted_missing(rule_base, make_reading):
+def test_renal_findings_egfr_rule_no_weight_weight_not_counted_missing(
+    rule_base, make_reading
+):
     # metformin GFR kuralı: yaş 18-90 → eGFR hem <30 hem ≥60 olabilir; kilo eGFR'yi etkilemez
     o = make_reading(
         [("Glifor", 1000, 2)], cinsiyet="K", kreatinin=2.1, kreatinin_birim="mg/dL"
@@ -111,7 +113,9 @@ def test_renal_findings_egfr_rule_no_weight_weight_not_counted_missing(rule_base
     assert len(b.eylem_kumesi) > 1 and b.eksik_alanlar == ["yas"]
 
 
-def test_renal_findings_no_sex_two_candidates_evaluated_separately(rule_base, make_reading):
+def test_renal_findings_no_sex_two_candidates_evaluated_separately(
+    rule_base, make_reading
+):
     # kre 1,0, yaş 50: K eGFR ~ 68 (banda girmez), E eGFR ~ 94; elle iki aday: K 25, E 80
     o = make_reading([("Glifor", 1000, 1)], yas=50)
     a = RenalRanges(
@@ -130,7 +134,9 @@ def test_renal_findings_drug_without_kub_rule_missing_rule_k7(rule_base, make_re
         kreatinin=1.0,
         kreatinin_birim="mg/dL",
     )
-    assert [b.eylem_kumesi for b in _renal(rule_base, o)] == [[FindingAction.KURAL_EKSIK]]
+    assert [b.eylem_kumesi for b in _renal(rule_base, o)] == [
+        [FindingAction.KURAL_EKSIK]
+    ]
 
 
 def test_renal_findings_bandless_rule_normal_max_exceeded_dose_limit_d8(
@@ -143,7 +149,9 @@ def test_renal_findings_bandless_rule_normal_max_exceeded_dose_limit_d8(
         kreatinin=1.0,
         kreatinin_birim="mg/dL",
     )
-    assert _renal(rule_base, o)[0].eylem_kumesi == [FindingAction.DOZ_SINIRI]  # 600 > 400
+    assert _renal(rule_base, o)[0].eylem_kumesi == [
+        FindingAction.DOZ_SINIRI
+    ]  # 600 > 400
 
 
 def test_renal_findings_region_not_covered_by_band_normal_max_exceeded_dose_limit_d8(
@@ -165,13 +173,15 @@ def test_renal_findings_upper_bound_exclusive_exactly_30_enters_second_band(
     rule_base, make_reading
 ):
     a = RenalRanges(None, ((30.0, 30.0),), ((30.0, 30.0),), ())
-    assert _renal(rule_base, make_reading([("Glifor", 1000, 1)]), a)[0].eylem_kumesi == [
-        FindingAction.UYGUN
-    ]
+    assert _renal(rule_base, make_reading([("Glifor", 1000, 1)]), a)[
+        0
+    ].eylem_kumesi == [FindingAction.UYGUN]
 
 
 @pytest.mark.parametrize("egfr", [29.9, 30.0])
-def test_renal_findings_metformin_boundary_value_half_open(rule_base, make_reading, egfr):
+def test_renal_findings_metformin_boundary_value_half_open(
+    rule_base, make_reading, egfr
+):
     a = RenalRanges(None, ((egfr, egfr),), ((egfr, egfr),), ())
     (b,) = _renal(rule_base, make_reading([("Glifor", 1000, 2)]), a)
     assert b.eylem_kumesi == (
