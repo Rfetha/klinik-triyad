@@ -1,4 +1,3 @@
-import json
 import shutil
 from math import inf
 from types import SimpleNamespace
@@ -10,14 +9,13 @@ from rxlab.arac.taban import KuralTabani
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
 from rxlab.sozlesme.okuma import IlacOkumasi
 
-from .conftest import KOK
+from .conftest import KOK, sentetik_ilac_dosyasi
 
 ZORUNLU = (
     "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
     "eucast.json", "eucast_ad_esleme.json", "spektrum_tablosu.json",
     "beklenen_direnc_elle.json",
 )  # fmt: skip
-UST = {"kaynak": "test", "kural_surum_tarihi": "2026-11-14", "gecerlilik_son": None}
 # Gerçek ilaclardb satırı: A10BK01 (dapagliflozin) ATC'li ama etken alanı "Flurbiprofen" (K60 tutarsızlığı)
 FORZIGA_BARKOD = 8699786092730
 
@@ -34,45 +32,20 @@ def _coz(cozucu, ad, doz=None, kez=None):
 def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=(), ek_atc=()):
     for ad in ZORUNLU:
         shutil.copy(KOK / "kural" / ad, tmp_path / ad)
-    (tmp_path / "archive").mkdir()
-    shutil.copy(KOK / "kural" / "archive" / "ilac_ilaclardb_ham.json", tmp_path / "archive")
-    if tutarsiz or denetim_disi:
-        belge = {
-            "ust": {"tablo": "ilac_tutarlilik", **UST},
-            "sayim": {"tutarli": 0, "tutarsiz": len(tutarsiz), "belirsiz": 0, "denetlenmedi": 0},
-            "denetlenmedi_nedenleri": {},
-            "tutarsiz": [
-                {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Flurbiprofen"],
-                 "who_adi": "dapagliflozin", "neden": "hic_eslesme"}
-                for b in tutarsiz
-            ],
-            "belirsiz": [],
-            "denetim_disi": [
-                {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Flurbiprofen"],
-                 "who_adi": "grup adi", "neden": "who_adi_grup"}
-                for b in denetim_disi
-            ],
-        }  # fmt: skip
-        (tmp_path / "archive" / "ilac_tutarlilik_denetim.json").write_text(
-            json.dumps(belge), encoding="utf-8"
-        )
-    if duzeltme:
-        belge = {
-            "ust": {"tablo": "ilac_duzeltme_elle", **UST},
-            "onay_tarihi": "2026-11-14",
-            "duzeltmeler": [
-                {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Dapagliflozin"],
-                 "ek_atc": list(ek_atc), "gerekce": "test"}
-                for b in duzeltme
-            ],
-        }  # fmt: skip
-        (tmp_path / "archive" / "ilac_etken_duzeltme_onayli.json").write_text(
-            json.dumps(belge), encoding="utf-8"
-        )
+    ilac = sentetik_ilac_dosyasi(
+        tmp_path / "ilac.json",
+        tutarsiz=tutarsiz,
+        denetim_disi=denetim_disi,
+        duzeltme={
+            b: {"atc": "A10BK01", "etkenler": ["Dapagliflozin"], "ek_atc": list(ek_atc)}
+            for b in duzeltme
+        },
+    )
     return KuralTabani.yukle(
         tmp_path,
         KOK / "sema" / "ornekler" / "kub.metformin.json",
         KOK / "sema" / "ornekler" / "sinif_etken.ornek.json",
+        ilac,
     )
 
 
@@ -263,7 +236,10 @@ def test_atc_kumesi_k74_flexo_etofenamat_m01ag_ve_m02aa06(taban):
 
 def test_atc_kumesi_k74_ek_atc_kumeye_eklenir_birincil_atc_degismez(tmp_path):
     taban = _taban(
-        tmp_path, tutarsiz=[FORZIGA_BARKOD], duzeltme=[FORZIGA_BARKOD], ek_atc=["A10BK99"]
+        tmp_path,
+        tutarsiz=[FORZIGA_BARKOD],
+        duzeltme=[FORZIGA_BARKOD],
+        ek_atc=["A10BK99"],
     )
     kimlik = KimlikCozucu(taban)
     assert kimlik.atc_kumesi("dapagliflozin") == {"A10BK01", "A10BK99"}
@@ -272,7 +248,12 @@ def test_atc_kumesi_k74_ek_atc_kumeye_eklenir_birincil_atc_degismez(tmp_path):
 
 def test_coz_k74_flexo_im_tam_adla_birincil_atc_m01ag(taban):
     # "Flexo" tek başına jel/sprey (M02AA06) ile belirsizdir; tam ad IM ürünü seçer
-    c = _coz(KimlikCozucu(taban), "FLEXO 1 G / 2 ML I.M. ENJEKSIYONLUK COZELTI ICEREN AMPUL (1 AMPUL)", 1000, 1)
+    c = _coz(
+        KimlikCozucu(taban),
+        "FLEXO 1 G / 2 ML I.M. ENJEKSIYONLUK COZELTI ICEREN AMPUL (1 AMPUL)",
+        1000,
+        1,
+    )
     assert c.atc == "M01AG" and c.etkenler == ("etofenamat",) and not c.bulgular
 
 
@@ -299,13 +280,19 @@ def test_atc_kumesi_k75_kombinasyon_kodu_tek_etkene_karismaz(taban):
 
 def test_coz_k75_amlipin_iki_bilesen_koku(taban):
     c = _coz(KimlikCozucu(taban), "Amlipin", 5, 1)
-    assert c.etkenler == ("amlodipin besilat", "lisinopril dihidrat") and c.atc == "C09BB03"
+    assert (
+        c.etkenler == ("amlodipin besilat", "lisinopril dihidrat")
+        and c.atc == "C09BB03"
+    )
 
 
 @pytest.mark.parametrize(
     ("ham", "beklenen"),
     [
-        ("Amlodipin Besilat/lisinopril Dihidrat", ("amlodipin besilat", "lisinopril dihidrat")),
+        (
+            "Amlodipin Besilat/lisinopril Dihidrat",
+            ("amlodipin besilat", "lisinopril dihidrat"),
+        ),
         ("Empagliflozin / Metformin Hidroklorür", ("empagliflozin", "metformin")),
         ("didrogesteron ve östrojen", ("didrogesteron", "ostrojen")),
         ("a + b", ("a", "b")),

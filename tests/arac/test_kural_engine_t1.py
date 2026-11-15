@@ -1,7 +1,4 @@
-import json
-import os
 from dataclasses import replace
-from datetime import date
 
 import pytest
 
@@ -9,9 +6,9 @@ from rxlab.arac.kimlik import KimlikCozucu
 from rxlab.arac.kural_engine import ek4d_bulgulari
 from rxlab.arac.taban import KuralTabani
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
-from tests.arac.conftest import KOK
+from tests.arac.conftest import KOK, sentetik_ilac_dosyasi
 
-FORZIGA_BARKOD = 8699786092730  # kural/archive/ilac_ilaclardb_ham.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
+FORZIGA_BARKOD = 8699786092730  # veri/ilac_kimlik_birlesik.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
 
 
 def _ek4d(taban, okuma):
@@ -20,25 +17,18 @@ def _ek4d(taban, okuma):
 
 
 def _duzeltmeli_taban(tmp_path, atc):
-    """SENTETİK onaylı düzeltme (K60): gerçek kural/archive/ilac_etken_duzeltme_onayli.json değil."""
-    kural = tmp_path / "kural"
-    kural.mkdir()
-    for f in (KOK / "kural").glob("*.json"):
-        os.symlink(f, kural / f.name)
-    (kural / "archive").mkdir()
-    for f in (KOK / "kural" / "archive").glob("*.json"):
-        if f.name != "ilac_etken_duzeltme_onayli.json":
-            os.symlink(f, kural / "archive" / f.name)
-    (kural / "archive" / "ilac_etken_duzeltme_onayli.json").write_text(json.dumps({
-        "ust": {"tablo": "ilac_duzeltme_elle", "kaynak": "sentetik test",
-                "kural_surum_tarihi": "2026-11-14", "gecerlilik_son": None},
-        "onay_tarihi": str(date(2026, 11, 14)),
-        "duzeltmeler": [{"barkod": FORZIGA_BARKOD, "ad": "FORZIGA 10 MG", "atc": atc,
-                         "etkenler": ["dapagliflozin"], "gerekce": "sentetik"}],
-    }), encoding="utf-8")  # fmt: skip
+    """SENTETİK onaylı düzeltme (K60): birleşik dosyadaki gerçek onaylı düzeltmeler yerine yalnız Forziga."""
+    ilac = sentetik_ilac_dosyasi(
+        tmp_path / "ilac.json",
+        duzeltme={FORZIGA_BARKOD: {"atc": atc, "etkenler": ["dapagliflozin"]}},
+        sinif_sifirla=False,
+    )
     fikstur = KOK / "tests" / "fikstur" / "kub"
     return KuralTabani.yukle(
-        kural, fikstur / "kub_fikstur.json", fikstur / "sinif_etken_fikstur.json"
+        KOK / "kural",
+        fikstur / "kub_fikstur.json",
+        fikstur / "sinif_etken_fikstur.json",
+        ilac,
     )
 
 

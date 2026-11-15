@@ -1,6 +1,5 @@
 import json
 import shutil
-from datetime import date
 from pathlib import Path
 
 import pytest
@@ -9,6 +8,8 @@ from rxlab.arac.cozum import Cozum
 from rxlab.arac.taban import KuralTabani
 from rxlab.sozlesme.arac_cikti import Aralik
 from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme
+
+from .conftest import ILAC_DOSYASI, sentetik_ilac_dosyasi
 
 KOK = Path(__file__).resolve().parents[2]
 
@@ -19,59 +20,34 @@ ZORUNLU = (
 )  # fmt: skip
 ORNEK_KUB = KOK / "sema" / "ornekler" / "kub.metformin.json"
 ORNEK_SINIF = KOK / "sema" / "ornekler" / "sinif_etken.ornek.json"
-UST = {
-    "kaynak": "test", "kural_surum_tarihi": "2026-11-14", "gecerlilik_son": None,
-}  # fmt: skip
 
 
 @pytest.fixture
 def kural_dizini(tmp_path):
     for ad in ZORUNLU:
         shutil.copy(KOK / "kural" / ad, tmp_path / ad)
-    (tmp_path / "archive").mkdir()
-    shutil.copy(KOK / "kural" / "archive" / "ilac_ilaclardb_ham.json", tmp_path / "archive")
     return tmp_path
 
 
-def _yukle(dizin) -> KuralTabani:
-    return KuralTabani.yukle(dizin, ORNEK_KUB, ORNEK_SINIF)
+def _yukle(dizin, ilac=ILAC_DOSYASI) -> KuralTabani:
+    return KuralTabani.yukle(dizin, ORNEK_KUB, ORNEK_SINIF, ilac)
 
 
-def _yaz_tutarsiz(dizin, barkodlar, denetim_disi=()):
-    belge = {
-        "ust": {"tablo": "ilac_tutarlilik", **UST},
-        "sayim": {"tutarli": 0, "tutarsiz": len(barkodlar), "belirsiz": 0, "denetlenmedi": 0},
-        "denetlenmedi_nedenleri": {},
-        "tutarsiz": [
-            {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Flurbiprofen"],
-             "who_adi": "dapagliflozin", "neden": "hic_eslesme"}
-            for b in barkodlar
-        ],
-        "belirsiz": [],
-        "denetim_disi": [
-            {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Flurbiprofen"],
-             "who_adi": "grup adi", "neden": "who_adi_grup"}
-            for b in denetim_disi
-        ],
-    }  # fmt: skip
-    (dizin / "archive" / "ilac_tutarlilik_denetim.json").write_text(json.dumps(belge), encoding="utf-8")
+def _barkodlar(n):
+    return [
+        u["barkod"] for u in json.loads(ILAC_DOSYASI.read_text("utf-8"))["urunler"][:n]
+    ]
 
 
-def _yaz_duzeltme(dizin, barkodlar):
-    belge = {
-        "ust": {"tablo": "ilac_duzeltme_elle", **UST},
-        "onay_tarihi": "2026-11-14",
-        "duzeltmeler": [
-            {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": ["Dapagliflozin"],
-             "gerekce": "test"}
-            for b in barkodlar
-        ],
-    }  # fmt: skip
-    (dizin / "archive" / "ilac_etken_duzeltme_onayli.json").write_text(json.dumps(belge), encoding="utf-8")
+def _sentetik(dizin, **ayar):
+    return _yukle(dizin, sentetik_ilac_dosyasi(dizin / "ilac.json", **ayar))
 
 
 def test_taban_ornek_kimlik_tablosu_yuklenir(taban_ornek, kimlik_tablosu):
-    assert len(taban_ornek.ilac_kimlik.urunler) == len(kimlik_tablosu.urunler) > 7000
+    assert taban_ornek.ilac_kimlik == kimlik_tablosu.model_copy(
+        update={"ust": taban_ornek.ilac.ust}
+    )
+    assert len(taban_ornek.ilac.urunler) == 7987
 
 
 def test_kub_kurali_ornek_tabanda_metformin_bulunur(taban_ornek):
@@ -89,63 +65,59 @@ def test_ust_veriler_ek4d_atc_dahil_alti_tablo(taban_ornek):
     assert taban_ornek.ek4d_atc.ust in taban_ornek.ust_veriler()
 
 
-def test_yukle_duzeltme_dosyasi_yoksa_bos_tablo(kural_dizini):
-    taban = _yukle(kural_dizini)
-    assert taban.ilac_duzeltme.duzeltmeler == []
-    assert taban.duzeltme(1) is None
-
-
-def test_yukle_tutarlilik_dosyasi_yoksa_hicbir_barkod_onaysiz_degil(kural_dizini):
-    assert not _yukle(kural_dizini).onaysiz_tutarsiz_mi(8680199597189)
+def test_yukle_onaysiz_birlesik_dosyada_duzeltme_ve_tutarsiz_yok(kural_dizini):
+    taban = _sentetik(kural_dizini)
+    assert taban.duzeltme(_barkodlar(1)[0]) is None
+    assert not any(taban.onaysiz_tutarsiz_mi(b) for b in _barkodlar(50))
 
 
 def test_onaysiz_tutarsiz_mi_duzeltmesiz_tutarsiz_barkod_true(kural_dizini):
-    _yaz_tutarsiz(kural_dizini, [111, 222])
-    taban = _yukle(kural_dizini)
-    assert taban.onaysiz_tutarsiz_mi(111) and taban.onaysiz_tutarsiz_mi(222)
-    assert not taban.onaysiz_tutarsiz_mi(333)
+    a, b, c = _barkodlar(3)
+    taban = _sentetik(kural_dizini, tutarsiz=[a, b])
+    assert taban.onaysiz_tutarsiz_mi(a) and taban.onaysiz_tutarsiz_mi(b)
+    assert not taban.onaysiz_tutarsiz_mi(c) and not taban.onaysiz_tutarsiz_mi(111)
 
 
 def test_onaysiz_tutarsiz_mi_onayli_duzeltmesi_olan_false_ve_duzeltme_doner(
     kural_dizini,
 ):
-    _yaz_tutarsiz(kural_dizini, [111, 222])
-    _yaz_duzeltme(kural_dizini, [111])
-    taban = _yukle(kural_dizini)
-    assert not taban.onaysiz_tutarsiz_mi(111)
-    assert taban.onaysiz_tutarsiz_mi(222)
-    assert isinstance(taban.duzeltme(111), IlacDuzeltme)
-    assert taban.duzeltme(111).atc == "A10BK01"
-    assert taban.ilac_duzeltme.onay_tarihi == date(2026, 11, 14)
+    a, b = _barkodlar(2)
+    taban = _sentetik(
+        kural_dizini,
+        tutarsiz=[a, b],
+        duzeltme={a: {"atc": "A10BK01", "etkenler": ["Dapagliflozin"]}},
+    )
+    assert not taban.onaysiz_tutarsiz_mi(a)
+    assert taban.onaysiz_tutarsiz_mi(b)
+    assert isinstance(taban.duzeltme(a), IlacDuzeltme)
+    assert taban.duzeltme(a).atc == "A10BK01"
 
 
-def test_onaysiz_tutarsiz_mi_gercek_kural_dizini_kopyasi_duzeltmeyle_false(tmp_path):
-    shutil.copytree(KOK / "kural", tmp_path, dirs_exist_ok=True)
-    ham = json.loads((tmp_path / "archive" / "ilac_tutarlilik_denetim.json").read_text("utf-8"))
-    duzeltilen, digeri = (u["barkod"] for u in ham["tutarsiz"][:2])
-    _yaz_duzeltme(tmp_path, [duzeltilen])
-    taban = _yukle(tmp_path)
+def test_onaysiz_tutarsiz_mi_gercek_birlesik_dosya_duzeltmeli_false_digeri_true():
+    taban = _yukle(KOK / "kural")
+    tutarsiz = [u for u in taban.ilac.urunler if u.sinif == "tutarsiz"]
+    duzeltilen = next(u.barkod for u in tutarsiz if u.onayli)
+    digeri = next(u.barkod for u in tutarsiz if not u.onayli)
     assert not taban.onaysiz_tutarsiz_mi(duzeltilen)
     assert taban.onaysiz_tutarsiz_mi(digeri)
 
 
 def test_denetim_disi_mi_onaysiz_denetim_disi_barkod_true(kural_dizini):
-    _yaz_tutarsiz(kural_dizini, [111], denetim_disi=[333, 444])
-    taban = _yukle(kural_dizini)
-    assert taban.denetim_disi_mi(333) and taban.denetim_disi_mi(444)
-    assert not taban.denetim_disi_mi(111) and not taban.denetim_disi_mi(555)
-    assert not taban.onaysiz_tutarsiz_mi(333)
+    a, b, c = _barkodlar(3)
+    taban = _sentetik(kural_dizini, tutarsiz=[a], denetim_disi=[b, c])
+    assert taban.denetim_disi_mi(b) and taban.denetim_disi_mi(c)
+    assert not taban.denetim_disi_mi(a) and not taban.denetim_disi_mi(555)
+    assert not taban.onaysiz_tutarsiz_mi(b)
 
 
 def test_denetim_disi_mi_onayli_duzeltmesi_olan_false(kural_dizini):
-    _yaz_tutarsiz(kural_dizini, [], denetim_disi=[333, 444])
-    _yaz_duzeltme(kural_dizini, [333])
-    taban = _yukle(kural_dizini)
-    assert not taban.denetim_disi_mi(333) and taban.denetim_disi_mi(444)
-
-
-def test_denetim_disi_mi_tutarlilik_dosyasi_yoksa_false(kural_dizini):
-    assert not _yukle(kural_dizini).denetim_disi_mi(8680199597189)
+    a, b = _barkodlar(2)
+    taban = _sentetik(
+        kural_dizini,
+        denetim_disi=[a, b],
+        duzeltme={a: {"atc": "A10BK01", "etkenler": ["Dapagliflozin"]}},
+    )
+    assert not taban.denetim_disi_mi(a) and taban.denetim_disi_mi(b)
 
 
 def test_yukle_eksik_dosya_dosya_adini_soyler(kural_dizini):
@@ -166,7 +138,7 @@ def test_yukle_yinelenen_kub_etkeni_acik_hata_verir(kural_dizini, tmp_path_facto
     kub = tmp_path_factory.mktemp("kub") / "kub_yinelenen.json"
     kub.write_text(json.dumps(belge), encoding="utf-8")
     with pytest.raises(ValueError, match="kub_yinelenen.json"):
-        KuralTabani.yukle(kural_dizini, kub, ORNEK_SINIF)
+        KuralTabani.yukle(kural_dizini, kub, ORNEK_SINIF, ILAC_DOSYASI)
 
 
 def test_cozum_kimlik_doz_ust_sonsuzsa_aralik_none():

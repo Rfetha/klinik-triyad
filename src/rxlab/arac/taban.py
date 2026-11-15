@@ -1,7 +1,6 @@
 """Aracın kural tabanı: açıkça geçirilen, değiştirilemez; global durum yok (anti-pattern §10)."""
 
 from dataclasses import dataclass, field
-from datetime import date
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -13,9 +12,9 @@ from rxlab.sozlesme.ek4d_atc import Ek4dAtcTablosu
 from rxlab.sozlesme.ek4e import Ek4eTablosu
 from rxlab.sozlesme.eucast import EucastTablosu
 from rxlab.sozlesme.eucast_ad_esleme import AdEslemeTablosu
-from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme, IlacDuzeltmeTablosu
+from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
-from rxlab.sozlesme.ilac_tutarlilik import IlacTutarlilikTablosu
+from rxlab.sozlesme.ilac_kimlik_birlesik import BirlesikTablo
 from rxlab.sozlesme.kub import KubKurali, KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.okuma import Okuma
@@ -23,33 +22,21 @@ from rxlab.sozlesme.ozarda import OzardaTablosu
 from rxlab.sozlesme.sinif_etken import SinifEtkenTablosu
 from rxlab.sozlesme.spektrum import SpektrumTablosu
 
-_BOS_DUZELTME = IlacDuzeltmeTablosu(
-    ust=TabloUstVeri(
-        tablo="ilac_duzeltme_elle",
-        kaynak="dosya yok: onaylı düzeltme yok",
-        kural_surum_tarihi=date.min,
-        gecerlilik_son=None,
-    ),
-    onay_tarihi=date.min,
-    duzeltmeler=[],
-)
-
 
 @dataclass(frozen=True)
 class KuralTabani:
-    ilac_kimlik: IlacKimlikTablosu
+    ilac: BirlesikTablo
     ek4d: Ek4dTablosu
     ek4d_atc: Ek4dAtcTablosu
     ek4e: Ek4eTablosu
     ozarda: OzardaTablosu
     kub: KubTablosu
     sinif_etken: SinifEtkenTablosu
-    ilac_duzeltme: IlacDuzeltmeTablosu
-    ilac_tutarlilik: IlacTutarlilikTablosu | None  # None = denetim dosyası yok
     eucast: EucastTablosu
     eucast_ad_esleme: AdEslemeTablosu
     spektrum: SpektrumTablosu
     beklenen_direnc: BeklenenDirencTablosu
+    ilac_kimlik: IlacKimlikTablosu = field(init=False, repr=False, compare=False)
     _kub_indeks: dict[str, KubKurali] = field(init=False, repr=False, compare=False)
     _duzeltme_indeks: dict[int, IlacDuzeltme] = field(
         init=False, repr=False, compare=False
@@ -65,23 +52,40 @@ class KuralTabani:
         object.__setattr__(self, "_kub_indeks", indeks)
         object.__setattr__(
             self,
-            "_duzeltme_indeks",
-            {d.barkod: d for d in self.ilac_duzeltme.duzeltmeler},
+            "ilac_kimlik",
+            IlacKimlikTablosu(
+                ust=self.ilac.ust, urunler=[u.ham_urun() for u in self.ilac.urunler]
+            ),
         )
-        tutarsiz = self.ilac_tutarlilik.tutarsiz if self.ilac_tutarlilik else []
-        object.__setattr__(
-            self, "_tutarsiz_barkodlar", frozenset(u.barkod for u in tutarsiz)
-        )
-        denetim_disi = self.ilac_tutarlilik.denetim_disi if self.ilac_tutarlilik else []
-        object.__setattr__(
-            self, "_denetim_disi_barkodlar", frozenset(u.barkod for u in denetim_disi)
-        )
+        duzeltme = {
+            u.barkod: IlacDuzeltme(
+                barkod=u.barkod, ad=u.onayli.ad, atc=u.onayli.atc, ek_atc=u.onayli.ek_atc,
+                grup_kodu=u.onayli.grup_kodu, etkenler=u.onayli.etkenler,
+                gerekce=u.onayli.gerekce,
+            )
+            for u in self.ilac.urunler
+            if u.onayli
+        }  # fmt: skip
+        object.__setattr__(self, "_duzeltme_indeks", duzeltme)
+        # Why: onaylı düzeltmesi olan ürün kimlik çözümünden çıkarılmaz (K60, K64)
+        for ad, sinif in (
+            ("_tutarsiz_barkodlar", "tutarsiz"),
+            ("_denetim_disi_barkodlar", "denetim_disi"),
+        ):
+            object.__setattr__(
+                self, ad,
+                frozenset(u.barkod for u in self.ilac.urunler if u.sinif == sinif),
+            )  # fmt: skip
 
     @classmethod
     def yukle(
-        cls, kural_dizini: Path, kub_dosyasi: Path, sinif_etken_dosyasi: Path
+        cls,
+        kural_dizini: Path,
+        kub_dosyasi: Path,
+        sinif_etken_dosyasi: Path,
+        ilac_dosyasi: Path,
     ) -> "KuralTabani":
-        """ilac_etken_duzeltme_onayli.json ve ilac_tutarlilik_denetim.json kural_dizini'nde yoksa boş sayılır."""
+        """İlaç kimliği, onaylı düzeltmeler ve tutarlılık sınıfı yalnız birleşik dosyadan gelir (K89)."""
 
         def oku(model, dosya: Path):
             try:
@@ -89,25 +93,14 @@ class KuralTabani:
             except ValidationError as hata:
                 raise ValueError(f"{dosya}: {hata}") from hata
 
-        def istege_bagli(model, dosya: Path, yoksa):
-            return oku(model, dosya) if dosya.exists() else yoksa
-
         return cls(
-            ilac_kimlik=oku(IlacKimlikTablosu, kural_dizini / "archive" / "ilac_ilaclardb_ham.json"),
+            ilac=oku(BirlesikTablo, ilac_dosyasi),
             ek4d=oku(Ek4dTablosu, kural_dizini / "ek4d.json"),
             ek4d_atc=oku(Ek4dAtcTablosu, kural_dizini / "ek4d_atc.json"),
             ek4e=oku(Ek4eTablosu, kural_dizini / "ek4e.json"),
             ozarda=oku(OzardaTablosu, kural_dizini / "ozarda.json"),
             kub=oku(KubTablosu, kub_dosyasi),
             sinif_etken=oku(SinifEtkenTablosu, sinif_etken_dosyasi),
-            ilac_duzeltme=istege_bagli(
-                IlacDuzeltmeTablosu,
-                kural_dizini / "archive" / "ilac_etken_duzeltme_onayli.json",
-                _BOS_DUZELTME,
-            ),
-            ilac_tutarlilik=istege_bagli(
-                IlacTutarlilikTablosu, kural_dizini / "archive" / "ilac_tutarlilik_denetim.json", None
-            ),
             eucast=oku(EucastTablosu, kural_dizini / "eucast.json"),
             eucast_ad_esleme=oku(
                 AdEslemeTablosu, kural_dizini / "eucast_ad_esleme.json"

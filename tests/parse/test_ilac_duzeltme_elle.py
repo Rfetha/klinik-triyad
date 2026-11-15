@@ -324,12 +324,15 @@ def test_ilac_duzeltme_elle_titcksiz_tutarsiz_urunler_yazilmadi_onaysiz_kalir():
 def test_ilac_duzeltme_elle_taban_onaysiz_tutarsiz_kapisi_yazilanlari_disarida_birakir():
     ornek = KURAL.parent / "sema" / "ornekler"
     taban = KuralTabani.yukle(
-        KURAL, ornek / "kub.metformin.json", ornek / "sinif_etken.ornek.json"
+        KURAL,
+        ornek / "kub.metformin.json",
+        ornek / "sinif_etken.ornek.json",
+        KURAL.parent / "veri" / "ilac_kimlik_birlesik.json",
     )
-    t = taban.ilac_tutarlilik
-    onaysiz = {u.barkod for u in t.tutarsiz if taban.onaysiz_tutarsiz_mi(u.barkod)}
+    tutarsiz = {u.barkod for u in taban.ilac.urunler if u.sinif == "tutarsiz"}
+    onaysiz = {b for b in tutarsiz if taban.onaysiz_tutarsiz_mi(b)}
     yazilan = {d.barkod for d in _duzeltme().duzeltmeler}
-    assert onaysiz == {u.barkod for u in t.tutarsiz} - yazilan
+    assert onaysiz == tutarsiz - yazilan
     assert 8699786092730 not in onaysiz  # Forziga: K80 ile KÜB alıntısıyla yazıldı
     assert NOROGRIZOVIM not in onaysiz  # K81: etkenler yazıldı
     assert not (
@@ -373,7 +376,10 @@ def test_ilac_duzeltme_elle_neoven_onayli_kayitta_yok_gercek_etkeni_kub_indirmes
     assert NEOVEN not in {d.barkod for d in _duzeltme().duzeltmeler}
     ornek = KURAL.parent / "sema" / "ornekler"
     taban = KuralTabani.yukle(
-        KURAL, ornek / "kub.metformin.json", ornek / "sinif_etken.ornek.json"
+        KURAL,
+        ornek / "kub.metformin.json",
+        ornek / "sinif_etken.ornek.json",
+        KURAL.parent / "veri" / "ilac_kimlik_birlesik.json",
     )
     assert taban.duzeltme(NEOVEN) is None
 

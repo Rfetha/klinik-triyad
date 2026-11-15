@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,7 @@ from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.okuma import IlacOkumasi, Okuma
 
 KOK = Path(__file__).resolve().parents[2]
+ILAC_DOSYASI = KOK / "veri" / "ilac_kimlik_birlesik.json"
 _BOS = {
     "yas": None, "cinsiyet": None, "kilo_kg": None, "gebelik": None, "alerjiler": [],
     "kreatinin": None, "kreatinin_birim": None, "egfr_yazili": None, "lab": [],
@@ -29,6 +31,7 @@ def taban_ornek() -> KuralTabani:
         KOK / "kural",
         KOK / "sema" / "ornekler" / "kub.metformin.json",
         KOK / "sema" / "ornekler" / "sinif_etken.ornek.json",
+        ILAC_DOSYASI,
     )
 
 
@@ -40,6 +43,7 @@ def taban() -> KuralTabani:
         KOK / "kural",
         fikstur / "kub_fikstur.json",
         fikstur / "sinif_etken_fikstur.json",
+        ILAC_DOSYASI,
     )
 
 
@@ -52,3 +56,32 @@ def okuma_yap():
         return Okuma(**{**_BOS, "ilaclar": liste, **alan})
 
     return yap
+
+
+def sentetik_ilac_dosyasi(
+    yol: Path, *, tutarsiz=(), denetim_disi=(), duzeltme=None, sinif_sifirla=True
+) -> Path:
+    """Gerçek birleşik dosyadan SENTETİK varyant: onaylı düzeltmelerin hepsi silinir, `duzeltme`
+    {barkod: {atc, etkenler, ek_atc}} yazılır; sinif_sifirla ise tüm ürünler 'tutarli' olur,
+    sonra `tutarsiz` ve `denetim_disi` barkodları işaretlenir."""
+    belge = json.loads(ILAC_DOSYASI.read_text(encoding="utf-8"))
+    isaret = {
+        **dict.fromkeys(tutarsiz, "tutarsiz"),
+        **dict.fromkeys(denetim_disi, "denetim_disi"),
+    }
+    duzeltme = duzeltme or {}
+    for u in belge["urunler"]:
+        u["onayli"] = u["duzeltilmis_denetim"] = None
+        if sinif_sifirla or u["barkod"] in isaret:
+            sinif = isaret.get(u["barkod"], "tutarli")
+            u["sinif"] = u["ham_denetim"]["sinif"] = sinif
+            u["neden"] = u["ham_denetim"]["neden"] = ""
+        if d := duzeltme.get(u["barkod"]):
+            u["onayli"] = {
+                "ad": u["ad"], "etkenler": d["etkenler"], "atc": d["atc"], "ek_atc": d.get("ek_atc", []),
+                "grup_kodu": False, "gerekce": "sentetik", "karar": None,
+            }  # fmt: skip
+            u["duzeltilmis_denetim"] = u["ham_denetim"]
+            u["atc"] = d["atc"]
+    yol.write_text(json.dumps(belge, ensure_ascii=False), encoding="utf-8")
+    return yol
