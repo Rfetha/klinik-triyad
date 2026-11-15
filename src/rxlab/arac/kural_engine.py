@@ -790,7 +790,7 @@ _EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari", "tuzlari", "kombinasy
 _EK4E_TUZ = frozenset({
     "sodyum", "potasyum", "kalsiyum", "magnezyum", "hidroklorur", "hcl", "sulfat", "nitrat", "asetat",
     "asetonit", "fosfat", "maleat", "tartarat", "bromur", "hidrobromur", "besilat", "mesilat",
-    "fumarat", "suksinat", "sitrat", "valerat", "propiyonat", "dipropiyonat", "monohidrat",
+    "fumarat", "suksinat", "sitrat", "valerat", "propiyonat", "dipropiyonat", "propionat", "dipropionat", "monohidrat",
     "dihidrat", "trihidrat", "pentahidrat", "aksetil",
 })  # fmt: skip
 _EK4E_BAGLAC = frozenset({"ve"})

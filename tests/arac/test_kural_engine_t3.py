@@ -848,6 +848,8 @@ def _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken):
     [
         ("naproksen", "naproksen sodyum", True),
         ("naproksen sodyum", "naproksen", True),  # K74: alerjen tuz eki atılır
+        ("flutikazon propionat", "flutikazon", True),  # K74: KÜB yazımı propionat
+        ("beklometazon dipropionat", "beklometazon", True),
         ("naproks", "naproksen sodyum", False),  # sözcük sınırı
         ("naproksen", "naproksenat", False),
     ],
