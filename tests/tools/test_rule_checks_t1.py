@@ -3,73 +3,73 @@ from dataclasses import replace
 import pytest
 
 from rxlab.contracts.enums import CheckType, FindingAction
-from rxlab.tools.identity import KimlikCozucu
-from rxlab.tools.rule_base import KuralTabani
-from rxlab.tools.rule_checks import ek4d_bulgulari
-from tests.tools.conftest import KOK, sentetik_ilac_dosyasi
+from rxlab.tools.identity import IdentityResolver
+from rxlab.tools.rule_base import RuleBase
+from rxlab.tools.rule_checks import ek4d_findings
+from tests.tools.conftest import ROOT, sentetik_ilac_dosyasi
 
 FORZIGA_BARKOD = 8699786092730  # data/drug_identity.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
 
 
-def _ek4d(taban, okuma):
-    cozucu = KimlikCozucu(taban)
-    return ek4d_bulgulari(taban, okuma, [cozucu.coz(i) for i in okuma.ilaclar])
+def _ek4d(rule_base, reading):
+    resolver = IdentityResolver(rule_base)
+    return ek4d_findings(rule_base, reading, [resolver.resolve(i) for i in reading.ilaclar])
 
 
 def _duzeltmeli_taban(tmp_path, atc):
     """SENTETİK onaylı düzeltme (K60): birleşik dosyadaki gerçek onaylı düzeltmeler yerine yalnız Forziga."""
-    ilac = sentetik_ilac_dosyasi(
+    drug = sentetik_ilac_dosyasi(
         tmp_path / "ilac.json",
-        duzeltme={FORZIGA_BARKOD: {"atc": atc, "etkenler": ["dapagliflozin"]}},
+        correction={FORZIGA_BARKOD: {"atc": atc, "etkenler": ["dapagliflozin"]}},
         sinif_sifirla=False,
     )
-    fikstur = KOK / "tests" / "fixtures" / "kub"
-    return KuralTabani.yukle(
-        KOK / "rules",
+    fikstur = ROOT / "tests" / "fixtures" / "kub"
+    return RuleBase.load(
+        ROOT / "rules",
         fikstur / "kub_fixture.json",
         fikstur / "drug_class_ingredient_fixture.json",
-        ilac,
+        drug,
     )
 
 
-def test_ek4d_t1_satir_1_tip_2_dm_glifor_uygun(taban, okuma_yap):
+def test_ek4d_t1_satir_1_tip_2_dm_glifor_uygun(rule_base, okuma_yap):
     o = okuma_yap([("Glifor", 1000, 2)], tani=["Tip 2 DM"], tani_icd10=["E11"])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert (b.kontrol, b.eylem_kumesi) == (CheckType.EK4D, [FindingAction.UYGUN])
 
 
-def test_ek4d_serbest_metin_ek4d_adiyla_kesin_eslesir_k28(taban, okuma_yap):
+def test_ek4d_serbest_metin_ek4d_adiyla_kesin_eslesir_k28(rule_base, okuma_yap):
     o = okuma_yap(
         [("Glifor", 1000, 2)], tani=["İnsülin-bağımlı olmayan Diyabetes mellitüs"]
     )
-    assert _ek4d(taban, o)[0].eylem_kumesi == [FindingAction.UYGUN]
+    assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
-def test_ek4d_t1_satir_2_i10_glifor_mevzuat_uyumsuz(taban, okuma_yap):
+def test_ek4d_t1_satir_2_i10_glifor_mevzuat_uyumsuz(rule_base, okuma_yap):
     o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=["I10"])
-    assert _ek4d(taban, o)[0].eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ]
+    assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ]
 
 
-def test_ek4d_t1_satir_3_tani_yok_belirsiz_kume_tani_icd10_eksik_k28(taban, okuma_yap):
-    (b,) = _ek4d(taban, okuma_yap([("Glifor", 1000, 2)]))
+def test_ek4d_t1_satir_3_tani_yok_belirsiz_kume_tani_icd10_eksik_k28(rule_base, okuma_yap):
+    (b,) = _ek4d(rule_base, okuma_yap([("Glifor", 1000, 2)]))
     assert set(b.eylem_kumesi) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}
     assert b.eksik_alanlar == ["tani_icd10"]
 
 
-def test_ek4d_serbest_metin_eslesmezse_belirsiz_kalir_k28(taban, okuma_yap):
+def test_ek4d_serbest_metin_eslesmezse_belirsiz_kalir_k28(rule_base, okuma_yap):
     # "Tip 2 DM" EK-4/D adına 0,8 oranında bile benzemez; ICD'ye kaynaksız eşleme yapılmaz
-    (b,) = _ek4d(taban, okuma_yap([("Glifor", 1000, 2)], tani=["Tip 2 DM"]))
+    (b,) = _ek4d(rule_base, okuma_yap([("Glifor", 1000, 2)], tani=["Tip 2 DM"]))
     assert b.eksik_alanlar == ["tani_icd10"]
 
 
 def test_ek4d_t1_satir_4_forziga_gercek_veri_k83_yildizli_yaprak_uygun(
-    taban, okuma_yap
+    rule_base, okuma_yap
 ):
     # Gerçek veri: K80 düzeltmesiyle Forziga = dapagliflozin A10BK01; K83 ile EK-4/D 4.1.12'ye bağlı
     o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
-    cozumler = [KimlikCozucu(taban).coz(i) for i in o.ilaclar]
-    assert [b for c in cozumler for b in c.bulgular] == []
-    assert ek4d_bulgulari(taban, o, cozumler)[0].eylem_kumesi == [FindingAction.UYGUN]
+    resolutions = [IdentityResolver(rule_base).resolve(i) for i in o.ilaclar]
+    assert [b for c in resolutions for b in c.bulgular] == []
+    assert ek4d_findings(rule_base, o, resolutions)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_ek4d_t1_satir_4_k60_duzeltmesi_sonrasi_yildizli_yaprak_uygun(
@@ -77,21 +77,21 @@ def test_ek4d_t1_satir_4_k60_duzeltmesi_sonrasi_yildizli_yaprak_uygun(
 ):
     # SENTETİK: K60 düzeltmesi sonrası ek4d_atc yeniden üretimini modeller (4.1.12 A10BK01'e de bağlanır)
     t = _duzeltmeli_taban(tmp_path, "A10BK01")
-    baglar = [
+    links = [
         b.model_copy(update={"atc": [*b.atc, "A10BK01"]}) if b.no == "4.1.12" else b
         for b in t.ek4d_atc.baglar
     ]
-    t = replace(t, ek4d_atc=t.ek4d_atc.model_copy(update={"baglar": baglar}))
+    t = replace(t, ek4d_atc=t.ek4d_atc.model_copy(update={"baglar": links}))
     o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
     assert _ek4d(t, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_ek4d_yildizli_yaprak_endikasyon_verisi_yoksa_kural_eksik_k48(
-    tmp_path, taban, okuma_yap
+    tmp_path, rule_base, okuma_yap
 ):
-    bos = taban.kub.model_copy(update={"kurallar": [
+    bos = rule_base.kub.model_copy(update={"kurallar": [
         k.model_copy(update={"endikasyon": None}) if k.etken == "dapagliflozin" else k
-        for k in taban.kub.kurallar
+        for k in rule_base.kub.kurallar
     ]})  # fmt: skip
     t = _duzeltmeli_taban(tmp_path, "A10BD15")
     t = replace(t, kub=bos)
@@ -99,90 +99,90 @@ def test_ek4d_yildizli_yaprak_endikasyon_verisi_yoksa_kural_eksik_k48(
     assert _ek4d(t, o)[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
-def test_ek4d_hastalik_alani_bos_yaprak_kural_eksik(taban, okuma_yap):
+def test_ek4d_hastalik_alani_bos_yaprak_kural_eksik(rule_base, okuma_yap):
     # Voltaren M01AB05 → 9.2.21 (M01A), hastalik alanı boş
     o = okuma_yap([("Voltaren", 75, 2)], tani_icd10=["M54"])
-    assert _ek4d(taban, o)[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
-def test_ek4d_ek4dde_olmayan_ilac_bulgu_uretmez(taban, okuma_yap):
+def test_ek4d_ek4dde_olmayan_ilac_bulgu_uretmez(rule_base, okuma_yap):
     # Nexium (A02BC05): ek4d_atc.json'da hiçbir bağın öneki değil (aşağıda dosyadan doğrulanır)
     atc = next(
-        u.atc for u in taban.ilac_kimlik.urunler if u.ad_normal.startswith("nexium")
+        u.atc for u in rule_base.ilac_kimlik.urunler if u.ad_normal.startswith("nexium")
     )
-    assert not any(atc.startswith(o) for b in taban.ek4d_atc.baglar for o in b.atc)
-    assert _ek4d(taban, okuma_yap([("Nexium", 40, 1)], tani_icd10=["K21"])) == []
+    assert not any(atc.startswith(o) for b in rule_base.ek4d_atc.baglar for o in b.atc)
+    assert _ek4d(rule_base, okuma_yap([("Nexium", 40, 1)], tani_icd10=["K21"])) == []
 
 
-def test_ek4d_atc_bagi_olan_ama_kimligi_cozulmeyen_ilac_bulgu_uretmez(taban, okuma_yap):
-    assert _ek4d(taban, okuma_yap([("Bilinmeyenilac", 1, 1)])) == []
+def test_ek4d_atc_bagi_olan_ama_kimligi_cozulmeyen_ilac_bulgu_uretmez(rule_base, okuma_yap):
+    assert _ek4d(rule_base, okuma_yap([("Bilinmeyenilac", 1, 1)])) == []
 
 
-def test_ek4d_icd_yazili_serbest_metin_tani_yok_sayilir_k65(taban, okuma_yap):
+def test_ek4d_icd_yazili_serbest_metin_tani_yok_sayilir_k65(rule_base, okuma_yap):
     o = okuma_yap([("Glifor", 1000, 2)], tani=["Hipertansiyon"], tani_icd10=["I10"])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert b.eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ] and b.eksik_alanlar == []
 
 
-def test_ek4d_icd_yazili_eslesmeyen_kisaltma_sahte_sor_uretmez_k65(taban, okuma_yap):
+def test_ek4d_icd_yazili_eslesmeyen_kisaltma_sahte_sor_uretmez_k65(rule_base, okuma_yap):
     o = okuma_yap([("Glifor", 1000, 2)], tani=["Tip 2 DM"], tani_icd10=["I10"])
-    assert _ek4d(taban, o)[0].eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ]
+    assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ]
 
 
-def test_ek4d_icd_bos_serbest_metin_yolu_k28_eskisi_gibi(taban, okuma_yap):
+def test_ek4d_icd_bos_serbest_metin_yolu_k28_eskisi_gibi(rule_base, okuma_yap):
     o = okuma_yap([("Glifor", 1000, 2)], tani=["Hipertansiyon"])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert b.eksik_alanlar == ["tani_icd10"]
 
 
-def test_ek4d_kucuk_harfli_icd_buyutulur(taban, okuma_yap):
+def test_ek4d_kucuk_harfli_icd_buyutulur(rule_base, okuma_yap):
     o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=["e11"])
-    assert _ek4d(taban, o)[0].eylem_kumesi == [FindingAction.UYGUN]
+    assert _ek4d(rule_base, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
-def test_ek4d_bicimi_gecersiz_icd_cokmez_eslenemeyen_tani_sor(taban, okuma_yap):
-    for kod in ("E11.", "E1", "xyz", "", "E11999"):
-        o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[kod])
-        (b,) = _ek4d(taban, o)
-        assert set(b.eylem_kumesi) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}, kod
+def test_ek4d_bicimi_gecersiz_icd_cokmez_eslenemeyen_tani_sor(rule_base, okuma_yap):
+    for code in ("E11.", "E1", "xyz", "", "E11999"):
+        o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[code])
+        (b,) = _ek4d(rule_base, o)
+        assert set(b.eylem_kumesi) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}, code
         assert b.eksik_alanlar == ["tani_icd10"]
 
 
-def test_ek4d_noktasiz_icd_k66_noktali_okunur(taban, okuma_yap):
+def test_ek4d_noktasiz_icd_k66_noktali_okunur(rule_base, okuma_yap):
     # K66: harf + en az 3 rakam, 3. karakterden sonra nokta: E119 -> E11.9
-    for kod in ("E119", " e119 "):
-        o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[kod])
-        (b,) = _ek4d(taban, o)
-        assert b.eylem_kumesi == [FindingAction.UYGUN], kod
-    from rxlab.tools.rule_checks import _tani_adaylari
+    for code in ("E119", " e119 "):
+        o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[code])
+        (b,) = _ek4d(rule_base, o)
+        assert b.eylem_kumesi == [FindingAction.UYGUN], code
+    from rxlab.tools.rule_checks import _diagnosis_candidates
 
-    assert _tani_adaylari(taban, okuma_yap(tani_icd10=["E119"])) == {"icd_0": ["E11.9"]}
+    assert _diagnosis_candidates(rule_base, okuma_yap(tani_icd10=["E119"])) == {"icd_0": ["E11.9"]}
 
 
-def test_tani_adaylari_ayni_adli_butun_ek4d_kodlari_aday_olur(taban, okuma_yap):
-    from rxlab.tools.rule_checks import _tani_adaylari
+def test_tani_adaylari_ayni_adli_butun_ek4d_kodlari_aday_olur(rule_base, okuma_yap):
+    from rxlab.tools.rule_checks import _diagnosis_candidates
 
     o = okuma_yap(tani=["Nefritik sendrom, tanımlanmamış"])
-    assert set(_tani_adaylari(taban, o)["tani_0"]) >= {"N05", "N05.9"}
+    assert set(_diagnosis_candidates(rule_base, o)["tani_0"]) >= {"N05", "N05.9"}
 
 
-def test_ek4d_k66_af_varfarin_kendi_icdsi_olan_yaprak_uygun(taban, okuma_yap):
+def test_ek4d_k66_af_varfarin_kendi_icdsi_olan_yaprak_uygun(rule_base, okuma_yap):
     # 4.3.3 Antikoagülanlar (I48, I49.5): yaprağın kendi ICD'si, hastalık düğümününki (I47-I49) değil
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=["I48"])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert b.eylem_kumesi == [FindingAction.UYGUN]
 
 
-def test_ek4d_k66_8_2_antikoagulan_kan_hastaligi_icdsiyle_uygun(taban, okuma_yap):
+def test_ek4d_k66_8_2_antikoagulan_kan_hastaligi_icdsiyle_uygun(rule_base, okuma_yap):
     # 8.2.4 Antikoagülanlar: hastalık kümesi 8.1'deki kan hastalıkları (D61 aplastik anemi)
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=["D61"])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert b.eylem_kumesi == [FindingAction.UYGUN]
 
 
-def test_ek4d_k66_varfarin_ilgisiz_icd_mevzuat_uyumsuz(taban, okuma_yap):
+def test_ek4d_k66_varfarin_ilgisiz_icd_mevzuat_uyumsuz(rule_base, okuma_yap):
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=["E11"])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert b.eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ]
 
 
@@ -196,39 +196,39 @@ def test_ek4d_k66_varfarin_ilgisiz_icd_mevzuat_uyumsuz(taban, okuma_yap):
         ("Z95.1", FindingAction.UYGUN),
     ],
 )
-def test_ek4d_icd_araligi_alt_kod_duzeyinde_varfarin(taban, okuma_yap, icd, beklenen):
+def test_ek4d_icd_araligi_alt_kod_duzeyinde_varfarin(rule_base, okuma_yap, icd, beklenen):
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=[icd])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert b.eylem_kumesi == [beklenen]
 
 
 @pytest.mark.parametrize("icd", ["D47.3", "D70", "D81.1", "M31.1", "T86.0", "D61"])
 def test_ek4d_k67_8_2_antikoagulan_8_1_numarasiz_baslik_icdleriyle_uygun(
-    taban, okuma_yap, icd
+    rule_base, okuma_yap, icd
 ):
     o = okuma_yap([("Warfmadin", 5, 1)], tani_icd10=[icd])
-    (b,) = _ek4d(taban, o)
+    (b,) = _ek4d(rule_base, o)
     assert b.eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_ek4d_k67_8_2_yildizli_yaprak_birlesim_dugumu_endikasyon_denenmez_kural_eksik(
-    taban, okuma_yap
+    rule_base, okuma_yap
 ):
     # Ö1: 8.2.x yaprağının hastalık düğümü ("Yalnızca bu hastalıkların...") hastalık adı değildir;
     # KÜB endikasyonu olsa bile ad eşleşmesi denenmez (K59-5): MEVZUAT_UYUMSUZ değil KURAL_EKSIK
-    from rxlab.tools.resolution import Cozum
+    from rxlab.tools.resolution import Resolution
 
-    ornek = next(k for k in taban.kub.kurallar if k.etken == "dapagliflozin")
+    ornek = next(k for k in rule_base.kub.kurallar if k.etken == "dapagliflozin")
     filgrastim = ornek.model_copy(
         update={"etken": "filgrastim", "endikasyon": ["Nötropeni"]}
     )
     t = replace(
-        taban,
-        kub=taban.kub.model_copy(
-            update={"kurallar": [*taban.kub.kurallar, filgrastim]}
+        rule_base,
+        kub=rule_base.kub.model_copy(
+            update={"kurallar": [*rule_base.kub.kurallar, filgrastim]}
         ),
     )
-    c = Cozum("Granocyte", ("filgrastim",), "L03AA02", 0.0, float("inf"), (), ())
+    c = Resolution("Granocyte", ("filgrastim",), "L03AA02", 0.0, float("inf"), (), ())
     o = okuma_yap(tani_icd10=["D61"])
-    (b,) = ek4d_bulgulari(t, o, [c])
+    (b,) = ek4d_findings(t, o, [c])
     assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]

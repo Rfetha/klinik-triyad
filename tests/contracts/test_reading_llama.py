@@ -14,7 +14,7 @@ NOT = (
 @pytest.mark.slow
 def test_okuma_semasi_llama_server_zorlamasiyla_gecerli_json_uretir():
     url = os.environ.get("RXLAB_LLAMA_URL", "http://localhost:8080")
-    istek = {
+    request = {
         "messages": [
             {
                 "role": "system",
@@ -31,8 +31,8 @@ def test_okuma_semasi_llama_server_zorlamasiyla_gecerli_json_uretir():
         "temperature": 0,
         "max_tokens": 512,
     }
-    cevap = httpx.post(f"{url}/v1/chat/completions", json=istek, timeout=180)
+    cevap = httpx.post(f"{url}/v1/chat/completions", json=request, timeout=180)
     cevap.raise_for_status()
-    icerik = cevap.json()["choices"][0]["message"]["content"]
-    okuma = Reading.model_validate_json(icerik)
-    assert okuma.ilaclar, icerik
+    content = cevap.json()["choices"][0]["message"]["content"]
+    reading = Reading.model_validate_json(content)
+    assert reading.ilaclar, content

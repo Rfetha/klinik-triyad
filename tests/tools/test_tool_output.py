@@ -6,8 +6,8 @@ import pytest
 from rxlab.contracts.enums import CheckType
 from rxlab.contracts.reading import LabResult
 from rxlab.contracts.validate import errors
-from rxlab.tools.tool_output import calistir
-from tests.tools.conftest import KOK
+from rxlab.tools.tool_output import run_tools
+from tests.tools.conftest import ROOT
 
 OGELER = {
     "etken_ve_atc": lambda c: all(i.etken and i.atc for i in c.ilaclar),
@@ -55,63 +55,63 @@ def _vaka(okuma_yap):
 
 
 @pytest.fixture
-def cikti(taban, okuma_yap):
-    return calistir(_vaka(okuma_yap), taban)
+def output(rule_base, okuma_yap):
+    return run_tools(_vaka(okuma_yap), rule_base)
 
 
-def test_calistir_cikti_sema_gecer(cikti):
-    assert errors("tool_output", cikti.model_dump(mode="json")) == []
+def test_calistir_cikti_sema_gecer(output):
+    assert errors("tool_output", output.model_dump(mode="json")) == []
 
 
-@pytest.mark.parametrize("ad", [a for a in OGELER if a != "ek4e_yetki_kosulu"])
-def test_calistir_13_ogeden_12si_dolu_ek4e_ayri_testte(cikti, ad):
-    assert OGELER[ad](cikti), ad
+@pytest.mark.parametrize("name", [a for a in OGELER if a != "ek4e_yetki_kosulu"])
+def test_calistir_13_ogeden_12si_dolu_ek4e_ayri_testte(output, name):
+    assert OGELER[name](output), name
 
 
-def test_calistir_ek4e_ogesi_sentetik_satirla_dolar(taban, okuma_yap):
+def test_calistir_ek4e_ogesi_sentetik_satirla_dolar(rule_base, okuma_yap):
     from dataclasses import replace
     from datetime import date
 
     from rxlab.contracts.ek4e import Ek4eRow, Ek4eTable
 
     # SENTETİK satır (3.6 ile aynı gerekçe): gerçek tabloda glifor için saf branş satırı yok
-    satir = Ek4eRow(
+    row = Ek4eRow(
         sira=0, bolum="sentetik", no="S1", ilac="Metformin", ham_kural="x", kural="x",
         gecerli=True, kodlar=[], branslar=["endokrinoloji"], rapor_gerekli=None,
         ek_kosul=None, serbest_metin=True, devret=False, yapilandirildi=date(2026, 11, 14),
     )  # fmt: skip
     t = replace(
-        taban, ek4e=Ek4eTable(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=[satir])
+        rule_base, ek4e=Ek4eTable(ust=rule_base.ek4e.ust, kod_tanimlari={}, satirlar=[row])
     )
-    assert OGELER["ek4e_yetki_kosulu"](calistir(_vaka(okuma_yap), t))
+    assert OGELER["ek4e_yetki_kosulu"](run_tools(_vaka(okuma_yap), t))
 
 
-def test_calistir_tekrar_calistirinca_ayni_cikti_verir(taban, okuma_yap):
+def test_calistir_tekrar_calistirinca_ayni_cikti_verir(rule_base, okuma_yap):
     o = _vaka(okuma_yap)
-    assert calistir(o, taban) == calistir(o, taban)
+    assert run_tools(o, rule_base) == run_tools(o, rule_base)
 
 
-def test_calistir_kural_surumleri_tabandan_gelir(taban, cikti):
-    assert cikti.kural_surumleri == taban.ust_veriler()
+def test_calistir_kural_surumleri_tabandan_gelir(rule_base, output):
+    assert output.kural_surumleri == rule_base.table_metas()
 
 
-def test_calistir_celiskiler_etkilesim_celiskilerinden_gelir(taban, okuma_yap):
+def test_calistir_celiskiler_etkilesim_celiskilerinden_gelir(rule_base, okuma_yap):
     o = okuma_yap([("Kolsin", 0.5, 2), ("Klacid", 500, 2)])
-    assert len(calistir(o, taban).celiskiler) == 1
+    assert len(run_tools(o, rule_base).celiskiler) == 1
 
 
-def test_calistir_vaka_basina_sure_ms_olculur(taban, okuma_yap, capsys):
+def test_calistir_vaka_basina_sure_ms_olculur(rule_base, okuma_yap, capsys):
     # Yalnız ölçer ve raporlar: tezde süre ölçütü yok (eşik assert'ü yok)
     o = _vaka(okuma_yap)
     n = 20
     t0 = time.perf_counter()
     for _ in range(n):
-        calistir(o, taban)
+        run_tools(o, rule_base)
     with capsys.disabled():
         print(f"\nvaka_basina_ms={(time.perf_counter() - t0) / n * 1000:.2f}")
 
 
-P13 = json.loads((KOK / "tests" / "fixtures" / "p13.json").read_text(encoding="utf-8"))
+P13 = json.loads((ROOT / "tests" / "fixtures" / "p13.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize(
@@ -119,12 +119,12 @@ P13 = json.loads((KOK / "tests" / "fixtures" / "p13.json").read_text(encoding="u
     [pytest.param(v, id=f"{v['yas']}{v['cinsiyet']}-{v['kre_v']}") for v in P13],
 )
 def test_calistir_p13_vakasinda_egfr_alt_pilot_degerinden_0_2_icinde(
-    taban, okuma_yap, v
+    rule_base, okuma_yap, v
 ):
     # pilot girdisi 2 basamağa yuvarlanmış (K65): kre_mg mg/dL olarak verilir, araç yuvarlamaz
     o = okuma_yap(
         yas=v["yas"], cinsiyet=v["cinsiyet"],
         kreatinin=v["kre_mg"], kreatinin_birim="mg/dL",
     )  # fmt: skip
-    egfr = calistir(o, taban).bobrek.egfr
+    egfr = run_tools(o, rule_base).bobrek.egfr
     assert egfr.alt == pytest.approx(v["egfr_hesap"], abs=0.2), v

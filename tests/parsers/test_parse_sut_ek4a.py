@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from rxlab.parsers.parse_sut import KOK, SUT_ZIP, ek4a_satirlari, oku_ek4a
+from rxlab.parsers.parse_sut import ROOT, SUT_ZIP, ek4a_rows, read_ek4a
 
 _NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
 gercek_veri = pytest.mark.skipif(
@@ -13,23 +13,23 @@ gercek_veri = pytest.mark.skipif(
 )
 
 
-def _xlsx(satirlar: list[dict[str, str]]) -> bytes:
-    metinler: list[str] = []
+def _xlsx(rows: list[dict[str, str]]) -> bytes:
+    texts: list[str] = []
     xml_satirlari = []
-    for no, satir in enumerate(satirlar, 1):
-        hucreler = []
-        for sutun, deger in satir.items():
-            metinler.append(deger)
-            hucreler.append(f'<c r="{sutun}{no}" t="s"><v>{len(metinler) - 1}</v></c>')
-        xml_satirlari.append(f'<row r="{no}">{"".join(hucreler)}</row>')
-    sayfa = (
+    for no, row in enumerate(rows, 1):
+        cells = []
+        for column, value in row.items():
+            texts.append(value)
+            cells.append(f'<c r="{column}{no}" t="s"><v>{len(texts) - 1}</v></c>')
+        xml_satirlari.append(f'<row r="{no}">{"".join(cells)}</row>')
+    page = (
         f"<worksheet {_NS}><sheetData>{''.join(xml_satirlari)}</sheetData></worksheet>"
     )
-    ss = "".join(f"<si><t>{m}</t></si>" for m in metinler)
+    ss = "".join(f"<si><t>{m}</t></si>" for m in texts)
     tampon = io.BytesIO()
     with zipfile.ZipFile(tampon, "w") as z:
         z.writestr("xl/sharedStrings.xml", f"<sst {_NS}>{ss}</sst>")
-        z.writestr("xl/worksheets/sheet1.xml", sayfa)
+        z.writestr("xl/worksheets/sheet1.xml", page)
     return tampon.getvalue()
 
 
@@ -49,9 +49,9 @@ def test_ek4a_satirlari_yalniz_barkodlu_satirlari_alir_ham_sayiyi_verir():
             {"A": "RG-02/10/2026- 33388/ 6 md. Yürürlük:"},
         ]
     )
-    satirlar, ham = ek4a_satirlari(xlsx)
-    assert ham == 5
-    (s,) = satirlar
+    rows, raw = ek4a_rows(xlsx)
+    assert raw == 5
+    (s,) = rows
     assert (s.kamu_no, s.barkod, s.ad, s.guc_mg) == (
         "A1",
         8699543030029,
@@ -63,18 +63,18 @@ def test_ek4a_satirlari_yalniz_barkodlu_satirlari_alir_ham_sayiyi_verir():
 
 @gercek_veri
 def test_oku_ek4a_gercek_sayilar_ve_ilaclardb_eslesmesi_pilotla_ayni():
-    t = oku_ek4a(SUT_ZIP, date(2026, 10, 2))
+    t = read_ek4a(SUT_ZIP, date(2026, 10, 2))
     assert len(t.satirlar) == 8183
     assert len({s.barkod for s in t.satirlar}) == 8183
-    kimlik = json.loads(
-        (KOK / "rules" / "archive" / "drug_ilaclardb_raw.json").read_text(encoding="utf-8")
+    identity = json.loads(
+        (ROOT / "rules" / "archive" / "drug_ilaclardb_raw.json").read_text(encoding="utf-8")
     )
-    kayitli = {u["barkod"] for u in kimlik["urunler"]}
+    kayitli = {u["barkod"] for u in identity["urunler"]}
     assert sum(s.barkod in kayitli for s in t.satirlar) == 6515
 
 
 @gercek_veri
 def test_oku_ek4a_kural_ek4a_json_ile_ayni():
-    t = oku_ek4a(SUT_ZIP, date(2026, 10, 2))
-    kayit = json.loads((KOK / "rules" / "ek4a.json").read_text(encoding="utf-8"))
-    assert t.model_dump(mode="json") == kayit
+    t = read_ek4a(SUT_ZIP, date(2026, 10, 2))
+    record = json.loads((ROOT / "rules" / "ek4a.json").read_text(encoding="utf-8"))
+    assert t.model_dump(mode="json") == record

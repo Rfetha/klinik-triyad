@@ -1,7 +1,7 @@
 import pytest
 
 from rxlab.contracts.eucast import MicBreakpoint
-from rxlab.parsers.parse_eucast import XLSX, oku, tablo_uret
+from rxlab.parsers.parse_eucast import XLSX, build_table, read
 
 gercek_veri = pytest.mark.skipif(
     not XLSX.exists(),
@@ -45,32 +45,32 @@ ON_MIC = [
 
 
 @pytest.fixture(scope="module")
-def satirlar():
-    return {(s.sayfa, s.satir): s for s in oku(XLSX)}
+def rows():
+    return {(s.sayfa, s.satir): s for s in read(XLSX)}
 
 
 @gercek_veri
-@pytest.mark.parametrize("sayfa, satir, mic, beklenen", ON_MIC)
+@pytest.mark.parametrize("page, row, mic, beklenen", ON_MIC)
 def test_sinif_elle_secilen_mic_beklenen_dondurur(
-    satirlar, sayfa, satir, mic, beklenen
+    rows, page, row, mic, beklenen
 ):
-    assert satirlar[(sayfa, satir)].interpret(mic) == beklenen
+    assert rows[(page, row)].interpret(mic) == beklenen
 
 
 @gercek_veri
-def test_oku_dipnotlu_hucre_ana_sayiyi_dondurur(satirlar):
+def test_oku_dipnotlu_hucre_ana_sayiyi_dondurur(rows):
     # B13 "8" + üst simge "2": düz okuma "82" verirdi
-    s = satirlar[("Enterobacterales", 13)]
+    s = rows[("Enterobacterales", 13)]
     assert (s.s_en_fazla, s.s_dipnot) == (8.0, "2")
 
 
 @gercek_veri
 def test_tablo_uret_gecerlilik_son_k52_guncel_tabloda_bostur():
-    assert tablo_uret().ust.gecerlilik_son is None
+    assert build_table().ust.gecerlilik_son is None
 
 
-def _sinir(durum, s=None, r=None):
-    return MicBreakpoint(sayfa="x", satir=1, ad="x", antibiyotik="x", kapsam="", durum=durum, s_en_fazla=s, r_den_buyuk=r,
+def _sinir(status, s=None, r=None):
+    return MicBreakpoint(sayfa="x", satir=1, ad="x", antibiyotik="x", kapsam="", durum=status, s_en_fazla=s, r_den_buyuk=r,
                     s_ham="", r_ham="", s_dipnot="", r_dipnot="")  # fmt: skip
 
 

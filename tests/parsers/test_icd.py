@@ -1,10 +1,10 @@
 import pytest
 
-from rxlab.parsers.icd import icd_kapsar
+from rxlab.parsers.icd import icd_covers
 
 
 @pytest.mark.parametrize(
-    ("kural", "tani", "beklenen"),
+    ("rule", "tani", "beklenen"),
     [
         ("I63", "I63.4", True),
         ("I63", "I64", False),
@@ -32,10 +32,10 @@ from rxlab.parsers.icd import icd_kapsar
         ("I20-I25", "I26.0", False),
     ],
 )
-def test_icd_kapsar_kural_kodu_tani_kodunu_kapsar_mi(kural, tani, beklenen):
-    assert icd_kapsar(kural, tani) is beklenen
+def test_icd_kapsar_kural_kodu_tani_kodunu_kapsar_mi(rule, tani, beklenen):
+    assert icd_covers(rule, tani) is beklenen
 
 
 def test_icd_kapsar_kucuk_harfli_kod_valueerror():
     with pytest.raises(ValueError):
-        icd_kapsar("A15", "a15")
+        icd_covers("A15", "a15")

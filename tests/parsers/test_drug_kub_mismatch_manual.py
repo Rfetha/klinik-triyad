@@ -28,44 +28,44 @@ K77_DISI = (8699546355174, 8699708340475, 8699559330014)
 
 
 def test_ilac_kub_farkli_elle_kural_dosyasi_modelle_yuklenir_ve_onaylidir():
-    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
-    barkodlar = [k.barkod for k in tablo.kararlar]
-    assert tablo.onay == "onaylandi"
-    assert "K73" in tablo.ust.kaynak and "K75" in tablo.ust.kaynak
-    assert "bekliyor" not in tablo.ust.kaynak
-    assert len(barkodlar) == len(set(barkodlar)) == 172 + 452 + len(K81) + 1 + 25
-    assert "K77" in tablo.ust.kaynak
+    table = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
+    barcodes = [k.barkod for k in table.kararlar]
+    assert table.onay == "onaylandi"
+    assert "K73" in table.ust.kaynak and "K75" in table.ust.kaynak
+    assert "bekliyor" not in table.ust.kaynak
+    assert len(barcodes) == len(set(barcodes)) == 172 + 452 + len(K81) + 1 + 25
+    assert "K77" in table.ust.kaynak
     k77 = [
         k
-        for k in tablo.kararlar
+        for k in table.kararlar
         if ONAY_K77 in k.gerekce
         and ONAY_K81 not in k.gerekce
         and ONAY_K84 not in k.gerekce
     ]
     assert len(k77) == 452
     assert all(k.sinif != "gercek_etken_hatasi" for k in k77)
-    assert not set(K77_DISI) & set(barkodlar)
+    assert not set(K77_DISI) & set(barcodes)
     assert all(
         k.kub_etkin_madde_satiri
-        for k in tablo.kararlar
+        for k in table.kararlar
         if k.sinif == "gercek_etken_hatasi"
     )
 
 
 def test_ilac_kub_farkli_elle_k84_ayra_8_onay_izli_gercek_hata_degil():
-    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
-    ayra = [k for k in tablo.kararlar if k.barkod == AYRA_8]
+    table = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
+    ayra = [k for k in table.kararlar if k.barkod == AYRA_8]
     assert len(ayra) == 1
     assert ayra[0].sinif == "ayristirici_hatasi"
     assert ONAY_K84 in ayra[0].gerekce and "AYRA PLUS" in ayra[0].gerekce
-    assert "K84" in tablo.ust.kaynak
+    assert "K84" in table.ust.kaynak
 
 
 def test_ilac_kub_farkli_elle_k81_11_kayit_onay_izli():
-    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
-    k81 = {k.barkod: k for k in tablo.kararlar if ONAY_K81 in k.gerekce}
+    table = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
+    k81 = {k.barkod: k for k in table.kararlar if ONAY_K81 in k.gerekce}
     assert k81.keys() == K81 and len(K81) == 11
-    assert "K81" in tablo.ust.kaynak
+    assert "K81" in table.ust.kaynak
     assert all(k.sinif != "gercek_etken_hatasi" for k in k81.values())
     assert k81[8699516092863].sinif == "normallestirme"
     # PIRFECT 600: KÜB kodlaması bozuk, alıntı yok; dayanak TİTCK
@@ -74,9 +74,9 @@ def test_ilac_kub_farkli_elle_k81_11_kayit_onay_izli():
 
 
 def test_ilac_kub_farkli_elle_k91_25_kayit_onay_izli_siniflari_dogru():
-    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
-    k91 = {k.barkod: k for k in tablo.kararlar if ONAY_K91 in k.gerekce}
-    assert len(k91) == 25 and "K91" in tablo.ust.kaynak
+    table = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
+    k91 = {k.barkod: k for k in table.kararlar if ONAY_K91 in k.gerekce}
+    assert len(k91) == 25 and "K91" in table.ust.kaynak
     assert {b: k91[b].sinif for b in K91_ORNEK} == K91_ORNEK
     assert sum(k.sinif == "normallestirme" for k in k91.values()) == 5
     assert all(k.sinif != "gercek_etken_hatasi" for k in k91.values())

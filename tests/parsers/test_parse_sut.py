@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from rxlab.parsers.parse_sut import EK4D_DOCX, icd_normallestir, oku
+from rxlab.parsers.parse_sut import EK4D_DOCX, icd_normalize, read
 
 _W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 gercek_veri = pytest.mark.skipif(
@@ -12,23 +12,23 @@ gercek_veri = pytest.mark.skipif(
 )
 
 
-def _docx(tmp_path, paragraflar, tablo_satirlari=()):
-    p = "".join(f"<w:p><w:r><w:t>{t}</w:t></w:r></w:p>" for t in paragraflar)
+def _docx(tmp_path, paragraphs, tablo_satirlari=()):
+    p = "".join(f"<w:p><w:r><w:t>{t}</w:t></w:r></w:p>" for t in paragraphs)
     tr = "".join(
         "<w:tr>"
-        + "".join(f"<w:tc><w:p><w:r><w:t>{h}</w:t></w:r></w:p></w:tc>" for h in satir)
+        + "".join(f"<w:tc><w:p><w:r><w:t>{h}</w:t></w:r></w:p></w:tc>" for h in row)
         + "</w:tr>"
-        for satir in tablo_satirlari
+        for row in tablo_satirlari
     )
-    govde = f"<w:body><w:tbl>{tr}</w:tbl>{p}</w:body>"
-    yol = tmp_path / "e.docx"
-    with zipfile.ZipFile(yol, "w") as z:
-        z.writestr("word/document.xml", f"<w:document {_W}>{govde}</w:document>")
-    return yol
+    body = f"<w:body><w:tbl>{tr}</w:tbl>{p}</w:body>"
+    path = tmp_path / "e.docx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("word/document.xml", f"<w:document {_W}>{body}</w:document>")
+    return path
 
 
-def _oku(tmp_path, paragraflar, satirlar=()):
-    return oku(_docx(tmp_path, paragraflar, satirlar), date(2026, 9, 5))
+def _oku(tmp_path, paragraphs, rows=()):
+    return read(_docx(tmp_path, paragraphs, rows), date(2026, 9, 5))
 
 
 def test_oku_numaradan_sonra_bosluk_olmayan_satir_dugum_olur(tmp_path):
@@ -56,9 +56,9 @@ def test_oku_yildiz_icd_parantezindeki_yildizi_saymaz(tmp_path):
 
 def test_oku_hastalik_ve_yaprak_ata_icd_sinden_gelir(tmp_path):
     t = _oku(tmp_path, ["1. Tüberküloz (A15-A19)", "1.1. Morfozinamid", "1- Bu liste"])
-    ata, yaprak = t.dugumler
+    ata, leaf = t.dugumler
     assert (ata.yaprak, ata.hastalik, ata.icd) == (False, "1", ["A15-A19"])
-    assert (yaprak.yaprak, yaprak.hastalik) == (True, "1")
+    assert (leaf.yaprak, leaf.hastalik) == (True, "1")
 
 
 def test_oku_k66_8_2_yapraklari_8_1_kan_hastaliklari_icd_birlesimini_alir(tmp_path):
@@ -119,20 +119,20 @@ def test_oku_icd_satiri_isaret_atar_bos_satiri_atlar(tmp_path):
 
 @gercek_veri
 def test_oku_gercek_ek4d_levofloksasin_ve_moksifloksasin_dugumleri_var():
-    adlar = {d.ad for d in oku(EK4D_DOCX, date(2026, 9, 5)).dugumler}
-    assert {"Levofloksasin", "Moksifloksasin"} <= adlar
+    names = {d.ad for d in read(EK4D_DOCX, date(2026, 9, 5)).dugumler}
+    assert {"Levofloksasin", "Moksifloksasin"} <= names
 
 
 @gercek_veri
 def test_oku_gercek_ek4d_sayilar_degismez():
-    t = oku(EK4D_DOCX, date(2026, 9, 5))
-    yapraklar = [d for d in t.dugumler if d.yaprak]
-    assert (len(t.satirlar), len(t.dugumler), len(yapraklar)) == (2535, 859, 708)
-    assert sum(d.yildiz for d in yapraklar) == 234
+    t = read(EK4D_DOCX, date(2026, 9, 5))
+    leaves = [d for d in t.dugumler if d.yaprak]
+    assert (len(t.satirlar), len(t.dugumler), len(leaves)) == (2535, 859, 708)
+    assert sum(d.yildiz for d in leaves) == 234
 
 
 @pytest.mark.parametrize(
-    ("ham", "beklenen"),
+    ("raw", "beklenen"),
     [
         ("C00- C97", "C00-C97"),
         ("I65 - I70", "I65-I70"),
@@ -147,8 +147,8 @@ def test_oku_gercek_ek4d_sayilar_degismez():
         ("G30 ve alt kodlarında endikasyon uyumu aranacaktır.", None),
     ],
 )
-def test_icd_normallestir_mekanik_duzeltir_kod_degilse_none(ham, beklenen):
-    assert icd_normallestir(ham) == beklenen
+def test_icd_normallestir_mekanik_duzeltir_kod_degilse_none(raw, beklenen):
+    assert icd_normalize(raw) == beklenen
 
 
 def test_oku_degisiklik_notu_adi_bosaltmaz(tmp_path):
@@ -169,7 +169,7 @@ def test_oku_kod_olmayan_parantez_icd_hamda_kalir(tmp_path):
 
 @gercek_veri
 def test_oku_gercek_ek4d_ad_bos_degil_icd_kodlari_gecerli():
-    t = oku(EK4D_DOCX, date(2026, 9, 5))
+    t = read(EK4D_DOCX, date(2026, 9, 5))
     assert all(d.ad for d in t.dugumler)
     assert sum(len(d.icd_ham) for d in t.dugumler) == 8
     assert [s.icd_ham for s in t.satirlar if s.icd is None] == [

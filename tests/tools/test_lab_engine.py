@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.tools.lab_engine import ckd_epi_2021, cockcroft_gault, kreatinin_mg_dl
+from rxlab.tools.lab_engine import ckd_epi_2021, cockcroft_gault, creatinine_mg_dl
 
 # Why: fikstür pilots/pilot/p13_secilen.json'dan salt kopya (tez P13); pilot eGFR'yi
 # yuvarlanmış kre_mg ile hesaplar, bu yüzden test aynı girdiyi kullanır.
@@ -15,29 +15,29 @@ P13 = json.loads(
 
 
 def test_kreatinin_mg_dl_umol_88_4_bir_mg_dl_eder():
-    assert kreatinin_mg_dl(88.4, "µmol/L") == pytest.approx(1.0)
+    assert creatinine_mg_dl(88.4, "µmol/L") == pytest.approx(1.0)
 
 
 def test_kreatinin_mg_dl_mikro_yunanca_mu_ile_de_cevrilir():
-    assert kreatinin_mg_dl(88.4, "μmol/L") == pytest.approx(1.0)
+    assert creatinine_mg_dl(88.4, "μmol/L") == pytest.approx(1.0)
 
 
 def test_kreatinin_mg_dl_birimsiz_deger_mg_dl_varsayilir():
-    assert kreatinin_mg_dl(1.9, None) == 1.9
+    assert creatinine_mg_dl(1.9, None) == 1.9
 
 
-@pytest.mark.parametrize("deger", [0.2, 1.8, 20.0])
-def test_kreatinin_mg_dl_birimsiz_0_2_ile_20_arasi_dahil_mg_dl_sayilir_k68(deger):
-    assert kreatinin_mg_dl(deger, None) == deger
+@pytest.mark.parametrize("value", [0.2, 1.8, 20.0])
+def test_kreatinin_mg_dl_birimsiz_0_2_ile_20_arasi_dahil_mg_dl_sayilir_k68(value):
+    assert creatinine_mg_dl(value, None) == value
 
 
-@pytest.mark.parametrize("deger", [0.1, 110.0])
-def test_kreatinin_mg_dl_birimsiz_aralik_disi_birim_belirsiz_none_k68(deger):
-    assert kreatinin_mg_dl(deger, None) is None
+@pytest.mark.parametrize("value", [0.1, 110.0])
+def test_kreatinin_mg_dl_birimsiz_aralik_disi_birim_belirsiz_none_k68(value):
+    assert creatinine_mg_dl(value, None) is None
 
 
 def test_kreatinin_mg_dl_umol_birimli_110_cevrilir_k68():
-    assert kreatinin_mg_dl(110.0, "µmol/L") == pytest.approx(110 / 88.4)
+    assert creatinine_mg_dl(110.0, "µmol/L") == pytest.approx(110 / 88.4)
 
 
 def test_ckd_epi_2021_tez_t2_68_y_kadin_kre_2_1_25_19():
@@ -66,7 +66,7 @@ def test_cockcroft_gault_kadin_erkegin_085_katidir():
     "vaka", P13, ids=lambda v: f"{v['yas']}{v['cinsiyet']}-{v['kre_v']}"
 )
 def test_p13_vakasi_pilotla_ayni_egfr_verir(vaka):
-    mg = kreatinin_mg_dl(vaka["kre_v"], vaka["kre_b"])
+    mg = creatinine_mg_dl(vaka["kre_v"], vaka["kre_b"])
     assert mg == pytest.approx(vaka["kre_mg"], abs=0.01)
     assert (
         round(ckd_epi_2021(vaka["kre_mg"], vaka["yas"], vaka["cinsiyet"]), 1)
@@ -74,7 +74,7 @@ def test_p13_vakasi_pilotla_ayni_egfr_verir(vaka):
     )
 
 
-@pytest.mark.parametrize("birim", ["mmol/L", "umol/L", "mg/dl"])
-def test_kreatinin_mg_dl_bilinmeyen_birim_value_error_verir(birim):
-    with pytest.raises(ValueError, match=birim):
-        kreatinin_mg_dl(1.0, birim)
+@pytest.mark.parametrize("unit", ["mmol/L", "umol/L", "mg/dl"])
+def test_kreatinin_mg_dl_bilinmeyen_birim_value_error_verir(unit):
+    with pytest.raises(ValueError, match=unit):
+        creatinine_mg_dl(1.0, unit)

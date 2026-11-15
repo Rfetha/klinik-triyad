@@ -20,21 +20,21 @@ SOR_ORNEGI = (
 
 
 def test_karar_tez_cok_bulgulu_ornegi_ayristirilir():
-    karar = parse_decision(TEZ_COKLU)
-    assert karar.aksiyon is DecisionLabel.DOZ_DUZELT
-    assert karar.gerekce.startswith("KÜB §4.2")
-    assert (karar.lab, karar.eksik, karar.dusunme) == ("", "", None)
+    verdict = parse_decision(TEZ_COKLU)
+    assert verdict.aksiyon is DecisionLabel.DOZ_DUZELT
+    assert verdict.gerekce.startswith("KÜB §4.2")
+    assert (verdict.lab, verdict.eksik, verdict.dusunme) == ("", "", None)
 
 
 def test_karar_dusunme_ve_eksik_alan_ayristirilir():
-    karar = parse_decision(SOR_ORNEGI)
-    assert karar.aksiyon is DecisionLabel.SOR
-    assert karar.eksik == "kilo"
-    assert karar.dusunme == "Kilo yok; CrCl 24-71 bant sınırını aşıyor."
+    verdict = parse_decision(SOR_ORNEGI)
+    assert verdict.aksiyon is DecisionLabel.SOR
+    assert verdict.eksik == "kilo"
+    assert verdict.dusunme == "Kilo yok; CrCl 24-71 bant sınırını aşıyor."
 
 
 @pytest.mark.parametrize(
-    ("metin", "tur"),
+    ("text", "tur"),
     [
         (SOR_ORNEGI.replace("\n[EKSİK: kilo]", ""), "EKSIK_GEREKLI"),
         ("[AKSIYON: ONAY]\n[GEREKÇE: x]", "AKSIYON_GECERSIZ"),
@@ -45,7 +45,7 @@ def test_karar_dusunme_ve_eksik_alan_ayristirilir():
         ("[AKSIYON: ONAYLA]\n[GEREKÇE: ]", "GEREKCE_BOS"),
     ],
 )
-def test_karar_bicim_hatasi_turuyle_reddedilir(metin, tur):
+def test_karar_bicim_hatasi_turuyle_reddedilir(text, tur):
     with pytest.raises(FormatError) as hata:
-        parse_decision(metin)
+        parse_decision(text)
     assert hata.value.tur == tur
