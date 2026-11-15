@@ -2,11 +2,24 @@
 
 Kaynak: `docs/pano/`, `docs/plan/2026-11-12-kart-1.5-1.4-ortak.md`, `docs/kararlar.md` (K97'ye kadar). Dönemler pano README'sinden; tezde olmayan tarih ve saat yazılmadı. Durak = işi bırak, sade özet, kullanıcı "devam" der.
 
+## BUGÜN (hedef: tek toplu ilaç JSON'u hazır; sonra DUR)
+
+| Sıra | İş | Çıktı / kabul | Durak |
+|---|---|---|---|
+| B1 | Ad envanteri ajanı bitsin (çalışıyor); eşleme listesini kullanıcıya AskUserQuestion ile parça parça onaylat (dosya, alan, karar etiketi) | onaylı eşleme listesi | |
+| B2 | K89 yarım işi (commit'siz birleşik dosya, `taban.py`, şema; 3 commit `6f7833f` `9739fe8` `532fa13`) bitir: birleşik dosya `data/` altında, 4 kaynak `rules/archive/` altında, tek komutla üretim, `taban` yalnız birleşik dosyayı okur, `onaysiz_tutarsiz_mi` / `denetim_disi_mi` eski yolla 7.987 üründe birebir | **TOPLU İLAÇ JSON HAZIR**: 7.987 satır, sayılar `ilac_tutarlilik` ile eşit (tutarlı 4.873, tutarsız 391, belirsiz 143, denetim dışı 345, denetlenmedi 2.164), pytest ve ruff temiz | |
+| B3 | Bağımsız inceleme (ayrı sonnet) K89 için; bulgular düzeltilir | Kritik 0 | |
+| B4 | K97 yeniden adlandırma, katman katman: A klasör/dosya (`git mv`), B modül/Python, C JSON anahtarı/etiket + `docs/thesis/mapping.md`; JSON yeniden üretilir, davranış karşılaştırma testi | aynı vakalarda aynı karar; pytest, ruff temiz | |
+| B5 | Bağımsız inceleme (kalan Türkçe ad taraması, atıf bütünlüğü); belgeler yeni adlarla (CLAUDE.md harita, README, pano, plan, günlük, kararlar) | `grep` Türkçe ad yok | |
+| B6 | Push (onayla) | | **DURAK: bugün biter** |
+
+## BUGÜNDEN SONRA (kullanıcı "devam" dedikçe)
+
 | Sıra | İş | Bağlı olduğu | Durak |
 |---|---|---|---|
-| 1 | İngilizce ad envanteri, kullanıcı onayı, yeniden adlandırma (A klasör/dosya, B modül/Python, C JSON anahtarı/etiket, mapping.md) + K89 birleşik dosya (`data/`, archive kaynak, taban okur) | K96, K97 | |
-| 2 | Test, ruff, bağımsız inceleme, kalan Türkçe ad taraması; belgeler (CLAUDE.md harita, README, pano, plan, günlük, kararlar) yeni adlarla | 1 | |
-| 3 | Push (onayla) | 2 | **DURAK: şimdiki çalışma biter** |
+| 1 | (bugün, B1-B5) İngilizce ad envanteri, kullanıcı onayı, yeniden adlandırma (A klasör/dosya, B modül/Python, C JSON anahtarı/etiket, mapping.md) + K89 birleşik dosya (`data/`, archive kaynak, taban okur) | K96, K97 | |
+| 2 | (bugün) Test, ruff, bağımsız inceleme, kalan Türkçe ad taraması; belgeler (CLAUDE.md harita, README, pano, plan, günlük, kararlar) yeni adlarla | 1 | |
+| 3 | (bugün, B6) Push (onayla) | 2 | **DURAK** |
 | 4 | K86 (Task 2.10, pano 1.1.n): etkeni boş 1.208 + 119 ilaç adı belirsiz; kanıt alıntılı, parça parça onay; kapsamı yeniden ölç | 3 | |
 | 5 | Kart 1.7 pano durumu güncelle; 1.1.h (poliklinikte sık etkenler için kural sayısı raporu) | 4 | |
 | 6 | Faz 4 / Kart 1.8: 4.1 → 4.2 ∥ 4.3 → 4.4 (not üreticisi, ek yazımlar, etiketleyici); 20 notu ajan okur, 5'ini kullanıcı görür; token ölçümü llama-server; 4.5 (600/400 veri) KÜB onaylarını bekler; üreticide kültür + zor vakada I kategorisi | 4 (birleşik dosya) | **DURAK B** |
