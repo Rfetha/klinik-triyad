@@ -14,6 +14,8 @@ KOK = Path(__file__).resolve().parents[2]
 
 ZORUNLU = (
     "ilac_kimlik.json", "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
+    "eucast.json", "eucast_ad_esleme.json", "spektrum_tablosu.json",
+    "beklenen_direnc_elle.json",
 )  # fmt: skip
 ORNEK_KUB = KOK / "sema" / "ornekler" / "kub.metformin.json"
 ORNEK_SINIF = KOK / "sema" / "ornekler" / "sinif_etken.ornek.json"

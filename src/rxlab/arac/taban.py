@@ -7,16 +7,21 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from rxlab.metin import normalize_ad
+from rxlab.sozlesme.beklenen_direnc import BeklenenDirencTablosu
 from rxlab.sozlesme.ek4d import Ek4dTablosu
 from rxlab.sozlesme.ek4d_atc import Ek4dAtcTablosu
 from rxlab.sozlesme.ek4e import Ek4eTablosu
+from rxlab.sozlesme.eucast import EucastTablosu
+from rxlab.sozlesme.eucast_ad_esleme import AdEslemeTablosu
 from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme, IlacDuzeltmeTablosu
 from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
 from rxlab.sozlesme.ilac_tutarlilik import IlacTutarlilikTablosu
 from rxlab.sozlesme.kub import KubKurali, KubTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
+from rxlab.sozlesme.okuma import Okuma
 from rxlab.sozlesme.ozarda import OzardaTablosu
 from rxlab.sozlesme.sinif_etken import SinifEtkenTablosu
+from rxlab.sozlesme.spektrum import SpektrumTablosu
 
 _BOS_DUZELTME = IlacDuzeltmeTablosu(
     ust=TabloUstVeri(
@@ -41,6 +46,10 @@ class KuralTabani:
     sinif_etken: SinifEtkenTablosu
     ilac_duzeltme: IlacDuzeltmeTablosu
     ilac_tutarlilik: IlacTutarlilikTablosu | None  # None = denetim dosyası yok
+    eucast: EucastTablosu
+    eucast_ad_esleme: AdEslemeTablosu
+    spektrum: SpektrumTablosu
+    beklenen_direnc: BeklenenDirencTablosu
     _kub_indeks: dict[str, KubKurali] = field(init=False, repr=False, compare=False)
     _duzeltme_indeks: dict[int, IlacDuzeltme] = field(
         init=False, repr=False, compare=False
@@ -99,6 +108,14 @@ class KuralTabani:
             ilac_tutarlilik=istege_bagli(
                 IlacTutarlilikTablosu, kural_dizini / "ilac_tutarlilik.json", None
             ),
+            eucast=oku(EucastTablosu, kural_dizini / "eucast.json"),
+            eucast_ad_esleme=oku(
+                AdEslemeTablosu, kural_dizini / "eucast_ad_esleme.json"
+            ),
+            spektrum=oku(SpektrumTablosu, kural_dizini / "spektrum_tablosu.json"),
+            beklenen_direnc=oku(
+                BeklenenDirencTablosu, kural_dizini / "beklenen_direnc_elle.json"
+            ),
         )
 
     def ust_veriler(self) -> list[TabloUstVeri]:
@@ -108,6 +125,15 @@ class KuralTabani:
                 self.ilac_kimlik, self.ek4d, self.ek4d_atc, self.ek4e, self.ozarda, self.kub,
             )
         ]  # fmt: skip
+
+    def okuma_ust_veriler(self, okuma: Okuma) -> list[TabloUstVeri]:
+        """Okumanın dayandığı tablolar: antibiyogram tabloları yalnız kültür varsa sayılır (K52, K40)."""
+        if not okuma.kultur:
+            return self.ust_veriler()
+        antibiyogram = (
+            self.eucast, self.eucast_ad_esleme, self.spektrum, self.beklenen_direnc,
+        )  # fmt: skip
+        return [*self.ust_veriler(), *(t.ust for t in antibiyogram)]
 
     def kub_kurali(self, etken: str) -> KubKurali | None:
         """etken, normalize_ad edilmiş ad (Cozum.etkenler öğesi)."""

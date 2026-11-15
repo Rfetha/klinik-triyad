@@ -12,7 +12,11 @@ from rxlab.sozlesme.okuma import IlacOkumasi
 
 from .conftest import KOK
 
-ZORUNLU = ("ilac_kimlik.json", "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json")
+ZORUNLU = (
+    "ilac_kimlik.json", "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
+    "eucast.json", "eucast_ad_esleme.json", "spektrum_tablosu.json",
+    "beklenen_direnc_elle.json",
+)  # fmt: skip
 UST = {"kaynak": "test", "kural_surum_tarihi": "2026-11-14", "gecerlilik_son": None}
 # Gerçek ilaclardb satırı: A10BK01 (dapagliflozin) ATC'li ama etken alanı "Flurbiprofen" (K60 tutarsızlığı)
 FORZIGA_BARKOD = 8699786092730

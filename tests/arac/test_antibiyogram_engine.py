@@ -1,0 +1,184 @@
+"""Antibiyogram motoru (Kart 1.2.i, K40): kültür S/I/R ya da MIC → EUCAST yorumu ve bulgu.
+
+Etken adı farkı yok: tez satırları gerçek kimlik tablosuyla çözülür (siprofloksasin J01MA02,
+nitrofurantoin J01XE01). EUCAST v16.1 Enterobacterales: nitrofurantoin E. coli S ≤ 64, R > 64
+(xlsx satır 151, kaynaktan doğrulandı).
+"""
+
+from datetime import date
+
+from rxlab.arac.antibiyogram_engine import antibiyogram_bulgulari
+from rxlab.arac.arac_cikti import calistir
+from rxlab.dogrulayici import karar_ver
+from rxlab.sozlesme.etiketler import Eylem, KararEtiketi, KontrolTuru
+from rxlab.sozlesme.okuma import AntibiyogramSonucu, KulturSonucu
+
+CIPRO = ("Siprofloksasin", 500, 2)
+NITRO = ("Nitrofurantoin", 100, 2)
+
+
+def _kultur(*sonuclar, etken="E. coli"):
+    """sonuclar: (antibiyotik, S/I/R ya da None, mic ya da None)."""
+    return [
+        KulturSonucu(
+            etken=etken,
+            numune="idrar",
+            antibiyogram=[
+                AntibiyogramSonucu(antibiyotik=a, sonuc=s, mic=m)
+                for a, s, m in sonuclar
+            ],
+        )
+    ]
+
+
+def _calistir_motor(taban, okuma_yap, ilaclar, kultur):
+    okuma = okuma_yap(ilaclar, kultur=kultur)
+    cozumler = [c for c in _cozumler(taban, okuma)]
+    return antibiyogram_bulgulari(taban, okuma, cozumler)
+
+
+def _cozumler(taban, okuma):
+    from rxlab.arac.kimlik import KimlikCozucu
+
+    cozucu = KimlikCozucu(taban)
+    return [cozucu.coz(i) for i in okuma.ilaclar]
+
+
+def test_antibiyogram_kultur_yok_yorum_ve_bulgu_yok(taban, okuma_yap):
+    assert _calistir_motor(taban, okuma_yap, [CIPRO], None) == ([], [])
+
+
+def test_antibiyogram_direncli_r_kontrendikasyon(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO],
+        _kultur(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
+    )  # fmt: skip
+    assert [(y.kategori, y.kaynak) for y in yorumlar] == [("R", "kultur")]
+    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+    assert bulgular[0].kontrol is KontrolTuru.ANTIBIYOGRAM
+
+
+def test_antibiyogram_i_kategorisi_doz_siniri_bulgusu_karar_doz_duzelt(
+    taban, okuma_yap
+):
+    # Zincir kilidi: bulgu tarafında DOZ_SINIRI, doğrulayıcıda DOZ_DÜZELT (tez: I → DOZ_DÜZELT)
+    _, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO], _kultur(("siprofloksasin", "I", None))
+    )
+    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.DOZ_SINIRI]]
+    assert karar_ver(bulgular).etiket is KararEtiketi.DOZ_DUZELT
+
+
+def test_antibiyogram_en_dar_ilac_s_bulgu_yok(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [NITRO],
+        _kultur(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
+    )  # fmt: skip
+    assert bulgular == []
+    assert [(y.antibiyotik, y.kategori, y.daha_dar_duyarli) for y in yorumlar] == [
+        ("nitrofurantoin", "S", [])
+    ]
+
+
+def test_antibiyogram_s_ve_daha_dar_da_s_uyar_de_eskalasyon(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO],
+        _kultur(("siprofloksasin", "S", None), ("nitrofurantoin", "S", None)),
+    )  # fmt: skip
+    assert yorumlar[0].daha_dar_duyarli == ["nitrofurantoin"]
+    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.UYAR]]
+
+
+def test_antibiyogram_s_ve_daha_dar_r_bulgu_yok(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO],
+        _kultur(("siprofloksasin", "S", None), ("nitrofurantoin", "R", None)),
+    )  # fmt: skip
+    assert yorumlar[0].daha_dar_duyarli == [] and bulgular == []
+
+
+def test_antibiyogram_kulturde_yok_test_edilmedi_ve_belirsiz_kume(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO], _kultur(("nitrofurantoin", "S", None))
+    )
+    assert [(y.kategori, y.kaynak) for y in yorumlar] == [(None, "test_edilmedi")]
+    (b,) = bulgular
+    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON, Eylem.DOZ_SINIRI, Eylem.UYAR]
+    assert b.eksik_alanlar == ["kultur"]
+    assert karar_ver(bulgular).etiket is KararEtiketi.SOR
+
+
+def test_antibiyogram_yalniz_mic_eucast_siniriyla_s(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [NITRO], _kultur(("nitrofurantoin", None, 32.0))
+    )
+    (y,) = yorumlar
+    assert (y.kategori, y.kaynak, y.mic, y.s_en_fazla, y.r_den_buyuk) == (
+        "S", "mic", 32.0, 64.0, 64.0,
+    )  # fmt: skip
+    assert bulgular == []
+
+
+def test_antibiyogram_yalniz_mic_sinirin_ustu_r_kontrendikasyon(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [NITRO], _kultur(("nitrofurantoin", None, 128.0))
+    )
+    assert yorumlar[0].kategori == "R"
+    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+
+
+def test_antibiyogram_yazili_kategori_mic_ten_ustundur(taban, okuma_yap):
+    yorumlar, _ = _calistir_motor(
+        taban, okuma_yap, [NITRO], _kultur(("nitrofurantoin", "S", 128.0))
+    )
+    assert (yorumlar[0].kategori, yorumlar[0].kaynak) == ("S", "kultur")
+
+
+def test_antibiyogram_beklenen_direnc_kulturde_s_yazsa_da_r(taban, okuma_yap):
+    # EUCAST ERP v1.2: Proteus mirabilis nitrofurantoine doğal dirençli
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [NITRO],
+        _kultur(("nitrofurantoin", "S", None), etken="Proteus mirabilis"),
+    )  # fmt: skip
+    assert [(y.kategori, y.kaynak) for y in yorumlar] == [("R", "beklenen_direnc")]
+    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+
+
+def test_antibiyogram_bilinmeyen_etken_yazili_kategoriyle_calisir(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO],
+        _kultur(("siprofloksasin", "R", None), etken="Citrobacter freundii"),
+    )  # fmt: skip
+    assert yorumlar[0].etken == "Citrobacter freundii"
+    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+
+
+def test_antibiyogram_antibiyotik_olmayan_ilac_yok_sayilir(taban, okuma_yap):
+    assert _calistir_motor(
+        taban, okuma_yap, [("Glifor", 1000, 2)], _kultur(("siprofloksasin", "R", None))
+    ) == ([], [])
+
+
+def test_calistir_kulturlu_okuma_yorumlari_ve_kaynaklari_doldurur(taban, okuma_yap):
+    o = okuma_yap(
+        [CIPRO], kultur=_kultur(("siprofloksasin", "R", None)),
+        recete_tarihi=date(2026, 11, 1),
+    )  # fmt: skip
+    c = calistir(o, taban)
+    assert [y.kategori for y in c.eucast_yorumlari] == ["R"]
+    assert {"eucast", "eucast_ad_esleme", "spektrum_tablosu", "beklenen_direnc"} <= {
+        u.tablo for u in c.kural_surumleri
+    }
+
+
+def test_calistir_eucast_gecerlilik_sonrasi_recete_kapsam_disi_yalniz_kulturluyse(
+    taban, okuma_yap
+):
+    kultur = _kultur(("siprofloksasin", "R", None))
+    kulturlu = calistir(
+        okuma_yap([CIPRO], kultur=kultur, recete_tarihi=date(2027, 1, 1)), taban
+    )
+    kultursuz = calistir(okuma_yap([CIPRO], recete_tarihi=date(2027, 1, 1)), taban)
+    kapsam = lambda c: [b.kural for b in c.bulgular if b.kontrol is KontrolTuru.KAPSAM]
+    assert any("eucast" in k for k in kapsam(kulturlu))
+    assert not any("eucast" in k for k in kapsam(kultursuz))

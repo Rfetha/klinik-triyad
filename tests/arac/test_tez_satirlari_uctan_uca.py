@@ -14,7 +14,7 @@ from rxlab.arac.arac_cikti import calistir
 from rxlab.dogrulayici import karar_ver
 from rxlab.sozlesme.ek4e import Ek4eSatiri, Ek4eTablosu
 from rxlab.sozlesme.etiketler import Eylem, KararEtiketi, KontrolTuru
-from rxlab.sozlesme.okuma import LabSonucu
+from rxlab.sozlesme.okuma import AntibiyogramSonucu, KulturSonucu, LabSonucu
 
 K = KararEtiketi
 T = KontrolTuru
@@ -177,6 +177,62 @@ def test_t2_na_dusuk_isaret_var_lab_bulgusu_yok(taban, okuma_yap):
     assert [i.durum for i in c.lab_isaretleri] == ["DUSUK"]
     assert _bulgular(c, T.LAB) == []
     assert karar_ver(c.bulgular).etiket is K.ONAYLA
+
+
+def _antibiyogram_okuma(okuma_yap, ilac, *sonuclar):
+    # Plandan sapma: karar yalnız ANTIBIYOGRAM bulgularından verilir (_karar); fikstürde
+    # siprofloksasin KÜB'ü yok, BOBREK KURAL_EKSIK ve EK4D tani_icd10 eksiği sonucu bulandırır.
+    # recete_tarihi: EUCAST tablosunun geçerlilik sonu (2026-12-31) K52 ile denetlenir
+    kultur = KulturSonucu(
+        etken="E. coli", numune="idrar",
+        antibiyogram=[
+            AntibiyogramSonucu(antibiyotik=a, sonuc=s, mic=None) for a, s in sonuclar
+        ],
+    )  # fmt: skip
+    return okuma_yap([ilac], kultur=[kultur], recete_tarihi=date(2026, 11, 1))
+
+
+def _karar(cikti):
+    return karar_ver(_bulgular(cikti, T.ANTIBIYOGRAM))
+
+
+def test_t2_antibiyogram_cipro_r_kontrendikasyon(taban, okuma_yap):
+    o = _antibiyogram_okuma(
+        okuma_yap,
+        ("Siprofloksasin", 500, 2),
+        ("siprofloksasin", "R"),
+        ("nitrofurantoin", "S"),
+    )
+    c = calistir(o, taban)
+    assert _karar(c).etiket is K.KONTRENDIKASYON
+    assert [b.eylem_kumesi for b in _bulgular(c, T.ANTIBIYOGRAM)] == [
+        [Eylem.KONTRENDIKASYON]
+    ]
+
+
+def test_t2_antibiyogram_cipro_i_doz_duzelt(taban, okuma_yap):
+    o = _antibiyogram_okuma(
+        okuma_yap, ("Siprofloksasin", 500, 2), ("siprofloksasin", "I")
+    )
+    assert _karar(calistir(o, taban)).etiket is K.DOZ_DUZELT
+
+
+def test_t2_antibiyogram_cipro_s_nitrofurantoin_s_uyar(taban, okuma_yap):
+    o = _antibiyogram_okuma(
+        okuma_yap,
+        ("Siprofloksasin", 500, 2),
+        ("siprofloksasin", "S"),
+        ("nitrofurantoin", "S"),
+    )
+    assert _karar(calistir(o, taban)).etiket is K.UYAR
+
+
+def test_t2_antibiyogram_cipro_test_edilmemis_sor_kultur_eksik(taban, okuma_yap):
+    o = _antibiyogram_okuma(
+        okuma_yap, ("Siprofloksasin", 500, 2), ("nitrofurantoin", "S")
+    )
+    k = _karar(calistir(o, taban))
+    assert (k.etiket, k.eksik) == (K.SOR, ("kultur",))
 
 
 # --- T3 ---

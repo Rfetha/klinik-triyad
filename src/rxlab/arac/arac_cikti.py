@@ -1,6 +1,7 @@
 """Araç katmanının tek giriş noktası: okuma → araç çıktısı (K26: karar yok)."""
 
 from rxlab.arac import kural_engine as ke
+from rxlab.arac.antibiyogram_engine import antibiyogram_bulgulari
 from rxlab.arac.degismezlik import bobrek_araliklari, bobrek_olcusu
 from rxlab.arac.kapsam import kapsam_bulgulari
 from rxlab.arac.kimlik import KimlikCozucu
@@ -12,11 +13,12 @@ from rxlab.sozlesme.okuma import Okuma
 
 def calistir(okuma: Okuma, taban: KuralTabani) -> AracCiktisi:
     """Saf ve deterministik. Sıra: KAPSAM, KIMLIK, BOBREK, LAB, MUKERRER, ETKILESIM, GEBELIK,
-    ALERJI, EK4D, EK4E, SKOR."""
+    ALERJI, ANTIBIYOGRAM, EK4D, EK4E, SKOR."""
     cozucu = KimlikCozucu(taban)
     cozumler = [cozucu.coz(i) for i in okuma.ilaclar]
     aralik = bobrek_araliklari(okuma)
     skorlar, skor_b = skor_bulgulari(okuma, cozumler)
+    eucast_yorumlari, antibiyogram_b = antibiyogram_bulgulari(taban, okuma, cozumler)
     bulgular = [
         *kapsam_bulgulari(okuma, taban),
         *(b for c in cozumler for b in c.bulgular),
@@ -26,6 +28,7 @@ def calistir(okuma: Okuma, taban: KuralTabani) -> AracCiktisi:
         *ke.etkilesim_bulgulari(taban, cozumler),
         *ke.gebelik_bulgulari(taban, okuma, cozumler),
         *ke.alerji_bulgulari(taban, okuma, cozumler),
+        *antibiyogram_b,
         *ke.ek4d_bulgulari(taban, okuma, cozumler),
         *ke.ek4e_bulgulari(taban, okuma, cozumler),
         *skor_b,
@@ -37,5 +40,6 @@ def calistir(okuma: Okuma, taban: KuralTabani) -> AracCiktisi:
         skorlar=skorlar,
         bulgular=bulgular,
         celiskiler=ke.etkilesim_celiskileri(taban, cozumler),
-        kural_surumleri=taban.ust_veriler(),
+        eucast_yorumlari=eucast_yorumlari,
+        kural_surumleri=taban.okuma_ust_veriler(okuma),
     )
