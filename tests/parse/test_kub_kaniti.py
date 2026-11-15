@@ -420,3 +420,17 @@ def test_denetle_kardes_esit_tutarli_urun_kaydedilir(ortam):
     t = denetle(kimlik, {"adlar": {"C07AB99": "foomolol"}}, liste, kub=_kaynak(ortam))
     assert t.sayim["tutarli"] == 1
     assert t.kub_sonuclari[0].kub.kardes is True
+
+
+def test_denetle_atc_7_karakter_degil_kub_kanit_disi_urunu_denetim_disi_yapar(ortam):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol kuru ekstresi 5 mg"), "u1")
+    liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
+    kimlik = _kimlik(
+        (1, "FOO 5 MG TABLET", "C07", ["Foomolol"]),
+        (2, "BAR 5 MG TABLET", "C07", ["Foomolol"]),
+    )
+    t = denetle(kimlik, {"adlar": {}}, liste, kub=_kaynak(ortam))
+    assert t.kub_sonuclari[0].kub.durum == "kanit_disi"
+    assert (t.sayim["denetim_disi"], t.sayim["denetlenmedi"]) == (1, 1)
+    assert t.denetim_disi[0].neden == "kub_kanit_disi"

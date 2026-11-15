@@ -561,6 +561,9 @@ def _titck_etkenler(ad: str, indeks: dict | None) -> tuple[list[str], str]:
     return re.split(r"\s*[+/;]\s*", eslesme[0]), eslesme[1]
 
 
+# K79: ilaç değil (tanı/yardımcı madde); ATC'si 7 karakter olmasa da denetim dışı
+ILAC_OLMAYAN_ATC = frozenset(["V07AY", "V04CL"])
+
 # KÜB eşitliği bu sınıflardaki ürünü "kub_etken" yapar (K64, K71: etken doğrulanır, ATC doğrulanmaz);
 # tutarsız ürünlerde yalnız kanıt eklenir
 _KUB_ILE_DOGRULANABILIR = ("belirsiz", "denetim_disi", "denetlenmedi")
@@ -577,6 +580,7 @@ def denetle(
     adlar = who["adlar"]
     indeks = titck_indeksi(titck_liste)
     sozluk = madde_sozlugu(adlar)
+    grup_adlari = who.get("grup_adlari", {})
     sayim = dict.fromkeys(
         (
             "tutarli",
@@ -605,7 +609,15 @@ def denetle(
             red = "who_adi_yok"
         else:
             red = None
-        if red:
+        if red == "atc_7_karakter_degil" and u["atc"] in ILAC_OLMAYAN_ATC:
+            sinif, neden, kanit, titck, adim = (
+                "denetim_disi",
+                "ilac_degil",
+                "yok",
+                [],
+                "",
+            )
+        elif red:
             sinif, neden, kanit, titck, adim = "denetlenmedi", red, "yok", [], ""
         else:
             titck, adim = _titck_etkenler(u["ad"], indeks)
@@ -634,6 +646,14 @@ def denetle(
             elif kub_kanit.durum == "esit" and onceki in _KUB_ILE_DOGRULANABILIR:
                 kaydet = True
                 sinif, neden, kanit = "kub_etken", "", "kub"
+            elif (
+                red == "atc_7_karakter_degil"
+                and onceki == "denetlenmedi"
+                and kub_kanit.durum == "kanit_disi"
+            ):
+                # K79: KÜB etkeni karşılaştırılamaz (bitkisel, biyolojik, aşı)
+                kaydet = True
+                sinif, neden, kanit = "denetim_disi", "kub_kanit_disi", "kub"
             else:
                 kaydet = onceki == "denetlenmedi" and kub_kanit.durum != "ulasilamadi"
             if kaydet:
@@ -662,7 +682,7 @@ def denetle(
             liste[sinif].append(
                 UrunSonucu(
                     barkod=u["barkod"], ad=u["ad"], atc=u["atc"], etkenler=u["etkenler"],
-                    who_adi=adlar[u["atc"]], neden=neden, kanit=kanit, titck_etken=titck, titck_adim=adim,
+                    who_adi=adlar.get(u["atc"], grup_adlari.get(u["atc"], "")), neden=neden, kanit=kanit, titck_etken=titck, titck_adim=adim,
                     kub=kub_kanit,
                 )
             )  # fmt: skip
@@ -677,7 +697,7 @@ def denetle(
 
     return IlacTutarlilikTablosu(
         ust=ust,
-        atc_onerileri=atc_tamamla(kimlik, adlar, who.get("grup_adlari", {})),
+        atc_onerileri=atc_tamamla(kimlik, adlar, grup_adlari),
         sayim=sayim,
         denetlenmedi_nedenleri=nedenler,
         tutarli_kanit=tutarli_kanit,

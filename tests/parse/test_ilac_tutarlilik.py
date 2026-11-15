@@ -906,3 +906,12 @@ def test_kub_kaynagi_ayni_url_birden_cok_manifestte_cakismaz(tmp_path):
         )
     kaynak = KubKaynagi([tmp_path / "a.json", tmp_path / "b.json"], tmp_path)
     assert kaynak._dosya == {"u1": "d1.txt", "u2": "d2.txt"}
+
+
+def test_denetle_ilac_olmayan_atc_7_karakter_olmasa_da_denetim_disi():
+    u = lambda atc, b: {"barkod": b, "ad": "X", "atc": atc, "etkenler": ["y"]}
+    kimlik = {"urunler": [u("V07AY", 1), u("V04CL", 2), u("V07", 3)]}
+    t = denetle(kimlik, {"adlar": {}, "grup_adlari": {"V04CL": "tests"}}, [])
+    assert (t.sayim["denetim_disi"], t.sayim["denetlenmedi"]) == (2, 1)
+    assert {r.neden for r in t.denetim_disi} == {"ilac_degil"}
+    assert t.denetlenmedi_nedenleri == {"atc_7_karakter_degil": 1}
