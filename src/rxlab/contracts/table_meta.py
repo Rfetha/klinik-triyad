@@ -13,5 +13,5 @@ class TableMeta(Contract):
     kural_surum_tarihi: date
     gecerlilik_son: date | None
 
-    def is_valid_on(self, recete_tarihi: date) -> bool:
-        return self.gecerlilik_son is None or recete_tarihi <= self.gecerlilik_son
+    def is_valid_on(self, prescription_date: date) -> bool:
+        return self.gecerlilik_son is None or prescription_date <= self.gecerlilik_son

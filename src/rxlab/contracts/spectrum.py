@@ -24,9 +24,9 @@ class SpectrumTable(Contract):
     ust: TableMeta
     etkenler: list[OrganismSpectrum]
 
-    def narrower(self, etken: str, ilac: str) -> list[str]:
+    def narrower(self, organism: str, drug: str) -> list[str]:
         """`ilac`tan daha dar spektrumlu, sıralamada bilinen ilaçlar (dar → geniş)."""
         for e in self.etkenler:
-            if e.etken == etken and ilac in e.sira:
-                return e.sira[: e.sira.index(ilac)]
+            if e.etken == organism and drug in e.sira:
+                return e.sira[: e.sira.index(drug)]
         return []

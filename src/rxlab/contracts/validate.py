@@ -14,26 +14,26 @@ from jsonschema import Draft202012Validator
 from rxlab.contracts.generate_schemas import SCHEMA_DIR
 
 
-def errors(sema_adi: str, belge: Any) -> list[str]:
-    sema = json.loads(
-        (SCHEMA_DIR / f"{sema_adi}.schema.json").read_text(encoding="utf-8")
+def errors(schema_name: str, document: Any) -> list[str]:
+    schema = json.loads(
+        (SCHEMA_DIR / f"{schema_name}.schema.json").read_text(encoding="utf-8")
     )
-    dogrulayici = Draft202012Validator(sema)
+    validator = Draft202012Validator(schema)
     return [
         f"{'/'.join(map(str, h.absolute_path)) or '(kök)'}: {h.message}"
-        for h in dogrulayici.iter_errors(belge)
+        for h in validator.iter_errors(document)
     ]
 
 
 def main(argv: list[str] | None = None) -> int:
-    sema_adi, *dosyalar = argv if argv is not None else sys.argv[1:]
-    kotu = 0
-    for dosya in dosyalar:
-        belge = json.loads(Path(dosya).read_text(encoding="utf-8"))
-        for hata in errors(sema_adi, belge):
-            print(f"{dosya}: {hata}")
-            kotu += 1
-    return 1 if kotu else 0
+    schema_name, *files = argv if argv is not None else sys.argv[1:]
+    bad_count = 0
+    for file in files:
+        document = json.loads(Path(file).read_text(encoding="utf-8"))
+        for error in errors(schema_name, document):
+            print(f"{file}: {error}")
+            bad_count += 1
+    return 1 if bad_count else 0
 
 
 if __name__ == "__main__":

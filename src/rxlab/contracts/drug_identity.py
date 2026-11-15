@@ -85,7 +85,7 @@ class DrugIdentityTable(Contract):
     def _products_filled_and_barcode_unique(self) -> "DrugIdentityTable":
         if not self.urunler:
             raise ValueError("urunler boş olamaz")
-        barkodlar = [u.barkod for u in self.urunler]
-        if len(set(barkodlar)) != len(barkodlar):
+        barcodes = [u.barkod for u in self.urunler]
+        if len(set(barcodes)) != len(barcodes):
             raise ValueError("urunler içinde yinelenen barkod")
         return self

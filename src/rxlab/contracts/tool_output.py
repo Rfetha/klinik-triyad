@@ -22,8 +22,8 @@ class Range(Contract):
         return self
 
     @classmethod
-    def exact(cls, deger: float) -> "Range":
-        return cls(alt=deger, ust=deger)
+    def exact(cls, value: float) -> "Range":
+        return cls(alt=value, ust=value)
 
 
 class DrugIdentity(Contract):
@@ -130,5 +130,5 @@ class ToolOutput(Contract):
 REGULATORY_CHECKS = frozenset({CheckType.EK4D, CheckType.EK4E})
 
 
-def is_regulatory_finding(bulgu: Finding) -> bool:
-    return bulgu.kontrol in REGULATORY_CHECKS
+def is_regulatory_finding(finding: Finding) -> bool:
+    return finding.kontrol in REGULATORY_CHECKS

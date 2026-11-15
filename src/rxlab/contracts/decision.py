@@ -29,9 +29,9 @@ _REQUIRED = {"AKSIYON", "GEREKÇE"}
 
 
 class FormatError(ValueError):
-    def __init__(self, tur: FormatErrorKind, ayrinti: str):
-        super().__init__(f"{tur}: {ayrinti}")
-        self.tur = tur
+    def __init__(self, kind: FormatErrorKind, detail: str):
+        super().__init__(f"{kind}: {detail}")
+        self.tur = kind
 
 
 class DecisionOutput(Contract):
@@ -42,46 +42,46 @@ class DecisionOutput(Contract):
     eksik: str
 
 
-def parse_decision(metin: str) -> DecisionOutput:
+def parse_decision(text: str) -> DecisionOutput:
     """Model çıktısını ayrıştırır; biçim bozuksa FormatError (tür ödülde ayrı sayılır)."""
-    dusunme = None
-    govde = metin
-    if govde.lstrip().startswith("<think>"):
-        eslesme = _THINKING.match(govde)
-        if eslesme is None:
+    thinking = None
+    body = text
+    if body.lstrip().startswith("<think>"):
+        match = _THINKING.match(body)
+        if match is None:
             raise FormatError("DUSUNME_KAPANMADI", "</think> yok")
-        dusunme = eslesme["metin"].strip()
-        govde = govde[eslesme.end() :]
-    degerler: dict[str, str] = {}
-    sira = 0
-    for satir in (s.strip() for s in govde.strip().splitlines()):
-        if not satir:
+        thinking = match["metin"].strip()
+        body = body[match.end() :]
+    values: dict[str, str] = {}
+    position = 0
+    for line in (s.strip() for s in body.strip().splitlines()):
+        if not line:
             continue
-        eslesme = _LINE.match(satir)
-        if eslesme is None:
-            raise FormatError("SATIR_GECERSIZ", satir[:60])
-        ad = eslesme["ad"]
-        yeni_sira = _ORDER.index(ad)
-        if ad in degerler or yeni_sira < sira:
-            raise FormatError("SIRA_HATALI", ad)
-        sira = yeni_sira
-        degerler[ad] = eslesme["deger"].strip()
-    eksik_zorunlu = _REQUIRED - degerler.keys()
-    if eksik_zorunlu:
-        raise FormatError("SIRA_HATALI", f"eksik satır: {sorted(eksik_zorunlu)}")
+        match = _LINE.match(line)
+        if match is None:
+            raise FormatError("SATIR_GECERSIZ", line[:60])
+        name = match["ad"]
+        new_position = _ORDER.index(name)
+        if name in values or new_position < position:
+            raise FormatError("SIRA_HATALI", name)
+        position = new_position
+        values[name] = match["deger"].strip()
+    missing_required = _REQUIRED - values.keys()
+    if missing_required:
+        raise FormatError("SIRA_HATALI", f"eksik satır: {sorted(missing_required)}")
     try:
-        aksiyon = DecisionLabel(degerler["AKSIYON"])
+        decision = DecisionLabel(values["AKSIYON"])
     except ValueError:
-        raise FormatError("AKSIYON_GECERSIZ", degerler["AKSIYON"]) from None
-    if not degerler["GEREKÇE"]:
+        raise FormatError("AKSIYON_GECERSIZ", values["AKSIYON"]) from None
+    if not values["GEREKÇE"]:
         raise FormatError("GEREKCE_BOS", "")
-    eksik = degerler.get("EKSİK", "")
-    if aksiyon is DecisionLabel.SOR and not eksik:
+    missing = values.get("EKSİK", "")
+    if decision is DecisionLabel.SOR and not missing:
         raise FormatError("EKSIK_GEREKLI", "SOR kararında [EKSİK] dolu olmalı")
     return DecisionOutput(
-        dusunme=dusunme,
-        aksiyon=aksiyon,
-        gerekce=degerler["GEREKÇE"],
-        lab=degerler.get("LAB", ""),
-        eksik=eksik,
+        dusunme=thinking,
+        aksiyon=decision,
+        gerekce=values["GEREKÇE"],
+        lab=values.get("LAB", ""),
+        eksik=missing,
     )

@@ -35,10 +35,10 @@ class MicBreakpoint(Contract):
 
     @model_validator(mode="after")
     def _status_field_consistent(self):
-        sayili = self.durum in ("sayisal", "parantez")
+        is_numeric = self.durum in ("sayisal", "parantez")
         if (self.s_en_fazla is not None, self.r_den_buyuk is not None) != (
-            sayili,
-            sayili,
+            is_numeric,
+            is_numeric,
         ):
             raise ValueError(
                 f"{self.sayfa}!{self.satir}: durum {self.durum} sayı alanlarıyla tutarsız"

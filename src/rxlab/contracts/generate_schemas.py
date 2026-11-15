@@ -63,8 +63,8 @@ def schema_text(model: type[BaseModel]) -> str:
 
 
 def main() -> None:
-    for ad, model in SCHEMAS.items():
-        (SCHEMA_DIR / f"{ad}.schema.json").write_text(
+    for name, model in SCHEMAS.items():
+        (SCHEMA_DIR / f"{name}.schema.json").write_text(
             schema_text(model), encoding="utf-8"
         )
 

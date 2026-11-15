@@ -76,7 +76,7 @@ class KubTable(Contract):
 
     @model_validator(mode="after")
     def _ingredient_unique(self):
-        etkenler = [k.etken for k in self.kurallar]
-        if len(set(etkenler)) != len(etkenler):
+        ingredients = [k.etken for k in self.kurallar]
+        if len(set(ingredients)) != len(ingredients):
             raise ValueError("her etken madde tabloda bir kez yer alır (K8)")
         return self
