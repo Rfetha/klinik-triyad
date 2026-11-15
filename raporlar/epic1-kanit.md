@@ -130,3 +130,17 @@ Doğrulama komutu `uv run python -m rxlab.sozlesme.dogrula <şema> <dosya>`: `te
 - Metin hattı: PyMuPDF 1.28.2 (`6eb0972`, K65), `src/rxlab/parse/kub_metin.py` (`8e7f5b0`): 2.818 PDF, 2.709 metinli, 106 taranmış, 3 kesik → `kaynak/kub/txt/`; etkin madde ayrıştırıcısı `05be632`, düzeltmeleri `d6553e0` `d15fcfb` `05088e5` `4dd0344` `7167739`.
 - K70: KÜB kural tabanı kapsamı 2.772 hedef (tez K7'den bilinçli sapma; 1.7.a sıklık listesi öncelik sırası); K71: marka_form kardeş KÜB kanıt sayılır.
 - Not: pano 1.7.a ~200-300 etken diyor, indirme 2.772 hedefli (toplama kapsamı, 1.7.a'nın listesi değil); bu karar `docs/kararlar.md`'de kayıtlı değil, kullanıcıya sorulup onaylanınca yazılmalı. Pano 1.1'deki `parse_kub.py` bu karta taşındı.
+
+## Pano durum metinleri (2026-11-15'te değiştirilmeden taşındı)
+
+### Kart 1.1 Durum (2026-11-14 akşam, PARK)
+
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-14 akşam, PARK):** 1.1.a-g, i, j, k, l bitti. 1.1.h açık; kural sayısı 8.4'te ölçülecek, 8.4 yarım ve park edildi. Task 2.8 (etken–ATC tutarlılığı, K60/K64): onay oturumları K73, K74 ve K75 yapıldı. `kural/ilac_duzeltme_elle.json` 297 kayıt (`5d4703b`..`f59c812`); `ilac_tutarlilik.json`: tutarlı 4.831, tutarsız 327, onaysız tutarsız 78 (hiç eşleşme yok 66, ATC-etken TİTCK 11, NOROGRIZOVİM 1). `ilac_kub_farkli_elle.json` 172 ürünün tamamı onaylı (55 K73, 117 K75). Yeni "KÜB farklı" ürün `kub_farkli_siniflanmamis` ile tutarsız sayılır (`8f603ed`). İncelemeler: review-2.8-k73 ONAY, review-k74-veri ONAY; K75 veri commit'i `f59c812` henüz incelenmedi. Kalan iş KÜB indirmesine bağlı: onaysız 78, NOROGRIZOVİM, NEOVEN (etkeni KÜB'den sorulacak; tabloda "denetlenmedi", araçta onaysız sayılmıyor olabilir), belirsiz/denetim dışı, Forziga xfail, 4.039 ürünün kapsamı. ASPIRIN 500'ün TİTCK eşlemesi varsayıma dayanıyor (barkod katalogda yok). Literatür: 4 kaynağı kullanıcı bulacak (K74).
+
+### Kart 1.2 Durum (2026-11-14 akşam, PARK)
+
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-14 akşam, PARK):** Faz 3 durağı yapıldı ve push edildi (`b26f71d`, `5a11f51`). 1.2.a-d, f, g, h, j DoD kanıtıyla [x] (`faz3-durak-kanit.md`). 1.2.e, k ve l, 1.2.i (8.4, antibiyogram) bitene kadar KISMİ; 8.4 başladı, yarım, `git stash` ile park edildi. Durak sonrası K75 kod commit'leri: kombinasyon etken adı bileşen köklerine bölünür (`52f1d68`), metal kökte alerjen tuz eki atılmaz (`4e8e3ca`), virgüllü alerji öğesine bölme kuralı (`9e36a26`). Bunlar bağımsız olarak İNCELENMEDİ; kullanıcı onayıyla push edildi (2026-11-14). pytest 1.247 geçti, 1 xfail (Forziga); ruff temiz. Kart `[DONE]` olmaz: 1.1, 1.7 ve 1.2.i açık.
+
+### Kart 1.7 Durum (2026-11-14 akşam)
+
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-14 akşam):** TİTCK tam listesi alındı (15.858 kayıt). Eksik 12.956 KÜB'ün 12.945'i indi (`manifest_tum.json` 2.705, `kaynak/kub/parca/` 992, `kaynak/kub/parca16/` 9.248). 11 başarısız: HTTP 400 ×5 (URL'de kodlanmamış "%"), PDF değil ×4, HTTP 403 ×1, HTTP 500 ×1. Sırada: manifestleri birleştirme, "%" düzeltmesi, başarısızları yeniden deneme, metin çıkarma, KÜB kanıtı ve `ilac_tutarlilik` yeniden üretimi. Büyük model taslak çıkarımı, K38 alanları, yazar onayı ve 1.7.a listesi yok.
