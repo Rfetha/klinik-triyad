@@ -12,7 +12,7 @@ from rxlab.sozlesme.ilac_kimlik import Urun
 from rxlab.sozlesme.okuma import IlacOkumasi
 
 _BILESEN_AYIRAC = re.compile(r"\s+ve\s+|\+|/", re.IGNORECASE)
-_KAYNAK = "kural/archive/ilac_ilaclardb_ham.json (ilaclardb)"
+_KAYNAK = "rules/archive/ilac_ilaclardb_ham.json (ilaclardb)"
 
 
 class KimlikCozucu:

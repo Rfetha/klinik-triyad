@@ -5,4 +5,4 @@
 *.gguf binary
 *.safetensors binary
 # Why: pilot arşivi byte byte korunur; KÜB metinlerine (.txt, CRLF) dayanan çıktılar karakter konumu içerebilir
-pilotlar/** -text
+pilots/** -text

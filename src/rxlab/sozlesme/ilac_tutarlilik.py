@@ -61,7 +61,7 @@ class UrunSonucu(Sozlesme):
     titck_etken: list[str] = Field(
         default_factory=list
     )  # TİTCK etkin maddeleri; eşleşme yoksa boş
-    kub: KubKaniti | None = None  # KÜB kanıtı hesaplandıysa (kaynak/kub varken)
+    kub: KubKaniti | None = None  # KÜB kanıtı hesaplandıysa (sources/kub varken)
 
 
 class KubSonucu(Sozlesme):
@@ -119,7 +119,7 @@ class IlacTutarlilikTablosu(Sozlesme):
         default_factory=dict
     )  # yöntem kısayolu (WHO eşanlamı değil, K67) → tutarlı sayılan ürün barkodları
     kub_kaniti: Literal["var", "yok"] = (
-        "yok"  # "yok": kaynak/kub bulunamadı, adım atlandı
+        "yok"  # "yok": sources/kub bulunamadı, adım atlandı
     )
     kub_sonuclari: list[KubSonucu] = Field(
         default_factory=list
@@ -154,7 +154,7 @@ class KubFarkliKarar(Sozlesme):
 
 
 class KubFarkliElleTablosu(Sozlesme):
-    """kural/archive/ilac_kub_farkli_onayli.json; kullanıcı 2.8 onayına kadar `onay` bekliyor kalır."""
+    """rules/archive/ilac_kub_farkli_onayli.json; kullanıcı 2.8 onayına kadar `onay` bekliyor kalır."""
 
     ust: TabloUstVeri
     onay: Literal["bekliyor", "onaylandi"] = "bekliyor"

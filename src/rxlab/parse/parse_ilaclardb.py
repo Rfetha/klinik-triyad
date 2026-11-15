@@ -1,4 +1,4 @@
-"""ilaclardb ilac.json → kural/archive/ilac_ilaclardb_ham.json (Kart 1.1.d).
+"""ilaclardb ilac.json → rules/archive/ilac_ilaclardb_ham.json (Kart 1.1.d).
 
 Kullanım: uv run python -m rxlab.parse.parse_ilaclardb
 """
@@ -13,7 +13,7 @@ from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu, Urun
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KOK = Path(__file__).resolve().parents[3]
-KAYNAK_DIZINI = KOK / "kaynak" / "ilaclardb"
+KAYNAK_DIZINI = KOK / "sources" / "ilaclardb"
 # Why: virgül yalnız ardından harf geliyorsa ayırır; "6B, 7F" ve "2,4-D" bölünmez
 _AYIRAC = re.compile(r"\+|,(?=\s*[^\W\d_])")
 _GUC = re.compile(r"(\d+(?:[.,]\d+)?)\s*MG\b")
@@ -61,7 +61,7 @@ def oku(ilac_json: Path, atc_elle: Path) -> IlacKimlikTablosu:
         )
     ust = TabloUstVeri(
         tablo="ilac_kimlik",
-        kaynak="TABİP ilaclardb (CC0), kaynak/ilaclardb/KAYNAK.txt",
+        kaynak="TABİP ilaclardb (CC0), sources/ilaclardb/KAYNAK.txt",
         kural_surum_tarihi=_commit_tarihi(ilac_json.with_name("KAYNAK.txt")),
         gecerlilik_son=None,
     )
@@ -69,8 +69,8 @@ def oku(ilac_json: Path, atc_elle: Path) -> IlacKimlikTablosu:
 
 
 def main() -> None:
-    tablo = oku(KAYNAK_DIZINI / "ilac.json", KOK / "kural" / "atc_etken_elle.json")
-    (KOK / "kural" / "archive" / "ilac_ilaclardb_ham.json").write_text(
+    tablo = oku(KAYNAK_DIZINI / "ilac.json", KOK / "rules" / "atc_etken_elle.json")
+    (KOK / "rules" / "archive" / "ilac_ilaclardb_ham.json").write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )

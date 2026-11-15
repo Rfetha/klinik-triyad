@@ -1,6 +1,6 @@
 """Birleşik ilaç kimlik veri seti: ürün başına bir satır (K89).
 
-Kaynaklar kural/archive/ altında ayrı kalır; bu tablo onlardan üretilir (parse/ilac_kimlik_birlesik.py).
+Kaynaklar rules/archive/ altında ayrı kalır; bu tablo onlardan üretilir (parse/ilac_kimlik_birlesik.py).
 """
 
 from datetime import date

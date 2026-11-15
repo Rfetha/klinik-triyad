@@ -1,6 +1,6 @@
 """KÜB PDF'lerini PyMuPDF ile sayfa sayfa metne çevirir ve "Etkin madde" adlarını ayrıştırır.
 
-Yöntem pilotlar/kub/scripts/metin.py'den uyarlandı (kopya; pilot import edilmez).
+Yöntem pilots/kub/scripts/metin.py'den uyarlandı (kopya; pilot import edilmez).
 Kullanım: python -m rxlab.parse.kub_metin <pdf_dizini> <txt_dizini>
 """
 

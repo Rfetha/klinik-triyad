@@ -1,4 +1,4 @@
-"""2. çağrının (karar) biçimi ve ayrıştırıcısı (§3.5, sema/karar.regex.md).
+"""2. çağrının (karar) biçimi ve ayrıştırıcısı (§3.5, schemas/karar.regex.md).
 
 Biçim: isteğe bağlı <think>…</think>, ardından sırayla [AKSIYON: …], [GEREKÇE: …],
 [LAB: …] ve [EKSİK: …]. LAB ve EKSİK satırları boşsa yazılmayabilir (tezin çok bulgulu

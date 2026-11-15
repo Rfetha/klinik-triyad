@@ -1,6 +1,6 @@
-"""SUT EK-4/D, EK-4/E (docx) ve EK-4/A (xlsx) → kural/ek4d.json, ek4e.json, ek4a.json (Kart 1.1.a-c).
+"""SUT EK-4/D, EK-4/E (docx) ve EK-4/A (xlsx) → rules/ek4d.json, ek4e.json, ek4a.json (Kart 1.1.a-c).
 
-Kullanım: bash betikler/ek4d_docx.sh && uv run python -m rxlab.parse.parse_sut
+Kullanım: bash scripts/ek4d_docx.sh && uv run python -m rxlab.parse.parse_sut
 EK-4/E ve EK-4/A doğrudan SUT ZIP'inden okunur (ZIP güvenilmez veri: açılmaz, yalnız bellekte ayrıştırılır).
 """
 
@@ -22,9 +22,9 @@ from rxlab.sozlesme.ek4e import Ek4eElle, Ek4eSatiri, Ek4eTablosu
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KOK = Path(__file__).resolve().parents[3]
-EK4D_DOCX = KOK / "kaynak" / "sut" / "ek4d.docx"
+EK4D_DOCX = KOK / "sources" / "sut" / "ek4d.docx"
 SUT_ZIP = (
-    KOK / "kaynak" / "sut" / "2026.10.02-Degisiklik-Teblig-Islenmis-Guncel-2013-SUT.zip"
+    KOK / "sources" / "sut" / "2026.10.02-Degisiklik-Teblig-Islenmis-Guncel-2013-SUT.zip"
 )
 _EK4_DIZINI = "2026.10.02-Değişiklik Tebliği İşlenmiş Güncel 2013 SUT/EK-4 LİSTELERİ/"
 EK4E_UYE = (
@@ -178,7 +178,7 @@ def oku(docx: Path, kural_surum_tarihi: date) -> Ek4dTablosu:
     ust = TabloUstVeri(
         tablo="ek4d",
         kaynak=(
-            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/D (kaynak/sut/KAYNAK.txt); "
+            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/D (sources/sut/KAYNAK.txt); "
             "son değişiklik RG 29/08/2026-33355/20-a md., yürürlük 05/09/2026"
         ),
         kural_surum_tarihi=kural_surum_tarihi,
@@ -357,7 +357,7 @@ def oku_ek4e(zip_yolu: Path, elle: Ek4eElle, kural_surum_tarihi: date) -> Ek4eTa
     ust = TabloUstVeri(
         tablo="ek4e",
         kaynak=(
-            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/E (kaynak/sut/KAYNAK.txt); "
+            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/E (sources/sut/KAYNAK.txt); "
             "son değişiklik atfı RG 29/08/2026-33355, yürürlük 05/09/2026"
         ),
         kural_surum_tarihi=kural_surum_tarihi,
@@ -437,7 +437,7 @@ def oku_ek4a(zip_yolu: Path, kural_surum_tarihi: date) -> Ek4aTablosu:
     ust = TabloUstVeri(
         tablo="ek4a",
         kaynak=(
-            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/A (kaynak/sut/KAYNAK.txt); "
+            "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/A (sources/sut/KAYNAK.txt); "
             "RG 02/10/2026-33388/6 md. (xlsx dipnotu): tarihsiz ilaçlar yayım tarihinde, "
             "giriş tarihi (*) olanlar 10/10/2026'da yürürlüğe girer"
         ),
@@ -456,12 +456,12 @@ def _yaz(yol: Path, model: BaseModel) -> None:
 
 def main() -> None:
     elle = Ek4eElle.model_validate_json(
-        (KOK / "kural" / "ek4e_elle.json").read_text(encoding="utf-8")
+        (KOK / "rules" / "ek4e_elle.json").read_text(encoding="utf-8")
     )
-    _yaz(KOK / "kural" / "ek4e.json", oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5)))
-    _yaz(KOK / "kural" / "ek4a.json", oku_ek4a(SUT_ZIP, date(2026, 10, 2)))
+    _yaz(KOK / "rules" / "ek4e.json", oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5)))
+    _yaz(KOK / "rules" / "ek4a.json", oku_ek4a(SUT_ZIP, date(2026, 10, 2)))
     tablo = oku(EK4D_DOCX, date(2026, 9, 5))
-    (KOK / "kural" / "ek4d.json").write_text(
+    (KOK / "rules" / "ek4d.json").write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )

@@ -1,7 +1,7 @@
-"""kural/*.json dosyalarını sema/ altındaki şemalarla doğrular (pano 1.1.l).
+"""rules/*.json dosyalarını schemas/ altındaki şemalarla doğrular (pano 1.1.l).
 
 Kullanım: uv run python -m rxlab.parse.validate_kural [kural_dizini]
-Eşleme: kural/<ad>.json -> şema <ad> (SEMALAR anahtarı). Hata varsa çıkış kodu 1.
+Eşleme: rules/<ad>.json -> şema <ad> (SEMALAR anahtarı). Hata varsa çıkış kodu 1.
 """
 
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 from rxlab.sozlesme.dogrula import hatalar
 from rxlab.sozlesme.sema_uret import SEMALAR
 
-KURAL_DIZINI = Path(__file__).resolve().parents[3] / "kural"
+KURAL_DIZINI = Path(__file__).resolve().parents[3] / "rules"
 
 # Why: elle hazırlanmış girdi tabloları; ayrıştırıcı çıktısı değil, şeması yok.
 # ek4e_elle.json'un şekli ek4e şemasından farklıdır (kurallar/yapilandirildi sarmalı).

@@ -6,10 +6,10 @@ __pycache__/
 .ruff_cache/
 
 # Git dışı kaynaklar ve modeller
-kaynak/*
-!kaynak/README.md
+sources/*
+!sources/README.md
 ckpt/
-kosular/*/adapter/
+runs/*/adapter/
 *.gguf
 *.safetensors
 *.bin

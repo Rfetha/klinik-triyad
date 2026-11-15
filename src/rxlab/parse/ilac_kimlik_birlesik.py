@@ -1,4 +1,4 @@
-"""kural/archive/ kaynak tablolarından veri/ilac_kimlik_birlesik.json (K89).
+"""rules/archive/ kaynak tablolarından data/ilac_kimlik_birlesik.json (K89).
 
 Kullanım: uv run python -m rxlab.parse.ilac_kimlik_birlesik
 Çıktı deterministiktir (tarih alanları kaynaklardan gelir); onay yazılınca yeniden üretilir.
@@ -20,8 +20,8 @@ from rxlab.sozlesme.ilac_tutarlilik import IlacTutarlilikTablosu, KubFarkliElleT
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KOK = Path(__file__).resolve().parents[3]
-ARSIV = KOK / "kural" / "archive"
-CIKTI = KOK / "veri" / "ilac_kimlik_birlesik.json"
+ARSIV = KOK / "rules" / "archive"
+CIKTI = KOK / "data" / "ilac_kimlik_birlesik.json"
 KAYNAKLAR = {
     "ilac_ilaclardb_ham.json": IlacKimlikTablosu,
     "ilac_etken_duzeltme_onayli.json": IlacDuzeltmeTablosu,
@@ -89,7 +89,7 @@ def birlestir(
     return BirlesikTablo(
         ust=TabloUstVeri(
             tablo="ilac_kimlik_birlesik",
-            kaynak="kural/archive/: " + ", ".join(KAYNAKLAR),
+            kaynak="rules/archive/: " + ", ".join(KAYNAKLAR),
             kural_surum_tarihi=ham.ust.kural_surum_tarihi,
             gecerlilik_son=None,
         ),

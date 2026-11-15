@@ -1,4 +1,4 @@
-"""sema/*.schema.json dosyalarını sözleşme modellerinden üretir.
+"""schemas/*.schema.json dosyalarını sözleşme modellerinden üretir.
 
 Kullanım: uv run python -m rxlab.sozlesme.sema_uret
 """
@@ -32,7 +32,7 @@ from rxlab.sozlesme.ozarda import OzardaTablosu
 from rxlab.sozlesme.sinif_etken import SinifEtkenTablosu
 from rxlab.sozlesme.spektrum import SpektrumTablosu
 
-SEMA_DIZINI = Path(__file__).resolve().parents[3] / "sema"
+SEMA_DIZINI = Path(__file__).resolve().parents[3] / "schemas"
 SEMALAR: dict[str, type[BaseModel]] = {
     "okuma": Okuma,
     "kub": KubTablosu,

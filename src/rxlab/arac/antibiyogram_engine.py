@@ -35,10 +35,10 @@ _KANONIK = {
     for yazim in (etken, f"{etken[0]}. {etken.split()[1]}")
 }
 _KAYNAK = (
-    "kural/eucast.json, kural/eucast_ad_esleme.json, kural/spektrum_tablosu.json (K40)"
+    "rules/eucast.json, rules/eucast_ad_esleme.json, rules/spektrum_tablosu.json (K40)"
 )
 _ANTIBIYOTIK_ATC = ("J01", "J04AB")
-_KAYNAK_ERP = "kural/beklenen_direnc_elle.json (EUCAST ERP v1.2, K40)"
+_KAYNAK_ERP = "rules/beklenen_direnc_elle.json (EUCAST ERP v1.2, K40)"
 
 
 class _Olcum(NamedTuple):

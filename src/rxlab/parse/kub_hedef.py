@@ -1,6 +1,6 @@
 """Katalog (HF documents.parquet) -> KÜB hedef listesi: etken madde kökü başına 1 sistemik KÜB.
 
-Yöntem pilotlar/kub_genis/scripts/orneklem.py'den uyarlandı (kopya; pilot import edilmez). İndirme yok.
+Yöntem pilots/kub_genis/scripts/orneklem.py'den uyarlandı (kopya; pilot import edilmez). İndirme yok.
 Kullanım: uv run --with pyarrow python -m rxlab.parse.kub_hedef <documents.parquet> <hedef.json>
 (pyarrow projenin bağımlılığı değildir; yalnız parquet okuyan CLI için.)
 """

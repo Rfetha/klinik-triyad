@@ -1,7 +1,7 @@
-"""Özarda 2014 Table 5 ve Table 6 metni → kural/ozarda.json (Kart 1.1.g).
+"""Özarda 2014 Table 5 ve Table 6 metni → rules/ozarda.json (Kart 1.1.g).
 
-Girdi: kaynak/ozarda/tablo{5_s1830,6_s1831}.txt (ozarda2014.pdf'ten pypdf layout
-çıkarımı; bkz. kaynak/ozarda/KAYNAK.txt). Kullanım: uv run python -m rxlab.parse.parse_ozarda
+Girdi: sources/ozarda/tablo{5_s1830,6_s1831}.txt (ozarda2014.pdf'ten pypdf layout
+çıkarımı; bkz. sources/ozarda/KAYNAK.txt). Kullanım: uv run python -m rxlab.parse.parse_ozarda
 """
 
 import json
@@ -13,7 +13,7 @@ from rxlab.sozlesme.kural_tablo import TabloUstVeri
 from rxlab.sozlesme.ozarda import Aralik, OzardaTablosu, OzardaTesti
 
 KOK = Path(__file__).resolve().parents[3]
-KAYNAK_DIZINI = KOK / "kaynak" / "ozarda"
+KAYNAK_DIZINI = KOK / "sources" / "ozarda"
 TABLO5 = KAYNAK_DIZINI / "tablo5_s1830.txt"
 TABLO6 = KAYNAK_DIZINI / "tablo6_s1831.txt"
 KODLAR = [
@@ -148,7 +148,7 @@ def oku(tablo5: Path, tablo6: Path) -> OzardaTablosu:
         tablo="ozarda",
         kaynak=(
             "Ozarda Y ve ark., Clin Chem Lab Med 2014;52(12):1823-33, "
-            "DOI 10.1515/cclm-2014-0228; kaynak/ozarda/KAYNAK.txt"
+            "DOI 10.1515/cclm-2014-0228; sources/ozarda/KAYNAK.txt"
         ),
         # makalenin "previously published online August 15, 2014" tarihi
         kural_surum_tarihi=date(2014, 8, 15),
@@ -159,7 +159,7 @@ def oku(tablo5: Path, tablo6: Path) -> OzardaTablosu:
 
 def main() -> None:
     tablo = oku(TABLO5, TABLO6)
-    (KOK / "kural" / "ozarda.json").write_text(
+    (KOK / "rules" / "ozarda.json").write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )

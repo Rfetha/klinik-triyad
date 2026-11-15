@@ -26,7 +26,7 @@ EN_KISA_ANAHTAR = (
     5  # Why: 5 harften kısa ad (ör. "dapson") önekle rastgele etkenlere uyar
 )
 _KAYNAK = (
-    "SUT EK-4/D (kural/ek4d.json) + ilaclardb (kural/archive/ilac_ilaclardb_ham.json); "
+    "SUT EK-4/D (rules/ek4d.json) + ilaclardb (rules/archive/ilac_ilaclardb_ham.json); "
     "sürüm tarihi EK-4/D'ninkidir"
 )
 
@@ -129,7 +129,7 @@ def _yaz(yol: Path, model) -> None:
 
 
 def main() -> None:
-    kural = KOK / "kural"
+    kural = KOK / "rules"
     atc, eslesmeyen = esle(
         Ek4dTablosu.model_validate_json((kural / "ek4d.json").read_text("utf-8")),
         IlacKimlikTablosu.model_validate_json(

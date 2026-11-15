@@ -1,6 +1,6 @@
-"""EUCAST v16.1 sınır değer xlsx'i → kural/eucast.json (Kart 1.1.i).
+"""EUCAST v16.1 sınır değer xlsx'i → rules/eucast.json (Kart 1.1.i).
 
-Girdi: kaynak/eucast/v_16.1_Breakpoint_Tables.xlsx (bkz. kaynak/eucast/KAYNAK.txt).
+Girdi: sources/eucast/v_16.1_Breakpoint_Tables.xlsx (bkz. sources/eucast/KAYNAK.txt).
 Kullanım: uv run python -m rxlab.parse.parse_eucast
 """
 
@@ -16,7 +16,7 @@ from rxlab.sozlesme.eucast import EucastTablosu, MicSinir
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KOK = Path(__file__).resolve().parents[3]
-XLSX = KOK / "kaynak" / "eucast" / "v_16.1_Breakpoint_Tables.xlsx"
+XLSX = KOK / "sources" / "eucast" / "v_16.1_Breakpoint_Tables.xlsx"
 _SAYI = re.compile(r"\d+(?:\.\d+)?$")
 _PARANTEZ = re.compile(r"\((\d+(?:\.\d+)?)\)$")
 _YOK = {"-", "NA", "IP"}
@@ -101,7 +101,7 @@ def oku(xlsx: Path) -> list[MicSinir]:
 def tablo_uret(xlsx: Path = XLSX) -> EucastTablosu:
     ust = TabloUstVeri(
         tablo="eucast",
-        kaynak="EUCAST Breakpoint Tables v16.1 (K46); kaynak/eucast/KAYNAK.txt",
+        kaynak="EUCAST Breakpoint Tables v16.1 (K46); sources/eucast/KAYNAK.txt",
         kural_surum_tarihi=date(2026, 6, 24),
         gecerlilik_son=None,
     )
@@ -110,7 +110,7 @@ def tablo_uret(xlsx: Path = XLSX) -> EucastTablosu:
 
 def main() -> None:
     tablo = tablo_uret()
-    (KOK / "kural" / "eucast.json").write_text(
+    (KOK / "rules" / "eucast.json").write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )

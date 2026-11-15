@@ -394,7 +394,7 @@ _SINIF_IFADELERI = (
 )
 
 # WHO ATC sınıf sözcüğü ("losartan and diuretics") → o sınıfta kabul edilen tek maddeler.
-# Kaynak: WHO ATC/DDD dizini (kaynak/who_atc/ altındaki sayfalar, 2026-11-14): C03AA, C03BA, C03BC,
+# Kaynak: WHO ATC/DDD dizini (sources/who_atc/ altındaki sayfalar, 2026-11-14): C03AA, C03BA, C03BC,
 # C03BD, C03BX, C03CA, C03CC, C03CD, C03CX, C03DA, C03DB, C03XA tek madde satırları; S01A, D08A, N02,
 # G03C, J01CG ilgili grup sayfaları. Ortak etken bu kümede değilse WHO sınıfta doğrulayamaz: belirsiz.
 # K68 (2026-11-14, kullanıcı onayı): klavulanik asit ve benserazid WHO'da tek başına kodsuzdur; üyelikleri
@@ -439,7 +439,7 @@ _SINIF_UYELERI_HAM = {
     # K68: benserazid, K74 (kullanıcı onayı): karbidopa (WHO N04BA02 sınıf adı)
     "decarboxylaseinhibitor": ["benserazide", "carbidopa"],
     # K86 (kullanıcı onayı): D01AC20 "imidazoles/triazoles in combination with corticosteroids".
-    # Kaynak (kaynak/who_atc/): G01AF04 miconazole, D01AC05 isoconazole, D01AC07 tioconazole (imidazol
+    # Kaynak (sources/who_atc/): G01AF04 miconazole, D01AC05 isoconazole, D01AC07 tioconazole (imidazol
     # türevleri); D07AB09 triamcinolone, D07AC06 diflucortolone, D07AA02 hydrocortisone (kortikosteroid).
     # Yalnız K82 ürünlerinin düzeltilmiş etkenleri; tam sınıf listesi değil.
     "imidazoles": [
@@ -865,12 +865,12 @@ def denetle(
 if __name__ == "__main__":
     k, w, t, c = (sys.argv[1:] + [None] * 4)[:4]
     k, w, t, c = (
-        k or "kural/archive/ilac_ilaclardb_ham.json",
-        w or "kural/atc_who.json",
-        t or "kaynak/kub/titck_liste/liste.json",
-        c or "kural/archive/ilac_tutarlilik_denetim.json",
+        k or "rules/archive/ilac_ilaclardb_ham.json",
+        w or "rules/atc_who.json",
+        t or "sources/kub/titck_liste/liste.json",
+        c or "rules/archive/ilac_tutarlilik_denetim.json",
     )
-    kub_dizini = Path("kaynak/kub")
+    kub_dizini = Path("sources/kub")
     kub = None
     if (kub_dizini / "txt").is_dir():
         from rxlab.parse.kub_kaniti import KubKaynagi
@@ -886,7 +886,7 @@ if __name__ == "__main__":
             )
         ]
         kub = KubKaynagi(manifestler, kub_dizini / "txt")
-    elle_yolu = Path("kural/archive/ilac_kub_farkli_onayli.json")
+    elle_yolu = Path("rules/archive/ilac_kub_farkli_onayli.json")
     kub_elle = (
         {
             x.barkod: x
@@ -897,7 +897,7 @@ if __name__ == "__main__":
         if elle_yolu.is_file()
         else None
     )
-    duzeltme_yolu = Path("kural/archive/ilac_etken_duzeltme_onayli.json")
+    duzeltme_yolu = Path("rules/archive/ilac_etken_duzeltme_onayli.json")
     duzeltme = {
         x.barkod: x
         for x in IlacDuzeltmeTablosu.model_validate_json(

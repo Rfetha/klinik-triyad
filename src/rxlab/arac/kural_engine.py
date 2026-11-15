@@ -261,7 +261,7 @@ def lab_bulgulari(
                 if o.deger is None:
                     bulgular.append(_bulgu(
                         KontrolTuru.LAB, [etken], f"{o.test}: birim çevrilemedi",
-                        "kural/ozarda.json", [Eylem.KURAL_EKSIK],
+                        "rules/ozarda.json", [Eylem.KURAL_EKSIK],
                     ))  # fmt: skip
                     continue
                 # ÜSN cinsiyet adayına göre değişir; usn_kati olmayan kuralda değer olduğu gibi
@@ -501,12 +501,12 @@ def gebelik_bulgulari(
     return bulgular
 
 
-# Alerji sınıf adı → ATC önekleri. Kaynak: WHO ATC/DDD Index (kaynak/who_atc/J01*.html):
+# Alerji sınıf adı → ATC önekleri. Kaynak: WHO ATC/DDD Index (sources/who_atc/J01*.html):
 # J01C "Beta-lactam antibacterials, penicillins"; J01D "Other beta-lactam antibacterials" (J01DB-DE
 # 1.-4. kuşak sefalosporinler, J01DH karbapenemler, J01DI "Other cephalosporins and penems").
 # Sefalosporin (K66) = J01DB-DE + J01DI'daki sefalosporinler; J01DI'daki penem faropenem (J01DI03)
 # dışarıda. Yerel WHO html'i yalnız J01DI54'ü taşır ("ceftolozane ... Refers to ceftolozane");
-# J01DI01 ceftobiprole, 02 ceftaroline, 04 cefiderocol kural/eucast_ad_esleme.json'dan (K62, WHO
+# J01DI01 ceftobiprole, 02 ceftaroline, 04 cefiderocol rules/eucast_ad_esleme.json'dan (K62, WHO
 # ile doğrulanmış). Yeni J01DI kodu çıkarsa listeye elle eklenir.
 # "Beta-laktam" WHO adlarına göre J01C + J01D'dir. Sınıflar arası çapraz reaksiyon (penisilin →
 # sefalosporin) kaynaksız klinik karar olduğundan EKLENMEDİ.
@@ -523,7 +523,7 @@ _ALERJI_SINIF_ATC = {
 _ALERJI_UYELIK_SINIFLARI = ("penisilin", "sefalosporin", "karbapenem")
 # K73: çapraz sınıfı tanımlı aile → (sistemik önekler, topikal önekler). Tanınan alerjenin ATC'si aileye
 # yalnız topikal ya da kombinasyon koduyla bağlanıyorsa sınıf üyeliği belirlenemez (KURAL_EKSIK).
-# WHO ATC/DDD Index (kaynak/who_atc): M01A "Antiinflammatory and antirheumatic products, non-steroids";
+# WHO ATC/DDD Index (sources/who_atc): M01A "Antiinflammatory and antirheumatic products, non-steroids";
 # M02AA "Antiinflammatory preparations, non-steroids for topical use"; S01BC "Antiinflammatory agents,
 # non-steroids" (göz; S01BC11 bromfenak); A01AD "Other agents for local oral treatment" (flurbiprofen
 # ağız spreyi/pastili). Beta-laktam ailelerinde yerel WHO kopyasında topikal kod yok: yalnız kombinasyon kuralı.
@@ -780,7 +780,7 @@ def alerji_bulgulari(
 
 _EK4E_YOLLAR = frozenset({"oral", "parenteral", "topikal", "topik"})
 _EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari", "tuzlari", "kombinasyonlari"}
-# Why: kaynak WHO INN "Names for radicals, groups & others" (WHO/EMP/RHT/TSN/2015.1, kaynak/who_inn/, K67).
+# Why: kaynak WHO INN "Names for radicals, groups & others" (WHO/EMP/RHT/TSN/2015.1, sources/who_inn/, K67).
 # Kitapta KARŞILIĞI VAR (sözcük başlığı): sodyum, potasyum, sulfat, asetat, asetonit (acetonide), tartarat,
 # bromur, besilat, mesilat, valerat, aksetil (axetil). nitrat ve fosfat yalnız bileşik radikal adlarında geçer.
 # Kitapta YOK: kalsiyum, magnezyum, hidroklorur, hcl, hidrobromur, maleat, fumarat, suksinat, sitrat,
