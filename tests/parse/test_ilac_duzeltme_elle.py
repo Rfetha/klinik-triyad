@@ -24,6 +24,8 @@ ONAY_K81 = "kullanıcı onayı 2026-11-15 (K81)"
 ONAY_K82 = "kullanıcı onayı 2026-11-15 (K82)"
 ONAY_K88 = "kullanıcı onayı 2026-11-15 (K88)"
 ONAY_K91 = "K91 (kullanıcı onayı, 2026-11-15)"
+ONAY_K93 = "K93 (K86): ilaclardb etkeni boş; KÜB "
+K93_SAYI = 743  # 752 taslak, 9 OCR bozuk/kesik alıntı yazılmadı
 BOTULINUM = (8684172950008, 8680869372016)  # BOCOUTURE, NABOTA
 K88_MEVCUT = 7  # BENPAIN x2, BIOFLEKS DEKSTRAN x2, TANFLEX x2, TANTUM VERDE: önceden tabloda
 K88_ORNEK = {
@@ -149,11 +151,12 @@ def test_ilac_duzeltme_elle_k77_65_kayit_kub_alintili_atc_ayni_ayra_yok():
         and ONAY_K82 not in d.gerekce
         and ONAY_K88 not in d.gerekce
         and ONAY_K91 not in d.gerekce
+        and ONAY_K93 not in d.gerekce
     }
     assert len(k77) == 65
     assert len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80) + len(K81_ETKEN) + len(
         K82
-    ) + (44 - K88_MEVCUT) + len(BOTULINUM)
+    ) + (44 - K88_MEVCUT) + len(BOTULINUM) + K93_SAYI
     assert AYRA_8 not in {d.barkod for d in _duzeltme().duzeltmeler}
     assert not any("bekliyor" in d.gerekce for d in k77.values())
     assert all(
@@ -181,6 +184,7 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_ya_da_k81_onayi_tasir():
         or ONAY_K82 in d.gerekce
         or ONAY_K88 in d.gerekce
         or ONAY_K91 in d.gerekce
+        or ONAY_K93 in d.gerekce
         for d in t.duzeltmeler
     )
 
@@ -444,3 +448,39 @@ def test_ilac_duzeltme_elle_k91_botulinum_etken_adi_kub_satirindan_atc_ayni():
         assert d[b].atc == kimlik[b]["atc"] == "M03AX01"
         assert ONAY_K91 in d[b].gerekce
         assert "Etkin madde: Botulinum toksini" in d[b].gerekce
+
+
+def test_ilac_duzeltme_elle_k93_743_kayit_etkeni_bos_urun_kub_alintili_atc_ayni():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    k93 = {b: x for b, x in d.items() if ONAY_K93 in x.gerekce}
+    assert len(k93) == K93_SAYI
+    assert all(
+        kimlik[b]["etkenler"] == [] and x.atc == kimlik[b]["atc"] and x.etkenler
+        for b, x in k93.items()
+    )
+    assert all(
+        ".txt: \"" in x.gerekce and "; kullanıcı onayı 2026-11-15" in x.gerekce
+        for x in k93.values()
+    )
+    assert d[8681308091246].etkenler == ["sultamisilin tosilat"]  # DUOCID
+    assert d[8680133000478].etkenler == ["lidokain", "prilokain"]  # LPKAIN
+    assert d[8680199041835].etkenler == ["dorzolamid hidroklorür", "timolol maleat"]
+    assert "Etkin maddeler:" in d[8680199041835].gerekce  # KÜB dosyasındaki etiket
+
+
+def test_ilac_duzeltme_elle_k93_kardes_153_kuvvet_form_notlu_klobetazol_tuzsuz():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kuvvet_notlu = [x for x in d.values() if "kuvvet/form farkı" in x.gerekce]
+    assert len(kuvvet_notlu) == 152  # 153 kardeş riski, AMETIK (OCR) yazılmadı
+    assert all(ONAY_K93 in x.gerekce for x in kuvvet_notlu)
+    klobetazol = [x for x in d.values() if ONAY_K93 in x.gerekce and "klobetazol" in " ".join(x.etkenler)]
+    assert len(klobetazol) == 12  # 10 propiyonat + 2 propionat (+ "merhem" etkeni atıldı)
+    assert all(x.etkenler == ["klobetazol"] and x.atc == "D07AD01" for x in klobetazol)
+    assert {8680760350076, 8699522386307, 8699522490738, 8699580310047} <= d.keys()
+
+
+def test_ilac_duzeltme_elle_k93_etkenlerde_form_sozcugu_yok():
+    k93 = [x for x in _duzeltme().duzeltmeler if ONAY_K93 in x.gerekce]
+    form = {"merhem", "krem", "tablet"}
+    assert not [x.barkod for x in k93 for e in x.etkenler if e in form]
