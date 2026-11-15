@@ -88,7 +88,7 @@ def _sinir_kategori(
 def _olcum(
     taban: KuralTabani, kultur: KulturSonucu, etken: str, esleme: AdEsleme
 ) -> _Olcum | None:
-    """Aynı ilaç için birden çok satırda en ağır kategori (R > I > S). Kültürde yazılı kategori,
+    """Aynı ilaç için birden çok satırda en ağır kategori (R > I > S); belirsiz MIC satırı kesin S/I'yi gölgeler. Kültürde yazılı kategori,
     yoksa MIC'in EUCAST çevirisi; MIC çevrilemezse kategori None; satır yoksa None (test edilmedi)."""
     olcumler = []
     for a in kultur.antibiyogram:
@@ -103,11 +103,14 @@ def _olcum(
                 if c
                 else _Olcum(None, "test_edilmedi", a.mic, None)
             )
-    # Why: belirsiz (None) satır kesin kategoriyle birlikteyse kesin olan en az o kadar ağır sayılır
     kesin = [o for o in olcumler if o.kategori]
-    if kesin:
-        return max(kesin, key=lambda o: _AGIRLIK[o.kategori])
-    return olcumler[0] if olcumler else None
+    en_kotu = max(kesin, key=lambda o: _AGIRLIK[o.kategori], default=None)
+    # Why: belirsiz satır en kötü ihtimalde R'dir; kesin en kötü R ise sonuç değişmez, S/I ise
+    # belirsiz satır onu gölgeleyebilir, kategori çıkarılmaz.
+    if en_kotu is not None and en_kotu.kategori == "R":
+        return en_kotu
+    belirsiz = [o for o in olcumler if o.kategori is None]
+    return belirsiz[0] if belirsiz else en_kotu
 
 
 def _daha_dar_duyarli(

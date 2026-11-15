@@ -262,3 +262,30 @@ def test_antibiyogram_antibiyotik_eslemede_yok_kultursuzse_bulgu_yok(taban, okum
         [],
         [],
     )
+
+
+@pytest.mark.parametrize(
+    "ilac, ab, belirsiz_mic",
+    [(CIPRO, "siprofloksasin", 0.25), (("Amikozit", 500, 1), "amikacin", 4.0)],
+)
+@pytest.mark.parametrize("kesin", ["S", "I"])
+def test_antibiyogram_kesin_s_ya_da_i_ile_belirsiz_mic_satiri_sor_endikasyon(
+    taban, okuma_yap, ilac, ab, belirsiz_mic, kesin
+):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [ilac], _kultur((ab, kesin, None), (ab, None, belirsiz_mic))
+    )
+    assert [(y.kategori, y.kaynak, y.mic) for y in yorumlar] == [
+        (None, "test_edilmedi", belirsiz_mic)
+    ]
+    assert [b.eksik_alanlar for b in bulgular] == [["endikasyon"]]
+    assert karar_ver(bulgular).etiket is KararEtiketi.SOR
+
+
+def test_antibiyogram_kesin_r_ile_belirsiz_mic_satiri_r_kalir(taban, okuma_yap):
+    yorumlar, bulgular = _calistir_motor(
+        taban, okuma_yap, [CIPRO],
+        _kultur(("siprofloksasin", None, 0.25), ("siprofloksasin", "R", None)),
+    )  # fmt: skip
+    assert yorumlar[0].kategori == "R"
+    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
