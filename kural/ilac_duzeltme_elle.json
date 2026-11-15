@@ -1,7 +1,7 @@
 {
  "ust": {
   "tablo": "ilac_duzeltme_elle",
-  "kaynak": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73, K74, K75, K80, K81, K82, K88)",
+  "kaynak": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73, K74, K75, K80, K81, K82, K88, K91)",
   "kural_surum_tarihi": "2026-11-14",
   "gecerlilik_son": null
  },
@@ -4575,6 +4575,24 @@
     "lidokain"
    ],
    "gerekce": "K88: ilaclardb etkeni KÜB ile çelişiyor; KÜB ti-ni-dazol-ti-okonazol-li-dok_06b3845d47a597fd.txt: \"Etkin madde: 1 ovül için; Tinidazol 300.0 mg Tiokonazol 200.0 mg Lidokain baz 100 mg\"; kullanıcı onayı 2026-11-15 (K88)"
+  },
+  {
+   "barkod": 8684172950008,
+   "ad": "BOCOUTURE 100 U ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ ( 1 ADET)",
+   "atc": "M03AX01",
+   "etkenler": [
+    "Botulinum toksini tip A"
+   ],
+   "gerekce": "K91: ilaclardb etkeni 'Clostridium botulinum tip A toksin-hemaglutinin kompleksi' bu ürüne ait değil; KÜB kompleks-olusturucu-proteinler_673a4f900d733877.txt: \"Etkin madde: Botulinum toksini tip A (150 kD)* 100 unite/flakon * Kompleks oluşturucu proteinler içermeyen Clostridium Botulinum (Hall suşu) kültürlerinden saflaştırılmış botulinumtoksin tip A\"; etken KÜB 'Etkin madde' satırının etken adı kısmı aynen (kullanıcı kararı); K91 (kullanıcı onayı, 2026-11-15)"
+  },
+  {
+   "barkod": 8680869372016,
+   "ad": "NABOTA 100 UNITE ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN LIYOFILIZE TOZ (1 FLAKON)",
+   "atc": "M03AX01",
+   "etkenler": [
+    "Botulinum toksini tip A"
+   ],
+   "gerekce": "K91: ilaclardb etkeni 'Clostridium botulinum tip A toksin-hemaglutinin kompleksi' bu ürüne ait değil; KÜB botulinum-toksini-tip-a_63fcc21152c83d1d.txt: \"Etkin madde: Botulinum toksini* tip A, 100 Ünite/flakon. * Clostridium botulinum kaynaklı Botulinum toksin üniteleri, ürünler arası değiştirilebilir değildir.\"; etken KÜB 'Etkin madde' satırının etken adı kısmı aynen (kullanıcı kararı); K91 (kullanıcı onayı, 2026-11-15)"
   }
  ]
 }

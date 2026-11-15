@@ -23,6 +23,8 @@ ONAY_K80 = "kullanıcı onayı 2026-11-15 (K80)"
 ONAY_K81 = "kullanıcı onayı 2026-11-15 (K81)"
 ONAY_K82 = "kullanıcı onayı 2026-11-15 (K82)"
 ONAY_K88 = "kullanıcı onayı 2026-11-15 (K88)"
+ONAY_K91 = "K91 (kullanıcı onayı, 2026-11-15)"
+BOTULINUM = (8684172950008, 8680869372016)  # BOCOUTURE, NABOTA
 K88_MEVCUT = 7  # BENPAIN x2, BIOFLEKS DEKSTRAN x2, TANFLEX x2, TANTUM VERDE: önceden tabloda
 K88_ORNEK = {
     8680199610277: ["travoprost"],  # TRAVOCOM
@@ -146,11 +148,12 @@ def test_ilac_duzeltme_elle_k77_65_kayit_kub_alintili_atc_ayni_ayra_yok():
         and ONAY_K81 not in d.gerekce
         and ONAY_K82 not in d.gerekce
         and ONAY_K88 not in d.gerekce
+        and ONAY_K91 not in d.gerekce
     }
     assert len(k77) == 65
     assert len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80) + len(K81_ETKEN) + len(
         K82
-    ) + (44 - K88_MEVCUT)
+    ) + (44 - K88_MEVCUT) + len(BOTULINUM)
     assert AYRA_8 not in {d.barkod for d in _duzeltme().duzeltmeler}
     assert not any("bekliyor" in d.gerekce for d in k77.values())
     assert all(
@@ -177,6 +180,7 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_ya_da_k81_onayi_tasir():
         or ONAY_K81 in d.gerekce
         or ONAY_K82 in d.gerekce
         or ONAY_K88 in d.gerekce
+        or ONAY_K91 in d.gerekce
         for d in t.duzeltmeler
     )
 
@@ -430,3 +434,13 @@ def test_ilac_duzeltme_elle_k88_37_yeni_kayit_kub_alintili_atc_ayni_klogel_a_yok
     deposilin = [x for x in d.values() if x.ad.startswith("DEPOSILIN")]
     assert len(deposilin) == 2
     assert all(x.etkenler == ["benzatin benzilpenisilin"] for x in deposilin)
+
+
+def test_ilac_duzeltme_elle_k91_botulinum_etken_adi_kub_satirindan_atc_ayni():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    for b in BOTULINUM:
+        assert d[b].etkenler == ["Botulinum toksini tip A"]
+        assert d[b].atc == kimlik[b]["atc"] == "M03AX01"
+        assert ONAY_K91 in d[b].gerekce
+        assert "Etkin madde: Botulinum toksini" in d[b].gerekce

@@ -16,6 +16,13 @@ K81 = {
 }  # fmt: skip
 AYRA_8 = 8699536011424
 ONAY_K84 = "kullanıcı onayı 2026-11-15 (K84)"
+ONAY_K91 = "K91 (kullanıcı onayı, 2026-11-15)"
+K91_ORNEK = {  # 25 kayıt: 20 ayristirici_hatasi, 5 normallestirme
+    8698856350091: "ayristirici_hatasi",  # ALDARA imikimod
+    8699783790110: "ayristirici_hatasi",  # DYSPORT
+    8699587161086: "normallestirme",  # GYNO FERRO SANOL
+    8699525151469: "normallestirme",  # MONODOKS
+}
 # (c) sayılıp etken düzeltmesine alınan 3 ürün: BEPANTHEN PLUS, CONTRACTUBEX, PROCTO-GLYVENOL
 K77_DISI = (8699546355174, 8699708340475, 8699559330014)
 
@@ -26,7 +33,7 @@ def test_ilac_kub_farkli_elle_kural_dosyasi_modelle_yuklenir_ve_onaylidir():
     assert tablo.onay == "onaylandi"
     assert "K73" in tablo.ust.kaynak and "K75" in tablo.ust.kaynak
     assert "bekliyor" not in tablo.ust.kaynak
-    assert len(barkodlar) == len(set(barkodlar)) == 172 + 452 + len(K81) + 1
+    assert len(barkodlar) == len(set(barkodlar)) == 172 + 452 + len(K81) + 1 + 25
     assert "K77" in tablo.ust.kaynak
     k77 = [
         k
@@ -64,3 +71,15 @@ def test_ilac_kub_farkli_elle_k81_11_kayit_onay_izli():
     # PIRFECT 600: KÜB kodlaması bozuk, alıntı yok; dayanak TİTCK
     assert not k81[8699540020931].kub_etkin_madde_satiri
     assert "TİTCK" in k81[8699540020931].gerekce
+
+
+def test_ilac_kub_farkli_elle_k91_25_kayit_onay_izli_siniflari_dogru():
+    tablo = KubFarkliElleTablosu.model_validate_json(YOL.read_text(encoding="utf-8"))
+    k91 = {k.barkod: k for k in tablo.kararlar if ONAY_K91 in k.gerekce}
+    assert len(k91) == 25 and "K91" in tablo.ust.kaynak
+    assert {b: k91[b].sinif for b in K91_ORNEK} == K91_ORNEK
+    assert sum(k.sinif == "normallestirme" for k in k91.values()) == 5
+    assert all(k.sinif != "gercek_etken_hatasi" for k in k91.values())
+    assert all(k.kub_etkin_madde_satiri for k in k91.values())
+    # botulinum (BOCOUTURE, NABOTA) düzeltme tablosunda
+    assert not {8684172950008, 8680869372016} & k91.keys()
