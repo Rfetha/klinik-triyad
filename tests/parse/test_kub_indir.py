@@ -3,7 +3,7 @@ import json
 
 import httpx
 
-from rxlab.parse.kub_indir import dosya_adi, indir, url_izinli_mi
+from rxlab.parse.kub_indir import dosya_adi, indir, url_izinli_mi, url_kodla
 
 OK = "https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/a.pdf"
 PDF = b"%PDF-1.4 govde"
@@ -102,3 +102,52 @@ def test_indir_devam_edilebilir_ikinci_kosuda_atlar(tmp_path):
         tmp_path, lambda r: cagri.append(r) or httpx.Response(200, content=PDF), OK
     )
     assert sayim == {"indirilen": 0, "atlanan": 1, "basarisiz": 0} and not cagri
+
+
+TABAN = "https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/"
+YUZDELI = {
+    "Fastjel %2,5 jel-KÜB.pdf_31b9.pdf": "Fastjel%20%252,5%20jel-K",
+    "Zelass %0.05 Göz Damlası, Çözelti-küb.pdf_31b9.pdf": "Zelass%20%250.05%20",
+    "foamix %2 küb.pdf_31b9.pdf": "foamix%20%252%20k",
+    "ANTİMAX %5 KREM-KÜB.pdf_31b9.pdf": "ANT%C4%B0MAX%20%255%20KREM",
+    "Anti-Skab %5 deri kremi KÜB.pdf_31b9.pdf": "Anti-Skab%20%255%20deri",
+}
+
+
+def test_url_kodla_yalin_yuzde_25_olur_kodlu_dokunulmaz():
+    assert url_kodla(TABAN + "foamix %2 k.pdf") == TABAN + "foamix %252 k.pdf"
+    assert url_kodla(TABAN + "%C3%96 a %5") == TABAN + "%C3%96 a %255"
+    assert url_kodla(TABAN + "%2") == TABAN + "%252"
+
+
+def test_url_kodla_izin_denetimi_ayni_sonucu_verir():
+    for ad in YUZDELI:
+        assert url_izinli_mi(TABAN + ad) == url_izinli_mi(url_kodla(TABAN + ad))
+    kotu = "http://titck.gov.tr/storage/a %5.pdf"
+    assert url_izinli_mi(kotu) == url_izinli_mi(url_kodla(kotu)) is False
+    kotu = "https://evil.example/storage/a %5.pdf"
+    assert url_izinli_mi(kotu) == url_izinli_mi(url_kodla(kotu)) is False
+
+
+def test_indir_kodlanmamis_yuzde_istekte_25_gider(tmp_path):
+    yollar = []
+
+    def handler(r):
+        yollar.append(r.url.raw_path.decode())
+        return httpx.Response(200, content=PDF)
+
+    sayim, _ = _calistir(tmp_path, handler, *(TABAN + ad for ad in YUZDELI))
+    assert sayim["indirilen"] == 5
+    for yol, parca in zip(yollar, YUZDELI.values()):
+        assert parca in yol
+
+
+def test_indir_zaten_kodlu_url_bozulmaz(tmp_path):
+    yollar = []
+
+    def handler(r):
+        yollar.append(r.url.raw_path.decode())
+        return httpx.Response(200, content=PDF)
+
+    _calistir(tmp_path, handler, TABAN + "%C3%96rnek.pdf")
+    assert yollar == ["/storage/Archive/2019/kubKtAttachments/%C3%96rnek.pdf"]

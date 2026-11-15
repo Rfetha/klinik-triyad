@@ -28,6 +28,11 @@ def url_izinli_mi(url):
     )
 
 
+def url_kodla(url):
+    """Hex çiftiyle devam etmeyen '%' harfini '%25' yapar; geçerli %XX kodlarına dokunmaz."""
+    return re.sub(r"%(?![0-9A-Fa-f]{2})", "%25", url)
+
+
 def dosya_adi(hedef):
     ad = hedef.get("kok") or hedef["kombinasyon"]
     return (
@@ -50,7 +55,7 @@ def _getir(client, url, sleep):
         if deneme:
             sleep(2**deneme)
         try:
-            r = client.get(url)
+            r = client.get(url_kodla(url))
         except httpx.TransportError as e:  # zaman aşımı, bağlantı kopması
             neden = f"{type(e).__name__}"
             continue
