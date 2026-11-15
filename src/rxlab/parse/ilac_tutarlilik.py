@@ -564,7 +564,7 @@ def _titck_etkenler(ad: str, indeks: dict | None) -> tuple[list[str], str]:
 
 
 # K79: ilaç değil (tanı/yardımcı madde); ATC'si 7 karakter olmasa da denetim dışı
-ILAC_OLMAYAN_ATC = frozenset(["V07AY", "V04CL"])
+ILAC_OLMAYAN_ATC_ONEKI = ("V07AY", "V04CL")
 
 # KÜB eşitliği bu sınıflardaki ürünü "kub_etken" yapar (K64, K71: etken doğrulanır, ATC doğrulanmaz);
 # tutarsız ürünlerde yalnız kanıt eklenir
@@ -611,7 +611,9 @@ def denetle(
             red = "who_adi_yok"
         else:
             red = None
-        if red == "atc_7_karakter_degil" and u["atc"] in ILAC_OLMAYAN_ATC:
+        if red == "atc_7_karakter_degil" and u["atc"].startswith(
+            ILAC_OLMAYAN_ATC_ONEKI
+        ):
             sinif, neden, kanit, titck, adim = (
                 "denetim_disi",
                 "ilac_degil",

@@ -7,11 +7,15 @@ WHO'da 5. düzeyi olmayan 4./5. düzey kodlar (A02AH, B03AC...) eksik değildir:
 
 import re
 
-from rxlab.parse.ilac_tutarlilik import _tek_madde, siniflandir
+from rxlab.parse.ilac_tutarlilik import (
+    ILAC_OLMAYAN_ATC_ONEKI,
+    _tek_madde,
+    siniflandir,
+)
 from rxlab.sozlesme.ilac_tutarlilik import AtcOnerisi
 
-# V06 genel besinler, V07 tedavi dışı ürünler (iğne ucu...): etken adı olsa da ilaç değil
-_ILAC_DEGIL = ("V06", "V07")
+# V06 genel besinler: etken adı olsa da ilaç değil (V07, V04CL: ortak sabit)
+_ILAC_DEGIL = ("V06", *ILAC_OLMAYAN_ATC_ONEKI)
 
 
 def _durum(
