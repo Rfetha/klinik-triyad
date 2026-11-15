@@ -326,8 +326,8 @@ SINONIMLER = (
     (r"\btiroksin\b", "levothyroxine"),
     # WHO M03AX01 botulinum toxin ↔ Clostridium botulinum tip A toksin / botulinum toksini
     (r"clostridium botulinum tip a toksin\w*|botulinum toksini", "botulinum toxin"),
-    # WHO B03BA01 cyanocobalamin ↔ vitamin B12
-    (r"vit b12|vitamin b12|b12 vitamini", "siyanokobalamin"),
+    # WHO B03BA01 cyanocobalamin ↔ "Siyanokobalamin (vit. B12)" / TİTCK "B12 vitamini"; dar: hidrokso/metil kobalamin (vitamin B12) eşitlenmez
+    (r"(?<=siyanokobalamin )(?:vit|vitamin) b12|b12 vitamini", "siyanokobalamin"),
     # WHO L01FG02 ramucirumab ↔ ramisirumab (TİTCK yazımı)
     (r"ramisirumab", "ramucirumab"),
     # WHO L01DB02 daunorubicin ↔ daunorubusin (TİTCK yazımı)
@@ -357,7 +357,6 @@ SINONIMLER = (
     # WHO D01AC11 oxiconazole ↔ oksinazol/oksikonazol
     (r"oksinazol|oksikonazol", "oxiconazole"),
     # WHO R05CB13 dornase alfa (desoxyribonuclease) ↔ dornaz alfa; parantez aynı enzimin adı
-    (r"dornaz alfa", "dornase alfa"),
     (r"desoxyribonuclease", ""),
     # WHO N01BB03 mepivacaine ↔ mepivakin/mepivakain
     (r"mepivakin|mepivakain", "mepivacaine"),

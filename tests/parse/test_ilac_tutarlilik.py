@@ -8,6 +8,7 @@ from rxlab.parse.ilac_tutarlilik import (
     HARF_DENKLIKLERI,
     SISTEMATIK_YAZIM,
     _katla,
+    atc_tek_bilesen_kombinasyonda,
     denetle,
     jetonlar,
     kanonik,
@@ -958,18 +959,13 @@ def test_denetle_k85_v06_besin_urunu_ilac_degil_ilac_atc_si_etkilenmez():
 @pytest.mark.parametrize(
     ("etkenler", "who", "titck"),
     [
-        (["Kolekalsiferol (vitamin D3)"], "colecalciferol", ["VİTAMİN D3"]),
         (["Kurutulmuş Hedera Helix L. Yaprak Ekstresi (4-8:1)"], "hederae helicis folium", []),
         (["Imikimod"], "imiquimod", []),
         (["L-triiodotironin sodyum(T3)", "L-tiroksin sodyum(T4)"], "combinations of levothyroxine and liothyronine", []),
-        (["Clostridium botulinum tip A toksin-hemaglutinin kompleksi"], "botulinum toxin", []),
-        (["Siyanokobalamin (vit. B12)"], "cyanocobalamin", ["B12 VİTAMİNİ"]),
         (["Ramisirumab"], "ramucirumab", []),
         (["Daunorubusin Hidroklorür"], "daunorubicin", []),
         (["Deksmetomidin Hidroklorür"], "dexmedetomidine", []),
-        (["Klobetazon 17-bütirat"], "clobetasone", []),
         (["Demir proteinsüksinilat"], "ferric proteinsuccinylate", []),
-        (["Demir III hidroksit polimaltoz kompleksi", "folik asit"], "ferric oxide polymaltose complexes and folic acid", []),
         (["Florometalon Asetat"], "fluorometholone", []),
         (["Alendronat Monosodyum Trihidrat", "Kalekalsiferol"], "alendronic acid and colecalciferol", []),
         (["demir", "vitamin B12 ve folik asit"], "iron, vitamin b12 and folic acid", []),
@@ -980,9 +976,6 @@ def test_denetle_k85_v06_besin_urunu_ilac_degil_ilac_atc_si_etkilenmez():
         (["Oksinazol nitrat"], "oxiconazole", []),
         (["Dornaz alfa"], "dornase alfa (desoxyribonuclease)", []),
         (["Mepivakin Hidroklorür"], "mepivacaine", []),
-        (["Vitamin K1 (fitomenadion)"], "phytomenadione", []),
-        (["aritilmiş tetanoz toksoidi (alüminyum hidroksite adsorbe)"], "tetanus toxoid", []),
-        (["Alfa Lipoik Asit (tioktik Asit)"], "thioctic acid", []),
     ],
 )  # fmt: skip
 def test_karar_k90_dogrulanmis_sinonim_tutarli(etkenler, who, titck):
@@ -1003,8 +996,62 @@ def test_karar_k90_alumunyum_magnezyum_hidroksit_antasit_tutarli_kalir():
     ("etkenler", "who"),
     [
         (["Hidroksokobalamin"], "cyanocobalamin"),
+        (["Hidroksokobalamin (vitamin B12)"], "cyanocobalamin"),
+        (["Metilkobalamin (vitamin B12)"], "cyanocobalamin"),
         (["Metformin"], "iron"),
     ],
 )
 def test_karar_k90_dar_sinonim_baska_etkeni_tutarli_yapmaz(etkenler, who):
     assert karar(etkenler, who, [])[0] != "tutarli"
+
+
+# K90 (inceleme düzeltmesi): çiftin satırı silinirse kırılan gerçek ürün kayıtları
+# (etkenler, WHO adı, TİTCK etkenleri, TİTCK eşleme adımı; ilac_kimlik + TİTCK listesinden)
+@pytest.mark.parametrize(
+    ("etkenler", "who", "titck", "adim"),
+    [
+        (["Kolekalsiferol (vitamin D3)"], "colecalciferol", ["VİTAMİN D3"], "marka_form"),  # DESIFEROL S
+        (["Clostridium botulinum tip A toksin-hemaglutinin kompleksi"], "botulinum toxin", [], ""),  # BOTOX
+        (["Siyanokobalamin (vit. B12)"], "cyanocobalamin", ["B12 VİTAMİNİ"], "marka_form"),  # COBALEX
+        (["Klobetazon 17-bütirat"], "clobetasone", ["KLOBETAZON 17-BÜTIRAT"], "marka_form"),  # EUMOVATE
+        (["Demir III  Folik asit"], "ferric oxide polymaltose complexes and folic acid", ["DEMIR III", "FOLIK ASIT"], "marka_form"),  # MALTOFER FOL
+        (["Vitamin K1 (fitomenadion)"], "phytomenadione", ["VITAMIN K1 (FITOMENADION)"], "onek"),  # SELOVITA-K1
+        (["aritilmiş tetanoz toksoidi (alüminyum hidroksite adsorbe)"], "tetanus toxoid", ["ARITILMIŞ TETANOZ TOKSOİDİ (ALÜMİNYUM HİDROKSİTE ADSORBE)"], "marka"),  # TETAVAX
+        (["Alfa Lipoik Asit (tioktik Asit)"], "thioctic acid", ["ALFA LİPOİK ASİT"], "marka_form"),  # ALATAB
+    ],
+)  # fmt: skip
+def test_karar_k90_sinonim_gercek_urun_titck_ile_tutarli(etkenler, who, titck, adim):
+    adlar = json.loads(Path("kural/atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    assert karar(etkenler, who, titck, adim, madde_sozlugu(adlar))[0] == "tutarli"
+
+
+_KOMB_SOZLUK = madde_sozlugu(
+    {
+        "C07AB99": "foomolol",
+        "C07AB98": "barmolol",
+        "J01CE08": "benzathine benzylpenicillin",
+    }
+)
+
+
+def test_atc_tek_bilesen_kombinasyonda_tek_madde_adi_ve_bilinen_ortak_dogru():
+    assert atc_tek_bilesen_kombinasyonda(
+        ["Foomolol", "Barmolol"], "foomolol", _KOMB_SOZLUK
+    )
+
+
+# Her satır kombinasyon kuralının tek koşulunu bozar (koşul silinince kural True döner)
+@pytest.mark.parametrize(
+    ("etkenler", "who_adi"),
+    [
+        (["Foomolol", "Barmolol"], ""),  # WHO adı jeton vermez
+        (["Foomolol", "Zedmolol", "Barmolol"], "foomolol and zedmolol"),  # WHO adı çok bileşenli
+        (["Foomolol", "Barmolol"], "foomolol salt"),  # grup sözcüğü
+        (["Foomolol", "Analgesics", "Barmolol"], "foomolol analgesics"),  # sınıf sözcüğü
+        (["Bazmolol", "Barmolol"], "foomolol"),  # WHO adı üründe yok
+        (["Foomolol", "Benzathine"], "foomolol"),  # niteleyici fazlalık
+        (["Foomolol", "Zedmolol"], "foomolol"),  # fazlalık sözlükte yok
+    ],
+)  # fmt: skip
+def test_atc_tek_bilesen_kombinasyonda_tek_kosul_bozulunca_yanlis(etkenler, who_adi):
+    assert not atc_tek_bilesen_kombinasyonda(etkenler, who_adi, _KOMB_SOZLUK)

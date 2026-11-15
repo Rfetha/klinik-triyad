@@ -254,6 +254,18 @@ def test_denetle_k90_atc_tek_bilesen_kub_etken_kumesi_esitse_tutarli(ortam):
     assert t.kub_sonuclari[0].onceki_sinif == "belirsiz"
 
 
+def test_denetle_k90_kardes_kub_esit_olsa_da_tutarli_olmaz(ortam):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol 5 mg\nBarmolol 2 mg"), "u1")
+    liste = [
+        _kayit("FOO 50 MG TABLET", "FOOMOLOL + BARMOLOL", "u1")
+    ]  # kardeş: güç farklı
+    kimlik = _kimlik((1, "FOO 25 MG TABLET", "C07AB99", ["Foomolol", "Barmolol"]))
+    t = denetle(kimlik, WHO_IKI, liste, kub=_kaynak(ortam))
+    assert t.kub_sonuclari[0].kub.kardes is True
+    assert (t.sayim["tutarli"], t.sayim["kub_etken"]) == (0, 1)
+
+
 def test_denetle_k90_kub_farkliysa_tutarli_olmaz(ortam):
     kimlik, liste = _kombinasyon_ortami(ortam, "Foomolol 5 mg")
     t = denetle(kimlik, WHO_IKI, liste, kub=_kaynak(ortam))
