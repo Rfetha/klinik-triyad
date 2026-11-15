@@ -21,6 +21,13 @@ K77_SUPHELI = {
 }
 ONAY_K80 = "kullanıcı onayı 2026-11-15 (K80)"
 ONAY_K81 = "kullanıcı onayı 2026-11-15 (K81)"
+ONAY_K82 = "kullanıcı onayı 2026-11-15 (K82)"
+K82_IZOKONAZOL = {  # 10 ürün: izokonazol nitrat + diflukortolon valerat; ATC D01AC20 kalır
+    8680131752447, 8680760350014, 8680771491065, 8699514350194, 8699525350015,
+    8699566355901, 8699569350040, 8699690350094, 8699772350073, 8699792353818,
+}  # fmt: skip
+DERMO_REST = 8681801350949  # tiokonazol + hidrokortizon asetat
+K82 = K82_IZOKONAZOL | {DERMO_REST}
 K81_ETKEN = {  # 7 etken düzeltmesi; ATC değişmez
     8699673955049: ["mirikizumab"],  # MISUVYA 100 MG
     8699673765235: ["mirikizumab"],  # MISUVYA 300 MG
@@ -50,13 +57,10 @@ K80 = {  # 57 etken düzeltmesi: 51 etken değişir, 6 yalnız yazım normalleş
     8699540170308, 8699540170407, 8699540170506, 8681735790095, 8698760090014,
     8681801010928, 8681308261007,
 }  # fmt: skip
-K80_YAZILMAYAN = {  # K81'de yazılan 7 etken düzeltmesi (K81_ETKEN) çıkarıldı
+K80_YAZILMAYAN = {  # K81 (7) ve K82 (11) etken düzeltmeleri çıkarıldı
     8699717150126,  # NEOVEN (K75'te çıkarıldı)
     8690632990194,  # RESOURCE GLUTAMINE (ilaç değil)
     8699541350013, 8699541380010,  # PREDNOL (belirsiz)
-    8681801350949, 8699772350073, 8699792353818, 8680131752447, 8680760350014,
-    8699566355901, 8699525350015, 8699569350040, 8680771491065, 8699514350194,
-    8699690350094,  # D01AC20 (ayrı onay bekliyor)
     8699536011424,  # AYRA 8 (K77 kuralı: düzeltmeye yazılmaz)
 }  # fmt: skip
 K80_ETKEN = {
@@ -133,9 +137,12 @@ def test_ilac_duzeltme_elle_k77_65_kayit_kub_alintili_atc_ayni_ayra_yok():
         if ONAY_K77 in d.gerekce
         and ONAY_K80 not in d.gerekce
         and ONAY_K81 not in d.gerekce
+        and ONAY_K82 not in d.gerekce
     }
     assert len(k77) == 65
-    assert len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80) + len(K81_ETKEN)
+    assert len(_duzeltme().duzeltmeler) == 297 + 65 + len(K80) + len(K81_ETKEN) + len(
+        K82
+    )
     assert AYRA_8 not in {d.barkod for d in _duzeltme().duzeltmeler}
     assert not any("bekliyor" in d.gerekce for d in k77.values())
     assert all(
@@ -160,6 +167,7 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_ya_da_k81_onayi_tasir():
         or ONAY_K77 in d.gerekce
         or ONAY_K80 in d.gerekce
         or ONAY_K81 in d.gerekce
+        or ONAY_K82 in d.gerekce
         for d in t.duzeltmeler
     )
 
@@ -287,7 +295,7 @@ def test_ilac_duzeltme_elle_titcksiz_tutarsiz_urunler_yazilmadi_onaysiz_kalir():
     # K73: TİTCK kaydı olmayan ya da yalnız marka eşlemeli ürünler KÜB indirmesi bitene kadar tutarsız kalır
     titcksiz = {u["barkod"] for u in t["tutarsiz"] if u["titck_adim"] in ("", "marka")}
     # K80: KÜB alıntısı ve kullanıcı onayıyla yazılan 57 kayıt bu kuralın dışındadır
-    assert titcksiz and not titcksiz & duzeltme - K80 - K81_ETKEN.keys()
+    assert titcksiz and not titcksiz & duzeltme - K80 - K81_ETKEN.keys() - K82
     assert not K73_YAZILAMAYAN & {u["barkod"] for u in t["tutarsiz"]} - duzeltme
 
 
@@ -311,6 +319,7 @@ def test_ilac_duzeltme_elle_taban_onaysiz_tutarsiz_kapisi_yazilanlari_disarida_b
             | K73_YAZILAMAYAN
             | K80
             | K81_ETKEN.keys()
+            | K82
         )
     )
 
@@ -383,3 +392,18 @@ def test_ilac_duzeltme_elle_k81_7_etken_duzeltmesi_atc_ayni_kaynakli_glutamine_y
     n = d[NOROGRIZOVIM]
     assert n.atc == "B03BA53" and "A11EA" in n.gerekce
     assert "b-komp-vit_7bf13f5387106cb3.txt" in n.gerekce
+
+
+def test_ilac_duzeltme_elle_k82_11_d01ac20_etken_duzeltmesi_atc_ayni_kub_alintili():
+    d = {x.barkod: x for x in _duzeltme().duzeltmeler}
+    kimlik = _kimlik()
+    assert {b for b, x in d.items() if ONAY_K82 in x.gerekce} == K82
+    assert all(d[b].atc == kimlik[b]["atc"] == "D01AC20" for b in K82)
+    assert all(
+        d[b].etkenler == ["izokonazol nitrat", "diflukortolon valerat"]
+        for b in K82_IZOKONAZOL
+    )
+    assert d[DERMO_REST].etkenler == ["tiokonazol", "hidrokortizon asetat"]
+    assert all(".txt" in d[b].gerekce and "Etkin madde" in d[b].gerekce for b in K82)
+    assert not any("bekliyor" in d[b].gerekce for b in K82)
+    assert 8699561340094 in d and ONAY_K81 in d[8699561340094].gerekce  # EKZE-MANT K81
