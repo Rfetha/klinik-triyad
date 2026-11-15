@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "AdEsleme": {
+    "NameMapping": {
       "additionalProperties": false,
       "description": "etken_yok: ilaclardb'de ürün var ama etken alanı boş (K55); urun_yok: bu ATC'li ürün yok;\nsupheli: ürünlerin etken alanı ATC ile tutarsız; atc_belirsiz: ATC kararlaştırılamadı.",
       "properties": {
@@ -44,10 +44,10 @@
         "ilaclardb_etkenler",
         "durum"
       ],
-      "title": "AdEsleme",
+      "title": "NameMapping",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -83,18 +83,18 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "esleme": {
       "items": {
-        "$ref": "#/$defs/AdEsleme"
+        "$ref": "#/$defs/NameMapping"
       },
       "title": "Esleme",
       "type": "array"
@@ -104,6 +104,6 @@
     "ust",
     "esleme"
   ],
-  "title": "AdEslemeTablosu",
+  "title": "NameMappingTable",
   "type": "object"
 }

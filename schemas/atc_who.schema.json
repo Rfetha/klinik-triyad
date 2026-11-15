@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -36,14 +36,14 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "adlar": {
       "additionalProperties": {
@@ -72,6 +72,6 @@
     "adlar",
     "bulunamayan"
   ],
-  "title": "AtcWhoTablosu",
+  "title": "AtcWhoTable",
   "type": "object"
 }

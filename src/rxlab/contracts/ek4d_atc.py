@@ -3,38 +3,38 @@
 from datetime import date
 from typing import Literal
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
-AtcYontemi = Literal["tam", "onek6", "elle"]
+AtcMethod = Literal["tam", "onek6", "elle"]
 
 
-class AtcBagi(Sozlesme):
+class AtcLink(Contract):
     """atc: tam/onek6 yönteminde tam ATC kodları; elle yönteminde ATC önekleri (kod da olabilir)."""
 
     no: str
     ad: str
     atc: list[str]
-    yontem: AtcYontemi
+    yontem: AtcMethod
 
 
-class Ek4dAtcTablosu(Sozlesme):
-    ust: TabloUstVeri
-    baglar: list[AtcBagi]
+class Ek4dAtcTable(Contract):
+    ust: TableMeta
+    baglar: list[AtcLink]
 
 
-class Eslesmeyen(Sozlesme):
+class Unmatched(Contract):
     no: str
     ad: str
     neden: str  # otomatik eşleşme olmadı ve taslak satırı boş: taslaktaki gerekçe
 
 
-class Ek4dEslesmeyenTablosu(Sozlesme):
-    ust: TabloUstVeri
-    eslesmeyenler: list[Eslesmeyen]
+class Ek4dUnmatchedTable(Contract):
+    ust: TableMeta
+    eslesmeyenler: list[Unmatched]
 
 
-class SinifSatiri(Sozlesme):
+class DrugClassRow(Contract):
     """Otomatik eşleşmeyen (ya da otomatiği geçersiz kılınan) bir EK-4/D yaprağının elle eşlemesi."""
 
     ad: str
@@ -45,9 +45,9 @@ class SinifSatiri(Sozlesme):
     gerekce: str
 
 
-class SinifEslemeTaslagi(Sozlesme):
+class DrugClassMappingDraft(Contract):
     """Elle sınıf eşlemesi; onay_tarihi None iken taslaktır, kullanıcı onayı bekler."""
 
-    ust: TabloUstVeri
+    ust: TableMeta
     onay_tarihi: date | None
-    satirlar: dict[str, SinifSatiri]  # EK-4/D düğüm no → satır
+    satirlar: dict[str, DrugClassRow]  # EK-4/D düğüm no → satır

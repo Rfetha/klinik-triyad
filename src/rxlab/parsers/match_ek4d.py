@@ -9,14 +9,14 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from rxlab.contracts.drug_identity_raw import IlacKimlikTablosu
-from rxlab.contracts.ek4d import Dugum, Ek4dTablosu
+from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable
+from rxlab.contracts.ek4d import Ek4dTable, Node
 from rxlab.contracts.ek4d_atc import (
-    AtcBagi,
-    Ek4dAtcTablosu,
-    Ek4dEslesmeyenTablosu,
-    Eslesmeyen,
-    SinifEslemeTaslagi,
+    AtcLink,
+    DrugClassMappingDraft,
+    Ek4dAtcTable,
+    Ek4dUnmatchedTable,
+    Unmatched,
 )
 from rxlab.text import normalize_ad
 
@@ -35,7 +35,7 @@ def _anahtar(ad: str) -> str:
     return "".join(normalize_ad(ad).split())
 
 
-def etken_indeksi(ilac: IlacKimlikTablosu) -> dict[str, set[str]]:
+def etken_indeksi(ilac: DrugIdentityRawTable) -> dict[str, set[str]]:
     """Normalleşmiş etken adı (sözcükler boşlukla) → o etkeni taşıyan ürünlerin ATC kodları."""
     indeks: dict[str, set[str]] = defaultdict(set)
     for urun in ilac.urunler:
@@ -71,11 +71,11 @@ def _atc(etkenler: list[str], indeks: dict[str, set[str]]) -> list[str]:
     return sorted(set().union(*(indeks[e] for e in etkenler)))
 
 
-def _kendi_hastaligi(d: Dugum) -> bool:
+def _kendi_hastaligi(d: Node) -> bool:
     return bool(d.icd) and d.hastalik == d.no
 
 
-def ilac_yapraklari(ek4d: Ek4dTablosu) -> list[Dugum]:
+def ilac_yapraklari(ek4d: Ek4dTable) -> list[Node]:
     """Kesin ilaç yaprakları: ICD'siz ya da kendi ICD'si olup hastalığı bir ata olan (4.3.3 AF, K66).
 
     Kendi hastalığı olan ICD'li yapraklar (hastalik == no) ayrıdır: çoğu hastalık satırıdır
@@ -85,11 +85,11 @@ def ilac_yapraklari(ek4d: Ek4dTablosu) -> list[Dugum]:
 
 
 def esle(
-    ek4d: Ek4dTablosu, ilac: IlacKimlikTablosu, taslak: SinifEslemeTaslagi
-) -> tuple[Ek4dAtcTablosu, Ek4dEslesmeyenTablosu]:
+    ek4d: Ek4dTable, ilac: DrugIdentityRawTable, taslak: DrugClassMappingDraft
+) -> tuple[Ek4dAtcTable, Ek4dUnmatchedTable]:
     etkenler = etken_indeksi(ilac)
-    baglar: list[AtcBagi] = []
-    eslesmeyenler: list[Eslesmeyen] = []
+    baglar: list[AtcLink] = []
+    eslesmeyenler: list[Unmatched] = []
     kesin = {d.no for d in ilac_yapraklari(ek4d)}
     for yaprak in (d for d in ek4d.dugumler if d.yaprak):
         satir = taslak.satirlar.get(yaprak.no)
@@ -104,17 +104,17 @@ def esle(
                     continue
                 neden = satir.gerekce if satir else f"taslak satırı yok ({sonuc})"
                 eslesmeyenler.append(
-                    Eslesmeyen(no=yaprak.no, ad=yaprak.ad, neden=neden)
+                    Unmatched(no=yaprak.no, ad=yaprak.ad, neden=neden)
                 )
                 continue
             yontem, atc, _ = sonuc
             if yontem == "onek6" and yaprak.no not in kesin:
                 continue  # Why: hastalık adı önekle ilaca uyar (Paroksismal → paroksetin)
-        baglar.append(AtcBagi(no=yaprak.no, ad=yaprak.ad, atc=atc, yontem=yontem))
+        baglar.append(AtcLink(no=yaprak.no, ad=yaprak.ad, atc=atc, yontem=yontem))
     ust = ek4d.ust.model_copy(update={"kaynak": _KAYNAK})
     return (
-        Ek4dAtcTablosu(ust=ust.model_copy(update={"tablo": "ek4d_atc"}), baglar=baglar),
-        Ek4dEslesmeyenTablosu(
+        Ek4dAtcTable(ust=ust.model_copy(update={"tablo": "ek4d_atc"}), baglar=baglar),
+        Ek4dUnmatchedTable(
             ust=ust.model_copy(update={"tablo": "ek4d_eslesmeyen"}),
             eslesmeyenler=eslesmeyenler,
         ),
@@ -131,11 +131,11 @@ def _yaz(yol: Path, model) -> None:
 def main() -> None:
     kural = KOK / "rules"
     atc, eslesmeyen = esle(
-        Ek4dTablosu.model_validate_json((kural / "ek4d.json").read_text("utf-8")),
-        IlacKimlikTablosu.model_validate_json(
+        Ek4dTable.model_validate_json((kural / "ek4d.json").read_text("utf-8")),
+        DrugIdentityRawTable.model_validate_json(
             (kural / "archive" / "drug_ilaclardb_raw.json").read_text("utf-8")
         ),
-        SinifEslemeTaslagi.model_validate_json(
+        DrugClassMappingDraft.model_validate_json(
             (kural / "drug_class_mapping_ek4d.json").read_text("utf-8")
         ),
     )

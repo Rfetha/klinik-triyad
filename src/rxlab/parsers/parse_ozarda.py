@@ -9,8 +9,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-from rxlab.contracts.ozarda import Aralik, OzardaTablosu, OzardaTesti
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.ozarda import OzardaRange, OzardaTable, OzardaTest
+from rxlab.contracts.table_meta import TableMeta
 
 KOK = Path(__file__).resolve().parents[3]
 KAYNAK_DIZINI = KOK / "sources" / "ozarda"
@@ -72,7 +72,7 @@ def _cinsiyet_ul(ul_sutunu: int) -> str:
     return "E+K" if ul_sutunu < _UL_E else "E" if ul_sutunu < _UL_K else "K"
 
 
-def _araliklar6(metin: str) -> dict[str, tuple[str, list[Aralik], list[str]]]:
+def _araliklar6(metin: str) -> dict[str, tuple[str, list[OzardaRange], list[str]]]:
     sayfa, sonuc, kod = _sayfa(metin), {}, None
     govde = metin.split("\n")
     basla = next(i for i, s in enumerate(govde) if s.strip().startswith("years")) + 1
@@ -98,7 +98,7 @@ def _araliklar6(metin: str) -> dict[str, tuple[str, list[Aralik], list[str]]]:
         for i in range(0, len(sayilar), 3):
             (_, alt), (_, _), (ul_s, ust) = sayilar[i : i + 3]
             sonuc[kod][1].append(
-                Aralik(
+                OzardaRange(
                     cinsiyet=_cinsiyet_ul(ul_s), yas=yas, alt=alt, ust=ust,
                     tablo="Table 6", sayfa=sayfa,
                 )
@@ -108,7 +108,7 @@ def _araliklar6(metin: str) -> dict[str, tuple[str, list[Aralik], list[str]]]:
     return sonuc
 
 
-def _araliklar5(metin: str) -> dict[str, list[Aralik]]:
+def _araliklar5(metin: str) -> dict[str, list[OzardaRange]]:
     sayfa, sonuc, kod = _sayfa(metin), {}, None
     for satir in metin.split("\n"):
         tok = [t for _, t in _tokenlar(satir)]
@@ -125,7 +125,7 @@ def _araliklar5(metin: str) -> dict[str, list[Aralik]]:
         for sira, cinsiyet in enumerate(("E+K", "E", "K")):
             _, alt, _, ust = sayilar[4 * sira : 4 * sira + 4]  # n, LL, Me, UL
             sonuc[kod].append(
-                Aralik(
+                OzardaRange(
                     cinsiyet=cinsiyet, yas=yas, alt=alt, ust=ust,
                     tablo="Table 5", sayfa=sayfa,
                 )
@@ -133,18 +133,18 @@ def _araliklar5(metin: str) -> dict[str, list[Aralik]]:
     return sonuc
 
 
-def oku(tablo5: Path, tablo6: Path) -> OzardaTablosu:
+def oku(tablo5: Path, tablo6: Path) -> OzardaTable:
     t6 = _araliklar6(tablo6.read_text(encoding="utf-8"))
     t5 = _araliklar5(tablo5.read_text(encoding="utf-8"))
     assert sorted(t6) == sorted(KODLAR), list(t6)
     testler = [
-        OzardaTesti(
+        OzardaTest(
             kod=kod, birim=birim, araliklar=ar + t5.get(kod, []),
             uretici_onerisi_ham=oneri,
         )
         for kod, (birim, ar, oneri) in t6.items()
     ]  # fmt: skip
-    ust = TabloUstVeri(
+    ust = TableMeta(
         tablo="ozarda",
         kaynak=(
             "Ozarda Y ve ark., Clin Chem Lab Med 2014;52(12):1823-33, "
@@ -154,7 +154,7 @@ def oku(tablo5: Path, tablo6: Path) -> OzardaTablosu:
         kural_surum_tarihi=date(2014, 8, 15),
         gecerlilik_son=None,
     )
-    return OzardaTablosu(ust=ust, testler=testler)
+    return OzardaTable(ust=ust, testler=testler)
 
 
 def main() -> None:

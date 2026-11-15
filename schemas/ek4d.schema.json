@@ -1,6 +1,41 @@
 {
   "$defs": {
-    "Dugum": {
+    "IcdRow": {
+      "additionalProperties": false,
+      "properties": {
+        "icd": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]\\d{2}(\\.\\d{1,2})?(-[A-Z]\\d{2}(\\.\\d{1,2})?)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Icd"
+        },
+        "icd_ham": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Icd Ham",
+          "type": "array"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        }
+      },
+      "required": [
+        "icd",
+        "icd_ham",
+        "ad"
+      ],
+      "title": "IcdRow",
+      "type": "object"
+    },
+    "Node": {
       "additionalProperties": false,
       "description": "Liste paragraf ağacının bir numaralı satırı (1, 1.1, 1.1.2 ...).",
       "properties": {
@@ -61,45 +96,10 @@
         "hastalik",
         "sinif"
       ],
-      "title": "Dugum",
+      "title": "Node",
       "type": "object"
     },
-    "IcdSatiri": {
-      "additionalProperties": false,
-      "properties": {
-        "icd": {
-          "anyOf": [
-            {
-              "pattern": "^[A-Z]\\d{2}(\\.\\d{1,2})?(-[A-Z]\\d{2}(\\.\\d{1,2})?)?$",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Icd"
-        },
-        "icd_ham": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Icd Ham",
-          "type": "array"
-        },
-        "ad": {
-          "title": "Ad",
-          "type": "string"
-        }
-      },
-      "required": [
-        "icd",
-        "icd_ham",
-        "ad"
-      ],
-      "title": "IcdSatiri",
-      "type": "object"
-    },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -135,25 +135,25 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "satirlar": {
       "items": {
-        "$ref": "#/$defs/IcdSatiri"
+        "$ref": "#/$defs/IcdRow"
       },
       "title": "Satirlar",
       "type": "array"
     },
     "dugumler": {
       "items": {
-        "$ref": "#/$defs/Dugum"
+        "$ref": "#/$defs/Node"
       },
       "title": "Dugumler",
       "type": "array"
@@ -164,6 +164,6 @@
     "satirlar",
     "dugumler"
   ],
-  "title": "Ek4dTablosu",
+  "title": "Ek4dTable",
   "type": "object"
 }

@@ -1,50 +1,6 @@
 {
   "$defs": {
-    "DirencAjani": {
-      "additionalProperties": false,
-      "description": "ad PDF'teki yazılışla; atc WHO ile doğrulanmış önek ya da kod.\n\nyer: tur_satiri = türün kendi satırında \"R\"; tablo_basligi = tablo başlığındaki toplu cümle\n(o tablodaki bütün türler için geçerli).",
-      "properties": {
-        "ad": {
-          "title": "Ad",
-          "type": "string"
-        },
-        "atc": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Atc",
-          "type": "array"
-        },
-        "yer": {
-          "enum": [
-            "tur_satiri",
-            "tablo_basligi"
-          ],
-          "title": "Yer",
-          "type": "string"
-        },
-        "dipnot": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Dipnot"
-        }
-      },
-      "required": [
-        "ad",
-        "atc",
-        "yer",
-        "dipnot"
-      ],
-      "title": "DirencAjani",
-      "type": "object"
-    },
-    "EtkenDirenci": {
+    "OrganismResistance": {
       "additionalProperties": false,
       "description": "erp_baglama: dogrudan = satır türü adıyla anar; cins_satirindan_yorum = tür cins satırına\nbağlandı, PDF türün cinse dahil olduğunu yazmıyor (K61); satir_yok = yalnız tablo başlığı.",
       "properties": {
@@ -93,7 +49,7 @@
         },
         "ajanlar": {
           "items": {
-            "$ref": "#/$defs/DirencAjani"
+            "$ref": "#/$defs/ResistanceAgent"
           },
           "title": "Ajanlar",
           "type": "array"
@@ -108,10 +64,54 @@
         "erp_baglama",
         "ajanlar"
       ],
-      "title": "EtkenDirenci",
+      "title": "OrganismResistance",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "ResistanceAgent": {
+      "additionalProperties": false,
+      "description": "ad PDF'teki yazılışla; atc WHO ile doğrulanmış önek ya da kod.\n\nyer: tur_satiri = türün kendi satırında \"R\"; tablo_basligi = tablo başlığındaki toplu cümle\n(o tablodaki bütün türler için geçerli).",
+      "properties": {
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "atc": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Atc",
+          "type": "array"
+        },
+        "yer": {
+          "enum": [
+            "tur_satiri",
+            "tablo_basligi"
+          ],
+          "title": "Yer",
+          "type": "string"
+        },
+        "dipnot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dipnot"
+        }
+      },
+      "required": [
+        "ad",
+        "atc",
+        "yer",
+        "dipnot"
+      ],
+      "title": "ResistanceAgent",
+      "type": "object"
+    },
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -147,14 +147,14 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "onay_tarihi": {
       "format": "date",
@@ -163,7 +163,7 @@
     },
     "etkenler": {
       "items": {
-        "$ref": "#/$defs/EtkenDirenci"
+        "$ref": "#/$defs/OrganismResistance"
       },
       "title": "Etkenler",
       "type": "array"
@@ -174,6 +174,6 @@
     "onay_tarihi",
     "etkenler"
   ],
-  "title": "BeklenenDirencTablosu",
+  "title": "ExpectedResistanceTable",
   "type": "object"
 }

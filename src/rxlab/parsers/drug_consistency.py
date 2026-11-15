@@ -15,16 +15,16 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from rxlab.contracts.drug_consistency import (
-    Denetim,
-    IlacTutarlilikTablosu,
-    KubFarkliElleTablosu,
-    KubFarkliKarar,
-    KubSonucu,
-    UrunDenetimi,
-    UrunSonucu,
+    Audit,
+    DrugConsistencyTable,
+    KubMismatchDecision,
+    KubMismatchManualTable,
+    KubResult,
+    ProductAudit,
+    ProductResult,
 )
-from rxlab.contracts.drug_correction import IlacDuzeltme, IlacDuzeltmeTablosu
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.drug_correction import DrugCorrection, DrugCorrectionTable
+from rxlab.contracts.table_meta import TableMeta
 from rxlab.parsers.titck_match import titck_etken, titck_indeksi
 from rxlab.text import normalize_ad
 
@@ -671,8 +671,8 @@ _KUB_ILE_DOGRULANABILIR = ("belirsiz", "denetim_disi", "denetlenmedi")
 
 
 def _duzeltilmis_denetim(
-    d: IlacDuzeltme, adlar: dict, grup_adlari: dict, indeks, sozluk: frozenset[str]
-) -> Denetim:
+    d: DrugCorrection, adlar: dict, grup_adlari: dict, indeks, sozluk: frozenset[str]
+) -> Audit:
     """Onaylı düzeltmenin etken + ATC çifti; ham denetimle aynı kurallar, KÜB adımı yok."""
     who_adi = adlar.get(d.atc, grup_adlari.get(d.atc, ""))
     if len(d.atc) != 7:
@@ -681,14 +681,14 @@ def _duzeltilmis_denetim(
             ("denetim_disi", "ilac_degil") if ilac_degil
             else ("denetlenmedi", "atc_7_karakter_degil")
         )  # fmt: skip
-        return Denetim(sinif=sinif, neden=neden, kanit="yok", who_adi=who_adi)
+        return Audit(sinif=sinif, neden=neden, kanit="yok", who_adi=who_adi)
     if d.atc not in adlar:
-        return Denetim(
+        return Audit(
             sinif="denetlenmedi", neden="who_adi_yok", kanit="yok", who_adi=who_adi
         )
     titck, adim = _titck_etkenler(d.ad, indeks)
     sinif, neden, kanit = karar(d.etkenler, adlar[d.atc], titck, adim, sozluk)
-    return Denetim(
+    return Audit(
         sinif=sinif, neden=neden, kanit=kanit, who_adi=who_adi,
         titck_etken=titck, titck_adim=adim,
     )  # fmt: skip
@@ -700,9 +700,9 @@ def denetle(
     titck_liste: list[dict],
     bugun: date | None = None,
     kub: "KubKaynagi | None" = None,
-    kub_elle: dict[int, KubFarkliKarar] | None = None,
-    duzeltme: dict[int, IlacDuzeltme] | None = None,
-) -> IlacTutarlilikTablosu:
+    kub_elle: dict[int, KubMismatchDecision] | None = None,
+    duzeltme: dict[int, DrugCorrection] | None = None,
+) -> DrugConsistencyTable:
     adlar = who["adlar"]
     indeks = titck_indeksi(titck_liste)
     sozluk = madde_sozlugu(adlar)
@@ -721,10 +721,10 @@ def denetle(
     nedenler: dict[str, int] = {}
     tutarli_kanit: dict[str, int] = {}
     kisayola_dayanan: dict[str, list[int]] = {}
-    kub_sonuclari: list[KubSonucu] = []
+    kub_sonuclari: list[KubResult] = []
     kub_olcum: dict[str, dict[str, int]] = {}
-    urunler: list[UrunDenetimi] = []
-    liste: dict[str, list[UrunSonucu]] = {
+    urunler: list[ProductAudit] = []
+    liste: dict[str, list[ProductResult]] = {
         "tutarsiz": [], "belirsiz": [], "denetim_disi": []
     }  # fmt: skip
     for u in kimlik["urunler"]:
@@ -798,7 +798,7 @@ def denetle(
                 kaydet = onceki == "denetlenmedi" and kub_kanit.durum != "ulasilamadi"
             if kaydet:
                 kub_sonuclari.append(
-                    KubSonucu(
+                    KubResult(
                         barkod=u["barkod"],
                         ad=u["ad"],
                         onceki_sinif=onceki,
@@ -808,9 +808,9 @@ def denetle(
         sayim[sinif] += 1
         d = (duzeltme or {}).get(u["barkod"])
         urunler.append(
-            UrunDenetimi(
+            ProductAudit(
                 barkod=u["barkod"],
-                ham=Denetim(
+                ham=Audit(
                     sinif=sinif, neden=neden, kanit=kanit,
                     who_adi=adlar.get(u["atc"], grup_adlari.get(u["atc"], "")),
                     titck_etken=titck, titck_adim=adim,
@@ -832,13 +832,13 @@ def denetle(
             tutarli_kanit[anahtar] = tutarli_kanit.get(anahtar, 0) + 1
         if sinif in liste:
             liste[sinif].append(
-                UrunSonucu(
+                ProductResult(
                     barkod=u["barkod"], ad=u["ad"], atc=u["atc"], etkenler=u["etkenler"],
                     who_adi=adlar.get(u["atc"], grup_adlari.get(u["atc"], "")), neden=neden, kanit=kanit, titck_etken=titck, titck_adim=adim,
                     kub=kub_kanit,
                 )
             )  # fmt: skip
-    ust = TabloUstVeri(
+    ust = TableMeta(
         tablo="ilac_tutarlilik",
         kaynak="drug_ilaclardb_raw.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
         kural_surum_tarihi=bugun or date.today(),
@@ -847,7 +847,7 @@ def denetle(
     # Why: atc_tamamla siniflandir'ı kullanır; modül düzeyinde içe aktarma döngü yaratır
     from rxlab.parsers.atc_complete import atc_tamamla
 
-    return IlacTutarlilikTablosu(
+    return DrugConsistencyTable(
         ust=ust,
         atc_onerileri=atc_tamamla(kimlik, adlar, grup_adlari),
         sayim=sayim,
@@ -890,7 +890,7 @@ if __name__ == "__main__":
     kub_elle = (
         {
             x.barkod: x
-            for x in KubFarkliElleTablosu.model_validate_json(
+            for x in KubMismatchManualTable.model_validate_json(
                 elle_yolu.read_text(encoding="utf-8")
             ).kararlar
         }
@@ -900,7 +900,7 @@ if __name__ == "__main__":
     duzeltme_yolu = Path("rules/archive/drug_ingredient_correction_approved.json")
     duzeltme = {
         x.barkod: x
-        for x in IlacDuzeltmeTablosu.model_validate_json(
+        for x in DrugCorrectionTable.model_validate_json(
             duzeltme_yolu.read_text(encoding="utf-8")
         ).duzeltmeler
     }

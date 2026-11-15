@@ -4,14 +4,14 @@ from typing import Literal
 
 from pydantic import model_validator
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 # Why: EUCAST Not 13: S ≤ 0.001 "ölçek dışı" sınırdır; yabanıl tip "I" sayılır, asla "S" raporlanmaz.
-OLCEK_DISI_S = 0.001
+OFF_SCALE_S = 0.001
 
 
-class MicSinir(Sozlesme):
+class MicBreakpoint(Contract):
     """Tablodaki bir satır. sayfa+satir xlsx'te hücreyi bulur (S ≤ B, R > C sütunu).
 
     durum: sayisal = temiz sayı; parantez = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;
@@ -34,7 +34,7 @@ class MicSinir(Sozlesme):
     r_dipnot: str
 
     @model_validator(mode="after")
-    def _durum_alan_tutarli(self):
+    def _status_field_consistent(self):
         sayili = self.durum in ("sayisal", "parantez")
         if (self.s_en_fazla is not None, self.r_den_buyuk is not None) != (
             sayili,
@@ -45,14 +45,14 @@ class MicSinir(Sozlesme):
             )
         return self
 
-    def sinif(self, mic: float) -> Literal["S", "I", "R"]:
+    def interpret(self, mic: float) -> Literal["S", "I", "R"]:
         if self.durum != "sayisal":
             raise ValueError(f"{self.sayfa}!{self.satir} {self.ad}: durum {self.durum}")
         if mic <= self.s_en_fazla:
-            return "I" if self.s_en_fazla == OLCEK_DISI_S else "S"
+            return "I" if self.s_en_fazla == OFF_SCALE_S else "S"
         return "R" if mic > self.r_den_buyuk else "I"
 
 
-class EucastTablosu(Sozlesme):
-    ust: TabloUstVeri
-    siniri: list[MicSinir]
+class EucastTable(Contract):
+    ust: TableMeta
+    siniri: list[MicBreakpoint]

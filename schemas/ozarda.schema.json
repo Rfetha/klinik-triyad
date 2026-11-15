@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "Aralik": {
+    "OzardaRange": {
       "additionalProperties": false,
       "description": "Tablodaki bir parametrik RI satırı; sayfa dergi sayfasıdır (1823-1833).",
       "properties": {
@@ -53,10 +53,10 @@
         "tablo",
         "sayfa"
       ],
-      "title": "Aralik",
+      "title": "OzardaRange",
       "type": "object"
     },
-    "OzardaTesti": {
+    "OzardaTest": {
       "additionalProperties": false,
       "properties": {
         "kod": {
@@ -69,7 +69,7 @@
         },
         "araliklar": {
           "items": {
-            "$ref": "#/$defs/Aralik"
+            "$ref": "#/$defs/OzardaRange"
           },
           "title": "Araliklar",
           "type": "array"
@@ -88,10 +88,10 @@
         "araliklar",
         "uretici_onerisi_ham"
       ],
-      "title": "OzardaTesti",
+      "title": "OzardaTest",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -127,18 +127,18 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "testler": {
       "items": {
-        "$ref": "#/$defs/OzardaTesti"
+        "$ref": "#/$defs/OzardaTest"
       },
       "title": "Testler",
       "type": "array"
@@ -148,6 +148,6 @@
     "ust",
     "testler"
   ],
-  "title": "OzardaTablosu",
+  "title": "OzardaTable",
   "type": "object"
 }

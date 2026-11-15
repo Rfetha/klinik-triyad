@@ -10,14 +10,14 @@ from datetime import date
 
 import pytest
 
-from rxlab.contracts.ek4e import Ek4eSatiri, Ek4eTablosu
-from rxlab.contracts.enums import Eylem, KararEtiketi, KontrolTuru
-from rxlab.contracts.reading import AntibiyogramSonucu, KulturSonucu, LabSonucu
+from rxlab.contracts.ek4e import Ek4eRow, Ek4eTable
+from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction
+from rxlab.contracts.reading import AntibiogramResult, CultureResult, LabResult
 from rxlab.tools.tool_output import calistir
 from rxlab.verifier import karar_ver
 
-K = KararEtiketi
-T = KontrolTuru
+K = DecisionLabel
+T = CheckType
 
 
 # Plandan sapma: T1 notları yaş/cinsiyet/kreatinin vermez; metformin böbrek kuralı olduğundan
@@ -37,12 +37,12 @@ def _eski_ek4d(taban):
 
 def _brans_satirli(taban, brans):
     # SENTETİK satır: gerçek tabloda metformin için saf branş koşullu satır yok
-    satir = Ek4eSatiri(
+    satir = Ek4eRow(
         sira=0, bolum="sentetik", no="S1", ilac="Metformin", ham_kural="x", kural="x",
         gecerli=True, kodlar=[], branslar=[brans], rapor_gerekli=None, ek_kosul=None,
         serbest_metin=True, devret=False, yapilandirildi=date(2026, 11, 14),
     )  # fmt: skip
-    e = Ek4eTablosu(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=[satir])
+    e = Ek4eTable(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=[satir])
     return replace(taban, ek4e=e)
 
 
@@ -53,7 +53,7 @@ def test_t1_tip_2_dm_glifor_onayla(taban, okuma_yap):
     )
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.ONAYLA
-    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4D)] == [[Eylem.UYGUN]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4D)] == [[FindingAction.UYGUN]]
 
 
 def test_t1_ht_glifor_mevzuat_uyumsuz(taban, okuma_yap):
@@ -61,7 +61,7 @@ def test_t1_ht_glifor_mevzuat_uyumsuz(taban, okuma_yap):
         okuma_yap([("Glifor", 1000, 2)], tani_icd10=["I10"], **_BOBREK_NORMAL), taban
     )
     assert karar_ver(c.bulgular).etiket is K.MEVZUAT_UYUMSUZ
-    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4D)] == [[Eylem.MEVZUAT_UYUMSUZ]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4D)] == [[FindingAction.MEVZUAT_UYUMSUZ]]
 
 
 def test_t1_tani_yok_glifor_sor_icd10_eksik(taban, okuma_yap):
@@ -77,7 +77,7 @@ def test_t1_kalp_yetmezligi_dapagliflozin_onayla(taban, okuma_yap):
     )
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.ONAYLA
-    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4D)] == [[Eylem.UYGUN]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4D)] == [[FindingAction.UYGUN]]
 
 
 def test_t1_tablo_2025_12_devret(taban, okuma_yap):
@@ -86,7 +86,7 @@ def test_t1_tablo_2025_12_devret(taban, okuma_yap):
     )
     c = calistir(o, _eski_ek4d(taban))
     assert karar_ver(c.bulgular).etiket is K.DEVRET
-    assert [b.eylem_kumesi for b in _bulgular(c, T.KAPSAM)] == [[Eylem.KAPSAM_DISI]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.KAPSAM)] == [[FindingAction.KAPSAM_DISI]]
 
 
 # --- T2 ---
@@ -99,7 +99,7 @@ def test_t2_68_y_k_kre_2_1_glifor_kontrendikasyon(taban, okuma_yap):
     assert karar_ver(c.bulgular).etiket is K.KONTRENDIKASYON
     assert c.bobrek.egfr.alt == pytest.approx(25.2, abs=0.1)
     assert any(
-        b.eylem_kumesi == [Eylem.KONTRENDIKASYON] for b in _bulgular(c, T.BOBREK)
+        b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _bulgular(c, T.BOBREK)
     )
 
 
@@ -110,7 +110,7 @@ def test_t2_72_y_e_kre_1_8_glifor_doz_duzelt(taban, okuma_yap):
     )  # fmt: skip
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.DOZ_DUZELT
-    assert [b.eylem_kumesi for b in _bulgular(c, T.BOBREK)] == [[Eylem.DOZ_SINIRI]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.BOBREK)] == [[FindingAction.DOZ_SINIRI]]
 
 
 def test_t2_bobrek_normal_glifor_k63_icd10_ile_onayla_yoksa_sor(taban, okuma_yap):
@@ -129,7 +129,7 @@ def test_t2_neurontin_kre_0_7_uygun_onayla(taban, okuma_yap):
     )  # fmt: skip
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.ONAYLA
-    assert [b.eylem_kumesi for b in _bulgular(c, T.BOBREK)] == [[Eylem.UYGUN]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.BOBREK)] == [[FindingAction.UYGUN]]
 
 
 def test_t2_76_y_e_kilo_yok_sor_kilo_eksik(taban, okuma_yap):
@@ -144,27 +144,27 @@ def test_t2_76_y_e_kilo_yok_sor_kilo_eksik(taban, okuma_yap):
 
 def test_t2_potasyum_aldactone_kontrendikasyon(taban, okuma_yap):
     o = okuma_yap(
-        [("Aldactone", 25, 1)], lab=[LabSonucu(test="K", deger=5.9, birim="mmol/L")]
+        [("Aldactone", 25, 1)], lab=[LabResult(test="K", deger=5.9, birim="mmol/L")]
     )
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.KONTRENDIKASYON
     assert c.lab_isaretleri[0].durum == "YUKSEK"
-    assert any(b.eylem_kumesi == [Eylem.KONTRENDIKASYON] for b in _bulgular(c, T.LAB))
+    assert any(b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _bulgular(c, T.LAB))
 
 
 def test_t2_alt_3_usn_ustu_diklofenak_kontrendikasyon(taban, okuma_yap):
     o = okuma_yap(
         [("Voltaren", 75, 2)], cinsiyet="E",
-        lab=[LabSonucu(test="ALT", deger=200, birim="U/L")],
+        lab=[LabResult(test="ALT", deger=200, birim="U/L")],
     )  # fmt: skip
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.KONTRENDIKASYON
-    assert any(b.eylem_kumesi == [Eylem.KONTRENDIKASYON] for b in _bulgular(c, T.LAB))
+    assert any(b.eylem_kumesi == [FindingAction.KONTRENDIKASYON] for b in _bulgular(c, T.LAB))
 
 
 def test_t2_na_dusuk_isaret_var_lab_bulgusu_yok(taban, okuma_yap):
     o = okuma_yap(
-        [("Glifor", 1000, 2)], lab=[LabSonucu(test="Na", deger=120, birim="mmol/L")],
+        [("Glifor", 1000, 2)], lab=[LabResult(test="Na", deger=120, birim="mmol/L")],
         tani_icd10=["E11"], **_BOBREK_NORMAL,
     )  # fmt: skip
     c = calistir(o, taban)
@@ -177,10 +177,10 @@ def _antibiyogram_okuma(okuma_yap, ilac, *sonuclar):
     # Plandan sapma: karar yalnız ANTIBIYOGRAM bulgularından verilir (_karar); fikstürde
     # siprofloksasin KÜB'ü yok, BOBREK KURAL_EKSIK ve EK4D tani_icd10 eksiği sonucu bulandırır.
     # recete_tarihi: EUCAST tablosu güncel (gecerlilik_son boş, K52); geçerlilik penceresi içinde kalır
-    kultur = KulturSonucu(
+    kultur = CultureResult(
         etken="E. coli", numune="idrar",
         antibiyogram=[
-            AntibiyogramSonucu(antibiyotik=a, sonuc=s, mic=None) for a, s in sonuclar
+            AntibiogramResult(antibiyotik=a, sonuc=s, mic=None) for a, s in sonuclar
         ],
     )  # fmt: skip
     return okuma_yap([ilac], kultur=[kultur], recete_tarihi=date(2026, 11, 1))
@@ -200,7 +200,7 @@ def test_t2_antibiyogram_cipro_r_kontrendikasyon(taban, okuma_yap):
     c = calistir(o, taban)
     assert _karar(c).etiket is K.KONTRENDIKASYON
     assert [b.eylem_kumesi for b in _bulgular(c, T.ANTIBIYOGRAM)] == [
-        [Eylem.KONTRENDIKASYON]
+        [FindingAction.KONTRENDIKASYON]
     ]
 
 
@@ -233,28 +233,28 @@ def test_t2_antibiyogram_cipro_test_edilmemis_sor_kultur_eksik(taban, okuma_yap)
 def test_t3_verapamil_kolsisin_doz_duzelt(taban, okuma_yap):
     c = calistir(okuma_yap([("Isoptin", 120, 2), ("Kolsin", 0.5, 2)]), taban)
     assert karar_ver(c.bulgular).etiket is K.DOZ_DUZELT
-    assert [b.eylem_kumesi for b in _bulgular(c, T.ETKILESIM)] == [[Eylem.DOZ_SINIRI]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.ETKILESIM)] == [[FindingAction.DOZ_SINIRI]]
 
 
 def test_t3_kolsisin_klaritromisin_kontrendikasyon(taban, okuma_yap):
     c = calistir(okuma_yap([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]), taban)
     assert karar_ver(c.bulgular).etiket is K.KONTRENDIKASYON
     assert [b.eylem_kumesi for b in _bulgular(c, T.ETKILESIM)] == [
-        [Eylem.KONTRENDIKASYON]
+        [FindingAction.KONTRENDIKASYON]
     ]
 
 
 def test_t3_celisen_siddet_kontrendikasyon_celiski_kaydi(taban, okuma_yap):
     c = calistir(okuma_yap([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]), taban)
     (celiski,) = c.celiskiler
-    assert Eylem.KONTRENDIKASYON in celiski.siddetler and len(celiski.siddetler) >= 2
+    assert FindingAction.KONTRENDIKASYON in celiski.siddetler and len(celiski.siddetler) >= 2
     assert karar_ver(c.bulgular).etiket is K.KONTRENDIKASYON
 
 
 def test_t3_arveles_voltaren_uyar(taban, okuma_yap):
     c = calistir(okuma_yap([("Arveles", 25, 2), ("Voltaren", 75, 2)]), taban)
     assert karar_ver(c.bulgular).etiket is K.UYAR
-    assert [b.eylem_kumesi for b in _bulgular(c, T.MUKERRER)] == [[Eylem.UYAR]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.MUKERRER)] == [[FindingAction.UYAR]]
 
 
 def test_t3_gebe_varfarin_kontrendikasyon(taban, okuma_yap):
@@ -264,7 +264,7 @@ def test_t3_gebe_varfarin_kontrendikasyon(taban, okuma_yap):
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.KONTRENDIKASYON
     assert [b.eylem_kumesi for b in _bulgular(c, T.GEBELIK)] == [
-        [Eylem.KONTRENDIKASYON]
+        [FindingAction.KONTRENDIKASYON]
     ]
 
 
@@ -292,7 +292,7 @@ def test_t3_55_y_k_gebelik_bulgusu_yok(taban, okuma_yap):
 def test_t3_penisilin_largopen_kontrendikasyon(taban, okuma_yap):
     c = calistir(okuma_yap([("Largopen", 1000, 2)], alerjiler=["penisilin"]), taban)
     assert karar_ver(c.bulgular).etiket is K.KONTRENDIKASYON
-    assert [b.eylem_kumesi for b in _bulgular(c, T.ALERJI)] == [[Eylem.KONTRENDIKASYON]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.ALERJI)] == [[FindingAction.KONTRENDIKASYON]]
 
 
 def test_t3_alerji_yok_alerji_bulgusu_yok(taban, okuma_yap):
@@ -305,7 +305,7 @@ def test_t3_78_y_k_af_beloc_uyar(taban, okuma_yap):
     o = okuma_yap([("Beloc", 50, 1)], yas=78, cinsiyet="K", tani=["AF", "HT", "DM"])
     c = calistir(o, taban)
     assert karar_ver(c.bulgular).etiket is K.UYAR
-    assert [b.eylem_kumesi for b in _bulgular(c, T.SKOR)] == [[Eylem.UYAR]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.SKOR)] == [[FindingAction.UYAR]]
 
 
 def test_t3_af_antikoagulan_has_bled_uyar(taban, okuma_yap):
@@ -333,7 +333,7 @@ def test_t3_ek4e_brans_mevzuat_uyumsuz(taban, okuma_yap):
     )  # fmt: skip
     c = calistir(o, _brans_satirli(taban, "endokrinoloji"))
     assert karar_ver(c.bulgular).etiket is K.MEVZUAT_UYUMSUZ
-    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4E)] == [[Eylem.MEVZUAT_UYUMSUZ]]
+    assert [b.eylem_kumesi for b in _bulgular(c, T.EK4E)] == [[FindingAction.MEVZUAT_UYUMSUZ]]
 
 
 def test_t3_kural_yok_devret(taban, okuma_yap):
@@ -341,7 +341,7 @@ def test_t3_kural_yok_devret(taban, okuma_yap):
         okuma_yap([("Nexium", 40, 1)], tani_icd10=["K21"], **_BOBREK_NORMAL), taban
     )
     assert karar_ver(c.bulgular).etiket is K.DEVRET
-    assert any(b.eylem_kumesi == [Eylem.KURAL_EKSIK] for b in _bulgular(c, T.BOBREK))
+    assert any(b.eylem_kumesi == [FindingAction.KURAL_EKSIK] for b in _bulgular(c, T.BOBREK))
 
 
 # --- çok bulgulu (K42) ---
@@ -354,6 +354,6 @@ def test_cok_bulgulu_k42_doz_duzelt_belirleyen_bobrek(taban, okuma_yap):
     c = calistir(o, taban)
     k = karar_ver(c.bulgular)
     assert k.etiket is K.DOZ_DUZELT
-    assert [b.eylem_kumesi for b in _bulgular(c, T.MUKERRER)] == [[Eylem.UYAR]]
-    assert any(b.eylem_kumesi == [Eylem.MEVZUAT_UYUMSUZ] for b in _bulgular(c, T.EK4D))
+    assert [b.eylem_kumesi for b in _bulgular(c, T.MUKERRER)] == [[FindingAction.UYAR]]
+    assert any(b.eylem_kumesi == [FindingAction.MEVZUAT_UYUMSUZ] for b in _bulgular(c, T.EK4D))
     assert k.belirleyen[0].kontrol is T.BOBREK

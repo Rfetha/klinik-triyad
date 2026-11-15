@@ -3,10 +3,10 @@
 import re
 from math import inf
 
-from rxlab.contracts.drug_identity_raw import Urun
-from rxlab.contracts.enums import Eylem, KontrolTuru
-from rxlab.contracts.reading import IlacOkumasi
-from rxlab.contracts.tool_output import Bulgu
+from rxlab.contracts.drug_identity_raw import Product
+from rxlab.contracts.enums import CheckType, FindingAction
+from rxlab.contracts.reading import DrugReading
+from rxlab.contracts.tool_output import Finding
 from rxlab.text import normalize_ad
 from rxlab.tools.resolution import Cozum
 from rxlab.tools.rule_base import KuralTabani
@@ -36,18 +36,18 @@ class KimlikCozucu:
         """
         return tuple(self._kok(b) for b in _BILESEN_AYIRAC.split(ham_etken) if b.strip())
 
-    def _atc_etkenler(self, urun: Urun) -> tuple[str, tuple[str, ...]]:
+    def _atc_etkenler(self, urun: Product) -> tuple[str, tuple[str, ...]]:
         """Onaylı düzeltme varsa düzeltilmiş (atc, etken kökleri) (K60)."""
         if (d := self._taban.duzeltme(urun.barkod)) is not None:
             return d.atc, tuple(k for e in d.etkenler for k in self._kokler(e))
         return urun.atc, tuple(k for e in urun.etkenler for k in self._kokler(e))
 
-    def _ek_atc(self, urun: Urun) -> tuple[str, ...]:
+    def _ek_atc(self, urun: Product) -> tuple[str, ...]:
         """Onaylı düzeltmenin ek ATC kodları (K74); düzeltme yoksa boş."""
         d = self._taban.duzeltme(urun.barkod)
         return () if d is None else tuple(d.ek_atc)
 
-    def _adaylar(self, ad: str) -> list[Urun]:
+    def _adaylar(self, ad: str) -> list[Product]:
         tam = [u for u in self._urunler if u.ad_normal == ad]
         if tam:
             return tam
@@ -74,7 +74,7 @@ class KimlikCozucu:
             if len(kokler) == 1 and (kokler[0] == etken or kokler[0].startswith(etken + " "))
         )  # fmt: skip
 
-    def coz(self, ilac: IlacOkumasi) -> Cozum:
+    def coz(self, ilac: DrugReading) -> Cozum:
         ad = normalize_ad(ilac.ad)
         bulunan = self._adaylar(ad) if ad else []
         # K60/K64 vetosu ürün düzeyinde: onaysız tutarsız ya da denetim dışı ürün kanıt sayılmaz,
@@ -99,7 +99,7 @@ class KimlikCozucu:
                 "K64 denetim dışı ürün: ATC doğrulanamadı, düzeltme onaylanmadı"
             )
         # K69: denetlenen (K64 dışı) ürünlerin yarısından fazlası onaysız tutarsızsa tutarlı azınlık yanlış olabilir.
-        # Denetim dışı ürünler sayıma girmez: ATC'leri doğrulanamamıştır, tutarsızlık kanıtı da tutarlılık kanıtı da değildir.
+        # Audit dışı ürünler sayıma girmez: ATC'leri doğrulanamamıştır, tutarsızlık kanıtı da tutarlılık kanıtı da değildir.
         denetlenen = [u for u in bulunan if not self._taban.denetim_disi_mi(u.barkod)]
         if 2 * (len(denetlenen) - len(adaylar)) > len(denetlenen):
             return cozum(
@@ -114,15 +114,15 @@ class KimlikCozucu:
         return cozum(None, kokler, atc)
 
 
-def _kimlik_bulgusu(ad: str, neden: str) -> Bulgu:
-    return Bulgu(
-        kontrol=KontrolTuru.KIMLIK, ilaclar=[ad], kural=neden, kaynak=_KAYNAK,
-        eylem_kumesi=[Eylem.KURAL_EKSIK], eksik_alanlar=[],
+def _kimlik_bulgusu(ad: str, neden: str) -> Finding:
+    return Finding(
+        kontrol=CheckType.KIMLIK, ilaclar=[ad], kural=neden, kaynak=_KAYNAK,
+        eylem_kumesi=[FindingAction.KURAL_EKSIK], eksik_alanlar=[],
     )  # fmt: skip
 
 
 def _gunluk_doz(
-    ilac: IlacOkumasi, adaylar: list[Urun]
+    ilac: DrugReading, adaylar: list[Product]
 ) -> tuple[float, float, tuple[str, ...]]:
     """(alt, ust, eksik alanlar). kez yoksa üst sınır sonsuz: doz × 1 alt sınırdır."""
     eksik: list[str] = []

@@ -3,8 +3,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-from rxlab.contracts.drug_consistency import KubFarkliElleTablosu
-from rxlab.contracts.drug_correction import IlacDuzeltmeTablosu
+from rxlab.contracts.drug_consistency import KubMismatchManualTable
+from rxlab.contracts.drug_correction import DrugCorrectionTable
 from rxlab.parsers.drug_consistency import siniflandir
 from rxlab.tools.rule_base import KuralTabani
 
@@ -123,8 +123,8 @@ TOPLU_ONAY = {  # ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyan 29 ürün
 }  # fmt: skip
 
 
-def _duzeltme() -> IlacDuzeltmeTablosu:
-    return IlacDuzeltmeTablosu.model_validate_json(
+def _duzeltme() -> DrugCorrectionTable:
+    return DrugCorrectionTable.model_validate_json(
         (KURAL / "archive" / "drug_ingredient_correction_approved.json").read_text(encoding="utf-8")
     )
 
@@ -137,7 +137,7 @@ def _kimlik() -> dict[int, dict]:
 
 
 def _gercek_etken_hatalari():
-    elle = KubFarkliElleTablosu.model_validate_json(
+    elle = KubMismatchManualTable.model_validate_json(
         (KURAL / "archive" / "drug_kub_mismatch_approved.json").read_text(encoding="utf-8")
     )
     return [k for k in elle.kararlar if k.sinif == "gercek_etken_hatasi"]
@@ -195,7 +195,7 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_ya_da_k81_onayi_tasir():
 
 
 def test_ilac_kub_farkli_elle_ester_on_ilac_on_urun_gercek_etken_hatasi():
-    elle = KubFarkliElleTablosu.model_validate_json(
+    elle = KubMismatchManualTable.model_validate_json(
         (KURAL / "archive" / "drug_kub_mismatch_approved.json").read_text(encoding="utf-8")
     )
     secilen = [k for k in elle.kararlar if k.barkod in ESTER_ON_ILAC]

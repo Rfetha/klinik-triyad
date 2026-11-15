@@ -1,130 +1,24 @@
 {
   "$defs": {
-    "Aralik": {
-      "additionalProperties": false,
-      "description": "Kapalı aralık [alt, ust]; kesin değerde alt == ust (değişmezlik b).",
-      "properties": {
-        "alt": {
-          "title": "Alt",
-          "type": "number"
-        },
-        "ust": {
-          "title": "Ust",
-          "type": "number"
-        }
-      },
-      "required": [
-        "alt",
-        "ust"
+    "CheckType": {
+      "enum": [
+        "KIMLIK",
+        "BOBREK",
+        "LAB",
+        "ETKILESIM",
+        "MUKERRER",
+        "GEBELIK",
+        "ALERJI",
+        "EK4D",
+        "EK4E",
+        "SKOR",
+        "ANTIBIYOGRAM",
+        "KAPSAM"
       ],
-      "title": "Aralik",
-      "type": "object"
+      "title": "CheckType",
+      "type": "string"
     },
-    "BobrekOlcusu": {
-      "additionalProperties": false,
-      "description": "egfr mL/dk/1,73 m² (CKD-EPI 2021), crcl mL/dk (Cockcroft-Gault).",
-      "properties": {
-        "kreatinin_mg_dl": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Aralik"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "egfr": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Aralik"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "crcl": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Aralik"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "kreatinin_mg_dl",
-        "egfr",
-        "crcl"
-      ],
-      "title": "BobrekOlcusu",
-      "type": "object"
-    },
-    "Bulgu": {
-      "additionalProperties": false,
-      "description": "Tek bir kontrolün sonucu. eksik_alanlar, eylem kümesi birden çok elemanlıysa doludur.",
-      "properties": {
-        "kontrol": {
-          "$ref": "#/$defs/KontrolTuru"
-        },
-        "ilaclar": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Ilaclar",
-          "type": "array"
-        },
-        "kural": {
-          "title": "Kural",
-          "type": "string"
-        },
-        "kaynak": {
-          "title": "Kaynak",
-          "type": "string"
-        },
-        "eylem_kumesi": {
-          "items": {
-            "$ref": "#/$defs/Eylem"
-          },
-          "minItems": 1,
-          "title": "Eylem Kumesi",
-          "type": "array"
-        },
-        "eksik_alanlar": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Eksik Alanlar",
-          "type": "array"
-        },
-        "deger": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Deger"
-        }
-      },
-      "required": [
-        "kontrol",
-        "ilaclar",
-        "kural",
-        "kaynak",
-        "eylem_kumesi",
-        "eksik_alanlar"
-      ],
-      "title": "Bulgu",
-      "type": "object"
-    },
-    "Celiski": {
+    "Conflict": {
       "additionalProperties": false,
       "description": "Aynı ilaç çiftine iki KÜB'ün farklı şiddet vermesi; Bulgu'da ağır olan alınır (§3.2, K8).",
       "properties": {
@@ -139,7 +33,7 @@
         },
         "siddetler": {
           "items": {
-            "$ref": "#/$defs/Eylem"
+            "$ref": "#/$defs/FindingAction"
           },
           "title": "Siddetler",
           "type": "array"
@@ -158,10 +52,60 @@
         "siddetler",
         "kaynaklar"
       ],
-      "title": "Celiski",
+      "title": "Conflict",
       "type": "object"
     },
-    "EucastYorumu": {
+    "DrugIdentity": {
+      "additionalProperties": false,
+      "description": "etken None ise kimlik çözülemedi (KIMLIK bulgusu ayrıca döner).",
+      "properties": {
+        "okunan_ad": {
+          "title": "Okunan Ad",
+          "type": "string"
+        },
+        "etken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Etken"
+        },
+        "atc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Atc"
+        },
+        "gunluk_doz_mg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "okunan_ad",
+        "etken",
+        "atc",
+        "gunluk_doz_mg"
+      ],
+      "title": "DrugIdentity",
+      "type": "object"
+    },
+    "EucastInterpretation": {
       "additionalProperties": false,
       "description": "Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).\n\nkaynak: kultur = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;\nbeklenen_direnc = doğal direnç (R sayılır); test_edilmedi = kültürde yok (kategori None).",
       "properties": {
@@ -250,10 +194,71 @@
         "r_den_buyuk",
         "daha_dar_duyarli"
       ],
-      "title": "EucastYorumu",
+      "title": "EucastInterpretation",
       "type": "object"
     },
-    "Eylem": {
+    "Finding": {
+      "additionalProperties": false,
+      "description": "Tek bir kontrolün sonucu. eksik_alanlar, eylem kümesi birden çok elemanlıysa doludur.",
+      "properties": {
+        "kontrol": {
+          "$ref": "#/$defs/CheckType"
+        },
+        "ilaclar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ilaclar",
+          "type": "array"
+        },
+        "kural": {
+          "title": "Kural",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "eylem_kumesi": {
+          "items": {
+            "$ref": "#/$defs/FindingAction"
+          },
+          "minItems": 1,
+          "title": "Eylem Kumesi",
+          "type": "array"
+        },
+        "eksik_alanlar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Eksik Alanlar",
+          "type": "array"
+        },
+        "deger": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deger"
+        }
+      },
+      "required": [
+        "kontrol",
+        "ilaclar",
+        "kural",
+        "kaynak",
+        "eylem_kumesi",
+        "eksik_alanlar"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingAction": {
       "description": "Kuralın söylediği ya da aracın bir kontrolde vardığı sonuç (ASCII, §3.2 KÜB şeması).",
       "enum": [
         "KONTRENDIKASYON",
@@ -265,78 +270,10 @@
         "KURAL_EKSIK",
         "KAPSAM_DISI"
       ],
-      "title": "Eylem",
+      "title": "FindingAction",
       "type": "string"
     },
-    "IlacKimligi": {
-      "additionalProperties": false,
-      "description": "etken None ise kimlik çözülemedi (KIMLIK bulgusu ayrıca döner).",
-      "properties": {
-        "okunan_ad": {
-          "title": "Okunan Ad",
-          "type": "string"
-        },
-        "etken": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Etken"
-        },
-        "atc": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Atc"
-        },
-        "gunluk_doz_mg": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Aralik"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "okunan_ad",
-        "etken",
-        "atc",
-        "gunluk_doz_mg"
-      ],
-      "title": "IlacKimligi",
-      "type": "object"
-    },
-    "KontrolTuru": {
-      "enum": [
-        "KIMLIK",
-        "BOBREK",
-        "LAB",
-        "ETKILESIM",
-        "MUKERRER",
-        "GEBELIK",
-        "ALERJI",
-        "EK4D",
-        "EK4E",
-        "SKOR",
-        "ANTIBIYOGRAM",
-        "KAPSAM"
-      ],
-      "title": "KontrolTuru",
-      "type": "string"
-    },
-    "LabIsareti": {
+    "LabFlag": {
       "additionalProperties": false,
       "description": "Özarda 2014 referans aralığı dışındaki lab değeri (K39).",
       "properties": {
@@ -377,10 +314,73 @@
         "alt_sinir",
         "ust_sinir"
       ],
-      "title": "LabIsareti",
+      "title": "LabFlag",
       "type": "object"
     },
-    "SkorSonucu": {
+    "Range": {
+      "additionalProperties": false,
+      "description": "Kapalı aralık [alt, ust]; kesin değerde alt == ust (değişmezlik b).",
+      "properties": {
+        "alt": {
+          "title": "Alt",
+          "type": "number"
+        },
+        "ust": {
+          "title": "Ust",
+          "type": "number"
+        }
+      },
+      "required": [
+        "alt",
+        "ust"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "RenalMeasurement": {
+      "additionalProperties": false,
+      "description": "egfr mL/dk/1,73 m² (CKD-EPI 2021), crcl mL/dk (Cockcroft-Gault).",
+      "properties": {
+        "kreatinin_mg_dl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "egfr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crcl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kreatinin_mg_dl",
+        "egfr",
+        "crcl"
+      ],
+      "title": "RenalMeasurement",
+      "type": "object"
+    },
+    "ScoreResult": {
       "additionalProperties": false,
       "properties": {
         "ad": {
@@ -388,17 +388,17 @@
           "type": "string"
         },
         "deger": {
-          "$ref": "#/$defs/Aralik"
+          "$ref": "#/$defs/Range"
         }
       },
       "required": [
         "ad",
         "deger"
       ],
-      "title": "SkorSonucu",
+      "title": "ScoreResult",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -434,7 +434,7 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
@@ -442,52 +442,52 @@
   "properties": {
     "ilaclar": {
       "items": {
-        "$ref": "#/$defs/IlacKimligi"
+        "$ref": "#/$defs/DrugIdentity"
       },
       "title": "Ilaclar",
       "type": "array"
     },
     "bobrek": {
-      "$ref": "#/$defs/BobrekOlcusu"
+      "$ref": "#/$defs/RenalMeasurement"
     },
     "lab_isaretleri": {
       "items": {
-        "$ref": "#/$defs/LabIsareti"
+        "$ref": "#/$defs/LabFlag"
       },
       "title": "Lab Isaretleri",
       "type": "array"
     },
     "skorlar": {
       "items": {
-        "$ref": "#/$defs/SkorSonucu"
+        "$ref": "#/$defs/ScoreResult"
       },
       "title": "Skorlar",
       "type": "array"
     },
     "bulgular": {
       "items": {
-        "$ref": "#/$defs/Bulgu"
+        "$ref": "#/$defs/Finding"
       },
       "title": "Bulgular",
       "type": "array"
     },
     "celiskiler": {
       "items": {
-        "$ref": "#/$defs/Celiski"
+        "$ref": "#/$defs/Conflict"
       },
       "title": "Celiskiler",
       "type": "array"
     },
     "eucast_yorumlari": {
       "items": {
-        "$ref": "#/$defs/EucastYorumu"
+        "$ref": "#/$defs/EucastInterpretation"
       },
       "title": "Eucast Yorumlari",
       "type": "array"
     },
     "kural_surumleri": {
       "items": {
-        "$ref": "#/$defs/TabloUstVeri"
+        "$ref": "#/$defs/TableMeta"
       },
       "title": "Kural Surumleri",
       "type": "array"
@@ -502,6 +502,6 @@
     "celiskiler",
     "kural_surumleri"
   ],
-  "title": "AracCiktisi",
+  "title": "ToolOutput",
   "type": "object"
 }

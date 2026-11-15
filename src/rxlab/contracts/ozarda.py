@@ -2,11 +2,11 @@
 
 from typing import Literal
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 
-class Aralik(Sozlesme):
+class OzardaRange(Contract):
     """Tablodaki bir parametrik RI satırı; sayfa dergi sayfasıdır (1823-1833)."""
 
     cinsiyet: Literal["E+K", "E", "K"]
@@ -19,13 +19,13 @@ class Aralik(Sozlesme):
     sayfa: int
 
 
-class OzardaTesti(Sozlesme):
+class OzardaTest(Contract):
     kod: str  # makaledeki kısaltma: TP, ALB, UN, CRE, ...
     birim: str
-    araliklar: list[Aralik]
+    araliklar: list[OzardaRange]
     uretici_onerisi_ham: list[str]  # Table 6 son sütunu satır satır, yorumlanmamış
 
 
-class OzardaTablosu(Sozlesme):
-    ust: TabloUstVeri
-    testler: list[OzardaTesti]
+class OzardaTable(Contract):
+    ust: TableMeta
+    testler: list[OzardaTest]

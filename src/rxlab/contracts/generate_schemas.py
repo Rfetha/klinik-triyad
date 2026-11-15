@@ -8,64 +8,64 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from rxlab.contracts.atc_who import AtcWhoTablosu
-from rxlab.contracts.drug_class_ingredients import SinifEtkenTablosu
-from rxlab.contracts.drug_consistency import IlacTutarlilikTablosu
-from rxlab.contracts.drug_correction import IlacDuzeltmeTablosu
-from rxlab.contracts.drug_identity import BirlesikTablo
-from rxlab.contracts.drug_identity_raw import IlacKimlikTablosu
-from rxlab.contracts.ek4a import Ek4aTablosu
-from rxlab.contracts.ek4d import Ek4dTablosu
+from rxlab.contracts.atc_who import AtcWhoTable
+from rxlab.contracts.drug_class_ingredients import DrugClassIngredientTable
+from rxlab.contracts.drug_consistency import DrugConsistencyTable
+from rxlab.contracts.drug_correction import DrugCorrectionTable
+from rxlab.contracts.drug_identity import DrugIdentityTable
+from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable
+from rxlab.contracts.ek4a import Ek4aTable
+from rxlab.contracts.ek4d import Ek4dTable
 from rxlab.contracts.ek4d_atc import (
-    Ek4dAtcTablosu,
-    Ek4dEslesmeyenTablosu,
-    SinifEslemeTaslagi,
+    DrugClassMappingDraft,
+    Ek4dAtcTable,
+    Ek4dUnmatchedTable,
 )
-from rxlab.contracts.ek4e import Ek4eTablosu
-from rxlab.contracts.eucast import EucastTablosu
-from rxlab.contracts.eucast_name_mapping import AdEslemeTablosu
-from rxlab.contracts.expected_resistance import BeklenenDirencTablosu
-from rxlab.contracts.kub import KubTablosu
-from rxlab.contracts.ozarda import OzardaTablosu
-from rxlab.contracts.reading import Okuma
-from rxlab.contracts.spectrum import SpektrumTablosu
-from rxlab.contracts.table_meta import TabloUstVeri
-from rxlab.contracts.tool_output import AracCiktisi
+from rxlab.contracts.ek4e import Ek4eTable
+from rxlab.contracts.eucast import EucastTable
+from rxlab.contracts.eucast_name_mapping import NameMappingTable
+from rxlab.contracts.expected_resistance import ExpectedResistanceTable
+from rxlab.contracts.kub import KubTable
+from rxlab.contracts.ozarda import OzardaTable
+from rxlab.contracts.reading import Reading
+from rxlab.contracts.spectrum import SpectrumTable
+from rxlab.contracts.table_meta import TableMeta
+from rxlab.contracts.tool_output import ToolOutput
 
-SEMA_DIZINI = Path(__file__).resolve().parents[3] / "schemas"
-SEMALAR: dict[str, type[BaseModel]] = {
-    "reading": Okuma,
-    "kub": KubTablosu,
-    "table_meta": TabloUstVeri,
-    "tool_output": AracCiktisi,
-    "drug_identity": BirlesikTablo,
-    "drug_ilaclardb_raw": IlacKimlikTablosu,
-    "ek4d": Ek4dTablosu,
-    "ek4d_atc": Ek4dAtcTablosu,
-    "ek4d_unmatched": Ek4dEslesmeyenTablosu,
-    "drug_class_mapping_ek4d": SinifEslemeTaslagi,
-    "ek4e": Ek4eTablosu,
-    "ek4a": Ek4aTablosu,
-    "ozarda": OzardaTablosu,
-    "spectrum_table": SpektrumTablosu,
-    "eucast": EucastTablosu,
-    "eucast_name_mapping": AdEslemeTablosu,
-    "expected_resistance_manual": BeklenenDirencTablosu,
-    "atc_who": AtcWhoTablosu,
-    "drug_consistency_audit": IlacTutarlilikTablosu,
-    "drug_class_ingredients": SinifEtkenTablosu,
-    "drug_ingredient_correction_approved": IlacDuzeltmeTablosu,
+SCHEMA_DIR = Path(__file__).resolve().parents[3] / "schemas"
+SCHEMAS: dict[str, type[BaseModel]] = {
+    "reading": Reading,
+    "kub": KubTable,
+    "table_meta": TableMeta,
+    "tool_output": ToolOutput,
+    "drug_identity": DrugIdentityTable,
+    "drug_ilaclardb_raw": DrugIdentityRawTable,
+    "ek4d": Ek4dTable,
+    "ek4d_atc": Ek4dAtcTable,
+    "ek4d_unmatched": Ek4dUnmatchedTable,
+    "drug_class_mapping_ek4d": DrugClassMappingDraft,
+    "ek4e": Ek4eTable,
+    "ek4a": Ek4aTable,
+    "ozarda": OzardaTable,
+    "spectrum_table": SpectrumTable,
+    "eucast": EucastTable,
+    "eucast_name_mapping": NameMappingTable,
+    "expected_resistance_manual": ExpectedResistanceTable,
+    "atc_who": AtcWhoTable,
+    "drug_consistency_audit": DrugConsistencyTable,
+    "drug_class_ingredients": DrugClassIngredientTable,
+    "drug_ingredient_correction_approved": DrugCorrectionTable,
 }
 
 
-def sema_metni(model: type[BaseModel]) -> str:
+def schema_text(model: type[BaseModel]) -> str:
     return json.dumps(model.model_json_schema(), ensure_ascii=False, indent=2) + "\n"
 
 
 def main() -> None:
-    for ad, model in SEMALAR.items():
-        (SEMA_DIZINI / f"{ad}.schema.json").write_text(
-            sema_metni(model), encoding="utf-8"
+    for ad, model in SCHEMAS.items():
+        (SCHEMA_DIR / f"{ad}.schema.json").write_text(
+            schema_text(model), encoding="utf-8"
         )
 
 

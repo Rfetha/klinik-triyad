@@ -15,8 +15,8 @@ from pathlib import Path
 
 import httpx
 
-from rxlab.contracts.atc_who import AtcWhoTablosu
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.atc_who import AtcWhoTable
+from rxlab.contracts.table_meta import TableMeta
 
 URL = "https://atcddd.fhi.no/atc_ddd_index/?code={kod}"
 DENEME_SAYISI = 4
@@ -101,13 +101,13 @@ def uret(kimlik_yolu, dizin, cikti_yolu, *, istek_sayisi=0, bugun: date | None =
             yok.append(kod)
         else:
             adlar[kod] = ad
-    ust = TabloUstVeri(
+    ust = TableMeta(
         tablo="atc_who",
         kaynak="WHO ATC/DDD Index, atcddd.fhi.no",
         kural_surum_tarihi=bugun or date.today(),
         gecerlilik_son=None,
     )
-    tablo = AtcWhoTablosu(
+    tablo = AtcWhoTable(
         ust=ust, adlar=adlar, bulunamayan=yok, grup_adlari=grup_adlari
     )
     Path(cikti_yolu).write_text(

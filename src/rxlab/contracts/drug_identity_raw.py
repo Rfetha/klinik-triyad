@@ -2,11 +2,11 @@
 
 from typing import Literal
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 
-class Urun(Sozlesme):
+class Product(Contract):
     ad: str
     ad_normal: str
     etkenler: list[str]  # boş = etken bilinmiyor (DEVRET kaynağı)
@@ -16,6 +16,6 @@ class Urun(Sozlesme):
     guc_mg: float | None  # ürün adından; tablet gücü için (K47)
 
 
-class IlacKimlikTablosu(Sozlesme):
-    ust: TabloUstVeri
-    urunler: list[Urun]
+class DrugIdentityRawTable(Contract):
+    ust: TableMeta
+    urunler: list[Product]

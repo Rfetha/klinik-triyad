@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 
 import pytest
 
-from rxlab.contracts.ek4e import Ek4eElle, Ek4eElleKurali
+from rxlab.contracts.ek4e import Ek4eManual, Ek4eManualRule
 from rxlab.parsers.parse_sut import (
     KOK,
     SUT_ZIP,
@@ -19,7 +19,7 @@ _W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 gercek_veri = pytest.mark.skipif(
     not SUT_ZIP.exists(), reason="sources/sut git dışı (sources/README.md)"
 )
-ELLE_BOS = Ek4eElle(yapilandirildi=None, kurallar={})
+ELLE_BOS = Ek4eManual(yapilandirildi=None, kurallar={})
 
 
 def _calisma(metin, cizili=False):
@@ -101,10 +101,10 @@ def test_ek4e_satirlari_elle_kaydi_olmayan_serbest_metin_hata_verir():
 
 def test_ek4e_satirlari_serbest_metin_elle_alanlari_ve_onay_tarihini_alir():
     govde = _govde(_tablo(_duz("1", "X", "Göz hastalıkları uzman hekimi reçete eder.")))
-    elle = Ek4eElle(
+    elle = Ek4eManual(
         yapilandirildi=date(2026, 11, 20),
         kurallar={
-            0: Ek4eElleKurali(
+            0: Ek4eManualRule(
                 ilac="X",
                 kodlar=[],
                 branslar=["göz hastalıkları"],
@@ -132,7 +132,7 @@ def test_zip_uyesi_sha256_uyusmazsa_hata_verir(tmp_path):
 
 @gercek_veri
 def test_oku_ek4e_gercek_sayilar_pilotla_aciklanir():
-    elle = Ek4eElle.model_validate_json(
+    elle = Ek4eManual.model_validate_json(
         (KOK / "rules" / "ek4e_manual.json").read_text(encoding="utf-8")
     )
     t = oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5))
@@ -150,7 +150,7 @@ def test_oku_ek4e_gercek_sayilar_pilotla_aciklanir():
 
 @gercek_veri
 def test_oku_ek4e_kural_ek4e_json_ile_ayni():
-    elle = Ek4eElle.model_validate_json(
+    elle = Ek4eManual.model_validate_json(
         (KOK / "rules" / "ek4e_manual.json").read_text(encoding="utf-8")
     )
     t = oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5))
@@ -159,10 +159,10 @@ def test_oku_ek4e_kural_ek4e_json_ile_ayni():
 
 
 def _elle_x(ilac, sira=0):
-    return Ek4eElle(
+    return Ek4eManual(
         yapilandirildi=None,
         kurallar={
-            sira: Ek4eElleKurali(
+            sira: Ek4eManualRule(
                 ilac=ilac,
                 kodlar=[],
                 branslar=[],

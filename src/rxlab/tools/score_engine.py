@@ -3,9 +3,9 @@
 from collections.abc import Sequence
 from itertools import product
 
-from rxlab.contracts.enums import Eylem, KontrolTuru
-from rxlab.contracts.reading import Okuma
-from rxlab.contracts.tool_output import Aralik, Bulgu, SkorSonucu
+from rxlab.contracts.enums import CheckType, FindingAction
+from rxlab.contracts.reading import Reading
+from rxlab.contracts.tool_output import Finding, Range, ScoreResult
 from rxlab.parsers.icd import icd_kapsar
 from rxlab.text import normalize_ad
 from rxlab.tools.lab_engine import UMOL_BOLEN, kreatinin_mg_dl
@@ -50,8 +50,8 @@ _KAYNAK_CHA = "ESC 2024 Table 10 / Rec. Table 6, s.3342 (rules/score_guideline.m
 _KAYNAK_HAS = "ESC 2020 s.409 IIa/B (rules/score_guideline.md §2.2); K56"
 
 
-def _var(okuma: Okuma, bilesen: str) -> bool:
-    # ValueError (biçimi bozuk ICD) bilerek yakalanmaz: Okuma biçimi Kart 1.3'te doğrulanır.
+def _var(okuma: Reading, bilesen: str) -> bool:
+    # ValueError (biçimi bozuk ICD) bilerek yakalanmaz: Reading biçimi Kart 1.3'te doğrulanır.
     return any(
         icd_kapsar(k, kod) for kod in okuma.tani_icd10 for k in _ICD[bilesen]
     ) or any(normalize_ad(t) in _AD[bilesen] for t in okuma.tani)
@@ -61,11 +61,11 @@ def _atc_var(cozumler: Sequence[Cozum], onekler: tuple[str, ...]) -> bool:
     return any(c.atc is not None and c.atc.startswith(onekler) for c in cozumler)
 
 
-def _yas_adaylari(okuma: Okuma) -> list[float]:
+def _yas_adaylari(okuma: Reading) -> list[float]:
     return [okuma.yas] if okuma.yas is not None else list(YAS_UCLARI)
 
 
-def _cha2ds2_va_puani(okuma: Okuma, yas: float) -> int:
+def _cha2ds2_va_puani(okuma: Reading, yas: float) -> int:
     puan = sum(
         p * _var(okuma, b)
         for b, p in (("ky", 1), ("ht", 1), ("dm", 1), ("inme", 2), ("damar", 1))
@@ -75,15 +75,15 @@ def _cha2ds2_va_puani(okuma: Okuma, yas: float) -> int:
     )  # yaş basamaklarından yalnız biri
 
 
-def _cha2ds2_va(okuma: Okuma) -> tuple[SkorSonucu, list[Bulgu]]:
+def _cha2ds2_va(okuma: Reading) -> tuple[ScoreResult, list[Finding]]:
     yaslar = _yas_adaylari(okuma)
     puanlar = [_cha2ds2_va_puani(okuma, y) for y in yaslar]
-    skor = SkorSonucu(ad="CHA2DS2-VA", deger=Aralik(alt=min(puanlar), ust=max(puanlar)))
+    skor = ScoreResult(ad="CHA2DS2-VA", deger=Range(alt=min(puanlar), ust=max(puanlar)))
     kume, eksik = eylem_kumesi(
         {"yas": yaslar},
-        lambda yas: Eylem.UYAR if _cha2ds2_va_puani(okuma, yas) else Eylem.UYGUN,
+        lambda yas: FindingAction.UYAR if _cha2ds2_va_puani(okuma, yas) else FindingAction.UYGUN,
     )
-    if kume == [Eylem.UYGUN]:  # K57: skor 0 → bulgu yok
+    if kume == [FindingAction.UYGUN]:  # K57: skor 0 → bulgu yok
         return skor, []
     kural = "; ".join(
         _CHA_KURAL[basamak]
@@ -96,7 +96,7 @@ def _cha2ds2_va(okuma: Okuma) -> tuple[SkorSonucu, list[Bulgu]]:
     return skor, [_bulgu(kural, _KAYNAK_CHA, deger, kume, eksik)]
 
 
-def _kreatinin_yuksek(okuma: Okuma) -> bool | None:
+def _kreatinin_yuksek(okuma: Reading) -> bool | None:
     # Why: çeviri lab_engine ile tek yerde; None = birim belirsiz (K68), bileşen bilinmiyor
     if okuma.kreatinin is None:
         return False
@@ -105,9 +105,9 @@ def _kreatinin_yuksek(okuma: Okuma) -> bool | None:
 
 
 def _has_bled(
-    okuma: Okuma, cozumler: Sequence[Cozum]
-) -> tuple[SkorSonucu, list[Bulgu]]:
-    # Table 10 (ESC 2020 s.404): yalnız Okuma'dan türetilebilen kesin bileşenler
+    okuma: Reading, cozumler: Sequence[Cozum]
+) -> tuple[ScoreResult, list[Finding]]:
+    # Table 10 (ESC 2020 s.404): yalnız Reading'dan türetilebilen kesin bileşenler
     kre_yuksek = _kreatinin_yuksek(okuma)
     bobrek_belirsiz = kre_yuksek is None and not _var(okuma, "bobrek_ileri")
     sabit = (
@@ -132,12 +132,12 @@ def _has_bled(
         return sabit + (yas > 65) + kan_basinci_sbp + inr_ttr + alkol + kreatinin_birim
 
     def degerlendir(**secim):
-        return Eylem.UYAR if puan(**secim) >= 3 else Eylem.UYGUN  # ESC 2020 s.409 eşiği
+        return FindingAction.UYAR if puan(**secim) >= 3 else FindingAction.UYGUN  # ESC 2020 s.409 eşiği
 
     puanlar = [puan(*s) for s in product(*adaylar.values())]
-    skor = SkorSonucu(ad="HAS-BLED", deger=Aralik(alt=min(puanlar), ust=max(puanlar)))
+    skor = ScoreResult(ad="HAS-BLED", deger=Range(alt=min(puanlar), ust=max(puanlar)))
     kume, eksik = eylem_kumesi(adaylar, degerlendir)
-    if kume == [Eylem.UYGUN]:
+    if kume == [FindingAction.UYGUN]:
         return skor, []
     kural = (
         "HAS-BLED >= 3: yakın izlem ve değiştirilebilir risk faktörlerinin gözden geçirilmesi; "
@@ -155,17 +155,17 @@ def _has_bled(
 
 
 def _bulgu(
-    kural: str, kaynak: str, deger: str, kume: list[Eylem], eksik: list[str]
-) -> Bulgu:
-    return Bulgu(
-        kontrol=KontrolTuru.SKOR, ilaclar=[], kural=kural, kaynak=kaynak,
+    kural: str, kaynak: str, deger: str, kume: list[FindingAction], eksik: list[str]
+) -> Finding:
+    return Finding(
+        kontrol=CheckType.SKOR, ilaclar=[], kural=kural, kaynak=kaynak,
         eylem_kumesi=kume, eksik_alanlar=eksik, deger=deger,
     )  # fmt: skip
 
 
 def skor_bulgulari(
-    okuma: Okuma, cozumler: Sequence[Cozum]
-) -> tuple[list[SkorSonucu], list[Bulgu]]:
+    okuma: Reading, cozumler: Sequence[Cozum]
+) -> tuple[list[ScoreResult], list[Finding]]:
     """AF yoksa ([], []). Antikoagülan varsa HAS-BLED, yoksa CHA2DS2-VA; saf işlev."""
     if not _var(okuma, "af"):
         return [], []

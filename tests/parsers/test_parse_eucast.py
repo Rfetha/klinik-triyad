@@ -1,6 +1,6 @@
 import pytest
 
-from rxlab.contracts.eucast import MicSinir
+from rxlab.contracts.eucast import MicBreakpoint
 from rxlab.parsers.parse_eucast import XLSX, oku, tablo_uret
 
 gercek_veri = pytest.mark.skipif(
@@ -54,7 +54,7 @@ def satirlar():
 def test_sinif_elle_secilen_mic_beklenen_dondurur(
     satirlar, sayfa, satir, mic, beklenen
 ):
-    assert satirlar[(sayfa, satir)].sinif(mic) == beklenen
+    assert satirlar[(sayfa, satir)].interpret(mic) == beklenen
 
 
 @gercek_veri
@@ -70,17 +70,17 @@ def test_tablo_uret_gecerlilik_son_k52_guncel_tabloda_bostur():
 
 
 def _sinir(durum, s=None, r=None):
-    return MicSinir(sayfa="x", satir=1, ad="x", antibiyotik="x", kapsam="", durum=durum, s_en_fazla=s, r_den_buyuk=r,
+    return MicBreakpoint(sayfa="x", satir=1, ad="x", antibiyotik="x", kapsam="", durum=durum, s_en_fazla=s, r_den_buyuk=r,
                     s_ham="", r_ham="", s_dipnot="", r_dipnot="")  # fmt: skip
 
 
 def test_sinif_s_esittir_r_ise_i_yoktur():
-    assert [_sinir("sayisal", 64, 64).sinif(m) for m in (64, 65)] == ["S", "R"]
+    assert [_sinir("sayisal", 64, 64).interpret(m) for m in (64, 65)] == ["S", "R"]
 
 
 def test_sinif_sayisal_olmayan_durum_hata_verir():
     with pytest.raises(ValueError):
-        _sinir("ie").sinif(1)
+        _sinir("ie").interpret(1)
 
 
 def test_micsinir_durum_alan_tutarsizsa_dogrulayici_reddeder():

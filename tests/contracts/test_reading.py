@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.contracts.reading import Okuma
+from rxlab.contracts.reading import Reading
 
 ORNEKLER = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 
@@ -14,7 +14,7 @@ def _tez_ornegi() -> dict:
 
 
 def test_okuma_tez_ornegi_gecer_ve_k47_alanlari_bos_kalir():
-    okuma = Okuma.model_validate(_tez_ornegi())
+    okuma = Reading.model_validate(_tez_ornegi())
     assert okuma.ilaclar[0].ad == "Glifor"
     assert okuma.gebelik_hafta is None
     assert okuma.bobrek_normal_yazili is None
@@ -22,19 +22,19 @@ def test_okuma_tez_ornegi_gecer_ve_k47_alanlari_bos_kalir():
 
 def test_okuma_bilinmeyen_alan_reddedilir():
     with pytest.raises(ValidationError):
-        Okuma.model_validate({**_tez_ornegi(), "egfr": 25})
+        Reading.model_validate({**_tez_ornegi(), "egfr": 25})
 
 
 def test_okuma_tezdeki_alan_eksikse_reddedilir():
     belge = _tez_ornegi()
     del belge["kreatinin_birim"]
     with pytest.raises(ValidationError):
-        Okuma.model_validate(belge)
+        Reading.model_validate(belge)
 
 
 def test_okuma_kreatinin_birimi_kapali_kume():
     with pytest.raises(ValidationError):
-        Okuma.model_validate({**_tez_ornegi(), "kreatinin_birim": "mmol/L"})
+        Reading.model_validate({**_tez_ornegi(), "kreatinin_birim": "mmol/L"})
 
 
 def test_okuma_kultur_birden_cok_etken_tasir():
@@ -48,12 +48,12 @@ def test_okuma_kultur_birden_cok_etken_tasir():
         },
         {"etken": "K. pneumoniae", "numune": "idrar", "antibiyogram": []},
     ]
-    okuma = Okuma.model_validate({**_tez_ornegi(), "kultur": kultur})
+    okuma = Reading.model_validate({**_tez_ornegi(), "kultur": kultur})
     assert [k.etken for k in okuma.kultur] == ["E. coli", "K. pneumoniae"]
 
 
 def test_okuma_gebelik_haftasi_ve_bobrek_normal_isareti_okunur():
-    okuma = Okuma.model_validate(
+    okuma = Reading.model_validate(
         {
             **_tez_ornegi(),
             "gebelik": True,

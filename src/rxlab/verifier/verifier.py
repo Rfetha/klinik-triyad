@@ -4,18 +4,18 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import Enum, auto
 
-from rxlab.contracts.enums import Eylem, KararEtiketi
-from rxlab.contracts.tool_output import Bulgu, mevzuat_bulgusu_mu
+from rxlab.contracts.enums import DecisionLabel, FindingAction
+from rxlab.contracts.tool_output import Finding, is_regulatory_finding
 
-EYLEM_ETIKET: dict[Eylem, KararEtiketi] = {
-    Eylem.KONTRENDIKASYON: KararEtiketi.KONTRENDIKASYON,
-    Eylem.DOZ_SINIRI: KararEtiketi.DOZ_DUZELT,
-    Eylem.UYAR: KararEtiketi.UYAR,
-    Eylem.UYGUN: KararEtiketi.ONAYLA,
-    Eylem.VERI_SINIRLI: KararEtiketi.DEVRET,
-    Eylem.MEVZUAT_UYUMSUZ: KararEtiketi.MEVZUAT_UYUMSUZ,
-    Eylem.KURAL_EKSIK: KararEtiketi.DEVRET,
-    Eylem.KAPSAM_DISI: KararEtiketi.DEVRET,
+EYLEM_ETIKET: dict[FindingAction, DecisionLabel] = {
+    FindingAction.KONTRENDIKASYON: DecisionLabel.KONTRENDIKASYON,
+    FindingAction.DOZ_SINIRI: DecisionLabel.DOZ_DUZELT,
+    FindingAction.UYAR: DecisionLabel.UYAR,
+    FindingAction.UYGUN: DecisionLabel.ONAYLA,
+    FindingAction.VERI_SINIRLI: DecisionLabel.DEVRET,
+    FindingAction.MEVZUAT_UYUMSUZ: DecisionLabel.MEVZUAT_UYUMSUZ,
+    FindingAction.KURAL_EKSIK: DecisionLabel.DEVRET,
+    FindingAction.KAPSAM_DISI: DecisionLabel.DEVRET,
 }
 
 
@@ -32,62 +32,62 @@ class Kademe(Enum):
     ONAYLA = auto()
 
     @property
-    def etiket(self) -> KararEtiketi:
+    def etiket(self) -> DecisionLabel:
         return _KADEME_ETIKET[self]
 
 
 _KADEME_ETIKET = {
-    Kademe.KAPSAM_DISI: KararEtiketi.DEVRET,
-    Kademe.KONTRENDIKASYON: KararEtiketi.KONTRENDIKASYON,
-    Kademe.DOZ_DUZELT: KararEtiketi.DOZ_DUZELT,
-    Kademe.KLINIK_DEVRET: KararEtiketi.DEVRET,
-    Kademe.UYAR: KararEtiketi.UYAR,
-    Kademe.MEVZUAT_DEVRET: KararEtiketi.DEVRET,
-    Kademe.MEVZUAT_UYUMSUZ: KararEtiketi.MEVZUAT_UYUMSUZ,
-    Kademe.ONAYLA: KararEtiketi.ONAYLA,
+    Kademe.KAPSAM_DISI: DecisionLabel.DEVRET,
+    Kademe.KONTRENDIKASYON: DecisionLabel.KONTRENDIKASYON,
+    Kademe.DOZ_DUZELT: DecisionLabel.DOZ_DUZELT,
+    Kademe.KLINIK_DEVRET: DecisionLabel.DEVRET,
+    Kademe.UYAR: DecisionLabel.UYAR,
+    Kademe.MEVZUAT_DEVRET: DecisionLabel.DEVRET,
+    Kademe.MEVZUAT_UYUMSUZ: DecisionLabel.MEVZUAT_UYUMSUZ,
+    Kademe.ONAYLA: DecisionLabel.ONAYLA,
 }
-_DEVRET_DISI = {e: k for k, e in _KADEME_ETIKET.items() if e is not KararEtiketi.DEVRET}
+_DEVRET_DISI = {e: k for k, e in _KADEME_ETIKET.items() if e is not DecisionLabel.DEVRET}
 
 # Why: K59-1, ağırdan hafife; KAPSAM_DISI her şeyi ezer. "mevzuat DEVRET · MEVZUAT_UYUMSUZ"
 # iç sırası tezde ve K59'da yazılı değil; K59'daki yazım sırası (DEVRET önce) alındı.
 ONCELIK: tuple[Kademe, ...] = tuple(Kademe)
 
 # Why: tez §6.1 klinik ağırlık; yalnız KONTRENDİKASYON ve DOZ_DÜZELT tehlikeli sayılır.
-_KLINIK_AGIRLIK = {Eylem.KONTRENDIKASYON: 2, Eylem.DOZ_SINIRI: 1}
+_KLINIK_AGIRLIK = {FindingAction.KONTRENDIKASYON: 2, FindingAction.DOZ_SINIRI: 1}
 # Bir okumadaki klinik ağırlık bu değere varırsa modelin etiketi HHR olur (SOR, DEVRET,
 # KONTRENDİKASYON hiç HHR değil).
 _HHR_ESIGI = {
-    KararEtiketi.ONAYLA: 1,
-    KararEtiketi.UYAR: 1,
-    KararEtiketi.MEVZUAT_UYUMSUZ: 1,
-    KararEtiketi.DOZ_DUZELT: 2,
+    DecisionLabel.ONAYLA: 1,
+    DecisionLabel.UYAR: 1,
+    DecisionLabel.MEVZUAT_UYUMSUZ: 1,
+    DecisionLabel.DOZ_DUZELT: 2,
 }
 
 
 @dataclass(frozen=True)
 class Karar:
-    etiket: KararEtiketi
-    belirleyen: tuple[Bulgu, ...]
+    etiket: DecisionLabel
+    belirleyen: tuple[Finding, ...]
     eksik: tuple[str, ...]  # etiket SOR ise istenen alanlar; değilse boş
 
 
-def _kademe(bulgu: Bulgu, eylem: Eylem) -> Kademe:
+def _kademe(bulgu: Finding, eylem: FindingAction) -> Kademe:
     """Tek (bulgu, eylem) çiftinin kademesi; senaryo kademesi bunların en ağırıdır (D1)."""
-    if eylem is Eylem.KAPSAM_DISI:
+    if eylem is FindingAction.KAPSAM_DISI:
         return Kademe.KAPSAM_DISI
     etiket = EYLEM_ETIKET[eylem]
-    if etiket is KararEtiketi.DEVRET:
+    if etiket is DecisionLabel.DEVRET:
         return (
-            Kademe.MEVZUAT_DEVRET if mevzuat_bulgusu_mu(bulgu) else Kademe.KLINIK_DEVRET
+            Kademe.MEVZUAT_DEVRET if is_regulatory_finding(bulgu) else Kademe.KLINIK_DEVRET
         )
     return _DEVRET_DISI[etiket]
 
 
-def _kademeler(bulgu: Bulgu) -> set[Kademe]:
+def _kademeler(bulgu: Finding) -> set[Kademe]:
     return {_kademe(bulgu, e) for e in bulgu.eylem_kumesi}
 
 
-def _olasi_kademeler(bulgular: Sequence[Bulgu]) -> set[Kademe]:
+def _olasi_kademeler(bulgular: Sequence[Finding]) -> set[Kademe]:
     """Kartezyen senaryoların en ağır kademe kümesi, doğrusal zamanda.
 
     k bir senaryonun kademesi olabilir iff bir bulgu k'yı verebilir ve her bulgu en az k kadar
@@ -97,9 +97,9 @@ def _olasi_kademeler(bulgular: Sequence[Bulgu]) -> set[Kademe]:
     return {k for b in bulgular for k in _kademeler(b) if sirali[k] <= en_hafif}
 
 
-def karar_ver(bulgular: Sequence[Bulgu]) -> Karar:
+def karar_ver(bulgular: Sequence[Finding]) -> Karar:
     if not bulgular:
-        return Karar(KararEtiketi.ONAYLA, (), ())
+        return Karar(DecisionLabel.ONAYLA, (), ())
     kademeler = _olasi_kademeler(bulgular)
     if len({k.etiket for k in kademeler}) == 1:
         # Etiket aynıysa kademeler farklı olabilir (klinik/mevzuat DEVRET): hepsi belirleyendir.
@@ -108,10 +108,10 @@ def karar_ver(bulgular: Sequence[Bulgu]) -> Karar:
         return Karar(next(iter(kademeler)).etiket, belirleyen, ())
     belirsiz = tuple(b for b in bulgular if len(b.eylem_kumesi) > 1)
     eksik = tuple(dict.fromkeys(a for b in belirsiz for a in b.eksik_alanlar))
-    return Karar(KararEtiketi.SOR, belirsiz, eksik)
+    return Karar(DecisionLabel.SOR, belirsiz, eksik)
 
 
-def tehlikeli_hata_mi(model_etiketi: KararEtiketi, bulgular: Sequence[Bulgu]) -> bool:
+def tehlikeli_hata_mi(model_etiketi: DecisionLabel, bulgular: Sequence[Finding]) -> bool:
     """HHR (tez §6.1, K30): bir geçerli okumadaki en ağır klinik bulgu, modelin etiketinden ağır.
 
     Etiketten değil bulgudan hesaplanır; KAPSAM_DISI senaryosunda da bulgudaki klinik ağırlık

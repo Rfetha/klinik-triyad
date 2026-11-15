@@ -3,9 +3,9 @@ from datetime import date
 
 import pytest
 
-from rxlab.contracts.ek4e import Ek4eSatiri, Ek4eTablosu
-from rxlab.contracts.enums import Eylem, KontrolTuru
-from rxlab.contracts.tool_output import mevzuat_bulgusu_mu
+from rxlab.contracts.ek4e import Ek4eRow, Ek4eTable
+from rxlab.contracts.enums import CheckType, FindingAction
+from rxlab.contracts.tool_output import is_regulatory_finding
 from rxlab.text import normalize_ad
 from rxlab.tools import rule_checks as ke
 from rxlab.tools.identity import KimlikCozucu
@@ -19,7 +19,7 @@ def _c(taban, okuma):
 def test_mukerrer_t3_arveles_voltaren_m01a_uyar_k50(taban, okuma_yap):
     o = okuma_yap([("Arveles", 25, 2), ("Voltaren", 75, 2)])
     (b,) = ke.mukerrer_bulgulari(_c(taban, o))
-    assert (b.kontrol, b.eylem_kumesi) == (KontrolTuru.MUKERRER, [Eylem.UYAR])
+    assert (b.kontrol, b.eylem_kumesi) == (CheckType.MUKERRER, [FindingAction.UYAR])
 
 
 def test_mukerrer_farkli_sinif_bulgu_uretmez(taban, okuma_yap):
@@ -34,7 +34,7 @@ def test_mukerrer_farkli_sinif_bulgu_uretmez(taban, okuma_yap):
 def test_etkilesim_t3_verapamil_kolsisin_kub_siddeti_dogrudan_etken(taban, okuma_yap):
     o = okuma_yap([("Isoptin", 120, 2), ("Kolsin", 0.5, 2)])
     (b,) = ke.etkilesim_bulgulari(taban, _c(taban, o))
-    assert b.eylem_kumesi == [Eylem.DOZ_SINIRI] and "örnek amaçlı" in b.kaynak
+    assert b.eylem_kumesi == [FindingAction.DOZ_SINIRI] and "örnek amaçlı" in b.kaynak
     assert ke.etkilesim_celiskileri(taban, _c(taban, o)) == []
 
 
@@ -45,8 +45,8 @@ def test_etkilesim_t3_kolsisin_klaritromisin_sinif_ve_celiski_agir_olan_alinir(
     c = _c(taban, o)
     (b,) = ke.etkilesim_bulgulari(taban, c)
     (celiski,) = ke.etkilesim_celiskileri(taban, c)
-    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON]
-    assert set(celiski.siddetler) == {Eylem.KONTRENDIKASYON, Eylem.UYAR}
+    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
+    assert set(celiski.siddetler) == {FindingAction.KONTRENDIKASYON, FindingAction.UYAR}
     assert len(celiski.ilaclar) == 2 and len(celiski.kaynaklar) == 2
 
 
@@ -60,13 +60,13 @@ def test_gebelik_t3_29_y_k_gebe_varfarin_kontrendikasyon(taban, okuma_yap):
         [("Warfmadin", 5, 1)], yas=29, cinsiyet="K", gebelik=True, gebelik_hafta=10
     )
     (b,) = ke.gebelik_bulgulari(taban, o, _c(taban, o))
-    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON]
+    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
 
 
 def test_gebelik_t3_32_y_k_yazilmamis_belirsiz_kume_gebelik_eksik_k43(taban, okuma_yap):
     o = okuma_yap([("Warfmadin", 5, 1)], yas=32, cinsiyet="K")
     (b,) = ke.gebelik_bulgulari(taban, o, _c(taban, o))
-    assert set(b.eylem_kumesi) == {Eylem.KONTRENDIKASYON, Eylem.UYGUN}
+    assert set(b.eylem_kumesi) == {FindingAction.KONTRENDIKASYON, FindingAction.UYGUN}
     assert b.eksik_alanlar == ["gebelik"]
 
 
@@ -83,7 +83,7 @@ def test_gebelik_cinsiyet_yok_denenmez(taban, okuma_yap):
 def test_alerji_t3_penisilin_largopen_atc_sinifi_kontrendikasyon(taban, okuma_yap):
     o = okuma_yap([("Largopen", 1000, 2)], alerjiler=["Penisilin"])
     (b,) = ke.alerji_bulgulari(taban, o, _c(taban, o))
-    assert (b.kontrol, b.eylem_kumesi) == (KontrolTuru.ALERJI, [Eylem.KONTRENDIKASYON])
+    assert (b.kontrol, b.eylem_kumesi) == (CheckType.ALERJI, [FindingAction.KONTRENDIKASYON])
 
 
 def test_alerji_alani_bos_bulgu_yok(taban, okuma_yap):
@@ -103,8 +103,8 @@ def _tek_satirli_ek4e(taban, **alan):
         gecerli=True, kodlar=[], branslar=["üroloji"], rapor_gerekli=None, ek_kosul=None,
         serbest_metin=True, devret=False, yapilandirildi=date(2026, 11, 14),
     )  # fmt: skip
-    satir = Ek4eSatiri(**{**taban_alan, **alan})
-    e = Ek4eTablosu(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=[satir])
+    satir = Ek4eRow(**{**taban_alan, **alan})
+    e = Ek4eTable(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=[satir])
     return replace(taban, ek4e=e)
 
 
@@ -116,13 +116,13 @@ def test_ek4e_brans_saglanmiyor_mevzuat_uyumsuz_sentetik_satir(taban, okuma_yap)
     t = _tek_satirli_ek4e(taban)
     o = okuma_yap([("Flomax", 0.4, 1)], hekim_brans="Dahiliye")
     (b,) = _ek4e(t, o)
-    assert (b.kontrol, b.eylem_kumesi) == (KontrolTuru.EK4E, [Eylem.MEVZUAT_UYUMSUZ])
+    assert (b.kontrol, b.eylem_kumesi) == (CheckType.EK4E, [FindingAction.MEVZUAT_UYUMSUZ])
 
 
 def test_ek4e_brans_uyuyor_uygun_sentetik_satir(taban, okuma_yap):
     t = _tek_satirli_ek4e(taban)
     o = okuma_yap([("Flomax", 0.4, 1)], hekim_brans="Üroloji")
-    assert _ek4e(t, o)[0].eylem_kumesi == [Eylem.UYGUN]
+    assert _ek4e(t, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_ek4e_brans_yazilmamis_belirsiz_hekim_brans_eksik_sentetik_satir(
@@ -130,7 +130,7 @@ def test_ek4e_brans_yazilmamis_belirsiz_hekim_brans_eksik_sentetik_satir(
 ):
     t = _tek_satirli_ek4e(taban)
     (b,) = _ek4e(t, okuma_yap([("Flomax", 0.4, 1)]))
-    assert set(b.eylem_kumesi) == {Eylem.UYGUN, Eylem.MEVZUAT_UYUMSUZ}
+    assert set(b.eylem_kumesi) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}
     assert b.eksik_alanlar == ["hekim_brans"]
 
 
@@ -138,7 +138,7 @@ def test_ek4e_ky_kodu_uygun_sentetik_satir(taban, okuma_yap):
     t = _tek_satirli_ek4e(taban, kodlar=["KY"], branslar=[])
     assert _ek4e(t, okuma_yap([("Flomax", 0.4, 1)], hekim_brans="Dahiliye"))[
         0
-    ].eylem_kumesi == [Eylem.UYGUN]
+    ].eylem_kumesi == [FindingAction.UYGUN]
 
 
 @pytest.mark.parametrize(
@@ -154,7 +154,7 @@ def test_ek4e_faz3_disi_kosullar_kural_eksik_sentetik_satir(taban, okuma_yap, al
     t = _tek_satirli_ek4e(taban, **alan)
     assert _ek4e(t, okuma_yap([("Flomax", 0.4, 1)], hekim_brans="Üroloji"))[
         0
-    ].eylem_kumesi == [Eylem.KURAL_EKSIK]
+    ].eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 def test_ek4e_satiri_olmayan_etken_bulgu_uretmez(taban, okuma_yap):
@@ -165,14 +165,14 @@ def test_ek4e_satiri_olmayan_etken_bulgu_uretmez(taban, okuma_yap):
 def _satirli_ek4e(taban, *satirlar):
     """SENTETİK EK-4/E: (no, ilac, kodlar) satırları."""
     tam = [
-        Ek4eSatiri(
+        Ek4eRow(
             sira=i, bolum="sentetik", no=no, ilac=ilac, ham_kural="x", kural="x",
             gecerli=True, kodlar=kodlar, branslar=[], rapor_gerekli=None, ek_kosul=None,
             serbest_metin=False, devret=False, yapilandirildi=date(2026, 11, 14),
         )
         for i, (no, ilac, kodlar) in enumerate(satirlar)
     ]  # fmt: skip
-    e = Ek4eTablosu(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=tam)
+    e = Ek4eTable(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=tam)
     return replace(taban, ek4e=e)
 
 
@@ -181,19 +181,19 @@ def test_ek4e_gercek_tablo_augmentin_kombinasyon_satirina_baglanir_yola_gore_kur
 ):
     # Satır 1 yalnız "Amoksisilin" (KY); Augmentin'e UYGUN verilmez (K59-5)
     (b,) = _ek4e(taban, okuma_yap([("Augmentin", 1000, 2)]))
-    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
     assert b.kural == "EK-4/E satır 2, 2.1"
 
 
 def test_ek4e_gercek_tablo_tek_etken_amoksisilin_satir_1_uygun(taban, okuma_yap):
     (b,) = _ek4e(taban, okuma_yap([("Largopen", 1000, 2)]))
-    assert b.eylem_kumesi == [Eylem.UYGUN] and b.kural == "EK-4/E satır 1"
+    assert b.eylem_kumesi == [FindingAction.UYGUN] and b.kural == "EK-4/E satır 1"
 
 
 def test_ek4e_bicim_eki_oral_satiri_eslesir(taban, okuma_yap):
     t = _satirli_ek4e(taban, ("1", "Klaritromisin Oral", ["KY"]))
     (b,) = _ek4e(t, okuma_yap([("Klacid", 500, 2)]))
-    assert b.eylem_kumesi == [Eylem.UYGUN]
+    assert b.eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_ek4e_yola_gore_ayrilan_satirlar_yol_bilinmiyorsa_kural_eksik(taban, okuma_yap):
@@ -203,7 +203,7 @@ def test_ek4e_yola_gore_ayrilan_satirlar_yol_bilinmiyorsa_kural_eksik(taban, oku
         ("1.1", "Klaritromisin Parenteral", ["UH-P"]),
     )
     assert _ek4e(t, okuma_yap([("Klacid", 500, 2)]))[0].eylem_kumesi == [
-        Eylem.KURAL_EKSIK
+        FindingAction.KURAL_EKSIK
     ]
 
 
@@ -215,13 +215,13 @@ def test_ek4e_yola_gore_ayrilan_satirlar_ayni_sonucu_veriyorsa_yol_gerekmez(
         ("1", "Klaritromisin Oral", ["KY"]),
         ("1.1", "Klaritromisin Parenteral", ["KY"]),
     )
-    assert _ek4e(t, okuma_yap([("Klacid", 500, 2)]))[0].eylem_kumesi == [Eylem.UYGUN]
+    assert _ek4e(t, okuma_yap([("Klacid", 500, 2)]))[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_ek4e_kombinasyon_urunu_yalniz_tek_bilesen_satirina_baglanmaz(taban, okuma_yap):
     t = _satirli_ek4e(taban, ("1", "Amoksisilin", ["KY"]))
     (b,) = _ek4e(t, okuma_yap([("Augmentin", 1000, 2)]))
-    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 def test_ek4e_kombinasyon_satiri_tek_etkenli_urune_baglanmaz(taban, okuma_yap):
@@ -231,7 +231,7 @@ def test_ek4e_kombinasyon_satiri_tek_etkenli_urune_baglanmaz(taban, okuma_yap):
 
 def test_ek4e_virgullu_alternatif_listesi_her_etkene_baglanir(taban, okuma_yap):
     t = _satirli_ek4e(taban, ("1", "Klaritromisin, Amoksisilin", ["KY"]))
-    assert _ek4e(t, okuma_yap([("Largopen", 1000, 2)]))[0].eylem_kumesi == [Eylem.UYGUN]
+    assert _ek4e(t, okuma_yap([("Largopen", 1000, 2)]))[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_ek4e_gercek_tablo_tek_dizgi_kombinasyon_tazeracin_piperasilin_tazobaktam_satirina(
@@ -252,7 +252,7 @@ def test_ek4e_gercek_tablo_tek_dizgi_kombinasyon_sulbaksit_ampisilin_satirina_ba
 def test_ek4e_tek_dizgi_kombinasyonun_kendi_satiri_varsa_uygun(taban, okuma_yap):
     t = _satirli_ek4e(taban, ("1", "Piperasilin-Tazobaktam", ["KY"]))
     assert _ek4e(t, okuma_yap([("Tazeracin", 4500, 3)]))[0].eylem_kumesi == [
-        Eylem.UYGUN
+        FindingAction.UYGUN
     ]
 
 
@@ -260,7 +260,7 @@ def test_ek4e_tek_dizgi_kombinasyonun_satiri_yoksa_kural_eksik_k66(taban, okuma_
     # Yalnız bir bileşenin KY satırı var: kombinasyona uygulanmaz, sessiz geçilmez
     t = _satirli_ek4e(taban, ("1", "Piperasilin", ["KY"]), ("2", "Tazobaktam", ["KY"]))
     (b,) = _ek4e(t, okuma_yap([("Tazeracin", 4500, 3)]))
-    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 def _cozum(ad, etkenler, atc):
@@ -283,7 +283,7 @@ def _cozum(ad, etkenler, atc):
 def test_alerji_yazim_varyantlari_largopen_kontrendikasyon(taban, okuma_yap, metin):
     o = okuma_yap([("Largopen", 1000, 2)], alerjiler=[metin])
     (b,) = ke.alerji_bulgulari(taban, o, _c(taban, o))
-    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON], metin
+    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON], metin
 
 
 @pytest.mark.parametrize("metin", ["Sefalosporin", "Sefalosporinler", "Beta-laktam"])
@@ -293,7 +293,7 @@ def test_alerji_sefalosporin_ve_beta_laktam_atc_j01d_ile_eslesir(
     o = okuma_yap(alerjiler=[metin])
     c = [_cozum("Zinnat", ("sefuroksim",), "J01DC02")]
     (b,) = ke.alerji_bulgulari(taban, o, c)
-    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON]
+    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
 
 
 @pytest.mark.parametrize(
@@ -315,7 +315,7 @@ def test_alerji_sefalosporin_sinifi_k66_j01di_yalniz_sefalosporin(
     bulgular = ke.alerji_bulgulari(taban, o, [_cozum("X", ("x",), atc)])
     assert (
         [b.eylem_kumesi for b in bulgular if "tanınmadı" not in b.kural]
-        == [[Eylem.KONTRENDIKASYON]]
+        == [[FindingAction.KONTRENDIKASYON]]
     ) is kontr
 
 
@@ -349,8 +349,8 @@ def test_alerji_turkce_ekler_ve_liste_k66_kontrendikasyon(
     taban, okuma_yap, metin, beklenen
 ):
     sonuc = _alerji_eylemleri(taban, okuma_yap, metin)
-    assert {k for k, v in sonuc.items() if v == [Eylem.KONTRENDIKASYON]} == beklenen
-    assert not any(v == [Eylem.KURAL_EKSIK] for v in sonuc.values()), sonuc
+    assert {k for k, v in sonuc.items() if v == [FindingAction.KONTRENDIKASYON]} == beklenen
+    assert not any(v == [FindingAction.KURAL_EKSIK] for v in sonuc.values()), sonuc
 
 
 @pytest.mark.parametrize(
@@ -360,7 +360,7 @@ def test_alerji_turkce_ekler_ve_liste_k66_kontrendikasyon(
 def test_alerji_belirsiz_metin_sessiz_gecmez_kural_eksik(taban, okuma_yap, metin):
     sonuc = _alerji_eylemleri(taban, okuma_yap, metin)
     assert set(sonuc) == {"amoksisilin", "sefuroksim", "metformin"}, metin
-    assert all(v == [Eylem.KURAL_EKSIK] for v in sonuc.values()), metin
+    assert all(v == [FindingAction.KURAL_EKSIK] for v in sonuc.values()), metin
 
 
 def _alerji_tum_eylemler(taban, okuma_yap, alerjiler, ilaclar=(("Largopen", 1000, 2),)):
@@ -397,7 +397,7 @@ def _alerji_tum_eylemler(taban, okuma_yap, alerjiler, ilaclar=(("Largopen", 1000
 def test_alerji_k67_olumsuz_metin_asla_bulgusuz_degil(taban, okuma_yap, metin):
     eylemler = _alerji_tum_eylemler(taban, okuma_yap, [metin])
     assert eylemler, metin
-    assert all(e in ([Eylem.KONTRENDIKASYON], [Eylem.KURAL_EKSIK]) for e in eylemler), (
+    assert all(e in ([FindingAction.KONTRENDIKASYON], [FindingAction.KURAL_EKSIK]) for e in eylemler), (
         metin
     )
 
@@ -407,7 +407,7 @@ def test_alerji_k67_olumsuz_metin_asla_bulgusuz_degil(taban, okuma_yap, metin):
     ["alerji yok", "yok", "Alerjisi yoktur", "NKDA", "Hayır", "penisilin alerjisi yok"],
 )
 def test_alerji_k67_yalniz_olumsuz_ifade_kural_eksik(taban, okuma_yap, metin):
-    assert _alerji_tum_eylemler(taban, okuma_yap, [metin]) == [[Eylem.KURAL_EKSIK]]
+    assert _alerji_tum_eylemler(taban, okuma_yap, [metin]) == [[FindingAction.KURAL_EKSIK]]
 
 
 def test_alerji_k67_bos_liste_bulgu_yok(taban, okuma_yap):
@@ -417,8 +417,8 @@ def test_alerji_k67_bos_liste_bulgu_yok(taban, okuma_yap):
 def test_alerji_k67_alerjen_adi_ve_olumsuz_oge_ikisi_de_islenir(taban, okuma_yap):
     # Model K67'ye göre ["penisilin"] yazar; olumsuz öğe gelirse yanında yine tanınan ad işlenir
     assert _alerji_tum_eylemler(taban, okuma_yap, ["penisilin", "alerji yok"]) == [
-        [Eylem.KONTRENDIKASYON],
-        [Eylem.KURAL_EKSIK],
+        [FindingAction.KONTRENDIKASYON],
+        [FindingAction.KURAL_EKSIK],
     ]
 
 
@@ -441,9 +441,9 @@ def test_alerji_taninmayan_metin_sessiz_gecmez_kural_eksik(taban, okuma_yap):
     bulgular = ke.alerji_bulgulari(taban, o, _c(taban, o))
     assert [b.ilaclar for b in bulgular] == [["amoksisilin"], ["metformin"]]
     assert all(
-        b.eylem_kumesi == [Eylem.KURAL_EKSIK] and "Iyot" in b.kural for b in bulgular
+        b.eylem_kumesi == [FindingAction.KURAL_EKSIK] and "Iyot" in b.kural for b in bulgular
     )
-    assert not any(mevzuat_bulgusu_mu(b) for b in bulgular)
+    assert not any(is_regulatory_finding(b) for b in bulgular)
 
 
 def test_alerji_bilinen_etken_baska_ilac_icin_kural_eksik_degil(taban, okuma_yap):
@@ -454,22 +454,22 @@ def test_alerji_bilinen_etken_baska_ilac_icin_kural_eksik_degil(taban, okuma_yap
 def test_etkilesim_tek_kub_dogrudan_ve_sinif_satiri_farkli_sidet_celiski_degil_agir_alinir(
     taban, okuma_yap
 ):
-    from rxlab.contracts.kub import EtkilesimKurali
+    from rxlab.contracts.kub import InteractionRule
 
     kurallar = []
     for k in taban.kub.kurallar:
         if k.etken == "klaritromisin":
             k = k.model_copy(update={"etkilesim": []})
         elif k.etken == "kolsisin":
-            ek = EtkilesimKurali(
-                ile="klaritromisin", eylem=Eylem.UYAR, kaynak="sentetik"
+            ek = InteractionRule(
+                ile="klaritromisin", eylem=FindingAction.UYAR, kaynak="sentetik"
             )
             k = k.model_copy(update={"etkilesim": [*k.etkilesim, ek]})
         kurallar.append(k)
     t = replace(taban, kub=taban.kub.model_copy(update={"kurallar": kurallar}))
     c = _c(t, okuma_yap([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]))
     (b,) = ke.etkilesim_bulgulari(t, c)
-    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON]
+    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
     assert ke.etkilesim_celiskileri(t, c) == []
 
 
@@ -485,21 +485,21 @@ def test_ek4d_k63_kural_eksik_ve_mevzuat_uyumsuz_ayni_recetede_birlikte_uretilir
         "KURAL_EKSIK",
         "MEVZUAT_UYUMSUZ",
     ]
-    assert all(mevzuat_bulgusu_mu(x) for x in b)
+    assert all(is_regulatory_finding(x) for x in b)
 
 
 def test_ek4d_birlestir_alternatif_yapraklardan_biri_uygunsa_uygun_yoksa_kural_eksik_once():
     from rxlab.tools.rule_checks import _birlestir
 
-    assert _birlestir([Eylem.MEVZUAT_UYUMSUZ, Eylem.UYGUN]) is Eylem.UYGUN
-    assert _birlestir([Eylem.MEVZUAT_UYUMSUZ, Eylem.KURAL_EKSIK]) is Eylem.KURAL_EKSIK
-    assert _birlestir([Eylem.MEVZUAT_UYUMSUZ]) is Eylem.MEVZUAT_UYUMSUZ
+    assert _birlestir([FindingAction.MEVZUAT_UYUMSUZ, FindingAction.UYGUN]) is FindingAction.UYGUN
+    assert _birlestir([FindingAction.MEVZUAT_UYUMSUZ, FindingAction.KURAL_EKSIK]) is FindingAction.KURAL_EKSIK
+    assert _birlestir([FindingAction.MEVZUAT_UYUMSUZ]) is FindingAction.MEVZUAT_UYUMSUZ
 
 
 def test_alerji_bulgusu_mevzuat_degildir(taban, okuma_yap):
     o = okuma_yap([("Largopen", 1000, 2)], alerjiler=["Penisilin"])
     assert not any(
-        mevzuat_bulgusu_mu(b) for b in ke.alerji_bulgulari(taban, o, _c(taban, o))
+        is_regulatory_finding(b) for b in ke.alerji_bulgulari(taban, o, _c(taban, o))
     )
 
 
@@ -509,7 +509,7 @@ def test_ek4e_k67_tuz_atildiktan_sonra_satirla_eslesmeyen_etken_sozcugu_kalirsa_
     # Ö4: "imipenem monohidrat silastatin sodyum" (CILAPEM): silastatin satırı yok, "Imipenem" KY satırına UYGUN bağlanmaz
     t = _satirli_ek4e(taban, ("1", "Imipenem", ["KY"]))
     (b,) = _ek4e(t, okuma_yap([("Cilapem", 500, 3)]))
-    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 def test_ek4e_k67_tuz_atildiktan_sonra_etken_sozcugu_kalirsa_amoksisilin_klavulanat_kural_eksik(
@@ -522,7 +522,7 @@ def test_ek4e_k67_tuz_atildiktan_sonra_etken_sozcugu_kalirsa_amoksisilin_klavula
         "X", ("amoksisilin potasyum klavulanat",), "J01CR02", 0.0, float("inf"), (), ()
     )
     (b,) = ke.ek4e_bulgulari(t, okuma_yap(), [c])
-    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 @pytest.mark.parametrize("metin", ["-", "?", "", "  ", "...", "123", "(-)", "+", "!!!"])
@@ -531,7 +531,7 @@ def test_alerji_k67_alerjen_adi_icermeyen_oge_kural_eksik_atlanmaz(
 ):
     o = okuma_yap([("Largopen", 1000, 2)], alerjiler=[metin])
     (b,) = ke.alerji_bulgulari(taban, o, _c(taban, o))
-    assert b.eylem_kumesi == [Eylem.KURAL_EKSIK], repr(metin)
+    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK], repr(metin)
 
 
 @pytest.mark.parametrize("ilac", ["Fucidin", "Metrolynx 500"])
@@ -540,7 +540,7 @@ def test_ek4e_k67_tuzlari_kombinasyonlari_sozcugu_gurultu_satira_baglanir(
 ):
     o = okuma_yap([(ilac, 1, 1)])
     (b,) = _ek4e(taban, o)
-    assert b.eylem_kumesi == [Eylem.UYGUN], ilac
+    assert b.eylem_kumesi == [FindingAction.UYGUN], ilac
 
 
 @pytest.mark.parametrize("ilac", ["Devapen 400", "Devapen 800", "Fenopen 1.200.000"])
@@ -549,7 +549,7 @@ def test_ek4e_k70_form_sozcugu_satir_parantezinde_sayiliysa_satir_8e_baglanir(
 ):
     o = okuma_yap([(ilac, 1, 1)])
     (b,) = _ek4e(taban, o)
-    assert (b.kural, b.eylem_kumesi) == ("EK-4/E satır 8", [Eylem.UYGUN]), ilac
+    assert (b.kural, b.eylem_kumesi) == ("EK-4/E satır 8", [FindingAction.UYGUN]), ilac
 
 
 def test_ek4e_k70_lipozomal_amfoterisin_satir_9a_baglanir_klasige_degil(
@@ -559,7 +559,7 @@ def test_ek4e_k70_lipozomal_amfoterisin_satir_9a_baglanir_klasige_degil(
     (b,) = _ek4e(taban, o)
     assert (b.kural, b.eylem_kumesi) == (
         "EK-4/E satır 9",
-        [Eylem.KURAL_EKSIK],
+        [FindingAction.KURAL_EKSIK],
     )  # 10-ANTİFUNGAL satır 9, Klasik satır 1 değil
 
 
@@ -608,7 +608,7 @@ def test_alerji_k71_listede_olmayan_ya_da_karisik_oge_kural_eksik(
     taban, okuma_yap, metin
 ):
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, metin, [_METFORMIN]) == [
-        [Eylem.KURAL_EKSIK]
+        [FindingAction.KURAL_EKSIK]
     ], metin
 
 
@@ -616,7 +616,7 @@ def test_alerji_k71_ilac_disi_ve_ilac_ayri_parcalar_ilac_islenir(taban, okuma_ya
     # "ve" parçalar: lateks sessiz, penisilin KONTRENDIKASYON; başka bulgu çıkmaz (K72)
     assert _alerji_bulgu_eylemleri(
         taban, okuma_yap, "Lateks ve penisilin", [_AMOKSISILIN]
-    ) == [[Eylem.KONTRENDIKASYON]]
+    ) == [[FindingAction.KONTRENDIKASYON]]
 
 
 _ASPIRIN = ("Aspirin", ("asetilsalisilik asit",), "N02BA01")
@@ -628,25 +628,25 @@ _METAMIZOL = ("Novalgin", ("metamizol",), "N02BB02")
 
 def test_alerji_k71_aspirin_asetilsalisilik_asit_esanlami(taban, okuma_yap):
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, "Aspirin", [_ASPIRIN]) == [
-        [Eylem.KONTRENDIKASYON]
+        [FindingAction.KONTRENDIKASYON]
     ]
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, "Aspirin", [_VOLTAREN]) == [
-        [Eylem.UYAR]
+        [FindingAction.UYAR]
     ]
 
 
 @pytest.mark.parametrize(
     ("alerji", "ilac", "beklenen"),
     [
-        ("Ampisilin", _AMOKSISILIN, [[Eylem.KONTRENDIKASYON]]),
-        ("Ampisiline alerjisi", _AMOKSISILIN, [[Eylem.KONTRENDIKASYON]]),
+        ("Ampisilin", _AMOKSISILIN, [[FindingAction.KONTRENDIKASYON]]),
+        ("Ampisiline alerjisi", _AMOKSISILIN, [[FindingAction.KONTRENDIKASYON]]),
         (
             "Amoksisilin",
             ("Augmentin", ("amoksisilin", "klavulanik asit"), "J01CR02"),
-            [[Eylem.KONTRENDIKASYON]],
+            [[FindingAction.KONTRENDIKASYON]],
         ),
-        ("Sefuroksim", _SEFTRIAKSON, [[Eylem.KONTRENDIKASYON]]),
-        ("Seftriakson", _SEFUROKSIM, [[Eylem.KONTRENDIKASYON]]),
+        ("Sefuroksim", _SEFTRIAKSON, [[FindingAction.KONTRENDIKASYON]]),
+        ("Seftriakson", _SEFUROKSIM, [[FindingAction.KONTRENDIKASYON]]),
         ("Seftriakson", _AMOKSISILIN, []),  # sınıflar arası geçiş yok (K66)
         ("Ampisilin", _SEFUROKSIM, []),  # sınıflar arası geçiş yok (K66)
         ("Ampisilin", _SEFTRIAKSON, []),
@@ -657,12 +657,12 @@ def test_alerji_k71_aspirin_asetilsalisilik_asit_esanlami(taban, okuma_yap):
         (
             "Meropenem",
             ("Tienam", ("imipenem", "silastatin"), "J01DH51"),
-            [[Eylem.KONTRENDIKASYON]],
+            [[FindingAction.KONTRENDIKASYON]],
         ),
         (
             "Karbapenem",
             ("Tienam", ("imipenem", "silastatin"), "J01DH51"),
-            [[Eylem.KONTRENDIKASYON]],
+            [[FindingAction.KONTRENDIKASYON]],
         ),
         ("Meropenem", ("Azactam", ("aztreonam",), "J01DF01"), []),  # aztreonam sınıfsız
         ("Meropenem", _AMOKSISILIN, []),
@@ -677,20 +677,20 @@ def test_alerji_k71_sinif_uyeligi_ayni_sinif_kontrendikasyon_capraz_yok(
 @pytest.mark.parametrize(
     ("alerji", "ilac", "beklenen"),
     [
-        ("Ibuprofen", _BRUFEN, [[Eylem.KONTRENDIKASYON]]),
-        ("Ibuprofen", _VOLTAREN, [[Eylem.UYAR]]),
-        ("Diklofenak", _BRUFEN, [[Eylem.UYAR]]),
-        ("Ibuprofene alerjisi", _VOLTAREN, [[Eylem.UYAR]]),
-        ("Ibuprofen", _ASPIRIN, [[Eylem.UYAR]]),  # K72: aspirin ↔ M01A iki yönlü
+        ("Ibuprofen", _BRUFEN, [[FindingAction.KONTRENDIKASYON]]),
+        ("Ibuprofen", _VOLTAREN, [[FindingAction.UYAR]]),
+        ("Diklofenak", _BRUFEN, [[FindingAction.UYAR]]),
+        ("Ibuprofene alerjisi", _VOLTAREN, [[FindingAction.UYAR]]),
+        ("Ibuprofen", _ASPIRIN, [[FindingAction.UYAR]]),  # K72: aspirin ↔ M01A iki yönlü
         ("Ibuprofen", _METAMIZOL, []),  # M01A dışı
-        ("Aspirin", _VOLTAREN, [[Eylem.UYAR]]),  # K72
-        ("Aspirin", _BRUFEN, [[Eylem.UYAR]]),
-        ("Aspirin", _ASPIRIN, [[Eylem.KONTRENDIKASYON]]),
+        ("Aspirin", _VOLTAREN, [[FindingAction.UYAR]]),  # K72
+        ("Aspirin", _BRUFEN, [[FindingAction.UYAR]]),
+        ("Aspirin", _ASPIRIN, [[FindingAction.KONTRENDIKASYON]]),
         ("Aspirin", _METAMIZOL, []),
         (
             "Ibuprofen",
             ("Tikagrelor ASA", ("tikagrelor", "asetilsalisilik asit"), "B01AC30"),
-            [[Eylem.UYAR]],
+            [[FindingAction.UYAR]],
         ),
         ("Ibuprofen", _METFORMIN, []),
     ],
@@ -709,7 +709,7 @@ def test_alerji_k72_atc_siz_taninan_etken_ilac_basina_kural_eksik(
     eylemler = _alerji_bulgu_eylemleri(
         taban, okuma_yap, alerji, [_SEFUROKSIM, _VOLTAREN]
     )
-    assert eylemler == [[Eylem.KURAL_EKSIK]] * 2
+    assert eylemler == [[FindingAction.KURAL_EKSIK]] * 2
 
 
 @pytest.mark.parametrize(
@@ -723,7 +723,7 @@ def test_alerji_k72_atc_siz_taninan_etken_ilac_basina_kural_eksik(
 def test_alerji_k72_veri_bosluklu_nsaii_sessiz_gecmez(taban, okuma_yap, alerji):
     # kimlik tablosunda yalnız topikal ATC (M02AA/A01AD): sınıf üyeliği belirlenemez
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_VOLTAREN]) == [
-        [Eylem.KURAL_EKSIK]
+        [FindingAction.KURAL_EKSIK]
     ]
 
 
@@ -733,7 +733,7 @@ def test_alerji_k93_sistemik_urunu_olan_nsaii_alerjisi_voltaren_icin_uyar(
     taban, okuma_yap, alerji
 ):
     assert _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_VOLTAREN]) == [
-        [Eylem.UYAR]
+        [FindingAction.UYAR]
     ]
 
 
@@ -759,7 +759,7 @@ def test_alerji_k72_ilacin_kub_asiri_duyarlilik_listesi_ilac_disi_atlamadan_once
     t = replace(taban, kub=taban.kub.model_copy(update={"kurallar": kurallar}))
     assert _alerji_bulgu_eylemleri(
         t, okuma_yap, alerjen, [_AMOKSISILIN, _METFORMIN]
-    ) == [[Eylem.KONTRENDIKASYON]]
+    ) == [[FindingAction.KONTRENDIKASYON]]
 
 
 # K73: gerçek ürün adları ve gerçek kimlik tablosu (rules/archive/drug_ilaclardb_raw.json)
@@ -774,19 +774,19 @@ def _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac):
         (
             "Aspirin",
             "Coraspin",
-            [[Eylem.KONTRENDIKASYON]],
+            [[FindingAction.KONTRENDIKASYON]],
         ),  # etken "Asetil Salisilik Asit", B01AC06
-        ("Asetil salisilik asit", "Coraspin", [[Eylem.KONTRENDIKASYON]]),
-        ("Asetilsalisilik asit", "Coraspin", [[Eylem.KONTRENDIKASYON]]),
-        ("Ibuprofen", "Coraspin", [[Eylem.UYAR]]),
-        ("Diklofenak", "Coraspin", [[Eylem.UYAR]]),
-        ("Aspirin", "Voltaren", [[Eylem.UYAR]]),
+        ("Asetil salisilik asit", "Coraspin", [[FindingAction.KONTRENDIKASYON]]),
+        ("Asetilsalisilik asit", "Coraspin", [[FindingAction.KONTRENDIKASYON]]),
+        ("Ibuprofen", "Coraspin", [[FindingAction.UYAR]]),
+        ("Diklofenak", "Coraspin", [[FindingAction.UYAR]]),
+        ("Aspirin", "Voltaren", [[FindingAction.UYAR]]),
         ("Aspirin", "Glifor", []),
         # Tienam ve Meronem kimlik tablosunda yok (KIMLIK DEVRET); gerçek karbapenem ürünleri:
-        ("Meropenem", "Cilapem", [[Eylem.KONTRENDIKASYON]]),
-        ("Imipenem", "Maxipen", [[Eylem.KONTRENDIKASYON]]),
-        ("Karbapenem", "Merosid", [[Eylem.KONTRENDIKASYON]]),
-        ("Ertapenem", "Maxipen", [[Eylem.KONTRENDIKASYON]]),
+        ("Meropenem", "Cilapem", [[FindingAction.KONTRENDIKASYON]]),
+        ("Imipenem", "Maxipen", [[FindingAction.KONTRENDIKASYON]]),
+        ("Karbapenem", "Merosid", [[FindingAction.KONTRENDIKASYON]]),
+        ("Ertapenem", "Maxipen", [[FindingAction.KONTRENDIKASYON]]),
         ("Meropenem", "Largopen", []),
     ],
 )
@@ -802,10 +802,10 @@ def test_alerji_k73_gercek_urun_adlariyla_aspirin_ve_karbapenem(
 def test_alerji_k73_aspirin_tanima_yazima_bagli_degil(taban, okuma_yap, etken):
     assert _alerji_bulgu_eylemleri(
         taban, okuma_yap, "Ibuprofen", [("X", (etken,), "B01AC30")]
-    ) == [[Eylem.UYAR]]
+    ) == [[FindingAction.UYAR]]
     assert _alerji_bulgu_eylemleri(
         taban, okuma_yap, "Aspirin", [("X", (etken,), "B01AC30")]
-    ) == [[Eylem.KONTRENDIKASYON]]
+    ) == [[FindingAction.KONTRENDIKASYON]]
 
 
 @pytest.mark.parametrize(
@@ -837,15 +837,15 @@ def test_alerji_k73_ailelere_yalniz_topikal_ya_da_kombinasyon_koduyla_bagli_devr
 ):
     assert (
         _alerji_bulgu_eylemleri(taban, okuma_yap, alerji, [_AMOKSISILIN, _VOLTAREN])
-        == [[Eylem.KURAL_EKSIK]] * 2
+        == [[FindingAction.KURAL_EKSIK]] * 2
     )
 
 
 @pytest.mark.parametrize(
     ("ilac", "beklenen"),
     [
-        ("Voltaren", [[Eylem.UYAR]]),
-        ("Aleve", [[Eylem.KONTRENDIKASYON]]),
+        ("Voltaren", [[FindingAction.UYAR]]),
+        ("Aleve", [[FindingAction.KONTRENDIKASYON]]),
     ],
 )
 def test_alerji_k71_naproksen_gercek_kimlikle_m01a_uyar_ayni_etken_kontrendikasyon(
@@ -875,7 +875,7 @@ def test_alerji_ayni_etken_tuz_oneki_sozcuk_sinirinda_eslesir(
     taban, okuma_yap, alerji, etken, kontrendikasyon_mu
 ):
     eylemler = _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken)
-    assert ([Eylem.KONTRENDIKASYON] in eylemler) is kontrendikasyon_mu
+    assert ([FindingAction.KONTRENDIKASYON] in eylemler) is kontrendikasyon_mu
 
 
 # K74: alerjen tuz/ester eki
@@ -893,7 +893,7 @@ def test_alerji_k74_alerjen_tuz_eki_atilir_ayni_etken_kontrendikasyon(
     taban, okuma_yap, alerji, ilac
 ):
     assert _gercek_alerji_eylemleri(taban, okuma_yap, alerji, ilac) == [
-        [Eylem.KONTRENDIKASYON]
+        [FindingAction.KONTRENDIKASYON]
     ]
 
 
@@ -901,16 +901,16 @@ def test_alerji_k74_alerjen_tuz_eki_atilir_ayni_etken_kontrendikasyon(
 @pytest.mark.parametrize(
     ("alerji", "ilac", "beklenen"),
     [
-        ("Ibuprofen", "Apranax Plus", [[Eylem.UYAR]]),  # naproksen + kodein, N02AJ09
-        ("Aspirin", "Apranax Plus", [[Eylem.UYAR]]),
-        ("Ibuprofen", "Voltaren Emulgel", [[Eylem.UYAR]]),  # M02AA15
-        ("Ibuprofen", "Dolphin", [[Eylem.UYAR]]),  # diflunisal N02BA11
-        ("Aspirin", "Dolphin", [[Eylem.UYAR]]),
-        ("Aspirin", "Voltaren Emulgel", [[Eylem.UYAR]]),
-        ("Diflunisal", "Voltaren", [[Eylem.UYAR]]),
-        ("Naproksen", "Apranax Plus", [[Eylem.KONTRENDIKASYON]]),
-        ("Diflunisal", "Dolphin", [[Eylem.KONTRENDIKASYON]]),
-        ("Diklofenak", "Voltaren Emulgel", [[Eylem.KONTRENDIKASYON]]),
+        ("Ibuprofen", "Apranax Plus", [[FindingAction.UYAR]]),  # naproksen + kodein, N02AJ09
+        ("Aspirin", "Apranax Plus", [[FindingAction.UYAR]]),
+        ("Ibuprofen", "Voltaren Emulgel", [[FindingAction.UYAR]]),  # M02AA15
+        ("Ibuprofen", "Dolphin", [[FindingAction.UYAR]]),  # diflunisal N02BA11
+        ("Aspirin", "Dolphin", [[FindingAction.UYAR]]),
+        ("Aspirin", "Voltaren Emulgel", [[FindingAction.UYAR]]),
+        ("Diflunisal", "Voltaren", [[FindingAction.UYAR]]),
+        ("Naproksen", "Apranax Plus", [[FindingAction.KONTRENDIKASYON]]),
+        ("Diflunisal", "Dolphin", [[FindingAction.KONTRENDIKASYON]]),
+        ("Diklofenak", "Voltaren Emulgel", [[FindingAction.KONTRENDIKASYON]]),
         ("Ibuprofen", "Glifor", []),
     ],
 )
@@ -932,7 +932,7 @@ def test_alerji_k74_nsaii_capraz_uyar_bilesen_etkenle(
 def test_alerji_k74_taninmayan_parcali_ve_ogesi_tamami_kural_eksik(
     taban, okuma_yap, metin
 ):
-    assert _alerji_tum_eylemler(taban, okuma_yap, [metin]) == [[Eylem.KURAL_EKSIK]]
+    assert _alerji_tum_eylemler(taban, okuma_yap, [metin]) == [[FindingAction.KURAL_EKSIK]]
 
 
 def test_alerji_k74_butun_parcalar_taninirsa_iki_sinif_calisir(taban, okuma_yap):
@@ -965,9 +965,9 @@ def test_kombinasyon_kodu_mu_5_duzey_50_siniri_ve_n02aj(atc, beklenen):
     [
         (
             "Ekiperta",
-            [[Eylem.KONTRENDIKASYON]],
+            [[FindingAction.KONTRENDIKASYON]],
         ),  # J01DH03; alerjenin tek kodu J01DH51 (kombinasyon)
-        ("Aklav", [[Eylem.KURAL_EKSIK]]),  # sınıf dışı: K73 ilaç başına DEVRET
+        ("Aklav", [[FindingAction.KURAL_EKSIK]]),  # sınıf dışı: K73 ilaç başına DEVRET
     ],
 )
 def test_alerji_k73_alerjen_yalniz_kombinasyon_kodlu_sinif_uyeligi_korunur(
@@ -980,7 +980,7 @@ def test_alerji_k74_butun_parcalar_taninirsa_sabit_beklenen(taban, okuma_yap):
     ilaclar = (("Largopen", 1000, 2), ("Cefaks", 500, 2))
     assert _alerji_tum_eylemler(
         taban, okuma_yap, ["Penisilin ve sefalosporin"], ilaclar
-    ) == [[Eylem.KONTRENDIKASYON], [Eylem.KONTRENDIKASYON]]
+    ) == [[FindingAction.KONTRENDIKASYON], [FindingAction.KONTRENDIKASYON]]
 
 
 @pytest.mark.parametrize("alerji", ["Sodyum", "Magnezyum", "Kalsiyum"])
@@ -995,7 +995,7 @@ def test_alerji_k74_diklofenak_dietilamin_bugun_kural_eksik(taban, okuma_yap):
     # Bugünkü davranış sabitlenir: dietilamin tuz eki listesinde yok.
     assert _gercek_alerji_eylemleri(
         taban, okuma_yap, "Diklofenak dietilamin", "Voltaren"
-    ) == [[Eylem.KURAL_EKSIK]]
+    ) == [[FindingAction.KURAL_EKSIK]]
 
 
 def test_alerji_k74_ibuprofen_alerjisi_parol_bulgu_yok(taban, okuma_yap):
@@ -1004,7 +1004,7 @@ def test_alerji_k74_ibuprofen_alerjisi_parol_bulgu_yok(taban, okuma_yap):
 
 def test_alerji_k74_ibuprofen_alerjisi_flexo_im_m01ag_yoluyla_uyar(taban, okuma_yap):
     ad = "FLEXO 1 G / 2 ML I.M. ENJEKSIYONLUK COZELTI ICEREN AMPUL (1 AMPUL)"
-    assert _gercek_alerji_eylemleri(taban, okuma_yap, "Ibuprofen", ad) == [[Eylem.UYAR]]
+    assert _gercek_alerji_eylemleri(taban, okuma_yap, "Ibuprofen", ad) == [[FindingAction.UYAR]]
 
 
 # K75: alerjen kökü metalse tuz eki atılmaz ("demir sülfat" demir sukrozu tutmaz)
@@ -1024,7 +1024,7 @@ def test_alerji_k75_metal_kokte_alerjen_tuz_eki_atilmaz(
     taban, okuma_yap, alerji, etken, kontrendikasyon_mu
 ):
     eylemler = _etken_alerjisi_eylemleri(taban, okuma_yap, alerji, etken)
-    assert ([Eylem.KONTRENDIKASYON] in eylemler) is kontrendikasyon_mu
+    assert ([FindingAction.KONTRENDIKASYON] in eylemler) is kontrendikasyon_mu
 
 
 @pytest.mark.parametrize("ilac", ["Oroferon Depo", "Tardyferon"])
@@ -1033,7 +1033,7 @@ def test_alerji_k75_demir_sulfat_gercek_urunde_kontrendikasyon_vermez(
 ):
     # Ürün etkeni "demir ii sulfat"; alerjen "demir sulfat" tanınmıyor: KURAL_EKSIK, sessiz geçiş yok
     assert _gercek_alerji_eylemleri(taban, okuma_yap, "Demir sülfat", ilac) == [
-        [Eylem.KURAL_EKSIK]
+        [FindingAction.KURAL_EKSIK]
     ]
 
 
@@ -1041,7 +1041,7 @@ def test_alerji_k75_demir_sulfat_gercek_urunde_kontrendikasyon_vermez(
 def test_alerji_k75_virgullu_oge_taninmayan_parca_tamami_kural_eksik(taban, okuma_yap):
     assert _alerji_tum_eylemler(
         taban, okuma_yap, ["Penisilin, sefalosporin alerjisi yok"]
-    ) == [[Eylem.KURAL_EKSIK]]
+    ) == [[FindingAction.KURAL_EKSIK]]
 
 
 def test_alerji_k75_virgullu_butun_parcalar_taninirsa_iki_sinif_kontrendikasyon(
@@ -1051,13 +1051,13 @@ def test_alerji_k75_virgullu_butun_parcalar_taninirsa_iki_sinif_kontrendikasyon(
     assert _alerji_tum_eylemler(
         taban, okuma_yap, ["Penisilin, sefalosporin"], ilaclar
     ) == [
-        [Eylem.KONTRENDIKASYON],
-        [Eylem.KONTRENDIKASYON],
+        [FindingAction.KONTRENDIKASYON],
+        [FindingAction.KONTRENDIKASYON],
     ]
 
 
 def test_alerji_k75_ayri_liste_ogeleri_degismez(taban, okuma_yap):
     assert _alerji_tum_eylemler(taban, okuma_yap, ["penisilin", "alerji yok"]) == [
-        [Eylem.KONTRENDIKASYON],
-        [Eylem.KURAL_EKSIK],
+        [FindingAction.KONTRENDIKASYON],
+        [FindingAction.KURAL_EKSIK],
     ]

@@ -8,8 +8,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-from rxlab.contracts.drug_identity_raw import IlacKimlikTablosu, Urun
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable, Product
+from rxlab.contracts.table_meta import TableMeta
 from rxlab.text import normalize_ad
 
 KOK = Path(__file__).resolve().parents[3]
@@ -38,7 +38,7 @@ def _commit_tarihi(kaynak_txt: Path) -> date:
     raise ValueError(f"{kaynak_txt}: commit_tarihi yok")
 
 
-def oku(ilac_json: Path, atc_elle: Path) -> IlacKimlikTablosu:
+def oku(ilac_json: Path, atc_elle: Path) -> DrugIdentityRawTable:
     ham = json.loads(ilac_json.read_text(encoding="utf-8"))
     elle = json.loads(atc_elle.read_text(encoding="utf-8"))
     urunler = []
@@ -49,7 +49,7 @@ def oku(ilac_json: Path, atc_elle: Path) -> IlacKimlikTablosu:
             etkenler = elle.get(bilgi["ATC Kodu"], {}).get("etkenler", [])
             kaynagi = "elle_atc" if etkenler else "yok"
         urunler.append(
-            Urun(
+            Product(
                 ad=bilgi["İlaç Adı"],
                 ad_normal=normalize_ad(bilgi["İlaç Adı"]),
                 etkenler=etkenler,
@@ -59,13 +59,13 @@ def oku(ilac_json: Path, atc_elle: Path) -> IlacKimlikTablosu:
                 guc_mg=guc_mg(bilgi["İlaç Adı"]),
             )
         )
-    ust = TabloUstVeri(
+    ust = TableMeta(
         tablo="ilac_kimlik",
         kaynak="TABİP ilaclardb (CC0), sources/ilaclardb/KAYNAK.txt",
         kural_surum_tarihi=_commit_tarihi(ilac_json.with_name("KAYNAK.txt")),
         gecerlilik_son=None,
     )
-    return IlacKimlikTablosu(ust=ust, urunler=urunler)
+    return DrugIdentityRawTable(ust=ust, urunler=urunler)
 
 
 def main() -> None:

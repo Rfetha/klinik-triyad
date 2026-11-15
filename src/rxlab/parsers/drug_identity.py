@@ -8,25 +8,28 @@ import json
 import re
 from pathlib import Path
 
-from rxlab.contracts.drug_consistency import IlacTutarlilikTablosu, KubFarkliElleTablosu
-from rxlab.contracts.drug_correction import IlacDuzeltmeTablosu
-from rxlab.contracts.drug_identity import (
-    BirlesikTablo,
-    BirlesikUrun,
-    KubFarkliOnayi,
-    OnayliDuzeltme,
+from rxlab.contracts.drug_consistency import (
+    DrugConsistencyTable,
+    KubMismatchManualTable,
 )
-from rxlab.contracts.drug_identity_raw import IlacKimlikTablosu
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.drug_correction import DrugCorrectionTable
+from rxlab.contracts.drug_identity import (
+    ApprovedCorrection,
+    DrugIdentityProduct,
+    DrugIdentityTable,
+    KubMismatchApproval,
+)
+from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable
+from rxlab.contracts.table_meta import TableMeta
 
 KOK = Path(__file__).resolve().parents[3]
 ARSIV = KOK / "rules" / "archive"
 CIKTI = KOK / "data" / "drug_identity.json"
 KAYNAKLAR = {
-    "drug_ilaclardb_raw.json": IlacKimlikTablosu,
-    "drug_ingredient_correction_approved.json": IlacDuzeltmeTablosu,
-    "drug_kub_mismatch_approved.json": KubFarkliElleTablosu,
-    "drug_consistency_audit.json": IlacTutarlilikTablosu,
+    "drug_ilaclardb_raw.json": DrugIdentityRawTable,
+    "drug_ingredient_correction_approved.json": DrugCorrectionTable,
+    "drug_kub_mismatch_approved.json": KubMismatchManualTable,
+    "drug_consistency_audit.json": DrugConsistencyTable,
 }
 # Why: iki haneli ve üstü; "K1" (vitamin K1) karar numarası değildir
 _K = re.compile(r"\bK\d{2,}\b(?! emsali)")
@@ -37,11 +40,11 @@ def _kararlar(gerekce: str) -> list[str]:
 
 
 def birlestir(
-    ham: IlacKimlikTablosu,
-    duzeltme: IlacDuzeltmeTablosu,
-    kub_farkli: KubFarkliElleTablosu,
-    denetim: IlacTutarlilikTablosu,
-) -> BirlesikTablo:
+    ham: DrugIdentityRawTable,
+    duzeltme: DrugCorrectionTable,
+    kub_farkli: KubMismatchManualTable,
+    denetim: DrugConsistencyTable,
+) -> DrugIdentityTable:
     """Ürün başına bir satır; tablolar birbiriyle tutmuyorsa ValueError."""
     duzeltmeler = {d.barkod: d for d in duzeltme.duzeltmeler}
     farkli = {k.barkod: k for k in kub_farkli.kararlar}
@@ -67,10 +70,10 @@ def birlestir(
             denetimler[u.barkod],
         )
         urunler.append(
-            BirlesikUrun(
+            DrugIdentityProduct(
                 barkod=u.barkod, ad=u.ad, ad_normal=u.ad_normal, guc_mg=u.guc_mg,
                 ham_etkenler=u.etkenler, etken_kaynagi=u.etken_kaynagi, ham_atc=u.atc,
-                onayli=d and OnayliDuzeltme(
+                onayli=d and ApprovedCorrection(
                     ad=d.ad, etkenler=d.etkenler, atc=d.atc, ek_atc=d.ek_atc,
                     grup_kodu=d.grup_kodu, gerekce=d.gerekce,
                     karar=(_kararlar(d.gerekce) or [None])[0],
@@ -79,15 +82,15 @@ def birlestir(
                 sinif=den.ham.sinif, neden=den.ham.neden,
                 ham_denetim=den.ham, duzeltilmis_denetim=den.duzeltilmis,
                 kub=kub.get(u.barkod),
-                kub_farkli=f and KubFarkliOnayi(
+                kub_farkli=f and KubMismatchApproval(
                     sinif=f.sinif, gerekce=f.gerekce,
                     kub_etkin_madde_satiri=f.kub_etkin_madde_satiri,
                     karar=(_kararlar(f.gerekce) or [None])[-1],
                 ),
             )
         )  # fmt: skip
-    return BirlesikTablo(
-        ust=TabloUstVeri(
+    return DrugIdentityTable(
+        ust=TableMeta(
             tablo="ilac_kimlik_birlesik",
             kaynak="rules/archive/: " + ", ".join(KAYNAKLAR),
             kural_surum_tarihi=ham.ust.kural_surum_tarihi,

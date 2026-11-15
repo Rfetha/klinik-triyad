@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from rxlab.contracts.drug_consistency import KubFarkliElleTablosu
+from rxlab.contracts.drug_consistency import KubMismatchManualTable
 
 YOL = Path(__file__).resolve().parents[2] / "rules" / "archive" / "drug_kub_mismatch_approved.json"
 ONAY_K77 = "kullanıcı onayı 2026-11-15"
@@ -28,7 +28,7 @@ K77_DISI = (8699546355174, 8699708340475, 8699559330014)
 
 
 def test_ilac_kub_farkli_elle_kural_dosyasi_modelle_yuklenir_ve_onaylidir():
-    tablo = KubFarkliElleTablosu.model_validate_json(YOL.read_text(encoding="utf-8"))
+    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
     barkodlar = [k.barkod for k in tablo.kararlar]
     assert tablo.onay == "onaylandi"
     assert "K73" in tablo.ust.kaynak and "K75" in tablo.ust.kaynak
@@ -53,7 +53,7 @@ def test_ilac_kub_farkli_elle_kural_dosyasi_modelle_yuklenir_ve_onaylidir():
 
 
 def test_ilac_kub_farkli_elle_k84_ayra_8_onay_izli_gercek_hata_degil():
-    tablo = KubFarkliElleTablosu.model_validate_json(YOL.read_text(encoding="utf-8"))
+    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
     ayra = [k for k in tablo.kararlar if k.barkod == AYRA_8]
     assert len(ayra) == 1
     assert ayra[0].sinif == "ayristirici_hatasi"
@@ -62,7 +62,7 @@ def test_ilac_kub_farkli_elle_k84_ayra_8_onay_izli_gercek_hata_degil():
 
 
 def test_ilac_kub_farkli_elle_k81_11_kayit_onay_izli():
-    tablo = KubFarkliElleTablosu.model_validate_json(YOL.read_text(encoding="utf-8"))
+    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
     k81 = {k.barkod: k for k in tablo.kararlar if ONAY_K81 in k.gerekce}
     assert k81.keys() == K81 and len(K81) == 11
     assert "K81" in tablo.ust.kaynak
@@ -74,7 +74,7 @@ def test_ilac_kub_farkli_elle_k81_11_kayit_onay_izli():
 
 
 def test_ilac_kub_farkli_elle_k91_25_kayit_onay_izli_siniflari_dogru():
-    tablo = KubFarkliElleTablosu.model_validate_json(YOL.read_text(encoding="utf-8"))
+    tablo = KubMismatchManualTable.model_validate_json(YOL.read_text(encoding="utf-8"))
     k91 = {k.barkod: k for k in tablo.kararlar if ONAY_K91 in k.gerekce}
     assert len(k91) == 25 and "K91" in tablo.ust.kaynak
     assert {b: k91[b].sinif for b in K91_ORNEK} == K91_ORNEK

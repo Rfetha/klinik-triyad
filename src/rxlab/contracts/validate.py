@@ -11,12 +11,12 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-from rxlab.contracts.generate_schemas import SEMA_DIZINI
+from rxlab.contracts.generate_schemas import SCHEMA_DIR
 
 
-def hatalar(sema_adi: str, belge: Any) -> list[str]:
+def errors(sema_adi: str, belge: Any) -> list[str]:
     sema = json.loads(
-        (SEMA_DIZINI / f"{sema_adi}.schema.json").read_text(encoding="utf-8")
+        (SCHEMA_DIR / f"{sema_adi}.schema.json").read_text(encoding="utf-8")
     )
     dogrulayici = Draft202012Validator(sema)
     return [
@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     kotu = 0
     for dosya in dosyalar:
         belge = json.loads(Path(dosya).read_text(encoding="utf-8"))
-        for hata in hatalar(sema_adi, belge):
+        for hata in errors(sema_adi, belge):
             print(f"{dosya}: {hata}")
             kotu += 1
     return 1 if kotu else 0

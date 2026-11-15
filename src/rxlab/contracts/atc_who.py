@@ -2,12 +2,12 @@
 
 from pydantic import Field
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 
-class AtcWhoTablosu(Sozlesme):
-    ust: TabloUstVeri
+class AtcWhoTable(Contract):
+    ust: TableMeta
     adlar: dict[str, str]  # ATC kodu → WHO adı (küçük harf, İngilizce)
     bulunamayan: list[str]  # WHO dizininde satırı olmayan kodlar
     grup_adlari: dict[str, str] = Field(

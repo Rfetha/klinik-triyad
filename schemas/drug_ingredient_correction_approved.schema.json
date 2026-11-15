@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "IlacDuzeltme": {
+    "DrugCorrection": {
       "additionalProperties": false,
       "description": "atc ve etkenler DÜZELTİLMİŞ değerlerdir.\n\nek_atc: ürünün atc'ye ek taşıdığı kodlar (K74: IM etofenamat M01AG + M02AA06).\ngrup_kodu: atc 4-5 karakterlik WHO grup kodudur, tam kod yoktur; kabul edilmiştir (K74).",
       "properties": {
@@ -47,10 +47,10 @@
         "etkenler",
         "gerekce"
       ],
-      "title": "IlacDuzeltme",
+      "title": "DrugCorrection",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -86,14 +86,14 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "onay_tarihi": {
       "format": "date",
@@ -102,7 +102,7 @@
     },
     "duzeltmeler": {
       "items": {
-        "$ref": "#/$defs/IlacDuzeltme"
+        "$ref": "#/$defs/DrugCorrection"
       },
       "title": "Duzeltmeler",
       "type": "array"
@@ -113,6 +113,6 @@
     "onay_tarihi",
     "duzeltmeler"
   ],
-  "title": "IlacDuzeltmeTablosu",
+  "title": "DrugCorrectionTable",
   "type": "object"
 }

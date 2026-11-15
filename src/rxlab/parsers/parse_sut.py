@@ -15,10 +15,10 @@ from xml.etree import ElementTree
 
 from pydantic import BaseModel
 
-from rxlab.contracts.ek4a import Ek4aSatiri, Ek4aTablosu
-from rxlab.contracts.ek4d import Dugum, Ek4dTablosu, IcdSatiri
-from rxlab.contracts.ek4e import Ek4eElle, Ek4eSatiri, Ek4eTablosu
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.ek4a import Ek4aRow, Ek4aTable
+from rxlab.contracts.ek4d import Ek4dTable, IcdRow, Node
+from rxlab.contracts.ek4e import Ek4eManual, Ek4eRow, Ek4eTable
+from rxlab.contracts.table_meta import TableMeta
 from rxlab.parsers.parse_ilaclardb import guc_mg
 
 KOK = Path(__file__).resolve().parents[3]
@@ -76,7 +76,7 @@ def _govde(docx: Path) -> ElementTree.Element:
     return govde
 
 
-def icd_satirlari(govde: ElementTree.Element) -> list[IcdSatiri]:
+def icd_satirlari(govde: ElementTree.Element) -> list[IcdRow]:
     satirlar = []
     for tr in govde.iter(f"{_W}tr"):
         hucreler = [_metin(tc, " ") for tc in tr.iter(f"{_W}tc")]
@@ -84,7 +84,7 @@ def icd_satirlari(govde: ElementTree.Element) -> list[IcdSatiri]:
             continue
         kod = icd_normallestir(hucreler[0])
         satirlar.append(
-            IcdSatiri(
+            IcdRow(
                 icd=kod,
                 icd_ham=[hucreler[0]] if kod is None else [],
                 ad=" ".join(h for h in hucreler[1:] if h),
@@ -99,7 +99,7 @@ def _paragraflar(govde: ElementTree.Element) -> list[str]:
     return ps[: next(i for i, p in enumerate(ps) if p.startswith(_NOT_BASLANGICI))]
 
 
-def agac(govde: ElementTree.Element) -> list[Dugum]:
+def agac(govde: ElementTree.Element) -> list[Node]:
     ham = []
     for p in _paragraflar(govde):
         m = _NUMARA.match(p)
@@ -107,7 +107,7 @@ def agac(govde: ElementTree.Element) -> list[Dugum]:
             ham.append(
                 (m.group(1).replace(" ", ""), _DEGISIKLIK_NOTU.sub("", m.group(2)))
             )
-    dugumler: list[Dugum] = []
+    dugumler: list[Node] = []
     for i, (no, metin) in enumerate(ham):
         kodlar = [(h, icd_normallestir(h)) for h in _ICD_PARANTEZ.findall(metin)]
         icd = [k for _, k in kodlar if k is not None]
@@ -121,7 +121,7 @@ def agac(govde: ElementTree.Element) -> list[Dugum]:
         hastalik = ham[atalar[-1]][0] if atalar else (no if kodlar else None)
         ad = _AD_SONU.split(metin)[0].strip()
         dugumler.append(
-            Dugum(
+            Node(
                 no=no,
                 ad=ad,
                 icd=icd,
@@ -151,8 +151,8 @@ def _bolum_icdleri(paragraflar: list[str], bas: str, son: str) -> list[str]:
 
 
 def _kan_hastaliklari_birlestir(
-    dugumler: list[Dugum], birlesim: list[str]
-) -> list[Dugum]:
+    dugumler: list[Node], birlesim: list[str]
+) -> list[Node]:
     """8.2 "Yalnızca bu hastalıkların tedavisine yönelik..." düğümüne 8.1 bölümündeki (numarasız alt başlıklar
     dahil) bütün ICD kodlarının birleşimini verir (K66, K67); ICD'siz 8.2.x yaprakları bu düğümün hastalığına bağlanır (K66).
 
@@ -173,9 +173,9 @@ def _kan_hastaliklari_birlestir(
     return sonuc
 
 
-def oku(docx: Path, kural_surum_tarihi: date) -> Ek4dTablosu:
+def oku(docx: Path, kural_surum_tarihi: date) -> Ek4dTable:
     govde = _govde(docx)
-    ust = TabloUstVeri(
+    ust = TableMeta(
         tablo="ek4d",
         kaynak=(
             "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/D (sources/sut/KAYNAK.txt); "
@@ -184,7 +184,7 @@ def oku(docx: Path, kural_surum_tarihi: date) -> Ek4dTablosu:
         kural_surum_tarihi=kural_surum_tarihi,
         gecerlilik_son=None,
     )
-    return Ek4dTablosu(ust=ust, satirlar=icd_satirlari(govde), dugumler=agac(govde))
+    return Ek4dTable(ust=ust, satirlar=icd_satirlari(govde), dugumler=agac(govde))
 
 
 # --- EK-4/E (Kart 1.1.b) ---
@@ -264,8 +264,8 @@ def kod_tanimlari(govde: ElementTree.Element) -> dict[str, str]:
 
 
 def _ek4e_satiri(
-    sira: int, bolum: str, hucreler: list[tuple[str, str]], elle: Ek4eElle
-) -> Ek4eSatiri:
+    sira: int, bolum: str, hucreler: list[tuple[str, str]], elle: Ek4eManual
+) -> Ek4eRow:
     (ham_no, _), (ham_ilac, etkin_ilac), (ham_kural, kural) = hucreler
     no = re.match(r"\d+(?:\.\d+)?", ham_no)
     alanlar = {
@@ -285,11 +285,11 @@ def _ek4e_satiri(
         "yapilandirildi": None,
     }
     if not alanlar["gecerli"]:
-        return Ek4eSatiri(**alanlar)
+        return Ek4eRow(**alanlar)
     kod = _kodlar_ve_kosul(kural)
     if kod is not None:
         alanlar["kodlar"], alanlar["ek_kosul"] = kod
-        return Ek4eSatiri(**alanlar)
+        return Ek4eRow(**alanlar)
     # Why: satır sırası sabit ZIP'e (sha256 doğrulu) bağlı; elle kayıt yoksa yapılandırma eksiktir, sessiz geçilmez
     if sira not in elle.kurallar:
         raise ValueError(f"EK-4/E satır {sira}: serbest metin elle yapılandırılmamış")
@@ -300,11 +300,11 @@ def _ek4e_satiri(
         )
     alanlar.update(kayit.model_dump(exclude={"ilac"}))
     alanlar.update(serbest_metin=True, yapilandirildi=elle.yapilandirildi)
-    return Ek4eSatiri(**alanlar)
+    return Ek4eRow(**alanlar)
 
 
-def ek4e_satirlari(govde: ElementTree.Element, elle: Ek4eElle) -> list[Ek4eSatiri]:
-    satirlar: list[Ek4eSatiri] = []
+def ek4e_satirlari(govde: ElementTree.Element, elle: Ek4eManual) -> list[Ek4eRow]:
+    satirlar: list[Ek4eRow] = []
     basliklar: dict[int, str] = {}
     sira = 0
 
@@ -348,13 +348,13 @@ def ek4e_satirlari(govde: ElementTree.Element, elle: Ek4eElle) -> list[Ek4eSatir
     return satirlar
 
 
-def oku_ek4e(zip_yolu: Path, elle: Ek4eElle, kural_surum_tarihi: date) -> Ek4eTablosu:
+def oku_ek4e(zip_yolu: Path, elle: Ek4eManual, kural_surum_tarihi: date) -> Ek4eTable:
     veri = _zip_uyesi(zip_yolu, EK4E_UYE, EK4E_SHA256)
     with zipfile.ZipFile(io.BytesIO(veri)) as z:
         govde = ElementTree.fromstring(z.read("word/document.xml")).find(f"{_W}body")
     if govde is None:
         raise ValueError("EK-4/E: word/document.xml gövdesi yok")
-    ust = TabloUstVeri(
+    ust = TableMeta(
         tablo="ek4e",
         kaynak=(
             "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/E (sources/sut/KAYNAK.txt); "
@@ -363,7 +363,7 @@ def oku_ek4e(zip_yolu: Path, elle: Ek4eElle, kural_surum_tarihi: date) -> Ek4eTa
         kural_surum_tarihi=kural_surum_tarihi,
         gecerlilik_son=None,
     )
-    return Ek4eTablosu(
+    return Ek4eTable(
         ust=ust,
         kod_tanimlari=kod_tanimlari(govde),
         satirlar=ek4e_satirlari(govde, elle),
@@ -408,7 +408,7 @@ def _sade(metin: str | None) -> str | None:
     return " ".join((metin or "").split()) or None
 
 
-def ek4a_satirlari(xlsx: bytes) -> tuple[list[Ek4aSatiri], int]:
+def ek4a_satirlari(xlsx: bytes) -> tuple[list[Ek4aRow], int]:
     """(barkodlu satırlar, ham satır sayısı). Barkodlu: B sütunu rakamdan oluşur (başlık, majistral, dipnot atılır)."""
     ham = _xlsx_satirlari(xlsx)
     satirlar = []
@@ -418,7 +418,7 @@ def ek4a_satirlari(xlsx: bytes) -> tuple[list[Ek4aSatiri], int]:
             continue
         ad = _sade(h.get("C")) or ""
         satirlar.append(
-            Ek4aSatiri(
+            Ek4aRow(
                 kamu_no=h["A"].strip(),
                 barkod=int(barkod),
                 ad=ad,
@@ -432,9 +432,9 @@ def ek4a_satirlari(xlsx: bytes) -> tuple[list[Ek4aSatiri], int]:
     return satirlar, len(ham)
 
 
-def oku_ek4a(zip_yolu: Path, kural_surum_tarihi: date) -> Ek4aTablosu:
+def oku_ek4a(zip_yolu: Path, kural_surum_tarihi: date) -> Ek4aTable:
     satirlar, _ = ek4a_satirlari(_zip_uyesi(zip_yolu, EK4A_UYE, EK4A_SHA256))
-    ust = TabloUstVeri(
+    ust = TableMeta(
         tablo="ek4a",
         kaynak=(
             "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/A (sources/sut/KAYNAK.txt); "
@@ -444,7 +444,7 @@ def oku_ek4a(zip_yolu: Path, kural_surum_tarihi: date) -> Ek4aTablosu:
         kural_surum_tarihi=kural_surum_tarihi,
         gecerlilik_son=None,
     )
-    return Ek4aTablosu(ust=ust, satirlar=satirlar)
+    return Ek4aTable(ust=ust, satirlar=satirlar)
 
 
 def _yaz(yol: Path, model: BaseModel) -> None:
@@ -455,7 +455,7 @@ def _yaz(yol: Path, model: BaseModel) -> None:
 
 
 def main() -> None:
-    elle = Ek4eElle.model_validate_json(
+    elle = Ek4eManual.model_validate_json(
         (KOK / "rules" / "ek4e_manual.json").read_text(encoding="utf-8")
     )
     _yaz(KOK / "rules" / "ek4e.json", oku_ek4e(SUT_ZIP, elle, date(2026, 9, 5)))

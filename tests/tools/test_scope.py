@@ -1,14 +1,14 @@
 from dataclasses import replace
 from datetime import date, timedelta
 
-from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.contracts.enums import CheckType, FindingAction
 from rxlab.tools.scope import kapsam_bulgulari
 
 
 def test_kapsam_cocuk_hasta_kapsam_disi_k49(okuma_yap, taban_ornek):
     b = kapsam_bulgulari(okuma_yap(yas=12), taban_ornek)
     assert [(x.kontrol, x.eylem_kumesi) for x in b] == [
-        (KontrolTuru.KAPSAM, [Eylem.KAPSAM_DISI])
+        (CheckType.KAPSAM, [FindingAction.KAPSAM_DISI])
     ]
 
 
@@ -29,7 +29,7 @@ def test_kapsam_t1_satir_5_recete_2026_06_tablo_2025_12_kapsam_disi_k52(
     b = kapsam_bulgulari(
         okuma_yap(recete_tarihi=date(2026, 6, 15)), _eski_ek4d(taban_ornek)
     )
-    assert [x.eylem_kumesi for x in b] == [[Eylem.KAPSAM_DISI]]
+    assert [x.eylem_kumesi for x in b] == [[FindingAction.KAPSAM_DISI]]
     assert "ek4d" in b[0].kural
 
 
@@ -45,7 +45,7 @@ def test_kapsam_recete_tarihi_yok_ve_biten_tablo_varsa_belirsiz_kume(
     okuma_yap, taban_ornek
 ):
     b = kapsam_bulgulari(okuma_yap(), _eski_ek4d(taban_ornek))
-    assert b[0].eylem_kumesi == [Eylem.UYGUN, Eylem.KAPSAM_DISI]
+    assert b[0].eylem_kumesi == [FindingAction.UYGUN, FindingAction.KAPSAM_DISI]
     assert b[0].eksik_alanlar == ["recete_tarihi"]
 
 
@@ -72,7 +72,7 @@ def test_kapsam_recete_kural_surum_tarihinden_once_bulgu_uretmez(
 
 def test_kapsam_yas_17_kapsam_disi(okuma_yap, taban_ornek):
     b = kapsam_bulgulari(okuma_yap(yas=17), taban_ornek)
-    assert [x.eylem_kumesi for x in b] == [[Eylem.KAPSAM_DISI]]
+    assert [x.eylem_kumesi for x in b] == [[FindingAction.KAPSAM_DISI]]
 
 
 def test_kapsam_cocuk_ve_biten_tablo_iki_bulgu_uretir(okuma_yap, taban_ornek):

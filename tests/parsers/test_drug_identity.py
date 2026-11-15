@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.contracts.drug_identity import BirlesikTablo
+from rxlab.contracts.drug_identity import DrugIdentityTable
 from rxlab.parsers.drug_identity import ARSIV, CIKTI, KAYNAKLAR, birlestir
 from rxlab.tools.rule_base import KuralTabani
 
@@ -20,8 +20,8 @@ def kaynaklar():
 
 
 @pytest.fixture(scope="module")
-def birlesik() -> BirlesikTablo:
-    return BirlesikTablo.model_validate_json(CIKTI.read_bytes())
+def birlesik() -> DrugIdentityTable:
+    return DrugIdentityTable.model_validate_json(CIKTI.read_bytes())
 
 
 def test_birlesik_dosya_kaynaklardan_yeniden_uretilenle_ayni(kaynaklar, birlesik):
@@ -82,13 +82,13 @@ def test_birlesik_tablo_yinelenen_barkod_reddedilir(birlesik):
     belge = birlesik.model_dump(mode="json")
     belge["urunler"][1]["barkod"] = belge["urunler"][0]["barkod"]
     with pytest.raises(ValueError, match="barkod"):
-        BirlesikTablo.model_validate(belge)
+        DrugIdentityTable.model_validate(belge)
 
 
 def test_birlesik_tablo_bos_urunler_reddedilir(birlesik):
     belge = birlesik.model_dump(mode="json") | {"urunler": []}
     with pytest.raises(ValueError, match="urunler"):
-        BirlesikTablo.model_validate(belge)
+        DrugIdentityTable.model_validate(belge)
 
 
 def test_birlesik_urun_onaylida_atc_onayli_atcyle_tutmazsa_reddedilir(birlesik):
@@ -96,7 +96,7 @@ def test_birlesik_urun_onaylida_atc_onayli_atcyle_tutmazsa_reddedilir(birlesik):
     u = next(u for u in belge["urunler"] if u["onayli"])
     u["atc"] = u["onayli"]["atc"] + "X"
     with pytest.raises(ValueError, match="atc"):
-        BirlesikTablo.model_validate(belge)
+        DrugIdentityTable.model_validate(belge)
 
 
 def test_birlesik_urun_onaysizda_atc_ham_atcyle_tutmazsa_reddedilir(birlesik):
@@ -104,7 +104,7 @@ def test_birlesik_urun_onaysizda_atc_ham_atcyle_tutmazsa_reddedilir(birlesik):
     u = next(u for u in belge["urunler"] if not u["onayli"])
     u["atc"] = u["ham_atc"] + "X"
     with pytest.raises(ValueError, match="atc"):
-        BirlesikTablo.model_validate(belge)
+        DrugIdentityTable.model_validate(belge)
 
 
 def test_birlestir_duzeltme_barkodu_hamda_yoksa_reddedilir(kaynaklar):

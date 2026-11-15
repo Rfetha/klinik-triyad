@@ -10,8 +10,8 @@ from datetime import date
 
 import pytest
 
-from rxlab.contracts.enums import Eylem, KararEtiketi, KontrolTuru
-from rxlab.contracts.reading import AntibiyogramSonucu, KulturSonucu
+from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction
+from rxlab.contracts.reading import AntibiogramResult, CultureResult
 from rxlab.tools.antibiogram_engine import antibiyogram_bulgulari
 from rxlab.tools.tool_output import calistir
 from rxlab.verifier import karar_ver
@@ -23,11 +23,11 @@ NITRO = ("Nitrofurantoin", 100, 2)
 def _kultur(*sonuclar, etken="E. coli"):
     """sonuclar: (antibiyotik, S/I/R ya da None, mic ya da None)."""
     return [
-        KulturSonucu(
+        CultureResult(
             etken=etken,
             numune="idrar",
             antibiyogram=[
-                AntibiyogramSonucu(antibiyotik=a, sonuc=s, mic=m)
+                AntibiogramResult(antibiyotik=a, sonuc=s, mic=m)
                 for a, s, m in sonuclar
             ],
         )
@@ -57,8 +57,8 @@ def test_antibiyogram_direncli_r_kontrendikasyon(taban, okuma_yap):
         _kultur(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
     assert [(y.kategori, y.kaynak) for y in yorumlar] == [("R", "kultur")]
-    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
-    assert bulgular[0].kontrol is KontrolTuru.ANTIBIYOGRAM
+    assert [b.eylem_kumesi for b in bulgular] == [[FindingAction.KONTRENDIKASYON]]
+    assert bulgular[0].kontrol is CheckType.ANTIBIYOGRAM
 
 
 def test_antibiyogram_i_kategorisi_doz_siniri_bulgusu_karar_doz_duzelt(
@@ -68,8 +68,8 @@ def test_antibiyogram_i_kategorisi_doz_siniri_bulgusu_karar_doz_duzelt(
     _, bulgular = _calistir_motor(
         taban, okuma_yap, [CIPRO], _kultur(("siprofloksasin", "I", None))
     )
-    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.DOZ_SINIRI]]
-    assert karar_ver(bulgular).etiket is KararEtiketi.DOZ_DUZELT
+    assert [b.eylem_kumesi for b in bulgular] == [[FindingAction.DOZ_SINIRI]]
+    assert karar_ver(bulgular).etiket is DecisionLabel.DOZ_DUZELT
 
 
 def test_antibiyogram_en_dar_ilac_s_bulgu_yok(taban, okuma_yap):
@@ -89,7 +89,7 @@ def test_antibiyogram_s_ve_daha_dar_da_s_uyar_de_eskalasyon(taban, okuma_yap):
         _kultur(("siprofloksasin", "S", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
     assert yorumlar[0].daha_dar_duyarli == ["nitrofurantoin"]
-    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.UYAR]]
+    assert [b.eylem_kumesi for b in bulgular] == [[FindingAction.UYAR]]
 
 
 def test_antibiyogram_s_ve_daha_dar_r_bulgu_yok(taban, okuma_yap):
@@ -106,9 +106,9 @@ def test_antibiyogram_kulturde_yok_test_edilmedi_ve_belirsiz_kume(taban, okuma_y
     )
     assert [(y.kategori, y.kaynak) for y in yorumlar] == [(None, "test_edilmedi")]
     (b,) = bulgular
-    assert b.eylem_kumesi == [Eylem.KONTRENDIKASYON, Eylem.DOZ_SINIRI, Eylem.UYAR]
+    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR]
     assert b.eksik_alanlar == ["kultur"]
-    assert karar_ver(bulgular).etiket is KararEtiketi.SOR
+    assert karar_ver(bulgular).etiket is DecisionLabel.SOR
 
 
 def test_antibiyogram_yalniz_mic_eucast_siniriyla_s(taban, okuma_yap):
@@ -127,7 +127,7 @@ def test_antibiyogram_yalniz_mic_sinirin_ustu_r_kontrendikasyon(taban, okuma_yap
         taban, okuma_yap, [NITRO], _kultur(("nitrofurantoin", None, 128.0))
     )
     assert yorumlar[0].kategori == "R"
-    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+    assert [b.eylem_kumesi for b in bulgular] == [[FindingAction.KONTRENDIKASYON]]
 
 
 def test_antibiyogram_yazili_kategori_mic_ten_ustundur(taban, okuma_yap):
@@ -144,7 +144,7 @@ def test_antibiyogram_beklenen_direnc_kulturde_s_yazsa_da_r(taban, okuma_yap):
         _kultur(("nitrofurantoin", "S", None), etken="Proteus mirabilis"),
     )  # fmt: skip
     assert [(y.kategori, y.kaynak) for y in yorumlar] == [("R", "beklenen_direnc")]
-    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+    assert [b.eylem_kumesi for b in bulgular] == [[FindingAction.KONTRENDIKASYON]]
 
 
 def test_antibiyogram_bilinmeyen_etken_yazili_kategoriyle_calisir(taban, okuma_yap):
@@ -155,8 +155,8 @@ def test_antibiyogram_bilinmeyen_etken_yazili_kategoriyle_calisir(taban, okuma_y
     assert yorumlar[0].etken == "Citrobacter freundii"
     # KURAL_EKSIK: etken tabloda tanımlı değil, doğal direnç/UYAR denetlenemedi
     assert [b.eylem_kumesi for b in bulgular] == [
-        [Eylem.KONTRENDIKASYON],
-        [Eylem.KURAL_EKSIK],
+        [FindingAction.KONTRENDIKASYON],
+        [FindingAction.KURAL_EKSIK],
     ]
 
 
@@ -189,7 +189,7 @@ def test_calistir_eucast_gecerlilik_sonrasi_recete_kapsam_disi_yalniz_kulturluys
         okuma_yap([CIPRO], kultur=kultur, recete_tarihi=date(2027, 1, 1)), taban
     )
     kultursuz = calistir(okuma_yap([CIPRO], recete_tarihi=date(2027, 1, 1)), taban)
-    kapsam = lambda c: [b.kural for b in c.bulgular if b.kontrol is KontrolTuru.KAPSAM]
+    kapsam = lambda c: [b.kural for b in c.bulgular if b.kontrol is CheckType.KAPSAM]
     assert any("eucast" in k for k in kapsam(kulturlu))
     assert not any("eucast" in k for k in kapsam(kultursuz))
 
@@ -204,7 +204,7 @@ def test_antibiyogram_yinelenen_satir_en_kotu_kategori_kazanir(taban, okuma_yap,
     en_kotu = "R" if "R" in sira else "I"
     assert yorumlar[0].kategori == en_kotu
     assert [b.eylem_kumesi for b in bulgular] == [
-        [Eylem.KONTRENDIKASYON if en_kotu == "R" else Eylem.DOZ_SINIRI]
+        [FindingAction.KONTRENDIKASYON if en_kotu == "R" else FindingAction.DOZ_SINIRI]
     ]
 
 
@@ -226,11 +226,11 @@ def test_antibiyogram_mic_belirsiz_satir_kategori_cikarilmaz_endikasyon_sorulur(
     ]
     (b,) = bulgular
     assert b.eksik_alanlar == ["endikasyon"]
-    assert karar_ver(bulgular).etiket is KararEtiketi.SOR
+    assert karar_ver(bulgular).etiket is DecisionLabel.SOR
 
 
 def _kural_eksik(bulgular):
-    return [b for b in bulgular if b.eylem_kumesi == [Eylem.KURAL_EKSIK]]
+    return [b for b in bulgular if b.eylem_kumesi == [FindingAction.KURAL_EKSIK]]
 
 
 def test_antibiyogram_etken_taninmiyor_kural_eksik_bulgusu_de_uretilir(
@@ -241,7 +241,7 @@ def test_antibiyogram_etken_taninmiyor_kural_eksik_bulgusu_de_uretilir(
         _kultur(("siprofloksasin", "S", None), etken="Citrobacter freundii"),
     )  # fmt: skip
     assert len(_kural_eksik(bulgular)) == 1
-    assert karar_ver(bulgular).etiket is KararEtiketi.DEVRET
+    assert karar_ver(bulgular).etiket is DecisionLabel.DEVRET
 
 
 def test_antibiyogram_tanimli_etken_kural_eksik_uretmez(taban, okuma_yap):
@@ -283,7 +283,7 @@ def test_antibiyogram_kesin_s_ya_da_i_ile_belirsiz_mic_satiri_sor_endikasyon(
         (None, "test_edilmedi", belirsiz_mic)
     ]
     assert [b.eksik_alanlar for b in bulgular] == [["endikasyon"]]
-    assert karar_ver(bulgular).etiket is KararEtiketi.SOR
+    assert karar_ver(bulgular).etiket is DecisionLabel.SOR
 
 
 def test_antibiyogram_kesin_r_ile_belirsiz_mic_satiri_r_kalir(taban, okuma_yap):
@@ -292,4 +292,4 @@ def test_antibiyogram_kesin_r_ile_belirsiz_mic_satiri_r_kalir(taban, okuma_yap):
         _kultur(("siprofloksasin", None, 0.25), ("siprofloksasin", "R", None)),
     )  # fmt: skip
     assert yorumlar[0].kategori == "R"
-    assert [b.eylem_kumesi for b in bulgular] == [[Eylem.KONTRENDIKASYON]]
+    assert [b.eylem_kumesi for b in bulgular] == [[FindingAction.KONTRENDIKASYON]]

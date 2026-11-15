@@ -1,6 +1,6 @@
 import pytest
 
-from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.contracts.enums import CheckType, FindingAction
 from rxlab.tools.resolution import Cozum
 from rxlab.tools.score_engine import skor_bulgulari
 
@@ -54,15 +54,15 @@ def test_skor_78_y_af_ht_dm_beloc_antikoagulan_yok_uyar(okuma_yap):
     _, b = skor_bulgulari(
         okuma_yap(yas=78, cinsiyet="K", tani=["AF", "HT", "DM"]), [BELOC]
     )
-    assert [x.eylem_kumesi for x in b] == [[Eylem.UYAR]] and b[
+    assert [x.eylem_kumesi for x in b] == [[FindingAction.UYAR]] and b[
         0
-    ].kontrol is KontrolTuru.SKOR
+    ].kontrol is CheckType.SKOR
     assert "OAK önerilir" in b[0].kural and "s.3342" in b[0].kaynak
 
 
 def test_skor_cha2ds2_va_bir_uyar_ve_gerekcede_iia(okuma_yap):
     _, b = skor_bulgulari(okuma_yap(yas=70, tani=["AF"]), [BELOC])
-    assert b[0].eylem_kumesi == [Eylem.UYAR] and "IIa" in b[0].kural
+    assert b[0].eylem_kumesi == [FindingAction.UYAR] and "IIa" in b[0].kural
 
 
 def test_skor_cha2ds2_va_sifir_bulgu_uretmez_skor_doner_k57(okuma_yap):
@@ -82,7 +82,7 @@ def test_skor_af_icd_ile_de_taninir(okuma_yap):
 def test_skor_yas_yok_bilesen_aralik_ve_belirsiz_kume_yas_eksik(okuma_yap):
     skorlar, b = skor_bulgulari(okuma_yap(tani=["AF"]), [BELOC])
     assert (skorlar[0].deger.alt, skorlar[0].deger.ust) == (0, 2)
-    assert set(b[0].eylem_kumesi) == {Eylem.UYGUN, Eylem.UYAR} and b[
+    assert set(b[0].eylem_kumesi) == {FindingAction.UYGUN, FindingAction.UYAR} and b[
         0
     ].eksik_alanlar == ["yas"]
 
@@ -90,7 +90,7 @@ def test_skor_yas_yok_bilesen_aralik_ve_belirsiz_kume_yas_eksik(okuma_yap):
 def test_skor_has_bled_uc_kesin_puan_antikoagulanla_uyar(okuma_yap):
     # E (yaş>65) 1 + S (inme) 1 + D (NSAİİ) 1 = en az 3
     _, b = skor_bulgulari(okuma_yap(yas=80, tani=["AF", "inme"]), [VARFARIN, IBUPROFEN])
-    assert b[0].eylem_kumesi == [Eylem.UYAR] and "OAK" in b[0].kural
+    assert b[0].eylem_kumesi == [FindingAction.UYAR] and "OAK" in b[0].kural
     assert "kesme" in b[0].kural and "s.409" in b[0].kaynak  # K56: kesme önerisi yok
 
 
@@ -98,7 +98,7 @@ def test_skor_has_bled_belirsiz_ttr_ve_alkol_sor_icin_eksik_alan_verir(okuma_yap
     _, b = skor_bulgulari(
         okuma_yap(yas=70, tani=["AF"]), [VARFARIN]
     )  # E 1; L, alkol bilinmiyor
-    assert set(b[0].eylem_kumesi) == {Eylem.UYGUN, Eylem.UYAR}
+    assert set(b[0].eylem_kumesi) == {FindingAction.UYGUN, FindingAction.UYAR}
     assert set(b[0].eksik_alanlar) == {"inr_ttr", "alkol"}
 
 
@@ -154,7 +154,7 @@ def test_skor_has_bled_antiplatelet_ve_nsai_tek_puan(okuma_yap):
 def test_skor_has_bled_hemorajik_inme_s_ve_b_den_puan_alir(okuma_yap):
     # ESC 2020 Table 10 S + dipnot a (B); E 1 → 3 kesin
     _, b = skor_bulgulari(okuma_yap(yas=70, tani_icd10=["I48", "I61"]), [VARFARIN])
-    assert b[0].eylem_kumesi == [Eylem.UYAR] and b[0].eksik_alanlar == []
+    assert b[0].eylem_kumesi == [FindingAction.UYAR] and b[0].eksik_alanlar == []
 
 
 @pytest.mark.parametrize("kod", ["G45", "I74.0"])
@@ -211,5 +211,5 @@ def test_skor_has_bled_birimsiz_kreatinin_birim_belirsiz_bilesen_bilinmiyor_k68(
     o = okuma_yap(yas=40, tani=["AF"], kreatinin=250.0, tani_icd10=["K74.6", "D69.6"])
     skorlar, bulgular = skor_bulgulari(o, [APIKSABAN])
     assert (skorlar[0].deger.alt, skorlar[0].deger.ust) == (2, 4)
-    assert set(bulgular[0].eylem_kumesi) == {Eylem.UYGUN, Eylem.UYAR}
+    assert set(bulgular[0].eylem_kumesi) == {FindingAction.UYGUN, FindingAction.UYAR}
     assert "kreatinin_birim" in bulgular[0].eksik_alanlar

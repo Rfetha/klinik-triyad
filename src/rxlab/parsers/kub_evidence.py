@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from rxlab.contracts.drug_consistency import KubKaniti
+from rxlab.contracts.drug_consistency import KubEvidence
 from rxlab.parsers.drug_consistency import jetonlar
 from rxlab.parsers.kub_text import (
     EtkinMaddeBulunamadi,
@@ -104,16 +104,16 @@ class KubKaynagi:
         ad = self._dosya.get(eslesme.group(1)) if eslesme else None
         return ad if ad and (self._txt / ad).is_file() else None
 
-    def kanit(self, urun_adi: str, etkenler: list[str], indeks: dict) -> KubKaniti:
+    def kanit(self, urun_adi: str, etkenler: list[str], indeks: dict) -> KubEvidence:
         eslesme = titck_eslesme(urun_adi, indeks)
         if not eslesme:
-            return KubKaniti(durum="ulasilamadi", neden="titck_eslesmesi_yok")
+            return KubEvidence(durum="ulasilamadi", neden="titck_eslesmesi_yok")
         adim, kayitlar = eslesme
         if adim not in _GUVENILIR_ADIMLAR:
-            return KubKaniti(durum="ulasilamadi", adim=adim, neden="zayif_eslesme")
+            return KubEvidence(durum="ulasilamadi", adim=adim, neden="zayif_eslesme")
         belgeler = sorted({b for k in kayitlar if (b := self._belge(k))})
         if not belgeler:
-            return KubKaniti(durum="ulasilamadi", adim=adim, neden="kub_dosyasi_yok")
+            return KubEvidence(durum="ulasilamadi", adim=adim, neden="kub_dosyasi_yok")
         sonuclar = [
             self._bir_belge(b, adim, etkenler, kayitlar[0]["element"]) for b in belgeler
         ]
@@ -133,15 +133,15 @@ class KubKaynagi:
 
     def _bir_belge(
         self, dosya: str, adim: str, etkenler: list[str], element: str
-    ) -> KubKaniti:
+    ) -> KubEvidence:
         metin = (self._txt / dosya).read_text(encoding="utf-8")
         adlar = kub_etkin_maddeler(metin)
         if isinstance(adlar, EtkinMaddeBulunamadi):
-            return KubKaniti(
+            return KubEvidence(
                 durum="bulunamadi", adim=adim, dosya=dosya, neden=adlar.neden
             )
         if isinstance(adlar, EtkinMaddeKanitDisi):
-            return KubKaniti(
+            return KubEvidence(
                 durum="kanit_disi",
                 adim=adim,
                 dosya=dosya,
@@ -150,8 +150,8 @@ class KubKaynagi:
             )
         ortak = {"adim": adim, "dosya": dosya, "kume": adlar}
         if not etkenler or _kanonik_kume(adlar) != _kanonik_kume(_ayir(etkenler)):
-            return KubKaniti(durum="farkli", **ortak)
+            return KubEvidence(durum="farkli", **ortak)
         # Why: KÜB'ten adlar sessizce düşmüş olabilir (SİMGAST, POROKS-D3, PAXLOVID); TİTCK'te daha çok etken varsa eşitlik kanıt değil
         if _etken_sayisi(element) > len(adlar):
-            return KubKaniti(durum="farkli", neden="titck_etken_sayisi_fazla", **ortak)
-        return KubKaniti(durum="esit", **ortak)
+            return KubEvidence(durum="farkli", neden="titck_etken_sayisi_fazla", **ortak)
+        return KubEvidence(durum="esit", **ortak)

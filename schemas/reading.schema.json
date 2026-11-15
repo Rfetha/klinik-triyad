@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "AntibiyogramSonucu": {
+    "AntibiogramResult": {
       "additionalProperties": false,
       "properties": {
         "antibiyotik": {
@@ -40,10 +40,44 @@
         "sonuc",
         "mic"
       ],
-      "title": "AntibiyogramSonucu",
+      "title": "AntibiogramResult",
       "type": "object"
     },
-    "IlacOkumasi": {
+    "CultureResult": {
+      "additionalProperties": false,
+      "properties": {
+        "etken": {
+          "title": "Etken",
+          "type": "string"
+        },
+        "numune": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Numune"
+        },
+        "antibiyogram": {
+          "items": {
+            "$ref": "#/$defs/AntibiogramResult"
+          },
+          "title": "Antibiyogram",
+          "type": "array"
+        }
+      },
+      "required": [
+        "etken",
+        "numune",
+        "antibiyogram"
+      ],
+      "title": "CultureResult",
+      "type": "object"
+    },
+    "DrugReading": {
       "additionalProperties": false,
       "properties": {
         "ad": {
@@ -78,44 +112,10 @@
         "doz_mg",
         "kez_gun"
       ],
-      "title": "IlacOkumasi",
+      "title": "DrugReading",
       "type": "object"
     },
-    "KulturSonucu": {
-      "additionalProperties": false,
-      "properties": {
-        "etken": {
-          "title": "Etken",
-          "type": "string"
-        },
-        "numune": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Numune"
-        },
-        "antibiyogram": {
-          "items": {
-            "$ref": "#/$defs/AntibiyogramSonucu"
-          },
-          "title": "Antibiyogram",
-          "type": "array"
-        }
-      },
-      "required": [
-        "etken",
-        "numune",
-        "antibiyogram"
-      ],
-      "title": "KulturSonucu",
-      "type": "object"
-    },
-    "LabSonucu": {
+    "LabResult": {
       "additionalProperties": false,
       "properties": {
         "test": {
@@ -143,7 +143,7 @@
         "deger",
         "birim"
       ],
-      "title": "LabSonucu",
+      "title": "LabResult",
       "type": "object"
     }
   },
@@ -244,7 +244,7 @@
     },
     "lab": {
       "items": {
-        "$ref": "#/$defs/LabSonucu"
+        "$ref": "#/$defs/LabResult"
       },
       "title": "Lab",
       "type": "array"
@@ -253,7 +253,7 @@
       "anyOf": [
         {
           "items": {
-            "$ref": "#/$defs/KulturSonucu"
+            "$ref": "#/$defs/CultureResult"
           },
           "type": "array"
         },
@@ -279,7 +279,7 @@
     },
     "ilaclar": {
       "items": {
-        "$ref": "#/$defs/IlacOkumasi"
+        "$ref": "#/$defs/DrugReading"
       },
       "title": "Ilaclar",
       "type": "array"
@@ -349,6 +349,6 @@
     "hekim_brans",
     "recete_tarihi"
   ],
-  "title": "Okuma",
+  "title": "Reading",
   "type": "object"
 }

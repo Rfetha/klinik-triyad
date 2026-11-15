@@ -1,7 +1,7 @@
 import pytest
 
-from rxlab.contracts.decision import BicimHatasi, ayristir_karar
-from rxlab.contracts.enums import KararEtiketi
+from rxlab.contracts.decision import FormatError, parse_decision
+from rxlab.contracts.enums import DecisionLabel
 
 # Why: tez §3.5'teki çok bulgulu örnek, aynen
 TEZ_COKLU = (
@@ -20,15 +20,15 @@ SOR_ORNEGI = (
 
 
 def test_karar_tez_cok_bulgulu_ornegi_ayristirilir():
-    karar = ayristir_karar(TEZ_COKLU)
-    assert karar.aksiyon is KararEtiketi.DOZ_DUZELT
+    karar = parse_decision(TEZ_COKLU)
+    assert karar.aksiyon is DecisionLabel.DOZ_DUZELT
     assert karar.gerekce.startswith("KÜB §4.2")
     assert (karar.lab, karar.eksik, karar.dusunme) == ("", "", None)
 
 
 def test_karar_dusunme_ve_eksik_alan_ayristirilir():
-    karar = ayristir_karar(SOR_ORNEGI)
-    assert karar.aksiyon is KararEtiketi.SOR
+    karar = parse_decision(SOR_ORNEGI)
+    assert karar.aksiyon is DecisionLabel.SOR
     assert karar.eksik == "kilo"
     assert karar.dusunme == "Kilo yok; CrCl 24-71 bant sınırını aşıyor."
 
@@ -46,6 +46,6 @@ def test_karar_dusunme_ve_eksik_alan_ayristirilir():
     ],
 )
 def test_karar_bicim_hatasi_turuyle_reddedilir(metin, tur):
-    with pytest.raises(BicimHatasi) as hata:
-        ayristir_karar(metin)
+    with pytest.raises(FormatError) as hata:
+        parse_decision(metin)
     assert hata.value.tur == tur

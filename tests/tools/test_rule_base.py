@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.contracts.drug_correction import IlacDuzeltme
-from rxlab.contracts.tool_output import Aralik
+from rxlab.contracts.drug_correction import DrugCorrection
+from rxlab.contracts.tool_output import Range
 from rxlab.tools.resolution import Cozum
 from rxlab.tools.rule_base import KuralTabani
 
@@ -89,7 +89,7 @@ def test_onaysiz_tutarsiz_mi_onayli_duzeltmesi_olan_false_ve_duzeltme_doner(
     )
     assert not taban.onaysiz_tutarsiz_mi(a)
     assert taban.onaysiz_tutarsiz_mi(b)
-    assert isinstance(taban.duzeltme(a), IlacDuzeltme)
+    assert isinstance(taban.duzeltme(a), DrugCorrection)
     assert taban.duzeltme(a).atc == "A10BK01"
 
 
@@ -148,7 +148,7 @@ def test_cozum_kimlik_doz_ust_sonsuzsa_aralik_none():
 
 def test_cozum_kimlik_doz_sonluysa_aralik_doner():
     c = Cozum("Glifor", ("metformin",), "A10BA02", 2000.0, 2000.0, (), ())
-    assert c.kimlik.gunluk_doz_mg == Aralik.kesin(2000.0)
+    assert c.kimlik.gunluk_doz_mg == Range.exact(2000.0)
     assert c.kimlik.etken == "metformin"
 
 

@@ -3,7 +3,7 @@
 from enum import StrEnum
 
 
-class Eylem(StrEnum):
+class FindingAction(StrEnum):
     """Kuralın söylediği ya da aracın bir kontrolde vardığı sonuç (ASCII, §3.2 KÜB şeması)."""
 
     KONTRENDIKASYON = "KONTRENDIKASYON"
@@ -16,7 +16,7 @@ class Eylem(StrEnum):
     KAPSAM_DISI = "KAPSAM_DISI"
 
 
-class KararEtiketi(StrEnum):
+class DecisionLabel(StrEnum):
     """Kararın [AKSIYON] satırındaki yedi değer (§3.5); değerler Türkçe karakterli."""
 
     ONAYLA = "ONAYLA"
@@ -28,7 +28,7 @@ class KararEtiketi(StrEnum):
     DEVRET = "DEVRET"
 
 
-class KontrolTuru(StrEnum):
+class CheckType(StrEnum):
     KIMLIK = "KIMLIK"
     BOBREK = "BOBREK"
     LAB = "LAB"
@@ -43,7 +43,7 @@ class KontrolTuru(StrEnum):
     KAPSAM = "KAPSAM"
 
 
-class Olcu(StrEnum):
+class RenalMeasure(StrEnum):
     """KÜB'ün böbrek kademesinde istediği ölçü (K9)."""
 
     GFR = "GFR"

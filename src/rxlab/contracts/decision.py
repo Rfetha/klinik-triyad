@@ -9,10 +9,10 @@ değil, tokenizer'ın olduğu yerde denetlenir.
 import re
 from typing import Literal
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.enums import KararEtiketi
+from rxlab.contracts.base import Contract
+from rxlab.contracts.enums import DecisionLabel
 
-HataTuru = Literal[
+FormatErrorKind = Literal[
     "DUSUNME_KAPANMADI",
     "SATIR_GECERSIZ",
     "SIRA_HATALI",
@@ -21,35 +21,35 @@ HataTuru = Literal[
     "EKSIK_GEREKLI",
 ]
 
-_DUSUNME = re.compile(r"\A\s*<think>(?P<metin>.*?)</think>", re.DOTALL)
+_THINKING = re.compile(r"\A\s*<think>(?P<metin>.*?)</think>", re.DOTALL)
 # Why: değer kapanış köşeli parantezine kadar açgözlü alınır; gerekçe içinde ']' geçebilir
-_SATIR = re.compile(r"\A\[(?P<ad>AKSIYON|GEREKÇE|LAB|EKSİK):[ \t]*(?P<deger>.*)\]\Z")
-_SIRA = ("AKSIYON", "GEREKÇE", "LAB", "EKSİK")
-_ZORUNLU = {"AKSIYON", "GEREKÇE"}
+_LINE = re.compile(r"\A\[(?P<ad>AKSIYON|GEREKÇE|LAB|EKSİK):[ \t]*(?P<deger>.*)\]\Z")
+_ORDER = ("AKSIYON", "GEREKÇE", "LAB", "EKSİK")
+_REQUIRED = {"AKSIYON", "GEREKÇE"}
 
 
-class BicimHatasi(ValueError):
-    def __init__(self, tur: HataTuru, ayrinti: str):
+class FormatError(ValueError):
+    def __init__(self, tur: FormatErrorKind, ayrinti: str):
         super().__init__(f"{tur}: {ayrinti}")
         self.tur = tur
 
 
-class KararCiktisi(Sozlesme):
+class DecisionOutput(Contract):
     dusunme: str | None
-    aksiyon: KararEtiketi
+    aksiyon: DecisionLabel
     gerekce: str
     lab: str
     eksik: str
 
 
-def ayristir_karar(metin: str) -> KararCiktisi:
-    """Model çıktısını ayrıştırır; biçim bozuksa BicimHatasi (tür ödülde ayrı sayılır)."""
+def parse_decision(metin: str) -> DecisionOutput:
+    """Model çıktısını ayrıştırır; biçim bozuksa FormatError (tür ödülde ayrı sayılır)."""
     dusunme = None
     govde = metin
     if govde.lstrip().startswith("<think>"):
-        eslesme = _DUSUNME.match(govde)
+        eslesme = _THINKING.match(govde)
         if eslesme is None:
-            raise BicimHatasi("DUSUNME_KAPANMADI", "</think> yok")
+            raise FormatError("DUSUNME_KAPANMADI", "</think> yok")
         dusunme = eslesme["metin"].strip()
         govde = govde[eslesme.end() :]
     degerler: dict[str, str] = {}
@@ -57,28 +57,28 @@ def ayristir_karar(metin: str) -> KararCiktisi:
     for satir in (s.strip() for s in govde.strip().splitlines()):
         if not satir:
             continue
-        eslesme = _SATIR.match(satir)
+        eslesme = _LINE.match(satir)
         if eslesme is None:
-            raise BicimHatasi("SATIR_GECERSIZ", satir[:60])
+            raise FormatError("SATIR_GECERSIZ", satir[:60])
         ad = eslesme["ad"]
-        yeni_sira = _SIRA.index(ad)
+        yeni_sira = _ORDER.index(ad)
         if ad in degerler or yeni_sira < sira:
-            raise BicimHatasi("SIRA_HATALI", ad)
+            raise FormatError("SIRA_HATALI", ad)
         sira = yeni_sira
         degerler[ad] = eslesme["deger"].strip()
-    eksik_zorunlu = _ZORUNLU - degerler.keys()
+    eksik_zorunlu = _REQUIRED - degerler.keys()
     if eksik_zorunlu:
-        raise BicimHatasi("SIRA_HATALI", f"eksik satır: {sorted(eksik_zorunlu)}")
+        raise FormatError("SIRA_HATALI", f"eksik satır: {sorted(eksik_zorunlu)}")
     try:
-        aksiyon = KararEtiketi(degerler["AKSIYON"])
+        aksiyon = DecisionLabel(degerler["AKSIYON"])
     except ValueError:
-        raise BicimHatasi("AKSIYON_GECERSIZ", degerler["AKSIYON"]) from None
+        raise FormatError("AKSIYON_GECERSIZ", degerler["AKSIYON"]) from None
     if not degerler["GEREKÇE"]:
-        raise BicimHatasi("GEREKCE_BOS", "")
+        raise FormatError("GEREKCE_BOS", "")
     eksik = degerler.get("EKSİK", "")
-    if aksiyon is KararEtiketi.SOR and not eksik:
-        raise BicimHatasi("EKSIK_GEREKLI", "SOR kararında [EKSİK] dolu olmalı")
-    return KararCiktisi(
+    if aksiyon is DecisionLabel.SOR and not eksik:
+        raise FormatError("EKSIK_GEREKLI", "SOR kararında [EKSİK] dolu olmalı")
+    return DecisionOutput(
         dusunme=dusunme,
         aksiyon=aksiyon,
         gerekce=degerler["GEREKÇE"],

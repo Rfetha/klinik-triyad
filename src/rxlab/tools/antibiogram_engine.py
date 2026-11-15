@@ -2,11 +2,11 @@
 
 from typing import Literal, NamedTuple
 
-from rxlab.contracts.enums import Eylem, KontrolTuru
-from rxlab.contracts.eucast import MicSinir
-from rxlab.contracts.eucast_name_mapping import AdEsleme
-from rxlab.contracts.reading import KulturSonucu, Okuma
-from rxlab.contracts.tool_output import Bulgu, EucastYorumu
+from rxlab.contracts.enums import CheckType, FindingAction
+from rxlab.contracts.eucast import MicBreakpoint
+from rxlab.contracts.eucast_name_mapping import NameMapping
+from rxlab.contracts.reading import CultureResult, Reading
+from rxlab.contracts.tool_output import EucastInterpretation, Finding
 from rxlab.text import normalize_ad
 from rxlab.tools.resolution import Cozum
 from rxlab.tools.rule_base import KuralTabani
@@ -47,13 +47,13 @@ class _Olcum(NamedTuple):
     kategori: Kategori | None
     kaynak: Literal["kultur", "mic", "test_edilmedi"]
     mic: float | None
-    sinir: MicSinir | None
+    sinir: MicBreakpoint | None
 
 
 _AGIRLIK = {"S": 0, "I": 1, "R": 2}
 
 
-def _adlar(e: AdEsleme) -> frozenset[str]:
+def _adlar(e: NameMapping) -> frozenset[str]:
     adlar = {normalize_ad(e.eucast_ad)}
     if e.durum == "tek_etken":
         adlar |= {normalize_ad(x) for x in e.ilaclardb_etkenler}
@@ -61,8 +61,8 @@ def _adlar(e: AdEsleme) -> frozenset[str]:
 
 
 def _sinir_kategori(
-    taban: KuralTabani, etken: str, esleme: AdEsleme, mic: float
-) -> tuple[Kategori, MicSinir | None] | None:
+    taban: KuralTabani, etken: str, esleme: NameMapping, mic: float
+) -> tuple[Kategori, MicBreakpoint | None] | None:
     """Tek bir kategoriye varan sınır satırlarından; belirsizse None.
 
     Belirsiz: ilgili satır yok, satırlardan biri sayısal değil (parantez/IE/not) ya da
@@ -79,14 +79,14 @@ def _sinir_kategori(
     ]  # fmt: skip
     if not adaylar or any(s.durum != "sayisal" for s in adaylar):
         return None
-    kategoriler = {s.sinif(mic) for s in adaylar}
+    kategoriler = {s.interpret(mic) for s in adaylar}
     if len(kategoriler) != 1:
         return None
     return kategoriler.pop(), adaylar[0] if len(adaylar) == 1 else None
 
 
 def _olcum(
-    taban: KuralTabani, kultur: KulturSonucu, etken: str, esleme: AdEsleme
+    taban: KuralTabani, kultur: CultureResult, etken: str, esleme: NameMapping
 ) -> _Olcum | None:
     """Aynı ilaç için birden çok satırda en ağır kategori (R > I > S); belirsiz MIC satırı kesin S/I'yi gölgeler. Kültürde yazılı kategori,
     yoksa MIC'in EUCAST çevirisi; MIC çevrilemezse kategori None; satır yoksa None (test edilmedi)."""
@@ -114,9 +114,9 @@ def _olcum(
 
 
 def _daha_dar_duyarli(
-    taban: KuralTabani, kultur: KulturSonucu, etken: str, ad: str
+    taban: KuralTabani, kultur: CultureResult, etken: str, ad: str
 ) -> list[str]:
-    adaylar = taban.spektrum.daha_dar(etken, ad)
+    adaylar = taban.spektrum.narrower(etken, ad)
     eslemeler = {
         d: next((e for e in taban.eucast_ad_esleme.esleme if d in _adlar(e)), None)
         for d in adaylar
@@ -127,12 +127,12 @@ def _daha_dar_duyarli(
     ]  # fmt: skip
 
 
-def _eylem(kategori: Kategori, daha_dar: list[str]) -> Eylem:
+def _eylem(kategori: Kategori, narrower: list[str]) -> FindingAction:
     if kategori == "R":
-        return Eylem.KONTRENDIKASYON
+        return FindingAction.KONTRENDIKASYON
     if kategori == "I":
-        return Eylem.DOZ_SINIRI
-    return Eylem.UYAR if daha_dar else Eylem.UYGUN
+        return FindingAction.DOZ_SINIRI
+    return FindingAction.UYAR if narrower else FindingAction.UYGUN
 
 
 def _beklenen_direnc_mi(taban: KuralTabani, etken: str, atc: str) -> bool:
@@ -143,18 +143,18 @@ def _beklenen_direnc_mi(taban: KuralTabani, etken: str, atc: str) -> bool:
     )  # fmt: skip
 
 
-def _bulgu(c: Cozum, etken: str, kural: str, kaynak: str, eylemler, eksik) -> Bulgu:
-    return Bulgu(
-        kontrol=KontrolTuru.ANTIBIYOGRAM, ilaclar=[c.okunan_ad], kural=f"{etken}: {c.ad} {kural}",
+def _bulgu(c: Cozum, etken: str, kural: str, kaynak: str, eylemler, eksik) -> Finding:
+    return Finding(
+        kontrol=CheckType.ANTIBIYOGRAM, ilaclar=[c.okunan_ad], kural=f"{etken}: {c.ad} {kural}",
         kaynak=kaynak, eylem_kumesi=eylemler, eksik_alanlar=eksik,
     )  # fmt: skip
 
 
 def _yorum(
     etken: str, c: Cozum, kategori, kaynak, dar: list[str], olcum: _Olcum | None = None
-) -> EucastYorumu:
+) -> EucastInterpretation:
     sinir = olcum.sinir if olcum else None
-    return EucastYorumu(
+    return EucastInterpretation(
         etken=etken, antibiyotik=c.ad, kategori=kategori, kaynak=kaynak, daha_dar_duyarli=dar,
         mic=olcum.mic if olcum else None,
         s_en_fazla=sinir.s_en_fazla if sinir else None,
@@ -162,13 +162,13 @@ def _yorum(
     )  # fmt: skip
 
 
-def _kural_eksik(c: Cozum, etken: str, neden: str) -> Bulgu:
-    return _bulgu(c, etken, neden, _KAYNAK, [Eylem.KURAL_EKSIK], [])
+def _kural_eksik(c: Cozum, etken: str, neden: str) -> Finding:
+    return _bulgu(c, etken, neden, _KAYNAK, [FindingAction.KURAL_EKSIK], [])
 
 
 def _ilac(
-    taban: KuralTabani, kultur: KulturSonucu, etken: str, c: Cozum
-) -> tuple[EucastYorumu | None, list[Bulgu]]:
+    taban: KuralTabani, kultur: CultureResult, etken: str, c: Cozum
+) -> tuple[EucastInterpretation | None, list[Finding]]:
     if c.atc is None or not c.atc.startswith(_ANTIBIYOTIK_ATC):
         return None, []
     ek = []
@@ -181,7 +181,7 @@ def _ilac(
             etken,
             "beklenen doğal direnç (R)",
             _KAYNAK_ERP,
-            [Eylem.KONTRENDIKASYON],
+            [FindingAction.KONTRENDIKASYON],
             [],
         )
         return _yorum(etken, c, "R", "beklenen_direnc", []), [bulgu, *ek]
@@ -208,7 +208,7 @@ def _ilac(
         return _yorum(etken, c, None, "test_edilmedi", dar, olcum), [bulgu, *ek]
     yorum = _yorum(etken, c, olcum.kategori, olcum.kaynak, dar, olcum)
     eylem = _eylem(olcum.kategori, dar)
-    if eylem is Eylem.UYGUN:
+    if eylem is FindingAction.UYGUN:
         return yorum, ek
     return yorum, [
         _bulgu(c, etken, f"{olcum.kategori} ({olcum.kaynak})", _KAYNAK, [eylem], []),
@@ -217,8 +217,8 @@ def _ilac(
 
 
 def antibiyogram_bulgulari(
-    taban: KuralTabani, okuma: Okuma, cozumler: list[Cozum]
-) -> tuple[list[EucastYorumu], list[Bulgu]]:
+    taban: KuralTabani, okuma: Reading, cozumler: list[Cozum]
+) -> tuple[list[EucastInterpretation], list[Finding]]:
     """Kültürdeki her etken × reçetedeki her antibiyotik (ATC J01, J04AB). Kültür yoksa boş.
 
     Etkenin beklenen doğal direnci, kültürde yazılandan önce gelir (R sayılır). Kural bulunamayan

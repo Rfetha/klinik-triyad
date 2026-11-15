@@ -26,5 +26,5 @@ def normalize_ad(metin: str) -> str:
 
 
 def normalize_birim(birim: str) -> str:
-    # Why: Özarda PDF'i Yunanca mu (U+03BC), Okuma sözleşmesi mikro işareti (U+00B5) kullanır
+    # Why: Özarda PDF'i Yunanca mu (U+03BC), Reading sözleşmesi mikro işareti (U+00B5) kullanır
     return birim.replace("μ", "µ")

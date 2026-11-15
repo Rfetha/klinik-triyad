@@ -1,10 +1,10 @@
 """EK-4/A bedeli ödenecek ilaçlar listesi, barkodlu satırlar (Kart 1.1.c)."""
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 
-class Ek4aSatiri(Sozlesme):
+class Ek4aRow(Contract):
     kamu_no: str
     barkod: int  # Güncel Barkod
     ad: str  # boşlukları sadeleştirilmiş
@@ -15,6 +15,6 @@ class Ek4aSatiri(Sozlesme):
     pasiflenme: str | None  # "Pasiflenme Tarihi" hücresi, ham
 
 
-class Ek4aTablosu(Sozlesme):
-    ust: TabloUstVeri
-    satirlar: list[Ek4aSatiri]
+class Ek4aTable(Contract):
+    ust: TableMeta
+    satirlar: list[Ek4aRow]

@@ -1,45 +1,6 @@
 {
   "$defs": {
-    "TabloUstVeri": {
-      "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
-      "properties": {
-        "tablo": {
-          "title": "Tablo",
-          "type": "string"
-        },
-        "kaynak": {
-          "title": "Kaynak",
-          "type": "string"
-        },
-        "kural_surum_tarihi": {
-          "format": "date",
-          "title": "Kural Surum Tarihi",
-          "type": "string"
-        },
-        "gecerlilik_son": {
-          "anyOf": [
-            {
-              "format": "date",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Gecerlilik Son"
-        }
-      },
-      "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
-      ],
-      "title": "TabloUstVeri",
-      "type": "object"
-    },
-    "Urun": {
+    "Product": {
       "additionalProperties": false,
       "properties": {
         "ad": {
@@ -95,18 +56,57 @@
         "barkod",
         "guc_mg"
       ],
-      "title": "Urun",
+      "title": "Product",
+      "type": "object"
+    },
+    "TableMeta": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "urunler": {
       "items": {
-        "$ref": "#/$defs/Urun"
+        "$ref": "#/$defs/Product"
       },
       "title": "Urunler",
       "type": "array"
@@ -116,6 +116,6 @@
     "ust",
     "urunler"
   ],
-  "title": "IlacKimlikTablosu",
+  "title": "DrugIdentityRawTable",
   "type": "object"
 }

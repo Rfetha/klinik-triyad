@@ -1,277 +1,6 @@
 {
   "$defs": {
-    "BirlesikUrun": {
-      "additionalProperties": false,
-      "properties": {
-        "barkod": {
-          "title": "Barkod",
-          "type": "integer"
-        },
-        "ad": {
-          "title": "Ad",
-          "type": "string"
-        },
-        "ad_normal": {
-          "title": "Ad Normal",
-          "type": "string"
-        },
-        "guc_mg": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Guc Mg"
-        },
-        "ham_etkenler": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Ham Etkenler",
-          "type": "array"
-        },
-        "etken_kaynagi": {
-          "enum": [
-            "ilaclardb",
-            "elle_atc",
-            "yok"
-          ],
-          "title": "Etken Kaynagi",
-          "type": "string"
-        },
-        "ham_atc": {
-          "title": "Ham Atc",
-          "type": "string"
-        },
-        "onayli": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/OnayliDuzeltme"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "atc": {
-          "title": "Atc",
-          "type": "string"
-        },
-        "sinif": {
-          "enum": [
-            "tutarli",
-            "tutarsiz",
-            "belirsiz",
-            "denetim_disi",
-            "denetlenmedi",
-            "kub_etken"
-          ],
-          "title": "Sinif",
-          "type": "string"
-        },
-        "neden": {
-          "title": "Neden",
-          "type": "string"
-        },
-        "ham_denetim": {
-          "$ref": "#/$defs/Denetim"
-        },
-        "duzeltilmis_denetim": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Denetim"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "kub": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/KubKaniti"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "kub_farkli": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/KubFarkliOnayi"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "barkod",
-        "ad",
-        "ad_normal",
-        "guc_mg",
-        "ham_etkenler",
-        "etken_kaynagi",
-        "ham_atc",
-        "onayli",
-        "atc",
-        "sinif",
-        "neden",
-        "ham_denetim",
-        "duzeltilmis_denetim",
-        "kub",
-        "kub_farkli"
-      ],
-      "title": "BirlesikUrun",
-      "type": "object"
-    },
-    "Denetim": {
-      "additionalProperties": false,
-      "description": "Bir etken + ATC çiftinin denetim hükmü ve dayanağı.",
-      "properties": {
-        "sinif": {
-          "enum": [
-            "tutarli",
-            "tutarsiz",
-            "belirsiz",
-            "denetim_disi",
-            "denetlenmedi",
-            "kub_etken"
-          ],
-          "title": "Sinif",
-          "type": "string"
-        },
-        "neden": {
-          "title": "Neden",
-          "type": "string"
-        },
-        "kanit": {
-          "title": "Kanit",
-          "type": "string"
-        },
-        "who_adi": {
-          "title": "Who Adi",
-          "type": "string"
-        },
-        "titck_etken": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Titck Etken",
-          "type": "array"
-        },
-        "titck_adim": {
-          "default": "",
-          "title": "Titck Adim",
-          "type": "string"
-        }
-      },
-      "required": [
-        "sinif",
-        "neden",
-        "kanit",
-        "who_adi"
-      ],
-      "title": "Denetim",
-      "type": "object"
-    },
-    "KubFarkliOnayi": {
-      "additionalProperties": false,
-      "description": "Etken kümesi KÜB'den farklı çıkan ürünün elle sınıfı (K71); alıntı KÜB'ün etkin madde satırıdır.",
-      "properties": {
-        "sinif": {
-          "enum": [
-            "gercek_etken_hatasi",
-            "ayristirici_hatasi",
-            "normallestirme"
-          ],
-          "title": "Sinif",
-          "type": "string"
-        },
-        "gerekce": {
-          "title": "Gerekce",
-          "type": "string"
-        },
-        "kub_etkin_madde_satiri": {
-          "title": "Kub Etkin Madde Satiri",
-          "type": "string"
-        },
-        "karar": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Karar"
-        }
-      },
-      "required": [
-        "sinif",
-        "gerekce",
-        "kub_etkin_madde_satiri",
-        "karar"
-      ],
-      "title": "KubFarkliOnayi",
-      "type": "object"
-    },
-    "KubKaniti": {
-      "additionalProperties": false,
-      "description": "Ürünün KENDİ KÜB'ünün \"Etkin madde\" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır.",
-      "properties": {
-        "durum": {
-          "enum": [
-            "esit",
-            "farkli",
-            "kanit_disi",
-            "bulunamadi",
-            "ulasilamadi"
-          ],
-          "title": "Durum",
-          "type": "string"
-        },
-        "adim": {
-          "default": "",
-          "title": "Adim",
-          "type": "string"
-        },
-        "dosya": {
-          "default": "",
-          "title": "Dosya",
-          "type": "string"
-        },
-        "kume": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Kume",
-          "type": "array"
-        },
-        "neden": {
-          "default": "",
-          "title": "Neden",
-          "type": "string"
-        },
-        "kardes": {
-          "default": false,
-          "title": "Kardes",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "durum"
-      ],
-      "title": "KubKaniti",
-      "type": "object"
-    },
-    "OnayliDuzeltme": {
+    "ApprovedCorrection": {
       "additionalProperties": false,
       "description": "Kullanıcı onaylı etken ve ATC düzeltmesi (K60); alanlar DÜZELTİLMİŞ değerlerdir.",
       "properties": {
@@ -326,10 +55,281 @@
         "gerekce",
         "karar"
       ],
-      "title": "OnayliDuzeltme",
+      "title": "ApprovedCorrection",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "Audit": {
+      "additionalProperties": false,
+      "description": "Bir etken + ATC çiftinin denetim hükmü ve dayanağı.",
+      "properties": {
+        "sinif": {
+          "enum": [
+            "tutarli",
+            "tutarsiz",
+            "belirsiz",
+            "denetim_disi",
+            "denetlenmedi",
+            "kub_etken"
+          ],
+          "title": "Sinif",
+          "type": "string"
+        },
+        "neden": {
+          "title": "Neden",
+          "type": "string"
+        },
+        "kanit": {
+          "title": "Kanit",
+          "type": "string"
+        },
+        "who_adi": {
+          "title": "Who Adi",
+          "type": "string"
+        },
+        "titck_etken": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Titck Etken",
+          "type": "array"
+        },
+        "titck_adim": {
+          "default": "",
+          "title": "Titck Adim",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sinif",
+        "neden",
+        "kanit",
+        "who_adi"
+      ],
+      "title": "Audit",
+      "type": "object"
+    },
+    "DrugIdentityProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "barkod": {
+          "title": "Barkod",
+          "type": "integer"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "ad_normal": {
+          "title": "Ad Normal",
+          "type": "string"
+        },
+        "guc_mg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Guc Mg"
+        },
+        "ham_etkenler": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ham Etkenler",
+          "type": "array"
+        },
+        "etken_kaynagi": {
+          "enum": [
+            "ilaclardb",
+            "elle_atc",
+            "yok"
+          ],
+          "title": "Etken Kaynagi",
+          "type": "string"
+        },
+        "ham_atc": {
+          "title": "Ham Atc",
+          "type": "string"
+        },
+        "onayli": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApprovedCorrection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "atc": {
+          "title": "Atc",
+          "type": "string"
+        },
+        "sinif": {
+          "enum": [
+            "tutarli",
+            "tutarsiz",
+            "belirsiz",
+            "denetim_disi",
+            "denetlenmedi",
+            "kub_etken"
+          ],
+          "title": "Sinif",
+          "type": "string"
+        },
+        "neden": {
+          "title": "Neden",
+          "type": "string"
+        },
+        "ham_denetim": {
+          "$ref": "#/$defs/Audit"
+        },
+        "duzeltilmis_denetim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Audit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kub": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KubEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kub_farkli": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KubMismatchApproval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "barkod",
+        "ad",
+        "ad_normal",
+        "guc_mg",
+        "ham_etkenler",
+        "etken_kaynagi",
+        "ham_atc",
+        "onayli",
+        "atc",
+        "sinif",
+        "neden",
+        "ham_denetim",
+        "duzeltilmis_denetim",
+        "kub",
+        "kub_farkli"
+      ],
+      "title": "DrugIdentityProduct",
+      "type": "object"
+    },
+    "KubEvidence": {
+      "additionalProperties": false,
+      "description": "Ürünün KENDİ KÜB'ünün \"Etkin madde\" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır.",
+      "properties": {
+        "durum": {
+          "enum": [
+            "esit",
+            "farkli",
+            "kanit_disi",
+            "bulunamadi",
+            "ulasilamadi"
+          ],
+          "title": "Durum",
+          "type": "string"
+        },
+        "adim": {
+          "default": "",
+          "title": "Adim",
+          "type": "string"
+        },
+        "dosya": {
+          "default": "",
+          "title": "Dosya",
+          "type": "string"
+        },
+        "kume": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kume",
+          "type": "array"
+        },
+        "neden": {
+          "default": "",
+          "title": "Neden",
+          "type": "string"
+        },
+        "kardes": {
+          "default": false,
+          "title": "Kardes",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "durum"
+      ],
+      "title": "KubEvidence",
+      "type": "object"
+    },
+    "KubMismatchApproval": {
+      "additionalProperties": false,
+      "description": "Etken kümesi KÜB'den farklı çıkan ürünün elle sınıfı (K71); alıntı KÜB'ün etkin madde satırıdır.",
+      "properties": {
+        "sinif": {
+          "enum": [
+            "gercek_etken_hatasi",
+            "ayristirici_hatasi",
+            "normallestirme"
+          ],
+          "title": "Sinif",
+          "type": "string"
+        },
+        "gerekce": {
+          "title": "Gerekce",
+          "type": "string"
+        },
+        "kub_etkin_madde_satiri": {
+          "title": "Kub Etkin Madde Satiri",
+          "type": "string"
+        },
+        "karar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Karar"
+        }
+      },
+      "required": [
+        "sinif",
+        "gerekce",
+        "kub_etkin_madde_satiri",
+        "karar"
+      ],
+      "title": "KubMismatchApproval",
+      "type": "object"
+    },
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -365,14 +365,14 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "kaynak_surumleri": {
       "additionalProperties": {
@@ -389,7 +389,7 @@
     },
     "urunler": {
       "items": {
-        "$ref": "#/$defs/BirlesikUrun"
+        "$ref": "#/$defs/DrugIdentityProduct"
       },
       "title": "Urunler",
       "type": "array"
@@ -401,6 +401,6 @@
     "onay_tarihi",
     "urunler"
   ],
-  "title": "BirlesikTablo",
+  "title": "DrugIdentityTable",
   "type": "object"
 }

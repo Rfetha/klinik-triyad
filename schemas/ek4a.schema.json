@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "Ek4aSatiri": {
+    "Ek4aRow": {
       "additionalProperties": false,
       "properties": {
         "kamu_no": {
@@ -77,10 +77,10 @@
         "aktiflenme",
         "pasiflenme"
       ],
-      "title": "Ek4aSatiri",
+      "title": "Ek4aRow",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -116,18 +116,18 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "satirlar": {
       "items": {
-        "$ref": "#/$defs/Ek4aSatiri"
+        "$ref": "#/$defs/Ek4aRow"
       },
       "title": "Satirlar",
       "type": "array"
@@ -137,6 +137,6 @@
     "ust",
     "satirlar"
   ],
-  "title": "Ek4aTablosu",
+  "title": "Ek4aTable",
   "type": "object"
 }

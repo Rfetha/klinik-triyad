@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.contracts.drug_correction import IlacDuzeltme
+from rxlab.contracts.drug_correction import DrugCorrection
 from rxlab.parsers.drug_consistency import (
     HARF_DENKLIKLERI,
     SISTEMATIK_YAZIM,
@@ -1062,7 +1062,7 @@ def test_denetle_urunler_ham_ve_duzeltilmis_denetimi_ayri_tasir_sayim_ayni():
     u = lambda et, b: {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": et}
     kimlik = {"urunler": [u(["Flurbiprofen"], 1), u(["Dapagliflozin"], 2)]}
     duzeltme = {
-        1: IlacDuzeltme(
+        1: DrugCorrection(
             barkod=1, ad="X", atc="A10BK01", etkenler=["Dapagliflozin"], gerekce="t"
         )
     }

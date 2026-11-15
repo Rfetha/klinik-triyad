@@ -4,28 +4,28 @@ from typing import Annotated
 
 from pydantic import StringConstraints
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 # icd_kapsar'ın kabul ettiği biçim: tek kod ya da X-Y aralığı
-IcdKodu = Annotated[
+IcdCode = Annotated[
     str,
     StringConstraints(pattern=r"^[A-Z]\d{2}(\.\d{1,2})?(-[A-Z]\d{2}(\.\d{1,2})?)?$"),
 ]
 
 
-class IcdSatiri(Sozlesme):
-    icd: IcdKodu | None  # † ‡ * ve boşluk atılmış kod, ör. A17.0; kod değilse None
+class IcdRow(Contract):
+    icd: IcdCode | None  # † ‡ * ve boşluk atılmış kod, ör. A17.0; kod değilse None
     icd_ham: list[str]  # icd None ise hücrenin ham metni; normalde boş
     ad: str
 
 
-class Dugum(Sozlesme):
+class Node(Contract):
     """Liste paragraf ağacının bir numaralı satırı (1, 1.1, 1.1.2 ...)."""
 
     no: str
     ad: str
-    icd: list[IcdKodu]  # satırdaki parantezli ICD kodları ya da aralıkları
+    icd: list[IcdCode]  # satırdaki parantezli ICD kodları ya da aralıkları
     icd_ham: list[
         str
     ]  # kod biçiminde olmayan parantez içeriği (serbest koşul); normalde boş
@@ -35,7 +35,7 @@ class Dugum(Sozlesme):
     sinif: bool  # ad sezgisel olarak ilaç sınıfı; 2.3'te elle doğrulanır
 
 
-class Ek4dTablosu(Sozlesme):
-    ust: TabloUstVeri
-    satirlar: list[IcdSatiri]
-    dugumler: list[Dugum]
+class Ek4dTable(Contract):
+    ust: TableMeta
+    satirlar: list[IcdRow]
+    dugumler: list[Node]

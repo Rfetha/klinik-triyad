@@ -1,10 +1,10 @@
 """Sınıf → etken/ATC tablosu: sınıfla verilen etkileşimler ve alerji sınıfları (K35, K43)."""
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 
-class Sinif(Sozlesme):
+class DrugClass(Contract):
     """etkenler: sınıfın üyesi etken adları; atc_onekleri: ATC öneki taşıyan her ilaç üyedir."""
 
     etkenler: list[str]
@@ -12,8 +12,8 @@ class Sinif(Sozlesme):
     kaynak: str
 
 
-class SinifEtkenTablosu(Sozlesme):
-    ust: TabloUstVeri
+class DrugClassIngredientTable(Contract):
+    ust: TableMeta
     siniflar: dict[
-        str, Sinif
+        str, DrugClass
     ]  # anahtar: sınıf adı, normalize_ad ile yazılmış ("penisilin")

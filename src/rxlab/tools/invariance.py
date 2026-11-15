@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-from rxlab.contracts.reading import Okuma
-from rxlab.contracts.tool_output import Aralik, BobrekOlcusu
+from rxlab.contracts.reading import Reading
+from rxlab.contracts.tool_output import Range, RenalMeasurement
 from rxlab.tools.lab_engine import ckd_epi_2021, cockcroft_gault, kreatinin_mg_dl
 from rxlab.tools.sweep import KILO_UCLARI, OLCU_ARALIGI, YAS_UCLARI
 
@@ -25,7 +25,7 @@ def _uclar(degerler) -> Uc:
     return (min(degerler), max(degerler))
 
 
-def bobrek_araliklari(okuma: Okuma) -> BobrekAraliklari:
+def bobrek_araliklari(okuma: Reading) -> BobrekAraliklari:
     """Hesaplanan ölçü yazılı eGFR'ye üstündür (K9). Formüller yaş ve kiloda monoton: uçlar yeter (§3.3)."""
     scr = (
         kreatinin_mg_dl(okuma.kreatinin, okuma.kreatinin_birim)
@@ -70,14 +70,14 @@ def bobrek_araliklari(okuma: Okuma) -> BobrekAraliklari:
     return BobrekAraliklari(None, (OLCU_ARALIGI,), (OLCU_ARALIGI,), eksik_olcu)
 
 
-def _birlesim(araliklar: tuple[Uc, ...]) -> Aralik:
-    return Aralik(alt=min(a for a, _ in araliklar), ust=max(u for _, u in araliklar))
+def _birlesim(araliklar: tuple[Uc, ...]) -> Range:
+    return Range(alt=min(a for a, _ in araliklar), ust=max(u for _, u in araliklar))
 
 
-def bobrek_olcusu(a: BobrekAraliklari) -> BobrekOlcusu:
+def bobrek_olcusu(a: BobrekAraliklari) -> RenalMeasurement:
     """Çıktı gösterimi: cinsiyet aralıklarının birleşimi (boşluk dahil); karar kümesi bunu kullanmaz."""
-    return BobrekOlcusu(
-        kreatinin_mg_dl=Aralik(alt=a.kreatinin_mg_dl[0], ust=a.kreatinin_mg_dl[1])
+    return RenalMeasurement(
+        kreatinin_mg_dl=Range(alt=a.kreatinin_mg_dl[0], ust=a.kreatinin_mg_dl[1])
         if a.kreatinin_mg_dl
         else None,
         egfr=_birlesim(a.egfr),

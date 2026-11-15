@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "AtcBagi": {
+    "AtcLink": {
       "additionalProperties": false,
       "description": "atc: tam/onek6 yönteminde tam ATC kodları; elle yönteminde ATC önekleri (kod da olabilir).",
       "properties": {
@@ -35,10 +35,10 @@
         "atc",
         "yontem"
       ],
-      "title": "AtcBagi",
+      "title": "AtcLink",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -74,18 +74,18 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "baglar": {
       "items": {
-        "$ref": "#/$defs/AtcBagi"
+        "$ref": "#/$defs/AtcLink"
       },
       "title": "Baglar",
       "type": "array"
@@ -95,6 +95,6 @@
     "ust",
     "baglar"
   ],
-  "title": "Ek4dAtcTablosu",
+  "title": "Ek4dAtcTable",
   "type": "object"
 }

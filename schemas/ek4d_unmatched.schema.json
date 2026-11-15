@@ -1,30 +1,6 @@
 {
   "$defs": {
-    "Eslesmeyen": {
-      "additionalProperties": false,
-      "properties": {
-        "no": {
-          "title": "No",
-          "type": "string"
-        },
-        "ad": {
-          "title": "Ad",
-          "type": "string"
-        },
-        "neden": {
-          "title": "Neden",
-          "type": "string"
-        }
-      },
-      "required": [
-        "no",
-        "ad",
-        "neden"
-      ],
-      "title": "Eslesmeyen",
-      "type": "object"
-    },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -60,18 +36,42 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
+      "type": "object"
+    },
+    "Unmatched": {
+      "additionalProperties": false,
+      "properties": {
+        "no": {
+          "title": "No",
+          "type": "string"
+        },
+        "ad": {
+          "title": "Ad",
+          "type": "string"
+        },
+        "neden": {
+          "title": "Neden",
+          "type": "string"
+        }
+      },
+      "required": [
+        "no",
+        "ad",
+        "neden"
+      ],
+      "title": "Unmatched",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "eslesmeyenler": {
       "items": {
-        "$ref": "#/$defs/Eslesmeyen"
+        "$ref": "#/$defs/Unmatched"
       },
       "title": "Eslesmeyenler",
       "type": "array"
@@ -81,6 +81,6 @@
     "ust",
     "eslesmeyenler"
   ],
-  "title": "Ek4dEslesmeyenTablosu",
+  "title": "Ek4dUnmatchedTable",
   "type": "object"
 }

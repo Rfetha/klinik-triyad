@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.contracts.eucast_name_mapping import AdEslemeTablosu
+from rxlab.contracts.eucast_name_mapping import NameMappingTable
 from rxlab.parsers.parse_eucast import XLSX, oku
 
 YOL = Path(__file__).resolve().parents[2] / "rules" / "eucast_name_mapping.json"
@@ -15,7 +15,7 @@ ONAYLI_SAYFALAR = {
 
 @pytest.fixture(scope="module")
 def tablo():
-    return AdEslemeTablosu.model_validate(json.loads(YOL.read_text(encoding="utf-8")))
+    return NameMappingTable.model_validate(json.loads(YOL.read_text(encoding="utf-8")))
 
 
 def test_esleme_ad_tekrarsizdir(tablo):

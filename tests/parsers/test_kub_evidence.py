@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from rxlab.contracts.drug_consistency import KubFarkliKarar, KubKaniti
+from rxlab.contracts.drug_consistency import KubEvidence, KubMismatchDecision
 from rxlab.parsers.drug_consistency import denetle
 from rxlab.parsers.kub_evidence import KubKaynagi
 from rxlab.parsers.titck_match import titck_eslesme, titck_indeksi
@@ -393,7 +393,7 @@ def test_kub_kaniti_kardes_guc_ya_da_form_kayitla_tutmuyorsa_isaretlenir(
 
 
 def test_kub_kaniti_kardes_varsayilani_yanlistir():
-    assert KubKaniti(durum="ulasilamadi").kardes is False
+    assert KubEvidence(durum="ulasilamadi").kardes is False
 
 
 def _farkli_tutarli(ortam):
@@ -413,7 +413,7 @@ def _farkli_tutarli(ortam):
 
 
 def _karar(barkod, sinif):
-    return KubFarkliKarar(
+    return KubMismatchDecision(
         barkod=barkod,
         ad="X",
         sinif=sinif,

@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from rxlab.contracts.enums import Eylem, KontrolTuru
-from rxlab.contracts.reading import IlacOkumasi
+from rxlab.contracts.enums import CheckType, FindingAction
+from rxlab.contracts.reading import DrugReading
 from rxlab.tools.identity import KimlikCozucu
 from rxlab.tools.rule_base import KuralTabani
 
@@ -26,7 +26,7 @@ def cozucu(taban_ornek):
 
 
 def _coz(cozucu, ad, doz=None, kez=None):
-    return cozucu.coz(IlacOkumasi(ad=ad, doz_mg=doz, kez_gun=kez))
+    return cozucu.coz(DrugReading(ad=ad, doz_mg=doz, kez_gun=kez))
 
 
 def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=(), ek_atc=()):
@@ -83,8 +83,8 @@ def test_coz_etken_adi_kok_bilinen_kub_etkeninden_bulunur(kimlik_tablosu):
     # etken adıyla ATC belirsiz: C08DA01 ve kombinasyon C09BB10
     v = _coz(KimlikCozucu(taban), "Verapamil", 120, 2)
     assert v.etkenler == () and v.atc is None
-    assert v.bulgular[0].kontrol is KontrolTuru.KIMLIK
-    assert v.bulgular[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert v.bulgular[0].kontrol is CheckType.KIMLIK
+    assert v.bulgular[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 def test_coz_largopen_etken_elle_atc_ile_amoksisilin_j01ca04_k55(cozucu):
@@ -94,8 +94,8 @@ def test_coz_largopen_etken_elle_atc_ile_amoksisilin_j01ca04_k55(cozucu):
 
 def test_coz_bilinmeyen_ad_kimlik_bulgusu_doner(cozucu):
     c = _coz(cozucu, "Zzyxqol")
-    assert c.atc is None and c.bulgular[0].kontrol is KontrolTuru.KIMLIK
-    assert c.bulgular[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert c.atc is None and c.bulgular[0].kontrol is CheckType.KIMLIK
+    assert c.bulgular[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 def test_coz_yakin_yazim_cozulmez_bulanik_esleme_yok(cozucu):
@@ -118,7 +118,7 @@ def test_coz_forziga_duzeltmesiz_tutarsiz_onay_bekler_kimlik_bulgusu(tmp_path):
         KimlikCozucu(_taban(tmp_path, tutarsiz=[FORZIGA_BARKOD])), "Forziga", 10, 1
     )
     assert c.etkenler == () and c.atc is None
-    assert c.bulgular[0].kontrol is KontrolTuru.KIMLIK
+    assert c.bulgular[0].kontrol is CheckType.KIMLIK
     assert "K60 onay bekleyen tutarsızlık" in c.bulgular[0].kural
 
 
@@ -178,7 +178,7 @@ def test_coz_forziga_denetim_disi_onay_bekler_k64_kimlik_bulgusu(tmp_path):
     taban = _taban(tmp_path, denetim_disi=[FORZIGA_BARKOD])
     c = _coz(KimlikCozucu(taban), "Forziga", 10, 1)
     assert c.etkenler == () and c.atc is None
-    assert c.bulgular[0].kontrol is KontrolTuru.KIMLIK
+    assert c.bulgular[0].kontrol is CheckType.KIMLIK
     assert "K64 denetim dışı" in c.bulgular[0].kural
     assert "K60" not in c.bulgular[0].kural
 
@@ -206,7 +206,7 @@ def test_coz_k69_adaylarin_yarisindan_fazlasi_tutarsizsa_cozulmez(tmp_path):
     taban = _taban(tmp_path, tutarsiz=list(SANOSITA[:2]))
     c = _coz(KimlikCozucu(taban), "Sanosita Plus Kapli", 50, 1)
     assert c.atc is None and "K69 çoğunluk tutarsız" in c.bulgular[0].kural
-    assert c.bulgular[0].eylem_kumesi == [Eylem.KURAL_EKSIK]
+    assert c.bulgular[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
 
 
 def test_coz_k69_tutarsiz_azinlik_tutarli_cogunlukla_cozulur(tmp_path):

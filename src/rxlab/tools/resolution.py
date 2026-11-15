@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import inf
 
-from rxlab.contracts.tool_output import Aralik, Bulgu, IlacKimligi
+from rxlab.contracts.tool_output import DrugIdentity, Finding, Range
 
 
 @dataclass(frozen=True)
@@ -14,16 +14,16 @@ class Cozum:
     doz_alt: float  # günlük mg; bilinmiyorsa 0.0
     doz_ust: float  # günlük mg; bilinmiyorsa inf
     doz_eksik: tuple[str, ...]  # "doz_mg" ve/ya da "kez_gun"
-    bulgular: tuple[Bulgu, ...]  # KIMLIK bulguları
+    bulgular: tuple[Finding, ...]  # KIMLIK bulguları
 
     @property
-    def kimlik(self) -> IlacKimligi:
+    def kimlik(self) -> DrugIdentity:
         sonlu = self.doz_ust != inf
-        return IlacKimligi(
+        return DrugIdentity(
             okunan_ad=self.okunan_ad,
             etken=" + ".join(self.etkenler) or None,
             atc=self.atc,
-            gunluk_doz_mg=Aralik(alt=self.doz_alt, ust=self.doz_ust) if sonlu else None,
+            gunluk_doz_mg=Range(alt=self.doz_alt, ust=self.doz_ust) if sonlu else None,
         )
 
     @property

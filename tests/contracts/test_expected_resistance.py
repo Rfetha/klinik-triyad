@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.contracts.expected_resistance import BeklenenDirencTablosu
+from rxlab.contracts.expected_resistance import ExpectedResistanceTable
 
 YOL = Path(__file__).resolve().parents[2] / "rules" / "expected_resistance_manual.json"
 ETKENLER = [
@@ -16,7 +16,7 @@ ETKENLER = [
 
 @pytest.fixture(scope="module")
 def tablo():
-    return BeklenenDirencTablosu.model_validate(
+    return ExpectedResistanceTable.model_validate(
         json.loads(YOL.read_text(encoding="utf-8"))
     )
 

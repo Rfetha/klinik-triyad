@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.contracts.drug_identity_raw import IlacKimlikTablosu
-from rxlab.contracts.reading import IlacOkumasi, Okuma
+from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable
+from rxlab.contracts.reading import DrugReading, Reading
 from rxlab.tools.rule_base import KuralTabani
 
 KOK = Path(__file__).resolve().parents[2]
@@ -18,8 +18,8 @@ _BOS = {
 
 
 @pytest.fixture(scope="session")
-def kimlik_tablosu() -> IlacKimlikTablosu:
-    return IlacKimlikTablosu.model_validate_json(
+def kimlik_tablosu() -> DrugIdentityRawTable:
+    return DrugIdentityRawTable.model_validate_json(
         (KOK / "rules" / "archive" / "drug_ilaclardb_raw.json").read_bytes()
     )
 
@@ -51,9 +51,9 @@ def taban() -> KuralTabani:
 def okuma_yap():
     """okuma_yap(ilaclar=[("Glifor", 1000, 2)], yas=68, ...) → Okuma; verilmeyen alan None."""
 
-    def yap(ilaclar=(), **alan) -> Okuma:
-        liste = [IlacOkumasi(ad=a, doz_mg=d, kez_gun=k) for a, d, k in ilaclar]
-        return Okuma(**{**_BOS, "ilaclar": liste, **alan})
+    def yap(ilaclar=(), **alan) -> Reading:
+        liste = [DrugReading(ad=a, doz_mg=d, kez_gun=k) for a, d, k in ilaclar]
+        return Reading(**{**_BOS, "ilaclar": liste, **alan})
 
     return yap
 

@@ -7,15 +7,15 @@ asıl sınama bulgunun üretilmediğini gösteren Task 3.9 testidir.
 
 import pytest
 
-from rxlab.contracts.enums import Eylem as E
-from rxlab.contracts.enums import KararEtiketi as K
-from rxlab.contracts.enums import KontrolTuru as T
-from rxlab.contracts.tool_output import Bulgu
+from rxlab.contracts.enums import CheckType as T
+from rxlab.contracts.enums import DecisionLabel as K
+from rxlab.contracts.enums import FindingAction as E
+from rxlab.contracts.tool_output import Finding
 from rxlab.verifier import karar_ver
 
 
 def b(kontrol, eylemler, eksik=()):
-    return Bulgu(
+    return Finding(
         kontrol=kontrol,
         ilaclar=["x"],
         kural="k",

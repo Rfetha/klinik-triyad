@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from rxlab.contracts.drug_class_ingredients import SinifEtkenTablosu
-from rxlab.contracts.kub import KubTablosu
-from rxlab.contracts.validate import hatalar
+from rxlab.contracts.drug_class_ingredients import DrugClassIngredientTable
+from rxlab.contracts.kub import KubTable
+from rxlab.contracts.validate import errors
 from rxlab.text import normalize_ad
 
 FIKSTUR = Path(__file__).resolve().parents[1] / "fixtures" / "kub"
@@ -15,14 +15,14 @@ def _belge(ad):
 
 def test_kub_fikstur_sema_ve_modelden_gecer():
     belge = _belge("kub_fixture.json")
-    assert hatalar("kub", belge) == []
-    KubTablosu.model_validate(belge)
+    assert errors("kub", belge) == []
+    KubTable.model_validate(belge)
 
 
 def test_sinif_etken_fikstur_sema_ve_modelden_gecer():
     belge = _belge("drug_class_ingredient_fixture.json")
-    assert hatalar("drug_class_ingredients", belge) == []
-    SinifEtkenTablosu.model_validate(belge)
+    assert errors("drug_class_ingredients", belge) == []
+    DrugClassIngredientTable.model_validate(belge)
 
 
 def test_kub_fikstur_her_kuralin_kaynagi_dolu():

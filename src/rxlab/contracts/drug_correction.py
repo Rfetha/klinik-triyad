@@ -4,11 +4,11 @@ from datetime import date
 
 from pydantic import Field
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 
-class IlacDuzeltme(Sozlesme):
+class DrugCorrection(Contract):
     """atc ve etkenler DÜZELTİLMİŞ değerlerdir.
 
     ek_atc: ürünün atc'ye ek taşıdığı kodlar (K74: IM etofenamat M01AG + M02AA06).
@@ -24,7 +24,7 @@ class IlacDuzeltme(Sozlesme):
     gerekce: str
 
 
-class IlacDuzeltmeTablosu(Sozlesme):
-    ust: TabloUstVeri
+class DrugCorrectionTable(Contract):
+    ust: TableMeta
     onay_tarihi: date  # kullanıcı onayı (K60)
-    duzeltmeler: list[IlacDuzeltme]
+    duzeltmeler: list[DrugCorrection]

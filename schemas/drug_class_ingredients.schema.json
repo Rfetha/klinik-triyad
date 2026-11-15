@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "Sinif": {
+    "DrugClass": {
       "additionalProperties": false,
       "description": "etkenler: sınıfın üyesi etken adları; atc_onekleri: ATC öneki taşıyan her ilaç üyedir.",
       "properties": {
@@ -28,10 +28,10 @@
         "atc_onekleri",
         "kaynak"
       ],
-      "title": "Sinif",
+      "title": "DrugClass",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -67,18 +67,18 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "siniflar": {
       "additionalProperties": {
-        "$ref": "#/$defs/Sinif"
+        "$ref": "#/$defs/DrugClass"
       },
       "title": "Siniflar",
       "type": "object"
@@ -88,6 +88,6 @@
     "ust",
     "siniflar"
   ],
-  "title": "SinifEtkenTablosu",
+  "title": "DrugClassIngredientTable",
   "type": "object"
 }

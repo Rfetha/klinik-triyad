@@ -12,8 +12,8 @@ from pathlib import Path
 
 import openpyxl
 
-from rxlab.contracts.eucast import EucastTablosu, MicSinir
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.eucast import EucastTable, MicBreakpoint
+from rxlab.contracts.table_meta import TableMeta
 
 KOK = Path(__file__).resolve().parents[3]
 XLSX = KOK / "sources" / "eucast" / "v_16.1_Breakpoint_Tables.xlsx"
@@ -64,7 +64,7 @@ def _durum(s: str, r: str):
     raise ValueError(f"tanınmayan MIC hücresi: {s!r} / {r!r}")
 
 
-def oku(xlsx: Path) -> list[MicSinir]:
+def oku(xlsx: Path) -> list[MicBreakpoint]:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # DrawingML uyarısı: şekiller zaten okunmaz
         kitap = openpyxl.load_workbook(xlsx, rich_text=True)
@@ -88,7 +88,7 @@ def oku(xlsx: Path) -> list[MicSinir]:
             ad = " ".join(ad.split())
             antibiyotik, kapsam = _AD.match(ad).groups()
             cikti.append(
-                MicSinir(
+                MicBreakpoint(
                     sayfa=sayfa.title.strip(), satir=satir, ad=ad,
                     antibiyotik=antibiyotik, kapsam=kapsam.strip(),
                     durum=durum, s_en_fazla=s_sayi, r_den_buyuk=r_sayi,
@@ -98,14 +98,14 @@ def oku(xlsx: Path) -> list[MicSinir]:
     return cikti
 
 
-def tablo_uret(xlsx: Path = XLSX) -> EucastTablosu:
-    ust = TabloUstVeri(
+def tablo_uret(xlsx: Path = XLSX) -> EucastTable:
+    ust = TableMeta(
         tablo="eucast",
         kaynak="EUCAST Breakpoint Tables v16.1 (K46); sources/eucast/KAYNAK.txt",
         kural_surum_tarihi=date(2026, 6, 24),
         gecerlilik_son=None,
     )
-    return EucastTablosu(ust=ust, siniri=oku(xlsx))
+    return EucastTable(ust=ust, siniri=oku(xlsx))
 
 
 def main() -> None:

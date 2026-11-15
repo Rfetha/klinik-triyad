@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "AtcOnerisi": {
+    "AtcSuggestion": {
       "additionalProperties": false,
       "description": "ATC'si 7 karakter olmayan ürün için önerilen tamamlama (K64); onaysız, düzeltme tablosuna yazılmaz.",
       "properties": {
@@ -56,10 +56,10 @@
         "etkenler",
         "durum"
       ],
-      "title": "AtcOnerisi",
+      "title": "AtcSuggestion",
       "type": "object"
     },
-    "Denetim": {
+    "Audit": {
       "additionalProperties": false,
       "description": "Bir etken + ATC çiftinin denetim hükmü ve dayanağı.",
       "properties": {
@@ -106,10 +106,10 @@
         "kanit",
         "who_adi"
       ],
-      "title": "Denetim",
+      "title": "Audit",
       "type": "object"
     },
-    "KubKaniti": {
+    "KubEvidence": {
       "additionalProperties": false,
       "description": "Ürünün KENDİ KÜB'ünün \"Etkin madde\" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır.",
       "properties": {
@@ -155,10 +155,10 @@
       "required": [
         "durum"
       ],
-      "title": "KubKaniti",
+      "title": "KubEvidence",
       "type": "object"
     },
-    "KubSonucu": {
+    "KubResult": {
       "additionalProperties": false,
       "description": "Sınıfı KÜB ile değişen ya da listede yer almayan (tutarlı/denetlenmedi) ürünün KÜB kanıtı.",
       "properties": {
@@ -183,7 +183,7 @@
           "type": "string"
         },
         "kub": {
-          "$ref": "#/$defs/KubKaniti"
+          "$ref": "#/$defs/KubEvidence"
         }
       },
       "required": [
@@ -192,49 +192,10 @@
         "onceki_sinif",
         "kub"
       ],
-      "title": "KubSonucu",
+      "title": "KubResult",
       "type": "object"
     },
-    "TabloUstVeri": {
-      "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
-      "properties": {
-        "tablo": {
-          "title": "Tablo",
-          "type": "string"
-        },
-        "kaynak": {
-          "title": "Kaynak",
-          "type": "string"
-        },
-        "kural_surum_tarihi": {
-          "format": "date",
-          "title": "Kural Surum Tarihi",
-          "type": "string"
-        },
-        "gecerlilik_son": {
-          "anyOf": [
-            {
-              "format": "date",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Gecerlilik Son"
-        }
-      },
-      "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
-      ],
-      "title": "TabloUstVeri",
-      "type": "object"
-    },
-    "UrunDenetimi": {
+    "ProductAudit": {
       "additionalProperties": false,
       "description": "Ürün başına denetim: `ham` ilaclardb etkeni + ATC'si (sayımların kaynağı); `duzeltilmis`\nyalnız onaylı düzeltmesi olan üründe, düzeltilmiş etken + ATC için (KÜB adımı uygulanmaz).",
       "properties": {
@@ -243,12 +204,12 @@
           "type": "integer"
         },
         "ham": {
-          "$ref": "#/$defs/Denetim"
+          "$ref": "#/$defs/Audit"
         },
         "duzeltilmis": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Denetim"
+              "$ref": "#/$defs/Audit"
             },
             {
               "type": "null"
@@ -261,10 +222,10 @@
         "barkod",
         "ham"
       ],
-      "title": "UrunDenetimi",
+      "title": "ProductAudit",
       "type": "object"
     },
-    "UrunSonucu": {
+    "ProductResult": {
       "additionalProperties": false,
       "properties": {
         "barkod": {
@@ -314,7 +275,7 @@
         "kub": {
           "anyOf": [
             {
-              "$ref": "#/$defs/KubKaniti"
+              "$ref": "#/$defs/KubEvidence"
             },
             {
               "type": "null"
@@ -331,14 +292,53 @@
         "who_adi",
         "neden"
       ],
-      "title": "UrunSonucu",
+      "title": "ProductResult",
+      "type": "object"
+    },
+    "TableMeta": {
+      "additionalProperties": false,
+      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "properties": {
+        "tablo": {
+          "title": "Tablo",
+          "type": "string"
+        },
+        "kaynak": {
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "kural_surum_tarihi": {
+          "format": "date",
+          "title": "Kural Surum Tarihi",
+          "type": "string"
+        },
+        "gecerlilik_son": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gecerlilik Son"
+        }
+      },
+      "required": [
+        "tablo",
+        "kaynak",
+        "kural_surum_tarihi",
+        "gecerlilik_son"
+      ],
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "sayim": {
       "additionalProperties": {
@@ -366,14 +366,14 @@
     },
     "tutarsiz": {
       "items": {
-        "$ref": "#/$defs/UrunSonucu"
+        "$ref": "#/$defs/ProductResult"
       },
       "title": "Tutarsiz",
       "type": "array"
     },
     "belirsiz": {
       "items": {
-        "$ref": "#/$defs/UrunSonucu"
+        "$ref": "#/$defs/ProductResult"
       },
       "title": "Belirsiz",
       "type": "array"
@@ -387,14 +387,14 @@
     },
     "denetim_disi": {
       "items": {
-        "$ref": "#/$defs/UrunSonucu"
+        "$ref": "#/$defs/ProductResult"
       },
       "title": "Denetim Disi",
       "type": "array"
     },
     "atc_onerileri": {
       "items": {
-        "$ref": "#/$defs/AtcOnerisi"
+        "$ref": "#/$defs/AtcSuggestion"
       },
       "title": "Atc Onerileri",
       "type": "array"
@@ -420,7 +420,7 @@
     },
     "kub_sonuclari": {
       "items": {
-        "$ref": "#/$defs/KubSonucu"
+        "$ref": "#/$defs/KubResult"
       },
       "title": "Kub Sonuclari",
       "type": "array"
@@ -437,7 +437,7 @@
     },
     "urunler": {
       "items": {
-        "$ref": "#/$defs/UrunDenetimi"
+        "$ref": "#/$defs/ProductAudit"
       },
       "title": "Urunler",
       "type": "array"
@@ -450,6 +450,6 @@
     "tutarsiz",
     "belirsiz"
   ],
-  "title": "IlacTutarlilikTablosu",
+  "title": "DrugConsistencyTable",
   "type": "object"
 }

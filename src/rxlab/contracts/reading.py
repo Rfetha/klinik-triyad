@@ -9,34 +9,34 @@ from typing import Literal
 
 from pydantic import Field
 
-from rxlab.contracts.base import Sozlesme
+from rxlab.contracts.base import Contract
 
 
-class LabSonucu(Sozlesme):
+class LabResult(Contract):
     test: str
     deger: float
     birim: str | None
 
 
-class AntibiyogramSonucu(Sozlesme):
+class AntibiogramResult(Contract):
     antibiyotik: str
     sonuc: Literal["S", "I", "R"] | None
     mic: float | None
 
 
-class KulturSonucu(Sozlesme):
+class CultureResult(Contract):
     etken: str
     numune: str | None
-    antibiyogram: list[AntibiyogramSonucu]
+    antibiyogram: list[AntibiogramResult]
 
 
-class IlacOkumasi(Sozlesme):
+class DrugReading(Contract):
     ad: str
     doz_mg: float | None
     kez_gun: int | None
 
 
-class Okuma(Sozlesme):
+class Reading(Contract):
     yas: int | None
     cinsiyet: Literal["K", "E"] | None
     kilo_kg: float | None
@@ -47,11 +47,11 @@ class Okuma(Sozlesme):
     kreatinin: float | None
     kreatinin_birim: Literal["mg/dL", "µmol/L"] | None
     egfr_yazili: float | None
-    lab: list[LabSonucu]
-    kultur: list[KulturSonucu] | None
+    lab: list[LabResult]
+    kultur: list[CultureResult] | None
     tani: list[str]
     tani_icd10: list[str]
-    ilaclar: list[IlacOkumasi]
+    ilaclar: list[DrugReading]
     hekim_brans: str | None
     recete_tarihi: date | None
     gebelik_hafta: int | None = None

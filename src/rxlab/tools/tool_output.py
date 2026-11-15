@@ -1,7 +1,7 @@
 """Araç katmanının tek giriş noktası: okuma → araç çıktısı (K26: karar yok)."""
 
-from rxlab.contracts.reading import Okuma
-from rxlab.contracts.tool_output import AracCiktisi
+from rxlab.contracts.reading import Reading
+from rxlab.contracts.tool_output import ToolOutput
 from rxlab.tools import rule_checks as ke
 from rxlab.tools.antibiogram_engine import antibiyogram_bulgulari
 from rxlab.tools.identity import KimlikCozucu
@@ -11,7 +11,7 @@ from rxlab.tools.scope import kapsam_bulgulari
 from rxlab.tools.score_engine import skor_bulgulari
 
 
-def calistir(okuma: Okuma, taban: KuralTabani) -> AracCiktisi:
+def calistir(okuma: Reading, taban: KuralTabani) -> ToolOutput:
     """Saf ve deterministik. Sıra: KAPSAM, KIMLIK, BOBREK, LAB, MUKERRER, ETKILESIM, GEBELIK,
     ALERJI, ANTIBIYOGRAM, EK4D, EK4E, SKOR."""
     cozucu = KimlikCozucu(taban)
@@ -33,7 +33,7 @@ def calistir(okuma: Okuma, taban: KuralTabani) -> AracCiktisi:
         *ke.ek4e_bulgulari(taban, okuma, cozumler),
         *skor_b,
     ]
-    return AracCiktisi(
+    return ToolOutput(
         ilaclar=[c.kimlik for c in cozumler],
         bobrek=bobrek_olcusu(aralik),
         lab_isaretleri=ke.lab_isaretleri(taban, okuma),

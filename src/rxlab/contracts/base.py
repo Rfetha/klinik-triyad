@@ -3,7 +3,7 @@
 from pydantic import BaseModel, ConfigDict
 
 
-class Sozlesme(BaseModel):
+class Contract(BaseModel):
     """Bilinmeyen alanı reddeder (şemada additionalProperties: false) ve değiştirilemez."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)

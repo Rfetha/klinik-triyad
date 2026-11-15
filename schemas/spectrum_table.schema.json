@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "EtkenSpektrumu": {
+    "OrganismSpectrum": {
       "additionalProperties": false,
       "description": "sira: dardan genişe etken madde adları (normalize_ad biçimi). Listede olmayan ilaç karşılaştırılmaz.",
       "properties": {
@@ -25,10 +25,10 @@
         "sira",
         "kaynak"
       ],
-      "title": "EtkenSpektrumu",
+      "title": "OrganismSpectrum",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -64,18 +64,18 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "etkenler": {
       "items": {
-        "$ref": "#/$defs/EtkenSpektrumu"
+        "$ref": "#/$defs/OrganismSpectrum"
       },
       "title": "Etkenler",
       "type": "array"
@@ -85,6 +85,6 @@
     "ust",
     "etkenler"
   ],
-  "title": "SpektrumTablosu",
+  "title": "SpectrumTable",
   "type": "object"
 }

@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "SinifSatiri": {
+    "DrugClassRow": {
       "additionalProperties": false,
       "description": "Otomatik eşleşmeyen (ya da otomatiği geçersiz kılınan) bir EK-4/D yaprağının elle eşlemesi.",
       "properties": {
@@ -34,10 +34,10 @@
         "atc_onekleri",
         "gerekce"
       ],
-      "title": "SinifSatiri",
+      "title": "DrugClassRow",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -73,7 +73,7 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
@@ -81,7 +81,7 @@
   "description": "Elle sınıf eşlemesi; onay_tarihi None iken taslaktır, kullanıcı onayı bekler.",
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "onay_tarihi": {
       "anyOf": [
@@ -97,7 +97,7 @@
     },
     "satirlar": {
       "additionalProperties": {
-        "$ref": "#/$defs/SinifSatiri"
+        "$ref": "#/$defs/DrugClassRow"
       },
       "title": "Satirlar",
       "type": "object"
@@ -108,6 +108,6 @@
     "onay_tarihi",
     "satirlar"
   ],
-  "title": "SinifEslemeTaslagi",
+  "title": "DrugClassMappingDraft",
   "type": "object"
 }

@@ -3,16 +3,16 @@ import time
 
 import pytest
 
-from rxlab.contracts.enums import Eylem, KararEtiketi, KontrolTuru
-from rxlab.contracts.tool_output import Bulgu
+from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction
+from rxlab.contracts.tool_output import Finding
 from rxlab.verifier import EYLEM_ETIKET, ONCELIK, karar_ver, tehlikeli_hata_mi
 from rxlab.verifier.verifier import _kademe
 
-E, K, T = Eylem, KararEtiketi, KontrolTuru
+E, K, T = FindingAction, DecisionLabel, CheckType
 
 
 def bulgu(kontrol, eylemler, eksik=()):
-    return Bulgu(
+    return Finding(
         kontrol=kontrol,
         ilaclar=["x"],
         kural="k",
@@ -23,7 +23,7 @@ def bulgu(kontrol, eylemler, eksik=()):
 
 
 def test_eylem_etiket_her_eylem_icin_tek_eslesme_var():
-    assert set(EYLEM_ETIKET) == set(Eylem)
+    assert set(EYLEM_ETIKET) == set(FindingAction)
 
 
 def test_oncelik_k59_sirasi_sabittir():
@@ -194,7 +194,7 @@ def test_tehlikeli_hata_mi_yalniz_kapsam_disi_bulgusu_varsa_hhr_yok():
 
 
 # --- doğrusal hesap = kartezyen tanım (düzeltme turu 1) ---
-_KUMELER = [[e] for e in Eylem] + [
+_KUMELER = [[e] for e in FindingAction] + [
     [E.KONTRENDIKASYON, E.UYGUN],
     [E.DOZ_SINIRI, E.UYAR],
     [E.KURAL_EKSIK, E.UYGUN],

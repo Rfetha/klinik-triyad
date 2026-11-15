@@ -1,6 +1,6 @@
 import pytest
 
-from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.contracts.enums import CheckType, FindingAction
 from rxlab.tools.identity import KimlikCozucu
 from rxlab.tools.invariance import BobrekAraliklari, bobrek_araliklari
 from rxlab.tools.rule_checks import bobrek_bulgulari
@@ -24,8 +24,8 @@ def test_bobrek_bulgulari_t2_satir_1_egfr_25_metformin_kontrendikasyon(
     )
     (b,) = _bobrek(taban, o)
     assert (b.kontrol, b.eylem_kumesi, b.eksik_alanlar) == (
-        KontrolTuru.BOBREK,
-        [Eylem.KONTRENDIKASYON],
+        CheckType.BOBREK,
+        [FindingAction.KONTRENDIKASYON],
         [],
     )
     assert "KÜB" in b.kaynak or "altin.json" in b.kaynak
@@ -39,7 +39,7 @@ def test_bobrek_bulgulari_t2_satir_2_egfr_40_doz_2000_doz_siniri(taban, okuma_ya
         kreatinin=1.8,
         kreatinin_birim="mg/dL",
     )
-    assert _bobrek(taban, o)[0].eylem_kumesi == [Eylem.DOZ_SINIRI]
+    assert _bobrek(taban, o)[0].eylem_kumesi == [FindingAction.DOZ_SINIRI]
 
 
 def test_bobrek_bulgulari_t2_satir_2_ayni_vaka_doz_1000_uygun(taban, okuma_yap):
@@ -50,14 +50,14 @@ def test_bobrek_bulgulari_t2_satir_2_ayni_vaka_doz_1000_uygun(taban, okuma_yap):
         kreatinin=1.8,
         kreatinin_birim="mg/dL",
     )
-    assert _bobrek(taban, o)[0].eylem_kumesi == [Eylem.UYGUN]
+    assert _bobrek(taban, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_bobrek_bulgulari_t2_satir_3_bobrek_normal_banda_girmez_uygun_k21(
     taban, okuma_yap
 ):
     o = okuma_yap([("Glifor", 1000, 2)], bobrek_normal_yazili=True)
-    assert _bobrek(taban, o)[0].eylem_kumesi == [Eylem.UYGUN]
+    assert _bobrek(taban, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_bobrek_bulgulari_t2_satir_4_neurontin_yas_ve_guc_yok_hep_ayni_karar(
@@ -67,7 +67,7 @@ def test_bobrek_bulgulari_t2_satir_4_neurontin_yas_ve_guc_yok_hep_ayni_karar(
         [("Neurontin", None, 1)], cinsiyet="E", kreatinin=0.7, kreatinin_birim="mg/dL"
     )
     (b,) = _bobrek(taban, o)
-    assert b.eylem_kumesi == [Eylem.UYGUN] and b.eksik_alanlar == []
+    assert b.eylem_kumesi == [FindingAction.UYGUN] and b.eksik_alanlar == []
 
 
 def test_bobrek_bulgulari_t2_satir_5_kilo_yok_belirsiz_kume_kilo_eksik(
@@ -84,8 +84,8 @@ def test_bobrek_bulgulari_t2_satir_5_kilo_yok_belirsiz_kume_kilo_eksik(
         taban, o
     )  # CrCl 23,7-71,1; 900 mg/gün: [15,30) 600 aşılır, [30,50) 900 aşılmaz
     assert set(b.eylem_kumesi) == {
-        Eylem.DOZ_SINIRI,
-        Eylem.UYGUN,
+        FindingAction.DOZ_SINIRI,
+        FindingAction.UYGUN,
     } and b.eksik_alanlar == ["kilo_kg"]
 
 
@@ -99,7 +99,7 @@ def test_bobrek_bulgulari_t2_satir_5_bant_asilmiyorsa_o_bandin_karari_k9(
         kreatinin=1.5,
         kreatinin_birim="mg/dL",
     )
-    assert _bobrek(taban, o)[0].eylem_kumesi == [Eylem.UYGUN]
+    assert _bobrek(taban, o)[0].eylem_kumesi == [FindingAction.UYGUN]
 
 
 def test_bobrek_bulgulari_egfr_kurali_kilo_yok_kilo_eksik_sayilmaz(taban, okuma_yap):
@@ -118,7 +118,7 @@ def test_bobrek_bulgulari_cinsiyet_yok_iki_aday_ayri_degerlendirilir(taban, okum
         None, ((25.0, 25.0), (80.0, 80.0)), ((25.0, 25.0), (80.0, 80.0)), ("cinsiyet",)
     )
     (b,) = _bobrek(taban, o, a)
-    assert set(b.eylem_kumesi) == {Eylem.KONTRENDIKASYON, Eylem.UYGUN}
+    assert set(b.eylem_kumesi) == {FindingAction.KONTRENDIKASYON, FindingAction.UYGUN}
     assert b.eksik_alanlar == ["cinsiyet"]
 
 
@@ -130,7 +130,7 @@ def test_bobrek_bulgulari_kub_kurali_olmayan_ilac_kural_eksik_k7(taban, okuma_ya
         kreatinin=1.0,
         kreatinin_birim="mg/dL",
     )
-    assert [b.eylem_kumesi for b in _bobrek(taban, o)] == [[Eylem.KURAL_EKSIK]]
+    assert [b.eylem_kumesi for b in _bobrek(taban, o)] == [[FindingAction.KURAL_EKSIK]]
 
 
 def test_bobrek_bulgulari_bantsiz_kural_normal_maks_asimi_doz_siniri_d8(
@@ -143,7 +143,7 @@ def test_bobrek_bulgulari_bantsiz_kural_normal_maks_asimi_doz_siniri_d8(
         kreatinin=1.0,
         kreatinin_birim="mg/dL",
     )
-    assert _bobrek(taban, o)[0].eylem_kumesi == [Eylem.DOZ_SINIRI]  # 600 > 400
+    assert _bobrek(taban, o)[0].eylem_kumesi == [FindingAction.DOZ_SINIRI]  # 600 > 400
 
 
 def test_bobrek_bulgulari_bandin_kapsamadigi_bolge_normal_maks_asimi_doz_siniri_d8(
@@ -157,7 +157,7 @@ def test_bobrek_bulgulari_bandin_kapsamadigi_bolge_normal_maks_asimi_doz_siniri_
         kreatinin_birim="mg/dL",
     )
     assert _bobrek(taban, o)[0].eylem_kumesi == [
-        Eylem.DOZ_SINIRI
+        FindingAction.DOZ_SINIRI
     ]  # eGFR >60 boşluk; 4000 > 3000
 
 
@@ -166,7 +166,7 @@ def test_bobrek_bulgulari_ust_sinir_dahil_degil_30_tam_ikinci_banda_girer(
 ):
     a = BobrekAraliklari(None, ((30.0, 30.0),), ((30.0, 30.0),), ())
     assert _bobrek(taban, okuma_yap([("Glifor", 1000, 1)]), a)[0].eylem_kumesi == [
-        Eylem.UYGUN
+        FindingAction.UYGUN
     ]
 
 
@@ -175,7 +175,7 @@ def test_bobrek_bulgulari_metformin_sinir_degeri_yarim_acik(taban, okuma_yap, eg
     a = BobrekAraliklari(None, ((egfr, egfr),), ((egfr, egfr),), ())
     (b,) = _bobrek(taban, okuma_yap([("Glifor", 1000, 2)]), a)
     assert b.eylem_kumesi == (
-        [Eylem.KONTRENDIKASYON] if egfr < 30 else [Eylem.DOZ_SINIRI]
+        [FindingAction.KONTRENDIKASYON] if egfr < 30 else [FindingAction.DOZ_SINIRI]
     )
 
 

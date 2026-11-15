@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "Bant": {
+    "Band": {
       "additionalProperties": false,
       "description": "Yarı açık ölçü aralığı [alt, ust) ve o aralıktaki eylem; None sınırsız demektir.",
       "properties": {
@@ -55,10 +55,10 @@
         "ust",
         "eylem"
       ],
-      "title": "Bant",
+      "title": "Band",
       "type": "object"
     },
-    "EtkilesimKurali": {
+    "InteractionRule": {
       "additionalProperties": false,
       "description": "ile: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35).",
       "properties": {
@@ -85,10 +85,10 @@
         "eylem",
         "kaynak"
       ],
-      "title": "EtkilesimKurali",
+      "title": "InteractionRule",
       "type": "object"
     },
-    "KubKurali": {
+    "KubRule": {
       "additionalProperties": false,
       "properties": {
         "etken": {
@@ -110,7 +110,7 @@
         "olcu": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Olcu"
+              "$ref": "#/$defs/RenalMeasure"
             },
             {
               "type": "null"
@@ -119,7 +119,7 @@
         },
         "bantlar": {
           "items": {
-            "$ref": "#/$defs/Bant"
+            "$ref": "#/$defs/Band"
           },
           "title": "Bantlar",
           "type": "array"
@@ -162,7 +162,7 @@
         },
         "lab": {
           "items": {
-            "$ref": "#/$defs/LabKurali"
+            "$ref": "#/$defs/LabRule"
           },
           "title": "Lab",
           "type": "array"
@@ -191,7 +191,7 @@
         },
         "etkilesim": {
           "items": {
-            "$ref": "#/$defs/EtkilesimKurali"
+            "$ref": "#/$defs/InteractionRule"
           },
           "title": "Etkilesim",
           "type": "array"
@@ -223,10 +223,10 @@
         "kaynak",
         "cakisma"
       ],
-      "title": "KubKurali",
+      "title": "KubRule",
       "type": "object"
     },
-    "LabKurali": {
+    "LabRule": {
       "additionalProperties": false,
       "description": "KÜB'deki sayısal lab koşulu (K38); usn_kati ise sınırlar ÜSN katıdır (ör. ALT > 3 × ÜSN).",
       "properties": {
@@ -291,20 +291,20 @@
         "eylem",
         "olcu"
       ],
-      "title": "LabKurali",
+      "title": "LabRule",
       "type": "object"
     },
-    "Olcu": {
+    "RenalMeasure": {
       "description": "KÜB'ün böbrek kademesinde istediği ölçü (K9).",
       "enum": [
         "GFR",
         "CrCl",
         "SCr"
       ],
-      "title": "Olcu",
+      "title": "RenalMeasure",
       "type": "string"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -340,7 +340,7 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
@@ -348,11 +348,11 @@
   "description": "Bir KÜB kural dosyası: üst veri + etken başına bir kural (en güncel KÜB esas, K8).",
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "kurallar": {
       "items": {
-        "$ref": "#/$defs/KubKurali"
+        "$ref": "#/$defs/KubRule"
       },
       "title": "Kurallar",
       "type": "array"
@@ -362,6 +362,6 @@
     "ust",
     "kurallar"
   ],
-  "title": "KubTablosu",
+  "title": "KubTable",
   "type": "object"
 }

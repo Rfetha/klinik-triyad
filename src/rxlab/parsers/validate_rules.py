@@ -1,33 +1,33 @@
 """rules/*.json dosyalarını schemas/ altındaki şemalarla doğrular (pano 1.1.l).
 
 Kullanım: uv run python -m rxlab.parsers.validate_rules [kural_dizini]
-Eşleme: rules/<ad>.json -> şema <ad> (SEMALAR anahtarı). Hata varsa çıkış kodu 1.
+Eşleme: rules/<ad>.json -> şema <ad> (SCHEMAS anahtarı). Hata varsa çıkış kodu 1.
 """
 
 import json
 import sys
 from pathlib import Path
 
-from rxlab.contracts.generate_schemas import SEMALAR
-from rxlab.contracts.validate import hatalar
+from rxlab.contracts.generate_schemas import SCHEMAS
+from rxlab.contracts.validate import errors
 
 KURAL_DIZINI = Path(__file__).resolve().parents[3] / "rules"
 
 # Why: elle hazırlanmış girdi tabloları; ayrıştırıcı çıktısı değil, şeması yok.
 # ek4e_manual.json'un şekli ek4e şemasından farklıdır (kurallar/yapilandirildi sarmalı).
-# drug_kub_mismatch_approved.json pydantic modeliyle (KubFarkliElleTablosu) yüklenirken doğrulanır.
+# drug_kub_mismatch_approved.json pydantic modeliyle (KubMismatchManualTable) yüklenirken doğrulanır.
 # Açıkça raporlanır (ATLA), sessizce geçilmez.
 SEMASIZ_GIRDILER = frozenset({"atc_ingredient_manual", "ek4e_manual", "drug_kub_mismatch_approved"})
 
 
 def dosya_hatalari(dosya: Path) -> list[str]:
-    if dosya.stem not in SEMALAR:
+    if dosya.stem not in SCHEMAS:
         return ["şeması olmayan kural dosyası"]
     try:
         belge = json.loads(dosya.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError) as hata:
         return [f"okunamadı: {hata}"]
-    return hatalar(dosya.stem, belge)
+    return errors(dosya.stem, belge)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     ok = atla = kotu = 0
     for dosya in dosyalar:
-        if dosya.stem in SEMASIZ_GIRDILER and dosya.stem in SEMALAR:
+        if dosya.stem in SEMASIZ_GIRDILER and dosya.stem in SCHEMAS:
             kotu += 1
             print(f"HATA {dosya.name}\n  istisna eskidi: şeması artık var")
         elif dosya.stem in SEMASIZ_GIRDILER:

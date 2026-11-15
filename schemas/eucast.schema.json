@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "MicSinir": {
+    "MicBreakpoint": {
       "additionalProperties": false,
       "description": "Tablodaki bir satır. sayfa+satir xlsx'te hücreyi bulur (S ≤ B, R > C sütunu).\n\ndurum: sayisal = temiz sayı; parantez = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;\nie = yetersiz kanıt; not = sınır dipnotta; yok = \"-\", NA ya da IP.",
       "properties": {
@@ -88,10 +88,10 @@
         "s_dipnot",
         "r_dipnot"
       ],
-      "title": "MicSinir",
+      "title": "MicBreakpoint",
       "type": "object"
     },
-    "TabloUstVeri": {
+    "TableMeta": {
       "additionalProperties": false,
       "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
       "properties": {
@@ -127,18 +127,18 @@
         "kural_surum_tarihi",
         "gecerlilik_son"
       ],
-      "title": "TabloUstVeri",
+      "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "ust": {
-      "$ref": "#/$defs/TabloUstVeri"
+      "$ref": "#/$defs/TableMeta"
     },
     "siniri": {
       "items": {
-        "$ref": "#/$defs/MicSinir"
+        "$ref": "#/$defs/MicBreakpoint"
       },
       "title": "Siniri",
       "type": "array"
@@ -148,6 +148,6 @@
     "ust",
     "siniri"
   ],
-  "title": "EucastTablosu",
+  "title": "EucastTable",
   "type": "object"
 }

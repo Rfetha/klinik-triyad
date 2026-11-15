@@ -3,9 +3,9 @@ import time
 
 import pytest
 
-from rxlab.contracts.enums import KontrolTuru
-from rxlab.contracts.reading import LabSonucu
-from rxlab.contracts.validate import hatalar
+from rxlab.contracts.enums import CheckType
+from rxlab.contracts.reading import LabResult
+from rxlab.contracts.validate import errors
 from rxlab.tools.tool_output import calistir
 from tests.tools.conftest import KOK
 
@@ -14,24 +14,24 @@ OGELER = {
     "egfr_crcl": lambda c: c.bobrek.egfr is not None and c.bobrek.crcl is not None,
     "gunluk_doz": lambda c: all(i.gunluk_doz_mg is not None for i in c.ilaclar),
     "kub_bantlari_ve_kaynagi": lambda c: any(
-        b.kontrol is KontrolTuru.BOBREK and b.kaynak for b in c.bulgular
+        b.kontrol is CheckType.BOBREK and b.kaynak for b in c.bulgular
     ),
     "ozarda_isaretleri": lambda c: len(c.lab_isaretleri) >= 1,
     "etkilesen_ciftler": lambda c: any(
-        b.kontrol is KontrolTuru.ETKILESIM for b in c.bulgular
+        b.kontrol is CheckType.ETKILESIM for b in c.bulgular
     ),
     "mukerrer_sinif": lambda c: any(
-        b.kontrol is KontrolTuru.MUKERRER for b in c.bulgular
+        b.kontrol is CheckType.MUKERRER for b in c.bulgular
     ),
     "gebelik_asiri_duyarlilik": lambda c: any(
-        b.kontrol in (KontrolTuru.GEBELIK, KontrolTuru.ALERJI) for b in c.bulgular
+        b.kontrol in (CheckType.GEBELIK, CheckType.ALERJI) for b in c.bulgular
     ),
     "risk_skorlari": lambda c: len(c.skorlar) >= 1,
     "ek4d_dugum_sonucu": lambda c: any(
-        b.kontrol is KontrolTuru.EK4D for b in c.bulgular
+        b.kontrol is CheckType.EK4D for b in c.bulgular
     ),
     "ek4e_yetki_kosulu": lambda c: any(
-        b.kontrol is KontrolTuru.EK4E for b in c.bulgular
+        b.kontrol is CheckType.EK4E for b in c.bulgular
     ),
     "kural_surum_tarihi": lambda c: len(c.kural_surumleri) >= 5,
 }
@@ -50,7 +50,7 @@ def _vaka(okuma_yap):
         yas=72, cinsiyet="E", kreatinin=1.8, kreatinin_birim="mg/dL",
         kilo_kg=80, tani=["HT", "AF"], tani_icd10=["I10", "I48"],
         alerjiler=["varfarin"], hekim_brans="Dahiliye",
-        lab=[LabSonucu(test="K", deger=5.9, birim="mmol/L")],
+        lab=[LabResult(test="K", deger=5.9, birim="mmol/L")],
     )  # fmt: skip
 
 
@@ -60,7 +60,7 @@ def cikti(taban, okuma_yap):
 
 
 def test_calistir_cikti_sema_gecer(cikti):
-    assert hatalar("tool_output", cikti.model_dump(mode="json")) == []
+    assert errors("tool_output", cikti.model_dump(mode="json")) == []
 
 
 @pytest.mark.parametrize("ad", [a for a in OGELER if a != "ek4e_yetki_kosulu"])
@@ -72,16 +72,16 @@ def test_calistir_ek4e_ogesi_sentetik_satirla_dolar(taban, okuma_yap):
     from dataclasses import replace
     from datetime import date
 
-    from rxlab.contracts.ek4e import Ek4eSatiri, Ek4eTablosu
+    from rxlab.contracts.ek4e import Ek4eRow, Ek4eTable
 
     # SENTETİK satır (3.6 ile aynı gerekçe): gerçek tabloda glifor için saf branş satırı yok
-    satir = Ek4eSatiri(
+    satir = Ek4eRow(
         sira=0, bolum="sentetik", no="S1", ilac="Metformin", ham_kural="x", kural="x",
         gecerli=True, kodlar=[], branslar=["endokrinoloji"], rapor_gerekli=None,
         ek_kosul=None, serbest_metin=True, devret=False, yapilandirildi=date(2026, 11, 14),
     )  # fmt: skip
     t = replace(
-        taban, ek4e=Ek4eTablosu(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=[satir])
+        taban, ek4e=Ek4eTable(ust=taban.ek4e.ust, kod_tanimlari={}, satirlar=[satir])
     )
     assert OGELER["ek4e_yetki_kosulu"](calistir(_vaka(okuma_yap), t))
 

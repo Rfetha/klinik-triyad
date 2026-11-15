@@ -2,11 +2,11 @@
 
 from pydantic import model_validator
 
-from rxlab.contracts.base import Sozlesme
-from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.contracts.base import Contract
+from rxlab.contracts.table_meta import TableMeta
 
 
-class EtkenSpektrumu(Sozlesme):
+class OrganismSpectrum(Contract):
     """sira: dardan genişe etken madde adları (normalize_ad biçimi). Listede olmayan ilaç karşılaştırılmaz."""
 
     etken: str
@@ -14,17 +14,17 @@ class EtkenSpektrumu(Sozlesme):
     kaynak: str
 
     @model_validator(mode="after")
-    def _tekrarsiz(self):
+    def _no_duplicates(self):
         if len(set(self.sira)) != len(self.sira):
             raise ValueError(f"{self.etken}: sira'da tekrar var")
         return self
 
 
-class SpektrumTablosu(Sozlesme):
-    ust: TabloUstVeri
-    etkenler: list[EtkenSpektrumu]
+class SpectrumTable(Contract):
+    ust: TableMeta
+    etkenler: list[OrganismSpectrum]
 
-    def daha_dar(self, etken: str, ilac: str) -> list[str]:
+    def narrower(self, etken: str, ilac: str) -> list[str]:
         """`ilac`tan daha dar spektrumlu, sıralamada bilinen ilaçlar (dar → geniş)."""
         for e in self.etkenler:
             if e.etken == etken and ilac in e.sira:

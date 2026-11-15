@@ -7,7 +7,7 @@ WHO'da 5. düzeyi olmayan 4./5. düzey kodlar (A02AH, B03AC...) eksik değildir:
 
 import re
 
-from rxlab.contracts.drug_consistency import AtcOnerisi
+from rxlab.contracts.drug_consistency import AtcSuggestion
 from rxlab.parsers.drug_consistency import (
     ILAC_OLMAYAN_ATC_ONEKI,
     _tek_madde,
@@ -43,7 +43,7 @@ def _durum(
 
 def atc_tamamla(
     kimlik: dict, adlar: dict[str, str], grup_adlari: dict[str, str] | None = None
-) -> list[AtcOnerisi]:
+) -> list[AtcSuggestion]:
     """`grup_adlari`: WHO'da 4./5. düzeyde sonlanan geçerli kod → grup adı (tamamlanması gerekmez)."""
     grup_adlari = grup_adlari or {}
     sonuc = []
@@ -52,7 +52,7 @@ def atc_tamamla(
             continue
         durum, kodlar = _durum(u, adlar, grup_adlari)
         sonuc.append(
-            AtcOnerisi(
+            AtcSuggestion(
                 barkod=u["barkod"],
                 ad=u["ad"],
                 atc=u["atc"],
