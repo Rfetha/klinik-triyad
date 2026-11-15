@@ -5,7 +5,7 @@ from rxlab.sozlesme.ilac_tutarlilik import KubFarkliElleTablosu
 YOL = Path(__file__).resolve().parents[2] / "kural" / "ilac_kub_farkli_elle.json"
 ONAY_K77 = "kullanıcı onayı 2026-11-15"
 ONAY_K81 = "kullanıcı onayı 2026-11-15 (K81)"
-# K81: sınıflanmamış 12 üründen 11'i; AYRA 8 (KÜB başka ürüne ait) yazılmaz
+# K81: sınıflanmamış 12 üründen 11'i; AYRA 8 (KÜB başka ürüne ait) K84'te yazıldı
 K81 = {
     8699642351155, 8683498449029,  # OROFEN %5 KREM
     8699715771927,  # KOPAQ
@@ -15,6 +15,7 @@ K81 = {
     8699516092863,  # TARBETAX
 }  # fmt: skip
 AYRA_8 = 8699536011424
+ONAY_K84 = "kullanıcı onayı 2026-11-15 (K84)"
 # (c) sayılıp etken düzeltmesine alınan 3 ürün: BEPANTHEN PLUS, CONTRACTUBEX, PROCTO-GLYVENOL
 K77_DISI = (8699546355174, 8699708340475, 8699559330014)
 
@@ -25,10 +26,14 @@ def test_ilac_kub_farkli_elle_kural_dosyasi_modelle_yuklenir_ve_onaylidir():
     assert tablo.onay == "onaylandi"
     assert "K73" in tablo.ust.kaynak and "K75" in tablo.ust.kaynak
     assert "bekliyor" not in tablo.ust.kaynak
-    assert len(barkodlar) == len(set(barkodlar)) == 172 + 452 + len(K81)
+    assert len(barkodlar) == len(set(barkodlar)) == 172 + 452 + len(K81) + 1
     assert "K77" in tablo.ust.kaynak
     k77 = [
-        k for k in tablo.kararlar if ONAY_K77 in k.gerekce and ONAY_K81 not in k.gerekce
+        k
+        for k in tablo.kararlar
+        if ONAY_K77 in k.gerekce
+        and ONAY_K81 not in k.gerekce
+        and ONAY_K84 not in k.gerekce
     ]
     assert len(k77) == 452
     assert all(k.sinif != "gercek_etken_hatasi" for k in k77)
@@ -40,11 +45,19 @@ def test_ilac_kub_farkli_elle_kural_dosyasi_modelle_yuklenir_ve_onaylidir():
     )
 
 
-def test_ilac_kub_farkli_elle_k81_11_kayit_onay_izli_ayra_8_yok():
+def test_ilac_kub_farkli_elle_k84_ayra_8_onay_izli_gercek_hata_degil():
+    tablo = KubFarkliElleTablosu.model_validate_json(YOL.read_text(encoding="utf-8"))
+    ayra = [k for k in tablo.kararlar if k.barkod == AYRA_8]
+    assert len(ayra) == 1
+    assert ayra[0].sinif == "ayristirici_hatasi"
+    assert ONAY_K84 in ayra[0].gerekce and "AYRA PLUS" in ayra[0].gerekce
+    assert "K84" in tablo.ust.kaynak
+
+
+def test_ilac_kub_farkli_elle_k81_11_kayit_onay_izli():
     tablo = KubFarkliElleTablosu.model_validate_json(YOL.read_text(encoding="utf-8"))
     k81 = {k.barkod: k for k in tablo.kararlar if ONAY_K81 in k.gerekce}
     assert k81.keys() == K81 and len(K81) == 11
-    assert AYRA_8 not in {k.barkod for k in tablo.kararlar}
     assert "K81" in tablo.ust.kaynak
     assert all(k.sinif != "gercek_etken_hatasi" for k in k81.values())
     assert k81[8699516092863].sinif == "normallestirme"
