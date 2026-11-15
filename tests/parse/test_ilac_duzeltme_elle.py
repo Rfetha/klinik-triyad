@@ -12,6 +12,13 @@ KURAL = Path(__file__).resolve().parents[2] / "kural"
 ONAY = "kullanıcı onayı 2026-11-14 (K73)"
 ONAY_K74 = "kullanıcı onayı 2026-11-14 (K74)"
 ONAY_K75 = "kullanıcı onayı 2026-11-14 (K75)"
+ONAY_K77 = "kullanıcı onayı 2026-11-15"
+AYRA_8 = 8699536011424  # KÜB başka ürüne ait: düzeltmeye yazılmaz
+K77_SUPHELI = {
+    8699546355174: ["dekspantenol", "klorheksidin"],  # BEPANTHEN PLUS
+    8699708340475: ["heparin", "allantoin", "soğan özütü"],  # CONTRACTUBEX
+    8699559330014: ["lidokain", "tribenosid"],  # PROCTO-GLYVENOL
+}
 NEOVEN = 8699717150126
 ASPIRIN_500 = 8699546010011
 BIOFLEKS_DEKSTRAN = {8699788694178, 8699788698220}
@@ -72,6 +79,16 @@ def _gercek_etken_hatalari():
     return [k for k in elle.kararlar if k.sinif == "gercek_etken_hatasi"]
 
 
+def test_ilac_duzeltme_elle_k77_65_kayit_kub_alintili_atc_ayni_ayra_yok():
+    kimlik = _kimlik()
+    k77 = {d.barkod: d for d in _duzeltme().duzeltmeler if ONAY_K77 in d.gerekce}
+    assert len(k77) == 65 and len(_duzeltme().duzeltmeler) == 297 + 65
+    assert AYRA_8 not in {d.barkod for d in _duzeltme().duzeltmeler}
+    assert not any("bekliyor" in d.gerekce for d in k77.values())
+    assert all(".txt" in d.gerekce and d.atc == kimlik[b]["atc"] for b, d in k77.items())
+    assert {b: k77[b].etkenler for b in K77_SUPHELI} == K77_SUPHELI
+
+
 def test_ilac_duzeltme_elle_onay_tarihi_ve_barkod_tekil():
     t = _duzeltme()
     barkodlar = [d.barkod for d in t.duzeltmeler]
@@ -82,7 +99,10 @@ def test_ilac_duzeltme_elle_onay_tarihi_ve_barkod_tekil():
 def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_onayi_tasir_norogrizovim_yok():
     t = _duzeltme()
     assert all(
-        ONAY in d.gerekce or ONAY_K74 in d.gerekce or ONAY_K75 in d.gerekce
+        ONAY in d.gerekce
+        or ONAY_K74 in d.gerekce
+        or ONAY_K75 in d.gerekce
+        or ONAY_K77 in d.gerekce
         for d in t.duzeltmeler
     )
     assert NOROGRIZOVIM not in {d.barkod for d in t.duzeltmeler}
