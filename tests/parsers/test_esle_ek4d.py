@@ -1,22 +1,22 @@
 from datetime import date
 
-from rxlab.parse.esle_ek4d import (
+from rxlab.contracts.drug_correction import IlacDuzeltmeTablosu
+from rxlab.contracts.drug_identity_raw import IlacKimlikTablosu, Urun
+from rxlab.contracts.ek4d import Dugum, Ek4dTablosu
+from rxlab.contracts.ek4d_atc import (
+    Ek4dAtcTablosu,
+    Ek4dEslesmeyenTablosu,
+    SinifEslemeTaslagi,
+    SinifSatiri,
+)
+from rxlab.contracts.table_meta import TabloUstVeri
+from rxlab.parsers.match_ek4d import (
     KOK,
     esle,
     etken_esle,
     etken_indeksi,
     ilac_yapraklari,
 )
-from rxlab.sozlesme.ek4d import Dugum, Ek4dTablosu
-from rxlab.sozlesme.ek4d_atc import (
-    Ek4dAtcTablosu,
-    Ek4dEslesmeyenTablosu,
-    SinifEslemeTaslagi,
-    SinifSatiri,
-)
-from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltmeTablosu
-from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu, Urun
-from rxlab.sozlesme.kural_tablo import TabloUstVeri
 
 KURAL = KOK / "rules"
 UST = TabloUstVeri(

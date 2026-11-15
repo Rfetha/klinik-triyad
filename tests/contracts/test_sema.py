@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from rxlab.sozlesme.dogrula import hatalar, main
-from rxlab.sozlesme.sema_uret import SEMA_DIZINI, SEMALAR, sema_metni
+from rxlab.contracts.generate_schemas import SEMA_DIZINI, SEMALAR, sema_metni
+from rxlab.contracts.validate import hatalar, main
 
 ORNEK_DOSYALARI = sorted((SEMA_DIZINI / "examples").glob("*.json"))
 

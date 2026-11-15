@@ -10,11 +10,11 @@ from datetime import date
 
 import pytest
 
-from rxlab.arac.antibiyogram_engine import antibiyogram_bulgulari
-from rxlab.arac.arac_cikti import calistir
-from rxlab.dogrulayici import karar_ver
-from rxlab.sozlesme.etiketler import Eylem, KararEtiketi, KontrolTuru
-from rxlab.sozlesme.okuma import AntibiyogramSonucu, KulturSonucu
+from rxlab.contracts.enums import Eylem, KararEtiketi, KontrolTuru
+from rxlab.contracts.reading import AntibiyogramSonucu, KulturSonucu
+from rxlab.tools.antibiogram_engine import antibiyogram_bulgulari
+from rxlab.tools.tool_output import calistir
+from rxlab.verifier import karar_ver
 
 CIPRO = ("Siprofloksasin", 500, 2)
 NITRO = ("Nitrofurantoin", 100, 2)
@@ -41,7 +41,7 @@ def _calistir_motor(taban, okuma_yap, ilaclar, kultur):
 
 
 def _cozumler(taban, okuma):
-    from rxlab.arac.kimlik import KimlikCozucu
+    from rxlab.tools.identity import KimlikCozucu
 
     cozucu = KimlikCozucu(taban)
     return [cozucu.coz(i) for i in okuma.ilaclar]

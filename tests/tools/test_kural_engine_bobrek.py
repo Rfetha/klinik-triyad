@@ -1,9 +1,9 @@
 import pytest
 
-from rxlab.arac.degismezlik import BobrekAraliklari, bobrek_araliklari
-from rxlab.arac.kimlik import KimlikCozucu
-from rxlab.arac.kural_engine import bobrek_bulgulari
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.tools.identity import KimlikCozucu
+from rxlab.tools.invariance import BobrekAraliklari, bobrek_araliklari
+from rxlab.tools.rule_checks import bobrek_bulgulari
 
 
 def _bobrek(taban, okuma, bobrek=None):

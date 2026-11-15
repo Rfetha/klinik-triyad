@@ -2,11 +2,11 @@ from dataclasses import replace
 
 import pytest
 
-from rxlab.arac.kimlik import KimlikCozucu
-from rxlab.arac.kural_engine import lab_bulgulari, lab_isaretleri
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
-from rxlab.sozlesme.okuma import LabSonucu
-from rxlab.sozlesme.ozarda import Aralik, OzardaTesti
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.contracts.ozarda import Aralik, OzardaTesti
+from rxlab.contracts.reading import LabSonucu
+from rxlab.tools.identity import KimlikCozucu
+from rxlab.tools.rule_checks import lab_bulgulari, lab_isaretleri
 
 
 def _lab(taban, okuma):

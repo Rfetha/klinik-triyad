@@ -1,4 +1,4 @@
-from rxlab.sozlesme.etiketler import Eylem, KararEtiketi
+from rxlab.contracts.enums import Eylem, KararEtiketi
 
 
 def test_karar_etiketi_tezdeki_yedi_degeri_sirasiyla_tasir():

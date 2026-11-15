@@ -3,7 +3,7 @@ import json
 
 import httpx
 
-from rxlab.parse.kub_indir import dosya_adi, indir, url_izinli_mi, url_kodla
+from rxlab.parsers.kub_download import dosya_adi, indir, url_izinli_mi, url_kodla
 
 OK = "https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/a.pdf"
 PDF = b"%PDF-1.4 govde"

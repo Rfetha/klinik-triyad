@@ -1,6 +1,6 @@
 import pytest
 
-from rxlab.parse.icd import icd_kapsar
+from rxlab.parsers.icd import icd_kapsar
 
 
 @pytest.mark.parametrize(

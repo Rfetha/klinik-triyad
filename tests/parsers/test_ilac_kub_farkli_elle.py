@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from rxlab.sozlesme.ilac_tutarlilik import KubFarkliElleTablosu
+from rxlab.contracts.drug_consistency import KubFarkliElleTablosu
 
 YOL = Path(__file__).resolve().parents[2] / "rules" / "archive" / "drug_kub_mismatch_approved.json"
 ONAY_K77 = "kullanıcı onayı 2026-11-15"

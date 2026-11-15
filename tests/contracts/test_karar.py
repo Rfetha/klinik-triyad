@@ -1,7 +1,7 @@
 import pytest
 
-from rxlab.sozlesme.etiketler import KararEtiketi
-from rxlab.sozlesme.karar import BicimHatasi, ayristir_karar
+from rxlab.contracts.decision import BicimHatasi, ayristir_karar
+from rxlab.contracts.enums import KararEtiketi
 
 # Why: tez §3.5'teki çok bulgulu örnek, aynen
 TEZ_COKLU = (

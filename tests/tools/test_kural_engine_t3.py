@@ -3,12 +3,12 @@ from datetime import date
 
 import pytest
 
-from rxlab.arac import kural_engine as ke
-from rxlab.arac.kimlik import KimlikCozucu
-from rxlab.metin import normalize_ad
-from rxlab.sozlesme.arac_cikti import mevzuat_bulgusu_mu
-from rxlab.sozlesme.ek4e import Ek4eSatiri, Ek4eTablosu
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from rxlab.contracts.ek4e import Ek4eSatiri, Ek4eTablosu
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.contracts.tool_output import mevzuat_bulgusu_mu
+from rxlab.text import normalize_ad
+from rxlab.tools import rule_checks as ke
+from rxlab.tools.identity import KimlikCozucu
 
 
 def _c(taban, okuma):
@@ -264,7 +264,7 @@ def test_ek4e_tek_dizgi_kombinasyonun_satiri_yoksa_kural_eksik_k66(taban, okuma_
 
 
 def _cozum(ad, etkenler, atc):
-    from rxlab.arac.cozum import Cozum
+    from rxlab.tools.resolution import Cozum
 
     return Cozum(ad, etkenler, atc, 0.0, float("inf"), (), ())
 
@@ -454,7 +454,7 @@ def test_alerji_bilinen_etken_baska_ilac_icin_kural_eksik_degil(taban, okuma_yap
 def test_etkilesim_tek_kub_dogrudan_ve_sinif_satiri_farkli_sidet_celiski_degil_agir_alinir(
     taban, okuma_yap
 ):
-    from rxlab.sozlesme.kub import EtkilesimKurali
+    from rxlab.contracts.kub import EtkilesimKurali
 
     kurallar = []
     for k in taban.kub.kurallar:
@@ -477,7 +477,7 @@ def test_ek4d_k63_kural_eksik_ve_mevzuat_uyumsuz_ayni_recetede_birlikte_uretilir
     taban, okuma_yap
 ):
     # Glifor: EK-4/D, I10 ile MEVZUAT_UYUMSUZ; Voltaren: hastalık alanı boş yaprak KURAL_EKSIK (K63)
-    from rxlab.arac.kural_engine import ek4d_bulgulari
+    from rxlab.tools.rule_checks import ek4d_bulgulari
 
     o = okuma_yap([("Glifor", 1000, 2), ("Voltaren", 75, 2)], tani_icd10=["I10"])
     b = ek4d_bulgulari(taban, o, _c(taban, o))
@@ -489,7 +489,7 @@ def test_ek4d_k63_kural_eksik_ve_mevzuat_uyumsuz_ayni_recetede_birlikte_uretilir
 
 
 def test_ek4d_birlestir_alternatif_yapraklardan_biri_uygunsa_uygun_yoksa_kural_eksik_once():
-    from rxlab.arac.kural_engine import _birlestir
+    from rxlab.tools.rule_checks import _birlestir
 
     assert _birlestir([Eylem.MEVZUAT_UYUMSUZ, Eylem.UYGUN]) is Eylem.UYGUN
     assert _birlestir([Eylem.MEVZUAT_UYUMSUZ, Eylem.KURAL_EKSIK]) is Eylem.KURAL_EKSIK
@@ -515,7 +515,7 @@ def test_ek4e_k67_tuz_atildiktan_sonra_satirla_eslesmeyen_etken_sozcugu_kalirsa_
 def test_ek4e_k67_tuz_atildiktan_sonra_etken_sozcugu_kalirsa_amoksisilin_klavulanat_kural_eksik(
     taban, okuma_yap
 ):
-    from rxlab.arac.cozum import Cozum
+    from rxlab.tools.resolution import Cozum
 
     t = _satirli_ek4e(taban, ("1", "Amoksisilin", ["KY"]))
     c = Cozum(

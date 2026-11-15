@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.arac.taban import KuralTabani
-from rxlab.parse.ilac_kimlik_birlesik import ARSIV, CIKTI, KAYNAKLAR, birlestir
-from rxlab.sozlesme.ilac_kimlik_birlesik import BirlesikTablo
+from rxlab.contracts.drug_identity import BirlesikTablo
+from rxlab.parsers.drug_identity import ARSIV, CIKTI, KAYNAKLAR, birlestir
+from rxlab.tools.rule_base import KuralTabani
 
 KOK = Path(__file__).resolve().parents[2]
 KUB = KOK / "schemas" / "examples" / "kub.metformin.json"

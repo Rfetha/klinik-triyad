@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.arac.cozum import Cozum
-from rxlab.arac.taban import KuralTabani
-from rxlab.sozlesme.arac_cikti import Aralik
-from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme
+from rxlab.contracts.drug_correction import IlacDuzeltme
+from rxlab.contracts.tool_output import Aralik
+from rxlab.tools.resolution import Cozum
+from rxlab.tools.rule_base import KuralTabani
 
 from .conftest import ILAC_DOSYASI, sentetik_ilac_dosyasi
 

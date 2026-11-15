@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.sozlesme.beklenen_direnc import BeklenenDirencTablosu
+from rxlab.contracts.expected_resistance import BeklenenDirencTablosu
 
 YOL = Path(__file__).resolve().parents[2] / "rules" / "expected_resistance_manual.json"
 ETKENLER = [

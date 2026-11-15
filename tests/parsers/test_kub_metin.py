@@ -4,7 +4,7 @@ from pathlib import Path
 import pymupdf
 import pytest
 
-from rxlab.parse.kub_metin import (
+from rxlab.parsers.kub_text import (
     EtkinMaddeBulunamadi,
     EtkinMaddeKanitDisi,
     kub_etkin_maddeler,

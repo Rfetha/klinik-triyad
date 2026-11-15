@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.arac.taban import KuralTabani
-from rxlab.sozlesme.ilac_kimlik import IlacKimlikTablosu
-from rxlab.sozlesme.okuma import IlacOkumasi, Okuma
+from rxlab.contracts.drug_identity_raw import IlacKimlikTablosu
+from rxlab.contracts.reading import IlacOkumasi, Okuma
+from rxlab.tools.rule_base import KuralTabani
 
 KOK = Path(__file__).resolve().parents[2]
 ILAC_DOSYASI = KOK / "data" / "drug_identity.json"

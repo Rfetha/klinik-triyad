@@ -1,6 +1,6 @@
 import pytest
 
-from rxlab.arac.degismezlik import bobrek_araliklari, bobrek_olcusu
+from rxlab.tools.invariance import bobrek_araliklari, bobrek_olcusu
 
 
 def test_bobrek_araliklari_tam_veri_kesin_deger_verir(okuma_yap):
@@ -132,8 +132,8 @@ def test_bobrek_araliklari_umol_110_cevrilir_k68(okuma_yap):
 
 
 def test_bobrek_bulgulari_birimsiz_110_olcu_bilinmiyor_sor_k68(taban, okuma_yap):
-    from rxlab.arac.kimlik import KimlikCozucu
-    from rxlab.arac.kural_engine import bobrek_bulgulari
+    from rxlab.tools.identity import KimlikCozucu
+    from rxlab.tools.rule_checks import bobrek_bulgulari
 
     o = okuma_yap(
         [("Glifor", 1000, 2)], yas=68, cinsiyet="K", kilo_kg=70, kreatinin=110.0

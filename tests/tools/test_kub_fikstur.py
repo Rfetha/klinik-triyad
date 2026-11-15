@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 
-from rxlab.metin import normalize_ad
-from rxlab.sozlesme.dogrula import hatalar
-from rxlab.sozlesme.kub import KubTablosu
-from rxlab.sozlesme.sinif_etken import SinifEtkenTablosu
+from rxlab.contracts.drug_class_ingredients import SinifEtkenTablosu
+from rxlab.contracts.kub import KubTablosu
+from rxlab.contracts.validate import hatalar
+from rxlab.text import normalize_ad
 
 FIKSTUR = Path(__file__).resolve().parents[1] / "fixtures" / "kub"
 

@@ -2,10 +2,10 @@ from dataclasses import replace
 
 import pytest
 
-from rxlab.arac.kimlik import KimlikCozucu
-from rxlab.arac.kural_engine import ek4d_bulgulari
-from rxlab.arac.taban import KuralTabani
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.tools.identity import KimlikCozucu
+from rxlab.tools.rule_base import KuralTabani
+from rxlab.tools.rule_checks import ek4d_bulgulari
 from tests.tools.conftest import KOK, sentetik_ilac_dosyasi
 
 FORZIGA_BARKOD = 8699786092730  # data/drug_identity.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
@@ -154,13 +154,13 @@ def test_ek4d_noktasiz_icd_k66_noktali_okunur(taban, okuma_yap):
         o = okuma_yap([("Glifor", 1000, 2)], tani_icd10=[kod])
         (b,) = _ek4d(taban, o)
         assert b.eylem_kumesi == [Eylem.UYGUN], kod
-    from rxlab.arac.kural_engine import _tani_adaylari
+    from rxlab.tools.rule_checks import _tani_adaylari
 
     assert _tani_adaylari(taban, okuma_yap(tani_icd10=["E119"])) == {"icd_0": ["E11.9"]}
 
 
 def test_tani_adaylari_ayni_adli_butun_ek4d_kodlari_aday_olur(taban, okuma_yap):
-    from rxlab.arac.kural_engine import _tani_adaylari
+    from rxlab.tools.rule_checks import _tani_adaylari
 
     o = okuma_yap(tani=["Nefritik sendrom, tanımlanmamış"])
     assert set(_tani_adaylari(taban, o)["tani_0"]) >= {"N05", "N05.9"}
@@ -216,7 +216,7 @@ def test_ek4d_k67_8_2_yildizli_yaprak_birlesim_dugumu_endikasyon_denenmez_kural_
 ):
     # Ö1: 8.2.x yaprağının hastalık düğümü ("Yalnızca bu hastalıkların...") hastalık adı değildir;
     # KÜB endikasyonu olsa bile ad eşleşmesi denenmez (K59-5): MEVZUAT_UYUMSUZ değil KURAL_EKSIK
-    from rxlab.arac.cozum import Cozum
+    from rxlab.tools.resolution import Cozum
 
     ornek = next(k for k in taban.kub.kurallar if k.etken == "dapagliflozin")
     filgrastim = ornek.model_copy(

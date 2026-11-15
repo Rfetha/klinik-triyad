@@ -6,14 +6,14 @@ from xml.etree import ElementTree
 
 import pytest
 
-from rxlab.parse.parse_sut import (
+from rxlab.contracts.ek4e import Ek4eElle, Ek4eElleKurali
+from rxlab.parsers.parse_sut import (
     KOK,
     SUT_ZIP,
     _zip_uyesi,
     ek4e_satirlari,
     oku_ek4e,
 )
-from rxlab.sozlesme.ek4e import Ek4eElle, Ek4eElleKurali
 
 _W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 gercek_veri = pytest.mark.skipif(

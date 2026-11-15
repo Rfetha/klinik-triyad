@@ -3,7 +3,7 @@ import os
 import httpx
 import pytest
 
-from rxlab.sozlesme.okuma import Okuma
+from rxlab.contracts.reading import Okuma
 
 NOT = (
     "68 y K, kre 2,1 mg/dL, K 5,9 mmol/L. Tanı: Tip 2 DM, HT. "

@@ -2,10 +2,10 @@ import json
 
 import pytest
 
-from rxlab.parse.ilac_tutarlilik import denetle
-from rxlab.parse.kub_kaniti import KubKaynagi
-from rxlab.parse.titck_esle import titck_eslesme, titck_indeksi
-from rxlab.sozlesme.ilac_tutarlilik import KubFarkliKarar, KubKaniti
+from rxlab.contracts.drug_consistency import KubFarkliKarar, KubKaniti
+from rxlab.parsers.drug_consistency import denetle
+from rxlab.parsers.kub_evidence import KubKaynagi
+from rxlab.parsers.titck_match import titck_eslesme, titck_indeksi
 
 
 def _bolum_2(satir):

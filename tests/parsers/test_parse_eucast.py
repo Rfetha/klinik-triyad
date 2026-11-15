@@ -1,7 +1,7 @@
 import pytest
 
-from rxlab.parse.parse_eucast import XLSX, oku, tablo_uret
-from rxlab.sozlesme.eucast import MicSinir
+from rxlab.contracts.eucast import MicSinir
+from rxlab.parsers.parse_eucast import XLSX, oku, tablo_uret
 
 gercek_veri = pytest.mark.skipif(
     not XLSX.exists(),

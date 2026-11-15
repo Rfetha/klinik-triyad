@@ -1,4 +1,4 @@
-from rxlab.parse.atc_tamamla import atc_tamamla
+from rxlab.parsers.atc_complete import atc_tamamla
 
 ADLAR = {
     "M01AE01": "ibuprofen",

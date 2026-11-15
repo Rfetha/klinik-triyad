@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from rxlab.parse.parse_sut import EK4D_DOCX, icd_normallestir, oku
+from rxlab.parsers.parse_sut import EK4D_DOCX, icd_normallestir, oku
 
 _W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 gercek_veri = pytest.mark.skipif(

@@ -4,10 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from rxlab.arac.kimlik import KimlikCozucu
-from rxlab.arac.taban import KuralTabani
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
-from rxlab.sozlesme.okuma import IlacOkumasi
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.contracts.reading import IlacOkumasi
+from rxlab.tools.identity import KimlikCozucu
+from rxlab.tools.rule_base import KuralTabani
 
 from .conftest import KOK, sentetik_ilac_dosyasi
 

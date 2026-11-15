@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from rxlab.parse.validate_kural import KURAL_DIZINI, main
+from rxlab.parsers.validate_rules import KURAL_DIZINI, main
 
 
 def _yaz(dizin: Path, ad: str, icerik: object) -> None:
@@ -52,7 +52,7 @@ def test_main_bos_dizin_hata_kodu_1(tmp_path, capsys):
 
 def test_main_eskimis_istisna_hata_kodu_1(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(
-        "rxlab.parse.validate_kural.SEMASIZ_GIRDILER", frozenset({"ek4d"})
+        "rxlab.parsers.validate_rules.SEMASIZ_GIRDILER", frozenset({"ek4d"})
     )
     _yaz(tmp_path, "ek4d.json", {})
     assert main([str(tmp_path)]) == 1

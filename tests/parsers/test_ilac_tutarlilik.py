@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.parse.ilac_tutarlilik import (
+from rxlab.contracts.drug_correction import IlacDuzeltme
+from rxlab.parsers.drug_consistency import (
     HARF_DENKLIKLERI,
     SISTEMATIK_YAZIM,
     _katla,
@@ -17,8 +18,7 @@ from rxlab.parse.ilac_tutarlilik import (
     madde_sozlugu,
     siniflandir,
 )
-from rxlab.parse.titck_esle import titck_etken, titck_indeksi
-from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme
+from rxlab.parsers.titck_match import titck_etken, titck_indeksi
 
 
 @pytest.mark.parametrize(
@@ -920,7 +920,7 @@ def test_siniflandir_k74_on_ilac_kisayolu_aktif_formu_ve_baska_etkeni_etkilemez(
 
 
 def test_kub_kaynagi_ayni_url_birden_cok_manifestte_cakismaz(tmp_path):
-    from rxlab.parse.kub_kaniti import KubKaynagi
+    from rxlab.parsers.kub_evidence import KubKaynagi
 
     for ad, belgeler in {
         "a.json": [{"url": "u1", "dosya": "x/d1.pdf"}],

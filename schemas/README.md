@@ -10,6 +10,6 @@ JSON Schema dosyaları (Kart 1.5). Elle düzenlenmez: `src/rxlab/sozlesme/` alt�
 | `arac_cikti.schema.json` | `AracCiktisi` | aracın çıktısı (bulgular, değerler) |
 | `karar.regex.md` | `ayristir_karar` | 2. çağrının metin biçimi (elle yazılır) |
 
-- Üretmek: `uv run python -m rxlab.sozlesme.sema_uret`
-- Doğrulamak: `uv run python -m rxlab.sozlesme.dogrula <şema adı> <dosya>...`
+- Üretmek: `uv run python -m rxlab.contracts.generate_schemas`
+- Doğrulamak: `uv run python -m rxlab.contracts.validate <şema adı> <dosya>...`
 - `ornekler/<şema adı>.<ad>.json`: şemadan geçmesi gereken örnek belgeler.

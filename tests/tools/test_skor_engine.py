@@ -1,8 +1,8 @@
 import pytest
 
-from rxlab.arac.cozum import Cozum
-from rxlab.arac.skor_engine import skor_bulgulari
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.tools.resolution import Cozum
+from rxlab.tools.score_engine import skor_bulgulari
 
 
 def _cozum(ad, atc):

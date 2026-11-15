@@ -1,4 +1,4 @@
-from rxlab.parse.kub_orneklem import ELLE_SINIF, wilson
+from rxlab.parsers.kub_sampling import ELLE_SINIF, wilson
 
 
 def test_wilson_bes_yuzde_rapordaki_araligi_verir():

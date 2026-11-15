@@ -4,14 +4,14 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.sozlesme.arac_cikti import (
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.contracts.tool_output import (
     AracCiktisi,
     Aralik,
     Bulgu,
     Celiski,
     mevzuat_bulgusu_mu,
 )
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
 
 ORNEKLER = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 

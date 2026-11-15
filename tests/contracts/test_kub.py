@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.sozlesme.etiketler import Eylem
-from rxlab.sozlesme.kub import KubTablosu
-from rxlab.sozlesme.kural_tablo import TabloUstVeri
+from rxlab.contracts.enums import Eylem
+from rxlab.contracts.kub import KubTablosu
+from rxlab.contracts.table_meta import TabloUstVeri
 
 ORNEKLER = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 

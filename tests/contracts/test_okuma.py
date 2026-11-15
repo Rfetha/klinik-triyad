@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.sozlesme.okuma import Okuma
+from rxlab.contracts.reading import Okuma
 
 ORNEKLER = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 

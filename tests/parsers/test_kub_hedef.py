@@ -1,4 +1,4 @@
-from rxlab.parse.kub_hedef import hedef_uret, kok, yol
+from rxlab.parsers.kub_targets import hedef_uret, kok, yol
 
 
 def _r(doc_id, ad, etken, tarih, url="https://x/a.pdf"):

@@ -1,6 +1,6 @@
 import pytest
 
-from rxlab.metin import normalize_ad, normalize_birim
+from rxlab.text import normalize_ad, normalize_birim
 
 
 @pytest.mark.parametrize(

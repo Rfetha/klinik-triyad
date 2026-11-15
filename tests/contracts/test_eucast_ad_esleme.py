@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.parse.parse_eucast import XLSX, oku
-from rxlab.sozlesme.eucast_ad_esleme import AdEslemeTablosu
+from rxlab.contracts.eucast_name_mapping import AdEslemeTablosu
+from rxlab.parsers.parse_eucast import XLSX, oku
 
 YOL = Path(__file__).resolve().parents[2] / "rules" / "eucast_name_mapping.json"
 ONAYLI_SAYFALAR = {

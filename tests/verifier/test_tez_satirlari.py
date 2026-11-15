@@ -7,11 +7,11 @@ asıl sınama bulgunun üretilmediğini gösteren Task 3.9 testidir.
 
 import pytest
 
-from rxlab.dogrulayici import karar_ver
-from rxlab.sozlesme.arac_cikti import Bulgu
-from rxlab.sozlesme.etiketler import Eylem as E
-from rxlab.sozlesme.etiketler import KararEtiketi as K
-from rxlab.sozlesme.etiketler import KontrolTuru as T
+from rxlab.contracts.enums import Eylem as E
+from rxlab.contracts.enums import KararEtiketi as K
+from rxlab.contracts.enums import KontrolTuru as T
+from rxlab.contracts.tool_output import Bulgu
+from rxlab.verifier import karar_ver
 
 
 def b(kontrol, eylemler, eksik=()):

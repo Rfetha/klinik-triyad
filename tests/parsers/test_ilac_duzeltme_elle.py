@@ -3,10 +3,10 @@ import re
 from datetime import date
 from pathlib import Path
 
-from rxlab.arac.taban import KuralTabani
-from rxlab.parse.ilac_tutarlilik import siniflandir
-from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltmeTablosu
-from rxlab.sozlesme.ilac_tutarlilik import KubFarkliElleTablosu
+from rxlab.contracts.drug_consistency import KubFarkliElleTablosu
+from rxlab.contracts.drug_correction import IlacDuzeltmeTablosu
+from rxlab.parsers.drug_consistency import siniflandir
+from rxlab.tools.rule_base import KuralTabani
 
 KURAL = Path(__file__).resolve().parents[2] / "rules"
 ONAY = "kullanıcı onayı 2026-11-14 (K73)"

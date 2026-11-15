@@ -1,6 +1,6 @@
 import httpx
 
-from rxlab.parse.atc_who import ayristir, ayristir_grup, indir
+from rxlab.parsers.atc_who import ayristir, ayristir_grup, indir
 
 SAYFA = (
     "<table><tr><td>ATC code&nbsp;&nbsp;</td><td>Name&nbsp;&nbsp;</td></tr>"

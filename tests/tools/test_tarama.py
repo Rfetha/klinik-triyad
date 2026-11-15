@@ -1,5 +1,5 @@
-from rxlab.arac.tarama import eylem_kumesi
-from rxlab.sozlesme.etiketler import Eylem
+from rxlab.contracts.enums import Eylem
+from rxlab.tools.sweep import eylem_kumesi
 
 
 def test_eylem_kumesi_tek_sonucta_eksik_alan_bos_doner():

@@ -3,10 +3,10 @@ import time
 
 import pytest
 
-from rxlab.dogrulayici import EYLEM_ETIKET, ONCELIK, karar_ver, tehlikeli_hata_mi
-from rxlab.dogrulayici.dogrulayici import _kademe
-from rxlab.sozlesme.arac_cikti import Bulgu
-from rxlab.sozlesme.etiketler import Eylem, KararEtiketi, KontrolTuru
+from rxlab.contracts.enums import Eylem, KararEtiketi, KontrolTuru
+from rxlab.contracts.tool_output import Bulgu
+from rxlab.verifier import EYLEM_ETIKET, ONCELIK, karar_ver, tehlikeli_hata_mi
+from rxlab.verifier.verifier import _kademe
 
 E, K, T = Eylem, KararEtiketi, KontrolTuru
 

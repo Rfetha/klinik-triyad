@@ -1,8 +1,8 @@
 from dataclasses import replace
 from datetime import date, timedelta
 
-from rxlab.arac.kapsam import kapsam_bulgulari
-from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
+from rxlab.contracts.enums import Eylem, KontrolTuru
+from rxlab.tools.scope import kapsam_bulgulari
 
 
 def test_kapsam_cocuk_hasta_kapsam_disi_k49(okuma_yap, taban_ornek):

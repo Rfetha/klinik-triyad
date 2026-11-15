@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.arac.lab_engine import ckd_epi_2021, cockcroft_gault, kreatinin_mg_dl
+from rxlab.tools.lab_engine import ckd_epi_2021, cockcroft_gault, kreatinin_mg_dl
 
 # Why: fikstür pilots/pilot/p13_secilen.json'dan salt kopya (tez P13); pilot eGFR'yi
 # yuvarlanmış kre_mg ile hesaplar, bu yüzden test aynı girdiyi kullanır.

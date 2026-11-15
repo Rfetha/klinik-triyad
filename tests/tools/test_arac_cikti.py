@@ -3,10 +3,10 @@ import time
 
 import pytest
 
-from rxlab.arac.arac_cikti import calistir
-from rxlab.sozlesme.dogrula import hatalar
-from rxlab.sozlesme.etiketler import KontrolTuru
-from rxlab.sozlesme.okuma import LabSonucu
+from rxlab.contracts.enums import KontrolTuru
+from rxlab.contracts.reading import LabSonucu
+from rxlab.contracts.validate import hatalar
+from rxlab.tools.tool_output import calistir
 from tests.tools.conftest import KOK
 
 OGELER = {
@@ -72,7 +72,7 @@ def test_calistir_ek4e_ogesi_sentetik_satirla_dolar(taban, okuma_yap):
     from dataclasses import replace
     from datetime import date
 
-    from rxlab.sozlesme.ek4e import Ek4eSatiri, Ek4eTablosu
+    from rxlab.contracts.ek4e import Ek4eSatiri, Ek4eTablosu
 
     # SENTETİK satır (3.6 ile aynı gerekçe): gerçek tabloda glifor için saf branş satırı yok
     satir = Ek4eSatiri(

@@ -1,6 +1,6 @@
 import pytest
 
-from rxlab.parse.parse_ozarda import KODLAR, TABLO5, TABLO6, oku
+from rxlab.parsers.parse_ozarda import KODLAR, TABLO5, TABLO6, oku
 
 gercek_veri = pytest.mark.skipif(
     not (TABLO5.exists() and TABLO6.exists()),

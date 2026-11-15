@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.metin import normalize_ad
-from rxlab.parse.parse_ilaclardb import KAYNAK_DIZINI, KOK, oku
+from rxlab.parsers.parse_ilaclardb import KAYNAK_DIZINI, KOK, oku
+from rxlab.text import normalize_ad
 
 ILAC_JSON = KAYNAK_DIZINI / "ilac.json"
 ATC_ELLE = KOK / "rules" / "atc_ingredient_manual.json"
