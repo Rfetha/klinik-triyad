@@ -889,3 +889,20 @@ def test_siniflandir_k74_on_ilac_kisayolu_aktif_formu_ve_baska_etkeni_etkilemez(
     assert kisayol_adi(["Mikofenolik Asit"]) is None
     assert siniflandir(["Mikofenolik Asit"], "mycophenolic acid") == ("tutarli", "")
     assert siniflandir(["Fosaprepitant"], "ondansetron")[0] != "tutarli"
+
+
+def test_kub_kaynagi_ayni_url_birden_cok_manifestte_cakismaz(tmp_path):
+    from rxlab.parse.kub_kaniti import KubKaynagi
+
+    for ad, belgeler in {
+        "a.json": [{"url": "u1", "dosya": "x/d1.pdf"}],
+        "b.json": [
+            {"url": "u1", "dosya": "x/d1.pdf"},
+            {"url": "u2", "dosya": "d2.pdf"},
+        ],
+    }.items():
+        (tmp_path / ad).write_text(
+            json.dumps({"indirilen": belgeler}), encoding="utf-8"
+        )
+    kaynak = KubKaynagi([tmp_path / "a.json", tmp_path / "b.json"], tmp_path)
+    assert kaynak._dosya == {"u1": "d1.txt", "u2": "d2.txt"}

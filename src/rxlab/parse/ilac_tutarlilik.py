@@ -705,7 +705,12 @@ if __name__ == "__main__":
         # manifest_dry.json yalnız deneme koşusudur; indirilen belge değil
         manifestler = [
             kub_dizini / f"{ad}.json"
-            for ad in ("manifest", "manifest_guncel", "manifest_elle")
+            for ad in (
+                "manifest",
+                "manifest_guncel",
+                "manifest_elle",
+                "manifest_birlesik",
+            )
         ]
         kub = KubKaynagi(manifestler, kub_dizini / "txt")
     elle_yolu = Path("kural/ilac_kub_farkli_elle.json")
