@@ -69,14 +69,14 @@ def test_ek4d_serbest_metin_eslesmezse_belirsiz_kalir_k28(taban, okuma_yap):
     assert b.eksik_alanlar == ["tani_icd10"]
 
 
-def test_ek4d_t1_satir_4_forziga_bugunku_veri_k60_duzeltmesiz_kimlik_bulgusu_ek4d_yok(
+def test_ek4d_t1_satir_4_forziga_gercek_veri_k83_yildizli_yaprak_uygun(
     taban, okuma_yap
 ):
-    # Bugünkü gerçek veri: K60 (A10BK01 ürünlerinin etkeni "Flurbiprofen") onaylı düzeltme gelene dek çözülmez
+    # Gerçek veri: K80 düzeltmesiyle Forziga = dapagliflozin A10BK01; K83 ile EK-4/D 4.1.12'ye bağlı
     o = okuma_yap([("Forziga", 10, 1)], tani_icd10=["I50"])
     cozumler = [KimlikCozucu(taban).coz(i) for i in o.ilaclar]
-    assert [b.kontrol for c in cozumler for b in c.bulgular] == [KontrolTuru.KIMLIK]
-    assert ek4d_bulgulari(taban, o, cozumler) == []
+    assert [b for c in cozumler for b in c.bulgular] == []
+    assert ek4d_bulgulari(taban, o, cozumler)[0].eylem_kumesi == [Eylem.UYGUN]
 
 
 def test_ek4d_t1_satir_4_k60_duzeltmesi_sonrasi_yildizli_yaprak_uygun(

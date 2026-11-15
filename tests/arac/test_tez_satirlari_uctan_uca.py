@@ -71,12 +71,6 @@ def test_t1_tani_yok_glifor_sor_icd10_eksik(taban, okuma_yap):
     assert _bulgular(c, T.EK4D)[0].eksik_alanlar == ["tani_icd10"]
 
 
-# Tezle çelişki: Forziga (A10BK01) K60'ta etken↔ATC tutarsız, onaylı düzeltme yok → KIMLIK →
-# DEVRET; "dapagliflozin" etken adı kimlik tablosunda yok. Beklenti (ONAYLA) gevşetilmedi.
-@pytest.mark.xfail(
-    strict=True,
-    reason="K60/K73: Forziga TİTCK'siz (hic_eslesme), onaysız tutarsız 78 üründen biri; KÜB indirmesi bekliyor",
-)
 def test_t1_kalp_yetmezligi_dapagliflozin_onayla(taban, okuma_yap):
     o = okuma_yap(
         [("Forziga", 10, 1)], tani_icd10=["I50"], recete_tarihi=date(2026, 6, 15)
