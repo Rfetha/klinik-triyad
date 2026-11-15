@@ -18,6 +18,7 @@ from rxlab.parse.ilac_tutarlilik import (
     siniflandir,
 )
 from rxlab.parse.titck_esle import titck_etken, titck_indeksi
+from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme
 
 
 @pytest.mark.parametrize(
@@ -1055,3 +1056,21 @@ def test_atc_tek_bilesen_kombinasyonda_tek_madde_adi_ve_bilinen_ortak_dogru():
 )  # fmt: skip
 def test_atc_tek_bilesen_kombinasyonda_tek_kosul_bozulunca_yanlis(etkenler, who_adi):
     assert not atc_tek_bilesen_kombinasyonda(etkenler, who_adi, _KOMB_SOZLUK)
+
+
+def test_denetle_urunler_ham_ve_duzeltilmis_denetimi_ayri_tasir_sayim_ayni():
+    u = lambda et, b: {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": et}
+    kimlik = {"urunler": [u(["Flurbiprofen"], 1), u(["Dapagliflozin"], 2)]}
+    duzeltme = {
+        1: IlacDuzeltme(
+            barkod=1, ad="X", atc="A10BK01", etkenler=["Dapagliflozin"], gerekce="t"
+        )
+    }
+    t = denetle(
+        kimlik, {"adlar": {"A10BK01": "dapagliflozin"}}, [], duzeltme=duzeltme
+    )
+    sayim = denetle(kimlik, {"adlar": {"A10BK01": "dapagliflozin"}}, []).sayim
+    assert t.sayim == sayim
+    (a, b) = t.urunler
+    assert (a.ham.sinif, a.duzeltilmis.sinif) == ("tutarsiz", "tutarli")
+    assert (b.ham.sinif, b.duzeltilmis) == ("tutarli", None)

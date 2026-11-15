@@ -27,6 +27,26 @@ class KubKaniti(Sozlesme):
     kardes: bool = False  # marka_form adımında ürünün gücü ya da formu eşleşen kayıtla tutmuyor: kardeş KÜB (K71)
 
 
+class Denetim(Sozlesme):
+    """Bir etken + ATC çiftinin denetim hükmü ve dayanağı."""
+
+    sinif: Sinif
+    neden: str
+    kanit: str  # who | titck | kub | yok
+    who_adi: str  # ATC kodunun WHO adı; yoksa boş
+    titck_etken: list[str] = Field(default_factory=list)
+    titck_adim: str = ""
+
+
+class UrunDenetimi(Sozlesme):
+    """Ürün başına denetim: `ham` ilaclardb etkeni + ATC'si (sayımların kaynağı); `duzeltilmis`
+    yalnız onaylı düzeltmesi olan üründe, düzeltilmiş etken + ATC için (KÜB adımı uygulanmaz)."""
+
+    barkod: int
+    ham: Denetim
+    duzeltilmis: Denetim | None = None
+
+
 class UrunSonucu(Sozlesme):
     barkod: int
     ad: str
@@ -107,6 +127,9 @@ class IlacTutarlilikTablosu(Sozlesme):
     kub_olcum: dict[str, dict[str, int]] = Field(
         default_factory=dict
     )  # önceki sınıf → KÜB durumu → ürün sayısı (kapsam)
+    urunler: list[UrunDenetimi] = Field(
+        default_factory=list
+    )  # ürün başına son sınıf (K89); sayim bunun özetidir
 
 
 KubFarkliSinif = Literal["gercek_etken_hatasi", "ayristirici_hatasi", "normallestirme"]

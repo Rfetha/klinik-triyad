@@ -16,11 +16,14 @@ from typing import TYPE_CHECKING
 
 from rxlab.metin import normalize_ad
 from rxlab.parse.titck_esle import titck_etken, titck_indeksi
+from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme, IlacDuzeltmeTablosu
 from rxlab.sozlesme.ilac_tutarlilik import (
+    Denetim,
     IlacTutarlilikTablosu,
     KubFarkliElleTablosu,
     KubFarkliKarar,
     KubSonucu,
+    UrunDenetimi,
     UrunSonucu,
 )
 from rxlab.sozlesme.kural_tablo import TabloUstVeri
@@ -667,6 +670,30 @@ ILAC_OLMAYAN_ATC_ONEKI = ("V07AY", "V04CL", "V06")
 _KUB_ILE_DOGRULANABILIR = ("belirsiz", "denetim_disi", "denetlenmedi")
 
 
+def _duzeltilmis_denetim(
+    d: IlacDuzeltme, adlar: dict, grup_adlari: dict, indeks, sozluk: frozenset[str]
+) -> Denetim:
+    """Onaylı düzeltmenin etken + ATC çifti; ham denetimle aynı kurallar, KÜB adımı yok."""
+    who_adi = adlar.get(d.atc, grup_adlari.get(d.atc, ""))
+    if len(d.atc) != 7:
+        ilac_degil = d.atc.startswith(ILAC_OLMAYAN_ATC_ONEKI)
+        sinif, neden = (
+            ("denetim_disi", "ilac_degil") if ilac_degil
+            else ("denetlenmedi", "atc_7_karakter_degil")
+        )  # fmt: skip
+        return Denetim(sinif=sinif, neden=neden, kanit="yok", who_adi=who_adi)
+    if d.atc not in adlar:
+        return Denetim(
+            sinif="denetlenmedi", neden="who_adi_yok", kanit="yok", who_adi=who_adi
+        )
+    titck, adim = _titck_etkenler(d.ad, indeks)
+    sinif, neden, kanit = karar(d.etkenler, adlar[d.atc], titck, adim, sozluk)
+    return Denetim(
+        sinif=sinif, neden=neden, kanit=kanit, who_adi=who_adi,
+        titck_etken=titck, titck_adim=adim,
+    )  # fmt: skip
+
+
 def denetle(
     kimlik: dict,
     who: dict,
@@ -674,6 +701,7 @@ def denetle(
     bugun: date | None = None,
     kub: "KubKaynagi | None" = None,
     kub_elle: dict[int, KubFarkliKarar] | None = None,
+    duzeltme: dict[int, IlacDuzeltme] | None = None,
 ) -> IlacTutarlilikTablosu:
     adlar = who["adlar"]
     indeks = titck_indeksi(titck_liste)
@@ -695,6 +723,7 @@ def denetle(
     kisayola_dayanan: dict[str, list[int]] = {}
     kub_sonuclari: list[KubSonucu] = []
     kub_olcum: dict[str, dict[str, int]] = {}
+    urunler: list[UrunDenetimi] = []
     liste: dict[str, list[UrunSonucu]] = {
         "tutarsiz": [], "belirsiz": [], "denetim_disi": []
     }  # fmt: skip
@@ -777,6 +806,18 @@ def denetle(
                     )
                 )
         sayim[sinif] += 1
+        d = (duzeltme or {}).get(u["barkod"])
+        urunler.append(
+            UrunDenetimi(
+                barkod=u["barkod"],
+                ham=Denetim(
+                    sinif=sinif, neden=neden, kanit=kanit,
+                    who_adi=adlar.get(u["atc"], grup_adlari.get(u["atc"], "")),
+                    titck_etken=titck, titck_adim=adim,
+                ),
+                duzeltilmis=d and _duzeltilmis_denetim(d, adlar, grup_adlari, indeks, sozluk),
+            )
+        )  # fmt: skip
         if sinif == "denetlenmedi":
             nedenler[neden] = nedenler.get(neden, 0) + 1
             continue
@@ -816,6 +857,7 @@ def denetle(
         kub_kaniti="var" if kub else "yok",
         kub_sonuclari=kub_sonuclari,
         kub_olcum=kub_olcum,
+        urunler=urunler,
         **liste,
     )
 
@@ -855,12 +897,20 @@ if __name__ == "__main__":
         if elle_yolu.is_file()
         else None
     )
+    duzeltme_yolu = Path("kural/archive/ilac_etken_duzeltme_onayli.json")
+    duzeltme = {
+        x.barkod: x
+        for x in IlacDuzeltmeTablosu.model_validate_json(
+            duzeltme_yolu.read_text(encoding="utf-8")
+        ).duzeltmeler
+    }
     tablo = denetle(
         json.loads(Path(k).read_text(encoding="utf-8")),
         json.loads(Path(w).read_text(encoding="utf-8")),
         json.loads(Path(t).read_text(encoding="utf-8"))["data"],
         kub=kub,
         kub_elle=kub_elle,
+        duzeltme=duzeltme,
     )
     Path(c).write_text(
         json.dumps(tablo.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
