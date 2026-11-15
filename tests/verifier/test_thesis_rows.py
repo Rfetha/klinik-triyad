@@ -11,7 +11,7 @@ from rxlab.contracts.enums import CheckType as T
 from rxlab.contracts.enums import DecisionLabel as K
 from rxlab.contracts.enums import FindingAction as E
 from rxlab.contracts.tool_output import Finding
-from rxlab.verifier import karar_ver
+from rxlab.verifier import decide
 
 
 def b(kontrol, eylemler, eksik=()):
@@ -26,7 +26,7 @@ def b(kontrol, eylemler, eksik=()):
 
 
 def karar(*bulgular):
-    return karar_ver(list(bulgular))
+    return decide(list(bulgular))
 
 
 # --- T1 ---

@@ -14,7 +14,7 @@ from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction
 from rxlab.contracts.reading import AntibiogramResult, CultureResult
 from rxlab.tools.antibiogram_engine import antibiyogram_bulgulari
 from rxlab.tools.tool_output import calistir
-from rxlab.verifier import karar_ver
+from rxlab.verifier import decide
 
 CIPRO = ("Siprofloksasin", 500, 2)
 NITRO = ("Nitrofurantoin", 100, 2)
@@ -69,7 +69,7 @@ def test_antibiyogram_i_kategorisi_doz_siniri_bulgusu_karar_doz_duzelt(
         taban, okuma_yap, [CIPRO], _kultur(("siprofloksasin", "I", None))
     )
     assert [b.eylem_kumesi for b in bulgular] == [[FindingAction.DOZ_SINIRI]]
-    assert karar_ver(bulgular).etiket is DecisionLabel.DOZ_DUZELT
+    assert decide(bulgular).etiket is DecisionLabel.DOZ_DUZELT
 
 
 def test_antibiyogram_en_dar_ilac_s_bulgu_yok(taban, okuma_yap):
@@ -108,7 +108,7 @@ def test_antibiyogram_kulturde_yok_test_edilmedi_ve_belirsiz_kume(taban, okuma_y
     (b,) = bulgular
     assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR]
     assert b.eksik_alanlar == ["kultur"]
-    assert karar_ver(bulgular).etiket is DecisionLabel.SOR
+    assert decide(bulgular).etiket is DecisionLabel.SOR
 
 
 def test_antibiyogram_yalniz_mic_eucast_siniriyla_s(taban, okuma_yap):
@@ -226,7 +226,7 @@ def test_antibiyogram_mic_belirsiz_satir_kategori_cikarilmaz_endikasyon_sorulur(
     ]
     (b,) = bulgular
     assert b.eksik_alanlar == ["endikasyon"]
-    assert karar_ver(bulgular).etiket is DecisionLabel.SOR
+    assert decide(bulgular).etiket is DecisionLabel.SOR
 
 
 def _kural_eksik(bulgular):
@@ -241,7 +241,7 @@ def test_antibiyogram_etken_taninmiyor_kural_eksik_bulgusu_de_uretilir(
         _kultur(("siprofloksasin", "S", None), etken="Citrobacter freundii"),
     )  # fmt: skip
     assert len(_kural_eksik(bulgular)) == 1
-    assert karar_ver(bulgular).etiket is DecisionLabel.DEVRET
+    assert decide(bulgular).etiket is DecisionLabel.DEVRET
 
 
 def test_antibiyogram_tanimli_etken_kural_eksik_uretmez(taban, okuma_yap):
@@ -283,7 +283,7 @@ def test_antibiyogram_kesin_s_ya_da_i_ile_belirsiz_mic_satiri_sor_endikasyon(
         (None, "test_edilmedi", belirsiz_mic)
     ]
     assert [b.eksik_alanlar for b in bulgular] == [["endikasyon"]]
-    assert karar_ver(bulgular).etiket is DecisionLabel.SOR
+    assert decide(bulgular).etiket is DecisionLabel.SOR
 
 
 def test_antibiyogram_kesin_r_ile_belirsiz_mic_satiri_r_kalir(taban, okuma_yap):
