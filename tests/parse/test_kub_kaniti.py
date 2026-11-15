@@ -223,8 +223,8 @@ def test_denetle_kub_esit_belirsizi_kub_etken_sinifina_cevirir(ortam):
     liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL", "u1")]
     kimlik = _kimlik((1, "FOO 5 MG TABLET", "C07AB99", ["Foomolol", "Barmolol"]))
     who = {
-        "adlar": {"C07AB99": "foomolol", "C07AB98": "barmolol"}
-    }  # WHO adı tek madde: belirsiz
+        "adlar": {"C07AB99": "foomolol, barmolol and bazmolol"}
+    }  # WHO adı üç bileşen, ürün ikisi: belirsiz; tek bileşen adı olmadığı için K90 kuralı işlemez
     onceki = denetle(kimlik, who, liste)
     assert onceki.sayim["belirsiz"] == 1 and onceki.kub_kaniti == "yok"
 
@@ -236,6 +236,56 @@ def test_denetle_kub_esit_belirsizi_kub_etken_sinifina_cevirir(ortam):
     assert t.kub_sonuclari[0].onceki_sinif == "belirsiz"
     assert t.kub_sonuclari[0].kub.dosya == "foo.txt"
     assert t.kub_olcum == {"belirsiz": {"esit": 1}}
+
+
+def _kombinasyon_ortami(ortam, kub_etkenleri, url="u1"):
+    belge, _ = ortam
+    belge("foo", _bolum_2(kub_etkenleri), url)
+    liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL", url)]
+    kimlik = _kimlik((1, "FOO 5 MG TABLET", "C07AB99", ["Foomolol", "Barmolol"]))
+    return kimlik, liste
+
+
+def test_denetle_k90_atc_tek_bilesen_kub_etken_kumesi_esitse_tutarli(ortam):
+    kimlik, liste = _kombinasyon_ortami(ortam, "Foomolol 5 mg\nBarmolol 2 mg")
+    t = denetle(kimlik, WHO_IKI, liste, kub=_kaynak(ortam))
+    assert (t.sayim["tutarli"], t.sayim["belirsiz"], t.sayim["kub_etken"]) == (1, 0, 0)
+    assert t.tutarli_kanit == {"kub": 1}
+    assert t.kub_sonuclari[0].onceki_sinif == "belirsiz"
+
+
+def test_denetle_k90_kub_farkliysa_tutarli_olmaz(ortam):
+    kimlik, liste = _kombinasyon_ortami(ortam, "Foomolol 5 mg")
+    t = denetle(kimlik, WHO_IKI, liste, kub=_kaynak(ortam))
+    assert (t.sayim["tutarli"], t.sayim["belirsiz"]) == (0, 1)
+
+
+def test_denetle_k90_kub_yoksa_tutarli_olmaz(ortam):
+    kimlik, _ = _kombinasyon_ortami(ortam, "Foomolol 5 mg\nBarmolol 2 mg")
+    liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL")]  # KÜB URL'si yok
+    t = denetle(kimlik, WHO_IKI, liste, kub=_kaynak(ortam))
+    assert (t.sayim["tutarli"], t.sayim["belirsiz"]) == (0, 1)
+    assert t.belirsiz[0].kub.durum == "ulasilamadi"
+
+
+def test_denetle_k90_kub_kaynagi_hic_yoksa_tutarli_olmaz(ortam):
+    kimlik, liste = _kombinasyon_ortami(ortam, "Foomolol 5 mg\nBarmolol 2 mg")
+    t = denetle(kimlik, WHO_IKI, liste)
+    assert (t.sayim["tutarli"], t.sayim["belirsiz"]) == (0, 1)
+
+
+def test_denetle_k90_atc_birden_cok_bileseni_adlandiriyorsa_kural_kub_kanitina_baglanmaz(
+    ortam,
+):
+    belge, _ = ortam
+    belge("foo", _bolum_2("Foomolol 5 mg\nBarmolol 2 mg\nBazmolol 1 mg"), "u1")
+    liste = [_kayit("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL + BAZMOLOL", "u1")]
+    kimlik = _kimlik(
+        (1, "FOO 5 MG TABLET", "C07AB99", ["Foomolol", "Barmolol", "Bazmolol"])
+    )
+    who = {"adlar": {"C07AB99": "foomolol and barmolol", "C07AB98": "bazmolol"}}
+    t = denetle(kimlik, who, liste, kub=_kaynak(ortam))
+    assert t.tutarli_kanit == {"who": 1} and t.kub_sonuclari == []
 
 
 def test_denetle_kub_farkli_sinifi_degistirmez_kumeyi_gosterir(ortam):

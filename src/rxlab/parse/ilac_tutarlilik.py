@@ -573,6 +573,26 @@ def siniflandir(
     return "tutarsiz", "hic_eslesme"
 
 
+def atc_tek_bilesen_kombinasyonda(
+    etkenler: list[str], who_adi: str, sozluk: frozenset[str]
+) -> bool:
+    """WHO adı tek bir maddedir; ürün onu ve en az bir başka bilinen maddeyi taşır (K90).
+
+    Yalnız ATC kodu kombinasyonun bir bileşenini adlandırırsa doğru; KÜB eşitliği ayrıca aranır.
+    """
+    who = jetonlar(who_adi)
+    urun = set().union(*(jetonlar(e) for e in etkenler))
+    return bool(
+        who
+        and _tek_madde(who_adi)
+        and not GRUP_SOZCUKLERI & set(normalize_ad(who_adi).split())
+        and not who & SINIF_ORTAGI
+        and who <= urun
+        and not urun & NITELEYICILER - who
+        and (urun - who) & sozluk
+    )
+
+
 def _uyumlu(sonuc: tuple[str, str]) -> bool:
     # Why: yakın yazım kanıt değildir; dapagliflozin/empagliflozin gibi farklı etkenler benzer
     return sonuc[0] == "tutarli"
@@ -726,7 +746,18 @@ def denetle(
                     sinif, neden, kanit = "tutarsiz", "kub_etken_farkli", "kub"
             elif kub_kanit.durum == "esit" and onceki in _KUB_ILE_DOGRULANABILIR:
                 kaydet = True
-                sinif, neden, kanit = "kub_etken", "", "kub"
+                if (
+                    onceki == "belirsiz"
+                    and neden == "kismi_eslesme"
+                    and not kub_kanit.kardes
+                    and atc_tek_bilesen_kombinasyonda(
+                        u["etkenler"], adlar[u["atc"]], sozluk
+                    )
+                ):
+                    # K90: ATC kombinasyonun bir bileşenini adlandırır, KÜB kümesi ilaclardb'ye eşit
+                    sinif, neden, kanit = "tutarli", "", "kub"
+                else:
+                    sinif, neden, kanit = "kub_etken", "", "kub"
             elif (
                 red == "atc_7_karakter_degil"
                 and onceki == "denetlenmedi"
@@ -754,7 +785,7 @@ def denetle(
             kisayol = kisayol_adi(u["etkenler"] + titck)
             anahtar = (
                 f"kisayol:{kisayol}" if kisayol
-                else "who" if kanit == "who" else f"titck:{adim}"
+                else kanit if kanit in ("who", "kub") else f"titck:{adim}"
             )  # fmt: skip
             if kisayol:
                 kisayola_dayanan.setdefault(kisayol, []).append(u["barkod"])
