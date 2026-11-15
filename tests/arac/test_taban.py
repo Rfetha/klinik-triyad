@@ -156,3 +156,15 @@ def test_okuma_yap_verilmeyen_alan_none_ilaclar_okuma_olur(okuma_yap):
     okuma = okuma_yap(ilaclar=[("Glifor", 1000, 2)], yas=68)
     assert okuma.yas == 68 and okuma.kilo_kg is None
     assert okuma.ilaclar[0].ad == "Glifor"
+
+
+def test_yukle_birlesik_dosya_yoksa_file_not_found(kural_dizini, tmp_path):
+    with pytest.raises(FileNotFoundError, match="yok.json"):
+        _yukle(kural_dizini, tmp_path / "yok.json")
+
+
+def test_yukle_birlesik_dosya_bozuksa_dosya_adini_soyler(kural_dizini, tmp_path):
+    bozuk = tmp_path / "bozuk_ilac.json"
+    bozuk.write_text("{bozuk", encoding="utf-8")
+    with pytest.raises(ValueError, match="bozuk_ilac.json"):
+        _yukle(kural_dizini, bozuk)

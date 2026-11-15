@@ -63,6 +63,8 @@ class BirlesikUrun(Sozlesme):
             raise ValueError("sinif/neden ham_denetim ile aynı olmalı")
         if (self.onayli is None) != (self.duzeltilmis_denetim is None):
             raise ValueError("duzeltilmis_denetim yalnız onaylı düzeltmeyle birlikte")
+        if self.atc != (self.onayli.atc if self.onayli else self.ham_atc):
+            raise ValueError("atc onaylıysa onayli.atc, değilse ham_atc olmalı")
         return self
 
     def ham_urun(self) -> Urun:
@@ -78,3 +80,12 @@ class BirlesikTablo(Sozlesme):
     kaynak_surumleri: dict[str, date]  # kaynak dosya adı → kural_surum_tarihi
     onay_tarihi: date  # onaylı düzeltme tablosunun onay tarihi
     urunler: list[BirlesikUrun]
+
+    @model_validator(mode="after")
+    def _urunler_dolu_ve_barkod_benzersiz(self) -> "BirlesikTablo":
+        if not self.urunler:
+            raise ValueError("urunler boş olamaz")
+        barkodlar = [u.barkod for u in self.urunler]
+        if len(set(barkodlar)) != len(barkodlar):
+            raise ValueError("urunler içinde yinelenen barkod")
+        return self

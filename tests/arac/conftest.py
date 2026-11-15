@@ -72,6 +72,7 @@ def sentetik_ilac_dosyasi(
     duzeltme = duzeltme or {}
     for u in belge["urunler"]:
         u["onayli"] = u["duzeltilmis_denetim"] = None
+        u["atc"] = u["ham_atc"]
         if sinif_sifirla or u["barkod"] in isaret:
             sinif = isaret.get(u["barkod"], "tutarli")
             u["sinif"] = u["ham_denetim"]["sinif"] = sinif

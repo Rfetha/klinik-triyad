@@ -76,3 +76,61 @@ def test_birlestir_tabloyla_tutmayan_barkod_reddedilir(kaynaklar):
     eksik = ham.model_copy(update={"urunler": ham.urunler[:-1]})
     with pytest.raises(ValueError, match="denetim"):
         birlestir(eksik, duzeltme, farkli, denetim)
+
+
+def test_birlesik_tablo_yinelenen_barkod_reddedilir(birlesik):
+    belge = birlesik.model_dump(mode="json")
+    belge["urunler"][1]["barkod"] = belge["urunler"][0]["barkod"]
+    with pytest.raises(ValueError, match="barkod"):
+        BirlesikTablo.model_validate(belge)
+
+
+def test_birlesik_tablo_bos_urunler_reddedilir(birlesik):
+    belge = birlesik.model_dump(mode="json") | {"urunler": []}
+    with pytest.raises(ValueError, match="urunler"):
+        BirlesikTablo.model_validate(belge)
+
+
+def test_birlesik_urun_onaylida_atc_onayli_atcyle_tutmazsa_reddedilir(birlesik):
+    belge = birlesik.model_dump(mode="json")
+    u = next(u for u in belge["urunler"] if u["onayli"])
+    u["atc"] = u["onayli"]["atc"] + "X"
+    with pytest.raises(ValueError, match="atc"):
+        BirlesikTablo.model_validate(belge)
+
+
+def test_birlesik_urun_onaysizda_atc_ham_atcyle_tutmazsa_reddedilir(birlesik):
+    belge = birlesik.model_dump(mode="json")
+    u = next(u for u in belge["urunler"] if not u["onayli"])
+    u["atc"] = u["ham_atc"] + "X"
+    with pytest.raises(ValueError, match="atc"):
+        BirlesikTablo.model_validate(belge)
+
+
+def test_birlestir_duzeltme_barkodu_hamda_yoksa_reddedilir(kaynaklar):
+    ham, duzeltme, farkli, denetim = kaynaklar
+    eksik = ham.model_copy(update={"urunler": ham.urunler[1:]})
+    denetim = denetim.model_copy(
+        update={
+            "urunler": [d for d in denetim.urunler if d.barkod != ham.urunler[0].barkod]
+        }
+    )
+    duz = duzeltme.duzeltmeler[0].model_copy(update={"barkod": ham.urunler[0].barkod})
+    duzeltme = duzeltme.model_copy(update={"duzeltmeler": [duz]})
+    with pytest.raises(ValueError, match="düzeltme"):
+        birlestir(eksik, duzeltme, farkli, denetim)
+
+
+def test_birlestir_kub_farkli_barkodu_hamda_yoksa_reddedilir(kaynaklar):
+    ham, duzeltme, farkli, denetim = kaynaklar
+    k = farkli.kararlar[0].model_copy(update={"barkod": 1})
+    farkli = farkli.model_copy(update={"kararlar": [k]})
+    with pytest.raises(ValueError, match="KÜB farklı"):
+        birlestir(ham, duzeltme, farkli, denetim)
+
+
+def test_birlestir_yinelenen_ham_barkod_reddedilir(kaynaklar):
+    ham, duzeltme, farkli, denetim = kaynaklar
+    yinelenen = ham.model_copy(update={"urunler": [*ham.urunler, ham.urunler[0]]})
+    with pytest.raises(ValueError, match="yinelenen"):
+        birlestir(yinelenen, duzeltme, farkli, denetim)
