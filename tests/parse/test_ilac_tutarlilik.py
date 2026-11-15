@@ -924,3 +924,14 @@ def test_denetle_ilac_olmayan_atc_7_karakter_olmasa_da_denetim_disi():
     assert (t.sayim["denetim_disi"], t.sayim["denetlenmedi"]) == (2, 1)
     assert {r.neden for r in t.denetim_disi} == {"ilac_degil"}
     assert t.denetlenmedi_nedenleri == {"atc_7_karakter_degil": 1}
+
+
+def test_denetle_k85_v06_besin_urunu_ilac_degil_ilac_atc_si_etkilenmez():
+    u = lambda atc, b: {"barkod": b, "ad": "X", "atc": atc, "etkenler": ["y"]}
+    kimlik = {"urunler": [u("V06D", 1), u("V06DF", 2), u("M01AE", 3)]}
+    t = denetle(kimlik, {"adlar": {}, "grup_adlari": {}}, [])
+    assert (t.sayim["denetim_disi"], t.sayim["denetlenmedi"]) == (2, 1)
+    assert {(r.barkod, r.neden) for r in t.denetim_disi} == {
+        (1, "ilac_degil"),
+        (2, "ilac_degil"),
+    }

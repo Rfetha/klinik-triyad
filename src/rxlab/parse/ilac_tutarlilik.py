@@ -563,8 +563,8 @@ def _titck_etkenler(ad: str, indeks: dict | None) -> tuple[list[str], str]:
     return re.split(r"\s*[+/;]\s*", eslesme[0]), eslesme[1]
 
 
-# K79: ilaç değil (tanı/yardımcı madde); ATC'si 7 karakter olmasa da denetim dışı
-ILAC_OLMAYAN_ATC_ONEKI = ("V07AY", "V04CL")
+# K79, K85: ilaç değil (tanı/yardımcı madde, V06 besin/mama/diyet ürünü); ATC'si 7 karakter olmasa da denetim dışı
+ILAC_OLMAYAN_ATC_ONEKI = ("V07AY", "V04CL", "V06")
 
 # KÜB eşitliği bu sınıflardaki ürünü "kub_etken" yapar (K64, K71: etken doğrulanır, ATC doğrulanmaz);
 # tutarsız ürünlerde yalnız kanıt eklenir

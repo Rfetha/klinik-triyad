@@ -14,8 +14,8 @@ from rxlab.parse.ilac_tutarlilik import (
 )
 from rxlab.sozlesme.ilac_tutarlilik import AtcOnerisi
 
-# V06 genel besinler: etken adı olsa da ilaç değil (V07, V04CL: ortak sabit)
-_ILAC_DEGIL = ("V06", *ILAC_OLMAYAN_ATC_ONEKI)
+# Etken adı olsa da ilaç değil (V06 besin, V07AY, V04CL): ortak sabit
+_ILAC_DEGIL = ILAC_OLMAYAN_ATC_ONEKI
 
 
 def _durum(

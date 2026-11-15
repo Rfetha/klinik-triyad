@@ -314,3 +314,9 @@ def test_coz_k75_amlipin_iki_bilesen_koku(taban):
 )
 def test_kokler_k75_ve_arti_egik_cizgi_sozcuk_sinirinda_boler(taban, ham, beklenen):
     assert KimlikCozucu(taban)._kokler(ham) == beklenen
+
+
+def test_coz_k85_v06_besin_urunu_denetim_disi_k64_kimlik_bulgusu(cozucu):
+    c = _coz(cozucu, "Aptamil AR 400 G")
+    assert c.etkenler == () and c.atc is None
+    assert "K64 denetim dışı" in c.bulgular[0].kural
