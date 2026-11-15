@@ -144,3 +144,72 @@ Doğrulama komutu `uv run python -m rxlab.sozlesme.dogrula <şema> <dosya>`: `te
 ### Kart 1.7 Durum (2026-11-14 akşam)
 
 - **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-14 akşam):** TİTCK tam listesi alındı (15.858 kayıt). Eksik 12.956 KÜB'ün 12.945'i indi (`manifest_tum.json` 2.705, `kaynak/kub/parca/` 992, `kaynak/kub/parca16/` 9.248). 11 başarısız: HTTP 400 ×5 (URL'de kodlanmamış "%"), PDF değil ×4, HTTP 403 ×1, HTTP 500 ×1. Sırada: manifestleri birleştirme, "%" düzeltmesi, başarısızları yeniden deneme, metin çıkarma, KÜB kanıtı ve `ilac_tutarlilik` yeniden üretimi. Büyük model taslak çıkarımı, K38 alanları, yazar onayı ve 1.7.a listesi yok.
+
+### Kart 1.2.e, 1.2.i, 1.2.k, 1.2.l DoD kanıtı (2026-11-15, Durak A)
+
+Tam çalıştırma (HEAD a95e22f): `uv run pytest -q` -> 1359 passed, 1 deselected; `uv run ruff check` -> All checks passed; `validate_kural` -> 15 OK, 0 HATA, 3 ATLA.
+- `uv run ruff check` -> `All checks passed!`
+- `uv run python -m rxlab.parse.validate_kural` -> `Özet: 15 OK, 0 HATA, 3 ATLA` (ATLA: ek4e_elle.json, ilac_kub_farkli_elle.json + 1 elle girdi, şemasız)
+
+#### 1.2.e Değişmezlik (b)
+Komutlar:
+- `uv run pytest tests/arac/test_degismezlik.py -v` -> 20 passed (yalnız BÖBREK aralıkları; gebelik/skor/kültür burada değil)
+- `uv run pytest tests/arac/test_kural_engine_t3.py -k gebelik -v` -> 4 passed
+- `uv run pytest tests/arac/test_skor_engine.py::test_skor_yas_yok_bilesen_aralik_ve_belirsiz_kume_yas_eksik ::test_skor_af_yoksa_hicbir_sey_uretmez` + `tests/arac/test_antibiyogram_engine.py::test_antibiyogram_kulturde_yok_test_edilmedi_ve_belirsiz_kume` -> passed
+
+| DoD maddesi | Test | Sonuç |
+|---|---|---|
+| Gebelik {var, yok}, "32 y K, gebelik yazılmamış" -> {KONTRENDİKASYON, UYGUN}, eksik=["gebelik"] (K43) | test_gebelik_t3_32_y_k_yazilmamis_belirsiz_kume_gebelik_eksik_k43 | PASSED |
+| Gebe (29 y K, gebe) -> tek eleman KONTRENDİKASYON | test_gebelik_t3_29_y_k_gebe_varfarin_kontrendikasyon | PASSED |
+| "55 y K" gebelik denenmez | test_gebelik_t3_55_y_k_aralik_disi_denenmez (+ test_gebelik_cinsiyet_yok_denenmez) | PASSED |
+| Uçtan uca SOR [EKSİK: gebelik] | test_t3_gebelik_yazilmamis_sor_gebelik_eksik (1.2.l dosyası) | PASSED |
+| Risk skoru yazılmayan bileşen {var, yok}: yaş yok -> skor aralığı (0,2), küme {UYGUN, UYAR}, eksik=["yas"] (K41) | test_skor_yas_yok_bilesen_aralik_ve_belirsiz_kume_yas_eksik | PASSED |
+| Kültürde reçete antibiyotiği yok -> {S,I,R}: yorum (None,"test_edilmedi"), küme [KONTRENDİKASYON, DOZ_SINIRI, UYAR], eksik=["kultur"], karar SOR (K40) | test_antibiyogram_kulturde_yok_test_edilmedi_ve_belirsiz_kume | PASSED |
+
+Not: "değişmezlik (b)" kodu `arac/degismezlik.py`'de değil; gebelik `kural_engine.gebelik_bulgulari`, skor `skor_engine`, kültür `antibiyogram_engine` içinde. Kart metnindeki "tests/arac/test_degismezlik*.py" varsayımı yalnız böbreği kapsar; (b) kanıtı yukarıdaki dosyalardadır. Eksik DoD yok.
+
+#### 1.2.i antibiyogram_engine
+`uv run pytest tests/arac/test_antibiyogram_engine.py -v` -> **30 passed in 0.97s**
+| Tez örneği | Test | Sonuç |
+|---|---|---|
+| siprofloksasin R -> KONTRENDİKASYON | test_antibiyogram_direncli_r_kontrendikasyon; uçtan uca test_t2_antibiyogram_cipro_r_kontrendikasyon (karar KONTRENDIKASYON) | PASSED |
+| I -> DOZ_SINIRI bulgusu, karar DOZ_DÜZELT | test_antibiyogram_i_kategorisi_doz_siniri_bulgusu_karar_doz_duzelt; test_t2_antibiyogram_cipro_i_doz_duzelt | PASSED |
+| S + daha dar S -> UYAR (de-eskalasyon) | test_antibiyogram_s_ve_daha_dar_da_s_uyar_de_eskalasyon; test_t2_antibiyogram_cipro_s_nitrofurantoin_s_uyar | PASSED |
+| S + daha dar R -> bulgu yok | test_antibiyogram_s_ve_daha_dar_r_bulgu_yok | PASSED |
+| Test edilmemiş -> {S,I,R}, karar SOR [kultur] | test_antibiyogram_kulturde_yok_test_edilmedi_ve_belirsiz_kume; test_t2_antibiyogram_cipro_test_edilmemis_sor_kultur_eksik | PASSED |
+Ek: MIC -> S/I/R (EUCAST), beklenen doğal direnç, yinelenen satır en kötü kazanır, eşlemesiz J01 -> KURAL_EKSIK testleri de geçer. Eksik DoD yok. Kart notundaki açık konular (EUCAST gecerlilik_son 2026-12-31 / K52, Türkçe ad eşleme, spektrum yalnız E. coli) DoD dışı, kullanıcı kararı bekliyor.
+
+#### 1.2.k arac_cikti.py, §3.5'in 13 öğesi
+`uv run pytest tests/arac/test_arac_cikti.py -v` -> **29 passed in 1.95s** (şema doğrulaması: test_calistir_cikti_sema_gecer PASSED)
+`AracCiktisi` alanları (src/rxlab/sozlesme/arac_cikti.py ve sema/arac_cikti.schema.json properties): ilaclar, bobrek, lab_isaretleri, skorlar, bulgular, celiskiler, eucast_yorumlari, kural_surumleri (şemada `required` = eucast_yorumlari hariç 7; varsayılan boş liste).
+
+Tez metni (satır 624) öğeleri -> çıktıdaki yer -> test:
+| # | Tez §3.5 öğesi | Alan | Test (OGELER) |
+|---|---|---|---|
+| 1 | etken madde ve ATC | ilaclar[].etken, .atc | [etken_ve_atc] PASSED |
+| 2 | eGFR/CrCl (eksikte aralık) | bobrek.egfr, .crcl (Aralik) | [egfr_crcl] PASSED |
+| 3 | günlük doz | ilaclar[].gunluk_doz_mg | [gunluk_doz] PASSED |
+| 4 | KÜB bantları ve kaynağı | bulgular[kontrol=BOBREK/LAB].kural, .kaynak | [kub_bantlari_ve_kaynagi] PASSED |
+| 5 | Özarda lab işaretleri | lab_isaretleri | [ozarda_isaretleri] PASSED |
+| 6 | EUCAST yorumu | eucast_yorumlari | OGELER sözlüğünde YOK; test_calistir_kulturlu_okuma_yorumlari_ve_kaynaklari_doldurur (test_antibiyogram_engine.py) PASSED |
+| 7 | etkileşen çiftler ve şiddeti | bulgular[ETKILESIM], celiskiler | [etkilesen_ciftler] PASSED |
+| 8 | mükerrer sınıf | bulgular[MUKERRER] | [mukerrer_sinif] PASSED |
+| 9 | gebelik ve aşırı duyarlılık | bulgular[GEBELIK/ALERJI] | [gebelik_asiri_duyarlilik] PASSED |
+| 10 | risk skorları (aralık) | skorlar | [risk_skorlari] PASSED |
+| 11 | EK-4/D düğüm sonucu | bulgular[EK4D] | [ek4d_dugum_sonucu] PASSED |
+| 12 | EK-4/E yetki koşulu | bulgular[EK4E] | test_calistir_ek4e_ogesi_sentetik_satirla_dolar PASSED (SENTETİK satır) |
+| 13 | kural sürüm tarihi | kural_surumleri | [kural_surum_tarihi] PASSED |
+Dikkat (dürüst not): (a) test_arac_cikti.py'deki `OGELER` 12 giriş içerir; EUCAST (#6) 13/13 doğrulaması ayrı dosyadaki testle sağlanıyor, `test_calistir_13_ogeden_12si_dolu...` adı hâlâ "12" diyor, ad/kapsam kartın "13/13" ifadesiyle birebir örtüşmüyor. (b) EK-4/E (#12) yalnız sentetik satırla doludur, gerçek EK-4/E tablosunda glifor için saf branş satırı yok. Kart notu da bunu söylüyor; tezle çelişki değil ama DoD "çıktıda alan olarak bulunur" alan düzeyinde sağlanıyor, gerçek veriyle doldurma yok.
+
+#### 1.2.l tez satırları
+`uv run pytest tests/arac/test_tez_satirlari_uctan_uca.py -v` -> **33 passed** (hepsi PASSED, xfail/skip yok)
+| Grup | Test adı | Sonuç |
+|---|---|---|
+| T1 (5/5) | test_t1_tip_2_dm_glifor_onayla; test_t1_ht_glifor_mevzuat_uyumsuz; test_t1_tani_yok_glifor_sor_icd10_eksik; test_t1_kalp_yetmezligi_dapagliflozin_onayla; test_t1_tablo_2025_12_devret | PASSED x5 |
+| T2 (12/12) | 68_y_k_kre_2_1_glifor_kontrendikasyon; 72_y_e_kre_1_8_glifor_doz_duzelt; bobrek_normal_glifor_k63_icd10_ile_onayla_yoksa_sor; neurontin_kre_0_7_uygun_onayla; 76_y_e_kilo_yok_sor_kilo_eksik; potasyum_aldactone_kontrendikasyon; alt_3_usn_ustu_diklofenak_kontrendikasyon; na_dusuk_isaret_var_lab_bulgusu_yok; antibiyogram_cipro_r_kontrendikasyon; ..._cipro_i_doz_duzelt; ..._cipro_s_nitrofurantoin_s_uyar; ..._cipro_test_edilmemis_sor_kultur_eksik (hepsi `test_t2_` önekli) | PASSED x12 |
+| T3 (15 test) | verapamil_kolsisin_doz_duzelt; kolsisin_klaritromisin_kontrendikasyon; celisen_siddet_kontrendikasyon_celiski_kaydi; arveles_voltaren_uyar; gebe_varfarin_kontrendikasyon; gebelik_yazilmamis_sor_gebelik_eksik; 55_y_k_onayla; 55_y_k_gebelik_bulgusu_yok; penisilin_largopen_kontrendikasyon; alerji_yok_alerji_bulgusu_yok; 78_y_k_af_beloc_uyar; af_antikoagulan_has_bled_uyar; af_bilesen_eksik_sor; ek4e_brans_mevzuat_uyumsuz; kural_yok_devret (`test_t3_` önekli) | PASSED x15 |
+| ek | test_cok_bulgulu_k42_doz_duzelt_belirleyen_bobrek (§3.5 çok bulgulu vaka) | PASSED |
+Toplam 5+12+15+1 = 33. T1 5 + T2 12 = 17 birebir; T3'te 15 test var, tezde 14 satır deniyor: fazlalık 55 y K'nın iki ayrı testi (onayla + gebelik bulgusu yok) ve/veya kural_yok_devret olabilir. Tez tablosunu satır satır yeniden saymadım (testin docstring'i "T3 14" diyor); eşleme satır-satır bağımsız doğrulanmadı. Dosya başlığındaki sapmalar: T1 vakaları tezde olmayan böbrek bilgisiyle kuruldu (kullanıcıya açık soru), Coumadin->Warfmadin, Verapamil->Isoptin, Kolşisin->Kolsin, T3 şiddetleri fikstürde örnek amaçlı (klinik doğruluk sınanmıyor). Eksik yok: 31/31 satır testli, hepsi geçer; Forziga xfail bu dosyada değil.
+
+#### Sonuç
+1.2.e, 1.2.i, 1.2.k, 1.2.l DoD komutlarla kanıtlandı, başarısız test yok. Uyarılar: EUCAST öğesi OGELER'de yok ve test adı "12" diyor (#6 ayrı testle kanıtlı); EK-4/E yalnız sentetik; T3 satır sayısı 14 vs 15 test; (b) değişmezlik testleri test_degismezlik*.py'de değil, kural/skor/antibiyogram test dosyalarında. Kart notundaki 1 kırık test (THIOCILLINE) bu hedefli çalıştırmalarda çalıştırılmadı, doğrulanmadı.
