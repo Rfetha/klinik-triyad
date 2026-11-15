@@ -161,6 +161,98 @@
       "title": "Celiski",
       "type": "object"
     },
+    "EucastYorumu": {
+      "additionalProperties": false,
+      "description": "Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).\n\nkaynak: kultur = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;\nbeklenen_direnc = doğal direnç (R sayılır); test_edilmedi = kültürde yok (kategori None).",
+      "properties": {
+        "etken": {
+          "title": "Etken",
+          "type": "string"
+        },
+        "antibiyotik": {
+          "title": "Antibiyotik",
+          "type": "string"
+        },
+        "kategori": {
+          "anyOf": [
+            {
+              "enum": [
+                "S",
+                "I",
+                "R"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kategori"
+        },
+        "kaynak": {
+          "enum": [
+            "kultur",
+            "mic",
+            "beklenen_direnc",
+            "test_edilmedi"
+          ],
+          "title": "Kaynak",
+          "type": "string"
+        },
+        "mic": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mic"
+        },
+        "s_en_fazla": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "S En Fazla"
+        },
+        "r_den_buyuk": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "R Den Buyuk"
+        },
+        "daha_dar_duyarli": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Daha Dar Duyarli",
+          "type": "array"
+        }
+      },
+      "required": [
+        "etken",
+        "antibiyotik",
+        "kategori",
+        "kaynak",
+        "mic",
+        "s_en_fazla",
+        "r_den_buyuk",
+        "daha_dar_duyarli"
+      ],
+      "title": "EucastYorumu",
+      "type": "object"
+    },
     "Eylem": {
       "description": "Kuralın söylediği ya da aracın bir kontrolde vardığı sonuç (ASCII, §3.2 KÜB şeması).",
       "enum": [
@@ -384,6 +476,13 @@
         "$ref": "#/$defs/Celiski"
       },
       "title": "Celiskiler",
+      "type": "array"
+    },
+    "eucast_yorumlari": {
+      "items": {
+        "$ref": "#/$defs/EucastYorumu"
+      },
+      "title": "Eucast Yorumlari",
       "type": "array"
     },
     "kural_surumleri": {

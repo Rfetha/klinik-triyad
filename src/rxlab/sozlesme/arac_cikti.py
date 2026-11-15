@@ -95,6 +95,23 @@ class Celiski(Sozlesme):
         return self
 
 
+class EucastYorumu(Sozlesme):
+    """Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).
+
+    kaynak: kultur = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;
+    beklenen_direnc = doğal direnç (R sayılır); test_edilmedi = kültürde yok (kategori None).
+    """
+
+    etken: str
+    antibiyotik: str
+    kategori: Literal["S", "I", "R"] | None
+    kaynak: Literal["kultur", "mic", "beklenen_direnc", "test_edilmedi"]
+    mic: float | None
+    s_en_fazla: float | None
+    r_den_buyuk: float | None
+    daha_dar_duyarli: list[str]
+
+
 class AracCiktisi(Sozlesme):
     ilaclar: list[IlacKimligi]
     bobrek: BobrekOlcusu
@@ -102,6 +119,8 @@ class AracCiktisi(Sozlesme):
     skorlar: list[SkorSonucu]
     bulgular: list[Bulgu]
     celiskiler: list[Celiski]
+    # Why: varsayılan boş; kültürsüz okumalarda alan yok, mevcut örnek ve şema bozulmaz
+    eucast_yorumlari: list[EucastYorumu] = Field(default_factory=list)
     kural_surumleri: list[TabloUstVeri]
 
 
