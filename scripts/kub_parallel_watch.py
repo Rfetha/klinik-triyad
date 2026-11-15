@@ -1,6 +1,6 @@
 """Paralel KÜB indirmesini izler: parça manifestlerini okur, ilerleme, hız, kalan süre ve başarısızları yazar.
 
-Kullanım (repo kökünden): python3 -I scripts/kub_paralel_izle.py [yenileme_sn] [parca_dizini]
+Kullanım (repo kökünden): python3 -I scripts/kub_parallel_watch.py [yenileme_sn] [parca_dizini]
 Çıkış: Ctrl+C. Dosyalara yazmaz.
 """
 

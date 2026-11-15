@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # KÜB toplu indirmesini canlı izler (salt-okunur; indirmeye dokunmaz). Çıkış: Ctrl+C
-# Kullanım: scripts/kub_izle.sh [manifest.json] [hedef.json] [aralık_sn]
+# Kullanım: scripts/kub_watch.sh [manifest.json] [hedef.json] [aralık_sn]
 cd "$(dirname "$0")/.." || exit 1
 exec python3 -I - "${1:-kaynak/kub/manifest.json}" "${2:-kaynak/kub/hedef.json}" "${3:-10}" <<'EOF'
 import json, os, sys, time

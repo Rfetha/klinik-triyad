@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # HF safetensors'u llama.cpp ile önce bf16 GGUF'a, sonra Q4_0'a çevirir (P3 ile aynı yol; 1.4.g'de ckpt1 için de).
-# Kullanım: bash scripts/gguf_cevir.sh <hf_model_dizini> <cikti.gguf>
+# Kullanım: bash scripts/gguf_convert.sh <hf_model_dizini> <cikti.gguf>
 set -euo pipefail
 
 KAYNAK="$1"

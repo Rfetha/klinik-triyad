@@ -10,7 +10,7 @@ ILAC_JSON = KAYNAK_DIZINI / "ilac.json"
 ATC_ELLE = KOK / "rules" / "atc_ingredient_manual.json"
 gercek_veri = pytest.mark.skipif(
     not (ILAC_JSON.exists() and (KAYNAK_DIZINI / "KAYNAK.txt").exists()),
-    reason="sources/ilaclardb git dışı; scripts/indir_ilaclardb.sh ile indirilir",
+    reason="sources/ilaclardb git dışı; scripts/download_ilaclardb.sh ile indirilir",
 )
 
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ilaclardb ilac.json'unu sabit commit'ten indirir, sources/ilaclardb/KAYNAK.txt'ye kaydeder (K55, Kart 1.1.d).
-# Kullanım: bash scripts/indir_ilaclardb.sh
+# Kullanım: bash scripts/download_ilaclardb.sh
 # Mevcut dosyanın sha256'sı indirileninkinden farklıysa durur, üzerine yazmaz.
 set -euo pipefail
 

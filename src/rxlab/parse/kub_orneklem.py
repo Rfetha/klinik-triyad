@@ -1,6 +1,6 @@
 """K64 örneklemi: KÜB'üne ulaşılan "tutarlı" ürünlerden 100'lük rastgele örneklem ve "KÜB farklı" listesi.
 
-Kullanım: `uv run python -m rxlab.parse.kub_orneklem` -> reports/2.8-kub-orneklem.{json,md}.
+Kullanım: `uv run python -m rxlab.parse.kub_orneklem` -> reports/2.8-kub-sampling.{json,md}.
 Evren: KÜB öncesi "tutarlı" ürünlerden kendi KÜB'üne ulaşılanlar (K64'ün "tutarlı ürünlerden" evreninden dardır).
 """
 
@@ -182,7 +182,7 @@ def yaz_md(o: dict) -> str:
     adaylar = [s for s in o["kub_farkli"] if s["aday"]]
     return f"""# 2.8 K64 KÜB örneklemi
 
-Üretim: `uv run python -m rxlab.parse.kub_orneklem` (tohum {o["tohum"]}). Veri: `reports/2.8-kub-orneklem.json`.
+Üretim: `uv run python -m rxlab.parse.kub_orneklem` (tohum {o["tohum"]}). Veri: `reports/2.8-kub-sampling.json`.
 
 ## Kapsam uyarısı
 
@@ -217,8 +217,8 @@ tek tek sayılan ürünleri okunmak üzere işaretler ({len(adaylar)} aday). Bo�
 if __name__ == "__main__":
     cikti = Path(sys.argv[1] if len(sys.argv) > 1 else "reports")
     o = uret()
-    (cikti / "2.8-kub-orneklem.json").write_text(
+    (cikti / "2.8-kub-sampling.json").write_text(
         json.dumps(o, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
-    (cikti / "2.8-kub-orneklem.md").write_text(yaz_md(o), encoding="utf-8")
+    (cikti / "2.8-kub-sampling.md").write_text(yaz_md(o), encoding="utf-8")
     print(o["kube_ulasilan_durum"], o["orneklem_sonuc"], o["gercek_yanlis"])

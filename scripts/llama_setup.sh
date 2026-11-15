@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # llama.cpp'yi sabit bir sürümde, llama-server dahil, CPU için derler.
-# Kullanım: bash scripts/llama_kur.sh [hedef_dizin]   (sürüm: LLAMA_SURUM=v0.9.0)
+# Kullanım: bash scripts/llama_setup.sh [hedef_dizin]   (sürüm: LLAMA_SURUM=v0.9.0)
 set -euo pipefail
 
 SURUM="${LLAMA_SURUM:-v0.9.0}"
