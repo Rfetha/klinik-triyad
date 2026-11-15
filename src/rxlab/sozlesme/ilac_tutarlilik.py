@@ -131,7 +131,7 @@ class KubFarkliKarar(Sozlesme):
 
 
 class KubFarkliElleTablosu(Sozlesme):
-    """kural/ilac_kub_farkli_onayli.json; kullanıcı 2.8 onayına kadar `onay` bekliyor kalır."""
+    """kural/archive/ilac_kub_farkli_onayli.json; kullanıcı 2.8 onayına kadar `onay` bekliyor kalır."""
 
     ust: TabloUstVeri
     onay: Literal["bekliyor", "onaylandi"] = "bekliyor"

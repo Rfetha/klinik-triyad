@@ -33,7 +33,7 @@ def dosya_hatalari(dosya: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     dizin = Path(args[0]) if args else KURAL_DIZINI
-    dosyalar = sorted(dizin.glob("*.json")) if dizin.is_dir() else []
+    dosyalar = sorted([*dizin.glob("*.json"), *dizin.glob("archive/*.json")]) if dizin.is_dir() else []
     if not dosyalar:
         print(
             f"HATA {dizin}: dizin yok ya da içinde *.json yok, doğrulanacak bir şey yok"

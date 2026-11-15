@@ -13,7 +13,7 @@ from rxlab.sozlesme.okuma import IlacOkumasi
 from .conftest import KOK
 
 ZORUNLU = (
-    "ilac_ilaclardb_ham.json", "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
+    "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
     "eucast.json", "eucast_ad_esleme.json", "spektrum_tablosu.json",
     "beklenen_direnc_elle.json",
 )  # fmt: skip
@@ -34,6 +34,8 @@ def _coz(cozucu, ad, doz=None, kez=None):
 def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=(), ek_atc=()):
     for ad in ZORUNLU:
         shutil.copy(KOK / "kural" / ad, tmp_path / ad)
+    (tmp_path / "archive").mkdir()
+    shutil.copy(KOK / "kural" / "archive" / "ilac_ilaclardb_ham.json", tmp_path / "archive")
     if tutarsiz or denetim_disi:
         belge = {
             "ust": {"tablo": "ilac_tutarlilik", **UST},
@@ -51,7 +53,7 @@ def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=(), ek_atc=()):
                 for b in denetim_disi
             ],
         }  # fmt: skip
-        (tmp_path / "ilac_tutarlilik_denetim.json").write_text(
+        (tmp_path / "archive" / "ilac_tutarlilik_denetim.json").write_text(
             json.dumps(belge), encoding="utf-8"
         )
     if duzeltme:
@@ -64,7 +66,7 @@ def _taban(tmp_path, tutarsiz=(), duzeltme=(), denetim_disi=(), ek_atc=()):
                 for b in duzeltme
             ],
         }  # fmt: skip
-        (tmp_path / "ilac_etken_duzeltme_onayli.json").write_text(
+        (tmp_path / "archive" / "ilac_etken_duzeltme_onayli.json").write_text(
             json.dumps(belge), encoding="utf-8"
         )
     return KuralTabani.yukle(
@@ -254,7 +256,7 @@ def test_coz_k69_denetim_disi_urunler_sayima_girmez(tmp_path):
     assert c.atc is None and "K69" not in c.bulgular[0].kural
 
 
-# K74: ek_atc ve grup_kodu, gerçek taban (kural/ilac_etken_duzeltme_onayli.json)
+# K74: ek_atc ve grup_kodu, gerçek taban (kural/archive/ilac_etken_duzeltme_onayli.json)
 def test_atc_kumesi_k74_flexo_etofenamat_m01ag_ve_m02aa06(taban):
     assert {"M01AG", "M02AA06"} <= KimlikCozucu(taban).atc_kumesi("etofenamat")
 

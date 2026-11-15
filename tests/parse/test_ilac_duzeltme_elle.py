@@ -125,12 +125,12 @@ TOPLU_ONAY = {  # ilaclardb, KÜB 5.1 ve WHO aynı ATC'yi taşıyan 29 ürün
 
 def _duzeltme() -> IlacDuzeltmeTablosu:
     return IlacDuzeltmeTablosu.model_validate_json(
-        (KURAL / "ilac_etken_duzeltme_onayli.json").read_text(encoding="utf-8")
+        (KURAL / "archive" / "ilac_etken_duzeltme_onayli.json").read_text(encoding="utf-8")
     )
 
 
 def _kimlik() -> dict[int, dict]:
-    urunler = json.loads((KURAL / "ilac_ilaclardb_ham.json").read_text(encoding="utf-8"))[
+    urunler = json.loads((KURAL / "archive" / "ilac_ilaclardb_ham.json").read_text(encoding="utf-8"))[
         "urunler"
     ]
     return {u["barkod"]: u for u in urunler}
@@ -138,7 +138,7 @@ def _kimlik() -> dict[int, dict]:
 
 def _gercek_etken_hatalari():
     elle = KubFarkliElleTablosu.model_validate_json(
-        (KURAL / "ilac_kub_farkli_onayli.json").read_text(encoding="utf-8")
+        (KURAL / "archive" / "ilac_kub_farkli_onayli.json").read_text(encoding="utf-8")
     )
     return [k for k in elle.kararlar if k.sinif == "gercek_etken_hatasi"]
 
@@ -196,7 +196,7 @@ def test_ilac_duzeltme_elle_her_kayit_k73_ya_da_k74_ya_da_k81_onayi_tasir():
 
 def test_ilac_kub_farkli_elle_ester_on_ilac_on_urun_gercek_etken_hatasi():
     elle = KubFarkliElleTablosu.model_validate_json(
-        (KURAL / "ilac_kub_farkli_onayli.json").read_text(encoding="utf-8")
+        (KURAL / "archive" / "ilac_kub_farkli_onayli.json").read_text(encoding="utf-8")
     )
     secilen = [k for k in elle.kararlar if k.barkod in ESTER_ON_ILAC]
     assert len(secilen) == 10
@@ -312,7 +312,7 @@ def test_ilac_duzeltme_elle_etken_adlari_temiz():
 
 
 def test_ilac_duzeltme_elle_titcksiz_tutarsiz_urunler_yazilmadi_onaysiz_kalir():
-    t = json.loads((KURAL / "ilac_tutarlilik_denetim.json").read_text(encoding="utf-8"))
+    t = json.loads((KURAL / "archive" / "ilac_tutarlilik_denetim.json").read_text(encoding="utf-8"))
     duzeltme = {d.barkod for d in _duzeltme().duzeltmeler}
     # K73: TİTCK kaydı olmayan ya da yalnız marka eşlemeli ürünler KÜB indirmesi bitene kadar tutarsız kalır
     titcksiz = {u["barkod"] for u in t["tutarsiz"] if u["titck_adim"] in ("", "marka")}

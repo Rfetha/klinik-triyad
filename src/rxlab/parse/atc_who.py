@@ -132,7 +132,7 @@ def _kaynak_yaz(dizin, istek):
 
 if __name__ == "__main__":
     kimlik, dizin, cikti = (sys.argv[1:] + [None] * 3)[:3]
-    kimlik = kimlik or "kural/ilac_ilaclardb_ham.json"
+    kimlik = kimlik or "kural/archive/ilac_ilaclardb_ham.json"
     dizin = dizin or "kaynak/who_atc"
     cikti = cikti or "kural/atc_who.json"
     veri = json.loads(Path(kimlik).read_text(encoding="utf-8"))

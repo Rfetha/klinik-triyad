@@ -13,7 +13,7 @@ from rxlab.sozlesme.ilac_duzeltme import IlacDuzeltme
 KOK = Path(__file__).resolve().parents[2]
 
 ZORUNLU = (
-    "ilac_ilaclardb_ham.json", "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
+    "ek4d.json", "ek4d_atc.json", "ek4e.json", "ozarda.json",
     "eucast.json", "eucast_ad_esleme.json", "spektrum_tablosu.json",
     "beklenen_direnc_elle.json",
 )  # fmt: skip
@@ -28,6 +28,8 @@ UST = {
 def kural_dizini(tmp_path):
     for ad in ZORUNLU:
         shutil.copy(KOK / "kural" / ad, tmp_path / ad)
+    (tmp_path / "archive").mkdir()
+    shutil.copy(KOK / "kural" / "archive" / "ilac_ilaclardb_ham.json", tmp_path / "archive")
     return tmp_path
 
 
@@ -52,7 +54,7 @@ def _yaz_tutarsiz(dizin, barkodlar, denetim_disi=()):
             for b in denetim_disi
         ],
     }  # fmt: skip
-    (dizin / "ilac_tutarlilik_denetim.json").write_text(json.dumps(belge), encoding="utf-8")
+    (dizin / "archive" / "ilac_tutarlilik_denetim.json").write_text(json.dumps(belge), encoding="utf-8")
 
 
 def _yaz_duzeltme(dizin, barkodlar):
@@ -65,7 +67,7 @@ def _yaz_duzeltme(dizin, barkodlar):
             for b in barkodlar
         ],
     }  # fmt: skip
-    (dizin / "ilac_etken_duzeltme_onayli.json").write_text(json.dumps(belge), encoding="utf-8")
+    (dizin / "archive" / "ilac_etken_duzeltme_onayli.json").write_text(json.dumps(belge), encoding="utf-8")
 
 
 def test_taban_ornek_kimlik_tablosu_yuklenir(taban_ornek, kimlik_tablosu):
@@ -119,7 +121,7 @@ def test_onaysiz_tutarsiz_mi_onayli_duzeltmesi_olan_false_ve_duzeltme_doner(
 
 def test_onaysiz_tutarsiz_mi_gercek_kural_dizini_kopyasi_duzeltmeyle_false(tmp_path):
     shutil.copytree(KOK / "kural", tmp_path, dirs_exist_ok=True)
-    ham = json.loads((tmp_path / "ilac_tutarlilik_denetim.json").read_text("utf-8"))
+    ham = json.loads((tmp_path / "archive" / "ilac_tutarlilik_denetim.json").read_text("utf-8"))
     duzeltilen, digeri = (u["barkod"] for u in ham["tutarsiz"][:2])
     _yaz_duzeltme(tmp_path, [duzeltilen])
     taban = _yukle(tmp_path)

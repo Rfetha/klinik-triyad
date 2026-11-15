@@ -174,11 +174,11 @@ def test_ek4d_atc_4_1_12_dapagliflozin_a10bk01_icerir_k83():
 
 def test_taslak_onekleri_ilaclardb_atc_kodlarinda_gecer():
     taslak = _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json")
-    kodlar = [u.atc for u in _yukle(IlacKimlikTablosu, "ilac_ilaclardb_ham.json").urunler]
+    kodlar = [u.atc for u in _yukle(IlacKimlikTablosu, "archive/ilac_ilaclardb_ham.json").urunler]
     # K83: ilaclardb'de olmayan tek etkenli ürünler onaylı elle düzeltmede (K60)
     kodlar += [
         d.atc
-        for d in _yukle(IlacDuzeltmeTablosu, "ilac_etken_duzeltme_onayli.json").duzeltmeler
+        for d in _yukle(IlacDuzeltmeTablosu, "archive/ilac_etken_duzeltme_onayli.json").duzeltmeler
     ]
     for no, satir in taslak.satirlar.items():
         for onek in satir.atc_onekleri:
@@ -196,7 +196,7 @@ def test_sinif_esleme_kullanici_onayli():
 def test_esle_kural_dosyalarini_aynen_uretir():
     atc, eslesmeyen = esle(
         _yukle(Ek4dTablosu, "ek4d.json"),
-        _yukle(IlacKimlikTablosu, "ilac_ilaclardb_ham.json"),
+        _yukle(IlacKimlikTablosu, "archive/ilac_ilaclardb_ham.json"),
         _yukle(SinifEslemeTaslagi, "sinif_esleme_ek4d.json"),
     )
     assert atc == _yukle(Ek4dAtcTablosu, "ek4d_atc.json")

@@ -11,7 +11,7 @@ from rxlab.arac.taban import KuralTabani
 from rxlab.sozlesme.etiketler import Eylem, KontrolTuru
 from tests.arac.conftest import KOK
 
-FORZIGA_BARKOD = 8699786092730  # kural/ilac_ilaclardb_ham.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
+FORZIGA_BARKOD = 8699786092730  # kural/archive/ilac_ilaclardb_ham.json: etken "Flurbiprofen" (K60 tutarsız), ATC A10BK01
 
 
 def _ek4d(taban, okuma):
@@ -20,13 +20,16 @@ def _ek4d(taban, okuma):
 
 
 def _duzeltmeli_taban(tmp_path, atc):
-    """SENTETİK onaylı düzeltme (K60): gerçek kural/ilac_etken_duzeltme_onayli.json değil."""
+    """SENTETİK onaylı düzeltme (K60): gerçek kural/archive/ilac_etken_duzeltme_onayli.json değil."""
     kural = tmp_path / "kural"
     kural.mkdir()
     for f in (KOK / "kural").glob("*.json"):
+        os.symlink(f, kural / f.name)
+    (kural / "archive").mkdir()
+    for f in (KOK / "kural" / "archive").glob("*.json"):
         if f.name != "ilac_etken_duzeltme_onayli.json":
-            os.symlink(f, kural / f.name)
-    (kural / "ilac_etken_duzeltme_onayli.json").write_text(json.dumps({
+            os.symlink(f, kural / "archive" / f.name)
+    (kural / "archive" / "ilac_etken_duzeltme_onayli.json").write_text(json.dumps({
         "ust": {"tablo": "ilac_duzeltme_elle", "kaynak": "sentetik test",
                 "kural_surum_tarihi": "2026-11-14", "gecerlilik_son": None},
         "onay_tarihi": str(date(2026, 11, 14)),

@@ -823,10 +823,10 @@ def denetle(
 if __name__ == "__main__":
     k, w, t, c = (sys.argv[1:] + [None] * 4)[:4]
     k, w, t, c = (
-        k or "kural/ilac_ilaclardb_ham.json",
+        k or "kural/archive/ilac_ilaclardb_ham.json",
         w or "kural/atc_who.json",
         t or "kaynak/kub/titck_liste/liste.json",
-        c or "kural/ilac_tutarlilik_denetim.json",
+        c or "kural/archive/ilac_tutarlilik_denetim.json",
     )
     kub_dizini = Path("kaynak/kub")
     kub = None
@@ -844,7 +844,7 @@ if __name__ == "__main__":
             )
         ]
         kub = KubKaynagi(manifestler, kub_dizini / "txt")
-    elle_yolu = Path("kural/ilac_kub_farkli_onayli.json")
+    elle_yolu = Path("kural/archive/ilac_kub_farkli_onayli.json")
     kub_elle = (
         {
             x.barkod: x
