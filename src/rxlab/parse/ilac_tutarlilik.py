@@ -313,6 +313,8 @@ SINONIMLER = (
     (r"gadoksetat|gadoxetate", "gadoxetic"),
     # TİTCK Omegaven etkin maddeleri EPA+DHA ↔ ilaclardb "Balık Yağı" (aynı ürün; TİTCK etkin madde listesi)
     (r"balik yagi", "eikozapentaenoik"),
+    # WHO A06AD65 macrogol, combinations ↔ ilaclardb/KÜB "polietilen glikol 3350" (makrogol = polietilen glikol)
+    (r"polietilen glikol 3350", "macrogol"),
 )
 # fmt: on
 

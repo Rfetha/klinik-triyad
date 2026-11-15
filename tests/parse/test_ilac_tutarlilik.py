@@ -517,6 +517,15 @@ def test_karar_omegaven_balik_yagi_epa_dha_ayni_ilac_tutarsiz_degil():
     )
 
 
+def test_karar_polietilen_glikol_3350_makrogol_kombinasyonu_tutarli_ilgisiz_etken_tutarsiz():
+    # K82: INN macrogol = polietilen glikol (WHO A06AD65 "macrogol, combinations")
+    assert (
+        karar(["polietilen glikol 3350"], "macrogol, combinations", None)[0]
+        == "tutarli"
+    )
+    assert karar(["Metformin"], "macrogol, combinations", None)[0] == "tutarsiz"
+
+
 # Tur 4: sistematik yazım farkları (son d↔t, çoğul -s, Türkçe iyelik, ö↔e)
 @pytest.mark.parametrize(
     ("tr", "en"),
