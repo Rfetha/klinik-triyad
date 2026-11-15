@@ -11,7 +11,7 @@
 ---
 
 ### [~] 📝 KART 1.1: Veri Ayrıştırıcılar (Parsers) — 🔄 DEVAM EDİYOR
-- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-15):** 1.1.a-g, i, j, k, l bitti. 1.1.h açık: 8.4 motoru yazıldı, poliklinikte sık etkenler için kural sayısı henüz raporlanmadı. Task 2.8 (etken–ATC tutarlılığı, K60/K64): KÜB indirmesi (12.950/12.956; 6 kalıcı eksik) ve metin çıkarma (14.674 metinli, 1.067 taranmış, 27 hatalı) bitti. K77-K94 (2026-11-15): KÜB hattı bitti; onay tabloları `ilac_kub_farkli_elle` 661 karar, `ilac_duzeltme_elle` 1.291 kayıt (K77 65, K80 80, K81 7, K82 11, K88 37, K91 2, K93 743, K94 72). `ilac_tutarlilik`: tutarlı 4.873, tutarsız 391, belirsiz 143, denetim dışı 345 (ilaç değil 269 + V06 10 K85, grup adı 50, KÜB kanıtı dışı 16), denetlenmedi 2.164, kub_etken 71; onaysız tutarsız 3 (PREDNOL ×2, RESOURCE GLUTAMINE, K84). K79 incelemesi (Önemli 1: V06, K85 ile kapandı); K83 Forziga ONAYLA, xfail kalktı; K87 D01AC20 sınıf üyeleri; K90 25 sinonim + kombinasyon kuralı (inceleme K92 düzeltildi); K93/K94 etkeni boş 815 ürüne KÜB'den etken yazıldı (üretici düzeltme tablosunu okumadığı için `ilac_tutarlilik.json` sayısı değişmez; K89). Kapsam ölçümü (HEAD `30269ba`, 7.987 ürün): çözülen 6.314 (%79,1), etken yok 1.208, denetim dışı 343, ilaç adı belirsiz 119, onaysız tutarsız 3; çözülenlerde KÜB kuralı var 399 (Kart 1.7). '4.039' kapsam sayısı değil, KÜB öncesi ulaşılamayan tutarlı ürün sayısıydı. Kalan: etkeni boş 1.208 ürün (kaynaksız 677 dahil; WHO ATC adı adayları 511) ve 'ilaç adı belirsiz' 119 marka kardeşi ürün (Durak A sonrası, K86 devamı), 9 OCR bozuk KÜB kaydı, 14 belirsiz (düzeltilmiş etken ↔ WHO), 153 kuvvet farklı ürün gözden geçirmesi. Kart 1.7'ye: 1.067 taranmış belge, NEOVEN, KLOGEL-A 75/75, PREDNOL ×2, RESOURCE GLUTAMINE, AYRA PLUS KÜB'ü, KÜB ayrıştırıcı çöp jetonları (22 kombinasyon ürünü), 3 bitkisel takviye. Literatür: 4 kaynak `kaynak/literatur/` altında; `skor_kilavuz.md` ve notlardaki "tam metin okunmadı" yerleri birincil kaynaktan kontrol edilmedi.
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-15, durak A sonrası):** 1.1.a-g, i, j, k, l bitti. 1.1.h açık (poliklinikte sık etkenler için kural sayısı raporlanmadı; `gecerlilik_son` boş, K95). Task 2.8 `[x]`: KÜB hattı bitti (12.950/12.956 indi, 14.674 metinli, 1.067 taranmış); onay tabloları `ilac_kub_farkli_elle` 661 karar, `ilac_duzeltme_elle` 1.291 kayıt (K77-K94); `ilac_tutarlilik`: tutarlı 4.873, tutarsız 391, belirsiz 143, denetim dışı 345, denetlenmedi 2.164; onaysız tutarsız 3 (PREDNOL ×2, RESOURCE GLUTAMINE). Kapsam ölçümü (HEAD `30269ba`, 7.987 ürün): çözülen 6.314 (%79,1), etken yok 1.208, denetim dışı 343, ilaç adı belirsiz 119; çözülenlerde KÜB kuralı 399 (Kart 1.7). Kalan: etkeni boş 1.208 + 'ilaç adı belirsiz' 119 (1.1.n, K86), birleşik dosya (1.1.m, K89), 9 OCR bozuk KÜB kaydı, 14 belirsiz, 153 kuvvet farklı ürün. Kart 1.7'ye: 1.067 taranmış belge, NEOVEN, KLOGEL-A 75/75, PREDNOL ×2, RESOURCE GLUTAMINE, AYRA PLUS, KÜB ayrıştırıcı çöp jetonları, 3 bitkisel takviye. Literatür: `kaynak/literatur/`; `skor_kilavuz.md`'deki "tam metin okunmadı" yerleri birincil kaynaktan kontrol edilmedi.
   - Geçmiş: `raporlar/epic1-kanit.md` §Kart 1.1 geçmiş
 - **Tez referansı:** §3.2 (T1, T3, T2), §4.1 (Kaynaklar, K10), §5.2 (SUT ayrıştırıcıları 5-10 saat), P4-P7; K28, K39, K40.
 - **Hedef:** SUT EK-4/D, EK-4/E, EK-4/A, TABİP ilaclardb, Özarda 2014 ve EUCAST kaynaklarını sürüm tarihli, şemaya uyan JSON kural tabanlarına dönüştürmek.
@@ -31,19 +31,19 @@
   - `kural/spektrum_tablosu.json` (de-eskalasyon için elle kurulan küçük tablo)
   - Betikler: `src/rxlab/parse/parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`
 - **Görevler:**
-  - [x] **1.1.a** EK-4/D → `kural/ek4d.json` (`6bfca5d` `16af4cf`) · kanıt: `raporlar/epic1-kanit.md` §1.1.a
-  - [x] **1.1.b** EK-4/E → `kural/ek4e.json`, `ek4e_elle.json` (`d1a4b24` `42da4fa` `22a1906` `0f9df0d` `ffad9f3`) · kanıt: `raporlar/epic1-kanit.md` §1.1.b
-  - [x] **1.1.c** EK-4/A → `kural/ek4a.json` (`22a1906`) · kanıt: `raporlar/epic1-kanit.md` §1.1.c
-  - [x] **1.1.d** ilaclardb → `kural/ilac_kimlik.json` (`5e0cdac` `ff51042`) · kanıt: `raporlar/epic1-kanit.md` §1.1.d
-  - [x] **1.1.e** EK-4/D yaprak → ATC: `kural/ek4d_atc.json`, `ek4d_eslesmeyen.json` (`be16309`) · kanıt: `raporlar/epic1-kanit.md` §1.1.e
-  - [x] **1.1.f** 126 sınıf maddesi → `kural/sinif_esleme_ek4d.json` (`a94e9da`) · kanıt: `raporlar/epic1-kanit.md` §1.1.f
-  - [x] **1.1.g** Özarda → `kural/ozarda.json` (`61fe37b` `05ea32e`) · kanıt: `raporlar/epic1-kanit.md` §1.1.g
+  - [x] **1.1.a** EK-4/D → `kural/ek4d.json` · kanıt: `epic1-kanit.md` §1.1.a
+  - [x] **1.1.b** EK-4/E → `kural/ek4e.json`, `ek4e_elle.json` · kanıt: `epic1-kanit.md` §1.1.b
+  - [x] **1.1.c** EK-4/A → `kural/ek4a.json` · kanıt: `epic1-kanit.md` §1.1.c
+  - [x] **1.1.d** ilaclardb → `kural/ilac_kimlik.json` · kanıt: `epic1-kanit.md` §1.1.d
+  - [x] **1.1.e** EK-4/D yaprak → ATC: `kural/ek4d_atc.json`, `ek4d_eslesmeyen.json` · kanıt: `epic1-kanit.md` §1.1.e
+  - [x] **1.1.f** 126 sınıf maddesi → `kural/sinif_esleme_ek4d.json` · kanıt: `epic1-kanit.md` §1.1.f
+  - [x] **1.1.g** Özarda → `kural/ozarda.json` · kanıt: `epic1-kanit.md` §1.1.g
   - [ ] **1.1.h** EUCAST sürümünü sabitle (tek sürüm, K40); sınır değer tablosunun makineyle okunabilirliğini ölç (tezde "sıradaki pilot"). → verify: seçilen sürüm numarası ve tarihi `eucast.json` içinde yazılı; poliklinikte sık etkenler için kural sayısı raporlanır (sayı tezde belirtilmemiş).
-    - Kısmi (2026-11-14, Faz 8.1-8.2): sürüm v16.1, `kural_surum_tarihi` 2026-06-24, `gecerlilik_son` 2026-12-31 `kural/eucast.json` içinde (K46, K58); makineyle okunabilirlik ölçüldü (Faz 8.1: xlsx, openpyxl ile üst simge dipnotları). Açık: poliklinikte sık 10 etken (K58) için kural sayısı raporu; tür kapsamı ve varyant seçimi 8.4'te (Faz 3'ten sonra), bu yüzden `[ ]`.
-  - [x] **1.1.i** EUCAST → `kural/eucast.json`, `eucast_ad_esleme.json`, `beklenen_direnc_elle.json` (`1388241` `e6be30a` `34420c2` `6110706`) · kanıt: `raporlar/epic1-kanit.md` §1.1.i
-  - [x] **1.1.j** `kural/spektrum_tablosu.json` (`d2a762f` `dc5234a`) · kanıt: `raporlar/epic1-kanit.md` §1.1.j
-  - [x] **1.1.k** `kural/skor_kilavuz.md` (`018bce9` `ba8987a`) · kanıt: `raporlar/epic1-kanit.md` §1.1.k
-  - [x] **1.1.l** `validate_kural.py` (`7bd1cf9` `1807c14`) · kanıt: `raporlar/epic1-kanit.md` §1.1.l
+    - Kısmi: sürüm v16.1, `kural_surum_tarihi` 2026-06-24, `gecerlilik_son` boş (K46, K58, K95); makineyle okunabilirlik ölçüldü (openpyxl). Açık: poliklinikte sık 10 etken (K58) için kural sayısı raporu.
+  - [x] **1.1.i** EUCAST → `kural/eucast.json`, `eucast_ad_esleme.json`, `beklenen_direnc_elle.json` · kanıt: `epic1-kanit.md` §1.1.i
+  - [x] **1.1.j** `kural/spektrum_tablosu.json` · kanıt: `epic1-kanit.md` §1.1.j
+  - [x] **1.1.k** `kural/skor_kilavuz.md` · kanıt: `epic1-kanit.md` §1.1.k
+  - [x] **1.1.l** `validate_kural.py` · kanıt: `epic1-kanit.md` §1.1.l
   - [ ] **1.1.m** Birleşik ilaç kimlik veri seti (K89; Durak A sonrası, Faz 4'ten önce) → verify: tek komut ürün başına bir satırlık `ilac_kimlik_birlesik` dosyası üretir (barkod, ad, ham etken, onaylı etken, ATC, tutarlılık sınıfı ve nedeni, ham ve düzeltilmiş etken denetimi ayrı alanlarda, KÜB kanıtı, onay kararı K numarası); araç `KuralTabani` bu dosyayı okur (çalışma anında birleştirme kalkar); 7.987 ürünün hepsi satırda, sayılar `ilac_tutarlilik.json` ile eşit; iç dosyalar daha anlaşılır adlarla yeniden adlandırılmış (ayrı yapısal commit) ve 1.307+ test yeşil; JSON + CSV dışa aktarım ve üreten betik hazır; KÜB metni dışarı çıkmaz; her kaynağın lisansı (ilaclardb CC0, WHO ATC, EUCAST, SUT, Özarda) yayından önce kullanıcıya AskUserQuestion ile sorulur ve `kural/README.md`'ye yazılır. Hugging Face yayını makale kanıtı ve yeniden üretim içindir; yayın kararı ayrı onay.
   - [~] **1.1.n** 'Denetlenmedi' etken zenginleştirme (K86): 815 ürüne yazıldı (K93 743, K94 72, bağımsız doğrulamalı, `4c83a13` `30269ba`); kalan etkeni boş 1.208 (Durak A sonrası) → verify: etkeni boş 2.072 ürünün etkeni yerel KÜB metninden (`kaynak/kub/txt/`) çıkarılır (TİTCK bot engeli atlatılmaz); ürün başına kanıt alıntılı taslak, AskUserQuestion ile parça parça onay; KÜB'ü olmayan ürünler "kaynaksız, DEVRET" işaretlenir (etken uydurulmaz); ATC'si 7 karakter olmayan 92 ürün tek tek bakılır; sonuç sayıları ve kapsam ölçümü `ilac_tutarlilik.json`'da.
 - **Bağımlılıklar:** KART 1.5 (şemalar). İnternet erişimi (ilaclardb, EUCAST). SUT için LibreOffice (pilot hattı).
@@ -62,7 +62,7 @@
 ---
 
 ### [~] 📝 KART 1.2: Python Araç Katmanı (Tool Layer) — 🔄 DEVAM EDİYOR
-- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-15):** Faz 3 durağı push edildi (`b26f71d`, `5a11f51`); 1.2.a-d, f, g, h, j [x]. 8.4 tamamlandı (kod+test): `antibiyogram_engine.py`, `eucast_yorumlari` alanı, `calistir` adımı (`96ec42a` yapısal, `43f37cf` davranışsal); bağımsız inceleme 3 tur (Kritik 1, Önemli 4, sonra Önemli 1) ve düzeltmeler `d0635cb`, `16eabc8` (fail-open'lar kapatıldı: çelişen kültür satırlarında en ağırı kazanır, belirsiz MIC kesin S/I'yi gölgelemez, tanımsız etken ve eşlemesiz J01 → KURAL_EKSIK). I kategorisi: çelişki yok; bulgu `Eylem.DOZ_SINIRI`, doğrulayıcıda karar etiketi DOZ_DÜZELT (`dogrulayici.py:12`; tez §3.2 satır 366), testle kilitli. 1.2.e, i, k, l kodda ve testte tamam; `[x]` durak A'da DoD komutlarıyla işaretlenir (1 kırık test, K52 sorusu bekliyor). K75 kod commit'leri bağımsız incelendi, düzeltme `b9e5ae6`. pytest: 1.288 geçti, 1 kırık (THIOCILLINE: etkenler düzeltildi, test eski tek etkene dayanıyor), 1 xfail (Forziga); ruff temiz. Kullanıcıya açık: (1) EUCAST tablosu `gecerlilik_son` 2026-12-31, K52 yüzünden 2027 tarihli kültürlü her okuma DEVRET; yeni sürüm mü, K52 değişikliği mi; (2) `eucast_ad_esleme`'ye Türkçe ad alanı eklensin mi ("cipro", "amikasin" eşleşmeyip SOR üretiyor); (3) spektrum tablosunda yalnız E. coli var. Ertelenen küçük bulgular: `task-8.4-report.md`. Kart `[DONE]` olmaz: 1.1, 1.7 açık.
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-15, durak A sonrası):** 1.2.a-l hepsi `[x]` (DoD kanıtı `raporlar/epic1-kanit.md` §Kart 1.2.e-l); Faz 3 durağı `5a11f51`. 8.4 antibiyogram motoru bitti (`antibiyogram_engine.py`, `eucast_yorumlari` alanı; 3 tur bağımsız inceleme, düzeltmeler `d0635cb`, `16eabc8`; fail-open'lar kapatıldı). I kategorisi: bulgu `Eylem.DOZ_SINIRI`, karar etiketi DOZ_DÜZELT (`dogrulayici.py:12`). EUCAST soruları K95 ile kapandı (`gecerlilik_son` boş, Türkçe ad alanı yok, spektrum yalnız E. coli). pytest 1.359 geçti, ruff temiz. Ertelenen küçük bulgular: `task-8.4-report.md`. Kart `[DONE]` olmaz: 1.1, 1.7 açık.
   - Geçmiş: `raporlar/epic1-kanit.md` §Kart 1.2 geçmiş
 - **Tez referansı:** §3.1 (çıkarım akışı, K25, K26), §3.2 (T1-T3 "Araç ne yapar"), §3.3 (değişmezlik b), §3.5 (araç çıktısı), §5.2 (saat kalemleri).
 - **Hedef:** Modelin yerine hesapları ve kural taramalarını yapan, kararı değil değerleri ve kuralı döndüren (K26) deterministik Python motorunu yazmak.
@@ -70,18 +70,18 @@
 - **Girdiler:** Kart 1.1 kural tabanları; Kart 1.7 KÜB kural tabanı; Kart 1.5 şemaları (1. çağrı JSON'u).
 - **Çıktılar** (önerilen yollar): `src/rxlab/arac/` altında `lab_engine.py`, `degismezlik.py`, `kural_engine.py` (EK-4/D, EK-4/E, KÜB bandı, lab, gebelik, alerji, mükerrer, etkileşim), `antibiyogram_engine.py`, `skor_engine.py`, `arac_cikti.py` (tek giriş noktası: `calistir(okuma_json) -> arac_cikti_json`) ve `tests/arac/`.
 - **Görevler:**
-  - [x] **1.2.a** `lab_engine.py` birim çevirici · kanıt: `raporlar/epic1-kanit.md` §1.2.a
-  - [x] **1.2.b** `lab_engine.py` CKD-EPI 2021 · kanıt: `raporlar/epic1-kanit.md` §1.2.b
-  - [x] **1.2.c** `lab_engine.py` Cockcroft-Gault · kanıt: `raporlar/epic1-kanit.md` §1.2.c
-  - [x] **1.2.d** Değişmezlik (b), böbrek alanları · kanıt: `raporlar/epic1-kanit.md` §1.2.d
-  - [x] **1.2.e** Değişmezlik (b) — böbrek dışı alanlar: 15-49 yaş kadında gebelik yazılmamışsa {var, yok} (K43); risk skoru yazılmayan bileşenleri {var, yok} (K41); kültürde reçetedeki antibiyotik yoksa S, I, R (K40). → verify: tez örneği "32 y K, Coumadin, gebelik yazılmamış" → karar kümesi {KONTRENDİKASYON, …} ≠ tek eleman → SOR [EKSİK: gebelik durumu]; "55 y K" vakasında gebelik denenmez. *Faz 3 durağı: KISMİ. 2026-11-15: kültür S/I/R (K40) 8.4 ile kodda ve testte tamam; durak A'da `[x]`.* · kanıt: `raporlar/epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
-  - [x] **1.2.f** `kural_engine.py` KÜB bant uygulayıcı · kanıt: `raporlar/epic1-kanit.md` §1.2.f
-  - [x] **1.2.g** `kural_engine.py` lab → ilaç · kanıt: `raporlar/epic1-kanit.md` §1.2.g
-  - [x] **1.2.h** `kural_engine.py` T3 kontrolleri · kanıt: `raporlar/epic1-kanit.md` §1.2.h
-  - [x] **1.2.i** `antibiyogram_engine.py` — MIC → S/I/R (EUCAST), R → tedavi etkisiz, I → yüksek doz rejimi, beklenen doğal direnç, de-eskalasyon (spektrum tablosu). **Çekirdek, süre taşarsa ilk düşen (K40, K34).** → verify: tez örnekleri: siprofloksasin R → KONTRENDİKASYON bulgusu; I → DOZ_DÜZELT bulgusu; S + nitrofurantoin S → UYAR (de-eskalasyon); kültürde antibiyotik test edilmemiş → S, I, R denenir, karar değişiyor. *2026-11-15: kod ve testler tamam (`43f37cf`, `d0635cb`, `16eabc8`); tez antibiyogram satırları testli; durak A'da `[x]`.* · kanıt: `raporlar/epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
-  - [x] **1.2.j** `skor_engine.py` · kanıt: `raporlar/epic1-kanit.md` §1.2.j
-  - [x] **1.2.k** `arac_cikti.py` — tek giriş noktası: 1. çağrı JSON'u → araç çıktısı (etken madde ve ATC; eGFR/CrCl veya aralık; günlük doz; KÜB bantları ve kaynağı; Özarda işaretleri; EUCAST yorumu; etkileşen çiftler ve şiddeti; mükerrer sınıf; gebelik/aşırı duyarlılık kuralı; risk skorları; EK-4/D düğüm sonucu; EK-4/E yetki koşulu; kural sürüm tarihi — §3.5 listesi). Çıktı Kart 1.5 `arac_cikti` şemasından geçer. → verify: §3.5 listesindeki 13 öğenin her biri çıktıda alan olarak bulunur; şema doğrulaması geçer. *Faz 3 durağı: KISMİ: §3.5'in 13 öğesinden 12'si var; EUCAST yorumu alanı şemada yok (1.2.i'ye bağlı); EK-4/E yalnız sentetik satırla.* *2026-11-15: `eucast_yorumlari` alanı şemada (`96ec42a`), §3.5 13/13 testli; durak A'da `[x]`.* · kanıt: `raporlar/epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
-  - [x] **1.2.l** Birim testleri (`tests/arac/`): tezde tablo olarak verilen her T1, T2, T3 örnek vakası bir test (fonksiyon adları `test_<unit>_<context>_<expected>`). → verify: `pytest` yeşil; T1 5 + T2 12 + T3 14 örnek satırı karşılığı test var. *Faz 3 durağı: KISMİ: 27/31 tez satırı testli (T1 5, T2 8/12, 4'ü EUCAST, T3 14); 26 geçer, Forziga xfail.* *2026-11-15: T2 antibiyogram 4 satırı eklendi, tez satırları 31/31 testli; durak A'da `[x]`.* · kanıt: `raporlar/epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
+  - [x] **1.2.a** `lab_engine.py` birim çevirici · kanıt: `epic1-kanit.md` §1.2.a
+  - [x] **1.2.b** `lab_engine.py` CKD-EPI 2021 · kanıt: `epic1-kanit.md` §1.2.b
+  - [x] **1.2.c** `lab_engine.py` Cockcroft-Gault · kanıt: `epic1-kanit.md` §1.2.c
+  - [x] **1.2.d** Değişmezlik (b), böbrek alanları · kanıt: `epic1-kanit.md` §1.2.d
+  - [x] **1.2.e** Değişmezlik (b) — böbrek dışı alanlar: 15-49 yaş kadında gebelik yazılmamışsa {var, yok} (K43); risk skoru yazılmayan bileşenleri {var, yok} (K41); kültürde reçetedeki antibiyotik yoksa S, I, R (K40). → verify: tez örneği "32 y K, Coumadin, gebelik yazılmamış" → karar kümesi {KONTRENDİKASYON, …} ≠ tek eleman → SOR [EKSİK: gebelik durumu]; "55 y K" vakasında gebelik denenmez. · kanıt: `epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
+  - [x] **1.2.f** `kural_engine.py` KÜB bant uygulayıcı · kanıt: `epic1-kanit.md` §1.2.f
+  - [x] **1.2.g** `kural_engine.py` lab → ilaç · kanıt: `epic1-kanit.md` §1.2.g
+  - [x] **1.2.h** `kural_engine.py` T3 kontrolleri · kanıt: `epic1-kanit.md` §1.2.h
+  - [x] **1.2.i** `antibiyogram_engine.py` — MIC → S/I/R (EUCAST), R → tedavi etkisiz, I → yüksek doz rejimi, beklenen doğal direnç, de-eskalasyon (spektrum tablosu). **Çekirdek, süre taşarsa ilk düşen (K40, K34).** → verify: tez örnekleri: siprofloksasin R → KONTRENDİKASYON bulgusu; I → DOZ_DÜZELT bulgusu; S + nitrofurantoin S → UYAR (de-eskalasyon); kültürde antibiyotik test edilmemiş → S, I, R denenir, karar değişiyor. *2026-11-15: kod ve testler tamam (`43f37cf`, `d0635cb`, `16eabc8`); tez antibiyogram satırları testli.* · kanıt: `epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
+  - [x] **1.2.j** `skor_engine.py` · kanıt: `epic1-kanit.md` §1.2.j
+  - [x] **1.2.k** `arac_cikti.py` — tek giriş noktası: 1. çağrı JSON'u → araç çıktısı (etken madde ve ATC; eGFR/CrCl veya aralık; günlük doz; KÜB bantları ve kaynağı; Özarda işaretleri; EUCAST yorumu; etkileşen çiftler ve şiddeti; mükerrer sınıf; gebelik/aşırı duyarlılık kuralı; risk skorları; EK-4/D düğüm sonucu; EK-4/E yetki koşulu; kural sürüm tarihi — §3.5 listesi). Çıktı Kart 1.5 `arac_cikti` şemasından geçer. → verify: §3.5 listesindeki 13 öğenin her biri çıktıda alan olarak bulunur; şema doğrulaması geçer. *2026-11-15: `eucast_yorumlari` alanı şemada (`96ec42a`), §3.5 13/13 testli.* · kanıt: `epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
+  - [x] **1.2.l** Birim testleri (`tests/arac/`): tezde tablo olarak verilen her T1, T2, T3 örnek vakası bir test (fonksiyon adları `test_<unit>_<context>_<expected>`). → verify: `pytest` yeşil; T1 5 + T2 12 + T3 14 örnek satırı karşılığı test var. *2026-11-15: T2 antibiyogram 4 satırı eklendi, tez satırları 31/31 testli.* · kanıt: `epic1-kanit.md` §Kart 1.2.e-l DoD kanıtı
 - **Bağımlılıklar:** KART 1.1 (JSON kural tabanları), KART 1.5 (şemalar), KART 1.7 (KÜB kural tabanı; bant/lab/etkileşim alanları için; geliştirme sırasında P9/P10 altın dosyalarıyla başlanabilir).
 - **Kabul Kriteri (DoD):**
   - Tez §3.1-3.2'deki 31 örnek vaka satırının tamamında araç çıktısı tablodaki "Araç verir" sütunuyla uyumlu (eGFR değerleri CKD-EPI 2021 ile).
@@ -161,11 +161,11 @@
 ### [x] 📝 KART 1.5: Şema Sözleşmeleri (JSON Schema) — ✅ BİTTİ
 - **Durum:** `[DONE]` (2026-11-12) — Modeller `src/rxlab/sozlesme/`, şemalar `sema/*.schema.json` (modellerden üretilir, eşitlik testi var), örnekler `sema/ornekler/`, karar biçimi `sema/karar.regex.md`. Kanıt: `uv run pytest` → 42 passed; `uv run pytest -m slow tests/sozlesme/test_okuma_llama.py` → 1 passed (ckpt0 Q4_0, llama.cpp v0.9.0); `uv run ruff check` temiz. Tezden sapmalar: K47 (okuma ek alanları), K52 (geçerlilik aralığı); doğrulama komutu `validate.py` yerine `dogrula.py` (Türkçe ad kuralı).
 - **Tez referansı / Hedef:** §3.2, §3.5, K26, K27, K31, K38: bütün bileşenlerin ortak kullandığı JSON Schema dosyalarını tek yerde tanımlamak (bağımlılık yok, ilk iş; ayrı saat kalemi yok, iki çağrılı akış kalemi 5-10 saat içinde).
-  - [x] **1.5.a** `kub.schema.json` · kanıt: `raporlar/epic1-kanit.md` §1.5.a
-  - [x] **1.5.b** `okuma.schema.json` · kanıt: `raporlar/epic1-kanit.md` §1.5.b
-  - [x] **1.5.c** `arac_cikti.schema.json` · kanıt: `raporlar/epic1-kanit.md` §1.5.c
-  - [x] **1.5.d** karar biçimi `sema/karar.regex.md` · kanıt: `raporlar/epic1-kanit.md` §1.5.d
-  - [x] **1.5.e** doğrulama komutu `rxlab.sozlesme.dogrula` · kanıt: `raporlar/epic1-kanit.md` §1.5.e
+  - [x] **1.5.a** `kub.schema.json` · kanıt: `epic1-kanit.md` §1.5.a
+  - [x] **1.5.b** `okuma.schema.json` · kanıt: `epic1-kanit.md` §1.5.b
+  - [x] **1.5.c** `arac_cikti.schema.json` · kanıt: `epic1-kanit.md` §1.5.c
+  - [x] **1.5.d** karar biçimi `sema/karar.regex.md` · kanıt: `epic1-kanit.md` §1.5.d
+  - [x] **1.5.e** doğrulama komutu `rxlab.sozlesme.dogrula` · kanıt: `epic1-kanit.md` §1.5.e
 ---
 
 ### [ ] 📝 KART 1.6: İnsan Altın Standardı Tablosu (K24) — ⏳ SIRADA
