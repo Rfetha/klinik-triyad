@@ -20,7 +20,7 @@ CIPRO = ("Siprofloksasin", 500, 2)
 NITRO = ("Nitrofurantoin", 100, 2)
 
 
-def _kultur(*results, ingredient="E. coli"):
+def _culture(*results, ingredient="E. coli"):
     """sonuclar: (antibiyotik, S/I/R ya da None, mic ya da None)."""
     return [
         CultureResult(
@@ -34,125 +34,125 @@ def _kultur(*results, ingredient="E. coli"):
     ]
 
 
-def _calistir_motor(rule_base, okuma_yap, drugs, culture):
-    reading = okuma_yap(drugs, kultur=culture)
-    resolutions = [c for c in _cozumler(rule_base, reading)]
+def _run_engine(rule_base, make_reading, drugs, culture):
+    reading = make_reading(drugs, kultur=culture)
+    resolutions = [c for c in _resolutions(rule_base, reading)]
     return antibiogram_findings(rule_base, reading, resolutions)
 
 
-def _cozumler(rule_base, reading):
+def _resolutions(rule_base, reading):
     from rxlab.tools.identity import IdentityResolver
 
     resolver = IdentityResolver(rule_base)
     return [resolver.resolve(i) for i in reading.ilaclar]
 
 
-def test_antibiyogram_kultur_yok_yorum_ve_bulgu_yok(rule_base, okuma_yap):
-    assert _calistir_motor(rule_base, okuma_yap, [CIPRO], None) == ([], [])
+def test_antibiogram_no_culture_no_interpretation_and_no_finding(rule_base, make_reading):
+    assert _run_engine(rule_base, make_reading, [CIPRO], None) == ([], [])
 
 
-def test_antibiyogram_direncli_r_kontrendikasyon(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO],
-        _kultur(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
+def test_antibiogram_resistant_r_contraindication(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [CIPRO],
+        _culture(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
-    assert [(y.kategori, y.kaynak) for y in yorumlar] == [("R", "kultur")]
+    assert [(y.kategori, y.kaynak) for y in interpretations] == [("R", "kultur")]
     assert [b.eylem_kumesi for b in findings] == [[FindingAction.KONTRENDIKASYON]]
     assert findings[0].kontrol is CheckType.ANTIBIYOGRAM
 
 
-def test_antibiyogram_i_kategorisi_doz_siniri_bulgusu_karar_doz_duzelt(
-    rule_base, okuma_yap
+def test_antibiogram_i_category_dose_limit_finding_decision_adjust_dose(
+    rule_base, make_reading
 ):
     # Zincir kilidi: bulgu tarafında DOZ_SINIRI, doğrulayıcıda DOZ_DÜZELT (tez: I → DOZ_DÜZELT)
-    _, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO], _kultur(("siprofloksasin", "I", None))
+    _, findings = _run_engine(
+        rule_base, make_reading, [CIPRO], _culture(("siprofloksasin", "I", None))
     )
     assert [b.eylem_kumesi for b in findings] == [[FindingAction.DOZ_SINIRI]]
     assert decide(findings).etiket is DecisionLabel.DOZ_DUZELT
 
 
-def test_antibiyogram_en_dar_ilac_s_bulgu_yok(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [NITRO],
-        _kultur(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
+def test_antibiogram_narrowest_drug_s_no_finding(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [NITRO],
+        _culture(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
     assert findings == []
-    assert [(y.antibiyotik, y.kategori, y.daha_dar_duyarli) for y in yorumlar] == [
+    assert [(y.antibiyotik, y.kategori, y.daha_dar_duyarli) for y in interpretations] == [
         ("nitrofurantoin", "S", [])
     ]
 
 
-def test_antibiyogram_s_ve_daha_dar_da_s_uyar_de_eskalasyon(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO],
-        _kultur(("siprofloksasin", "S", None), ("nitrofurantoin", "S", None)),
+def test_antibiogram_s_and_narrower_also_s_warn_de_escalation(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [CIPRO],
+        _culture(("siprofloksasin", "S", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
-    assert yorumlar[0].daha_dar_duyarli == ["nitrofurantoin"]
+    assert interpretations[0].daha_dar_duyarli == ["nitrofurantoin"]
     assert [b.eylem_kumesi for b in findings] == [[FindingAction.UYAR]]
 
 
-def test_antibiyogram_s_ve_daha_dar_r_bulgu_yok(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO],
-        _kultur(("siprofloksasin", "S", None), ("nitrofurantoin", "R", None)),
+def test_antibiogram_s_and_narrower_r_no_finding(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [CIPRO],
+        _culture(("siprofloksasin", "S", None), ("nitrofurantoin", "R", None)),
     )  # fmt: skip
-    assert yorumlar[0].daha_dar_duyarli == [] and findings == []
+    assert interpretations[0].daha_dar_duyarli == [] and findings == []
 
 
-def test_antibiyogram_kulturde_yok_test_edilmedi_ve_belirsiz_kume(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO], _kultur(("nitrofurantoin", "S", None))
+def test_antibiogram_absent_from_culture_not_tested_and_uncertain_set(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [CIPRO], _culture(("nitrofurantoin", "S", None))
     )
-    assert [(y.kategori, y.kaynak) for y in yorumlar] == [(None, "test_edilmedi")]
+    assert [(y.kategori, y.kaynak) for y in interpretations] == [(None, "test_edilmedi")]
     (b,) = findings
     assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR]
     assert b.eksik_alanlar == ["kultur"]
     assert decide(findings).etiket is DecisionLabel.SOR
 
 
-def test_antibiyogram_yalniz_mic_eucast_siniriyla_s(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [NITRO], _kultur(("nitrofurantoin", None, 32.0))
+def test_antibiogram_mic_only_s_by_eucast_breakpoint(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [NITRO], _culture(("nitrofurantoin", None, 32.0))
     )
-    (y,) = yorumlar
+    (y,) = interpretations
     assert (y.kategori, y.kaynak, y.mic, y.s_en_fazla, y.r_den_buyuk) == (
         "S", "mic", 32.0, 64.0, 64.0,
     )  # fmt: skip
     assert findings == []
 
 
-def test_antibiyogram_yalniz_mic_sinirin_ustu_r_kontrendikasyon(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [NITRO], _kultur(("nitrofurantoin", None, 128.0))
+def test_antibiogram_mic_only_above_breakpoint_r_contraindication(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [NITRO], _culture(("nitrofurantoin", None, 128.0))
     )
-    assert yorumlar[0].kategori == "R"
+    assert interpretations[0].kategori == "R"
     assert [b.eylem_kumesi for b in findings] == [[FindingAction.KONTRENDIKASYON]]
 
 
-def test_antibiyogram_yazili_kategori_mic_ten_ustundur(rule_base, okuma_yap):
-    yorumlar, _ = _calistir_motor(
-        rule_base, okuma_yap, [NITRO], _kultur(("nitrofurantoin", "S", 128.0))
+def test_antibiogram_written_category_outranks_mic(rule_base, make_reading):
+    interpretations, _ = _run_engine(
+        rule_base, make_reading, [NITRO], _culture(("nitrofurantoin", "S", 128.0))
     )
-    assert (yorumlar[0].kategori, yorumlar[0].kaynak) == ("S", "kultur")
+    assert (interpretations[0].kategori, interpretations[0].kaynak) == ("S", "kultur")
 
 
-def test_antibiyogram_beklenen_direnc_kulturde_s_yazsa_da_r(rule_base, okuma_yap):
+def test_antibiogram_expected_resistance_r_even_if_culture_says_s(rule_base, make_reading):
     # EUCAST ERP v1.2: Proteus mirabilis nitrofurantoine doğal dirençli
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [NITRO],
-        _kultur(("nitrofurantoin", "S", None), ingredient="Proteus mirabilis"),
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [NITRO],
+        _culture(("nitrofurantoin", "S", None), ingredient="Proteus mirabilis"),
     )  # fmt: skip
-    assert [(y.kategori, y.kaynak) for y in yorumlar] == [("R", "beklenen_direnc")]
+    assert [(y.kategori, y.kaynak) for y in interpretations] == [("R", "beklenen_direnc")]
     assert [b.eylem_kumesi for b in findings] == [[FindingAction.KONTRENDIKASYON]]
 
 
-def test_antibiyogram_bilinmeyen_etken_yazili_kategoriyle_calisir(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO],
-        _kultur(("siprofloksasin", "R", None), ingredient="Citrobacter freundii"),
+def test_antibiogram_unknown_organism_works_with_written_category(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [CIPRO],
+        _culture(("siprofloksasin", "R", None), ingredient="Citrobacter freundii"),
     )  # fmt: skip
-    assert yorumlar[0].etken == "Citrobacter freundii"
+    assert interpretations[0].etken == "Citrobacter freundii"
     # KURAL_EKSIK: etken tabloda tanımlı değil, doğal direnç/UYAR denetlenemedi
     assert [b.eylem_kumesi for b in findings] == [
         [FindingAction.KONTRENDIKASYON],
@@ -160,15 +160,15 @@ def test_antibiyogram_bilinmeyen_etken_yazili_kategoriyle_calisir(rule_base, oku
     ]
 
 
-def test_antibiyogram_antibiyotik_olmayan_ilac_yok_sayilir(rule_base, okuma_yap):
-    assert _calistir_motor(
-        rule_base, okuma_yap, [("Glifor", 1000, 2)], _kultur(("siprofloksasin", "R", None))
+def test_antibiogram_non_antibiotic_drug_ignored(rule_base, make_reading):
+    assert _run_engine(
+        rule_base, make_reading, [("Glifor", 1000, 2)], _culture(("siprofloksasin", "R", None))
     ) == ([], [])
 
 
-def test_calistir_kulturlu_okuma_yorumlari_ve_kaynaklari_doldurur(rule_base, okuma_yap):
-    o = okuma_yap(
-        [CIPRO], kultur=_kultur(("siprofloksasin", "R", None)),
+def test_run_tools_reading_with_culture_fills_interpretations_and_sources(rule_base, make_reading):
+    o = make_reading(
+        [CIPRO], kultur=_culture(("siprofloksasin", "R", None)),
         recete_tarihi=date(2026, 11, 1),
     )  # fmt: skip
     c = run_tools(o, rule_base)
@@ -178,31 +178,31 @@ def test_calistir_kulturlu_okuma_yorumlari_ve_kaynaklari_doldurur(rule_base, oku
     }
 
 
-def test_calistir_eucast_gecerlilik_sonrasi_recete_kapsam_disi_yalniz_kulturluyse(
-    rule_base, okuma_yap
+def test_run_tools_prescription_after_eucast_validity_out_of_scope_only_if_culture(
+    rule_base, make_reading
 ):
     # Güncel tabloda geçerlilik sonu boş (K52); biten tablo fikstür olarak yerelde kurulur
     upper = rule_base.eucast.ust.model_copy(update={"gecerlilik_son": date(2026, 12, 31)})
     rule_base = replace(rule_base, eucast=rule_base.eucast.model_copy(update={"ust": upper}))
-    culture = _kultur(("siprofloksasin", "R", None))
-    kulturlu = run_tools(
-        okuma_yap([CIPRO], kultur=culture, recete_tarihi=date(2027, 1, 1)), rule_base
+    culture = _culture(("siprofloksasin", "R", None))
+    with_culture = run_tools(
+        make_reading([CIPRO], kultur=culture, recete_tarihi=date(2027, 1, 1)), rule_base
     )
-    kultursuz = run_tools(okuma_yap([CIPRO], recete_tarihi=date(2027, 1, 1)), rule_base)
+    without_culture = run_tools(make_reading([CIPRO], recete_tarihi=date(2027, 1, 1)), rule_base)
     scope = lambda c: [b.kural for b in c.bulgular if b.kontrol is CheckType.KAPSAM]
-    assert any("eucast" in k for k in scope(kulturlu))
-    assert not any("eucast" in k for k in scope(kultursuz))
+    assert any("eucast" in k for k in scope(with_culture))
+    assert not any("eucast" in k for k in scope(without_culture))
 
 
 # --- inceleme düzeltmeleri (fail-open kapatıldı) ---
 @pytest.mark.parametrize("order", [("S", "R"), ("R", "S"), ("S", "I"), ("I", "S")])
-def test_antibiyogram_yinelenen_satir_en_kotu_kategori_kazanir(rule_base, okuma_yap, order):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO],
-        _kultur(*[("siprofloksasin", k, None) for k in order]),
+def test_antibiogram_duplicate_row_worst_category_wins(rule_base, make_reading, order):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [CIPRO],
+        _culture(*[("siprofloksasin", k, None) for k in order]),
     )  # fmt: skip
     worst = "R" if "R" in order else "I"
-    assert yorumlar[0].kategori == worst
+    assert interpretations[0].kategori == worst
     assert [b.eylem_kumesi for b in findings] == [
         [FindingAction.KONTRENDIKASYON if worst == "R" else FindingAction.DOZ_SINIRI]
     ]
@@ -215,13 +215,13 @@ def test_antibiyogram_yinelenen_satir_en_kotu_kategori_kazanir(rule_base, okuma_
         (CIPRO, "siprofloksasin", 0.25),  # menenjit satırı farklı kategori verir
     ],
 )
-def test_antibiyogram_mic_belirsiz_satir_kategori_cikarilmaz_endikasyon_sorulur(
-    rule_base, okuma_yap, drug, ab, mic
+def test_antibiogram_mic_uncertain_row_category_not_derived_indication_asked(
+    rule_base, make_reading, drug, ab, mic
 ):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [drug], _kultur((ab, None, mic))
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [drug], _culture((ab, None, mic))
     )
-    assert [(y.kategori, y.kaynak, y.mic) for y in yorumlar] == [
+    assert [(y.kategori, y.kaynak, y.mic) for y in interpretations] == [
         (None, "test_edilmedi", mic)
     ]
     (b,) = findings
@@ -233,63 +233,63 @@ def _rule_missing(findings):
     return [b for b in findings if b.eylem_kumesi == [FindingAction.KURAL_EKSIK]]
 
 
-def test_antibiyogram_etken_taninmiyor_kural_eksik_bulgusu_de_uretilir(
-    rule_base, okuma_yap
+def test_antibiogram_organism_unrecognized_missing_rule_finding_also_produced(
+    rule_base, make_reading
 ):
-    _, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO],
-        _kultur(("siprofloksasin", "S", None), ingredient="Citrobacter freundii"),
+    _, findings = _run_engine(
+        rule_base, make_reading, [CIPRO],
+        _culture(("siprofloksasin", "S", None), ingredient="Citrobacter freundii"),
     )  # fmt: skip
     assert len(_rule_missing(findings)) == 1
     assert decide(findings).etiket is DecisionLabel.DEVRET
 
 
-def test_antibiyogram_tanimli_etken_kural_eksik_uretmez(rule_base, okuma_yap):
-    _, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO], _kultur(("siprofloksasin", "R", None))
+def test_antibiogram_known_organism_produces_no_missing_rule(rule_base, make_reading):
+    _, findings = _run_engine(
+        rule_base, make_reading, [CIPRO], _culture(("siprofloksasin", "R", None))
     )
     assert _rule_missing(findings) == []
 
 
-def test_antibiyogram_antibiyotik_eslemede_yok_kulturluyse_kural_eksik(
-    rule_base, okuma_yap
+def test_antibiogram_antibiotic_absent_from_mapping_with_culture_missing_rule(
+    rule_base, make_reading
 ):
     # J01CE02 (fenoksimetilpenisilin) eucast_ad_esleme'de yok
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [("Fenopen", 1200000, 2)], _kultur(("siprofloksasin", "R", None))
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [("Fenopen", 1200000, 2)], _culture(("siprofloksasin", "R", None))
     )  # fmt: skip
-    assert yorumlar == [] and len(_rule_missing(findings)) == 1
+    assert interpretations == [] and len(_rule_missing(findings)) == 1
 
 
-def test_antibiyogram_antibiyotik_eslemede_yok_kultursuzse_bulgu_yok(rule_base, okuma_yap):
-    assert _calistir_motor(rule_base, okuma_yap, [("Fenopen", 1200000, 2)], None) == (
+def test_antibiogram_antibiotic_absent_from_mapping_without_culture_no_finding(rule_base, make_reading):
+    assert _run_engine(rule_base, make_reading, [("Fenopen", 1200000, 2)], None) == (
         [],
         [],
     )
 
 
 @pytest.mark.parametrize(
-    "drug, ab, belirsiz_mic",
+    "drug, ab, uncertain_mic",
     [(CIPRO, "siprofloksasin", 0.25), (("Amikozit", 500, 1), "amikacin", 4.0)],
 )
 @pytest.mark.parametrize("exact", ["S", "I"])
-def test_antibiyogram_kesin_s_ya_da_i_ile_belirsiz_mic_satiri_sor_endikasyon(
-    rule_base, okuma_yap, drug, ab, belirsiz_mic, exact
+def test_antibiogram_definite_s_or_i_with_uncertain_mic_row_ask_indication(
+    rule_base, make_reading, drug, ab, uncertain_mic, exact
 ):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [drug], _kultur((ab, exact, None), (ab, None, belirsiz_mic))
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [drug], _culture((ab, exact, None), (ab, None, uncertain_mic))
     )
-    assert [(y.kategori, y.kaynak, y.mic) for y in yorumlar] == [
-        (None, "test_edilmedi", belirsiz_mic)
+    assert [(y.kategori, y.kaynak, y.mic) for y in interpretations] == [
+        (None, "test_edilmedi", uncertain_mic)
     ]
     assert [b.eksik_alanlar for b in findings] == [["endikasyon"]]
     assert decide(findings).etiket is DecisionLabel.SOR
 
 
-def test_antibiyogram_kesin_r_ile_belirsiz_mic_satiri_r_kalir(rule_base, okuma_yap):
-    yorumlar, findings = _calistir_motor(
-        rule_base, okuma_yap, [CIPRO],
-        _kultur(("siprofloksasin", None, 0.25), ("siprofloksasin", "R", None)),
+def test_antibiogram_definite_r_with_uncertain_mic_row_stays_r(rule_base, make_reading):
+    interpretations, findings = _run_engine(
+        rule_base, make_reading, [CIPRO],
+        _culture(("siprofloksasin", None, 0.25), ("siprofloksasin", "R", None)),
     )  # fmt: skip
-    assert yorumlar[0].kategori == "R"
+    assert interpretations[0].kategori == "R"
     assert [b.eylem_kumesi for b in findings] == [[FindingAction.KONTRENDIKASYON]]

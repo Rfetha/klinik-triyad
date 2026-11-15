@@ -2,7 +2,7 @@ import pytest
 
 from rxlab.parsers.parse_ozarda import CODES, TABLE5, TABLE6, read
 
-gercek_veri = pytest.mark.skipif(
+real_data = pytest.mark.skipif(
     not (TABLE5.exists() and TABLE6.exists()),
     reason="sources/ozarda git dışı; bkz. sources/ozarda/KAYNAK.txt",
 )
@@ -21,15 +21,15 @@ def _t6(test):
     }
 
 
-@gercek_veri
-def test_oku_yirmi_bes_test_dondurur(tests):
+@real_data
+def test_read_returns_twenty_five_tests(tests):
     assert sorted(tests) == sorted(CODES)
     assert len(tests) == 25
 
 
-@gercek_veri
+@real_data
 @pytest.mark.parametrize(
-    ("code", "unit", "beklenen"),
+    ("code", "unit", "expected"),
     [
         ("K", "mmol/L", {("E+K", None): (3.7, 4.9)}),
         ("Na", "mmol/L", {("E+K", None): (137.0, 144.0)}),
@@ -38,18 +38,18 @@ def test_oku_yirmi_bes_test_dondurur(tests):
         ("CRE", "μmol/L", {("E", None): (59.0, 92.0), ("K", None): (50.0, 71.0)}),
     ],
 )
-def test_oku_cekirdek_testler_tablo_degerleriyle_birebir(tests, code, unit, beklenen):
+def test_read_core_tests_match_table_values_exactly(tests, code, unit, expected):
     assert tests[code].birim == unit
-    assert _t6(tests[code]) == beklenen
+    assert _t6(tests[code]) == expected
     assert {a.sayfa for a in tests[code].araliklar} == {1831}
 
 
-@gercek_veri
-def test_oku_yasa_bagli_yedi_test_tablo5ten_gelir(tests):
-    yasli = {
+@real_data
+def test_read_seven_age_dependent_tests_come_from_table5(tests):
+    elderly = {
         k for k, t in tests.items() if any(a.tablo == "Table 5" for a in t.araliklar)
     }
-    assert yasli == {"ALB", "UN", "GLU", "TC", "TG", "LDL-C", "ALP"}
+    assert elderly == {"ALB", "UN", "GLU", "TC", "TG", "LDL-C", "ALP"}
     alp = [a for a in tests["ALP"].araliklar if a.tablo == "Table 5"]
     assert len(alp) == 15 and {a.sayfa for a in alp} == {1830}
     assert next(a for a in alp if (a.cinsiyet, a.yas) == ("K", "50–59")).ust == 132.0

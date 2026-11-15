@@ -5,79 +5,79 @@ from rxlab.contracts.enums import CheckType, FindingAction
 from rxlab.tools.scope import scope_findings
 
 
-def test_kapsam_cocuk_hasta_kapsam_disi_k49(okuma_yap, taban_ornek):
-    b = scope_findings(okuma_yap(yas=12), taban_ornek)
+def test_scope_pediatric_patient_out_of_scope_k49(make_reading, example_rule_base):
+    b = scope_findings(make_reading(yas=12), example_rule_base)
     assert [(x.kontrol, x.eylem_kumesi) for x in b] == [
         (CheckType.KAPSAM, [FindingAction.KAPSAM_DISI])
     ]
 
 
-def test_kapsam_yas_yok_ve_yetiskin_bulgu_uretmez(okuma_yap, taban_ornek):
-    assert scope_findings(okuma_yap(), taban_ornek) == []
-    assert scope_findings(okuma_yap(yas=18), taban_ornek) == []
+def test_scope_no_age_and_adult_produces_no_finding(make_reading, example_rule_base):
+    assert scope_findings(make_reading(), example_rule_base) == []
+    assert scope_findings(make_reading(yas=18), example_rule_base) == []
 
 
-def _eski_ek4d(rule_base):
-    # taban_ornek'te hiçbir tablonun gecerlilik_son'u yok; K52 RS3 örneği (2025-12 tablosu).
+def _old_ek4d(rule_base):
+    # example_rule_base'te hiçbir tablonun gecerlilik_son'u yok; K52 RS3 örneği (2025-12 tablosu).
     upper = rule_base.ek4d.ust.model_copy(update={"gecerlilik_son": date(2026, 4, 16)})
     return replace(rule_base, ek4d=rule_base.ek4d.model_copy(update={"ust": upper}))
 
 
-def test_kapsam_t1_satir_5_recete_2026_06_tablo_2025_12_kapsam_disi_k52(
-    okuma_yap, taban_ornek
+def test_scope_t1_row_5_prescription_2026_06_table_2025_12_out_of_scope_k52(
+    make_reading, example_rule_base
 ):
     b = scope_findings(
-        okuma_yap(recete_tarihi=date(2026, 6, 15)), _eski_ek4d(taban_ornek)
+        make_reading(recete_tarihi=date(2026, 6, 15)), _old_ek4d(example_rule_base)
     )
     assert [x.eylem_kumesi for x in b] == [[FindingAction.KAPSAM_DISI]]
     assert "ek4d" in b[0].kural
 
 
-def test_kapsam_recete_gecerlilik_sonunda_ve_oncesinde_bulgu_uretmez(
-    okuma_yap, taban_ornek
+def test_scope_prescription_at_and_before_valid_until_produces_no_finding(
+    make_reading, example_rule_base
 ):
-    old = _eski_ek4d(taban_ornek)
-    assert scope_findings(okuma_yap(recete_tarihi=date(2026, 3, 1)), old) == []
-    assert scope_findings(okuma_yap(recete_tarihi=date(2026, 4, 16)), old) == []
+    old = _old_ek4d(example_rule_base)
+    assert scope_findings(make_reading(recete_tarihi=date(2026, 3, 1)), old) == []
+    assert scope_findings(make_reading(recete_tarihi=date(2026, 4, 16)), old) == []
 
 
-def test_kapsam_recete_tarihi_yok_ve_biten_tablo_varsa_belirsiz_kume(
-    okuma_yap, taban_ornek
+def test_scope_no_prescription_date_and_expired_table_uncertain_set(
+    make_reading, example_rule_base
 ):
-    b = scope_findings(okuma_yap(), _eski_ek4d(taban_ornek))
+    b = scope_findings(make_reading(), _old_ek4d(example_rule_base))
     assert b[0].eylem_kumesi == [FindingAction.UYGUN, FindingAction.KAPSAM_DISI]
     assert b[0].eksik_alanlar == ["recete_tarihi"]
 
 
-def test_kapsam_biten_tablo_yoksa_recete_tarihi_olmadan_bulgu_uretmez(
-    okuma_yap, taban_ornek
+def test_scope_no_expired_table_without_prescription_date_produces_no_finding(
+    make_reading, example_rule_base
 ):
     assert (
-        scope_findings(okuma_yap(recete_tarihi=date(2030, 1, 1)), taban_ornek) == []
+        scope_findings(make_reading(recete_tarihi=date(2030, 1, 1)), example_rule_base) == []
     )
-    assert scope_findings(okuma_yap(), taban_ornek) == []
+    assert scope_findings(make_reading(), example_rule_base) == []
 
 
-def test_kapsam_recete_kural_surum_tarihinden_once_bulgu_uretmez(
-    okuma_yap, taban_ornek
+def test_scope_prescription_before_rule_version_date_produces_no_finding(
+    make_reading, example_rule_base
 ):
-    previous = min(u.kural_surum_tarihi for u in taban_ornek.table_metas()) - timedelta(
+    previous = min(u.kural_surum_tarihi for u in example_rule_base.table_metas()) - timedelta(
         days=1
     )
-    assert scope_findings(okuma_yap(recete_tarihi=previous), taban_ornek) == []
+    assert scope_findings(make_reading(recete_tarihi=previous), example_rule_base) == []
     assert (
-        scope_findings(okuma_yap(recete_tarihi=previous), _eski_ek4d(taban_ornek)) == []
+        scope_findings(make_reading(recete_tarihi=previous), _old_ek4d(example_rule_base)) == []
     )
 
 
-def test_kapsam_yas_17_kapsam_disi(okuma_yap, taban_ornek):
-    b = scope_findings(okuma_yap(yas=17), taban_ornek)
+def test_scope_age_17_out_of_scope(make_reading, example_rule_base):
+    b = scope_findings(make_reading(yas=17), example_rule_base)
     assert [x.eylem_kumesi for x in b] == [[FindingAction.KAPSAM_DISI]]
 
 
-def test_kapsam_cocuk_ve_biten_tablo_iki_bulgu_uretir(okuma_yap, taban_ornek):
+def test_scope_pediatric_and_expired_table_produce_two_findings(make_reading, example_rule_base):
     b = scope_findings(
-        okuma_yap(yas=12, recete_tarihi=date(2026, 6, 15)), _eski_ek4d(taban_ornek)
+        make_reading(yas=12, recete_tarihi=date(2026, 6, 15)), _old_ek4d(example_rule_base)
     )
     assert b[0].kaynak == "K49"
     assert {x.kaynak for x in b} == {"K49", "K52"}

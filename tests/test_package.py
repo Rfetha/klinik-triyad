@@ -1,5 +1,5 @@
 import rxlab
 
 
-def test_rxlab_kurulu_ortamda_import_edilir_ve_docstring_tasir():
+def test_rxlab_installed_env_imports_and_has_docstring():
     assert rxlab.__doc__

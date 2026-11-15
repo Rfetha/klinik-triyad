@@ -9,7 +9,7 @@ from rxlab.contracts.validate import errors
 from rxlab.tools.tool_output import run_tools
 from tests.tools.conftest import ROOT
 
-OGELER = {
+ITEMS = {
     "etken_ve_atc": lambda c: all(i.etken and i.atc for i in c.ilaclar),
     "egfr_crcl": lambda c: c.bobrek.egfr is not None and c.bobrek.crcl is not None,
     "gunluk_doz": lambda c: all(i.gunluk_doz_mg is not None for i in c.ilaclar),
@@ -37,13 +37,13 @@ OGELER = {
 }
 
 
-def _vaka(okuma_yap):
+def _case(make_reading):
     """72 y E, kre 1,8; HT, AF; Glifor + Arveles + Voltaren + Warfmadin; K 5,9 (§3.5 vakası).
 
     Plandan sapma: fikstürde yalnız verapamil/kolşisin/klaritromisin etkileşim taşıdığından
     vakaya Isoptin + Kolsin eklendi; aşırı duyarlılık öğesi için alerji varfarine yazıldı.
     """
-    return okuma_yap(
+    return make_reading(
         [("Glifor", 1000, 2), ("Arveles", 25, 2), ("Voltaren", 75, 2),
          ("Warfmadin", 5, 1),
          ("Isoptin", 120, 2), ("Kolsin", 0.5, 2)],
@@ -55,20 +55,20 @@ def _vaka(okuma_yap):
 
 
 @pytest.fixture
-def output(rule_base, okuma_yap):
-    return run_tools(_vaka(okuma_yap), rule_base)
+def output(rule_base, make_reading):
+    return run_tools(_case(make_reading), rule_base)
 
 
-def test_calistir_cikti_sema_gecer(output):
+def test_run_tools_output_passes_schema(output):
     assert errors("tool_output", output.model_dump(mode="json")) == []
 
 
-@pytest.mark.parametrize("name", [a for a in OGELER if a != "ek4e_yetki_kosulu"])
-def test_calistir_13_ogeden_12si_dolu_ek4e_ayri_testte(output, name):
-    assert OGELER[name](output), name
+@pytest.mark.parametrize("name", [a for a in ITEMS if a != "ek4e_yetki_kosulu"])
+def test_run_tools_12_of_13_items_filled_ek4e_in_separate_test(output, name):
+    assert ITEMS[name](output), name
 
 
-def test_calistir_ek4e_ogesi_sentetik_satirla_dolar(rule_base, okuma_yap):
+def test_run_tools_ek4e_item_filled_with_synthetic_row(rule_base, make_reading):
     from dataclasses import replace
     from datetime import date
 
@@ -83,26 +83,26 @@ def test_calistir_ek4e_ogesi_sentetik_satirla_dolar(rule_base, okuma_yap):
     t = replace(
         rule_base, ek4e=Ek4eTable(ust=rule_base.ek4e.ust, kod_tanimlari={}, satirlar=[row])
     )
-    assert OGELER["ek4e_yetki_kosulu"](run_tools(_vaka(okuma_yap), t))
+    assert ITEMS["ek4e_yetki_kosulu"](run_tools(_case(make_reading), t))
 
 
-def test_calistir_tekrar_calistirinca_ayni_cikti_verir(rule_base, okuma_yap):
-    o = _vaka(okuma_yap)
+def test_run_tools_rerun_gives_same_output(rule_base, make_reading):
+    o = _case(make_reading)
     assert run_tools(o, rule_base) == run_tools(o, rule_base)
 
 
-def test_calistir_kural_surumleri_tabandan_gelir(rule_base, output):
+def test_run_tools_rule_versions_come_from_rule_base(rule_base, output):
     assert output.kural_surumleri == rule_base.table_metas()
 
 
-def test_calistir_celiskiler_etkilesim_celiskilerinden_gelir(rule_base, okuma_yap):
-    o = okuma_yap([("Kolsin", 0.5, 2), ("Klacid", 500, 2)])
+def test_run_tools_conflicts_come_from_interaction_conflicts(rule_base, make_reading):
+    o = make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)])
     assert len(run_tools(o, rule_base).celiskiler) == 1
 
 
-def test_calistir_vaka_basina_sure_ms_olculur(rule_base, okuma_yap, capsys):
+def test_run_tools_per_case_duration_ms_measured(rule_base, make_reading, capsys):
     # Yalnız ölçer ve raporlar: tezde süre ölçütü yok (eşik assert'ü yok)
-    o = _vaka(okuma_yap)
+    o = _case(make_reading)
     n = 20
     t0 = time.perf_counter()
     for _ in range(n):
@@ -118,11 +118,11 @@ P13 = json.loads((ROOT / "tests" / "fixtures" / "p13.json").read_text(encoding="
     "v",
     [pytest.param(v, id=f"{v['yas']}{v['cinsiyet']}-{v['kre_v']}") for v in P13],
 )
-def test_calistir_p13_vakasinda_egfr_alt_pilot_degerinden_0_2_icinde(
-    rule_base, okuma_yap, v
+def test_run_tools_p13_case_egfr_lower_within_0_2_of_pilot_value(
+    rule_base, make_reading, v
 ):
     # pilot girdisi 2 basamağa yuvarlanmış (K65): kre_mg mg/dL olarak verilir, araç yuvarlamaz
-    o = okuma_yap(
+    o = make_reading(
         yas=v["yas"], cinsiyet=v["cinsiyet"],
         kreatinin=v["kre_mg"], kreatinin_birim="mg/dL",
     )  # fmt: skip

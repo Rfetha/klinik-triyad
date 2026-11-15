@@ -1,7 +1,7 @@
 from rxlab.contracts.enums import DecisionLabel, FindingAction
 
 
-def test_karar_etiketi_tezdeki_yedi_degeri_sirasiyla_tasir():
+def test_decision_label_carries_thesis_seven_values_in_order():
     assert [e.value for e in DecisionLabel] == [
         "ONAYLA",
         "UYAR",
@@ -13,6 +13,6 @@ def test_karar_etiketi_tezdeki_yedi_degeri_sirasiyla_tasir():
     ]
 
 
-def test_eylem_degerleri_ascii_ve_kub_semasiyla_uyumlu():
+def test_action_values_are_ascii_and_match_kub_schema():
     assert all(e.value.isascii() for e in FindingAction)
     assert {"KONTRENDIKASYON", "DOZ_SINIRI", "UYAR"} <= {e.value for e in FindingAction}

@@ -5,14 +5,14 @@ import pytest
 
 from rxlab.contracts.reading import Reading
 
-NOT = (
+NOTE = (
     "68 y K, kre 2,1 mg/dL, K 5,9 mmol/L. Tanı: Tip 2 DM, HT. "
     "Rp/ Glifor 1000 2x1. Dahiliye, 10.05.2026"
 )
 
 
 @pytest.mark.slow
-def test_okuma_semasi_llama_server_zorlamasiyla_gecerli_json_uretir():
+def test_reading_schema_with_llama_server_enforcement_yields_valid_json():
     url = os.environ.get("RXLAB_LLAMA_URL", "http://localhost:8080")
     request = {
         "messages": [
@@ -21,7 +21,7 @@ def test_okuma_semasi_llama_server_zorlamasiyla_gecerli_json_uretir():
                 "content": "Nottaki bilgileri JSON alanlarına yazıldığı gibi dök. "
                 "Hesap yapma; yazılmayan alanı null bırak.",
             },
-            {"role": "user", "content": NOT},
+            {"role": "user", "content": NOTE},
         ],
         "response_format": {
             "type": "json_schema",
@@ -31,8 +31,8 @@ def test_okuma_semasi_llama_server_zorlamasiyla_gecerli_json_uretir():
         "temperature": 0,
         "max_tokens": 512,
     }
-    cevap = httpx.post(f"{url}/v1/chat/completions", json=request, timeout=180)
-    cevap.raise_for_status()
-    content = cevap.json()["choices"][0]["message"]["content"]
+    response = httpx.post(f"{url}/v1/chat/completions", json=request, timeout=180)
+    response.raise_for_status()
+    content = response.json()["choices"][0]["message"]["content"]
     reading = Reading.model_validate_json(content)
     assert reading.ilaclar, content

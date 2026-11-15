@@ -1,6 +1,6 @@
 from rxlab.parsers.atc_complete import complete_atc
 
-ADLAR = {
+NAMES = {
     "M01AE01": "ibuprofen",
     "M01AE02": "naproxen",
     "S01AA13": "fusidic acid",
@@ -14,29 +14,29 @@ def product(atc, ingredients, name="X"):
 
 
 def status(atc, ingredients):
-    return complete_atc({"urunler": [product(atc, ingredients)]}, ADLAR)[0]
+    return complete_atc({"urunler": [product(atc, ingredients)]}, NAMES)[0]
 
 
-def test_atc_tamamla_tek_etkenli_onekte_tek_kod_onerilir():
+def test_complete_atc_single_ingredient_prefix_suggests_single_code():
     o = status("M01AE", ["İbuprofen"])
     assert (o.durum, o.kodlar) == ("tek_kod", {"M01AE01": "ibuprofen"})
 
 
-def test_atc_tamamla_birden_cok_kod_uyarsa_hepsi_listelenir():
+def test_complete_atc_multiple_matching_codes_all_listed():
     o = status("S01AA", ["Fusidik asit"])
     assert o.durum == "cok_kod"
     assert set(o.kodlar) == {"S01AA13", "S01AA14"}
 
 
-def test_atc_tamamla_yakin_yazim_kanit_degil():
+def test_complete_atc_near_spelling_is_not_evidence():
     assert status("M01AE", ["Ibuprofin"]).durum == "eslesen_kod_yok"
 
 
-def test_atc_tamamla_onekte_olmayan_kod_onerilmez():
+def test_complete_atc_code_outside_prefix_not_suggested():
     assert status("M01AG", ["İbuprofen"]).durum == "eslesen_kod_yok"
 
 
-def test_atc_tamamla_cok_etkenli_ve_etkensiz_ve_ilac_olmayan_ayri():
+def test_complete_atc_multi_ingredient_ingredientless_and_non_drug_kept_separate():
     assert status("A01AD", ["Benzidamin", "Klorheksidin"]).durum == "cok_etkenli"
     assert status("A01AD", ["Benzidamin / Klorheksidin"]).durum == "cok_etkenli"
     assert status("A01AD", []).durum == "etken_yok"
@@ -47,13 +47,13 @@ def test_atc_tamamla_cok_etkenli_ve_etkensiz_ve_ilac_olmayan_ayri():
     assert status("V06D", ["Levofloksasin"]).durum == "ilac_degil"
 
 
-def test_atc_tamamla_yedi_karakterli_atc_listeye_girmez():
-    assert complete_atc({"urunler": [product("M01AE01", ["İbuprofen"])]}, ADLAR) == []
+def test_complete_atc_seven_char_atc_not_listed():
+    assert complete_atc({"urunler": [product("M01AE01", ["İbuprofen"])]}, NAMES) == []
 
 
-def test_atc_tamamla_who_grup_kodu_gecerliyse_eksik_sayilmaz():
+def test_complete_atc_valid_who_group_code_not_counted_missing():
     identity = {"urunler": [product("B03AC", ["Demir sükroz"], "DEMROSE")]}
-    o = complete_atc(identity, ADLAR, {"B03AC": "iron, parenteral preparations"})[0]
+    o = complete_atc(identity, NAMES, {"B03AC": "iron, parenteral preparations"})[0]
     assert (o.durum, o.grup_adi, o.kodlar) == (
         "who_grup_kodu_gecerli",
         "iron, parenteral preparations",
@@ -61,5 +61,5 @@ def test_atc_tamamla_who_grup_kodu_gecerliyse_eksik_sayilmaz():
     )
 
 
-def test_atc_tamamla_grup_tablosunda_olmayan_kod_eskisi_gibi_isler():
+def test_complete_atc_code_absent_from_group_table_handled_as_before():
     assert status("A01AD", ["Flurbiprofen"]).durum == "eslesen_kod_yok"

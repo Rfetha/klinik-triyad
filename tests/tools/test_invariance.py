@@ -3,9 +3,9 @@ import pytest
 from rxlab.tools.invariance import renal_measurement, renal_ranges
 
 
-def test_bobrek_araliklari_tam_veri_kesin_deger_verir(okuma_yap):
+def test_renal_ranges_full_data_gives_exact_value(make_reading):
     a = renal_ranges(
-        okuma_yap(
+        make_reading(
             yas=68, cinsiyet="K", kilo_kg=70, kreatinin=2.1, kreatinin_birim="mg/dL"
         )
     )
@@ -13,129 +13,129 @@ def test_bobrek_araliklari_tam_veri_kesin_deger_verir(okuma_yap):
     assert a.egfr[0][0] == a.egfr[0][1] == pytest.approx(25.2, abs=0.1)
 
 
-def test_bobrek_araliklari_tez_76_y_e_kilo_yok_crcl_24_71(okuma_yap):
+def test_renal_ranges_thesis_76_y_m_no_weight_crcl_24_71(make_reading):
     a = renal_ranges(
-        okuma_yap(yas=76, cinsiyet="E", kreatinin=1.5, kreatinin_birim="mg/dL")
+        make_reading(yas=76, cinsiyet="E", kreatinin=1.5, kreatinin_birim="mg/dL")
     )
     assert a.eksik == ("kilo_kg",)
     assert a.crcl == ((pytest.approx(23.7, abs=0.1), pytest.approx(71.1, abs=0.1)),)
 
 
-def test_bobrek_araliklari_yas_ve_kilo_yok_eksik_ikisi_egfr_yas_90_ucu_87_5(okuma_yap):
+def test_renal_ranges_no_age_and_weight_both_missing_egfr_age_90_endpoint_87_5(make_reading):
     a = renal_ranges(
-        okuma_yap(cinsiyet="E", kreatinin=0.7, kreatinin_birim="mg/dL")
+        make_reading(cinsiyet="E", kreatinin=0.7, kreatinin_birim="mg/dL")
     )
     assert a.eksik == ("yas", "kilo_kg")
     assert a.egfr[0][0] == pytest.approx(87.5, abs=0.1) and a.egfr[0][1] > a.egfr[0][0]
 
 
-def test_bobrek_araliklari_cinsiyet_yok_iki_ayri_aralik(okuma_yap):
-    a = renal_ranges(okuma_yap(yas=60, kreatinin=1.0, kreatinin_birim="mg/dL"))
+def test_renal_ranges_no_sex_two_separate_ranges(make_reading):
+    a = renal_ranges(make_reading(yas=60, kreatinin=1.0, kreatinin_birim="mg/dL"))
     assert len(a.egfr) == 2 and "cinsiyet" in a.eksik
 
 
-def test_bobrek_araliklari_bobrek_normal_yazili_egfr_60_120_k21(okuma_yap):
-    a = renal_ranges(okuma_yap(bobrek_normal_yazili=True))
+def test_renal_ranges_renal_normal_written_egfr_60_120_k21(make_reading):
+    a = renal_ranges(make_reading(bobrek_normal_yazili=True))
     # K63: yalnız eGFR >= 60 bilinir; CrCl bilinmiyor sayılır
     assert a.egfr == ((60.0, 120.0),) and a.crcl == ((5.0, 120.0),)
     assert a.eksik == ("kreatinin",)
 
 
-def test_bobrek_araliklari_egfr_yazili_kesin_crcl_olcu_araligi(okuma_yap):
-    a = renal_ranges(okuma_yap(egfr_yazili=45.0))
+def test_renal_ranges_egfr_written_exact_crcl_measure_range(make_reading):
+    a = renal_ranges(make_reading(egfr_yazili=45.0))
     assert a.egfr == ((45.0, 45.0),) and a.crcl == ((5.0, 120.0),)
 
 
-def test_bobrek_araliklari_hicbir_bilgi_yoksa_5_120_ve_kreatinin_eksik(okuma_yap):
-    a = renal_ranges(okuma_yap())
+def test_renal_ranges_no_info_5_120_and_creatinine_missing(make_reading):
+    a = renal_ranges(make_reading())
     assert a.egfr == ((5.0, 120.0),) and a.eksik == ("kreatinin",)
 
 
-def test_bobrek_araliklari_umol_kreatinin_mg_dl_cevrilir(okuma_yap):
+def test_renal_ranges_umol_creatinine_converted_to_mg_dl(make_reading):
     a = renal_ranges(
-        okuma_yap(
+        make_reading(
             yas=68, cinsiyet="K", kilo_kg=70, kreatinin=185.64, kreatinin_birim="µmol/L"
         )
     )
     assert a.kreatinin_mg_dl == pytest.approx((2.1, 2.1))
 
 
-def test_bobrek_araliklari_bilinmeyen_birim_value_error(okuma_yap):
+def test_renal_ranges_unknown_unit_value_error(make_reading):
     with pytest.raises(ValueError):
         renal_ranges(
-            okuma_yap(yas=68, cinsiyet="K", kreatinin=2.1, kreatinin_birim="mmol")
+            make_reading(yas=68, cinsiyet="K", kreatinin=2.1, kreatinin_birim="mmol")
         )
 
 
-def test_bobrek_olcusu_birlesim_sozlesme_nesnesi_verir(okuma_yap):
+def test_renal_measurement_union_gives_contract_object(make_reading):
     o = renal_measurement(
         renal_ranges(
-            okuma_yap(yas=76, cinsiyet="E", kreatinin=1.5, kreatinin_birim="mg/dL")
+            make_reading(yas=76, cinsiyet="E", kreatinin=1.5, kreatinin_birim="mg/dL")
         )
     )
     assert o.crcl.alt == pytest.approx(23.7, abs=0.1) and o.kreatinin_mg_dl.alt == 1.5
 
 
-def test_bobrek_olcusu_kreatinin_yok_kreatinin_alani_none(okuma_yap):
-    assert renal_measurement(renal_ranges(okuma_yap())).kreatinin_mg_dl is None
+def test_renal_measurement_no_creatinine_creatinine_field_none(make_reading):
+    assert renal_measurement(renal_ranges(make_reading())).kreatinin_mg_dl is None
 
 
-def test_bobrek_araliklari_uc_alan_yok_hepsi_eksik_iki_cinsiyet_aralik(okuma_yap):
-    a = renal_ranges(okuma_yap(kreatinin=1.0, kreatinin_birim="mg/dL"))
+def test_renal_ranges_three_fields_missing_all_missing_two_sex_ranges(make_reading):
+    a = renal_ranges(make_reading(kreatinin=1.0, kreatinin_birim="mg/dL"))
     assert a.eksik == ("yas", "cinsiyet", "kilo_kg")
     assert len(a.egfr) == 2 and len(a.crcl) == 2
 
 
-def test_bobrek_araliklari_normal_ve_egfr_yazili_birlikte_yazili_sayi_esas(okuma_yap):
-    a = renal_ranges(okuma_yap(bobrek_normal_yazili=True, egfr_yazili=45.0))
+def test_renal_ranges_normal_and_written_egfr_together_written_number_prevails(make_reading):
+    a = renal_ranges(make_reading(bobrek_normal_yazili=True, egfr_yazili=45.0))
     assert a.egfr == ((45.0, 45.0),)
 
 
-def test_bobrek_araliklari_k_ve_e_kopuk_aralik_arada_bosluk(okuma_yap):
-    a = renal_ranges(okuma_yap(yas=90, kreatinin=1.0, kreatinin_birim="mg/dL"))
-    (k_alt, k_ust), (e_alt, e_ust) = a.egfr
-    assert k_ust == pytest.approx(53.5, abs=0.1) and e_alt == pytest.approx(
+def test_renal_ranges_k_and_e_disjoint_range_gap_between(make_reading):
+    a = renal_ranges(make_reading(yas=90, kreatinin=1.0, kreatinin_birim="mg/dL"))
+    (k_lower, k_upper), (e_lower, e_upper) = a.egfr
+    assert k_upper == pytest.approx(53.5, abs=0.1) and e_lower == pytest.approx(
         71.5, abs=0.1
     )
-    assert k_ust < e_alt
-    assert renal_measurement(a).egfr.alt == k_alt and renal_measurement(a).egfr.ust == e_ust
+    assert k_upper < e_lower
+    assert renal_measurement(a).egfr.alt == k_lower and renal_measurement(a).egfr.ust == e_upper
 
 
-def test_bobrek_araliklari_birimsiz_110_birim_belirsiz_olcu_bilinmiyor_k68(okuma_yap):
-    a = renal_ranges(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=110.0))
+def test_renal_ranges_unitless_110_unit_uncertain_measure_unknown_k68(make_reading):
+    a = renal_ranges(make_reading(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=110.0))
     assert a.kreatinin_mg_dl is None
     assert "kreatinin_birim" in a.eksik
 
 
-def test_bobrek_araliklari_birimsiz_0_1_birim_belirsiz_k68(okuma_yap):
-    a = renal_ranges(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=0.1))
+def test_renal_ranges_unitless_0_1_unit_uncertain_k68(make_reading):
+    a = renal_ranges(make_reading(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=0.1))
     assert a.kreatinin_mg_dl is None and "kreatinin_birim" in a.eksik
 
 
-def test_bobrek_araliklari_birimsiz_1_8_mg_dl_sayilir_k68(okuma_yap):
-    a = renal_ranges(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=1.8))
+def test_renal_ranges_unitless_1_8_counted_as_mg_dl_k68(make_reading):
+    a = renal_ranges(make_reading(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=1.8))
     assert a.kreatinin_mg_dl == (1.8, 1.8) and a.eksik == ()
 
 
-def test_bobrek_araliklari_birimsiz_20_mg_dl_sayilir_k68(okuma_yap):
-    a = renal_ranges(okuma_yap(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=20.0))
+def test_renal_ranges_unitless_20_counted_as_mg_dl_k68(make_reading):
+    a = renal_ranges(make_reading(yas=60, cinsiyet="E", kilo_kg=70, kreatinin=20.0))
     assert a.kreatinin_mg_dl == (20.0, 20.0)
 
 
-def test_bobrek_araliklari_umol_110_cevrilir_k68(okuma_yap):
+def test_renal_ranges_umol_110_converted_k68(make_reading):
     a = renal_ranges(
-        okuma_yap(
+        make_reading(
             yas=60, cinsiyet="E", kilo_kg=70, kreatinin=110.0, kreatinin_birim="µmol/L"
         )
     )
     assert a.kreatinin_mg_dl[0] == pytest.approx(110 / 88.4)
 
 
-def test_bobrek_bulgulari_birimsiz_110_olcu_bilinmiyor_sor_k68(rule_base, okuma_yap):
+def test_renal_findings_unitless_110_measure_unknown_ask_k68(rule_base, make_reading):
     from rxlab.tools.identity import IdentityResolver
     from rxlab.tools.rule_checks import renal_findings
 
-    o = okuma_yap(
+    o = make_reading(
         [("Glifor", 1000, 2)], yas=68, cinsiyet="K", kilo_kg=70, kreatinin=110.0
     )
     resolver = IdentityResolver(rule_base)

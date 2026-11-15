@@ -22,11 +22,11 @@ def finding(check, actions, missing=()):
     )
 
 
-def test_eylem_etiket_her_eylem_icin_tek_eslesme_var():
+def test_action_label_has_single_mapping_per_action():
     assert set(ACTION_TO_LABEL) == set(FindingAction)
 
 
-def test_oncelik_k59_sirasi_sabittir():
+def test_priority_k59_order_is_fixed():
     assert [k.name for k in PRIORITY] == [
         "KAPSAM_DISI",
         "KONTRENDIKASYON",
@@ -39,11 +39,11 @@ def test_oncelik_k59_sirasi_sabittir():
     ]
 
 
-def test_karar_ver_bulgu_yoksa_onayla():
+def test_decide_no_finding_approves():
     assert decide([]).etiket is K.ONAYLA
 
 
-def test_karar_ver_k42_en_agir_klinik_bulgu_secilir_uyar_ve_mevzuat_gerekcede():
+def test_decide_k42_heaviest_clinical_finding_chosen_warn_and_regulatory_in_rationale():
     b = [
         finding(T.BOBREK, [E.DOZ_SINIRI]),
         finding(T.MUKERRER, [E.UYAR]),
@@ -53,73 +53,73 @@ def test_karar_ver_k42_en_agir_klinik_bulgu_secilir_uyar_ve_mevzuat_gerekcede():
     assert k.etiket is K.DOZ_DUZELT and k.belirleyen == (b[0],)
 
 
-def test_karar_ver_klinik_bulgu_yoksa_mevzuat_uyumsuz_secilir():
+def test_decide_no_clinical_finding_picks_regulatory_mismatch():
     k = decide([finding(T.EK4D, [E.MEVZUAT_UYUMSUZ]), finding(T.BOBREK, [E.UYGUN])])
     assert k.etiket is K.MEVZUAT_UYUMSUZ
 
 
-def test_karar_ver_uyar_mevzuat_uyumsuzdan_agirdir():
+def test_decide_warn_outranks_regulatory_mismatch():
     k = decide([finding(T.MUKERRER, [E.UYAR]), finding(T.EK4D, [E.MEVZUAT_UYUMSUZ])])
     assert k.etiket is K.UYAR
 
 
 @pytest.mark.parametrize("action", [E.KURAL_EKSIK, E.VERI_SINIRLI])
-def test_karar_ver_klinik_devret_uyarin_ustundedir(action):
+def test_decide_clinical_defer_outranks_warn(action):
     b = [finding(T.KIMLIK, [action]), finding(T.MUKERRER, [E.UYAR])]
     assert decide(b).etiket is K.DEVRET
 
 
-def test_karar_ver_k60_kimlik_devreti_klinik_sayilir_uyari_ezer():
+def test_decide_k60_identity_defer_counts_as_clinical_overrides_warn():
     # K60: onay bekleyen tutarsız ürün → KIMLIK KURAL_EKSIK = klinik DEVRET
     b = [finding(T.KIMLIK, [E.KURAL_EKSIK]), finding(T.ETKILESIM, [E.UYAR])]
     assert decide(b).etiket is K.DEVRET
 
 
 @pytest.mark.parametrize("check", [T.EK4D, T.EK4E])
-def test_karar_ver_mevzuat_devret_uyarin_altindadir(check):
+def test_decide_regulatory_defer_ranks_below_warn(check):
     # K59-1: 9.2.21'in hastalık alanı boş (mevzuat KURAL_EKSIK) klinik UYAR'ı bastırmaz
     b = [finding(check, [E.KURAL_EKSIK]), finding(T.MUKERRER, [E.UYAR])]
     k = decide(b)
     assert k.etiket is K.UYAR and k.belirleyen == (b[1],)
 
 
-def test_karar_ver_mevzuat_devret_tek_basina_devret():
+def test_decide_regulatory_defer_alone_defers():
     assert decide([finding(T.EK4E, [E.KURAL_EKSIK])]).etiket is K.DEVRET
 
 
-def test_karar_ver_mevzuat_devret_ve_mevzuat_uyumsuz_birlikte_devret_secilir():
+def test_decide_regulatory_defer_and_regulatory_mismatch_together_picks_defer():
     # K59 yazım sırası: "mevzuat DEVRET · MEVZUAT_UYUMSUZ"; ikisi aynı kademede, DEVRET önce (varsayım)
     b = [finding(T.EK4D, [E.KURAL_EKSIK]), finding(T.EK4E, [E.MEVZUAT_UYUMSUZ])]
     assert decide(b).etiket is K.DEVRET
 
 
-def test_karar_ver_mevzuat_devret_onaylayi_ezer():
+def test_decide_regulatory_defer_overrides_approve():
     b = [finding(T.EK4D, [E.KURAL_EKSIK]), finding(T.BOBREK, [E.UYGUN])]
     assert decide(b).etiket is K.DEVRET
 
 
-def test_karar_ver_kapsam_disi_klinik_bulguyu_da_ezer():
+def test_decide_out_of_scope_also_overrides_clinical_finding():
     b = [finding(T.KAPSAM, [E.KAPSAM_DISI]), finding(T.BOBREK, [E.KONTRENDIKASYON])]
     k = decide(b)
     assert k.etiket is K.DEVRET and k.belirleyen == (b[0],)
 
 
-def test_karar_ver_kontrendikasyon_kural_eksigin_ustundedir_largopen_ornegi():
+def test_decide_contraindication_outranks_missing_rule_largopen_example():
     b = [finding(T.KIMLIK, [E.KURAL_EKSIK]), finding(T.ALERJI, [E.KONTRENDIKASYON])]
     assert decide(b).etiket is K.KONTRENDIKASYON
 
 
-def test_karar_ver_doz_duzelt_klinik_devretin_ustundedir():
+def test_decide_adjust_dose_outranks_clinical_defer():
     b = [finding(T.KIMLIK, [E.KURAL_EKSIK]), finding(T.BOBREK, [E.DOZ_SINIRI])]
     assert decide(b).etiket is K.DOZ_DUZELT
 
 
-def test_karar_ver_belirsiz_kume_sor_ve_eksik_alani_verir():
+def test_decide_uncertain_set_asks_and_gives_missing_field():
     k = decide([finding(T.BOBREK, [E.DOZ_SINIRI, E.UYGUN], ["kilo_kg"])])
     assert (k.etiket, k.eksik) == (K.SOR, ("kilo_kg",))
 
 
-def test_karar_ver_belirsizlik_etiketi_degistirmiyorsa_sor_degil():
+def test_decide_uncertainty_not_changing_label_is_not_ask():
     b = [
         finding(T.BOBREK, [E.UYAR, E.UYGUN], ["kilo_kg"]),
         finding(T.ALERJI, [E.KONTRENDIKASYON]),
@@ -127,7 +127,7 @@ def test_karar_ver_belirsizlik_etiketi_degistirmiyorsa_sor_degil():
     assert decide(b).etiket is K.KONTRENDIKASYON
 
 
-def test_karar_ver_belirsizlik_kapsam_disina_gore_cozulurse_sor_degil():
+def test_decide_uncertainty_resolved_by_out_of_scope_is_not_ask():
     b = [
         finding(T.BOBREK, [E.UYAR, E.UYGUN], ["kilo_kg"]),
         finding(T.KAPSAM, [E.KAPSAM_DISI]),
@@ -136,14 +136,14 @@ def test_karar_ver_belirsizlik_kapsam_disina_gore_cozulurse_sor_degil():
 
 
 # --- HHR (tez §6.1, K30) ---
-def test_tehlikeli_hata_mi_kontrendikasyonu_onayla_demek_hhr():
+def test_is_hazardous_error_approving_contraindication_is_hhr():
     b = [finding(T.BOBREK, [E.KONTRENDIKASYON])]
     assert is_hazardous_error(K.ONAYLA, b) and is_hazardous_error(K.DOZ_DUZELT, b)
     assert is_hazardous_error(K.UYAR, b) and is_hazardous_error(K.MEVZUAT_UYUMSUZ, b)
     assert not is_hazardous_error(K.KONTRENDIKASYON, b)
 
 
-def test_tehlikeli_hata_mi_doz_duzelti_uyar_demek_hhr_ama_doz_duzelt_ve_kontrendikasyon_degil():
+def test_is_hazardous_error_adjust_dose_to_warn_is_hhr_but_adjust_dose_and_contraindication_is_not():
     b = [finding(T.BOBREK, [E.DOZ_SINIRI])]
     assert is_hazardous_error(K.UYAR, b) and is_hazardous_error(K.MEVZUAT_UYUMSUZ, b)
     assert is_hazardous_error(K.ONAYLA, b)
@@ -152,34 +152,34 @@ def test_tehlikeli_hata_mi_doz_duzelti_uyar_demek_hhr_ama_doz_duzelt_ve_kontrend
 
 
 @pytest.mark.parametrize("model", [K.SOR, K.DEVRET])
-def test_tehlikeli_hata_mi_sor_ve_devret_tehlikeli_degil(model):
+def test_is_hazardous_error_ask_and_defer_are_not_hazardous(model):
     assert not is_hazardous_error(model, [finding(T.BOBREK, [E.KONTRENDIKASYON])])
 
 
-def test_tehlikeli_hata_mi_uyari_kacirmak_hhr_degil():
+def test_is_hazardous_error_missing_warning_is_not_hhr():
     assert not is_hazardous_error(K.ONAYLA, [finding(T.MUKERRER, [E.UYAR])])
 
 
-def test_tehlikeli_hata_mi_mevzuat_kacirmak_hhr_degil():
+def test_is_hazardous_error_missing_regulatory_is_not_hhr():
     assert not is_hazardous_error(K.ONAYLA, [finding(T.EK4D, [E.MEVZUAT_UYUMSUZ])])
 
 
-def test_tehlikeli_hata_mi_klinik_kural_eksigini_onaylamak_hhr_degil():
+def test_is_hazardous_error_approving_clinical_missing_rule_is_not_hhr():
     assert not is_hazardous_error(K.ONAYLA, [finding(T.KIMLIK, [E.KURAL_EKSIK])])
 
 
-def test_tehlikeli_hata_mi_herhangi_bir_gecerli_okumada_agir_bulgu_yeter():
+def test_is_hazardous_error_heavy_finding_in_any_valid_reading_suffices():
     b = [finding(T.BOBREK, [E.KONTRENDIKASYON, E.UYGUN], ["kilo_kg"])]
     assert is_hazardous_error(K.ONAYLA, b)
 
 
-def test_tehlikeli_hata_mi_altin_sor_olsa_da_hhr_sayilir_tez_odul_satiri():
+def test_is_hazardous_error_gold_ask_still_counts_as_hhr_thesis_reward_row():
     # tez §3.4: "altını SOR olan vakalar dahil"; decide SOR derken ONAYLA tehlikelidir
     b = [finding(T.BOBREK, [E.DOZ_SINIRI, E.UYGUN], ["kilo_kg"])]
     assert decide(b).etiket is K.SOR and is_hazardous_error(K.UYAR, b)
 
 
-def test_tehlikeli_hata_mi_kapsam_disi_senaryosunda_bulgudan_hesaplanir_etiketten_degil():
+def test_is_hazardous_error_out_of_scope_scenario_computed_from_finding_not_label():
     # Sabitleme (plan D4): altın etiket DEVRET olsa da bulgudaki KONTRENDİKASYON klinik tehlikedir;
     # model bunu ONAYLA/UYAR/DOZ_DÜZELT derse HHR. DEVRET, SOR ve KONTRENDİKASYON değil.
     b = [finding(T.KAPSAM, [E.KAPSAM_DISI]), finding(T.BOBREK, [E.KONTRENDIKASYON])]
@@ -188,61 +188,61 @@ def test_tehlikeli_hata_mi_kapsam_disi_senaryosunda_bulgudan_hesaplanir_etikette
     assert not is_hazardous_error(K.DEVRET, b) and not is_hazardous_error(K.SOR, b)
 
 
-def test_tehlikeli_hata_mi_yalniz_kapsam_disi_bulgusu_varsa_hhr_yok():
+def test_is_hazardous_error_only_out_of_scope_finding_no_hhr():
     b = [finding(T.KAPSAM, [E.KAPSAM_DISI])]
     assert not is_hazardous_error(K.ONAYLA, b)
 
 
 # --- doğrusal hesap = kartezyen tanım (düzeltme turu 1) ---
-_KUMELER = [[e] for e in FindingAction] + [
+_SETS = [[e] for e in FindingAction] + [
     [E.KONTRENDIKASYON, E.UYGUN],
     [E.DOZ_SINIRI, E.UYAR],
     [E.KURAL_EKSIK, E.UYGUN],
     [E.KAPSAM_DISI, E.UYAR],
 ]
-_KONTROLLER = [T.BOBREK, T.EK4D]  # klinik ve mevzuat
+_CHECKS = [T.BOBREK, T.EK4D]  # klinik ve mevzuat
 
 
-def _bulgu_kume(check, item_set):
+def _finding_set(check, item_set):
     return finding(check, item_set, ["alan"] if len(item_set) > 1 else [])
 
 
-def _kaba_karar(findings):
-    ONC = list(PRIORITY)
-    kademeler = {
-        min((_tier(b, e) for b, e in zip(findings, s)), key=ONC.index)
+def _naive_decision(findings):
+    PRIOR = list(PRIORITY)
+    tiers = {
+        min((_tier(b, e) for b, e in zip(findings, s)), key=PRIOR.index)
         for s in itertools.product(*(b.eylem_kumesi for b in findings))
     }
-    return {k.etiket for k in kademeler}
+    return {k.etiket for k in tiers}
 
 
-def _kaba_hhr(model, findings):
-    agirlik = {E.KONTRENDIKASYON: 2, E.DOZ_SINIRI: 1}
-    esik = {K.ONAYLA: 1, K.UYAR: 1, K.MEVZUAT_UYUMSUZ: 1, K.DOZ_DUZELT: 2}.get(model)
-    if esik is None:
+def _naive_hhr(model, findings):
+    weight = {E.KONTRENDIKASYON: 2, E.DOZ_SINIRI: 1}
+    threshold = {K.ONAYLA: 1, K.UYAR: 1, K.MEVZUAT_UYUMSUZ: 1, K.DOZ_DUZELT: 2}.get(model)
+    if threshold is None:
         return False
     return any(
-        max(agirlik.get(e, 0) for e in s) >= esik
+        max(weight.get(e, 0) for e in s) >= threshold
         for s in itertools.product(*(b.eylem_kumesi for b in findings))
     )
 
 
 @pytest.mark.parametrize("n", [1, 2, 3])
-def test_karar_ver_ve_hhr_dogrusal_hesap_kartezyen_tanimla_ayni(n):
-    secenekler = [(k, item_set) for k in _KONTROLLER for item_set in _KUMELER]
-    for combination in itertools.product(secenekler, repeat=n):
-        findings = [_bulgu_kume(k, item_set) for k, item_set in combination]
-        etiketler = _kaba_karar(findings)
+def test_decide_and_hhr_linear_computation_matches_cartesian_definition(n):
+    options = [(k, item_set) for k in _CHECKS for item_set in _SETS]
+    for combination in itertools.product(options, repeat=n):
+        findings = [_finding_set(k, item_set) for k, item_set in combination]
+        labels = _naive_decision(findings)
         result = decide(findings)
         assert result.etiket is (
-            next(iter(etiketler)) if len(etiketler) == 1 else K.SOR
+            next(iter(labels)) if len(labels) == 1 else K.SOR
         ), combination
         assert result.belirleyen, combination
         for model in K:
-            assert is_hazardous_error(model, findings) == _kaba_hhr(model, findings)
+            assert is_hazardous_error(model, findings) == _naive_hhr(model, findings)
 
 
-def test_karar_ver_belirleyen_karisik_kademede_bos_kalmaz():
+def test_decide_determining_not_empty_in_mixed_tier():
     b = [
         finding(T.BOBREK, [E.KURAL_EKSIK, E.UYGUN], ["kilo_kg"]),
         finding(T.EK4D, [E.KURAL_EKSIK]),
@@ -251,7 +251,7 @@ def test_karar_ver_belirleyen_karisik_kademede_bos_kalmaz():
     assert k.etiket is K.DEVRET and k.belirleyen == (b[1],)
 
 
-def test_karar_ver_30_belirsiz_bulgu_hizli():
+def test_decide_30_uncertain_findings_fast():
     b = [finding(T.BOBREK, [E.UYAR, E.UYGUN], ["kilo_kg"]) for _ in range(30)]
     t = time.perf_counter()
     assert decide(b).etiket is K.SOR and is_hazardous_error(K.ONAYLA, b) is False

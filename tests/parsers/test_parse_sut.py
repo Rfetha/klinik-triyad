@@ -6,19 +6,19 @@ import pytest
 from rxlab.parsers.parse_sut import EK4D_DOCX, icd_normalize, read
 
 _W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
-gercek_veri = pytest.mark.skipif(
+real_data = pytest.mark.skipif(
     not EK4D_DOCX.exists(),
     reason="sources/sut git dışı; scripts/ek4d_docx.sh ile üretilir",
 )
 
 
-def _docx(tmp_path, paragraphs, tablo_satirlari=()):
+def _docx(tmp_path, paragraphs, table_rows=()):
     p = "".join(f"<w:p><w:r><w:t>{t}</w:t></w:r></w:p>" for t in paragraphs)
     tr = "".join(
         "<w:tr>"
         + "".join(f"<w:tc><w:p><w:r><w:t>{h}</w:t></w:r></w:p></w:tc>" for h in row)
         + "</w:tr>"
-        for row in tablo_satirlari
+        for row in table_rows
     )
     body = f"<w:body><w:tbl>{tr}</w:tbl>{p}</w:body>"
     path = tmp_path / "e.docx"
@@ -27,12 +27,12 @@ def _docx(tmp_path, paragraphs, tablo_satirlari=()):
     return path
 
 
-def _oku(tmp_path, paragraphs, rows=()):
+def _read(tmp_path, paragraphs, rows=()):
     return read(_docx(tmp_path, paragraphs, rows), date(2026, 9, 5))
 
 
-def test_oku_numaradan_sonra_bosluk_olmayan_satir_dugum_olur(tmp_path):
-    t = _oku(
+def test_read_row_without_space_after_number_becomes_node(tmp_path):
+    t = _read(
         tmp_path, ["1.2.3.Levofloksasin", "4.7.10Benzatin penisilin", "1- Bu liste"]
     )
     assert [(d.no, d.ad) for d in t.dugumler] == [
@@ -41,29 +41,29 @@ def test_oku_numaradan_sonra_bosluk_olmayan_satir_dugum_olur(tmp_path):
     ]
 
 
-def test_oku_rakamla_baslayan_ad_numaraya_karismaz(tmp_path):
-    t = _oku(tmp_path, ["9.2.1. 6-Merkaptopürin", "1- Bu liste"])
+def test_read_name_starting_with_digit_not_confused_with_number(tmp_path):
+    t = _read(tmp_path, ["9.2.1. 6-Merkaptopürin", "1- Bu liste"])
     assert (t.dugumler[0].no, t.dugumler[0].ad) == ("9.2.1", "6-Merkaptopürin")
 
 
-def test_oku_yildiz_icd_parantezindeki_yildizi_saymaz(tmp_path):
-    t = _oku(
+def test_read_star_in_icd_parenthesis_not_counted(tmp_path):
+    t = _read(
         tmp_path,
         ["1. Ustekinumab (M07.0*, M07.3*)", "2. Nintedanib *", "1- Bu liste"],
     )
     assert [d.yildiz for d in t.dugumler] == [False, True]
 
 
-def test_oku_hastalik_ve_yaprak_ata_icd_sinden_gelir(tmp_path):
-    t = _oku(tmp_path, ["1. Tüberküloz (A15-A19)", "1.1. Morfozinamid", "1- Bu liste"])
-    ata, leaf = t.dugumler
-    assert (ata.yaprak, ata.hastalik, ata.icd) == (False, "1", ["A15-A19"])
+def test_read_disease_and_leaf_get_icd_from_ancestor(tmp_path):
+    t = _read(tmp_path, ["1. Tüberküloz (A15-A19)", "1.1. Morfozinamid", "1- Bu liste"])
+    ancestor, leaf = t.dugumler
+    assert (ancestor.yaprak, ancestor.hastalik, ancestor.icd) == (False, "1", ["A15-A19"])
     assert (leaf.yaprak, leaf.hastalik) == (True, "1")
 
 
-def test_oku_k66_8_2_yapraklari_8_1_kan_hastaliklari_icd_birlesimini_alir(tmp_path):
+def test_read_k66_8_2_leaves_take_8_1_blood_diseases_icd_union(tmp_path):
     # K66: 8.2 "yalnızca bu hastalıkların tedavisine yönelik" = 8.1'de sayılan hastalıklar
-    t = _oku(
+    t = _read(
         tmp_path,
         [
             "8. Kan hastalıkları",
@@ -86,9 +86,9 @@ def test_oku_k66_8_2_yapraklari_8_1_kan_hastaliklari_icd_birlesimini_alir(tmp_pa
     assert d["8.1.1"].hastalik == "8.1.1"
 
 
-def test_oku_k67_8_2_birlesimi_8_1_numarasiz_alt_basliklarin_icdsini_de_alir(tmp_path):
+def test_read_k67_8_2_union_also_takes_icd_of_8_1_unnumbered_subheadings(tmp_path):
     # Ö3: "Nötropeniler (D70)" gibi numarasız 8.1 başlıkları düğüm olmaz ama 8.1 hastalığıdır
-    t = _oku(
+    t = _read(
         tmp_path,
         [
             "8.1. Hastalıklar",
@@ -105,8 +105,8 @@ def test_oku_k67_8_2_birlesimi_8_1_numarasiz_alt_basliklarin_icdsini_de_alir(tmp
     assert d["8.2"].icd == ["D61", "D70", "D80-D81"]
 
 
-def test_oku_icd_satiri_isaret_atar_bos_satiri_atlar(tmp_path):
-    t = _oku(
+def test_read_icd_row_drops_flag_skips_empty_row(tmp_path):
+    t = _read(
         tmp_path,
         ["1- Bu liste"],
         [["A17.0†", "Tüberküloz menenjit (G01*)"], ["", ""], ["M34.0", "", "Skleroz"]],
@@ -117,14 +117,14 @@ def test_oku_icd_satiri_isaret_atar_bos_satiri_atlar(tmp_path):
     ]
 
 
-@gercek_veri
-def test_oku_gercek_ek4d_levofloksasin_ve_moksifloksasin_dugumleri_var():
+@real_data
+def test_read_real_ek4d_levofloxacin_and_moxifloxacin_nodes_present():
     names = {d.ad for d in read(EK4D_DOCX, date(2026, 9, 5)).dugumler}
     assert {"Levofloksasin", "Moksifloksasin"} <= names
 
 
-@gercek_veri
-def test_oku_gercek_ek4d_sayilar_degismez():
+@real_data
+def test_read_real_ek4d_numbers_unchanged():
     t = read(EK4D_DOCX, date(2026, 9, 5))
     leaves = [d for d in t.dugumler if d.yaprak]
     assert (len(t.satirlar), len(t.dugumler), len(leaves)) == (2535, 859, 708)
@@ -132,7 +132,7 @@ def test_oku_gercek_ek4d_sayilar_degismez():
 
 
 @pytest.mark.parametrize(
-    ("raw", "beklenen"),
+    ("raw", "expected"),
     [
         ("C00- C97", "C00-C97"),
         ("I65 - I70", "I65-I70"),
@@ -147,12 +147,12 @@ def test_oku_gercek_ek4d_sayilar_degismez():
         ("G30 ve alt kodlarında endikasyon uyumu aranacaktır.", None),
     ],
 )
-def test_icd_normallestir_mekanik_duzeltir_kod_degilse_none(raw, beklenen):
-    assert icd_normalize(raw) == beklenen
+def test_icd_normalize_fixes_mechanically_none_if_not_code(raw, expected):
+    assert icd_normalize(raw) == expected
 
 
-def test_oku_degisiklik_notu_adi_bosaltmaz(tmp_path):
-    t = _oku(
+def test_read_change_note_does_not_empty_name(tmp_path):
+    t = _read(
         tmp_path,
         [
             "4.8.3. (Değişik: RG-28/04/2021-31468/26-b md. Yürürlük:06/05/2021) Reçineler",
@@ -162,13 +162,13 @@ def test_oku_degisiklik_notu_adi_bosaltmaz(tmp_path):
     assert t.dugumler[0].ad == "Reçineler"
 
 
-def test_oku_kod_olmayan_parantez_icd_hamda_kalir(tmp_path):
-    t = _oku(tmp_path, ["1. X (G30 ve alt kodlarında)", "1- Bu liste"])
+def test_read_non_code_parenthesis_stays_in_icd_raw(tmp_path):
+    t = _read(tmp_path, ["1. X (G30 ve alt kodlarında)", "1- Bu liste"])
     assert (t.dugumler[0].icd, t.dugumler[0].icd_ham) == ([], ["G30 ve alt kodlarında"])
 
 
-@gercek_veri
-def test_oku_gercek_ek4d_ad_bos_degil_icd_kodlari_gecerli():
+@real_data
+def test_read_real_ek4d_name_not_empty_icd_codes_valid():
     t = read(EK4D_DOCX, date(2026, 9, 5))
     assert all(d.ad for d in t.dugumler)
     assert sum(len(d.icd_ham) for d in t.dugumler) == 8

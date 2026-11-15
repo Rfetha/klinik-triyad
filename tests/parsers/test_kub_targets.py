@@ -12,16 +12,16 @@ def _r(doc_id, name, ingredient, date, url="https://x/a.pdf"):
     }
 
 
-def test_kok_tuz_atilir():
+def test_root_salt_dropped():
     assert root("METFORMIN HIDROKLORUR") == "METFORMIN"
 
 
-def test_yol_goz_damlasi_sistemik_degil():
+def test_path_eye_drops_not_systemic():
     assert path("XYZ GOZ DAMLASI") == "goz"
     assert path("XYZ 500 MG FILM KAPLI TABLET") == "sistemik"
 
 
-def test_hedef_uret_kok_basina_en_guncel_sistemik_kub():
+def test_generate_targets_latest_systemic_kub_per_root():
     record = [
         _r("a", "GLIFOR 500 MG TABLET", "METFORMİN HİDROKLORÜR", "2020-01-01"),
         _r("b", "MATOFIN 1000 MG TABLET", "METFORMIN", "2024-05-01"),
@@ -38,7 +38,7 @@ def test_hedef_uret_kok_basina_en_guncel_sistemik_kub():
     assert s["sayim"]["kok_toplam"] == 2
 
 
-def test_hedef_uret_ayni_tarihte_en_kucuk_doc_id():
+def test_generate_targets_same_date_smallest_doc_id():
     record = [
         _r("z9", "A 1 MG TABLET", "ETKEN", "2024-01-01"),
         _r("b1", "A 2 MG TABLET", "ETKEN", "2024-01-01"),
@@ -46,7 +46,7 @@ def test_hedef_uret_ayni_tarihte_en_kucuk_doc_id():
     assert generate_targets(record)["kok"][0]["doc_id"] == "b1"
 
 
-def test_hedef_uret_bos_tarih_en_sonda():
+def test_generate_targets_empty_date_last():
     record = [
         _r("a", "A TABLET", "ETKEN", None),
         _r("b", "B TABLET", "ETKEN", "2010-01-01"),

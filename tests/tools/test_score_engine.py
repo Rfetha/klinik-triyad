@@ -5,15 +5,15 @@ from rxlab.tools.resolution import Resolution
 from rxlab.tools.score_engine import score_findings
 
 
-def _cozum(name, atc):
+def _resolution(name, atc):
     return Resolution(okunan_ad=name, etkenler=(name,), atc=atc, doz_alt=0.0, doz_ust=float("inf"),
                  doz_eksik=(), bulgular=())  # fmt: skip
 
 
-BELOC = _cozum("metoprolol", "C07AB02")
-VARFARIN = _cozum("varfarin", "B01AA03")
-APIKSABAN = _cozum("apiksaban", "B01AF02")
-IBUPROFEN = _cozum("ibuprofen", "M01AE01")
+BELOC = _resolution("metoprolol", "C07AB02")
+VARFARIN = _resolution("varfarin", "B01AA03")
+APIXABAN = _resolution("apiksaban", "B01AF02")
+IBUPROFEN = _resolution("ibuprofen", "M01AE01")
 
 # (yas, tani, beklenen CHA2DS2-VA): ESC 2024 Table 10 (rules/score_guideline.md §1.1) ile elle hesaplandı
 CHA2DS2_VA = [
@@ -35,24 +35,24 @@ CHA2DS2_VA = [
 ]
 
 
-@pytest.mark.parametrize("age, tani, beklenen", CHA2DS2_VA)
-def test_cha2ds2_va_elle_hesaplanmis_tablo_10_olarak_doner(
-    okuma_yap, age, tani, beklenen
+@pytest.mark.parametrize("age, diagnosis, expected", CHA2DS2_VA)
+def test_cha2ds2_va_returns_hand_computed_table_10(
+    make_reading, age, diagnosis, expected
 ):
-    scores, _ = score_findings(okuma_yap(yas=age, tani=tani), [BELOC])
+    scores, _ = score_findings(make_reading(yas=age, tani=diagnosis), [BELOC])
     s = next(s for s in scores if s.ad == "CHA2DS2-VA")
-    assert (s.deger.alt, s.deger.ust) == (beklenen, beklenen)
+    assert (s.deger.alt, s.deger.ust) == (expected, expected)
 
 
-def test_cha2ds2_va_icd_kodlari_tani_metni_olmadan_sayilir(okuma_yap):
-    o = okuma_yap(yas=60, tani_icd10=["I48.0", "I50.9", "E11", "I25.1"])
+def test_cha2ds2_va_icd_codes_counted_without_diagnosis_text(make_reading):
+    o = make_reading(yas=60, tani_icd10=["I48.0", "I50.9", "E11", "I25.1"])
     scores, _ = score_findings(o, [BELOC])
     assert scores[0].deger.ust == 3  # KY 1 + DM 1 + V 1
 
 
-def test_skor_78_y_af_ht_dm_beloc_antikoagulan_yok_uyar(okuma_yap):
+def test_score_78_y_af_ht_dm_beloc_no_anticoagulant_warn(make_reading):
     _, b = score_findings(
-        okuma_yap(yas=78, cinsiyet="K", tani=["AF", "HT", "DM"]), [BELOC]
+        make_reading(yas=78, cinsiyet="K", tani=["AF", "HT", "DM"]), [BELOC]
     )
     assert [x.eylem_kumesi for x in b] == [[FindingAction.UYAR]] and b[
         0
@@ -60,69 +60,69 @@ def test_skor_78_y_af_ht_dm_beloc_antikoagulan_yok_uyar(okuma_yap):
     assert "OAK önerilir" in b[0].kural and "s.3342" in b[0].kaynak
 
 
-def test_skor_cha2ds2_va_bir_uyar_ve_gerekcede_iia(okuma_yap):
-    _, b = score_findings(okuma_yap(yas=70, tani=["AF"]), [BELOC])
+def test_score_cha2ds2_va_one_warn_and_iia_in_rationale(make_reading):
+    _, b = score_findings(make_reading(yas=70, tani=["AF"]), [BELOC])
     assert b[0].eylem_kumesi == [FindingAction.UYAR] and "IIa" in b[0].kural
 
 
-def test_skor_cha2ds2_va_sifir_bulgu_uretmez_skor_doner_k57(okuma_yap):
-    scores, b = score_findings(okuma_yap(yas=60, tani=["AF"]), [BELOC])
+def test_score_cha2ds2_va_zero_produces_no_finding_score_returned_k57(make_reading):
+    scores, b = score_findings(make_reading(yas=60, tani=["AF"]), [BELOC])
     assert b == [] and scores[0].ad == "CHA2DS2-VA" and scores[0].deger.ust == 0
 
 
-def test_skor_af_yoksa_hicbir_sey_uretmez(okuma_yap):
-    assert score_findings(okuma_yap(yas=80, tani=["HT"]), [BELOC]) == ([], [])
+def test_score_no_af_produces_nothing(make_reading):
+    assert score_findings(make_reading(yas=80, tani=["HT"]), [BELOC]) == ([], [])
 
 
-def test_skor_af_icd_ile_de_taninir(okuma_yap):
-    scores, _ = score_findings(okuma_yap(yas=80, tani_icd10=["I48.1"]), [BELOC])
+def test_score_af_also_recognized_by_icd(make_reading):
+    scores, _ = score_findings(make_reading(yas=80, tani_icd10=["I48.1"]), [BELOC])
     assert scores[0].deger.ust == 2
 
 
-def test_skor_yas_yok_bilesen_aralik_ve_belirsiz_kume_yas_eksik(okuma_yap):
-    scores, b = score_findings(okuma_yap(tani=["AF"]), [BELOC])
+def test_score_no_age_component_range_and_uncertain_set_age_missing(make_reading):
+    scores, b = score_findings(make_reading(tani=["AF"]), [BELOC])
     assert (scores[0].deger.alt, scores[0].deger.ust) == (0, 2)
     assert set(b[0].eylem_kumesi) == {FindingAction.UYGUN, FindingAction.UYAR} and b[
         0
     ].eksik_alanlar == ["yas"]
 
 
-def test_skor_has_bled_uc_kesin_puan_antikoagulanla_uyar(okuma_yap):
+def test_score_has_bled_three_definite_points_with_anticoagulant_warn(make_reading):
     # E (yaş>65) 1 + S (inme) 1 + D (NSAİİ) 1 = en az 3
-    _, b = score_findings(okuma_yap(yas=80, tani=["AF", "inme"]), [VARFARIN, IBUPROFEN])
+    _, b = score_findings(make_reading(yas=80, tani=["AF", "inme"]), [VARFARIN, IBUPROFEN])
     assert b[0].eylem_kumesi == [FindingAction.UYAR] and "OAK" in b[0].kural
     assert "kesme" in b[0].kural and "s.409" in b[0].kaynak  # K56: kesme önerisi yok
 
 
-def test_skor_has_bled_belirsiz_ttr_ve_alkol_sor_icin_eksik_alan_verir(okuma_yap):
+def test_score_has_bled_uncertain_ttr_and_alcohol_gives_missing_field_for_ask(make_reading):
     _, b = score_findings(
-        okuma_yap(yas=70, tani=["AF"]), [VARFARIN]
+        make_reading(yas=70, tani=["AF"]), [VARFARIN]
     )  # E 1; L, alkol bilinmiyor
     assert set(b[0].eylem_kumesi) == {FindingAction.UYGUN, FindingAction.UYAR}
     assert set(b[0].eksik_alanlar) == {"inr_ttr", "alkol"}
 
 
-def test_skor_has_bled_doak_alirken_labil_inr_denenmez(okuma_yap):
+def test_score_has_bled_labile_inr_not_tried_while_on_doac(make_reading):
     # L yalnız VKA'da (Table 10 dipnot b); E 1 + S 1 + alkol belirsiz → en çok 3 (alkol)
-    _, b = score_findings(okuma_yap(yas=70, tani=["AF", "inme"]), [APIKSABAN])
+    _, b = score_findings(make_reading(yas=70, tani=["AF", "inme"]), [APIXABAN])
     assert set(b[0].eksik_alanlar) == {"alkol"}
 
 
-def test_skor_has_bled_esik_alti_bulgu_uretmez(okuma_yap):
-    scores, b = score_findings(okuma_yap(yas=60, tani=["AF"]), [APIKSABAN, BELOC])
+def test_score_has_bled_below_threshold_produces_no_finding(make_reading):
+    scores, b = score_findings(make_reading(yas=60, tani=["AF"]), [APIXABAN, BELOC])
     assert b == [] or b[0].eksik_alanlar == ["alkol"]
     assert scores[0].ad == "HAS-BLED" and scores[0].deger.alt == 0
 
 
-def test_skor_has_bled_hipertansiyon_yoksa_sbp_denenmez(okuma_yap):
-    _, b = score_findings(okuma_yap(yas=70, tani=["AF", "inme"]), [VARFARIN])
+def test_score_has_bled_no_hypertension_sbp_not_tried(make_reading):
+    _, b = score_findings(make_reading(yas=70, tani=["AF", "inme"]), [VARFARIN])
     assert "kan_basinci_sbp" not in b[0].eksik_alanlar  # E 1 + S 1 + L? + alkol?
-    _, b = score_findings(okuma_yap(yas=70, tani=["AF", "HT"]), [VARFARIN])
+    _, b = score_findings(make_reading(yas=70, tani=["AF", "HT"]), [VARFARIN])
     assert "kan_basinci_sbp" in b[0].eksik_alanlar
 
 
 @pytest.mark.parametrize(
-    "kre, unit, beklenen_alt",
+    "creatinine, unit, expected_lower",
     [
         (2.3, "mg/dL", 1),
         (2.2, "mg/dL", 0),
@@ -131,55 +131,55 @@ def test_skor_has_bled_hipertansiyon_yoksa_sbp_denenmez(okuma_yap):
         (3.0, None, 1),
     ],
 )
-def test_skor_has_bled_kreatinin_200_umol_esigi(okuma_yap, kre, unit, beklenen_alt):
-    o = okuma_yap(yas=40, tani=["AF"], kreatinin=kre, kreatinin_birim=unit)
-    scores, _ = score_findings(o, [APIKSABAN])
-    assert scores[0].deger.alt == beklenen_alt  # 200 µmol/L = 2,262 mg/dL
+def test_score_has_bled_creatinine_200_umol_threshold(make_reading, creatinine, unit, expected_lower):
+    o = make_reading(yas=40, tani=["AF"], kreatinin=creatinine, kreatinin_birim=unit)
+    scores, _ = score_findings(o, [APIXABAN])
+    assert scores[0].deger.alt == expected_lower  # 200 µmol/L = 2,262 mg/dL
 
 
-def test_skor_has_bled_siroz_ve_ileri_bobrek_ayri_puan(okuma_yap):
-    o = okuma_yap(yas=40, tani=["AF"], tani_icd10=["K74.6", "Z99.2"])
-    scores, _ = score_findings(o, [APIKSABAN])
+def test_score_has_bled_cirrhosis_and_advanced_renal_separate_points(make_reading):
+    o = make_reading(yas=40, tani=["AF"], tani_icd10=["K74.6", "Z99.2"])
+    scores, _ = score_findings(o, [APIXABAN])
     assert scores[0].deger.alt == 2  # A böbrek 1 + A karaciğer 1
 
 
-def test_skor_has_bled_antiplatelet_ve_nsai_tek_puan(okuma_yap):
-    klopidogrel = _cozum("klopidogrel", "B01AC04")
+def test_score_has_bled_antiplatelet_and_nsai_single_point(make_reading):
+    klopidogrel = _resolution("klopidogrel", "B01AC04")
     scores, _ = score_findings(
-        okuma_yap(yas=40, tani=["AF"]), [APIKSABAN, klopidogrel, IBUPROFEN]
+        make_reading(yas=40, tani=["AF"]), [APIXABAN, klopidogrel, IBUPROFEN]
     )
     assert scores[0].deger.alt == 1  # Table 10 D: antiplatelet ya da NSAİİ
 
 
-def test_skor_has_bled_hemorajik_inme_s_ve_b_den_puan_alir(okuma_yap):
+def test_score_has_bled_hemorrhagic_stroke_scores_from_s_and_b(make_reading):
     # ESC 2020 Table 10 S + dipnot a (B); E 1 → 3 kesin
-    _, b = score_findings(okuma_yap(yas=70, tani_icd10=["I48", "I61"]), [VARFARIN])
+    _, b = score_findings(make_reading(yas=70, tani_icd10=["I48", "I61"]), [VARFARIN])
     assert b[0].eylem_kumesi == [FindingAction.UYAR] and b[0].eksik_alanlar == []
 
 
 @pytest.mark.parametrize("code", ["G45", "I74.0"])
-def test_skor_has_bled_tia_ve_arteriyel_emboli_s_puani_vermez(okuma_yap, code):
-    scores, _ = score_findings(okuma_yap(yas=40, tani_icd10=["I48", code]), [APIKSABAN])
+def test_score_has_bled_tia_and_arterial_embolism_give_no_s_point(make_reading, code):
+    scores, _ = score_findings(make_reading(yas=40, tani_icd10=["I48", code]), [APIXABAN])
     assert scores[0].deger.alt == 0
-    scores, _ = score_findings(okuma_yap(yas=40, tani_icd10=["I48", code]), [BELOC])
+    scores, _ = score_findings(make_reading(yas=40, tani_icd10=["I48", code]), [BELOC])
     assert scores[0].deger.ust == 2  # CHA2DS2-VA S yine sayılır
 
 
-def test_skor_has_bled_birimsiz_kreatinin_mg_dl_sayilir_bilinmeyen_birim_hata(
-    okuma_yap,
+def test_score_has_bled_unitless_creatinine_counted_mg_dl_unknown_unit_error(
+    make_reading,
 ):
     scores, _ = score_findings(
-        okuma_yap(yas=40, tani=["AF"], kreatinin=2.5), [APIKSABAN]
+        make_reading(yas=40, tani=["AF"], kreatinin=2.5), [APIXABAN]
     )
     assert scores[0].deger.alt == 1
     with pytest.raises(ValueError):
-        o = okuma_yap(yas=40, tani=["AF"], kreatinin=2.0)
+        o = make_reading(yas=40, tani=["AF"], kreatinin=2.0)
         object.__setattr__(o, "kreatinin_birim", "mmol/L")
-        score_findings(o, [APIKSABAN])
+        score_findings(o, [APIXABAN])
 
 
 @pytest.mark.parametrize(
-    "code, beklenen",
+    "code, expected",
     [
         ("Z94.0", 1),
         ("Z94.1", 0),
@@ -195,21 +195,21 @@ def test_skor_has_bled_birimsiz_kreatinin_mg_dl_sayilir_bilinmeyen_birim_hata(
         ("K70.3", 1),
     ],
 )
-def test_skor_has_bled_icd_table_10_metniyle_sinirli(okuma_yap, code, beklenen):
-    scores, _ = score_findings(okuma_yap(yas=40, tani_icd10=["I48", code]), [APIKSABAN])
-    assert scores[0].deger.alt == beklenen
+def test_score_has_bled_icd_limited_to_table_10_text(make_reading, code, expected):
+    scores, _ = score_findings(make_reading(yas=40, tani_icd10=["I48", code]), [APIXABAN])
+    assert scores[0].deger.alt == expected
 
 
-def test_skor_cha2ds2_va_yas_eksik_alt_bir_ust_iki_kural_iia_ve_i_c(okuma_yap):
-    _, b = score_findings(okuma_yap(tani=["AF", "HT"]), [BELOC])  # 18 y → 1, 90 y → 3
+def test_score_cha2ds2_va_age_missing_lower_one_upper_two_rule_iia_and_i_c(make_reading):
+    _, b = score_findings(make_reading(tani=["AF", "HT"]), [BELOC])  # 18 y → 1, 90 y → 3
     assert "IIa" in b[0].kural and "I/C" in b[0].kural
 
 
-def test_skor_has_bled_birimsiz_kreatinin_birim_belirsiz_bilesen_bilinmiyor_k68(
-    okuma_yap,
+def test_score_has_bled_unitless_creatinine_unit_uncertain_component_unknown_k68(
+    make_reading,
 ):
-    o = okuma_yap(yas=40, tani=["AF"], kreatinin=250.0, tani_icd10=["K74.6", "D69.6"])
-    scores, findings = score_findings(o, [APIKSABAN])
+    o = make_reading(yas=40, tani=["AF"], kreatinin=250.0, tani_icd10=["K74.6", "D69.6"])
+    scores, findings = score_findings(o, [APIXABAN])
     assert (scores[0].deger.alt, scores[0].deger.ust) == (2, 4)
     assert set(findings[0].eylem_kumesi) == {FindingAction.UYGUN, FindingAction.UYAR}
     assert "kreatinin_birim" in findings[0].eksik_alanlar

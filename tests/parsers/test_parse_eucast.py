@@ -3,14 +3,14 @@ import pytest
 from rxlab.contracts.eucast import MicBreakpoint
 from rxlab.parsers.parse_eucast import XLSX, build_table, read
 
-gercek_veri = pytest.mark.skipif(
+real_data = pytest.mark.skipif(
     not XLSX.exists(),
     # Takip: sources/ git dışı; CI'da xlsx yoksa bu testler atlanır. Yerelde (sources/eucast/ dolu) çalıştırılır.
     reason="sources/eucast git dışı; bkz. sources/eucast/KAYNAK.txt",
 )
 
 # (sayfa, satır, MIC mg/L, beklenen). S ≤ B, R > C sütunu; değerler v16.1 xlsx hücrelerinden elle okundu.
-ON_MIC = [
+TEN_MIC = [
     (
         "Enterobacterales",
         82,
@@ -49,42 +49,42 @@ def rows():
     return {(s.sayfa, s.satir): s for s in read(XLSX)}
 
 
-@gercek_veri
-@pytest.mark.parametrize("page, row, mic, beklenen", ON_MIC)
-def test_sinif_elle_secilen_mic_beklenen_dondurur(
-    rows, page, row, mic, beklenen
+@real_data
+@pytest.mark.parametrize("page, row, mic, expected", TEN_MIC)
+def test_interpret_hand_picked_mic_returns_expected(
+    rows, page, row, mic, expected
 ):
-    assert rows[(page, row)].interpret(mic) == beklenen
+    assert rows[(page, row)].interpret(mic) == expected
 
 
-@gercek_veri
-def test_oku_dipnotlu_hucre_ana_sayiyi_dondurur(rows):
+@real_data
+def test_read_footnoted_cell_returns_main_number(rows):
     # B13 "8" + üst simge "2": düz okuma "82" verirdi
     s = rows[("Enterobacterales", 13)]
     assert (s.s_en_fazla, s.s_dipnot) == (8.0, "2")
 
 
-@gercek_veri
-def test_tablo_uret_gecerlilik_son_k52_guncel_tabloda_bostur():
+@real_data
+def test_build_table_valid_until_k52_empty_in_current_table():
     assert build_table().ust.gecerlilik_son is None
 
 
-def _sinir(status, s=None, r=None):
+def _limit(status, s=None, r=None):
     return MicBreakpoint(sayfa="x", satir=1, ad="x", antibiyotik="x", kapsam="", durum=status, s_en_fazla=s, r_den_buyuk=r,
                     s_ham="", r_ham="", s_dipnot="", r_dipnot="")  # fmt: skip
 
 
-def test_sinif_s_esittir_r_ise_i_yoktur():
-    assert [_sinir("sayisal", 64, 64).interpret(m) for m in (64, 65)] == ["S", "R"]
+def test_interpret_s_equals_r_has_no_i():
+    assert [_limit("sayisal", 64, 64).interpret(m) for m in (64, 65)] == ["S", "R"]
 
 
-def test_sinif_sayisal_olmayan_durum_hata_verir():
+def test_interpret_non_numeric_case_raises_error():
     with pytest.raises(ValueError):
-        _sinir("ie").interpret(1)
+        _limit("ie").interpret(1)
 
 
-def test_micsinir_durum_alan_tutarsizsa_dogrulayici_reddeder():
+def test_mic_breakpoint_status_field_inconsistent_validator_rejects():
     with pytest.raises(ValueError):
-        _sinir("sayisal")
+        _limit("sayisal")
     with pytest.raises(ValueError):
-        _sinir("ie", 1, 2)
+        _limit("ie", 1, 2)

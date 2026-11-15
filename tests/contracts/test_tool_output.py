@@ -13,10 +13,10 @@ from rxlab.contracts.tool_output import (
     is_regulatory_finding,
 )
 
-ORNEKLER = Path(__file__).resolve().parents[2] / "schemas" / "examples"
+EXAMPLES = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 
 
-def _finding(**degisen) -> Finding:
+def _finding(**changed) -> Finding:
     fields = {
         "kontrol": "BOBREK",
         "ilaclar": ["metformin"],
@@ -25,46 +25,46 @@ def _finding(**degisen) -> Finding:
         "eylem_kumesi": ["KONTRENDIKASYON"],
         "eksik_alanlar": [],
     }
-    return Finding(**{**fields, **degisen})
+    return Finding(**{**fields, **changed})
 
 
-def test_aralik_alt_usttan_buyukse_reddedilir():
+def test_range_lower_above_upper_rejected():
     with pytest.raises(ValidationError):
         Range(alt=71, ust=24)
 
 
-def test_aralik_kesin_deger_tek_noktadir():
+def test_range_exact_value_is_single_point():
     assert Range.exact(25.2) == Range(alt=25.2, ust=25.2)
 
 
-def test_bulgu_belirsiz_eylem_kumesi_eksik_alan_ister():
+def test_finding_uncertain_action_set_requires_missing_fields():
     with pytest.raises(ValidationError, match="eksik_alanlar"):
         _finding(eylem_kumesi=["KONTRENDIKASYON", "UYGUN"])
 
 
-def test_bulgu_belirli_eylem_kumesi_eksik_alan_tasimaz():
+def test_finding_definite_action_set_carries_no_missing_fields():
     with pytest.raises(ValidationError, match="eksik_alanlar"):
         _finding(eksik_alanlar=["kilo"])
 
 
-def test_bulgu_belirsiz_kume_eksik_alanla_gecer():
+def test_finding_uncertain_set_with_missing_fields_passes():
     finding = _finding(eylem_kumesi=["DOZ_SINIRI", "UYGUN"], eksik_alanlar=["kilo"])
     assert finding.eylem_kumesi == [FindingAction.DOZ_SINIRI, FindingAction.UYGUN]
 
 
-def test_bulgu_eylem_tekrari_reddedilir():
+def test_finding_duplicate_action_rejected():
     with pytest.raises(ValidationError, match="tekrar"):
         _finding(eylem_kumesi=["UYAR", "UYAR"], eksik_alanlar=["kilo"])
 
 
-def test_arac_ciktisi_tez_t2_ornegi_gecer():
-    document = json.loads((ORNEKLER / "tool_output.example.json").read_text(encoding="utf-8"))
+def test_tool_output_thesis_t2_example_passes():
+    document = json.loads((EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8"))
     output = ToolOutput.model_validate(document)
     assert output.bulgular[0].eylem_kumesi == [FindingAction.KONTRENDIKASYON]
     assert output.bobrek.egfr == Range.exact(25.2)
 
 
-def test_celiski_cift_siddet_ve_kaynak_tasir():
+def test_conflict_carries_pair_severity_and_source():
     c = Conflict(
         ilaclar=["kolsisin", "verapamil"],
         siddetler=["KONTRENDIKASYON", "UYAR"],
@@ -73,19 +73,19 @@ def test_celiski_cift_siddet_ve_kaynak_tasir():
     assert c.siddetler == [FindingAction.KONTRENDIKASYON, FindingAction.UYAR]
 
 
-def test_celiski_tek_siddetle_celiski_degildir():
+def test_conflict_single_severity_is_not_conflict():
     with pytest.raises(ValidationError, match="şiddet"):
         Conflict(ilaclar=["a", "b"], siddetler=["UYAR"], kaynaklar=["x"])
 
 
-def test_arac_ciktisi_celiskiler_zorunludur():
-    document = json.loads((ORNEKLER / "tool_output.example.json").read_text(encoding="utf-8"))
+def test_tool_output_conflicts_required():
+    document = json.loads((EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8"))
     del document["celiskiler"]
     with pytest.raises(ValidationError, match="celiskiler"):
         ToolOutput.model_validate(document)
 
 
-def _bulgu_kontrol(check: CheckType, action: FindingAction = FindingAction.KURAL_EKSIK) -> Finding:
+def _finding_check(check: CheckType, action: FindingAction = FindingAction.KURAL_EKSIK) -> Finding:
     return Finding(
         kontrol=check, ilaclar=["x"], kural="k", kaynak="s",
         eylem_kumesi=[action], eksik_alanlar=[],
@@ -93,23 +93,23 @@ def _bulgu_kontrol(check: CheckType, action: FindingAction = FindingAction.KURAL
 
 
 @pytest.mark.parametrize("check", [CheckType.EK4D, CheckType.EK4E])
-def test_mevzuat_bulgusu_mu_ek4d_ek4e_mevzuattir(check):
-    assert is_regulatory_finding(_bulgu_kontrol(check))
+def test_is_regulatory_finding_ek4d_ek4e_are_regulatory(check):
+    assert is_regulatory_finding(_finding_check(check))
 
 
 @pytest.mark.parametrize(
     "check",
     [k for k in CheckType if k not in (CheckType.EK4D, CheckType.EK4E)],
 )
-def test_mevzuat_bulgusu_mu_diger_kontroller_klinik(check):
-    assert not is_regulatory_finding(_bulgu_kontrol(check))
+def test_is_regulatory_finding_other_checks_are_clinical(check):
+    assert not is_regulatory_finding(_finding_check(check))
 
 
-def test_celiski_ilac_cifti_tam_iki_ilac_ister():
+def test_conflict_drug_pair_requires_exactly_two_drugs():
     with pytest.raises(ValidationError):
         Conflict(ilaclar=["a"], siddetler=["UYAR", "UYGUN"], kaynaklar=["x"])
 
 
-def test_celiski_kaynaksiz_reddedilir():
+def test_conflict_without_source_rejected():
     with pytest.raises(ValidationError):
         Conflict(ilaclar=["a", "b"], siddetler=["UYAR", "UYGUN"], kaynaklar=[])
