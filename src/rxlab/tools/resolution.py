@@ -7,9 +7,9 @@ from rxlab.contracts.tool_output import DrugIdentity, Finding, Range
 
 
 @dataclass(frozen=True)
-class Cozum:
+class Resolution:
     okunan_ad: str
-    etkenler: tuple[str, ...]  # normalize_ad edilmiş, KÜB'deki ad; boş = etken yok
+    etkenler: tuple[str, ...]  # normalize_name edilmiş, KÜB'deki ad; boş = etken yok
     atc: str | None
     doz_alt: float  # günlük mg; bilinmiyorsa 0.0
     doz_ust: float  # günlük mg; bilinmiyorsa inf
@@ -18,12 +18,12 @@ class Cozum:
 
     @property
     def kimlik(self) -> DrugIdentity:
-        sonlu = self.doz_ust != inf
+        finite = self.doz_ust != inf
         return DrugIdentity(
             okunan_ad=self.okunan_ad,
             etken=" + ".join(self.etkenler) or None,
             atc=self.atc,
-            gunluk_doz_mg=Range(alt=self.doz_alt, ust=self.doz_ust) if sonlu else None,
+            gunluk_doz_mg=Range(alt=self.doz_alt, ust=self.doz_ust) if finite else None,
         )
 
     @property

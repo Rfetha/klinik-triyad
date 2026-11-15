@@ -20,11 +20,11 @@ from rxlab.contracts.ozarda import OzardaTable
 from rxlab.contracts.reading import Reading
 from rxlab.contracts.spectrum import SpectrumTable
 from rxlab.contracts.table_meta import TableMeta
-from rxlab.text import normalize_ad
+from rxlab.text import normalize_name
 
 
 @dataclass(frozen=True)
-class KuralTabani:
+class RuleBase:
     ilac: DrugIdentityTable
     ek4d: Ek4dTable
     ek4d_atc: Ek4dAtcTable
@@ -37,19 +37,19 @@ class KuralTabani:
     spektrum: SpectrumTable
     beklenen_direnc: ExpectedResistanceTable
     ilac_kimlik: DrugIdentityRawTable = field(init=False, repr=False, compare=False)
-    _kub_indeks: dict[str, KubRule] = field(init=False, repr=False, compare=False)
-    _duzeltme_indeks: dict[int, DrugCorrection] = field(
+    _kub_index: dict[str, KubRule] = field(init=False, repr=False, compare=False)
+    _correction_index: dict[int, DrugCorrection] = field(
         init=False, repr=False, compare=False
     )
-    _tutarsiz_barkodlar: frozenset[int] = field(init=False, repr=False, compare=False)
-    _denetim_disi_barkodlar: frozenset[int] = field(
+    _inconsistent_barcodes: frozenset[int] = field(init=False, repr=False, compare=False)
+    _out_of_audit_barcodes: frozenset[int] = field(
         init=False, repr=False, compare=False
     )
 
     def __post_init__(self):
         # KubTable yinelenen etkeni zaten reddeder (K8); indeks güvenle kurulur
-        indeks = {normalize_ad(k.etken): k for k in self.kub.kurallar}
-        object.__setattr__(self, "_kub_indeks", indeks)
+        index = {normalize_name(k.etken): k for k in self.kub.kurallar}
+        object.__setattr__(self, "_kub_index", index)
         object.__setattr__(
             self,
             "ilac_kimlik",
@@ -57,7 +57,7 @@ class KuralTabani:
                 ust=self.ilac.ust, urunler=[u.raw_product() for u in self.ilac.urunler]
             ),
         )
-        duzeltme = {
+        correction = {
             u.barkod: DrugCorrection(
                 barkod=u.barkod, ad=u.onayli.ad, atc=u.onayli.atc, ek_atc=u.onayli.ek_atc,
                 grup_kodu=u.onayli.grup_kodu, etkenler=u.onayli.etkenler,
@@ -66,52 +66,52 @@ class KuralTabani:
             for u in self.ilac.urunler
             if u.onayli
         }  # fmt: skip
-        object.__setattr__(self, "_duzeltme_indeks", duzeltme)
+        object.__setattr__(self, "_correction_index", correction)
         # Why: onaylı düzeltmesi olan ürün kimlik çözümünden çıkarılmaz (K60, K64)
-        for ad, sinif in (
-            ("_tutarsiz_barkodlar", "tutarsiz"),
-            ("_denetim_disi_barkodlar", "denetim_disi"),
+        for name, drug_class in (
+            ("_inconsistent_barcodes", "tutarsiz"),
+            ("_out_of_audit_barcodes", "denetim_disi"),
         ):
             object.__setattr__(
-                self, ad,
-                frozenset(u.barkod for u in self.ilac.urunler if u.sinif == sinif),
+                self, name,
+                frozenset(u.barkod for u in self.ilac.urunler if u.sinif == drug_class),
             )  # fmt: skip
 
     @classmethod
-    def yukle(
+    def load(
         cls,
-        kural_dizini: Path,
-        kub_dosyasi: Path,
-        sinif_etken_dosyasi: Path,
-        ilac_dosyasi: Path,
-    ) -> "KuralTabani":
+        rule_dir: Path,
+        kub_file: Path,
+        drug_class_ingredient_file: Path,
+        drug_file: Path,
+    ) -> "RuleBase":
         """İlaç kimliği, onaylı düzeltmeler ve tutarlılık sınıfı yalnız birleşik dosyadan gelir (K89)."""
 
-        def oku(model, dosya: Path):
+        def read(model, dosya: Path):
             try:
                 return model.model_validate_json(dosya.read_bytes())
             except ValidationError as hata:
                 raise ValueError(f"{dosya}: {hata}") from hata
 
         return cls(
-            ilac=oku(DrugIdentityTable, ilac_dosyasi),
-            ek4d=oku(Ek4dTable, kural_dizini / "ek4d.json"),
-            ek4d_atc=oku(Ek4dAtcTable, kural_dizini / "ek4d_atc.json"),
-            ek4e=oku(Ek4eTable, kural_dizini / "ek4e.json"),
-            ozarda=oku(OzardaTable, kural_dizini / "ozarda.json"),
-            kub=oku(KubTable, kub_dosyasi),
-            sinif_etken=oku(DrugClassIngredientTable, sinif_etken_dosyasi),
-            eucast=oku(EucastTable, kural_dizini / "eucast.json"),
-            eucast_ad_esleme=oku(
-                NameMappingTable, kural_dizini / "eucast_name_mapping.json"
+            ilac=read(DrugIdentityTable, drug_file),
+            ek4d=read(Ek4dTable, rule_dir / "ek4d.json"),
+            ek4d_atc=read(Ek4dAtcTable, rule_dir / "ek4d_atc.json"),
+            ek4e=read(Ek4eTable, rule_dir / "ek4e.json"),
+            ozarda=read(OzardaTable, rule_dir / "ozarda.json"),
+            kub=read(KubTable, kub_file),
+            sinif_etken=read(DrugClassIngredientTable, drug_class_ingredient_file),
+            eucast=read(EucastTable, rule_dir / "eucast.json"),
+            eucast_ad_esleme=read(
+                NameMappingTable, rule_dir / "eucast_name_mapping.json"
             ),
-            spektrum=oku(SpectrumTable, kural_dizini / "spectrum_table.json"),
-            beklenen_direnc=oku(
-                ExpectedResistanceTable, kural_dizini / "expected_resistance_manual.json"
+            spektrum=read(SpectrumTable, rule_dir / "spectrum_table.json"),
+            beklenen_direnc=read(
+                ExpectedResistanceTable, rule_dir / "expected_resistance_manual.json"
             ),
         )
 
-    def ust_veriler(self) -> list[TableMeta]:
+    def table_metas(self) -> list[TableMeta]:
         return [
             t.ust
             for t in (
@@ -119,35 +119,35 @@ class KuralTabani:
             )
         ]  # fmt: skip
 
-    def okuma_ust_veriler(self, okuma: Reading) -> list[TableMeta]:
+    def reading_table_metas(self, reading: Reading) -> list[TableMeta]:
         """Okumanın dayandığı tablolar: antibiyogram tabloları yalnız kültür varsa sayılır (K52, K40)."""
-        if not okuma.kultur:
-            return self.ust_veriler()
-        antibiyogram = (
+        if not reading.kultur:
+            return self.table_metas()
+        antibiogram = (
             self.eucast, self.eucast_ad_esleme, self.spektrum, self.beklenen_direnc,
         )  # fmt: skip
-        return [*self.ust_veriler(), *(t.ust for t in antibiyogram)]
+        return [*self.table_metas(), *(t.ust for t in antibiogram)]
 
-    def kub_kurali(self, etken: str) -> KubRule | None:
-        """etken, normalize_ad edilmiş ad (Cozum.etkenler öğesi)."""
-        return self._kub_indeks.get(etken)
+    def kub_rule(self, ingredient: str) -> KubRule | None:
+        """etken, normalize_name edilmiş ad (Resolution.etkenler öğesi)."""
+        return self._kub_index.get(ingredient)
 
-    def kub_etkenleri(self) -> frozenset[str]:
-        return frozenset(self._kub_indeks)
+    def kub_ingredients(self) -> frozenset[str]:
+        return frozenset(self._kub_index)
 
-    def duzeltme(self, barkod: int) -> DrugCorrection | None:
+    def correction(self, barcode: int) -> DrugCorrection | None:
         """Onaylı elle düzeltme (K60); atc ve etkenler düzeltilmiş değerlerdir."""
-        return self._duzeltme_indeks.get(barkod)
+        return self._correction_index.get(barcode)
 
-    def onaysiz_tutarsiz_mi(self, barkod: int) -> bool:
+    def is_unapproved_inconsistent(self, barcode: int) -> bool:
         """Etken ↔ ATC tutarsız ve onaylı düzeltmesi yok: kimlik çözülmüş sayılmaz (K60)."""
         return (
-            barkod in self._tutarsiz_barkodlar and barkod not in self._duzeltme_indeks
+            barcode in self._inconsistent_barcodes and barcode not in self._correction_index
         )
 
-    def denetim_disi_mi(self, barkod: int) -> bool:
+    def is_out_of_audit(self, barcode: int) -> bool:
         """WHO adı grup adı, ATC doğrulanamıyor ve onaylı düzeltmesi yok: kimlik çözülmüş sayılmaz (K64)."""
         return (
-            barkod in self._denetim_disi_barkodlar
-            and barkod not in self._duzeltme_indeks
+            barcode in self._out_of_audit_barcodes
+            and barcode not in self._correction_index
         )

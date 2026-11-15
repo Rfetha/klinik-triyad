@@ -17,231 +17,231 @@ from rxlab.contracts.kub import Band
 from rxlab.contracts.ozarda import OzardaTest
 from rxlab.contracts.reading import Reading
 from rxlab.contracts.tool_output import Conflict, Finding, LabFlag
-from rxlab.parsers.icd import icd_kapsar
-from rxlab.text import normalize_ad, normalize_birim
-from rxlab.tools.identity import KimlikCozucu
-from rxlab.tools.invariance import BobrekAraliklari
-from rxlab.tools.lab_engine import kreatinin_mg_dl
-from rxlab.tools.resolution import Cozum
-from rxlab.tools.rule_base import KuralTabani
-from rxlab.tools.sweep import GEBELIK_YAS_ARALIGI, YAS_UCLARI, eylem_kumesi
+from rxlab.parsers.icd import icd_covers
+from rxlab.text import normalize_name, normalize_unit
+from rxlab.tools.identity import IdentityResolver
+from rxlab.tools.invariance import RenalRanges
+from rxlab.tools.lab_engine import creatinine_mg_dl
+from rxlab.tools.resolution import Resolution
+from rxlab.tools.rule_base import RuleBase
+from rxlab.tools.sweep import AGE_ENDPOINTS, PREGNANCY_AGE_RANGE, action_set
 
-Uc = tuple[float, float]
+Endpoints = tuple[float, float]
 
 # --- ortak ---------------------------------------------------------------------------
 
 
-def _bulgu(kontrol, ilaclar, kural, kaynak, eylemler, eksik=(), deger=None) -> Finding:
+def _finding(check, drugs, rule, source, actions, missing=(), value=None) -> Finding:
     return Finding(
-        kontrol=kontrol, ilaclar=list(ilaclar), kural=kural, kaynak=kaynak,
-        eylem_kumesi=list(eylemler), eksik_alanlar=list(eksik), deger=deger,
+        kontrol=check, ilaclar=list(drugs), kural=rule, kaynak=source,
+        eylem_kumesi=list(actions), eksik_alanlar=list(missing), deger=value,
     )  # fmt: skip
 
 
-def _nokta_eylemi(
-    bantlar: Sequence[Band], normal_maks: float | None, x: float, doz: float
+def _point_action(
+    bands: Sequence[Band], normal_max: float | None, x: float, dose: float
 ) -> FindingAction:
     """x ölçü değerindeki eylem. Bant [alt, ust); bantların dışı UYGUN, normal_maks aşımı DOZ_SINIRI (D8, K59-10)."""
-    eslesen = [
-        b for b in bantlar
+    matched = [
+        b for b in bands
         if (b.alt is None or x >= b.alt) and (b.ust is None or x < b.ust)
     ]  # fmt: skip
-    if not eslesen:
-        asim = normal_maks is not None and doz > normal_maks
-        return FindingAction.DOZ_SINIRI if asim else FindingAction.UYGUN
+    if not matched:
+        overshoot = normal_max is not None and dose > normal_max
+        return FindingAction.DOZ_SINIRI if overshoot else FindingAction.UYGUN
     # Why: örtüşen bantta en ağır eylem alınır (FindingAction sırası ağırdan hafife)
     return min(
         (
             FindingAction.UYGUN
-            if b.eylem is FindingAction.DOZ_SINIRI and doz <= b.maks_mg_gun
+            if b.eylem is FindingAction.DOZ_SINIRI and dose <= b.maks_mg_gun
             else b.eylem
-            for b in eslesen
+            for b in matched
         ),
         key=list(FindingAction).index,
     )
 
 
-def _kume(
-    bantlar: Sequence[Band],
-    normal_maks: float | None,
-    noktalar: Sequence[float],
-    doz: Uc,
-    eksik_adlari: Mapping[str, Sequence[str]],
+def _set(
+    bands: Sequence[Band],
+    normal_max: float | None,
+    candidate_points: Sequence[float],
+    doz: Endpoints,
+    missing_names: Mapping[str, Sequence[str]],
 ) -> tuple[list[FindingAction], list[str]]:
     """Ölçü noktaları × günlük doz uçlarının eylem kümesi (sweep.eylem_kumesi) ve eksik Okuma alanları.
 
     eksik_adlari: "olcu" ve "doz" eksenlerinin belirsizse hangi Okuma alanlarına karşılık geldiği.
     Doz ekseni yalnız doza duyarlı kuralda (DOZ_SINIRI bandı ya da normal_maks) taranır.
     """
-    doz_duyarli = normal_maks is not None or any(
-        b.eylem is FindingAction.DOZ_SINIRI for b in bantlar
+    dose_susceptible = normal_max is not None or any(
+        b.eylem is FindingAction.DOZ_SINIRI for b in bands
     )
-    dozlar = sorted(set(doz)) if doz_duyarli else [doz[0]]
-    sirali, belirsiz = eylem_kumesi(
-        {"olcu": list(noktalar), "doz": dozlar},
-        lambda olcu, doz: _nokta_eylemi(bantlar, normal_maks, olcu, doz),
+    doses = sorted(set(doz)) if dose_susceptible else [doz[0]]
+    sorted_items, uncertain = action_set(
+        {"olcu": list(candidate_points), "doz": doses},
+        lambda olcu, doz: _point_action(bands, normal_max, olcu, doz),
     )
-    return sirali, list(dict.fromkeys(n for a in belirsiz for n in eksik_adlari[a]))
+    return sorted_items, list(dict.fromkeys(n for a in uncertain for n in missing_names[a]))
 
 
 # --- böbrek (3.5) --------------------------------------------------------------------
 
-_BOBREK_ILGILI_EKSIK = {
+_RENAL_RELATED_MISSING = {
     RenalMeasure.GFR: ("yas", "cinsiyet", "kreatinin", "kreatinin_birim"),
     RenalMeasure.CRCL: ("yas", "cinsiyet", "kilo_kg", "kreatinin", "kreatinin_birim"),
     RenalMeasure.SCR: ("kreatinin", "kreatinin_birim"),
 }
 
 
-def _araliktaki_noktalar(lo: float, hi: float, bantlar: Sequence[Band]) -> set[float]:
+def _points_in_interval(lo: float, hi: float, bands: Sequence[Band]) -> set[float]:
     """[lo, hi] içindeki her bant ve boşluk bölgesinden en az bir nokta: uçlar, bant sınırları ve hemen altları."""
-    noktalar = {lo, hi}
-    for b in bantlar:
+    candidate_points = {lo, hi}
+    for b in bands:
         for s in (b.alt, b.ust):
             if s is not None and lo <= s <= hi:
-                noktalar.add(s)
+                candidate_points.add(s)
                 if s > lo:
-                    noktalar.add(nextafter(s, -inf))
-    return noktalar
+                    candidate_points.add(nextafter(s, -inf))
+    return candidate_points
 
 
-def bobrek_bulgulari(
-    taban: KuralTabani, cozumler: Sequence[Cozum], bobrek: BobrekAraliklari
+def renal_findings(
+    rule_base: RuleBase, resolutions: Sequence[Resolution], renal: RenalRanges
 ) -> list[Finding]:
     """Etken başına en çok bir BOBREK bulgusu: KÜB kuralı yoksa KURAL_EKSIK (K7); kimliği çözülemeyen ilaç bulgu üretmez."""
-    bulgular = []
-    for c in cozumler:
-        for etken in c.etkenler:
-            kural = taban.kub_kurali(etken)
-            if kural is None:
-                bulgular.append(_bulgu(
-                    CheckType.BOBREK, [etken], "KÜB kuralı yok (K7)",
+    findings = []
+    for c in resolutions:
+        for ingredient in c.etkenler:
+            rule = rule_base.kub_rule(ingredient)
+            if rule is None:
+                findings.append(_finding(
+                    CheckType.BOBREK, [ingredient], "KÜB kuralı yok (K7)",
                     "KÜB kural tabanı", [FindingAction.KURAL_EKSIK],
                 ))  # fmt: skip
                 continue
-            if not kural.bantlar and kural.normal_maks_mg_gun is None:
+            if not rule.bantlar and rule.normal_maks_mg_gun is None:
                 continue
-            if kural.bantlar:
-                araliklar = {
-                    RenalMeasure.GFR: bobrek.egfr,
-                    RenalMeasure.CRCL: bobrek.crcl,
-                    RenalMeasure.SCR: (bobrek.kreatinin_mg_dl or (0.0, inf),),
-                }[kural.olcu]  # fmt: skip
-                ilgili = _BOBREK_ILGILI_EKSIK[kural.olcu]
+            if rule.bantlar:
+                ranges = {
+                    RenalMeasure.GFR: renal.egfr,
+                    RenalMeasure.CRCL: renal.crcl,
+                    RenalMeasure.SCR: (renal.kreatinin_mg_dl or (0.0, inf),),
+                }[rule.olcu]  # fmt: skip
+                related = _RENAL_RELATED_MISSING[rule.olcu]
             else:  # yalnız normal_maks_mg_gun: ölçüden bağımsız
-                araliklar, ilgili = ((0.0, inf),), ()
-            noktalar = {
-                n for lo, hi in araliklar for n in _araliktaki_noktalar(lo, hi, kural.bantlar)
+                ranges, related = ((0.0, inf),), ()
+            candidate_points = {
+                n for lo, hi in ranges for n in _points_in_interval(lo, hi, rule.bantlar)
             }  # fmt: skip
-            sirali, eksik = _kume(
-                kural.bantlar, kural.normal_maks_mg_gun, sorted(noktalar), (c.doz_alt, c.doz_ust),
-                {"olcu": [e for e in bobrek.eksik if e in ilgili], "doz": c.doz_eksik},
+            sorted_items, missing = _set(
+                rule.bantlar, rule.normal_maks_mg_gun, sorted(candidate_points), (c.doz_alt, c.doz_ust),
+                {"olcu": [e for e in renal.eksik if e in related], "doz": c.doz_eksik},
             )  # fmt: skip
-            ad = kural.olcu.value if kural.bantlar else "normal_maks_mg_gun"
-            bulgular.append(_bulgu(
-                CheckType.BOBREK, [etken], f"KÜB böbrek kademesi ({ad})", kural.kaynak, sirali, eksik,
-                deger=f"{ad} {min(a for a, _ in araliklar):g}-{max(u for _, u in araliklar):g}",
+            name = rule.olcu.value if rule.bantlar else "normal_maks_mg_gun"
+            findings.append(_finding(
+                CheckType.BOBREK, [ingredient], f"KÜB böbrek kademesi ({name})", rule.kaynak, sorted_items, missing,
+                value=f"{name} {min(a for a, _ in ranges):g}-{max(u for _, u in ranges):g}",
             ))  # fmt: skip
-    return bulgular
+    return findings
 
 
 # --- lab (3.5) -----------------------------------------------------------------------
 
 # Why: P13 not yazımları → Özarda kodu; tablo tezde yok (Ö10). Kodla doğrudan eşleşen ad da kabul.
-_TEST_KOD = {
+_TEST_CODE = {
     "k": "K", "potasyum": "K", "na": "Na", "sodyum": "Na", "alt": "ALT", "sgpt": "ALT",
     "ast": "AST", "sgot": "AST", "kre": "CRE", "kreatinin": "CRE",
 }  # fmt: skip
-_TEK_DEGERLIKLI = frozenset({"K", "Na", "Cl"})  # mEq/L = mmol/L yalnız bunlarda
-_UMOL_CARPAN = 88.4  # mg/dL → µmol/L (tez §3.2)
+_SINGLE_VALUED = frozenset({"K", "Na", "Cl"})  # mEq/L = mmol/L yalnız bunlarda
+_UMOL_FACTOR = 88.4  # mg/dL → µmol/L (tez §3.2)
 
 
 @dataclass(frozen=True)
-class _LabOlcumu:
+class _LabMeasurement:
     test: str  # notta yazıldığı gibi
     kod: str  # Özarda kodu
     deger: float | None  # Özarda biriminde; None = birim çevrilemedi
     birim: str  # Özarda birimi (normalize)
     satirlar: tuple[
-        Uc, ...
+        Endpoints, ...
     ]  # geçerli referans aralıkları: cinsiyet adayı başına (alt, ust)
 
 
-def _ozarda_testi(taban: KuralTabani, ad: str) -> OzardaTest | None:
-    kodlar = {t.kod: t for t in taban.ozarda.testler}
-    normal = normalize_ad(ad)
-    ilk = normal.split()[0] if normal else ""
-    kod = _TEST_KOD.get(ilk) or next(
-        (k for k in kodlar if normalize_ad(k) == normal), None
+def _ozarda_test(rule_base: RuleBase, name: str) -> OzardaTest | None:
+    codes = {t.kod: t for t in rule_base.ozarda.testler}
+    normal = normalize_name(name)
+    first = normal.split()[0] if normal else ""
+    code = _TEST_CODE.get(first) or next(
+        (k for k in codes if normalize_name(k) == normal), None
     )
-    return kodlar.get(kod)
+    return codes.get(code)
 
 
-def _cevir(deger: float, birim: str | None, test: OzardaTest) -> float | None:
+def _convert(value: float, unit: str | None, test: OzardaTest) -> float | None:
     # K69: enzim aktivitesinde IU/L ≡ U/L (1 IU = 1 U = 1 µmol/dk)
-    hedef = normalize_birim(test.birim).casefold().replace("iu/l", "u/l")
-    if birim is None:
+    target = normalize_unit(test.birim).casefold().replace("iu/l", "u/l")
+    if unit is None:
         # K68: birimsiz kreatinin 0,2-20 ise mg/dL (lab_engine.kreatinin_mg_dl ile aynı), dışı çevrilemez
         if test.kod == "CRE":
-            mg_dl = kreatinin_mg_dl(deger, None)
-            return None if mg_dl is None else mg_dl * _UMOL_CARPAN
-        return deger
-    kaynak = normalize_birim(birim).casefold().replace("iu/l", "u/l")
-    if kaynak == hedef:
-        return deger
-    if kaynak == "meq/l" and hedef == "mmol/l" and test.kod in _TEK_DEGERLIKLI:
-        return deger
-    if kaynak == "mg/dl" and hedef == "µmol/l".casefold() and test.kod == "CRE":
-        return deger * _UMOL_CARPAN
+            mg_dl = creatinine_mg_dl(value, None)
+            return None if mg_dl is None else mg_dl * _UMOL_FACTOR
+        return value
+    source = normalize_unit(unit).casefold().replace("iu/l", "u/l")
+    if source == target:
+        return value
+    if source == "meq/l" and target == "mmol/l" and test.kod in _SINGLE_VALUED:
+        return value
+    if source == "mg/dl" and target == "µmol/l".casefold() and test.kod == "CRE":
+        return value * _UMOL_FACTOR
     return None
 
 
-def _satirlar(test: OzardaTest, cinsiyet: str | None) -> tuple[Uc, ...]:
+def _rows(test: OzardaTest, sex: str | None) -> tuple[Endpoints, ...]:
     """Yaş kırılımsız (Table 6) satırlar; yaş kırılımı (Table 5) Faz 3'te yok."""
-    yassiz = [a for a in test.araliklar if a.yas is None]
-    ortak = [a for a in yassiz if a.cinsiyet == "E+K"]
-    kendi = [a for a in yassiz if a.cinsiyet == cinsiyet]
-    secilen = kendi or ortak or ([] if cinsiyet else yassiz)
-    return tuple((a.alt, a.ust) for a in secilen)
+    ageless = [a for a in test.araliklar if a.yas is None]
+    shared = [a for a in ageless if a.cinsiyet == "E+K"]
+    own = [a for a in ageless if a.cinsiyet == sex]
+    chosen = own or shared or ([] if sex else ageless)
+    return tuple((a.alt, a.ust) for a in chosen)
 
 
-def _lab_olcumleri(taban: KuralTabani, okuma: Reading) -> list[_LabOlcumu]:
-    olcumler = []
-    for s in okuma.lab:
-        test = _ozarda_testi(taban, s.test)
+def _lab_measurements(rule_base: RuleBase, reading: Reading) -> list[_LabMeasurement]:
+    measurements = []
+    for s in reading.lab:
+        test = _ozarda_test(rule_base, s.test)
         if test is None:
             continue
-        satirlar = _satirlar(test, okuma.cinsiyet)
-        if satirlar:
-            olcumler.append(_LabOlcumu(
-                s.test, test.kod, _cevir(s.deger, s.birim, test),
-                normalize_birim(test.birim), satirlar,
+        rows = _rows(test, reading.cinsiyet)
+        if rows:
+            measurements.append(_LabMeasurement(
+                s.test, test.kod, _convert(s.deger, s.birim, test),
+                normalize_unit(test.birim), rows,
             ))  # fmt: skip
-    return olcumler
+    return measurements
 
 
-def lab_isaretleri(taban: KuralTabani, okuma: Reading) -> list[LabFlag]:
+def lab_flags(rule_base: RuleBase, reading: Reading) -> list[LabFlag]:
     """Özarda referans aralığı dışındaki değerler (K39).
 
     Cinsiyet bilinmiyorsa değer hiçbir adayın aralığında değilse işaretlenir; iki cinsiyet
     aralığı ayrıksa aradaki boşluk da işarettir (en yakın aralığa göre DUSUK/YUKSEK).
     """
-    isaretler = []
-    for o in _lab_olcumleri(taban, okuma):
+    flags = []
+    for o in _lab_measurements(rule_base, reading):
         if o.deger is None or any(a <= o.deger <= u for a, u in o.satirlar):
             continue
-        alt, ust = min(
+        lower, upper = min(
             o.satirlar, key=lambda r: min(abs(o.deger - r[0]), abs(o.deger - r[1]))
         )
-        isaretler.append(LabFlag(
+        flags.append(LabFlag(
             test=o.kod, deger=o.deger, birim=o.birim,
-            durum="DUSUK" if o.deger < alt else "YUKSEK", alt_sinir=alt, ust_sinir=ust,
+            durum="DUSUK" if o.deger < lower else "YUKSEK", alt_sinir=lower, ust_sinir=upper,
         ))  # fmt: skip
-    return isaretler
+    return flags
 
 
-def lab_bulgulari(
-    taban: KuralTabani, okuma: Reading, cozumler: Sequence[Cozum]
+def lab_findings(
+    rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
     """KÜB'de eşiği olmayan test bulgu üretmez (K39). Birimi çevrilemeyen değer, yalnız reçetedeki
     bir etkenin KÜB kuralı o testi kullanıyorsa LAB KURAL_EKSIK olur.
@@ -250,255 +250,255 @@ def lab_bulgulari(
     (oran tam 1,0) da kuralı uygular (KONTRENDIKASYON). KÜB "> 3 × ÜSN" yazan kuralda da tam
     3,0 × ÜSN uygulanır; sınır değeri yorumu kullanıcı onayına bağlıdır.
     """
-    bulgular = []
-    for o in _lab_olcumleri(taban, okuma):
-        for c in cozumler:
-            for etken in c.etkenler:
-                kural = taban.kub_kurali(etken)
-                bantlar = [k for k in kural.lab if k.olcu == o.kod] if kural else []
-                if not bantlar:
+    findings = []
+    for o in _lab_measurements(rule_base, reading):
+        for c in resolutions:
+            for ingredient in c.etkenler:
+                rule = rule_base.kub_rule(ingredient)
+                bands = [k for k in rule.lab if k.olcu == o.kod] if rule else []
+                if not bands:
                     continue
                 if o.deger is None:
-                    bulgular.append(_bulgu(
-                        CheckType.LAB, [etken], f"{o.test}: birim çevrilemedi",
+                    findings.append(_finding(
+                        CheckType.LAB, [ingredient], f"{o.test}: birim çevrilemedi",
                         "rules/ozarda.json", [FindingAction.KURAL_EKSIK],
                     ))  # fmt: skip
                     continue
                 # ÜSN cinsiyet adayına göre değişir; usn_kati olmayan kuralda değer olduğu gibi
-                usnler = (
+                uln_values = (
                     sorted({u for _, u in o.satirlar})
-                    if any(b.usn_kati for b in bantlar)
+                    if any(b.usn_kati for b in bands)
                     else [1.0]
                 )
-                sirali, eksik = _kume(
-                    bantlar, None, sorted({o.deger / u for u in usnler}), (c.doz_alt, c.doz_ust),
+                sorted_items, missing = _set(
+                    bands, None, sorted({o.deger / u for u in uln_values}), (c.doz_alt, c.doz_ust),
                     {"olcu": ["cinsiyet"], "doz": c.doz_eksik},
                 )  # fmt: skip
-                bulgular.append(_bulgu(
-                    CheckType.LAB, [etken], f"KÜB lab kuralı ({o.kod})", kural.kaynak, sirali, eksik,
-                    deger=f"{o.kod} {o.deger:g} {o.birim}",
+                findings.append(_finding(
+                    CheckType.LAB, [ingredient], f"KÜB lab kuralı ({o.kod})", rule.kaynak, sorted_items, missing,
+                    value=f"{o.kod} {o.deger:g} {o.birim}",
                 ))  # fmt: skip
-    return bulgular
+    return findings
 
 
 # --- T1: EK-4/D (3.6) ----------------------------------------------------------------
 
-_KAPSAR, _KAPSAMAZ = "kapsar", "kapsamaz"  # bilinmeyen tanının iki temsilcisi
+_COVERS, _NOT_COVERS = "kapsar", "kapsamaz"  # bilinmeyen tanının iki temsilcisi
 
 
-_ICD_BICIMI = re.compile(r"[A-Z]\d{2}(\.\d{1,2})?")
-_NOKTASIZ_ICD = re.compile(r"([A-Z]\d{2})(\d+)")
+_ICD_FORMAT = re.compile(r"[A-Z]\d{2}(\.\d{1,2})?")
+_DOTLESS_ICD = re.compile(r"([A-Z]\d{2})(\d+)")
 
 
-def _icd_normalize(ham: str) -> str:
+def _icd_normalize(raw: str) -> str:
     """Büyük harf; noktasız "E119" 3. karakterden sonra noktalanır (K66). Geçersizse olduğu gibi döner."""
-    kod = ham.strip().upper()
+    code = raw.strip().upper()
     return (
-        _NOKTASIZ_ICD.sub(r"\1.\2", kod, count=1)
-        if _NOKTASIZ_ICD.fullmatch(kod)
-        else kod
+        _DOTLESS_ICD.sub(r"\1.\2", code, count=1)
+        if _DOTLESS_ICD.fullmatch(code)
+        else code
     )
 
 
-def _tani_adaylari(taban: KuralTabani, okuma: Reading) -> dict[str, list[str]]:
+def _diagnosis_candidates(rule_base: RuleBase, reading: Reading) -> dict[str, list[str]]:
     """Tanı başına aday ICD kodları.
 
     ICD yazılıysa yalnız ICD esas alınır (K65); biçimi geçersiz kod eşlenemeyen tanıdır (sınırda
     büyük harfe çevrilir, noktasız "E119" K66 ile E11.9 okunur). ICD yoksa serbest metin K28 ile:
     EK-4/D adıyla tam eşleşme (aynı adlı bütün kodlar) ya da yakın ad; eşleşmezse bilinmeyen tanı.
     """
-    if okuma.tani_icd10:
+    if reading.tani_icd10:
         return {
-            f"icd_{i}": [kod] if _ICD_BICIMI.fullmatch(kod := _icd_normalize(ham)) else [_KAPSAR, _KAPSAMAZ]
-            for i, ham in enumerate(okuma.tani_icd10)
+            f"icd_{i}": [code] if _ICD_FORMAT.fullmatch(code := _icd_normalize(raw)) else [_COVERS, _NOT_COVERS]
+            for i, raw in enumerate(reading.tani_icd10)
         }  # fmt: skip
-    ad_kod: dict[str, list[str]] = {}
-    for s in taban.ek4d.satirlar:
+    name_code: dict[str, list[str]] = {}
+    for s in rule_base.ek4d.satirlar:
         if s.icd:
-            ad_kod.setdefault(normalize_ad(s.ad), []).append(s.icd)
-    adaylar = {}
-    for i, metin in enumerate(okuma.tani):
-        n = normalize_ad(metin)
-        if n in ad_kod:
-            adaylar[f"tani_{i}"] = ad_kod[n]
+            name_code.setdefault(normalize_name(s.ad), []).append(s.icd)
+    candidates = {}
+    for i, text in enumerate(reading.tani):
+        n = normalize_name(text)
+        if n in name_code:
+            candidates[f"tani_{i}"] = name_code[n]
         else:
             # cutoff=0.8, n=5: tezde belirtilmemiş (K28 yalnız difflib der); değeri değiştirme
-            yakin = difflib.get_close_matches(n, ad_kod, n=5, cutoff=0.8)
-            adaylar[f"tani_{i}"] = [k for y in yakin for k in ad_kod[y]] or [
-                _KAPSAR,
-                _KAPSAMAZ,
+            near = difflib.get_close_matches(n, name_code, n=5, cutoff=0.8)
+            candidates[f"tani_{i}"] = [k for y in near for k in name_code[y]] or [
+                _COVERS,
+                _NOT_COVERS,
             ]
-    return adaylar or {"tani_yok": [_KAPSAR, _KAPSAMAZ]}
+    return candidates or {"tani_yok": [_COVERS, _NOT_COVERS]}
 
 
-def _birlestir(durumlar: Sequence[FindingAction]) -> FindingAction:
+def _combine(statuses: Sequence[FindingAction]) -> FindingAction:
     """Alternatif yapraklar/satırlar: biri UYGUN ise UYGUN; değilse biri KURAL_EKSIK ise o; değilse MEVZUAT_UYUMSUZ."""
     for e in (FindingAction.UYGUN, FindingAction.KURAL_EKSIK):
-        if e in durumlar:
+        if e in statuses:
             return e
     return FindingAction.MEVZUAT_UYUMSUZ
 
 
-_BIRLESIM_DUGUMU_AD = "yalnizca bu hastaliklarin"
+_UNION_NODE_NAME = "yalnizca bu hastaliklarin"
 
 
-def ek4d_bulgulari(
-    taban: KuralTabani, okuma: Reading, cozumler: Sequence[Cozum]
+def ek4d_findings(
+    rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
     """İlaç başına en çok bir EK-4/D bulgusu (mevzuat, K23). EK-4/D'de bağı olmayan ilaç bulgu üretmez.
 
     Yaprak ATC bağı: ilacın ATC'si bağın ATC önekiyle başlar. Hastalık düğümünün ICD'si yoksa,
     ya da (*) yaprakta KÜB endikasyonu yoksa (K48) yaprak KURAL_EKSIK'tir.
     """
-    dugumler = {d.no: d for d in taban.ek4d.dugumler}
-    adaylar = _tani_adaylari(taban, okuma)
-    bulgular = []
-    for c in cozumler:
+    nodes = {d.no: d for d in rule_base.ek4d.dugumler}
+    candidates = _diagnosis_candidates(rule_base, reading)
+    findings = []
+    for c in resolutions:
         if c.atc is None:
             continue
         yapraklar = {
-            b.no: dugumler[b.no] for b in taban.ek4d_atc.baglar
-            if b.no in dugumler and any(c.atc.startswith(o) for o in b.atc)
+            b.no: nodes[b.no] for b in rule_base.ek4d_atc.baglar
+            if b.no in nodes and any(c.atc.startswith(o) for o in b.atc)
         }  # fmt: skip
         if not yapraklar:
             continue
         endikasyonlar = [
-            k.endikasyon for e in c.etkenler if (k := taban.kub_kurali(e)) and k.endikasyon
+            k.endikasyon for e in c.etkenler if (k := rule_base.kub_rule(e)) and k.endikasyon
         ]  # fmt: skip
 
-        def yaprak_durumu(y, kodlar, endikasyonlar=endikasyonlar) -> FindingAction:
-            hastalik = dugumler.get(y.hastalik) if y.hastalik else None
+        def leaf_status(y, kodlar, endikasyonlar=endikasyonlar) -> FindingAction:
+            disease = nodes.get(y.hastalik) if y.hastalik else None
             # K66: yaprağın kendi ICD'si (ör. 4.3.3 AF: I48, I49.5) hastalık düğümününkinden önce gelir
-            icd = y.icd or (hastalik.icd if hastalik else [])
-            if hastalik is None or not icd or (y.yildiz and not endikasyonlar):
+            icd = y.icd or (disease.icd if disease else [])
+            if disease is None or not icd or (y.yildiz and not endikasyonlar):
                 return FindingAction.KURAL_EKSIK
             # K67: birleşim düğümü ("Yalnızca bu hastalıkların...") hastalık adı değildir; endikasyon eşleşmesi denenmez
-            if y.yildiz and normalize_ad(hastalik.ad).startswith(_BIRLESIM_DUGUMU_AD):
+            if y.yildiz and normalize_name(disease.ad).startswith(_UNION_NODE_NAME):
                 return FindingAction.KURAL_EKSIK
-            uyumlu = not y.yildiz or any(
-                set(normalize_ad(hastalik.ad).split()) == set(normalize_ad(e).split())
-                for liste in endikasyonlar for e in liste
+            compatible = not y.yildiz or any(
+                set(normalize_name(disease.ad).split()) == set(normalize_name(e).split())
+                for items in endikasyonlar for e in items
             )  # fmt: skip
-            kapsar = uyumlu and any(
-                k == _KAPSAR or (k != _KAPSAMAZ and any(icd_kapsar(i, k) for i in icd))
+            covers = compatible and any(
+                k == _COVERS or (k != _NOT_COVERS and any(icd_covers(i, k) for i in icd))
                 for k in kodlar
             )  # fmt: skip
-            return FindingAction.UYGUN if kapsar else FindingAction.MEVZUAT_UYUMSUZ
+            return FindingAction.UYGUN if covers else FindingAction.MEVZUAT_UYUMSUZ
 
-        sirali, belirsiz = eylem_kumesi(
-            adaylar,
-            lambda yapraklar=yapraklar, **secim: _birlestir(
-                [yaprak_durumu(y, list(secim.values())) for y in yapraklar.values()]
+        sorted_items, uncertain = action_set(
+            candidates,
+            lambda yapraklar=yapraklar, **selection: _combine(
+                [leaf_status(y, list(selection.values())) for y in yapraklar.values()]
             ),
         )
-        bulgular.append(_bulgu(
+        findings.append(_finding(
             CheckType.EK4D, [c.ad], "EK-4/D yaprak " + ", ".join(yapraklar),
-            taban.ek4d.ust.kaynak, sirali, ["tani_icd10"] if belirsiz else [],
+            rule_base.ek4d.ust.kaynak, sorted_items, ["tani_icd10"] if uncertain else [],
         ))  # fmt: skip
-    return bulgular
+    return findings
 
 
 # --- T3: mükerrer, etkileşim, gebelik, alerji, EK-4/E (3.6) --------------------------
 
 
-def mukerrer_bulgulari(cozumler: Sequence[Cozum]) -> list[Finding]:
+def duplicate_therapy_findings(resolutions: Sequence[Resolution]) -> list[Finding]:
     """ATC 3. düzey (ilk 4 karakter) aynı olan her çift UYAR (K50)."""
     return [
-        _bulgu(CheckType.MUKERRER, [a.ad, b.ad], f"ATC {a.atc[:4]} tekrarı",
+        _finding(CheckType.MUKERRER, [a.ad, b.ad], f"ATC {a.atc[:4]} tekrarı",
                "ATC 3. düzey (K50)", [FindingAction.UYAR])
-        for a, b in combinations(cozumler, 2)
+        for a, b in combinations(resolutions, 2)
         if a.atc is not None and b.atc is not None and a.atc[:4] == b.atc[:4]
     ]  # fmt: skip
 
 
-def _hedefe_uyar(taban: KuralTabani, ile: str, hedef: Cozum) -> bool:
-    """KÜB etkileşim `ile` öğesi hedef ilacın etkeni ya da sınıfı mı (sınıf anahtarı normalize_ad, K35)."""
-    n = normalize_ad(ile)
-    if n in hedef.etkenler:
+def _matches_target(rule_base: RuleBase, partner: str, target: Resolution) -> bool:
+    """KÜB etkileşim `ile` öğesi hedef ilacın etkeni ya da sınıfı mı (sınıf anahtarı normalize_name, K35)."""
+    n = normalize_name(partner)
+    if n in target.etkenler:
         return True
-    sinif = taban.sinif_etken.siniflar.get(n)
-    return sinif is not None and (
-        any(normalize_ad(e) in hedef.etkenler for e in sinif.etkenler)
-        or (hedef.atc is not None and any(hedef.atc.startswith(o) for o in sinif.atc_onekleri))
+    drug_class = rule_base.sinif_etken.siniflar.get(n)
+    return drug_class is not None and (
+        any(normalize_name(e) in target.etkenler for e in drug_class.etkenler)
+        or (target.atc is not None and any(target.atc.startswith(o) for o in drug_class.atc_onekleri))
     )  # fmt: skip
 
 
-def _etkilesimler(
-    taban: KuralTabani, cozumler: Sequence[Cozum]
+def _interactions(
+    rule_base: RuleBase, resolutions: Sequence[Resolution]
 ) -> list[tuple[Finding, Conflict | None]]:
-    sonuc = []
-    for a, b in combinations(cozumler, 2):
-        verenler = []  # (eylem, kaynak, KÜB etkeni): her iki ilacın KÜB'ünden gelen eşleşmeler
-        for kaynak_ilac, hedef in ((a, b), (b, a)):
-            for etken in kaynak_ilac.etkenler:
-                kural = taban.kub_kurali(etken)
-                for e in kural.etkilesim if kural else []:
-                    if _hedefe_uyar(taban, e.ile, hedef):
-                        verenler.append((e.eylem, e.kaynak, etken))
-        if not verenler:
+    result = []
+    for a, b in combinations(resolutions, 2):
+        matches = []  # (eylem, kaynak, KÜB etkeni): her iki ilacın KÜB'ünden gelen eşleşmeler
+        for source_drug, target in ((a, b), (b, a)):
+            for ingredient in source_drug.etkenler:
+                rule = rule_base.kub_rule(ingredient)
+                for e in rule.etkilesim if rule else []:
+                    if _matches_target(rule_base, e.ile, target):
+                        matches.append((e.eylem, e.kaynak, ingredient))
+        if not matches:
             continue
-        siddetler = sorted({e for e, _, _ in verenler}, key=list(FindingAction).index)
+        severities = sorted({e for e, _, _ in matches}, key=list(FindingAction).index)
         # Why: çelişki iki KÜB'ün ayrışmasıdır; aynı KÜB'ün doğrudan etken ve sınıf satırları ayrışırsa
         # o KÜB'ün ağır şiddeti sayılır, çelişki üretilmez
-        kub_siddeti: dict[str, FindingAction] = {}
-        for e, _, kub in verenler:
-            kub_siddeti[kub] = min(e, kub_siddeti.get(kub, e), key=list(FindingAction).index)
-        kub_farki = sorted(set(kub_siddeti.values()), key=list(FindingAction).index)
-        bulgu = _bulgu(
-            CheckType.ETKILESIM, [a.ad, b.ad], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k, _ in verenler)),
-            [siddetler[0]], deger=f"{a.ad} + {b.ad}",
+        kub_severity: dict[str, FindingAction] = {}
+        for e, _, kub in matches:
+            kub_severity[kub] = min(e, kub_severity.get(kub, e), key=list(FindingAction).index)
+        kub_diff = sorted(set(kub_severity.values()), key=list(FindingAction).index)
+        finding = _finding(
+            CheckType.ETKILESIM, [a.ad, b.ad], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k, _ in matches)),
+            [severities[0]], value=f"{a.ad} + {b.ad}",
         )  # fmt: skip
-        celiski = (
-            Conflict(ilaclar=[a.ad, b.ad], siddetler=kub_farki,
-                    kaynaklar=list(dict.fromkeys(k for _, k, _ in verenler)))
-            if len(kub_farki) > 1 else None
+        conflict = (
+            Conflict(ilaclar=[a.ad, b.ad], siddetler=kub_diff,
+                    kaynaklar=list(dict.fromkeys(k for _, k, _ in matches)))
+            if len(kub_diff) > 1 else None
         )  # fmt: skip
-        sonuc.append((bulgu, celiski))
-    return sonuc
+        result.append((finding, conflict))
+    return result
 
 
-def etkilesim_bulgulari(taban: KuralTabani, cozumler: Sequence[Cozum]) -> list[Finding]:
+def interaction_findings(rule_base: RuleBase, resolutions: Sequence[Resolution]) -> list[Finding]:
     """Çift başına tek bulgu; iki KÜB farklı şiddet verirse ağır olan (KONTRENDIKASYON > DOZ_SINIRI > UYAR)."""
-    return [b for b, _ in _etkilesimler(taban, cozumler)]
+    return [b for b, _ in _interactions(rule_base, resolutions)]
 
 
-def etkilesim_celiskileri(
-    taban: KuralTabani, cozumler: Sequence[Cozum]
+def interaction_conflicts(
+    rule_base: RuleBase, resolutions: Sequence[Resolution]
 ) -> list[Conflict]:
     """İki KÜB'ün aynı çifte farklı şiddet verdiği çiftler; ToolOutput.celiskiler'e konur (§3.2)."""
-    return [c for _, c in _etkilesimler(taban, cozumler) if c is not None]
+    return [c for _, c in _interactions(rule_base, resolutions) if c is not None]
 
 
-def gebelik_bulgulari(
-    taban: KuralTabani, okuma: Reading, cozumler: Sequence[Cozum]
+def pregnancy_findings(
+    rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
     """K43: yalnız K cinsiyet ve yaş adaylarından biri 15-49 ise; gebelik bilinmiyorsa {True, False} denenir."""
-    if okuma.cinsiyet != "K":
+    if reading.cinsiyet != "K":
         return []
-    yaslar = [okuma.yas] if okuma.yas is not None else list(YAS_UCLARI)
-    if not any(GEBELIK_YAS_ARALIGI[0] <= y <= GEBELIK_YAS_ARALIGI[1] for y in yaslar):
+    ages = [reading.yas] if reading.yas is not None else list(AGE_ENDPOINTS)
+    if not any(PREGNANCY_AGE_RANGE[0] <= y <= PREGNANCY_AGE_RANGE[1] for y in ages):
         return []
-    bulgular = []
-    for c in cozumler:
-        for etken in c.etkenler:
-            kural = taban.kub_kurali(etken)
+    findings = []
+    for c in resolutions:
+        for ingredient in c.etkenler:
+            kural = rule_base.kub_rule(ingredient)
             if kural is None or kural.gebelik is None:
                 continue
-            sirali, belirsiz = eylem_kumesi(
+            sorted_items, uncertain = action_set(
                 {
-                    "yas": yaslar,
-                    "gebelik": [okuma.gebelik] if okuma.gebelik is not None else [True, False],
+                    "yas": ages,
+                    "gebelik": [reading.gebelik] if reading.gebelik is not None else [True, False],
                 },
                 lambda yas, gebelik, kural=kural: (
                     kural.gebelik
-                    if gebelik and GEBELIK_YAS_ARALIGI[0] <= yas <= GEBELIK_YAS_ARALIGI[1]
+                    if gebelik and PREGNANCY_AGE_RANGE[0] <= yas <= PREGNANCY_AGE_RANGE[1]
                     else FindingAction.UYGUN
                 ),
             )  # fmt: skip
-            bulgular.append(_bulgu(
-                CheckType.GEBELIK, [c.ad], "KÜB gebelik (K43)", kural.kaynak, sirali, belirsiz,
+            findings.append(_finding(
+                CheckType.GEBELIK, [c.ad], "KÜB gebelik (K43)", kural.kaynak, sorted_items, uncertain,
             ))  # fmt: skip
-    return bulgular
+    return findings
 
 
 # Alerji sınıf adı → ATC önekleri. Kaynak: WHO ATC/DDD Index (sources/who_atc/J01*.html):
@@ -510,7 +510,7 @@ def gebelik_bulgulari(
 # ile doğrulanmış). Yeni J01DI kodu çıkarsa listeye elle eklenir.
 # "Beta-laktam" WHO adlarına göre J01C + J01D'dir. Sınıflar arası çapraz reaksiyon (penisilin →
 # sefalosporin) kaynaksız klinik karar olduğundan EKLENMEDİ.
-_ALERJI_SINIF_ATC = {
+_ALLERGY_DRUG_CLASS_ATC = {
     "penisilin": ("J01C",),
     "sefalosporin": ("J01DB", "J01DC", "J01DD", "J01DE")
     + ("J01DI01", "J01DI02", "J01DI04", "J01DI54"),
@@ -520,65 +520,65 @@ _ALERJI_SINIF_ATC = {
 }
 # Üyelik hedefi: penisilin, sefalosporin, karbapenem. "beta laktam" üyelik sınıfı değildir, ampisilin
 # alerjisi sefalosporine sıçrardı (K66: sınıflar arası geçiş yok).
-_ALERJI_UYELIK_SINIFLARI = ("penisilin", "sefalosporin", "karbapenem")
+_ALLERGY_MEMBERSHIP_CLASSES = ("penisilin", "sefalosporin", "karbapenem")
 # K73: çapraz sınıfı tanımlı aile → (sistemik önekler, topikal önekler). Tanınan alerjenin ATC'si aileye
 # yalnız topikal ya da kombinasyon koduyla bağlanıyorsa sınıf üyeliği belirlenemez (KURAL_EKSIK).
 # WHO ATC/DDD Index (sources/who_atc): M01A "Antiinflammatory and antirheumatic products, non-steroids";
 # M02AA "Antiinflammatory preparations, non-steroids for topical use"; S01BC "Antiinflammatory agents,
 # non-steroids" (göz; S01BC11 bromfenak); A01AD "Other agents for local oral treatment" (flurbiprofen
 # ağız spreyi/pastili). Beta-laktam ailelerinde yerel WHO kopyasında topikal kod yok: yalnız kombinasyon kuralı.
-_ALERJI_AILELERI = (
+_ALLERGY_FAMILIES = (
     (("M01A",), ("M02AA", "S01BC", "A01AD")),
-    (_ALERJI_SINIF_ATC["penisilin"], ()),
-    (_ALERJI_SINIF_ATC["sefalosporin"], ()),
-    (_ALERJI_SINIF_ATC["karbapenem"], ()),
+    (_ALLERGY_DRUG_CLASS_ATC["penisilin"], ()),
+    (_ALLERGY_DRUG_CLASS_ATC["sefalosporin"], ()),
+    (_ALLERGY_DRUG_CLASS_ATC["karbapenem"], ()),
 )
-_AILE_ONEKLERI = tuple(o for sist, top in _ALERJI_AILELERI for o in sist + top)
-_AILE_SISTEMIK_ONEKLERI = tuple(o for sist, _ in _ALERJI_AILELERI for o in sist)
+_FAMILY_PREFIXES = tuple(o for systemic, topical in _ALLERGY_FAMILIES for o in systemic + topical)
+_FAMILY_SYSTEMIC_PREFIXES = tuple(o for systemic, _ in _ALLERGY_FAMILIES for o in systemic)
 
 
-def _kombinasyon_kodu_mu(atc: str) -> bool:
+def _is_combination_code(atc: str) -> bool:
     """WHO ATC 50-serisi: 5. düzeyde 50 ve üstü kombinasyon ürünü (N02BA01 notu "50-series"; N02AJ de kombinasyon grubudur)."""
     return atc.startswith("N02AJ") or (
         len(atc) == 7 and atc[5:].isdigit() and int(atc[5:]) >= 50
     )
 
 
-def _aileye_baglanamiyor(alerjen_atc: set[str]) -> bool:
+def _cannot_link_to_family(allergen_atc: set[str]) -> bool:
     """ATC kümesi boş ya da aileye bağlı ama hiçbir kod sistemik ve kombinasyon dışı değil (K72, K73)."""
-    if not alerjen_atc:
+    if not allergen_atc:
         return True
-    return any(a.startswith(_AILE_ONEKLERI) for a in alerjen_atc) and not any(
-        a.startswith(_AILE_SISTEMIK_ONEKLERI) and not _kombinasyon_kodu_mu(a)
-        for a in alerjen_atc
+    return any(a.startswith(_FAMILY_PREFIXES) for a in allergen_atc) and not any(
+        a.startswith(_FAMILY_SYSTEMIC_PREFIXES) and not _is_combination_code(a)
+        for a in allergen_atc
     )
 
 
-def _aspirin_mi(ad: str) -> bool:
+def _is_aspirin(name: str) -> bool:
     """Yazım farkı (boşluk, tire, büyük/küçük harf) fark etmez; tek dizgi kombinasyon etkeni de aspirin içerir."""
-    return "asetilsalisilikasit" in normalize_ad(ad).replace(" ", "")
+    return "asetilsalisilikasit" in normalize_name(name).replace(" ", "")
 
 
 # K71/K74: WHO ATC M01A "Antiinflammatory and antirheumatic products, non-steroids"; M02AA topikal NSAİİ;
 # N02BA salisilatlar (diflunisal N02BA11).
 _NSAII_ATC = ("M01A", "M02AA", "N02BA")
 # Alerjen tarafı sistemik kodlarla sınırlı: yalnız topikal kodlu alerjen sınıf belirlenemez (K73, DEVRET).
-_NSAII_ALERJEN_ATC = ("M01A", "N02BA")
+_NSAII_ALLERGEN_ATC = ("M01A", "N02BA")
 
-# İlaç dışı alerjen (K71, K72 onaylı): normalize_ad edilmiş tam eşleşme; bulgu üretmez.
+# İlaç dışı alerjen (K71, K72 onaylı): normalize_name edilmiş tam eşleşme; bulgu üretmez.
 # iyot (kontrast, povidon iyot), sülfa (sülfonamid ilaç sınıfı), "gıda", "ilaç", yumurta (propofol),
 # fıstık (yer fıstığı yağı yardımcı madde) ve deniz ürünleri BİLEREK yok (K67/K72: DEVRET).
-_ILAC_DISI_ALERJENLER = frozenset({
+_NON_DRUG_ALLERGENS = frozenset({
     "lateks",  # doğal kauçuk lateksi: ilaç etkeni değil, ATC yok
     "polen",  # çevresel solunum alerjeni
     "ev tozu",  # çevresel solunum alerjeni
 })  # fmt: skip
 # Resmî ad çifti: WHO ATC N02BA01 adı "acetylsalicylic acid"; "aspirin" K71'in onayladığı yaygın ad.
-_ALERJI_ESANLAM = {"aspirin": "asetilsalisilik asit"}
-_ALERJI_EK_ONEKLERI = (
+_ALLERGY_SYNONYM = {"aspirin": "asetilsalisilik asit"}
+_ALLERGY_EK_PREFIXES = (
     "alerji", "allerji", "alerjik", "antibiyotik", "grup", "grub", "duyarlilik", "hassasiyet", "bilinen",
 )  # fmt: skip
-_ALERJI_HAL_EKLERI = (
+_ALLERGY_CASE_SUFFIXES = (
     "lerden",
     "lardan",
     "lere",
@@ -592,27 +592,27 @@ _ALERJI_HAL_EKLERI = (
     "e",
     "a",
 )
-# K75: etken kısım metalin kendisi olduğundan alerjen tarafında tuz eki atılmaz. Liste: _EK4E_TUZ'daki metal adları
+# K75: etken kısım metalin kendisi olduğundan alerjen tarafında tuz eki atılmaz. Liste: _EK4E_SALT'daki metal adları
 # (sodyum, potasyum, kalsiyum, magnezyum) ve K75'in andığı demir, çinko.
-_ALERJI_METAL_KOKLERI = frozenset({"demir", "cinko", "kalsiyum", "magnezyum", "sodyum", "potasyum"})
-_ALERJI_OGE_AYIRAC = re.compile(r";")
-_ALERJI_VE = re.compile(r"\s+ve\s+", re.IGNORECASE)
-_ALERJI_PARCA_AYIRAC = re.compile(r",|\s+ve\s+", re.IGNORECASE)
+_ALLERGY_METAL_ROOTS = frozenset({"demir", "cinko", "kalsiyum", "magnezyum", "sodyum", "potasyum"})
+_ALLERGY_ITEM_SEPARATOR = re.compile(r";")
+_ALLERGY_AND = re.compile(r"\s+ve\s+", re.IGNORECASE)
+_ALLERGY_PART_SEPARATOR = re.compile(r",|\s+ve\s+", re.IGNORECASE)
 
 
-def _alerji_bicimleri(sozcuk: str) -> list[str]:
+def _allergy_formats(word: str) -> list[str]:
     """Hal/çoğul ekleri soyulmuş bicimler: "penisilinlere" → "penisilinlere", "penisilinler", "penisilin"."""
-    bicimler = [sozcuk]
-    for f in bicimler:
-        bicimler += [
-            k for ek in _ALERJI_HAL_EKLERI
-            if f.endswith(ek) and len(k := f[: -len(ek)]) > 3 and k not in bicimler
+    formats = [word]
+    for f in formats:
+        formats += [
+            k for ek in _ALLERGY_CASE_SUFFIXES
+            if f.endswith(ek) and len(k := f[: -len(ek)]) > 3 and k not in formats
         ]  # fmt: skip
-    return bicimler
+    return formats
 
 
-_ALERJI_POZITIF = frozenset({"var", "mevcut", "pozitif", "olan", "hasta"})
-_ALERJI_OLUMSUZ_ONEKLERI = (
+_ALLERGY_POSITIVE = frozenset({"var", "mevcut", "pozitif", "olan", "hasta"})
+_ALLERGY_NEGATIVE_PREFIXES = (
     "yok",
     "degil",
     "hayir",
@@ -623,163 +623,163 @@ _ALERJI_OLUMSUZ_ONEKLERI = (
 )
 
 
-def _alerji_adaylari(taban: KuralTabani, metin: str) -> list[tuple[str, list[str]]]:
+def _allergy_candidates(rule_base: RuleBase, text: str) -> list[tuple[str, list[str]]]:
     """Alerji öğesi → (parça, aday alerjen adları) listesi (K67, K74).
 
     Araç olumsuzluk aramaz: olumsuz ifade taşıyan ("yok", "değil", "hayır", "(-)" vb.) ya da ad
     çıkarılamayan parçanın aday listesi boştur (tanınmayan, KURAL_EKSIK); sessizce atlanan parça yok.
     ';' öğeyi böler; "X ve Y" ve "X, Y" yalnız bütün parçalar tanınırsa bölünür, yoksa öğenin tamamı tanınmaz.
     """
-    sonuc = []
-    for oge in _ALERJI_OGE_AYIRAC.split(metin):
-        parcalar = [_alerji_parcasi(p) for p in _ALERJI_PARCA_AYIRAC.split(oge)]
-        if len(parcalar) > 1 and not all(
-            _alerji_parcasi_taninir(taban, a) for _, a in parcalar
+    result = []
+    for item in _ALLERGY_ITEM_SEPARATOR.split(text):
+        parts = [_allergy_part(p) for p in _ALLERGY_PART_SEPARATOR.split(item)]
+        if len(parts) > 1 and not all(
+            _allergy_part_recognized(rule_base, a) for _, a in parts
         ):
-            parcalar = [(oge.strip(), [])]
-        sonuc += parcalar
-    return sonuc
+            parts = [(item.strip(), [])]
+        result += parts
+    return result
 
 
-def _alerji_parcasi(parca: str) -> tuple[str, list[str]]:
-    sozcukler = normalize_ad(parca).split()
-    adlar = [
-        w for w in sozcukler
-        if w not in _ALERJI_POZITIF and not w.startswith(_ALERJI_EK_ONEKLERI)
+def _allergy_part(part: str) -> tuple[str, list[str]]:
+    words = normalize_name(part).split()
+    names = [
+        w for w in words
+        if w not in _ALLERGY_POSITIVE and not w.startswith(_ALLERGY_EK_PREFIXES)
     ]  # fmt: skip
-    olumsuz = re.search(r"\(\s*-\s*\)", parca) or any(
-        w.startswith(_ALERJI_OLUMSUZ_ONEKLERI) for w in sozcukler
+    negative = re.search(r"\(\s*-\s*\)", part) or any(
+        w.startswith(_ALLERGY_NEGATIVE_PREFIXES) for w in words
     )
-    if olumsuz or not adlar:
-        return parca.strip(), []
-    # normalize_ad "beta-laktam" yazımını "beta laktam" yapar; "betalaktam" ayrı anahtardır (_ALERJI_SINIF_ATC)
-    bas, son = " ".join(adlar[:-1]), adlar[-1]
-    bicimler = [f"{bas} {b}".strip() for b in _alerji_bicimleri(son)]
-    # K74: alerjen tuz/ester eki ("diklofenak sodyum") atılmış biçim de aday; ürün tarafıyla aynı _EK4E_TUZ
-    tuzsuz = [
-        " ".join(w for w in b.split() if w not in _EK4E_TUZ)
-        for b in bicimler
-        if b.split()[0] not in _ALERJI_METAL_KOKLERI
+    if negative or not names:
+        return part.strip(), []
+    # normalize_name "beta-laktam" yazımını "beta laktam" yapar; "betalaktam" ayrı anahtardır (_ALLERGY_DRUG_CLASS_ATC)
+    start, last = " ".join(names[:-1]), names[-1]
+    formats = [f"{start} {b}".strip() for b in _allergy_formats(last)]
+    # K74: alerjen tuz/ester eki ("diklofenak sodyum") atılmış biçim de aday; ürün tarafıyla aynı _EK4E_SALT
+    saltless = [
+        " ".join(w for w in b.split() if w not in _EK4E_SALT)
+        for b in formats
+        if b.split()[0] not in _ALLERGY_METAL_ROOTS
     ]
-    return parca.strip(), bicimler + [t for t in tuzsuz if t and t not in bicimler]
+    return part.strip(), formats + [t for t in saltless if t and t not in formats]
 
 
-def _alerji_parcasi_taninir(taban: KuralTabani, adaylar: list[str]) -> bool:
+def _allergy_part_recognized(rule_base: RuleBase, candidates: list[str]) -> bool:
     return any(
-        x in _ILAC_DISI_ALERJENLER or _alerji_taninir(taban, _ALERJI_ESANLAM.get(x, x))
-        for x in adaylar
+        x in _NON_DRUG_ALLERGENS or _allergy_recognized(rule_base, _ALLERGY_SYNONYM.get(x, x))
+        for x in candidates
     )
 
 
-def _alerji_taninir(taban: KuralTabani, x: str) -> bool:
+def _allergy_recognized(rule_base: RuleBase, x: str) -> bool:
     """x bir etken, sınıf ya da KÜB aşırı duyarlılık adı mı (bilinen alerjen; bu ilaçla ilgisi sorulmaz)."""
     return (
-        x in taban.kub_etkenleri()
-        or x in taban.sinif_etken.siniflar
-        or x in _ALERJI_SINIF_ATC
-        or any(x == normalize_ad(d) for k in taban.kub.kurallar for d in k.asiri_duyarlilik)
+        x in rule_base.kub_ingredients()
+        or x in rule_base.sinif_etken.siniflar
+        or x in _ALLERGY_DRUG_CLASS_ATC
+        or any(x == normalize_name(d) for k in rule_base.kub.kurallar for d in k.asiri_duyarlilik)
         or any(
             n == x or n.startswith(x + " ")
-            for u in taban.ilac_kimlik.urunler for e in u.etkenler
-            if (n := normalize_ad(e))
+            for u in rule_base.ilac_kimlik.urunler for e in u.etkenler
+            if (n := normalize_name(e))
         )
     )  # fmt: skip
 
 
-def _nsaii_ilac_mi(cozucu: KimlikCozucu, c: Cozum) -> bool:
+def _is_nsaii_drug(resolver: IdentityResolver, c: Resolution) -> bool:
     """Ürün kodu ya da bileşen etkenlerden biri NSAİİ ATC'sinde mi (K74): kombinasyon (N02AJ09) bileşenden yakalanır."""
     return (c.atc is not None and c.atc.startswith(_NSAII_ATC)) or any(
         atc.startswith(_NSAII_ATC)
-        for etken in c.etkenler
-        for bilesen in _ALERJI_VE.split(etken)
-        for atc in cozucu.atc_kumesi(bilesen)
+        for ingredient in c.etkenler
+        for component in _ALLERGY_AND.split(ingredient)
+        for atc in resolver.atc_set(component)
     )
 
 
-def alerji_bulgulari(
-    taban: KuralTabani, okuma: Reading, cozumler: Sequence[Cozum]
+def allergy_findings(
+    rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
     """Alerji eşleşmesi KONTRENDIKASYON (K43): etken, sınıf (tablo ya da WHO ATC öneki) ya da KÜB aşırı duyarlılık.
 
     Tanınmayan alerjen (etken/sınıf/aşırı duyarlılık değil) sessiz geçilmez: her ilaç için KURAL_EKSIK.
     """
-    bulgular = []
-    cozucu = KimlikCozucu(taban)
-    for parca, adaylar in (
-        p for a in okuma.alerjiler for p in _alerji_adaylari(taban, a)
+    findings = []
+    resolver = IdentityResolver(rule_base)
+    for part, candidates in (
+        p for a in reading.alerjiler for p in _allergy_candidates(rule_base, a)
     ):
-        adaylar = [_ALERJI_ESANLAM.get(x, x) for x in adaylar]
-        ilac_disi = any(x in _ILAC_DISI_ALERJENLER for x in adaylar)
-        taninir = any(_alerji_taninir(taban, x) for x in adaylar)
-        alerjen_atc = {
+        candidates = [_ALLERGY_SYNONYM.get(x, x) for x in candidates]
+        drug_out_of = any(x in _NON_DRUG_ALLERGENS for x in candidates)
+        recognized = any(_allergy_recognized(rule_base, x) for x in candidates)
+        allergen_atc = {
             atc
-            for x in adaylar
-            if x not in _ALERJI_SINIF_ATC
-            for atc in cozucu.atc_kumesi(x)
+            for x in candidates
+            if x not in _ALLERGY_DRUG_CLASS_ATC
+            for atc in resolver.atc_set(x)
         }
-        uyelik = [
-            sinif for sinif in _ALERJI_UYELIK_SINIFLARI
-            if any(atc.startswith(o) for atc in alerjen_atc for o in _ALERJI_SINIF_ATC[sinif])
+        membership = [
+            drug_class for drug_class in _ALLERGY_MEMBERSHIP_CLASSES
+            if any(atc.startswith(o) for atc in allergen_atc for o in _ALLERGY_DRUG_CLASS_ATC[drug_class])
         ]  # fmt: skip
-        nsaii = any(atc.startswith(_NSAII_ALERJEN_ATC) for atc in alerjen_atc)
+        nsaii = any(atc.startswith(_NSAII_ALLERGEN_ATC) for atc in allergen_atc)
         aspirin = any(
-            _aspirin_mi(x) for x in adaylar
+            _is_aspirin(x) for x in candidates
         )  # K72: aspirin ↔ M01A iki yönlü UYAR (Khan 2022)
         # K72: tanınan etken ama sınıf üyeliği belirlenemiyor (ATC kümesi boş: yalnız kombinasyonda geçer;
         # ya da yalnız topikal kodlu): ilaç başına KURAL_EKSIK. Sınıf adı ve aspirin (ATC bilinir) hariç.
-        atc_belirsiz = (
-            taninir and not aspirin and _aileye_baglanamiyor(alerjen_atc)
-            and not any(x in _ALERJI_SINIF_ATC or x in taban.sinif_etken.siniflar for x in adaylar)
+        atc_uncertain = (
+            recognized and not aspirin and _cannot_link_to_family(allergen_atc)
+            and not any(x in _ALLERGY_DRUG_CLASS_ATC or x in rule_base.sinif_etken.siniflar for x in candidates)
         )  # fmt: skip
-        for c in cozumler:
-            kurallar = [k for e in c.etkenler if (k := taban.kub_kurali(e))]
+        for c in resolutions:
+            rules = [k for e in c.etkenler if (k := rule_base.kub_rule(e))]
             if any(
                 any(e == x or e.startswith(x + " ") for e in c.etkenler)  # K72: tuz/ester ekli etken
-                or (aspirin and any(_aspirin_mi(e) for e in c.etkenler))
-                or _hedefe_uyar(taban, x, c)
+                or (aspirin and any(_is_aspirin(e) for e in c.etkenler))
+                or _matches_target(rule_base, x, c)
                 or any(
-                    x == normalize_ad(d) for k in kurallar for d in k.asiri_duyarlilik
+                    x == normalize_name(d) for k in rules for d in k.asiri_duyarlilik
                 )
                 or (
                     c.atc is not None
-                    and any(c.atc.startswith(o) for o in _ALERJI_SINIF_ATC.get(x, ()))
+                    and any(c.atc.startswith(o) for o in _ALLERGY_DRUG_CLASS_ATC.get(x, ()))
                 )
-                for x in adaylar
+                for x in candidates
             ):
-                bulgular.append(_bulgu(
-                    CheckType.ALERJI, [c.ad], f"alerji: {parca}", "okuma.alerjiler ve KÜB (K43)",
+                findings.append(_finding(
+                    CheckType.ALERJI, [c.ad], f"alerji: {part}", "okuma.alerjiler ve KÜB (K43)",
                     [FindingAction.KONTRENDIKASYON],
                 ))  # fmt: skip
-            elif ilac_disi:
+            elif drug_out_of:
                 continue
             elif c.atc is not None and any(
                 c.atc.startswith(o)
-                for sinif in uyelik
-                for o in _ALERJI_SINIF_ATC[sinif]
+                for drug_class in membership
+                for o in _ALLERGY_DRUG_CLASS_ATC[drug_class]
             ):
-                bulgular.append(_bulgu(
-                    CheckType.ALERJI, [c.ad], f"alerji: {parca} (aynı sınıf)",
+                findings.append(_finding(
+                    CheckType.ALERJI, [c.ad], f"alerji: {part} (aynı sınıf)",
                     "okuma.alerjiler, WHO ATC sınıf üyeliği (K71)", [FindingAction.KONTRENDIKASYON],
                 ))  # fmt: skip
             elif (
-                ((nsaii or aspirin) and _nsaii_ilac_mi(cozucu, c))
-                or (nsaii and any(_aspirin_mi(e) for e in c.etkenler))
+                ((nsaii or aspirin) and _is_nsaii_drug(resolver, c))
+                or (nsaii and any(_is_aspirin(e) for e in c.etkenler))
             ):
-                bulgular.append(_bulgu(
-                    CheckType.ALERJI, [c.ad], f"alerji: {parca} (NSAİİ/aspirin, farklı etken)",
+                findings.append(_finding(
+                    CheckType.ALERJI, [c.ad], f"alerji: {part} (NSAİİ/aspirin, farklı etken)",
                     "okuma.alerjiler, ATC M01A/M02AA/N02BA, Khan 2022 (K71, K74)", [FindingAction.UYAR],
                 ))  # fmt: skip
-            elif not taninir or atc_belirsiz:
-                bulgular.append(_bulgu(
-                    CheckType.ALERJI, [c.ad], f"alerji metni tanınmadı: {parca}",
+            elif not recognized or atc_uncertain:
+                findings.append(_finding(
+                    CheckType.ALERJI, [c.ad], f"alerji metni tanınmadı: {part}",
                     "okuma.alerjiler: etken, sınıf (ATC) ya da KÜB aşırı duyarlılıkla eşlenemedi (K67, K72)",
                     [FindingAction.KURAL_EKSIK],
                 ))  # fmt: skip
-    return bulgular
+    return findings
 
 
-_EK4E_YOLLAR = frozenset({"oral", "parenteral", "topikal", "topik"})
-_EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari", "tuzlari", "kombinasyonlari"}
+_EK4E_PATHS = frozenset({"oral", "parenteral", "topikal", "topik"})
+_EK4E_NOISE = _EK4E_PATHS | {"ve", "diger", "formlari", "tuzlari", "kombinasyonlari"}
 # Why: kaynak WHO INN "Names for radicals, groups & others" (WHO/EMP/RHT/TSN/2015.1, sources/who_inn/, K67).
 # Kitapta KARŞILIĞI VAR (sözcük başlığı): sodyum, potasyum, sulfat, asetat, asetonit (acetonide), tartarat,
 # bromur, besilat, mesilat, valerat, aksetil (axetil). nitrat ve fosfat yalnız bileşik radikal adlarında geçer.
@@ -787,50 +787,50 @@ _EK4E_GURULTU = _EK4E_YOLLAR | {"ve", "diger", "formlari", "tuzlari", "kombinasy
 # propiyonat, dipropiyonat ve hidrat sözcükleri. Kitap (s.3) "tuz ve ester adları kullanıcıya bırakılır,
 # normal kimya uygulamasıyla türetilir" der; sözcükler tutuldu, çıkarma kararı kullanıcıda (K67 raporu).
 # Tek dizgideki kombinasyonu bölerken atılan tuz sözcükleri ("Piperasilin sodyum Tazobaktam sodyum")
-_EK4E_TUZ = frozenset({
+_EK4E_SALT = frozenset({
     "sodyum", "potasyum", "kalsiyum", "magnezyum", "hidroklorur", "hcl", "sulfat", "nitrat", "asetat",
     "asetonit", "fosfat", "maleat", "tartarat", "bromur", "hidrobromur", "besilat", "mesilat",
     "fumarat", "suksinat", "sitrat", "valerat", "propiyonat", "dipropiyonat", "propionat", "dipropionat", "monohidrat",
     "dihidrat", "trihidrat", "pentahidrat", "aksetil",
 })  # fmt: skip
-_EK4E_BAGLAC = frozenset({"ve"})
+_EK4E_CONJUNCTION = frozenset({"ve"})
 # Aynı madde, tuz adı: EK-4/E "Klavulanat", ilaclardb/KÜB "klavulanik asit"
-_EK4E_ESANLAMLI = {"klavulanat": "klavulanik asit"}
+_EK4E_SYNONYM = {"klavulanat": "klavulanik asit"}
 
 
-def _ek4e_satir_ayristir(ilac: str) -> tuple[list[frozenset[str]], str | None]:
+def _parse_ek4e_row(drug: str) -> tuple[list[frozenset[str]], str | None]:
     """Satır ilaç adı → (alternatifler, uygulama yolu). ',' ve '/' alternatif, '+' ve '-' bileşim ayırır.
 
     Parantez içi (koşul, "formları") bileşen sayılmaz; yol parantez dahil adın her yerinden okunur.
     """
-    yol = next((y for y in normalize_ad(ilac).split() if y in _EK4E_YOLLAR), None)
-    sade = re.sub(r"\([^)]*\)", " ", ilac)
-    alternatifler = []
-    for alt in re.split(r"[,/]", sade):
-        parcalar = {
-            _EK4E_ESANLAMLI.get(ad, ad)
-            for p in re.split(r"\+|(?<!\d)\s*-\s*", alt)
-            if (ad := " ".join(w for w in normalize_ad(p).split() if w not in _EK4E_GURULTU))
+    path = next((y for y in normalize_name(drug).split() if y in _EK4E_PATHS), None)
+    plain = re.sub(r"\([^)]*\)", " ", drug)
+    alternatives = []
+    for lower in re.split(r"[,/]", plain):
+        parts = {
+            _EK4E_SYNONYM.get(name, name)
+            for p in re.split(r"\+|(?<!\d)\s*-\s*", lower)
+            if (name := " ".join(w for w in normalize_name(p).split() if w not in _EK4E_NOISE))
         }  # fmt: skip
-        if parcalar:
-            alternatifler.append(frozenset(parcalar))
-    return alternatifler, yol
+        if parts:
+            alternatives.append(frozenset(parts))
+    return alternatives, path
 
 
-def _onek_artigi(a: str, b: str) -> list[str] | None:
+def _prefix_remainder(a: str, b: str) -> list[str] | None:
     """Biri ötekinin sözcük öneki ise uzun olanın artık sözcükleri ([] = eşit); önek değilse None."""
     if a == b:
         return []
-    uzun, kisa = (a, b) if len(a) > len(b) else (b, a)
-    return uzun[len(kisa) + 1 :].split() if uzun.startswith(kisa + " ") else None
+    long, short = (a, b) if len(a) > len(b) else (b, a)
+    return long[len(short) + 1 :].split() if long.startswith(short + " ") else None
 
 
-def _ek4e_formlar(ilac: str) -> frozenset[str]:
+def _ek4e_forms(drug: str) -> frozenset[str]:
     """Satır adının bütün sözcükleri (parantez içi dahil): K70 form sözcüğü yalnız satır sayıyorsa eşlenir."""
-    return frozenset(normalize_ad(ilac).split())
+    return frozenset(normalize_name(drug).split())
 
 
-def _bilesen_eslesir(a: str, b: str, formlar: frozenset[str] = frozenset()) -> bool:
+def _component_matches(a: str, b: str, forms: frozenset[str] = frozenset()) -> bool:
     """a ürün etkeni, b satır bileşeni. Tam eşitlik ya da yalnız tuz/bağlaç sözcüğü artığı
     ("sefuroksim" ↔ "sefuroksim aksetil").
 
@@ -838,132 +838,132 @@ def _bilesen_eslesir(a: str, b: str, formlar: frozenset[str] = frozenset()) -> b
     K70: artık sözcük satırın `formlar` kümesindeyse eşleşir ("penisilin prokain", "fenoksimetilpenisilin"
     ↔ "penisilin"; "amfoterisin b lipozomal" ↔ "lipozomal ... amfoterisin b"); satır o formu saymıyorsa eşleşmez.
     """
-    artik = _onek_artigi(a, b)
-    if artik is not None:
+    remainder = _prefix_remainder(a, b)
+    if remainder is not None:
         return (
-            not set(artik)
-            - _EK4E_TUZ
-            - _EK4E_BAGLAC
-            - (formlar if len(a) > len(b) else frozenset())
+            not set(remainder)
+            - _EK4E_SALT
+            - _EK4E_CONJUNCTION
+            - (forms if len(a) > len(b) else frozenset())
         )
-    govde = [w for w in a.split() if w not in _EK4E_TUZ and w not in _EK4E_BAGLAC]
-    bw = b.split()
+    body = [w for w in a.split() if w not in _EK4E_SALT and w not in _EK4E_CONJUNCTION]
+    words_b = b.split()
     # kaynaşık form ("fenoksimetilpenisilin" = fenoksimetil + penisilin) ayrılır
-    govde = [x for w in govde for x in next(
-        ((w[: -len(k)], k) for k in bw if w.endswith(k) and w[: -len(k)] in formlar), (w,)
+    body = [x for w in body for x in next(
+        ((w[: -len(k)], k) for k in words_b if w.endswith(k) and w[: -len(k)] in forms), (w,)
     )]  # fmt: skip
-    if "veya" in bw:
+    if "veya" in words_b:
         # shortcut: "A veya B C kök" satırında yalnız A (veya'dan önceki sözcükler) form sayılır, B C değil
-        return set(govde) <= set(bw) and bool(set(govde) & set(bw[: bw.index("veya")]))
-    ekstra = [w for w in govde if w in formlar and w not in bw]
+        return set(body) <= set(words_b) and bool(set(body) & set(words_b[: words_b.index("veya")]))
+    extra = [w for w in body if w in forms and w not in words_b]
     return (
-        bool(ekstra)
-        and all(w in bw or w in ekstra for w in govde)
-        and any(w in bw for w in govde)
+        bool(extra)
+        and all(w in words_b or w in extra for w in body)
+        and any(w in words_b for w in body)
     )
 
 
-def _alternatif_kapsar(
-    alt: frozenset[str], etkenler: Sequence[str], formlar: frozenset[str] = frozenset()
+def _alternative_covers(
+    lower: frozenset[str], ingredients: Sequence[str], forms: frozenset[str] = frozenset()
 ) -> bool:
     """Ürünün bütün etkenleri satır bileşeni, satırın bütün bileşenleri ürün etkeni (çift yönlü)."""
     return all(
-        any(_bilesen_eslesir(e, c, formlar) for c in alt) for e in etkenler
-    ) and all(any(_bilesen_eslesir(e, c, formlar) for e in etkenler) for c in alt)
+        any(_component_matches(e, c, forms) for c in lower) for e in ingredients
+    ) and all(any(_component_matches(e, c, forms) for e in ingredients) for c in lower)
 
 
-def _kombinasyon_sozcukleri(
-    etken: str,
-    satirlar_ayri: Sequence[tuple[Ek4eRow, list[frozenset[str]], str | None]],
+def _combination_words(
+    ingredient: str,
+    split_rows: Sequence[tuple[Ek4eRow, list[frozenset[str]], str | None]],
 ) -> frozenset[str] | None:
     """Tek etken dizgisi (ilaclardb bazen kombinasyonu tek dizgi tutar) en az iki ayrı tek sözcüklü
     EK-4/E bileşen adı ("piperasilin", "tazobaktam") taşıyorsa tuz sözcükleri atılmış sözcük kümesi, değilse None (K66)."""
-    sozcukler = frozenset(etken.split()) - _EK4E_TUZ - _EK4E_BAGLAC
-    tek_sozcukler = {
-        c for _, alts, _ in satirlar_ayri for a in alts for c in a if " " not in c
+    words = frozenset(ingredient.split()) - _EK4E_SALT - _EK4E_CONJUNCTION
+    single_words = {
+        c for _, alts, _ in split_rows for a in alts for c in a if " " not in c
     }
-    return sozcukler if len(sozcukler & tek_sozcukler) >= 2 else None
+    return words if len(words & single_words) >= 2 else None
 
 
-def ek4e_bulgulari(
-    taban: KuralTabani, okuma: Reading, cozumler: Sequence[Cozum]
+def ek4e_findings(
+    rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
     """EK-4/E reçete yetkisi (mevzuat, K23). Faz 3 yalnız KY (UYGUN) ve saf branş koşulunu hükme bağlar (Ö5);
     rapor, ek koşul, devret ve diğer kodlar KURAL_EKSIK. Satırı olmayan etken bulgu üretmez."""
-    bulgular = []
-    brans_adaylari = (
-        [normalize_ad(okuma.hekim_brans)] if okuma.hekim_brans else [_KAPSAR, _KAPSAMAZ]
+    findings = []
+    specialty_candidates = (
+        [normalize_name(reading.hekim_brans)] if reading.hekim_brans else [_COVERS, _NOT_COVERS]
     )  # branş yoksa iki temsilci: satırın branşı / başka branş
 
-    def satir_durumu(s: Ek4eRow, brans: str) -> FindingAction:
+    def row_status(s: Ek4eRow, brans: str) -> FindingAction:
         if s.devret or s.rapor_gerekli is not None or s.ek_kosul is not None:
             return FindingAction.KURAL_EKSIK
         if s.kodlar == ["KY"]:
             return FindingAction.UYGUN
         if s.branslar and not s.kodlar:
-            izinli = {normalize_ad(b) for b in s.branslar}
+            allowed = {normalize_name(b) for b in s.branslar}
             return (
                 FindingAction.UYGUN
-                if brans == _KAPSAR or brans in izinli
+                if brans == _COVERS or brans in allowed
                 else FindingAction.MEVZUAT_UYUMSUZ
             )
         return FindingAction.KURAL_EKSIK
 
-    satirlar_ayri = [
-        (s, *_ek4e_satir_ayristir(s.ilac)) for s in taban.ek4e.satirlar if s.gecerli
+    split_rows = [
+        (s, *_parse_ek4e_row(s.ilac)) for s in rule_base.ek4e.satirlar if s.gecerli
     ]
-    for c in cozumler:
+    for c in resolutions:
         if not c.etkenler:
             continue
-        kombinasyon = (
-            _kombinasyon_sozcukleri(c.etkenler[0], satirlar_ayri)
+        combination = (
+            _combination_words(c.etkenler[0], split_rows)
             if len(c.etkenler) == 1
             else None
         )
-        if kombinasyon is not None:
+        if combination is not None:
             # Why: bileşenlerin sözcükleri ürünün sözcüklerini tam örtmeli ("ampisilin sulbaktam" tek bileşen de olabilir)
             tam = [
-                (s, yol) for s, alts, yol in satirlar_ayri
-                if any(frozenset(w for b in alt for w in b.split()) == kombinasyon for alt in alts)
+                (s, path) for s, alts, path in split_rows
+                if any(frozenset(w for b in lower for w in b.split()) == combination for lower in alts)
             ]  # fmt: skip
         else:
             tam = [
-                (s, yol) for s, alts, yol in satirlar_ayri
-                if any(_alternatif_kapsar(alt, c.etkenler, _ek4e_formlar(s.ilac)) for alt in alts)
+                (s, path) for s, alts, path in split_rows
+                if any(_alternative_covers(lower, c.etkenler, _ek4e_forms(s.ilac)) for lower in alts)
             ]  # fmt: skip
         if not tam:
             # K59-5, K66: kombinasyon ürününün yalnız bir bileşeni satırlıysa bu sessiz geçilmez
-            bilesenler = [
-                comp for _, alts, _ in satirlar_ayri for alt in alts for comp in alt
+            components = [
+                comp for _, alts, _ in split_rows for lower in alts for comp in lower
             ]
-            kismi = (
-                kombinasyon is not None
-                or (len(c.etkenler) > 1 and any(_bilesen_eslesir(e, k) for k in bilesenler for e in c.etkenler))
+            partial = (
+                combination is not None
+                or (len(c.etkenler) > 1 and any(_component_matches(e, k) for k in components for e in c.etkenler))
                 # K67: artık etken sözcüğü; yalnız tuz/bağlaç artığı (heparin sodyum ↔ heparin) kısmi sayılmaz
                 or any(
-                    set(artik) - _EK4E_TUZ - _EK4E_BAGLAC
-                    for k in bilesenler for e in c.etkenler if (artik := _onek_artigi(e, k))
+                    set(remainder) - _EK4E_SALT - _EK4E_CONJUNCTION
+                    for k in components for e in c.etkenler if (remainder := _prefix_remainder(e, k))
                 )
             )  # fmt: skip
-            if kismi:
-                bulgular.append(_bulgu(
+            if partial:
+                findings.append(_finding(
                     CheckType.EK4E, [c.ad],
                     "EK-4/E: kombinasyonun tüm bileşenlerini kapsayan satır yok",
-                    taban.ek4e.ust.kaynak, [FindingAction.KURAL_EKSIK],
+                    rule_base.ek4e.ust.kaynak, [FindingAction.KURAL_EKSIK],
                 ))  # fmt: skip
             continue
 
-        def ilac_durumu(hekim_brans, tam=tam) -> FindingAction:
-            yollar = {}
-            for s, yol in tam:
-                yollar.setdefault(yol, []).append(satir_durumu(s, hekim_brans))
-            durumlar = {_birlestir(d) for d in yollar.values()}
+        def drug_status(hekim_brans, tam=tam) -> FindingAction:
+            paths = {}
+            for s, path in tam:
+                paths.setdefault(path, []).append(row_status(s, hekim_brans))
+            statuses = {_combine(d) for d in paths.values()}
             # Why: satırlar yola göre ayrılıyor ve ilacın yolu bilinmiyor; sonuç yola bağlıysa kural eksik
-            return durumlar.pop() if len(durumlar) == 1 else FindingAction.KURAL_EKSIK
+            return statuses.pop() if len(statuses) == 1 else FindingAction.KURAL_EKSIK
 
-        sirali, belirsiz = eylem_kumesi({"hekim_brans": brans_adaylari}, ilac_durumu)
-        bulgular.append(_bulgu(
+        sorted_items, uncertain = action_set({"hekim_brans": specialty_candidates}, drug_status)
+        findings.append(_finding(
             CheckType.EK4E, [c.ad], "EK-4/E satır " + ", ".join(s.no for s, _ in tam),
-            taban.ek4e.ust.kaynak, sirali, belirsiz,
+            rule_base.ek4e.ust.kaynak, sorted_items, uncertain,
         ))  # fmt: skip
-    return bulgular
+    return findings

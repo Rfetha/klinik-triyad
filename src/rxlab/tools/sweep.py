@@ -6,22 +6,22 @@ from typing import Any
 
 from rxlab.contracts.enums import FindingAction
 
-YAS_UCLARI = (18.0, 90.0)  # K49: yaş yazılmamışsa uç değerler
-KILO_UCLARI = (40.0, 120.0)  # §3.3, T2 örneği
-OLCU_ARALIGI = (5.0, 120.0)  # §3.3: eGFR (ve CrCl, Ö4) taraması
-GEBELIK_YAS_ARALIGI = (15, 49)  # K43, T3 örneği ("15-49 yaş")
+AGE_ENDPOINTS = (18.0, 90.0)  # K49: yaş yazılmamışsa uç değerler
+WEIGHT_ENDPOINTS = (40.0, 120.0)  # §3.3, T2 örneği
+MEASURE_RANGE = (5.0, 120.0)  # §3.3: eGFR (ve CrCl, Ö4) taraması
+PREGNANCY_AGE_RANGE = (15, 49)  # K43, T3 örneği ("15-49 yaş")
 
 
-def eylem_kumesi(
-    adaylar: Mapping[str, Sequence[Any]], degerlendir: Callable[..., FindingAction]
+def action_set(
+    candidates: Mapping[str, Sequence[Any]], evaluate: Callable[..., FindingAction]
 ) -> tuple[list[FindingAction], list[str]]:
     """adaylar'ın kartezyen çarpımında `degerlendir(**secim)`'i çalıştırır.
 
     Küme tek elemanlıysa eksik alan listesi boş döner (Bulgu değişmezi); değilse birden çok
     adayı olan alan adları döner. Küme Eylem sırasındadır (deterministik).
     """
-    adlar = list(adaylar)
-    kume = {degerlendir(**dict(zip(adlar, s))) for s in product(*adaylar.values())}
-    sirali = [e for e in FindingAction if e in kume]
-    eksik = [a for a in adlar if len(adaylar[a]) > 1] if len(sirali) > 1 else []
-    return sirali, eksik
+    names = list(candidates)
+    item_set = {evaluate(**dict(zip(names, s))) for s in product(*candidates.values())}
+    sorted_items = [e for e in FindingAction if e in item_set]
+    missing = [a for a in names if len(candidates[a]) > 1] if len(sorted_items) > 1 else []
+    return sorted_items, missing

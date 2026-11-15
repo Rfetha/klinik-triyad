@@ -7,132 +7,132 @@ from rxlab.contracts.drug_identity_raw import Product
 from rxlab.contracts.enums import CheckType, FindingAction
 from rxlab.contracts.reading import DrugReading
 from rxlab.contracts.tool_output import Finding
-from rxlab.text import normalize_ad
-from rxlab.tools.resolution import Cozum
-from rxlab.tools.rule_base import KuralTabani
+from rxlab.text import normalize_name
+from rxlab.tools.resolution import Resolution
+from rxlab.tools.rule_base import RuleBase
 
-_BILESEN_AYIRAC = re.compile(r"\s+ve\s+|\+|/", re.IGNORECASE)
-_KAYNAK = "rules/archive/drug_ilaclardb_raw.json (ilaclardb)"
+_COMPONENT_SEPARATOR = re.compile(r"\s+ve\s+|\+|/", re.IGNORECASE)
+_SOURCE = "rules/archive/drug_ilaclardb_raw.json (ilaclardb)"
 
 
-class KimlikCozucu:
-    def __init__(self, taban: KuralTabani):
-        self._taban = taban
-        self._urunler = taban.ilac_kimlik.urunler
-        self._bilinen = taban.kub_etkenleri()
+class IdentityResolver:
+    def __init__(self, rule_base: RuleBase):
+        self._rule_base = rule_base
+        self._products = rule_base.ilac_kimlik.urunler
+        self._known = rule_base.kub_ingredients()
 
-    def _kok(self, ham_etken: str) -> str:
+    def _root(self, raw_ingredient: str) -> str:
         """'metformin hcl' → 'metformin': en uzun sözcük öneki bilinen KÜB etkeniyse o."""
-        sozcukler = normalize_ad(ham_etken).split()
-        for i in range(len(sozcukler), 0, -1):
-            if (aday := " ".join(sozcukler[:i])) in self._bilinen:
-                return aday
-        return " ".join(sozcukler)
+        words = normalize_name(raw_ingredient).split()
+        for i in range(len(words), 0, -1):
+            if (candidate := " ".join(words[:i])) in self._known:
+                return candidate
+        return " ".join(words)
 
-    def _kokler(self, ham_etken: str) -> tuple[str, ...]:
+    def _roots(self, raw_ingredient: str) -> tuple[str, ...]:
         """Kombinasyon adını 've', '+', '/' sınırında bileşenlere böler; her bileşen ayrı kök (K75).
 
-        Bölme normalize_ad'dan önce yapılır: normalize noktalamayı atar.
+        Bölme normalize_name'dan önce yapılır: normalize noktalamayı atar.
         """
-        return tuple(self._kok(b) for b in _BILESEN_AYIRAC.split(ham_etken) if b.strip())
+        return tuple(self._root(b) for b in _COMPONENT_SEPARATOR.split(raw_ingredient) if b.strip())
 
-    def _atc_etkenler(self, urun: Product) -> tuple[str, tuple[str, ...]]:
+    def _atc_ingredients(self, product: Product) -> tuple[str, tuple[str, ...]]:
         """Onaylı düzeltme varsa düzeltilmiş (atc, etken kökleri) (K60)."""
-        if (d := self._taban.duzeltme(urun.barkod)) is not None:
-            return d.atc, tuple(k for e in d.etkenler for k in self._kokler(e))
-        return urun.atc, tuple(k for e in urun.etkenler for k in self._kokler(e))
+        if (d := self._rule_base.correction(product.barkod)) is not None:
+            return d.atc, tuple(k for e in d.etkenler for k in self._roots(e))
+        return product.atc, tuple(k for e in product.etkenler for k in self._roots(e))
 
-    def _ek_atc(self, urun: Product) -> tuple[str, ...]:
+    def _ek_atc(self, product: Product) -> tuple[str, ...]:
         """Onaylı düzeltmenin ek ATC kodları (K74); düzeltme yoksa boş."""
-        d = self._taban.duzeltme(urun.barkod)
+        d = self._rule_base.correction(product.barkod)
         return () if d is None else tuple(d.ek_atc)
 
-    def _adaylar(self, ad: str) -> list[Product]:
-        tam = [u for u in self._urunler if u.ad_normal == ad]
-        if tam:
-            return tam
-        onek = [u for u in self._urunler if u.ad_normal.startswith(ad + " ")]
-        if onek:
-            return onek
+    def _candidates(self, name: str) -> list[Product]:
+        full_match = [u for u in self._products if u.ad_normal == name]
+        if full_match:
+            return full_match
+        prefix = [u for u in self._products if u.ad_normal.startswith(name + " ")]
+        if prefix:
+            return prefix
         # Etken adı: düzeltilmiş etkene bakılır (K60); ham etiket tutarsız ürünlerde yanlış olabilir.
         return [
-            u for u in self._urunler
-            if len(etkenler := self._atc_etkenler(u)[1]) == 1 and etkenler[0] == ad
+            u for u in self._products
+            if len(etkenler := self._atc_ingredients(u)[1]) == 1 and etkenler[0] == name
         ]  # fmt: skip
 
-    def atc_kumesi(self, etken: str) -> frozenset[str]:
+    def atc_set(self, ingredient: str) -> frozenset[str]:
         """Etkeni ("etken tuz" kökü dahil) tek etken taşıyan geçerli ürünlerin ATC kodları; ad bilinmiyorsa boş."""
-        kumeler = (
-            ((atc, *self._ek_atc(u)), kokler)
-            for u in self._urunler
-            if not self._taban.onaysiz_tutarsiz_mi(u.barkod)
-            and not self._taban.denetim_disi_mi(u.barkod)
-            for atc, kokler in [self._atc_etkenler(u)]
+        sets = (
+            ((atc, *self._ek_atc(u)), roots)
+            for u in self._products
+            if not self._rule_base.is_unapproved_inconsistent(u.barkod)
+            and not self._rule_base.is_out_of_audit(u.barkod)
+            for atc, roots in [self._atc_ingredients(u)]
         )  # fmt: skip
         return frozenset(
-            kod for kodlar, kokler in kumeler for kod in kodlar
-            if len(kokler) == 1 and (kokler[0] == etken or kokler[0].startswith(etken + " "))
+            code for codes, roots in sets for code in codes
+            if len(roots) == 1 and (roots[0] == ingredient or roots[0].startswith(ingredient + " "))
         )  # fmt: skip
 
-    def coz(self, ilac: DrugReading) -> Cozum:
-        ad = normalize_ad(ilac.ad)
-        bulunan = self._adaylar(ad) if ad else []
+    def resolve(self, drug: DrugReading) -> Resolution:
+        name = normalize_name(drug.ad)
+        found = self._candidates(name) if name else []
         # K60/K64 vetosu ürün düzeyinde: onaysız tutarsız ya da denetim dışı ürün kanıt sayılmaz,
         # tutarlı komşular çözer.
-        adaylar = [
-            u for u in bulunan
-            if not self._taban.onaysiz_tutarsiz_mi(u.barkod)
-            and not self._taban.denetim_disi_mi(u.barkod)
+        candidates = [
+            u for u in found
+            if not self._rule_base.is_unapproved_inconsistent(u.barkod)
+            and not self._rule_base.is_out_of_audit(u.barkod)
         ]  # fmt: skip
-        doz_alt, doz_ust, doz_eksik = _gunluk_doz(ilac, adaylar)
+        dose_lower, dose_upper, dose_missing = _daily_dose(drug, candidates)
 
-        def cozum(neden, etkenler=(), atc=None) -> Cozum:
-            bulgular = () if neden is None else (_kimlik_bulgusu(ilac.ad, neden),)
-            return Cozum(ilac.ad, etkenler, atc, doz_alt, doz_ust, doz_eksik, bulgular)
+        def resolution(neden, etkenler=(), atc=None) -> Resolution:
+            findings = () if neden is None else (_identity_finding(drug.ad, neden),)
+            return Resolution(drug.ad, etkenler, atc, dose_lower, dose_upper, dose_missing, findings)
 
-        if not bulunan:
-            return cozum("ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)")
-        if not adaylar:
-            if any(self._taban.onaysiz_tutarsiz_mi(u.barkod) for u in bulunan):
-                return cozum("K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi")
-            return cozum(
+        if not found:
+            return resolution("ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)")
+        if not candidates:
+            if any(self._rule_base.is_unapproved_inconsistent(u.barkod) for u in found):
+                return resolution("K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi")
+            return resolution(
                 "K64 denetim dışı ürün: ATC doğrulanamadı, düzeltme onaylanmadı"
             )
         # K69: denetlenen (K64 dışı) ürünlerin yarısından fazlası onaysız tutarsızsa tutarlı azınlık yanlış olabilir.
         # Audit dışı ürünler sayıma girmez: ATC'leri doğrulanamamıştır, tutarsızlık kanıtı da tutarlılık kanıtı da değildir.
-        denetlenen = [u for u in bulunan if not self._taban.denetim_disi_mi(u.barkod)]
-        if 2 * (len(denetlenen) - len(adaylar)) > len(denetlenen):
-            return cozum(
+        audited = [u for u in found if not self._rule_base.is_out_of_audit(u.barkod)]
+        if 2 * (len(audited) - len(candidates)) > len(audited):
+            return resolution(
                 "K69 çoğunluk tutarsız: aynı adlı ürünlerin yarısından fazlası etken ↔ ATC tutarsız"
             )
-        cifter = {self._atc_etkenler(u) for u in adaylar}
-        if len(cifter) > 1:
-            return cozum(f"ilaç adı belirsiz: ATC {sorted({a for a, _ in cifter})}")
-        ((atc, kokler),) = cifter
-        if not kokler:
-            return cozum("etken yok (ilaclardb etken alanı boş, K55); ATC var", atc=atc)
-        return cozum(None, kokler, atc)
+        pairs = {self._atc_ingredients(u) for u in candidates}
+        if len(pairs) > 1:
+            return resolution(f"ilaç adı belirsiz: ATC {sorted({a for a, _ in pairs})}")
+        ((atc, roots),) = pairs
+        if not roots:
+            return resolution("etken yok (ilaclardb etken alanı boş, K55); ATC var", atc=atc)
+        return resolution(None, roots, atc)
 
 
-def _kimlik_bulgusu(ad: str, neden: str) -> Finding:
+def _identity_finding(name: str, reason: str) -> Finding:
     return Finding(
-        kontrol=CheckType.KIMLIK, ilaclar=[ad], kural=neden, kaynak=_KAYNAK,
+        kontrol=CheckType.KIMLIK, ilaclar=[name], kural=reason, kaynak=_SOURCE,
         eylem_kumesi=[FindingAction.KURAL_EKSIK], eksik_alanlar=[],
     )  # fmt: skip
 
 
-def _gunluk_doz(
-    ilac: DrugReading, adaylar: list[Product]
+def _daily_dose(
+    drug: DrugReading, candidates: list[Product]
 ) -> tuple[float, float, tuple[str, ...]]:
     """(alt, ust, eksik alanlar). kez yoksa üst sınır sonsuz: doz × 1 alt sınırdır."""
-    eksik: list[str] = []
-    if ilac.doz_mg is not None:
-        dozlar = [ilac.doz_mg]
+    missing: list[str] = []
+    if drug.doz_mg is not None:
+        doses = [drug.doz_mg]
     else:
-        dozlar = [u.guc_mg for u in adaylar if u.guc_mg is not None]
-        eksik.append("doz_mg")
-    if not dozlar:
-        return 0.0, inf, tuple(eksik)
-    if ilac.kez_gun is None:
-        return min(dozlar), inf, (*eksik, "kez_gun")
-    return min(dozlar) * ilac.kez_gun, max(dozlar) * ilac.kez_gun, tuple(eksik)
+        doses = [u.guc_mg for u in candidates if u.guc_mg is not None]
+        missing.append("doz_mg")
+    if not doses:
+        return 0.0, inf, tuple(missing)
+    if drug.kez_gun is None:
+        return min(doses), inf, (*missing, "kez_gun")
+    return min(doses) * drug.kez_gun, max(doses) * drug.kez_gun, tuple(missing)
