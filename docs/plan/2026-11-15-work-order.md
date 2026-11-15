@@ -13,7 +13,7 @@ Kaynak: `docs/pano/`, `docs/plan/2026-11-12-kart-1.5-1.4-ortak.md`, `docs/kararl
 | B6 | Push (onayla); toplu JSON bu noktada push'lanmış olur | | ara durak (devam: B7) |
 | B7 | K86 (Task 2.10, pano 1.1.n): kalan etkeni boş 1.208 + 119 ilaç adı belirsiz; 677 kaynaksız toplu DEVRET işareti, kalan ~531 ve 119 için kanıt alıntılı taslak; senin parça parça onayın; onaylar `rules/archive/` düzeltme dosyasına | onaylı kayıtlar | |
 | B8 | K86 bağımsız doğrulama; birleşik JSON yeniden üretilir; kapsam yeniden ölçülür (`kapsam_olcum.py`) | sayılar karşılaştırılır; pytest, ruff temiz | |
-| B9 | İkinci push (onayla); belge ve günlük güncelle | | **DURAK: bugün biter** |
+| B9 | İkinci push (onayla); SON belge güncellemesi, hepsi: `docs/plan/2026-11-15-work-order.md`, `docs/plan/2026-11-15-english-restructure.md`, `docs/plan/2026-11-12-kart-1.5-1.4-ortak.md`, `docs/pano/` (tüm epic dosyaları ve README), `docs/kararlar.md` (yeni adıyla `docs/decisions.md`), `.is-gunlugu/kart-1.5-1.3.md` ("Şu an", "Sprint panosu", "Sırada" ve **içindeki goal `faz4-5d`**: K96, K97, yeni adlar ve yollar, bugünden sonraki sıra) | tüm belgelerde yollar ve sayılar güncel | **DURAK: bugün biter** |
 | **BUGÜNDEN SONRA** | **Kullanıcı "devam" dedikçe** | | |
 | 1 | Kart 1.7 pano durumunu güncelle; 1.1.h kural sayısı raporu | B9 | |
 | 2 | Faz 4 / Kart 1.8: 4.1 → 4.2 ∥ 4.3 → 4.4; 20 not, 5'ini kullanıcı görür; token ölçümü llama-server; 4.5 KÜB onaylarını bekler; üreticide kültür + zor vakada I kategorisi | B9 | **DURAK B** |
