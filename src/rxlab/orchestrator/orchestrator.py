@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from rxlab.contracts.decision import DecisionOutput
 from rxlab.contracts.enums import DecisionLabel
 from rxlab.contracts.reading import Reading, lists_at_limit
+from rxlab.contracts.reading_schema import reading_schema
 from rxlab.contracts.tool_output import ToolOutput
 from rxlab.orchestrator.client import ModelClient, Thinking, TruncatedOutput
 from rxlab.orchestrator.decision_check import check_decision
@@ -31,7 +32,7 @@ def read_note(client: ModelClient, note: str) -> Reading:
     Sınırına ulaşan liste (K125) dilbilgisince kesilmiş olabilir: max_tokens gibi TruncatedOutput."""
     answer = client.complete(
         reading_messages(note),
-        json_schema=Reading.model_json_schema(),
+        json_schema=reading_schema(note),
         thinking=Thinking.OFF,  # K53: okumada düşünme kapalı
         max_tokens=READING_MAX_TOKENS,
     )

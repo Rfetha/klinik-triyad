@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.contracts.reading import Reading
+from rxlab.contracts.reading_schema import reading_schema
 from rxlab.orchestrator.client import FakeClient, LlamaServerClient, Thinking
 from rxlab.orchestrator.orchestrator import (
     READING_MAX_TOKENS,
@@ -40,7 +40,7 @@ def test_read_note_request_has_schema_thinking_off_and_max_tokens():
     (call,) = client.calls
     assert call["messages"] == reading_messages(NOTE)
     assert call["thinking"] is Thinking.OFF
-    assert call["json_schema"] == Reading.model_json_schema()
+    assert call["json_schema"] == reading_schema(NOTE)
     assert "yas" in json.dumps(call["json_schema"])
     assert call["max_tokens"] == READING_MAX_TOKENS
 
