@@ -1,31 +1,23 @@
-# Tam İngilizce Yeniden Adlandırma Planı (K96, K97)
+# Tam İngilizce Yeniden Adlandırma (K96, K97, K101): BİTTİ
 
-Karar: K97. Dosya ve klasör adları, modüller, Python adları, JSON anahtarları ve karar etiketleri İngilizce olur; belge içeriği Türkçe kalır. K89 (birleşik ilaç kimlik dosyası) aynı çalışmada, yeni adlarla biter.
+Karar: K97 (kapsam K101 ile tamamlandı). Dosya, klasör, modül, Python adı, JSON anahtarı ve karar etiketleri İngilizce; belge içeriği Türkçe. K89 aynı çalışmada yeni adlarla bitti. Eşleme: `docs/thesis/mapping.md`.
 
-## Yürütme sırası (tek çalışma, katman katman; her katman sonunda `uv run pytest` ve `uv run ruff check` temiz)
+## Durum (2026-11-16)
 
-1. **Yarım işi devral.** Durdurulmuş K89 ajanının üç commit'i (`6f7833f`, `9739fe8`, `532fa13`) ve commit'siz çalışma ağacı (birleşik dosya, `taban.py`, şema) yeni adlara göre yeniden yazılır; Türkçe ara adlar (`ilac_ilaclardb_ham` vb.) İngilizceye çevrilir.
-2. **Yapısal commit A: klasör ve dosya adları** (`git mv`): ağaç aşağıda. `kaynak/` ve `ckpt/` git dışıdır, düz `mv`; `sources/` içindeki betik yolları güncellenir. `pilots/` içeriği dokunulmadan.
-3. **Yapısal commit B: modül ve Python adları** (alt paketler, dosya adları, sınıf, işlev, alan adı; tüm import ve testler).
-4. **Davranışsal commit C: JSON anahtarları, karar etiketleri, çıktı biçimi** (`KONTRENDIKASYON` vb.), şemalar yeniden üretilir, örnekler, `validate`; eşleme tablosu `docs/thesis/mapping.md`. Karşılaştırma testi: eski ve yeni adlarla aynı vaka kümesinde aynı karar.
-5. **K89 davranış commit'leri** (birleşik dosya `data/` altında, `taban`/`baseline` bunu okur; eski yolla `onaysiz_tutarsiz_mi` ve `denetim_disi_mi` birebir karşılaştırma testi).
-6. **Belgeler:** CLAUDE.md harita ve atıfları, README'ler, pano, plan, günlük, kararlar; yollar ve adlar yeni haliyle.
-7. Bağımsız inceleme (ayrı ajan): kalan Türkçe ad taraması (`grep`), atıf bütünlüğü, tam test.
+Tüm katmanlar tamam; her katman sonunda pytest ve ruff temiz.
 
-## Hedef ağaç
+- A klasör/dosya, B-1 paket/modül, B-2a contracts+verifier, B-2b tools+parsers+test adları+format
+- C-1 alan adları ve JSON anahtarları (977ba27)
+- C-2 enum/etiket/çıktı biçimi, `run_tools` → `run_checks` (72018e9); mapping.md (9aca9a0)
+- C-3 KÜB hattı anahtar/değer/yerel adlar (4e5c816); mapping.md §9 (55f84e3)
+- Bağımsız inceleme: kritik 0 (düzeltme 9e97e9b); belgeler 8f5fd16
+- Son doğrulama: pytest 1.392 geçti, ruff temiz.
 
-```
-scripts/ sources/ rules/(archive/) schemas/(examples/) data/(drug_identity... gold/) runs/ reports/ ckpt/ pilots/
-docs/{thesis/, decisions.md, board/, plans/}   GLOSSARY.md
-src/rxlab/{contracts, parsers, tools, verifier, orchestrator, generator, training, reward,
-           hard_cases, distillation, evaluation, baseline, demo, selected_config.py}
-tests/ (src/rxlab ile aynı yapı)
-```
+## Bilinçli istisnalar (K101)
 
-## Kurallar
+- `sources/kub/` dosya ve klasör adları (`hedef*.json`, katalog, `titck_liste`, `KAYNAK.txt`...) kalır.
+- KÜB metin sayfa işareti `<<<SAYFA n>>>` kalır (değişirse ayrıştırıcı çıktısı ve kesim ofsetleri değişir; ayrı davranış kararı).
+- `rules/kub/{taslak,onayli}/`, `data/altin/`, `reports/kontrol/` henüz yok; ilgili kart açılırken İngilizce yazılır.
+- `pilots/` byte byte aynı; donmuş tez metni içerik olarak değişmedi.
 
-- Donmuş tez metni (`thesis_klinik_triyad_v0.md`) içerik olarak değişmez; yalnız yol ve dosya adı.
-- `pilots/` içeriği byte byte aynı kalır (içindeki Türkçe adlar dahil).
-- Alt ajan `git stash`, `git reset --hard`, `git checkout -- .`, `git clean` kullanmaz; yalnız kendi yollarını stage eder; ajan imzası yok.
-- Rakam, etiket eşlemesi ve alan adı uydurma yok: çevirilecek adlar tek tek eşleme tablosundan gelir.
-- Açık: dosya ve alan adlarının tam İngilizce karşılıkları (örn. `ilac_kimlik_birlesik` → `drug_identity`) uygulama başında bir eşleme listesi olarak yazılır ve kullanıcıya AskUserQuestion ile onaylatılır.
+İş bitti, plan dosyası silinebilir (kullanıcı onayıyla).

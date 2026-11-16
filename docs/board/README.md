@@ -2,18 +2,18 @@
 
 Bu belge, otonom kodlama asistanları (Claude Code, Cursor, Aider vb.) için İş Paketleri (İP) bazlı, Kanban tarzı eyleme geçirilebilir bir görev listesidir.
 
-Esas metin: `docs/tez/tez_klinik_triyad_v0.md` (tez §, P, R, K atıfları o metne aittir; tez donmuştur) ve sonraki kararlar için `docs/kararlar.md` (K46+). Pano bunlarla çelişirse **tez ve karar kaydı geçerlidir**; çelişkiyi karta not düş. Öncelik kuralının tamamı proje kökündeki `CLAUDE.md`'de.
+Esas metin: `docs/thesis/thesis_klinik_triyad_v0.md` (tez §, P, R, K atıfları o metne aittir; tez donmuştur) ve sonraki kararlar için `docs/decisions.md` (K46+). Pano bunlarla çelişirse **tez ve karar kaydı geçerlidir**; çelişkiyi karta not düş. Öncelik kuralının tamamı proje kökündeki `CLAUDE.md`'de.
 
 ## Dosyalar
 
 | Dosya | İçerik |
 |---|---|
-| [`epic1-veri-araclar-sft.md`](epic1-veri-araclar-sft.md) | EPIC 1 / İP1: Kart 1.1-1.9 |
-| [`epic2-dogrulayicilar-grpo.md`](epic2-dogrulayicilar-grpo.md) | EPIC 2 / İP2: Kart 2.1-2.14 ve pano-tez tutarsızlıkları |
-| [`epic3-damitma.md`](epic3-damitma.md) | EPIC 3 / İP3: Kart 3.1-3.8 |
-| [`epic4-dagitim.md`](epic4-dagitim.md) | EPIC 4 / İP4: Kart 4.1-4.9 |
-| [`riskler.md`](riskler.md) | Riskler ve kontrol noktaları |
-| [`capraz-kesen.md`](capraz-kesen.md) | Çapraz kesen işler: ÇK.1-ÇK.4 |
+| [`epic1-data-tools-sft.md`](epic1-data-tools-sft.md) | EPIC 1 / İP1: Kart 1.1-1.9 |
+| [`epic2-verifiers-grpo.md`](epic2-verifiers-grpo.md) | EPIC 2 / İP2: Kart 2.1-2.14 ve pano-tez tutarsızlıkları |
+| [`epic3-distillation.md`](epic3-distillation.md) | EPIC 3 / İP3: Kart 3.1-3.8 |
+| [`epic4-deployment.md`](epic4-deployment.md) | EPIC 4 / İP4: Kart 4.1-4.9 |
+| [`risks.md`](risks.md) | Riskler ve kontrol noktaları |
+| [`cross-cutting.md`](cross-cutting.md) | Çapraz kesen işler: ÇK.1-ÇK.4 |
 | [`../../CLAUDE.md`](../../CLAUDE.md) | Çalışma kuralları (ajanlar için), belge önceliği, ağaç ve alt paket haritası |
 
 ## Durum Etiketleri
@@ -31,17 +31,17 @@ Kart başlığı, `Durum` satırındaki etiketi kutu ve büyük etiketle göster
 
 Kompakt yazım kuralı:
 - Biten kart kısa özete iner: ne üretildi, DoD kanıtı, sapmalar.
-- Biten alt görev (`- [x]`) tek satıra iner: çıktı + commit + kanıt atfı (`raporlar/epic1-kanit.md` §madde). Tam metin oraya değiştirilmeden taşınır.
+- Biten alt görev (`- [x]`) tek satıra iner: çıktı + commit + kanıt atfı (`reports/epic1-evidence.md` §madde). Tam metin oraya değiştirilmeden taşınır.
 - Bitmemiş alt görevler ve kartlar bütün alanlarıyla geniş kalır.
 - Devam eden kartın `Durum` satırı "Güncel" paragrafıyla başlar. Geçmiş kayıtlar kanıt arşivine taşınır, kartta tek satır atıf kalır.
-- Anlık ayrıntı yürüyen plandadır (`docs/plan/`, Durum tablosu) ve iş günlüğündedir.
+- Anlık ayrıntı yürüyen plandadır (`docs/plans/`, Durum tablosu) ve iş günlüğündedir.
 
 ## Kimlik Kuralı
 
 - **Epic:** `EPIC N` (N = İP numarası, 1-4).
 - **Kart:** `N.Y` (örn. `2.1`); N = Epic, Y = epic içi sıra.
 - **Görev:** `N.Y.a` (örn. `1.2.b`); a, b, c... kart içi görev sırası. Görevler kartın `Görevler` listesinde bu kimlikle anılır.
-- **Çapraz kesen iş:** `ÇK.N` (Epic'lere bağlı değil; `capraz-kesen.md`).
+- **Çapraz kesen iş:** `ÇK.N` (Epic'lere bağlı değil; `cross-cutting.md`).
 - Bağımlılıklar kart ya da görev kimliğiyle yazılır (`1.2`, `1.2.b`, `ÇK.1`).
 
 ## Kart Şablonu
@@ -63,9 +63,9 @@ Her kartta şu alanlar bulunur (boşsa "yok" yaz, alanı silme):
 
 ## Epic Özet Tablosu
 
-| Epic | Durum (2026-11-14) | Dönem | Kart | Ana çıktı | Kontrol noktası |
+| Epic | Durum (2026-11-16) | Dönem | Kart | Ana çıktı | Kontrol noktası |
 |---|---|---|---|---|---|
-| EPIC 1: İP1, Veri, Araçlar ve SFT | [~] DEVAM EDİYOR. 1.5 bitti. 1.1, 1.2 ve 1.7 sürüyor; 1.2'de a-d, f, g, h, j bitti, e, k, l 8.4'e bağlı. 1.3, 1.4, 1.6, 1.8 ve 1.9 sırada (1.4, 1.6 ve 1.8'de yalnız pilot dayanağı var; 1.8 Faz 4'te, 1.4 Faz 6'da) | Kasım 2026 - Şubat 2027 | 1.1-1.9 | KÜB/SUT/EUCAST kural tabanı, araç katmanı, iki çağrılı akış, ckpt1 `TR-RxLab-Instruct` | 2027-01 (KÜB taslağı doğruluğu); 2027-02 (OOD doğruluk, kesilme, uçtan uca akış; okuma GRPO'da kalır mı) |
+| EPIC 1: İP1, Veri, Araçlar ve SFT | [~] DEVAM EDİYOR. 1.5 bitti. 1.1 (açık: 1.1.h, 1.1.n), 1.2 (a-l bitti; 1.1 ve 1.7 açık olduğu için `[DONE]` değil) ve 1.7 (KÜB indirme ve metin hattı bitti; kural ayrıştırıcısı ve kural tabanı açık) sürüyor. 1.3, 1.4, 1.6, 1.8 ve 1.9 sırada (1.4, 1.6 ve 1.8'de yalnız pilot dayanağı var; 1.8 Faz 4'te, 1.4 Faz 6'da). Ölçüm 2026-11-16: `uv run pytest` 1.392 geçti, ruff temiz, `validate_rules` 16 OK | Kasım 2026 - Şubat 2027 | 1.1-1.9 | KÜB/SUT/EUCAST kural tabanı, araç katmanı, iki çağrılı akış, ckpt1 `TR-RxLab-Instruct` | 2027-01 (KÜB taslağı doğruluğu); 2027-02 (OOD doğruluk, kesilme, uçtan uca akış; okuma GRPO'da kalır mı) |
 | EPIC 2: İP2, Doğrulayıcılar ve Öğretmen GRPO | [ ] SIRADA | Mart - Haziran 2027 | 2.1-2.14 | T1, T2, T3, T2′ (ckpt2), ödül fonksiyonları | 2027-06 (T2 GRPO'nun SFT'ye göre HHR/USR iyileşmesi; harcanan saat) |
 | EPIC 3: İP3, Çoklu Öğretmen Damıtması | [ ] SIRADA | Temmuz - Ekim 2027 | 3.1-3.8 | ckpt3 `TR-RxLab-Agent`, TABAN, GRPO'suz SFT tabanı, kural kayması sonuçları | 2027-10 (öğrenci ile TABAN farkı) |
 | EPIC 4: İP4, Dağıtım ve Arayüz | [ ] SIRADA | Kasım 2027 - Şubat 2028 (Ocak-Şubat tampon) | 4.1-4.9 | ckpt4 GGUF, Streamlit demo, üç katmanlı test ve istatistik | Ayrı kontrol noktası tezde belirtilmemiş |
@@ -122,7 +122,7 @@ Kart numaraları güncel panoya göredir.
 | §3.1, §3.5 | Boru hattı, çıktı sözleşmesi | 1.3, 1.5, 3.1 |
 | §3.2 (T1) | SUT EK-4/D, EK-4/E | 1.1 (`parse_sut`), 2.3, 2.10 |
 | §3.2 (T2) | Lab, böbrek, EUCAST | 1.1, 1.2 (`lab_engine`), 2.4, 2.11 |
-| §3.2 (T3) | Etkileşim, gebelik, ATC, risk skorları | 1.2 (`skor_engine`), 2.5, 2.12 |
+| §3.2 (T3) | Etkileşim, gebelik, ATC, risk skorları | 1.2 (`score_engine`), 2.5, 2.12 |
 | §3.2 (KÜB kural tabanı) | KÜB çıkarımı, İnsan Altın Standardı | 1.6, 1.7, ÇK.1 |
 | §3.3 | Değişmezlik ilkesi (a, b) | 1.2 (aralık taraması), 1.8, 4.2, ÇK.2 |
 | §3.4 | GRPO, ödül, dinamik örnekleme | 2.1, 2.2, 2.7, 2.8, 2.9 |
@@ -150,26 +150,26 @@ Panonun ilk sürümündeki yolların yeni ağaçtaki karşılıkları. Pano metn
 
 | Panonun ilk sürümünde | Yeni yer |
 |---|---|
-| `PILOT/...` | `pilotlar/...` (tez donmuş; tezde `PILOT/` kalır) |
-| `rxlab/{parse,arac,orkestrator,uretici,egitim}/*.py`, `rxlab/orkestrator/prompts/` | `src/rxlab/<aynı>/` |
-| `rxlab/<x>/tests/` | `tests/<x>/` |
-| `rxlab/kural/`, `rxlab/sema/` | `kural/`, `sema/` |
-| `rxlab/veri/`, `data/<x>/` | `veri/`, `veri/<x>/` |
-| `rxlab/altin/` | `veri/altin/` |
-| `rxlab/kub/{pdf,txt}/` | `kaynak/kub/{pdf,txt}/` |
-| `rxlab/kub/{taslak,onayli}/`, `rxlab/kub/{cakisma,sinif_etken,liste_200_300}.json` | `kural/kub/...` |
-| `rxlab/kub/dogruluk.md`, `rxlab/orkestrator/sure_olcum.md`, `rxlab/egitim/{ortam.md,sft_rapor.json}` | `raporlar/{kub,orkestrator,egitim}/...` |
-| `rxlab/kontrol/`, `docs/ip2_kapanis.md` | `raporlar/kontrol/` |
+| `PILOT/...` | `pilots/...` (tez donmuş; tezde `PILOT/` kalır) |
+| `rxlab/{parse,arac,orkestrator,uretici,egitim}/*.py`, `rxlab/orkestrator/prompts/` | `src/rxlab/{parsers,tools,orchestrator,generator,training}/`, `src/rxlab/orchestrator/prompts/` (K97 adları) |
+| `rxlab/<x>/tests/` | `tests/<x>/` (`<x>` K97 paket adı) |
+| `rxlab/kural/`, `rxlab/sema/` | `rules/`, `schemas/` |
+| `rxlab/veri/`, `data/<x>/` | `data/`, `data/<x>/` |
+| `rxlab/altin/` | `data/altin/` (henüz yok; K101 gereği alt klasör adı kart açılırken İngilizce yazılır) |
+| `rxlab/kub/{pdf,txt}/` | `sources/kub/{pdf,txt}/` |
+| `rxlab/kub/{taslak,onayli}/`, `rxlab/kub/{cakisma,sinif_etken,liste_200_300}.json` | `rules/kub/...` (henüz yok; K101 gereği alt klasör adları kart açılırken İngilizce yazılır; envanter önerisi: draft/approved) |
+| `rxlab/kub/dogruluk.md`, `rxlab/orkestrator/sure_olcum.md`, `rxlab/egitim/{ortam.md,sft_rapor.json}` | `reports/...` (alt klasör adları kart açılırken yazılır) |
+| `rxlab/kontrol/`, `docs/ip2_kapanis.md` | `reports/kontrol/` (henüz yok; K101 gereği ad kart açılırken İngilizce yazılır; envanter önerisi: checkpoint) |
 | `rxlab/ckpt/`, `deploy/models/` | `ckpt/` |
-| `reward/<dosya>` | `src/rxlab/odul/<dosya>` |
-| `distill/`, `hard_cases/` (`api_maliyet.json` hariç), `eval/` (test hariç), `baselines/`, `demo/` | `src/rxlab/{damitma,zor_vaka,degerlendirme,taban,demo}/` |
-| `eval/test_*.py` | `tests/degerlendirme/` |
-| `hard_cases/api_maliyet.json`, `deploy/*.md` | `raporlar/{zor_vaka,dagitim}/` |
-| `deploy/*.sh` | `betikler/` |
+| `reward/<dosya>` | `src/rxlab/reward/<dosya>` |
+| `distill/`, `hard_cases/` (`api_maliyet.json` hariç), `eval/` (test hariç), `baselines/`, `demo/` | `src/rxlab/{distillation,hard_cases,evaluation,baseline,demo}/` |
+| `eval/test_*.py` | `tests/evaluation/` |
+| `hard_cases/api_maliyet.json`, `deploy/*.md` | `reports/...` (alt klasör adları kart açılırken yazılır) |
+| `deploy/*.sh` | `scripts/` |
 | `demo/requirements.txt` | `pyproject.toml` içinde `demo` bağımlılık grubu |
-| `runs/<x>/` | `kosular/<x>/` |
-| `configs/` | `kosular/configs/` |
-| `results/<x>` | `raporlar/<x>` |
-| `tests/test_reward_*.py`, `tests/test_t{1,2,3}.py` | `tests/odul/` |
-| `tests/test_merge_findings.py` | `tests/damitma/` |
-| Kart 1.2'deki dizinsiz `tests/` | `tests/arac/` |
+| `runs/<x>/` | `runs/<x>/` |
+| `configs/` | `runs/configs/` |
+| `results/<x>` | `reports/<x>` |
+| `tests/test_reward_*.py`, `tests/test_t{1,2,3}.py` | `tests/reward/` |
+| `tests/test_merge_findings.py` | `tests/distillation/` |
+| Kart 1.2'deki dizinsiz `tests/` | `tests/tools/` |

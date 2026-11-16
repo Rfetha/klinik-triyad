@@ -68,7 +68,7 @@ Bu kartlar belirli bir Epic'e ait değildir; birden çok Epic'te ilerler. Yalnı
 - **Durum:** `[TODO]`
 - **Tez referansı:** R7, R19, P20, §3.7, §5.3, K16
 - **Hedef:** Kütüphane sürümlerini sabitlemek ve ortam dosyasını tezle birlikte vermek.
-- **Bağlam / Neden:** Seçilen model transformers 5.22.2, TRL 1.16, vLLM 0.33 ve kaynaktan derlenen causal-conv1d ile çalıştı; vLLM resmî olarak transformers < 5.21 istiyor (R7, P20). Zorunlu model ayarları tek dosyada (`secilen_ayar.py`, R19).
+- **Bağlam / Neden:** Seçilen model transformers 5.22.2, TRL 1.16, vLLM 0.33 ve kaynaktan derlenen causal-conv1d ile çalıştı; vLLM resmî olarak transformers < 5.21 istiyor (R7, P20). Zorunlu model ayarları tek dosyada (`selected_config.py`, R19).
 - **Girdiler / Çıktılar:** Çıktı: sabitlenmiş ortam dosyası (ör. requirements/lock); yerel (RTX 5070 Ti Laptop, 12 GB) ve Modal L40S koşuları için aynı sürümler.
 - **Görevler:**
   - [ ] ÇK.4.a Sürümleri sabitle ve ortam dosyasını repoya koy.
