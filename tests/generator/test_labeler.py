@@ -25,9 +25,9 @@ from rxlab.generator import note_generator as ng
 from rxlab.generator.hard_case import HardCaseType, generate_hard_case
 from rxlab.generator.labeler import (
     _antibiogram,
-    _approx,
     _Context,
     _max_dose,
+    approx,
     decision_target,
     label_case,
     reading_target,
@@ -120,12 +120,12 @@ def test_decision_target_ask_lists_turkish_missing_fields(rule_base):
 
 
 def test_approx_writes_rounded_integers_with_tilde_and_ranges():
-    assert (_approx(Range(lower=40.4, upper=40.4)), _approx(Range.exact(25.869))) == (
+    assert (approx(Range(lower=40.4, upper=40.4)), approx(Range.exact(25.869))) == (
         "~40",
         "~26",
     )
-    assert _approx(Range(lower=12.135, upper=36.405)) == "~12-36"
-    assert _approx(Range(lower=24.2, upper=24.4)) == "~24"
+    assert approx(Range(lower=12.135, upper=36.405)) == "~12-36"
+    assert approx(Range(lower=24.2, upper=24.4)) == "~24"
 
 
 def test_dose_limit_text_requires_single_intersecting_dose_limit_band():
@@ -165,9 +165,9 @@ def test_decision_target_roundtrip_every_label_ask_has_missing(many):
 
 
 def test_num_keeps_two_decimals_and_drops_float_noise():
-    from rxlab.generator.labeler import _num
+    from rxlab.generator.labeler import num
 
-    assert [_num(v) for v in (0.27, 0.05, 1.45, 4.25, 0.25, 2.0, 0.1 + 0.2)] == [
+    assert [num(v) for v in (0.27, 0.05, 1.45, 4.25, 0.25, 2.0, 0.1 + 0.2)] == [
         "0,27", "0,05", "1,45", "4,25", "0,25", "2", "0,3",
     ]  # fmt: skip
 

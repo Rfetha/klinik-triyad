@@ -46,18 +46,18 @@ class LabeledCase:
     rationale_target: str
 
 
-def _num(value: float) -> str:
+def num(value: float) -> str:
     # Why: araç değeri aynen aktarılır; yalnız float gürültüsü (4 ondalık sonrası) atılır
     return f"{round(value, 4):g}".replace(".", ",")
 
 
-def _range(r: Range) -> str:
+def range_text(r: Range) -> str:
     if r.lower == r.upper:
-        return _num(r.lower)
-    return f"{_num(r.lower)}-{_num(r.upper)}"
+        return num(r.lower)
+    return f"{num(r.lower)}-{num(r.upper)}"
 
 
-def _approx(r: Range) -> str:
+def approx(r: Range) -> str:
     """Hesaplanan değer (eGFR, CrCl): "~" ile tam sayı ya da aralık (K108)."""
     lower, upper = floor(r.lower + 0.5), floor(r.upper + 0.5)
     return f"~{lower}" if lower == upper else f"~{lower}-{upper}"
@@ -98,10 +98,10 @@ def _renal_measure(rule_measure, tool_output: ToolOutput) -> tuple[str, Range | 
     renal = tool_output.renal
     if rule_measure.value == "SCr":
         r = renal.creatinine_mg_dl
-        return (f"kreatinin {_range(r)} mg/dL" if r else "kreatinin"), r
+        return (f"kreatinin {range_text(r)} mg/dL" if r else "kreatinin"), r
     r = renal.egfr if rule_measure.value == "GFR" else renal.crcl
     name = _RENAL_MEASURE_NAME[rule_measure.value]
-    return (f"{name} {_approx(r)}" if r else name), r
+    return (f"{name} {approx(r)}" if r else name), r
 
 
 # --- gerekçe cümleleri: kontrol türü başına Türkçe şablon -----------------------------
@@ -117,7 +117,7 @@ def _renal(f: Finding, ctx) -> str:
     )
     limit = _max_dose(rule.bands, rule.normal_max_mg_per_day, measure)
     if limit is not None:
-        tail = f"{drug} en fazla {_num(limit)} mg/gün"
+        tail = f"{drug} en fazla {num(limit)} mg/gün"
     elif set(f.action_set) == {FindingAction.CONTRAINDICATED}:
         tail = f"{drug} kullanılmamalı"
     else:
@@ -129,7 +129,7 @@ def _lab(f: Finding, ctx) -> str:
     # Why: Finding.value araçta "<kod> <değer> <birim>" biçiminde yazılır (rule_checks)
     # Why: rule_checks Finding.value'yu "<kod> <değer> <birim>" yazar; o biçime bağlı
     code, value, unit = re.fullmatch(r"(\S+) (\S+) (.+)", f.value).groups()
-    return f"{code} {_num(float(value))} {unit}, {_drugs(f)} için KÜB lab kuralı"
+    return f"{code} {num(float(value))} {unit}, {_drugs(f)} için KÜB lab kuralı"
 
 
 def _pregnancy(f: Finding, ctx) -> str:
@@ -242,7 +242,7 @@ def _kub_source(finding: Finding) -> str:
     return f"KÜB {section[0]}" if section else "KÜB"
 
 
-def _short_source(f: Finding) -> str:
+def short_source(f: Finding) -> str:
     """Kısa kaynak (K107, K113-3); dosya yolu, RG tarihi ve tam atıf hedefe girmez."""
     match f.check:
         case (
@@ -283,7 +283,7 @@ class _Context:
 def _rationale(reading: Reading, tool_output: ToolOutput, rule_base: RuleBase) -> str:
     ctx = _Context(reading, tool_output, rule_base)
     items = [
-        f"{_short_source(f)}: {_SENTENCE[f.check](f, ctx)} ({_actions(f)})"
+        f"{short_source(f)}: {_SENTENCE[f.check](f, ctx)} ({_actions(f)})"
         for f in tool_output.findings
         if _is_problematic(f)
     ]
@@ -294,16 +294,14 @@ def _think(decision: Decision, tool_output: ToolOutput) -> str:
     parts = []
     renal = tool_output.renal
     values = [
-        f"{n} {_approx(r)}"
-        for n, r in (("eGFR", renal.egfr), ("CrCl", renal.crcl))
-        if r
+        f"{n} {approx(r)}" for n, r in (("eGFR", renal.egfr), ("CrCl", renal.crcl)) if r
     ]
     if values:
         parts.append(", ".join(values) + ".")
     determining = [f for f in decision.determining_findings if _is_problematic(f)]
     shown = {d for f in determining for d in f.drugs}
     doses = [
-        f"{i.active_ingredient} {_range(i.daily_dose_mg)} mg/gün"
+        f"{i.active_ingredient} {range_text(i.daily_dose_mg)} mg/gün"
         for i in tool_output.drugs
         if i.daily_dose_mg and i.active_ingredient in shown
     ]
@@ -357,7 +355,7 @@ def decision_target(labeled: LabeledCase) -> str:
         f"[{LINE_RATIONALE}: {labeled.rationale_target}]",
     ]
     lab = "; ".join(
-        f"{f.test} {_num(f.value)} {f.unit} ({LAB_STATUS_TR[f.status]})"
+        f"{f.test} {num(f.value)} {f.unit} ({LAB_STATUS_TR[f.status]})"
         for f in labeled.tool_output.lab_flags
     )
     if lab:
