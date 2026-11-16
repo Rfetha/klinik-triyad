@@ -1,7 +1,7 @@
 """JSON belgelerini schemas/ altındaki şema dosyalarıyla doğrular (jsonschema, Draft 2020-12).
 
 Kullanım: uv run python -m rxlab.contracts.validate <şema adı> <dosya>...
-Şema adı: okuma, kub, kural_tablo, arac_cikti. Hata varsa çıkış kodu 1.
+Şema adı: schemas/ altındaki <ad>.schema.json dosyasının adı (reading, kub, table_meta, tool_output ...). Hata varsa çıkış kodu 1.
 """
 
 import json

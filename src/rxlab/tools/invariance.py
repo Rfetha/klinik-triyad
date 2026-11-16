@@ -32,8 +32,8 @@ def renal_ranges(reading: Reading) -> RenalRanges:
         if reading.creatinine is not None
         else None
     )
-    # Why: K68: birimi belirsiz kreatinin böbrek ölçüsünü bilinmiyor kılar. "kreatinin" da eksik
-    # sayılır: kural_engine yalnız bu adı ölçü ekseninin eksiği olarak tanır.
+    # Why: K68: birimi belirsiz kreatinin böbrek ölçüsünü bilinmiyor kılar. "creatinine" da eksik
+    # sayılır: rule_checks yalnız bu adı ölçü ekseninin eksiği olarak tanır.
     missing_measure = (
         ("creatinine", "creatinine_unit")
         if reading.creatinine is not None

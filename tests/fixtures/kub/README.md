@@ -1,8 +1,8 @@
 # KÜB fikstürü (kural tabanı DEĞİL)
 
-Test fikstürüdür; üretim kural tabanı Kart 1.7'den gelir. Tezdeki tablo değerleri örnektir (CLAUDE.md kural 3); gerçek değer yalnız pilot metinlerinden alındı. Üst veri tarihi 2026-08-25 (en yeni metformin KÜB'ü, `pilotlar/kub/data/manifest.json`).
+Test fikstürüdür; üretim kural tabanı Kart 1.7'den gelir. Tezdeki tablo değerleri örnektir (CLAUDE.md kural 3); gerçek değer yalnız pilot metinlerinden alındı. Üst veri tarihi 2026-08-25 (en yeni metformin KÜB'ü, `pilots/kub/data/manifest.json`).
 
-| Etken | Durum | Kaynak (pilotlar/kub/) | Bölüm / sayfa |
+| Etken | Durum | Kaynak (pilots/kub/) | Bölüm / sayfa |
 |---|---|---|---|
 | metformin | gerçek | data/altin.json metformin_342ded9d0e221b1e; txt/metformin_342ded9d0e221b1e.txt (Diaformin) | §4.2 sayfa 2 (satır 86), §4.3 |
 | gabapentin | gerçek | data/altin.json gabapentin_5d29ff6457f67300; txt/gabapentin_5d29ff6457f67300.txt (Gabateva) | §4.2 Tablo 2, sayfa 3 (satır 154-170); dipnot a sayfa 4 |

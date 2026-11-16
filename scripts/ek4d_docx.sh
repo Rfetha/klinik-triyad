@@ -5,7 +5,7 @@
 set -euo pipefail
 
 KOK="$(cd "$(dirname "$0")/.." && pwd)"
-SUT="$KOK/kaynak/sut"
+SUT="$KOK/sources/sut"
 ZIP="$SUT/2026.10.02-Degisiklik-Teblig-Islenmis-Guncel-2013-SUT.zip"
 GIRIS="2026.10.02-Değişiklik Tebliği İşlenmiş Güncel 2013 SUT/EK-4 LİSTELERİ/EK-4D HASTA KATILIM PAYINDAN MUAF İLAÇLAR LİSTESİ.doc"
 DOC_SHA256="3556730389fae138bb507b1bc7b8de008a6e8df470226e5f89d1385ee39aa9f4"

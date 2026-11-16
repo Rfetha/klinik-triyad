@@ -6,7 +6,7 @@ set -euo pipefail
 
 REPO="https://github.com/Tip-Atlasi-Projesi/ilaclardb"
 KISA_COMMIT="a039b1c"
-HEDEF="$(cd "$(dirname "$0")/.." && pwd)/kaynak/ilaclardb"
+HEDEF="$(cd "$(dirname "$0")/.." && pwd)/sources/ilaclardb"
 mkdir -p "$HEDEF"
 
 TMP="$(mktemp -d)"
