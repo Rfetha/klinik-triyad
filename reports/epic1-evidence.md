@@ -41,6 +41,25 @@ EK-4/D yapraklarını ATC'ye bağla: `rules/ek4d_atc.json`, `rules/ek4d_unmatche
 
 `parse_ozarda.py`: `rules/ozarda.json` (`61fe37b` `05ea32e`), 25/25 test, esas Table 6 s.1831, yaş kırılımı Table 5 s.1830, sürüm 2014-08-15; K, Na, ALT, AST, kreatinin PDF'le birebir (koordinatör ve bağımsız inceleme 25/25, 2026-11-13).
 
+### 1.1.h
+
+Sürüm `rules/eucast.json` `meta`: EUCAST Breakpoint Tables v16.1, `rule_version_date` 2026-06-24, `valid_until` boş (K46, K58, K95). Makineyle okunabilirlik openpyxl ile ölçüldü (K58-4). Poliklinikte sık 10 etken (K58-1) için kural sayısı (2026-11-16): satırlar `antibiogram_engine._PAGE` sayfasından, motorun türe özgü kapsam süzgeciyle (`scope` son ", " sonrası) sayıldı. Sütunlar `status` değerleridir: sayısal = MIC'i S/I/R'ye çeviren satır; IE = yetersiz kanıt; parantez ve not = motorun kategoriye çevirmediği satır; yok = "-" (o etken için sınır yok). Bir antibiyotiğin birden çok endikasyon satırı olabilir; bu yüzden "sayısal antibiyotik" sütunu tekil antibiyotik sayısıdır, "eşlemeli" sütunu bunların `eucast_name_mapping.json`'da (75 antibiyotik) olanlarıdır.
+
+| Etken | EUCAST sayfası | Satır | Sayısal | IE | Parantez | Not | Yok (-) | Sayısal antibiyotik | Eşlemeli |
+|---|---|---|---|---|---|---|---|---|---|
+| Escherichia coli | Enterobacterales | 96 | 55 | 2 | 6 | 4 | 29 | 44 | 44 |
+| Klebsiella pneumoniae | Enterobacterales | 85 | 45 | 2 | 6 | 3 | 29 | 35 | 35 |
+| Proteus mirabilis | Enterobacterales | 89 | 49 | 2 | 6 | 3 | 29 | 38 | 38 |
+| Enterococcus faecalis | Enterococcus | 91 | 15 | 7 | 1 | 14 | 54 | 14 | 14 |
+| Pseudomonas aeruginosa | Pseudomonas | 91 | 20 | 6 | 3 | 2 | 60 | 18 | 18 |
+| Staphylococcus aureus | Staphylococcus | 83 | 31 | 2 | 4 | 30 | 16 | 29 | 29 |
+| Streptococcus pyogenes | Streptococcus A,B,C,G | 78 | 21 | 8 | 0 | 25 | 24 | 21 | 21 |
+| Streptococcus pneumoniae | S.pneumoniae | 95 | 39 | 17 | 0 | 10 | 29 | 32 | 32 |
+| Haemophilus influenzae | H.influenzae | 92 | 32 | 19 | 0 | 9 | 32 | 28 | 28 |
+| Moraxella catarrhalis | M.catarrhalis | 86 | 24 | 19 | 0 | 5 | 38 | 23 | 23 |
+
+Tablonun tamamı 1.438 satır (567 sayısal). Tezde hedef sayı yok. `validate_rules`: 16 OK, 0 HATA, 3 ATLA (2026-11-16, `eucast.json` OK).
+
 ### 1.1.i
 
 `parse_eucast.py`: `rules/eucast.json` 1.438 kayıt (567 sayısal), `rules/eucast_name_mapping.json` 75 antibiyotik (`1388241` `e6be30a` `34420c2`, K58, K62); `test_sinif_elle_secilen_mic_beklenen_dondurur` 10/10; 7 kayıt PDF'le karşılaştırıldı, yeniden üretim bayt bayt aynı; beklenen doğal direnç `rules/expected_resistance_manual.json` 10 etken (`6110706`, K61, K62, kullanıcı onaylı).
