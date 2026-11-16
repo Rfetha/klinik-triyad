@@ -1,0 +1,897 @@
+{
+  "meta": {
+    "table": "sinif_etken",
+    "source": "Esas KÜB §4.5 sınıf ifadeleri + WHO ATC + FDA DDI tablosu; yazar onayı 2026-11-17 (K138); 59 sınıf, kaynağı olmayan 8 sınıf (QT uzatan, antikolinerjik, serotonerjik, nefrotoksik, kıvrım diüretikleri, SNRI, SSS depresanları, hepatotoksik) alınmadı",
+    "rule_version_date": "2026-11-17",
+    "valid_until": null
+  },
+  "drug_classes": {
+    "diuretikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C03"
+      ],
+      "source": "WHO ATC C03",
+      "aliases": [
+        "diuretik",
+        "diuretikleri",
+        "diuretiklerin",
+        "diuretiklerle",
+        "diuretiklerinin",
+        "diuretikleriyle",
+        "diuretiklere",
+        "diuretikle"
+      ]
+    },
+    "oral antikoagulanlar": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "B01AA",
+        "B01AE",
+        "B01AF"
+      ],
+      "source": "WHO ATC B01AA, B01AE, B01AF",
+      "aliases": [
+        "antikoagulanlar",
+        "antikoagulan",
+        "antikoagulanlarin",
+        "antikoagulanlarla",
+        "antikoagulanlari",
+        "antikoagulanlara",
+        "antikoagulanin",
+        "antikoagulani"
+      ]
+    },
+    "kortikosteroidler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "H02"
+      ],
+      "source": "WHO ATC H02",
+      "aliases": [
+        "kortikosteroid",
+        "glukokortikoidler",
+        "kortikosteroidlerin",
+        "kortikosteroidlerle",
+        "glukokortikoid",
+        "kortikosteroidlere",
+        "glukokortikoidlerin",
+        "kortikosteroidleri",
+        "kortikosteroidin",
+        "glukokortikoidlerle"
+      ]
+    },
+    "antibiyotikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "J01"
+      ],
+      "source": "WHO ATC J01",
+      "aliases": [
+        "antibiyotik",
+        "antibiyotikleri",
+        "antibiyotiklerle",
+        "antibiyotiklerin",
+        "antibiyotiklerde",
+        "antibiyotiklere",
+        "antibiyotiklerinin"
+      ]
+    },
+    "antidepresanlar": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N06A"
+      ],
+      "source": "WHO ATC N06A",
+      "aliases": [
+        "antidepresan",
+        "antidepresanlarin",
+        "antidepresanlarla"
+      ]
+    },
+    "cyp3a4 inhibitorleri": {
+      "ingredients": [
+        "aprepitant",
+        "diltiazem",
+        "eritromisin",
+        "flukonazol",
+        "imatinib",
+        "itrakonazol",
+        "ketokonazol",
+        "klaritromisin",
+        "krizotinib",
+        "posakonazol",
+        "ritonavir",
+        "seritinib",
+        "siprofloksasin",
+        "tucatinib",
+        "verapamil",
+        "vorikonazol"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP3A4 inhibitörleri",
+      "aliases": [
+        "cyp3a4 inhibitoru",
+        "cyp3a4 inhibitorlerinin",
+        "cyp3a inhibitoru",
+        "cyp3a inhibitorleri",
+        "cyp3a inhibitorudur",
+        "cyp3a4 inhibitorleriyle",
+        "cyp3a4 inhibitorudur",
+        "cyp3a4 inhibitorunun",
+        "cyp3a inhibitorleriyle",
+        "cyp3a inhibitorlerinin",
+        "cyp3a4 inhibitor",
+        "cyp3a4 5 inhibitoru",
+        "cyp 3a4 inhibitoru"
+      ]
+    },
+    "antihipertansifler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C02",
+        "C03",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "source": "WHO ATC C02, C03, C07, C08, C09",
+      "aliases": [
+        "antihipertansif",
+        "antihipertansiflerin",
+        "antihipertansiflerle"
+      ]
+    },
+    "nsaii": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "M01A"
+      ],
+      "source": "WHO ATC M01A",
+      "aliases": [
+        "nsai",
+        "nsaid",
+        "steroid olmayan antiinflamatuvar",
+        "nonsteroidal antiinflamatuar",
+        "non steroidal antiinflamatuar",
+        "nonsteroid antiinflamatuar",
+        "steroid olmayan antiinflamatuar",
+        "steroid olmayan anti",
+        "non steroid anti inflamatuar",
+        "non steroid antiinflamatuar",
+        "steroid olmayan antienflamatuvar",
+        "non steroidal anti inflamatuar"
+      ]
+    },
+    "statinler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C10AA"
+      ],
+      "source": "WHO ATC C10AA",
+      "aliases": [
+        "statin",
+        "statinin",
+        "hmg coa",
+        "statinlerin",
+        "statine",
+        "statinlerle",
+        "statinle",
+        "statini"
+      ]
+    },
+    "ade inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C09A",
+        "C09B"
+      ],
+      "source": "WHO ATC C09A, C09B",
+      "aliases": [
+        "anjiyotensin donusturucu enzim",
+        "ade inhibitorlerinin",
+        "ade inhibitoru",
+        "ace inhibitorleri",
+        "ade inhibitorleriyle",
+        "ade inhibitorunun",
+        "ade inhibitor",
+        "ade inhibitorune",
+        "ace inhibitorlerinin",
+        "ace inhibitoru",
+        "ade inhibitorlerinde",
+        "ace inhibitorleriyle"
+      ]
+    },
+    "trisiklik antidepresanlar": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N06AA"
+      ],
+      "source": "WHO ATC N06AA",
+      "aliases": [
+        "trisiklik antidepresanlarin",
+        "trisiklik antidepresan",
+        "trisiklik antidepresanlarla",
+        "trisiklik ve tetrasiklik antidepresanlar"
+      ]
+    },
+    "antidiyabetikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "A10"
+      ],
+      "source": "WHO ATC A10",
+      "aliases": [
+        "antidiyabetik",
+        "oral antidiyabetik",
+        "hipoglisemik ajanlar",
+        "oral antidiyabetikler",
+        "oral antidiyabetiklerin",
+        "hipoglisemik ajanlarin",
+        "hipoglisemik ajanlarla",
+        "oral antidiyabetiklerle",
+        "antidiyabetiklerin"
+      ]
+    },
+    "beta blokerler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C07"
+      ],
+      "source": "WHO ATC C07",
+      "aliases": [
+        "beta blokorler",
+        "beta blokorlerin",
+        "beta blokor",
+        "beta adrenerjik blokor",
+        "beta blokorlerle",
+        "beta blokorleri",
+        "beta adrenerjik antagonistler",
+        "beta adrenerjik antagonistlerin"
+      ]
+    },
+    "cyp3a4 indukleyicileri": {
+      "ingredients": [
+        "apalutamit",
+        "bosentan",
+        "dabrafenib",
+        "enzalutamid",
+        "etravirin",
+        "fenitoin",
+        "fenobarbital",
+        "karbamazepin",
+        "lorlatinib",
+        "primidon",
+        "rifampisin",
+        "sotorasib"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP3A4 indükleyicileri",
+      "aliases": [
+        "cyp3a4 indukleyicisi",
+        "cyp3a4 indukleyicilerinin",
+        "cyp3a4 indukleyiciler",
+        "cyp3a4 indukleyici",
+        "cyp3a indukleyicileri",
+        "cyp3a indukleyicisi",
+        "cyp3a indukleyicilerinin",
+        "cyp3a4 indukleyicilerin",
+        "cyp3a4 indukleyicileriyle",
+        "cyp3a4 indukleyicisinin",
+        "cyp3a4 indukleyicilerle",
+        "cyp3a4 5 indukleyicisi",
+        "cyp3a indukleyici",
+        "cyp3a4 indukleyicisidir"
+      ]
+    },
+    "antiepileptikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N03A"
+      ],
+      "source": "WHO ATC N03A",
+      "aliases": [
+        "antiepileptik",
+        "antikonvulsanlar",
+        "antikonvulsan",
+        "antikonvulsanlarin"
+      ]
+    },
+    "antiaritmikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C01B"
+      ],
+      "source": "WHO ATC C01B",
+      "aliases": [
+        "antiaritmik",
+        "antiaritmiklerin",
+        "anti aritmik",
+        "antiaritmikleri"
+      ]
+    },
+    "proteaz inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "J05AE"
+      ],
+      "source": "WHO ATC J05AE",
+      "aliases": [
+        "proteaz inhibitoru",
+        "proteaz inhibitorlerinin",
+        "proteaz inhibitorleriyle",
+        "proteaz inhibitorunun"
+      ]
+    },
+    "antiasitler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "A02A"
+      ],
+      "source": "WHO ATC A02A",
+      "aliases": [
+        "antiasit",
+        "antiasitlerle",
+        "antiasitlerin",
+        "antiasiti"
+      ]
+    },
+    "mao inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N06AF",
+        "N06AG",
+        "N04BD"
+      ],
+      "source": "WHO ATC N06AF, N06AG, N04BD",
+      "aliases": [
+        "monoamin oksidaz inhibitorleri",
+        "mao inhibitorlerinin",
+        "mao inhibitoru",
+        "mao inhibitorleriyle",
+        "mao b inhibitoru",
+        "mao a inhibitoru",
+        "monoamin oksidaz inhibitoru",
+        "monoamin oksidaz inhibitorleriyle",
+        "mao a inhibitorleri",
+        "mao inhibitorudur"
+      ]
+    },
+    "kinolonlar": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "J01M"
+      ],
+      "source": "WHO ATC J01M",
+      "aliases": [
+        "kinolon",
+        "kinolonlarin",
+        "kinolonlarla"
+      ]
+    },
+    "ssri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N06AB"
+      ],
+      "source": "WHO ATC N06AB",
+      "aliases": [
+        "selektif serotonin geri alim inhibitorleri",
+        "secici serotonin geri alim inhibitorleri",
+        "secici serotonin gerialim inhibitorleri",
+        "selektif serotonin gerialim inhibitorleri"
+      ]
+    },
+    "guclu cyp3a4 inhibitorleri": {
+      "ingredients": [
+        "itrakonazol",
+        "ketokonazol",
+        "klaritromisin",
+        "posakonazol",
+        "ritonavir",
+        "seritinib",
+        "tucatinib",
+        "vorikonazol"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; güçlü CYP3A4 inhibitörleri",
+      "aliases": [
+        "guclu bir cyp3a4 inhibitoru",
+        "guclu cyp3a4 inhibitorlerinin",
+        "guclu cyp3a4 inhibitoru",
+        "guclu bir cyp3a inhibitoru",
+        "guclu cyp3a4 inhibitorleriyle",
+        "guclu cyp3a inhibitorleri",
+        "guclu cyp3a inhibitoru",
+        "guclu cyp3a inhibitorlerinin",
+        "guclu cyp3a4 inhibitor",
+        "guclu bir cyp3a4 inhibitorunun",
+        "guclu bir cyp3a4 inhibitorudur"
+      ]
+    },
+    "kalsiyum kanal blokerleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C08"
+      ],
+      "source": "WHO ATC C08",
+      "aliases": [
+        "kalsiyum kanal blokorleri",
+        "kalsiyum antagonistleri",
+        "kalsiyum kanal blokorlerinin",
+        "kalsiyum kanal antagonistleri",
+        "kalsiyum kanal blokorleriyle",
+        "kalsiyum kanal blokoru",
+        "kalsiyum antagonistlerinin"
+      ]
+    },
+    "tiyazid diuretikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C03A",
+        "C03B"
+      ],
+      "source": "WHO ATC C03A, C03B",
+      "aliases": [
+        "tiyazid diuretikleri",
+        "tiyazid diuretiklerinin",
+        "tiazid diuretikleri",
+        "tiyazid diuretikleriyle",
+        "tiyazid diuretiklerin",
+        "tiyazid grubu diuretiklerin",
+        "tiyazid grubu diuretikler",
+        "tiazid diuretikler",
+        "tiazid grubu diuretikler",
+        "tiazid diuretiklerinin",
+        "tiyazid diuretik"
+      ]
+    },
+    "potasyum tutucu diuretikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C03D"
+      ],
+      "source": "WHO ATC C03D",
+      "aliases": [
+        "potasyum tutucu"
+      ]
+    },
+    "anjiyotensin ii reseptor blokerleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C09C",
+        "C09D"
+      ],
+      "source": "WHO ATC C09C, C09D",
+      "aliases": [
+        "anjiyotensin ii reseptor antagonistleri",
+        "anjiyotensin ii antagonistleri",
+        "anjiyotensin ii reseptor blokorleri",
+        "anjiyotensin ii reseptor antagonistlerinin",
+        "anjiyotensin ii reseptor antagonistleriyle",
+        "anjiyotensin reseptor antagonistleri",
+        "anjiyotensin ii antagonistlerinin",
+        "anjiyotensin reseptor blokorleri",
+        "anjiyotensin ii reseptor blokorlerinin"
+      ]
+    },
+    "proton pompasi inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "A02BC"
+      ],
+      "source": "WHO ATC A02BC",
+      "aliases": [
+        "proton pompa inhibitorleri",
+        "ppi",
+        "proton pompasi inhibitoru",
+        "proton pompa inhibitoru",
+        "proton pompa inhibitorunun"
+      ]
+    },
+    "opioidler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N02A"
+      ],
+      "source": "WHO ATC N02A",
+      "aliases": [
+        "opioid",
+        "opiatlar",
+        "opioidlerin",
+        "opioidlerle",
+        "opiat"
+      ]
+    },
+    "makrolid antibiyotikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "J01FA"
+      ],
+      "source": "WHO ATC J01FA",
+      "aliases": [
+        "makrolidler",
+        "makrolid",
+        "makrolidlerin"
+      ]
+    },
+    "k vitamini antagonistleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "B01AA"
+      ],
+      "source": "WHO ATC B01AA",
+      "aliases": [
+        "vitamin k antagonistleri",
+        "kumarinlerin antikoagulan",
+        "kumarin antikoagulanlarin",
+        "kumarin antikoagulanlar",
+        "kumarin antikoagulanlari",
+        "vitamin k antagonisti",
+        "k vitamini antagonisti",
+        "k vitamini antagonistleriyle",
+        "kumarin antikoagulani"
+      ]
+    },
+    "guclu cyp3a4 indukleyicileri": {
+      "ingredients": [
+        "apalutamit",
+        "enzalutamid",
+        "fenitoin",
+        "karbamazepin",
+        "rifampisin"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; güçlü CYP3A4 indükleyicileri",
+      "aliases": [
+        "guclu cyp3a4 indukleyicilerinin",
+        "guclu bir cyp3a4 indukleyicisi",
+        "guclu cyp3a4 indukleyicisi",
+        "guclu cyp3a4 indukleyici",
+        "guclu bir cyp3a indukleyicisi",
+        "guclu cyp3a indukleyicileri",
+        "guclu cyp3a4 indukleyicilerin",
+        "guclu cyp3a indukleyicilerinin"
+      ]
+    },
+    "aminoglikozidler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "J01G"
+      ],
+      "source": "WHO ATC J01G",
+      "aliases": [
+        "aminoglikozidlerle",
+        "aminoglikozid",
+        "aminoglikozidlerin"
+      ]
+    },
+    "benzodiazepinler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N05BA",
+        "N05CD",
+        "N03AE"
+      ],
+      "source": "WHO ATC N05BA, N05CD, N03AE",
+      "aliases": [
+        "benzodiazepinlerin",
+        "benzodiazepin",
+        "benzodiazepinlerle"
+      ]
+    },
+    "sulfonilureler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "A10BB"
+      ],
+      "source": "WHO ATC A10BB",
+      "aliases": [
+        "sulfonilure",
+        "sulfonilurelerin",
+        "sulfonilurenin",
+        "sulfonilurelerle",
+        "sulfonilureleri"
+      ]
+    },
+    "cox 2 inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "M01AH"
+      ],
+      "source": "WHO ATC M01AH",
+      "aliases": [
+        "siklooksijenaz 2"
+      ]
+    },
+    "h2 reseptor antagonistleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "A02BA"
+      ],
+      "source": "WHO ATC A02BA",
+      "aliases": [
+        "h2 antagonistleri",
+        "h2 blokorleri",
+        "h2 reseptor antagonisti",
+        "h2 antagonist",
+        "h2 reseptor blokorleri"
+      ]
+    },
+    "azol antifungaller": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "J02AB",
+        "J02AC"
+      ],
+      "source": "WHO ATC J02AB, J02AC",
+      "aliases": [
+        "azol grubu",
+        "azol antifungal",
+        "azol antifungalleri"
+      ]
+    },
+    "p gp inhibitorleri": {
+      "ingredients": [
+        "amiodaron",
+        "belumosudil",
+        "eritromisin",
+        "itrakonazol",
+        "ketokonazol",
+        "klaritromisin",
+        "lapatinib",
+        "propafenon",
+        "ranolazin",
+        "siklosporin",
+        "tucatinib",
+        "verapamil"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; P-gp inhibitörleri",
+      "aliases": [
+        "p gp inhibitoru",
+        "p glikoprotein inhibitorleri",
+        "p gp inhibitorlerinin",
+        "p gp inhibitorudur",
+        "p gp ve bcrp inhibitorleri",
+        "p gp ve bcrp inhibitoru",
+        "p glikoprotein inhibitoru"
+      ]
+    },
+    "sinif iii antiaritmikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C01BD"
+      ],
+      "source": "WHO ATC C01BD",
+      "aliases": [
+        "sinif iii antiaritmik"
+      ]
+    },
+    "cyp2d6 inhibitorleri": {
+      "ingredients": [
+        "abirateron",
+        "bupropiyon",
+        "duloksetin",
+        "fluoksetin",
+        "mirabegron",
+        "paroksetin",
+        "sinakalset",
+        "terbinafin"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP2D6 inhibitörleri",
+      "aliases": [
+        "cyp2d6 inhibitoru",
+        "cyp2d6 inhibitorudur",
+        "cyp2d6 inhibitorleriyle",
+        "cyp 2d6 inhibitoru"
+      ]
+    },
+    "sinif ia antiaritmikler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C01BA"
+      ],
+      "source": "WHO ATC C01BA",
+      "aliases": [
+        "sinif ia antiaritmik",
+        "sinif ia ve sinif iii antiaritmikler"
+      ]
+    },
+    "mtor inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "L04AH",
+        "L01EG"
+      ],
+      "source": "WHO ATC L04AH, L01EG",
+      "aliases": [
+        "mtor inhibitorlerinin",
+        "mtor inhibitorleriyle"
+      ]
+    },
+    "pde5 inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "G04BE"
+      ],
+      "source": "WHO ATC G04BE",
+      "aliases": [
+        "pde 5",
+        "pde5",
+        "fosfodiesteraz inhibitorleri"
+      ]
+    },
+    "fibratlar": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C10AB"
+      ],
+      "source": "WHO ATC C10AB",
+      "aliases": [
+        "fibrat",
+        "fibratlarla",
+        "fibratlarin"
+      ]
+    },
+    "cyp2c19 inhibitorleri": {
+      "ingredients": [
+        "flukonazol",
+        "fluoksetin",
+        "fluvoksamin",
+        "vorikonazol"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP2C19 inhibitörleri",
+      "aliases": [
+        "cyp2c19 inhibitoru"
+      ]
+    },
+    "cyp2c9 inhibitorleri": {
+      "ingredients": [
+        "amiodaron",
+        "flukonazol"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP2C9 inhibitörleri",
+      "aliases": [
+        "cyp2c9 inhibitoru"
+      ]
+    },
+    "alfa blokerler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "C02CA",
+        "G04CA"
+      ],
+      "source": "WHO ATC C02CA, G04CA",
+      "aliases": [
+        "alfa blokorler"
+      ]
+    },
+    "cyp1a2 inhibitorleri": {
+      "ingredients": [
+        "fluvoksamin",
+        "metoksalen",
+        "siprofloksasin",
+        "vemurafenib"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP1A2 inhibitörleri",
+      "aliases": [
+        "cyp1a2 inhibitoru",
+        "cyp1a2 inhibitorlerinin"
+      ]
+    },
+    "guclu cyp2d6 inhibitorleri": {
+      "ingredients": [
+        "bupropiyon",
+        "fluoksetin",
+        "paroksetin",
+        "terbinafin"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; güçlü CYP2D6 inhibitörleri",
+      "aliases": [
+        "guclu bir cyp2d6 inhibitoru"
+      ]
+    },
+    "dopamin agonistleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "N04BC"
+      ],
+      "source": "WHO ATC N04BC",
+      "aliases": [
+        "dopamin agonistlerinin"
+      ]
+    },
+    "noromuskuler blokerler": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "M03A"
+      ],
+      "source": "WHO ATC M03A",
+      "aliases": [
+        "noromuskuler blokorler",
+        "noromuskuler blokorlerin",
+        "noromuskuler blokor"
+      ]
+    },
+    "cyp2c8 inhibitorleri": {
+      "ingredients": [
+        "deferasiroks",
+        "gemfibrozil",
+        "klopidogrel",
+        "selperkatinib",
+        "teriflunomid"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP2C8 inhibitörleri",
+      "aliases": [
+        "cyp2c8 inhibitoru"
+      ]
+    },
+    "karbonik anhidraz inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "S01EC"
+      ],
+      "source": "WHO ATC S01EC",
+      "aliases": []
+    },
+    "5 ht3 antagonistleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "A04AA"
+      ],
+      "source": "WHO ATC A04AA",
+      "aliases": []
+    },
+    "cyp1a2 indukleyicileri": {
+      "ingredients": [
+        "fenitoin",
+        "rifampisin",
+        "teriflunomid"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; CYP1A2 indükleyicileri",
+      "aliases": [
+        "cyp1a2 indukleyicisi"
+      ]
+    },
+    "tirozin kinaz inhibitorleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "L01E"
+      ],
+      "source": "WHO ATC L01E",
+      "aliases": []
+    },
+    "guclu cyp1a2 inhibitorleri": {
+      "ingredients": [
+        "fluvoksamin"
+      ],
+      "atc_prefixes": [],
+      "source": "FDA DDI tablosu; güçlü CYP1A2 inhibitörleri",
+      "aliases": []
+    },
+    "h1 reseptor antagonistleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "R06A"
+      ],
+      "source": "WHO ATC R06A",
+      "aliases": []
+    },
+    "glp 1 agonistleri": {
+      "ingredients": [],
+      "atc_prefixes": [
+        "A10BJ"
+      ],
+      "source": "WHO ATC A10BJ",
+      "aliases": []
+    }
+  }
+}
