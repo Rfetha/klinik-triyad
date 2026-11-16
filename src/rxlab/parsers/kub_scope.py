@@ -30,8 +30,8 @@ FREQUENT_MIN_PRODUCTS = 12
 # Why: K123 (4): listeden 40 kök, tohum 42 (P10 kalıbı: önce sıralı, sonra örneklem).
 SAMPLE_SIZE = 40
 SAMPLE_SEED = 42
-# Why: K119: kapsam 2.772 = 1.699 sistemik kök + 1.073 kombinasyon; ayıklananlar DEVRET olmaz.
-SCOPE_TOTAL = 2772
+# Why: K119: kapsam 2.772 idi; K129/K130 kök ve yol düzeltmeleriyle 2.754 = 1.681 sistemik kök + 1.073 kombinasyon; ayıklananlar DEVRET olmaz.
+SCOPE_TOTAL = 2754
 # Why: K123 (2): "küçük molekül" ATC ile ayıklanır; bu 9 biyolojik grup koordinatör önerisidir.
 BIOLOGIC_ATC_PREFIXES = (
     "L01F",

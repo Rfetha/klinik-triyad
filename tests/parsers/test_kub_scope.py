@@ -3,9 +3,7 @@ import pytest
 from rxlab.parsers import kub_scope as s
 
 ATC_NULL_AFTER = 158
-FREQUENT_AFTER = (
-    257  # Why: 272 - 9 biyolojik - 6 invalid_root + 0 çakışma, 2026-11-16 ölçümü
-)
+FREQUENT_AFTER = 254  # Why: K129/K130 sonrası 264 sık kök - 9 biyolojik - invalid_root, 2026-11-16 ölçümü
 
 
 def _root(root, count, doc="d"):
@@ -228,8 +226,8 @@ HEDEF = s.KUB / "hedef.json"
 )
 def test_real_scope_regenerated_counts():
     scope = s.build_all()
-    assert len(scope["roots"]) + len(scope["combinations"]) == s.SCOPE_TOTAL == 2772
-    assert scope["frequent_before_exclusion"] == 272
+    assert len(scope["roots"]) + len(scope["combinations"]) == s.SCOPE_TOTAL == 2754
+    assert scope["frequent_before_exclusion"] == 264
     assert scope["frequent_count"] == FREQUENT_AFTER
     assert scope["atc_null_count"] == ATC_NULL_AFTER
 
