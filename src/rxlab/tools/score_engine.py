@@ -124,18 +124,14 @@ def _has_bled(
     vka = _has_atc(resolutions, (_VKA,))  # L yalnız VKA alanda (Table 10 dipnot b)
     candidates = {
         "age": _age_candidates(reading),
-        "kan_basinci_sbp": [0, 1]
-        if _var(reading, "ht")
-        else [0],  # H yalnız HT tanısında
+        "systolic_bp": [0, 1] if _var(reading, "ht") else [0],  # H yalnız HT tanısında
         "inr_ttr": [0, 1] if vka else [0],
-        "alkol": [0, 1],
+        "alcohol": [0, 1],
         "creatinine_unit": [0, 1] if renal_uncertain else [0],
     }
 
-    def point(age, kan_basinci_sbp, inr_ttr, alkol, creatinine_unit):
-        return (
-            constant + (age > 65) + kan_basinci_sbp + inr_ttr + alkol + creatinine_unit
-        )
+    def point(age, systolic_bp, inr_ttr, alcohol, creatinine_unit):
+        return constant + (age > 65) + systolic_bp + inr_ttr + alcohol + creatinine_unit
 
     def evaluate(**selection):
         return (

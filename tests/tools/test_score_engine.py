@@ -103,28 +103,28 @@ def test_score_has_bled_uncertain_ttr_and_alcohol_gives_missing_field_for_ask(
         make_reading(age=70, diagnosis=["AF"]), [VARFARIN]
     )  # E 1; L, alkol bilinmiyor
     assert set(b[0].action_set) == {FindingAction.NO_ISSUE, FindingAction.WARN}
-    assert set(b[0].missing_fields) == {"inr_ttr", "alkol"}
+    assert set(b[0].missing_fields) == {"inr_ttr", "alcohol"}
 
 
 def test_score_has_bled_labile_inr_not_tried_while_on_doac(make_reading):
     # L yalnız VKA'da (Table 10 dipnot b); E 1 + S 1 + alkol belirsiz → en çok 3 (alkol)
     _, b = score_findings(make_reading(age=70, diagnosis=["AF", "inme"]), [APIXABAN])
-    assert set(b[0].missing_fields) == {"alkol"}
+    assert set(b[0].missing_fields) == {"alcohol"}
 
 
 def test_score_has_bled_below_threshold_produces_no_finding(make_reading):
     scores, b = score_findings(
         make_reading(age=60, diagnosis=["AF"]), [APIXABAN, BELOC]
     )
-    assert b == [] or b[0].missing_fields == ["alkol"]
+    assert b == [] or b[0].missing_fields == ["alcohol"]
     assert scores[0].name == "HAS-BLED" and scores[0].value.lower == 0
 
 
 def test_score_has_bled_no_hypertension_sbp_not_tried(make_reading):
     _, b = score_findings(make_reading(age=70, diagnosis=["AF", "inme"]), [VARFARIN])
-    assert "kan_basinci_sbp" not in b[0].missing_fields  # E 1 + S 1 + L? + alkol?
+    assert "systolic_bp" not in b[0].missing_fields  # E 1 + S 1 + L? + alcohol?
     _, b = score_findings(make_reading(age=70, diagnosis=["AF", "HT"]), [VARFARIN])
-    assert "kan_basinci_sbp" in b[0].missing_fields
+    assert "systolic_bp" in b[0].missing_fields
 
 
 @pytest.mark.parametrize(
