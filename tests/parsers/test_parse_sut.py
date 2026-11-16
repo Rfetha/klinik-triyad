@@ -35,7 +35,7 @@ def test_read_row_without_space_after_number_becomes_node(tmp_path):
     t = _read(
         tmp_path, ["1.2.3.Levofloksasin", "4.7.10Benzatin penisilin", "1- Bu liste"]
     )
-    assert [(d.no, d.ad) for d in t.dugumler] == [
+    assert [(d.no, d.name) for d in t.nodes] == [
         ("1.2.3", "Levofloksasin"),
         ("4.7.10", "Benzatin penisilin"),
     ]
@@ -43,7 +43,7 @@ def test_read_row_without_space_after_number_becomes_node(tmp_path):
 
 def test_read_name_starting_with_digit_not_confused_with_number(tmp_path):
     t = _read(tmp_path, ["9.2.1. 6-Merkaptopürin", "1- Bu liste"])
-    assert (t.dugumler[0].no, t.dugumler[0].ad) == ("9.2.1", "6-Merkaptopürin")
+    assert (t.nodes[0].no, t.nodes[0].name) == ("9.2.1", "6-Merkaptopürin")
 
 
 def test_read_star_in_icd_parenthesis_not_counted(tmp_path):
@@ -51,18 +51,18 @@ def test_read_star_in_icd_parenthesis_not_counted(tmp_path):
         tmp_path,
         ["1. Ustekinumab (M07.0*, M07.3*)", "2. Nintedanib *", "1- Bu liste"],
     )
-    assert [d.yildiz for d in t.dugumler] == [False, True]
+    assert [d.star for d in t.nodes] == [False, True]
 
 
 def test_read_disease_and_leaf_get_icd_from_ancestor(tmp_path):
     t = _read(tmp_path, ["1. Tüberküloz (A15-A19)", "1.1. Morfozinamid", "1- Bu liste"])
-    ancestor, leaf = t.dugumler
-    assert (ancestor.yaprak, ancestor.hastalik, ancestor.icd) == (
+    ancestor, leaf = t.nodes
+    assert (ancestor.leaf, ancestor.disease, ancestor.icd) == (
         False,
         "1",
         ["A15-A19"],
     )
-    assert (leaf.yaprak, leaf.hastalik) == (True, "1")
+    assert (leaf.leaf, leaf.disease) == (True, "1")
 
 
 def test_read_k66_8_2_leaves_take_8_1_blood_diseases_icd_union(tmp_path):
@@ -80,14 +80,14 @@ def test_read_k66_8_2_leaves_take_8_1_blood_diseases_icd_union(tmp_path):
             "1- Bu liste",
         ],
     )
-    d = {x.no: x for x in t.dugumler}
+    d = {x.no: x for x in t.nodes}
     assert d["8.2"].icd == ["D60-D61", "D56", "D61"]
-    assert d["8.2.1"].hastalik == "8.2"
-    assert (d["8.2.2"].hastalik, d["8.2.2"].icd) == (
+    assert d["8.2.1"].disease == "8.2"
+    assert (d["8.2.2"].disease, d["8.2.2"].icd) == (
         "8.2.2",
         ["D50"],
     )  # kendi ICD'si korunur
-    assert d["8.1.1"].hastalik == "8.1.1"
+    assert d["8.1.1"].disease == "8.1.1"
 
 
 def test_read_k67_8_2_union_also_takes_icd_of_8_1_unnumbered_subheadings(tmp_path):
@@ -105,7 +105,7 @@ def test_read_k67_8_2_union_also_takes_icd_of_8_1_unnumbered_subheadings(tmp_pat
             "1- Bu liste",
         ],
     )
-    d = {x.no: x for x in t.dugumler}
+    d = {x.no: x for x in t.nodes}
     assert d["8.2"].icd == ["D61", "D70", "D80-D81"]
 
 
@@ -115,7 +115,7 @@ def test_read_icd_row_drops_flag_skips_empty_row(tmp_path):
         ["1- Bu liste"],
         [["A17.0†", "Tüberküloz menenjit (G01*)"], ["", ""], ["M34.0", "", "Skleroz"]],
     )
-    assert [(s.icd, s.ad) for s in t.satirlar] == [
+    assert [(s.icd, s.name) for s in t.rows] == [
         ("A17.0", "Tüberküloz menenjit (G01*)"),
         ("M34.0", "Skleroz"),
     ]
@@ -123,16 +123,16 @@ def test_read_icd_row_drops_flag_skips_empty_row(tmp_path):
 
 @real_data
 def test_read_real_ek4d_levofloxacin_and_moxifloxacin_nodes_present():
-    names = {d.ad for d in read(EK4D_DOCX, date(2026, 9, 5)).dugumler}
+    names = {d.name for d in read(EK4D_DOCX, date(2026, 9, 5)).nodes}
     assert {"Levofloksasin", "Moksifloksasin"} <= names
 
 
 @real_data
 def test_read_real_ek4d_numbers_unchanged():
     t = read(EK4D_DOCX, date(2026, 9, 5))
-    leaves = [d for d in t.dugumler if d.yaprak]
-    assert (len(t.satirlar), len(t.dugumler), len(leaves)) == (2535, 859, 708)
-    assert sum(d.yildiz for d in leaves) == 234
+    leaves = [d for d in t.nodes if d.leaf]
+    assert (len(t.rows), len(t.nodes), len(leaves)) == (2535, 859, 708)
+    assert sum(d.star for d in leaves) == 234
 
 
 @pytest.mark.parametrize(
@@ -163,20 +163,20 @@ def test_read_change_note_does_not_empty_name(tmp_path):
             "1- Bu liste",
         ],
     )
-    assert t.dugumler[0].ad == "Reçineler"
+    assert t.nodes[0].name == "Reçineler"
 
 
 def test_read_non_code_parenthesis_stays_in_icd_raw(tmp_path):
     t = _read(tmp_path, ["1. X (G30 ve alt kodlarında)", "1- Bu liste"])
-    assert (t.dugumler[0].icd, t.dugumler[0].icd_ham) == ([], ["G30 ve alt kodlarında"])
+    assert (t.nodes[0].icd, t.nodes[0].icd_raw) == ([], ["G30 ve alt kodlarında"])
 
 
 @real_data
 def test_read_real_ek4d_name_not_empty_icd_codes_valid():
     t = read(EK4D_DOCX, date(2026, 9, 5))
-    assert all(d.ad for d in t.dugumler)
-    assert sum(len(d.icd_ham) for d in t.dugumler) == 8
-    assert [s.icd_ham for s in t.satirlar if s.icd is None] == [
+    assert all(d.name for d in t.nodes)
+    assert sum(len(d.icd_raw) for d in t.nodes) == 8
+    assert [s.icd_raw for s in t.rows if s.icd is None] == [
         ["D13.5.1"],
         ["G12.1.2"],
         ["G12.1.3"],

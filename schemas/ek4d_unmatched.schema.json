@@ -2,22 +2,22 @@
   "$defs": {
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -27,14 +27,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -46,19 +46,19 @@
           "title": "No",
           "type": "string"
         },
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
-        "neden": {
-          "title": "Neden",
+        "reason": {
+          "title": "Reason",
           "type": "string"
         }
       },
       "required": [
         "no",
-        "ad",
-        "neden"
+        "name",
+        "reason"
       ],
       "title": "Unmatched",
       "type": "object"
@@ -66,20 +66,20 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "eslesmeyenler": {
+    "unmatched": {
       "items": {
         "$ref": "#/$defs/Unmatched"
       },
-      "title": "Eslesmeyenler",
+      "title": "Unmatched",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "eslesmeyenler"
+    "meta",
+    "unmatched"
   ],
   "title": "Ek4dUnmatchedTable",
   "type": "object"

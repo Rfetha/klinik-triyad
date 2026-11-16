@@ -25,16 +25,16 @@ def _status(
         return "ilac_degil", {}
     if u["atc"] in group_names:
         return "who_grup_kodu_gecerli", {}
-    if not u["etkenler"]:
+    if not u["ingredients"]:
         return "etken_yok", {}
-    if len(u["etkenler"]) > 1 or re.search(r"[/+;,]| ve ", u["etkenler"][0]):
+    if len(u["ingredients"]) > 1 or re.search(r"[/+;,]| ve ", u["ingredients"][0]):
         return "cok_etkenli", {}
     codes = {
         code: name
         for code, name in names.items()
         if code.startswith(u["atc"])
         and _single_ingredient(name)
-        and classify(u["etkenler"], name)[0] == "tutarli"
+        and classify(u["ingredients"], name)[0] == "tutarli"
     }
     return (
         "tek_kod" if len(codes) == 1 else "cok_kod" if codes else "eslesen_kod_yok"
@@ -47,19 +47,19 @@ def complete_atc(
     """`grup_adlari`: WHO'da 4./5. düzeyde sonlanan geçerli kod → grup adı (tamamlanması gerekmez)."""
     group_names = group_names or {}
     result = []
-    for u in identity["urunler"]:
+    for u in identity["products"]:
         if len(u["atc"]) == 7:
             continue
         status, codes = _status(u, names, group_names)
         result.append(
             AtcSuggestion(
-                barkod=u["barkod"],
-                ad=u["ad"],
+                barcode=u["barcode"],
+                name=u["name"],
                 atc=u["atc"],
-                etkenler=u["etkenler"],
-                durum=status,
-                kodlar=codes,
-                grup_adi=group_names.get(u["atc"], ""),
+                ingredients=u["ingredients"],
+                status=status,
+                codes=codes,
+                group_name=group_names.get(u["atc"], ""),
             )
         )
     return result

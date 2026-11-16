@@ -1,19 +1,19 @@
 {
-  "ilaclar": [
-    {"okunan_ad": "Glifor", "etken": "metformin", "atc": "A10BA02", "gunluk_doz_mg": {"alt": 2000, "ust": 2000}}
+  "drugs": [
+    {"read_name": "Glifor", "active_ingredient": "metformin", "atc": "A10BA02", "daily_dose_mg": {"lower": 2000, "upper": 2000}}
   ],
-  "bobrek": {"kreatinin_mg_dl": {"alt": 2.1, "ust": 2.1}, "egfr": {"alt": 25.2, "ust": 25.2}, "crcl": null},
-  "lab_isaretleri": [],
-  "skorlar": [],
-  "bulgular": [
+  "renal": {"creatinine_mg_dl": {"lower": 2.1, "upper": 2.1}, "egfr": {"lower": 25.2, "upper": 25.2}, "crcl": null},
+  "lab_flags": [],
+  "scores": [],
+  "findings": [
     {
-      "kontrol": "BOBREK", "ilaclar": ["metformin"], "kural": "eGFR < 30: KONTRENDIKASYON",
-      "kaynak": "KÜB §4.2", "eylem_kumesi": ["KONTRENDIKASYON"], "eksik_alanlar": [],
-      "deger": "eGFR 25,2 mL/dk/1,73 m² (CKD-EPI 2021)"
+      "check": "BOBREK", "drugs": ["metformin"], "rule": "eGFR < 30: KONTRENDIKASYON",
+      "source": "KÜB §4.2", "action_set": ["KONTRENDIKASYON"], "missing_fields": [],
+      "value": "eGFR 25,2 mL/dk/1,73 m² (CKD-EPI 2021)"
     }
   ],
-  "celiskiler": [],
-  "kural_surumleri": [
-    {"tablo": "KÜB", "kaynak": "schemas/examples/kub.metformin.json", "kural_surum_tarihi": "2026-08-25", "gecerlilik_son": null}
+  "conflicts": [],
+  "rule_versions": [
+    {"table": "KÜB", "source": "schemas/examples/kub.metformin.json", "rule_version_date": "2026-08-25", "valid_until": null}
   ]
 }

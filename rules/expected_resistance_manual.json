@@ -1,334 +1,334 @@
 {
- "ust": {
-  "tablo": "beklenen_direnc",
-  "kaynak": "EUCAST Expected Resistant Phenotypes v1.2, Ocak 2023; sources/eucast/KAYNAK.txt; elle tablo, kullanici onayli",
-  "kural_surum_tarihi": "2023-01-13",
-  "gecerlilik_son": null
+ "meta": {
+  "table": "beklenen_direnc",
+  "source": "EUCAST Expected Resistant Phenotypes v1.2, Ocak 2023; sources/eucast/KAYNAK.txt; elle tablo, kullanici onayli",
+  "rule_version_date": "2023-01-13",
+  "valid_until": null
  },
- "onay_tarihi": "2026-11-13",
- "etkenler": [
+ "approval_date": "2026-11-13",
+ "organisms": [
   {
-   "etken": "Escherichia coli",
-   "erp_tablo": "Table 1",
-   "erp_sayfa": 3,
-   "erp_satir": null,
-   "erp_satir_adi": null,
-   "erp_baglama": "satir_yok",
-   "ajanlar": [
+   "organism": "Escherichia coli",
+   "erp_table": "Table 1",
+   "erp_page": 3,
+   "erp_row": null,
+   "erp_row_name": null,
+   "erp_binding": "satir_yok",
+   "agents": [
     {
-     "ad": "Benzylpenicillin",
+     "name": "Benzylpenicillin",
      "atc": [
       "J01CE01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Glycopeptides",
+     "name": "Glycopeptides",
      "atc": [
       "J01XA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Lipoglycopeptides",
+     "name": "Lipoglycopeptides",
      "atc": [
       "J01XA03",
       "J01XA04",
       "J01XA05"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: telavancin, dalbavancin, oritavancin"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Macrolides",
+     "name": "Macrolides",
      "atc": [
       "J01FA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
+     "location": "tablo_basligi",
+     "footnote": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
     },
     {
-     "ad": "Lincosamides",
+     "name": "Lincosamides",
      "atc": [
       "J01FF"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Streptogramins",
+     "name": "Streptogramins",
      "atc": [
       "J01FG"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Rifampicin",
+     "name": "Rifampicin",
      "atc": [
       "J04AB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Oxazolidinones",
+     "name": "Oxazolidinones",
      "atc": [
       "J01XX08",
       "J01XX11"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: linezolid, tedizolid"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
   },
   {
-   "etken": "Klebsiella pneumoniae",
-   "erp_tablo": "Table 1",
-   "erp_sayfa": 3,
-   "erp_satir": "1.7",
-   "erp_satir_adi": "Klebsiella pneumoniae complex",
-   "erp_baglama": "dogrudan",
-   "ajanlar": [
+   "organism": "Klebsiella pneumoniae",
+   "erp_table": "Table 1",
+   "erp_page": 3,
+   "erp_row": "1.7",
+   "erp_row_name": "Klebsiella pneumoniae complex",
+   "erp_binding": "dogrudan",
+   "agents": [
     {
-     "ad": "Ampicillin/Amoxicillin",
+     "name": "Ampicillin/Amoxicillin",
      "atc": [
       "J01CA01",
       "J01CA04"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Ticarcillin",
+     "name": "Ticarcillin",
      "atc": [
       "J01CA13"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Benzylpenicillin",
+     "name": "Benzylpenicillin",
      "atc": [
       "J01CE01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Glycopeptides",
+     "name": "Glycopeptides",
      "atc": [
       "J01XA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Lipoglycopeptides",
+     "name": "Lipoglycopeptides",
      "atc": [
       "J01XA03",
       "J01XA04",
       "J01XA05"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: telavancin, dalbavancin, oritavancin"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Macrolides",
+     "name": "Macrolides",
      "atc": [
       "J01FA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
+     "location": "tablo_basligi",
+     "footnote": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
     },
     {
-     "ad": "Lincosamides",
+     "name": "Lincosamides",
      "atc": [
       "J01FF"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Streptogramins",
+     "name": "Streptogramins",
      "atc": [
       "J01FG"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Rifampicin",
+     "name": "Rifampicin",
      "atc": [
       "J04AB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Oxazolidinones",
+     "name": "Oxazolidinones",
      "atc": [
       "J01XX08",
       "J01XX11"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: linezolid, tedizolid"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
   },
   {
-   "etken": "Proteus mirabilis",
-   "erp_tablo": "Table 1",
-   "erp_sayfa": 3,
-   "erp_satir": "1.12",
-   "erp_satir_adi": "Proteus mirabilis",
-   "erp_baglama": "dogrudan",
-   "ajanlar": [
+   "organism": "Proteus mirabilis",
+   "erp_table": "Table 1",
+   "erp_page": 3,
+   "erp_row": "1.12",
+   "erp_row_name": "Proteus mirabilis",
+   "erp_binding": "dogrudan",
+   "agents": [
     {
-     "ad": "Tetracyclines",
+     "name": "Tetracyclines",
      "atc": [
       "J01AA"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Polymyxin B/Colistin",
+     "name": "Polymyxin B/Colistin",
      "atc": [
       "J01XB"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Nitrofurantoin",
+     "name": "Nitrofurantoin",
      "atc": [
       "J01XE01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Benzylpenicillin",
+     "name": "Benzylpenicillin",
      "atc": [
       "J01CE01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Glycopeptides",
+     "name": "Glycopeptides",
      "atc": [
       "J01XA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Lipoglycopeptides",
+     "name": "Lipoglycopeptides",
      "atc": [
       "J01XA03",
       "J01XA04",
       "J01XA05"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: telavancin, dalbavancin, oritavancin"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Macrolides",
+     "name": "Macrolides",
      "atc": [
       "J01FA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
+     "location": "tablo_basligi",
+     "footnote": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
     },
     {
-     "ad": "Lincosamides",
+     "name": "Lincosamides",
      "atc": [
       "J01FF"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Streptogramins",
+     "name": "Streptogramins",
      "atc": [
       "J01FG"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Rifampicin",
+     "name": "Rifampicin",
      "atc": [
       "J04AB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Oxazolidinones",
+     "name": "Oxazolidinones",
      "atc": [
       "J01XX08",
       "J01XX11"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: linezolid, tedizolid"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
   },
   {
-   "etken": "Enterococcus faecalis",
-   "erp_tablo": "Table 4",
-   "erp_sayfa": 7,
-   "erp_satir": "4.7",
-   "erp_satir_adi": "Enterococcus faecalis",
-   "erp_baglama": "dogrudan",
-   "ajanlar": [
+   "organism": "Enterococcus faecalis",
+   "erp_table": "Table 4",
+   "erp_page": 7,
+   "erp_row": "4.7",
+   "erp_row_name": "Enterococcus faecalis",
+   "erp_binding": "dogrudan",
+   "agents": [
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Ceftazidime",
+     "name": "Ceftazidime",
      "atc": [
       "J01DD02"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Cephalosporins (except ceftazidime)",
+     "name": "Cephalosporins (except ceftazidime)",
      "atc": [
       "J01DB",
       "J01DC",
@@ -336,553 +336,553 @@
       "J01DE",
       "J01DI"
      ],
-     "yer": "tur_satiri",
-     "dipnot": "ajan onerisi: ATC onekleri; ceftazidime ayri satir"
+     "location": "tur_satiri",
+     "footnote": "ajan onerisi: ATC onekleri; ceftazidime ayri satir"
     },
     {
-     "ad": "Aminoglycosides",
+     "name": "Aminoglycosides",
      "atc": [
       "J01G"
      ],
-     "yer": "tur_satiri",
-     "dipnot": "R1: dusuk duzey direnc (LLR); hucrede 'R' ve ERP Not 1"
+     "location": "tur_satiri",
+     "footnote": "R1: dusuk duzey direnc (LLR); hucrede 'R' ve ERP Not 1"
     },
     {
-     "ad": "Macrolides",
+     "name": "Macrolides",
      "atc": [
       "J01FA"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Clindamycin",
+     "name": "Clindamycin",
      "atc": [
       "J01FF01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Quinupristin-dalfopristin",
+     "name": "Quinupristin-dalfopristin",
      "atc": [
       "J01FG02"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Sulfonamides",
+     "name": "Sulfonamides",
      "atc": [
       "J01E"
      ],
-     "yer": "tur_satiri",
-     "dipnot": "ajan onerisi: J01E sulfonamid ve trimetoprim grubu; trimetoprim ayri belirtilmemis"
+     "location": "tur_satiri",
+     "footnote": "ajan onerisi: J01E sulfonamid ve trimetoprim grubu; trimetoprim ayri belirtilmemis"
     },
     {
-     "ad": "Aztreonam",
+     "name": "Aztreonam",
      "atc": [
       "J01DF01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Temocillin",
+     "name": "Temocillin",
      "atc": [
       "J01CA17"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Polymyxin B/Colistin",
+     "name": "Polymyxin B/Colistin",
      "atc": [
       "J01XB"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Nalidixic acid",
+     "name": "Nalidixic acid",
      "atc": [
       "J01MB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     }
    ]
   },
   {
-   "etken": "Pseudomonas aeruginosa",
-   "erp_tablo": "Table 2",
-   "erp_sayfa": 5,
-   "erp_satir": "2.7",
-   "erp_satir_adi": "Pseudomonas aeruginosa",
-   "erp_baglama": "dogrudan",
-   "ajanlar": [
+   "organism": "Pseudomonas aeruginosa",
+   "erp_table": "Table 2",
+   "erp_page": 5,
+   "erp_row": "2.7",
+   "erp_row_name": "Pseudomonas aeruginosa",
+   "erp_binding": "dogrudan",
+   "agents": [
     {
-     "ad": "Ampicillin/Amoxicillin",
+     "name": "Ampicillin/Amoxicillin",
      "atc": [
       "J01CA01",
       "J01CA04"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Amoxicillin-clavulanic acid",
+     "name": "Amoxicillin-clavulanic acid",
      "atc": [
       "J01CR02"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Ampicillin-sulbactam",
+     "name": "Ampicillin-sulbactam",
      "atc": [
       "J01CR01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Cefotaxime/Ceftriaxone",
+     "name": "Cefotaxime/Ceftriaxone",
      "atc": [
       "J01DD01",
       "J01DD04"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Ertapenem",
+     "name": "Ertapenem",
      "atc": [
       "J01DH03"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Chloramphenicol",
+     "name": "Chloramphenicol",
      "atc": [
       "J01BA01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Kanamycin, Neomycin",
+     "name": "Kanamycin, Neomycin",
      "atc": [
       "J01GB04",
       "J01GB05"
      ],
-     "yer": "tur_satiri",
-     "dipnot": "hucrede 'R' degil 'Note 5'; Not 5: kanamisin ve neomisine direncli (dusuk duzey APH(3')-IIb). Aminoglikozid sutunu genel R degil"
+     "location": "tur_satiri",
+     "footnote": "hucrede 'R' degil 'Note 5'; Not 5: kanamisin ve neomisine direncli (dusuk duzey APH(3')-IIb). Aminoglikozid sutunu genel R degil"
     },
     {
-     "ad": "Trimethoprim",
+     "name": "Trimethoprim",
      "atc": [
       "J01EA01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Tetracyclines",
+     "name": "Tetracyclines",
      "atc": [
       "J01AA"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Tigecycline",
+     "name": "Tigecycline",
      "atc": [
       "J01AA12"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Benzylpenicillin",
+     "name": "Benzylpenicillin",
      "atc": [
       "J01CE01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "First- and second-generation cephalosporins",
+     "name": "First- and second-generation cephalosporins",
      "atc": [
       "J01DB",
       "J01DC"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Glycopeptides",
+     "name": "Glycopeptides",
      "atc": [
       "J01XA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Lipoglycopeptides",
+     "name": "Lipoglycopeptides",
      "atc": [
       "J01XA03",
       "J01XA04",
       "J01XA05"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: telavancin, dalbavancin, oritavancin"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Macrolides",
+     "name": "Macrolides",
      "atc": [
       "J01FA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Lincosamides",
+     "name": "Lincosamides",
      "atc": [
       "J01FF"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Streptogramins",
+     "name": "Streptogramins",
      "atc": [
       "J01FG"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Rifampicin",
+     "name": "Rifampicin",
      "atc": [
       "J04AB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Oxazolidinones",
+     "name": "Oxazolidinones",
      "atc": [
       "J01XX08",
       "J01XX11"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: linezolid, tedizolid"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
   },
   {
-   "etken": "Staphylococcus aureus",
-   "erp_tablo": "Table 4",
-   "erp_sayfa": 7,
-   "erp_satir": "4.5",
-   "erp_satir_adi": "Other coagulase-negative staphylococci and S. aureus",
-   "erp_baglama": "dogrudan",
-   "ajanlar": [
+   "organism": "Staphylococcus aureus",
+   "erp_table": "Table 4",
+   "erp_page": 7,
+   "erp_row": "4.5",
+   "erp_row_name": "Other coagulase-negative staphylococci and S. aureus",
+   "erp_binding": "dogrudan",
+   "agents": [
     {
-     "ad": "Ceftazidime",
+     "name": "Ceftazidime",
      "atc": [
       "J01DD02"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Aztreonam",
+     "name": "Aztreonam",
      "atc": [
       "J01DF01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Temocillin",
+     "name": "Temocillin",
      "atc": [
       "J01CA17"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Polymyxin B/Colistin",
+     "name": "Polymyxin B/Colistin",
      "atc": [
       "J01XB"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Nalidixic acid",
+     "name": "Nalidixic acid",
      "atc": [
       "J01MB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     }
    ]
   },
   {
-   "etken": "Streptococcus pyogenes",
-   "erp_tablo": "Table 4",
-   "erp_sayfa": 7,
-   "erp_satir": "4.6",
-   "erp_satir_adi": "Streptococcus spp.",
-   "erp_baglama": "cins_satirindan_yorum",
-   "ajanlar": [
+   "organism": "Streptococcus pyogenes",
+   "erp_table": "Table 4",
+   "erp_page": 7,
+   "erp_row": "4.6",
+   "erp_row_name": "Streptococcus spp.",
+   "erp_binding": "cins_satirindan_yorum",
+   "agents": [
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Ceftazidime",
+     "name": "Ceftazidime",
      "atc": [
       "J01DD02"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Aminoglycosides",
+     "name": "Aminoglycosides",
      "atc": [
       "J01G"
      ],
-     "yer": "tur_satiri",
-     "dipnot": "R1: dusuk duzey direnc (LLR)"
+     "location": "tur_satiri",
+     "footnote": "R1: dusuk duzey direnc (LLR)"
     },
     {
-     "ad": "Aztreonam",
+     "name": "Aztreonam",
      "atc": [
       "J01DF01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Temocillin",
+     "name": "Temocillin",
      "atc": [
       "J01CA17"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Polymyxin B/Colistin",
+     "name": "Polymyxin B/Colistin",
      "atc": [
       "J01XB"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Nalidixic acid",
+     "name": "Nalidixic acid",
      "atc": [
       "J01MB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     }
    ]
   },
   {
-   "etken": "Streptococcus pneumoniae",
-   "erp_tablo": "Table 4",
-   "erp_sayfa": 7,
-   "erp_satir": "4.6",
-   "erp_satir_adi": "Streptococcus spp.",
-   "erp_baglama": "cins_satirindan_yorum",
-   "ajanlar": [
+   "organism": "Streptococcus pneumoniae",
+   "erp_table": "Table 4",
+   "erp_page": 7,
+   "erp_row": "4.6",
+   "erp_row_name": "Streptococcus spp.",
+   "erp_binding": "cins_satirindan_yorum",
+   "agents": [
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Ceftazidime",
+     "name": "Ceftazidime",
      "atc": [
       "J01DD02"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Aminoglycosides",
+     "name": "Aminoglycosides",
      "atc": [
       "J01G"
      ],
-     "yer": "tur_satiri",
-     "dipnot": "R1: dusuk duzey direnc (LLR)"
+     "location": "tur_satiri",
+     "footnote": "R1: dusuk duzey direnc (LLR)"
     },
     {
-     "ad": "Aztreonam",
+     "name": "Aztreonam",
      "atc": [
       "J01DF01"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Temocillin",
+     "name": "Temocillin",
      "atc": [
       "J01CA17"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Polymyxin B/Colistin",
+     "name": "Polymyxin B/Colistin",
      "atc": [
       "J01XB"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Nalidixic acid",
+     "name": "Nalidixic acid",
      "atc": [
       "J01MB02"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     }
    ]
   },
   {
-   "etken": "Haemophilus influenzae",
-   "erp_tablo": "Table 3",
-   "erp_sayfa": 6,
-   "erp_satir": "3.1",
-   "erp_satir_adi": "Haemophilus influenzae",
-   "erp_baglama": "dogrudan",
-   "ajanlar": [
+   "organism": "Haemophilus influenzae",
+   "erp_table": "Table 3",
+   "erp_page": 6,
+   "erp_row": "3.1",
+   "erp_row_name": "Haemophilus influenzae",
+   "erp_binding": "dogrudan",
+   "agents": [
     {
-     "ad": "Fusidic acid",
+     "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Streptogramins",
+     "name": "Streptogramins",
      "atc": [
       "J01FG"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Glycopeptides",
+     "name": "Glycopeptides",
      "atc": [
       "J01XA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Lipoglycopeptides",
+     "name": "Lipoglycopeptides",
      "atc": [
       "J01XA03",
       "J01XA04",
       "J01XA05"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: telavancin, dalbavancin, oritavancin"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
-     "ad": "Lincosamides",
+     "name": "Lincosamides",
      "atc": [
       "J01FF"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Oxazolidinones",
+     "name": "Oxazolidinones",
      "atc": [
       "J01XX08",
       "J01XX11"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: linezolid, tedizolid"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
   },
   {
-   "etken": "Moraxella catarrhalis",
-   "erp_tablo": "Table 3",
-   "erp_sayfa": 6,
-   "erp_satir": "3.2",
-   "erp_satir_adi": "Moraxella catarrhalis",
-   "erp_baglama": "dogrudan",
-   "ajanlar": [
+   "organism": "Moraxella catarrhalis",
+   "erp_table": "Table 3",
+   "erp_page": 6,
+   "erp_row": "3.2",
+   "erp_row_name": "Moraxella catarrhalis",
+   "erp_binding": "dogrudan",
+   "agents": [
     {
-     "ad": "Trimethoprim",
+     "name": "Trimethoprim",
      "atc": [
       "J01EA01"
      ],
-     "yer": "tur_satiri",
-     "dipnot": null
+     "location": "tur_satiri",
+     "footnote": null
     },
     {
-     "ad": "Glycopeptides",
+     "name": "Glycopeptides",
      "atc": [
       "J01XA"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Lipoglycopeptides",
+     "name": "Lipoglycopeptides",
      "atc": [
       "J01XA03",
       "J01XA04",
       "J01XA05"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: telavancin, dalbavancin, oritavancin"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
-     "ad": "Lincosamides",
+     "name": "Lincosamides",
      "atc": [
       "J01FF"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": null
+     "location": "tablo_basligi",
+     "footnote": null
     },
     {
-     "ad": "Oxazolidinones",
+     "name": "Oxazolidinones",
      "atc": [
       "J01XX08",
       "J01XX11"
      ],
-     "yer": "tablo_basligi",
-     "dipnot": "ajan onerisi: linezolid, tedizolid"
+     "location": "tablo_basligi",
+     "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
   }

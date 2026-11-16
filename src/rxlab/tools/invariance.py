@@ -14,10 +14,10 @@ Endpoints = tuple[float, float]
 class RenalRanges:
     """egfr ve crcl: cinsiyet adayı başına bir aralık (K ve E kopuk olabilir). eksik: Okuma alan adları."""
 
-    kreatinin_mg_dl: Endpoints | None
+    creatinine_mg_dl: Endpoints | None
     egfr: tuple[Endpoints, ...]
     crcl: tuple[Endpoints, ...]
-    eksik: tuple[str, ...]
+    missing: tuple[str, ...]
 
 
 def _endpoints(values) -> Endpoints:
@@ -28,22 +28,22 @@ def _endpoints(values) -> Endpoints:
 def renal_ranges(reading: Reading) -> RenalRanges:
     """Hesaplanan ölçü yazılı eGFR'ye üstündür (K9). Formüller yaş ve kiloda monoton: uçlar yeter (§3.3)."""
     scr = (
-        creatinine_mg_dl(reading.kreatinin, reading.kreatinin_birim)
-        if reading.kreatinin is not None
+        creatinine_mg_dl(reading.creatinine, reading.creatinine_unit)
+        if reading.creatinine is not None
         else None
     )
     # Why: K68: birimi belirsiz kreatinin böbrek ölçüsünü bilinmiyor kılar. "kreatinin" da eksik
     # sayılır: kural_engine yalnız bu adı ölçü ekseninin eksiği olarak tanır.
     missing_measure = (
-        ("kreatinin", "kreatinin_birim")
-        if reading.kreatinin is not None
-        else ("kreatinin",)
+        ("creatinine", "creatinine_unit")
+        if reading.creatinine is not None
+        else ("creatinine",)
     )
     if scr is not None:
-        ages = (reading.yas,) if reading.yas is not None else AGE_ENDPOINTS
-        sexes = (reading.cinsiyet,) if reading.cinsiyet else ("K", "E")
+        ages = (reading.age,) if reading.age is not None else AGE_ENDPOINTS
+        sexes = (reading.sex,) if reading.sex else ("K", "E")
         weights = (
-            (reading.kilo_kg,) if reading.kilo_kg is not None else WEIGHT_ENDPOINTS
+            (reading.weight_kg,) if reading.weight_kg is not None else WEIGHT_ENDPOINTS
         )
         egfr = tuple(_endpoints(ckd_epi_2021(scr, y, c) for y in ages) for c in sexes)
         crcl = tuple(
@@ -53,17 +53,17 @@ def renal_ranges(reading: Reading) -> RenalRanges:
         missing = tuple(
             name
             for name, known in (
-                ("yas", reading.yas),
-                ("cinsiyet", reading.cinsiyet),
-                ("kilo_kg", reading.kilo_kg),
+                ("age", reading.age),
+                ("sex", reading.sex),
+                ("weight_kg", reading.weight_kg),
             )
             if known is None
         )
         return RenalRanges((scr, scr), egfr, crcl, missing)
-    if reading.egfr_yazili is not None:
-        written = (reading.egfr_yazili, reading.egfr_yazili)
+    if reading.egfr_stated is not None:
+        written = (reading.egfr_stated, reading.egfr_stated)
         return RenalRanges(None, (written,), (MEASURE_RANGE,), missing_measure)
-    if reading.bobrek_normal_yazili:
+    if reading.renal_normal_stated:
         return RenalRanges(
             None, ((60.0, 120.0),), (MEASURE_RANGE,), missing_measure
         )  # K21, K63
@@ -71,14 +71,14 @@ def renal_ranges(reading: Reading) -> RenalRanges:
 
 
 def _union(ranges: tuple[Endpoints, ...]) -> Range:
-    return Range(alt=min(a for a, _ in ranges), ust=max(u for _, u in ranges))
+    return Range(lower=min(a for a, _ in ranges), upper=max(u for _, u in ranges))
 
 
 def renal_measurement(a: RenalRanges) -> RenalMeasurement:
     """Çıktı gösterimi: cinsiyet aralıklarının birleşimi (boşluk dahil); karar kümesi bunu kullanmaz."""
     return RenalMeasurement(
-        kreatinin_mg_dl=Range(alt=a.kreatinin_mg_dl[0], ust=a.kreatinin_mg_dl[1])
-        if a.kreatinin_mg_dl
+        creatinine_mg_dl=Range(lower=a.creatinine_mg_dl[0], upper=a.creatinine_mg_dl[1])
+        if a.creatinine_mg_dl
         else None,
         egfr=_union(a.egfr),
         crcl=_union(a.crcl),

@@ -10,31 +10,31 @@ from rxlab.contracts.table_meta import TableMeta
 class ResistanceAgent(Contract):
     """ad PDF'teki yazılışla; atc WHO ile doğrulanmış önek ya da kod.
 
-    yer: tur_satiri = türün kendi satırında "R"; tablo_basligi = tablo başlığındaki toplu cümle
+    location: tur_satiri = türün kendi satırında "R"; tablo_basligi = tablo başlığındaki toplu cümle
     (o tablodaki bütün türler için geçerli).
     """
 
-    ad: str
+    name: str
     atc: list[str]
-    yer: Literal["tur_satiri", "tablo_basligi"]
-    dipnot: str | None
+    location: Literal["tur_satiri", "tablo_basligi"]
+    footnote: str | None
 
 
 class OrganismResistance(Contract):
-    """erp_baglama: dogrudan = satır türü adıyla anar; cins_satirindan_yorum = tür cins satırına
+    """erp_binding: dogrudan = satır türü adıyla anar; cins_satirindan_yorum = tür cins satırına
     bağlandı, PDF türün cinse dahil olduğunu yazmıyor (K61); satir_yok = yalnız tablo başlığı.
     """
 
-    etken: str
-    erp_tablo: str
-    erp_sayfa: int  # PDF sayfa numarası
-    erp_satir: str | None
-    erp_satir_adi: str | None
-    erp_baglama: Literal["dogrudan", "cins_satirindan_yorum", "satir_yok"]
-    ajanlar: list[ResistanceAgent]
+    organism: str
+    erp_table: str
+    erp_page: int  # PDF sayfa numarası
+    erp_row: str | None
+    erp_row_name: str | None
+    erp_binding: Literal["dogrudan", "cins_satirindan_yorum", "satir_yok"]
+    agents: list[ResistanceAgent]
 
 
 class ExpectedResistanceTable(Contract):
-    ust: TableMeta
-    onay_tarihi: date  # kullanıcı onayı (K61)
-    etkenler: list[OrganismResistance]
+    meta: TableMeta
+    approval_date: date  # kullanıcı onayı (K61)
+    organisms: list[OrganismResistance]

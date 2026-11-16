@@ -2,9 +2,9 @@
   "$defs": {
     "Band": {
       "additionalProperties": false,
-      "description": "Yarı açık ölçü aralığı [alt, ust) ve o aralıktaki eylem; None sınırsız demektir.",
+      "description": "Yarı açık ölçü aralığı [lower, upper) ve o aralıktaki eylem; None sınırsız demektir.",
       "properties": {
-        "alt": {
+        "lower": {
           "anyOf": [
             {
               "type": "number"
@@ -13,9 +13,9 @@
               "type": "null"
             }
           ],
-          "title": "Alt"
+          "title": "Lower"
         },
-        "ust": {
+        "upper": {
           "anyOf": [
             {
               "type": "number"
@@ -24,9 +24,9 @@
               "type": "null"
             }
           ],
-          "title": "Ust"
+          "title": "Upper"
         },
-        "eylem": {
+        "action": {
           "enum": [
             "KONTRENDIKASYON",
             "DOZ_SINIRI",
@@ -34,10 +34,10 @@
             "UYGUN",
             "VERI_SINIRLI"
           ],
-          "title": "Eylem",
+          "title": "Action",
           "type": "string"
         },
-        "maks_mg_gun": {
+        "max_mg_per_day": {
           "anyOf": [
             {
               "type": "number"
@@ -47,43 +47,43 @@
             }
           ],
           "default": null,
-          "title": "Maks Mg Gun"
+          "title": "Max Mg Per Day"
         }
       },
       "required": [
-        "alt",
-        "ust",
-        "eylem"
+        "lower",
+        "upper",
+        "action"
       ],
       "title": "Band",
       "type": "object"
     },
     "InteractionRule": {
       "additionalProperties": false,
-      "description": "ile: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35).",
+      "description": "partner: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35).",
       "properties": {
-        "ile": {
-          "title": "Ile",
+        "partner": {
+          "title": "Partner",
           "type": "string"
         },
-        "eylem": {
+        "action": {
           "enum": [
             "KONTRENDIKASYON",
             "DOZ_SINIRI",
             "UYAR"
           ],
-          "title": "Eylem",
+          "title": "Action",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         }
       },
       "required": [
-        "ile",
-        "eylem",
-        "kaynak"
+        "partner",
+        "action",
+        "source"
       ],
       "title": "InteractionRule",
       "type": "object"
@@ -91,11 +91,11 @@
     "KubRule": {
       "additionalProperties": false,
       "properties": {
-        "etken": {
-          "title": "Etken",
+        "active_ingredient": {
+          "title": "Active Ingredient",
           "type": "string"
         },
-        "kub_tarih": {
+        "kub_date": {
           "anyOf": [
             {
               "format": "date",
@@ -105,9 +105,9 @@
               "type": "null"
             }
           ],
-          "title": "Kub Tarih"
+          "title": "Kub Date"
         },
-        "olcu": {
+        "measure": {
           "anyOf": [
             {
               "$ref": "#/$defs/RenalMeasure"
@@ -117,14 +117,14 @@
             }
           ]
         },
-        "bantlar": {
+        "bands": {
           "items": {
             "$ref": "#/$defs/Band"
           },
-          "title": "Bantlar",
+          "title": "Bands",
           "type": "array"
         },
-        "normal_maks_mg_gun": {
+        "normal_max_mg_per_day": {
           "anyOf": [
             {
               "type": "number"
@@ -133,9 +133,9 @@
               "type": "null"
             }
           ],
-          "title": "Normal Maks Mg Gun"
+          "title": "Normal Max Mg Per Day"
         },
-        "endikasyon": {
+        "indication": {
           "anyOf": [
             {
               "items": {
@@ -147,9 +147,9 @@
               "type": "null"
             }
           ],
-          "title": "Endikasyon"
+          "title": "Indication"
         },
-        "kosul": {
+        "condition": {
           "anyOf": [
             {
               "type": "string"
@@ -158,7 +158,7 @@
               "type": "null"
             }
           ],
-          "title": "Kosul"
+          "title": "Condition"
         },
         "lab": {
           "items": {
@@ -167,7 +167,7 @@
           "title": "Lab",
           "type": "array"
         },
-        "gebelik": {
+        "pregnancy": {
           "anyOf": [
             {
               "enum": [
@@ -180,57 +180,57 @@
               "type": "null"
             }
           ],
-          "title": "Gebelik"
+          "title": "Pregnancy"
         },
-        "asiri_duyarlilik": {
+        "hypersensitivity": {
           "items": {
             "type": "string"
           },
-          "title": "Asiri Duyarlilik",
+          "title": "Hypersensitivity",
           "type": "array"
         },
-        "etkilesim": {
+        "interactions": {
           "items": {
             "$ref": "#/$defs/InteractionRule"
           },
-          "title": "Etkilesim",
+          "title": "Interactions",
           "type": "array"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "cakisma": {
+        "conflicts": {
           "items": {
             "type": "string"
           },
-          "title": "Cakisma",
+          "title": "Conflicts",
           "type": "array"
         }
       },
       "required": [
-        "etken",
-        "kub_tarih",
-        "olcu",
-        "bantlar",
-        "normal_maks_mg_gun",
-        "endikasyon",
-        "kosul",
+        "active_ingredient",
+        "kub_date",
+        "measure",
+        "bands",
+        "normal_max_mg_per_day",
+        "indication",
+        "condition",
         "lab",
-        "gebelik",
-        "asiri_duyarlilik",
-        "etkilesim",
-        "kaynak",
-        "cakisma"
+        "pregnancy",
+        "hypersensitivity",
+        "interactions",
+        "source",
+        "conflicts"
       ],
       "title": "KubRule",
       "type": "object"
     },
     "LabRule": {
       "additionalProperties": false,
-      "description": "KÜB'deki sayısal lab koşulu (K38); usn_kati ise sınırlar ÜSN katıdır (ör. ALT > 3 × ÜSN).",
+      "description": "KÜB'deki sayısal lab koşulu (K38); uln_multiple ise sınırlar ÜSN katıdır (ör. ALT > 3 × ÜSN).",
       "properties": {
-        "alt": {
+        "lower": {
           "anyOf": [
             {
               "type": "number"
@@ -239,9 +239,9 @@
               "type": "null"
             }
           ],
-          "title": "Alt"
+          "title": "Lower"
         },
-        "ust": {
+        "upper": {
           "anyOf": [
             {
               "type": "number"
@@ -250,9 +250,9 @@
               "type": "null"
             }
           ],
-          "title": "Ust"
+          "title": "Upper"
         },
-        "eylem": {
+        "action": {
           "enum": [
             "KONTRENDIKASYON",
             "DOZ_SINIRI",
@@ -260,10 +260,10 @@
             "UYGUN",
             "VERI_SINIRLI"
           ],
-          "title": "Eylem",
+          "title": "Action",
           "type": "string"
         },
-        "maks_mg_gun": {
+        "max_mg_per_day": {
           "anyOf": [
             {
               "type": "number"
@@ -273,23 +273,23 @@
             }
           ],
           "default": null,
-          "title": "Maks Mg Gun"
+          "title": "Max Mg Per Day"
         },
-        "olcu": {
-          "title": "Olcu",
+        "measure": {
+          "title": "Measure",
           "type": "string"
         },
-        "usn_kati": {
+        "uln_multiple": {
           "default": false,
-          "title": "Usn Kati",
+          "title": "Uln Multiple",
           "type": "boolean"
         }
       },
       "required": [
-        "alt",
-        "ust",
-        "eylem",
-        "olcu"
+        "lower",
+        "upper",
+        "action",
+        "measure"
       ],
       "title": "LabRule",
       "type": "object"
@@ -306,22 +306,22 @@
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -331,14 +331,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -347,20 +347,20 @@
   "additionalProperties": false,
   "description": "Bir KÜB kural dosyası: üst veri + etken başına bir kural (en güncel KÜB esas, K8).",
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "kurallar": {
+    "rules": {
       "items": {
         "$ref": "#/$defs/KubRule"
       },
-      "title": "Kurallar",
+      "title": "Rules",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "kurallar"
+    "meta",
+    "rules"
   ],
   "title": "KubTable",
   "type": "object"

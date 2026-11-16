@@ -74,7 +74,7 @@ def wilson(k: int, n: int) -> tuple[float, float]:
 
 
 def _candidate(product: dict) -> str:
-    name = " ".join(product["ad"].split())
+    name = " ".join(product["name"].split())
     reasons = [CANDIDATE_ATC[product["atc"]]] if product["atc"] in CANDIDATE_ATC else []
     reasons += [f"tek tek sayılan ({o})" for o in CANDIDATE_NAME if name.startswith(o)]
     return "; ".join(reasons)
@@ -85,7 +85,7 @@ def generate() -> dict:
         Path("rules/archive/drug_ilaclardb_raw.json").read_text(encoding="utf-8")
     )
     who = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))
-    names = who["adlar"]
+    names = who["names"]
     items = json.loads(
         Path("sources/kub/titck_liste/liste.json").read_text(encoding="utf-8")
     )["data"]
@@ -100,32 +100,32 @@ def generate() -> dict:
     )
     consistent = 0
     universe = []
-    for u in identity["urunler"]:
-        if not u["etkenler"] or len(u["atc"]) != 7 or u["atc"] not in names:
+    for u in identity["products"]:
+        if not u["ingredients"] or len(u["atc"]) != 7 or u["atc"] not in names:
             continue
-        titck, step = _titck_ingredients(u["ad"], index)
-        sinif, _, kanit = verdict(
-            u["etkenler"], names[u["atc"]], titck, step, dictionary
+        titck, step = _titck_ingredients(u["name"], index)
+        consistency_class, _, evidence = verdict(
+            u["ingredients"], names[u["atc"]], titck, step, dictionary
         )
-        if sinif != "tutarli":
+        if consistency_class != "tutarli":
             continue
         consistent += 1
-        k = kub.evidence(u["ad"], u["etkenler"], index)
-        if k.durum != "ulasilamadi":
-            universe.append((u, kanit, k))
-    universe.sort(key=lambda x: x[0]["barkod"])
+        k = kub.evidence(u["name"], u["ingredients"], index)
+        if k.status != "ulasilamadi":
+            universe.append((u, evidence, k))
+    universe.sort(key=lambda x: x[0]["barcode"])
     reached = len(universe)
 
-    def row(u, kanit, k, sinif):
+    def row(u, evidence, k, consistency_class):
         return {
-            "barkod": u["barkod"],
-            "ad": " ".join(u["ad"].split()),
+            "barkod": u["barcode"],
+            "ad": " ".join(u["name"].split()),
             "atc": u["atc"],
-            "ilaclardb_etkenler": u["etkenler"],
-            "kanit": kanit,
-            "kub_kume": k.kume,
-            "sonuc": k.durum,
-            "elle_sinif": sinif,
+            "ilaclardb_etkenler": u["ingredients"],
+            "kanit": evidence,
+            "kub_kume": k.set,
+            "sonuc": k.status,
+            "elle_sinif": consistency_class,
         }
 
     sample = random.Random(SEED).sample(universe, SIZE)
@@ -135,7 +135,7 @@ def generate() -> dict:
             kub_count,
             k,
             MANUAL_CLASS.get(
-                u["barkod"], "" if k.durum != "kanit_disi" else "ölçüm dışı"
+                u["barcode"], "" if k.status != "kanit_disi" else "ölçüm dışı"
             ),
         )
         for u, kub_count, k in sample
@@ -143,14 +143,14 @@ def generate() -> dict:
     different = [
         {**row(u, kub_count, k, ""), "aday": _candidate(u)}
         for u, kub_count, k in universe
-        if k.durum == "farkli"
+        if k.status == "farkli"
     ]
     result_count: dict[str, int] = {}
     for s in example_rows:
         result_count[s["sonuc"]] = result_count.get(s["sonuc"], 0) + 1
     universe_count: dict[str, int] = {}
     for _, _, k in universe:
-        universe_count[k.durum] = universe_count.get(k.durum, 0) + 1
+        universe_count[k.status] = universe_count.get(k.status, 0) + 1
     genuine = sum(1 for s in example_rows if s["elle_sinif"] == GENUINE_ERROR)
     decision_given = result_count.get("esit", 0) + result_count.get("farkli", 0)
     return {

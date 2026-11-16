@@ -1,19 +1,19 @@
 {
-  "ust": {
-    "tablo": "ilac_kimlik",
-    "kaynak": "ilaclardb (örnek satır)",
-    "kural_surum_tarihi": "2026-10-12",
-    "gecerlilik_son": null
+  "meta": {
+    "table": "ilac_kimlik",
+    "source": "ilaclardb (örnek satır)",
+    "rule_version_date": "2026-10-12",
+    "valid_until": null
   },
-  "urunler": [
+  "products": [
     {
-      "ad": "GLIFOR 1000 MG 100 FILM TABLET",
-      "ad_normal": "glifor",
-      "etkenler": ["Metformin HCl"],
-      "etken_kaynagi": "ilaclardb",
+      "name": "GLIFOR 1000 MG 100 FILM TABLET",
+      "name_normalized": "glifor",
+      "ingredients": ["Metformin HCl"],
+      "ingredient_source": "ilaclardb",
       "atc": "A10BA02",
-      "barkod": 8699569090717,
-      "guc_mg": 1000.0
+      "barcode": 8699569090717,
+      "strength_mg": 1000.0
     }
   ]
 }

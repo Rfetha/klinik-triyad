@@ -31,9 +31,9 @@ def env(tmp_path):
     txt.mkdir()
     entries = []
 
-    def document(dosya, text, url):
-        (txt / f"{dosya}.txt").write_text(text, encoding="utf-8")
-        entries.append({"url": f"https://t.example/{url}", "dosya": f"{dosya}.pdf"})
+    def document(file, text, url):
+        (txt / f"{file}.txt").write_text(text, encoding="utf-8")
+        entries.append({"url": f"https://t.example/{url}", "dosya": f"{file}.pdf"})
 
     def source():
         m = tmp_path / "manifest.json"
@@ -65,7 +65,7 @@ def test_kub_evidence_canonical_set_equal_gives_equal_and_records_path(env):
     document("foo", _section_2("Foomolol hidroklorür 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL HCL", "u1")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"])
-    assert (k.durum, k.adim, k.dosya, k.kume) == (
+    assert (k.status, k.step, k.file, k.set) == (
         "esit",
         "tam",
         "foo.txt",
@@ -85,7 +85,7 @@ def test_kub_evidence_clavulanate_and_clavulanic_acid_single_form(env):
         "AK 1000 MG TABLET",
         ["Amoksisilin Trihidrat", "Potasyum Klavulanat"],
     )
-    assert k.durum == "esit"
+    assert k.status == "esit"
 
 
 @pytest.mark.parametrize(
@@ -111,7 +111,7 @@ def test_kub_evidence_ilaclardb_single_string_multi_ingredient_split_before_comp
     element = " + ".join(["FOOMOLOL", "BARMOLOL"][: row.count("\n") + 1])
     items = [_record("FOO 5 MG TABLET", element, "u1")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ingredients)
-    assert k.durum == "esit"
+    assert k.status == "esit"
 
 
 def test_kub_evidence_subset_is_not_evidence(env):
@@ -119,7 +119,7 @@ def test_kub_evidence_subset_is_not_evidence(env):
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol", "Barmolol"])
-    assert k.durum == "farkli"
+    assert k.status == "farkli"
 
 
 def test_kub_evidence_different_ingredient_different(env):
@@ -127,7 +127,7 @@ def test_kub_evidence_different_ingredient_different(env):
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ["Barmolol"])
-    assert (k.durum, k.kume) == ("farkli", ["foomolol"])
+    assert (k.status, k.set) == ("farkli", ["foomolol"])
 
 
 def test_kub_evidence_titck_ingredient_count_above_kub_names_not_counted_equal(env):
@@ -135,8 +135,8 @@ def test_kub_evidence_titck_ingredient_count_above_kub_names_not_counted_equal(e
     document("foo", _section_2("Foomolol 5 mg"), "u1")  # ikinci ad ayrıştırıcıda düştü
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL", "u1")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"])
-    assert k.durum == "farkli"
-    assert "titck_etken_sayisi" in k.neden
+    assert k.status == "farkli"
+    assert "titck_etken_sayisi" in k.reason
 
 
 @pytest.mark.parametrize(
@@ -149,8 +149,8 @@ def test_kub_evidence_titck_ingredient_count_comma_and_ve_count_as_separators(
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", element, "u1")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"])
-    assert k.durum == "farkli"
-    assert "titck_etken_sayisi" in k.neden
+    assert k.status == "farkli"
+    assert "titck_etken_sayisi" in k.reason
 
 
 def test_kub_evidence_titck_ingredient_decimal_comma_is_not_separator(env):
@@ -158,7 +158,7 @@ def test_kub_evidence_titck_ingredient_decimal_comma_is_not_separator(env):
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL (0,5 MG VITAMIN D3)", "u1")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"])
-    assert k.durum == "esit"
+    assert k.status == "esit"
 
 
 def test_kub_evidence_out_of_evidence_document_is_not_evidence(env):
@@ -166,14 +166,14 @@ def test_kub_evidence_out_of_evidence_document_is_not_evidence(env):
     document("asi", _section_2("Hepatit B aşısı 20 mcg"), "u1")
     items = [_record("ASI 20 MCG", "HEPATIT B", "u1")]
     k = _evidence(env, items, "ASI 20 MCG", ["Hepatit B"])
-    assert k.durum == "kanit_disi"
+    assert k.status == "kanit_disi"
 
 
 def test_kub_evidence_section_2_missing_not_found(env):
     document, _ = env
     document("foo", "KULLANMA TALİMATI\nbu ilacı", "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
-    assert _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"]).durum == "bulunamadi"
+    assert _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"]).status == "bulunamadi"
 
 
 def test_kub_evidence_other_products_kub_not_used(env):
@@ -182,7 +182,7 @@ def test_kub_evidence_other_products_kub_not_used(env):
     # aynı etken, başka firmanın ürünü; ürünün kendi adı listede yok
     items = [_record("DIGER 5 MG TABLET", "FOOMOLOL", "u9")]
     k = _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"])
-    assert k.durum == "ulasilamadi"
+    assert k.status == "ulasilamadi"
 
 
 def test_kub_evidence_weak_brand_match_not_used(env):
@@ -190,26 +190,30 @@ def test_kub_evidence_weak_brand_match_not_used(env):
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     k = _evidence(env, items, "FOO PLUS 5 MG TABLET", ["Foomolol"])
-    assert k.durum == "ulasilamadi"
+    assert k.status == "ulasilamadi"
 
 
 def test_kub_evidence_url_not_in_manifest_unreachable(env):
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "yok-url")]
-    assert _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"]).durum == "ulasilamadi"
+    assert (
+        _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"]).status == "ulasilamadi"
+    )
 
 
 def test_kub_evidence_no_url_unreachable(env):
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL")]
-    assert _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"]).durum == "ulasilamadi"
+    assert (
+        _evidence(env, items, "FOO 5 MG TABLET", ["Foomolol"]).status == "ulasilamadi"
+    )
 
 
-WHO_TWO = {"adlar": {"C07AB99": "foomolol", "C07AB98": "barmolol"}}
+WHO_TWO = {"names": {"C07AB99": "foomolol", "C07AB98": "barmolol"}}
 
 
 def _identity(*products):
     return {
-        "urunler": [
-            {"barkod": b, "ad": name, "atc": atc, "etkenler": et}
+        "products": [
+            {"barcode": b, "name": name, "atc": atc, "ingredients": et}
             for b, name, atc, et in products
         ]
     }
@@ -227,19 +231,23 @@ def test_audit_kub_equal_converts_uncertain_to_kub_ingredient_class(env):
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL", "u1")]
     identity = _identity((1, "FOO 5 MG TABLET", "C07AB99", ["Foomolol", "Barmolol"]))
     who = {
-        "adlar": {"C07AB99": "foomolol, barmolol and bazmolol"}
+        "names": {"C07AB99": "foomolol, barmolol and bazmolol"}
     }  # WHO adı üç bileşen, ürün ikisi: belirsiz; tek bileşen adı olmadığı için K90 kuralı işlemez
     previous = audit(identity, who, items)
-    assert previous.sayim["belirsiz"] == 1 and previous.kub_kaniti == "yok"
+    assert previous.counts["belirsiz"] == 1 and previous.kub_evidence_available == "yok"
 
     t = audit(identity, who, items, kub=_source(env))
 
-    assert (t.sayim["kub_etken"], t.sayim["tutarli"], t.sayim["belirsiz"]) == (1, 0, 0)
-    assert t.tutarli_kanit == {}
-    assert t.kub_kaniti == "var"
-    assert t.kub_sonuclari[0].onceki_sinif == "belirsiz"
-    assert t.kub_sonuclari[0].kub.dosya == "foo.txt"
-    assert t.kub_olcum == {"belirsiz": {"esit": 1}}
+    assert (t.counts["kub_etken"], t.counts["tutarli"], t.counts["belirsiz"]) == (
+        1,
+        0,
+        0,
+    )
+    assert t.consistent_evidence == {}
+    assert t.kub_evidence_available == "var"
+    assert t.kub_results[0].previous_class == "belirsiz"
+    assert t.kub_results[0].kub.file == "foo.txt"
+    assert t.kub_measurement == {"belirsiz": {"esit": 1}}
 
 
 def _combination_env(env, kub_ingredients, url="u1"):
@@ -253,9 +261,13 @@ def _combination_env(env, kub_ingredients, url="u1"):
 def test_audit_k90_atc_single_component_kub_ingredient_set_equal_consistent(env):
     identity, items = _combination_env(env, "Foomolol 5 mg\nBarmolol 2 mg")
     t = audit(identity, WHO_TWO, items, kub=_source(env))
-    assert (t.sayim["tutarli"], t.sayim["belirsiz"], t.sayim["kub_etken"]) == (1, 0, 0)
-    assert t.tutarli_kanit == {"kub": 1}
-    assert t.kub_sonuclari[0].onceki_sinif == "belirsiz"
+    assert (t.counts["tutarli"], t.counts["belirsiz"], t.counts["kub_etken"]) == (
+        1,
+        0,
+        0,
+    )
+    assert t.consistent_evidence == {"kub": 1}
+    assert t.kub_results[0].previous_class == "belirsiz"
 
 
 def test_audit_k90_sibling_kub_equal_still_not_consistent(env):
@@ -266,28 +278,28 @@ def test_audit_k90_sibling_kub_equal_still_not_consistent(env):
     ]  # kardeş: güç farklı
     identity = _identity((1, "FOO 25 MG TABLET", "C07AB99", ["Foomolol", "Barmolol"]))
     t = audit(identity, WHO_TWO, items, kub=_source(env))
-    assert t.kub_sonuclari[0].kub.kardes is True
-    assert (t.sayim["tutarli"], t.sayim["kub_etken"]) == (0, 1)
+    assert t.kub_results[0].kub.sibling is True
+    assert (t.counts["tutarli"], t.counts["kub_etken"]) == (0, 1)
 
 
 def test_audit_k90_kub_different_not_consistent(env):
     identity, items = _combination_env(env, "Foomolol 5 mg")
     t = audit(identity, WHO_TWO, items, kub=_source(env))
-    assert (t.sayim["tutarli"], t.sayim["belirsiz"]) == (0, 1)
+    assert (t.counts["tutarli"], t.counts["belirsiz"]) == (0, 1)
 
 
 def test_audit_k90_no_kub_not_consistent(env):
     identity, _ = _combination_env(env, "Foomolol 5 mg\nBarmolol 2 mg")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL + BARMOLOL")]  # KÜB URL'si yok
     t = audit(identity, WHO_TWO, items, kub=_source(env))
-    assert (t.sayim["tutarli"], t.sayim["belirsiz"]) == (0, 1)
-    assert t.belirsiz[0].kub.durum == "ulasilamadi"
+    assert (t.counts["tutarli"], t.counts["belirsiz"]) == (0, 1)
+    assert t.uncertain[0].kub.status == "ulasilamadi"
 
 
 def test_audit_k90_no_kub_source_at_all_not_consistent(env):
     identity, items = _combination_env(env, "Foomolol 5 mg\nBarmolol 2 mg")
     t = audit(identity, WHO_TWO, items)
-    assert (t.sayim["tutarli"], t.sayim["belirsiz"]) == (0, 1)
+    assert (t.counts["tutarli"], t.counts["belirsiz"]) == (0, 1)
 
 
 def test_audit_k90_atc_naming_multiple_components_rule_not_tied_to_kub_evidence(
@@ -299,9 +311,9 @@ def test_audit_k90_atc_naming_multiple_components_rule_not_tied_to_kub_evidence(
     identity = _identity(
         (1, "FOO 5 MG TABLET", "C07AB99", ["Foomolol", "Barmolol", "Bazmolol"])
     )
-    who = {"adlar": {"C07AB99": "foomolol and barmolol", "C07AB98": "bazmolol"}}
+    who = {"names": {"C07AB99": "foomolol and barmolol", "C07AB98": "bazmolol"}}
     t = audit(identity, who, items, kub=_source(env))
-    assert t.tutarli_kanit == {"who": 1} and t.kub_sonuclari == []
+    assert t.consistent_evidence == {"who": 1} and t.kub_results == []
 
 
 def test_audit_kub_different_does_not_change_class_shows_set(env):
@@ -310,9 +322,9 @@ def test_audit_kub_different_does_not_change_class_shows_set(env):
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     identity = _identity((1, "FOO 5 MG TABLET", "C07AB99", ["Foomolol", "Barmolol"]))
     t = audit(identity, WHO_TWO, items, kub=_source(env))
-    assert t.sayim["belirsiz"] == 1 and t.sayim["tutarli"] == 0
-    assert t.belirsiz[0].kub.durum == "farkli"
-    assert t.belirsiz[0].kub.kume == ["foomolol"]
+    assert t.counts["belirsiz"] == 1 and t.counts["tutarli"] == 0
+    assert t.uncertain[0].kub.status == "farkli"
+    assert t.uncertain[0].kub.set == ["foomolol"]
 
 
 def test_audit_kub_inconsistent_product_only_evidence_added(env):
@@ -321,10 +333,10 @@ def test_audit_kub_inconsistent_product_only_evidence_added(env):
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     identity = _identity((1, "FOO 5 MG TABLET", "A10BK01", ["Foomolol"]))
     t = audit(
-        identity, {"adlar": {"A10BK01": "dapagliflozin"}}, items, kub=_source(env)
+        identity, {"names": {"A10BK01": "dapagliflozin"}}, items, kub=_source(env)
     )
-    assert t.sayim["tutarsiz"] == 1 and t.sayim["tutarli"] == 0
-    assert t.tutarsiz[0].kub.durum == "esit"
+    assert t.counts["tutarsiz"] == 1 and t.counts["tutarli"] == 0
+    assert t.inconsistent[0].kub.status == "esit"
 
 
 def test_audit_kub_consistent_product_untouched(env):
@@ -332,8 +344,8 @@ def test_audit_kub_consistent_product_untouched(env):
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     identity = _identity((1, "FOO 5 MG TABLET", "C07AB99", ["Foomolol"]))
-    t = audit(identity, {"adlar": {"C07AB99": "foomolol"}}, items, kub=_source(env))
-    assert t.tutarli_kanit == {"who": 1} and t.kub_sonuclari == []
+    t = audit(identity, {"names": {"C07AB99": "foomolol"}}, items, kub=_source(env))
+    assert t.consistent_evidence == {"who": 1} and t.kub_results == []
 
 
 def test_audit_kub_atc_missing_unaudited_product_converted_to_kub_ingredient_class(env):
@@ -341,14 +353,14 @@ def test_audit_kub_atc_missing_unaudited_product_converted_to_kub_ingredient_cla
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     identity = _identity((1, "FOO 5 MG TABLET", "C07", ["Foomolol"]))
-    t = audit(identity, {"adlar": {}}, items, kub=_source(env))
-    assert (t.sayim["kub_etken"], t.sayim["tutarli"], t.sayim["denetlenmedi"]) == (
+    t = audit(identity, {"names": {}}, items, kub=_source(env))
+    assert (t.counts["kub_etken"], t.counts["tutarli"], t.counts["denetlenmedi"]) == (
         1,
         0,
         0,
     )
-    assert t.denetlenmedi_nedenleri == {}
-    assert t.kub_sonuclari[0].onceki_sinif == "denetlenmedi"
+    assert t.unaudited_reasons == {}
+    assert t.kub_results[0].previous_class == "denetlenmedi"
 
 
 def test_audit_kub_without_ingredient_unaudited_product_set_only_shown(env):
@@ -356,15 +368,15 @@ def test_audit_kub_without_ingredient_unaudited_product_set_only_shown(env):
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 5 MG TABLET", "FOOMOLOL", "u1")]
     identity = _identity((1, "FOO 5 MG TABLET", "C07AB99", []))
-    t = audit(identity, {"adlar": {"C07AB99": "foomolol"}}, items, kub=_source(env))
-    assert t.sayim["denetlenmedi"] == 1
-    assert t.kub_sonuclari[0].kub.durum == "farkli"
-    assert t.kub_sonuclari[0].kub.kume == ["foomolol"]
+    t = audit(identity, {"names": {"C07AB99": "foomolol"}}, items, kub=_source(env))
+    assert t.counts["denetlenmedi"] == 1
+    assert t.kub_results[0].kub.status == "farkli"
+    assert t.kub_results[0].kub.set == ["foomolol"]
 
 
 def test_audit_no_kub_writes_no_evidence():
-    t = audit(_identity(), {"adlar": {}}, [])
-    assert t.kub_kaniti == "yok" and t.kub_olcum == {}
+    t = audit(_identity(), {"names": {}}, [])
+    assert t.kub_evidence_available == "yok" and t.kub_measurement == {}
 
 
 def _brand_form_evidence(env, product, record_name):
@@ -392,12 +404,12 @@ def test_kub_evidence_sibling_strength_or_form_not_matching_record_flagged(
     env, product, record, sibling
 ):
     k = _brand_form_evidence(env, product, record)
-    assert k.durum == "esit"  # kardeş KÜB kanıt sayılmaya devam eder
-    assert k.kardes is sibling
+    assert k.status == "esit"  # kardeş KÜB kanıt sayılmaya devam eder
+    assert k.sibling is sibling
 
 
 def test_kub_evidence_sibling_default_is_false():
-    assert KubEvidence(durum="ulasilamadi").kardes is False
+    assert KubEvidence(status="ulasilamadi").sibling is False
 
 
 def _different_consistent(env):
@@ -412,17 +424,17 @@ def _different_consistent(env):
         (1, "FOO 5 MG TABLET", "C07AB99", ["Barmolol"]),
         (2, "BAR 5 MG TABLET", "C07AB99", ["Barmolol"]),
     )
-    who = {"adlar": {"C07AB99": "barmolol"}}
+    who = {"names": {"C07AB99": "barmolol"}}
     return identity, who, items
 
 
 def _decision(barcode, drug_class):
     return KubMismatchDecision(
-        barkod=barcode,
-        ad="X",
-        sinif=drug_class,
-        gerekce="g",
-        kub_etkin_madde_satiri="Foomolol 5 mg",
+        barcode=barcode,
+        name="X",
+        mismatch_class=drug_class,
+        rationale="g",
+        kub_active_ingredient_line="Foomolol 5 mg",
     )
 
 
@@ -432,15 +444,15 @@ def test_audit_consistent_but_kub_different_product_without_manual_decision_uncl
     # K71: onaylanana kadar tutarsız; elle tabloda olmayan "farkli" ürün sessizce tutarlı kalmaz
     identity, who, items = _different_consistent(env)
     t = audit(identity, who, items, kub=_source(env))
-    assert t.sayim["tutarli"] == 0 and t.sayim["tutarsiz"] == 2
-    assert {(u.neden, u.kanit) for u in t.tutarsiz} == {
+    assert t.counts["tutarli"] == 0 and t.counts["tutarsiz"] == 2
+    assert {(u.reason, u.evidence) for u in t.inconsistent} == {
         ("kub_farkli_siniflanmamis", "kub")
     }
-    assert [(s.barkod, s.onceki_sinif) for s in t.kub_sonuclari] == [
+    assert [(s.barcode, s.previous_class) for s in t.kub_results] == [
         (1, "tutarli"),
         (2, "tutarli"),
     ]
-    assert t.kub_olcum == {"tutarli": {"farkli": 2}}
+    assert t.kub_measurement == {"tutarli": {"farkli": 2}}
 
 
 def test_audit_kub_different_product_absent_from_manual_table_becomes_unclassified(
@@ -449,8 +461,8 @@ def test_audit_kub_different_product_absent_from_manual_table_becomes_unclassifi
     identity, who, items = _different_consistent(env)
     manual = {1: _decision(1, "normallestirme")}
     t = audit(identity, who, items, kub=_source(env), kub_manual=manual)
-    assert (t.sayim["tutarli"], t.sayim["tutarsiz"]) == (1, 1)
-    assert [(u.barkod, u.neden) for u in t.tutarsiz] == [
+    assert (t.counts["tutarli"], t.counts["tutarsiz"]) == (1, 1)
+    assert [(u.barcode, u.reason) for u in t.inconsistent] == [
         (2, "kub_farkli_siniflanmamis")
     ]
 
@@ -461,21 +473,21 @@ def test_audit_kub_different_genuine_ingredient_error_counted_inconsistent_other
     identity, who, items = _different_consistent(env)
     manual = {1: _decision(1, "gercek_etken_hatasi"), 2: _decision(2, "normallestirme")}
     t = audit(identity, who, items, kub=_source(env), kub_manual=manual)
-    assert (t.sayim["tutarsiz"], t.sayim["tutarli"]) == (1, 1)
-    u = t.tutarsiz[0]
-    assert (u.barkod, u.neden, u.kanit) == (1, "kub_etken_farkli", "kub")
-    assert u.kub.kume == ["foomolol"]  # düzeltme önerisi: KÜB etkeni
+    assert (t.counts["tutarsiz"], t.counts["tutarli"]) == (1, 1)
+    u = t.inconsistent[0]
+    assert (u.barcode, u.reason, u.evidence) == (1, "kub_etken_farkli", "kub")
+    assert u.kub.set == ["foomolol"]  # düzeltme önerisi: KÜB etkeni
 
 
 def test_audit_kub_manual_decision_not_applied_without_kub():
     identity = _identity((1, "FOO 5 MG TABLET", "C07AB99", ["Barmolol"]))
     t = audit(
         identity,
-        {"adlar": {"C07AB99": "barmolol"}},
+        {"names": {"C07AB99": "barmolol"}},
         [],
         kub_manual={1: _decision(1, "gercek_etken_hatasi")},
     )
-    assert t.sayim["tutarli"] == 1 and t.sayim["tutarsiz"] == 0
+    assert t.counts["tutarli"] == 1 and t.counts["tutarsiz"] == 0
 
 
 def test_audit_sibling_equal_consistent_product_recorded(env):
@@ -483,9 +495,9 @@ def test_audit_sibling_equal_consistent_product_recorded(env):
     document("foo", _section_2("Foomolol 5 mg"), "u1")
     items = [_record("FOO 50 MG TABLET", "FOOMOLOL", "u1")]
     identity = _identity((1, "FOO 25 MG TABLET", "C07AB99", ["Foomolol"]))
-    t = audit(identity, {"adlar": {"C07AB99": "foomolol"}}, items, kub=_source(env))
-    assert t.sayim["tutarli"] == 1
-    assert t.kub_sonuclari[0].kub.kardes is True
+    t = audit(identity, {"names": {"C07AB99": "foomolol"}}, items, kub=_source(env))
+    assert t.counts["tutarli"] == 1
+    assert t.kub_results[0].kub.sibling is True
 
 
 def test_audit_atc_not_7_chars_kub_out_of_evidence_product_made_out_of_audit(env):
@@ -496,7 +508,7 @@ def test_audit_atc_not_7_chars_kub_out_of_evidence_product_made_out_of_audit(env
         (1, "FOO 5 MG TABLET", "C07", ["Foomolol"]),
         (2, "BAR 5 MG TABLET", "C07", ["Foomolol"]),
     )
-    t = audit(identity, {"adlar": {}}, items, kub=_source(env))
-    assert t.kub_sonuclari[0].kub.durum == "kanit_disi"
-    assert (t.sayim["denetim_disi"], t.sayim["denetlenmedi"]) == (1, 1)
-    assert t.denetim_disi[0].neden == "kub_kanit_disi"
+    t = audit(identity, {"names": {}}, items, kub=_source(env))
+    assert t.kub_results[0].kub.status == "kanit_disi"
+    assert (t.counts["denetim_disi"], t.counts["denetlenmedi"]) == (1, 1)
+    assert t.out_of_audit[0].reason == "kub_kanit_disi"

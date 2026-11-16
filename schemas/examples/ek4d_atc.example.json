@@ -1,12 +1,12 @@
 {
-  "ust": {
-    "tablo": "ek4d_atc",
-    "kaynak": "SUT EK-4/D (örnek) + ilaclardb (örnek)",
-    "kural_surum_tarihi": "2026-09-05",
-    "gecerlilik_son": null
+  "meta": {
+    "table": "ek4d_atc",
+    "source": "SUT EK-4/D (örnek) + ilaclardb (örnek)",
+    "rule_version_date": "2026-09-05",
+    "valid_until": null
   },
-  "baglar": [
-    { "no": "1.2.3", "ad": "Levofloksasin", "atc": ["J01MA12"], "yontem": "tam" },
-    { "no": "1.2.12", "ad": "Kinolon grubu antibiyotikler", "atc": ["J01M"], "yontem": "elle" }
+  "links": [
+    { "no": "1.2.3", "name": "Levofloksasin", "atc": ["J01MA12"], "method": "tam" },
+    { "no": "1.2.12", "name": "Kinolon grubu antibiyotikler", "atc": ["J01M"], "method": "elle" }
   ]
 }

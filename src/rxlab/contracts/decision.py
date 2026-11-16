@@ -23,7 +23,7 @@ FormatErrorKind = Literal[
 
 _THINKING = re.compile(r"\A\s*<think>(?P<metin>.*?)</think>", re.DOTALL)
 # Why: değer kapanış köşeli parantezine kadar açgözlü alınır; gerekçe içinde ']' geçebilir
-_LINE = re.compile(r"\A\[(?P<ad>AKSIYON|GEREKÇE|LAB|EKSİK):[ \t]*(?P<deger>.*)\]\Z")
+_LINE = re.compile(r"\A\[(?P<name>AKSIYON|GEREKÇE|LAB|EKSİK):[ \t]*(?P<value>.*)\]\Z")
 _ORDER = ("AKSIYON", "GEREKÇE", "LAB", "EKSİK")
 _REQUIRED = {"AKSIYON", "GEREKÇE"}
 
@@ -31,15 +31,15 @@ _REQUIRED = {"AKSIYON", "GEREKÇE"}
 class FormatError(ValueError):
     def __init__(self, kind: FormatErrorKind, detail: str):
         super().__init__(f"{kind}: {detail}")
-        self.tur = kind
+        self.kind = kind
 
 
 class DecisionOutput(Contract):
-    dusunme: str | None
-    aksiyon: DecisionLabel
-    gerekce: str
+    thinking: str | None
+    decision: DecisionLabel
+    rationale: str
     lab: str
-    eksik: str
+    missing: str
 
 
 def parse_decision(text: str) -> DecisionOutput:
@@ -60,12 +60,12 @@ def parse_decision(text: str) -> DecisionOutput:
         match = _LINE.match(line)
         if match is None:
             raise FormatError("SATIR_GECERSIZ", line[:60])
-        name = match["ad"]
+        name = match["name"]
         new_position = _ORDER.index(name)
         if name in values or new_position < position:
             raise FormatError("SIRA_HATALI", name)
         position = new_position
-        values[name] = match["deger"].strip()
+        values[name] = match["value"].strip()
     missing_required = _REQUIRED - values.keys()
     if missing_required:
         raise FormatError("SIRA_HATALI", f"eksik satır: {sorted(missing_required)}")
@@ -79,9 +79,9 @@ def parse_decision(text: str) -> DecisionOutput:
     if decision is DecisionLabel.SOR and not missing:
         raise FormatError("EKSIK_GEREKLI", "SOR kararında [EKSİK] dolu olmalı")
     return DecisionOutput(
-        dusunme=thinking,
-        aksiyon=decision,
-        gerekce=values["GEREKÇE"],
+        thinking=thinking,
+        decision=decision,
+        rationale=values["GEREKÇE"],
         lab=values.get("LAB", ""),
-        eksik=missing,
+        missing=missing,
     )

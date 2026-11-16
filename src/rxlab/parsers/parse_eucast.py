@@ -89,10 +89,10 @@ def read(xlsx: Path) -> list[MicBreakpoint]:
             antibiotic, scope = _NAME.match(name).groups()
             output.append(
                 MicBreakpoint(
-                    sayfa=page.title.strip(), satir=row, ad=name,
-                    antibiyotik=antibiotic, kapsam=scope.strip(),
-                    durum=status, s_en_fazla=s_number, r_den_buyuk=r_number,
-                    s_ham=s, r_ham=r, s_dipnot=s_note, r_dipnot=r_note,
+                    page=page.title.strip(), row=row, name=name,
+                    antibiotic=antibiotic, scope=scope.strip(),
+                    status=status, s_max=s_number, r_above=r_number,
+                    s_raw=s, r_raw=r, s_footnote=s_note, r_footnote=r_note,
                 )
             )  # fmt: skip
     return output
@@ -100,12 +100,12 @@ def read(xlsx: Path) -> list[MicBreakpoint]:
 
 def build_table(xlsx: Path = XLSX) -> EucastTable:
     meta = TableMeta(
-        tablo="eucast",
-        kaynak="EUCAST Breakpoint Tables v16.1 (K46); sources/eucast/KAYNAK.txt",
-        kural_surum_tarihi=date(2026, 6, 24),
-        gecerlilik_son=None,
+        table="eucast",
+        source="EUCAST Breakpoint Tables v16.1 (K46); sources/eucast/KAYNAK.txt",
+        rule_version_date=date(2026, 6, 24),
+        valid_until=None,
     )
-    return EucastTable(ust=meta, siniri=read(xlsx))
+    return EucastTable(meta=meta, breakpoints=read(xlsx))
 
 
 def main() -> None:

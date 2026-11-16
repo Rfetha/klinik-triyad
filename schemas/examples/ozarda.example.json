@@ -1,19 +1,19 @@
 {
-  "ust": {
-    "tablo": "ozarda",
-    "kaynak": "Özarda 2014 (örnek satır)",
-    "kural_surum_tarihi": "2014-08-15",
-    "gecerlilik_son": null
+  "meta": {
+    "table": "ozarda",
+    "source": "Özarda 2014 (örnek satır)",
+    "rule_version_date": "2014-08-15",
+    "valid_until": null
   },
-  "testler": [
+  "tests": [
     {
-      "kod": "ALT",
-      "birim": "U/L",
-      "araliklar": [
-        { "cinsiyet": "E", "yas": null, "alt": 9.0, "ust": 57.0, "tablo": "Table 6", "sayfa": 1831 },
-        { "cinsiyet": "K", "yas": null, "alt": 7.0, "ust": 28.0, "tablo": "Table 6", "sayfa": 1831 }
+      "code": "ALT",
+      "unit": "U/L",
+      "ranges": [
+        { "sex": "E", "age": null, "lower": 9.0, "upper": 57.0, "table": "Table 6", "page": 1831 },
+        { "sex": "K", "age": null, "lower": 7.0, "upper": 28.0, "table": "Table 6", "page": 1831 }
       ],
-      "uretici_onerisi_ham": ["0–55"]
+      "manufacturer_recommendation_raw": ["0–55"]
     }
   ]
 }

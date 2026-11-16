@@ -21,16 +21,16 @@ ASK_EXAMPLE = (
 
 def test_decision_thesis_multi_finding_example_parsed():
     verdict = parse_decision(THESIS_MULTI)
-    assert verdict.aksiyon is DecisionLabel.DOZ_DUZELT
-    assert verdict.gerekce.startswith("KÜB §4.2")
-    assert (verdict.lab, verdict.eksik, verdict.dusunme) == ("", "", None)
+    assert verdict.decision is DecisionLabel.DOZ_DUZELT
+    assert verdict.rationale.startswith("KÜB §4.2")
+    assert (verdict.lab, verdict.missing, verdict.thinking) == ("", "", None)
 
 
 def test_decision_thinking_and_missing_field_parsed():
     verdict = parse_decision(ASK_EXAMPLE)
-    assert verdict.aksiyon is DecisionLabel.SOR
-    assert verdict.eksik == "kilo"
-    assert verdict.dusunme == "Kilo yok; CrCl 24-71 bant sınırını aşıyor."
+    assert verdict.decision is DecisionLabel.SOR
+    assert verdict.missing == "kilo"
+    assert verdict.thinking == "Kilo yok; CrCl 24-71 bant sınırını aşıyor."
 
 
 @pytest.mark.parametrize(
@@ -48,4 +48,4 @@ def test_decision_thinking_and_missing_field_parsed():
 def test_decision_format_error_rejected_with_kind(text, kind):
     with pytest.raises(FormatError) as error:
         parse_decision(text)
-    assert error.value.tur == kind
+    assert error.value.kind == kind

@@ -4,18 +4,18 @@ from rxlab.tools.sweep import action_set
 
 def test_action_set_single_result_returns_empty_missing_fields():
     item_set, missing = action_set(
-        {"kilo_kg": [40, 120]}, lambda kilo_kg: FindingAction.UYGUN
+        {"weight_kg": [40, 120]}, lambda weight_kg: FindingAction.UYGUN
     )
     assert (item_set, missing) == ([FindingAction.UYGUN], [])
 
 
 def test_action_set_varying_result_returns_fields_with_candidates():
-    def f(kilo_kg, yas):
-        return FindingAction.UYAR if kilo_kg > 100 else FindingAction.UYGUN
+    def f(weight_kg, age):
+        return FindingAction.UYAR if weight_kg > 100 else FindingAction.UYGUN
 
-    item_set, missing = action_set({"kilo_kg": [40, 120], "yas": [70]}, f)
+    item_set, missing = action_set({"weight_kg": [40, 120], "age": [70]}, f)
     assert item_set == [FindingAction.UYAR, FindingAction.UYGUN] and missing == [
-        "kilo_kg"
+        "weight_kg"
     ]
 
 

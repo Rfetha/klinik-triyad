@@ -15,9 +15,9 @@ def _thesis_example() -> dict:
 
 def test_reading_thesis_example_passes_and_k47_fields_stay_empty():
     reading = Reading.model_validate(_thesis_example())
-    assert reading.ilaclar[0].ad == "Glifor"
-    assert reading.gebelik_hafta is None
-    assert reading.bobrek_normal_yazili is None
+    assert reading.drugs[0].name == "Glifor"
+    assert reading.pregnancy_weeks is None
+    assert reading.renal_normal_stated is None
 
 
 def test_reading_unknown_field_rejected():
@@ -27,41 +27,45 @@ def test_reading_unknown_field_rejected():
 
 def test_reading_thesis_field_missing_rejected():
     document = _thesis_example()
-    del document["kreatinin_birim"]
+    del document["creatinine_unit"]
     with pytest.raises(ValidationError):
         Reading.model_validate(document)
 
 
 def test_reading_creatinine_unit_closed_set():
     with pytest.raises(ValidationError):
-        Reading.model_validate({**_thesis_example(), "kreatinin_birim": "mmol/L"})
+        Reading.model_validate({**_thesis_example(), "creatinine_unit": "mmol/L"})
 
 
 def test_reading_culture_carries_multiple_organisms():
     culture = [
         {
-            "etken": "E. coli",
-            "numune": "idrar",
-            "antibiyogram": [
-                {"antibiyotik": "siprofloksasin", "sonuc": "R", "mic": None}
+            "organism": "E. coli",
+            "specimen": "idrar",
+            "antibiogram": [
+                {"antibiotic": "siprofloksasin", "result": "R", "mic": None}
             ],
         },
-        {"etken": "K. pneumoniae", "numune": "idrar", "antibiyogram": []},
+        {"organism": "K. pneumoniae", "specimen": "idrar", "antibiogram": []},
     ]
-    reading = Reading.model_validate({**_thesis_example(), "kultur": culture})
-    assert [k.etken for k in reading.kultur] == ["E. coli", "K. pneumoniae"]
+    reading = Reading.model_validate({**_thesis_example(), "culture": culture})
+    assert [k.organism for k in reading.culture] == ["E. coli", "K. pneumoniae"]
 
 
 def test_reading_pregnancy_week_and_renal_normal_flag_read():
     reading = Reading.model_validate(
         {
             **_thesis_example(),
-            "gebelik": True,
-            "gebelik_hafta": 10,
-            "bobrek_normal_yazili": True,
+            "pregnancy": True,
+            "pregnancy_weeks": 10,
+            "renal_normal_stated": True,
         }
     )
-    assert (reading.gebelik, reading.gebelik_hafta, reading.bobrek_normal_yazili) == (
+    assert (
+        reading.pregnancy,
+        reading.pregnancy_weeks,
+        reading.renal_normal_stated,
+    ) == (
         True,
         10,
         True,

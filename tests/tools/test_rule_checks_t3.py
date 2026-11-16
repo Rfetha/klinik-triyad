@@ -13,13 +13,13 @@ from rxlab.tools.identity import IdentityResolver
 
 def _c(rule_base, reading):
     resolver = IdentityResolver(rule_base)
-    return [resolver.resolve(i) for i in reading.ilaclar]
+    return [resolver.resolve(i) for i in reading.drugs]
 
 
 def test_duplicate_therapy_t3_arveles_voltaren_m01a_warn_k50(rule_base, make_reading):
     o = make_reading([("Arveles", 25, 2), ("Voltaren", 75, 2)])
     (b,) = ke.duplicate_therapy_findings(_c(rule_base, o))
-    assert (b.kontrol, b.eylem_kumesi) == (CheckType.MUKERRER, [FindingAction.UYAR])
+    assert (b.check, b.action_set) == (CheckType.MUKERRER, [FindingAction.UYAR])
 
 
 def test_duplicate_therapy_different_class_produces_no_finding(rule_base, make_reading):
@@ -36,7 +36,7 @@ def test_interaction_t3_verapamil_colchicine_kub_severity_direct_ingredient(
 ):
     o = make_reading([("Isoptin", 120, 2), ("Kolsin", 0.5, 2)])
     (b,) = ke.interaction_findings(rule_base, _c(rule_base, o))
-    assert b.eylem_kumesi == [FindingAction.DOZ_SINIRI] and "örnek amaçlı" in b.kaynak
+    assert b.action_set == [FindingAction.DOZ_SINIRI] and "örnek amaçlı" in b.source
     assert ke.interaction_conflicts(rule_base, _c(rule_base, o)) == []
 
 
@@ -47,16 +47,16 @@ def test_interaction_t3_colchicine_clarithromycin_class_and_conflict_heavier_tak
     c = _c(rule_base, o)
     (b,) = ke.interaction_findings(rule_base, c)
     (conflict,) = ke.interaction_conflicts(rule_base, c)
-    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
-    assert set(conflict.siddetler) == {
+    assert b.action_set == [FindingAction.KONTRENDIKASYON]
+    assert set(conflict.severities) == {
         FindingAction.KONTRENDIKASYON,
         FindingAction.UYAR,
     }
-    assert len(conflict.ilaclar) == 2 and len(conflict.kaynaklar) == 2
+    assert len(conflict.drugs) == 2 and len(conflict.sources) == 2
 
 
 def test_interaction_class_key_generated_and_looked_up_with_normalize_name(rule_base):
-    assert "guclu cyp a inhibitorleri" in rule_base.sinif_etken.siniflar
+    assert "guclu cyp a inhibitorleri" in rule_base.drug_class_ingredients.drug_classes
     assert normalize_name("güçlü CYP3A inhibitörleri") == "guclu cyp a inhibitorleri"
 
 
@@ -64,61 +64,61 @@ def test_pregnancy_t3_29_y_f_pregnant_warfarin_contraindication(
     rule_base, make_reading
 ):
     o = make_reading(
-        [("Warfmadin", 5, 1)], yas=29, cinsiyet="K", gebelik=True, gebelik_hafta=10
+        [("Warfmadin", 5, 1)], age=29, sex="K", pregnancy=True, pregnancy_weeks=10
     )
     (b,) = ke.pregnancy_findings(rule_base, o, _c(rule_base, o))
-    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
+    assert b.action_set == [FindingAction.KONTRENDIKASYON]
 
 
 def test_pregnancy_t3_32_y_f_not_written_uncertain_set_pregnancy_missing_k43(
     rule_base, make_reading
 ):
-    o = make_reading([("Warfmadin", 5, 1)], yas=32, cinsiyet="K")
+    o = make_reading([("Warfmadin", 5, 1)], age=32, sex="K")
     (b,) = ke.pregnancy_findings(rule_base, o, _c(rule_base, o))
-    assert set(b.eylem_kumesi) == {FindingAction.KONTRENDIKASYON, FindingAction.UYGUN}
-    assert b.eksik_alanlar == ["gebelik"]
+    assert set(b.action_set) == {FindingAction.KONTRENDIKASYON, FindingAction.UYGUN}
+    assert b.missing_fields == ["pregnancy"]
 
 
 def test_pregnancy_t3_55_y_f_out_of_range_not_tried(rule_base, make_reading):
-    o = make_reading([("Warfmadin", 5, 1)], yas=55, cinsiyet="K")
+    o = make_reading([("Warfmadin", 5, 1)], age=55, sex="K")
     assert ke.pregnancy_findings(rule_base, o, _c(rule_base, o)) == []
 
 
 def test_pregnancy_no_sex_not_tried(rule_base, make_reading):
-    o = make_reading([("Warfmadin", 5, 1)], yas=30)
+    o = make_reading([("Warfmadin", 5, 1)], age=30)
     assert ke.pregnancy_findings(rule_base, o, _c(rule_base, o)) == []
 
 
 def test_allergy_t3_penicillin_largopen_atc_class_contraindication(
     rule_base, make_reading
 ):
-    o = make_reading([("Largopen", 1000, 2)], alerjiler=["Penisilin"])
+    o = make_reading([("Largopen", 1000, 2)], allergies=["Penisilin"])
     (b,) = ke.allergy_findings(rule_base, o, _c(rule_base, o))
-    assert (b.kontrol, b.eylem_kumesi) == (
+    assert (b.check, b.action_set) == (
         CheckType.ALERJI,
         [FindingAction.KONTRENDIKASYON],
     )
 
 
 def test_allergy_field_empty_no_finding(rule_base, make_reading):
-    o = make_reading([("Largopen", 1000, 2)], alerjiler=[])
+    o = make_reading([("Largopen", 1000, 2)], allergies=[])
     assert ke.allergy_findings(rule_base, o, _c(rule_base, o)) == []
 
 
 def test_allergy_unrelated_drug_no_finding(rule_base, make_reading):
-    o = make_reading([("Glifor", 1000, 2)], alerjiler=["Penisilin"])
+    o = make_reading([("Glifor", 1000, 2)], allergies=["Penisilin"])
     assert ke.allergy_findings(rule_base, o, _c(rule_base, o)) == []
 
 
 def _single_row_ek4e(rule_base, **field):
     """SENTETİK satır: gerçek tabloda saf branş koşullu, etken adıyla birebir eşleşen satır yok."""
     rule_base_field = dict(  # noqa: C408
-        sira=0, bolum="sentetik", no="S1", ilac="Tamsulosin", ham_kural="x", kural="x",
-        gecerli=True, kodlar=[], branslar=["üroloji"], rapor_gerekli=None, ek_kosul=None,
-        serbest_metin=True, devret=False, yapilandirildi=date(2026, 11, 14),
+        index=0, section="sentetik", no="S1", drug="Tamsulosin", raw_rule="x", rule="x",
+        valid=True, codes=[], specialties=["üroloji"], report_required=None, extra_condition=None,
+        free_text=True, defer=False, structured_on=date(2026, 11, 14),
     )  # fmt: skip
     row = Ek4eRow(**{**rule_base_field, **field})
-    e = Ek4eTable(ust=rule_base.ek4e.ust, kod_tanimlari={}, satirlar=[row])
+    e = Ek4eTable(meta=rule_base.ek4e.meta, code_definitions={}, rows=[row])
     return replace(rule_base, ek4e=e)
 
 
@@ -130,9 +130,9 @@ def test_ek4e_specialty_not_met_regulatory_mismatch_synthetic_row(
     rule_base, make_reading
 ):
     t = _single_row_ek4e(rule_base)
-    o = make_reading([("Flomax", 0.4, 1)], hekim_brans="Dahiliye")
+    o = make_reading([("Flomax", 0.4, 1)], physician_specialty="Dahiliye")
     (b,) = _ek4e(t, o)
-    assert (b.kontrol, b.eylem_kumesi) == (
+    assert (b.check, b.action_set) == (
         CheckType.EK4E,
         [FindingAction.MEVZUAT_UYUMSUZ],
     )
@@ -140,8 +140,8 @@ def test_ek4e_specialty_not_met_regulatory_mismatch_synthetic_row(
 
 def test_ek4e_specialty_matches_compliant_synthetic_row(rule_base, make_reading):
     t = _single_row_ek4e(rule_base)
-    o = make_reading([("Flomax", 0.4, 1)], hekim_brans="Üroloji")
-    assert _ek4e(t, o)[0].eylem_kumesi == [FindingAction.UYGUN]
+    o = make_reading([("Flomax", 0.4, 1)], physician_specialty="Üroloji")
+    assert _ek4e(t, o)[0].action_set == [FindingAction.UYGUN]
 
 
 def test_ek4e_specialty_not_written_uncertain_physician_specialty_missing_synthetic_row(
@@ -149,33 +149,33 @@ def test_ek4e_specialty_not_written_uncertain_physician_specialty_missing_synthe
 ):
     t = _single_row_ek4e(rule_base)
     (b,) = _ek4e(t, make_reading([("Flomax", 0.4, 1)]))
-    assert set(b.eylem_kumesi) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}
-    assert b.eksik_alanlar == ["hekim_brans"]
+    assert set(b.action_set) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}
+    assert b.missing_fields == ["physician_specialty"]
 
 
 def test_ek4e_ky_code_compliant_synthetic_row(rule_base, make_reading):
-    t = _single_row_ek4e(rule_base, kodlar=["KY"], branslar=[])
-    assert _ek4e(t, make_reading([("Flomax", 0.4, 1)], hekim_brans="Dahiliye"))[
+    t = _single_row_ek4e(rule_base, codes=["KY"], specialties=[])
+    assert _ek4e(t, make_reading([("Flomax", 0.4, 1)], physician_specialty="Dahiliye"))[
         0
-    ].eylem_kumesi == [FindingAction.UYGUN]
+    ].action_set == [FindingAction.UYGUN]
 
 
 @pytest.mark.parametrize(
     "field",
     [
-        {"kodlar": ["UH-P"]},
-        {"rapor_gerekli": True},
-        {"ek_kosul": "x"},
-        {"devret": True},
+        {"codes": ["UH-P"]},
+        {"report_required": True},
+        {"extra_condition": "x"},
+        {"defer": True},
     ],
 )
 def test_ek4e_conditions_outside_phase3_missing_rule_synthetic_row(
     rule_base, make_reading, field
 ):
     t = _single_row_ek4e(rule_base, **field)
-    assert _ek4e(t, make_reading([("Flomax", 0.4, 1)], hekim_brans="Üroloji"))[
+    assert _ek4e(t, make_reading([("Flomax", 0.4, 1)], physician_specialty="Üroloji"))[
         0
-    ].eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    ].action_set == [FindingAction.KURAL_EKSIK]
 
 
 def test_ek4e_ingredient_without_row_produces_no_finding(rule_base, make_reading):
@@ -187,13 +187,13 @@ def _rows_ek4e(rule_base, *rows):
     """SENTETİK EK-4/E: (no, ilac, kodlar) satırları."""
     full_match = [
         Ek4eRow(
-            sira=i, bolum="sentetik", no=no, ilac=drug, ham_kural="x", kural="x",
-            gecerli=True, kodlar=codes, branslar=[], rapor_gerekli=None, ek_kosul=None,
-            serbest_metin=False, devret=False, yapilandirildi=date(2026, 11, 14),
+            index=i, section="sentetik", no=no, drug=drug, raw_rule="x", rule="x",
+            valid=True, codes=codes, specialties=[], report_required=None, extra_condition=None,
+            free_text=False, defer=False, structured_on=date(2026, 11, 14),
         )
         for i, (no, drug, codes) in enumerate(rows)
     ]  # fmt: skip
-    e = Ek4eTable(ust=rule_base.ek4e.ust, kod_tanimlari={}, satirlar=full_match)
+    e = Ek4eTable(meta=rule_base.ek4e.meta, code_definitions={}, rows=full_match)
     return replace(rule_base, ek4e=e)
 
 
@@ -202,21 +202,21 @@ def test_ek4e_real_table_augmentin_links_to_combination_row_missing_rule_by_rout
 ):
     # Satır 1 yalnız "Amoksisilin" (KY); Augmentin'e UYGUN verilmez (K59-5)
     (b,) = _ek4e(rule_base, make_reading([("Augmentin", 1000, 2)]))
-    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
-    assert b.kural == "EK-4/E satır 2, 2.1"
+    assert b.action_set == [FindingAction.KURAL_EKSIK]
+    assert b.rule == "EK-4/E satır 2, 2.1"
 
 
 def test_ek4e_real_table_single_ingredient_amoxicillin_row_1_compliant(
     rule_base, make_reading
 ):
     (b,) = _ek4e(rule_base, make_reading([("Largopen", 1000, 2)]))
-    assert b.eylem_kumesi == [FindingAction.UYGUN] and b.kural == "EK-4/E satır 1"
+    assert b.action_set == [FindingAction.UYGUN] and b.rule == "EK-4/E satır 1"
 
 
 def test_ek4e_form_suffix_oral_row_matches(rule_base, make_reading):
     t = _rows_ek4e(rule_base, ("1", "Klaritromisin Oral", ["KY"]))
     (b,) = _ek4e(t, make_reading([("Klacid", 500, 2)]))
-    assert b.eylem_kumesi == [FindingAction.UYGUN]
+    assert b.action_set == [FindingAction.UYGUN]
 
 
 def test_ek4e_rows_split_by_route_route_unknown_missing_rule(rule_base, make_reading):
@@ -225,7 +225,7 @@ def test_ek4e_rows_split_by_route_route_unknown_missing_rule(rule_base, make_rea
         ("1", "Klaritromisin Oral", ["KY"]),
         ("1.1", "Klaritromisin Parenteral", ["UH-P"]),
     )
-    assert _ek4e(t, make_reading([("Klacid", 500, 2)]))[0].eylem_kumesi == [
+    assert _ek4e(t, make_reading([("Klacid", 500, 2)]))[0].action_set == [
         FindingAction.KURAL_EKSIK
     ]
 
@@ -236,7 +236,7 @@ def test_ek4e_rows_split_by_route_same_result_route_not_needed(rule_base, make_r
         ("1", "Klaritromisin Oral", ["KY"]),
         ("1.1", "Klaritromisin Parenteral", ["KY"]),
     )
-    assert _ek4e(t, make_reading([("Klacid", 500, 2)]))[0].eylem_kumesi == [
+    assert _ek4e(t, make_reading([("Klacid", 500, 2)]))[0].action_set == [
         FindingAction.UYGUN
     ]
 
@@ -246,7 +246,7 @@ def test_ek4e_combination_product_not_linked_to_single_component_row_only(
 ):
     t = _rows_ek4e(rule_base, ("1", "Amoksisilin", ["KY"]))
     (b,) = _ek4e(t, make_reading([("Augmentin", 1000, 2)]))
-    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert b.action_set == [FindingAction.KURAL_EKSIK]
 
 
 def test_ek4e_combination_row_not_linked_to_single_ingredient_product(
@@ -260,7 +260,7 @@ def test_ek4e_comma_separated_alternative_list_links_to_every_ingredient(
     rule_base, make_reading
 ):
     t = _rows_ek4e(rule_base, ("1", "Klaritromisin, Amoksisilin", ["KY"]))
-    assert _ek4e(t, make_reading([("Largopen", 1000, 2)]))[0].eylem_kumesi == [
+    assert _ek4e(t, make_reading([("Largopen", 1000, 2)]))[0].action_set == [
         FindingAction.UYGUN
     ]
 
@@ -270,19 +270,19 @@ def test_ek4e_real_table_single_string_combination_tazeracin_to_piperacillin_taz
 ):
     # ilaclardb etkeni tek dizgi: "Piperasilin sodyum Tazobaktam sodyum"; satır 9 (yalnız Piperasilin) değil
     (b,) = _ek4e(rule_base, make_reading([("Tazeracin", 4500, 3)]))
-    assert b.kural == "EK-4/E satır 10"
+    assert b.rule == "EK-4/E satır 10"
 
 
 def test_ek4e_real_table_single_string_combination_sulbactam_not_linked_to_ampicillin_row(
     rule_base, make_reading
 ):
     (b,) = _ek4e(rule_base, make_reading([("Sulbaksit", 1000, 3)]))
-    assert b.kural == "EK-4/E satır 4, 4.1"  # satır 3 (yalnız Ampisilin) yok
+    assert b.rule == "EK-4/E satır 4, 4.1"  # satır 3 (yalnız Ampisilin) yok
 
 
 def test_ek4e_single_string_combination_with_own_row_compliant(rule_base, make_reading):
     t = _rows_ek4e(rule_base, ("1", "Piperasilin-Tazobaktam", ["KY"]))
-    assert _ek4e(t, make_reading([("Tazeracin", 4500, 3)]))[0].eylem_kumesi == [
+    assert _ek4e(t, make_reading([("Tazeracin", 4500, 3)]))[0].action_set == [
         FindingAction.UYGUN
     ]
 
@@ -293,7 +293,7 @@ def test_ek4e_single_string_combination_without_row_missing_rule_k66(
     # Yalnız bir bileşenin KY satırı var: kombinasyona uygulanmaz, sessiz geçilmez
     t = _rows_ek4e(rule_base, ("1", "Piperasilin", ["KY"]), ("2", "Tazobaktam", ["KY"]))
     (b,) = _ek4e(t, make_reading([("Tazeracin", 4500, 3)]))
-    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert b.action_set == [FindingAction.KURAL_EKSIK]
 
 
 def _resolution(name, ingredients, atc):
@@ -316,19 +316,19 @@ def _resolution(name, ingredients, atc):
 def test_allergy_spelling_variants_largopen_contraindication(
     rule_base, make_reading, text
 ):
-    o = make_reading([("Largopen", 1000, 2)], alerjiler=[text])
+    o = make_reading([("Largopen", 1000, 2)], allergies=[text])
     (b,) = ke.allergy_findings(rule_base, o, _c(rule_base, o))
-    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON], text
+    assert b.action_set == [FindingAction.KONTRENDIKASYON], text
 
 
 @pytest.mark.parametrize("text", ["Sefalosporin", "Sefalosporinler", "Beta-laktam"])
 def test_allergy_cephalosporin_and_beta_lactam_match_atc_j01d(
     rule_base, make_reading, text
 ):
-    o = make_reading(alerjiler=[text])
+    o = make_reading(allergies=[text])
     c = [_resolution("Zinnat", ("sefuroksim",), "J01DC02")]
     (b,) = ke.allergy_findings(rule_base, o, c)
-    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
+    assert b.action_set == [FindingAction.KONTRENDIKASYON]
 
 
 @pytest.mark.parametrize(
@@ -346,10 +346,10 @@ def test_allergy_cephalosporin_and_beta_lactam_match_atc_j01d(
 def test_allergy_cephalosporin_class_k66_j01di_cephalosporin_only(
     rule_base, make_reading, atc, contra
 ):
-    o = make_reading(alerjiler=["Sefalosporin"])
+    o = make_reading(allergies=["Sefalosporin"])
     findings = ke.allergy_findings(rule_base, o, [_resolution("X", ("x",), atc)])
     assert (
-        [b.eylem_kumesi for b in findings if "tanınmadı" not in b.kural]
+        [b.action_set for b in findings if "tanınmadı" not in b.rule]
         == [[FindingAction.KONTRENDIKASYON]]
     ) is contra
 
@@ -360,9 +360,9 @@ _METFORMIN = ("Glifor", ("metformin",), "A10BA02")
 
 
 def _allergy_actions(rule_base, make_reading, text):
-    o = make_reading(alerjiler=[text])
+    o = make_reading(allergies=[text])
     c = [_resolution(*x) for x in (_AMOXICILLIN, _CEFUROXIME, _METFORMIN)]
-    return {b.ilaclar[0]: b.eylem_kumesi for b in ke.allergy_findings(rule_base, o, c)}
+    return {b.drugs[0]: b.action_set for b in ke.allergy_findings(rule_base, o, c)}
 
 
 @pytest.mark.parametrize(
@@ -405,8 +405,8 @@ def test_allergy_ambiguous_text_not_silently_passed_missing_rule(
 def _allergy_all_actions(
     rule_base, make_reading, allergies, drugs=(("Largopen", 1000, 2),)
 ):
-    o = make_reading(list(drugs), alerjiler=allergies)
-    return [b.eylem_kumesi for b in ke.allergy_findings(rule_base, o, _c(rule_base, o))]
+    o = make_reading(list(drugs), allergies=allergies)
+    return [b.action_set for b in ke.allergy_findings(rule_base, o, _c(rule_base, o))]
 
 
 # K67: araç alerji metninde olumsuzluk aramaz; tanımadığı her öğe KURAL_EKSIK. Sessiz yanlış negatif yok.
@@ -476,10 +476,10 @@ def test_allergy_cross_class_cross_reaction_not_added_penicillin_not_to_cephalos
     rule_base, make_reading
 ):
     # Çapraz reaksiyon kaynaksız klinik karar: kullanıcıya soru (rapor)
-    o = make_reading(alerjiler=["Penisilin"])
+    o = make_reading(allergies=["Penisilin"])
     c = [_resolution("Zinnat", ("sefuroksim",), "J01DC02")]
     assert ke.allergy_findings(rule_base, o, c) == []
-    o2 = make_reading(alerjiler=["Sefalosporin"])
+    o2 = make_reading(allergies=["Sefalosporin"])
     assert (
         ke.allergy_findings(
             rule_base, o2, _c(rule_base, make_reading([("Largopen", 1000, 2)]))
@@ -491,11 +491,11 @@ def test_allergy_cross_class_cross_reaction_not_added_penicillin_not_to_cephalos
 def test_allergy_unrecognized_text_not_silently_passed_missing_rule(
     rule_base, make_reading
 ):
-    o = make_reading([("Largopen", 1000, 2), ("Glifor", 1000, 2)], alerjiler=["Iyot"])
+    o = make_reading([("Largopen", 1000, 2), ("Glifor", 1000, 2)], allergies=["Iyot"])
     findings = ke.allergy_findings(rule_base, o, _c(rule_base, o))
-    assert [b.ilaclar for b in findings] == [["amoksisilin"], ["metformin"]]
+    assert [b.drugs for b in findings] == [["amoksisilin"], ["metformin"]]
     assert all(
-        b.eylem_kumesi == [FindingAction.KURAL_EKSIK] and "Iyot" in b.kural
+        b.action_set == [FindingAction.KURAL_EKSIK] and "Iyot" in b.rule
         for b in findings
     )
     assert not any(is_regulatory_finding(b) for b in findings)
@@ -504,7 +504,7 @@ def test_allergy_unrecognized_text_not_silently_passed_missing_rule(
 def test_allergy_known_ingredient_not_missing_rule_for_other_drug(
     rule_base, make_reading
 ):
-    o = make_reading([("Glifor", 1000, 2)], alerjiler=["Varfarin"])
+    o = make_reading([("Glifor", 1000, 2)], allergies=["Varfarin"])
     assert ke.allergy_findings(rule_base, o, _c(rule_base, o)) == []
 
 
@@ -514,19 +514,19 @@ def test_interaction_single_kub_direct_and_class_row_different_severity_not_conf
     from rxlab.contracts.kub import InteractionRule
 
     rules = []
-    for k in rule_base.kub.kurallar:
-        if k.etken == "klaritromisin":
-            k = k.model_copy(update={"etkilesim": []})
-        elif k.etken == "kolsisin":
+    for k in rule_base.kub.rules:
+        if k.active_ingredient == "klaritromisin":
+            k = k.model_copy(update={"interactions": []})
+        elif k.active_ingredient == "kolsisin":
             ek = InteractionRule(
-                ile="klaritromisin", eylem=FindingAction.UYAR, kaynak="sentetik"
+                partner="klaritromisin", action=FindingAction.UYAR, source="sentetik"
             )
-            k = k.model_copy(update={"etkilesim": [*k.etkilesim, ek]})
+            k = k.model_copy(update={"interactions": [*k.interactions, ek]})
         rules.append(k)
-    t = replace(rule_base, kub=rule_base.kub.model_copy(update={"kurallar": rules}))
+    t = replace(rule_base, kub=rule_base.kub.model_copy(update={"rules": rules}))
     c = _c(t, make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]))
     (b,) = ke.interaction_findings(t, c)
-    assert b.eylem_kumesi == [FindingAction.KONTRENDIKASYON]
+    assert b.action_set == [FindingAction.KONTRENDIKASYON]
     assert ke.interaction_conflicts(t, c) == []
 
 
@@ -536,9 +536,11 @@ def test_ek4d_k63_missing_rule_and_regulatory_mismatch_produced_together_in_same
     # Glifor: EK-4/D, I10 ile MEVZUAT_UYUMSUZ; Voltaren: hastalık alanı boş yaprak KURAL_EKSIK (K63)
     from rxlab.tools.rule_checks import ek4d_findings
 
-    o = make_reading([("Glifor", 1000, 2), ("Voltaren", 75, 2)], tani_icd10=["I10"])
+    o = make_reading(
+        [("Glifor", 1000, 2), ("Voltaren", 75, 2)], diagnosis_icd10=["I10"]
+    )
     b = ek4d_findings(rule_base, o, _c(rule_base, o))
-    assert sorted(x.eylem_kumesi[0].value for x in b) == [
+    assert sorted(x.action_set[0].value for x in b) == [
         "KURAL_EKSIK",
         "MEVZUAT_UYUMSUZ",
     ]
@@ -560,7 +562,7 @@ def test_ek4d_combine_alternative_leaves_one_compliant_compliant_else_missing_ru
 
 
 def test_allergy_finding_is_not_regulatory(rule_base, make_reading):
-    o = make_reading([("Largopen", 1000, 2)], alerjiler=["Penisilin"])
+    o = make_reading([("Largopen", 1000, 2)], allergies=["Penisilin"])
     assert not any(
         is_regulatory_finding(b)
         for b in ke.allergy_findings(rule_base, o, _c(rule_base, o))
@@ -573,7 +575,7 @@ def test_ek4e_k67_ingredient_word_left_unmatched_to_row_after_salt_dropped_missi
     # Ö4: "imipenem monohidrat silastatin sodyum" (CILAPEM): silastatin satırı yok, "Imipenem" KY satırına UYGUN bağlanmaz
     t = _rows_ek4e(rule_base, ("1", "Imipenem", ["KY"]))
     (b,) = _ek4e(t, make_reading([("Cilapem", 500, 3)]))
-    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert b.action_set == [FindingAction.KURAL_EKSIK]
 
 
 def test_ek4e_k67_ingredient_word_left_after_salt_dropped_amoxicillin_clavulanate_missing_rule(
@@ -586,16 +588,16 @@ def test_ek4e_k67_ingredient_word_left_after_salt_dropped_amoxicillin_clavulanat
         "X", ("amoksisilin potasyum klavulanat",), "J01CR02", 0.0, float("inf"), (), ()
     )
     (b,) = ke.ek4e_findings(t, make_reading(), [c])
-    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert b.action_set == [FindingAction.KURAL_EKSIK]
 
 
 @pytest.mark.parametrize("text", ["-", "?", "", "  ", "...", "123", "(-)", "+", "!!!"])
 def test_allergy_k67_item_without_allergen_name_missing_rule_not_skipped(
     rule_base, make_reading, text
 ):
-    o = make_reading([("Largopen", 1000, 2)], alerjiler=[text])
+    o = make_reading([("Largopen", 1000, 2)], allergies=[text])
     (b,) = ke.allergy_findings(rule_base, o, _c(rule_base, o))
-    assert b.eylem_kumesi == [FindingAction.KURAL_EKSIK], repr(text)
+    assert b.action_set == [FindingAction.KURAL_EKSIK], repr(text)
 
 
 @pytest.mark.parametrize("drug", ["Fucidin", "Metrolynx 500"])
@@ -604,7 +606,7 @@ def test_ek4e_k67_salts_combinations_word_noise_links_to_row(
 ):
     o = make_reading([(drug, 1, 1)])
     (b,) = _ek4e(rule_base, o)
-    assert b.eylem_kumesi == [FindingAction.UYGUN], drug
+    assert b.action_set == [FindingAction.UYGUN], drug
 
 
 @pytest.mark.parametrize("drug", ["Devapen 400", "Devapen 800", "Fenopen 1.200.000"])
@@ -613,7 +615,7 @@ def test_ek4e_k70_form_word_counted_if_in_row_parenthesis_links_to_row_8e(
 ):
     o = make_reading([(drug, 1, 1)])
     (b,) = _ek4e(rule_base, o)
-    assert (b.kural, b.eylem_kumesi) == ("EK-4/E satır 8", [FindingAction.UYGUN]), drug
+    assert (b.rule, b.action_set) == ("EK-4/E satır 8", [FindingAction.UYGUN]), drug
 
 
 def test_ek4e_k70_liposomal_amphotericin_links_to_row_9a_not_classic(
@@ -621,7 +623,7 @@ def test_ek4e_k70_liposomal_amphotericin_links_to_row_9a_not_classic(
 ):
     o = make_reading([("Ambisome", 1, 1)])
     (b,) = _ek4e(rule_base, o)
-    assert (b.kural, b.eylem_kumesi) == (
+    assert (b.rule, b.action_set) == (
         "EK-4/E satır 9",
         [FindingAction.KURAL_EKSIK],
     )  # 10-ANTİFUNGAL satır 9, Klasik satır 1 değil
@@ -638,9 +640,9 @@ def test_ek4e_k67_salt_remainder_only_partial_match_not_counted_heparin_sodium_n
 
 
 def _allergy_finding_actions(rule_base, make_reading, allergy, drugs):
-    o = make_reading(alerjiler=[allergy])
+    o = make_reading(allergies=[allergy])
     return [
-        b.eylem_kumesi
+        b.action_set
         for b in ke.allergy_findings(rule_base, o, [_resolution(*i) for i in drugs])
     ]
 
@@ -837,11 +839,11 @@ def test_allergy_k72_drug_kub_hypersensitivity_list_before_non_drug_skip(
     rule_base, make_reading, allergen
 ):
     rules = [
-        k.model_copy(update={"asiri_duyarlilik": [*k.asiri_duyarlilik, allergen]})
-        if k.etken == "amoksisilin" else k
-        for k in rule_base.kub.kurallar
+        k.model_copy(update={"hypersensitivity": [*k.hypersensitivity, allergen]})
+        if k.active_ingredient == "amoksisilin" else k
+        for k in rule_base.kub.rules
     ]  # fmt: skip
-    t = replace(rule_base, kub=rule_base.kub.model_copy(update={"kurallar": rules}))
+    t = replace(rule_base, kub=rule_base.kub.model_copy(update={"rules": rules}))
     assert _allergy_finding_actions(
         t, make_reading, allergen, [_AMOXICILLIN, _METFORMIN]
     ) == [[FindingAction.KONTRENDIKASYON]]
@@ -849,8 +851,8 @@ def test_allergy_k72_drug_kub_hypersensitivity_list_before_non_drug_skip(
 
 # K73: gerçek ürün adları ve gerçek kimlik tablosu (rules/archive/drug_ilaclardb_raw.json)
 def _real_allergy_actions(rule_base, make_reading, allergy, drug):
-    o = make_reading([(drug, 100, 1)], alerjiler=[allergy])
-    return [b.eylem_kumesi for b in ke.allergy_findings(rule_base, o, _c(rule_base, o))]
+    o = make_reading([(drug, 100, 1)], allergies=[allergy])
+    return [b.action_set for b in ke.allergy_findings(rule_base, o, _c(rule_base, o))]
 
 
 @pytest.mark.parametrize(
@@ -946,9 +948,9 @@ def test_allergy_k71_naproxen_with_real_identity_m01a_warn_same_ingredient_contr
 
 
 def _ingredient_allergy_actions(rule_base, make_reading, allergy, ingredient):
-    o = make_reading([("X", 100, 1)], alerjiler=[allergy])
-    c = replace(_c(rule_base, o)[0], etkenler=(ingredient,))
-    return [b.eylem_kumesi for b in ke.allergy_findings(rule_base, o, [c])]
+    o = make_reading([("X", 100, 1)], allergies=[allergy])
+    c = replace(_c(rule_base, o)[0], ingredients=(ingredient,))
+    return [b.action_set for b in ke.allergy_findings(rule_base, o, [c])]
 
 
 @pytest.mark.parametrize(

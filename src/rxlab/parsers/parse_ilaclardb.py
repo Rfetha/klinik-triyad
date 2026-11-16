@@ -46,26 +46,26 @@ def read(drug_json: Path, atc_manual: Path) -> DrugIdentityRawTable:
         info = record["İlaç Bilgisi"]
         ingredients, source = _ingredients(info["Active_Ingredient"]), "ilaclardb"
         if not ingredients:
-            ingredients = manual.get(info["ATC Kodu"], {}).get("etkenler", [])
+            ingredients = manual.get(info["ATC Kodu"], {}).get("ingredients", [])
             source = "elle_atc" if ingredients else "yok"
         products.append(
             Product(
-                ad=info["İlaç Adı"],
-                ad_normal=normalize_name(info["İlaç Adı"]),
-                etkenler=ingredients,
-                etken_kaynagi=source,
+                name=info["İlaç Adı"],
+                name_normalized=normalize_name(info["İlaç Adı"]),
+                ingredients=ingredients,
+                ingredient_source=source,
                 atc=info["ATC Kodu"],
-                barkod=info["Barkod"],
-                guc_mg=strength_mg(info["İlaç Adı"]),
+                barcode=info["Barkod"],
+                strength_mg=strength_mg(info["İlaç Adı"]),
             )
         )
     meta = TableMeta(
-        tablo="ilac_kimlik",
-        kaynak="TABİP ilaclardb (CC0), sources/ilaclardb/KAYNAK.txt",
-        kural_surum_tarihi=_commit_date(drug_json.with_name("KAYNAK.txt")),
-        gecerlilik_son=None,
+        table="ilac_kimlik",
+        source="TABİP ilaclardb (CC0), sources/ilaclardb/KAYNAK.txt",
+        rule_version_date=_commit_date(drug_json.with_name("KAYNAK.txt")),
+        valid_until=None,
     )
-    return DrugIdentityRawTable(ust=meta, urunler=products)
+    return DrugIdentityRawTable(meta=meta, products=products)
 
 
 def main() -> None:

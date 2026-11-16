@@ -16,26 +16,26 @@ IcdCode = Annotated[
 
 class IcdRow(Contract):
     icd: IcdCode | None  # † ‡ * ve boşluk atılmış kod, ör. A17.0; kod değilse None
-    icd_ham: list[str]  # icd None ise hücrenin ham metni; normalde boş
-    ad: str
+    icd_raw: list[str]  # icd None ise hücrenin ham metni; normalde boş
+    name: str
 
 
 class Node(Contract):
     """Liste paragraf ağacının bir numaralı satırı (1, 1.1, 1.1.2 ...)."""
 
     no: str
-    ad: str
+    name: str
     icd: list[IcdCode]  # satırdaki parantezli ICD kodları ya da aralıkları
-    icd_ham: list[
+    icd_raw: list[
         str
     ]  # kod biçiminde olmayan parantez içeriği (serbest koşul); normalde boş
-    yildiz: bool  # (*) endikasyon uyumu aranır; ICD parantezindeki * sayılmaz
-    yaprak: bool
-    hastalik: str | None  # ICD taşıyan en yakın ata (ya da kendisi) numarası
-    sinif: bool  # ad sezgisel olarak ilaç sınıfı; 2.3'te elle doğrulanır
+    star: bool  # (*) endikasyon uyumu aranır; ICD parantezindeki * sayılmaz
+    leaf: bool
+    disease: str | None  # ICD taşıyan en yakın ata (ya da kendisi) numarası
+    is_drug_class: bool  # ad sezgisel olarak ilaç sınıfı; 2.3'te elle doğrulanır
 
 
 class Ek4dTable(Contract):
-    ust: TableMeta
-    satirlar: list[IcdRow]
-    dugumler: list[Node]
+    meta: TableMeta
+    rows: list[IcdRow]
+    nodes: list[Node]

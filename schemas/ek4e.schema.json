@@ -3,49 +3,49 @@
     "Ek4eRow": {
       "additionalProperties": false,
       "properties": {
-        "sira": {
-          "title": "Sira",
+        "index": {
+          "title": "Index",
           "type": "integer"
         },
-        "bolum": {
-          "title": "Bolum",
+        "section": {
+          "title": "Section",
           "type": "string"
         },
         "no": {
           "title": "No",
           "type": "string"
         },
-        "ilac": {
-          "title": "Ilac",
+        "drug": {
+          "title": "Drug",
           "type": "string"
         },
-        "ham_kural": {
-          "title": "Ham Kural",
+        "raw_rule": {
+          "title": "Raw Rule",
           "type": "string"
         },
-        "kural": {
-          "title": "Kural",
+        "rule": {
+          "title": "Rule",
           "type": "string"
         },
-        "gecerli": {
-          "title": "Gecerli",
+        "valid": {
+          "title": "Valid",
           "type": "boolean"
         },
-        "kodlar": {
+        "codes": {
           "items": {
             "type": "string"
           },
-          "title": "Kodlar",
+          "title": "Codes",
           "type": "array"
         },
-        "branslar": {
+        "specialties": {
           "items": {
             "type": "string"
           },
-          "title": "Branslar",
+          "title": "Specialties",
           "type": "array"
         },
-        "rapor_gerekli": {
+        "report_required": {
           "anyOf": [
             {
               "type": "boolean"
@@ -54,9 +54,9 @@
               "type": "null"
             }
           ],
-          "title": "Rapor Gerekli"
+          "title": "Report Required"
         },
-        "ek_kosul": {
+        "extra_condition": {
           "anyOf": [
             {
               "type": "string"
@@ -65,17 +65,17 @@
               "type": "null"
             }
           ],
-          "title": "Ek Kosul"
+          "title": "Extra Condition"
         },
-        "serbest_metin": {
-          "title": "Serbest Metin",
+        "free_text": {
+          "title": "Free Text",
           "type": "boolean"
         },
-        "devret": {
-          "title": "Devret",
+        "defer": {
+          "title": "Defer",
           "type": "boolean"
         },
-        "yapilandirildi": {
+        "structured_on": {
           "anyOf": [
             {
               "format": "date",
@@ -85,46 +85,46 @@
               "type": "null"
             }
           ],
-          "title": "Yapilandirildi"
+          "title": "Structured On"
         }
       },
       "required": [
-        "sira",
-        "bolum",
+        "index",
+        "section",
         "no",
-        "ilac",
-        "ham_kural",
-        "kural",
-        "gecerli",
-        "kodlar",
-        "branslar",
-        "rapor_gerekli",
-        "ek_kosul",
-        "serbest_metin",
-        "devret",
-        "yapilandirildi"
+        "drug",
+        "raw_rule",
+        "rule",
+        "valid",
+        "codes",
+        "specialties",
+        "report_required",
+        "extra_condition",
+        "free_text",
+        "defer",
+        "structured_on"
       ],
       "title": "Ek4eRow",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -134,14 +134,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -149,28 +149,28 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "kod_tanimlari": {
+    "code_definitions": {
       "additionalProperties": {
         "type": "string"
       },
-      "title": "Kod Tanimlari",
+      "title": "Code Definitions",
       "type": "object"
     },
-    "satirlar": {
+    "rows": {
       "items": {
         "$ref": "#/$defs/Ek4eRow"
       },
-      "title": "Satirlar",
+      "title": "Rows",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "kod_tanimlari",
-    "satirlar"
+    "meta",
+    "code_definitions",
+    "rows"
   ],
   "title": "Ek4eTable",
   "type": "object"

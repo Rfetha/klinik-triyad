@@ -2,29 +2,29 @@
   "$defs": {
     "MicBreakpoint": {
       "additionalProperties": false,
-      "description": "Tablodaki bir satır. sayfa+satir xlsx'te hücreyi bulur (S ≤ B, R > C sütunu).\n\ndurum: sayisal = temiz sayı; parantez = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;\nie = yetersiz kanıt; not = sınır dipnotta; yok = \"-\", NA ya da IP.",
+      "description": "Tablodaki bir satır. page+row xlsx'te hücreyi bulur (S ≤ B, R > C sütunu).\n\nstatus: sayisal = temiz sayı; parantez = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;\nie = yetersiz kanıt; not = sınır dipnotta; yok = \"-\", NA ya da IP.",
       "properties": {
-        "sayfa": {
-          "title": "Sayfa",
+        "page": {
+          "title": "Page",
           "type": "string"
         },
-        "satir": {
-          "title": "Satir",
+        "row": {
+          "title": "Row",
           "type": "integer"
         },
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
-        "antibiyotik": {
-          "title": "Antibiyotik",
+        "antibiotic": {
+          "title": "Antibiotic",
           "type": "string"
         },
-        "kapsam": {
-          "title": "Kapsam",
+        "scope": {
+          "title": "Scope",
           "type": "string"
         },
-        "durum": {
+        "status": {
           "enum": [
             "sayisal",
             "parantez",
@@ -32,10 +32,10 @@
             "not",
             "yok"
           ],
-          "title": "Durum",
+          "title": "Status",
           "type": "string"
         },
-        "s_en_fazla": {
+        "s_max": {
           "anyOf": [
             {
               "type": "number"
@@ -44,9 +44,9 @@
               "type": "null"
             }
           ],
-          "title": "S En Fazla"
+          "title": "S Max"
         },
-        "r_den_buyuk": {
+        "r_above": {
           "anyOf": [
             {
               "type": "number"
@@ -55,60 +55,60 @@
               "type": "null"
             }
           ],
-          "title": "R Den Buyuk"
+          "title": "R Above"
         },
-        "s_ham": {
-          "title": "S Ham",
+        "s_raw": {
+          "title": "S Raw",
           "type": "string"
         },
-        "r_ham": {
-          "title": "R Ham",
+        "r_raw": {
+          "title": "R Raw",
           "type": "string"
         },
-        "s_dipnot": {
-          "title": "S Dipnot",
+        "s_footnote": {
+          "title": "S Footnote",
           "type": "string"
         },
-        "r_dipnot": {
-          "title": "R Dipnot",
+        "r_footnote": {
+          "title": "R Footnote",
           "type": "string"
         }
       },
       "required": [
-        "sayfa",
-        "satir",
-        "ad",
-        "antibiyotik",
-        "kapsam",
-        "durum",
-        "s_en_fazla",
-        "r_den_buyuk",
-        "s_ham",
-        "r_ham",
-        "s_dipnot",
-        "r_dipnot"
+        "page",
+        "row",
+        "name",
+        "antibiotic",
+        "scope",
+        "status",
+        "s_max",
+        "r_above",
+        "s_raw",
+        "r_raw",
+        "s_footnote",
+        "r_footnote"
       ],
       "title": "MicBreakpoint",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -118,14 +118,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -133,20 +133,20 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "siniri": {
+    "breakpoints": {
       "items": {
         "$ref": "#/$defs/MicBreakpoint"
       },
-      "title": "Siniri",
+      "title": "Breakpoints",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "siniri"
+    "meta",
+    "breakpoints"
   ],
   "title": "EucastTable",
   "type": "object"

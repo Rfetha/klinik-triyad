@@ -22,48 +22,48 @@
       "additionalProperties": false,
       "description": "Aynı ilaç çiftine iki KÜB'ün farklı şiddet vermesi; Bulgu'da ağır olan alınır (§3.2, K8).",
       "properties": {
-        "ilaclar": {
+        "drugs": {
           "items": {
             "type": "string"
           },
           "maxItems": 2,
           "minItems": 2,
-          "title": "Ilaclar",
+          "title": "Drugs",
           "type": "array"
         },
-        "siddetler": {
+        "severities": {
           "items": {
             "$ref": "#/$defs/FindingAction"
           },
-          "title": "Siddetler",
+          "title": "Severities",
           "type": "array"
         },
-        "kaynaklar": {
+        "sources": {
           "items": {
             "type": "string"
           },
           "minItems": 1,
-          "title": "Kaynaklar",
+          "title": "Sources",
           "type": "array"
         }
       },
       "required": [
-        "ilaclar",
-        "siddetler",
-        "kaynaklar"
+        "drugs",
+        "severities",
+        "sources"
       ],
       "title": "Conflict",
       "type": "object"
     },
     "DrugIdentity": {
       "additionalProperties": false,
-      "description": "etken None ise kimlik çözülemedi (KIMLIK bulgusu ayrıca döner).",
+      "description": "active_ingredient None ise kimlik çözülemedi (KIMLIK bulgusu ayrıca döner).",
       "properties": {
-        "okunan_ad": {
-          "title": "Okunan Ad",
+        "read_name": {
+          "title": "Read Name",
           "type": "string"
         },
-        "etken": {
+        "active_ingredient": {
           "anyOf": [
             {
               "type": "string"
@@ -72,7 +72,7 @@
               "type": "null"
             }
           ],
-          "title": "Etken"
+          "title": "Active Ingredient"
         },
         "atc": {
           "anyOf": [
@@ -85,7 +85,7 @@
           ],
           "title": "Atc"
         },
-        "gunluk_doz_mg": {
+        "daily_dose_mg": {
           "anyOf": [
             {
               "$ref": "#/$defs/Range"
@@ -97,27 +97,27 @@
         }
       },
       "required": [
-        "okunan_ad",
-        "etken",
+        "read_name",
+        "active_ingredient",
         "atc",
-        "gunluk_doz_mg"
+        "daily_dose_mg"
       ],
       "title": "DrugIdentity",
       "type": "object"
     },
     "EucastInterpretation": {
       "additionalProperties": false,
-      "description": "Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).\n\nkaynak: kultur = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;\nbeklenen_direnc = doğal direnç (R sayılır); test_edilmedi = kültürde yok (kategori None).",
+      "description": "Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).\n\nsource: kultur = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;\nbeklenen_direnc = doğal direnç (R sayılır); test_edilmedi = kültürde yok (kategori None).",
       "properties": {
-        "etken": {
-          "title": "Etken",
+        "organism": {
+          "title": "Organism",
           "type": "string"
         },
-        "antibiyotik": {
-          "title": "Antibiyotik",
+        "antibiotic": {
+          "title": "Antibiotic",
           "type": "string"
         },
-        "kategori": {
+        "category": {
           "anyOf": [
             {
               "enum": [
@@ -131,16 +131,16 @@
               "type": "null"
             }
           ],
-          "title": "Kategori"
+          "title": "Category"
         },
-        "kaynak": {
+        "source": {
           "enum": [
             "kultur",
             "mic",
             "beklenen_direnc",
             "test_edilmedi"
           ],
-          "title": "Kaynak",
+          "title": "Source",
           "type": "string"
         },
         "mic": {
@@ -154,7 +154,7 @@
           ],
           "title": "Mic"
         },
-        "s_en_fazla": {
+        "s_max": {
           "anyOf": [
             {
               "type": "number"
@@ -163,9 +163,9 @@
               "type": "null"
             }
           ],
-          "title": "S En Fazla"
+          "title": "S Max"
         },
-        "r_den_buyuk": {
+        "r_above": {
           "anyOf": [
             {
               "type": "number"
@@ -174,67 +174,67 @@
               "type": "null"
             }
           ],
-          "title": "R Den Buyuk"
+          "title": "R Above"
         },
-        "daha_dar_duyarli": {
+        "narrower_susceptible": {
           "items": {
             "type": "string"
           },
-          "title": "Daha Dar Duyarli",
+          "title": "Narrower Susceptible",
           "type": "array"
         }
       },
       "required": [
-        "etken",
-        "antibiyotik",
-        "kategori",
-        "kaynak",
+        "organism",
+        "antibiotic",
+        "category",
+        "source",
         "mic",
-        "s_en_fazla",
-        "r_den_buyuk",
-        "daha_dar_duyarli"
+        "s_max",
+        "r_above",
+        "narrower_susceptible"
       ],
       "title": "EucastInterpretation",
       "type": "object"
     },
     "Finding": {
       "additionalProperties": false,
-      "description": "Tek bir kontrolün sonucu. eksik_alanlar, eylem kümesi birden çok elemanlıysa doludur.",
+      "description": "Tek bir kontrolün sonucu. missing_fields, eylem kümesi birden çok elemanlıysa doludur.",
       "properties": {
-        "kontrol": {
+        "check": {
           "$ref": "#/$defs/CheckType"
         },
-        "ilaclar": {
+        "drugs": {
           "items": {
             "type": "string"
           },
-          "title": "Ilaclar",
+          "title": "Drugs",
           "type": "array"
         },
-        "kural": {
-          "title": "Kural",
+        "rule": {
+          "title": "Rule",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "eylem_kumesi": {
+        "action_set": {
           "items": {
             "$ref": "#/$defs/FindingAction"
           },
           "minItems": 1,
-          "title": "Eylem Kumesi",
+          "title": "Action Set",
           "type": "array"
         },
-        "eksik_alanlar": {
+        "missing_fields": {
           "items": {
             "type": "string"
           },
-          "title": "Eksik Alanlar",
+          "title": "Missing Fields",
           "type": "array"
         },
-        "deger": {
+        "value": {
           "anyOf": [
             {
               "type": "string"
@@ -244,16 +244,16 @@
             }
           ],
           "default": null,
-          "title": "Deger"
+          "title": "Value"
         }
       },
       "required": [
-        "kontrol",
-        "ilaclar",
-        "kural",
-        "kaynak",
-        "eylem_kumesi",
-        "eksik_alanlar"
+        "check",
+        "drugs",
+        "rule",
+        "source",
+        "action_set",
+        "missing_fields"
       ],
       "title": "Finding",
       "type": "object"
@@ -281,58 +281,58 @@
           "title": "Test",
           "type": "string"
         },
-        "deger": {
-          "title": "Deger",
+        "value": {
+          "title": "Value",
           "type": "number"
         },
-        "birim": {
-          "title": "Birim",
+        "unit": {
+          "title": "Unit",
           "type": "string"
         },
-        "durum": {
+        "status": {
           "enum": [
             "DUSUK",
             "YUKSEK"
           ],
-          "title": "Durum",
+          "title": "Status",
           "type": "string"
         },
-        "alt_sinir": {
-          "title": "Alt Sinir",
+        "lower_limit": {
+          "title": "Lower Limit",
           "type": "number"
         },
-        "ust_sinir": {
-          "title": "Ust Sinir",
+        "upper_limit": {
+          "title": "Upper Limit",
           "type": "number"
         }
       },
       "required": [
         "test",
-        "deger",
-        "birim",
-        "durum",
-        "alt_sinir",
-        "ust_sinir"
+        "value",
+        "unit",
+        "status",
+        "lower_limit",
+        "upper_limit"
       ],
       "title": "LabFlag",
       "type": "object"
     },
     "Range": {
       "additionalProperties": false,
-      "description": "Kapalı aralık [alt, ust]; kesin değerde alt == ust (değişmezlik b).",
+      "description": "Kapalı aralık [lower, upper]; kesin değerde lower == upper (değişmezlik b).",
       "properties": {
-        "alt": {
-          "title": "Alt",
+        "lower": {
+          "title": "Lower",
           "type": "number"
         },
-        "ust": {
-          "title": "Ust",
+        "upper": {
+          "title": "Upper",
           "type": "number"
         }
       },
       "required": [
-        "alt",
-        "ust"
+        "lower",
+        "upper"
       ],
       "title": "Range",
       "type": "object"
@@ -341,7 +341,7 @@
       "additionalProperties": false,
       "description": "egfr mL/dk/1,73 m² (CKD-EPI 2021), crcl mL/dk (Cockcroft-Gault).",
       "properties": {
-        "kreatinin_mg_dl": {
+        "creatinine_mg_dl": {
           "anyOf": [
             {
               "$ref": "#/$defs/Range"
@@ -373,7 +373,7 @@
         }
       },
       "required": [
-        "kreatinin_mg_dl",
+        "creatinine_mg_dl",
         "egfr",
         "crcl"
       ],
@@ -383,39 +383,39 @@
     "ScoreResult": {
       "additionalProperties": false,
       "properties": {
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
-        "deger": {
+        "value": {
           "$ref": "#/$defs/Range"
         }
       },
       "required": [
-        "ad",
-        "deger"
+        "name",
+        "value"
       ],
       "title": "ScoreResult",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -425,14 +425,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -440,67 +440,67 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ilaclar": {
+    "drugs": {
       "items": {
         "$ref": "#/$defs/DrugIdentity"
       },
-      "title": "Ilaclar",
+      "title": "Drugs",
       "type": "array"
     },
-    "bobrek": {
+    "renal": {
       "$ref": "#/$defs/RenalMeasurement"
     },
-    "lab_isaretleri": {
+    "lab_flags": {
       "items": {
         "$ref": "#/$defs/LabFlag"
       },
-      "title": "Lab Isaretleri",
+      "title": "Lab Flags",
       "type": "array"
     },
-    "skorlar": {
+    "scores": {
       "items": {
         "$ref": "#/$defs/ScoreResult"
       },
-      "title": "Skorlar",
+      "title": "Scores",
       "type": "array"
     },
-    "bulgular": {
+    "findings": {
       "items": {
         "$ref": "#/$defs/Finding"
       },
-      "title": "Bulgular",
+      "title": "Findings",
       "type": "array"
     },
-    "celiskiler": {
+    "conflicts": {
       "items": {
         "$ref": "#/$defs/Conflict"
       },
-      "title": "Celiskiler",
+      "title": "Conflicts",
       "type": "array"
     },
-    "eucast_yorumlari": {
+    "eucast_interpretations": {
       "items": {
         "$ref": "#/$defs/EucastInterpretation"
       },
-      "title": "Eucast Yorumlari",
+      "title": "Eucast Interpretations",
       "type": "array"
     },
-    "kural_surumleri": {
+    "rule_versions": {
       "items": {
         "$ref": "#/$defs/TableMeta"
       },
-      "title": "Kural Surumleri",
+      "title": "Rule Versions",
       "type": "array"
     }
   },
   "required": [
-    "ilaclar",
-    "bobrek",
-    "lab_isaretleri",
-    "skorlar",
-    "bulgular",
-    "celiskiler",
-    "kural_surumleri"
+    "drugs",
+    "renal",
+    "lab_flags",
+    "scores",
+    "findings",
+    "conflicts",
+    "rule_versions"
   ],
   "title": "ToolOutput",
   "type": "object"

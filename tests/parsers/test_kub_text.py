@@ -64,7 +64,7 @@ def test_extract_text_dir_truncated_pdf_counted_as_error(tmp_path):
 
 def _names(result):
     """Kanıt dışı belgede de adlar bilgi olarak döner; ad testleri ikisini aynı okur."""
-    return result.adlar if isinstance(result, ActiveIngredientOutOfEvidence) else result
+    return result.names if isinstance(result, ActiveIngredientOutOfEvidence) else result
 
 
 # Fikstürler: gerçek KÜB metinlerinden Bölüm 2 parçaları (tests/fixtures/kub/active_ingredient/); beklenenler metinden okundu.
@@ -166,7 +166,7 @@ def test_kub_active_ingredients_real_part_gives_expected_names(file, expected):
 def test_kub_active_ingredients_section_2_missing_returns_not_found():
     result = kub_active_ingredients("KULLANMA TALİMATI\nBu ilacı kullanmadan önce...")
     assert isinstance(result, ActiveIngredientNotFound)
-    assert "Bölüm 2" in result.neden
+    assert "Bölüm 2" in result.reason
 
 
 def _section_2(active_ingredient_row):
@@ -235,8 +235,8 @@ def test_kub_active_ingredients_clearly_flagged_document_returns_out_of_evidence
 ):
     result = kub_active_ingredients(_fixture(file))
     assert isinstance(result, ActiveIngredientOutOfEvidence)
-    assert reason_part in result.neden
-    assert result.adlar  # adlar bilgi olarak durur, kanıt sayılmaz
+    assert reason_part in result.reason
+    assert result.names  # adlar bilgi olarak durur, kanıt sayılmaz
 
 
 @pytest.mark.parametrize(
@@ -253,7 +253,7 @@ def test_kub_active_ingredients_flags_if_atc_in_out_of_evidence_group(atc, reaso
     text = _section_2("Ornek madde 5 mg") + f"5.1 Farmakodinamik\nATC kodu: {atc}\n"
     result = kub_active_ingredients(text)
     assert isinstance(result, ActiveIngredientOutOfEvidence)
-    assert reason_part in result.neden
+    assert reason_part in result.reason
 
 
 def test_kub_active_ingredients_atc_code_read_even_with_capital_k():

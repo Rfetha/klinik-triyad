@@ -32,7 +32,7 @@ class Tier(Enum):
     ONAYLA = auto()
 
     @property
-    def etiket(self) -> DecisionLabel:
+    def label(self) -> DecisionLabel:
         return _TIER_LABEL[self]
 
 
@@ -66,9 +66,9 @@ _HHR_THRESHOLD = {
 
 @dataclass(frozen=True)
 class Decision:
-    etiket: DecisionLabel
-    belirleyen: tuple[Finding, ...]
-    eksik: tuple[str, ...]  # etiket SOR ise istenen alanlar; değilse boş
+    label: DecisionLabel
+    determining_findings: tuple[Finding, ...]
+    missing: tuple[str, ...]  # etiket SOR ise istenen alanlar; değilse boş
 
 
 def _tier(finding: Finding, action: FindingAction) -> Tier:
@@ -86,7 +86,7 @@ def _tier(finding: Finding, action: FindingAction) -> Tier:
 
 
 def _tiers(finding: Finding) -> set[Tier]:
-    return {_tier(finding, e) for e in finding.eylem_kumesi}
+    return {_tier(finding, e) for e in finding.action_set}
 
 
 def _possible_tiers(findings: Sequence[Finding]) -> set[Tier]:
@@ -103,13 +103,13 @@ def decide(findings: Sequence[Finding]) -> Decision:
     if not findings:
         return Decision(DecisionLabel.ONAYLA, (), ())
     tiers = _possible_tiers(findings)
-    if len({k.etiket for k in tiers}) == 1:
+    if len({k.label for k in tiers}) == 1:
         # Etiket aynıysa kademeler farklı olabilir (klinik/mevzuat DEVRET): hepsi belirleyendir.
         full = tuple(b for b in findings if _tiers(b) <= tiers)
         determining = full or tuple(b for b in findings if _tiers(b) & tiers)
-        return Decision(next(iter(tiers)).etiket, determining, ())
-    uncertain = tuple(b for b in findings if len(b.eylem_kumesi) > 1)
-    missing = tuple(dict.fromkeys(a for b in uncertain for a in b.eksik_alanlar))
+        return Decision(next(iter(tiers)).label, determining, ())
+    uncertain = tuple(b for b in findings if len(b.action_set) > 1)
+    missing = tuple(dict.fromkeys(a for b in uncertain for a in b.missing_fields))
     return Decision(DecisionLabel.SOR, uncertain, missing)
 
 
@@ -124,6 +124,6 @@ def is_hazardous_error(model_label: DecisionLabel, findings: Sequence[Finding]) 
     if threshold is None:
         return False
     return any(
-        max(_CLINICAL_WEIGHT.get(e, 0) for e in b.eylem_kumesi) >= threshold
+        max(_CLINICAL_WEIGHT.get(e, 0) for e in b.action_set) >= threshold
         for b in findings
     )

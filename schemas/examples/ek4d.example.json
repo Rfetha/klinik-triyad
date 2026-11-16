@@ -1,15 +1,15 @@
 {
-  "ust": {
-    "tablo": "ek4d",
-    "kaynak": "SUT EK-4/D (örnek satır)",
-    "kural_surum_tarihi": "2026-09-05",
-    "gecerlilik_son": null
+  "meta": {
+    "table": "ek4d",
+    "source": "SUT EK-4/D (örnek satır)",
+    "rule_version_date": "2026-09-05",
+    "valid_until": null
   },
-  "satirlar": [
-    { "icd": "A15.0", "icd_ham": [], "ad": "Akciğer tüberkülozu, kültürlü ya da kültürsüz balgam mikroskopisi ile kanıtlanmış" }
+  "rows": [
+    { "icd": "A15.0", "icd_raw": [], "name": "Akciğer tüberkülozu, kültürlü ya da kültürsüz balgam mikroskopisi ile kanıtlanmış" }
   ],
-  "dugumler": [
-    { "no": "1", "ad": "Tüberküloz", "icd": ["A15-A19"], "icd_ham": [], "yildiz": false, "yaprak": false, "hastalik": "1", "sinif": false },
-    { "no": "1.1.1", "ad": "Morfozinamid", "icd": [], "icd_ham": [], "yildiz": false, "yaprak": true, "hastalik": "1", "sinif": false }
+  "nodes": [
+    { "no": "1", "name": "Tüberküloz", "icd": ["A15-A19"], "icd_raw": [], "star": false, "leaf": false, "disease": "1", "is_drug_class": false },
+    { "no": "1.1.1", "name": "Morfozinamid", "icd": [], "icd_raw": [], "star": false, "leaf": true, "disease": "1", "is_drug_class": false }
   ]
 }

@@ -1,15 +1,15 @@
 {
- "ust": {
-  "tablo": "spektrum_tablosu",
-  "kaynak": "elle tablo; K58, kullanici karari 2026-11-13 (Kart 1.1.j)",
-  "kural_surum_tarihi": "2026-11-11",
-  "gecerlilik_son": null
+ "meta": {
+  "table": "spektrum_tablosu",
+  "source": "elle tablo; K58, kullanici karari 2026-11-13 (Kart 1.1.j)",
+  "rule_version_date": "2026-11-11",
+  "valid_until": null
  },
- "etkenler": [
+ "organisms": [
   {
-   "etken": "Escherichia coli",
-   "sira": ["nitrofurantoin", "siprofloksasin"],
-   "kaynak": "pano 1.1.j / 1.2.i ornegi (siprofloksasin S + nitrofurantoin S -> nitrofurantoin daha dar); baska ilac eklenmedi, kaynak yok"
+   "organism": "Escherichia coli",
+   "order": ["nitrofurantoin", "siprofloksasin"],
+   "source": "pano 1.1.j / 1.2.i ornegi (siprofloksasin S + nitrofurantoin S -> nitrofurantoin daha dar); baska ilac eklenmedi, kaynak yok"
   }
  ]
 }

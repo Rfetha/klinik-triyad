@@ -1,26 +1,26 @@
 {
- "ust": {
-  "tablo": "sinif_etken",
-  "kaynak": "örnek amaçlı",
-  "kural_surum_tarihi": "2026-08-25",
-  "gecerlilik_son": null
+ "meta": {
+  "table": "sinif_etken",
+  "source": "örnek amaçlı",
+  "rule_version_date": "2026-08-25",
+  "valid_until": null
  },
- "siniflar": {
+ "drug_classes": {
   "penisilin": {
-   "etkenler": [],
-   "atc_onekleri": [
+   "ingredients": [],
+   "atc_prefixes": [
     "J01C"
    ],
-   "kaynak": "örnek amaçlı; J01C penisilinler"
+   "source": "örnek amaçlı; J01C penisilinler"
   },
   "guclu cyp a inhibitorleri": {
-   "etkenler": [
+   "ingredients": [
     "klaritromisin",
     "itrakonazol",
     "ketokonazol"
    ],
-   "atc_onekleri": [],
-   "kaynak": "örnek amaçlı"
+   "atc_prefixes": [],
+   "source": "örnek amaçlı"
   }
  }
 }

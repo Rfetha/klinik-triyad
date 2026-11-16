@@ -2,21 +2,21 @@
   "$defs": {
     "OrganismResistance": {
       "additionalProperties": false,
-      "description": "erp_baglama: dogrudan = satır türü adıyla anar; cins_satirindan_yorum = tür cins satırına\nbağlandı, PDF türün cinse dahil olduğunu yazmıyor (K61); satir_yok = yalnız tablo başlığı.",
+      "description": "erp_binding: dogrudan = satır türü adıyla anar; cins_satirindan_yorum = tür cins satırına\nbağlandı, PDF türün cinse dahil olduğunu yazmıyor (K61); satir_yok = yalnız tablo başlığı.",
       "properties": {
-        "etken": {
-          "title": "Etken",
+        "organism": {
+          "title": "Organism",
           "type": "string"
         },
-        "erp_tablo": {
-          "title": "Erp Tablo",
+        "erp_table": {
+          "title": "Erp Table",
           "type": "string"
         },
-        "erp_sayfa": {
-          "title": "Erp Sayfa",
+        "erp_page": {
+          "title": "Erp Page",
           "type": "integer"
         },
-        "erp_satir": {
+        "erp_row": {
           "anyOf": [
             {
               "type": "string"
@@ -25,9 +25,9 @@
               "type": "null"
             }
           ],
-          "title": "Erp Satir"
+          "title": "Erp Row"
         },
-        "erp_satir_adi": {
+        "erp_row_name": {
           "anyOf": [
             {
               "type": "string"
@@ -36,43 +36,43 @@
               "type": "null"
             }
           ],
-          "title": "Erp Satir Adi"
+          "title": "Erp Row Name"
         },
-        "erp_baglama": {
+        "erp_binding": {
           "enum": [
             "dogrudan",
             "cins_satirindan_yorum",
             "satir_yok"
           ],
-          "title": "Erp Baglama",
+          "title": "Erp Binding",
           "type": "string"
         },
-        "ajanlar": {
+        "agents": {
           "items": {
             "$ref": "#/$defs/ResistanceAgent"
           },
-          "title": "Ajanlar",
+          "title": "Agents",
           "type": "array"
         }
       },
       "required": [
-        "etken",
-        "erp_tablo",
-        "erp_sayfa",
-        "erp_satir",
-        "erp_satir_adi",
-        "erp_baglama",
-        "ajanlar"
+        "organism",
+        "erp_table",
+        "erp_page",
+        "erp_row",
+        "erp_row_name",
+        "erp_binding",
+        "agents"
       ],
       "title": "OrganismResistance",
       "type": "object"
     },
     "ResistanceAgent": {
       "additionalProperties": false,
-      "description": "ad PDF'teki yazılışla; atc WHO ile doğrulanmış önek ya da kod.\n\nyer: tur_satiri = türün kendi satırında \"R\"; tablo_basligi = tablo başlığındaki toplu cümle\n(o tablodaki bütün türler için geçerli).",
+      "description": "ad PDF'teki yazılışla; atc WHO ile doğrulanmış önek ya da kod.\n\nlocation: tur_satiri = türün kendi satırında \"R\"; tablo_basligi = tablo başlığındaki toplu cümle\n(o tablodaki bütün türler için geçerli).",
       "properties": {
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
         "atc": {
@@ -82,15 +82,15 @@
           "title": "Atc",
           "type": "array"
         },
-        "yer": {
+        "location": {
           "enum": [
             "tur_satiri",
             "tablo_basligi"
           ],
-          "title": "Yer",
+          "title": "Location",
           "type": "string"
         },
-        "dipnot": {
+        "footnote": {
           "anyOf": [
             {
               "type": "string"
@@ -99,36 +99,36 @@
               "type": "null"
             }
           ],
-          "title": "Dipnot"
+          "title": "Footnote"
         }
       },
       "required": [
-        "ad",
+        "name",
         "atc",
-        "yer",
-        "dipnot"
+        "location",
+        "footnote"
       ],
       "title": "ResistanceAgent",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -138,14 +138,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -153,26 +153,26 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "onay_tarihi": {
+    "approval_date": {
       "format": "date",
-      "title": "Onay Tarihi",
+      "title": "Approval Date",
       "type": "string"
     },
-    "etkenler": {
+    "organisms": {
       "items": {
         "$ref": "#/$defs/OrganismResistance"
       },
-      "title": "Etkenler",
+      "title": "Organisms",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "onay_tarihi",
-    "etkenler"
+    "meta",
+    "approval_date",
+    "organisms"
   ],
   "title": "ExpectedResistanceTable",
   "type": "object"

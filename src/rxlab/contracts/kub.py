@@ -19,70 +19,78 @@ BandAction = Literal[
 
 
 class Band(Contract):
-    """Yarı açık ölçü aralığı [alt, ust) ve o aralıktaki eylem; None sınırsız demektir."""
+    """Yarı açık ölçü aralığı [lower, upper) ve o aralıktaki eylem; None sınırsız demektir."""
 
-    alt: float | None
-    ust: float | None
-    eylem: BandAction
-    maks_mg_gun: float | None = None
+    lower: float | None
+    upper: float | None
+    action: BandAction
+    max_mg_per_day: float | None = None
 
     @model_validator(mode="after")
     def _consistent(self):
-        if self.alt is not None and self.ust is not None and self.alt >= self.ust:
-            raise ValueError("bantta alt < ust olmalı")
-        if (self.eylem == FindingAction.DOZ_SINIRI) != (self.maks_mg_gun is not None):
-            raise ValueError("maks_mg_gun yalnız DOZ_SINIRI bandında ve orada zorunlu")
+        if (
+            self.lower is not None
+            and self.upper is not None
+            and self.lower >= self.upper
+        ):
+            raise ValueError("bantta lower < upper olmalı")
+        if (self.action == FindingAction.DOZ_SINIRI) != (
+            self.max_mg_per_day is not None
+        ):
+            raise ValueError(
+                "max_mg_per_day yalnız DOZ_SINIRI bandında ve orada zorunlu"
+            )
         return self
 
 
 class LabRule(Band):
-    """KÜB'deki sayısal lab koşulu (K38); usn_kati ise sınırlar ÜSN katıdır (ör. ALT > 3 × ÜSN)."""
+    """KÜB'deki sayısal lab koşulu (K38); uln_multiple ise sınırlar ÜSN katıdır (ör. ALT > 3 × ÜSN)."""
 
-    olcu: str
-    usn_kati: bool = False
+    measure: str
+    uln_multiple: bool = False
 
 
 class InteractionRule(Contract):
-    """ile: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35)."""
+    """partner: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35)."""
 
-    ile: str
-    eylem: Literal[
+    partner: str
+    action: Literal[
         FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR
     ]
-    kaynak: str
+    source: str
 
 
 class KubRule(Contract):
-    etken: str
-    kub_tarih: date | None
-    olcu: RenalMeasure | None
-    bantlar: list[Band]
-    normal_maks_mg_gun: float | None
-    endikasyon: list[str] | None
-    kosul: str | None
+    active_ingredient: str
+    kub_date: date | None
+    measure: RenalMeasure | None
+    bands: list[Band]
+    normal_max_mg_per_day: float | None
+    indication: list[str] | None
+    condition: str | None
     lab: list[LabRule]
-    gebelik: Literal[FindingAction.KONTRENDIKASYON, FindingAction.UYAR] | None
-    asiri_duyarlilik: list[str]
-    etkilesim: list[InteractionRule]
-    kaynak: str
-    cakisma: list[str]
+    pregnancy: Literal[FindingAction.KONTRENDIKASYON, FindingAction.UYAR] | None
+    hypersensitivity: list[str]
+    interactions: list[InteractionRule]
+    source: str
+    conflicts: list[str]
 
     @model_validator(mode="after")
     def _measure_required(self):
-        if self.bantlar and self.olcu is None:
-            raise ValueError("böbrek bandı olan kuralda olcu zorunlu")
+        if self.bands and self.measure is None:
+            raise ValueError("böbrek bandı olan kuralda measure zorunlu")
         return self
 
 
 class KubTable(Contract):
     """Bir KÜB kural dosyası: üst veri + etken başına bir kural (en güncel KÜB esas, K8)."""
 
-    ust: TableMeta
-    kurallar: list[KubRule]
+    meta: TableMeta
+    rules: list[KubRule]
 
     @model_validator(mode="after")
     def _ingredient_unique(self):
-        ingredients = [k.etken for k in self.kurallar]
+        ingredients = [k.active_ingredient for k in self.rules]
         if len(set(ingredients)) != len(ingredients):
             raise ValueError("her etken madde tabloda bir kez yer alır (K8)")
         return self

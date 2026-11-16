@@ -99,8 +99,8 @@ def _araliklar6(text: str) -> dict[str, tuple[str, list[OzardaRange], list[str]]
             (_, lower), (_, _), (ul_s, upper) = numbers[i : i + 3]
             result[code][1].append(
                 OzardaRange(
-                    cinsiyet=_sex_ul(ul_s), yas=age, alt=lower, ust=upper,
-                    tablo="Table 6", sayfa=page,
+                    sex=_sex_ul(ul_s), age=age, lower=lower, upper=upper,
+                    table="Table 6", page=page,
                 )
             )  # fmt: skip
         if cut_index is not None:
@@ -126,8 +126,8 @@ def _araliklar5(text: str) -> dict[str, list[OzardaRange]]:
             _, lower, _, upper = numbers[4 * order : 4 * order + 4]  # n, LL, Me, UL
             result[code].append(
                 OzardaRange(
-                    cinsiyet=sex, yas=age, alt=lower, ust=upper,
-                    tablo="Table 5", sayfa=page,
+                    sex=sex, age=age, lower=lower, upper=upper,
+                    table="Table 5", page=page,
                 )
             )  # fmt: skip
     return result
@@ -139,22 +139,22 @@ def read(table5: Path, table6: Path) -> OzardaTable:
     assert sorted(t6) == sorted(CODES), list(t6)
     tests = [
         OzardaTest(
-            kod=code, birim=unit, araliklar=rng + t5.get(code, []),
-            uretici_onerisi_ham=suggestion,
+            code=code, unit=unit, ranges=rng + t5.get(code, []),
+            manufacturer_recommendation_raw=suggestion,
         )
         for code, (unit, rng, suggestion) in t6.items()
     ]  # fmt: skip
     upper = TableMeta(
-        tablo="ozarda",
-        kaynak=(
+        table="ozarda",
+        source=(
             "Ozarda Y ve ark., Clin Chem Lab Med 2014;52(12):1823-33, "
             "DOI 10.1515/cclm-2014-0228; sources/ozarda/KAYNAK.txt"
         ),
         # makalenin "previously published online August 15, 2014" tarihi
-        kural_surum_tarihi=date(2014, 8, 15),
-        gecerlilik_son=None,
+        rule_version_date=date(2014, 8, 15),
+        valid_until=None,
     )
-    return OzardaTable(ust=upper, testler=tests)
+    return OzardaTable(meta=upper, tests=tests)
 
 
 def main() -> None:

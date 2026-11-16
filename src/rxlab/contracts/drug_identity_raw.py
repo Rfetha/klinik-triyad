@@ -7,15 +7,15 @@ from rxlab.contracts.table_meta import TableMeta
 
 
 class Product(Contract):
-    ad: str
-    ad_normal: str
-    etkenler: list[str]  # boş = etken bilinmiyor (DEVRET kaynağı)
-    etken_kaynagi: Literal["ilaclardb", "elle_atc", "yok"]
+    name: str
+    name_normalized: str
+    ingredients: list[str]  # boş = etken bilinmiyor (DEVRET kaynağı)
+    ingredient_source: Literal["ilaclardb", "elle_atc", "yok"]
     atc: str
-    barkod: int
-    guc_mg: float | None  # ürün adından; tablet gücü için (K47)
+    barcode: int
+    strength_mg: float | None  # ürün adından; tablet gücü için (K47)
 
 
 class DrugIdentityRawTable(Contract):
-    ust: TableMeta
-    urunler: list[Product]
+    meta: TableMeta
+    products: list[Product]

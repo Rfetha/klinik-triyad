@@ -26,10 +26,10 @@ def resolver(example_rule_base):
 
 
 def _resolve(resolver, name, dose=None, times=None):
-    return resolver.resolve(DrugReading(ad=name, doz_mg=dose, kez_gun=times))
+    return resolver.resolve(DrugReading(name=name, dose_mg=dose, times_per_day=times))
 
 
-def _rule_base(tmp_path, inconsistent=(), correction=(), out_of_audit=(), ek_atc=()):
+def _rule_base(tmp_path, inconsistent=(), correction=(), out_of_audit=(), extra_atc=()):
     for name in REQUIRED:
         shutil.copy(ROOT / "rules" / name, tmp_path / name)
     drug = synthetic_drug_file(
@@ -37,7 +37,11 @@ def _rule_base(tmp_path, inconsistent=(), correction=(), out_of_audit=(), ek_atc
         inconsistent=inconsistent,
         out_of_audit=out_of_audit,
         correction={
-            b: {"atc": "A10BK01", "etkenler": ["Dapagliflozin"], "ek_atc": list(ek_atc)}
+            b: {
+                "atc": "A10BK01",
+                "ingredients": ["Dapagliflozin"],
+                "extra_atc": list(extra_atc),
+            }
             for b in correction
         },
     )
@@ -51,18 +55,18 @@ def _rule_base(tmp_path, inconsistent=(), correction=(), out_of_audit=(), ek_atc
 
 def test_resolve_glifor_metformin_a10ba02(resolver):
     c = _resolve(resolver, "Glifor", 1000, 2)
-    assert (c.etkenler, c.atc, c.bulgular) == (("metformin",), "A10BA02", ())
-    assert (c.doz_alt, c.doz_ust) == (2000, 2000)
+    assert (c.ingredients, c.atc, c.findings) == (("metformin",), "A10BA02", ())
+    assert (c.dose_low, c.dose_high) == (2000, 2000)
 
 
 def test_resolve_arveles_dexketoprofen_m01ae17_k54(resolver):
     c = _resolve(resolver, "Arveles", 25, 2)
-    assert (c.etkenler, c.atc) == (("deksketoprofen trometamol",), "M01AE17")
+    assert (c.ingredients, c.atc) == (("deksketoprofen trometamol",), "M01AE17")
 
 
 def test_resolve_beloc_word_prefix_metoprolol(resolver):
     c = _resolve(resolver, "Beloc", 50, 1)
-    assert c.atc == "C07AB02" and c.etkenler == ("metoprolol tartarat",)
+    assert c.atc == "C07AB02" and c.ingredients == ("metoprolol tartarat",)
 
 
 def test_resolve_ingredient_name_colchicine_and_clarithromycin(resolver):
@@ -72,30 +76,30 @@ def test_resolve_ingredient_name_colchicine_and_clarithromycin(resolver):
 
 def test_resolve_ingredient_name_root_found_from_known_kub_ingredient(identity_table):
     rule_base = SimpleNamespace(
-        ilac_kimlik=identity_table,
+        drug_identity_raw=identity_table,
         kub_ingredients=lambda: frozenset({"verapamil", "metformin"}),
         correction=lambda _: None,
         is_unapproved_inconsistent=lambda _: False,
         is_out_of_audit=lambda _: False,
     )
     c = _resolve(IdentityResolver(rule_base), "Metformin")
-    assert c.etkenler == ("metformin",) and c.atc == "A10BA02"
+    assert c.ingredients == ("metformin",) and c.atc == "A10BA02"
     # etken adıyla ATC belirsiz: C08DA01 ve kombinasyon C09BB10
     v = _resolve(IdentityResolver(rule_base), "Verapamil", 120, 2)
-    assert v.etkenler == () and v.atc is None
-    assert v.bulgular[0].kontrol is CheckType.KIMLIK
-    assert v.bulgular[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert v.ingredients == () and v.atc is None
+    assert v.findings[0].check is CheckType.KIMLIK
+    assert v.findings[0].action_set == [FindingAction.KURAL_EKSIK]
 
 
 def test_resolve_largopen_ingredient_manual_atc_amoxicillin_j01ca04_k55(resolver):
     c = _resolve(resolver, "Largopen", 1000, 2)
-    assert (c.etkenler, c.atc, c.bulgular) == (("amoksisilin",), "J01CA04", ())
+    assert (c.ingredients, c.atc, c.findings) == (("amoksisilin",), "J01CA04", ())
 
 
 def test_resolve_unknown_name_returns_identity_finding(resolver):
     c = _resolve(resolver, "Zzyxqol")
-    assert c.atc is None and c.bulgular[0].kontrol is CheckType.KIMLIK
-    assert c.bulgular[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert c.atc is None and c.findings[0].check is CheckType.KIMLIK
+    assert c.findings[0].action_set == [FindingAction.KURAL_EKSIK]
 
 
 def test_resolve_near_spelling_not_resolved_no_fuzzy_match(resolver):
@@ -104,13 +108,17 @@ def test_resolve_near_spelling_not_resolved_no_fuzzy_match(resolver):
 
 def test_resolve_no_dose_product_strengths_and_times_give_range(resolver):
     c = _resolve(resolver, "Neurontin", None, 1)
-    assert c.doz_eksik == ("doz_mg",) and 0 < c.doz_alt <= c.doz_ust < inf
+    assert c.dose_missing_fields == ("dose_mg",) and 0 < c.dose_low <= c.dose_high < inf
 
 
 def test_resolve_no_times_upper_bound_infinite_and_missing_times(resolver):
     c = _resolve(resolver, "Glifor", 1000, None)
-    assert (c.doz_alt, c.doz_ust, c.doz_eksik) == (1000, inf, ("kez_gun",))
-    assert c.kimlik.gunluk_doz_mg is None
+    assert (c.dose_low, c.dose_high, c.dose_missing_fields) == (
+        1000,
+        inf,
+        ("times_per_day",),
+    )
+    assert c.identity.daily_dose_mg is None
 
 
 def test_resolve_forziga_inconsistent_without_correction_awaits_approval_identity_finding(
@@ -122,9 +130,9 @@ def test_resolve_forziga_inconsistent_without_correction_awaits_approval_identit
         10,
         1,
     )
-    assert c.etkenler == () and c.atc is None
-    assert c.bulgular[0].kontrol is CheckType.KIMLIK
-    assert "K60 onay bekleyen tutarsızlık" in c.bulgular[0].kural
+    assert c.ingredients == () and c.atc is None
+    assert c.findings[0].check is CheckType.KIMLIK
+    assert "K60 onay bekleyen tutarsızlık" in c.findings[0].rule
 
 
 def test_resolve_forziga_with_approved_correction_dapagliflozin_a10bk01(tmp_path):
@@ -132,14 +140,14 @@ def test_resolve_forziga_with_approved_correction_dapagliflozin_a10bk01(tmp_path
         tmp_path, inconsistent=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE]
     )
     c = _resolve(IdentityResolver(rule_base), "Forziga", 10, 1)
-    assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
+    assert (c.ingredients, c.atc, c.findings) == (("dapagliflozin",), "A10BK01", ())
 
 
 def test_resolve_forziga_without_inconsistency_file_resolved_with_ilaclardb_value(
     tmp_path,
 ):
     c = _resolve(IdentityResolver(_rule_base(tmp_path)), "Forziga", 10, 1)
-    assert c.atc == "A10BK01" and c.etkenler == ("flurbiprofen",) and not c.bulgular
+    assert c.atc == "A10BK01" and c.ingredients == ("flurbiprofen",) and not c.findings
 
 
 # Aynı markanın iki gerçek ürünü (ikisi de Mirabegron, aynı ATC)
@@ -151,7 +159,7 @@ def test_resolve_mixed_brand_inconsistent_product_excluded_consistent_product_re
 ):
     rule_base = _rule_base(tmp_path, inconsistent=[UROTREXIN[0]])
     c = _resolve(IdentityResolver(rule_base), "Urotrexin", 50, 1)
-    assert c.etkenler == ("mirabegron",) and not c.bulgular
+    assert c.ingredients == ("mirabegron",) and not c.findings
 
 
 def test_resolve_all_candidates_inconsistent_identity_finding(tmp_path):
@@ -161,7 +169,7 @@ def test_resolve_all_candidates_inconsistent_identity_finding(tmp_path):
         50,
         1,
     )
-    assert c.atc is None and "K60 onay bekleyen tutarsızlık" in c.bulgular[0].kural
+    assert c.atc is None and "K60 onay bekleyen tutarsızlık" in c.findings[0].rule
 
 
 def test_resolve_ingredient_name_mixed_case_inconsistent_products_not_counted_evidence(
@@ -169,9 +177,9 @@ def test_resolve_ingredient_name_mixed_case_inconsistent_products_not_counted_ev
 ):
     # Flurbiprofen etiketli ürünlerin A10BK01'lileri yanlış etiketli (K60); çıkınca yalnız A01AD kalır
     wrong = [
-        u.barkod
-        for u in identity_table.urunler
-        if u.etkenler == ["Flurbiprofen"] and u.atc == "A10BK01"
+        u.barcode
+        for u in identity_table.products
+        if u.ingredients == ["Flurbiprofen"] and u.atc == "A10BK01"
     ]
     c = _resolve(
         IdentityResolver(_rule_base(tmp_path, inconsistent=wrong)),
@@ -179,7 +187,7 @@ def test_resolve_ingredient_name_mixed_case_inconsistent_products_not_counted_ev
         10,
         1,
     )
-    assert (c.etkenler, c.atc, c.bulgular) == (("flurbiprofen",), "A01AD", ())
+    assert (c.ingredients, c.atc, c.findings) == (("flurbiprofen",), "A01AD", ())
 
 
 def test_resolve_ingredient_name_dapagliflozin_forziga_found_via_approved_correction(
@@ -189,21 +197,21 @@ def test_resolve_ingredient_name_dapagliflozin_forziga_found_via_approved_correc
         tmp_path, inconsistent=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE]
     )
     c = _resolve(IdentityResolver(rule_base), "Dapagliflozin", 10, 1)
-    assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
+    assert (c.ingredients, c.atc, c.findings) == (("dapagliflozin",), "A10BK01", ())
 
 
 def test_resolve_combination_product_returns_all_ingredients(resolver):
     c = _resolve(resolver, "Exforge")
-    assert len(c.etkenler) == 2 and c.atc == "C09DB01" and not c.bulgular
+    assert len(c.ingredients) == 2 and c.atc == "C09DB01" and not c.findings
 
 
 def test_resolve_forziga_out_of_audit_awaits_approval_k64_identity_finding(tmp_path):
     rule_base = _rule_base(tmp_path, out_of_audit=[FORZIGA_BARCODE])
     c = _resolve(IdentityResolver(rule_base), "Forziga", 10, 1)
-    assert c.etkenler == () and c.atc is None
-    assert c.bulgular[0].kontrol is CheckType.KIMLIK
-    assert "K64 denetim dışı" in c.bulgular[0].kural
-    assert "K60" not in c.bulgular[0].kural
+    assert c.ingredients == () and c.atc is None
+    assert c.findings[0].check is CheckType.KIMLIK
+    assert "K64 denetim dışı" in c.findings[0].rule
+    assert "K60" not in c.findings[0].rule
 
 
 def test_resolve_forziga_out_of_audit_recovered_by_approved_correction(tmp_path):
@@ -211,7 +219,7 @@ def test_resolve_forziga_out_of_audit_recovered_by_approved_correction(tmp_path)
         tmp_path, out_of_audit=[FORZIGA_BARCODE], correction=[FORZIGA_BARCODE]
     )
     c = _resolve(IdentityResolver(rule_base), "Forziga", 10, 1)
-    assert (c.etkenler, c.atc, c.bulgular) == (("dapagliflozin",), "A10BK01", ())
+    assert (c.ingredients, c.atc, c.findings) == (("dapagliflozin",), "A10BK01", ())
 
 
 def test_resolve_mixed_brand_out_of_audit_product_excluded_consistent_product_resolves(
@@ -219,7 +227,7 @@ def test_resolve_mixed_brand_out_of_audit_product_excluded_consistent_product_re
 ):
     rule_base = _rule_base(tmp_path, out_of_audit=[UROTREXIN[0]])
     c = _resolve(IdentityResolver(rule_base), "Urotrexin", 50, 1)
-    assert c.etkenler == ("mirabegron",) and not c.bulgular
+    assert c.ingredients == ("mirabegron",) and not c.findings
 
 
 SANOSITA = (
@@ -232,14 +240,14 @@ SANOSITA = (
 def test_resolve_k69_more_than_half_of_candidates_inconsistent_not_resolved(tmp_path):
     rule_base = _rule_base(tmp_path, inconsistent=list(SANOSITA[:2]))
     c = _resolve(IdentityResolver(rule_base), "Sanosita Plus Kapli", 50, 1)
-    assert c.atc is None and "K69 çoğunluk tutarsız" in c.bulgular[0].kural
-    assert c.bulgular[0].eylem_kumesi == [FindingAction.KURAL_EKSIK]
+    assert c.atc is None and "K69 çoğunluk tutarsız" in c.findings[0].rule
+    assert c.findings[0].action_set == [FindingAction.KURAL_EKSIK]
 
 
 def test_resolve_k69_inconsistent_minority_resolved_by_consistent_majority(tmp_path):
     rule_base = _rule_base(tmp_path, inconsistent=[SANOSITA[0]])
     c = _resolve(IdentityResolver(rule_base), "Sanosita Plus Kapli", 50, 1)
-    assert c.atc == "A10BD07" and not c.bulgular
+    assert c.atc == "A10BD07" and not c.findings
 
 
 def test_resolve_k69_exactly_half_inconsistent_existing_behavior_consistent_neighbor_resolves(
@@ -249,7 +257,7 @@ def test_resolve_k69_exactly_half_inconsistent_existing_behavior_consistent_neig
         tmp_path, inconsistent=[UROTREXIN[0]]
     )  # 1 / 2: "fazlası" değil
     c = _resolve(IdentityResolver(rule_base), "Urotrexin", 50, 1)
-    assert c.etkenler == ("mirabegron",) and not c.bulgular
+    assert c.ingredients == ("mirabegron",) and not c.findings
 
 
 def test_resolve_k69_out_of_audit_products_not_counted(tmp_path):
@@ -259,7 +267,7 @@ def test_resolve_k69_out_of_audit_products_not_counted(tmp_path):
         tmp_path, inconsistent=[SANOSITA[0]], out_of_audit=list(SANOSITA[1:])
     )
     c = _resolve(IdentityResolver(rule_base), "Sanosita Plus Kapli", 50, 1)
-    assert c.atc is None and "K69" not in c.bulgular[0].kural
+    assert c.atc is None and "K69" not in c.findings[0].rule
 
 
 # K74: ek_atc ve grup_kodu, gerçek taban (rules/archive/drug_ingredient_correction_approved.json)
@@ -272,7 +280,7 @@ def test_atc_set_k74_extra_atc_added_to_set_primary_atc_unchanged(tmp_path):
         tmp_path,
         inconsistent=[FORZIGA_BARCODE],
         correction=[FORZIGA_BARCODE],
-        ek_atc=["A10BK99"],
+        extra_atc=["A10BK99"],
     )
     identity = IdentityResolver(rule_base)
     assert identity.atc_set("dapagliflozin") == {"A10BK01", "A10BK99"}
@@ -287,22 +295,22 @@ def test_resolve_k74_flexo_im_exact_name_primary_atc_m01ag(rule_base):
         1000,
         1,
     )
-    assert c.atc == "M01AG" and c.etkenler == ("etofenamat",) and not c.bulgular
+    assert c.atc == "M01AG" and c.ingredients == ("etofenamat",) and not c.findings
 
 
 def test_resolve_k74_group_coded_telmodip_plus_resolves(rule_base):
     c = _resolve(IdentityResolver(rule_base), "Telmodip Plus", 80, 1)
-    assert c.atc == "C09DX" and "telmisartan" in c.etkenler and not c.bulgular
+    assert c.atc == "C09DX" and "telmisartan" in c.ingredients and not c.findings
 
 
 def test_resolve_k74_tenoretic_c07cb03(rule_base):
     c = _resolve(IdentityResolver(rule_base), "Tenoretic", 100, 1)
-    assert c.atc == "C07CB03" and c.etkenler == ("atenolol", "klortalidon")
+    assert c.atc == "C07CB03" and c.ingredients == ("atenolol", "klortalidon")
 
 
 def test_correction_k74_group_code_read_and_adds_no_tool_behavior(rule_base):
     d = rule_base.correction(8697927014498)  # TELMODIP PLUS: C09DX grup kodu
-    assert d.grup_kodu is True and d.atc == "C09DX"
+    assert d.is_group_code is True and d.atc == "C09DX"
 
 
 # K75: kombinasyon etken adı bileşenlere bölünür; kombinasyon ATC'si tek etkene karışmaz
@@ -314,7 +322,7 @@ def test_atc_set_k75_combination_code_not_confused_with_single_ingredient(rule_b
 def test_resolve_k75_amlipin_two_component_root(rule_base):
     c = _resolve(IdentityResolver(rule_base), "Amlipin", 5, 1)
     assert (
-        c.etkenler == ("amlodipin besilat", "lisinopril dihidrat")
+        c.ingredients == ("amlodipin besilat", "lisinopril dihidrat")
         and c.atc == "C09BB03"
     )
 
@@ -340,5 +348,5 @@ def test_roots_k75_and_plus_slash_split_at_word_boundary(rule_base, raw, expecte
 
 def test_resolve_k85_v06_nutrition_product_out_of_audit_k64_identity_finding(resolver):
     c = _resolve(resolver, "Aptamil AR 400 G")
-    assert c.etkenler == () and c.atc is None
-    assert "K64 denetim dışı" in c.bulgular[0].kural
+    assert c.ingredients == () and c.atc is None
+    assert "K64 denetim dışı" in c.findings[0].rule

@@ -3,19 +3,19 @@
     "Ek4aRow": {
       "additionalProperties": false,
       "properties": {
-        "kamu_no": {
-          "title": "Kamu No",
+        "public_no": {
+          "title": "Public No",
           "type": "string"
         },
-        "barkod": {
-          "title": "Barkod",
+        "barcode": {
+          "title": "Barcode",
           "type": "integer"
         },
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
-        "guc_mg": {
+        "strength_mg": {
           "anyOf": [
             {
               "type": "number"
@@ -24,16 +24,16 @@
               "type": "null"
             }
           ],
-          "title": "Guc Mg"
+          "title": "Strength Mg"
         },
-        "eski_barkodlar": {
+        "old_barcodes": {
           "items": {
             "type": "integer"
           },
-          "title": "Eski Barkodlar",
+          "title": "Old Barcodes",
           "type": "array"
         },
-        "giris": {
+        "entry_date": {
           "anyOf": [
             {
               "type": "string"
@@ -42,9 +42,9 @@
               "type": "null"
             }
           ],
-          "title": "Giris"
+          "title": "Entry Date"
         },
-        "aktiflenme": {
+        "activation_date": {
           "anyOf": [
             {
               "type": "string"
@@ -53,9 +53,9 @@
               "type": "null"
             }
           ],
-          "title": "Aktiflenme"
+          "title": "Activation Date"
         },
-        "pasiflenme": {
+        "deactivation_date": {
           "anyOf": [
             {
               "type": "string"
@@ -64,40 +64,40 @@
               "type": "null"
             }
           ],
-          "title": "Pasiflenme"
+          "title": "Deactivation Date"
         }
       },
       "required": [
-        "kamu_no",
-        "barkod",
-        "ad",
-        "guc_mg",
-        "eski_barkodlar",
-        "giris",
-        "aktiflenme",
-        "pasiflenme"
+        "public_no",
+        "barcode",
+        "name",
+        "strength_mg",
+        "old_barcodes",
+        "entry_date",
+        "activation_date",
+        "deactivation_date"
       ],
       "title": "Ek4aRow",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -107,14 +107,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -122,20 +122,20 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "satirlar": {
+    "rows": {
       "items": {
         "$ref": "#/$defs/Ek4aRow"
       },
-      "title": "Satirlar",
+      "title": "Rows",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "satirlar"
+    "meta",
+    "rows"
   ],
   "title": "Ek4aTable",
   "type": "object"

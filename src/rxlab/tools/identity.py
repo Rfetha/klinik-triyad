@@ -18,7 +18,7 @@ _SOURCE = "rules/archive/drug_ilaclardb_raw.json (ilaclardb)"
 class IdentityResolver:
     def __init__(self, rule_base: RuleBase):
         self._rule_base = rule_base
-        self._products = rule_base.ilac_kimlik.urunler
+        self._products = rule_base.drug_identity_raw.products
         self._known = rule_base.kub_ingredients()
 
     def _root(self, raw_ingredient: str) -> str:
@@ -42,26 +42,28 @@ class IdentityResolver:
 
     def _atc_ingredients(self, product: Product) -> tuple[str, tuple[str, ...]]:
         """Onaylı düzeltme varsa düzeltilmiş (atc, etken kökleri) (K60)."""
-        if (d := self._rule_base.correction(product.barkod)) is not None:
-            return d.atc, tuple(k for e in d.etkenler for k in self._roots(e))
-        return product.atc, tuple(k for e in product.etkenler for k in self._roots(e))
+        if (d := self._rule_base.correction(product.barcode)) is not None:
+            return d.atc, tuple(k for e in d.ingredients for k in self._roots(e))
+        return product.atc, tuple(
+            k for e in product.ingredients for k in self._roots(e)
+        )
 
     def _ek_atc(self, product: Product) -> tuple[str, ...]:
         """Onaylı düzeltmenin ek ATC kodları (K74); düzeltme yoksa boş."""
-        d = self._rule_base.correction(product.barkod)
-        return () if d is None else tuple(d.ek_atc)
+        d = self._rule_base.correction(product.barcode)
+        return () if d is None else tuple(d.extra_atc)
 
     def _candidates(self, name: str) -> list[Product]:
-        full_match = [u for u in self._products if u.ad_normal == name]
+        full_match = [u for u in self._products if u.name_normalized == name]
         if full_match:
             return full_match
-        prefix = [u for u in self._products if u.ad_normal.startswith(name + " ")]
+        prefix = [u for u in self._products if u.name_normalized.startswith(name + " ")]
         if prefix:
             return prefix
         # Etken adı: düzeltilmiş etkene bakılır (K60); ham etiket tutarsız ürünlerde yanlış olabilir.
         return [
             u for u in self._products
-            if len(etkenler := self._atc_ingredients(u)[1]) == 1 and etkenler[0] == name
+            if len(ingredients := self._atc_ingredients(u)[1]) == 1 and ingredients[0] == name
         ]  # fmt: skip
 
     def atc_set(self, ingredient: str) -> frozenset[str]:
@@ -69,8 +71,8 @@ class IdentityResolver:
         sets = (
             ((atc, *self._ek_atc(u)), roots)
             for u in self._products
-            if not self._rule_base.is_unapproved_inconsistent(u.barkod)
-            and not self._rule_base.is_out_of_audit(u.barkod)
+            if not self._rule_base.is_unapproved_inconsistent(u.barcode)
+            and not self._rule_base.is_out_of_audit(u.barcode)
             for atc, roots in [self._atc_ingredients(u)]
         )  # fmt: skip
         return frozenset(
@@ -79,21 +81,27 @@ class IdentityResolver:
         )  # fmt: skip
 
     def resolve(self, drug: DrugReading) -> Resolution:
-        name = normalize_name(drug.ad)
+        name = normalize_name(drug.name)
         found = self._candidates(name) if name else []
         # K60/K64 vetosu ürün düzeyinde: onaysız tutarsız ya da denetim dışı ürün kanıt sayılmaz,
         # tutarlı komşular çözer.
         candidates = [
             u for u in found
-            if not self._rule_base.is_unapproved_inconsistent(u.barkod)
-            and not self._rule_base.is_out_of_audit(u.barkod)
+            if not self._rule_base.is_unapproved_inconsistent(u.barcode)
+            and not self._rule_base.is_out_of_audit(u.barcode)
         ]  # fmt: skip
         dose_lower, dose_upper, dose_missing = _daily_dose(drug, candidates)
 
-        def resolution(neden, etkenler=(), atc=None) -> Resolution:
-            findings = () if neden is None else (_identity_finding(drug.ad, neden),)
+        def resolution(reason, ingredients=(), atc=None) -> Resolution:
+            findings = () if reason is None else (_identity_finding(drug.name, reason),)
             return Resolution(
-                drug.ad, etkenler, atc, dose_lower, dose_upper, dose_missing, findings
+                drug.name,
+                ingredients,
+                atc,
+                dose_lower,
+                dose_upper,
+                dose_missing,
+                findings,
             )
 
         if not found:
@@ -101,7 +109,9 @@ class IdentityResolver:
                 "ilaç adı kimlik tablosunda yok (bulanık eşleme yapılmaz)"
             )
         if not candidates:
-            if any(self._rule_base.is_unapproved_inconsistent(u.barkod) for u in found):
+            if any(
+                self._rule_base.is_unapproved_inconsistent(u.barcode) for u in found
+            ):
                 return resolution(
                     "K60 onay bekleyen tutarsızlık: etken ↔ ATC düzeltilmedi"
                 )
@@ -110,7 +120,7 @@ class IdentityResolver:
             )
         # K69: denetlenen (K64 dışı) ürünlerin yarısından fazlası onaysız tutarsızsa tutarlı azınlık yanlış olabilir.
         # Audit dışı ürünler sayıma girmez: ATC'leri doğrulanamamıştır, tutarsızlık kanıtı da tutarlılık kanıtı da değildir.
-        audited = [u for u in found if not self._rule_base.is_out_of_audit(u.barkod)]
+        audited = [u for u in found if not self._rule_base.is_out_of_audit(u.barcode)]
         if 2 * (len(audited) - len(candidates)) > len(audited):
             return resolution(
                 "K69 çoğunluk tutarsız: aynı adlı ürünlerin yarısından fazlası etken ↔ ATC tutarsız"
@@ -128,8 +138,8 @@ class IdentityResolver:
 
 def _identity_finding(name: str, reason: str) -> Finding:
     return Finding(
-        kontrol=CheckType.KIMLIK, ilaclar=[name], kural=reason, kaynak=_SOURCE,
-        eylem_kumesi=[FindingAction.KURAL_EKSIK], eksik_alanlar=[],
+        check=CheckType.KIMLIK, drugs=[name], rule=reason, source=_SOURCE,
+        action_set=[FindingAction.KURAL_EKSIK], missing_fields=[],
     )  # fmt: skip
 
 
@@ -138,13 +148,17 @@ def _daily_dose(
 ) -> tuple[float, float, tuple[str, ...]]:
     """(alt, ust, eksik alanlar). kez yoksa üst sınır sonsuz: doz × 1 alt sınırdır."""
     missing: list[str] = []
-    if drug.doz_mg is not None:
-        doses = [drug.doz_mg]
+    if drug.dose_mg is not None:
+        doses = [drug.dose_mg]
     else:
-        doses = [u.guc_mg for u in candidates if u.guc_mg is not None]
-        missing.append("doz_mg")
+        doses = [u.strength_mg for u in candidates if u.strength_mg is not None]
+        missing.append("dose_mg")
     if not doses:
         return 0.0, inf, tuple(missing)
-    if drug.kez_gun is None:
-        return min(doses), inf, (*missing, "kez_gun")
-    return min(doses) * drug.kez_gun, max(doses) * drug.kez_gun, tuple(missing)
+    if drug.times_per_day is None:
+        return min(doses), inf, (*missing, "times_per_day")
+    return (
+        min(doses) * drug.times_per_day,
+        max(doses) * drug.times_per_day,
+        tuple(missing),
+    )

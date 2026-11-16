@@ -110,13 +110,15 @@ class KubSource:
     ) -> KubEvidence:
         matched = titck_match(product_name, index)
         if not matched:
-            return KubEvidence(durum="ulasilamadi", neden="titck_eslesmesi_yok")
+            return KubEvidence(status="ulasilamadi", reason="titck_eslesmesi_yok")
         step, records = matched
         if step not in _RELIABLE_STEPS:
-            return KubEvidence(durum="ulasilamadi", adim=step, neden="zayif_eslesme")
+            return KubEvidence(status="ulasilamadi", step=step, reason="zayif_eslesme")
         documents = sorted({b for k in records if (b := self._document(k))})
         if not documents:
-            return KubEvidence(durum="ulasilamadi", adim=step, neden="kub_dosyasi_yok")
+            return KubEvidence(
+                status="ulasilamadi", step=step, reason="kub_dosyasi_yok"
+            )
         results = [
             self._one_document(b, step, ingredients, records[0]["element"])
             for b in documents
@@ -127,12 +129,12 @@ class KubSource:
                 s
                 for status in ("farkli", "kanit_disi", "bulunamadi")
                 for s in results
-                if s.durum == status
+                if s.status == status
             ),
             results[0],
         )
         if step == "marka_form" and _is_sibling(product_name, records):
-            return chosen.model_copy(update={"kardes": True})
+            return chosen.model_copy(update={"sibling": True})
         return chosen
 
     def _one_document(
@@ -142,24 +144,24 @@ class KubSource:
         names = kub_active_ingredients(text)
         if isinstance(names, ActiveIngredientNotFound):
             return KubEvidence(
-                durum="bulunamadi", adim=step, dosya=file, neden=names.neden
+                status="bulunamadi", step=step, file=file, reason=names.reason
             )
         if isinstance(names, ActiveIngredientOutOfEvidence):
             return KubEvidence(
-                durum="kanit_disi",
-                adim=step,
-                dosya=file,
-                kume=names.adlar,
-                neden=names.neden,
+                status="kanit_disi",
+                step=step,
+                file=file,
+                set=names.names,
+                reason=names.reason,
             )
-        shared = {"adim": step, "dosya": file, "kume": names}
+        shared = {"step": step, "file": file, "set": names}
         if not ingredients or _canonical_set(names) != _canonical_set(
             _split(ingredients)
         ):
-            return KubEvidence(durum="farkli", **shared)
+            return KubEvidence(status="farkli", **shared)
         # Why: KÜB'ten adlar sessizce düşmüş olabilir (SİMGAST, POROKS-D3, PAXLOVID); TİTCK'te daha çok etken varsa eşitlik kanıt değil
         if _ingredient_count(element) > len(names):
             return KubEvidence(
-                durum="farkli", neden="titck_etken_sayisi_fazla", **shared
+                status="farkli", reason="titck_etken_sayisi_fazla", **shared
             )
-        return KubEvidence(durum="esit", **shared)
+        return KubEvidence(status="esit", **shared)

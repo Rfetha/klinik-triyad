@@ -7,26 +7,26 @@ from rxlab.contracts.table_meta import TableMeta
 
 
 class OrganismSpectrum(Contract):
-    """sira: dardan genişe etken madde adları (normalize_ad biçimi). Listede olmayan ilaç karşılaştırılmaz."""
+    """order: dardan genişe etken madde adları (normalize_ad biçimi). Listede olmayan ilaç karşılaştırılmaz."""
 
-    etken: str
-    sira: list[str]
-    kaynak: str
+    organism: str
+    order: list[str]
+    source: str
 
     @model_validator(mode="after")
     def _no_duplicates(self):
-        if len(set(self.sira)) != len(self.sira):
-            raise ValueError(f"{self.etken}: sira'da tekrar var")
+        if len(set(self.order)) != len(self.order):
+            raise ValueError(f"{self.organism}: order'da tekrar var")
         return self
 
 
 class SpectrumTable(Contract):
-    ust: TableMeta
-    etkenler: list[OrganismSpectrum]
+    meta: TableMeta
+    organisms: list[OrganismSpectrum]
 
     def narrower(self, organism: str, drug: str) -> list[str]:
-        """`ilac`tan daha dar spektrumlu, sıralamada bilinen ilaçlar (dar → geniş)."""
-        for e in self.etkenler:
-            if e.etken == organism and drug in e.sira:
-                return e.sira[: e.sira.index(drug)]
+        """`drug`tan daha dar spektrumlu, sıralamada bilinen ilaçlar (dar → geniş)."""
+        for e in self.organisms:
+            if e.organism == organism and drug in e.order:
+                return e.order[: e.order.index(drug)]
         return []

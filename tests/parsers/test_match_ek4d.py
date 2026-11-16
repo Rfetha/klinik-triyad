@@ -20,32 +20,32 @@ from rxlab.parsers.match_ek4d import (
 
 RULE = ROOT / "rules"
 META = TableMeta(
-    tablo="x", kaynak="k", kural_surum_tarihi=date(2026, 9, 5), gecerlilik_son=None
+    table="x", source="k", rule_version_date=date(2026, 9, 5), valid_until=None
 )
 
 
 def _product(ingredients, atc):
     return Product(
-        ad="U",
-        ad_normal="u",
-        etkenler=ingredients,
-        etken_kaynagi="ilaclardb",
+        name="U",
+        name_normalized="u",
+        ingredients=ingredients,
+        ingredient_source="ilaclardb",
         atc=atc,
-        barkod=1,
-        guc_mg=None,
+        barcode=1,
+        strength_mg=None,
     )
 
 
 def _node(no, name, drug_class=False, icd=(), disease="1"):
     return Node(
-        no=no, ad=name, icd=list(icd), icd_ham=[], yildiz=False,
-        yaprak=True, hastalik=disease, sinif=drug_class,
+        no=no, name=name, icd=list(icd), icd_raw=[], star=False,
+        leaf=True, disease=disease, is_drug_class=drug_class,
     )  # fmt: skip
 
 
 DRUG = DrugIdentityRawTable(
-    ust=META,
-    urunler=[
+    meta=META,
+    products=[
         _product(["Levofloksasin Hemihidrat"], "J01MA12"),
         _product(["Biperiden HCl"], "N04AA02"),
         _product(["Trimetoprim"], "J01EE01"),
@@ -58,17 +58,17 @@ DRUG = DrugIdentityRawTable(
 
 def _draft(**rows):
     return DrugClassMappingDraft(
-        ust=META,
-        onay_tarihi=None,
-        satirlar={
-            no: DrugClassRow(ad="a", tur="sinif", atc_onekleri=prefix, gerekce="g")
+        meta=META,
+        approval_date=None,
+        rows={
+            no: DrugClassRow(name="a", kind="sinif", atc_prefixes=prefix, rationale="g")
             for no, prefix in rows.items()
         },
     )
 
 
 def _ek4d(*nodes):
-    return Ek4dTable(ust=META, satirlar=[], dugumler=list(nodes))
+    return Ek4dTable(meta=META, rows=[], nodes=list(nodes))
 
 
 def test_match_ingredient_salt_suffix_at_word_boundary_counts_as_exact():
@@ -108,22 +108,22 @@ def test_match_ingredient_name_shorter_than_five_letters_does_not_prefix_match()
 
 def test_match_filled_draft_row_overrides_automatic_match():
     atc, _ = match(_ek4d(_node("1", "Lamotrigin")), DRUG, _draft(**{"1": ["N03AX"]}))
-    assert [(b.yontem, b.atc) for b in atc.baglar] == [("elle", ["N03AX"])]
+    assert [(b.method, b.atc) for b in atc.links] == [("elle", ["N03AX"])]
 
 
 def test_match_automatically_unmatched_linked_manually_by_filled_draft_row():
     ek4d = _ek4d(_node("1", "Digoxin", True))
     atc, unmatched = match(ek4d, DRUG, _draft(**{"1": ["C01AA05"]}))
-    assert [(b.yontem, b.atc) for b in atc.baglar] == [("elle", ["C01AA05"])]
-    assert unmatched.eslesmeyenler == []
+    assert [(b.method, b.atc) for b in atc.links] == [("elle", ["C01AA05"])]
+    assert unmatched.unmatched == []
 
 
 def test_match_leaf_with_empty_draft_row_becomes_unmatched_with_rationale():
     atc, unmatched = match(
         _ek4d(_node("1", "Faktörler", True)), DRUG, _draft(**{"1": []})
     )
-    assert atc.baglar == []
-    assert [(e.no, e.neden) for e in unmatched.eslesmeyenler] == [("1", "g")]
+    assert atc.links == []
+    assert [(e.no, e.reason) for e in unmatched.unmatched] == [("1", "g")]
 
 
 def test_match_unmatched_leaf_absent_from_draft_writes_reason_disease_heading_not_counted_leaf():
@@ -132,7 +132,7 @@ def test_match_unmatched_leaf_absent_from_draft_writes_reason_disease_heading_no
     )
     assert [d.no for d in drug_leaves(ek4d)] == ["1"]
     _, unmatched = match(ek4d, DRUG, _draft())
-    assert unmatched.eslesmeyenler[0].neden.startswith("taslak satırı yok")
+    assert unmatched.unmatched[0].reason.startswith("taslak satırı yok")
 
 
 def test_match_k66_drug_leaf_with_own_icd_linked_disease_leaf_skipped():
@@ -145,15 +145,15 @@ def test_match_k66_drug_leaf_with_own_icd_linked_disease_leaf_skipped():
     ek4d = _ek4d(drug_leaf, disease_leaf, with_ingredient)
     assert [d.no for d in drug_leaves(ek4d)] == ["4.3.3"]
     atc, unmatched = match(ek4d, DRUG, _draft(**{"4.3.3": ["C01AA"]}))
-    assert {b.no for b in atc.baglar} == {"4.3.3", "9.2.28"}
-    assert unmatched.eslesmeyenler == []
+    assert {b.no for b in atc.links} == {"4.3.3", "9.2.28"}
+    assert unmatched.unmatched == []
 
 
 def test_match_k66_leaf_with_own_disease_not_linked_by_prefix_match():
     # "Lamotriginemi" önekle lamotrijine uyar; hastalık adı ilaca bağlanmamalı
     ek4d = _ek4d(_node("8.1.9", "Lamotriginemi", icd=["D61"], disease="8.1.9"))
     atc, unmatched = match(ek4d, DRUG, _draft())
-    assert atc.baglar == [] and unmatched.eslesmeyenler == []
+    assert atc.links == [] and unmatched.unmatched == []
 
 
 def _load(model, name):
@@ -165,16 +165,16 @@ def test_rule_files_cover_all_ek4d_leaves():
     atc = _load(Ek4dAtcTable, "ek4d_atc.json")
     unmatched = _load(Ek4dUnmatchedTable, "ek4d_unmatched.json")
     exact = {d.no for d in drug_leaves(ek4d)}
-    processed = {b.no for b in atc.baglar} | {e.no for e in unmatched.eslesmeyenler}
+    processed = {b.no for b in atc.links} | {e.no for e in unmatched.unmatched}
     assert exact <= processed
     # kalan: kendi ICD'si olan, etken adıyla eşleşen yapraklar (hastalık yaprağı mı ilaç mı ayırt edilemeyenler)
     assert all(
-        d.icd and d.hastalik == d.no for d in ek4d.dugumler if d.no in processed - exact
+        d.icd and d.disease == d.no for d in ek4d.nodes if d.no in processed - exact
     )
 
 
 def test_ek4d_atc_4_1_12_contains_dapagliflozin_a10bk01_k83():
-    links = {b.no: b.atc for b in _load(Ek4dAtcTable, "ek4d_atc.json").baglar}
+    links = {b.no: b.atc for b in _load(Ek4dAtcTable, "ek4d_atc.json").links}
     assert "A10BK01" in links["4.1.12"]
     assert "A10BK01" not in links["4.1.13"]
 
@@ -183,17 +183,17 @@ def test_draft_prefixes_appear_in_ilaclardb_atc_codes():
     draft = _load(DrugClassMappingDraft, "drug_class_mapping_ek4d.json")
     codes = [
         u.atc
-        for u in _load(DrugIdentityRawTable, "archive/drug_ilaclardb_raw.json").urunler
+        for u in _load(DrugIdentityRawTable, "archive/drug_ilaclardb_raw.json").products
     ]
     # K83: ilaclardb'de olmayan tek etkenli ürünler onaylı elle düzeltmede (K60)
     codes += [
         d.atc
         for d in _load(
             DrugCorrectionTable, "archive/drug_ingredient_correction_approved.json"
-        ).duzeltmeler
+        ).corrections
     ]
-    for no, row in draft.satirlar.items():
-        for prefix in row.atc_onekleri:
+    for no, row in draft.rows.items():
+        for prefix in row.atc_prefixes:
             assert any(k.startswith(prefix) for k in codes), (no, prefix)
 
 
@@ -202,7 +202,7 @@ def test_class_mapping_user_approved():
 
     assert _load(
         DrugClassMappingDraft, "drug_class_mapping_ek4d.json"
-    ).onay_tarihi == date(2026, 11, 14)
+    ).approval_date == date(2026, 11, 14)
 
 
 def test_match_regenerates_rule_files_exactly():
@@ -218,4 +218,4 @@ def test_match_regenerates_rule_files_exactly():
 def test_all_unmatched_have_empty_draft_row():
     unmatched = _load(Ek4dUnmatchedTable, "ek4d_unmatched.json")
     draft = _load(DrugClassMappingDraft, "drug_class_mapping_ek4d.json")
-    assert all(not draft.satirlar[e.no].atc_onekleri for e in unmatched.eslesmeyenler)
+    assert all(not draft.rows[e.no].atc_prefixes for e in unmatched.unmatched)

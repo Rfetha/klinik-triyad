@@ -14,45 +14,45 @@ from rxlab.contracts.base import Contract
 
 class LabResult(Contract):
     test: str
-    deger: float
-    birim: str | None
+    value: float
+    unit: str | None
 
 
 class AntibiogramResult(Contract):
-    antibiyotik: str
-    sonuc: Literal["S", "I", "R"] | None
+    antibiotic: str
+    result: Literal["S", "I", "R"] | None
     mic: float | None
 
 
 class CultureResult(Contract):
-    etken: str
-    numune: str | None
-    antibiyogram: list[AntibiogramResult]
+    organism: str
+    specimen: str | None
+    antibiogram: list[AntibiogramResult]
 
 
 class DrugReading(Contract):
-    ad: str
-    doz_mg: float | None
-    kez_gun: int | None
+    name: str
+    dose_mg: float | None
+    times_per_day: int | None
 
 
 class Reading(Contract):
-    yas: int | None
-    cinsiyet: Literal["K", "E"] | None
-    kilo_kg: float | None
-    gebelik: bool | None
-    alerjiler: list[str] = Field(
+    age: int | None
+    sex: Literal["K", "E"] | None
+    weight_kg: float | None
+    pregnancy: bool | None
+    allergies: list[str] = Field(
         description="Yalnız alerjen adları (etken ya da sınıf); alerji yoksa ya da yazılmamışsa boş liste; olumsuz ifade yazılmaz (K67)."
     )
-    kreatinin: float | None
-    kreatinin_birim: Literal["mg/dL", "µmol/L"] | None
-    egfr_yazili: float | None
+    creatinine: float | None
+    creatinine_unit: Literal["mg/dL", "µmol/L"] | None
+    egfr_stated: float | None
     lab: list[LabResult]
-    kultur: list[CultureResult] | None
-    tani: list[str]
-    tani_icd10: list[str]
-    ilaclar: list[DrugReading]
-    hekim_brans: str | None
-    recete_tarihi: date | None
-    gebelik_hafta: int | None = None
-    bobrek_normal_yazili: bool | None = None
+    culture: list[CultureResult] | None
+    diagnosis: list[str]
+    diagnosis_icd10: list[str]
+    drugs: list[DrugReading]
+    physician_specialty: str | None
+    prescription_date: date | None
+    pregnancy_weeks: int | None = None
+    renal_normal_stated: bool | None = None

@@ -53,8 +53,8 @@ _SOURCE_HAS = "ESC 2020 s.409 IIa/B (rules/score_guideline.md §2.2); K56"
 def _var(reading: Reading, component: str) -> bool:
     # ValueError (biçimi bozuk ICD) bilerek yakalanmaz: Reading biçimi Kart 1.3'te doğrulanır.
     return any(
-        icd_covers(k, code) for code in reading.tani_icd10 for k in _ICD[component]
-    ) or any(normalize_name(t) in _NAME[component] for t in reading.tani)
+        icd_covers(k, code) for code in reading.diagnosis_icd10 for k in _ICD[component]
+    ) or any(normalize_name(t) in _NAME[component] for t in reading.diagnosis)
 
 
 def _has_atc(resolutions: Sequence[Resolution], prefixes: tuple[str, ...]) -> bool:
@@ -62,7 +62,7 @@ def _has_atc(resolutions: Sequence[Resolution], prefixes: tuple[str, ...]) -> bo
 
 
 def _age_candidates(reading: Reading) -> list[float]:
-    return [reading.yas] if reading.yas is not None else list(AGE_ENDPOINTS)
+    return [reading.age] if reading.age is not None else list(AGE_ENDPOINTS)
 
 
 def _cha2ds2_va_points(reading: Reading, age: float) -> int:
@@ -78,12 +78,14 @@ def _cha2ds2_va_points(reading: Reading, age: float) -> int:
 def _cha2ds2_va(reading: Reading) -> tuple[ScoreResult, list[Finding]]:
     ages = _age_candidates(reading)
     points = [_cha2ds2_va_points(reading, y) for y in ages]
-    score = ScoreResult(ad="CHA2DS2-VA", deger=Range(alt=min(points), ust=max(points)))
+    score = ScoreResult(
+        name="CHA2DS2-VA", value=Range(lower=min(points), upper=max(points))
+    )
     item_set, missing = action_set(
-        {"yas": ages},
-        lambda yas: (
+        {"age": ages},
+        lambda age: (
             FindingAction.UYAR
-            if _cha2ds2_va_points(reading, yas)
+            if _cha2ds2_va_points(reading, age)
             else FindingAction.UYGUN
         ),
     )
@@ -92,17 +94,17 @@ def _cha2ds2_va(reading: Reading) -> tuple[ScoreResult, list[Finding]]:
     rule = "; ".join(
         _CHA_RULE[digit] for digit in (2, 1) if any(min(p, 2) == digit for p in points)
     )
-    value = f"CHA2DS2-VA {score.deger.alt:g}" + (
-        f"-{score.deger.ust:g}" if score.deger.alt != score.deger.ust else ""
+    value = f"CHA2DS2-VA {score.value.lower:g}" + (
+        f"-{score.value.upper:g}" if score.value.lower != score.value.upper else ""
     )
     return score, [_finding(rule, _SOURCE_CHA, value, item_set, missing)]
 
 
 def _creatinine_high(reading: Reading) -> bool | None:
     # Why: çeviri lab_engine ile tek yerde; None = birim belirsiz (K68), bileşen bilinmiyor
-    if reading.kreatinin is None:
+    if reading.creatinine is None:
         return False
-    mg_dl = creatinine_mg_dl(reading.kreatinin, reading.kreatinin_birim)
+    mg_dl = creatinine_mg_dl(reading.creatinine, reading.creatinine_unit)
     return None if mg_dl is None else mg_dl > _CREATININE_THRESHOLD_MG_DL
 
 
@@ -121,18 +123,18 @@ def _has_bled(
     )
     vka = _has_atc(resolutions, (_VKA,))  # L yalnız VKA alanda (Table 10 dipnot b)
     candidates = {
-        "yas": _age_candidates(reading),
+        "age": _age_candidates(reading),
         "kan_basinci_sbp": [0, 1]
         if _var(reading, "ht")
         else [0],  # H yalnız HT tanısında
         "inr_ttr": [0, 1] if vka else [0],
         "alkol": [0, 1],
-        "kreatinin_birim": [0, 1] if renal_uncertain else [0],
+        "creatinine_unit": [0, 1] if renal_uncertain else [0],
     }
 
-    def point(yas, kan_basinci_sbp, inr_ttr, alkol, kreatinin_birim):
+    def point(age, kan_basinci_sbp, inr_ttr, alkol, creatinine_unit):
         return (
-            constant + (yas > 65) + kan_basinci_sbp + inr_ttr + alkol + kreatinin_birim
+            constant + (age > 65) + kan_basinci_sbp + inr_ttr + alkol + creatinine_unit
         )
 
     def evaluate(**selection):
@@ -141,7 +143,9 @@ def _has_bled(
         )  # ESC 2020 s.409 eşiği
 
     points = [point(*s) for s in product(*candidates.values())]
-    score = ScoreResult(ad="HAS-BLED", deger=Range(alt=min(points), ust=max(points)))
+    score = ScoreResult(
+        name="HAS-BLED", value=Range(lower=min(points), upper=max(points))
+    )
     item_set, missing = action_set(candidates, evaluate)
     if item_set == [FindingAction.UYGUN]:
         return score, []
@@ -153,7 +157,7 @@ def _has_bled(
         _finding(
             rule,
             _SOURCE_HAS,
-            f"HAS-BLED {score.deger.alt:g}-{score.deger.ust:g}",
+            f"HAS-BLED {score.value.lower:g}-{score.value.upper:g}",
             item_set,
             missing,
         )
@@ -168,8 +172,8 @@ def _finding(
     missing: list[str],
 ) -> Finding:
     return Finding(
-        kontrol=CheckType.SKOR, ilaclar=[], kural=rule, kaynak=source,
-        eylem_kumesi=item_set, eksik_alanlar=missing, deger=value,
+        check=CheckType.SKOR, drugs=[], rule=rule, source=source,
+        action_set=item_set, missing_fields=missing, value=value,
     )  # fmt: skip
 
 

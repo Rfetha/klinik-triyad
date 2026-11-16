@@ -4,37 +4,37 @@
       "additionalProperties": false,
       "description": "Kullanıcı onaylı etken ve ATC düzeltmesi (K60); alanlar DÜZELTİLMİŞ değerlerdir.",
       "properties": {
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
-        "etkenler": {
+        "ingredients": {
           "items": {
             "type": "string"
           },
-          "title": "Etkenler",
+          "title": "Ingredients",
           "type": "array"
         },
         "atc": {
           "title": "Atc",
           "type": "string"
         },
-        "ek_atc": {
+        "extra_atc": {
           "items": {
             "type": "string"
           },
-          "title": "Ek Atc",
+          "title": "Extra Atc",
           "type": "array"
         },
-        "grup_kodu": {
-          "title": "Grup Kodu",
+        "is_group_code": {
+          "title": "Is Group Code",
           "type": "boolean"
         },
-        "gerekce": {
-          "title": "Gerekce",
+        "rationale": {
+          "title": "Rationale",
           "type": "string"
         },
-        "karar": {
+        "decision_ref": {
           "anyOf": [
             {
               "type": "string"
@@ -43,17 +43,17 @@
               "type": "null"
             }
           ],
-          "title": "Karar"
+          "title": "Decision Ref"
         }
       },
       "required": [
-        "ad",
-        "etkenler",
+        "name",
+        "ingredients",
         "atc",
-        "ek_atc",
-        "grup_kodu",
-        "gerekce",
-        "karar"
+        "extra_atc",
+        "is_group_code",
+        "rationale",
+        "decision_ref"
       ],
       "title": "ApprovedCorrection",
       "type": "object"
@@ -62,7 +62,7 @@
       "additionalProperties": false,
       "description": "Bir etken + ATC çiftinin denetim hükmü ve dayanağı.",
       "properties": {
-        "sinif": {
+        "consistency_class": {
           "enum": [
             "tutarli",
             "tutarsiz",
@@ -71,39 +71,39 @@
             "denetlenmedi",
             "kub_etken"
           ],
-          "title": "Sinif",
+          "title": "Consistency Class",
           "type": "string"
         },
-        "neden": {
-          "title": "Neden",
+        "reason": {
+          "title": "Reason",
           "type": "string"
         },
-        "kanit": {
-          "title": "Kanit",
+        "evidence": {
+          "title": "Evidence",
           "type": "string"
         },
-        "who_adi": {
-          "title": "Who Adi",
+        "who_name": {
+          "title": "Who Name",
           "type": "string"
         },
-        "titck_etken": {
+        "titck_ingredient": {
           "items": {
             "type": "string"
           },
-          "title": "Titck Etken",
+          "title": "Titck Ingredient",
           "type": "array"
         },
-        "titck_adim": {
+        "titck_step": {
           "default": "",
-          "title": "Titck Adim",
+          "title": "Titck Step",
           "type": "string"
         }
       },
       "required": [
-        "sinif",
-        "neden",
-        "kanit",
-        "who_adi"
+        "consistency_class",
+        "reason",
+        "evidence",
+        "who_name"
       ],
       "title": "Audit",
       "type": "object"
@@ -111,19 +111,19 @@
     "DrugIdentityProduct": {
       "additionalProperties": false,
       "properties": {
-        "barkod": {
-          "title": "Barkod",
+        "barcode": {
+          "title": "Barcode",
           "type": "integer"
         },
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
-        "ad_normal": {
-          "title": "Ad Normal",
+        "name_normalized": {
+          "title": "Name Normalized",
           "type": "string"
         },
-        "guc_mg": {
+        "strength_mg": {
           "anyOf": [
             {
               "type": "number"
@@ -132,29 +132,29 @@
               "type": "null"
             }
           ],
-          "title": "Guc Mg"
+          "title": "Strength Mg"
         },
-        "ham_etkenler": {
+        "raw_ingredients": {
           "items": {
             "type": "string"
           },
-          "title": "Ham Etkenler",
+          "title": "Raw Ingredients",
           "type": "array"
         },
-        "etken_kaynagi": {
+        "ingredient_source": {
           "enum": [
             "ilaclardb",
             "elle_atc",
             "yok"
           ],
-          "title": "Etken Kaynagi",
+          "title": "Ingredient Source",
           "type": "string"
         },
-        "ham_atc": {
-          "title": "Ham Atc",
+        "raw_atc": {
+          "title": "Raw Atc",
           "type": "string"
         },
-        "onayli": {
+        "approved": {
           "anyOf": [
             {
               "$ref": "#/$defs/ApprovedCorrection"
@@ -168,7 +168,7 @@
           "title": "Atc",
           "type": "string"
         },
-        "sinif": {
+        "consistency_class": {
           "enum": [
             "tutarli",
             "tutarsiz",
@@ -177,17 +177,17 @@
             "denetlenmedi",
             "kub_etken"
           ],
-          "title": "Sinif",
+          "title": "Consistency Class",
           "type": "string"
         },
-        "neden": {
-          "title": "Neden",
+        "reason": {
+          "title": "Reason",
           "type": "string"
         },
-        "ham_denetim": {
+        "raw_audit": {
           "$ref": "#/$defs/Audit"
         },
-        "duzeltilmis_denetim": {
+        "corrected_audit": {
           "anyOf": [
             {
               "$ref": "#/$defs/Audit"
@@ -207,7 +207,7 @@
             }
           ]
         },
-        "kub_farkli": {
+        "kub_mismatch": {
           "anyOf": [
             {
               "$ref": "#/$defs/KubMismatchApproval"
@@ -219,21 +219,21 @@
         }
       },
       "required": [
-        "barkod",
-        "ad",
-        "ad_normal",
-        "guc_mg",
-        "ham_etkenler",
-        "etken_kaynagi",
-        "ham_atc",
-        "onayli",
+        "barcode",
+        "name",
+        "name_normalized",
+        "strength_mg",
+        "raw_ingredients",
+        "ingredient_source",
+        "raw_atc",
+        "approved",
         "atc",
-        "sinif",
-        "neden",
-        "ham_denetim",
-        "duzeltilmis_denetim",
+        "consistency_class",
+        "reason",
+        "raw_audit",
+        "corrected_audit",
         "kub",
-        "kub_farkli"
+        "kub_mismatch"
       ],
       "title": "DrugIdentityProduct",
       "type": "object"
@@ -242,7 +242,7 @@
       "additionalProperties": false,
       "description": "Ürünün KENDİ KÜB'ünün \"Etkin madde\" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır.",
       "properties": {
-        "durum": {
+        "status": {
           "enum": [
             "esit",
             "farkli",
@@ -250,39 +250,39 @@
             "bulunamadi",
             "ulasilamadi"
           ],
-          "title": "Durum",
+          "title": "Status",
           "type": "string"
         },
-        "adim": {
+        "step": {
           "default": "",
-          "title": "Adim",
+          "title": "Step",
           "type": "string"
         },
-        "dosya": {
+        "file": {
           "default": "",
-          "title": "Dosya",
+          "title": "File",
           "type": "string"
         },
-        "kume": {
+        "set": {
           "items": {
             "type": "string"
           },
-          "title": "Kume",
+          "title": "Set",
           "type": "array"
         },
-        "neden": {
+        "reason": {
           "default": "",
-          "title": "Neden",
+          "title": "Reason",
           "type": "string"
         },
-        "kardes": {
+        "sibling": {
           "default": false,
-          "title": "Kardes",
+          "title": "Sibling",
           "type": "boolean"
         }
       },
       "required": [
-        "durum"
+        "status"
       ],
       "title": "KubEvidence",
       "type": "object"
@@ -291,24 +291,24 @@
       "additionalProperties": false,
       "description": "Etken kümesi KÜB'den farklı çıkan ürünün elle sınıfı (K71); alıntı KÜB'ün etkin madde satırıdır.",
       "properties": {
-        "sinif": {
+        "mismatch_class": {
           "enum": [
             "gercek_etken_hatasi",
             "ayristirici_hatasi",
             "normallestirme"
           ],
-          "title": "Sinif",
+          "title": "Mismatch Class",
           "type": "string"
         },
-        "gerekce": {
-          "title": "Gerekce",
+        "rationale": {
+          "title": "Rationale",
           "type": "string"
         },
-        "kub_etkin_madde_satiri": {
-          "title": "Kub Etkin Madde Satiri",
+        "kub_active_ingredient_line": {
+          "title": "Kub Active Ingredient Line",
           "type": "string"
         },
-        "karar": {
+        "decision_ref": {
           "anyOf": [
             {
               "type": "string"
@@ -317,36 +317,36 @@
               "type": "null"
             }
           ],
-          "title": "Karar"
+          "title": "Decision Ref"
         }
       },
       "required": [
-        "sinif",
-        "gerekce",
-        "kub_etkin_madde_satiri",
-        "karar"
+        "mismatch_class",
+        "rationale",
+        "kub_active_ingredient_line",
+        "decision_ref"
       ],
       "title": "KubMismatchApproval",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -356,14 +356,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -371,35 +371,35 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "kaynak_surumleri": {
+    "source_versions": {
       "additionalProperties": {
         "format": "date",
         "type": "string"
       },
-      "title": "Kaynak Surumleri",
+      "title": "Source Versions",
       "type": "object"
     },
-    "onay_tarihi": {
+    "approval_date": {
       "format": "date",
-      "title": "Onay Tarihi",
+      "title": "Approval Date",
       "type": "string"
     },
-    "urunler": {
+    "products": {
       "items": {
         "$ref": "#/$defs/DrugIdentityProduct"
       },
-      "title": "Urunler",
+      "title": "Products",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "kaynak_surumleri",
-    "onay_tarihi",
-    "urunler"
+    "meta",
+    "source_versions",
+    "approval_date",
+    "products"
   ],
   "title": "DrugIdentityTable",
   "type": "object"

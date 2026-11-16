@@ -15,16 +15,16 @@ class DrugCorrection(Contract):
     grup_kodu: atc 4-5 karakterlik WHO grup kodudur, tam kod yoktur; kabul edilmiştir (K74).
     """
 
-    barkod: int
-    ad: str
+    barcode: int
+    name: str
     atc: str
-    ek_atc: list[str] = Field(default_factory=list)
-    grup_kodu: bool = False
-    etkenler: list[str]
-    gerekce: str
+    extra_atc: list[str] = Field(default_factory=list)
+    is_group_code: bool = False
+    ingredients: list[str]
+    rationale: str
 
 
 class DrugCorrectionTable(Contract):
-    ust: TableMeta
-    onay_tarihi: date  # kullanıcı onayı (K60)
-    duzeltmeler: list[DrugCorrection]
+    meta: TableMeta
+    approval_date: date  # kullanıcı onayı (K60)
+    corrections: list[DrugCorrection]

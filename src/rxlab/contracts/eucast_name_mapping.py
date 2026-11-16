@@ -13,10 +13,10 @@ class NameMapping(Contract):
     """etken_yok: ilaclardb'de ürün var ama etken alanı boş (K55); urun_yok: bu ATC'li ürün yok;
     supheli: ürünlerin etken alanı ATC ile tutarsız; atc_belirsiz: ATC kararlaştırılamadı."""
 
-    eucast_ad: str  # MicBreakpoint.antibiyotik ile birebir
+    eucast_name: str  # MicBreakpoint.antibiotic ile birebir
     atc: str | None
-    ilaclardb_etkenler: list[str]  # bu ATC'li ürünlerde görülen ham etken değerleri
-    durum: Literal["tek_etken", "etken_yok", "urun_yok", "supheli", "atc_belirsiz"]
+    ilaclardb_ingredients: list[str]  # bu ATC'li ürünlerde görülen ham etken değerleri
+    status: Literal["tek_etken", "etken_yok", "urun_yok", "supheli", "atc_belirsiz"]
 
     @field_validator("atc")
     @classmethod
@@ -27,5 +27,5 @@ class NameMapping(Contract):
 
 
 class NameMappingTable(Contract):
-    ust: TableMeta
-    esleme: list[NameMapping]
+    meta: TableMeta
+    mapping: list[NameMapping]

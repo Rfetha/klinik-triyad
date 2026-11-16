@@ -44,19 +44,19 @@ _SOURCE_ERP = "rules/expected_resistance_manual.json (EUCAST ERP v1.2, K40)"
 class _Measurement(NamedTuple):
     """kategori None: MIC var ama EUCAST satırı tek kategoriye varmıyor (kaynak test_edilmedi)."""
 
-    kategori: Category | None
-    kaynak: Literal["kultur", "mic", "test_edilmedi"]
+    category: Category | None
+    source: Literal["kultur", "mic", "test_edilmedi"]
     mic: float | None
-    sinir: MicBreakpoint | None
+    breakpoint: MicBreakpoint | None
 
 
 _WEIGHT = {"S": 0, "I": 1, "R": 2}
 
 
 def _names(e: NameMapping) -> frozenset[str]:
-    names = {normalize_name(e.eucast_ad)}
-    if e.durum == "tek_etken":
-        names |= {normalize_name(x) for x in e.ilaclardb_etkenler}
+    names = {normalize_name(e.eucast_name)}
+    if e.status == "tek_etken":
+        names |= {normalize_name(x) for x in e.ilaclardb_ingredients}
     return frozenset(names)
 
 
@@ -73,11 +73,11 @@ def _limit_category(
     """
     short = f"{organism[0]}. {organism.split()[1]}"
     candidates = [
-        s for s in rule_base.eucast.siniri
-        if s.sayfa == _PAGE.get(organism) and s.antibiyotik == mapping.eucast_ad
-        and ("," not in s.kapsam or short in s.kapsam.rpartition(",")[2])
+        s for s in rule_base.eucast.breakpoints
+        if s.page == _PAGE.get(organism) and s.antibiotic == mapping.eucast_name
+        and ("," not in s.scope or short in s.scope.rpartition(",")[2])
     ]  # fmt: skip
-    if not candidates or any(s.durum != "sayisal" for s in candidates):
+    if not candidates or any(s.status != "sayisal" for s in candidates):
         return None
     categories = {s.interpret(mic) for s in candidates}
     if len(categories) != 1:
@@ -91,11 +91,11 @@ def _measurement(
     """Aynı ilaç için birden çok satırda en ağır kategori (R > I > S); belirsiz MIC satırı kesin S/I'yi gölgeler. Kültürde yazılı kategori,
     yoksa MIC'in EUCAST çevirisi; MIC çevrilemezse kategori None; satır yoksa None (test edilmedi)."""
     measurements = []
-    for a in culture.antibiyogram:
-        if normalize_name(a.antibiyotik) not in _names(mapping):
+    for a in culture.antibiogram:
+        if normalize_name(a.antibiotic) not in _names(mapping):
             continue
-        if a.sonuc is not None:
-            measurements.append(_Measurement(a.sonuc, "kultur", a.mic, None))
+        if a.result is not None:
+            measurements.append(_Measurement(a.result, "kultur", a.mic, None))
         elif a.mic is not None:
             c = _limit_category(rule_base, organism, mapping, a.mic)
             measurements.append(
@@ -103,27 +103,29 @@ def _measurement(
                 if c
                 else _Measurement(None, "test_edilmedi", a.mic, None)
             )
-    exact = [o for o in measurements if o.kategori]
-    worst = max(exact, key=lambda o: _WEIGHT[o.kategori], default=None)
+    exact = [o for o in measurements if o.category]
+    worst = max(exact, key=lambda o: _WEIGHT[o.category], default=None)
     # Why: belirsiz satır en kötü ihtimalde R'dir; kesin en kötü R ise sonuç değişmez, S/I ise
     # belirsiz satır onu gölgeleyebilir, kategori çıkarılmaz.
-    if worst is not None and worst.kategori == "R":
+    if worst is not None and worst.category == "R":
         return worst
-    uncertain = [o for o in measurements if o.kategori is None]
+    uncertain = [o for o in measurements if o.category is None]
     return uncertain[0] if uncertain else worst
 
 
 def _narrower_susceptible(
     rule_base: RuleBase, culture: CultureResult, organism: str, name: str
 ) -> list[str]:
-    candidates = rule_base.spektrum.narrower(organism, name)
+    candidates = rule_base.spectrum.narrower(organism, name)
     mappings = {
-        d: next((e for e in rule_base.eucast_ad_esleme.esleme if d in _names(e)), None)
+        d: next(
+            (e for e in rule_base.eucast_name_mapping.mapping if d in _names(e)), None
+        )
         for d in candidates
     }
     return [
         d for d, e in mappings.items()
-        if e is not None and (o := _measurement(rule_base, culture, organism, e)) and o.kategori == "S"
+        if e is not None and (o := _measurement(rule_base, culture, organism, e)) and o.category == "S"
     ]  # fmt: skip
 
 
@@ -138,8 +140,8 @@ def _action(category: Category, narrower: list[str]) -> FindingAction:
 def _is_expected_resistance(rule_base: RuleBase, organism: str, atc: str) -> bool:
     return any(
         atc.startswith(code)
-        for e in rule_base.beklenen_direnc.etkenler if e.etken == organism
-        for agent in e.ajanlar for code in agent.atc
+        for e in rule_base.expected_resistance.organisms if e.organism == organism
+        for agent in e.agents for code in agent.atc
     )  # fmt: skip
 
 
@@ -147,8 +149,8 @@ def _finding(
     c: Resolution, organism: str, rule: str, source: str, actions, missing
 ) -> Finding:
     return Finding(
-        kontrol=CheckType.ANTIBIYOGRAM, ilaclar=[c.okunan_ad], kural=f"{organism}: {c.ad} {rule}",
-        kaynak=source, eylem_kumesi=actions, eksik_alanlar=missing,
+        check=CheckType.ANTIBIYOGRAM, drugs=[c.read_name], rule=f"{organism}: {c.name} {rule}",
+        source=source, action_set=actions, missing_fields=missing,
     )  # fmt: skip
 
 
@@ -160,12 +162,12 @@ def _interpret(
     narrow: list[str],
     measurement: _Measurement | None = None,
 ) -> EucastInterpretation:
-    bound = measurement.sinir if measurement else None
+    bound = measurement.breakpoint if measurement else None
     return EucastInterpretation(
-        etken=organism, antibiyotik=c.ad, kategori=category, kaynak=source, daha_dar_duyarli=narrow,
+        organism=organism, antibiotic=c.name, category=category, source=source, narrower_susceptible=narrow,
         mic=measurement.mic if measurement else None,
-        s_en_fazla=bound.s_en_fazla if bound else None,
-        r_den_buyuk=bound.r_den_buyuk if bound else None,
+        s_max=bound.s_max if bound else None,
+        r_above=bound.r_above if bound else None,
     )  # fmt: skip
 
 
@@ -193,20 +195,20 @@ def _drug(
         )
         return _interpret(organism, c, "R", "beklenen_direnc", []), [finding, *ek]
     mapping = next(
-        (e for e in rule_base.eucast_ad_esleme.esleme if e.atc == c.atc), None
+        (e for e in rule_base.eucast_name_mapping.mapping if e.atc == c.atc), None
     )
     if mapping is None:
         return None, [
             *ek,
             _rule_missing(c, organism, "antibiyotik EUCAST ad eşlemesinde yok"),
         ]
-    narrow = _narrower_susceptible(rule_base, culture, organism, c.ad)
+    narrow = _narrower_susceptible(rule_base, culture, organism, c.name)
     measurement = _measurement(rule_base, culture, organism, mapping)
-    if measurement is None or measurement.kategori is None:
+    if measurement is None or measurement.category is None:
         # Why: test edilmemiş ya da MIC çevrilemedi; S, I ve R denenir (değişmezlik b)
-        missing = "kultur" if measurement is None else "endikasyon"
+        missing = "culture" if measurement is None else "indication"
         item_set, uncertain = action_set(
-            {"kategori": ("S", "I", "R")}, lambda kategori: _action(kategori, narrow)
+            {"category": ("S", "I", "R")}, lambda category: _action(category, narrow)
         )
         reason = (
             "kültürde test edilmedi"
@@ -221,16 +223,16 @@ def _drug(
             *ek,
         ]
     interpretation = _interpret(
-        organism, c, measurement.kategori, measurement.kaynak, narrow, measurement
+        organism, c, measurement.category, measurement.source, narrow, measurement
     )
-    action = _action(measurement.kategori, narrow)
+    action = _action(measurement.category, narrow)
     if action is FindingAction.UYGUN:
         return interpretation, ek
     return interpretation, [
         _finding(
             c,
             organism,
-            f"{measurement.kategori} ({measurement.kaynak})",
+            f"{measurement.category} ({measurement.source})",
             _SOURCE,
             [action],
             [],
@@ -249,9 +251,9 @@ def antibiogram_findings(
     """
     results = [
         _drug(rule_base, culture, organism, c)
-        for culture in reading.kultur or []
+        for culture in reading.culture or []
         for organism in [
-            _CANONICAL.get(normalize_name(culture.etken), culture.etken.strip())
+            _CANONICAL.get(normalize_name(culture.organism), culture.organism.strip())
         ]
         for c in resolutions
     ]

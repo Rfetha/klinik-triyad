@@ -690,18 +690,26 @@ def _corrected_audit(
             ("denetim_disi", "ilac_degil") if drug_not
             else ("denetlenmedi", "atc_7_karakter_degil")
         )  # fmt: skip
-        return Audit(sinif=drug_class, neden=reason, kanit="yok", who_adi=who_name)
+        return Audit(
+            consistency_class=drug_class,
+            reason=reason,
+            evidence="yok",
+            who_name=who_name,
+        )
     if d.atc not in names:
         return Audit(
-            sinif="denetlenmedi", neden="who_adi_yok", kanit="yok", who_adi=who_name
+            consistency_class="denetlenmedi",
+            reason="who_adi_yok",
+            evidence="yok",
+            who_name=who_name,
         )
-    titck, step = _titck_ingredients(d.ad, index)
+    titck, step = _titck_ingredients(d.name, index)
     drug_class, reason, evidence = verdict(
-        d.etkenler, names[d.atc], titck, step, dictionary
+        d.ingredients, names[d.atc], titck, step, dictionary
     )
     return Audit(
-        sinif=drug_class, neden=reason, kanit=evidence, who_adi=who_name,
-        titck_etken=titck, titck_adim=step,
+        consistency_class=drug_class, reason=reason, evidence=evidence, who_name=who_name,
+        titck_ingredient=titck, titck_step=step,
     )  # fmt: skip
 
 
@@ -714,10 +722,10 @@ def audit(
     kub_manual: dict[int, KubMismatchDecision] | None = None,
     correction: dict[int, DrugCorrection] | None = None,
 ) -> DrugConsistencyTable:
-    names = who["adlar"]
+    names = who["names"]
     index = titck_index(titck_list)
     dictionary = ingredient_dictionary(names)
-    group_names = who.get("grup_adlari", {})
+    group_names = who.get("group_names", {})
     count = dict.fromkeys(
         (
             "tutarli",
@@ -738,8 +746,8 @@ def audit(
     items: dict[str, list[ProductResult]] = {
         "tutarsiz": [], "belirsiz": [], "denetim_disi": []
     }  # fmt: skip
-    for u in identity["urunler"]:
-        if not u["etkenler"]:
+    for u in identity["products"]:
+        if not u["ingredients"]:
             red = "etken_yok"
         elif len(u["atc"]) != 7:
             red = "atc_7_karakter_degil"
@@ -764,22 +772,24 @@ def audit(
                 "",
             )
         else:
-            titck, step = _titck_ingredients(u["ad"], index)
+            titck, step = _titck_ingredients(u["name"], index)
             drug_class, reason, evidence = verdict(
-                u["etkenler"], names[u["atc"]], titck, step, dictionary
+                u["ingredients"], names[u["atc"]], titck, step, dictionary
             )
         kub_evidence = None
         if kub:
             previous = drug_class
-            kub_evidence = kub.evidence(u["ad"], u["etkenler"], index)
+            kub_evidence = kub.evidence(u["name"], u["ingredients"], index)
             measurement = kub_measurement.setdefault(drug_class, {})
-            measurement[kub_evidence.durum] = measurement.get(kub_evidence.durum, 0) + 1
+            measurement[kub_evidence.status] = (
+                measurement.get(kub_evidence.status, 0) + 1
+            )
             if previous == "tutarli":
-                manual_decision = (kub_manual or {}).get(u["barkod"])
-                save = kub_evidence.durum == "farkli" or (
-                    kub_evidence.durum == "esit" and kub_evidence.kardes
+                manual_decision = (kub_manual or {}).get(u["barcode"])
+                save = kub_evidence.status == "farkli" or (
+                    kub_evidence.status == "esit" and kub_evidence.sibling
                 )
-                if kub_evidence.durum == "farkli" and manual_decision is None:
+                if kub_evidence.status == "farkli" and manual_decision is None:
                     # K71: sınıflanıp onaylanana kadar tutarsız (onay bekliyor); sessizce tutarlı kalmaz
                     drug_class, reason, evidence = (
                         "tutarsiz",
@@ -787,18 +797,18 @@ def audit(
                         "kub",
                     )
                 elif (
-                    kub_evidence.durum == "farkli"
-                    and manual_decision.sinif == "gercek_etken_hatasi"
+                    kub_evidence.status == "farkli"
+                    and manual_decision.mismatch_class == "gercek_etken_hatasi"
                 ):
                     drug_class, reason, evidence = "tutarsiz", "kub_etken_farkli", "kub"
-            elif kub_evidence.durum == "esit" and previous in _KUB_VERIFIABLE:
+            elif kub_evidence.status == "esit" and previous in _KUB_VERIFIABLE:
                 save = True
                 if (
                     previous == "belirsiz"
                     and reason == "kismi_eslesme"
-                    and not kub_evidence.kardes
+                    and not kub_evidence.sibling
                     and atc_single_component_in_combination(
-                        u["etkenler"], names[u["atc"]], dictionary
+                        u["ingredients"], names[u["atc"]], dictionary
                     )
                 ):
                     # K90: ATC kombinasyonun bir bileşenini adlandırır, KÜB kümesi ilaclardb'ye eşit
@@ -808,78 +818,80 @@ def audit(
             elif (
                 red == "atc_7_karakter_degil"
                 and previous == "denetlenmedi"
-                and kub_evidence.durum == "kanit_disi"
+                and kub_evidence.status == "kanit_disi"
             ):
                 # K79: KÜB etkeni karşılaştırılamaz (bitkisel, biyolojik, aşı)
                 save = True
                 drug_class, reason, evidence = "denetim_disi", "kub_kanit_disi", "kub"
             else:
                 save = (
-                    previous == "denetlenmedi" and kub_evidence.durum != "ulasilamadi"
+                    previous == "denetlenmedi" and kub_evidence.status != "ulasilamadi"
                 )
             if save:
                 kub_results.append(
                     KubResult(
-                        barkod=u["barkod"],
-                        ad=u["ad"],
-                        onceki_sinif=previous,
+                        barcode=u["barcode"],
+                        name=u["name"],
+                        previous_class=previous,
                         kub=kub_evidence,
                     )
                 )
         count[drug_class] += 1
-        d = (correction or {}).get(u["barkod"])
+        d = (correction or {}).get(u["barcode"])
         products.append(
             ProductAudit(
-                barkod=u["barkod"],
-                ham=Audit(
-                    sinif=drug_class, neden=reason, kanit=evidence,
-                    who_adi=names.get(u["atc"], group_names.get(u["atc"], "")),
-                    titck_etken=titck, titck_adim=step,
+                barcode=u["barcode"],
+                raw=Audit(
+                    consistency_class=drug_class, reason=reason, evidence=evidence,
+                    who_name=names.get(u["atc"], group_names.get(u["atc"], "")),
+                    titck_ingredient=titck, titck_step=step,
                 ),
-                duzeltilmis=d and _corrected_audit(d, names, group_names, index, dictionary),
+                corrected=d and _corrected_audit(d, names, group_names, index, dictionary),
             )
         )  # fmt: skip
         if drug_class == "denetlenmedi":
             reasons[reason] = reasons.get(reason, 0) + 1
             continue
         if drug_class == "tutarli":
-            shortcut = shortcut_name(u["etkenler"] + titck)
+            shortcut = shortcut_name(u["ingredients"] + titck)
             key = (
                 f"kisayol:{shortcut}" if shortcut
                 else evidence if evidence in ("who", "kub") else f"titck:{step}"
             )  # fmt: skip
             if shortcut:
-                shortcut_based.setdefault(shortcut, []).append(u["barkod"])
+                shortcut_based.setdefault(shortcut, []).append(u["barcode"])
             consistent_evidence[key] = consistent_evidence.get(key, 0) + 1
         if drug_class in items:
             items[drug_class].append(
                 ProductResult(
-                    barkod=u["barkod"], ad=u["ad"], atc=u["atc"], etkenler=u["etkenler"],
-                    who_adi=names.get(u["atc"], group_names.get(u["atc"], "")), neden=reason, kanit=evidence, titck_etken=titck, titck_adim=step,
+                    barcode=u["barcode"], name=u["name"], atc=u["atc"], ingredients=u["ingredients"],
+                    who_name=names.get(u["atc"], group_names.get(u["atc"], "")), reason=reason, evidence=evidence, titck_ingredient=titck, titck_step=step,
                     kub=kub_evidence,
                 )
             )  # fmt: skip
     upper = TableMeta(
-        tablo="ilac_tutarlilik",
-        kaynak="drug_ilaclardb_raw.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
-        kural_surum_tarihi=today or date.today(),
-        gecerlilik_son=None,
+        table="ilac_tutarlilik",
+        source="drug_ilaclardb_raw.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
+        rule_version_date=today or date.today(),
+        valid_until=None,
     )
     # Why: complete_atc siniflandir'ı kullanır; modül düzeyinde içe aktarma döngü yaratır
     from rxlab.parsers.atc_complete import complete_atc
 
     return DrugConsistencyTable(
-        ust=upper,
-        atc_onerileri=complete_atc(identity, names, group_names),
-        sayim=count,
-        denetlenmedi_nedenleri=reasons,
-        tutarli_kanit=consistent_evidence,
-        kisayola_dayanan=shortcut_based,
-        kub_kaniti="var" if kub else "yok",
-        kub_sonuclari=kub_results,
-        kub_olcum=kub_measurement,
-        urunler=products,
-        **items,
+        meta=upper,
+        atc_suggestions=complete_atc(identity, names, group_names),
+        counts=count,
+        unaudited_reasons=reasons,
+        consistent_evidence=consistent_evidence,
+        relies_on_shortcut=shortcut_based,
+        kub_evidence_available="var" if kub else "yok",
+        kub_results=kub_results,
+        kub_measurement=kub_measurement,
+        products=products,
+        inconsistent=items["tutarsiz"],
+        uncertain=items["belirsiz"],
+        out_of_audit=items["denetim_disi"],
     )
 
 
@@ -910,20 +922,20 @@ if __name__ == "__main__":
     manual_path = Path("rules/archive/drug_kub_mismatch_approved.json")
     kub_manual = (
         {
-            x.barkod: x
+            x.barcode: x
             for x in KubMismatchManualTable.model_validate_json(
                 manual_path.read_text(encoding="utf-8")
-            ).kararlar
+            ).decisions
         }
         if manual_path.is_file()
         else None
     )
     correction_path = Path("rules/archive/drug_ingredient_correction_approved.json")
     correction = {
-        x.barkod: x
+        x.barcode: x
         for x in DrugCorrectionTable.model_validate_json(
             correction_path.read_text(encoding="utf-8")
-        ).duzeltmeler
+        ).corrections
     }
     table = audit(
         json.loads(Path(k).read_text(encoding="utf-8")),
@@ -937,6 +949,10 @@ if __name__ == "__main__":
         json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    pending = sum(u.neden == "kub_farkli_siniflanmamis" for u in table.tutarsiz)
-    print(table.sayim, table.denetlenmedi_nedenleri, f"kub_kaniti: {table.kub_kaniti}")
+    pending = sum(u.reason == "kub_farkli_siniflanmamis" for u in table.inconsistent)
+    print(
+        table.counts,
+        table.unaudited_reasons,
+        f"kub_kaniti: {table.kub_evidence_available}",
+    )
     print(f"KÜB farklı, elle tabloda yok (onay bekliyor): {pending}")

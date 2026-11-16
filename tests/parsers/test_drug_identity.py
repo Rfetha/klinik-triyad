@@ -31,10 +31,10 @@ def test_combined_file_matches_regenerated_from_sources(sources, combined):
 
 def test_combined_7987_products_counts_equal_audit_count(sources, combined):
     raw, _, _, audit_result = sources
-    assert [u.barkod for u in combined.urunler] == [u.barkod for u in raw.urunler]
-    assert len(combined.urunler) == 7987
-    count = Counter(u.sinif for u in combined.urunler)
-    assert dict(count) == audit_result.sayim
+    assert [u.barcode for u in combined.products] == [u.barcode for u in raw.products]
+    assert len(combined.products) == 7987
+    count = Counter(u.consistency_class for u in combined.products)
+    assert dict(count) == audit_result.counts
     assert count["tutarli"] == 4873 and count["tutarsiz"] == 391
     assert count["belirsiz"] == 143 and count["denetim_disi"] == 345
     assert count["denetlenmedi"] == 2164
@@ -45,14 +45,14 @@ def test_rule_base_combined_file_gives_identical_result_to_old_separate_file_pat
 ):
     """Eski yol (K60, K64): tutarsız ve denetim dışı liste + onaylı düzeltme dosyası, çalışma anında."""
     raw, correction, _, audit_result = sources
-    old_inconsistent = {u.barkod for u in audit_result.tutarsiz}
-    old_out_of_audit = {u.barkod for u in audit_result.denetim_disi}
-    old_correction = {d.barkod: d for d in correction.duzeltmeler}
+    old_inconsistent = {u.barcode for u in audit_result.inconsistent}
+    old_out_of_audit = {u.barcode for u in audit_result.out_of_audit}
+    old_correction = {d.barcode: d for d in correction.corrections}
     rule_base = RuleBase.load(ROOT / "rules", KUB, CLASS, OUTPUT)
 
-    assert rule_base.ilac_kimlik.urunler == raw.urunler
-    for u in raw.urunler:
-        b = u.barkod
+    assert rule_base.drug_identity_raw.products == raw.products
+    for u in raw.products:
+        b = u.barcode
         assert rule_base.correction(b) == old_correction.get(b)
         assert rule_base.is_unapproved_inconsistent(b) == (
             b in old_inconsistent and b not in old_correction
@@ -61,81 +61,83 @@ def test_rule_base_combined_file_gives_identical_result_to_old_separate_file_pat
             b in old_out_of_audit and b not in old_correction
         )
     # Why: karşılaştırma boş kümeler üzerinde geçmesin
-    assert sum(rule_base.is_unapproved_inconsistent(u.barkod) for u in raw.urunler) > 0
-    assert sum(rule_base.is_out_of_audit(u.barkod) for u in raw.urunler) > 0
+    assert (
+        sum(rule_base.is_unapproved_inconsistent(u.barcode) for u in raw.products) > 0
+    )
+    assert sum(rule_base.is_out_of_audit(u.barcode) for u in raw.products) > 0
 
 
 def test_combined_raw_and_corrected_audit_separate_fields(combined):
-    approved = [u for u in combined.urunler if u.onayli]
-    assert approved and all(u.duzeltilmis_denetim for u in approved)
-    assert not any(u.duzeltilmis_denetim for u in combined.urunler if not u.onayli)
-    assert all(u.atc == u.onayli.atc for u in approved)
+    approved = [u for u in combined.products if u.approved]
+    assert approved and all(u.corrected_audit for u in approved)
+    assert not any(u.corrected_audit for u in combined.products if not u.approved)
+    assert all(u.atc == u.approved.atc for u in approved)
 
 
 def test_combine_barcode_not_matching_table_rejected(sources):
     raw, correction, different, audit_result = sources
-    missing = raw.model_copy(update={"urunler": raw.urunler[:-1]})
+    missing = raw.model_copy(update={"products": raw.products[:-1]})
     with pytest.raises(ValueError, match="denetim"):
         combine(missing, correction, different, audit_result)
 
 
 def test_combined_table_duplicate_barcode_rejected(combined):
     document = combined.model_dump(mode="json")
-    document["urunler"][1]["barkod"] = document["urunler"][0]["barkod"]
-    with pytest.raises(ValueError, match="barkod"):
+    document["products"][1]["barcode"] = document["products"][0]["barcode"]
+    with pytest.raises(ValueError, match="barcode"):
         DrugIdentityTable.model_validate(document)
 
 
 def test_combined_table_empty_products_rejected(combined):
-    document = combined.model_dump(mode="json") | {"urunler": []}
-    with pytest.raises(ValueError, match="urunler"):
+    document = combined.model_dump(mode="json") | {"products": []}
+    with pytest.raises(ValueError, match="products"):
         DrugIdentityTable.model_validate(document)
 
 
 def test_combined_product_approved_atc_not_matching_approved_atc_rejected(combined):
     document = combined.model_dump(mode="json")
-    u = next(u for u in document["urunler"] if u["onayli"])
-    u["atc"] = u["onayli"]["atc"] + "X"
+    u = next(u for u in document["products"] if u["approved"])
+    u["atc"] = u["approved"]["atc"] + "X"
     with pytest.raises(ValueError, match="atc"):
         DrugIdentityTable.model_validate(document)
 
 
 def test_combined_product_unapproved_atc_not_matching_raw_atc_rejected(combined):
     document = combined.model_dump(mode="json")
-    u = next(u for u in document["urunler"] if not u["onayli"])
-    u["atc"] = u["ham_atc"] + "X"
+    u = next(u for u in document["products"] if not u["approved"])
+    u["atc"] = u["raw_atc"] + "X"
     with pytest.raises(ValueError, match="atc"):
         DrugIdentityTable.model_validate(document)
 
 
 def test_combine_correction_barcode_absent_from_raw_rejected(sources):
     raw, correction, different, audit_result = sources
-    missing = raw.model_copy(update={"urunler": raw.urunler[1:]})
+    missing = raw.model_copy(update={"products": raw.products[1:]})
     audit_result = audit_result.model_copy(
         update={
-            "urunler": [
-                d for d in audit_result.urunler if d.barkod != raw.urunler[0].barkod
+            "products": [
+                d for d in audit_result.products if d.barcode != raw.products[0].barcode
             ]
         }
     )
-    flat = correction.duzeltmeler[0].model_copy(
-        update={"barkod": raw.urunler[0].barkod}
+    flat = correction.corrections[0].model_copy(
+        update={"barcode": raw.products[0].barcode}
     )
-    correction = correction.model_copy(update={"duzeltmeler": [flat]})
+    correction = correction.model_copy(update={"corrections": [flat]})
     with pytest.raises(ValueError, match="düzeltme"):
         combine(missing, correction, different, audit_result)
 
 
 def test_combine_kub_mismatch_barcode_absent_from_raw_rejected(sources):
     raw, correction, different, audit_result = sources
-    k = different.kararlar[0].model_copy(update={"barkod": 1})
-    different = different.model_copy(update={"kararlar": [k]})
+    k = different.decisions[0].model_copy(update={"barcode": 1})
+    different = different.model_copy(update={"decisions": [k]})
     with pytest.raises(ValueError, match="KÜB farklı"):
         combine(raw, correction, different, audit_result)
 
 
 def test_combine_duplicate_raw_barcode_rejected(sources):
     raw, correction, different, audit_result = sources
-    duplicated = raw.model_copy(update={"urunler": [*raw.urunler, raw.urunler[0]]})
+    duplicated = raw.model_copy(update={"products": [*raw.products, raw.products[0]]})
     with pytest.raises(ValueError, match="yinelenen"):
         combine(duplicated, correction, different, audit_result)

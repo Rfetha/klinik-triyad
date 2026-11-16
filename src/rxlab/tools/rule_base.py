@@ -25,18 +25,20 @@ from rxlab.text import normalize_name
 
 @dataclass(frozen=True)
 class RuleBase:
-    ilac: DrugIdentityTable
+    drug: DrugIdentityTable
     ek4d: Ek4dTable
     ek4d_atc: Ek4dAtcTable
     ek4e: Ek4eTable
     ozarda: OzardaTable
     kub: KubTable
-    sinif_etken: DrugClassIngredientTable
+    drug_class_ingredients: DrugClassIngredientTable
     eucast: EucastTable
-    eucast_ad_esleme: NameMappingTable
-    spektrum: SpectrumTable
-    beklenen_direnc: ExpectedResistanceTable
-    ilac_kimlik: DrugIdentityRawTable = field(init=False, repr=False, compare=False)
+    eucast_name_mapping: NameMappingTable
+    spectrum: SpectrumTable
+    expected_resistance: ExpectedResistanceTable
+    drug_identity_raw: DrugIdentityRawTable = field(
+        init=False, repr=False, compare=False
+    )
     _kub_index: dict[str, KubRule] = field(init=False, repr=False, compare=False)
     _correction_index: dict[int, DrugCorrection] = field(
         init=False, repr=False, compare=False
@@ -50,23 +52,24 @@ class RuleBase:
 
     def __post_init__(self):
         # KubTable yinelenen etkeni zaten reddeder (K8); indeks güvenle kurulur
-        index = {normalize_name(k.etken): k for k in self.kub.kurallar}
+        index = {normalize_name(k.active_ingredient): k for k in self.kub.rules}
         object.__setattr__(self, "_kub_index", index)
         object.__setattr__(
             self,
-            "ilac_kimlik",
+            "drug_identity_raw",
             DrugIdentityRawTable(
-                ust=self.ilac.ust, urunler=[u.raw_product() for u in self.ilac.urunler]
+                meta=self.drug.meta,
+                products=[u.raw_product() for u in self.drug.products],
             ),
         )
         correction = {
-            u.barkod: DrugCorrection(
-                barkod=u.barkod, ad=u.onayli.ad, atc=u.onayli.atc, ek_atc=u.onayli.ek_atc,
-                grup_kodu=u.onayli.grup_kodu, etkenler=u.onayli.etkenler,
-                gerekce=u.onayli.gerekce,
+            u.barcode: DrugCorrection(
+                barcode=u.barcode, name=u.approved.name, atc=u.approved.atc, extra_atc=u.approved.extra_atc,
+                is_group_code=u.approved.is_group_code, ingredients=u.approved.ingredients,
+                rationale=u.approved.rationale,
             )
-            for u in self.ilac.urunler
-            if u.onayli
+            for u in self.drug.products
+            if u.approved
         }  # fmt: skip
         object.__setattr__(self, "_correction_index", correction)
         # Why: onaylı düzeltmesi olan ürün kimlik çözümünden çıkarılmaz (K60, K64)
@@ -76,7 +79,7 @@ class RuleBase:
         ):
             object.__setattr__(
                 self, name,
-                frozenset(u.barkod for u in self.ilac.urunler if u.sinif == drug_class),
+                frozenset(u.barcode for u in self.drug.products if u.consistency_class == drug_class),
             )  # fmt: skip
 
     @classmethod
@@ -89,46 +92,48 @@ class RuleBase:
     ) -> "RuleBase":
         """İlaç kimliği, onaylı düzeltmeler ve tutarlılık sınıfı yalnız birleşik dosyadan gelir (K89)."""
 
-        def read(model, dosya: Path):
+        def read(model, file: Path):
             try:
-                return model.model_validate_json(dosya.read_bytes())
+                return model.model_validate_json(file.read_bytes())
             except ValidationError as hata:
-                raise ValueError(f"{dosya}: {hata}") from hata
+                raise ValueError(f"{file}: {hata}") from hata
 
         return cls(
-            ilac=read(DrugIdentityTable, drug_file),
+            drug=read(DrugIdentityTable, drug_file),
             ek4d=read(Ek4dTable, rule_dir / "ek4d.json"),
             ek4d_atc=read(Ek4dAtcTable, rule_dir / "ek4d_atc.json"),
             ek4e=read(Ek4eTable, rule_dir / "ek4e.json"),
             ozarda=read(OzardaTable, rule_dir / "ozarda.json"),
             kub=read(KubTable, kub_file),
-            sinif_etken=read(DrugClassIngredientTable, drug_class_ingredient_file),
+            drug_class_ingredients=read(
+                DrugClassIngredientTable, drug_class_ingredient_file
+            ),
             eucast=read(EucastTable, rule_dir / "eucast.json"),
-            eucast_ad_esleme=read(
+            eucast_name_mapping=read(
                 NameMappingTable, rule_dir / "eucast_name_mapping.json"
             ),
-            spektrum=read(SpectrumTable, rule_dir / "spectrum_table.json"),
-            beklenen_direnc=read(
+            spectrum=read(SpectrumTable, rule_dir / "spectrum_table.json"),
+            expected_resistance=read(
                 ExpectedResistanceTable, rule_dir / "expected_resistance_manual.json"
             ),
         )
 
     def table_metas(self) -> list[TableMeta]:
         return [
-            t.ust
+            t.meta
             for t in (
-                self.ilac_kimlik, self.ek4d, self.ek4d_atc, self.ek4e, self.ozarda, self.kub,
+                self.drug_identity_raw, self.ek4d, self.ek4d_atc, self.ek4e, self.ozarda, self.kub,
             )
         ]  # fmt: skip
 
     def reading_table_metas(self, reading: Reading) -> list[TableMeta]:
         """Okumanın dayandığı tablolar: antibiyogram tabloları yalnız kültür varsa sayılır (K52, K40)."""
-        if not reading.kultur:
+        if not reading.culture:
             return self.table_metas()
         antibiogram = (
-            self.eucast, self.eucast_ad_esleme, self.spektrum, self.beklenen_direnc,
+            self.eucast, self.eucast_name_mapping, self.spectrum, self.expected_resistance,
         )  # fmt: skip
-        return [*self.table_metas(), *(t.ust for t in antibiogram)]
+        return [*self.table_metas(), *(t.meta for t in antibiogram)]
 
     def kub_rule(self, ingredient: str) -> KubRule | None:
         """etken, normalize_name edilmiş ad (Resolution.etkenler öğesi)."""

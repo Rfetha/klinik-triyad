@@ -1,7 +1,7 @@
 {
-  "ust": {"tablo": "ilac_duzeltme_elle", "kaynak": "örnek amaçlı; ilaclardb etken ↔ ATC tutarsızlığı, WHO ATC adıyla elle düzeltme", "kural_surum_tarihi": "2026-11-13", "gecerlilik_son": null},
-  "onay_tarihi": "2026-11-13",
-  "duzeltmeler": [
-    {"barkod": 8699000000000, "ad": "ÖRNEK 10 MG TABLET", "atc": "A10BK01", "etkenler": ["Dapagliflozin"], "gerekce": "örnek amaçlı: ATC dapagliflozin, kayıtlı etken başka ilaç"}
+  "meta": {"table": "ilac_duzeltme_elle", "source": "örnek amaçlı; ilaclardb etken ↔ ATC tutarsızlığı, WHO ATC adıyla elle düzeltme", "rule_version_date": "2026-11-13", "valid_until": null},
+  "approval_date": "2026-11-13",
+  "corrections": [
+    {"barcode": 8699000000000, "name": "ÖRNEK 10 MG TABLET", "atc": "A10BK01", "ingredients": ["Dapagliflozin"], "rationale": "örnek amaçlı: ATC dapagliflozin, kayıtlı etken başka ilaç"}
   ]
 }

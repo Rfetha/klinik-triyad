@@ -22,70 +22,75 @@ from rxlab.contracts.table_meta import TableMeta
 class ApprovedCorrection(Contract):
     """Kullanıcı onaylı etken ve ATC düzeltmesi (K60); alanlar DÜZELTİLMİŞ değerlerdir."""
 
-    ad: str  # düzeltme tablosundaki ürün adı; ilaclardb adından boşluk farkı olabilir
-    etkenler: list[str]
+    name: str  # düzeltme tablosundaki ürün adı; ilaclardb adından boşluk farkı olabilir
+    ingredients: list[str]
     atc: str
-    ek_atc: list[str]
-    grup_kodu: bool
-    gerekce: str
-    karar: str | None  # gerekçedeki ilk K numarası; yoksa None
+    extra_atc: list[str]
+    is_group_code: bool
+    rationale: str
+    decision_ref: str | None  # gerekçedeki ilk K numarası; yoksa None
 
 
 class KubMismatchApproval(Contract):
     """Etken kümesi KÜB'den farklı çıkan ürünün elle sınıfı (K71); alıntı KÜB'ün etkin madde satırıdır."""
 
-    sinif: KubMismatchClass
-    gerekce: str
-    kub_etkin_madde_satiri: str
-    karar: str | None  # gerekçedeki son K numarası ("K.. emsali" sayılmaz); yoksa None
+    mismatch_class: KubMismatchClass
+    rationale: str
+    kub_active_ingredient_line: str
+    decision_ref: (
+        str | None
+    )  # gerekçedeki son K numarası ("K.. emsali" sayılmaz); yoksa None
 
 
 class DrugIdentityProduct(Contract):
-    barkod: int
-    ad: str
-    ad_normal: str
-    guc_mg: float | None
-    ham_etkenler: list[str]  # ilaclardb; boş = etken bilinmiyor
-    etken_kaynagi: Literal["ilaclardb", "elle_atc", "yok"]
-    ham_atc: str  # ilaclardb
-    onayli: ApprovedCorrection | None
+    barcode: int
+    name: str
+    name_normalized: str
+    strength_mg: float | None
+    raw_ingredients: list[str]  # ilaclardb; boş = etken bilinmiyor
+    ingredient_source: Literal["ilaclardb", "elle_atc", "yok"]
+    raw_atc: str  # ilaclardb
+    approved: ApprovedCorrection | None
     atc: str  # geçerli ATC: onaylı düzeltme varsa onun ATC'si, yoksa ham
-    sinif: ConsistencyClass  # ham denetimin hükmü (sayımların kaynağı)
-    neden: str
-    ham_denetim: Audit
-    duzeltilmis_denetim: Audit | None  # yalnız onaylı düzeltmesi olan üründe
+    consistency_class: ConsistencyClass  # ham denetimin hükmü (sayımların kaynağı)
+    reason: str
+    raw_audit: Audit
+    corrected_audit: Audit | None  # yalnız onaylı düzeltmesi olan üründe
     kub: KubEvidence | None  # ürünün KÜB etkin madde kanıtı; hesaplanmadıysa None
-    kub_farkli: KubMismatchApproval | None
+    kub_mismatch: KubMismatchApproval | None
 
     @model_validator(mode="after")
     def _class_same_as_raw_audit(self) -> "DrugIdentityProduct":
-        if (self.sinif, self.neden) != (self.ham_denetim.sinif, self.ham_denetim.neden):
-            raise ValueError("sinif/neden ham_denetim ile aynı olmalı")
-        if (self.onayli is None) != (self.duzeltilmis_denetim is None):
-            raise ValueError("duzeltilmis_denetim yalnız onaylı düzeltmeyle birlikte")
-        if self.atc != (self.onayli.atc if self.onayli else self.ham_atc):
-            raise ValueError("atc onaylıysa onayli.atc, değilse ham_atc olmalı")
+        if (self.consistency_class, self.reason) != (
+            self.raw_audit.consistency_class,
+            self.raw_audit.reason,
+        ):
+            raise ValueError("consistency_class/reason raw_audit ile aynı olmalı")
+        if (self.approved is None) != (self.corrected_audit is None):
+            raise ValueError("corrected_audit yalnız onaylı düzeltmeyle birlikte")
+        if self.atc != (self.approved.atc if self.approved else self.raw_atc):
+            raise ValueError("atc onaylıysa approved.atc, değilse raw_atc olmalı")
         return self
 
     def raw_product(self) -> Product:
         return Product(
-            ad=self.ad, ad_normal=self.ad_normal, etkenler=self.ham_etkenler,
-            etken_kaynagi=self.etken_kaynagi, atc=self.ham_atc, barkod=self.barkod,
-            guc_mg=self.guc_mg,
+            name=self.name, name_normalized=self.name_normalized, ingredients=self.raw_ingredients,
+            ingredient_source=self.ingredient_source, atc=self.raw_atc, barcode=self.barcode,
+            strength_mg=self.strength_mg,
         )  # fmt: skip
 
 
 class DrugIdentityTable(Contract):
-    ust: TableMeta  # kural_surum_tarihi ilaclardb sürümüdür
-    kaynak_surumleri: dict[str, date]  # kaynak dosya adı → kural_surum_tarihi
-    onay_tarihi: date  # onaylı düzeltme tablosunun onay tarihi
-    urunler: list[DrugIdentityProduct]
+    meta: TableMeta  # rule_version_date ilaclardb sürümüdür
+    source_versions: dict[str, date]  # kaynak dosya adı → rule_version_date
+    approval_date: date  # onaylı düzeltme tablosunun onay tarihi
+    products: list[DrugIdentityProduct]
 
     @model_validator(mode="after")
     def _products_filled_and_barcode_unique(self) -> "DrugIdentityTable":
-        if not self.urunler:
-            raise ValueError("urunler boş olamaz")
-        barcodes = [u.barkod for u in self.urunler]
+        if not self.products:
+            raise ValueError("products boş olamaz")
+        barcodes = [u.barcode for u in self.products]
         if len(set(barcodes)) != len(barcodes):
-            raise ValueError("urunler içinde yinelenen barkod")
+            raise ValueError("products içinde yinelenen barcode")
         return self

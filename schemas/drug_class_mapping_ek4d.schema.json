@@ -4,57 +4,57 @@
       "additionalProperties": false,
       "description": "Otomatik eşleşmeyen (ya da otomatiği geçersiz kılınan) bir EK-4/D yaprağının elle eşlemesi.",
       "properties": {
-        "ad": {
-          "title": "Ad",
+        "name": {
+          "title": "Name",
           "type": "string"
         },
-        "tur": {
+        "kind": {
           "enum": [
             "sinif",
             "etken"
           ],
-          "title": "Tur",
+          "title": "Kind",
           "type": "string"
         },
-        "atc_onekleri": {
+        "atc_prefixes": {
           "items": {
             "type": "string"
           },
-          "title": "Atc Onekleri",
+          "title": "Atc Prefixes",
           "type": "array"
         },
-        "gerekce": {
-          "title": "Gerekce",
+        "rationale": {
+          "title": "Rationale",
           "type": "string"
         }
       },
       "required": [
-        "ad",
-        "tur",
-        "atc_onekleri",
-        "gerekce"
+        "name",
+        "kind",
+        "atc_prefixes",
+        "rationale"
       ],
       "title": "DrugClassRow",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -64,26 +64,26 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
     }
   },
   "additionalProperties": false,
-  "description": "Elle sınıf eşlemesi; onay_tarihi None iken taslaktır, kullanıcı onayı bekler.",
+  "description": "Elle sınıf eşlemesi; approval_date None iken taslaktır, kullanıcı onayı bekler.",
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "onay_tarihi": {
+    "approval_date": {
       "anyOf": [
         {
           "format": "date",
@@ -93,20 +93,20 @@
           "type": "null"
         }
       ],
-      "title": "Onay Tarihi"
+      "title": "Approval Date"
     },
-    "satirlar": {
+    "rows": {
       "additionalProperties": {
         "$ref": "#/$defs/DrugClassRow"
       },
-      "title": "Satirlar",
+      "title": "Rows",
       "type": "object"
     }
   },
   "required": [
-    "ust",
-    "onay_tarihi",
-    "satirlar"
+    "meta",
+    "approval_date",
+    "rows"
   ],
   "title": "DrugClassMappingDraft",
   "type": "object"

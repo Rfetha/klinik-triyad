@@ -36,8 +36,8 @@ def _key(name: str) -> str:
 def ingredient_index(drug: DrugIdentityRawTable) -> dict[str, set[str]]:
     """Normalleşmiş etken adı (sözcükler boşlukla) → o etkeni taşıyan ürünlerin ATC kodları."""
     index: dict[str, set[str]] = defaultdict(set)
-    for product in drug.urunler:
-        for ingredient in product.etkenler:
+    for product in drug.products:
+        for ingredient in product.ingredients:
             index[normalize_name(ingredient)].add(product.atc)
     return index
 
@@ -68,7 +68,7 @@ def _atc(ingredients: list[str], index: dict[str, set[str]]) -> list[str]:
 
 
 def _own_disease(d: Node) -> bool:
-    return bool(d.icd) and d.hastalik == d.no
+    return bool(d.icd) and d.disease == d.no
 
 
 def drug_leaves(ek4d: Ek4dTable) -> list[Node]:
@@ -77,7 +77,7 @@ def drug_leaves(ek4d: Ek4dTable) -> list[Node]:
     Kendi hastalığı olan ICD'li yapraklar (hastalik == no) ayrıdır: çoğu hastalık satırıdır
     (8.1.1 Aplastik anemi), bazısı ilaçtır (9.2.28 Ustekinumab); `esle` yalnız eşleşenleri bağlar.
     """
-    return [d for d in ek4d.dugumler if d.yaprak and not _own_disease(d)]
+    return [d for d in ek4d.nodes if d.leaf and not _own_disease(d)]
 
 
 def match(
@@ -87,28 +87,30 @@ def match(
     links: list[AtcLink] = []
     unmatched_items: list[Unmatched] = []
     exact = {d.no for d in drug_leaves(ek4d)}
-    for leaf in (d for d in ek4d.dugumler if d.yaprak):
-        row = draft.satirlar.get(leaf.no)
-        if row and row.atc_onekleri:  # Why: elle karar otomatik eşleşmeden önce gelir
-            method, atc = "elle", sorted(row.atc_onekleri)
+    for leaf in (d for d in ek4d.nodes if d.leaf):
+        row = draft.rows.get(leaf.no)
+        if row and row.atc_prefixes:  # Why: elle karar otomatik eşleşmeden önce gelir
+            method, atc = "elle", sorted(row.atc_prefixes)
         else:
-            result = match_ingredient(leaf.ad, ingredients)
+            result = match_ingredient(leaf.name, ingredients)
             if isinstance(result, str):
                 if leaf.no not in exact:  # hastalık satırı olabilir: listelenmez
                     continue
-                reason = row.gerekce if row else f"taslak satırı yok ({result})"
-                unmatched_items.append(Unmatched(no=leaf.no, ad=leaf.ad, neden=reason))
+                reason = row.rationale if row else f"taslak satırı yok ({result})"
+                unmatched_items.append(
+                    Unmatched(no=leaf.no, name=leaf.name, reason=reason)
+                )
                 continue
             method, atc, _ = result
             if method == "onek6" and leaf.no not in exact:
                 continue  # Why: hastalık adı önekle ilaca uyar (Paroksismal → paroksetin)
-        links.append(AtcLink(no=leaf.no, ad=leaf.ad, atc=atc, yontem=method))
-    upper = ek4d.ust.model_copy(update={"kaynak": _SOURCE})
+        links.append(AtcLink(no=leaf.no, name=leaf.name, atc=atc, method=method))
+    upper = ek4d.meta.model_copy(update={"source": _SOURCE})
     return (
-        Ek4dAtcTable(ust=upper.model_copy(update={"tablo": "ek4d_atc"}), baglar=links),
+        Ek4dAtcTable(meta=upper.model_copy(update={"table": "ek4d_atc"}), links=links),
         Ek4dUnmatchedTable(
-            ust=upper.model_copy(update={"tablo": "ek4d_eslesmeyen"}),
-            eslesmeyenler=unmatched_items,
+            meta=upper.model_copy(update={"table": "ek4d_eslesmeyen"}),
+            unmatched=unmatched_items,
         ),
     )
 

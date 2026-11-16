@@ -5,15 +5,15 @@ from rxlab.contracts.table_meta import TableMeta
 
 
 class DrugClass(Contract):
-    """etkenler: sınıfın üyesi etken adları; atc_onekleri: ATC öneki taşıyan her ilaç üyedir."""
+    """ingredients: sınıfın üyesi etken adları; atc_prefixes: ATC öneki taşıyan her ilaç üyedir."""
 
-    etkenler: list[str]
-    atc_onekleri: list[str]
-    kaynak: str
+    ingredients: list[str]
+    atc_prefixes: list[str]
+    source: str
 
 
 class DrugClassIngredientTable(Contract):
-    ust: TableMeta
-    siniflar: dict[
+    meta: TableMeta
+    drug_classes: dict[
         str, DrugClass
     ]  # anahtar: sınıf adı, normalize_ad ile yazılmış ("penisilin")

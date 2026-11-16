@@ -70,9 +70,9 @@ def test_classify_near_spelling_uncertain():
 
 
 def test_audit_separates_unaudited_by_reason():
-    u = lambda atc, et, b: {"barkod": b, "ad": "X", "atc": atc, "etkenler": et}
+    u = lambda atc, et, b: {"barcode": b, "name": "X", "atc": atc, "ingredients": et}
     identity = {
-        "urunler": [
+        "products": [
             u("A10BK01", ["Flurbiprofen"], 1),
             u("A10BK01", [], 2),
             u("A10", ["x"], 3),
@@ -80,8 +80,8 @@ def test_audit_separates_unaudited_by_reason():
             u("A10BK01", ["Dapagliflozin"], 5),
         ]
     }
-    t = audit(identity, {"adlar": {"A10BK01": "dapagliflozin"}}, [])
-    assert t.sayim == {
+    t = audit(identity, {"names": {"A10BK01": "dapagliflozin"}}, [])
+    assert t.counts == {
         "tutarli": 1,
         "tutarsiz": 1,
         "belirsiz": 0,
@@ -89,12 +89,12 @@ def test_audit_separates_unaudited_by_reason():
         "denetlenmedi": 3,
         "kub_etken": 0,
     }
-    assert t.denetlenmedi_nedenleri == {
+    assert t.unaudited_reasons == {
         "etken_yok": 1,
         "atc_7_karakter_degil": 1,
         "who_adi_yok": 1,
     }
-    assert t.tutarsiz[0].barkod == 1
+    assert t.inconsistent[0].barcode == 1
 
 
 @pytest.mark.parametrize(
@@ -221,15 +221,15 @@ def test_classify_who_name_without_content_word_counted_as_group():
 
 def test_audit_group_name_written_to_out_of_audit_list():
     identity = {
-        "urunler": [
-            {"barkod": 1, "ad": "X", "atc": "A01AD11", "etkenler": ["Benzidamin"]}
+        "products": [
+            {"barcode": 1, "name": "X", "atc": "A01AD11", "ingredients": ["Benzidamin"]}
         ]
     }
-    t = audit(identity, {"adlar": {"A01AD11": "various"}}, [])
-    assert t.sayim["denetim_disi"] == 1
-    assert t.denetim_disi[0].barkod == 1
-    assert t.denetim_disi[0].neden == "who_adi_grup"
-    assert t.belirsiz == [] and t.tutarsiz == []
+    t = audit(identity, {"names": {"A01AD11": "various"}}, [])
+    assert t.counts["denetim_disi"] == 1
+    assert t.out_of_audit[0].barcode == 1
+    assert t.out_of_audit[0].reason == "who_adi_grup"
+    assert t.uncertain == [] and t.inconsistent == []
 
 
 TITCK = [
@@ -458,7 +458,7 @@ def test_atc_who_same_fourth_level_different_single_ingredient_codes_mismatch():
     from itertools import combinations
     from pathlib import Path
 
-    names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["names"]
     dictionary = ingredient_dictionary(names)
     single = {
         k: v
@@ -614,7 +614,7 @@ def test_systematic_spelling_who_word_pool_does_not_merge_different_inn():
     import json
     from pathlib import Path
 
-    names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["names"]
     words = {s for name in names.values() for s in re.findall(r"[a-z]+", name)}
     new: dict[str, set[str]] = {}
     for s in words:
@@ -654,13 +654,13 @@ def test_classify_sourced_synonym_type4_consistent(ingredients, who):
 
 def test_audit_atc_completion_suggestion_does_not_change_class():
     identity = {
-        "urunler": [
-            {"barkod": 1, "ad": "X", "atc": "A10B", "etkenler": ["Dapagliflozin"]}
+        "products": [
+            {"barcode": 1, "name": "X", "atc": "A10B", "ingredients": ["Dapagliflozin"]}
         ]
     }
-    t = audit(identity, {"adlar": {"A10BK01": "dapagliflozin"}}, [])
-    assert t.sayim["denetlenmedi"] == 1 and t.sayim["tutarli"] == 0
-    assert [(o.durum, list(o.kodlar)) for o in t.atc_onerileri] == [
+    t = audit(identity, {"names": {"A10BK01": "dapagliflozin"}}, [])
+    assert t.counts["denetlenmedi"] == 1 and t.counts["tutarli"] == 0
+    assert [(o.status, list(o.codes)) for o in t.atc_suggestions] == [
         ("tek_kod", ["A10BK01"])
     ]
 
@@ -749,12 +749,12 @@ def test_shortcut_name_colistimethate_flagged_others_none():
 
 
 def test_audit_shortcut_based_product_listed_under_separate_key_and_barcode():
-    u = lambda b, et: {"barkod": b, "ad": "X", "atc": "J01XB01", "etkenler": et}
-    identity = {"urunler": [u(1, ["Kolistimetat Sodyum"]), u(2, ["Kolistin"])]}
-    t = audit(identity, {"adlar": {"J01XB01": "colistin"}}, [])
-    assert t.sayim["tutarli"] == 2
-    assert t.tutarli_kanit == {"kisayol:kolistimetat": 1, "who": 1}
-    assert t.kisayola_dayanan == {"kolistimetat": [1]}
+    u = lambda b, et: {"barcode": b, "name": "X", "atc": "J01XB01", "ingredients": et}
+    identity = {"products": [u(1, ["Kolistimetat Sodyum"]), u(2, ["Kolistin"])]}
+    t = audit(identity, {"names": {"J01XB01": "colistin"}}, [])
+    assert t.counts["tutarli"] == 2
+    assert t.consistent_evidence == {"kisayol:kolistimetat": 1, "who": 1}
+    assert t.relies_on_shortcut == {"kolistimetat": [1]}
 
 
 # Tur 5: son [ie]d → t yalnız kapalı kök listesinde
@@ -794,11 +794,11 @@ def test_canonical_final_d_t_equates_in_required_roots(a, b):
 
 def _word_pool():
     """(WHO sözcükleri, ilaclardb + TİTCK sözcükleri); TİTCK listesi git dışıdır, yoksa atlanır."""
-    who = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    who = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["names"]
     identity = json.loads(
         Path("rules/archive/drug_ilaclardb_raw.json").read_text(encoding="utf-8")
     )
-    texts = [e for u in identity["urunler"] for e in u["etkenler"]]
+    texts = [e for u in identity["products"] for e in u["ingredients"]]
     path = Path("sources/kub/titck_liste/liste.json")
     if path.exists():
         texts += [
@@ -893,11 +893,13 @@ def test_titck_ingredient_brand_form_same_route_and_letter_digit_word_matches(
 
 def test_audit_who_group_code_flagged_in_valid_atc_suggestion():
     identity = {
-        "urunler": [{"barkod": 1, "ad": "X", "atc": "B03AC", "etkenler": ["Demir"]}]
+        "products": [
+            {"barcode": 1, "name": "X", "atc": "B03AC", "ingredients": ["Demir"]}
+        ]
     }
-    who = {"adlar": {}, "grup_adlari": {"B03AC": "iron, parenteral preparations"}}
+    who = {"names": {}, "group_names": {"B03AC": "iron, parenteral preparations"}}
     t = audit(identity, who, [])
-    assert [(o.durum, o.grup_adi) for o in t.atc_onerileri] == [
+    assert [(o.status, o.group_name) for o in t.atc_suggestions] == [
         ("who_grup_kodu_gecerli", "iron, parenteral preparations")
     ]
 
@@ -948,20 +950,20 @@ def test_kub_source_same_url_in_multiple_manifests_no_collision(tmp_path):
 
 
 def test_audit_non_drug_atc_out_of_audit_even_if_not_7_chars():
-    u = lambda atc, b: {"barkod": b, "ad": "X", "atc": atc, "etkenler": ["y"]}
-    identity = {"urunler": [u("V07AY", 1), u("V04CL", 2), u("V07", 3)]}
-    t = audit(identity, {"adlar": {}, "grup_adlari": {"V04CL": "tests"}}, [])
-    assert (t.sayim["denetim_disi"], t.sayim["denetlenmedi"]) == (2, 1)
-    assert {r.neden for r in t.denetim_disi} == {"ilac_degil"}
-    assert t.denetlenmedi_nedenleri == {"atc_7_karakter_degil": 1}
+    u = lambda atc, b: {"barcode": b, "name": "X", "atc": atc, "ingredients": ["y"]}
+    identity = {"products": [u("V07AY", 1), u("V04CL", 2), u("V07", 3)]}
+    t = audit(identity, {"names": {}, "group_names": {"V04CL": "tests"}}, [])
+    assert (t.counts["denetim_disi"], t.counts["denetlenmedi"]) == (2, 1)
+    assert {r.reason for r in t.out_of_audit} == {"ilac_degil"}
+    assert t.unaudited_reasons == {"atc_7_karakter_degil": 1}
 
 
 def test_audit_k85_v06_nutrition_product_not_drug_drug_atc_unaffected():
-    u = lambda atc, b: {"barkod": b, "ad": "X", "atc": atc, "etkenler": ["y"]}
-    identity = {"urunler": [u("V06D", 1), u("V06DF", 2), u("M01AE", 3)]}
-    t = audit(identity, {"adlar": {}, "grup_adlari": {}}, [])
-    assert (t.sayim["denetim_disi"], t.sayim["denetlenmedi"]) == (2, 1)
-    assert {(r.barkod, r.neden) for r in t.denetim_disi} == {
+    u = lambda atc, b: {"barcode": b, "name": "X", "atc": atc, "ingredients": ["y"]}
+    identity = {"products": [u("V06D", 1), u("V06DF", 2), u("M01AE", 3)]}
+    t = audit(identity, {"names": {}, "group_names": {}}, [])
+    assert (t.counts["denetim_disi"], t.counts["denetlenmedi"]) == (2, 1)
+    assert {(r.barcode, r.reason) for r in t.out_of_audit} == {
         (1, "ilac_degil"),
         (2, "ilac_degil"),
     }
@@ -1037,7 +1039,7 @@ def test_verdict_k90_narrow_synonym_does_not_make_other_ingredient_consistent(
 def test_verdict_k90_synonym_real_product_consistent_with_titck(
     ingredients, who, titck, step
 ):
-    names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["adlar"]
+    names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["names"]
     assert (
         verdict(ingredients, who, titck, step, ingredient_dictionary(names))[0]
         == "tutarli"
@@ -1081,18 +1083,25 @@ def test_atc_single_component_in_combination_one_condition_broken_false(
 
 
 def test_audit_products_carry_raw_and_corrected_audit_separately_same_count():
-    u = lambda et, b: {"barkod": b, "ad": "X", "atc": "A10BK01", "etkenler": et}
-    identity = {"urunler": [u(["Flurbiprofen"], 1), u(["Dapagliflozin"], 2)]}
+    u = lambda et, b: {"barcode": b, "name": "X", "atc": "A10BK01", "ingredients": et}
+    identity = {"products": [u(["Flurbiprofen"], 1), u(["Dapagliflozin"], 2)]}
     correction = {
         1: DrugCorrection(
-            barkod=1, ad="X", atc="A10BK01", etkenler=["Dapagliflozin"], gerekce="t"
+            barcode=1,
+            name="X",
+            atc="A10BK01",
+            ingredients=["Dapagliflozin"],
+            rationale="t",
         )
     }
     t = audit(
-        identity, {"adlar": {"A10BK01": "dapagliflozin"}}, [], correction=correction
+        identity, {"names": {"A10BK01": "dapagliflozin"}}, [], correction=correction
     )
-    count = audit(identity, {"adlar": {"A10BK01": "dapagliflozin"}}, []).sayim
-    assert t.sayim == count
-    (a, b) = t.urunler
-    assert (a.ham.sinif, a.duzeltilmis.sinif) == ("tutarsiz", "tutarli")
-    assert (b.ham.sinif, b.duzeltilmis) == ("tutarli", None)
+    count = audit(identity, {"names": {"A10BK01": "dapagliflozin"}}, []).counts
+    assert t.counts == count
+    (a, b) = t.products
+    assert (a.raw.consistency_class, a.corrected.consistency_class) == (
+        "tutarsiz",
+        "tutarli",
+    )
+    assert (b.raw.consistency_class, b.corrected) == ("tutarli", None)

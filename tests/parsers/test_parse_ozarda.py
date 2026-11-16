@@ -10,14 +10,12 @@ real_data = pytest.mark.skipif(
 
 @pytest.fixture(scope="module")
 def tests():
-    return {t.kod: t for t in read(TABLE5, TABLE6).testler}
+    return {t.code: t for t in read(TABLE5, TABLE6).tests}
 
 
 def _t6(test):
     return {
-        (a.cinsiyet, a.yas): (a.alt, a.ust)
-        for a in test.araliklar
-        if a.tablo == "Table 6"
+        (a.sex, a.age): (a.lower, a.upper) for a in test.ranges if a.table == "Table 6"
     }
 
 
@@ -39,17 +37,17 @@ def test_read_returns_twenty_five_tests(tests):
     ],
 )
 def test_read_core_tests_match_table_values_exactly(tests, code, unit, expected):
-    assert tests[code].birim == unit
+    assert tests[code].unit == unit
     assert _t6(tests[code]) == expected
-    assert {a.sayfa for a in tests[code].araliklar} == {1831}
+    assert {a.page for a in tests[code].ranges} == {1831}
 
 
 @real_data
 def test_read_seven_age_dependent_tests_come_from_table5(tests):
     elderly = {
-        k for k, t in tests.items() if any(a.tablo == "Table 5" for a in t.araliklar)
+        k for k, t in tests.items() if any(a.table == "Table 5" for a in t.ranges)
     }
     assert elderly == {"ALB", "UN", "GLU", "TC", "TG", "LDL-C", "ALP"}
-    alp = [a for a in tests["ALP"].araliklar if a.tablo == "Table 5"]
-    assert len(alp) == 15 and {a.sayfa for a in alp} == {1830}
-    assert next(a for a in alp if (a.cinsiyet, a.yas) == ("K", "50–59")).ust == 132.0
+    alp = [a for a in tests["ALP"].ranges if a.table == "Table 5"]
+    assert len(alp) == 15 and {a.page for a in alp} == {1830}
+    assert next(a for a in alp if (a.sex, a.age) == ("K", "50–59")).upper == 132.0

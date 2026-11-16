@@ -10,10 +10,10 @@ from rxlab.tools.rule_base import RuleBase
 ROOT = Path(__file__).resolve().parents[2]
 DRUG_FILE = ROOT / "data" / "drug_identity.json"
 _EMPTY = {
-    "yas": None, "cinsiyet": None, "kilo_kg": None, "gebelik": None, "alerjiler": [],
-    "kreatinin": None, "kreatinin_birim": None, "egfr_yazili": None, "lab": [],
-    "kultur": None, "tani": [], "tani_icd10": [], "ilaclar": [], "hekim_brans": None,
-    "recete_tarihi": None,
+    "age": None, "sex": None, "weight_kg": None, "pregnancy": None, "allergies": [],
+    "creatinine": None, "creatinine_unit": None, "egfr_stated": None, "lab": [],
+    "culture": None, "diagnosis": [], "diagnosis_icd10": [], "drugs": [], "physician_specialty": None,
+    "prescription_date": None,
 }  # fmt: skip
 
 
@@ -51,9 +51,9 @@ def rule_base() -> RuleBase:
 def make_reading():
     """make_reading(ilaclar=[("Glifor", 1000, 2)], yas=68, ...) → Okuma; verilmeyen alan None."""
 
-    def make(ilaclar=(), **field) -> Reading:
-        items = [DrugReading(ad=a, doz_mg=d, kez_gun=k) for a, d, k in ilaclar]
-        return Reading(**{**_EMPTY, "ilaclar": items, **field})
+    def make(drugs=(), **field) -> Reading:
+        items = [DrugReading(name=a, dose_mg=d, times_per_day=k) for a, d, k in drugs]
+        return Reading(**{**_EMPTY, "drugs": items, **field})
 
     return make
 
@@ -70,19 +70,19 @@ def synthetic_drug_file(
         **dict.fromkeys(out_of_audit, "denetim_disi"),
     }
     correction = correction or {}
-    for u in document["urunler"]:
-        u["onayli"] = u["duzeltilmis_denetim"] = None
-        u["atc"] = u["ham_atc"]
-        if reset_class or u["barkod"] in flag:
-            drug_class = flag.get(u["barkod"], "tutarli")
-            u["sinif"] = u["ham_denetim"]["sinif"] = drug_class
-            u["neden"] = u["ham_denetim"]["neden"] = ""
-        if d := correction.get(u["barkod"]):
-            u["onayli"] = {
-                "ad": u["ad"], "etkenler": d["etkenler"], "atc": d["atc"], "ek_atc": d.get("ek_atc", []),
-                "grup_kodu": False, "gerekce": "sentetik", "karar": None,
+    for u in document["products"]:
+        u["approved"] = u["corrected_audit"] = None
+        u["atc"] = u["raw_atc"]
+        if reset_class or u["barcode"] in flag:
+            drug_class = flag.get(u["barcode"], "tutarli")
+            u["consistency_class"] = u["raw_audit"]["consistency_class"] = drug_class
+            u["reason"] = u["raw_audit"]["reason"] = ""
+        if d := correction.get(u["barcode"]):
+            u["approved"] = {
+                "name": u["name"], "ingredients": d["ingredients"], "atc": d["atc"], "extra_atc": d.get("extra_atc", []),
+                "is_group_code": False, "rationale": "sentetik", "decision_ref": None,
             }  # fmt: skip
-            u["duzeltilmis_denetim"] = u["ham_denetim"]
+            u["corrected_audit"] = u["raw_audit"]
             u["atc"] = d["atc"]
     path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
     return path

@@ -46,7 +46,7 @@ TEN_MIC = [
 
 @pytest.fixture(scope="module")
 def rows():
-    return {(s.sayfa, s.satir): s for s in read(XLSX)}
+    return {(s.page, s.row): s for s in read(XLSX)}
 
 
 @real_data
@@ -59,17 +59,17 @@ def test_interpret_hand_picked_mic_returns_expected(rows, page, row, mic, expect
 def test_read_footnoted_cell_returns_main_number(rows):
     # B13 "8" + üst simge "2": düz okuma "82" verirdi
     s = rows[("Enterobacterales", 13)]
-    assert (s.s_en_fazla, s.s_dipnot) == (8.0, "2")
+    assert (s.s_max, s.s_footnote) == (8.0, "2")
 
 
 @real_data
 def test_build_table_valid_until_k52_empty_in_current_table():
-    assert build_table().ust.gecerlilik_son is None
+    assert build_table().meta.valid_until is None
 
 
 def _limit(status, s=None, r=None):
-    return MicBreakpoint(sayfa="x", satir=1, ad="x", antibiyotik="x", kapsam="", durum=status, s_en_fazla=s, r_den_buyuk=r,
-                    s_ham="", r_ham="", s_dipnot="", r_dipnot="")  # fmt: skip
+    return MicBreakpoint(page="x", row=1, name="x", antibiotic="x", scope="", status=status, s_max=s, r_above=r,
+                    s_raw="", r_raw="", s_footnote="", r_footnote="")  # fmt: skip
 
 
 def test_interpret_s_equals_r_has_no_i():

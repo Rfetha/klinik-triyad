@@ -10,32 +10,30 @@ from rxlab.tools.sweep import AGE_ENDPOINTS
 def _finding(
     rule: str, source: str, actions: list[FindingAction], missing: list[str]
 ) -> Finding:
-    return Finding(kontrol=CheckType.KAPSAM, ilaclar=[], kural=rule, kaynak=source,
-                 eylem_kumesi=actions, eksik_alanlar=missing)  # fmt: skip
+    return Finding(check=CheckType.KAPSAM, drugs=[], rule=rule, source=source,
+                 action_set=actions, missing_fields=missing)  # fmt: skip
 
 
 def scope_findings(reading: Reading, rule_base: RuleBase) -> list[Finding]:
     """Yalnız geçerlilik SONU denetlenir: reçete kural_surum_tarihi'nden önce olsa da bulgu yok."""
     findings = []
-    if reading.yas is not None and reading.yas < AGE_ENDPOINTS[0]:
+    if reading.age is not None and reading.age < AGE_ENDPOINTS[0]:
         findings.append(_finding(
             "yaş < 18: çocuk hasta kapsam dışı (CKD-EPI 2021 erişkin içindir)",
             "K49", [FindingAction.KAPSAM_DISI], [],
         ))  # fmt: skip
     ending = [
-        u
-        for u in rule_base.reading_table_metas(reading)
-        if u.gecerlilik_son is not None
+        u for u in rule_base.reading_table_metas(reading) if u.valid_until is not None
     ]
-    if reading.recete_tarihi is None and ending:
+    if reading.prescription_date is None and ending:
         findings.append(_finding(
-            f"reçete tarihi yok; geçerlilik aralığı biten tablo: {[u.tablo for u in ending]}",
-            "K52", [FindingAction.UYGUN, FindingAction.KAPSAM_DISI], ["recete_tarihi"],
+            f"reçete tarihi yok; geçerlilik aralığı biten tablo: {[u.table for u in ending]}",
+            "K52", [FindingAction.UYGUN, FindingAction.KAPSAM_DISI], ["prescription_date"],
         ))  # fmt: skip
-    elif reading.recete_tarihi is not None:
+    elif reading.prescription_date is not None:
         findings += [
-            _finding(f"{u.tablo}: reçete {reading.recete_tarihi} > geçerlilik sonu {u.gecerlilik_son}",
+            _finding(f"{u.table}: reçete {reading.prescription_date} > geçerlilik sonu {u.valid_until}",
                    "K52", [FindingAction.KAPSAM_DISI], [])
-            for u in ending if not u.is_valid_on(reading.recete_tarihi)
+            for u in ending if not u.is_valid_on(reading.prescription_date)
         ]  # fmt: skip
     return findings

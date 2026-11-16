@@ -8,24 +8,26 @@ from rxlab.contracts.tool_output import DrugIdentity, Finding, Range
 
 @dataclass(frozen=True)
 class Resolution:
-    okunan_ad: str
-    etkenler: tuple[str, ...]  # normalize_name edilmiş, KÜB'deki ad; boş = etken yok
+    read_name: str
+    ingredients: tuple[str, ...]  # normalize_name edilmiş, KÜB'deki ad; boş = etken yok
     atc: str | None
-    doz_alt: float  # günlük mg; bilinmiyorsa 0.0
-    doz_ust: float  # günlük mg; bilinmiyorsa inf
-    doz_eksik: tuple[str, ...]  # "doz_mg" ve/ya da "kez_gun"
-    bulgular: tuple[Finding, ...]  # KIMLIK bulguları
+    dose_low: float  # günlük mg; bilinmiyorsa 0.0
+    dose_high: float  # günlük mg; bilinmiyorsa inf
+    dose_missing_fields: tuple[str, ...]  # "doz_mg" ve/ya da "kez_gun"
+    findings: tuple[Finding, ...]  # KIMLIK bulguları
 
     @property
-    def kimlik(self) -> DrugIdentity:
-        finite = self.doz_ust != inf
+    def identity(self) -> DrugIdentity:
+        finite = self.dose_high != inf
         return DrugIdentity(
-            okunan_ad=self.okunan_ad,
-            etken=" + ".join(self.etkenler) or None,
+            read_name=self.read_name,
+            active_ingredient=" + ".join(self.ingredients) or None,
             atc=self.atc,
-            gunluk_doz_mg=Range(alt=self.doz_alt, ust=self.doz_ust) if finite else None,
+            daily_dose_mg=Range(lower=self.dose_low, upper=self.dose_high)
+            if finite
+            else None,
         )
 
     @property
-    def ad(self) -> str:
-        return " + ".join(self.etkenler) or self.okunan_ad
+    def name(self) -> str:
+        return " + ".join(self.ingredients) or self.read_name

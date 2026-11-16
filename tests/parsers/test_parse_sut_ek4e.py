@@ -19,7 +19,7 @@ _W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 real_data = pytest.mark.skipif(
     not SUT_ZIP.exists(), reason="sources/sut git dışı (sources/README.md)"
 )
-MANUAL_EMPTY = Ek4eManual(yapilandirildi=None, kurallar={})
+MANUAL_EMPTY = Ek4eManual(structured_on=None, rules={})
 
 
 def _run_scenario(text, struck=False):
@@ -57,13 +57,13 @@ def test_ek4e_rows_code_row_splits_codes_and_parenthesized_condition():
         )
     )
     a, b = ek4e_rows(body, MANUAL_EMPTY)
-    assert (a.bolum, a.no, a.ilac) == (
+    assert (a.section, a.no, a.drug) == (
         "1-BETALAKTAM / A) Penisilinler",
         "7",
         "Mezlosilin",
     )
-    assert (a.kodlar, a.ek_kosul, a.serbest_metin) == (["UH-P", "A-72"], None, False)
-    assert (b.kodlar, b.ek_kosul) == (["EHU"], "1x1 dozda")
+    assert (a.codes, a.extra_condition, a.free_text) == (["UH-P", "A-72"], None, False)
+    assert (b.codes, b.extra_condition) == (["EHU"], "1x1 dozda")
 
 
 def test_ek4e_rows_struck_through_row_becomes_invalid():
@@ -78,8 +78,8 @@ def test_ek4e_rows_struck_through_row_becomes_invalid():
         )
     )
     old, new = ek4e_rows(body, MANUAL_EMPTY)
-    assert (old.gecerli, old.kodlar, old.ham_kural) == (False, [], "KY")
-    assert (new.gecerli, new.kodlar) == (True, ["EHU"])
+    assert (old.valid, old.codes, old.raw_rule) == (False, [], "KY")
+    assert (new.valid, new.codes) == (True, ["EHU"])
 
 
 def test_ek4e_rows_partially_struck_cell_drops_struck_text_and_change_note():
@@ -91,8 +91,8 @@ def test_ek4e_rows_partially_struck_cell_drops_struck_text_and_change_note():
         _table([_cell(_run_scenario("8")), _cell(_run_scenario("Seftriakson")), rule])
     )
     (row,) = ek4e_rows(body, MANUAL_EMPTY)
-    assert (row.kural, row.kodlar, row.gecerli) == ("A 72", ["A-72"], True)
-    assert "Mülga" in row.ham_kural
+    assert (row.rule, row.codes, row.valid) == ("A 72", ["A-72"], True)
+    assert "Mülga" in row.raw_rule
 
 
 def test_ek4e_rows_free_text_without_manual_record_raises_error():
@@ -104,20 +104,20 @@ def test_ek4e_rows_free_text_without_manual_record_raises_error():
 def test_ek4e_rows_free_text_takes_manual_fields_and_approval_date():
     body = _body(_table(_flat("1", "X", "Göz hastalıkları uzman hekimi reçete eder.")))
     manual = Ek4eManual(
-        yapilandirildi=date(2026, 11, 20),
-        kurallar={
+        structured_on=date(2026, 11, 20),
+        rules={
             0: Ek4eManualRule(
-                ilac="X",
-                kodlar=[],
-                branslar=["göz hastalıkları"],
-                rapor_gerekli=None,
-                ek_kosul=None,
-                devret=False,
+                drug="X",
+                codes=[],
+                specialties=["göz hastalıkları"],
+                report_required=None,
+                extra_condition=None,
+                defer=False,
             )
         },
     )
     (row,) = ek4e_rows(body, manual)
-    assert (row.serbest_metin, row.branslar, row.yapilandirildi) == (
+    assert (row.free_text, row.specialties, row.structured_on) == (
         True,
         ["göz hastalıkları"],
         date(2026, 11, 20),
@@ -138,16 +138,16 @@ def test_read_ek4e_real_numbers_explained_by_pilot():
         (ROOT / "rules" / "ek4e_manual.json").read_text(encoding="utf-8")
     )
     t = read_ek4e(SUT_ZIP, manual, date(2026, 9, 5))
-    valid = [s for s in t.satirlar if s.gecerli]
-    assert (len(t.satirlar), len(valid)) == (
+    valid = [s for s in t.rows if s.valid]
+    assert (len(t.rows), len(valid)) == (
         273,
         233,
     )  # pilot 274 = + 'A) Antistafilokokal' başlığı
-    assert sum(s.serbest_metin for s in valid) == 78
-    raw = Counter(s.ham_kural for s in t.satirlar)
+    assert sum(s.free_text for s in valid) == 78
+    raw = Counter(s.raw_rule for s in t.rows)
     assert (raw["KY"], raw["UH-P"], raw["EHU"], raw["UH-P, A 72"]) == (78, 36, 29, 15)
-    assert (Counter(k for s in valid for k in s.kodlar)["KY"]) == 79
-    assert set(t.kod_tanimlari) == {"KY", "UH-P", "EHU", "A-72", "APAT", "K-AB"}
+    assert (Counter(k for s in valid for k in s.codes)["KY"]) == 79
+    assert set(t.code_definitions) == {"KY", "UH-P", "EHU", "A-72", "APAT", "K-AB"}
 
 
 @real_data
@@ -162,15 +162,15 @@ def test_read_ek4e_rule_same_as_ek4e_json():
 
 def _manual_x(drug, order=0):
     return Ek4eManual(
-        yapilandirildi=None,
-        kurallar={
+        structured_on=None,
+        rules={
             order: Ek4eManualRule(
-                ilac=drug,
-                kodlar=[],
-                branslar=[],
-                rapor_gerekli=None,
-                ek_kosul=None,
-                devret=True,
+                drug=drug,
+                codes=[],
+                specialties=[],
+                report_required=None,
+                extra_condition=None,
+                defer=True,
             )
         },
     )

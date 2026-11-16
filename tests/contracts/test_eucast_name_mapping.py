@@ -19,30 +19,32 @@ def table():
 
 
 def test_mapping_names_are_unique(table):
-    names = [e.eucast_ad for e in table.esleme]
+    names = [e.eucast_name for e in table.mapping]
     assert len(names) == len(set(names))
 
 
 def test_mapping_single_ingredient_row_carries_one_raw_value(table):
     assert all(
-        len(e.ilaclardb_etkenler) == 1 for e in table.esleme if e.durum == "tek_etken"
+        len(e.ilaclardb_ingredients) == 1
+        for e in table.mapping
+        if e.status == "tek_etken"
     )
 
 
 @pytest.mark.skipif(not XLSX.exists(), reason="sources/eucast git dışı")
 def test_mapping_covers_every_antibiotic_in_numeric_rows(table):
     required = {
-        s.antibiyotik for s in read(XLSX)
-        if s.sayfa in APPROVED_PAGES and s.durum in ("sayisal", "parantez")
+        s.antibiotic for s in read(XLSX)
+        if s.page in APPROVED_PAGES and s.status in ("sayisal", "parantez")
     }  # fmt: skip
-    assert required == {e.eucast_ad for e in table.esleme}
+    assert required == {e.eucast_name for e in table.mapping}
 
 
 def test_mapping_ciprofloxacin_and_nitrofurantoin_link_to_ilaclardb_ingredient(table):
-    by = {e.eucast_ad: e for e in table.esleme}
-    assert by["Ciprofloxacin"].ilaclardb_etkenler == ["Siprofloksasin"]
-    assert by["Nitrofurantoin"].ilaclardb_etkenler == ["Nitrofurantoin"]
+    by = {e.eucast_name: e for e in table.mapping}
+    assert by["Ciprofloxacin"].ilaclardb_ingredients == ["Siprofloksasin"]
+    assert by["Nitrofurantoin"].ilaclardb_ingredients == ["Nitrofurantoin"]
 
 
 def test_mapping_every_row_has_atc(table):
-    assert all(e.atc for e in table.esleme)
+    assert all(e.atc for e in table.mapping)

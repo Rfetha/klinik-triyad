@@ -4,16 +4,16 @@
       "additionalProperties": false,
       "description": "Tablodaki bir parametrik RI satırı; sayfa dergi sayfasıdır (1823-1833).",
       "properties": {
-        "cinsiyet": {
+        "sex": {
           "enum": [
             "E+K",
             "E",
             "K"
           ],
-          "title": "Cinsiyet",
+          "title": "Sex",
           "type": "string"
         },
-        "yas": {
+        "age": {
           "anyOf": [
             {
               "type": "string"
@@ -22,36 +22,36 @@
               "type": "null"
             }
           ],
-          "title": "Yas"
+          "title": "Age"
         },
-        "alt": {
-          "title": "Alt",
+        "lower": {
+          "title": "Lower",
           "type": "number"
         },
-        "ust": {
-          "title": "Ust",
+        "upper": {
+          "title": "Upper",
           "type": "number"
         },
-        "tablo": {
+        "table": {
           "enum": [
             "Table 5",
             "Table 6"
           ],
-          "title": "Tablo",
+          "title": "Table",
           "type": "string"
         },
-        "sayfa": {
-          "title": "Sayfa",
+        "page": {
+          "title": "Page",
           "type": "integer"
         }
       },
       "required": [
-        "cinsiyet",
-        "yas",
-        "alt",
-        "ust",
-        "tablo",
-        "sayfa"
+        "sex",
+        "age",
+        "lower",
+        "upper",
+        "table",
+        "page"
       ],
       "title": "OzardaRange",
       "type": "object"
@@ -59,56 +59,56 @@
     "OzardaTest": {
       "additionalProperties": false,
       "properties": {
-        "kod": {
-          "title": "Kod",
+        "code": {
+          "title": "Code",
           "type": "string"
         },
-        "birim": {
-          "title": "Birim",
+        "unit": {
+          "title": "Unit",
           "type": "string"
         },
-        "araliklar": {
+        "ranges": {
           "items": {
             "$ref": "#/$defs/OzardaRange"
           },
-          "title": "Araliklar",
+          "title": "Ranges",
           "type": "array"
         },
-        "uretici_onerisi_ham": {
+        "manufacturer_recommendation_raw": {
           "items": {
             "type": "string"
           },
-          "title": "Uretici Onerisi Ham",
+          "title": "Manufacturer Recommendation Raw",
           "type": "array"
         }
       },
       "required": [
-        "kod",
-        "birim",
-        "araliklar",
-        "uretici_onerisi_ham"
+        "code",
+        "unit",
+        "ranges",
+        "manufacturer_recommendation_raw"
       ],
       "title": "OzardaTest",
       "type": "object"
     },
     "TableMeta": {
       "additionalProperties": false,
-      "description": "kural_surum_tarihi geçerliliğin başlangıcıdır; güncel tabloda gecerlilik_son None (K52).",
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
       "properties": {
-        "tablo": {
-          "title": "Tablo",
+        "table": {
+          "title": "Table",
           "type": "string"
         },
-        "kaynak": {
-          "title": "Kaynak",
+        "source": {
+          "title": "Source",
           "type": "string"
         },
-        "kural_surum_tarihi": {
+        "rule_version_date": {
           "format": "date",
-          "title": "Kural Surum Tarihi",
+          "title": "Rule Version Date",
           "type": "string"
         },
-        "gecerlilik_son": {
+        "valid_until": {
           "anyOf": [
             {
               "format": "date",
@@ -118,14 +118,14 @@
               "type": "null"
             }
           ],
-          "title": "Gecerlilik Son"
+          "title": "Valid Until"
         }
       },
       "required": [
-        "tablo",
-        "kaynak",
-        "kural_surum_tarihi",
-        "gecerlilik_son"
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
       ],
       "title": "TableMeta",
       "type": "object"
@@ -133,20 +133,20 @@
   },
   "additionalProperties": false,
   "properties": {
-    "ust": {
+    "meta": {
       "$ref": "#/$defs/TableMeta"
     },
-    "testler": {
+    "tests": {
       "items": {
         "$ref": "#/$defs/OzardaTest"
       },
-      "title": "Testler",
+      "title": "Tests",
       "type": "array"
     }
   },
   "required": [
-    "ust",
-    "testler"
+    "meta",
+    "tests"
   ],
   "title": "OzardaTable",
   "type": "object"

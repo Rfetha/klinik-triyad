@@ -1,24 +1,24 @@
 {
-  "ust": {
-    "tablo": "eucast",
-    "kaynak": "EUCAST Breakpoint Tables v16.1 (K46); sources/eucast/KAYNAK.txt",
-    "kural_surum_tarihi": "2026-06-24",
-    "gecerlilik_son": "2026-12-31"
+  "meta": {
+    "table": "eucast",
+    "source": "EUCAST Breakpoint Tables v16.1 (K46); sources/eucast/KAYNAK.txt",
+    "rule_version_date": "2026-06-24",
+    "valid_until": "2026-12-31"
   },
-  "siniri": [
+  "breakpoints": [
     {
-      "sayfa": "Enterobacterales",
-      "satir": 11,
-      "ad": "Ampicillin iv",
-      "antibiyotik": "Ampicillin",
-      "kapsam": "iv",
-      "durum": "sayisal",
-      "s_en_fazla": 8.0,
-      "r_den_buyuk": 8.0,
-      "s_ham": "8",
-      "r_ham": "8",
-      "s_dipnot": "",
-      "r_dipnot": ""
+      "page": "Enterobacterales",
+      "row": 11,
+      "name": "Ampicillin iv",
+      "antibiotic": "Ampicillin",
+      "scope": "iv",
+      "status": "sayisal",
+      "s_max": 8.0,
+      "r_above": 8.0,
+      "s_raw": "8",
+      "r_raw": "8",
+      "s_footnote": "",
+      "r_footnote": ""
     }
   ]
 }

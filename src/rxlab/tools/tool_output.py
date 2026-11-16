@@ -15,7 +15,7 @@ def run_tools(reading: Reading, rule_base: RuleBase) -> ToolOutput:
     """Saf ve deterministik. Sıra: KAPSAM, KIMLIK, BOBREK, LAB, MUKERRER, ETKILESIM, GEBELIK,
     ALERJI, ANTIBIYOGRAM, EK4D, EK4E, SKOR."""
     resolver = IdentityResolver(rule_base)
-    resolutions = [resolver.resolve(i) for i in reading.ilaclar]
+    resolutions = [resolver.resolve(i) for i in reading.drugs]
     interval = renal_ranges(reading)
     scores, score_b = score_findings(reading, resolutions)
     eucast_interpretations, antibiogram_b = antibiogram_findings(
@@ -23,7 +23,7 @@ def run_tools(reading: Reading, rule_base: RuleBase) -> ToolOutput:
     )
     findings = [
         *scope_findings(reading, rule_base),
-        *(b for c in resolutions for b in c.bulgular),
+        *(b for c in resolutions for b in c.findings),
         *ke.renal_findings(rule_base, resolutions, interval),
         *ke.lab_findings(rule_base, reading, resolutions),
         *ke.duplicate_therapy_findings(resolutions),
@@ -36,12 +36,12 @@ def run_tools(reading: Reading, rule_base: RuleBase) -> ToolOutput:
         *score_b,
     ]
     return ToolOutput(
-        ilaclar=[c.kimlik for c in resolutions],
-        bobrek=renal_measurement(interval),
-        lab_isaretleri=ke.lab_flags(rule_base, reading),
-        skorlar=scores,
-        bulgular=findings,
-        celiskiler=ke.interaction_conflicts(rule_base, resolutions),
-        eucast_yorumlari=eucast_interpretations,
-        kural_surumleri=rule_base.reading_table_metas(reading),
+        drugs=[c.identity for c in resolutions],
+        renal=renal_measurement(interval),
+        lab_flags=ke.lab_flags(rule_base, reading),
+        scores=scores,
+        findings=findings,
+        conflicts=ke.interaction_conflicts(rule_base, resolutions),
+        eucast_interpretations=eucast_interpretations,
+        rule_versions=rule_base.reading_table_metas(reading),
     )

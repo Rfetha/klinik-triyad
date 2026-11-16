@@ -89,8 +89,8 @@ def icd_rows(body: ElementTree.Element) -> list[IcdRow]:
         rows.append(
             IcdRow(
                 icd=code,
-                icd_ham=[cells[0]] if code is None else [],
-                ad=" ".join(h for h in cells[1:] if h),
+                icd_raw=[cells[0]] if code is None else [],
+                name=" ".join(h for h in cells[1:] if h),
             )
         )
     return rows
@@ -124,13 +124,13 @@ def tree(body: ElementTree.Element) -> list[Node]:
         nodes.append(
             Node(
                 no=no,
-                ad=name,
+                name=name,
                 icd=icd,
-                icd_ham=icd_raw,
-                yildiz="*" in _ICD_PARENTHESIS_WIDE.sub("", text),
-                yaprak=leaf,
-                hastalik=disease,
-                sinif=bool(_DRUG_CLASS.search(name)),
+                icd_raw=icd_raw,
+                star="*" in _ICD_PARENTHESIS_WIDE.sub("", text),
+                leaf=leaf,
+                disease=disease,
+                is_drug_class=bool(_DRUG_CLASS.search(name)),
             )
         )
     return _merge_blood_diseases(nodes, _section_icds(_paragraphs(body), "8.1", "8.2"))
@@ -163,9 +163,9 @@ def _merge_blood_diseases(nodes: list[Node], union: list[str]) -> list[Node]:
     result = []
     for d in nodes:
         if d is target:
-            d = d.model_copy(update={"icd": union, "hastalik": target.no})
-        elif d.no.startswith("8.2.") and d.hastalik is None:
-            d = d.model_copy(update={"hastalik": target.no})
+            d = d.model_copy(update={"icd": union, "disease": target.no})
+        elif d.no.startswith("8.2.") and d.disease is None:
+            d = d.model_copy(update={"disease": target.no})
         result.append(d)
     return result
 
@@ -173,15 +173,15 @@ def _merge_blood_diseases(nodes: list[Node], union: list[str]) -> list[Node]:
 def read(docx: Path, rule_version_date: date) -> Ek4dTable:
     body = _body(docx)
     upper = TableMeta(
-        tablo="ek4d",
-        kaynak=(
+        table="ek4d",
+        source=(
             "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/D (sources/sut/KAYNAK.txt); "
             "son değişiklik RG 29/08/2026-33355/20-a md., yürürlük 05/09/2026"
         ),
-        kural_surum_tarihi=rule_version_date,
-        gecerlilik_son=None,
+        rule_version_date=rule_version_date,
+        valid_until=None,
     )
-    return Ek4dTable(ust=upper, satirlar=icd_rows(body), dugumler=tree(body))
+    return Ek4dTable(meta=upper, rows=icd_rows(body), nodes=tree(body))
 
 
 # --- EK-4/E (Kart 1.1.b) ---
@@ -266,37 +266,37 @@ def _ek4e_row(
     (raw_no, _), (raw_drug, active_drug), (raw_rule, rule) = cells
     no = re.match(r"\d+(?:\.\d+)?", raw_no)
     fields = {
-        "sira": order,
-        "bolum": section,
+        "index": order,
+        "section": section,
         "no": no.group() if no else "",
-        "ilac": " ".join(_CHANGE_NOTE_ANYWHERE.sub(" ", raw_drug).split()),
-        "ham_kural": raw_rule,
-        "kural": rule,
-        "gecerli": all(_UNFLAGGED.sub("", m) for m in (active_drug, rule)),
-        "kodlar": [],
-        "branslar": [],
-        "rapor_gerekli": None,
-        "ek_kosul": None,
-        "serbest_metin": False,
-        "devret": False,
-        "yapilandirildi": None,
+        "drug": " ".join(_CHANGE_NOTE_ANYWHERE.sub(" ", raw_drug).split()),
+        "raw_rule": raw_rule,
+        "rule": rule,
+        "valid": all(_UNFLAGGED.sub("", m) for m in (active_drug, rule)),
+        "codes": [],
+        "specialties": [],
+        "report_required": None,
+        "extra_condition": None,
+        "free_text": False,
+        "defer": False,
+        "structured_on": None,
     }
-    if not fields["gecerli"]:
+    if not fields["valid"]:
         return Ek4eRow(**fields)
     code = _codes_and_condition(rule)
     if code is not None:
-        fields["kodlar"], fields["ek_kosul"] = code
+        fields["codes"], fields["extra_condition"] = code
         return Ek4eRow(**fields)
     # Why: satır sırası sabit ZIP'e (sha256 doğrulu) bağlı; elle kayıt yoksa yapılandırma eksiktir, sessiz geçilmez
-    if order not in manual.kurallar:
+    if order not in manual.rules:
         raise ValueError(f"EK-4/E satır {order}: serbest metin elle yapılandırılmamış")
-    record = manual.kurallar[order]
-    if record.ilac != fields["ilac"]:
+    record = manual.rules[order]
+    if record.drug != fields["drug"]:
         raise ValueError(
-            f"EK-4/E satır {order}: elle kayıt {record.ilac!r} için yazılmış, satır {fields['ilac']!r}"
+            f"EK-4/E satır {order}: elle kayıt {record.drug!r} için yazılmış, satır {fields['drug']!r}"
         )
-    fields.update(record.model_dump(exclude={"ilac"}))
-    fields.update(serbest_metin=True, yapilandirildi=manual.yapilandirildi)
+    fields.update(record.model_dump(exclude={"drug"}))
+    fields.update(free_text=True, structured_on=manual.structured_on)
     return Ek4eRow(**fields)
 
 
@@ -335,7 +335,7 @@ def ek4e_rows(body: ElementTree.Element, manual: Ek4eManual) -> list[Ek4eRow]:
                         )
                     )
                 order += 1
-    orphan = set(manual.kurallar) - {s.sira for s in rows if s.serbest_metin}
+    orphan = set(manual.rules) - {s.index for s in rows if s.free_text}
     if orphan:
         raise ValueError(
             f"EK-4/E: serbest metin satırı olmayan elle kayıtlar: {sorted(orphan)}"
@@ -350,18 +350,18 @@ def read_ek4e(zip_path: Path, manual: Ek4eManual, rule_version_date: date) -> Ek
     if body is None:
         raise ValueError("EK-4/E: word/document.xml gövdesi yok")
     upper = TableMeta(
-        tablo="ek4e",
-        kaynak=(
+        table="ek4e",
+        source=(
             "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/E (sources/sut/KAYNAK.txt); "
             "son değişiklik atfı RG 29/08/2026-33355, yürürlük 05/09/2026"
         ),
-        kural_surum_tarihi=rule_version_date,
-        gecerlilik_son=None,
+        rule_version_date=rule_version_date,
+        valid_until=None,
     )
     return Ek4eTable(
-        ust=upper,
-        kod_tanimlari=code_definitions(body),
-        satirlar=ek4e_rows(body, manual),
+        meta=upper,
+        code_definitions=code_definitions(body),
+        rows=ek4e_rows(body, manual),
     )
 
 
@@ -414,14 +414,14 @@ def ek4a_rows(xlsx: bytes) -> tuple[list[Ek4aRow], int]:
         name = _plain(h.get("C")) or ""
         rows.append(
             Ek4aRow(
-                kamu_no=h["A"].strip(),
-                barkod=int(barcode),
-                ad=name,
-                guc_mg=strength_mg(name),
-                eski_barkodlar=[int(b) for b in (h.get("D") or "").split()],
-                giris=_plain(h.get("G")),
-                aktiflenme=_plain(h.get("H")),
-                pasiflenme=_plain(h.get("I")),
+                public_no=h["A"].strip(),
+                barcode=int(barcode),
+                name=name,
+                strength_mg=strength_mg(name),
+                old_barcodes=[int(b) for b in (h.get("D") or "").split()],
+                entry_date=_plain(h.get("G")),
+                activation_date=_plain(h.get("H")),
+                deactivation_date=_plain(h.get("I")),
             )
         )
     return rows, len(raw)
@@ -430,16 +430,16 @@ def ek4a_rows(xlsx: bytes) -> tuple[list[Ek4aRow], int]:
 def read_ek4a(zip_path: Path, rule_version_date: date) -> Ek4aTable:
     rows, _ = ek4a_rows(_zip_member(zip_path, EK4A_MEMBER, EK4A_SHA256))
     upper = TableMeta(
-        tablo="ek4a",
-        kaynak=(
+        table="ek4a",
+        source=(
             "SGK 02/10/2026 işlenmiş güncel 2013 SUT, EK-4/A (sources/sut/KAYNAK.txt); "
             "RG 02/10/2026-33388/6 md. (xlsx dipnotu): tarihsiz ilaçlar yayım tarihinde, "
             "giriş tarihi (*) olanlar 10/10/2026'da yürürlüğe girer"
         ),
-        kural_surum_tarihi=rule_version_date,
-        gecerlilik_son=None,
+        rule_version_date=rule_version_date,
+        valid_until=None,
     )
-    return Ek4aTable(ust=upper, satirlar=rows)
+    return Ek4aTable(meta=upper, rows=rows)
 
 
 def _write(path: Path, model: BaseModel) -> None:

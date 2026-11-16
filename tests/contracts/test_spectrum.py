@@ -28,4 +28,4 @@ def test_narrower_drug_not_in_table_returns_empty(table):
 
 def test_organism_spectrum_repeated_order_raises_error():
     with pytest.raises(ValidationError):
-        OrganismSpectrum(etken="x", sira=["a", "a"], kaynak="k")
+        OrganismSpectrum(organism="x", order=["a", "a"], source="k")

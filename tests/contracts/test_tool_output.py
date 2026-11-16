@@ -18,43 +18,43 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 
 def _finding(**changed) -> Finding:
     fields = {
-        "kontrol": "BOBREK",
-        "ilaclar": ["metformin"],
-        "kural": "eGFR < 30: KONTRENDIKASYON",
-        "kaynak": "KÜB §4.2",
-        "eylem_kumesi": ["KONTRENDIKASYON"],
-        "eksik_alanlar": [],
+        "check": "BOBREK",
+        "drugs": ["metformin"],
+        "rule": "eGFR < 30: KONTRENDIKASYON",
+        "source": "KÜB §4.2",
+        "action_set": ["KONTRENDIKASYON"],
+        "missing_fields": [],
     }
     return Finding(**{**fields, **changed})
 
 
 def test_range_lower_above_upper_rejected():
     with pytest.raises(ValidationError):
-        Range(alt=71, ust=24)
+        Range(lower=71, upper=24)
 
 
 def test_range_exact_value_is_single_point():
-    assert Range.exact(25.2) == Range(alt=25.2, ust=25.2)
+    assert Range.exact(25.2) == Range(lower=25.2, upper=25.2)
 
 
 def test_finding_uncertain_action_set_requires_missing_fields():
-    with pytest.raises(ValidationError, match="eksik_alanlar"):
-        _finding(eylem_kumesi=["KONTRENDIKASYON", "UYGUN"])
+    with pytest.raises(ValidationError, match="missing_fields"):
+        _finding(action_set=["KONTRENDIKASYON", "UYGUN"])
 
 
 def test_finding_definite_action_set_carries_no_missing_fields():
-    with pytest.raises(ValidationError, match="eksik_alanlar"):
-        _finding(eksik_alanlar=["kilo"])
+    with pytest.raises(ValidationError, match="missing_fields"):
+        _finding(missing_fields=["kilo"])
 
 
 def test_finding_uncertain_set_with_missing_fields_passes():
-    finding = _finding(eylem_kumesi=["DOZ_SINIRI", "UYGUN"], eksik_alanlar=["kilo"])
-    assert finding.eylem_kumesi == [FindingAction.DOZ_SINIRI, FindingAction.UYGUN]
+    finding = _finding(action_set=["DOZ_SINIRI", "UYGUN"], missing_fields=["kilo"])
+    assert finding.action_set == [FindingAction.DOZ_SINIRI, FindingAction.UYGUN]
 
 
 def test_finding_duplicate_action_rejected():
     with pytest.raises(ValidationError, match="tekrar"):
-        _finding(eylem_kumesi=["UYAR", "UYAR"], eksik_alanlar=["kilo"])
+        _finding(action_set=["UYAR", "UYAR"], missing_fields=["kilo"])
 
 
 def test_tool_output_thesis_t2_example_passes():
@@ -62,30 +62,30 @@ def test_tool_output_thesis_t2_example_passes():
         (EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8")
     )
     output = ToolOutput.model_validate(document)
-    assert output.bulgular[0].eylem_kumesi == [FindingAction.KONTRENDIKASYON]
-    assert output.bobrek.egfr == Range.exact(25.2)
+    assert output.findings[0].action_set == [FindingAction.KONTRENDIKASYON]
+    assert output.renal.egfr == Range.exact(25.2)
 
 
 def test_conflict_carries_pair_severity_and_source():
     c = Conflict(
-        ilaclar=["kolsisin", "verapamil"],
-        siddetler=["KONTRENDIKASYON", "UYAR"],
-        kaynaklar=["KÜB kolşisin §4.5", "KÜB verapamil §4.5"],
+        drugs=["kolsisin", "verapamil"],
+        severities=["KONTRENDIKASYON", "UYAR"],
+        sources=["KÜB kolşisin §4.5", "KÜB verapamil §4.5"],
     )
-    assert c.siddetler == [FindingAction.KONTRENDIKASYON, FindingAction.UYAR]
+    assert c.severities == [FindingAction.KONTRENDIKASYON, FindingAction.UYAR]
 
 
 def test_conflict_single_severity_is_not_conflict():
     with pytest.raises(ValidationError, match="şiddet"):
-        Conflict(ilaclar=["a", "b"], siddetler=["UYAR"], kaynaklar=["x"])
+        Conflict(drugs=["a", "b"], severities=["UYAR"], sources=["x"])
 
 
 def test_tool_output_conflicts_required():
     document = json.loads(
         (EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8")
     )
-    del document["celiskiler"]
-    with pytest.raises(ValidationError, match="celiskiler"):
+    del document["conflicts"]
+    with pytest.raises(ValidationError, match="conflicts"):
         ToolOutput.model_validate(document)
 
 
@@ -93,8 +93,8 @@ def _finding_check(
     check: CheckType, action: FindingAction = FindingAction.KURAL_EKSIK
 ) -> Finding:
     return Finding(
-        kontrol=check, ilaclar=["x"], kural="k", kaynak="s",
-        eylem_kumesi=[action], eksik_alanlar=[],
+        check=check, drugs=["x"], rule="k", source="s",
+        action_set=[action], missing_fields=[],
     )  # fmt: skip
 
 
@@ -113,9 +113,9 @@ def test_is_regulatory_finding_other_checks_are_clinical(check):
 
 def test_conflict_drug_pair_requires_exactly_two_drugs():
     with pytest.raises(ValidationError):
-        Conflict(ilaclar=["a"], siddetler=["UYAR", "UYGUN"], kaynaklar=["x"])
+        Conflict(drugs=["a"], severities=["UYAR", "UYGUN"], sources=["x"])
 
 
 def test_conflict_without_source_rejected():
     with pytest.raises(ValidationError):
-        Conflict(ilaclar=["a", "b"], siddetler=["UYAR", "UYGUN"], kaynaklar=[])
+        Conflict(drugs=["a", "b"], severities=["UYAR", "UYGUN"], sources=[])

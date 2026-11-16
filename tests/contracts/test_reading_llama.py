@@ -35,4 +35,4 @@ def test_reading_schema_with_llama_server_enforcement_yields_valid_json():
     response.raise_for_status()
     content = response.json()["choices"][0]["message"]["content"]
     reading = Reading.model_validate_json(content)
-    assert reading.ilaclar, content
+    assert reading.drugs, content

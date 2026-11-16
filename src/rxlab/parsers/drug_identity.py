@@ -46,17 +46,17 @@ def combine(
     audit_result: DrugConsistencyTable,
 ) -> DrugIdentityTable:
     """Ürün başına bir satır; tablolar birbiriyle tutmuyorsa ValueError."""
-    corrections = {d.barkod: d for d in correction.duzeltmeler}
-    different = {k.barkod: k for k in kub_different.kararlar}
-    audits = {d.barkod: d for d in audit_result.urunler}
-    kub = {s.barkod: s.kub for s in audit_result.kub_sonuclari}
+    corrections = {d.barcode: d for d in correction.corrections}
+    different = {k.barcode: k for k in kub_different.decisions}
+    audits = {d.barcode: d for d in audit_result.products}
+    kub = {s.barcode: s.kub for s in audit_result.kub_results}
     for items in (
-        audit_result.tutarsiz,
-        audit_result.belirsiz,
-        audit_result.denetim_disi,
+        audit_result.inconsistent,
+        audit_result.uncertain,
+        audit_result.out_of_audit,
     ):
-        kub.update({u.barkod: u.kub for u in items if u.kub})
-    barcodes = [u.barkod for u in raw.urunler]
+        kub.update({u.barcode: u.kub for u in items if u.kub})
+    barcodes = [u.barcode for u in raw.products]
     if len(set(barcodes)) != len(barcodes):
         raise ValueError("ilaclardb ham tablosunda yinelenen barkod")
     for name, item_set in (
@@ -69,47 +69,47 @@ def combine(
                 f"{name} tablosu ham tabloyla tutmuyor: {sorted(missing)[:5]}"
             )
     products = []
-    for u in raw.urunler:
+    for u in raw.products:
         d, f, manual_audit = (
-            corrections.get(u.barkod),
-            different.get(u.barkod),
-            audits[u.barkod],
+            corrections.get(u.barcode),
+            different.get(u.barcode),
+            audits[u.barcode],
         )
         products.append(
             DrugIdentityProduct(
-                barkod=u.barkod, ad=u.ad, ad_normal=u.ad_normal, guc_mg=u.guc_mg,
-                ham_etkenler=u.etkenler, etken_kaynagi=u.etken_kaynagi, ham_atc=u.atc,
-                onayli=d and ApprovedCorrection(
-                    ad=d.ad, etkenler=d.etkenler, atc=d.atc, ek_atc=d.ek_atc,
-                    grup_kodu=d.grup_kodu, gerekce=d.gerekce,
-                    karar=(_decisions(d.gerekce) or [None])[0],
+                barcode=u.barcode, name=u.name, name_normalized=u.name_normalized, strength_mg=u.strength_mg,
+                raw_ingredients=u.ingredients, ingredient_source=u.ingredient_source, raw_atc=u.atc,
+                approved=d and ApprovedCorrection(
+                    name=d.name, ingredients=d.ingredients, atc=d.atc, extra_atc=d.extra_atc,
+                    is_group_code=d.is_group_code, rationale=d.rationale,
+                    decision_ref=(_decisions(d.rationale) or [None])[0],
                 ),
                 atc=d.atc if d else u.atc,
-                sinif=manual_audit.ham.sinif, neden=manual_audit.ham.neden,
-                ham_denetim=manual_audit.ham, duzeltilmis_denetim=manual_audit.duzeltilmis,
-                kub=kub.get(u.barkod),
-                kub_farkli=f and KubMismatchApproval(
-                    sinif=f.sinif, gerekce=f.gerekce,
-                    kub_etkin_madde_satiri=f.kub_etkin_madde_satiri,
-                    karar=(_decisions(f.gerekce) or [None])[-1],
+                consistency_class=manual_audit.raw.consistency_class, reason=manual_audit.raw.reason,
+                raw_audit=manual_audit.raw, corrected_audit=manual_audit.corrected,
+                kub=kub.get(u.barcode),
+                kub_mismatch=f and KubMismatchApproval(
+                    mismatch_class=f.mismatch_class, rationale=f.rationale,
+                    kub_active_ingredient_line=f.kub_active_ingredient_line,
+                    decision_ref=(_decisions(f.rationale) or [None])[-1],
                 ),
             )
         )  # fmt: skip
     return DrugIdentityTable(
-        ust=TableMeta(
-            tablo="ilac_kimlik_birlesik",
-            kaynak="rules/archive/: " + ", ".join(SOURCES),
-            kural_surum_tarihi=raw.ust.kural_surum_tarihi,
-            gecerlilik_son=None,
+        meta=TableMeta(
+            table="ilac_kimlik_birlesik",
+            source="rules/archive/: " + ", ".join(SOURCES),
+            rule_version_date=raw.meta.rule_version_date,
+            valid_until=None,
         ),
-        kaynak_surumleri={
-            "drug_ilaclardb_raw.json": raw.ust.kural_surum_tarihi,
-            "drug_ingredient_correction_approved.json": correction.ust.kural_surum_tarihi,
-            "drug_kub_mismatch_approved.json": kub_different.ust.kural_surum_tarihi,
-            "drug_consistency_audit.json": audit_result.ust.kural_surum_tarihi,
+        source_versions={
+            "drug_ilaclardb_raw.json": raw.meta.rule_version_date,
+            "drug_ingredient_correction_approved.json": correction.meta.rule_version_date,
+            "drug_kub_mismatch_approved.json": kub_different.meta.rule_version_date,
+            "drug_consistency_audit.json": audit_result.meta.rule_version_date,
         },
-        onay_tarihi=correction.onay_tarihi,
-        urunler=products,
+        approval_date=correction.approval_date,
+        products=products,
     )
 
 
@@ -124,7 +124,7 @@ def main() -> None:
         json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    print(f"{OUTPUT}: {len(table.urunler)} ürün")
+    print(f"{OUTPUT}: {len(table.products)} ürün")
 
 
 if __name__ == "__main__":

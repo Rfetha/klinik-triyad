@@ -19,46 +19,46 @@ KubStatus = Literal["esit", "farkli", "kanit_disi", "bulunamadi", "ulasilamadi"]
 class KubEvidence(Contract):
     """Ürünün KENDİ KÜB'ünün "Etkin madde" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır."""
 
-    durum: KubStatus
-    adim: str = ""  # TİTCK ürün adı eşlemesinin adımı (tam | onek | marka_form)
-    dosya: str = ""  # kullanılan KÜB txt dosyası; birden çok belgede ilki
-    kume: list[str] = Field(default_factory=list)  # KÜB'ten çıkan etkin madde adları
-    neden: str = ""
-    kardes: bool = False  # marka_form adımında ürünün gücü ya da formu eşleşen kayıtla tutmuyor: kardeş KÜB (K71)
+    status: KubStatus
+    step: str = ""  # TİTCK ürün adı eşlemesinin adımı (tam | onek | marka_form)
+    file: str = ""  # kullanılan KÜB txt dosyası; birden çok belgede ilki
+    set: list[str] = Field(default_factory=list)  # KÜB'ten çıkan etkin madde adları
+    reason: str = ""
+    sibling: bool = False  # marka_form adımında ürünün gücü ya da formu eşleşen kayıtla tutmuyor: kardeş KÜB (K71)
 
 
 class Audit(Contract):
     """Bir etken + ATC çiftinin denetim hükmü ve dayanağı."""
 
-    sinif: ConsistencyClass
-    neden: str
-    kanit: str  # who | titck | kub | yok
-    who_adi: str  # ATC kodunun WHO adı; yoksa boş
-    titck_etken: list[str] = Field(default_factory=list)
-    titck_adim: str = ""
+    consistency_class: ConsistencyClass
+    reason: str
+    evidence: str  # who | titck | kub | yok
+    who_name: str  # ATC kodunun WHO adı; yoksa boş
+    titck_ingredient: list[str] = Field(default_factory=list)
+    titck_step: str = ""
 
 
 class ProductAudit(Contract):
-    """Ürün başına denetim: `ham` ilaclardb etkeni + ATC'si (sayımların kaynağı); `duzeltilmis`
+    """Ürün başına denetim: `raw` ilaclardb etkeni + ATC'si (sayımların kaynağı); `corrected`
     yalnız onaylı düzeltmesi olan üründe, düzeltilmiş etken + ATC için (KÜB adımı uygulanmaz)."""
 
-    barkod: int
-    ham: Audit
-    duzeltilmis: Audit | None = None
+    barcode: int
+    raw: Audit
+    corrected: Audit | None = None
 
 
 class ProductResult(Contract):
-    barkod: int
-    ad: str
+    barcode: int
+    name: str
     atc: str
-    etkenler: list[str]
-    who_adi: str  # ATC kodunun WHO adı
-    neden: str  # hic_eslesme | kismi_eslesme | yakin_eslesme | ...
-    titck_adim: str = (
+    ingredients: list[str]
+    who_name: str  # ATC kodunun WHO adı
+    reason: str  # hic_eslesme | kismi_eslesme | yakin_eslesme | ...
+    titck_step: str = (
         ""  # tam | onek | marka_form | marka_ikinci | marka; eşleşme yoksa boş
     )
-    kanit: str = "who"  # kararı veren kaynak: "who" | "titck" | "yok"
-    titck_etken: list[str] = Field(
+    evidence: str = "who"  # kararı veren kaynak: "who" | "titck" | "yok"
+    titck_ingredient: list[str] = Field(
         default_factory=list
     )  # TİTCK etkin maddeleri; eşleşme yoksa boş
     kub: KubEvidence | None = None  # KÜB kanıtı hesaplandıysa (sources/kub varken)
@@ -67,9 +67,9 @@ class ProductResult(Contract):
 class KubResult(Contract):
     """Sınıfı KÜB ile değişen ya da listede yer almayan (tutarlı/denetlenmedi) ürünün KÜB kanıtı."""
 
-    barkod: int
-    ad: str
-    onceki_sinif: ConsistencyClass
+    barcode: int
+    name: str
+    previous_class: ConsistencyClass
     kub: KubEvidence
 
 
@@ -87,49 +87,47 @@ AtcStatus = Literal[
 class AtcSuggestion(Contract):
     """ATC'si 7 karakter olmayan ürün için önerilen tamamlama (K64); onaysız, düzeltme tablosuna yazılmaz."""
 
-    barkod: int
-    ad: str
+    barcode: int
+    name: str
     atc: str  # ilaclardb'deki eksik ATC (4 ya da 5 karakter)
-    etkenler: list[str]
-    durum: AtcStatus
-    kodlar: dict[str, str] = Field(
+    ingredients: list[str]
+    status: AtcStatus
+    codes: dict[str, str] = Field(
         default_factory=dict
     )  # önekle başlayan ve etken adına uyan WHO kodu → WHO adı
-    grup_adi: str = ""  # who_grup_kodu_gecerli ise kodun WHO grup adı
+    group_name: str = ""  # who_grup_kodu_gecerli ise kodun WHO grup adı
 
 
 class DrugConsistencyTable(Contract):
-    ust: TableMeta
-    sayim: dict[ConsistencyClass, int]
-    denetlenmedi_nedenleri: dict[
-        str, int
-    ]  # etken_yok | atc_7_karakter_degil | who_adi_yok
-    tutarsiz: list[ProductResult]
-    belirsiz: list[ProductResult]
-    tutarli_kanit: dict[str, int] = Field(
+    meta: TableMeta
+    counts: dict[ConsistencyClass, int]
+    unaudited_reasons: dict[str, int]  # etken_yok | atc_7_karakter_degil | who_adi_yok
+    inconsistent: list[ProductResult]
+    uncertain: list[ProductResult]
+    consistent_evidence: dict[str, int] = Field(
         default_factory=dict
     )  # who | titck:<adim> → kayıt
-    denetim_disi: list[ProductResult] = Field(
+    out_of_audit: list[ProductResult] = Field(
         default_factory=list
     )  # WHO adı grup adı, TİTCK da karar veremedi
-    atc_onerileri: list[AtcSuggestion] = Field(
+    atc_suggestions: list[AtcSuggestion] = Field(
         default_factory=list
     )  # atc_7_karakter_degil ve etkensiz ürünler için tamamlama önerisi
-    kisayola_dayanan: dict[str, list[int]] = Field(
+    relies_on_shortcut: dict[str, list[int]] = Field(
         default_factory=dict
     )  # yöntem kısayolu (WHO eşanlamı değil, K67) → tutarlı sayılan ürün barkodları
-    kub_kaniti: Literal["var", "yok"] = (
+    kub_evidence_available: Literal["var", "yok"] = (
         "yok"  # "yok": sources/kub bulunamadı, adım atlandı
     )
-    kub_sonuclari: list[KubResult] = Field(
+    kub_results: list[KubResult] = Field(
         default_factory=list
     )  # sınıfı KÜB ile tutarlı olan + denetlenmedi ürünler; tutarsız/belirsiz/denetim_disi listelerinde kub alanı
-    kub_olcum: dict[str, dict[str, int]] = Field(
+    kub_measurement: dict[str, dict[str, int]] = Field(
         default_factory=dict
     )  # önceki sınıf → KÜB durumu → ürün sayısı (kapsam)
-    urunler: list[ProductAudit] = Field(
+    products: list[ProductAudit] = Field(
         default_factory=list
-    )  # ürün başına son sınıf (K89); sayim bunun özetidir
+    )  # ürün başına son sınıf (K89); counts bunun özetidir
 
 
 KubMismatchClass = Literal[
@@ -140,15 +138,20 @@ KubMismatchClass = Literal[
 class KubMismatchDecision(Contract):
     """ "Tutarlı ama KÜB farklı" ürünün KÜB Bölüm 2'ye karşı elle sınıfı (K71)."""
 
-    barkod: int
-    ad: str
-    sinif: KubMismatchClass  # gercek_etken_hatasi | ayristirici_hatasi | normallestirme (tuz/eş ad, etken doğru)
-    gerekce: str
-    kub_etkin_madde_satiri: str = ""  # KÜB'den alıntı; gercek_etken_hatasi için zorunlu
+    barcode: int
+    name: str
+    mismatch_class: KubMismatchClass  # gercek_etken_hatasi | ayristirici_hatasi | normallestirme (tuz/eş ad, etken doğru)
+    rationale: str
+    kub_active_ingredient_line: str = (
+        ""  # KÜB'den alıntı; gercek_etken_hatasi için zorunlu
+    )
 
     @model_validator(mode="after")
     def _quote_required(self) -> "KubMismatchDecision":
-        if self.sinif == "gercek_etken_hatasi" and not self.kub_etkin_madde_satiri:
+        if (
+            self.mismatch_class == "gercek_etken_hatasi"
+            and not self.kub_active_ingredient_line
+        ):
             raise ValueError(
                 "gercek_etken_hatasi için KÜB etkin madde alıntısı gerekir"
             )
@@ -158,6 +161,6 @@ class KubMismatchDecision(Contract):
 class KubMismatchManualTable(Contract):
     """rules/archive/drug_kub_mismatch_approved.json; kullanıcı 2.8 onayına kadar `onay` bekliyor kalır."""
 
-    ust: TableMeta
-    onay: Literal["bekliyor", "onaylandi"] = "bekliyor"
-    kararlar: list[KubMismatchDecision]
+    meta: TableMeta
+    approval: Literal["bekliyor", "onaylandi"] = "bekliyor"
+    decisions: list[KubMismatchDecision]

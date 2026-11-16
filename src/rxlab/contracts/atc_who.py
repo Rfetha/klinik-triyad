@@ -7,9 +7,9 @@ from rxlab.contracts.table_meta import TableMeta
 
 
 class AtcWhoTable(Contract):
-    ust: TableMeta
-    adlar: dict[str, str]  # ATC kodu → WHO adı (küçük harf, İngilizce)
-    bulunamayan: list[str]  # WHO dizininde satırı olmayan kodlar
-    grup_adlari: dict[str, str] = Field(
+    meta: TableMeta
+    names: dict[str, str]  # ATC kodu → WHO adı (küçük harf, İngilizce)
+    not_found: list[str]  # WHO dizininde satırı olmayan kodlar
+    group_names: dict[str, str] = Field(
         default_factory=dict
     )  # ürünlerde kullanılan, WHO'da 4./5. düzeyde sonlanan geçerli kod → grup adı

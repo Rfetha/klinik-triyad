@@ -1,680 +1,680 @@
 {
- "ust": {
-  "tablo": "ek4d_eslesmeyen",
-  "kaynak": "SUT EK-4/D (rules/ek4d.json) + ilaclardb (rules/archive/drug_ilaclardb_raw.json); sürüm tarihi EK-4/D'ninkidir",
-  "kural_surum_tarihi": "2026-09-05",
-  "gecerlilik_son": null
+ "meta": {
+  "table": "ek4d_eslesmeyen",
+  "source": "SUT EK-4/D (rules/ek4d.json) + ilaclardb (rules/archive/drug_ilaclardb_raw.json); sürüm tarihi EK-4/D'ninkidir",
+  "rule_version_date": "2026-09-05",
+  "valid_until": null
  },
- "eslesmeyenler": [
+ "unmatched": [
   {
    "no": "1.1.1",
-   "ad": "Morfozinamid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Morfozinamid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "1.1.2",
-   "ad": "Etiyonamid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Etiyonamid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "1.2.1",
-   "ad": "Kanamisin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Kanamisin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "1.2.5",
-   "ad": "Gatifloksasin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Gatifloksasin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "1.2.8",
-   "ad": "Rifapentin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Rifapentin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "1.2.11",
-   "ad": "Roksitromisin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Roksitromisin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "1.4",
-   "ad": "Viomisin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Viomisin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "2.5",
-   "ad": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla kullanılan ilaçlar",
-   "neden": "heterojen (antiemetik, G-CSF, mesna vb.); tek önek gerekçelendirilemedi"
+   "name": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla kullanılan ilaçlar",
+   "reason": "heterojen (antiemetik, G-CSF, mesna vb.); tek önek gerekçelendirilemedi"
   },
   {
    "no": "2.7",
-   "ad": "Radyofarmasötik müstahzarlar",
-   "neden": "ilaclardb'de V09/V10 yok"
+   "name": "Radyofarmasötik müstahzarlar",
+   "reason": "ilaclardb'de V09/V10 yok"
   },
   {
    "no": "2.8",
-   "ad": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
-   "neden": "heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
+   "name": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
+   "reason": "heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
   },
   {
    "no": "2.21",
-   "ad": "Dinutuksimab beta",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Dinutuksimab beta",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "2.26",
-   "ad": "Demir Karboksimaltoz",
-   "neden": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
+   "name": "Demir Karboksimaltoz",
+   "reason": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
   },
   {
    "no": "2.28",
-   "ad": "Darolutamid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Darolutamid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "2.29",
-   "ad": "Elranatamab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Elranatamab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "2.33",
-   "ad": "İpilimumab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "İpilimumab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "3.18",
-   "ad": "Karnitin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Karnitin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "4.1.8",
-   "ad": "Vasodilatatörler",
-   "neden": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+   "name": "Vasodilatatörler",
+   "reason": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
   },
   {
    "no": "4.1.11",
-   "ad": "Demir Karboksimaltoz",
-   "neden": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
+   "name": "Demir Karboksimaltoz",
+   "reason": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
   },
   {
    "no": "4.5.1",
-   "ad": "Adrenerjik nöron blokerleri",
-   "neden": "uygun ATC öneki ilaclardb'de yok"
+   "name": "Adrenerjik nöron blokerleri",
+   "reason": "uygun ATC öneki ilaclardb'de yok"
   },
   {
    "no": "4.5.8",
-   "ad": "İmidazolin reseptör agonistleri",
-   "neden": "uygun ATC öneki ilaclardb'de yok"
+   "name": "İmidazolin reseptör agonistleri",
+   "reason": "uygun ATC öneki ilaclardb'de yok"
   },
   {
    "no": "4.5.10",
-   "ad": "Santral etkili vasodilatatörler",
-   "neden": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+   "name": "Santral etkili vasodilatatörler",
+   "reason": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
   },
   {
    "no": "4.8.2",
-   "ad": "Niasin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Niasin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "4.8.3",
-   "ad": "Reçineler",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Reçineler",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "4.9.9",
-   "ad": "Vasodilatatörler",
-   "neden": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+   "name": "Vasodilatatörler",
+   "reason": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
   },
   {
    "no": "4.10.3",
-   "ad": "Vasodilatatörler",
-   "neden": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
+   "name": "Vasodilatatörler",
+   "reason": "bağlama göre değişen sınıf (C01D/C04A/C02D); tek önek gerekçelendirilemedi"
   },
   {
    "no": "4.10.14",
-   "ad": "Trepostenil",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Trepostenil",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "5.1.3.1",
-   "ad": "Kromolin ve tuzları",
-   "neden": "R03BC ilaclardb'de yok"
+   "name": "Kromolin ve tuzları",
+   "reason": "R03BC ilaclardb'de yok"
   },
   {
    "no": "5.1.5",
-   "ad": "Mepolizumab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Mepolizumab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "5.2.3",
-   "ad": "Diprofilin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Diprofilin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "5.2.4",
-   "ad": "Roflumilast",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Roflumilast",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "5.3.5",
-   "ad": "Sargramostim Leukine",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sargramostim Leukine",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "6.1.2",
-   "ad": "Azothioprine",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Azothioprine",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "6.3.5",
-   "ad": "Olsalazin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Olsalazin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "6.3.7",
-   "ad": "İnfliksimab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "İnfliksimab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "6.3.16",
-   "ad": "Demir Karboksimaltoz",
-   "neden": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
+   "name": "Demir Karboksimaltoz",
+   "reason": "ilaclardb'de demir karboksimaltoz yok (yalnız demir proteinsuksinilat, demir sülfat vb.)"
   },
   {
    "no": "6.4.4",
-   "ad": "Tauroursodeoksikolik asit",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Tauroursodeoksikolik asit",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "6.6.1",
-   "ad": "D-penisillamin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "D-penisillamin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.1.4.5",
-   "ad": "Kinagolit",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Kinagolit",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.1.5.3",
-   "ad": "Testelacton",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Testelacton",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.1.6.1",
-   "ad": "Mecasermin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Mecasermin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.1.7.1",
-   "ad": "Metyrapon",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Metyrapon",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.1.7.2",
-   "ad": "Pasireotid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Pasireotid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.2.1.4",
-   "ad": "Eksenatit",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Eksenatit",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.2.1.6",
-   "ad": "Epidermal büyüme faktörü",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Epidermal büyüme faktörü",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.2.2.1",
-   "ad": "Diazoxide",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Diazoxide",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.3.2.1",
-   "ad": "Kalsitonin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Kalsitonin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.3.2.4",
-   "ad": "Etelkalsetid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Etelkalsetid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.4.1.1",
-   "ad": "Lorenzo yağı",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Lorenzo yağı",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.4.1.2",
-   "ad": "ACTH",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "ACTH",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.4.3.1",
-   "ad": "Potasyum Klorür",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Potasyum Klorür",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.5.1.2",
-   "ad": "Fosfat preparatları",
-   "neden": "ilaclardb'de fosfat tuzu için sınıf öneki yok"
+   "name": "Fosfat preparatları",
+   "reason": "ilaclardb'de fosfat tuzu için sınıf öneki yok"
   },
   {
    "no": "7.5.2.2",
-   "ad": "Calcitonin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Calcitonin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.5.2.5",
-   "ad": "Vosoritide",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Vosoritide",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "7.6.2",
-   "ad": "Fosfor preparatları",
-   "neden": "ilaclardb'de fosfat tuzu için sınıf öneki yok"
+   "name": "Fosfor preparatları",
+   "reason": "ilaclardb'de fosfat tuzu için sınıf öneki yok"
   },
   {
    "no": "8.1.7.1",
-   "ad": "Belinostat",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Belinostat",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "8.1.14.1.1",
-   "ad": "Elapegademase",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Elapegademase",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "8.2.3",
-   "ad": "Faktörler",
-   "neden": "ad tek başına belirsiz (kanama faktörü mü büyüme faktörü mü)"
+   "name": "Faktörler",
+   "reason": "ad tek başına belirsiz (kanama faktörü mü büyüme faktörü mü)"
   },
   {
    "no": "8.2.12",
-   "ad": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla    kullanılan ilaçlar",
-   "neden": "heterojen (antiemetik, G-CSF, mesna vb.); tek önek gerekçelendirilemedi"
+   "name": "Kanser tedavisi sırasında ortaya çıkan yan etkileri önlemek amacıyla    kullanılan ilaçlar",
+   "reason": "heterojen (antiemetik, G-CSF, mesna vb.); tek önek gerekçelendirilemedi"
   },
   {
    "no": "8.2.14",
-   "ad": "Radyofarmasötik ürünler",
-   "neden": "ilaclardb'de V09/V10 yok"
+   "name": "Radyofarmasötik ürünler",
+   "reason": "ilaclardb'de V09/V10 yok"
   },
   {
    "no": "8.2.15",
-   "ad": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
-   "neden": "heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
+   "name": "Bunların uygulanması ile ilgili parenteral sıvılar, antidotlar, antiemetikler ve aşılar",
+   "reason": "heterojen (sıvı, antidot, antiemetik, aşı); tek önek gerekçelendirilemedi"
   },
   {
    "no": "9.2.2",
-   "ad": "Altın Preparatları",
-   "neden": "altın tuzları (M01CB) ilaclardb'de yok"
+   "name": "Altın Preparatları",
+   "reason": "altın tuzları (M01CB) ilaclardb'de yok"
   },
   {
    "no": "9.2.4",
-   "ad": "Azatioprin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Azatioprin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "9.2.6",
-   "ad": "D-Penisillamine",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "D-Penisillamine",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.1.1.2",
-   "ad": "3-4 Diaminopyridine-DAP",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "3-4 Diaminopyridine-DAP",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.1.2.1",
-   "ad": "Karnitin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Karnitin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.1.2.2",
-   "ad": "Coenzyme Q",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Coenzyme Q",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.2.2.3",
-   "ad": "Dextromethorphan hydrobromide/quinidine sulfate",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Dextromethorphan hydrobromide/quinidine sulfate",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.2.4.1",
-   "ad": "3,4 diaminopyridin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "3,4 diaminopyridin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.1.3",
-   "ad": "Trihexyphenidyl HCl",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Trihexyphenidyl HCl",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.1.4",
-   "ad": "Benztropin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Benztropin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.1.11",
-   "ad": "Entakapon",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Entakapon",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.1.14",
-   "ad": "Lisurid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Lisurid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.1.16",
-   "ad": "Pergolid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Pergolid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.1.20",
-   "ad": "Selegilin hidroklorid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Selegilin hidroklorid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.1.22",
-   "ad": "Tolkapon",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Tolkapon",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.2.3",
-   "ad": "Klonazepam",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Klonazepam",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.3.2.4",
-   "ad": "Tetrabenazin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Tetrabenazin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.3",
-   "ad": "Ethosuksimide",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Ethosuksimide",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.4",
-   "ad": "Felbamat",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Felbamat",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.7",
-   "ad": "Flunerazin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Flunerazin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.13",
-   "ad": "Pirimidon",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Pirimidon",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.19",
-   "ad": "Sultiam",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sultiam",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.20",
-   "ad": "Modafinil",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Modafinil",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.21",
-   "ad": "Pregabalin ve kombinasyonları",
-   "neden": "ilaclardb'de pregabalin etkeni yok"
+   "name": "Pregabalin ve kombinasyonları",
+   "reason": "ilaclardb'de pregabalin etkeni yok"
   },
   {
    "no": "10.4.23",
-   "ad": "Sodium oxybata",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sodium oxybata",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.24",
-   "ad": "Stiripentol",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Stiripentol",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.25",
-   "ad": "Rufinamide",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Rufinamide",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.4.27",
-   "ad": "Ketojenik tıbbi mama",
-   "neden": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
+   "name": "Ketojenik tıbbi mama",
+   "reason": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
   },
   {
    "no": "10.7.4",
-   "ad": "Galantamin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Galantamin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.9.3",
-   "ad": "Dantrolen",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Dantrolen",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.9.4",
-   "ad": "Tetrabenazin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Tetrabenazin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "10.12.3",
-   "ad": "Pregabalin ve kombinasyonları",
-   "neden": "ilaclardb'de pregabalin etkeni yok"
+   "name": "Pregabalin ve kombinasyonları",
+   "reason": "ilaclardb'de pregabalin etkeni yok"
   },
   {
    "no": "10.12.3",
-   "ad": "Pregabalin ve kombinasyonları",
-   "neden": "ilaclardb'de pregabalin etkeni yok"
+   "name": "Pregabalin ve kombinasyonları",
+   "reason": "ilaclardb'de pregabalin etkeni yok"
   },
   {
    "no": "10.14.1",
-   "ad": "Tetrabenazine",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Tetrabenazine",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "11.2.4",
-   "ad": "Galantamin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Galantamin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "11.5.2",
-   "ad": "Atomoksetin hidroklorür",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Atomoksetin hidroklorür",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "11.6.1",
-   "ad": "Aripiprazol",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Aripiprazol",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "12.1.1",
-   "ad": "Bu hastalıkta kullanılan tüm ilaçlar",
-   "neden": "belirli bir sınıf değil; hastalığa bağlı her ilaç"
+   "name": "Bu hastalıkta kullanılan tüm ilaçlar",
+   "reason": "belirli bir sınıf değil; hastalığa bağlı her ilaç"
   },
   {
    "no": "13.1.7",
-   "ad": "Efalizumab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Efalizumab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "13.1.10",
-   "ad": "Pimekrolimus",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Pimekrolimus",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "13.1.12",
-   "ad": "Takrolimus",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Takrolimus",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "13.6.5",
-   "ad": "Majistral",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Majistral",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "13.9.2",
-   "ad": "Asitretin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Asitretin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "13.11.1",
-   "ad": "Asitretin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Asitretin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "13.13.1",
-   "ad": "Dupilumab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Dupilumab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "13.13.1",
-   "ad": "Dupilumab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Dupilumab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "14.1",
-   "ad": "Hepatit B, C, D",
-   "neden": "hastalık adı; tek ilaç sınıfı değil (antiviral/interferon/aşı)"
+   "name": "Hepatit B, C, D",
+   "reason": "hastalık adı; tek ilaç sınıfı değil (antiviral/interferon/aşı)"
   },
   {
    "no": "14.4.1",
-   "ad": "Miltefosine",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Miltefosine",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.1",
-   "ad": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
-   "neden": "heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
+   "name": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
+   "reason": "heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
   },
   {
    "no": "15.4.1.3",
-   "ad": "Sodyum Dikloroasetat",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sodyum Dikloroasetat",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.6",
-   "ad": "Ketojenik tıbbi mama",
-   "neden": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
+   "name": "Ketojenik tıbbi mama",
+   "reason": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
   },
   {
    "no": "15.4.1.6",
-   "ad": "Ketojenik tıbbi mama",
-   "neden": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
+   "name": "Ketojenik tıbbi mama",
+   "reason": "tıbbi mama; ilaclardb'de ATC önekine karşılık gelen ürün yok"
   },
   {
    "no": "15.4.1.7",
-   "ad": "Karnitin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Karnitin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.8",
-   "ad": "Nitisinon",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Nitisinon",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.10",
-   "ad": "Metreleptin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Metreleptin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.11",
-   "ad": "Kolik asit",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Kolik asit",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.11",
-   "ad": "Kolik asit",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Kolik asit",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.12",
-   "ad": "Hydroxybutyric acid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Hydroxybutyric acid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.12",
-   "ad": "Hydroxybutyric acid",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Hydroxybutyric acid",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.14",
-   "ad": "LNNA",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "LNNA",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.15",
-   "ad": "Sodium benzoate",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sodium benzoate",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.17",
-   "ad": "Vestronidase alfa",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Vestronidase alfa",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.18",
-   "ad": "Sodyum fenilbütirat",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sodyum fenilbütirat",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.19",
-   "ad": "Betain anhidroz",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Betain anhidroz",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.1.20",
-   "ad": "Sisteamin hidroklorür",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sisteamin hidroklorür",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.2.1",
-   "ad": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
-   "neden": "heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
+   "name": "Enzim preparatları ve bu grup hastalıkların tedavisine yönelik spesifik ilaçlar ve özel formüllü besleyiciler",
+   "reason": "heterojen (enzim, spesifik ilaç, mama); tek önek gerekçelendirilemedi"
   },
   {
    "no": "15.4.2.3",
-   "ad": "Sodyum Dikloroasetat",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Sodyum Dikloroasetat",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.3.1",
-   "ad": "Danazol",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Danazol",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.4.3.4",
-   "ad": "Ecallantide",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Ecallantide",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.5.9",
-   "ad": "Elexacaftor/Tezacaftor/Ivacaftor and Ivacaftor",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Elexacaftor/Tezacaftor/Ivacaftor and Ivacaftor",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.6.2",
-   "ad": "Adrenalin otoenjektör",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Adrenalin otoenjektör",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.11.5",
-   "ad": "Darifenasin",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Darifenasin",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.12.1",
-   "ad": "Palivizumab",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Palivizumab",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   },
   {
    "no": "15.22.1",
-   "ad": "Kolik asit",
-   "neden": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
+   "name": "Kolik asit",
+   "reason": "ilaclardb'de bu etken yok (ad ve yazım varyantları arandı)"
   }
  ]
 }

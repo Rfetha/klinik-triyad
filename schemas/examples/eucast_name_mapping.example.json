@@ -1,26 +1,26 @@
 {
-  "ust": {
-    "tablo": "eucast_ad_esleme",
-    "kaynak": "ATC: ajan onerisi (WHO ATC ile kullanici dogrular); ilaclardb_etkenler: sources/ilaclardb/ilac.json'da o ATC'li urunlerin Active_Ingredient degerleri; kullanıcı onaylı (K62, 2026-11-13)",
-    "kural_surum_tarihi": "2026-11-13",
-    "gecerlilik_son": null
+  "meta": {
+    "table": "eucast_ad_esleme",
+    "source": "ATC: ajan onerisi (WHO ATC ile kullanici dogrular); ilaclardb_etkenler: sources/ilaclardb/ilac.json'da o ATC'li urunlerin Active_Ingredient degerleri; kullanıcı onaylı (K62, 2026-11-13)",
+    "rule_version_date": "2026-11-13",
+    "valid_until": null
   },
-  "esleme": [
+  "mapping": [
     {
-      "eucast_ad": "Amikacin",
+      "eucast_name": "Amikacin",
       "atc": "J01GB06",
-      "ilaclardb_etkenler": [
+      "ilaclardb_ingredients": [
         "Amikasin Sülfat"
       ],
-      "durum": "tek_etken"
+      "status": "tek_etken"
     },
     {
-      "eucast_ad": "Amoxicillin",
+      "eucast_name": "Amoxicillin",
       "atc": "J01CA04",
-      "ilaclardb_etkenler": [
+      "ilaclardb_ingredients": [
         "Etken maddesi bilgisi bulunamadı."
       ],
-      "durum": "etken_yok"
+      "status": "etken_yok"
     }
   ]
 }

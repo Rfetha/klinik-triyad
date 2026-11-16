@@ -18,7 +18,7 @@ import httpx
 from rxlab.contracts.atc_who import AtcWhoTable
 from rxlab.contracts.table_meta import TableMeta
 
-URL = "https://atcddd.fhi.no/atc_ddd_index/?code={kod}"
+URL = "https://atcddd.fhi.no/atc_ddd_index/?code={code}"
 RETRY_COUNT = 4
 CODE_PATTERN = re.compile(r"[A-Z]\d\d[A-Z]{2}\d\d")
 GROUP_PATTERN = re.compile(r"[A-Z]\d\d[A-Z]{1,2}")
@@ -50,7 +50,7 @@ def _get(client, code, sleep) -> bytes:
         if attempt:
             sleep(2**attempt)
         try:
-            r = client.get(URL.format(kod=code))
+            r = client.get(URL.format(code=code))
         except httpx.TransportError as e:
             reason = type(e).__name__
             continue
@@ -86,12 +86,12 @@ def generate(
 ):
     identity = json.loads(Path(identity_path).read_text(encoding="utf-8"))
     codes = sorted(
-        {u["atc"] for u in identity["urunler"] if CODE_PATTERN.fullmatch(u["atc"])}
+        {u["atc"] for u in identity["products"] if CODE_PATTERN.fullmatch(u["atc"])}
     )
     # Why: grup sayfaları yalnız önbellekteyse okunur (complete_atc'nın gereksindiği kodlar elle indirilir)
     group_names = {}
     for code in sorted(
-        {u["atc"] for u in identity["urunler"] if GROUP_PATTERN.fullmatch(u["atc"])}
+        {u["atc"] for u in identity["products"] if GROUP_PATTERN.fullmatch(u["atc"])}
     ):
         path = Path(directory) / f"{code}.html"
         if path.exists() and (name := parse_group(path.read_bytes(), code)):
@@ -104,14 +104,12 @@ def generate(
         else:
             names[code] = name
     meta = TableMeta(
-        tablo="atc_who",
-        kaynak="WHO ATC/DDD Index, atcddd.fhi.no",
-        kural_surum_tarihi=today or date.today(),
-        gecerlilik_son=None,
+        table="atc_who",
+        source="WHO ATC/DDD Index, atcddd.fhi.no",
+        rule_version_date=today or date.today(),
+        valid_until=None,
     )
-    table = AtcWhoTable(
-        ust=meta, adlar=names, bulunamayan=none, grup_adlari=group_names
-    )
+    table = AtcWhoTable(meta=meta, names=names, not_found=none, group_names=group_names)
     Path(output_path).write_text(
         json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
@@ -139,9 +137,9 @@ if __name__ == "__main__":
     output = output or "rules/atc_who.json"
     data = json.loads(Path(identity).read_text(encoding="utf-8"))
     codes = sorted(
-        {u["atc"] for u in data["urunler"] if CODE_PATTERN.fullmatch(u["atc"])}
+        {u["atc"] for u in data["products"] if CODE_PATTERN.fullmatch(u["atc"])}
     )
     n = download(codes, directory)
     _write_source(directory, n)
     t = generate(identity, directory, output, request_count=n)
-    print(f"istek={n} kod={len(codes)} bulunamayan={len(t.bulunamayan)}")
+    print(f"istek={n} kod={len(codes)} bulunamayan={len(t.not_found)}")

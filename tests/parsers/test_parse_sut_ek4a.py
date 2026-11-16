@@ -50,27 +50,31 @@ def test_ek4a_rows_takes_only_barcoded_rows_gives_raw_count():
     rows, raw = ek4a_rows(xlsx)
     assert raw == 5
     (s,) = rows
-    assert (s.kamu_no, s.barkod, s.ad, s.guc_mg) == (
+    assert (s.public_no, s.barcode, s.name, s.strength_mg) == (
         "A1",
         8699543030029,
         "BETANORM MR 30 MG 60 TB",
         30.0,
     )
-    assert (s.eski_barkodlar, s.giris, s.aktiflenme) == ([111, 222], "39584", None)
+    assert (s.old_barcodes, s.entry_date, s.activation_date) == (
+        [111, 222],
+        "39584",
+        None,
+    )
 
 
 @real_data
 def test_read_ek4a_real_numbers_and_ilaclardb_match_same_as_pilot():
     t = read_ek4a(SUT_ZIP, date(2026, 10, 2))
-    assert len(t.satirlar) == 8183
-    assert len({s.barkod for s in t.satirlar}) == 8183
+    assert len(t.rows) == 8183
+    assert len({s.barcode for s in t.rows}) == 8183
     identity = json.loads(
         (ROOT / "rules" / "archive" / "drug_ilaclardb_raw.json").read_text(
             encoding="utf-8"
         )
     )
-    recorded = {u["barkod"] for u in identity["urunler"]}
-    assert sum(s.barkod in recorded for s in t.satirlar) == 6515
+    recorded = {u["barcode"] for u in identity["products"]}
+    assert sum(s.barcode in recorded for s in t.rows) == 6515
 
 
 @real_data

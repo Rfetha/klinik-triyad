@@ -1,16 +1,16 @@
 {
-  "ust": {"tablo": "ilac_kimlik_birlesik", "kaynak": "örnek amaçlı; rules/archive/ kaynak tablolarından üretilir", "kural_surum_tarihi": "2026-11-13", "gecerlilik_son": null},
-  "kaynak_surumleri": {"drug_ilaclardb_raw.json": "2026-11-13", "drug_ingredient_correction_approved.json": "2026-11-13", "drug_kub_mismatch_approved.json": "2026-11-13", "drug_consistency_audit.json": "2026-11-13"},
-  "onay_tarihi": "2026-11-13",
-  "urunler": [
+  "meta": {"table": "ilac_kimlik_birlesik", "source": "örnek amaçlı; rules/archive/ kaynak tablolarından üretilir", "rule_version_date": "2026-11-13", "valid_until": null},
+  "source_versions": {"drug_ilaclardb_raw.json": "2026-11-13", "drug_ingredient_correction_approved.json": "2026-11-13", "drug_kub_mismatch_approved.json": "2026-11-13", "drug_consistency_audit.json": "2026-11-13"},
+  "approval_date": "2026-11-13",
+  "products": [
     {
-      "barkod": 8699000000000, "ad": "ÖRNEK 10 MG TABLET", "ad_normal": "ornek", "guc_mg": 10.0,
-      "ham_etkenler": ["Flurbiprofen"], "etken_kaynagi": "ilaclardb", "ham_atc": "A10BK01",
-      "onayli": {"ad": "ÖRNEK 10 MG TABLET", "etkenler": ["Dapagliflozin"], "atc": "A10BK01", "ek_atc": [], "grup_kodu": false, "gerekce": "örnek amaçlı: ATC dapagliflozin, kayıtlı etken başka ilaç (K60)", "karar": "K60"},
-      "atc": "A10BK01", "sinif": "tutarsiz", "neden": "hic_eslesme",
-      "ham_denetim": {"sinif": "tutarsiz", "neden": "hic_eslesme", "kanit": "who", "who_adi": "dapagliflozin", "titck_etken": [], "titck_adim": ""},
-      "duzeltilmis_denetim": {"sinif": "tutarli", "neden": "", "kanit": "who", "who_adi": "dapagliflozin", "titck_etken": [], "titck_adim": ""},
-      "kub": null, "kub_farkli": null
+      "barcode": 8699000000000, "name": "ÖRNEK 10 MG TABLET", "name_normalized": "ornek", "strength_mg": 10.0,
+      "raw_ingredients": ["Flurbiprofen"], "ingredient_source": "ilaclardb", "raw_atc": "A10BK01",
+      "approved": {"name": "ÖRNEK 10 MG TABLET", "ingredients": ["Dapagliflozin"], "atc": "A10BK01", "extra_atc": [], "is_group_code": false, "rationale": "örnek amaçlı: ATC dapagliflozin, kayıtlı etken başka ilaç (K60)", "decision_ref": "K60"},
+      "atc": "A10BK01", "consistency_class": "tutarsiz", "reason": "hic_eslesme",
+      "raw_audit": {"consistency_class": "tutarsiz", "reason": "hic_eslesme", "evidence": "who", "who_name": "dapagliflozin", "titck_ingredient": [], "titck_step": ""},
+      "corrected_audit": {"consistency_class": "tutarli", "reason": "", "evidence": "who", "who_name": "dapagliflozin", "titck_ingredient": [], "titck_step": ""},
+      "kub": null, "kub_mismatch": null
     }
   ]
 }

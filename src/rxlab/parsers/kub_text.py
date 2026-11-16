@@ -83,15 +83,15 @@ def extract_text_dir(pdf_dir, txt_dir):
 
 @dataclass(frozen=True)
 class ActiveIngredientNotFound:
-    neden: str
+    reason: str
 
 
 @dataclass(frozen=True)
 class ActiveIngredientOutOfEvidence:
     """Ad ayrıştırması bu sınıfta güvenilmez; adlar bilgi içindir, tutarlılık kanıtı sayılmaz."""
 
-    neden: str
-    adlar: list[str]
+    reason: str
+    names: list[str]
 
 
 # 1:1 harf eşlemesi: indeks korunur. Đ/đ, OCR'da İ yerine çıkan karakterdir.

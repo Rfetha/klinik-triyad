@@ -11,7 +11,7 @@ from rxlab.tools.rule_checks import lab_findings, lab_flags
 
 def _lab(rule_base, reading):
     resolver = IdentityResolver(rule_base)
-    resolutions = [resolver.resolve(i) for i in reading.ilaclar]
+    resolutions = [resolver.resolve(i) for i in reading.drugs]
     return lab_flags(rule_base, reading), lab_findings(rule_base, reading, resolutions)
 
 
@@ -19,11 +19,11 @@ def test_lab_t2_row_6_potassium_5_9_aldactone_flag_and_contraindication(
     rule_base, make_reading
 ):
     o = make_reading(
-        [("Aldactone", 25, 1)], lab=[LabResult(test="K", deger=5.9, birim="mmol/L")]
+        [("Aldactone", 25, 1)], lab=[LabResult(test="K", value=5.9, unit="mmol/L")]
     )
     flags, findings = _lab(rule_base, o)
-    assert [(i.test, i.durum, i.ust_sinir) for i in flags] == [("K", "YUKSEK", 4.9)]
-    assert [(b.kontrol, b.eylem_kumesi) for b in findings] == [
+    assert [(i.test, i.status, i.upper_limit) for i in flags] == [("K", "YUKSEK", 4.9)]
+    assert [(b.check, b.action_set) for b in findings] == [
         (CheckType.LAB, [FindingAction.KONTRENDIKASYON])
     ]
 
@@ -33,10 +33,10 @@ def test_lab_t2_row_7_alt_3_uln_above_diclofenac_contraindication(
 ):
     o = make_reading(
         [("Voltaren", 75, 2)],
-        cinsiyet="E",
-        lab=[LabResult(test="ALT", deger=200, birim="U/L")],
+        sex="E",
+        lab=[LabResult(test="ALT", value=200, unit="U/L")],
     )
-    assert _lab(rule_base, o)[1][0].eylem_kumesi == [
+    assert _lab(rule_base, o)[1][0].action_set == [
         FindingAction.KONTRENDIKASYON
     ]  # ÜSN(E) 57, 3×57=171
 
@@ -44,10 +44,10 @@ def test_lab_t2_row_7_alt_3_uln_above_diclofenac_contraindication(
 def test_lab_t2_row_7_alt_below_threshold_compliant(rule_base, make_reading):
     o = make_reading(
         [("Voltaren", 75, 2)],
-        cinsiyet="E",
-        lab=[LabResult(test="ALT", deger=100, birim="U/L")],
+        sex="E",
+        lab=[LabResult(test="ALT", value=100, unit="U/L")],
     )
-    assert _lab(rule_base, o)[1][0].eylem_kumesi == [FindingAction.UYGUN]
+    assert _lab(rule_base, o)[1][0].action_set == [FindingAction.UYGUN]
 
 
 def test_lab_alt_uln_boundary_inclusive_exactly_3x_contraindication(
@@ -55,47 +55,47 @@ def test_lab_alt_uln_boundary_inclusive_exactly_3x_contraindication(
 ):
     o = make_reading(
         [("Voltaren", 75, 2)],
-        cinsiyet="E",
-        lab=[LabResult(test="ALT", deger=171, birim="U/L")],
+        sex="E",
+        lab=[LabResult(test="ALT", value=171, unit="U/L")],
     )
-    assert _lab(rule_base, o)[1][0].eylem_kumesi == [FindingAction.KONTRENDIKASYON]
+    assert _lab(rule_base, o)[1][0].action_set == [FindingAction.KONTRENDIKASYON]
 
 
 def test_lab_alt_no_sex_uncertain_set_sex_missing(rule_base, make_reading):
     o = make_reading(
-        [("Voltaren", 75, 2)], lab=[LabResult(test="ALT", deger=100, birim="U/L")]
+        [("Voltaren", 75, 2)], lab=[LabResult(test="ALT", value=100, unit="U/L")]
     )
     b = _lab(rule_base, o)[1][0]  # K ÜSN 28 → 3,57; E ÜSN 57 → 1,75
-    assert set(b.eylem_kumesi) == {
+    assert set(b.action_set) == {
         FindingAction.KONTRENDIKASYON,
         FindingAction.UYGUN,
-    } and b.eksik_alanlar == ["cinsiyet"]
+    } and b.missing_fields == ["sex"]
 
 
 def test_lab_t2_row_8_na_low_kub_has_no_na_threshold_flag_only_k39(
     rule_base, make_reading
 ):
     o = make_reading(
-        [("Glifor", 1000, 1)], lab=[LabResult(test="Na", deger=128, birim="mmol/L")]
+        [("Glifor", 1000, 1)], lab=[LabResult(test="Na", value=128, unit="mmol/L")]
     )
     flags, findings = _lab(rule_base, o)
-    assert [(i.test, i.durum) for i in flags] == [("Na", "DUSUK")] and findings == []
+    assert [(i.test, i.status) for i in flags] == [("Na", "DUSUK")] and findings == []
 
 
 def test_lab_flags_unitless_and_meq_values_accepted(rule_base, make_reading):
     o = make_reading(
         lab=[
-            LabResult(test="POTASYUM", deger=5.4, birim="mEq/L"),
-            LabResult(test="K", deger=3.0, birim=None),
+            LabResult(test="POTASYUM", value=5.4, unit="mEq/L"),
+            LabResult(test="K", value=3.0, unit=None),
         ]
     )
-    assert [i.durum for i in lab_flags(rule_base, o)] == ["YUKSEK", "DUSUK"]
+    assert [i.status for i in lab_flags(rule_base, o)] == ["YUKSEK", "DUSUK"]
 
 
 def test_lab_flags_test_absent_from_ozarda_produces_no_flag(rule_base, make_reading):
     assert (
         lab_flags(
-            rule_base, make_reading(lab=[LabResult(test="CRP", deger=50, birim="mg/L")])
+            rule_base, make_reading(lab=[LabResult(test="CRP", value=50, unit="mg/L")])
         )
         == []
     )
@@ -103,25 +103,23 @@ def test_lab_flags_test_absent_from_ozarda_produces_no_flag(rule_base, make_read
 
 def test_lab_flags_micro_sign_two_spellings_same_unit_r3(rule_base, make_reading):
     # Özarda CRE birimi μ (U+03BC); Reading µ (U+00B5)
-    assert "μ" in next(t.birim for t in rule_base.ozarda.testler if t.kod == "CRE")
-    o = make_reading(
-        cinsiyet="K", lab=[LabResult(test="Kre", deger=120, birim="µmol/L")]
-    )
+    assert "μ" in next(t.unit for t in rule_base.ozarda.tests if t.code == "CRE")
+    o = make_reading(sex="K", lab=[LabResult(test="Kre", value=120, unit="µmol/L")])
     (i,) = lab_flags(rule_base, o)
-    assert (i.test, i.durum, i.deger, i.birim) == ("CRE", "YUKSEK", 120, "µmol/L")
+    assert (i.test, i.status, i.value, i.unit) == ("CRE", "YUKSEK", 120, "µmol/L")
 
 
 def test_lab_flags_mg_dl_creatinine_converted_to_umol(rule_base, make_reading):
     o = make_reading(
-        cinsiyet="K", lab=[LabResult(test="Kreatinin", deger=2.0, birim="mg/dL")]
+        sex="K", lab=[LabResult(test="Kreatinin", value=2.0, unit="mg/dL")]
     )
     (i,) = lab_flags(rule_base, o)
-    assert i.deger == 2.0 * 88.4 and i.durum == "YUKSEK"
+    assert i.value == 2.0 * 88.4 and i.status == "YUKSEK"
 
 
 def test_lab_flags_no_sex_two_rows_flag_outside_union(rule_base, make_reading):
     # ALT: E 9-57, K 7-28; 40 K için yüksek, E için normal → birleşimde normal
-    o = make_reading(lab=[LabResult(test="ALT", deger=40, birim="U/L")])
+    o = make_reading(lab=[LabResult(test="ALT", value=40, unit="U/L")])
     assert lab_flags(rule_base, o) == []
 
 
@@ -130,7 +128,7 @@ def test_lab_findings_unconvertible_unit_drug_without_rule_no_finding(
     rule_base, make_reading
 ):
     o = make_reading(
-        [("Glifor", 1000, 1)], lab=[LabResult(test="ALT", deger=40, birim="nkat/L")]
+        [("Glifor", 1000, 1)], lab=[LabResult(test="ALT", value=40, unit="nkat/L")]
     )
     assert _lab(rule_base, o)[1] == []
 
@@ -141,7 +139,7 @@ def test_lab_findings_unconvertible_unit_reading_without_drug_no_finding(
     assert (
         _lab(
             rule_base,
-            make_reading(lab=[LabResult(test="ALT", deger=40, birim="nkat/L")]),
+            make_reading(lab=[LabResult(test="ALT", value=40, unit="nkat/L")]),
         )[1]
         == []
     )
@@ -151,40 +149,38 @@ def test_lab_findings_unconvertible_unit_drug_with_rule_lab_missing_rule(
     rule_base, make_reading
 ):
     o = make_reading(
-        [("Voltaren", 75, 2)], lab=[LabResult(test="ALT", deger=40, birim="nkat/L")]
+        [("Voltaren", 75, 2)], lab=[LabResult(test="ALT", value=40, unit="nkat/L")]
     )
     flags, findings = _lab(rule_base, o)
     assert flags == []
-    assert [(b.kontrol, b.ilaclar, b.eylem_kumesi) for b in findings] == [
+    assert [(b.check, b.drugs, b.action_set) for b in findings] == [
         (CheckType.LAB, ["diklofenak"], [FindingAction.KURAL_EKSIK])
     ]
 
 
 def _disjoint_sex_table(rule_base):
     disjoint = OzardaTest(
-        kod="ALT", birim="U/L", uretici_onerisi_ham=[],
-        araliklar=[
-            OzardaRange(cinsiyet="E", yas=None, alt=10, ust=20, tablo="Table 6", sayfa=1),
-            OzardaRange(cinsiyet="K", yas=None, alt=30, ust=40, tablo="Table 6", sayfa=1),
+        code="ALT", unit="U/L", manufacturer_recommendation_raw=[],
+        ranges=[
+            OzardaRange(sex="E", age=None, lower=10, upper=20, table="Table 6", page=1),
+            OzardaRange(sex="K", age=None, lower=30, upper=40, table="Table 6", page=1),
         ],
     )  # fmt: skip
     return replace(
-        rule_base, ozarda=rule_base.ozarda.model_copy(update={"testler": [disjoint]})
+        rule_base, ozarda=rule_base.ozarda.model_copy(update={"tests": [disjoint]})
     )
 
 
 def test_lab_flags_no_sex_gap_between_disjoint_ranges_flagged(rule_base, make_reading):
     t = _disjoint_sex_table(rule_base)
-    (i,) = lab_flags(
-        t, make_reading(lab=[LabResult(test="ALT", deger=25, birim="U/L")])
-    )
-    assert (i.test, i.deger) == ("ALT", 25)
+    (i,) = lab_flags(t, make_reading(lab=[LabResult(test="ALT", value=25, unit="U/L")]))
+    assert (i.test, i.value) == ("ALT", 25)
 
 
 def test_lab_flags_no_sex_inside_one_of_two_ranges_no_flag(rule_base, make_reading):
     t = _disjoint_sex_table(rule_base)
     assert (
-        lab_flags(t, make_reading(lab=[LabResult(test="ALT", deger=35, birim="U/L")]))
+        lab_flags(t, make_reading(lab=[LabResult(test="ALT", value=35, unit="U/L")]))
         == []
     )
 
@@ -192,34 +188,34 @@ def test_lab_flags_no_sex_inside_one_of_two_ranges_no_flag(rule_base, make_readi
 def test_lab_findings_no_sex_disjoint_ranges_tried_separately(rule_base, make_reading):
     t = _disjoint_sex_table(rule_base)
     o = make_reading(
-        [("Voltaren", 75, 2)], lab=[LabResult(test="ALT", deger=90, birim="U/L")]
+        [("Voltaren", 75, 2)], lab=[LabResult(test="ALT", value=90, unit="U/L")]
     )
     b = _lab(t, o)[1][0]  # E ÜSN 20 → 4,5 ≥ 3; K ÜSN 40 → 2,25
-    assert set(b.eylem_kumesi) == {
+    assert set(b.action_set) == {
         FindingAction.KONTRENDIKASYON,
         FindingAction.UYGUN,
-    } and b.eksik_alanlar == ["cinsiyet"]
+    } and b.missing_fields == ["sex"]
 
 
 def test_lab_findings_potassium_equal_to_uln_contraindication_o7(
     rule_base, make_reading
 ):
     o = make_reading(
-        [("Aldactone", 25, 1)], lab=[LabResult(test="K", deger=4.9, birim="mmol/L")]
+        [("Aldactone", 25, 1)], lab=[LabResult(test="K", value=4.9, unit="mmol/L")]
     )
-    assert _lab(rule_base, o)[1][0].eylem_kumesi == [FindingAction.KONTRENDIKASYON]
+    assert _lab(rule_base, o)[1][0].action_set == [FindingAction.KONTRENDIKASYON]
 
 
 def test_lab_k69_iu_l_and_u_l_same_unit_alt_compared(rule_base, make_reading):
     # K69: enzim aktivitesinde IU/L ≡ U/L; birim farkı yüzünden KURAL_EKSIK çıkmaz
     o = make_reading(
         [("Voltaren", 75, 2)],
-        cinsiyet="E",
-        lab=[LabResult(test="ALT", deger=85, birim="IU/L")],
+        sex="E",
+        lab=[LabResult(test="ALT", value=85, unit="IU/L")],
     )
     flags, findings = _lab(rule_base, o)
-    assert [i.durum for i in flags] == ["YUKSEK"]  # ÜSN(E) 57
-    assert findings[0].eylem_kumesi == [FindingAction.UYGUN]  # 85 < 3×57
+    assert [i.status for i in flags] == ["YUKSEK"]  # ÜSN(E) 57
+    assert findings[0].action_set == [FindingAction.UYGUN]  # 85 < 3×57
 
 
 @pytest.mark.parametrize(
@@ -228,5 +224,5 @@ def test_lab_k69_iu_l_and_u_l_same_unit_alt_compared(rule_base, make_reading):
 def test_lab_k68_unitless_cre_counted_mg_dl_out_of_range_not_converted(
     rule_base, make_reading, value, status
 ):
-    o = make_reading(cinsiyet="K", lab=[LabResult(test="kre", deger=value, birim=None)])
-    assert [i.durum for i in lab_flags(rule_base, o)] == ([status] if status else [])
+    o = make_reading(sex="K", lab=[LabResult(test="kre", value=value, unit=None)])
+    assert [i.status for i in lab_flags(rule_base, o)] == ([status] if status else [])

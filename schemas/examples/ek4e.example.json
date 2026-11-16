@@ -1,29 +1,29 @@
 {
-  "ust": {
-    "tablo": "ek4e",
-    "kaynak": "SUT EK-4/E (örnek satır)",
-    "kural_surum_tarihi": "2026-09-05",
-    "gecerlilik_son": null
+  "meta": {
+    "table": "ek4e",
+    "source": "SUT EK-4/E (örnek satır)",
+    "rule_version_date": "2026-09-05",
+    "valid_until": null
   },
-  "kod_tanimlari": {
+  "code_definitions": {
     "KY": "Kısıtlama olmayan antibiyotikler."
   },
-  "satirlar": [
+  "rows": [
     {
-      "sira": 2,
-      "bolum": "1-BETALAKTAM ANTİBİYOTİKLER / A) Penisilinler",
+      "index": 2,
+      "section": "1-BETALAKTAM ANTİBİYOTİKLER / A) Penisilinler",
       "no": "1",
-      "ilac": "Amoksisilin",
-      "ham_kural": "KY",
-      "kural": "KY",
-      "gecerli": true,
-      "kodlar": ["KY"],
-      "branslar": [],
-      "rapor_gerekli": null,
-      "ek_kosul": null,
-      "serbest_metin": false,
-      "devret": false,
-      "yapilandirildi": null
+      "drug": "Amoksisilin",
+      "raw_rule": "KY",
+      "rule": "KY",
+      "valid": true,
+      "codes": ["KY"],
+      "specialties": [],
+      "report_required": null,
+      "extra_condition": null,
+      "free_text": false,
+      "defer": false,
+      "structured_on": null
     }
   ]
 }

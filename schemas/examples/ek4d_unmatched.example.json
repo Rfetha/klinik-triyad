@@ -1,11 +1,11 @@
 {
-  "ust": {
-    "tablo": "ek4d_eslesmeyen",
-    "kaynak": "SUT EK-4/D (örnek) + ilaclardb (örnek)",
-    "kural_surum_tarihi": "2026-09-05",
-    "gecerlilik_son": null
+  "meta": {
+    "table": "ek4d_eslesmeyen",
+    "source": "SUT EK-4/D (örnek) + ilaclardb (örnek)",
+    "rule_version_date": "2026-09-05",
+    "valid_until": null
   },
-  "eslesmeyenler": [
-    { "no": "1.4", "ad": "Viomisin", "neden": "ilaclardb'de bu etken yok" }
+  "unmatched": [
+    { "no": "1.4", "name": "Viomisin", "reason": "ilaclardb'de bu etken yok" }
   ]
 }

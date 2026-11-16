@@ -1,11 +1,11 @@
 {
- "ust": {
-  "tablo": "atc_who",
-  "kaynak": "WHO ATC/DDD Index, atcddd.fhi.no",
-  "kural_surum_tarihi": "2026-11-14",
-  "gecerlilik_son": null
+ "meta": {
+  "table": "atc_who",
+  "source": "WHO ATC/DDD Index, atcddd.fhi.no",
+  "rule_version_date": "2026-11-14",
+  "valid_until": null
  },
- "adlar": {
+ "names": {
   "A01AC01": "triamcinolone",
   "A01AD02": "benzydamine",
   "A01AD11": "various",
@@ -1304,8 +1304,8 @@
   "V08CA09": "gadobutrol",
   "V08CA10": "gadoxetic acid"
  },
- "bulunamayan": [],
- "grup_adlari": {
+ "not_found": [],
+ "group_names": {
   "A02AH": "antacids with sodium bicarbonate",
   "A07BB": "bismuth preparations",
   "A07CA": "oral rehydration salt formulations",
