@@ -13,7 +13,7 @@ Görev paketin: `document_id`, `active_ingredient`, KÜB metin yolu, çıktı yo
 - Sayfa işareti metinde `<<<SAYFA n>>>` biçimindedir; `page` bu n'dir.
 - `active_ingredient` alanına pakette yazılan değeri aynen yaz.
 - Tek çıktı iki dosyadır: taslak JSON ve (belirsizlik varsa) not dosyası. Başka dosya yazma.
-- Bitirince denetle: `uv run python -m rxlab.parsers.kub_extract validate` kendi belge kimliğin için sorun satırı vermemelidir. Sorun varsa düzelt; alıntıyı değil, ilgili alanı düzelt.
+- Bitirince denetle: `uv run python -m rxlab.parsers.kub_extract validate` kendi belge kimliğin için sorun satırı vermemelidir (`validate_draft` beklenen etkeni paketten alır; etken adı eşleşmezse WRONG_INGREDIENT). Sorun varsa düzelt; alıntıyı değil, ilgili alanı düzelt.
 
 ## 2. Uydurma yasağı (K24)
 
@@ -43,7 +43,7 @@ Her dolu alan için bir kayıt: anahtar alan yolu, değer `{"section": "...", "p
 - **`kub_date`** (`YYYY-MM-DD` ya da `null`): KÜB'ün "Revizyon / Onay / Yenilenme tarihi" olarak yazılan en güncel tarihi (genellikle metnin sonunda); yoksa `null`. Gün yoksa uydurma, `null`.
 - **`measure`** (`GFR` | `CrCl` | `SCr` | `null`): KÜB'ün böbrek kademesinde sayısal eşik için kullandığı ölçü. Bant varsa `measure` zorunludur (şema). KÜB "eGFR" yazıyorsa `GFR`; "kreatinin klirensi / CrCl / CLcr" ise `CrCl`; "serum kreatinin" ise `SCr`. Böbrek bandı yoksa `null`.
 - **`bands`** (liste): yalnız §4.2-4.4'teki SAYISAL böbrek eşiğine bağlı kademeler. Her öğe `{lower, upper, action, max_mg_per_day}`:
-  - Aralık yarı açıktır: `[lower, upper)`; `null` sınırsız demektir. "GFR < 30" için `lower: null, upper: 30`; "30-44" gibi tamsayı aralıkta üst sınırın 44 mü 45 mi yazılacağı belgede/kararlarda belirlenmemiştir: KOORDİNATÖRE SOR; o zamana kadar belgede yazan sayıları olduğu gibi yaz (`lower: 30, upper: 44`) ve not düş (`rule_no: 5`). `lower < upper` olmalı.
+  - Aralık yarı açıktır: `[lower, upper)`; `null` sınırsız demektir. Tamsayı aralık "a-b" için `lower=a, upper=b+1`; "<a" için `lower: null, upper: a`; "≥a" için `lower: a, upper: null`. Örnek (metformin fikstürü): "<30 kontrendike; 30-44 → 1000 mg; 45-59 → 2000 mg" -> `{null,30,CONTRAINDICATED}`, `{30,45,DOSE_LIMIT,1000}`, `{45,60,DOSE_LIMIT,2000}`. Ölçü ondalıklıysa (örn. SCr "1,5-2,0 mg/dL") sayıları olduğu gibi yaz ve not düş. `lower < upper` olmalı.
   - Birim: ölçü mL/dk (GFR, CrCl; SCr için mg/dL). `max_mg_per_day` mg/gün.
   - `action`: `CONTRAINDICATED` (kontrendike), `DOSE_LIMIT` (azaltılmış doz ya da doz üst sınırı; `max_mg_per_day` zorunlu), `WARN` (dikkat, izlem, önerilmez ama doz yok), `NO_ISSUE` ("doz ayarı gerekmez" denmiş sayısal bant), `LIMITED_DATA` ("veri sınırlı / deneyim yok" denmiş sayısal bant). `max_mg_per_day` yalnız `DOSE_LIMIT`'te yazılır, orada zorunludur: sayı belgede günlük mg olarak yoksa o bandı `DOSE_LIMIT` yapma, `WARN` yap ve not düş.
   - Kontrendikasyon sayısal eşiğe bağlıysa bant olur; kontrendikasyon sayı vermiyorsa ("ağır böbrek yetmezliğinde kontrendikedir") bant yazılmaz (§5).
@@ -57,15 +57,15 @@ Her dolu alan için bir kayıt: anahtar alan yolu, değer `{"section": "...", "p
   - `source`: `"KÜB §4.5, s.N"`.
   - Gıda ve bitkisel ürün etkileşimleri yazılmaz (kapsam dışı, K35).
 - **`indication`** (metin listesi | `null`): §4.1 endikasyonları (K48), belgenin kendi adlarıyla, çeviri ya da ICD eşlemesi yapmadan. Her endikasyon ayrı öğe; `field_sources` tek kayıt (`indication`) olabilir ve §4.1 başlığı altındaki ilgili alıntıyı taşır.
-- **`condition`** (metin | `null`): tezde ve K-kararlarında anlamı tanımlanmamış alan (koordinatöre sor). Şu an boş bırak (`null`); not düşme.
+- **`condition`** (metin | `null`): kodda tüketicisi ve tanımı yok; koordinatör kararı: her zaman `null` bırak, not düşme.
 - **`source`** (metin): `"KÜB §4.x, s.N"`; böbrek eşiğinin ana bölümü ve sayfası. Böbrek bandı yoksa en çok alan çıkardığın bölüm.
-- **`conflicts`** (liste): boş bırak (`[]`). Firmalar arası çelişki sonradan Python'da hesaplanır (K8).
+- **`conflicts`** (liste): belge İÇİ çelişkiler (tablo ile dipnot, aynı alan için iki farklı değer). Her öğe tek cümle: iki yeri sayfalarıyla adlandırır ve hangisinin bant olarak alındığını söyler (örn. "Tablo 2 '≥80' normal, '50-79' 1800; dipnot a '<79 mL/dak doz azaltılmalıdır' (sayfa 4): tablo (80) esas alındı"). Çelişen her değerin kendi alıntısı ilgili alanın `field_sources` kaydında bulunmalıdır; çelişki yoksa `[]`. Firmalar arası (K8) çelişki bu alan değildir, `rules/kub/conflicts.json`'da sonradan Python hesaplar.
 
 ## 5. Sözel eşik (K7, K14 kapsamı dışı)
 
 Sayı yoksa band yazılmaz. "Böbrek yetmezliğinde dikkatli kullanılmalı", "ağır yetmezlikte önerilmez", "doz ayarı gerekmez" (sayısız), "veri yok" gibi ifadeler `bands`/`lab`'e girmez; `measure` `null` kalır. Bunun için taslakta ayrı bir işaret alanı YOKTUR: sözel eşikli ilacın DEVRET'e düşmesi taslak çıkarımının değil, kural tabanını okuyan aracın işidir (K7, Kart 1.7.h). Sen yalnız bandı yazmaz ve not dosyasına bir satır düşersin: `field: "bands"`, `rule_no: 1`, `note`: ilgili cümlenin kısa özeti (alıntı değil, yalnız ne olduğu).
 
-Kılavuz sözel dereceyi sayıya ÇEVİRMEZ. P18'in önerdiği KDIGO eşlemesi (hafif = G2, 60-89; orta = G3, 30-59; şiddetli = G4-G5, <30; "ayar gerekmez" → ONAYLA, "veri sınırlı" → DEVRET) kılavuza eklenmesi planlı bir kuraldır (Kart 1.6.b); henüz karara bağlanmadı ve bir band üretmek belgede olmayan sayı yazmak olur. Bu yüzden: uygulama, sözel ifadeyi not düş. KOORDİNATÖRE SOR: KDIGO eşlemesi taslak çıkarıma uygulanacak mı, ve uygulanacaksa eşlemeden doğan bandların alıntısı sözel cümle olarak mı kabul edilir?
+Sözel eşik için band YAZILMAZ, yalnız not girdisi düşülür. Bu, Kart 1.6.b kılavuzundaki KDIGO eşlemesi (hafif = G2, 60-89; orta = G3, 30-59; şiddetli = G4-G5, <30) karara bağlanana kadar böyle kalır; sözel dereceyi sayıya sen çevirmezsin. Sözel eşikli ilacın DEVRET olması aracın işidir (K7, Kart 1.7.h); taslak yalnız not girdisini taşır.
 
 ## 6. Belirsizlik ve not dosyası
 
