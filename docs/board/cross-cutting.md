@@ -65,14 +65,14 @@ Bu kartlar belirli bir Epic'e ait değildir; birden çok Epic'te ilerler. Yalnı
 - **Tahmini efor:** Yayın 1 yazımı 20-40 saat (isteğe bağlı); Yayın 2 ve tez yazımı için ayrı saat kalemi tezde belirtilmemiş (§5.2).
 
 ### 📝 KART ÇK.4: Ortam ve Tekrarlanabilirlik
-- **Durum:** `[TODO]`
+- **Durum:** `[IN PROGRESS]` (2026-11-16, K136: Faz 6'dan öne alındı. ÇK.4.a `[x]`; ÇK.4.b'deki VRAM ölçümü SFT/GRPO ayarı kurulunca yapılacak. SFT koşulmadı, gerçek veriyi bekliyor.)
 - **Tez referansı:** R7, R19, P20, §3.7, §5.3, K16
 - **Hedef:** Kütüphane sürümlerini sabitlemek ve ortam dosyasını tezle birlikte vermek.
 - **Bağlam / Neden:** Seçilen model transformers 5.22.2, TRL 1.16, vLLM 0.33 ve kaynaktan derlenen causal-conv1d ile çalıştı; vLLM resmî olarak transformers < 5.21 istiyor (R7, P20). Zorunlu model ayarları tek dosyada (`selected_config.py`, R19).
 - **Girdiler / Çıktılar:** Çıktı: sabitlenmiş ortam dosyası (ör. requirements/lock); yerel (RTX 5070 Ti Laptop, 12 GB) ve Modal L40S koşuları için aynı sürümler.
 - **Görevler:**
   - [x] ÇK.4.a Sürümleri sabitle ve ortam dosyasını repoya koy.
-    - Kanıt (2026-11-16, K136): `b65ea1b`. Sürümler: torch 2.14.0+cu130 (yalnız torch için açık pytorch-cu130 index), transformers 5.22.2, trl 1.16.0, vllm 0.33.0. vLLM'in `transformers<5.21` kısıtı `override-dependencies` ile geçersiz kılındı (gerekçe `# Why:` ile yazılı). Önceden kurulu 27 paketin sürümü değişmedi; `uv sync --locked` temiz. Ortam dosyası: `uv.lock` ve `reports/environment.md` ML bölümü. Duman testi `tests/test_ml_environment.py` (slow) RTX 5070 Ti'da 2 geçti, 1 atlandı (HF checkpoint yok). Bağımsız inceleme APPROVED. SFT koşulmadı; DoD'nin SFT ısınması kısmı Kart 1.4'e bağlı.
+    - Kanıt (2026-11-16, K136): `b65ea1b`. Sürümler: torch 2.14.0+cu130 (yalnız torch için açık pytorch-cu130 index), transformers 5.22.2, trl 1.16.0, vllm 0.33.0. vLLM'in `transformers<5.21` kısıtı `override-dependencies` ile geçersiz kılındı (gerekçe `# Why:` ile yazılı). Önceden kurulu 27 paketin sürümü değişmedi; `uv sync --locked` temiz. Ortam dosyası: `uv.lock` ve `reports/environment.md` ML bölümü. Duman testi `tests/test_ml_environment.py` (slow) RTX 5070 Ti'da 2 geçti, 1 atlandı (HF checkpoint yok). Bağımsız inceleme APPROVED; küçük düzeltmeler `49beb72`: torchvision PyPI sürümü, GPU yoksa test atlanıyor, Modal L40S için aynı kilit henüz doğrulanmadı. SFT koşulmadı; DoD'nin SFT ısınması kısmı Kart 1.4'e bağlı.
   - [ ] ÇK.4.b Gerçek koşu ayarının (8 soru × 8 cevap) VRAM'ini ölç; tezde ölçülmedi (§5.3).
 - **Bağımlılıklar:** Yok (KART 1.4'ten önce yapılmalı).
 - **DoD:** Temiz ortamda ortam dosyasıyla SFT ısınması çalışıyor.
