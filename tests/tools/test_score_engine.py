@@ -237,3 +237,25 @@ def test_score_has_bled_unitless_creatinine_unit_uncertain_component_unknown_k68
     assert (scores[0].value.lower, scores[0].value.upper) == (2, 4)
     assert set(findings[0].action_set) == {FindingAction.NO_ISSUE, FindingAction.WARN}
     assert "creatinine_unit" in findings[0].missing_fields
+
+
+def test_score_invalid_icd_code_does_not_crash_and_counts_nothing_k66(make_reading):
+    o = make_reading(age=60, diagnosis_icd10=["Glifor", "xyz", "", "I48.0", "I50.9"])
+    scores, _ = score_findings(o, [BELOC])
+    assert scores[0].value.upper == 1  # yalnız geçerli I50.9 (KY) sayılır
+
+
+def test_score_lowercase_and_dotless_icd_read_via_k66(make_reading):
+    o = make_reading(age=60, diagnosis_icd10=["i480", "i509", "e119"])
+    scores, _ = score_findings(o, [BELOC])
+    assert scores[0].value.upper == 2  # KY + DM
+
+
+def test_run_checks_invalid_icd_code_does_not_crash_diagnosis_asks_k66(
+    rule_base, make_reading
+):
+    from rxlab.tools.tool_output import run_checks
+
+    o = make_reading([("Glifor", 1000, 2)], diagnosis_icd10=["Glifor"])
+    ek4d = [b for b in run_checks(o, rule_base).findings if b.check is CheckType.EK4D]
+    assert ek4d and ek4d[0].missing_fields == ["diagnosis_icd10"]

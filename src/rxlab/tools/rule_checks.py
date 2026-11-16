@@ -302,6 +302,12 @@ def _icd_normalize(raw: str) -> str:
     )
 
 
+def valid_icd_codes(reading: Reading) -> list[str]:
+    """K66 normalleştirmesinden sonra geçerli biçimde olan tanı kodları; geçersizler atlanır."""
+    codes = (_icd_normalize(raw) for raw in reading.diagnosis_icd10)
+    return [c for c in codes if _ICD_FORMAT.fullmatch(c)]
+
+
 def _diagnosis_candidates(
     rule_base: RuleBase, reading: Reading
 ) -> dict[str, list[str]]:

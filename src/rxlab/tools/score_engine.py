@@ -10,6 +10,7 @@ from rxlab.parsers.icd import icd_covers
 from rxlab.text import normalize_name
 from rxlab.tools.lab_engine import UMOL_DIVISOR, creatinine_mg_dl
 from rxlab.tools.resolution import Resolution
+from rxlab.tools.rule_checks import valid_icd_codes
 from rxlab.tools.sweep import AGE_ENDPOINTS, action_set
 
 # Bileşen → ICD-10 kural kodları ve normalize_name edilmiş tanı yazımları: kılavuzda yoktur,
@@ -51,9 +52,11 @@ _SOURCE_HAS = "ESC 2020 s.409 IIa/B (rules/score_guideline.md §2.2); K56"
 
 
 def _var(reading: Reading, component: str) -> bool:
-    # ValueError (biçimi bozuk ICD) bilerek yakalanmaz: Reading biçimi Kart 1.3'te doğrulanır.
+    # K66: geçersiz biçimli kod eşlenemeyen tanıdır, sayılmaz; icd_covers'a yalnız geçerli kod gider
     return any(
-        icd_covers(k, code) for code in reading.diagnosis_icd10 for k in _ICD[component]
+        icd_covers(k, code)
+        for code in valid_icd_codes(reading)
+        for k in _ICD[component]
     ) or any(normalize_name(t) in _NAME[component] for t in reading.diagnosis)
 
 
