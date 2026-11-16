@@ -44,10 +44,12 @@ def test_answer_ask_missing_diagnosis_asks_then_approves_with_answer(
     )
     orchestrator = Orchestrator(client, rule_base, variant_check=VariantCheck.OFF)
     asked = orchestrator.run(NOTE_NO_DIAGNOSIS)
+    assert decide(asked.tool_output.findings).label is DecisionLabel.ASK
     assert asked.label is DecisionLabel.ASK
     assert asked.decision.missing == "ICD-10 kodu"
 
     answered = orchestrator.answer_ask(asked, "Tip 2 DM")
+    assert decide(answered.tool_output.findings).label is DecisionLabel.APPROVE
     assert answered.label is DecisionLabel.APPROVE
     assert answered.note == NOTE_NO_DIAGNOSIS + "\nEk bilgi: Tip 2 DM"
     assert "Ek bilgi: Tip 2 DM" in client.calls[2]["messages"][1]["content"]
