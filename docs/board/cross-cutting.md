@@ -66,6 +66,7 @@ Bu kartlar belirli bir Epic'e ait değildir; birden çok Epic'te ilerler. Yalnı
 
 ### 📝 KART ÇK.4: Ortam ve Tekrarlanabilirlik
 - **Durum:** `[IN PROGRESS]` (2026-11-16, K136: Faz 6'dan öne alındı. ÇK.4.a `[x]`; ÇK.4.b'deki VRAM ölçümü SFT/GRPO ayarı kurulunca yapılacak. SFT koşulmadı, gerçek veriyi bekliyor.)
+- **Güncel (2026-11-17):** 6.1 tamam (`72fbce0`): `ml` grubu, peft 0.19.1, causal-conv1d 1.7.0 kaynaktan (sm_120, CUDA 13.0); duman testi 2 geçti, 1 atlandı; temiz ortam kurulumu önbellekle 1,1 s'de geçti (önbelleksiz derleme ~9 dk denenmedi). Bağımsız inceleme: Critical yok; açık: duman testi GPU makinesinde fail etmeli ve torch/CUDA sürümünü doğrulamalı (Important), environment.md'de ölçülmemiş iddialar işaretlenmeli (Minor). ÇK.4 kapanışı (DoD: temiz ortamda SFT çalışıyor) Kart 1.4'ü bekler; altın gelene kadar duraklatıldı.
 - **Tez referansı:** R7, R19, P20, §3.7, §5.3, K16
 - **Hedef:** Kütüphane sürümlerini sabitlemek ve ortam dosyasını tezle birlikte vermek.
 - **Bağlam / Neden:** Seçilen model transformers 5.22.2, TRL 1.16, vLLM 0.33 ve kaynaktan derlenen causal-conv1d ile çalıştı; vLLM resmî olarak transformers < 5.21 istiyor (R7, P20). Zorunlu model ayarları tek dosyada (`selected_config.py`, R19).
