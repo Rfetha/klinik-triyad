@@ -13,7 +13,7 @@ Görev paketin: `document_id`, `active_ingredient`, KÜB metin yolu, çıktı yo
 - Sayfa işareti metinde `<<<SAYFA n>>>` biçimindedir; `page` bu n'dir.
 - `active_ingredient` alanına pakette yazılan değeri aynen yaz.
 - Tek çıktı iki dosyadır: taslak JSON ve (belirsizlik varsa) not dosyası. Başka dosya yazma.
-- Bitirince denetle: `uv run python -m rxlab.parsers.kub_extract validate` kendi belge kimliğin için sorun satırı vermemelidir (`validate_draft` beklenen etkeni paketten alır; etken adı eşleşmezse WRONG_INGREDIENT). Sorun varsa düzelt; alıntıyı değil, ilgili alanı düzelt.
+- Bitirince yalnız kendi belgeni denetle: `uv run python -m rxlab.parsers.kub_extract validate --document <document_id>`; çıktıda sorun satırı olmamalıdır (toplu `validate`'i çalıştırma: başka belgelerin taslağını ve alan adlarını gösterir). Doğrulayıcı beklenen etkeni paketten alır (eşleşmezse WRONG_INGREDIENT), lab `measure`'ı Özarda koduyla karşılaştırır. Sorun varsa alıntıyı değil, ilgili alanı düzelt. Not: "metinde bulunmayan alıntı" sayısı uydurmanın alt sınırıdır; gerçek bir alıntıya bağlı yanlış değeri yalnız K14 ölçümü altın tabloyla yakalar, o yüzden değeri alıntıdan okuyarak yaz.
 
 ## 2. Uydurma yasağı (K24)
 
@@ -35,6 +35,16 @@ Her dolu alan için bir kayıt: anahtar alan yolu, değer `{"section": "...", "p
 - Kanıt istemeyen alanlar: `active_ingredient`, `kub_date`, `source`, `conflicts`. Bunlara `field_sources` bağlama.
 - Her `field_sources` anahtarı dolu bir alana karşılık gelmelidir; boş alana kayıt bağlama.
 
+## 4.0 Sözel ifade → eylem (K131, bütün alanlarda tek kural)
+
+| KÜB ifadesi | Eylem |
+|---|---|
+| "kontrendikedir"; koşulsuz "kullanılmamalıdır" | `CONTRAINDICATED` |
+| "önerilmez"; "gerekmedikçe kullanılmamalıdır"; "dikkatli kullanılmalı" | `WARN` |
+| "doz azaltılmalı" (etkileşim, sayılı) | `DOSE_LIMIT` |
+
+Gebelik (§4.6) ve böbrek bantları (§4.2-4.3) bu tabloyu kullanır; etkileşimde tez §3.5 satır 413 (aşağıda). Tabloya oturmayan ya da belirsiz cümle: alanı boş bırak, not dosyasına yaz.
+
 ## 4. Alanlar (`KubRule`)
 
 Şema: `schemas/kub.schema.json`. Tüm alanlar JSON'da bulunmalı (boşsa `null`/`[]`).
@@ -45,21 +55,21 @@ Her dolu alan için bir kayıt: anahtar alan yolu, değer `{"section": "...", "p
 - **`bands`** (liste): yalnız §4.2-4.4'teki SAYISAL böbrek eşiğine bağlı kademeler. Her öğe `{lower, upper, action, max_mg_per_day}`:
   - Aralık yarı açıktır: `[lower, upper)`; `null` sınırsız demektir. Tamsayı aralık "a-b" için `lower=a, upper=b+1`; "<a" için `lower: null, upper: a`; "≥a" için `lower: a, upper: null`. Örnek (metformin fikstürü): "<30 kontrendike; 30-44 → 1000 mg; 45-59 → 2000 mg" -> `{null,30,CONTRAINDICATED}`, `{30,45,DOSE_LIMIT,1000}`, `{45,60,DOSE_LIMIT,2000}`. Ölçü ondalıklıysa (örn. SCr "1,5-2,0 mg/dL") sayıları olduğu gibi yaz ve not düş. `lower < upper` olmalı.
   - Birim: ölçü mL/dk (GFR, CrCl; SCr için mg/dL). `max_mg_per_day` mg/gün.
-  - `action`: `CONTRAINDICATED` (kontrendike), `DOSE_LIMIT` (azaltılmış doz ya da doz üst sınırı; `max_mg_per_day` zorunlu), `WARN` (dikkat, izlem, önerilmez ama doz yok), `NO_ISSUE` ("doz ayarı gerekmez" denmiş sayısal bant), `LIMITED_DATA` ("veri sınırlı / deneyim yok" denmiş sayısal bant). `max_mg_per_day` yalnız `DOSE_LIMIT`'te yazılır, orada zorunludur: sayı belgede günlük mg olarak yoksa o bandı `DOSE_LIMIT` yapma, `WARN` yap ve not düş.
+  - `action` (K131 tablosu, §4.0): `CONTRAINDICATED` (kontrendike; koşulsuz "kullanılmamalıdır"), `DOSE_LIMIT` (azaltılmış doz ya da doz üst sınırı; `max_mg_per_day` zorunlu), `WARN` ("önerilmez", "gerekmedikçe kullanılmamalıdır", "dikkatli"; doz yok), `NO_ISSUE` ("doz ayarı gerekmez" denmiş sayısal bant), `LIMITED_DATA` ("veri sınırlı / deneyim yok" denmiş sayısal bant). `max_mg_per_day` yalnız `DOSE_LIMIT`'te yazılır ve orada zorunludur: sayı belgede günlük mg olarak yoksa o bandı `DOSE_LIMIT` yapma, `WARN` yap ve not düş.
   - Kontrendikasyon sayısal eşiğe bağlıysa bant olur; kontrendikasyon sayı vermiyorsa ("ağır böbrek yetmezliğinde kontrendikedir") bant yazılmaz (§5).
 - **`normal_max_mg_per_day`** (sayı | `null`): normal böbrek fonksiyonunda belgede yazan günlük maksimum doz (mg/gün). Birim günlük değilse (haftalık, mg/kg) ya da birden çok endikasyonda farklıysa yazma, not düş (P18 belirsiz kural 8-9, §6).
-- **`lab`** (liste): KÜB'de SAYISAL lab koşulu olan kısıtlar; yapı `Band` gibi + `measure` (lab adı, KÜB'deki kısaltmayla: `ALT`, `AST`, `K`, `Na`, ...) ve `uln_multiple`. Sınırlar ÜSN (ULN) katıysa ("ALT > 3 × ÜSN") `uln_multiple: true` ve sınır katsayıdır (3); mutlak değerse (`K > 5,5 mmol/L`) `false`. Böbrek ölçüleri (GFR, CrCl, SCr) buraya yazılmaz, `bands`'e gider. Yalnız lab değerine bağlı eşik varsa; "karaciğer yetmezliğinde dikkat" gibi sözel ifade `lab`e girmez (§5).
-- **`pregnancy`** (`CONTRAINDICATED` | `WARN` | `null`): §4.6'daki gebelik hükmü. "Gebelikte kontrendikedir" → `CONTRAINDICATED`; "kullanılmamalıdır / önerilmez / dikkatli kullanılmalı / yalnız yarar-risk değerlendirmesiyle" → `WARN`. Başka değer yazılmaz. Hüküm yoksa `null`. Kadında doğurganlık ya da emzirme için ayrı hüküm yazma (emzirme kapsam dışı, K35/K41).
+- **`lab`** (liste): KÜB'de SAYISAL lab koşulu olan kısıtlar; yapı `Band` gibi (`lower/upper/action`; `action` K131 eşlemesiyle `CONTRAINDICATED`, `DOSE_LIMIT` (`max_mg_per_day` kuralı aynı) ya da `WARN`) + `measure` + `uln_multiple`. `measure` Özarda kodu olmalıdır, çünkü araç lab kuralını yalnız bu kodla eşler (`rules/ozarda.json`): `TP`, `ALB`, `UN`, `UA`, `CRE`, `TBil`, `DBil`, `GLU`, `TC`, `TG`, `HDL-C`, `LDL-C`, `Na`, `K`, `Cl`, `Ca`, `IP`, `Mg`, `AST`, `ALT`, `LDH`, `ALP`, `GGT`, `CK`, `AMY`. KÜB'deki adı koda sen çevir (SGPT → `ALT`, SGOT → `AST`, serum potasyum → `K`). Kodu olmayan test (örn. INR, trombosit) için `LabRule` YAZMA, not düş; doğrulayıcı koda uymayan `measure`'ı `LAB_MEASURE_UNKNOWN` diye işaretler. Sınırlar Özarda biriminde yazılır (`K` mmol/L, `ALT`/`AST` U/L, `CRE` ve `TBil` µmol/L; her kodun birimi dosyadaki `unit`); KÜB başka birim veriyorsa dönüştürme, yazma ve not düş. Sınırlar ÜSN (ULN) katıysa ("ALT > 3 × ÜSN") `uln_multiple: true` ve sınır katsayıdır (`lower: 3`; araç "kesin >" ile "≥" ayrımı yapmaz); mutlak değerse (`K > 5,5 mmol/L`) `false`. Böbrek ölçüleri (GFR, CrCl, SCr) buraya yazılmaz, `bands`'e gider. "Karaciğer yetmezliğinde dikkat" gibi sözel ifade `lab`'e girmez (§5).
+- **`pregnancy`** (`CONTRAINDICATED` | `WARN` | `null`): §4.6'daki gebelik hükmü, K131 tablosuyla (§4.0): "kontrendikedir" ve koşulsuz "kullanılmamalıdır" → `CONTRAINDICATED`; "önerilmez", "gerekmedikçe kullanılmamalıdır", "dikkatli" → `WARN`. Başka değer yazılmaz; hüküm yoksa `null`. Tabloya oturmayan cümlede alanı boş bırak ve not düş. Emzirme ve doğurganlık için ayrı hüküm yazma (kapsam dışı, K35/K41).
 - **`hypersensitivity`** (liste, metin): §4.3'te kontrendikasyon olarak sayılan aşırı duyarlılık maddeleri: etken madde adı ya da ATC sınıf adı, belgenin kendi ifadesiyle ("sülfonamidlere aşırı duyarlılık" → `sülfonamidler`). Yardımcı madde (laktoz, soya vb.) ve "bileşenlerinden herhangi birine" kalıbı yazılmaz; yalnız ilaç/sınıf adı varsa. Her öğeye ayrı `field_sources` kaydı.
 - **`interactions`** (liste): §4.5'ten çıkarılan çiftler; her öğe `{partner, action, source}`:
   - `partner`: etken madde ya da sınıf adı. KÜB sınıf yazarsa ("güçlü CYP3A4 inhibitörleri") sınıf adı aynen yazılır; sınıfı etkene SEN açmazsın (sınıf → etken tablosu elle kurulur, K35).
-  - `action`: şiddete göre: "birlikte kullanılmamalı / kontrendike" → `CONTRAINDICATED`; "doz azaltılmalı / doz ayarı" → `DOSE_LIMIT`; "izlenmeli / dikkat / etkisi artabilir" → `WARN`. İki ifade aynı çiftte geçiyorsa ağır olan yazılır; ikisi de `field_sources` ve not olarak görünür (§6).
+  - `action` (etkileşimde tez §3.5 satır 413 geçerlidir, K131): "birlikte kullanılmamalı / kontrendike" → `CONTRAINDICATED`; "doz azaltılmalı / doz ayarı" → `DOSE_LIMIT`; "izlenmeli / dikkat / etkisi artabilir" → `WARN`. İki ifade aynı çiftte geçiyorsa ağır olan yazılır; ikisi de `field_sources` ve not olarak görünür (§6).
   - `source`: `"KÜB §4.5, s.N"`.
   - Gıda ve bitkisel ürün etkileşimleri yazılmaz (kapsam dışı, K35).
 - **`indication`** (metin listesi | `null`): §4.1 endikasyonları (K48), belgenin kendi adlarıyla, çeviri ya da ICD eşlemesi yapmadan. Her endikasyon ayrı öğe; `field_sources` tek kayıt (`indication`) olabilir ve §4.1 başlığı altındaki ilgili alıntıyı taşır.
 - **`condition`** (metin | `null`): kodda tüketicisi ve tanımı yok; koordinatör kararı: her zaman `null` bırak, not düşme.
 - **`source`** (metin): `"KÜB §4.x, s.N"`; böbrek eşiğinin ana bölümü ve sayfası. Böbrek bandı yoksa en çok alan çıkardığın bölüm.
-- **`conflicts`** (liste): belge İÇİ çelişkiler (tablo ile dipnot, aynı alan için iki farklı değer). Her öğe tek cümle: iki yeri sayfalarıyla adlandırır ve hangisinin bant olarak alındığını söyler (örn. "Tablo 2 '≥80' normal, '50-79' 1800; dipnot a '<79 mL/dak doz azaltılmalıdır' (sayfa 4): tablo (80) esas alındı"). Çelişen her değerin kendi alıntısı ilgili alanın `field_sources` kaydında bulunmalıdır; çelişki yoksa `[]`. Firmalar arası (K8) çelişki bu alan değildir, `rules/kub/conflicts.json`'da sonradan Python hesaplar.
+- **`conflicts`** (liste): belge İÇİ çelişkiler (tablo ile dipnot, aynı alan için iki farklı değer). Her öğe tek cümle: iki yeri sayfalarıyla adlandırır ve hangisinin bant olarak alındığını söyler (örn. "Tablo 2 '≥80' normal, '50-79' 1800; dipnot a '<79 mL/dak doz azaltılmalıdır' (sayfa 4): tablo (80) esas alındı"). Çelişen her değerin kendi alıntısı ilgili alanın `field_sources` kaydında bulunmalıdır; çelişki yoksa `[]`. Firmalar arası (K8) çelişki bu alan değildir, `rules/kub/conflicts.json`'da sonradan Python hesaplar. Ester ya da kuvvet farkını (K129-3) sen yazma; o da sonradan hesaplanır.
 
 ## 5. Sözel eşik (K7, K14 kapsamı dışı)
 

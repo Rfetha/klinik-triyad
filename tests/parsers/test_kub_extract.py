@@ -93,7 +93,7 @@ def test_summarize_counts_fabricated_and_schema(tmp_path):
         x.Packet("b", "x", t, tmp_path / "b.json", tmp_path / "b.notes.json"),
     ]
     s = x.summarize(pk)
-    assert (s.total, s.schema_ok, s.fabricated, s.missing_drafts) == (2, 1, 1, 1)
+    assert (s.total, s.schema_ok, s.unfound_quotes, s.missing_drafts) == (2, 1, 1, 1)
 
 
 def test_validate_notes_malformed(tmp_path):
@@ -128,3 +128,62 @@ def test_packets_real_selection_matches_25():
     assert [p.document_id for p in pk] == expected and len(pk) == 25
     assert all(p.text_path.exists() for p in pk)
     assert all(p.output_path.parent.name == "taslak" for p in pk)
+
+
+def _lab_draft(code):
+    lab = {
+        "lower": 3,
+        "upper": None,
+        "action": "WARN",
+        "measure": code,
+        "uln_multiple": True,
+    }
+    q = {"section": "4.3", "page": 2, "quote": "GFR 30"}
+    return BASE | {"lab": [lab], "field_sources": {"lab[0]": q}}
+
+
+def test_validate_draft_lab_measure_ozarda_code_passes(tmp_path):
+    assert _run(tmp_path, _lab_draft("ALT")) == []
+
+
+def test_validate_draft_lab_measure_not_ozarda_code(tmp_path):
+    assert _run(tmp_path, _lab_draft("SGPT")) == [K.LAB_MEASURE_UNKNOWN]
+
+
+def test_summarize_single_document_filter(tmp_path):
+    t = tmp_path / "t.txt"
+    t.write_text(TEXT, encoding="utf-8")
+    pk = [
+        x.Packet(i, "x", t, tmp_path / f"{i}.json", tmp_path / f"{i}.notes.json")
+        for i in "ab"
+    ]
+    s = x.summarize([p for p in pk if p.document_id == "a"])
+    assert (s.total, s.missing_drafts) == (1, 1)
+    assert x.select_packets(pk, "b")[0].document_id == "b"
+    assert x.select_packets(pk, None) == pk
+
+
+def test_select_packets_unknown_document_raises():
+    import pytest
+
+    with pytest.raises(ValueError):
+        x.select_packets([], "zzz")
+
+
+def test_validate_notes_rule_no_out_of_range(tmp_path):
+    n = tmp_path / "n.json"
+    n.write_text(
+        json.dumps([{"field": "bands", "rule_no": 14, "note": "x"}]), encoding="utf-8"
+    )
+    assert [p.kind for p in x.validate_notes(n)] == [K.NOTES_INVALID]
+
+
+def test_validate_cost_malformed_roots():
+    assert x.validate_cost([], {"a"}) != []
+    assert x.validate_cost({}, {"a"}) != []
+    assert (
+        x.validate_cost(
+            {"records": [{"document_id": "a", "agent": "g", "duration_s": True}]}, {"a"}
+        )
+        != []
+    )

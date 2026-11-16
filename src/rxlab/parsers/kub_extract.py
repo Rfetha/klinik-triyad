@@ -1,7 +1,7 @@
 """Kart 1.7.d (K14, K121, K122): KÜB taslak çıkarımı için görev paketi ve denetim.
 
 Taslağı alt ajanlar yazar (kılavuz: parsers/prompts/kub_extract.md); bu modül yalnız paketleri
-üretir ve taslakları denetler. Uydurulan alan = alıntısı KÜB metninde bulunmayan dolu alan (K24).
+üretir ve taslakları denetler. "Metinde bulunmayan alıntı" sayısı uydurmanın alt sınırıdır (K24): gerçek bir alıntıya bağlı yanlış değeri yalnız K14 ölçümü altın tabloyla yakalar.
 
 Kullanım: python -m rxlab.parsers.kub_extract packets | validate | cost
 """
@@ -12,14 +12,16 @@ from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from rxlab.contracts.kub import KubRule
+from rxlab.contracts.ozarda import OzardaTable
 from rxlab.parsers.kub_evidence_check import check_evidence
 
 ROOT = Path(__file__).resolve().parents[3]
 SELECTION = ROOT / "data" / "gold" / "selection.json"
 DRAFT_DIR = ROOT / "rules" / "kub" / "taslak"
+OZARDA = ROOT / "rules" / "ozarda.json"
 COST_PATH = ROOT / "reports" / "kub-extract-cost.json"
 _SELECTION_KEYS = ("p18_documents", "random_documents")
 
@@ -32,6 +34,7 @@ class ProblemKind(StrEnum):
     UNKNOWN_FIELD = "UNKNOWN_FIELD"
     QUOTE_NOT_FOUND = "QUOTE_NOT_FOUND"
     QUOTE_WRONG_PAGE = "QUOTE_WRONG_PAGE"
+    LAB_MEASURE_UNKNOWN = "LAB_MEASURE_UNKNOWN"
     NOTES_INVALID = "NOTES_INVALID"
     COST_INVALID = "COST_INVALID"
 
@@ -53,7 +56,7 @@ class Packet:
 
 class Note(BaseModel):
     field: str
-    rule_no: int
+    rule_no: int = Field(ge=0, le=13)
     note: str
 
 
@@ -69,6 +72,11 @@ def packets(selection: dict) -> list[Packet]:
         for key in _SELECTION_KEYS
         for d in selection[key]
     ]
+
+
+def _ozarda_codes() -> frozenset[str]:
+    table = OzardaTable.model_validate_json(OZARDA.read_text(encoding="utf-8"))
+    return frozenset(t.code for t in table.tests)
 
 
 def validate_notes(path: Path) -> list[Problem]:
@@ -98,6 +106,14 @@ def validate_draft(path: Path, text_path: Path, ingredient: str) -> list[Problem
         Problem(ProblemKind(e.kind.value), e.field)
         for e in check_evidence(rule, text_path.read_text(encoding="utf-8"))
     ]
+    codes = (
+        _ozarda_codes()
+    )  # Why: araç lab kuralını yalnız Özarda koduyla eşler (rule_checks)
+    problems += [
+        Problem(ProblemKind.LAB_MEASURE_UNKNOWN, f"lab[{i}] {k.measure}")
+        for i, k in enumerate(rule.lab)
+        if k.measure not in codes
+    ]
     if rule.active_ingredient != ingredient:
         problems.append(Problem(ProblemKind.WRONG_INGREDIENT, rule.active_ingredient))
     return problems
@@ -109,7 +125,7 @@ class Summary:
     schema_ok: int
     missing_drafts: int
     bad_quote_fields: int  # alıntısı eksik ya da yanlış sayfada/yok
-    fabricated: int  # alıntısı metinde bulunmayan dolu alan (K24 kabulü: 0)
+    unfound_quotes: int  # alıntısı metinde bulunmayan dolu alan; uydurmanın alt sınırı
     lines: tuple[str, ...]
 
 
@@ -120,6 +136,15 @@ _QUOTE_KINDS = {
     ProblemKind.QUOTE_NOT_FOUND,
     ProblemKind.QUOTE_WRONG_PAGE,
 }
+
+
+def select_packets(pks: list[Packet], document_id: str | None) -> list[Packet]:
+    if document_id is None:
+        return pks
+    chosen = [p for p in pks if p.document_id == document_id]
+    if not chosen:
+        raise ValueError(f"bilinmeyen belge kimliği: {document_id}")
+    return chosen
 
 
 def summarize(pks: list[Packet]) -> Summary:
@@ -138,15 +163,17 @@ def summarize(pks: list[Packet]) -> Summary:
 
 
 def validate_cost(data: dict, document_ids: set[str]) -> list[Problem]:
+    if not isinstance(data, dict) or not isinstance(data.get("records"), list):
+        return [Problem(ProblemKind.COST_INVALID, "records")]
     problems = []
-    for i, r in enumerate(data.get("records", [])):
+    for i, r in enumerate(data["records"]):
         where = f"records[{i}]"
         if r.get("document_id") not in document_ids:
             problems.append(Problem(ProblemKind.COST_INVALID, f"{where}.document_id"))
         if not r.get("agent"):
             problems.append(Problem(ProblemKind.COST_INVALID, f"{where}.agent"))
         d = r.get("duration_s")
-        if not isinstance(d, int | float) or d <= 0:
+        if isinstance(d, bool) or not isinstance(d, int | float) or d <= 0:
             problems.append(Problem(ProblemKind.COST_INVALID, f"{where}.duration_s"))
         t = r.get("tokens")  # isteğe bağlı: oturum token sayısını vermiyorsa yazılmaz
         if t is not None and (not isinstance(t, int) or t < 0):
@@ -180,11 +207,19 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(out)} paket yazıldı")
         return 0
     if cmd == "validate":
-        s = summarize(_load_packets())
+        doc = args[2] if len(args) == 3 and args[1] == "--document" else None
+        if len(args) not in (1, 3) or (len(args) == 3 and doc is None):
+            print("Kullanım: validate [--document <document_id>]", file=sys.stderr)
+            return 2
+        try:
+            s = summarize(select_packets(_load_packets(), doc))
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 2
         print(*s.lines, sep="\n") if s.lines else None
         print(
             f"şemadan geçen {s.schema_ok}/{s.total}; eksik taslak {s.missing_drafts}; "
-            f"alıntısı eksik/yanlış alan {s.bad_quote_fields}; uydurulan alan {s.fabricated}"
+            f"alıntısı eksik/yanlış alan {s.bad_quote_fields}; metinde bulunmayan alıntı {s.unfound_quotes}"
         )
         return 1 if s.lines else 0
     if cmd == "cost":
@@ -196,12 +231,14 @@ def main(argv: list[str] | None = None) -> int:
         problems = validate_cost(data, {p.document_id for p in _load_packets()})
         for q in problems:
             print(f"{q.kind} {q.field}")
-        recs = data.get("records", [])
+        if problems:
+            return 1
+        recs = data["records"]
         print(
             f"{len(recs)} kayıt; toplam süre {sum(r.get('duration_s', 0) for r in recs):.0f} s; "
             f"token {sum(r.get('tokens') or 0 for r in recs)}"
         )
-        return 1 if problems else 0
+        return 0
     print(
         "Kullanım: python -m rxlab.parsers.kub_extract packets|validate|cost",
         file=sys.stderr,
