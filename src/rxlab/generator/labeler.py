@@ -63,11 +63,11 @@ def approx(r: Range) -> str:
     return f"~{lower}" if lower == upper else f"~{lower}-{upper}"
 
 
-def _is_problematic(finding: Finding) -> bool:
+def is_problematic(finding: Finding) -> bool:
     return set(finding.action_set) != {FindingAction.NO_ISSUE}
 
 
-def _actions(finding: Finding) -> str:
+def actions_text(finding: Finding) -> str:
     return "/".join(ACTION_TR[a] for a in finding.action_set)
 
 
@@ -280,12 +280,18 @@ class _Context:
     rule_base: RuleBase
 
 
+def finding_sentence(
+    f: Finding, reading: Reading, tool_output: ToolOutput, rule_base: RuleBase
+) -> str:
+    """Bulgunun Türkçe cümlesi (yapısal alanlardan); hedef gerekçesi ve araç çıktısı metni aynı cümleyi kullanır."""
+    return _SENTENCE[f.check](f, _Context(reading, tool_output, rule_base))
+
+
 def _rationale(reading: Reading, tool_output: ToolOutput, rule_base: RuleBase) -> str:
-    ctx = _Context(reading, tool_output, rule_base)
     items = [
-        f"{short_source(f)}: {_SENTENCE[f.check](f, ctx)} ({_actions(f)})"
+        f"{short_source(f)}: {finding_sentence(f, reading, tool_output, rule_base)} ({actions_text(f)})"
         for f in tool_output.findings
-        if _is_problematic(f)
+        if is_problematic(f)
     ]
     return "; ".join(items) or _NO_PROBLEM_RATIONALE
 
@@ -298,7 +304,7 @@ def _think(decision: Decision, tool_output: ToolOutput) -> str:
     ]
     if values:
         parts.append(", ".join(values) + ".")
-    determining = [f for f in decision.determining_findings if _is_problematic(f)]
+    determining = [f for f in decision.determining_findings if is_problematic(f)]
     shown = {d for f in determining for d in f.drugs}
     doses = [
         f"{i.active_ingredient} {range_text(i.daily_dose_mg)} mg/gün"
@@ -311,14 +317,14 @@ def _think(decision: Decision, tool_output: ToolOutput) -> str:
         parts.append(
             "Belirleyen bulgular: "
             + "; ".join(
-                " ".join([CHECK_TR[f.check], *f.drugs, _actions(f)])
+                " ".join([CHECK_TR[f.check], *f.drugs, actions_text(f)])
                 for f in determining
             )
             + "."
         )
     else:
         parts.append("Sorunlu bulgu yok.")
-    others = sum(1 for f in tool_output.findings if _is_problematic(f)) - len(
+    others = sum(1 for f in tool_output.findings if is_problematic(f)) - len(
         determining
     )
     if others:
