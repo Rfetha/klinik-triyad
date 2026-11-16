@@ -35,12 +35,12 @@ def test_section_45_without_heading_is_empty():
 def test_class_hits_counts_each_class_once_per_document_and_keeps_page():
     hits = c.class_hits(c.section_45(TEXT))
     assert set(hits) == {
-        "guclu cyp a inhibitorleri",
-        "cyp a inhibitorleri",
+        "guclu cyp3a4 inhibitorleri",
+        "cyp3a4 inhibitorleri",
         "mao inhibitorleri",
         "nsaii",
     }
-    page, quote = hits["guclu cyp a inhibitorleri"]
+    page, quote = hits["guclu cyp3a4 inhibitorleri"]
     assert page == 2 and "Güçlü CYP3A4 inhibitörleri" in quote
 
 
@@ -69,7 +69,7 @@ def test_count_classes_over_primary_docs(tmp_path):
     assert result["mao inhibitorleri"]["examples"][0]["doc_id"] == "a" * 16
 
 
-def test_lexicon_keys_are_unique_after_normalize_name():
+def test_lexicon_keys_are_unique_after_class_key():
     assert len(c.LEXICON) == len(c._LEXICON)
 
 
@@ -80,3 +80,47 @@ def test_section_45_accepts_heading_without_space_after_dot():
     assert (
         [p for p, _ in got] == [1] and "MAO" in got[0][1] and "Gebelik" not in got[0][1]
     )
+
+
+def test_class_key_keeps_digits_so_cyp_isoforms_stay_apart():
+    assert c.class_key("CYP3A4 inhibitörleri") == "cyp3a4 inhibitorleri"
+    assert c.class_key("CYP1A2 inhibitörleri") != c.class_key("CYP3A4 inhibitörleri")
+    assert c.class_key("COX-2 inhibitörleri") == "cox 2 inhibitorleri"
+    assert c.class_key("H1 reseptör antagonistleri") != c.class_key(
+        "H2 reseptör antagonistleri"
+    )
+
+
+def test_section_45_does_not_reenter_on_cross_reference_lines():
+    body = (
+        "4.5. Diğer etkileşimler\nMAO inhibitörleri\n4.6. Gebelik\n"
+        "4.5.). atıf\n4.5 mg doz\nNSAİİ ilaçlar\n"
+    )
+    got = " ".join(t for _, t in c.section_45(_page(1, body)))
+    assert "MAO" in got and "NSAİİ" not in got
+
+
+def test_section_45_ends_at_later_headings_such_as_5_2():
+    body = "4.5. Diğer etkileşimler\nMAO inhibitörleri\n5.2. Farmakokinetik\nCYP1A2 inhibitörleri\n"
+    got = " ".join(t for _, t in c.section_45(_page(1, body)))
+    assert "CYP1A2" not in got
+
+
+def test_class_forms_lists_inflected_surface_keys():
+    forms = c.class_forms(
+        [(1, "güçlü bir CYP3A4 inhibitörü ve CYP3A4 inhibitörlerinin")]
+    )
+    assert {"cyp3a4 inhibitorlerinin"} <= forms["cyp3a4 inhibitorleri"]
+    assert "guclu bir cyp3a4 inhibitoru" in forms["guclu cyp3a4 inhibitorleri"]
+
+
+def test_lexicon_splits_cyp_isoforms_and_h1_from_h2():
+    hits = c.class_hits(
+        [(1, "CYP1A2 inhibitörleri, CYP2C19 inhibitörleri, H1 reseptör antagonistleri")]
+    )
+    assert {
+        "cyp1a2 inhibitorleri",
+        "cyp2c19 inhibitorleri",
+        "h1 reseptor antagonistleri",
+    } <= set(hits)
+    assert "h2 reseptor antagonistleri" not in hits

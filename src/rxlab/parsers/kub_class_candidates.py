@@ -9,11 +9,11 @@ import re
 import sys
 from pathlib import Path
 
-from rxlab.text import normalize_name
-
 _PAGE = re.compile(r"<<<SAYFA (\d+)>>>")
-_START = re.compile(r"^\s*4\.5(?:\.|\s)(?!\s*\d)")
-_END = re.compile(r"^\s*4\.6(?:\.|\s)(?!\s*\d)")
+_HEADING_TAIL = r"\.?\s*(?:[A-ZÇĞİÖŞÜ]|(?i:di[ğg]er)|$)"
+_START = re.compile(rf"^\s*4\.5{_HEADING_TAIL}")
+# Why: §4.5'ten sonraki her bölüm başlığı keser; "4.5.)." ya da "4.5 mg" çapraz atıfı başlık sayılmaz
+_END = re.compile(rf"^\s*(?:4\.[6-9]|5\.[1-3]){_HEADING_TAIL}")
 _FOLD = str.maketrans("ıçğöşü", "icgosu")
 _QUOTE_RADIUS = 80
 
@@ -25,8 +25,13 @@ _LEXICON: dict[str, str] = {
     "CYP3A4 indükleyicileri": r"cyp\s?3a\d?(?:/\d)?\s+indukleyici",
     "güçlü CYP2D6 inhibitörleri": r"guclu(?: bir)?\s+cyp\s?2d6\s+inhibitor",
     "CYP2D6 inhibitörleri": r"cyp\s?2d6\s+inhibitor",
-    # Why: normalize_name rakamı atar; CYP2C9 ve CYP2C19 aynı anahtara ("cyp c") düşer, tek sınıf sayılır
-    "CYP2C inhibitörleri": r"cyp\s?2c\d*\s+inhibitor",
+    "CYP2C8 inhibitörleri": r"cyp\s?2c8\s+inhibitor",
+    "CYP2C9 inhibitörleri": r"cyp\s?2c9\s+inhibitor",
+    "CYP2C19 inhibitörleri": r"cyp\s?2c19\s+inhibitor",
+    "güçlü CYP1A2 inhibitörleri": r"guclu(?: bir)?\s+cyp\s?1a2\s+inhibitor",
+    "CYP1A2 inhibitörleri": r"cyp\s?1a2\s+inhibitor",
+    "CYP1A2 indükleyicileri": r"cyp\s?1a2\s+indukleyici",
+    "H1 reseptör antagonistleri": r"h1[\s\-]*(?:reseptor\s+)?(?:antagonist|blokor)",
     "P-gp inhibitörleri": r"p[\s\-]?gp(?:\s+ve\s+bcrp)?\s+inhibitor|p[\s\-]glikoprotein\s+inhibitor",
     "trisiklik antidepresanlar": r"trisiklik\w*(?:\s+ve\s+tetrasiklik)?\s+antidepresan",
     "MAO inhibitörleri": r"mao[\s\-]*[ab]?\s*inhibitor|monoamin\s+oksidaz\s+inhibitor",
@@ -82,17 +87,24 @@ _LEXICON: dict[str, str] = {
     "antiasitler": r"antiasit",
     "fibratlar": r"fibrat",
 }
-LEXICON = {normalize_name(name): re.compile(p) for name, p in _LEXICON.items()}
-DISPLAY_NAME = {normalize_name(name): name for name in _LEXICON}
+
+
+def _fold(text):
+    return text.replace("İ", "i").lower().translate(_FOLD)
+
+
+def class_key(text):
+    """Sınıf anahtarı: normalize_name gibi ama rakam korunur (K138: CYP3A4 ≠ CYP1A2, H1 ≠ H2)."""
+    return " ".join(re.findall(r"[^\W_]+", _fold(text)))
+
+
+LEXICON = {class_key(name): re.compile(p) for name, p in _LEXICON.items()}
+DISPLAY_NAME = {class_key(name): name for name in _LEXICON}
 
 
 def _clean(text):
     # Why: PDF "İ"yi "I" + U+0307 (birleşik nokta) verebilir; kaldırılmazsa kalıplar kaçar
     return re.sub(r"\s+", " ", text.replace("̇", ""))
-
-
-def _fold(text):
-    return text.replace("İ", "i").lower().translate(_FOLD)
 
 
 def section_45(text):
@@ -125,6 +137,20 @@ def class_hits(pages):
     return hits
 
 
+def class_forms(pages):
+    """{sınıf anahtarı: {çekimli yüzey anahtarları}}: kanonik anahtardan farklı yazımlar (takma ad adayı)."""
+    forms = {}
+    for _, text in pages:
+        folded = _fold(text)
+        for key, pattern in LEXICON.items():
+            for m in pattern.finditer(folded):
+                end = m.end() + len(re.match(r"\w*", folded[m.end() :]).group())
+                surface = class_key(text[m.start() : end])
+                if surface != key:
+                    forms.setdefault(key, set()).add(surface)
+    return forms
+
+
 def primary_docs(primary_path, txt_dir):
     """{doc_id: txt yolu}: primary.json'daki geçerli esas KÜB'ler (kök + kombinasyon), metni olanlar."""
     data = json.loads(Path(primary_path).read_text(encoding="utf-8"))
@@ -145,9 +171,14 @@ def count_classes(docs, example_count=2):
     """{anahtar: {count, examples[{doc_id, page, quote}]}}; docs = primary_docs çıktısı."""
     result = {}
     for doc_id, path in docs.items():
-        for key, (page, quote) in class_hits(
-            section_45(path.read_text(encoding="utf-8"))
-        ).items():
+        pages = section_45(path.read_text(encoding="utf-8"))
+        for key, surfaces in class_forms(pages).items():
+            forms = result.setdefault(key, {"count": 0, "examples": []}).setdefault(
+                "forms", {}
+            )
+            for surface in surfaces:
+                forms[surface] = forms.get(surface, 0) + 1
+        for key, (page, quote) in class_hits(pages).items():
             entry = result.setdefault(key, {"count": 0, "examples": []})
             entry["count"] += 1
             if len(entry["examples"]) < example_count:
