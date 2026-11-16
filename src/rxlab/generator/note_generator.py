@@ -56,8 +56,8 @@ class Case:
     true_icd10: list[str] | None = None
 
     @property
-    def tool_reading(self) -> Reading:
-        """Araca ve etiketleyiciye verilen okuma: altın okuma, tanı kodları vakanın gerçek kodları."""
+    def true_reading(self) -> Reading:
+        """Altın okuma, tanı kodları vakanın gerçek kodları (K127; analiz için)."""
         if self.true_icd10 is None:
             return self.gold_reading
         return self.gold_reading.model_copy(update={"diagnosis_icd10": self.true_icd10})

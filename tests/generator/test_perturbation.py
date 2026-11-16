@@ -106,7 +106,7 @@ def test_make_variant_abbreviation_changes_dose_writing_or_diagnosis(rule_base):
         assert v.gold_reading.diagnosis != case.gold_reading.diagnosis or (
             pt._drug_part(v.note_text) != pt._drug_part(case.note_text)
         )
-        assert v.tool_reading.diagnosis_icd10 == ["I10"]
+        assert v.true_reading.diagnosis_icd10 == ["I10"]
     diagnoses = {
         tuple(
             pt.make_variant(
@@ -121,14 +121,14 @@ def test_make_variant_abbreviation_changes_dose_writing_or_diagnosis(rule_base):
 def test_make_variant_abbreviation_changes_drug_line_without_synonym(rule_base):
     case = _full_case(rule_base, diagnosis=["Epilepsi"], diagnosis_icd10=["G40"])
     v = _first(pt.VariantKind.ABBREVIATION, case, rule_base)
-    assert v.tool_reading == case.tool_reading
+    assert v.true_reading == case.true_reading
     assert pt._drug_part(v.note_text) != pt._drug_part(case.note_text)
 
 
 def test_make_variant_typo_applies_pattern_keeps_values(rule_base):
     case = _full_case(rule_base)
     v = _first(pt.VariantKind.TYPO, case, rule_base)
-    assert v.tool_reading == case.tool_reading
+    assert v.true_reading == case.true_reading
     assert v.note_text != case.note_text
     assert any(b in v.note_text for _, b in pt._TYPOS)
     assert "Glifor" in v.note_text and "1,1" in v.note_text.replace(".", ",")

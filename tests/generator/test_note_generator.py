@@ -179,7 +179,7 @@ def test_umol_creatinine_value_matches_mg_scale(cases):
 def test_diagnosis_texts_pair_with_ek4d_icd_codes(cases, rule_base):
     rows = {r.icd: r.name for r in rule_base.ek4d.rows}
     for c in cases:
-        g = c.tool_reading
+        g = c.true_reading
         assert len(g.diagnosis) == len(g.diagnosis_icd10)
         assert all(code in rows and "*" not in rows[code] for code in g.diagnosis_icd10)
     assert any(d == "Tip 2 DM" for c in cases for d in c.gold_reading.diagnosis)
@@ -403,7 +403,7 @@ def _matched_share(config, rule_base) -> float:
     resolver = IdentityResolver(rule_base)
     eligible = matched = 0
     for seed in range(150):
-        g = generate_case(seed, config, rule_base).tool_reading
+        g = generate_case(seed, config, rule_base).true_reading
         specs = [
             s
             for d in g.drugs
@@ -464,12 +464,12 @@ def test_generate_case_gold_icd10_is_only_codes_written_in_note(rule_base):
     assert 0 < written < 30  # K127: 1.000 notun yalnız ~14'ünde kod yazılı
 
 
-def test_generate_case_true_icd10_stays_in_tool_reading(rule_base):
+def test_generate_case_true_icd10_stays_in_true_reading(rule_base):
     case = ng.generate_case(162, ng.GeneratorConfig(), rule_base)
     assert case.gold_reading.diagnosis_icd10 == ["T86"]
     assert case.true_icd10 == ["N16.5"]
-    assert case.tool_reading.diagnosis_icd10 == ["N16.5"]
-    assert case.tool_reading.model_copy(update={"diagnosis_icd10": []}) == (
+    assert case.true_reading.diagnosis_icd10 == ["N16.5"]
+    assert case.true_reading.model_copy(update={"diagnosis_icd10": []}) == (
         case.gold_reading.model_copy(update={"diagnosis_icd10": []})
     )
 

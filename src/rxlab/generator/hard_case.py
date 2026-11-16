@@ -374,7 +374,7 @@ def generate_hard_case(
 ) -> ng.Case:
     """Aynı (seed, kind, config) → aynı vaka; altın okuma Reading şemasından geçer."""
     rng = random.Random(f"{kind.value}:{seed}")
-    base = ng.generate_case(seed, config, rule_base).tool_reading
+    base = ng.generate_case(seed, config, rule_base).true_reading
     resolver = IdentityResolver(rule_base)
     updates = _BUILDERS[kind](rng, base, config, rule_base, resolver)
     if kind is not HardCaseType.POLYPHARMACY:
