@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 from rxlab.contracts.base import Contract
 from rxlab.contracts.enums import FindingAction, RenalMeasure
@@ -60,6 +60,20 @@ class InteractionRule(Contract):
     source: str
 
 
+class FieldSource(Contract):
+    """Bir alanın KÜB'deki kanıtı: bölüm, (varsa) sayfa ve metinden birebir alıntı (K122)."""
+
+    section: str
+    page: int | None
+    quote: str = Field(min_length=1)
+
+
+# Why: belge üst verisi ve türetilmiş alanlar KÜB alıntısıyla desteklenmez (K122).
+EVIDENCE_EXEMPT_FIELDS = frozenset(
+    {"active_ingredient", "kub_date", "source", "conflicts", "field_sources"}
+)
+
+
 class KubRule(Contract):
     active_ingredient: str
     kub_date: date | None
@@ -74,6 +88,8 @@ class KubRule(Contract):
     interactions: list[InteractionRule]
     source: str
     conflicts: list[str]
+    # Anahtar: alan adı ya da liste öğesi için "bands[0]"; kanıt denetimi parsers/kub_evidence_check.py.
+    field_sources: dict[str, FieldSource] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _measure_required(self):

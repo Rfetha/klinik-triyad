@@ -71,3 +71,27 @@ def test_table_prescription_after_valid_until_invalid():
     )
     assert upper.is_valid_on(date(2026, 4, 16))
     assert not upper.is_valid_on(date(2026, 6, 1))
+
+
+def test_kub_field_sources_defaults_empty_and_accepts_quote():
+    from rxlab.contracts.kub import FieldSource
+
+    document = _metformin()
+    rule = KubTable.model_validate(document).rules[0]
+    assert rule.field_sources == {}
+    document["rules"][0]["field_sources"] = {
+        "bands[0]": {"section": "4.2", "page": 3, "quote": "eGFR < 30"}
+    }
+    rule = KubTable.model_validate(document).rules[0]
+    assert rule.field_sources["bands[0]"] == FieldSource(
+        section="4.2", page=3, quote="eGFR < 30"
+    )
+
+
+def test_kub_field_source_empty_quote_rejected():
+    document = _metformin()
+    document["rules"][0]["field_sources"] = {
+        "measure": {"section": "4.2", "page": None, "quote": ""}
+    }
+    with pytest.raises(ValidationError):
+        KubTable.model_validate(document)

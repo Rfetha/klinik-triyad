@@ -108,6 +108,7 @@ def build_template(selection: dict) -> dict:
                 "interactions": [],
                 "source": "",
                 "conflicts": [],
+                "field_sources": {},
             }
             for d in documents
         },

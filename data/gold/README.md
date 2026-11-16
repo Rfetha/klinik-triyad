@@ -23,7 +23,8 @@ Bu klasör yalnız **seçimi ve boş şablonu** içerir. Hiçbir KÜB değeri bu
 3. Kart 1.6.d: K38 alanları: `lab`, `pregnancy` (§4.6), `hypersensitivity` (§4.3), `interactions` (§4.5), `indication`, `condition`.
 4. Kart 1.6.e: her satırda `source` = `"KÜB §4.x, s.N"`; `kub_date` KÜB'ün tarihi.
 5. `meta`: `source` ve `rule_version_date` şablonda boş bırakıldı (tarih uydurulmadı); yazar KÜB hattının gerçek değerleriyle doldurur. Boş şablon doğrulamadan geçmez; bu beklenir.
-6. Aynı etken adı birden çok belgede geçer (ibuprofen, spironolakton, gabapentin). K116: insan altını belge bazlıdır; her belge kendi anahtarıyla ayrı satırdır, `KubTable`'ın etken benzersizliği (K8) burada uygulanmaz.
+6. `field_sources` (K122): doldurduğun her alan için bir kayıt; anahtar alan yolu (`measure`, `pregnancy`; liste öğesi için `bands[0]`, `lab[1]`), değer `{section, page, quote}`. `quote` KÜB metninden birebir alınır; yalnız boşluk dizileri (satır kırılması) tek boşluğa insebilir, harf, noktalama, rakam ve büyük/küçük harf aynen kalır. `page` verilirse alıntı o sayfada olmalıdır. `active_ingredient`, `kub_date`, `source`, `conflicts` kanıt istemez. Denetim: `uv run python -m rxlab.parsers.kub_evidence_check <kural.json> <kub_metni.txt>`.
+7. Aynı etken adı birden çok belgede geçer (ibuprofen, spironolakton, gabapentin). K116: insan altını belge bazlıdır; her belge kendi anahtarıyla ayrı satırdır, `KubTable`'ın etken benzersizliği (K8) burada uygulanmaz.
 
 ## Gerekçeli `null`
 

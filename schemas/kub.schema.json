@@ -58,6 +58,39 @@
       "title": "Band",
       "type": "object"
     },
+    "FieldSource": {
+      "additionalProperties": false,
+      "description": "Bir alanın KÜB'deki kanıtı: bölüm, (varsa) sayfa ve metinden birebir alıntı (K122).",
+      "properties": {
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Page"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "page",
+        "quote"
+      ],
+      "title": "FieldSource",
+      "type": "object"
+    },
     "InteractionRule": {
       "additionalProperties": false,
       "description": "partner: etken madde ya da sınıf adı; sınıf, sınıf → etken tablosuyla açılır (K35).",
@@ -206,6 +239,13 @@
           },
           "title": "Conflicts",
           "type": "array"
+        },
+        "field_sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FieldSource"
+          },
+          "title": "Field Sources",
+          "type": "object"
         }
       },
       "required": [

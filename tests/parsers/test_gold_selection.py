@@ -74,7 +74,7 @@ def test_gold_selection_template_has_only_ingredient_filled():
     for rule in t["documents"].values():
         assert rule["active_ingredient"]
         assert all(
-            v in (None, "", []) for k, v in rule.items() if k != "active_ingredient"
+            v in (None, "", [], {}) for k, v in rule.items() if k != "active_ingredient"
         )
 
 
@@ -128,3 +128,8 @@ def test_gold_selection_validate_invalid_rule_names_document():
     s = {"p18_documents": [{"document_id": first}], "random_documents": []}
     with pytest.raises(ValueError, match=first):
         g.validate_filled(t, s)
+
+
+def test_gold_selection_template_has_empty_field_sources():
+    t = g.build_template(_selection())
+    assert all(r["field_sources"] == {} for r in t["documents"].values())
