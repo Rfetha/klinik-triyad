@@ -41,19 +41,21 @@ Her dolu alan için bir kayıt: anahtar alan yolu, değer `{"section": "...", "p
 |---|---|
 | "kontrendikedir"; koşulsuz "kullanılmamalıdır" | `CONTRAINDICATED` |
 | "önerilmez"; "gerekmedikçe kullanılmamalıdır"; "dikkatli kullanılmalı" | `WARN` |
+| Koşulla izin veren gebelik ifadeleri ("açıkça ihtiyaç varsa kullanılmalıdır", "yararı risklerinden fazla ise verilmelidir", "yarar riski mazur gösterirse", "sadece çok gerekliyse", "kesin olarak gerekli olmadıkça verilmemelidir"); "gerekmedikçe kullanılmamalıdır" ile eş anlamlı (K133) | `WARN` |
+| "kaçınılmalıdır"; "önlenmelidir" ("önerilmez" gücünde; etkileşim, gebelik ve lab, K133) | `WARN` |
 | "doz azaltılmalı" (yalnız etkileşim; tez satır 413, K131 değil) | `DOSE_LIMIT` |
 
-Gebelik (§4.6) ve böbrek bantları (§4.2-4.3) bu tabloyu kullanır; etkileşimde tez satır 413 (T3, etkileşim; aşağıda). Tabloya oturmayan ya da belirsiz cümle: alanı boş bırak, not dosyasına yaz.
+Gebelik trimestere göre değişiyorsa en ağır trimesterin eylemi yazılır ve ayrım not dosyasına düşülür (K133). Gebelik (§4.6) ve böbrek bantları (§4.2-4.3) bu tabloyu kullanır; etkileşimde tez satır 413 (T3, etkileşim; aşağıda). Tabloya oturmayan ya da belirsiz cümle: alanı boş bırak, not dosyasına yaz.
 
 ## 4. Alanlar (`KubRule`)
 
 Şema: `schemas/kub.schema.json`. Tüm alanlar JSON'da bulunmalı (boşsa `null`/`[]`).
 
 - **`active_ingredient`** (metin): pakette verilen ad, aynen.
-- **`kub_date`** (`YYYY-MM-DD` ya da `null`): KÜB'ün "Revizyon / Onay / Yenilenme tarihi" olarak yazılan en güncel tarihi (genellikle metnin sonunda); yoksa `null`. Gün yoksa uydurma, `null`.
+- **`kub_date`** (`YYYY-MM-DD` ya da `null`): KÜB'ün "Revizyon / Onay / Yenilenme tarihi" olarak yazılan en güncel tarihi (genellikle metnin sonunda); yoksa `null`. Yalnız KÜB'ün yenilenme tarihi yazılır; yoksa `null`, ruhsat tarihi kullanılmaz (K133). Gün yoksa uydurma, `null`.
 - **`measure`** (`GFR` | `CrCl` | `SCr` | `null`): KÜB'ün böbrek kademesinde sayısal eşik için kullandığı ölçü. Bant varsa `measure` zorunludur (şema). KÜB "eGFR" yazıyorsa `GFR`; "kreatinin klirensi / CrCl / CLcr" ise `CrCl`; "serum kreatinin" ise `SCr`. Böbrek bandı yoksa `null`.
 - **`bands`** (liste): yalnız §4.2-4.4'teki SAYISAL böbrek eşiğine bağlı kademeler. Her öğe `{lower, upper, action, max_mg_per_day}`:
-  - Aralık yarı açıktır: `[lower, upper)`; `null` sınırsız demektir. Tamsayı aralık "a-b" için `lower=a, upper=b+1`; "<a" için `lower: null, upper: a`; "≥a" için `lower: a, upper: null`. Örnek (metformin fikstürü): "<30 kontrendike; 30-44 → 1000 mg; 45-59 → 2000 mg" -> `{null,30,CONTRAINDICATED}`, `{30,45,DOSE_LIMIT,1000}`, `{45,60,DOSE_LIMIT,2000}`. Ölçü ondalıklıysa (örn. SCr "1,5-2,0 mg/dL") sayıları olduğu gibi yaz ve not düş. `lower < upper` olmalı.
+  - Aralık yarı açıktır: `[lower, upper)`; `null` sınırsız demektir. Tamsayı aralık "a-b" için `lower=a, upper=b+1`; "<a" için `lower: null, upper: a`; "≥a" için `lower: a, upper: null`. Örnek (metformin fikstürü): "<30 kontrendike; 30-44 → 1000 mg; 45-59 → 2000 mg" -> `{null,30,CONTRAINDICATED}`, `{30,45,DOSE_LIMIT,1000}`, `{45,60,DOSE_LIMIT,2000}`. Ölçü ondalıklıysa (örn. SCr "1,5-2,0 mg/dL") sayıları olduğu gibi yaz ve not düş. İki aralık aynı uçta buluşuyorsa (örn. "30-50" ve "50-80") ortak uç K37 sırasına göre (CONTRAINDICATED > DOSE_LIMIT > WARN > NO_ISSUE) ağır eylemli banda yazılır; eylemler eşitse düşük böbrek işlevli banda (K133). Örnek: "30-50 → DOSE_LIMIT; 50-80 → WARN" -> `{30,51,DOSE_LIMIT,...}`, `{51,81,WARN}` (tamsayı emsali a-b → [a, b+1) sürer). Ondalık SCr örneği: "SCr 1,5-2,0 mg/dL → DOSE_LIMIT; 2,0-3,0 → CONTRAINDICATED" -> ortak uç 2,0 ağır eylemli banda gider: `{1.5,2.0,DOSE_LIMIT,...}`, `{2.0,3.0,CONTRAINDICATED}` (yarı açık [alt, üst): 2,0 değeri CONTRAINDICATED bandındadır). `lower < upper` olmalı.
   - Birim: ölçü mL/dk (GFR, CrCl; SCr için mg/dL). `max_mg_per_day` mg/gün.
   - `action` (K131 tablosu, §4.0): `CONTRAINDICATED` (kontrendike; koşulsuz "kullanılmamalıdır"), `DOSE_LIMIT` (azaltılmış doz ya da doz üst sınırı; `max_mg_per_day` zorunlu), `WARN` ("önerilmez", "gerekmedikçe kullanılmamalıdır", "dikkatli"; doz yok), `NO_ISSUE` ("doz ayarı gerekmez" denmiş sayısal bant), `LIMITED_DATA` ("veri sınırlı / deneyim yok" denmiş sayısal bant). `max_mg_per_day` yalnız `DOSE_LIMIT`'te yazılır ve orada zorunludur: sayı belgede günlük mg olarak yoksa o bandı `DOSE_LIMIT` yapma, `WARN` yap ve not düş.
   - Kontrendikasyon sayısal eşiğe bağlıysa bant olur; kontrendikasyon sayı vermiyorsa ("ağır böbrek yetmezliğinde kontrendikedir") bant yazılmaz (§5).
