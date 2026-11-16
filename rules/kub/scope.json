@@ -32,7 +32,7 @@
   "KUBE BAKINIZ"
  ],
  "frequent_count": 257,
- "atc_null_count": 207,
+ "atc_null_count": 158,
  "roots": [
   {
    "root": "PREGABALIN",
@@ -553,7 +553,7 @@
     "B05XA03"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "0ade5509fce6fb54",
@@ -1001,7 +1001,7 @@
     "L01XA02"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "36f0ec2b383ef001",
@@ -1605,9 +1605,13 @@
   {
    "root": "APIKSABAN",
    "product_count": 27,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B01AF02"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "5e0046be6fff26ae",
    "invalid_root": false,
    "in_frequent_list": true,
@@ -1697,9 +1701,13 @@
   {
    "root": "DEMIR III HIDROKSIT POLIMALTOZ KOMPLEKSI",
    "product_count": 26,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B03AB05"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "2b1aac97d1855ab4",
    "invalid_root": false,
    "in_frequent_list": true,
@@ -1889,7 +1897,7 @@
     "C09AA04"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "2606d2dc403cfb1b",
@@ -2253,9 +2261,13 @@
   {
    "root": "ATROPIN",
    "product_count": 21,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "A03BA01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "72e5845b9d5a4282",
    "invalid_root": false,
    "in_frequent_list": true,
@@ -2285,7 +2297,7 @@
     "J01XX08"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "a2783ce81a0d9fc6",
@@ -2713,9 +2725,13 @@
   {
    "root": "GADOBUTROL",
    "product_count": 18,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V08CA09"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "8cc79c3aaecc35fe",
    "invalid_root": false,
    "in_frequent_list": true,
@@ -3321,7 +3337,7 @@
     "G04BX14"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "d57acfee0ed74346",
@@ -3449,7 +3465,7 @@
     "A10BH05"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "cec3f3d53ada54c4",
@@ -3849,7 +3865,7 @@
     "L01XA01"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "44c73caae78d3c2b",
@@ -3929,7 +3945,7 @@
     "N04BC07"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "a320a3002f5bf87e",
@@ -4009,7 +4025,7 @@
     "J01XC01"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "70d7d6a67b50c770",
@@ -4566,10 +4582,10 @@
    "root": "MANNITOL",
    "product_count": 11,
    "atc": [
-    "B05CX04"
+    "B05BC01"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "20402b12ac0f087f",
@@ -4709,9 +4725,13 @@
   {
    "root": "VORTIOKSETIN",
    "product_count": 11,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "N06AX26"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "f84fab60879b40bf",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -4881,7 +4901,7 @@
     "V03AE07"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "e141bb8a193186c9",
@@ -5325,7 +5345,7 @@
     "M03BX04"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "1f9fb7e08642ec4a",
@@ -5341,7 +5361,7 @@
     "N06AX05"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "11c77838447f3786",
@@ -5725,7 +5745,7 @@
     "C01EB17"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "b5c07093edac0cdb",
@@ -6474,10 +6494,10 @@
    "root": "PENISILIN G",
    "product_count": 7,
    "atc": [
-    "J01CE01"
+    "J01CE30"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "6be2caaacadebdd6",
@@ -6633,7 +6653,7 @@
     "L01CA02"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "1421e53a4ccda97c",
@@ -6773,9 +6793,13 @@
   {
    "root": "DIFENHIDRAMIN",
    "product_count": 6,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "R06AA02"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "f55ce898d40a086d",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -7233,9 +7257,13 @@
   {
    "root": "PEMETREKSET HEMIPENTAHIDRAT",
    "product_count": 6,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "L01BA04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "032c4b5e1b1079c3",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -7245,9 +7273,13 @@
   {
    "root": "PIKOSULFAT",
    "product_count": 6,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "A06AB08"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "fe1c7404f9e46c8a",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -7389,7 +7421,7 @@
     "M01AH01"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "38c4d23a56086333",
@@ -8601,13 +8633,17 @@
   {
    "root": "ALBUTREPENONAKOG ALFA",
    "product_count": 4,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B02BD04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "6e5884823fcf8636",
    "invalid_root": false,
    "in_frequent_list": false,
-   "excluded_biologic": null,
+   "excluded_biologic": "B02BD",
    "rank": 541
   },
   {
@@ -8817,7 +8853,7 @@
     "L01ED04"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "1210410e817a40bf",
@@ -9113,9 +9149,13 @@
   {
    "root": "FLORODEOKSIGLUKOZ",
    "product_count": 4,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V09IX04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "111bd017bdddd898",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -9637,9 +9677,13 @@
   {
    "root": "OLANZAPINE",
    "product_count": 4,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "N05AH03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "017f6865220f1fff",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -9953,9 +9997,13 @@
   {
    "root": "TIYOTEPA",
    "product_count": 4,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "L01AC01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "80eb6119f4b2e501",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -10077,7 +10125,7 @@
     "N03AX15"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "db664350bff2484f",
@@ -10141,7 +10189,7 @@
     "L01EB03"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "7c43c79242e00345",
@@ -10205,7 +10253,7 @@
     "B01AD02"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "0f4ead94317b7bac",
@@ -10345,9 +10393,13 @@
   {
    "root": "BEKSAROTEN",
    "product_count": 3,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "L01XF03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "e57ce9341dd9e280",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -10405,9 +10457,13 @@
   {
    "root": "DABIGATRAN ETEKSILAT",
    "product_count": 3,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B01AE07"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "5bd83410dd4df479",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -10805,9 +10861,13 @@
   {
    "root": "GLISIN",
    "product_count": 3,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B05CX03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "3596017b863cc99d",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -11501,9 +11561,13 @@
   {
    "root": "PAPAVERIN",
    "product_count": 3,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "A03AD01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "2104811333b84e60",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -11565,7 +11629,7 @@
     "A06AD65"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "a3f1cef7e530a550",
@@ -11613,7 +11677,7 @@
     "A12BA02"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "618dcbdb4e472667",
@@ -11862,10 +11926,10 @@
    "root": "SORAFENIB",
    "product_count": 3,
    "atc": [
-    "L01EX02"
+    "L01XE05"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "271b38c6f41eb460",
@@ -12325,7 +12389,7 @@
     "R03DA05"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "91ac54d1a50440ed",
@@ -12457,7 +12521,7 @@
     "N06BA13"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "ade47fd7c59d3647",
@@ -12893,9 +12957,13 @@
   {
    "root": "DARIFENASIN",
    "product_count": 2,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "G04BD10"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "1bcb05777b155393",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -13393,7 +13461,7 @@
     "L01FX13"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "3d1077b940ff7c4e",
@@ -13721,9 +13789,13 @@
   {
    "root": "GADODIAMID",
    "product_count": 2,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V08CA03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "a9b5af3f9f21d2b3",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -14049,7 +14121,7 @@
     "J05AX05"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "73945dcdba108961",
@@ -14293,9 +14365,13 @@
   {
    "root": "IYODIKSANOL",
    "product_count": 2,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V08AB09"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "0acc448ab765d07a",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -15177,9 +15253,13 @@
   {
    "root": "NIMODIPIN",
    "product_count": 2,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "C08CA06"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "54b9240c5ffa1402",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -15313,9 +15393,13 @@
   {
    "root": "ONABOTULINUMTOKSIN A",
    "product_count": 2,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "M03AX01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "c01de623ead42ba3",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -15593,7 +15677,7 @@
     "J01XB02"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "291e42e96fb508c8",
@@ -16501,9 +16585,13 @@
   {
    "root": "UROFOLLITROPIN FSH",
    "product_count": 2,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "G03GA04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "060cea35fdae5479",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -16513,9 +16601,13 @@
   {
    "root": "VANDETANIB",
    "product_count": 2,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "L01EX04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "3ae0a025bc419eac",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -16813,9 +16905,13 @@
   {
    "root": "18F FLORODEOKSIGLUKOZ",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V09IX04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "293c8448c6fc68ff",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -17205,9 +17301,13 @@
   {
    "root": "AMOKSISILIN-KLAVULANIK ASIT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "J01CR02"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "92065f4555f36baa",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -17277,9 +17377,13 @@
   {
    "root": "ANHIDRIT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "A12CC04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "d177c68aa04080d3",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -17865,7 +17969,7 @@
     "L01EE03"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "3822cbb660860a1f",
@@ -18145,9 +18249,13 @@
   {
    "root": "C1-ESTERAZ INHIBITORU INSAN",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B06AC01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "38368fdbfdba2889",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -18381,7 +18489,7 @@
     "L01DB02"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "733af5298b260cfd",
@@ -18465,13 +18573,17 @@
   {
    "root": "DEKSTRAN-SODYUM",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B05AA05"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "98520700d56881a8",
    "invalid_root": false,
    "in_frequent_list": false,
-   "excluded_biologic": null,
+   "excluded_biologic": "B05A",
    "rank": 1179
   },
   {
@@ -18689,9 +18801,13 @@
   {
    "root": "DIASETAT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V03AE07"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "eb0b378e16879543",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -18893,9 +19009,13 @@
   {
    "root": "DOMPERIDON 1 MG",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "A03FA03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "fe920292bcebc7b0",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -19061,7 +19181,7 @@
     "L01EC03"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "65e2865d83bddd85",
@@ -19217,9 +19337,13 @@
   {
    "root": "ESANSIYEL AMINO ASITLER",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B05BA10"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "30c35f2ccb42f8df",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -19733,9 +19857,13 @@
   {
    "root": "FRUCTUS AGNI CASTI EKSTRESI",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "G02CX03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "9baeb6ca4151c84f",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -19777,9 +19905,13 @@
   {
    "root": "GADOBUTROL MONOHDIRAT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V08CA09"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "46807ee375042a6f",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -19793,7 +19925,7 @@
     "V08CA10"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "c89829cd4ba4c910",
@@ -20281,9 +20413,13 @@
   {
    "root": "HIDROSMIN",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "C05CA05"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "0a2ee249ef31e3f8",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -20429,9 +20565,13 @@
   {
    "root": "IDARUCIZUMAB",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V03AB37"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "2c30437319795f84",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -21033,9 +21173,13 @@
   {
    "root": "IOFLUPANE",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V09AB03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "7bf4c40022b1fe5b",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -21485,9 +21629,13 @@
   {
    "root": "KLOPIDOGRELBISULFAT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "B01AC04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "d54a87cfa5c664cb",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -21681,9 +21829,13 @@
   {
    "root": "KOMPLEKS OLUSTURUCU PROTEINLER ICERMEYEN CLOSTRIDIUM BOTULINUM HALL SUSU KULTURLERINDEN SAFLASTIRILMIS BOTULINUM TOKSIN TIP A",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "M03AX01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "673a4f900d733877",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -21725,9 +21877,13 @@
   {
    "root": "KRISTALIZE GLUKOZAMIN",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "M01AX05"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "c0c89d5cd97a4b52",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -22489,9 +22645,13 @@
   {
    "root": "MERTIATIDE",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V09CA03"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "9c05faf39885d8bb",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -23001,9 +23161,13 @@
   {
    "root": "MORFOZINAMID",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "J04AK04"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "31c9dd8b7cc47f2d",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -23173,9 +23337,13 @@
   {
    "root": "NERATINIB",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "L01EH02"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "8435cc90059f53e7",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -23185,9 +23353,13 @@
   {
    "root": "NEVIRAPIN ANHIDRAT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "J05AG01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "24f2fdbd08abeeb4",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -23201,7 +23373,7 @@
     "P02DA01"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "542b1ba6b025cdbc",
@@ -23357,9 +23529,13 @@
   {
    "root": "OKSITOSIN SENTETIK",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "H01BB02"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "1422b3af152da22a",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -23385,9 +23561,13 @@
   {
    "root": "ONABOTULINUMTOKSINA BOTULINUM TOKSINI",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "M03AX01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "8cfae20edcaccda1",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -23605,9 +23785,13 @@
   {
    "root": "PARAAMINOSALISILIK ASIT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "J04AA02"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "5dcd2924ba1d7b04",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -23925,9 +24109,13 @@
   {
    "root": "PIRAZINAMID",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "J04AK01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "91152a81ece3cfa8",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -24641,7 +24829,7 @@
     "L04AL02"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "9663f93e2c9ba29a",
@@ -25545,7 +25733,7 @@
     "B01AD11"
    ],
    "atc_source": [
-    "drug_identity"
+    "kub_text"
    ],
    "atc_missing_reason": null,
    "doc_id": "03506ece78e5cea1",
@@ -25985,9 +26173,13 @@
   {
    "root": "URSEDOOKSIKOLIK ASIT",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "A03AA05"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "b9603f7b7d299208",
    "invalid_root": false,
    "in_frequent_list": false,
@@ -26241,9 +26433,13 @@
   {
    "root": "YAG ASITLERININ IYOTLU ETIL ESTERLERI KARISIMI",
    "product_count": 1,
-   "atc": null,
-   "atc_source": null,
-   "atc_missing_reason": "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+   "atc": [
+    "V08AD01"
+   ],
+   "atc_source": [
+    "kub_text"
+   ],
+   "atc_missing_reason": null,
    "doc_id": "462683187a508cae",
    "invalid_root": false,
    "in_frequent_list": false,
