@@ -145,6 +145,37 @@ Karar biçimi `schemas/decision.regex.md`: `<think>` ≤250 token, 7'li enum, `[
 
 Doğrulama komutu `uv run python -m rxlab.contracts.validate <şema> <dosya>`: `test_ornek_belge_kendi_semasindan_gecer` (4 örnek), `test_dogrula_eksik_zorunlu_alani_reddeder`.
 
+## Kart 1.3
+
+Faz 5 (goal `faz5-c`, 2026-11-16). Her adım TDD uygulayıcı + bağımsız inceleme (SDD defteri). Koordinatör yeniden koşusu: tam süit 1.602 geçti (slow hariç), ruff temiz, `validate_rules` 16 OK / 0 HATA / 3 ATLA. Slow süit (GPU, 14 dk 30 sn): 10 geçti, 2 xfail (ham ckpt0 düşünme ON'da kesiliyor; `test_answer_ask_raw_ckpt0_end_to_end`, `test_run_raw_ckpt0_five_cases_end_to_end`), 1 düştü (`test_read_note_100_generated_notes_no_syntax_or_schema_error`: GPU'da 99/100, aşağıda 1.3.a).
+
+### 1.3.a
+- Komut: `uv run pytest -m slow tests/orchestrator/test_reading_call.py` (ham ckpt0, llama-server Q4_0, `-c 4096`).
+- Sonuç: 100 sentetik notta (Faz 4 üreticisi, tohum 0-99) JSON sözdizimi/şema hatası 0. Bilgi amaçlı alan uyumu (/100): yaş 98, cinsiyet 98, kilo 100, kreatinin 80, ilaç adı listesi 46, doz 45.
+- `READING_MAX_TOKENS = 1280`: 1.000 altın okumada girintili JSON en uzun 906, p95 673 belirteç (768 ham modelde kesildi). Commit `0a81722`.
+- Durak C yeniden koşusu (GPU, `build-cuda`, `-ngl 99`; 2026-11-16): 99/100. Bir notta (iki kültür raporu, uzun antibiyogram) ham ckpt0 `tani_icd10` listesine bitmeyen "N10.00.00…" dizisi yazıp 1.280 sınırında kesildi (`TruncatedOutput`). Aynı not CPU'da geçiyor; sıcaklık 0'da GPU/CPU sayısal farkı ham modeli tekrar döngüsüne itiyor. Kabul CPU koşusuna dayanır (tez çalışma zamanı §3.6); GPU bulgusu Durak C uyarısıdır.
+
+### 1.3.b
+- İstemler `src/rxlab/orchestrator/prompts/reading.txt`, `decision.txt` (Türkçe, K106); yükleyiciler `reading_input.py`, `decision_input.py` HTTP istemcisini içe aktarmaz (Kart 1.4 SFT verisi aynı tanımı kullanır). Düşünme: okuma OFF, karar ON (K53). Commit `7b2fd9d`, `3ea0d4c`.
+
+### 1.3.c
+- P13'ün 12 vakası (`tests/fixtures/p13.json`): okuma → `run_checks` → eGFR 12/12 doğru (`tests/orchestrator/test_orchestrator.py`).
+- Araç çıktısı K118'e göre: böbrek/lab satırı ölçü + KÜB bantları + reçete dozu + kısa kaynak, eylem etiketi yok; eksik alan adı aralıkta her zaman yazılır.
+- İstem uzunluğu (sistem + kullanıcı, gerçek tokenizer, 1.270 vaka): ort 1.112 / p95 1.397 / en fazla 1.862 token. **Tez tahmini 300-400 aşıldı** (≈ 3 kat; payın çoğu okuma JSON'u ve sistem istemi). En uzun istem + `DECISION_MAX_TOKENS` 768 = 2.630 < 4.096. §3.6 süre tahmini (~22-29 sn/vaka) 1.3.g'de yeniden ölçülecek.
+- `DECISION_MAX_TOKENS = 768`: karar hedefi ort 150 / p95 277 / en fazla 480 token. Commit `e76c72b`, `cd75230` (yapısal), `3ea0d4c`, `10e0632`, `a5f094c`.
+
+### 1.3.d
+- `parse_decision` (Türkçe satırlar, K113) + `check_decision` (`orchestrator/decision_check.py`): tez §3.5 çok bulgulu örnek ve SOR örneği ayrışır; hata türleri `THINK_NOT_CLOSED`, `LINE_INVALID`, `ORDER_INVALID`, `DECISION_INVALID`, `RATIONALE_EMPTY`, `MISSING_REQUIRED`, `THINK_TOO_LONG` (> 250 token); kesilme `TruncatedOutput` (`finish_reason == "length"`).
+- 5.000 hedefte düşünme ort 61,5 / p95 91 / en fazla 156 token, 250 aşımı 0 (5.0 yeniden ölçümü).
+- Ham ckpt0 düşünme ON'da 1.024 ve 4.096 token içinde bitmiyor ("2+2" için bile); gerçek model karar testleri xfail. Commit `f1e36fb`, `fecad68`, `b20c320`, `4a42536`.
+
+### 1.3.e
+- `VariantCheck` ON/OFF; KAPALI'da 2 çağrı, AÇIK n=2'de 6 çağrı (tez §3.6); çelişkili ek yazım → DEVRET; aynı kararlar → değişmez. Ek yazım kaynağı K117 (hazır önbellek ya da okumadan). Commit `1fe7bdc`, `10e0632`.
+
+### 1.3.f
+- "Rp/ Glifor 1000 2x1" (tanı yok): doğrulayıcı ASK, eksik `diagnosis_icd10` → `[EKSİK: ICD-10 kodu]`; `answer_ask(result, "Tip 2 DM")` → doğrulayıcı APPROVE (akışın kendi araç çıktısında doğrudan assert). Commit `315dd58`, `0cf9d62`.
+- Ham ckpt0 slow testinde bulunan hata: tanıya "Glifor" yazıldı, risk skoru yolu `icd_covers`'ta çöktü → K66'ya uymayan yol düzeltildi (`8df36e4`); geçersiz kod risk skorunda "bilinmiyor" ({var, yok}, K41) sayılır (`5c0ce56`).
+
 ## Kart 1.6
 
 ### §1.6.a (2026-11-16, Faz 5 ile paralel, K112)
