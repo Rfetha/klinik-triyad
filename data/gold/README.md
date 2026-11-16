@@ -5,7 +5,8 @@ Bu klasör yalnız **seçimi ve boş şablonu** içerir. Hiçbir KÜB değeri bu
 | Dosya | İçerik |
 |---|---|
 | `selection.json` | tohum (20261116), yöntem cümlesi; `p18_documents` (5), `random_documents` (20), `development_documents` (27); her belgede `document_id`, `active_ingredient`, `text_path` |
-| `human_gold_25.template.json` | belge bazlı iskelet (K116): `meta` + `documents` (anahtar = belge kimliği, 25 anahtar, sıra: önce 5 P18, sonra 20 rastgele; değer = `KubRule` iskeleti). Yalnız `active_ingredient` dolu |
+| `human_gold_25.template.json` | belge bazlı (K116): `meta` + `documents` (anahtar = belge kimliği, 25 anahtar, sıra: önce 5 P18, sonra 20 rastgele; değer = `KubRule`). 2026-11-17'den beri ajan ön-dolumu taşır (K139-K141); yazar onaylayınca `human_gold_25.json` olur. Boş iskelet `gold_selection` ile yeniden üretilir |
+| `human_gold_25.template.notes.json` | ön-dolumun belirsizlik ve null gerekçesi notları; `{"<document_id>": [{field, rule_no, note}]}` (`kub_extract.md` §6 biçimi) |
 
 Üretim: `uv run python -m rxlab.parsers.gold_selection` (aynı çıktıyı verir).
 
