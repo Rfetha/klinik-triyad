@@ -13,7 +13,7 @@ Kaynak: `docs/board/`, `docs/plans/2026-11-12-kart-1.5-1.4-ortak.md`, `docs/deci
 | B6 | [DONE] Push fa3b232..55f84e3 | | |
 | B7 | [DONE] K86/K100: 60 etken (32833ee, 9ba6c5f), 624 işaretli ürün: 233 denetim dışı + 391 unsourced (37c1989, 9ba6c5f, baf70c1, 135d18b); 568 WHO adayı DEVRET | K102 | |
 | B8 | [DONE] Bağımsız doğrulama (kritik 0, önemli 1, küçük 4; hepsi düzeltildi); pytest 1.392 geçti, ruff temiz, `validate_rules` 16 OK / 0 HATA / 3 ATLA | `review-k86.md` | |
-| B9 | Belgeler güncellendi; ikinci push (HEAD 135d18b, origin/main'in 5 commit önünde) kullanıcı onayı bekliyor | | **DUR: bugün biter** |
+| B9 | [DONE] Belgeler güncellendi (c99e649), ikinci push yapıldı (55f84e3..c99e649) | | **DUR: bugün biter** |
 | **BUGÜNDEN SONRA** | **Kullanıcı "devam" dedikçe; bugünden sonrasına başlanmadı** | | |
 | 1 | Kart 1.7 board durumu; 1.1.h kural sayısı raporu | B9 | |
 | 2 | Faz 4 / Kart 1.8 (4.1 → 4.2 ∥ 4.3 → 4.4; 20 not, 5'i kullanıcı görür; llama-server token ölçümü; 4.5 KÜB onaylarını bekler) | 1 | **DURAK B** |
