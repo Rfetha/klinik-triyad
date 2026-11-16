@@ -39,6 +39,9 @@ class GeneratorConfig:
         0.1  # KÜB kuralı olmayan ilaç payı (araç KURAL_EKSIK verir)
     )
     max_drugs: int = 4
+    diagnosis_match_share: float = (
+        0.8  # K105: EK-4/D'de ilacın ATC'sini kapsayan tanı payı
+    )
     date_span_days: int = (
         90  # reçete tarihi: tabloların başlangıcından sonraki gün sayısı
     )
@@ -80,23 +83,34 @@ _LAB_ALIASES = {
     "ALT": ("ALT", "SGPT"),
     "AST": ("AST", "SGOT"),
 }
+# ek4e branş adlarından hasta uyumu: çocuk branşları yalnız yaş < 18, kadın doğum yalnız K
+_CHILD_SPECIALTIES = frozenset(
+    {"çocuk cerrahisi", "çocuk hastalıkları", "çocuk sağlığı ve hastalıkları"}
+)
+_OBGYN_SPECIALTY = "kadın hastalıkları ve doğum"
 _NOISE = 0.15  # tek bir yazım hatası kalıbının uygulanma olasılığı
 
 
+def _display_name(name_normalized: str, rng: random.Random) -> str:
+    return rng.choice((str.title, str.upper))(name_normalized)
+
+
 def kub_drug_name(
-    ingredient: str, rule_base: RuleBase, rng: random.Random
+    ingredient: str,
+    rule_base: RuleBase,
+    resolver: IdentityResolver,
+    rng: random.Random,
 ) -> tuple[str, float | None] | None:
-    """Etkenin bir ürününden (ad, tablet gücü mg); ad IdentityResolver ile aynı etkene çözülür.
+    """Etkenin bir ürününden (ad, tablet gücü mg); ad `resolver` ile aynı etkene çözülür.
 
     None: bu etken için çözülen ad bulunamadı (çağıran başka etken seçer)."""
-    resolver = IdentityResolver(rule_base)
     products = [
         p for p in rule_base.drug_identity_raw.products
         if any(ingredient in i.casefold() for i in p.ingredients) and len(p.name_normalized) >= 3
     ]  # fmt: skip
     rng.shuffle(products)
     for p in products[:8]:
-        name = rng.choice((str.title, str.upper))(p.name_normalized)
+        name = _display_name(p.name_normalized, rng)
         if resolver.resolve(
             DrugReading(name=name, dose_mg=None, times_per_day=None)
         ).ingredients == (ingredient,):
@@ -105,41 +119,87 @@ def kub_drug_name(
 
 
 def _draw_drugs(
-    rng: random.Random, config: GeneratorConfig, rule_base: RuleBase
-) -> list[DrugReading]:
-    count = rng.choices(
-        range(1, config.max_drugs + 1), weights=[7, 7, 4, 2][: config.max_drugs]
-    )[0]
+    rng: random.Random,
+    config: GeneratorConfig,
+    rule_base: RuleBase,
+    resolver: IdentityResolver,
+) -> list[tuple[DrugReading, str | None]]:
+    """(ilaç, çözülen ATC); aynı etken iki kez yazılmaz (istemsiz mükerrer bulgu olmasın)."""
+    weights = ([7, 7, 4, 2] + [1] * max(0, config.max_drugs - 4))[: config.max_drugs]
+    count = rng.choices(range(1, config.max_drugs + 1), weights=weights)[0]
     ingredients = sorted(rule_base.kub_ingredients())
     all_products = rule_base.drug_identity_raw.products
-    drugs: dict[str, DrugReading] = {}
+    drugs: list[tuple[DrugReading, str | None]] = []
+    used: set[str] = set()
     while len(drugs) < count:
         if rng.random() < config.no_kub_drug_share:
             p = rng.choice(all_products)
             if len(p.name_normalized) < 3:
                 continue
-            drawn = rng.choice((str.title, str.upper))(p.name_normalized), p.strength_mg
+            drawn = _display_name(p.name_normalized, rng), p.strength_mg
         else:
-            drawn = kub_drug_name(rng.choice(ingredients), rule_base, rng)
+            drawn = kub_drug_name(rng.choice(ingredients), rule_base, resolver, rng)
             if drawn is None:
                 continue
         name, strength = drawn
         times = rng.choices((1, 2, 3, 4, None), weights=[4, 5, 3, 1, 1])[0]
-        drugs.setdefault(
-            normalize_name(name),
-            DrugReading(name=name, dose_mg=strength, times_per_day=times),
-        )
-    return list(drugs.values())
+        drug = DrugReading(name=name, dose_mg=strength, times_per_day=times)
+        resolution = resolver.resolve(drug)
+        keys = set(resolution.ingredients) or {normalize_name(name)}
+        if keys & used:
+            continue
+        used |= keys
+        drugs.append((drug, resolution.atc))
+    return drugs
+
+
+def _star_icd(rule_base: RuleBase) -> list[str]:
+    return [i for n in rule_base.ek4d.nodes if n.star for i in n.icd]
+
+
+def ek4d_atc_icd_specs(atc: str, rule_base: RuleBase) -> list[str]:
+    """İlacın ATC'sini kapsayan EK-4/D yapraklarının ICD kuralları (rule_checks.ek4d_findings ile aynı seçim).
+
+    K48: (*) yaprak ve birleşim düğümü ("Yalnızca bu hastalıkların...") atlanır."""
+    nodes = {n.no: n for n in rule_base.ek4d.nodes}
+    specs: list[str] = []
+    for link in rule_base.ek4d_atc.links:
+        leaf = nodes.get(link.no)
+        if leaf is None or leaf.star or not any(atc.startswith(o) for o in link.atc):
+            continue
+        disease = nodes.get(leaf.disease) if leaf.disease else None
+        if disease is None or normalize_name(disease.name).startswith(
+            "yalnizca bu hastaliklarin"
+        ):
+            continue
+        specs += leaf.icd or disease.icd
+    return specs
+
+
+def _matching_row(atc: str, rule_base: RuleBase, rng: random.Random):
+    """İlacın EK-4/D yaprağının kapsadığı bir tanı satırı; yoksa None (K105)."""
+    specs = ek4d_atc_icd_specs(atc, rule_base)
+    rng.shuffle(specs)
+    star_icd = _star_icd(rule_base)
+    rows = [r for r in rule_base.ek4d.rows if r.icd and "*" not in r.name]
+    for spec in specs:
+        covered = [
+            r for r in rows if icd_covers(spec, r.icd)
+            and not any(icd_covers(i, r.icd) for i in star_icd)
+        ]  # fmt: skip
+        if covered:
+            return rng.choice(covered)
+    return None
 
 
 def _draw_diagnoses(
-    rng: random.Random, rule_base: RuleBase
+    rng: random.Random, rule_base: RuleBase, matched=None
 ) -> tuple[list[str], list[str]]:
     # K48: (*) işaretli EK-4/D düğümünün ICD'sini kapsayan tanı kullanılmaz (endikasyon verisi yok)
-    star_icd = [i for n in rule_base.ek4d.nodes if n.star for i in n.icd]
+    star_icd = _star_icd(rule_base)
     rows = [r for r in rule_base.ek4d.rows if r.icd and "*" not in r.name]
-    texts, codes = [], []
-    for _ in range(rng.choices((1, 2, 3), weights=[5, 4, 1])[0]):
+    texts, codes = ([], []) if matched is None else ([matched.name], [matched.icd])
+    for _ in range(rng.choices((1, 2, 3), weights=[5, 4, 1])[0] - len(codes)):
         if rng.random() < 0.6:
             code, names = rng.choice(_COMMON_DIAGNOSES)
             text = rng.choice(names)
@@ -239,18 +299,34 @@ def _draw_reading(
         mg_dl = round(rng.uniform(0.6, 4.0), 2)
         creatinine = float(round(mg_dl * UMOL_DIVISOR)) if unit == "µmol/L" else mg_dl
     if rng.random() < 0.25:
-        if creatinine is not None and age is not None and sex is not None:
-            mg_dl = creatinine / UMOL_DIVISOR if unit == "µmol/L" else creatinine
-            egfr = float(round(ckd_epi_2021(mg_dl, age, sex) * rng.uniform(0.9, 1.1)))
-        else:
+        if creatinine is None:
             egfr = float(rng.randint(5, 120))
+        elif age is not None and sex is not None:
+            # Why: normal vakada yazılı eGFR kreatininle çelişmez; çelişki MEASURE_MISMATCH zor vakasındadır (4.2)
+            mg_dl = creatinine / UMOL_DIVISOR if unit == "µmol/L" else creatinine
+            egfr = float(round(ckd_epi_2021(mg_dl, age, sex)))
     renal_normal = (
         True if creatinine is None and egfr is None and rng.random() < 0.35 else None
     )
 
-    diagnosis, icd10 = _draw_diagnoses(rng, rule_base)
+    resolver = IdentityResolver(rule_base)
+    drugs = _draw_drugs(rng, config, rule_base, resolver)
+    matched = None
+    if rng.random() < config.diagnosis_match_share:
+        atcs = [atc for _, atc in drugs if atc]
+        rng.shuffle(atcs)
+        matched = next(
+            (r for a in atcs if (r := _matching_row(a, rule_base, rng))), None
+        )
+    diagnosis, icd10 = _draw_diagnoses(rng, rule_base, matched)
     culture = _draw_culture(rng, rule_base) if rng.random() < 0.22 else None
-    specialties = sorted({s for r in rule_base.ek4e.rows for s in r.specialties})
+    specialties = sorted(
+        {
+            s for r in rule_base.ek4e.rows for s in r.specialties
+            if (age is not None and age < 18 or s not in _CHILD_SPECIALTIES)
+            and (sex == "K" or s != _OBGYN_SPECIALTY)
+        }
+    )  # fmt: skip
     prescription_date = None
     if rng.random() < 0.9:
         start, end = _date_window(rule_base)
@@ -263,7 +339,7 @@ def _draw_reading(
         age=age, sex=sex, weight_kg=weight, pregnancy=pregnancy, allergies=allergies,
         creatinine=creatinine, creatinine_unit=unit if creatinine is not None else None, egfr_stated=egfr,
         lab=_draw_labs(rng, rule_base, sex, unit is not None), culture=culture,
-        diagnosis=diagnosis, diagnosis_icd10=icd10, drugs=_draw_drugs(rng, config, rule_base),
+        diagnosis=diagnosis, diagnosis_icd10=icd10, drugs=[d for d, _ in drugs],
         physician_specialty=rng.choice(specialties) if rng.random() < 0.7 else None,
         prescription_date=prescription_date, pregnancy_weeks=weeks, renal_normal_stated=renal_normal,
     )  # fmt: skip
@@ -277,6 +353,11 @@ def generate_case(seed: int, config: GeneratorConfig, rule_base: RuleBase) -> Ca
 
 
 # --- metne dökme: yalnız Reading, stil ve rng'ye bağlı ----------------------------------------
+
+
+def _join(items: list[str], separator: str) -> str:
+    # Why: öğenin kendisinde ayraç geçerse (ör. "Sülfametoksazol, trimetoprim") listeden çıkarılamaz; " | " kullanılır
+    return (" | " if any(separator in i for i in items) else separator).join(items)
 
 
 def _num(value: float, rng: random.Random) -> str:
@@ -386,7 +467,7 @@ def _culture(r: Reading, style: NoteStyle, rng: random.Random) -> list[str]:
         ]  # fmt: skip
         head = "kültür" if style is NoteStyle.UNITLESS else "Kültür"
         specimen = f" ({k.specimen})" if k.specimen else ""
-        out.append(f"{head}{specimen}: {k.organism}; " + ", ".join(results))
+        out.append(f"{head}{specimen}: {k.organism}; " + _join(results, ", "))
     return out
 
 
@@ -400,7 +481,7 @@ def render_note(reading: Reading, style: NoteStyle, rng: random.Random) -> str:
     chunks = _demographics(reading, style, rng) + _pregnancy(reading, style)
     if reading.allergies:
         chunks.append(
-            f"{'alerji' if unitless else 'Alerji'}{': ' if not unitless else ' '}{', '.join(reading.allergies)}"
+            f"{'alerji' if unitless else 'Alerji'}{': ' if not unitless else ' '}{_join(reading.allergies, ', ')}"
         )
     elif rng.random() < 0.4:
         chunks.append(
@@ -413,7 +494,7 @@ def render_note(reading: Reading, style: NoteStyle, rng: random.Random) -> str:
     if reading.diagnosis:
         chunks.append(
             f"{'tanı' if unitless else 'Tanı'}: "
-            + (", " if not table else "; ").join(reading.diagnosis)
+            + _join(reading.diagnosis, ", " if not table else "; ")
         )
     chunks += (
         _renal(reading, style, rng)
@@ -431,7 +512,9 @@ def render_note(reading: Reading, style: NoteStyle, rng: random.Random) -> str:
         )
     drugs = [_drug_text(d, rng) for d in reading.drugs]
     if drugs:
-        chunks += [f"Rp/ {d}" for d in drugs] if table else ["Rp/ " + ", ".join(drugs)]
+        chunks += (
+            [f"Rp/ {d}" for d in drugs] if table else ["Rp/ " + _join(drugs, ", ")]
+        )
     return (
         "\n".join(chunks)
         if table

@@ -1,3 +1,4 @@
+import itertools
 import random
 import re
 from datetime import date
@@ -20,7 +21,9 @@ from rxlab.generator.note_generator import (
     kub_drug_name,
     render_note,
 )
+from rxlab.parsers.icd import icd_covers
 from rxlab.tools.identity import IdentityResolver
+from rxlab.tools.lab_engine import ckd_epi_2021, creatinine_mg_dl
 
 SEEDS = range(300)
 CONFIG = GeneratorConfig()
@@ -31,9 +34,61 @@ def cases(rule_base):
     return [generate_case(s, CONFIG, rule_base) for s in SEEDS]
 
 
-def _num_in_text(value: float, text: str) -> bool:
-    text = text.replace(",", ".")
-    return f"{value:g}" in text or f"{value / 1000:g}" in text
+def _n(value: float) -> str:
+    """Sayı deseni: ondalık ayraç nokta ya da virgül; tam eşleşme (sınırlı)."""
+    return (
+        r"(?<![\d,.])"
+        + re.escape(f"{value:g}").replace(r"\.", "[.,]")
+        + r"(?![\d,.]*\d)"
+    )
+
+
+def _assert_note_shows(reading: Reading, text: str) -> None:
+    """Okumadaki her değer metinde alan bağlamıyla ve sınırlı aranır (altdizge tesadüfü yok)."""
+    g, t = reading, text
+    if g.age is not None:
+        assert re.search(rf"(Yaş: {g.age}\b|\b{g.age}Y\b|\b{g.age} yaşında)", t), t
+    if g.weight_kg is not None:
+        assert re.search(rf"\b{_n(g.weight_kg)} ?kg\b", t), t
+    if g.pregnancy_weeks is not None:
+        assert re.search(rf"\b{g.pregnancy_weeks}\. hafta", t), t
+    if g.creatinine is not None:
+        assert re.search(
+            rf"(kreatin(in)?|kre)[: ]+{_n(g.creatinine)}", t, re.IGNORECASE
+        ), t
+    if g.egfr_stated is not None:
+        assert re.search(rf"gfr[: ]+{_n(g.egfr_stated)}", t, re.IGNORECASE), t
+    for lab in g.lab:
+        assert re.search(rf"{re.escape(lab.test)}[ |]+{_n(lab.value)}", t), (lab, t)
+    for d in g.drugs:
+        m = re.search(re.escape(d.name) + r"(.*?)(?:, |\n|; |\.$|$)", t)
+        assert m, (d, t)
+        tail = m.group(1)
+        if d.dose_mg is not None:
+            assert re.search(rf"{_n(d.dose_mg)}|{_n(d.dose_mg / 1000)} gr", tail), (
+                d,
+                t,
+            )
+        if d.times_per_day is not None:
+            k = d.times_per_day
+            assert re.search(rf"(\b{k}x1|\b{k}X|\b{k}\*|günde {k} kez)", tail), (d, t)
+    for c in g.culture or []:
+        assert c.organism in t
+        for a in c.antibiogram:
+            if a.mic is not None:
+                assert re.search(rf"{re.escape(a.antibiotic)} MIC {_n(a.mic)}", t), (
+                    a,
+                    t,
+                )
+            else:
+                assert re.search(rf"{re.escape(a.antibiotic)} {a.result}\b", t), (a, t)
+    for x in (*g.allergies, *g.diagnosis):
+        assert x in t
+    if g.physician_specialty:
+        assert g.physician_specialty in t
+    if g.prescription_date:
+        d = g.prescription_date
+        assert d.strftime("%d.%m.%Y") in t or d.isoformat() in t
 
 
 def test_hard_case_type_members_k104():
@@ -63,35 +118,9 @@ def test_gold_reading_passes_model_and_json_schema(cases):
         assert errors("reading", dumped) == []
 
 
-def test_gold_numbers_and_drug_names_appear_in_note(cases):
+def test_gold_values_appear_in_note_with_field_context(cases):
     for c in cases:
-        g, t = c.gold_reading, c.note_text
-        scalars = [g.age, g.weight_kg, g.creatinine, g.egfr_stated, g.pregnancy_weeks]
-        for v in scalars:
-            assert v is None or _num_in_text(v, t), (v, t)
-        for lab in g.lab:
-            assert lab.test in t and _num_in_text(lab.value, t), (lab, t)
-        for d in g.drugs:
-            assert d.name in t, (d, t)
-            assert d.dose_mg is None or _num_in_text(d.dose_mg, t), (d, t)
-            assert d.times_per_day is None or str(d.times_per_day) in t, (d, t)
-        for k in g.culture or []:
-            assert k.organism in t
-            for a in k.antibiogram:
-                assert a.antibiotic in t
-                assert a.mic is None or _num_in_text(a.mic, t), (a, t)
-        for a in g.allergies:
-            assert a in t
-        if g.physician_specialty:
-            assert g.physician_specialty in t
-        if g.prescription_date:
-            assert any(
-                s in t
-                for s in (
-                    g.prescription_date.strftime("%d.%m.%Y"),
-                    g.prescription_date.isoformat(),
-                )
-            )
+        _assert_note_shows(c.gold_reading, c.note_text)
 
 
 def test_gold_none_fields_are_absent_from_note(cases):
@@ -206,7 +235,7 @@ def test_kub_drug_name_resolves_to_requested_ingredient(rule_base):
     resolved_any = 0
     for ingredient in sorted(rule_base.kub_ingredients()):
         for _ in range(6):
-            drawn = kub_drug_name(ingredient, rule_base, rng)
+            drawn = kub_drug_name(ingredient, rule_base, resolver, rng)
             if drawn is None:
                 continue
             name, _strength = drawn
@@ -252,21 +281,18 @@ def _reading(**field) -> Reading:
 @pytest.mark.parametrize("style", list(NoteStyle))
 def test_render_note_hand_built_reading_shows_every_value(style):
     reading = _reading(
-        age=68, sex="K", weight_kg=72.0, pregnancy=True, pregnancy_weeks=12,
+        age=68, sex="K", weight_kg=72.0, pregnancy=True, pregnancy_weeks=29,
         allergies=["penisilin"], creatinine=1.75, creatinine_unit="mg/dL", egfr_stated=31.0,
-        lab=[LabResult(test="ALT", value=45.0, unit="U/L")],
+        lab=[LabResult(test="ALT", value=47.0, unit="U/L")],
         culture=[CultureResult(organism="E. coli", specimen="idrar", antibiogram=[
             AntibiogramResult(antibiotic="Amikacin", result="S", mic=None),
-            AntibiogramResult(antibiotic="Ciprofloxacin", result=None, mic=0.5)])],
+            AntibiogramResult(antibiotic="Ciprofloxacin", result=None, mic=0.25)])],
         diagnosis=["Tip 2 DM"], diagnosis_icd10=["E11"],
-        drugs=[DrugReading(name="Glifor", dose_mg=1000.0, times_per_day=2)],
+        drugs=[DrugReading(name="Glifor", dose_mg=850.0, times_per_day=3)],
         physician_specialty="iç hastalıkları", prescription_date=date(2026, 10, 12),
     )  # fmt: skip
     text = render_note(reading, style, random.Random(3))
-    for part in ("68", "72", "12", "penisilin", "1,75", "ALT", "45", "E. coli", "idrar",
-                 "Amikacin", "Ciprofloxacin", "0,5", "Tip 2 DM", "Glifor", "iç hastalıkları"):  # fmt: skip
-        assert part in text.replace(".", ",") or part in text, (part, text)
-    assert _num_in_text(1000, text), text
+    _assert_note_shows(reading, text)
 
 
 def test_render_note_is_deterministic_for_same_rng_seed():
@@ -278,3 +304,130 @@ def test_render_note_is_deterministic_for_same_rng_seed():
 def test_render_note_empty_reading_writes_no_values():
     text = render_note(_reading(), NoteStyle.UNITLESS, random.Random(1))
     assert not re.search(r"\d", text)
+
+
+def test_max_drugs_above_four_generates_without_error(rule_base):
+    config = GeneratorConfig(max_drugs=6)
+    counts = {
+        len(generate_case(s, config, rule_base).gold_reading.drugs) for s in range(80)
+    }
+    assert max(counts) > 4 and max(counts) <= 6
+
+
+def test_normal_case_never_repeats_an_ingredient(cases, rule_base):
+    resolver = IdentityResolver(rule_base)
+    for c in cases:
+        seen: set[str] = set()
+        for d in c.gold_reading.drugs:
+            ingredients = set(resolver.resolve(d).ingredients) or {d.name.casefold()}
+            assert not ingredients & seen, c.note_text
+            seen |= ingredients
+
+
+def test_stated_egfr_agrees_with_creatinine_and_needs_age_and_sex(cases):
+    checked = 0
+    for c in cases:
+        g = c.gold_reading
+        if g.creatinine is None:
+            continue
+        if g.age is None or g.sex is None:
+            assert g.egfr_stated is None, c.note_text
+        elif g.egfr_stated is not None:
+            mg_dl = creatinine_mg_dl(g.creatinine, g.creatinine_unit)
+            assert g.egfr_stated == round(ckd_epi_2021(mg_dl, g.age, g.sex)), (
+                c.note_text
+            )
+            checked += 1
+    assert checked > 20
+
+
+def test_specialty_fits_patient(cases):
+    child = {"çocuk cerrahisi", "çocuk hastalıkları", "çocuk sağlığı ve hastalıkları"}
+    seen = set()
+    for c in cases:
+        g = c.gold_reading
+        if g.physician_specialty in child:
+            assert g.age is not None and g.age < 18
+        if g.physician_specialty == "kadın hastalıkları ve doğum":
+            assert g.sex == "K"
+        seen.add(g.physician_specialty)
+    assert "kadın hastalıkları ve doğum" in seen
+
+
+def test_list_items_containing_comma_use_another_separator():
+    reading = _reading(
+        diagnosis=["Karaciğer bozuklukları, başka yerde sınıflanmış", "KBY"],
+        diagnosis_icd10=["K77", "N18"],
+        culture=[CultureResult(organism="E. coli", specimen=None, antibiogram=[
+            AntibiogramResult(antibiotic="Sülfametoksazol, trimetoprim", result=None, mic=1.0),
+            AntibiogramResult(antibiotic="Amikacin", result="S", mic=None)])],
+    )  # fmt: skip
+    for style in NoteStyle:
+        text = render_note(reading, style, random.Random(2))
+        assert "bozuklukları, başka yerde sınıflanmış, KBY" not in text
+        assert "trimetoprim MIC 1, Amikacin" not in text
+        assert "KBY" in text and "Amikacin S" in text
+
+
+def test_no_generated_list_is_joined_with_separator_that_appears_in_an_item(cases):
+    for c in cases:
+        g = c.gold_reading
+        lists = [
+            g.diagnosis,
+            g.allergies,
+            [a.antibiotic for k in g.culture or [] for a in k.antibiogram],
+        ]
+        for items in lists:
+            for first, second in itertools.pairwise(items):
+                assert (
+                    f"{first}, {second}" not in c.note_text
+                    or ", " not in first + second
+                )
+
+
+def _covering_specs(atc: str, rule_base) -> list[str]:
+    nodes = {n.no: n for n in rule_base.ek4d.nodes}
+    specs: list[str] = []
+    for link in rule_base.ek4d_atc.links:
+        leaf = nodes.get(link.no)
+        if leaf is None or leaf.star or not any(atc.startswith(o) for o in link.atc):
+            continue
+        disease = nodes.get(leaf.disease) if leaf.disease else None
+        if disease is not None:
+            specs += leaf.icd or disease.icd
+    return specs
+
+
+def _matched_share(config, rule_base) -> float:
+    resolver = IdentityResolver(rule_base)
+    eligible = matched = 0
+    for seed in range(150):
+        g = generate_case(seed, config, rule_base).gold_reading
+        specs = [
+            s
+            for d in g.drugs
+            if (a := resolver.resolve(d).atc)
+            for s in _covering_specs(a, rule_base)
+        ]
+        if specs:
+            eligible += 1
+            matched += any(
+                icd_covers(s, code) for s in specs for code in g.diagnosis_icd10
+            )
+    assert eligible > 20
+    return matched / eligible
+
+
+def test_diagnosis_match_share_one_picks_diagnosis_covering_drug_atc_k105(rule_base):
+    full = _matched_share(GeneratorConfig(diagnosis_match_share=1.0), rule_base)
+    none = _matched_share(GeneratorConfig(diagnosis_match_share=0.0), rule_base)
+    assert full > 0.9 and none < 0.5
+
+
+def test_matched_diagnosis_avoids_star_nodes_k48(rule_base):
+    star_icd = [i for n in rule_base.ek4d.nodes if n.star for i in n.icd]
+    for seed in range(100):
+        g = generate_case(
+            seed, GeneratorConfig(diagnosis_match_share=1.0), rule_base
+        ).gold_reading
+        assert not any(icd_covers(i, c) for i in star_icd for c in g.diagnosis_icd10)
