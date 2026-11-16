@@ -14,11 +14,19 @@ from rxlab.contracts.enums import (
 )
 from rxlab.contracts.kub import Band
 from rxlab.contracts.reading import DrugReading, LabResult, Reading
-from rxlab.contracts.tool_output import Range
+from rxlab.contracts.tool_output import (
+    DrugIdentity,
+    EucastInterpretation,
+    Finding,
+    Range,
+    ToolOutput,
+)
 from rxlab.generator import note_generator as ng
 from rxlab.generator.hard_case import HardCaseType, generate_hard_case
 from rxlab.generator.labeler import (
+    _antibiogram,
     _approx,
+    _Context,
     _max_dose,
     decision_target,
     label_case,
@@ -129,6 +137,7 @@ def test_dose_limit_text_requires_single_intersecting_dose_limit_band():
     assert _max_dose([low, mid, high], None, Range(lower=31, upper=40)) == 1000
     assert _max_dose([low, mid, high], None, Range(lower=40, upper=50)) is None
     assert _max_dose([low, mid, high], None, Range(lower=5, upper=20)) is None
+    assert _max_dose([low, mid, high], None, Range(lower=25, upper=40)) is None
     assert _max_dose([], 3000, None) == 3000
 
 
@@ -256,3 +265,23 @@ def test_missing_field_table_covers_every_name_the_tools_emit(many):
     names |= {n for group in _RENAL_RELATED_MISSING.values() for n in group}
     names |= {m for c in many for f in c.tool_output.findings for m in f.missing_fields}
     assert names <= set(mb.MISSING_FIELD_TR)
+
+
+def test_antibiogram_sentence_with_narrower_susceptible_has_no_rationale_separator():
+    interpretation = EucastInterpretation(
+        organism="E. coli", antibiotic="meropenem", category="S", source="culture",
+        mic=None, s_max=None, r_above=None, narrower_susceptible=["sefuroksim", "ampisilin"],
+    )  # fmt: skip
+    tool_output = ToolOutput(
+        drugs=[DrugIdentity(read_name="Meronem", active_ingredient="meropenem", atc="J01DH02", daily_dose_mg=None)],
+        renal={"creatinine_mg_dl": None, "egfr": None, "crcl": None},
+        lab_flags=[], scores=[], findings=[], conflicts=[],
+        eucast_interpretations=[interpretation], rule_versions=[],
+    )  # fmt: skip
+    finding = Finding(
+        check=CheckType.ANTIBIOGRAM, drugs=["Meronem"], rule="E. coli: meropenem S (culture)",
+        source="x", action_set=[FindingAction.WARN], missing_fields=[],
+    )  # fmt: skip
+    text = _antibiogram(finding, _Context(None, tool_output, None))
+    assert "daha dar spektrumlu sefuroksim, ampisilin duyarlı" in text
+    assert ";" not in text

@@ -78,19 +78,20 @@ def _drugs(finding: Finding) -> str:
 def _max_dose(
     bands: list[Band], normal_max: float | None, measure: Range | None
 ) -> float | None:
-    """Böbrek ölçü aralığıyla kesişen tek DOSE_LIMIT bandının azami dozu; belirsizse None."""
+    """Böbrek ölçü aralığının tek bir banda düştüğü ve o bandın DOSE_LIMIT olduğu durumda azami doz; belirsizse None."""
     if not bands:
         return normal_max
     if measure is None:
         return None
-    limits = [
-        b.max_mg_per_day
+    hit = [
+        b
         for b in bands
-        if b.action is FindingAction.DOSE_LIMIT
-        and (b.lower is None or b.lower <= measure.upper)
+        if (b.lower is None or b.lower <= measure.upper)
         and (b.upper is None or measure.lower < b.upper)
     ]
-    return limits[0] if len(limits) == 1 else None
+    if len(hit) != 1 or hit[0].action is not FindingAction.DOSE_LIMIT:
+        return None  # DOSE_LIMIT dışı bantla kesişen aralıkta azami doz belirsizdir
+    return hit[0].max_mg_per_day
 
 
 def _renal_measure(rule_measure, tool_output: ToolOutput) -> tuple[str, Range | None]:
@@ -126,6 +127,7 @@ def _renal(f: Finding, ctx) -> str:
 
 def _lab(f: Finding, ctx) -> str:
     # Why: Finding.value araçta "<kod> <değer> <birim>" biçiminde yazılır (rule_checks)
+    # Why: rule_checks Finding.value'yu "<kod> <değer> <birim>" yazar; o biçime bağlı
     code, value, unit = re.fullmatch(r"(\S+) (\S+) (.+)", f.value).groups()
     return f"{code} {_num(float(value))} {unit}, {_drugs(f)} için KÜB lab kuralı"
 
@@ -137,6 +139,7 @@ def _pregnancy(f: Finding, ctx) -> str:
 
 
 def _allergy(f: Finding, ctx) -> str:
+    # Why: rule_checks kuralı "alerji: <ad> (...)" yazar; alerjen adı yapısal alanda yok
     allergen = re.match(r"alerji(?: metni tanınmadı)?: (.*?)(?: \(.*\))?$", f.rule)[1]
     drug = _drugs(f)
     if f.action_set == [FindingAction.RULE_MISSING]:
@@ -176,11 +179,13 @@ def _ek4e(f: Finding, ctx) -> str:
 
 
 def _risk_score(f: Finding, ctx) -> str:
+    # Why: score_engine Finding.value'yu "<skor adı> <sayı ya da aralık>" yazar
     name, number = f.value.rsplit(" ", 1)
     return f"{name} skoru {number}"
 
 
 def _antibiogram(f: Finding, ctx) -> str:
+    # Why: antibiogram_engine kuralı "<etken>: <ilaç> ..." yazar; etken adı yapısal alanda yok
     organism = f.rule.split(": ", 1)[0]
     read_name = f.drugs[0]
     identity = next(d for d in ctx.tool_output.drugs if d.read_name == read_name)
@@ -199,7 +204,7 @@ def _antibiogram(f: Finding, ctx) -> str:
     text = f"{organism} için {drug} kültür sonucu {interpretation.category}"
     if interpretation.narrower_susceptible:
         narrow = ", ".join(interpretation.narrower_susceptible)
-        text += f"; daha dar spektrumlu {narrow} duyarlı"
+        text += f", daha dar spektrumlu {narrow} duyarlı"  # Why: "; " gerekçe ayracıdır
     return text
 
 
@@ -250,6 +255,7 @@ def _short_source(f: Finding) -> str:
         case CheckType.ALLERGY:
             return _kub_source(f) if "KÜB" in f.source else "Alerji kaydı"
         case CheckType.EK4D:
+            # Why: rule_checks kuralı "EK-4/D yaprak a, b" yazar
             leaves = re.search(r"yaprak (.+)", f.rule)[1].split(", ")
             return "SUT EK-4/D" + (f" {', '.join(leaves)}" if len(leaves) <= 2 else "")
         case CheckType.EK4E:
@@ -259,6 +265,7 @@ def _short_source(f: Finding) -> str:
         case CheckType.RISK_SCORE:
             return "ESC 2024" if "ESC 2024" in f.source else "ESC 2020"
         case CheckType.DUPLICATE_THERAPY:
+            # Why: rule_checks kuralı "ATC <kod> tekrarı" yazar
             return f"ATC {re.search(r'ATC (\S+)', f.rule)[1]}"
         case CheckType.IDENTITY:
             return "İlaç kimliği"
