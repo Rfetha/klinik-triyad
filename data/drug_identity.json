@@ -9,7 +9,7 @@
   "drug_ilaclardb_raw.json": "2026-10-12",
   "drug_ingredient_correction_approved.json": "2026-11-14",
   "drug_kub_mismatch_approved.json": "2026-11-14",
-  "drug_consistency_audit.json": "2026-11-15"
+  "drug_consistency_audit.json": "2026-11-16"
  },
  "approval_date": "2026-11-14",
  "products": [
@@ -1630,7 +1630,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N03AE01",
-   "approved": null,
+   "approved": {
+    "name": "RIVOTRIL 2,5 MG 1 ML DAMLA",
+    "ingredients": [
+     "klonazepam"
+    ],
+    "atc": "N03AE01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB klonazepam_205b9bfc77d0f3ec.txt: \"Etkin madde: Klonazepam 2 mg\"; kullanıcı onayı 2026-11-16; not: 2 KÜB dosyası eşleşti: klonazepam_205b9bfc77d0f3ec.txt, klonazepam_450557bbda800dd2.txt",
+    "decision_ref": "K100"
+   },
    "atc": "N03AE01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -1642,7 +1652,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "clonazepam",
+    "titck_ingredient": [
+     "KLONAZEPAM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -15056,7 +15075,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "L04AD02",
-   "approved": null,
+   "approved": {
+    "name": "ADVAGRAF 0,5 MG 50 UZATILMIS SALIMLI 50 SERT KAPSUL",
+    "ingredients": [
+     "takrolimus"
+    ],
+    "atc": "L04AD02",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB takroli-mus-monohi-drat_6a49e0822ebf64df.txt: \"Etkin madde: Takrolimus 3 mg (monohidrat halinde)\"; kullanıcı onayı 2026-11-16; not: KÜB ADVAGRAF 3 mg; ürün 0,5 MG (kuvvet farkı); KÜB 'monohidrat halinde' belirtir, etken adı takrolimus",
+    "decision_ref": "K100"
+   },
    "atc": "L04AD02",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -15068,7 +15097,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "tacrolimus",
+    "titck_ingredient": [
+     "TAKROLIMUS MONOHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -32806,7 +32844,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01FA10",
-   "approved": null,
+   "approved": {
+    "name": "AZITRO 5 ML 200 MG 15 ML SUSPANSIYON",
+    "ingredients": [
+     "azitromisin dihidrat"
+    ],
+    "atc": "J01FA10",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB azi-tromi-si-n-di-hi-drat_6fc8464b9f7c3404.txt: \"Etkin madde: Azitromisin dihidrat 262,016 mg (250 mg azitromisine eşdeğer)\"; kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): AZİTRO 250 MG FİLM KAPLI TABLET | AZİTRO 500 MG FİLM KAPLI TABLET; 2 KÜB dosyası eşleşti: azi-tromi-si-n-di-hi-drat_6fc8464b9f7c3404.txt, azi-tromi-si-n-di-hi-drat_eb8874bd77719835.txt",
+    "decision_ref": "K100"
+   },
    "atc": "J01FA10",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -32818,7 +32866,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -32839,7 +32896,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01FA10",
-   "approved": null,
+   "approved": {
+    "name": "AZITRO 5 ML 200 MG 30 ML SUSPANSIYON",
+    "ingredients": [
+     "azitromisin dihidrat"
+    ],
+    "atc": "J01FA10",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB azi-tromi-si-n-di-hi-drat_6fc8464b9f7c3404.txt: \"Etkin madde: Azitromisin dihidrat 262,016 mg (250 mg azitromisine eşdeğer)\"; kullanıcı onayı 2026-11-16; not: KÜB AZİTRO 250 mg film kaplı tablet; ürün 200 MG/5 ML süspansiyon (form ve kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "J01FA10",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -32851,7 +32918,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -33206,7 +33282,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01FA10",
-   "approved": null,
+   "approved": {
+    "name": "AZRO 5 ML 200 MG 15 ML SUSPANSIYON",
+    "ingredients": [
+     "azitromisin dihidrat"
+    ],
+    "atc": "J01FA10",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB azi-tromi-si-n-di-hi-drat_4fe836aed42e590f.txt: \"Etkin madde: Azitromisin dihidrat 554,60 mg (500 mg azitromisine eşdeğer)\"; kullanıcı onayı 2026-11-16; not: KÜB AZRO 500 mg film kaplı tablet; ürün 200 MG/5 ML süspansiyon (form ve kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "J01FA10",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -33218,7 +33304,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -33239,7 +33334,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01FA10",
-   "approved": null,
+   "approved": {
+    "name": "AZRO 5 ML 200 MG 30 ML SUSPANSIYON",
+    "ingredients": [
+     "azitromisin dihidrat"
+    ],
+    "atc": "J01FA10",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB azi-tromi-si-n-di-hi-drat_4fe836aed42e590f.txt: \"Etkin madde: Azitromisin dihidrat 554,60 mg (500 mg azitromisine eşdeğer)\"; kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): AZRO 500 MG FİLM KAPLI TABLET",
+    "decision_ref": "K100"
+   },
    "atc": "J01FA10",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -33251,7 +33356,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -44065,7 +44179,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D11AX01",
-   "approved": null,
+   "approved": {
+    "name": "BIOXININ FORTE %5 DERI SPREYI 60 ML",
+    "ingredients": [
+     "minoksidil"
+    ],
+    "atc": "D11AX01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"MINOKSIDIL\" (kayıt adı: BIOXININ %5 FORTE DERI SPREYI); kullanıcı onayı 2026-11-16; not: katalog adı ürün adından biçim farklı (marka_form eşlemesi); kuvvet/form katalog kaydıyla elle karşılaştırılmalı",
+    "decision_ref": "K100"
+   },
    "atc": "D11AX01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -44077,7 +44201,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "minoxidil",
+    "titck_ingredient": [
+     "MINOKSIDIL"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -51866,7 +51999,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "C01CA03",
-   "approved": null,
+   "approved": {
+    "name": "CARDENOR 4 MG/4 ML IV INFUZYON ICIN KONSANTRE COZELTI ICEREN 10 AMPUL",
+    "ingredients": [
+     "norepinefrin tartarat"
+    ],
+    "atc": "C01CA03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB norepinefrin-tartarat_01f2045c31bf3a08.txt: \"Etkin madde: 25 mL çözelti içeren bir flakon 50 mg norepinefrin tartarat (25 mg norepinefrin baza eĢdeğer) içerir.\"; kullanıcı onayı 2026-11-16; not: 2 KÜB dosyası eşleşti: norepinefrin-tartarat_01f2045c31bf3a08.txt, norepinefrin-tartarat_7c60fa30e353f166.txt",
+    "decision_ref": "K100"
+   },
    "atc": "C01CA03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -51878,7 +52021,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "norepinephrine",
+    "titck_ingredient": [
+     "NOREPINEFRIN TARTARAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -66090,7 +66242,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "G03XA01",
-   "approved": null,
+   "approved": {
+    "name": "DANASIN 100 MG 100 KAPSUL",
+    "ingredients": [
+     "danazol"
+    ],
+    "atc": "G03XA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB danazol_c651678f502f307d.txt: \"Etkin madde: Danazol 100.000 mg\"; kullanıcı onayı 2026-11-16; not: 2 KÜB dosyası eşleşti: danazol_c651678f502f307d.txt, danazol_c89dd7e1fcb7a924.txt",
+    "decision_ref": "K100"
+   },
    "atc": "G03XA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -66102,7 +66264,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "danazol",
+    "titck_ingredient": [
+     "DANAZOL"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -77225,7 +77396,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "C08DB01",
-   "approved": null,
+   "approved": {
+    "name": "DILTIZEM 25 MG 1 FLAKON",
+    "ingredients": [
+     "diltiazem hidroklorür"
+    ],
+    "atc": "C08DB01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB di-lti-azem-hi-droklor-r_17ea2d3bbe561eab.txt: \"Etkin madde: Diltiazem hidroklorür 240 mg\"; kullanıcı onayı 2026-11-16; not: ürün 25 mg flakon, KÜB 240 mg (tablet kuvveti): kuvvet ve form farkı",
+    "decision_ref": "K100"
+   },
    "atc": "C08DB01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -77237,7 +77418,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "diltiazem",
+    "titck_ingredient": [
+     "DİLTİAZEM HİDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -82091,7 +82281,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "S01GX09",
-   "approved": null,
+   "approved": {
+    "name": "DUPATIN %0,2 STERIL OFTALMIK COZELTI (2,5 ML)",
+    "ingredients": [
+     "olopatadin hidroklorür"
+    ],
+    "atc": "S01GX09",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB olopatadi-n-hi-droklor-r_872c629fb79b2b1d.txt: \"Etkin madde: Olopatadin hidroklorür 1.11 mg (1.0 mg olopatadin’e eşdeğer)\"; kullanıcı onayı 2026-11-16; not: kuvvet/form notu: KÜB 1.11 mg (1.0 mg olopatadin eşdeğeri); ürün %0,2 göz çözeltisi (2,5 ML) farklı kuvvet olabilir",
+    "decision_ref": "K100"
+   },
    "atc": "S01GX09",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -82103,7 +82303,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "olopatadine",
+    "titck_ingredient": [
+     "OLOPATADİN HİDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -87660,7 +87869,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "M01AB01",
-   "approved": null,
+   "approved": {
+    "name": "ENDOL 100 MG 10 SUPOZITUAR",
+    "ingredients": [
+     "indometazin"
+    ],
+    "atc": "M01AB01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB i-ndometazi-n_75bbd482ce0c009a.txt: \"Etkin madde: Đndometazin 100 mg\"; kullanıcı onayı 2026-11-16; not: KÜB yazımı 'Đndometazin' (kodlama artığı, İ yerine Đ); kuvvet 100 mg aynı",
+    "decision_ref": "K100"
+   },
    "atc": "M01AB01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -87672,7 +87891,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "indometacin",
+    "titck_ingredient": [
+     "İNDOMETAZİN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -92722,7 +92950,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "EUTHYROX 125 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_05ac0f9508556a71.txt: \"Etkin madde: Levotiroksin sodyum .............100 mcg\"; kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB 100 mcg, ürün 125 MCG",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -92734,7 +92972,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -92807,7 +93054,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "EUTHYROX 25 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_05ac0f9508556a71.txt: \"Etkin madde: Levotiroksin sodyum .............100 mcg\"; kullanıcı onayı 2026-11-16; not: ürün 25 mcg, KÜB 100 mcg: kuvvet farkı",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -92819,7 +93076,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -92840,7 +93106,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "EUTHYROX 50 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_05ac0f9508556a71.txt: \"Etkin madde: Levotiroksin sodyum .............100 mcg\"; kullanıcı onayı 2026-11-16; not: 8 KÜB dosyası eşleşti: levotiroksin-sodyum_05ac0f9508556a71.txt, levotiroksin-sodyum_1f531cbd617de785.txt, levotiroksin-sodyum_3cf447c96b65ab1f.txt, levotiroksin-sodyum_95991153101ff0e1.txt, levotiroksin-sodyum_9d51ecf6261d4660.txt, levotiroksin-sodyum_abbee01107abb274.txt, levotiroksin-sodyum_f7ae080a13e81aa2.txt, levotiroksin-sodyum_fca0ab5c2badea91.txt",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -92852,7 +93128,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -92873,7 +93158,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "EUTHYROX 75 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_05ac0f9508556a71.txt: \"Etkin madde: Levotiroksin sodyum .............100 mcg\"; kullanıcı onayı 2026-11-16; not: KÜB EUTHYROX 100 mcg; ürün 75 MCG (kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -92885,7 +93180,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -96055,7 +96359,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "C10AX09",
-   "approved": null,
+   "approved": {
+    "name": "EZETEC 10 MG 28 TABLET",
+    "ingredients": [
+     "ezetimib"
+    ],
+    "atc": "C10AX09",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"EZETIMIB\" (kayıt adı: EZETEC 10 MG TABLET); kullanıcı onayı 2026-11-16",
+    "decision_ref": "K100"
+   },
    "atc": "C10AX09",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -96067,7 +96381,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "ezetimibe",
+    "titck_ingredient": [
+     "EZETIMIB"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -96079,7 +96402,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "C10AX09",
-   "approved": null,
+   "approved": {
+    "name": "EZETEC 10 MG 84 TABLET",
+    "ingredients": [
+     "ezetimib"
+    ],
+    "atc": "C10AX09",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"EZETIMIB\" (kayıt adı: EZETEC 10 MG TABLET); kullanıcı onayı 2026-11-16",
+    "decision_ref": "K100"
+   },
    "atc": "C10AX09",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -96091,7 +96424,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "ezetimibe",
+    "titck_ingredient": [
+     "EZETIMIB"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -98501,7 +98843,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "V03AC02",
-   "approved": null,
+   "approved": {
+    "name": "FERRIPROX 100 MG/ML 500 ML SURUP",
+    "ingredients": [
+     "deferipron"
+    ],
+    "atc": "V03AC02",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB deferi-pron_815319ee13e1ca80.txt: \"Etkin madde: Her bir tablet 500 mg deferipron içerir.\"; kullanıcı onayı 2026-11-16; not: ürün surup 100 mg/ml, KÜB tablet 500 mg: form ve kuvvet farkı",
+    "decision_ref": "K100"
+   },
    "atc": "V03AC02",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -98513,7 +98865,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "deferiprone",
+    "titck_ingredient": [
+     "DEFERİPRON"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -110092,7 +110453,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01GB03",
-   "approved": null,
+   "approved": {
+    "name": "GENTA 120 MG 1 AMPUL",
+    "ingredients": [
+     "gentamisin"
+    ],
+    "atc": "J01GB03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"GENTAMISIN\" (kayıt adı: GENTA 80MG AMPUL); kullanıcı onayı 2026-11-16; not: katalog adı GENTA 80MG AMPUL, ürün 120 MG: kuvvet farkı",
+    "decision_ref": "K100"
+   },
    "atc": "J01GB03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -110104,7 +110475,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -110116,7 +110496,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01GB03",
-   "approved": null,
+   "approved": {
+    "name": "GENTA 160 MG 1 AMPUL",
+    "ingredients": [
+     "gentamisin"
+    ],
+    "atc": "J01GB03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"GENTAMISIN\" (kayıt adı: GENTA 80MG AMPUL); kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): GENTA 80MG AMPUL",
+    "decision_ref": "K100"
+   },
    "atc": "J01GB03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -110128,7 +110518,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -110140,7 +110539,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01GB03",
-   "approved": null,
+   "approved": {
+    "name": "GENTA 20 MG 1 AMPUL",
+    "ingredients": [
+     "gentamisin"
+    ],
+    "atc": "J01GB03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"GENTAMISIN\" (kayıt adı: GENTA 80MG AMPUL); kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): GENTA 80MG AMPUL",
+    "decision_ref": "K100"
+   },
    "atc": "J01GB03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -110152,7 +110561,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -110164,7 +110582,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01GB03",
-   "approved": null,
+   "approved": {
+    "name": "GENTA 40 MG 1 AMPUL",
+    "ingredients": [
+     "gentamisin"
+    ],
+    "atc": "J01GB03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"GENTAMISIN\" (kayıt adı: GENTA 80MG AMPUL); kullanıcı onayı 2026-11-16; not: Katalogda GENTA 40 mg yok; 80/120/160 mg ampul kardeşleri aynı etkeni taşıyor (marka_form eşleşmesi, kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "J01GB03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -110176,7 +110604,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -110188,7 +110625,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01GB03",
-   "approved": null,
+   "approved": {
+    "name": "GENTA 80 MG 1 AMPUL",
+    "ingredients": [
+     "gentamisin"
+    ],
+    "atc": "J01GB03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"GENTAMISIN\" (kayıt adı: GENTA 80MG AMPUL); kullanıcı onayı 2026-11-16; not: katalog adı ürün adından biçim farklı (marka_form eşlemesi); kuvvet/form katalog kaydıyla elle karşılaştırılmalı",
+    "decision_ref": "K100"
+   },
    "atc": "J01GB03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -110200,7 +110647,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -110290,7 +110746,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01GB03",
-   "approved": null,
+   "approved": {
+    "name": "GENTHAVER 80 MG 1 AMPUL",
+    "ingredients": [
+     "gentamisin sülfat"
+    ],
+    "atc": "J01GB03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"GENTAMİSİN SÜLFAT\" (kayıt adı: GENTHAVER 40 MG/1 ML AMPUL); kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): GENTHAVER 40 MG/1 ML AMPUL",
+    "decision_ref": "K100"
+   },
    "atc": "J01GB03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -110302,7 +110768,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMİSİN SÜLFAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -126213,7 +126688,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "C01DA14",
-   "approved": null,
+   "approved": {
+    "name": "ISORAT 40 MG 20 TABLET",
+    "ingredients": [
+     "isosorbid-5-mononitrat"
+    ],
+    "atc": "C01DA14",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB i-sosorbi-t-5-mononi-trat_654558bb57187754.txt: \"Etkin madde: İsosorbid-5- mononitrat 20.0 mg (22,0)* *Etkin Madde %10 Laktoz içerir.\"; kullanıcı onayı 2026-11-16; not: ürün 40 mg, KÜB 20 mg: kuvvet farkı",
+    "decision_ref": "K100"
+   },
    "atc": "C01DA14",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -126225,7 +126710,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "isosorbide mononitrate",
+    "titck_ingredient": [
+     "İSOSORBİT-5-MONONİTRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -135929,7 +136423,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "P02CC01",
-   "approved": null,
+   "approved": {
+    "name": "KONTIL 250 MG 6 TABLET",
+    "ingredients": [
+     "pirantel pomoat"
+    ],
+    "atc": "P02CC01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"PIRANTEL POMOAT\" (kayıt adı: KONTIL 250 MG / 5 ML SÜSPANSIYON); kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): KONTIL 250 MG / 5 ML SÜSPANSIYON",
+    "decision_ref": "K100"
+   },
    "atc": "P02CC01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -135941,7 +136445,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pyrantel",
+    "titck_ingredient": [
+     "PIRANTEL POMOAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -142031,7 +142544,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "LEVOTIRON 125 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_4830e3e8e944c1fe.txt: \"Etkin madde: Levotiroksin sodyum 100 mcg\"; kullanıcı onayı 2026-11-16; not: 8 KÜB dosyası eşleşti: levotiroksin-sodyum_4830e3e8e944c1fe.txt, levotiroksin-sodyum_5bb98bc955b32ea2.txt, levotiroksin-sodyum_5e3c9b5d34c9e496.txt, levotiroksin-sodyum_8161c77d958a7531.txt, levotiroksin-sodyum_836a758f8f4119e7.txt, levotiroksin-sodyum_92eb92b33a8d7838.txt, levotiroksin-sodyum_edbe112677ec2083.txt, levotiroksin-sodyum_f0147f445e92f61a.txt",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -142043,7 +142566,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -142116,7 +142648,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "LEVOTIRON 175 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_4830e3e8e944c1fe.txt: \"Etkin madde: Levotiroksin sodyum 100 mcg\"; kullanıcı onayı 2026-11-16; not: KÜB LEVOTİRON 100 mcg; ürün 175 MCG (kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -142128,7 +142670,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -142201,7 +142752,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "LEVOTIRON 25 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_4830e3e8e944c1fe.txt: \"Etkin madde: Levotiroksin sodyum 100 mcg\"; kullanıcı onayı 2026-11-16; not: KÜB LEVOTİRON 100 mcg; ürün 25 MCG (kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -142213,7 +142774,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -142234,7 +142804,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "LEVOTIRON 50 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_4830e3e8e944c1fe.txt: \"Etkin madde: Levotiroksin sodyum 100 mcg\"; kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB 100 mcg, ürün 50 MCG (marka kardeşi KÜB'ü)",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -142246,7 +142826,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -142267,7 +142856,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "H03AA01",
-   "approved": null,
+   "approved": {
+    "name": "LEVOTIRON 75 MCG 50 TABLET",
+    "ingredients": [
+     "levotiroksin sodyum"
+    ],
+    "atc": "H03AA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB levotiroksin-sodyum_4830e3e8e944c1fe.txt: \"Etkin madde: Levotiroksin sodyum 100 mcg\"; kullanıcı onayı 2026-11-16; not: ürün 75 mcg, KÜB 100 mcg: kuvvet farkı",
+    "decision_ref": "K100"
+   },
    "atc": "H03AA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -142279,7 +142878,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -147144,7 +147752,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N02BF02",
-   "approved": null,
+   "approved": {
+    "name": "LYRICA 225 MG 56 KAPSUL",
+    "ingredients": [
+     "pregabalin"
+    ],
+    "atc": "N02BF02",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB pregabali-n_c67c97d746118f10.txt: \"Etkin madde: Pregabalin 300 mg\"; kullanıcı onayı 2026-11-16; not: ürün 225 mg, KÜB 300 mg: kuvvet farkı",
+    "decision_ref": "K100"
+   },
    "atc": "N02BF02",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -147156,7 +147774,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pregabalin",
+    "titck_ingredient": [
+     "PREGABALIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -147281,7 +147908,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N02BF02",
-   "approved": null,
+   "approved": {
+    "name": "LYRICA 75 MG 14 KAPSUL",
+    "ingredients": [
+     "pregabalin"
+    ],
+    "atc": "N02BF02",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB pregabali-n_c67c97d746118f10.txt: \"Etkin madde: Pregabalin 300 mg\"; kullanıcı onayı 2026-11-16; not: kuvvet farkı: KÜB 300 mg, ürün 75 MG",
+    "decision_ref": "K100"
+   },
    "atc": "N02BF02",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -147293,7 +147930,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pregabalin",
+    "titck_ingredient": [
+     "PREGABALIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -147314,7 +147960,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N02BF02",
-   "approved": null,
+   "approved": {
+    "name": "LYRICA 75 MG 42 KAPSUL",
+    "ingredients": [
+     "pregabalin"
+    ],
+    "atc": "N02BF02",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB pregabali-n_c67c97d746118f10.txt: \"Etkin madde: Pregabalin 300 mg\"; kullanıcı onayı 2026-11-16; not: KÜB LYRICA 300 mg; ürün 75 MG (kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "N02BF02",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -147326,7 +147982,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pregabalin",
+    "titck_ingredient": [
+     "PREGABALIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -151079,7 +151744,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "M01AC06",
-   "approved": null,
+   "approved": {
+    "name": "MELOX 15MG/1,5ML 3 AMPUL",
+    "ingredients": [
+     "meloksikam"
+    ],
+    "atc": "M01AC06",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB meloksi-kam_87e512ba37789748.txt: \"Etkin madde: Her bir tablet 7,5 mg meloksikam içerir.\"; kullanıcı onayı 2026-11-16; not: FORM FARKI: KÜB tablet 7,5 mg; ürün 15 MG/1,5 ML AMPUL (enjeksiyon). Etken adı aynı, K93 emsali: gerekçede not",
+    "decision_ref": "K100"
+   },
    "atc": "M01AC06",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -151091,7 +151766,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "meloxicam",
+    "titck_ingredient": [
+     "MELOKSİKAM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -153471,7 +154155,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N06DX01",
-   "approved": null,
+   "approved": {
+    "name": "MEXIA TEDAVIYE BASLAMA PAKETI 28 TABLET",
+    "ingredients": [
+     "memantin hidroklorür"
+    ],
+    "atc": "N06DX01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB memanti-n-hcl_f7c294fd626dd078.txt: \"Etkin madde: MEXİA 5 mg + 10 mg + 15 mg + 20 mg tedaviye başlama paketi içeriğinde bulunan, MEXİA 5 mg film tablet, 4,155 mg memantine eşdeğer 5 mg memantin HCl içerir. MEXİA 10 mg film tablet, 8,31 mg memantine eşdeğer 10 mg memantin HCl içerir. MEXİA 15 mg film tablet, 12,465 mg memantine eşdeğer 15 mg memantin HCl içerir. MEXİA 20 mg film tablet, 16,62 mg memantine eşdeğer 20 mg memantin HCl içerir.\"; kullanıcı onayı 2026-11-16; not: başlangıç paketi; KÜB dört kuvveti (5/10/15/20 mg) sayar, etken aynı",
+    "decision_ref": "K100"
+   },
    "atc": "N06DX01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -153483,7 +154177,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "memantine",
+    "titck_ingredient": [
+     "MEMANTİN HCL"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -171085,7 +171788,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "C08CA06",
-   "approved": null,
+   "approved": {
+    "name": "NIMOTOP 0,2 MG 1 FLAKON",
+    "ingredients": [
+     "nimodipin"
+    ],
+    "atc": "C08CA06",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB nimodipin_e2cbebcaf51c2776.txt: \"Etkin madde: 30 mg nimodipin\"; kullanıcı onayı 2026-11-16; not: KÜB NİMOTOP 30 mg film kaplı tablet; ürün 0,2 MG flakon (form ve kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "C08CA06",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -171097,7 +171810,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "nimodipine",
+    "titck_ingredient": [
+     "NIMODIPIN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -176384,7 +177106,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "S01GX09",
-   "approved": null,
+   "approved": {
+    "name": "OLADIN %0,1 5 ML GOZ DAMLASI",
+    "ingredients": [
+     "olopatadin hidroklorür"
+    ],
+    "atc": "S01GX09",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"OLOPATADİN HİDROKLORÜR\" (kayıt adı: OLADİN % 0.1 GÖZ DAMLASI); kullanıcı onayı 2026-11-16; not: katalog adı ürün adından biçim farklı (marka_form eşlemesi); kuvvet/form katalog kaydıyla elle karşılaştırılmalı",
+    "decision_ref": "K100"
+   },
    "atc": "S01GX09",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -176396,7 +177128,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "olopatadine",
+    "titck_ingredient": [
+     "OLOPATADİN HİDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -191377,7 +192118,22 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "B05D",
-   "approved": null,
+   "approved": {
+    "name": "PHYSIONEAL 40 %2.27 CLEARFLEX PERITON DIYALIZ COZELTISI 5000 ML",
+    "ingredients": [
+     "glukoz monohidrat",
+     "kalsiyum klorür dihidrat",
+     "magnezyum klorür heksahidrat",
+     "sodyum klorür",
+     "sodyum bikarbonat",
+     "sodyum (S)-laktat"
+    ],
+    "atc": "B05D",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB glukoz-monohi-drat-kalsi-yum-k_588fe171039e6be3.txt: \"Etkin madde: Karışım öncesi Her 1000 mL elektrolit çözeltisi (büyük bölme ″A″): Glukoz monohidrat (51,5 g glukoza eşdeğer) Kalsiyum klorür dihidrat Magnezyum klorür heksahidrat 56,6 g 0,245 g 0,068 g Her 1000 mL tampon çözelti (küçük bölme ″B″): Sodyum klorür Sodyum bikarbonat Sodyum (S)-laktat çözeltisi 19,95 g 9,29 g 6,73 g Karışım sonrası Her 1000 mL çözelti: Glukoz monohidrat (38,6 g glukoza eşdeğer) Sodyum klorür Kalsiyum klorür dihidrat Magnezyum klorür heksahidrat Sodyum bikarbonat Sodyum (S)-laktat 42,5 g 5,38 g 0,184 g 0,051 g 2,10 g 1,68 g Karışım sonrası oluşan 1 litre çözelti 750 ml çözelti A ve 250 ml çözelti B içerir. Karışım sonrası oluşan çözeltinin bileşimi Glukoz (C6H12O6) : 214 mmol/L Sodyum (Na+) : 132 mmol/L (132 mEq/L) Kalsiyum (Ca++) : 1,25 mmol/L (2,5 mEq/L) Magnezyum (Mg++) : 0,25 mmol/L (0,5 mEq/L) Klorür (Cl-) : 95 mmol/L (95 mEq/L) Bikarbonat (HCO3-) : 25 mmol/L (25 mEq/L) Laktat (C3H5O3-) : 15 mmol/L (15 mEq/L) Preparatın ticari adındaki \"40\", çözeltinin tamponlama kapasitesini ifade eder (15 mmol/L laktat + 25 mmol/L bikarbonat = 40 mmol/L).\"; kullanıcı onayı 2026-11-16; not: çok bölmeli çözelti; etkenler KÜB alıntısından çıkarıldı (K94 PHYSIONEAL kayıtlarıyla aynı)",
+    "decision_ref": "K100"
+   },
    "atc": "B05D",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -191389,7 +192145,14 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "not_audited",
+    "reason": "atc_not_7_chars",
+    "evidence": "none",
+    "who_name": "",
+    "titck_ingredient": [],
+    "titck_step": ""
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -200218,7 +200981,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "B05XA01",
-   "approved": null,
+   "approved": {
+    "name": "POTASYUM KLORUR %22.5 10 ML 10 AMPUL",
+    "ingredients": [
+     "potasyum klorür"
+    ],
+    "atc": "B05XA01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB potasyum-klor-r_35783ae68b476c2e.txt: \"Etkin madde: Bir ampul; 0,75 g (10 mEq) potasyum klorür içerir.\"; kullanıcı onayı 2026-11-16; not: 2 KÜB dosyası eşleşti: potasyum-klor-r_35783ae68b476c2e.txt, potasyum-klor-r_63492d4230893cad.txt",
+    "decision_ref": "K100"
+   },
    "atc": "B05XA01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -200230,7 +201003,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "potassium chloride",
+    "titck_ingredient": [
+     "POTASYUM KLORÜR"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -203108,7 +203890,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "M01AE03",
-   "approved": null,
+   "approved": {
+    "name": "PROFENID 1 MG/ML 150 ML SURUP",
+    "ingredients": [
+     "ketoprofen"
+    ],
+    "atc": "M01AE03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB ketoprofen_040164e80771dfad.txt: \"Etkin madde: Her 1 gram jelde 25 mg ketoprofen bulunur.\"; kullanıcı onayı 2026-11-16; not: KÜB PROFENİD %2,5 jel; ürün 1 MG/ML 150 ML şurup (form farkı, topikal jel KÜB'ü)",
+    "decision_ref": "K100"
+   },
    "atc": "M01AE03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -203120,7 +203912,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "ketoprofen",
+    "titck_ingredient": [
+     "KETOPROFEN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -205547,7 +206348,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D07AD01",
-   "approved": null,
+   "approved": {
+    "name": "PSOVATE 25 ML LOSYON",
+    "ingredients": [
+     "klobetazol"
+    ],
+    "atc": "D07AD01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB klobetazol-17-propiyonat_fa87be1ff7b3d370.txt: \"Etk൴n madde: % 0.05 a/a klobetazol 17-prop൴yonat ൴çer൴r.\"; kullanıcı onayı 2026-11-16; not: KÜB metninde karakter bozulması (Etk൴n, prop൴yonat); taslak etken bozuk karakter düzeltilerek yazıldı, KÜB %0,05 losyon",
+    "decision_ref": "K100"
+   },
    "atc": "D07AD01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -205559,7 +206370,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "clobetasol",
+    "titck_ingredient": [
+     "KLOBETAZOL 17-PROPIYONAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -221534,7 +222354,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01DD01",
-   "approved": null,
+   "approved": {
+    "name": "SEFOTAK 0.5 G/2 ML IM/IV ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ VE COZUCU",
+    "ingredients": [
+     "sefotaksim sodyum"
+    ],
+    "atc": "J01DD01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB sefotaksi-m-sodyum_024a194bf0a0823e.txt: \"Etkin madde: Sefotaksim sodyum 1,114 g (1 g sefotaksime eşdeğer)\"; kullanıcı onayı 2026-11-16; not: 2 KÜB dosyası eşleşti: sefotaksi-m-sodyum_024a194bf0a0823e.txt, sefotaksi-m-sodyum_0dd90dd86db4a931.txt",
+    "decision_ref": "K100"
+   },
    "atc": "J01DD01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -221546,7 +222376,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "cefotaxime",
+    "titck_ingredient": [
+     "SEFOTAKSİM SODYUM"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -227948,7 +228787,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N05AL05",
-   "approved": null,
+   "approved": {
+    "name": "SOLIAN 200 MG 60 TABLET",
+    "ingredients": [
+     "amisülpirid"
+    ],
+    "atc": "N05AL05",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB ami-s-lpi-ri-d_442f54e5cdc55b00.txt: \"Etkin madde: Amisülpirid 400 mg\"; kullanıcı onayı 2026-11-16; not: ürün 200 mg, KÜB 400 mg: kuvvet farkı",
+    "decision_ref": "K100"
+   },
    "atc": "N05AL05",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -227960,7 +228809,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "uncertain",
+    "reason": "near_match",
+    "evidence": "titck",
+    "who_name": "amisulpride",
+    "titck_ingredient": [
+     "AMISÜLPIRID"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -231690,7 +232548,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01CR04",
-   "approved": null,
+   "approved": {
+    "name": "SULCID PED. 250 MG 40 ML SUSPANSIYON",
+    "ingredients": [
+     "sultamisilin tosilat dihidrat"
+    ],
+    "atc": "J01CR04",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB sultami-si-li-n-tosi-lat-di-hi_94a9ee77e2a6ae0d.txt: \"Etkin madde: 375 mg sultamisiline eşdeğer 506.52 mg sultamisilin tosilat dihidrat\"; kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): SULCID 750 MG FILM KAPLı TABLET | SULCİD 375 MG FİLM KAPLI TABLET; 2 KÜB dosyası eşleşti: sultami-si-li-n-tosi-lat-di-hi_94a9ee77e2a6ae0d.txt, sultami-si-li-n-tosi-lat-di-hi_b90ba3c2f096596f.txt",
+    "decision_ref": "K100"
+   },
    "atc": "J01CR04",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -231702,7 +232570,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "sultamicillin",
+    "titck_ingredient": [
+     "SULTAMİSİLİN TOSİLAT DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -239030,7 +239907,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D07AC06",
-   "approved": null,
+   "approved": {
+    "name": "TEMETEX %01 10 GR KREM",
+    "ingredients": [
+     "diflukortolon valerat"
+    ],
+    "atc": "D07AC06",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB diflukortolon-valerat_9319f2c0eff1e8e4.txt: \"Etkin madde: Her 1 gramında 1 mg diflukortolon valerat içerir.\"; kullanıcı onayı 2026-11-16; not: kuvvet farkı yok (KÜB %0,1 = 1 mg/g; ürün %01 10 GR)",
+    "decision_ref": "K100"
+   },
    "atc": "D07AC06",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -239042,7 +239929,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "diflucortolone",
+    "titck_ingredient": [
+     "DIFLUKORTOLON VALERAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -239064,7 +239960,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D07AC06",
-   "approved": null,
+   "approved": {
+    "name": "TEMETEX %01 10 GR MERHEM",
+    "ingredients": [
+     "diflukortolon valerat"
+    ],
+    "atc": "D07AC06",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB diflukortolon-valerat_9319f2c0eff1e8e4.txt: \"Etkin madde: Her 1 gramında 1 mg diflukortolon valerat içerir.\"; kullanıcı onayı 2026-11-16",
+    "decision_ref": "K100"
+   },
    "atc": "D07AC06",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -239076,7 +239982,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "diflucortolone",
+    "titck_ingredient": [
+     "DIFLUKORTOLON VALERAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -243815,7 +244730,19 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "A16AX",
-   "approved": null,
+   "approved": {
+    "name": "TIOPATI-B 600MG / 250MG / 1MG 30 FILM TABLET",
+    "ingredients": [
+     "alfa lipoik (tioktik) asit",
+     "Vitamin B1",
+     "Vitamin B12"
+    ],
+    "atc": "A16AX",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB alfa-lipoik-asit-vitamin-b-1-v_8b8fce3dbdaba4b9.txt: \"Etkin madde: Her bir tablet etkin madde olarak 600 mg alfa lipoik (tioktik) asit, 250 mg Vitamin B1 ve 1 mg Vitamin B12 içerir.\"; kullanıcı onayı 2026-11-16; not: KÜB ve ürün 600/250/1 mg aynı; üç bileşen, vitamin adları KÜB yazımı",
+    "decision_ref": "K100"
+   },
    "atc": "A16AX",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -243827,7 +244754,14 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "not_audited",
+    "reason": "atc_not_7_chars",
+    "evidence": "none",
+    "who_name": "",
+    "titck_ingredient": [],
+    "titck_step": ""
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -244029,7 +244963,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "B01AC17",
-   "approved": null,
+   "approved": {
+    "name": "TIROPREST 12,5 MG/50 ML IV INFUZYON ICIN KONSANTRE COZELTI ICEREN FLAKON",
+    "ingredients": [
+     "tirofiban hidroklorür monohidrat"
+    ],
+    "atc": "B01AC17",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"TİROFİBAN HİDROKLORÜR MONOHİDRAT\" (kayıt adı: TİROPREST 12.5 MG/50 ML İ.V. İNFÜZYON İÇİN KONSANTRE ÇÖZELTİ İÇEREN FLAKON); kullanıcı onayı 2026-11-16; not: katalog adı ürün adından biçim farklı (marka_form eşlemesi); kuvvet/form katalog kaydıyla elle karşılaştırılmalı",
+    "decision_ref": "K100"
+   },
    "atc": "B01AC17",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -244041,7 +244985,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "tirofiban",
+    "titck_ingredient": [
+     "TİROFİBAN HİDROKLORÜR MONOHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": null,
    "kub_mismatch": null
   },
@@ -244105,7 +245058,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "A16AX04",
-   "approved": null,
+   "approved": {
+    "name": "TISINON 10 MG 60 KAPSUL",
+    "ingredients": [
+     "nitisinon"
+    ],
+    "atc": "A16AX04",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB ni-ti-si-non_847a718b8984590c.txt: \"Etkin madde: Nitisinon 20 mg\"; kullanıcı onayı 2026-11-16; not: 2 KÜB dosyası eşleşti: ni-ti-si-non_847a718b8984590c.txt, ni-ti-si-non_99ad503f99b2d44c.txt",
+    "decision_ref": "K100"
+   },
    "atc": "A16AX04",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -244117,7 +245080,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "nitisinone",
+    "titck_ingredient": [
+     "NİTİSİNON"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -244999,7 +245971,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N06AX03",
-   "approved": null,
+   "approved": {
+    "name": "TOLVON 10 MG 30 TABLET",
+    "ingredients": [
+     "mianserin hidroklorür"
+    ],
+    "atc": "N06AX03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB mianserin-hidroklor-r_932a4199cd08d653.txt: \"Etkin madde: Her bir film kaplı tablet etkin madde olarak 30 mg mianserin hidroklorür içerir.\"; kullanıcı onayı 2026-11-16; not: KÜB TOLVON 30 mg film kaplı tablet; ürün 10 MG (kuvvet farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "N06AX03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -245011,7 +245993,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "mianserin",
+    "titck_ingredient": [
+     "MIANSERIN HIDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -245032,7 +246023,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "N06AX03",
-   "approved": null,
+   "approved": {
+    "name": "TOLVON 10 MG 30 TABLET",
+    "ingredients": [
+     "mianserin hidroklorür"
+    ],
+    "atc": "N06AX03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB mianserin-hidroklor-r_932a4199cd08d653.txt: \"Etkin madde: Her bir film kaplı tablet etkin madde olarak 30 mg mianserin hidroklorür içerir.\"; kullanıcı onayı 2026-11-16",
+    "decision_ref": "K100"
+   },
    "atc": "N06AX03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -245044,7 +246045,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "mianserin",
+    "titck_ingredient": [
+     "MIANSERIN HIDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -251801,7 +252811,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D02AE01",
-   "approved": null,
+   "approved": {
+    "name": "UREDERM %20 200 MG 30 GR KREM",
+    "ingredients": [
+     "üre"
+    ],
+    "atc": "D02AE01",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB re_3eeb175e709588dc.txt: \"Etkin madde: 1 g merhem içerisinde; Üre 100 mg\"; kullanıcı onayı 2026-11-16; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): ÜREDERM %10 MERHEM | ÜREDERM %20 KREM | ÜREDERM %40 EMÜLSIYOJEL, 200 G; 3 KÜB dosyası eşleşti: re_3eeb175e709588dc.txt, re_3fb206dea8d16fa0.txt, re_85aaa96741934d84.txt",
+    "decision_ref": "K100"
+   },
    "atc": "D02AE01",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -251813,7 +252833,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "carbamide",
+    "titck_ingredient": [
+     "ÜRE"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -258441,7 +259470,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D06BB03",
-   "approved": null,
+   "approved": {
+    "name": "VIROSIL %5 10 GR KREM",
+    "ingredients": [
+     "asiklovir"
+    ],
+    "atc": "D06BB03",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB asi-klovi-r_f8674cea9e42a9e5.txt: \"Etkin madde: Her bir tablet: Asiklovir 200 mg\"; kullanıcı onayı 2026-11-16; not: KÜB VİROSİL 200 mg tablet; ürün %5 krem (form farkı)",
+    "decision_ref": "K100"
+   },
    "atc": "D06BB03",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -258453,7 +259492,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "aciclovir",
+    "titck_ingredient": [
+     "ASIKLOVIR"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -258705,7 +259753,24 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "A11BA",
-   "approved": null,
+   "approved": {
+    "name": "VITABIOL 100 ML SURUP",
+    "ingredients": [
+     "vitamin A",
+     "vitamin D3",
+     "tiamin hidroklorür (vitamin B1)",
+     "riboflavin fosfat sodyum (vitamin B2)",
+     "piridoksin hidroklorür (vitamin B6)",
+     "niasinamid",
+     "D-pantenol",
+     "vitamin C"
+    ],
+    "atc": "A11BA",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB vitamin-a-d3-b1-b2-b6-c-niasin_8834eb365d354444.txt: \"Etkin maddeler: 1250 IU Vitamin A 400 IU Vitamin D3 1,5 mg Vitamin B1’e eşdeğer 1,680 mg tiamin hidroklorür 1,5 mg Vitamin B2 2,05 mg riboflavin fosfat sodyum 0,823 mg Vitamin B6 1,0 mg piridoksin hidroklorür 10,0 mg Niasinamid 2,5 mg D-pantenol 50,0 mg Vitamin C\"; kullanıcı onayı 2026-11-16; not: çok bileşenli vitamin; KÜB her vitamini ayrı yazar, taslak listesi alıntıdan elle çıkarıldı (tuz/eşdeğer adlar korunarak)",
+    "decision_ref": "K100"
+   },
    "atc": "A11BA",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -258717,7 +259782,14 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "not_audited",
+    "reason": "atc_not_7_chars",
+    "evidence": "none",
+    "who_name": "",
+    "titck_ingredient": [],
+    "titck_step": ""
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -258943,7 +260015,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D05AD02",
-   "approved": null,
+   "approved": {
+    "name": "VITPSO JEL %0,1 50 GR",
+    "ingredients": [
+     "metoksalen"
+    ],
+    "atc": "D05AD02",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB metoksalen_03009d7b21b43b58.txt: \"Etkin madde: 1 gram jel içerisinde: 8-Metoksipsoralen (Metoksalen) 1 mg\"; kullanıcı onayı 2026-11-16; not: KÜB blokta ad 'metoksalen' parantezli eşanlamlı; tek etken; %0,1 jel aynı (1 mg/g)",
+    "decision_ref": "K100"
+   },
    "atc": "D05AD02",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -258955,7 +260037,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "methoxsalen",
+    "titck_ingredient": [
+     "METOKSALEN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -258976,7 +260067,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "D05AD02",
-   "approved": null,
+   "approved": {
+    "name": "VITPSO JEL %1 50 GR",
+    "ingredients": [
+     "metoksalen"
+    ],
+    "atc": "D05AD02",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB metoksalen_03009d7b21b43b58.txt: \"Etkin madde: 1 gram jel içerisinde: 8-Metoksipsoralen (Metoksalen) 1 mg\"; kullanıcı onayı 2026-11-16; not: KÜB yazımı '8-Metoksipsoralen (Metoksalen)'; kuvvet 1 mg/g jel, ürün %1 (10 mg/g?) kuvvet farkı olabilir",
+    "decision_ref": "K100"
+   },
    "atc": "D05AD02",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -258988,7 +260089,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "methoxsalen",
+    "titck_ingredient": [
+     "METOKSALEN"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "different",
     "step": "brand_form",
@@ -266564,7 +267674,17 @@
    "raw_ingredients": [],
    "ingredient_source": "none",
    "raw_atc": "J01FA10",
-   "approved": null,
+   "approved": {
+    "name": "ZITROTEK 500 MG 2 FILM KAPLI TABLET",
+    "ingredients": [
+     "azitromisin dihidrat"
+    ],
+    "atc": "J01FA10",
+    "extra_atc": [],
+    "is_group_code": false,
+    "rationale": "K100 (K86): ilaclardb etkeni boş; TİTCK katalog (liste.json) element: \"AZITROMISIN DIHIDRAT\" (kayıt adı: ZITROTEK 500 MG FILM KAPLI TABLET); kullanıcı onayı 2026-11-16",
+    "decision_ref": "K100"
+   },
    "atc": "J01FA10",
    "consistency_class": "not_audited",
    "reason": "no_ingredient",
@@ -266576,7 +267696,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected_audit": null,
+   "corrected_audit": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZITROMISIN DIHIDRAT"
+    ],
+    "titck_step": "brand_form"
+   },
    "kub": {
     "status": "not_found",
     "step": "brand_form",

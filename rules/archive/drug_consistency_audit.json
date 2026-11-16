@@ -2,7 +2,7 @@
  "meta": {
   "table": "drug_consistency_audit",
   "source": "drug_ilaclardb_raw.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
-  "rule_version_date": "2026-11-15",
+  "rule_version_date": "2026-11-16",
   "valid_until": null
  },
  "counts": {
@@ -61181,7 +61181,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "clonazepam",
+    "titck_ingredient": [
+     "KLONAZEPAM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699536093703,
@@ -67192,7 +67201,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "tacrolimus",
+    "titck_ingredient": [
+     "TAKROLIMUS MONOHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699043890215,
@@ -74914,7 +74932,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699525282149,
@@ -74926,7 +74953,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699525092267,
@@ -75042,7 +75078,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699502280243,
@@ -75054,7 +75099,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZİTROMİSİN DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699502091412,
@@ -79742,7 +79796,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "minoxidil",
+    "titck_ingredient": [
+     "MINOKSIDIL"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699809018631,
@@ -83052,7 +83115,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "norepinephrine",
+    "titck_ingredient": [
+     "NOREPINEFRIN TARTARAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699578092191,
@@ -89218,7 +89290,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "danazol",
+    "titck_ingredient": [
+     "DANAZOL"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699828150107,
@@ -94119,7 +94200,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "diltiazem",
+    "titck_ingredient": [
+     "DİLTİAZEM HİDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699541030014,
@@ -96249,7 +96339,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "olopatadine",
+    "titck_ingredient": [
+     "OLOPATADİN HİDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699525610041,
@@ -98623,7 +98722,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "indometacin",
+    "titck_ingredient": [
+     "İNDOMETAZİN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699525150585,
@@ -100959,7 +101067,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699808010056,
@@ -100992,7 +101109,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699808010049,
@@ -101004,7 +101130,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699808010070,
@@ -101016,7 +101151,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699527091176,
@@ -102339,7 +102483,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "ezetimibe",
+    "titck_ingredient": [
+     "EZETIMIB"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8680881010088,
@@ -102351,7 +102504,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "ezetimibe",
+    "titck_ingredient": [
+     "EZETIMIB"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8697936093613,
@@ -103386,7 +103548,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "deferiprone",
+    "titck_ingredient": [
+     "DEFERİPRON"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699822090287,
@@ -108378,7 +108549,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699508750641,
@@ -108390,7 +108570,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699508750115,
@@ -108402,7 +108591,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699508750122,
@@ -108414,7 +108612,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699508750139,
@@ -108426,7 +108633,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMISIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699508610020,
@@ -108476,7 +108692,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "gentamicin",
+    "titck_ingredient": [
+     "GENTAMİSİN SÜLFAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8698760090144,
@@ -115446,7 +115671,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "isosorbide mononitrate",
+    "titck_ingredient": [
+     "İSOSORBİT-5-MONONİTRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699638054213,
@@ -119725,7 +119959,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pyrantel",
+    "titck_ingredient": [
+     "PIRANTEL POMOAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699570700018,
@@ -122479,7 +122722,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699514010968,
@@ -122512,7 +122764,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699514011002,
@@ -122545,7 +122806,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699514010180,
@@ -122557,7 +122827,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699514010197,
@@ -122569,7 +122848,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "levothyroxine sodium",
+    "titck_ingredient": [
+     "LEVOTIROKSIN SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8680199012996,
@@ -124680,7 +124968,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pregabalin",
+    "titck_ingredient": [
+     "PREGABALIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699532154460,
@@ -124734,7 +125031,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pregabalin",
+    "titck_ingredient": [
+     "PREGABALIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699532154453,
@@ -124746,7 +125052,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "pregabalin",
+    "titck_ingredient": [
+     "PREGABALIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699514110002,
@@ -126416,7 +126731,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "meloxicam",
+    "titck_ingredient": [
+     "MELOKSİKAM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699540015081,
@@ -127431,7 +127755,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "memantine",
+    "titck_ingredient": [
+     "MEMANTİN HCL"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699540170018,
@@ -135073,7 +135406,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "nimodipine",
+    "titck_ingredient": [
+     "NIMODIPIN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699546010387,
@@ -137323,7 +137665,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "olopatadine",
+    "titck_ingredient": [
+     "OLOPATADİN HİDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8680352541325,
@@ -143942,7 +144293,14 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "not_audited",
+    "reason": "atc_not_7_chars",
+    "evidence": "none",
+    "who_name": "",
+    "titck_ingredient": [],
+    "titck_step": ""
+   }
   },
   {
    "barcode": 8681413880513,
@@ -148063,7 +148421,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "potassium chloride",
+    "titck_ingredient": [
+     "POTASYUM KLORÜR"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8684055798857,
@@ -149268,7 +149635,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "ketoprofen",
+    "titck_ingredient": [
+     "KETOPROFEN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8680624796842,
@@ -150329,7 +150705,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "clobetasol",
+    "titck_ingredient": [
+     "KLOBETAZOL 17-PROPIYONAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8680760092280,
@@ -157551,7 +157936,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "cefotaxime",
+    "titck_ingredient": [
+     "SEFOTAKSİM SODYUM"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8681801271077,
@@ -160303,7 +160697,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "uncertain",
+    "reason": "near_match",
+    "evidence": "titck",
+    "who_name": "amisulpride",
+    "titck_ingredient": [
+     "AMISÜLPIRID"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699809097759,
@@ -161920,7 +162323,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "sultamicillin",
+    "titck_ingredient": [
+     "SULTAMİSİLİN TOSİLAT DİHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699708350061,
@@ -165044,7 +165456,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "diflucortolone",
+    "titck_ingredient": [
+     "DIFLUKORTOLON VALERAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699525354921,
@@ -165056,7 +165477,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "diflucortolone",
+    "titck_ingredient": [
+     "DIFLUKORTOLON VALERAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699525354938,
@@ -167011,7 +167441,14 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "not_audited",
+    "reason": "atc_not_7_chars",
+    "evidence": "none",
+    "who_name": "",
+    "titck_ingredient": [],
+    "titck_step": ""
+   }
   },
   {
    "barcode": 8697927553805,
@@ -167108,7 +167545,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "tirofiban",
+    "titck_ingredient": [
+     "TİROFİBAN HİDROKLORÜR MONOHİDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699715772047,
@@ -167141,7 +167587,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "nitisinone",
+    "titck_ingredient": [
+     "NİTİSİNON"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699540150096,
@@ -167513,7 +167968,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "mianserin",
+    "titck_ingredient": [
+     "MIANSERIN HIDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699636092002,
@@ -167525,7 +167989,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "mianserin",
+    "titck_ingredient": [
+     "MIANSERIN HIDROKLORÜR"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8683280337466,
@@ -170546,7 +171019,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "carbamide",
+    "titck_ingredient": [
+     "ÜRE"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699561340100,
@@ -173506,7 +173988,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "aciclovir",
+    "titck_ingredient": [
+     "ASIKLOVIR"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8680760091061,
@@ -173625,7 +174116,14 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "not_audited",
+    "reason": "atc_not_7_chars",
+    "evidence": "none",
+    "who_name": "",
+    "titck_ingredient": [],
+    "titck_step": ""
+   }
   },
   {
    "barcode": 8699293754817,
@@ -173725,7 +174223,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "methoxsalen",
+    "titck_ingredient": [
+     "METOKSALEN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699561340063,
@@ -173737,7 +174244,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "methoxsalen",
+    "titck_ingredient": [
+     "METOKSALEN"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8699546156399,
@@ -177071,7 +177587,16 @@
     "titck_ingredient": [],
     "titck_step": ""
    },
-   "corrected": null
+   "corrected": {
+    "consistency_class": "consistent",
+    "reason": "",
+    "evidence": "who",
+    "who_name": "azithromycin",
+    "titck_ingredient": [
+     "AZITROMISIN DIHIDRAT"
+    ],
+    "titck_step": "brand_form"
+   }
   },
   {
    "barcode": 8680760010659,

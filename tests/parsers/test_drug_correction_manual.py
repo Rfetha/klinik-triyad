@@ -28,6 +28,13 @@ APPROVAL_K93 = "K93 (K86): ilaclardb etkeni boş; KÜB "
 K93_COUNT = 743  # 752 taslak, 9 OCR bozuk/kesik alıntı yazılmadı
 APPROVAL_K94 = "K94 (K86): ilaclardb etkeni boş; KÜB "
 K94_COUNT = 72  # 67 ilaç + 5 aşı; 3 bitkisel/takviye yazılmadı
+APPROVAL_K100 = "K100 (K86): ilaclardb etkeni boş; "
+K100_COUNT = 59  # 67 KÜB metni/katalog; 3 OCR bozuk, 3 bitkisel, AMETIK (OCR 'HC1') ve POLIVIT (kısaltmalı katalog) yazılmadı
+K100_UNWRITTEN = {
+    8681697750090, 8699578350420, 8699638015207,  # LEKARNITIN, CORBINAL, MODIODAL (OCR bozuk)
+    8680952380911, 8699514093640, 8680952510929,  # AGNUCASTON, VENOTREX, OSTEOFLEX (bitkisel)
+    8699512590011, 8699514574934,  # AMETIK, POLIVIT
+}  # fmt: skip
 STRENGTH_NOTE = "kuvvet/form farkı: KÜB başlığındaki kuvvet ürünle farklı olabilir"
 BOTULINUM = (8684172950008, 8680869372016)  # BOCOUTURE, NABOTA
 K88_EXISTING = (
@@ -166,6 +173,7 @@ def test_drug_correction_manual_k77_65_records_kub_quoted_atc_same_ayra_absent()
         and APPROVAL_K91 not in d.rationale
         and APPROVAL_K93 not in d.rationale
         and APPROVAL_K94 not in d.rationale
+        and APPROVAL_K100 not in d.rationale
     }
     assert len(k77) == 65
     assert (
@@ -179,6 +187,7 @@ def test_drug_correction_manual_k77_65_records_kub_quoted_atc_same_ayra_absent()
         + len(BOTULINUM)
         + K93_COUNT
         + K94_COUNT
+        + K100_COUNT
     )
     assert AYRA_8 not in {d.barcode for d in _correction().corrections}
     assert not any("pending" in d.rationale for d in k77.values())
@@ -209,6 +218,7 @@ def test_drug_correction_manual_every_record_carries_k73_or_k74_or_k81_approval(
         or APPROVAL_K91 in d.rationale
         or APPROVAL_K93 in d.rationale
         or APPROVAL_K94 in d.rationale
+        or APPROVAL_K100 in d.rationale
         for d in t.corrections
     )
 
@@ -601,3 +611,38 @@ def test_drug_correction_manual_k94_72_records_empty_ingredient_out_of_evidence_
         8681624980125,
         8681429550141,
     }
+
+
+def test_drug_correction_manual_k100_59_records_empty_ingredient_kub_or_catalog_quoted_atc_same():
+    d = {x.barcode: x for x in _correction().corrections}
+    identity = _identity()
+    k100 = {b: x for b, x in d.items() if APPROVAL_K100 in x.rationale}
+    assert len(k100) == K100_COUNT
+    assert not K100_UNWRITTEN & d.keys()
+    assert all(
+        identity[b]["ingredients"] == []
+        and x.atc == identity[b]["atc"]
+        and x.ingredients
+        for b, x in k100.items()
+    )
+    assert all(
+        (
+            '.txt: "' in x.rationale
+            or 'TİTCK katalog (liste.json) element: "' in x.rationale
+        )
+        and "; kullanıcı onayı 2026-11-16" in x.rationale
+        for x in k100.values()
+    )
+    assert sum("TİTCK katalog" in x.rationale for x in k100.values()) == 13
+
+
+def test_drug_correction_manual_k100_ingredient_names_same_kub_source_same_name():
+    d = {x.barcode: x for x in _correction().corrections}
+    assert d[8699512490014].ingredients == ["klobetazol"]  # PSOVATE: K93 gibi tuzsuz
+    assert {
+        tuple(d[b].ingredients)
+        for b in (8699514010197, 8699514010944, 8699808010032, 8699808010049)
+    } == {("levotiroksin sodyum",)}  # LEVOTIRON, EUTHYROX
+    assert d[8681413880353].ingredients == d[8681413880377].ingredients  # PHYSIONEAL
+    assert d[8680881010071].ingredients == ["ezetimib"]  # katalog: tr küçük harf
+    assert d[8680678181014].ingredients == ["tirofiban hidroklorür monohidrat"]
