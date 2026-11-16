@@ -65,6 +65,7 @@
           "items": {
             "$ref": "#/$defs/AntibiogramResult"
           },
+          "maxItems": 8,
           "title": "Antibiyogram",
           "type": "array"
         }
@@ -202,6 +203,7 @@
       "items": {
         "type": "string"
       },
+      "maxItems": 4,
       "title": "Alerjiler",
       "type": "array"
     },
@@ -246,6 +248,7 @@
       "items": {
         "$ref": "#/$defs/LabResult"
       },
+      "maxItems": 8,
       "title": "Lab",
       "type": "array"
     },
@@ -255,6 +258,7 @@
           "items": {
             "$ref": "#/$defs/CultureResult"
           },
+          "maxItems": 4,
           "type": "array"
         },
         {
@@ -267,13 +271,16 @@
       "items": {
         "type": "string"
       },
+      "maxItems": 6,
       "title": "Tani",
       "type": "array"
     },
     "tani_icd10": {
       "items": {
+        "maxLength": 12,
         "type": "string"
       },
+      "maxItems": 6,
       "title": "Tani Icd10",
       "type": "array"
     },
@@ -281,6 +288,7 @@
       "items": {
         "$ref": "#/$defs/DrugReading"
       },
+      "maxItems": 8,
       "title": "Ilaclar",
       "type": "array"
     },

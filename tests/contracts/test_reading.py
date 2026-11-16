@@ -104,3 +104,84 @@ def test_reading_english_field_names_still_validate():
     english["drugs"] = [{"name": "Glifor", "dose_mg": 1000, "times_per_day": 2}]
     english["lab"] = [{"test": "K", "value": 5.9, "unit": "mmol/L"}]
     assert Reading.model_validate(english).drugs[0].name == "Glifor"
+
+
+# K113 anahtarlarıyla (llama-server dilbilgisine giden şema): alan -> (yol, sınır)
+_LIMITS = {
+    "alerjiler": 4, "lab": 8, "tani": 6, "tani_icd10": 6, "ilaclar": 8, "kultur": 4,
+}  # fmt: skip
+
+
+def _schema_node(name: str) -> dict:
+    node = Reading.model_json_schema()["properties"][name]
+    return next(n for n in node.get("anyOf", [node]) if n.get("type") == "array")
+
+
+@pytest.mark.parametrize("name,limit", sorted(_LIMITS.items()))
+def test_reading_schema_list_has_max_items(name, limit):
+    assert _schema_node(name)["maxItems"] == limit
+
+
+def test_reading_schema_icd10_item_and_antibiogram_limits():
+    schema = Reading.model_json_schema()
+    assert _schema_node("tani_icd10")["items"]["maxLength"] == 12
+    assert (
+        schema["$defs"]["CultureResult"]["properties"]["antibiyogram"]["maxItems"] == 8
+    )
+
+
+@pytest.mark.parametrize("name,limit", sorted(_LIMITS.items()))
+def test_reading_list_over_limit_rejected(name, limit):
+    item = {
+        "alerjiler": "penisilin", "tani": "HT", "tani_icd10": "I10",
+        "lab": {"test": "K", "deger": 4.0, "birim": None},
+        "ilaclar": {"ad": "Glifor", "doz_mg": 1000, "kez_gun": 2},
+        "kultur": {"etken": "E. coli", "numune": None, "antibiyogram": []},
+    }[name]  # fmt: skip
+    base = _thesis_example()
+    Reading.model_validate({**base, name: [item] * limit})
+    with pytest.raises(ValidationError):
+        Reading.model_validate({**base, name: [item] * (limit + 1)})
+
+
+def test_reading_icd10_item_over_length_rejected():
+    with pytest.raises(ValidationError):
+        Reading.model_validate({**_thesis_example(), "tani_icd10": ["N10.00.00.0000"]})
+
+
+def test_reading_antibiogram_over_limit_rejected():
+    row = {"antibiyotik": "ampisilin", "sonuc": "R", "mic": None}
+    culture = {"etken": "E. coli", "numune": None, "antibiyogram": [row] * 9}
+    with pytest.raises(ValidationError):
+        Reading.model_validate({**_thesis_example(), "kultur": [culture]})
+
+
+@pytest.fixture(scope="module")
+def rule_base():
+    from rxlab.tools.rule_base import RuleBase
+
+    fikstur = ROOT / "tests" / "fixtures" / "kub"
+    return RuleBase.load(
+        ROOT / "rules",
+        fikstur / "kub_fixture.json",
+        fikstur / "drug_class_ingredient_fixture.json",
+        ROOT / "data" / "drug_identity.json",
+    )
+
+
+def _assert_gold_readings_pass(rule_base, seeds):
+    from rxlab.generator import note_generator as ng
+
+    config = ng.GeneratorConfig()
+    for seed in seeds:
+        gold = ng.generate_case(seed, config, rule_base).gold_reading
+        Reading.model_validate(gold.model_dump(by_alias=True))
+
+
+def test_reading_limits_cover_100_generated_gold_readings(rule_base):
+    _assert_gold_readings_pass(rule_base, range(100))
+
+
+@pytest.mark.slow
+def test_reading_limits_cover_5000_generated_gold_readings(rule_base):
+    _assert_gold_readings_pass(rule_base, range(5000))
