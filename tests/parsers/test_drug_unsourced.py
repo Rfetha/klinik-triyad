@@ -63,7 +63,7 @@ def test_drug_unsourced_class_counts_out_of_audit_578_not_audited_1931(combined)
     )
     assert not_audited == {
         "no_ingredient": 1448,
-        "unsourced": 404,
+        "unsourced": 391,
         "atc_not_7_chars": 92,
     }
 
