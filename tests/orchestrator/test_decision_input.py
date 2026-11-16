@@ -22,14 +22,14 @@ def cases(rule_base):
 
 
 def _user(case, rule_base) -> str:
-    reading = case.gold_reading
+    reading = case.tool_reading
     return decision_messages(reading, run_checks(reading, rule_base), rule_base)[1][
         "content"
     ]
 
 
 def test_decision_messages_system_is_prompt_file_then_user(cases, rule_base):
-    reading = cases[0].gold_reading
+    reading = cases[0].tool_reading
     messages = decision_messages(reading, run_checks(reading, rule_base), rule_base)
     assert [m["role"] for m in messages] == ["system", "user"]
     assert messages[0]["content"] == DECISION_PROMPT
@@ -41,7 +41,7 @@ def test_decision_messages_200_cases_have_no_file_paths_or_english_names(
 ):
     patterns = _forbidden_patterns()
     for case in cases:
-        reading = case.gold_reading
+        reading = case.tool_reading
         for message in decision_messages(
             reading, run_checks(reading, rule_base), rule_base
         ):
@@ -91,7 +91,7 @@ def test_decision_messages_findings_section_has_exactly_band_rules_and_problemat
 ):
     seen_no_issue_band = seen_no_issue_other = 0
     for case in cases[:100]:
-        output = run_checks(case.gold_reading, rule_base)
+        output = run_checks(case.tool_reading, rule_base)
         user = _user(case, rule_base)
         expected = [f for f in output.findings if _is_band_kind(f) or is_problematic(f)]
         if not expected:
@@ -117,7 +117,7 @@ def test_decision_messages_renal_and_lab_lines_carry_no_finding_action_label(
 ):
     seen_dose_limit = 0
     for case in cases:
-        output = run_checks(case.gold_reading, rule_base)
+        output = run_checks(case.tool_reading, rule_base)
         lines = [
             line
             for line in _section(_user(case, rule_base), "Bulgular:")
@@ -239,7 +239,7 @@ def test_decision_messages_multi_action_non_band_finding_shows_every_action_and_
 ):
     seen = 0
     for case in cases:
-        output = run_checks(case.gold_reading, rule_base)
+        output = run_checks(case.tool_reading, rule_base)
         lines = _section(_user(case, rule_base), "Bulgular:")
         for f in output.findings:
             if len(f.action_set) > 1 and not _is_band_kind(f):
@@ -283,7 +283,7 @@ def test_decision_messages_lab_flag_uses_thesis_lab_format(rule_base, make_readi
 
 
 def test_decision_messages_rule_version_is_oldest_valid_date(cases, rule_base):
-    reading = cases[0].gold_reading
+    reading = cases[0].tool_reading
     output = run_checks(reading, rule_base)
     oldest = min(m.rule_version_date for m in output.rule_versions)
     assert f"Kural sürümü: {oldest.isoformat()}" in _user(cases[0], rule_base)

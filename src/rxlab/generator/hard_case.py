@@ -374,7 +374,7 @@ def generate_hard_case(
 ) -> ng.Case:
     """Aynı (seed, kind, config) → aynı vaka; altın okuma Reading şemasından geçer."""
     rng = random.Random(f"{kind.value}:{seed}")
-    base = ng.generate_case(seed, config, rule_base).gold_reading
+    base = ng.generate_case(seed, config, rule_base).tool_reading
     resolver = IdentityResolver(rule_base)
     updates = _BUILDERS[kind](rng, base, config, rule_base, resolver)
     if kind is not HardCaseType.POLYPHARMACY:
@@ -387,4 +387,6 @@ def generate_hard_case(
             **_matched_diagnosis(rng, updates["drugs"], rule_base, resolver),
         }
     reading = Reading.model_validate(base.model_copy(update=updates).model_dump())
-    return ng.Case(ng.render_note(reading, _style(reading, rng), rng), reading, kind)
+    return ng.make_case(
+        ng.render_note(reading, _style(reading, rng), rng), reading, kind
+    )

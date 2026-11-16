@@ -8,7 +8,7 @@ import random
 from enum import StrEnum
 
 from rxlab.contracts.reading import DrugReading, LabResult, Reading
-from rxlab.generator.note_generator import Case, NoteStyle, render_note
+from rxlab.generator.note_generator import Case, NoteStyle, make_case, render_note
 from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.rule_base import RuleBase
 from rxlab.tools.tool_output import run_checks
@@ -85,7 +85,7 @@ def make_variant(
 ) -> Case | None:
     """Tek ek yazım; bu vakada uygulanamazsa None. Karar denetimi çağıranındır."""
     resolver = resolver or IdentityResolver(rule_base)
-    reading, style = case.gold_reading, _style_of(case.note_text)
+    reading, style = case.tool_reading, _style_of(case.note_text)
     if kind is VariantKind.DRUG_NAME and reading.drugs:
         i = rng.randrange(len(reading.drugs))
         name = _equivalent_name(reading.drugs[i], resolver, rule_base, rng)
@@ -120,11 +120,11 @@ def make_variant(
                          for d in reading.diagnosis]  # fmt: skip
             reading = _updated(reading, diagnosis=diagnosis)
         # öbür kısaltma türü ("2x1" ↔ "günde 2 kez"): ilaç satırı yazımı değişene kadar yeniden dök
-        changed = reading != case.gold_reading
+        changed = reading != case.tool_reading
         for _ in range(8):
             text = render_note(reading, style, rng)
             if changed or _drug_part(text) != _drug_part(case.note_text):
-                return Case(text, reading, case.hard_case_type)
+                return make_case(text, reading, case.hard_case_type)
         return None
     text = render_note(reading, style, rng)
     if kind is VariantKind.TYPO:
@@ -133,7 +133,7 @@ def make_variant(
             return None
         a, b = rng.choice(found)
         text = text.replace(a, b, 1)
-    return Case(text, reading, case.hard_case_type)
+    return make_case(text, reading, case.hard_case_type)
 
 
 def _decision(reading: Reading, rule_base: RuleBase):
@@ -146,7 +146,7 @@ def variant_cases(case: Case, n: int, seed: int, rule_base: RuleBase) -> list[Ca
 
     Tohum aynıysa çıktı aynıdır. Üretilemeyen kadarı eksik döner (tekrarla doldurulmaz)."""
     rng, resolver = random.Random(seed), IdentityResolver(rule_base)
-    expected = _decision(case.gold_reading, rule_base)
+    expected = _decision(case.tool_reading, rule_base)
     kinds, seen, out = list(VariantKind), {case.note_text}, []
     for _ in range(10 * n):
         if len(out) == n:
@@ -155,7 +155,7 @@ def variant_cases(case: Case, n: int, seed: int, rule_base: RuleBase) -> list[Ca
         if v is None or v.note_text in seen:
             continue
         seen.add(v.note_text)
-        if _decision(v.gold_reading, rule_base) == expected:
+        if _decision(v.tool_reading, rule_base) == expected:
             out.append(v)
     return out
 

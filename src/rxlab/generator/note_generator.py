@@ -1,8 +1,7 @@
 """Not üreticisi: altın okuma çizer, onu Türkçe poliklinik notuna döker (Kart 1.8.a-b, K104).
 
 Altın okuma notta yazanın alanlara dökülmüşüdür: altında olan her değer notta görünür,
-None alan notta yoktur. Tek istisna `diagnosis_icd10`: notta kod yazmaz, modelin vermesi
-gereken koddur (K59-4). Yazım kalıpları `pilots/dergipark/sonuc.md` §2'den alınmıştır.
+`diagnosis_icd10` yalnız notta yazılı kodlardır (K127); vakanın gerçek kodları `Case.true_icd10`'dadır. Yazım kalıpları `pilots/dergipark/sonuc.md` §2'den alınmıştır.
 """
 
 import random
@@ -17,6 +16,7 @@ from rxlab.contracts.reading import (
     LabResult,
     Reading,
 )
+from rxlab.contracts.reading_schema import note_icd10_codes
 from rxlab.generator.hard_case import HardCaseType
 from rxlab.parsers.icd import icd_covers
 from rxlab.text import normalize_name, normalize_unit
@@ -52,6 +52,23 @@ class Case:
     note_text: str
     gold_reading: Reading
     hard_case_type: HardCaseType | None
+    # K127: vakanın gerçek kodları (araç ve etiketleyici); yok ise gold_reading'inki geçerlidir
+    true_icd10: list[str] | None = None
+
+    @property
+    def tool_reading(self) -> Reading:
+        """Araca ve etiketleyiciye verilen okuma: altın okuma, tanı kodları vakanın gerçek kodları."""
+        if self.true_icd10 is None:
+            return self.gold_reading
+        return self.gold_reading.model_copy(update={"diagnosis_icd10": self.true_icd10})
+
+
+def make_case(
+    note_text: str, reading: Reading, hard_case_type: HardCaseType | None
+) -> Case:
+    """`reading` gerçek kodları taşır; altına yalnız not metninde yazılı kodlar girer (K127)."""
+    gold = reading.model_copy(update={"diagnosis_icd10": note_icd10_codes(note_text)})
+    return Case(note_text, gold, hard_case_type, reading.diagnosis_icd10)
 
 
 # K58: poliklinikte sık 10 etken
@@ -356,7 +373,7 @@ def _draw_reading(
 def generate_case(seed: int, config: GeneratorConfig, rule_base: RuleBase) -> Case:
     rng = random.Random(seed)
     reading, style = _draw_reading(rng, config, rule_base)
-    return Case(render_note(reading, style, rng), reading, None)
+    return make_case(render_note(reading, style, rng), reading, None)
 
 
 # --- metne dökme: yalnız Reading, stil ve rng'ye bağlı ----------------------------------------
