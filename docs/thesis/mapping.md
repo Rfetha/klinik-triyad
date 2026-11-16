@@ -2,7 +2,7 @@
 
 `thesis_klinik_triyad_v0.md` donmuştur ve Türkçe adlarla yazılmıştır; kod, JSON anahtarları, enum değerleri ve çıktı biçimi İngilizcedir (K97, K99). Bu belge ikisini bağlar. Tezdeki bir ad kodda aranırken soldan sağa, koddaki bir ad tezde aranırken sağdan sola okunur.
 
-**K47 notu.** K47'nin "okuma alan adları tezle birebir" ilkesi K97 ile yeniden açıldı: Okuma alanlarının tamamı (17 alan) İngilizce yazılır, değişiklik aşağıdaki §4'tedir. Modelin yazdığı JSON anahtarları artık tezdeki örnek satırla (§3.5) aynı değildir.
+**K106/K113 notu (2026-11-16).** Modelin gördüğü ve yazdığı her şey Türkçedir: okuma JSON anahtarları tezdeki adlardır (K47'nin "tezle birebir" ilkesi geri geldi), 2. çağrı satırları ve etiketleri tez §3.5'teki gibidir. Kod adları İngilizce kalır. Çeviri yalnız `src/rxlab/contracts/model_boundary.py`'de yapılır (`READING_KEYS`, `DECISION_LABEL_TR`, satır adları, `MISSING_FIELD_TR`, `LAB_STATUS_TR`, `CHECK_TR`, `ACTION_TR`); bu belgedeki "modelde" sütunu o tablolarla aynıdır. Aşağıdaki §1, §3, §4 bu kararla güncellendi; diğer bölümler yalnız kod adlarını anlatır.
 
 **Kapsam dışı (aynen kalır).** Tanınan adlar (SUT, EK-4/A, EK-4/D, EK-4/E, KÜB, TİTCK, ilaclardb, Özarda, EUCAST, ATC, ICD, WHO, HHR, DMR, S/I/R, T1-T3), `kub` adı (`smpc` değil), `cinsiyet` DEĞERLERİ `K`/`E` (Özarda `E+K`), serbest metin (Finding metinleri, gerekçe cümleleri), ilaç/etken adı verisi, SUT/EK-4 kodları (KY, UH-P, EHU, A-72, K-AB, APAT), K numaraları, `kural_surum_tarihi` (artık `rule_version_date`) değerleri, `<think>…</think>` etiketi ve `pilots/` içeriği.
 
@@ -12,14 +12,14 @@ Eşleme kodlardan ve JSON'lardan türetilmiştir; eski ad envanterden (`ingilizc
 
 | Tezde | Kodda | Not |
 |---|---|---|
-| `[AKSIYON: …]` (tez v0'da 12 geçiş) | `[DECISION: …]` | Satır içeriği karar etiketidir (`DecisionLabel`); `action` sözcüğü yalnız kuralın söylediği sonuç (`FindingAction`) için ayrıldı |
-| `[GEREKÇE: …]` (12 geçiş) | `[RATIONALE: …]` | Türkçe karakter kalktı |
-| `[EKSİK: …]` (10 geçiş) | `[MISSING: …]` | Tezde içerik Türkçe serbest metindir ("gebelik durumu", "kilo"); kodda içerik Okuma ALAN ADIDIR (`weight_kg`, `pregnancy`, `diagnosis_icd10`) |
-| `[LAB: …]` (16 geçiş) | `[LAB: …]` | Değişmedi |
+| `[AKSIYON: …]` (tez v0'da 12 geçiş) | modelde `[AKSIYON: …]` (K106); kodda `DecisionOutput.decision` | K97 döneminde `[DECISION]` yazılıyordu, K106 ile geri alındı |
+| `[GEREKÇE: …]` (12 geçiş) | modelde `[GEREKÇE: …]`; kodda `rationale` | |
+| `[EKSİK: …]` (10 geçiş) | modelde `[EKSİK: …]`, içerik Türkçe ad ("kilo", "gebelik durumu", "ICD-10 kodu"); kodda `missing` metni, araçta Okuma alan adı (`weight_kg`…) | eşleme `MISSING_FIELD_TR` |
+| `[LAB: …]` (16 geçiş) | `[LAB: …]`; durum "yüksek"/"düşük" (`LAB_STATUS_TR`), referans yazılmaz | |
 | `DOZ_DÜZELT` (30) | `ADJUST_DOSE` | |
 | `KONTRENDİKASYON` (39), `KONTRENDIKASYON` (3, Eylem) | `CONTRAINDICATED` | Hem karar etiketi hem Eylem değeri aynı yazılır; tezdeki iki yazım (Ü/İ'li ve ASCII) tek ad oldu |
 | `DOZ_SINIRI` (3, Eylem) | `DOSE_LIMIT` | Eylem değeri; karar etiketi karşılığı `ADJUST_DOSE` |
-| `SOR` (72) | `ASK` | `[MISSING]` dolu olmalıdır |
+| `SOR` (72) | `ASK` | `[EKSİK]` dolu olmalıdır |
 | `DEVRET` (52) | `DEFER` | |
 | `ONAYLA` (27), `UYAR` (40) | `APPROVE`, `WARN` | `WARN` hem Eylem hem karar etiketidir |
 | `MEVZUAT_UYUMSUZ` (23) | `REGULATORY_MISMATCH` | HHR'ye girmez |
@@ -34,7 +34,7 @@ Eşleme kodlardan ve JSON'lardan türetilmiştir; eski ad envanterden (`ingilizc
 
 ## 2. Karar etiketleri, eylemler, kontrol türleri
 
-### 2.1 Karar etiketi (`DecisionLabel`; `[DECISION: …]` değeri)
+### 2.1 Karar etiketi (`DecisionLabel`; modelde `[AKSIYON: …]` değeri tezdeki Türkçe yazımdır, K106)
 
 | Tez | Kod |
 |---|---|
@@ -96,29 +96,31 @@ Eşleme kodlardan ve JSON'lardan türetilmiştir; eski ad envanterden (`ingilizc
 | `GEREKCE_BOS` | `RATIONALE_EMPTY` |
 | `EKSIK_GEREKLI` | `MISSING_REQUIRED` |
 
-## 3. Çıktı biçimi (2. çağrı, tez §3.5; `schemas/decision.regex.md`, `contracts/decision.py`)
+## 3. Çıktı biçimi (2. çağrı, tez §3.5; `schemas/decision.regex.md`, `contracts/decision.py`; K106, K113)
 
-| Tez | Kod |
+| Tez = modelde | Kodda |
 |---|---|
-| `[AKSIYON: …]` (zorunlu) | `[DECISION: …]` |
-| `[GEREKÇE: …]` (zorunlu, boş olamaz) | `[RATIONALE: …]` |
-| `[LAB: …]` (isteğe bağlı) | `[LAB: …]` |
-| `[EKSİK: …]` (SOR'da zorunlu) | `[MISSING: …]` (ASK'te zorunlu; içerik Okuma alan adı) |
-| `<think> … </think>` | aynı |
-| satır deseni `AKSIYON\|GEREKÇE\|LAB\|EKSİK` | `DECISION\|RATIONALE\|LAB\|MISSING` |
+| `[AKSIYON: …]` (zorunlu) | `DecisionOutput.decision` (`DecisionLabel`) |
+| `[GEREKÇE: …]` (zorunlu, boş olamaz) | `rationale` |
+| `[LAB: …]` (isteğe bağlı) | `lab` |
+| `[EKSİK: …]` (SOR'da zorunlu) | `missing` (Türkçe metin) |
+| `<think> … </think>` | `thinking` |
+| satır deseni `AKSIYON\|GEREKÇE\|LAB\|EKSİK` | `LINE_ORDER` (`model_boundary.py`) |
 | `ayristir_karar` | `parse_decision` |
 | `BicimHatasi`, `KararCiktisi` | `FormatError`, `DecisionOutput` |
 
-Tez §3.5'teki çok bulgulu örnek kodda şöyledir (gerekçe metni Türkçe kalır, etiketler mekanik çevrilir):
+Tez §3.5'teki çok bulgulu örnek modelde aynen yazılır ve `parse_decision` ile `ADJUST_DOSE` olarak ayrışır:
 
 ```
-[DECISION: ADJUST_DOSE]
-[RATIONALE: KÜB §4.2: eGFR ~40, metformin en fazla 1.000 mg/gün; ATC M01A: mükerrer NSAİİ (WARN); SUT EK-4/D: metformin HT düğümünde değil, katılım payı hastadan alınır (REGULATORY_MISMATCH)]
+[AKSIYON: DOZ_DÜZELT]
+[GEREKÇE: KÜB §4.2: eGFR ~40, metformin en fazla 1.000 mg/gün; ATC M01A: mükerrer NSAİİ (UYAR); SUT EK-4/D: metformin HT düğümünde değil, katılım payı hastadan alınır (MEVZUAT_UYUMSUZ)]
 ```
 
 ## 4. Okuma alanları (1. çağrı; `contracts/reading.py`)
 
-| Tez | Kod |
+Sol sütun aynı zamanda modelin gördüğü ve yazdığı JSON anahtarıdır (K106, K113; `Reading` Pydantic alias'ı `READING_KEYS`'ten alır, `schemas/reading.schema.json` Türkçe anahtarlarla üretilir). Kod sağ sütundaki adla erişir.
+
+| Tez = modelde | Kod |
 |---|---|
 | `yas` | `age` |
 | `cinsiyet` | `sex` (değerler `K`/`E`) |
