@@ -14,12 +14,14 @@ from pydantic import ConfigDict, Field
 from rxlab.contracts.base import Contract
 from rxlab.contracts.model_boundary import READING_KEYS
 
-# Why: llama-server şemayı dilbilgisine çevirir; sınırsız liste/metin ham modelde bitmeyen
-# döngüye girer (tohum 6: tani_icd10 "N10.00.00..."). Sınır = 5.000 tohumluk üretici ölçümünün
-# en büyüğü x2 (alerji 2, lab 4, tanı 3, ICD 3, ilaç 4, kültür 2, antibiyogram 4); tezde sayısal
-# sınır yok. ICD öğesi: üretici kodu en çok 5 karakter, EK-4/D aralık yazımı "Z95.5-Z95.9" 11.
-MAX_ALLERGIES, MAX_LAB, MAX_DIAGNOSES, MAX_DRUGS = 4, 8, 6, 8
-MAX_CULTURES, MAX_ANTIBIOGRAM, MAX_ICD10_LENGTH = 4, 8, 12
+# Why (K125): llama-server şemayı dilbilgisine çevirir; sınırsız liste ham modelde bitmeyen
+# döngüye girer (tohum 6: tani_icd10 "N10.00.00..."). Dilbilgisi sınırı SESSİZCE keser (sınır
+# üstü öğe düşer, HHR riski): bu yüzden yalnız döngü görülen ICD listesi dardır (6 kod, öğe 12
+# karakter; EK-4/D aralık yazımı "Z95.5-Z95.9" 11), diğerleri geniş. Tezde sayı yok; `diagnosis`
+# K125'te adı geçmez, ICD listesiyle eşit tutuldu. Sınıra tam ulaşan liste kesilmiş sayılır
+# (`lists_at_limit`; read_note TruncatedOutput yükseltir).
+MAX_DIAGNOSES, MAX_ALLERGIES, MAX_DRUGS, MAX_LAB = 6, 12, 20, 30
+MAX_CULTURES, MAX_ANTIBIOGRAM, MAX_ICD10_LENGTH = 10, 30, 12
 Icd10Code = Annotated[str, Field(max_length=MAX_ICD10_LENGTH)]
 
 
@@ -77,3 +79,19 @@ class Reading(_TurkishKeys):
     prescription_date: date | None
     pregnancy_weeks: int | None = None
     renal_normal_stated: bool | None = None
+
+
+def lists_at_limit(reading: Reading) -> list[str]:
+    """Sınırına tam ulaşan listelerin alan adları; boş değilse dilbilgisi çıktıyı kesmiş olabilir."""
+    top = {
+        "allergies": (reading.allergies, MAX_ALLERGIES),
+        "lab": (reading.lab, MAX_LAB),
+        "culture": (reading.culture or [], MAX_CULTURES),
+        "diagnosis": (reading.diagnosis, MAX_DIAGNOSES),
+        "diagnosis_icd10": (reading.diagnosis_icd10, MAX_DIAGNOSES),
+        "drugs": (reading.drugs, MAX_DRUGS),
+    }
+    full = [name for name, (items, limit) in top.items() if len(items) == limit]
+    if any(len(c.antibiogram) == MAX_ANTIBIOGRAM for c in reading.culture or []):
+        full.append("antibiogram")
+    return full

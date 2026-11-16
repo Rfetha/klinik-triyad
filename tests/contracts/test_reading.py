@@ -108,7 +108,7 @@ def test_reading_english_field_names_still_validate():
 
 # K113 anahtarlarıyla (llama-server dilbilgisine giden şema): alan -> (yol, sınır)
 _LIMITS = {
-    "alerjiler": 4, "lab": 8, "tani": 6, "tani_icd10": 6, "ilaclar": 8, "kultur": 4,
+    "alerjiler": 12, "lab": 30, "tani": 6, "tani_icd10": 6, "ilaclar": 20, "kultur": 10,
 }  # fmt: skip
 
 
@@ -126,7 +126,7 @@ def test_reading_schema_icd10_item_and_antibiogram_limits():
     schema = Reading.model_json_schema()
     assert _schema_node("tani_icd10")["items"]["maxLength"] == 12
     assert (
-        schema["$defs"]["CultureResult"]["properties"]["antibiyogram"]["maxItems"] == 8
+        schema["$defs"]["CultureResult"]["properties"]["antibiyogram"]["maxItems"] == 30
     )
 
 
@@ -151,7 +151,7 @@ def test_reading_icd10_item_over_length_rejected():
 
 def test_reading_antibiogram_over_limit_rejected():
     row = {"antibiyotik": "ampisilin", "sonuc": "R", "mic": None}
-    culture = {"etken": "E. coli", "numune": None, "antibiyogram": [row] * 9}
+    culture = {"etken": "E. coli", "numune": None, "antibiyogram": [row] * 31}
     with pytest.raises(ValidationError):
         Reading.model_validate({**_thesis_example(), "kultur": [culture]})
 
@@ -185,3 +185,27 @@ def test_reading_limits_cover_100_generated_gold_readings(rule_base):
 @pytest.mark.slow
 def test_reading_limits_cover_5000_generated_gold_readings(rule_base):
     _assert_gold_readings_pass(rule_base, range(5000))
+
+
+def _icd_reading(count: int) -> Reading:
+    return Reading.model_validate({**_thesis_example(), "tani_icd10": ["I10"] * count})
+
+
+def test_reading_lists_at_limit_icd_full_reported():
+    from rxlab.contracts.reading import MAX_DIAGNOSES, lists_at_limit
+
+    assert lists_at_limit(_icd_reading(MAX_DIAGNOSES)) == ["diagnosis_icd10"]
+    assert lists_at_limit(_icd_reading(MAX_DIAGNOSES - 1)) == []
+
+
+def test_reading_lists_at_limit_antibiogram_full_reported():
+    from rxlab.contracts.reading import MAX_ANTIBIOGRAM, lists_at_limit
+
+    row = {"antibiyotik": "ampisilin", "sonuc": "R", "mic": None}
+    culture = {
+        "etken": "E. coli",
+        "numune": None,
+        "antibiyogram": [row] * MAX_ANTIBIOGRAM,
+    }
+    reading = Reading.model_validate({**_thesis_example(), "kultur": [culture]})
+    assert lists_at_limit(reading) == ["antibiogram"]

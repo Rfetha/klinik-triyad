@@ -8,6 +8,7 @@ import pytest
 
 from rxlab.contracts.decision import FormatError
 from rxlab.contracts.enums import DecisionLabel
+from rxlab.contracts.reading import MAX_DRUGS
 from rxlab.generator import note_generator as ng
 from rxlab.orchestrator.client import (
     FakeClient,
@@ -133,6 +134,25 @@ def test_run_truncated_decision_propagates(rule_base, make_reading):
     client = FakeClient([_reading_json(make_reading), TruncatedOutput("kesildi")])
     with pytest.raises(TruncatedOutput):
         Orchestrator(client, rule_base, variant_check=VariantCheck.OFF).run(NOTE)
+
+
+def _full_drugs_json(make_reading, count: int) -> str:
+    return make_reading([("Glifor", 1000, 2)] * count).model_dump_json()
+
+
+def test_run_reading_with_full_list_raises_truncated_like_max_tokens(
+    rule_base, make_reading
+):
+    client = FakeClient([_full_drugs_json(make_reading, MAX_DRUGS)])
+    with pytest.raises(TruncatedOutput):
+        Orchestrator(client, rule_base, variant_check=VariantCheck.OFF).run(NOTE)
+    assert len(client.calls) == 1  # karar çağrısına geçilmez
+
+
+def test_run_reading_one_below_list_limit_passes(rule_base, make_reading):
+    client = FakeClient([_full_drugs_json(make_reading, MAX_DRUGS - 1), APPROVE])
+    result = Orchestrator(client, rule_base, variant_check=VariantCheck.OFF).run(NOTE)
+    assert len(result.reading.drugs) == MAX_DRUGS - 1
 
 
 SERVER_URL = os.environ.get("RXLAB_LLAMA_URL", "http://localhost:8080")

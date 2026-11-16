@@ -65,7 +65,7 @@
           "items": {
             "$ref": "#/$defs/AntibiogramResult"
           },
-          "maxItems": 8,
+          "maxItems": 30,
           "title": "Antibiyogram",
           "type": "array"
         }
@@ -203,7 +203,7 @@
       "items": {
         "type": "string"
       },
-      "maxItems": 4,
+      "maxItems": 12,
       "title": "Alerjiler",
       "type": "array"
     },
@@ -248,7 +248,7 @@
       "items": {
         "$ref": "#/$defs/LabResult"
       },
-      "maxItems": 8,
+      "maxItems": 30,
       "title": "Lab",
       "type": "array"
     },
@@ -258,7 +258,7 @@
           "items": {
             "$ref": "#/$defs/CultureResult"
           },
-          "maxItems": 4,
+          "maxItems": 10,
           "type": "array"
         },
         {
@@ -288,7 +288,7 @@
       "items": {
         "$ref": "#/$defs/DrugReading"
       },
-      "maxItems": 8,
+      "maxItems": 20,
       "title": "Ilaclar",
       "type": "array"
     },

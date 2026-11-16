@@ -5,9 +5,9 @@ from dataclasses import dataclass
 
 from rxlab.contracts.decision import DecisionOutput
 from rxlab.contracts.enums import DecisionLabel
-from rxlab.contracts.reading import Reading
+from rxlab.contracts.reading import Reading, lists_at_limit
 from rxlab.contracts.tool_output import ToolOutput
-from rxlab.orchestrator.client import ModelClient, Thinking
+from rxlab.orchestrator.client import ModelClient, Thinking, TruncatedOutput
 from rxlab.orchestrator.decision_check import check_decision
 from rxlab.orchestrator.decision_input import decision_messages
 from rxlab.orchestrator.reading_input import READING_PROMPT, reading_messages
@@ -26,14 +26,19 @@ READING_MAX_TOKENS = 1280
 
 
 def read_note(client: ModelClient, note: str) -> Reading:
-    """1. çağrı: notu okuma JSON'una döker; şemaya uymayan cevap ValidationError yükseltir."""
+    """1. çağrı: notu okuma JSON'una döker; şemaya uymayan cevap ValidationError yükseltir.
+
+    Sınırına ulaşan liste (K125) dilbilgisince kesilmiş olabilir: max_tokens gibi TruncatedOutput."""
     answer = client.complete(
         reading_messages(note),
         json_schema=Reading.model_json_schema(),
         thinking=Thinking.OFF,  # K53: okumada düşünme kapalı
         max_tokens=READING_MAX_TOKENS,
     )
-    return Reading.model_validate_json(answer)
+    reading = Reading.model_validate_json(answer)
+    if full := lists_at_limit(reading):
+        raise TruncatedOutput(f"liste sınırına ulaştı, kesilmiş olabilir: {full}")
+    return reading
 
 
 # Why: Faz 4 etiketleyicisinin karar hedefleri (düşünme dahil; 1.000 normal + 270 zor vaka,
