@@ -13,6 +13,10 @@ class Thinking(StrEnum):
     OFF = "off"
 
 
+class TruncatedOutput(Exception):
+    """Cevap `max_tokens`'ta kesildi (`finish_reason == "length"`); biçim hatasından ayrı sayılır."""
+
+
 class ModelClient(Protocol):
     def complete(
         self,
@@ -58,7 +62,10 @@ class LlamaServerClient:
             }
         response = self._http.post("/v1/chat/completions", json=body)
         response.raise_for_status()
-        message = response.json()["choices"][0]["message"]
+        choice = response.json()["choices"][0]
+        if choice.get("finish_reason") == "length":
+            raise TruncatedOutput(f"max_tokens={max_tokens} sınırında kesildi")
+        message = choice["message"]
         content = message.get("content") or ""
         # Why: llama-server düşünmeyi ayrı alana alabilir; parse_decision <think> bloğunu başta bekler
         reasoning = message.get("reasoning_content")
@@ -71,10 +78,11 @@ class LlamaServerClient:
 
 
 class FakeClient:
-    """Test çifti: SAHTE istemci. Cevapları sırayla döner, çağrıları `calls`'a yazar;
+    """Test çifti: SAHTE istemci. Cevapları sırayla döner (istisna örneği verilirse yükseltir),
+    çağrıları `calls`'a yazar;
     `count_tokens` boşlukla bölen sahte sayaçtır (gerçek belirteç sayısı değil)."""
 
-    def __init__(self, answers: list[str]) -> None:
+    def __init__(self, answers: list[str | Exception]) -> None:
         self._answers = iter(answers)
         self.calls: list[dict[str, Any]] = []
 
@@ -95,9 +103,12 @@ class FakeClient:
             }
         )
         try:
-            return next(self._answers)
+            answer = next(self._answers)
         except StopIteration:
             raise IndexError("FakeClient: cevap listesi bitti") from None
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
 
     def count_tokens(self, text: str) -> int:
         return len(text.split())

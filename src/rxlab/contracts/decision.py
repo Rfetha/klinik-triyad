@@ -24,6 +24,7 @@ from rxlab.contracts.model_boundary import (
 
 FormatErrorKind = Literal[
     "THINK_NOT_CLOSED",
+    "THINK_TOO_LONG",
     "LINE_INVALID",
     "ORDER_INVALID",
     "DECISION_INVALID",

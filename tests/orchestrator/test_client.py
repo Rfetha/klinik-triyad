@@ -4,17 +4,30 @@ import os
 import httpx
 import pytest
 
-from rxlab.orchestrator.client import FakeClient, LlamaServerClient, Thinking
+from rxlab.orchestrator.client import (
+    FakeClient,
+    LlamaServerClient,
+    Thinking,
+    TruncatedOutput,
+)
 
 MESSAGES = [{"role": "user", "content": "merhaba"}]
 SCHEMA = {"type": "object", "properties": {"a": {"type": "string"}}}
 
 
-def _client(message: dict, seen: list | None = None, status: int = 200):
+def _client(
+    message: dict,
+    seen: list | None = None,
+    status: int = 200,
+    finish_reason: str = "stop",
+):
     def handler(request: httpx.Request) -> httpx.Response:
         if seen is not None:
             seen.append((request.url.path, json.loads(request.content)))
-        return httpx.Response(status, json={"choices": [{"message": message}]})
+        return httpx.Response(
+            status,
+            json={"choices": [{"message": message, "finish_reason": finish_reason}]},
+        )
 
     return LlamaServerClient("http://x", transport=httpx.MockTransport(handler))
 
@@ -50,6 +63,34 @@ def test_llama_client_complete_with_reasoning_content_wraps_think_block():
         MESSAGES, json_schema=None, thinking=Thinking.ON, max_tokens=8
     )
     assert out == "<think>düşünce</think>cevap"
+
+
+def test_llama_client_complete_with_thinking_on_but_no_reasoning_returns_content_only():
+    out = _client({"content": "cevap", "reasoning_content": None}).complete(
+        MESSAGES, json_schema=None, thinking=Thinking.ON, max_tokens=8
+    )
+    assert out == "cevap"
+
+
+@pytest.mark.parametrize("thinking", [Thinking.ON, Thinking.OFF])
+def test_llama_client_complete_with_finish_reason_length_raises_truncated(thinking):
+    with pytest.raises(TruncatedOutput):
+        _client({"content": '{"a": "x'}, finish_reason="length").complete(
+            MESSAGES, json_schema=SCHEMA, thinking=thinking, max_tokens=8
+        )
+
+
+def test_llama_client_complete_with_finish_reason_stop_returns_content():
+    out = _client({"content": "ok"}, finish_reason="stop").complete(
+        MESSAGES, json_schema=None, thinking=Thinking.OFF, max_tokens=8
+    )
+    assert out == "ok"
+
+
+def test_fake_client_complete_with_exception_answer_raises_it():
+    fake = FakeClient([TruncatedOutput("kesildi")])
+    with pytest.raises(TruncatedOutput):
+        fake.complete(MESSAGES, json_schema=None, thinking=Thinking.OFF, max_tokens=8)
 
 
 def test_llama_client_complete_with_http_error_raises():
@@ -125,3 +166,11 @@ def test_llama_server_on_answer_starts_with_closed_think_block():
 def test_llama_server_count_tokens_returns_positive_int():
     n = LlamaServerClient(LLAMA_URL, timeout=60).count_tokens("Rp/ Glifor 1000 2x1")
     assert isinstance(n, int) and n > 0
+
+
+@pytest.mark.slow
+def test_llama_server_count_tokens_grows_with_text():
+    client = LlamaServerClient(LLAMA_URL, timeout=60)
+    short = client.count_tokens("Metformin böbrek yetmezliğinde sınırlanır.")
+    long = client.count_tokens("Metformin böbrek yetmezliğinde sınırlanır. " * 5)
+    assert 0 < short < long
