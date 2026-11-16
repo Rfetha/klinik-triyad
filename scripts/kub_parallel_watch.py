@@ -1,6 +1,6 @@
 """Paralel KÜB indirmesini izler: parça manifestlerini okur, ilerleme, hız, kalan süre ve başarısızları yazar.
 
-Kullanım (repo kökünden): python3 -I scripts/kub_parallel_watch.py [yenileme_sn] [parca_dizini]
+Kullanım (repo kökünden): python3 -I scripts/kub_parallel_watch.py [refresh_s] [part_dir]
 Çıkış: Ctrl+C. Dosyalara yazmaz.
 """
 
@@ -10,48 +10,48 @@ import sys
 import time
 from pathlib import Path
 
-PARCA = sys.argv[2] if len(sys.argv) > 2 else "sources/kub/parca16"
+PART_DIR = sys.argv[2] if len(sys.argv) > 2 else "sources/kub/parca16"
 
 
-def say():
-    hedef = indi = 0
-    basarisiz = []
-    for i in sorted(glob.glob(f"{PARCA}/hedef_*.json")):
+def count():
+    targets = downloaded = 0
+    failed = []
+    for i in sorted(glob.glob(f"{PART_DIR}/hedef_*.json")):
         h = json.loads(Path(i).read_text(encoding="utf-8"))
-        hedef += len(h["kok"]) + len(h["kombinasyon"])
-    for f in sorted(glob.glob(f"{PARCA}/manifest_*.json")):
+        targets += len(h["root"]) + len(h["combination"])
+    for f in sorted(glob.glob(f"{PART_DIR}/manifest_*.json")):
         try:
             m = json.loads(Path(f).read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             continue  # Why: süreç o an atomik yazımın ortasında olabilir; bir sonraki turda okunur
-        indi += len(m["indirilen"])
-        basarisiz += [(f[-15:-5], b["neden"]) for b in m["basarisiz"]]
-    return hedef, indi, basarisiz
+        downloaded += len(m["downloaded"])
+        failed += [(f[-15:-5], b["reason"]) for b in m["failed"]]
+    return targets, downloaded, failed
 
 
-def main(aralik):
-    t0, ilk = time.monotonic(), None
+def main(interval):
+    t0, first = time.monotonic(), None
     while True:
-        hedef, indi, bas = say()
-        if ilk is None:
-            ilk = indi
-        gecen = time.monotonic() - t0
-        hiz = (indi - ilk) / gecen * 60 if gecen > 0 else 0.0
-        kalan = hedef - indi - len(bas)
-        eta = f"{kalan / hiz:.0f} dk" if hiz > 0 else "?"
-        yuzde = 100 * (indi + len(bas)) / hedef if hedef else 0
+        targets, downloaded, failed = count()
+        if first is None:
+            first = downloaded
+        elapsed = time.monotonic() - t0
+        rate = (downloaded - first) / elapsed * 60 if elapsed > 0 else 0.0
+        remaining = targets - downloaded - len(failed)
+        eta = f"{remaining / rate:.0f} dk" if rate > 0 else "?"
+        percent = 100 * (downloaded + len(failed)) / targets if targets else 0
         print(
-            f"\r{time.strftime('%H:%M:%S')}  {indi}/{hedef} indi ({yuzde:.1f}%)  "
-            f"başarısız {len(bas)}  hız {hiz:.0f}/dk  kalan ~{eta}      ",
+            f"\r{time.strftime('%H:%M:%S')}  {downloaded}/{targets} indi ({percent:.1f}%)  "
+            f"başarısız {len(failed)}  hız {rate:.0f}/dk  kalan ~{eta}      ",
             end="",
             flush=True,
         )
-        if kalan <= 0:
+        if remaining <= 0:
             print("\nbitti.")
-            for parca, neden in bas:
-                print(f"  {parca}: {neden}")
+            for part, reason in failed:
+                print(f"  {part}: {reason}")
             return
-        time.sleep(aralik)
+        time.sleep(interval)
 
 
 if __name__ == "__main__":

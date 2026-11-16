@@ -1,7 +1,7 @@
 """KÜB hedef listesini (kub_targets.py çıktısı) titck.gov.tr'den indirir; devam edilebilir, nazik, TLS açık.
 
 Dosya adı `<kök-slug>_<doc_id>.pdf` (pilot kub_genis ile aynı): slug insan okuması için, doc_id tekilleştirme için.
-Kullanım: python -m rxlab.parsers.kub_download <hedef.json> <pdf_dizini> <manifest.json> [--limit N]
+Kullanım: python -m rxlab.parsers.kub_download <targets.json> <pdf_dizini> <manifest.json> [--limit N]
 """
 
 import hashlib
@@ -34,7 +34,7 @@ def encode_url(url):
 
 
 def file_name(target):
-    name = target.get("kok") or target["kombinasyon"]
+    name = target.get("root") or target["combination"]
     return (
         re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:30]
         + f"_{target['doc_id']}.pdf"
@@ -49,7 +49,7 @@ def _write_atomic(path, data: bytes):
 
 
 def _get(client, url, sleep):
-    """(bayt, None) ya da (None, hata_nedeni). Geçici hatada geri çekilerek yeniden dener."""
+    """(bytes, None) ya da (None, error_reason). Geçici hatada geri çekilerek yeniden dener."""
     reason = ""
     for attempt in range(RETRY_COUNT):
         if attempt:
@@ -65,9 +65,9 @@ def _get(client, url, sleep):
         if r.status_code != 200:
             return None, f"HTTP {r.status_code}"
         if not r.content.startswith(b"%PDF-"):
-            return None, "PDF değil"
+            return None, "not a PDF"
         return r.content, None
-    return None, f"{reason} ({RETRY_COUNT} deneme)"
+    return None, f"{reason} ({RETRY_COUNT} attempts)"
 
 
 def download(
@@ -81,16 +81,16 @@ def download(
     sleep=time.sleep,
 ):
     """Hedefleri sırayla indirir. Manifestte sha256'sı tutan, dosyası duran kayıtlar atlanır.
-    Her dosyadan sonra manifest atomik yazılır. Dönüş: (indirilen, atlanan, basarisiz) sayıları."""
+    Her dosyadan sonra manifest atomik yazılır. Dönüş: {downloaded, skipped, failed} sayıları."""
     target = json.loads(Path(target_path).read_text(encoding="utf-8"))
-    targets = target["kok"] + target["kombinasyon"]
-    manifest = {"indirilen": [], "basarisiz": []}
+    targets = target["root"] + target["combination"]
+    manifest = {"downloaded": [], "failed": []}
     if os.path.exists(manifest_path):
         manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-    complete = {m["doc_id"]: m for m in manifest["indirilen"]}
+    complete = {m["doc_id"]: m for m in manifest["downloaded"]}
     Path(pdf_dir).mkdir(parents=True, exist_ok=True)
     client = client or httpx.Client(timeout=120, headers={"User-Agent": "Mozilla/5.0"})
-    count = {"indirilen": 0, "atlanan": 0, "basarisiz": 0}
+    count = {"downloaded": 0, "skipped": 0, "failed": 0}
     last_request = None
     for h in targets[:limit]:
         path = Path(pdf_dir) / file_name(h)
@@ -100,13 +100,13 @@ def download(
             and path.exists()
             and hashlib.sha256(path.read_bytes()).hexdigest() == old["sha256"]
         ):
-            count["atlanan"] += 1
+            count["skipped"] += 1
             continue
-        manifest["basarisiz"] = [
-            b for b in manifest["basarisiz"] if b["doc_id"] != h["doc_id"]
+        manifest["failed"] = [
+            b for b in manifest["failed"] if b["doc_id"] != h["doc_id"]
         ]
         if not is_url_allowed(h["url"]):
-            data, reason = None, "URL izinli değil"
+            data, reason = None, "URL not allowed"
         else:
             if last_request is not None:
                 sleep(max(0.0, interval - (time.monotonic() - last_request)))
@@ -114,36 +114,36 @@ def download(
             data, reason = _get(client, h["url"], sleep)
             last_request = time.monotonic()
         if data is None:
-            manifest["basarisiz"].append(
-                {"doc_id": h["doc_id"], "url": h["url"], "neden": reason}
+            manifest["failed"].append(
+                {"doc_id": h["doc_id"], "url": h["url"], "reason": reason}
             )
-            count["basarisiz"] += 1
+            count["failed"] += 1
         else:
             _write_atomic(path, data)
             record = {
                 k: h.get(k)
                 for k in (
-                    "kok",
-                    "kombinasyon",
+                    "root",
+                    "combination",
                     "doc_id",
-                    "urun",
-                    "firma",
-                    "kub_tarihi",
+                    "product",
+                    "firm",
+                    "kub_date",
                     "url",
                 )
             }
-            date = h.get("kub_tarihi")
+            date = h.get("kub_date")
             record.update(
                 # Why: kullanıcı kararı 2026-11-13, 2015 öncesi KÜB indirilir ama işaretlenir
-                eski_2015_oncesi=date < "2015" if date else None,
-                dosya=path.name,
+                is_pre_2015=date < "2015" if date else None,
+                file=path.name,
                 sha256=hashlib.sha256(data).hexdigest(),
-                bayt=len(data),
-                sure_sn=round(last_request - t0, 2),
+                size_bytes=len(data),
+                duration_s=round(last_request - t0, 2),
             )
             complete[h["doc_id"]] = record
-            manifest["indirilen"] = list(complete.values())
-            count["indirilen"] += 1
+            manifest["downloaded"] = list(complete.values())
+            count["downloaded"] += 1
         _write_json(manifest_path, manifest)
     return count
 

@@ -941,17 +941,17 @@ def test_kub_source_same_url_in_multiple_manifests_no_collision(tmp_path):
     from rxlab.parsers.kub_evidence import KubSource
 
     for name, documents in {
-        "a.json": [{"url": "u1", "dosya": "x/d1.pdf"}],
+        "a.json": [{"url": "u1", "file": "x/d1.pdf"}],
         "b.json": [
-            {"url": "u1", "dosya": "x/d1.pdf"},
-            {"url": "u2", "dosya": "d2.pdf"},
+            {"url": "u1", "file": "x/d1.pdf"},
+            {"url": "u2", "file": "d2.pdf"},
         ],
     }.items():
         (tmp_path / name).write_text(
-            json.dumps({"indirilen": documents}), encoding="utf-8"
+            json.dumps({"downloaded": documents}), encoding="utf-8"
         )
     source = KubSource([tmp_path / "a.json", tmp_path / "b.json"], tmp_path)
-    assert source._dosya == {"u1": "d1.txt", "u2": "d2.txt"}
+    assert source._file == {"u1": "d1.txt", "u2": "d2.txt"}
 
 
 def test_audit_non_drug_atc_out_of_audit_even_if_not_7_chars():

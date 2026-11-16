@@ -961,6 +961,6 @@ if __name__ == "__main__":
     print(
         table.counts,
         table.unaudited_reasons,
-        f"kub_kaniti: {table.kub_evidence_available}",
+        f"kub_evidence: {table.kub_evidence_available}",
     )
     print(f"KÜB farklı, elle tabloda yok (onay bekliyor): {pending}")

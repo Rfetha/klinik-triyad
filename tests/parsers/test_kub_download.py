@@ -12,17 +12,17 @@ PDF = b"%PDF-1.4 govde"
 def _target(tmp_path, *urls):
     root = [
         {
-            "kok": f"ETKEN {i}",
+            "root": f"ETKEN {i}",
             "doc_id": f"d{i}",
-            "urun": "U",
-            "firma": "F",
-            "kub_tarihi": "2025-01-01",
+            "product": "U",
+            "firm": "F",
+            "kub_date": "2025-01-01",
             "url": u,
         }
         for i, u in enumerate(urls)
     ]
     p = tmp_path / "hedef.json"
-    p.write_text(json.dumps({"kok": root, "kombinasyon": []}), encoding="utf-8")
+    p.write_text(json.dumps({"root": root, "combination": []}), encoding="utf-8")
     return p
 
 
@@ -50,15 +50,17 @@ def test_is_url_allowed_only_titck_https_storage():
 
 
 def test_file_name_root_slug_and_doc_id():
-    assert file_name({"kok": "METFORMIN HCL", "doc_id": "x1"}) == "metformin-hcl_x1.pdf"
+    assert (
+        file_name({"root": "METFORMIN HCL", "doc_id": "x1"}) == "metformin-hcl_x1.pdf"
+    )
 
 
 def test_download_success_manifest_and_sha256(tmp_path):
     count, m = _run(tmp_path, lambda r: httpx.Response(200, content=PDF), OK)
-    assert count == {"indirilen": 1, "atlanan": 0, "basarisiz": 0}
-    assert m["indirilen"][0]["sha256"] == hashlib.sha256(PDF).hexdigest()
-    assert m["indirilen"][0]["eski_2015_oncesi"] is False
-    assert (tmp_path / "pdf" / m["indirilen"][0]["dosya"]).read_bytes() == PDF
+    assert count == {"downloaded": 1, "skipped": 0, "failed": 0}
+    assert m["downloaded"][0]["sha256"] == hashlib.sha256(PDF).hexdigest()
+    assert m["downloaded"][0]["is_pre_2015"] is False
+    assert (tmp_path / "pdf" / m["downloaded"][0]["file"]).read_bytes() == PDF
 
 
 def test_download_disallowed_url_rejected_without_request(tmp_path):
@@ -68,8 +70,8 @@ def test_download_disallowed_url_rejected_without_request(tmp_path):
         lambda r: call.append(r) or httpx.Response(200, content=PDF),
         "https://evil.example/storage/a.pdf",
     )
-    assert count["basarisiz"] == 1 and not call
-    assert m["basarisiz"][0]["neden"] == "URL izinli değil"
+    assert count["failed"] == 1 and not call
+    assert m["failed"][0]["reason"] == "URL not allowed"
 
 
 def test_download_transient_error_retries(tmp_path):
@@ -77,20 +79,20 @@ def test_download_transient_error_retries(tmp_path):
     count, _ = _run(
         tmp_path, lambda r: httpx.Response(next(responses), content=PDF), OK
     )
-    assert count["indirilen"] == 1
+    assert count["downloaded"] == 1
 
 
 def test_download_permanent_error_and_non_pdf_go_to_failed_list(tmp_path):
     _, m = _run(tmp_path, lambda r: httpx.Response(404), OK)
-    assert m["basarisiz"][0]["neden"] == "HTTP 404"
+    assert m["failed"][0]["reason"] == "HTTP 404"
     (tmp_path / "b").mkdir()
     _, m = _run(tmp_path / "b", lambda r: httpx.Response(200, content=b"<html>"), OK)
-    assert m["basarisiz"][0]["neden"] == "PDF değil"
+    assert m["failed"][0]["reason"] == "not a PDF"
 
 
 def test_download_persistent_5xx_fails_when_exhausted(tmp_path):
     count, m = _run(tmp_path, lambda r: httpx.Response(500), OK)
-    assert count["basarisiz"] == 1 and "4 deneme" in m["basarisiz"][0]["neden"]
+    assert count["failed"] == 1 and "4 attempts" in m["failed"][0]["reason"]
 
 
 def test_download_resumable_skips_on_second_run(tmp_path):
@@ -99,7 +101,7 @@ def test_download_resumable_skips_on_second_run(tmp_path):
     count, _ = _run(
         tmp_path, lambda r: call.append(r) or httpx.Response(200, content=PDF), OK
     )
-    assert count == {"indirilen": 0, "atlanan": 1, "basarisiz": 0} and not call
+    assert count == {"downloaded": 0, "skipped": 1, "failed": 0} and not call
 
 
 RULE_BASE = "https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/"
@@ -137,7 +139,7 @@ def test_download_unencoded_percent_goes_as_25_in_request(tmp_path):
         return httpx.Response(200, content=PDF)
 
     count, _ = _run(tmp_path, handler, *(RULE_BASE + name for name in PERCENT_ENCODED))
-    assert count["indirilen"] == 5
+    assert count["downloaded"] == 5
     for path, part in zip(paths, PERCENT_ENCODED.values()):
         assert part in path
 

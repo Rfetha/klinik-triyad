@@ -24,9 +24,9 @@ Z = 1.96  # %95 Wilson
 
 # Elle sınıflama (tur 5: "KÜB farklı" 18 ürünün Bölüm 2 metniyle okunması), barkod -> sınıf.
 GENUINE_ERROR, PARSER, NORMALIZATION = (
-    "gerçek yanlış",
-    "ayrıştırıcı",
-    "normalleştirme",
+    "real_ingredient_error",
+    "parser_error",
+    "normalization",
 )
 MANUAL_CLASS = {
     8697927091604: GENUINE_ERROR,  # AIRCOMB: levosetirizin / desloratadin
@@ -118,14 +118,14 @@ def generate() -> dict:
 
     def row(u, evidence, k, consistency_class):
         return {
-            "barkod": u["barcode"],
-            "ad": " ".join(u["name"].split()),
+            "barcode": u["barcode"],
+            "name": " ".join(u["name"].split()),
             "atc": u["atc"],
-            "ilaclardb_etkenler": u["ingredients"],
-            "kanit": evidence,
-            "kub_kume": k.set,
-            "sonuc": k.status,
-            "elle_sinif": consistency_class,
+            "ilaclardb_ingredients": u["ingredients"],
+            "evidence": evidence,
+            "kub_set": k.set,
+            "result": k.status,
+            "manual_class": consistency_class,
         }
 
     sample = random.Random(SEED).sample(universe, SIZE)
@@ -135,36 +135,37 @@ def generate() -> dict:
             kub_count,
             k,
             MANUAL_CLASS.get(
-                u["barcode"], "" if k.status != "out_of_evidence" else "ölçüm dışı"
+                u["barcode"],
+                "" if k.status != "out_of_evidence" else "out_of_measurement",
             ),
         )
         for u, kub_count, k in sample
     ]
     different = [
-        {**row(u, kub_count, k, ""), "aday": _candidate(u)}
+        {**row(u, kub_count, k, ""), "candidate": _candidate(u)}
         for u, kub_count, k in universe
         if k.status == "different"
     ]
     result_count: dict[str, int] = {}
     for s in example_rows:
-        result_count[s["sonuc"]] = result_count.get(s["sonuc"], 0) + 1
+        result_count[s["result"]] = result_count.get(s["result"], 0) + 1
     universe_count: dict[str, int] = {}
     for _, _, k in universe:
         universe_count[k.status] = universe_count.get(k.status, 0) + 1
-    genuine = sum(1 for s in example_rows if s["elle_sinif"] == GENUINE_ERROR)
+    genuine = sum(1 for s in example_rows if s["manual_class"] == GENUINE_ERROR)
     decision_given = result_count.get("equal", 0) + result_count.get("different", 0)
     return {
-        "tohum": SEED,
-        "tutarli_evren": consistent,
-        "kube_ulasilan": reached,
-        "kube_ulasilan_durum": universe_count,
-        "orneklem_sonuc": result_count,
-        "gercek_yanlis": genuine,
+        "seed": SEED,
+        "consistent_universe": consistent,
+        "kub_reached": reached,
+        "kub_reached_status": universe_count,
+        "sample_result": result_count,
+        "real_errors": genuine,
         "wilson_100": wilson(genuine, SIZE),
-        "karar_verilen": decision_given,
-        "wilson_karar_verilen": wilson(genuine, decision_given),
-        "orneklem": example_rows,
-        "kub_farkli": different,
+        "decided": decision_given,
+        "wilson_decided": wilson(genuine, decision_given),
+        "sample": example_rows,
+        "kub_different": different,
     }
 
 
@@ -183,25 +184,25 @@ def _table(rows: list[dict], columns: list[str]) -> str:
 
 
 def write_md(o: dict) -> str:
-    g, n = o["gercek_yanlis"], o["karar_verilen"]
-    a1, a2 = o["wilson_100"], o["wilson_karar_verilen"]
-    candidates = [s for s in o["kub_farkli"] if s["aday"]]
+    g, n = o["real_errors"], o["decided"]
+    a1, a2 = o["wilson_100"], o["wilson_decided"]
+    candidates = [s for s in o["kub_different"] if s["candidate"]]
     return f"""# 2.8 K64 KÜB örneklemi
 
-Üretim: `uv run python -m rxlab.parsers.kub_sampling` (tohum {o["tohum"]}). Veri: `reports/2.8-kub-sampling.json`.
+Üretim: `uv run python -m rxlab.parsers.kub_sampling` (tohum {o["seed"]}). Veri: `reports/2.8-kub-sampling.json`.
 
 ## Kapsam uyarısı
 
 K64 örneklemi "tutarlı ürünlerden" istiyordu. Bu örneklem **yalnız KÜB'üne ulaşılan alt evrenden**
-({o["kube_ulasilan"]} ürün) çekildi; ulaşılamayan {o["tutarli_evren"] - o["kube_ulasilan"]} tutarlı ürüne
+({o["kub_reached"]} ürün) çekildi; ulaşılamayan {o["consistent_universe"] - o["kub_reached"]} tutarlı ürüne
 genelleme **yapılmaz**. Aşağıdaki oranlar yalnız bu alt evren içindir.
 
 ## Yöntem
 
-- Evren: KÜB öncesi "tutarlı" {o["tutarli_evren"]} ürün; kendi KÜB'üne ulaşılan {o["kube_ulasilan"]}
-  (durumlar: {o["kube_ulasilan_durum"]}).
-- Örneklem: barkoda göre sıralı {o["kube_ulasilan"]} ürün üzerinde `random.Random({o["tohum"]}).sample(..., {SIZE})`.
-- Örneklem sonucu: {o["orneklem_sonuc"]}.
+- Evren: KÜB öncesi "tutarlı" {o["consistent_universe"]} ürün; kendi KÜB'üne ulaşılan {o["kub_reached"]}
+  (durumlar: {o["kub_reached_status"]}).
+- Örneklem: barkoda göre sıralı {o["kub_reached"]} ürün üzerinde `random.Random({o["seed"]}).sample(..., {SIZE})`.
+- Örneklem sonucu: {o["sample_result"]}.
 - Elle sınıflama: "KÜB farklı" ürünlerin KÜB Bölüm 2 metniyle okunması (gerçek yanlış / ayrıştırıcı /
   normalleştirme). "eşit" ürünler elle okunmadı; "kanıt dışı" ürünler ölçüm dışıdır.
 - Gerçek yanlış "tutarlı": {g}/{SIZE} = {_pct(g / SIZE)}, Wilson %95 [{_pct(a1[0])}; {_pct(a1[1])}].
@@ -209,14 +210,14 @@ genelleme **yapılmaz**. Aşağıdaki oranlar yalnız bu alt evren içindir.
 
 ## 100 ürünlük örneklem
 
-{_table(o["orneklem"], ["barkod", "ad", "atc", "ilaclardb_etkenler", "kub_kume", "sonuc", "elle_sinif"])}
+{_table(o["sample"], ["barcode", "name", "atc", "ilaclardb_ingredients", "kub_set", "result", "manual_class"])}
 
-## "Tutarlı ama KÜB farklı" ürünler ({len(o["kub_farkli"])})
+## "Tutarlı ama KÜB farklı" ürünler ({len(o["kub_different"])})
 
-`aday` sütunu elle sınıflama **değildir**: incelemenin (tur 6, bulgu 4) saptadığı kalıplara uyan ya da
+`candidate` sütunu elle sınıflama **değildir**: incelemenin (tur 6, bulgu 4) saptadığı kalıplara uyan ya da
 tek tek sayılan ürünleri okunmak üzere işaretler ({len(candidates)} aday). Boş satırlar incelenmemiştir.
 
-{_table(o["kub_farkli"], ["barkod", "ad", "atc", "ilaclardb_etkenler", "kub_kume", "aday"])}
+{_table(o["kub_different"], ["barcode", "name", "atc", "ilaclardb_ingredients", "kub_set", "candidate"])}
 """
 
 
@@ -227,4 +228,4 @@ if __name__ == "__main__":
         json.dumps(o, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
     (output / "2.8-kub-sampling.md").write_text(write_md(o), encoding="utf-8")
-    print(o["kube_ulasilan_durum"], o["orneklem_sonuc"], o["gercek_yanlis"])
+    print(o["kub_reached_status"], o["sample_result"], o["real_errors"])

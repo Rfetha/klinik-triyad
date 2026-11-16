@@ -39,11 +39,11 @@ def test_extract_text_dir_classifies_and_writes_txt(tmp_path):
 
     summary = extract_text_dir(pdf, txt)
 
-    assert summary["toplam"] == 4
-    assert summary["metinli"] == ["a.pdf"]
-    assert summary["taranmis"] == ["b.pdf"]
-    assert sorted(h["dosya"] for h in summary["hatali"]) == ["c.pdf", "d.pdf"]
-    assert json.loads((txt / "_ozet.json").read_text(encoding="utf-8")) == summary
+    assert summary["total"] == 4
+    assert summary["with_text"] == ["a.pdf"]
+    assert summary["scanned"] == ["b.pdf"]
+    assert sorted(h["file"] for h in summary["broken"]) == ["c.pdf", "d.pdf"]
+    assert json.loads((txt / "_summary.json").read_text(encoding="utf-8")) == summary
     text = (txt / "a.txt").read_text(encoding="utf-8")
     assert "<<<SAYFA 1>>>" in text and "<<<SAYFA 2>>>" in text and "BESERI" in text
     assert not (txt / "b.txt").exists() and not (txt / "c.txt").exists()
@@ -58,8 +58,8 @@ def test_extract_text_dir_truncated_pdf_counted_as_error(tmp_path):
 
     summary = extract_text_dir(pdf, txt)
 
-    assert "tam.pdf" in summary["metinli"]
-    assert [h["dosya"] for h in summary["hatali"]] == ["kesik.pdf"]
+    assert "tam.pdf" in summary["with_text"]
+    assert [h["file"] for h in summary["broken"]] == ["kesik.pdf"]
 
 
 def _names(result):
@@ -288,7 +288,7 @@ def test_extract_text_dir_rerun_old_txt_does_not_conflict_with_summary(tmp_path)
     (pdf / "silinecek.pdf").unlink()  # PDF dizinden kalktı
     summary = extract_text_dir(pdf, txt)
 
-    assert summary["metinli"] == [] and summary["taranmis"] == ["a.pdf"]
+    assert summary["with_text"] == [] and summary["scanned"] == ["a.pdf"]
     assert not (txt / "a.txt").exists()
     assert not (txt / "silinecek.txt").exists()
     assert (txt / "elle_not.txt").exists()  # hattın yazmadığı dosyaya dokunulmaz
@@ -303,7 +303,7 @@ def test_extract_text_dir_uppercase_extension_accepted(tmp_path):
 
     summary = extract_text_dir(pdf, txt)
 
-    assert summary["toplam"] == 1 and summary["metinli"] == ["BUYUK.PDF"]
+    assert summary["total"] == 1 and summary["with_text"] == ["BUYUK.PDF"]
     assert (txt / "BUYUK.txt").exists()
 
 
@@ -321,8 +321,8 @@ def test_extract_text_dir_does_not_follow_symlink(tmp_path):
 
     summary = extract_text_dir(pdf, txt)
 
-    assert [h["dosya"] for h in summary["hatali"]] == ["bag.pdf"]
-    assert "sembolik" in summary["hatali"][0]["neden"]
+    assert [h["file"] for h in summary["broken"]] == ["bag.pdf"]
+    assert "symlink" in summary["broken"][0]["reason"]
     assert not (txt / "bag.txt").exists()
     assert preserved.read_text(encoding="utf-8") == "dokunma"
     assert not (txt / "b.txt").is_symlink() and "BESERI" in (txt / "b.txt").read_text(

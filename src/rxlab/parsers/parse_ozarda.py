@@ -72,7 +72,7 @@ def _sex_ul(ul_column: int) -> str:
     return "E+K" if ul_column < _UL_E else "E" if ul_column < _UL_K else "K"
 
 
-def _araliklar6(text: str) -> dict[str, tuple[str, list[OzardaRange], list[str]]]:
+def _ranges6(text: str) -> dict[str, tuple[str, list[OzardaRange], list[str]]]:
     page, result, code = _page(text), {}, None
     body = text.split("\n")
     begin = next(i for i, s in enumerate(body) if s.strip().startswith("years")) + 1
@@ -108,7 +108,7 @@ def _araliklar6(text: str) -> dict[str, tuple[str, list[OzardaRange], list[str]]
     return result
 
 
-def _araliklar5(text: str) -> dict[str, list[OzardaRange]]:
+def _ranges5(text: str) -> dict[str, list[OzardaRange]]:
     page, result, code = _page(text), {}, None
     for row in text.split("\n"):
         toks = [t for _, t in _tokens(row)]
@@ -134,8 +134,8 @@ def _araliklar5(text: str) -> dict[str, list[OzardaRange]]:
 
 
 def read(table5: Path, table6: Path) -> OzardaTable:
-    t6 = _araliklar6(table6.read_text(encoding="utf-8"))
-    t5 = _araliklar5(table5.read_text(encoding="utf-8"))
+    t6 = _ranges6(table6.read_text(encoding="utf-8"))
+    t5 = _ranges5(table5.read_text(encoding="utf-8"))
     assert sorted(t6) == sorted(CODES), list(t6)
     tests = [
         OzardaTest(

@@ -17,8 +17,8 @@ def test_root_salt_dropped():
 
 
 def test_path_eye_drops_not_systemic():
-    assert path("XYZ GOZ DAMLASI") == "goz"
-    assert path("XYZ 500 MG FILM KAPLI TABLET") == "sistemik"
+    assert path("XYZ GOZ DAMLASI") == "eye"
+    assert path("XYZ 500 MG FILM KAPLI TABLET") == "systemic"
 
 
 def test_generate_targets_latest_systemic_kub_per_root():
@@ -31,11 +31,11 @@ def test_generate_targets_latest_systemic_kub_per_root():
         _r("f", "URL YOK TABLET", "PARASETAMOL", "2023-01-01", url=None),
     ]
     s = generate_targets(record)
-    assert [(h["kok"], h["doc_id"], h["urun_sayisi"]) for h in s["kok"]] == [
+    assert [(h["root"], h["doc_id"], h["product_count"]) for h in s["root"]] == [
         ("METFORMIN", "b", 3)
     ]
-    assert [h["kombinasyon"] for h in s["kombinasyon"]] == ["A + B"]
-    assert s["sayim"]["kok_toplam"] == 2
+    assert [h["combination"] for h in s["combination"]] == ["A + B"]
+    assert s["counts"]["root_total"] == 2
 
 
 def test_generate_targets_same_date_smallest_doc_id():
@@ -43,7 +43,7 @@ def test_generate_targets_same_date_smallest_doc_id():
         _r("z9", "A 1 MG TABLET", "ETKEN", "2024-01-01"),
         _r("b1", "A 2 MG TABLET", "ETKEN", "2024-01-01"),
     ]
-    assert generate_targets(record)["kok"][0]["doc_id"] == "b1"
+    assert generate_targets(record)["root"][0]["doc_id"] == "b1"
 
 
 def test_generate_targets_empty_date_last():
@@ -51,5 +51,5 @@ def test_generate_targets_empty_date_last():
         _r("a", "A TABLET", "ETKEN", None),
         _r("b", "B TABLET", "ETKEN", "2010-01-01"),
     ]
-    assert generate_targets(record)["kok"][0]["doc_id"] == "b"
-    assert generate_targets(record[:1])["kok"][0]["doc_id"] == "a"
+    assert generate_targets(record)["root"][0]["doc_id"] == "b"
+    assert generate_targets(record[:1])["root"][0]["doc_id"] == "a"

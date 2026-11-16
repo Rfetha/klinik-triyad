@@ -33,11 +33,11 @@ def env(tmp_path):
 
     def document(file, text, url):
         (txt / f"{file}.txt").write_text(text, encoding="utf-8")
-        entries.append({"url": f"https://t.example/{url}", "dosya": f"{file}.pdf"})
+        entries.append({"url": f"https://t.example/{url}", "file": f"{file}.pdf"})
 
     def source():
         m = tmp_path / "manifest.json"
-        m.write_text(json.dumps({"indirilen": entries}), encoding="utf-8")
+        m.write_text(json.dumps({"downloaded": entries}), encoding="utf-8")
         return m, txt
 
     return document, source

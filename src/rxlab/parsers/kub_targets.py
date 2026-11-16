@@ -21,12 +21,12 @@ def normalize(s):
 
 
 EXCLUDED = {
-    "goz": r"\bGOZ\b|OFTALM",
-    "deri/topikal": r"\bKREM|\bPOMAD|\bMERHEM|\bJEL\b|\bJELI\b|LOSYON|SAMPUAN|TOPIKAL|DERMAL|KUTANOZ|HARICEN|\bKOPUK|PUDRA|\bOJE\b|FLASTER|TRANSDERMAL|\bBANT\b|EMPLASTR|KOLODYON|POMAT|\bTTS\b|\bCILT",
-    "kulak/burun/agiz": r"\bKULAK|\bBURUN|NAZAL|GARGARA|AGIZ (?:ICI|SPREY|GARGARA|BAKIM|YIKAMA)|\bDIS\b|PASTIL",
-    "inhaler/sprey": r"INHALA|INHALER|HALER\b|AEROSOL|NEBUL|\bSPREY|\bSPRAY",
-    "vajinal/rektal": r"VAJINAL|\bOVUL|REKTAL|SUPP?OZITU|LAVMAN|ENEMA",
-    "diger yerel": r"PERITON|DIYALIZ|IRRIGASYON|\bMESANE|INTRAVEZIKAL|INTRAVITREAL|INTRAOKULER",
+    "eye": r"\bGOZ\b|OFTALM",
+    "skin/topical": r"\bKREM|\bPOMAD|\bMERHEM|\bJEL\b|\bJELI\b|LOSYON|SAMPUAN|TOPIKAL|DERMAL|KUTANOZ|HARICEN|\bKOPUK|PUDRA|\bOJE\b|FLASTER|TRANSDERMAL|\bBANT\b|EMPLASTR|KOLODYON|POMAT|\bTTS\b|\bCILT",
+    "ear/nose/mouth": r"\bKULAK|\bBURUN|NAZAL|GARGARA|AGIZ (?:ICI|SPREY|GARGARA|BAKIM|YIKAMA)|\bDIS\b|PASTIL",
+    "inhaler/spray": r"INHALA|INHALER|HALER\b|AEROSOL|NEBUL|\bSPREY|\bSPRAY",
+    "vaginal/rectal": r"VAJINAL|\bOVUL|REKTAL|SUPP?OZITU|LAVMAN|ENEMA",
+    "other local": r"PERITON|DIYALIZ|IRRIGASYON|\bMESANE|INTRAVEZIKAL|INTRAVITREAL|INTRAOKULER",
 }
 INCLUDED = (
     r"TABLET|KAPSUL|DRAJE|SURUP|\bORAL\b|\bSASE|GRANUL|EFERVESAN|ENJEKS|ENJEKTABL|ENJEKTOR|INFUZYON|"
@@ -55,11 +55,11 @@ PARENTERAL = r"\bI\.?V\b|\bI\.?M\b|\bS\.?C\b|INTRAVENOZ|INTRAMUSKULER|SUBKUTAN"
 
 def path(name):
     if re.search(PARENTERAL, name):
-        return "sistemik"
+        return "systemic"
     for k, p in EXCLUDED.items():
         if re.search(p, name):
             return k
-    return "sistemik" if re.search(INCLUDED, name) else "belirsiz"
+    return "systemic" if re.search(INCLUDED, name) else "uncertain"
 
 
 COMBINATION = re.compile(r"[,+/;&]| VE | ILE | - ")
@@ -67,15 +67,15 @@ COMBINATION = re.compile(r"[,+/;&]| VE | ILE | - ")
 
 def _latest(products):
     # Why: pilotla aynı sıra: en yeni tarih, eşitlikte en küçük doc_id; boş tarih en sonda.
-    newest = max(u["kub_tarihi"] or "" for u in products)
+    newest = max(u["kub_date"] or "" for u in products)
     return min(
-        (u for u in products if (u["kub_tarihi"] or "") == newest),
+        (u for u in products if (u["kub_date"] or "") == newest),
         key=lambda u: u["doc_id"],
     )
 
 
 def is_systemic(products):
-    return [u for u in products if u["yol"] == "sistemik"]
+    return [u for u in products if u["route"] == "systemic"]
 
 
 def generate_targets(records):
@@ -90,35 +90,35 @@ def generate_targets(records):
             continue
         u = {
             "doc_id": r["doc_id"],
-            "urun": r["titck_name"],
-            "etken": r["active_ingredient"],
-            "firma": r["titck_firm"],
-            "kub_tarihi": r["kub_date"],
+            "product": r["titck_name"],
+            "active_ingredient": r["active_ingredient"],
+            "firm": r["titck_firm"],
+            "kub_date": r["kub_date"],
             "url": r["kub_url"],
-            "yol": y,
+            "route": y,
         }
         if COMBINATION.search(ai):
             combo_product.setdefault(ai, []).append(u)
         else:
             root_product.setdefault(root(ai), []).append(u)
     root_target = [
-        {**_latest(is_systemic(us)), "kok": k, "urun_sayisi": len(us)}
+        {**_latest(is_systemic(us)), "root": k, "product_count": len(us)}
         for k, us in sorted(root_product.items())
         if is_systemic(us)
     ]
     combo_target = [
-        {**_latest(is_systemic(us)), "kombinasyon": k, "urun_sayisi": len(us)}
+        {**_latest(is_systemic(us)), "combination": k, "product_count": len(us)}
         for k, us in sorted(combo_product.items())
         if is_systemic(us)
     ]
     count = {
-        "urun": len(records),
-        "kok_toplam": len(root_product),
-        "kok_sistemik": len(root_target),
-        "kombinasyon_sistemik": len(combo_target),
-        "urun_yol": path_count,
+        "products": len(records),
+        "root_total": len(root_product),
+        "root_systemic": len(root_target),
+        "combination_systemic": len(combo_target),
+        "products_by_route": path_count,
     }
-    return {"kok": root_target, "kombinasyon": combo_target, "sayim": count}
+    return {"root": root_target, "combination": combo_target, "counts": count}
 
 
 def write_json_atomic(path_, data):
@@ -143,7 +143,7 @@ def main(parquet, output):
     records = pq.read_table(parquet, columns=columns).to_pylist()
     result = generate_targets(records)
     write_json_atomic(output, result)
-    print(json.dumps(result["sayim"], ensure_ascii=False, indent=1))
+    print(json.dumps(result["counts"], ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

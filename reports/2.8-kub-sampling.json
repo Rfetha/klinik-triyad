@@ -1,327 +1,327 @@
 {
- "tohum": 20261114,
- "tutarli_evren": 4884,
- "kube_ulasilan": 845,
- "kube_ulasilan_durum": {
-  "farkli": 172,
-  "esit": 570,
-  "kanit_disi": 102,
-  "bulunamadi": 1
+ "seed": 20261114,
+ "consistent_universe": 4884,
+ "kub_reached": 845,
+ "kub_reached_status": {
+  "different": 172,
+  "equal": 570,
+  "out_of_evidence": 102,
+  "not_found": 1
  },
- "orneklem_sonuc": {
-  "esit": 70,
-  "farkli": 18,
-  "kanit_disi": 12
+ "sample_result": {
+  "equal": 70,
+  "different": 18,
+  "out_of_evidence": 12
  },
- "gercek_yanlis": 5,
+ "real_errors": 5,
  "wilson_100": [
   0.02154336145631356,
   0.11175196527208817
  ],
- "karar_verilen": 88,
- "wilson_karar_verilen": [
+ "decided": 88,
+ "wilson_decided": [
   0.024510666532829656,
   0.1262009935427788
  ],
- "orneklem": [
+ "sample": [
   {
-   "barkod": 8680952000062,
-   "ad": "ALLOPRE 5 G INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ (5 FLAKON)",
+   "barcode": 8680952000062,
+   "name": "ALLOPRE 5 G INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ (5 FLAKON)",
    "atc": "L01AB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Treosulfan"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "treosulfan"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699504151015,
-   "ad": "TAFINLAR 50 MG 120 KAPSUL",
+   "barcode": 8699504151015,
+   "name": "TAFINLAR 50 MG 120 KAPSUL",
    "atc": "L01EC02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Dabrafenib Mesilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "dabrafenib"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699587011237,
-   "ad": "ANTI-EM 50 MG TABLET (12 TABLET)",
+   "barcode": 8699587011237,
+   "name": "ANTI-EM 50 MG TABLET (12 TABLET)",
    "atc": "R06AA11",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Dimenhidrinat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "dimenhidrinat"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699593950209,
-   "ad": "BYANNLI 1000 MG ENJEKSIYONLUK UZATILMIS SALIMLI SUSPANSIYON ICEREN KULLANIMA HAZIR ENJEKTOR (1 ADET)",
+   "barcode": 8699593950209,
+   "name": "BYANNLI 1000 MG ENJEKSIYONLUK UZATILMIS SALIMLI SUSPANSIYON ICEREN KULLANIMA HAZIR ENJEKTOR (1 ADET)",
    "atc": "N05AX13",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Paliperidon"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "kullanıma hazır enjektörün",
     "sinde",
     "paliperidon palmitat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "ayrıştırıcı"
+   "result": "different",
+   "manual_class": "parser_error"
   },
   {
-   "barkod": 8699559010046,
-   "ad": "PROPYCIL 50 MG 50 TABLET",
+   "barcode": 8699559010046,
+   "name": "PROPYCIL 50 MG 50 TABLET",
    "atc": "H03BA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Propiltiourasil"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "propiltiourasil"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699566015751,
-   "ad": "TRIBUDAT 100 MG TABLET (40 TABLET)",
+   "barcode": 8699566015751,
+   "name": "TRIBUDAT 100 MG TABLET (40 TABLET)",
    "atc": "A03AA05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Trimebutin Maleat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "trimebutin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699820010065,
-   "ad": "DUPHASTON 10 MG 20 TABLET",
+   "barcode": 8699820010065,
+   "name": "DUPHASTON 10 MG 20 TABLET",
    "atc": "G03DB01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Didrogesteron"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "didrogesteron"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8682983334048,
-   "ad": "CONTRA-K 880 MG/G GRANUL",
+   "barcode": 8682983334048,
+   "name": "CONTRA-K 880 MG/G GRANUL",
    "atc": "V03AE01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Kalsiyum Polistiren Sülfonat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "granül",
     "polistiren sülfonat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "ayrıştırıcı"
+   "result": "different",
+   "manual_class": "parser_error"
   },
   {
-   "barkod": 8699563604958,
-   "ad": "ILIADIN MERCK %0,025 DAMLA, COZELTI (10 ML)",
+   "barcode": 8699563604958,
+   "name": "ILIADIN MERCK %0,025 DAMLA, COZELTI (10 ML)",
    "atc": "R01AA05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Oksimetazolin hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "oksimetazolin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8680199196610,
-   "ad": "CYLORIN 100 MG YUMUSAK KAPSUL (50 KAPSUL)",
+   "barcode": 8680199196610,
+   "name": "CYLORIN 100 MG YUMUSAK KAPSUL (50 KAPSUL)",
    "atc": "L04AD01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Siklosporin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "siklosporin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699543070254,
-   "ad": "DEMENT COMBI 10 MG / 20 MG AGIZDA DAGILAN TABLET (28 TABLET)",
+   "barcode": 8699543070254,
+   "name": "DEMENT COMBI 10 MG / 20 MG AGIZDA DAGILAN TABLET (28 TABLET)",
    "atc": "N06DA52",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Donepezil Hidroklorür/memantin Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "donepezil",
     "memantin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699828790471,
-   "ad": "POLIX 500.000 IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ ICEREN 1 FLAKON",
+   "barcode": 8699828790471,
+   "name": "POLIX 500.000 IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ ICEREN 1 FLAKON",
    "atc": "J01XB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Polimiksin B Sülfat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "polimiksin b"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699504150254,
-   "ad": "EXELON 1,5 MG 28 KAPSUL",
+   "barcode": 8699504150254,
+   "name": "EXELON 1,5 MG 28 KAPSUL",
    "atc": "N06DA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Rivastigmin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "rivastigmin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699543010328,
-   "ad": "GLIMAX 2 MG 30 TABLET",
+   "barcode": 8699543010328,
+   "name": "GLIMAX 2 MG 30 TABLET",
    "atc": "A10BB12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Glimepirid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "glimepirid"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699795090581,
-   "ad": "SERDOLECT 12 MG 28 FILM TABLET",
+   "barcode": 8699795090581,
+   "name": "SERDOLECT 12 MG 28 FILM TABLET",
    "atc": "N05AE03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sertindol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sertindol"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8697927091604,
-   "ad": "AIRCOMB 5/10 MG 30 FILM KAPLI TABLET",
+   "barcode": 8697927091604,
+   "name": "AIRCOMB 5/10 MG 30 FILM KAPLI TABLET",
    "atc": "R03DC53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levosetirizin HCl",
     "montelukast sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desloratadin",
     "montelukast"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "gerçek yanlış"
+   "result": "different",
+   "manual_class": "real_ingredient_error"
   },
   {
-   "barkod": 8680352000846,
-   "ad": "JARDİFLOZ 25 MG FİLM KAPLI TABLET (30 TABLET)",
+   "barcode": 8680352000846,
+   "name": "JARDİFLOZ 25 MG FİLM KAPLI TABLET (30 TABLET)",
    "atc": "A10BK03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Empagliflozin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "empagliflozin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699540092716,
-   "ad": "MISOL 50 MG 28 FILM TABLET",
+   "barcode": 8699540092716,
+   "name": "MISOL 50 MG 28 FILM TABLET",
    "atc": "N06AB06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sertralin HCl"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sertralin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699638094554,
-   "ad": "RIXPER 1 MG 30 FILM TABLET",
+   "barcode": 8699638094554,
+   "name": "RIXPER 1 MG 30 FILM TABLET",
    "atc": "N05AX08",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Risperidon"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "risperidon"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699680092218,
-   "ad": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (14 TABLET)",
+   "barcode": 8699680092218,
+   "name": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (14 TABLET)",
    "atc": "M01AE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İbuprofen",
     "Psödoefedrin hidroklorür",
     "Klorfeniramin maleat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ibuprofen",
     "famotidin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "gerçek yanlış"
+   "result": "different",
+   "manual_class": "real_ingredient_error"
   },
   {
-   "barkod": 8699828090670,
-   "ad": "DECAVIT PRONATAL 30 FILM TABLET",
+   "barcode": 8699828090670,
+   "name": "DECAVIT PRONATAL 30 FILM TABLET",
    "atc": "A11AA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Multivitamin-mineral Kompleksi"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "vitamin a vitamini",
     "bi vitamini",
     "b2 vitamini",
@@ -341,46 +341,46 @@
     "mangan",
     "cinko"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699580090796,
-   "ad": "HEPA-TAF 25 MG FiLM KAPLI TABLET",
+   "barcode": 8699580090796,
+   "name": "HEPA-TAF 25 MG FiLM KAPLI TABLET",
    "atc": "J05AF13",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Tenofovir Alafenamid Fumarat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "tenofovir alafenamid"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699527030069,
-   "ad": "UROTREXIN 50 MG UZATILMIS SALIMLI FILM KAPLI TABLET (30 ADET)",
+   "barcode": 8699527030069,
+   "name": "UROTREXIN 50 MG UZATILMIS SALIMLI FILM KAPLI TABLET (30 ADET)",
    "atc": "G04BD12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Mirabegron"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "mirabegron"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699535980547,
-   "ad": "HEPATECT CP 2000 IU/40 ML IV INFUZYONLUK COZELTI",
+   "barcode": 8699535980547,
+   "name": "HEPATECT CP 2000 IU/40 ML IV INFUZYONLUK COZELTI",
    "atc": "J06BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Hbs Antikoru"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "hepatit b insan immünoglobülini",
     "insan plazma proteini",
     "immünoglobülin g oranı ≥ %96 hbs antikor içeriği",
@@ -389,698 +389,698 @@
     "tür maksimum iga içeriği",
     "dir"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699738090074,
-   "ad": "SOLIRON 10 MG 30 FILM TABLET",
+   "barcode": 8699738090074,
+   "name": "SOLIRON 10 MG 30 FILM TABLET",
    "atc": "G04BD08",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Solifenasin süksinat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "solifenasin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699510050029,
-   "ad": "SUBOXONE 8 MG/2 MG 28 DILALTI TABLET",
+   "barcode": 8699510050029,
+   "name": "SUBOXONE 8 MG/2 MG 28 DILALTI TABLET",
    "atc": "N07BC51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Buprenorfin/nalokson"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "buprenorfin",
     "nalokson"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699502014121,
-   "ad": "WARFMADIN 5 MG TABLET (28 TABLET)",
+   "barcode": 8699502014121,
+   "name": "WARFMADIN 5 MG TABLET (28 TABLET)",
    "atc": "B01AA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Varfarin Sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "varfarin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699504150353,
-   "ad": "EXELON 4,5 MG 28 KAPSUL",
+   "barcode": 8699504150353,
+   "name": "EXELON 4,5 MG 28 KAPSUL",
    "atc": "N06DA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Rivastigmin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "rivastigmin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699546011667,
-   "ad": "ANDROCUR 50 MG 50 TABLET",
+   "barcode": 8699546011667,
+   "name": "ANDROCUR 50 MG 50 TABLET",
    "atc": "G03HA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Siproteron"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "siproteron"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8697621750197,
-   "ad": "LH-RH FERRING 0,1 MG/ML IV ENJEKSIYONLUK COZELTI ICEREN 1 AMPUL",
+   "barcode": 8697621750197,
+   "name": "LH-RH FERRING 0,1 MG/ML IV ENJEKSIYONLUK COZELTI ICEREN 1 AMPUL",
    "atc": "V04CM01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Gonadorelin asetat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "gonadorelin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699693010155,
-   "ad": "MICARDIS PLUS 80/12,5 MG 28 TABLET",
+   "barcode": 8699693010155,
+   "name": "MICARDIS PLUS 80/12,5 MG 28 TABLET",
    "atc": "C09DA07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "telmisartan ve hidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "telmisartan",
     "hidroklorotiyazid"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699569280453,
-   "ad": "KLAMOKS ES 600/42,9 MG ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 150 ML",
+   "barcode": 8699569280453,
+   "name": "KLAMOKS ES 600/42,9 MG ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 150 ML",
    "atc": "J01CR02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amoksisilin",
     "Klavulanik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amoksisilin",
     "klavulanik asit"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699591280049,
-   "ad": "AKLAV BID 400 MG/57 MG FORT SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ (70 ML)",
+   "barcode": 8699591280049,
+   "name": "AKLAV BID 400 MG/57 MG FORT SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ (70 ML)",
    "atc": "J01CR02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amoksisilin",
     "Klavulanik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amoksisilin",
     "klavulanik asit"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699456090165,
-   "ad": "ALUNBRIG 180 MG FILM KAPLI TABLET (28 TABLET)",
+   "barcode": 8699456090165,
+   "name": "ALUNBRIG 180 MG FILM KAPLI TABLET (28 TABLET)",
    "atc": "L01ED04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Brigatinib"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "brigatinib"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699525156679,
-   "ad": "HYDREA 500 MG 100 KAPSUL",
+   "barcode": 8699525156679,
+   "name": "HYDREA 500 MG 100 KAPSUL",
    "atc": "L01XX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Hidroksiüre"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "hidroksiüre"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699262090649,
-   "ad": "IRDAPIN PLUS 150/5/12,5 MG 28 FİLM TABLET",
+   "barcode": 8699262090649,
+   "name": "IRDAPIN PLUS 150/5/12,5 MG 28 FİLM TABLET",
    "atc": "C09DX07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İrbesartan/amlodipin Besilat/hidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "amlodopin",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699532151858,
-   "ad": "ZELDOX 80 MG 56 KAPSUL",
+   "barcode": 8699532151858,
+   "name": "ZELDOX 80 MG 56 KAPSUL",
    "atc": "N05AE04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "ziprasidon"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ziprasidon"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699552090489,
-   "ad": "COVERSYL PLUS 10 MG/2,5 MG 30 FILM KAPLI TABLET",
+   "barcode": 8699552090489,
+   "name": "COVERSYL PLUS 10 MG/2,5 MG 30 FILM KAPLI TABLET",
    "atc": "C09BA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril tert-butilamin",
     "İndapamid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "indapamid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699514040026,
-   "ad": "ECOPIRIN 150 MG 30 ENTERIK KAPLI TABLET",
+   "barcode": 8699514040026,
+   "name": "ECOPIRIN 150 MG 30 ENTERIK KAPLI TABLET",
    "atc": "B01AC06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Asetil Salisilik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "asetilsalisilik asit"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699828270188,
-   "ad": "MEROSID 1 GR IV ENJEKTABL TOZ ICEREN 1 FLAKON",
+   "barcode": 8699828270188,
+   "name": "MEROSID 1 GR IV ENJEKTABL TOZ ICEREN 1 FLAKON",
    "atc": "J01DH02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Meropenem Trihidrat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "meropenem"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699786950047,
-   "ad": "FASENRA 30 MG/ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR ENJEKTOR (1 ADET)",
+   "barcode": 8699786950047,
+   "name": "FASENRA 30 MG/ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR ENJEKTOR (1 ADET)",
    "atc": "R03DX10",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Benralizumab"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "benralizumab"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8682340179077,
-   "ad": "FLANTADIN 30 MG TABLET",
+   "barcode": 8682340179077,
+   "name": "FLANTADIN 30 MG TABLET",
    "atc": "H02AB13",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Deflazakort"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "deflazakort"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699676790678,
-   "ad": "NOVOEIGHT 1000IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ VE COZUCU",
+   "barcode": 8699676790678,
+   "name": "NOVOEIGHT 1000IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ VE COZUCU",
    "atc": "B02BD02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Faktör Viii"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "novoeight®",
     "turoktokog alfa"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699228090096,
-   "ad": "SEVIKAR 20/5 MG 28 FILM TABLET",
+   "barcode": 8699228090096,
+   "name": "SEVIKAR 20/5 MG 28 FILM TABLET",
    "atc": "C09DB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olmesartan Medoksomil",
     "Amlodipin Besilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olmesartan",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699591090112,
-   "ad": "ASEKET 25/500 MG 20 FILM TABLET",
+   "barcode": 8699591090112,
+   "name": "ASEKET 25/500 MG 20 FILM TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "deksketoprofen"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "gerçek yanlış"
+   "result": "different",
+   "manual_class": "real_ingredient_error"
   },
   {
-   "barkod": 8699525092465,
-   "ad": "AMOKLAVIN BID 625 MG 10 TABLET",
+   "barcode": 8699525092465,
+   "name": "AMOKLAVIN BID 625 MG 10 TABLET",
    "atc": "J01CR02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amoksisilin",
     "Klavulanik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amoksisilin",
     "klavulanik asit"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699074090547,
-   "ad": "ONEPTUS 49 MG/51 MG 56 FILM KAPLI TABLET",
+   "barcode": 8699074090547,
+   "name": "ONEPTUS 49 MG/51 MG 56 FILM KAPLI TABLET",
    "atc": "C09DX04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sakubitril Sodyum",
     "Valsartan Disodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sakubitril",
     "valsartan"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699546020478,
-   "ad": "ASPIRIN PLUS-C 400 MG 10 TABLET",
+   "barcode": 8699546020478,
+   "name": "ASPIRIN PLUS-C 400 MG 10 TABLET",
    "atc": "N02BA51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Asetilsalisilik Asit",
     "Askorbik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "asetilsalisilik asit",
     "askorbik asit"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699676790692,
-   "ad": "NOVOEIGHT 2000IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ VE COZUCU",
+   "barcode": 8699676790692,
+   "name": "NOVOEIGHT 2000IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ VE COZUCU",
    "atc": "B02BD02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Faktör Viii"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "novoeight®",
     "turoktokog alfa"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699540091542,
-   "ad": "CINESET 60 MG 28 FILM TABLET",
+   "barcode": 8699540091542,
+   "name": "CINESET 60 MG 28 FILM TABLET",
    "atc": "H05BX01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sinakalset Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sinakalset"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699673954400,
-   "ad": "TRULICITY 1,5 MG/0,5 ML KULLANIMA HAZIR ENJEKSIYONLUK COZELTI ICEREN 4 KALEM",
+   "barcode": 8699673954400,
+   "name": "TRULICITY 1,5 MG/0,5 ML KULLANIMA HAZIR ENJEKSIYONLUK COZELTI ICEREN 4 KALEM",
    "atc": "A10BJ05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Dulaglutid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "rekombinant dna teknolojisi kullanılarak cho hücrelerinde üretilmiştir"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699673098289,
-   "ad": "YULAREB 100 MG FILM KAPLI TABLET (42 TABLET)",
+   "barcode": 8699673098289,
+   "name": "YULAREB 100 MG FILM KAPLI TABLET (42 TABLET)",
    "atc": "L01EF03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Abemasiklib"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "abemasiklib"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8683873401413,
-   "ad": "UNISOM 25 MG 20 TABLET",
+   "barcode": 8683873401413,
+   "name": "UNISOM 25 MG 20 TABLET",
    "atc": "R06AA09",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Doksilamin Süksinat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "doksilamin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699638014026,
-   "ad": "NUVIGIL 150 MG 30 TABLET",
+   "barcode": 8699638014026,
+   "name": "NUVIGIL 150 MG 30 TABLET",
    "atc": "N06BA13",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Armodafinil"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "armodafinil"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8681026050969,
-   "ad": "DROSPERA 3 MG/0,02 MG FILM KAPLI TABLET (84 TABLET)",
+   "barcode": 8681026050969,
+   "name": "DROSPERA 3 MG/0,02 MG FILM KAPLI TABLET (84 TABLET)",
    "atc": "G03AA12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Drospirenon/etinil Estradiol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "biri",
     "drospirenon"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "ayrıştırıcı"
+   "result": "different",
+   "manual_class": "parser_error"
   },
   {
-   "barkod": 8699502013124,
-   "ad": "SINOPRYL 5 MG 30 TABLET",
+   "barcode": 8699502013124,
+   "name": "SINOPRYL 5 MG 30 TABLET",
    "atc": "C09AA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Lisinopril"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "lisinopril"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699074950520,
-   "ad": "LYPTIMZIA 284MG/ 1,5 ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR ENJEKTOR",
+   "barcode": 8699074950520,
+   "name": "LYPTIMZIA 284MG/ 1,5 ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR ENJEKTOR",
    "atc": "C10AX16",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "inclisiran"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "inklisiran"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8681624980156,
-   "ad": "PRIVIGEN 5 G/50 ML IV INFUZYONLUK COZELTI",
+   "barcode": 8681624980156,
+   "name": "PRIVIGEN 5 G/50 ML IV INFUZYONLUK COZELTI",
    "atc": "J06BA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Normal Insan Immünglobulini"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "normal insan immünoglobulini",
     "insan plazma proteini"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699525098238,
-   "ad": "REVOPAG 25 MG 14 FILM KAPLI TABLET",
+   "barcode": 8699525098238,
+   "name": "REVOPAG 25 MG 14 FILM KAPLI TABLET",
    "atc": "B02BX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Eltrombopag Olamin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "eltrombopag seskietanolamin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699570570147,
-   "ad": "A-FERIN PLUS 1 MG+15 MG+160MG/5 ML PEDIYATRIK SURUP (100 ML)",
+   "barcode": 8699570570147,
+   "name": "A-FERIN PLUS 1 MG+15 MG+160MG/5 ML PEDIYATRIK SURUP (100 ML)",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "klorfeniramin",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "gerçek yanlış"
+   "result": "different",
+   "manual_class": "real_ingredient_error"
   },
   {
-   "barkod": 8699074090554,
-   "ad": "ONEPTUS 97 MG/103 MG 56 FILM KAPLI TABLET",
+   "barcode": 8699074090554,
+   "name": "ONEPTUS 97 MG/103 MG 56 FILM KAPLI TABLET",
    "atc": "C09DX04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sakubitril Sodyum",
     "Valsartan Disodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sakubitril",
     "valsartan"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699676790661,
-   "ad": "NOVOEIGHT 500IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ VE COZUCU",
+   "barcode": 8699676790661,
+   "name": "NOVOEIGHT 500IU ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ VE COZUCU",
    "atc": "B02BD02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Faktör Viii"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "novoeight®",
     "turoktokog alfa"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699522097524,
-   "ad": "VALTREX 1000 MG 21 TABLET",
+   "barcode": 8699522097524,
+   "name": "VALTREX 1000 MG 21 TABLET",
    "atc": "J05AB11",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Valasiklovir"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "valasiklovir"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699717090040,
-   "ad": "CIPRONATIN 500 MG 14 TABLET",
+   "barcode": 8699717090040,
+   "name": "CIPRONATIN 500 MG 14 TABLET",
    "atc": "J01MA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Siprofloksasin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "siprofloksasin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8683586280015,
-   "ad": "FLOXAPEN 500 MG FILM KAPLI TABLET (16 TABLET)",
+   "barcode": 8683586280015,
+   "name": "FLOXAPEN 500 MG FILM KAPLI TABLET (16 TABLET)",
    "atc": "J01CF05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Flukloksasilin Sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "flukloksasilin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699862950244,
-   "ad": "EVENITY 105MG-1,17ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR ENJEKTOR (2 ADET ENJEKTOR)",
+   "barcode": 8699862950244,
+   "name": "EVENITY 105MG-1,17ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR ENJEKTOR (2 ADET ENJEKTOR)",
    "atc": "M05BX06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Romosozumab"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "romosozumab"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699512120027,
-   "ad": "K-MEXADER %0,1 30 G MERHEM",
+   "barcode": 8699512120027,
+   "name": "K-MEXADER %0,1 30 G MERHEM",
    "atc": "D07AC13",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Mometazon Furoat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "mometazon furoat"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699074090530,
-   "ad": "ONEPTUS 24 MG/26 MG 28 FILM KAPLI TABLET",
+   "barcode": 8699074090530,
+   "name": "ONEPTUS 24 MG/26 MG 28 FILM KAPLI TABLET",
    "atc": "C09DX04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sakubitril Sodyum",
     "Valsartan Disodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sakubitril",
     "valsartan"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8697621220638,
-   "ad": "PICOPREP ORAL COZELTI ICIN TOZ 2x16,1 G SASE",
+   "barcode": 8697621220638,
+   "name": "PICOPREP ORAL COZELTI ICIN TOZ 2x16,1 G SASE",
    "atc": "A06AB58",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sodyum Pikosülfat",
     "Hafif Magnezyum Oksit",
     "Anhidr Sitrik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "pikosülfat",
     "hafif oksit",
     "anhidrik sitrik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "ayrıştırıcı"
+   "result": "different",
+   "manual_class": "parser_error"
   },
   {
-   "barkod": 8699525571922,
-   "ad": "OKSABRON 50 MG 120 ML SURUP",
+   "barcode": 8699525571922,
+   "name": "OKSABRON 50 MG 120 ML SURUP",
    "atc": "R05DB07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Oksolamin Sitrat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "oksolamin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699788695359,
-   "ad": "NEFRASIN AMINO ASIT I.V. INFUZYON SOLUSYONU 500 ML SETLI SISE",
+   "barcode": 8699788695359,
+   "name": "NEFRASIN AMINO ASIT I.V. INFUZYON SOLUSYONU 500 ML SETLI SISE",
    "atc": "B05BA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Esansiyel Amino Asit Solüsyonu"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "l-histidin",
     "l-izolösin",
     "l-lösin",
@@ -1095,1343 +1095,1343 @@
     "mosm/litre elektrolit yoğunlukları",
     "asetat"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699508770120,
-   "ad": "NEBIDO 250 MG/ML IM ENJEKSIYONLUK COZELTI ICEREN FLAKON (4 ML X 1 FLAKON)",
+   "barcode": 8699508770120,
+   "name": "NEBIDO 250 MG/ML IM ENJEKSIYONLUK COZELTI ICEREN FLAKON (4 ML X 1 FLAKON)",
    "atc": "G03BA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Testosteron Undekanoat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "testosteron undekanoat"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8685073367018,
-   "ad": "FLAGYL 125 MG/5 ML ORAL SUSPANSIYON",
+   "barcode": 8685073367018,
+   "name": "FLAGYL 125 MG/5 ML ORAL SUSPANSIYON",
    "atc": "P01AB01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "metronidazol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "metronidazol"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699504012231,
-   "ad": "JAKAVI 5 MG 56 TABLET",
+   "barcode": 8699504012231,
+   "name": "JAKAVI 5 MG 56 TABLET",
    "atc": "L01EJ01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Ruksolitinib Fosfat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ruksolitinib"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699074091056,
-   "ad": "AZEVAY 40 MG FILM KAPLI TABLET (60 TB)",
+   "barcode": 8699074091056,
+   "name": "AZEVAY 40 MG FILM KAPLI TABLET (60 TB)",
    "atc": "L01EA06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Asciminib Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "asciminib"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8680885515114,
-   "ad": "WILENTIN 250 MG SERT KAPSUL ( 100 KAPSUL)",
+   "barcode": 8680885515114,
+   "name": "WILENTIN 250 MG SERT KAPSUL ( 100 KAPSUL)",
    "atc": "A16AX12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Trientin Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "trientin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699832090833,
-   "ad": "VASOXEN PLUS 5/12,5 MG FILM KAPLI TABLET (28 TABLET)",
+   "barcode": 8699832090833,
+   "name": "VASOXEN PLUS 5/12,5 MG FILM KAPLI TABLET (28 TABLET)",
    "atc": "C07BB12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "nebivolol hcl / hidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "nebivolol",
     "hidroklorotiyazid"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699540099005,
-   "ad": "MIVUX 100 MG 28 FILM TABLET",
+   "barcode": 8699540099005,
+   "name": "MIVUX 100 MG 28 FILM TABLET",
    "atc": "J05AF05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Lamivudin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "lamivudin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699552010630,
-   "ad": "COVERAM 10 MG + 5 MG 30 FILM TABLET",
+   "barcode": 8699552010630,
+   "name": "COVERAM 10 MG + 5 MG 30 FILM TABLET",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699943790028,
-   "ad": "ELAPRASE 2 MG/ ML INFUZYONLUK COZELTI HAZIRLAMAK ICIN KONSANTRE (1 FLAKON)",
+   "barcode": 8699943790028,
+   "name": "ELAPRASE 2 MG/ ML INFUZYONLUK COZELTI HAZIRLAMAK ICIN KONSANTRE (1 FLAKON)",
    "atc": "A16AB09",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İdursulfaz"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "idursulfaz"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699540700253,
-   "ad": "ERFULYN 200 MG/5 ML ORAL SUSPANSIYON (60 ML)",
+   "barcode": 8699540700253,
+   "name": "ERFULYN 200 MG/5 ML ORAL SUSPANSIYON (60 ML)",
    "atc": "A07AX03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Nifuroksazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "nifuroksazid"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699828770190,
-   "ad": "CISPLATIN-KOCAK 25 MG/50 ML IV INFUZYON ICIN KONSANTRE SOLUSYON ICEREN FLAKON",
+   "barcode": 8699828770190,
+   "name": "CISPLATIN-KOCAK 25 MG/50 ML IV INFUZYON ICIN KONSANTRE SOLUSYON ICEREN FLAKON",
    "atc": "L01XA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sisplatin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sisplatin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699532095688,
-   "ad": "CADUET 5MG/20MG 30 FILM TABLET",
+   "barcode": 8699532095688,
+   "name": "CADUET 5MG/20MG 30 FILM TABLET",
    "atc": "C10BX03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amlodipin besilat",
     "atorvastatin kalsiyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amlodipin",
     "atorvastatin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699624950024,
-   "ad": "BIMZELX 160 MG/ML SC ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR KALEM (2 ADET)",
+   "barcode": 8699624950024,
+   "name": "BIMZELX 160 MG/ML SC ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR KALEM (2 ADET)",
    "atc": "L04AC21",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "bimekizumab"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "bimekizumab"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8697637750143,
-   "ad": "TURKTIPSAN LIDOKAIN HIDROKLORUR-ADRENALIN 40 MG+0.025 MG / 2 ML ENJEKSIYONLUK COZELTI ( 20 AMPUL)",
+   "barcode": 8697637750143,
+   "name": "TURKTIPSAN LIDOKAIN HIDROKLORUR-ADRENALIN 40 MG+0.025 MG / 2 ML ENJEKSIYONLUK COZELTI ( 20 AMPUL)",
    "atc": "N01BB52",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Lidokain hidroklorür",
     "Epinefrin baz"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "lidokain",
     "adrenalin baz"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699522096053,
-   "ad": "COMBIVIR 60 TABLET",
+   "barcode": 8699522096053,
+   "name": "COMBIVIR 60 TABLET",
    "atc": "J05AR01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Lamivudin",
     "Zidovudin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "lamivudin",
     "zidovudin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699638094561,
-   "ad": "RIXPER 2 MG 30 FILM TABLET",
+   "barcode": 8699638094561,
+   "name": "RIXPER 2 MG 30 FILM TABLET",
    "atc": "N05AX08",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Risperidon"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "risperidon"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699525019837,
-   "ad": "CANLOX PLUS 16 MG/10 MG/12,5 MG TABLET (28 TABLET)",
+   "barcode": 8699525019837,
+   "name": "CANLOX PLUS 16 MG/10 MG/12,5 MG TABLET (28 TABLET)",
    "atc": "C09DX06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "kandesartan sileksetil_x000D_\namlodipin besilat_x000D_\nhidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "kandesartan",
     "amlodipin",
     "hidroklorotiyazid"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699636080160,
-   "ad": "KEYTRUDA 100 MG/4 ML (25 MG/ML) INFUZYONLUK COZELTI",
+   "barcode": 8699636080160,
+   "name": "KEYTRUDA 100 MG/4 ML (25 MG/ML) INFUZYONLUK COZELTI",
    "atc": "L01FF02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Pembrolizumab"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "mililitresi",
     "pembrolizumab"
    ],
-   "sonuc": "kanit_disi",
-   "elle_sinif": "ölçüm dışı"
+   "result": "out_of_evidence",
+   "manual_class": "out_of_measurement"
   },
   {
-   "barkod": 8699525096791,
-   "ad": "REVOPAG 25 MG FILM KAPLI TABLET (28 TABLET)",
+   "barcode": 8699525096791,
+   "name": "REVOPAG 25 MG FILM KAPLI TABLET (28 TABLET)",
    "atc": "B02BX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Eltrombopag Olamin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "eltrombopag seskietanolamin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8699828010128,
-   "ad": "KLOMEN 50 MG 10 TABLET",
+   "barcode": 8699828010128,
+   "name": "KLOMEN 50 MG 10 TABLET",
    "atc": "G03GB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Klomifen Sitrat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "klomifen"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699293053033,
-   "ad": "OLAXINN 15 MG AGIZDA DAGILAN 28 TABLET",
+   "barcode": 8699293053033,
+   "name": "OLAXINN 15 MG AGIZDA DAGILAN 28 TABLET",
    "atc": "N05AH03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olanzapin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olanzapin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699559090772,
-   "ad": "ALIPZA 2 MG FILM TABLET",
+   "barcode": 8699559090772,
+   "name": "ALIPZA 2 MG FILM TABLET",
    "atc": "C10AA08",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Pitavastatin Kalsiyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "pitavastatin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699559240054,
-   "ad": "CASENLAX 4 G ORAL COZELTI HAZIRLAMAK ICIN TOZ ICEREN SASE (20 SASE)",
+   "barcode": 8699559240054,
+   "name": "CASENLAX 4 G ORAL COZELTI HAZIRLAMAK ICIN TOZ ICEREN SASE (20 SASE)",
    "atc": "A06AD15",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Makrogol 4000 (polietilen Glikol 4000)"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "makrogol 4000"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8697927094261,
-   "ad": "DEXPADU 25 MG /500 MG 20 FILM KAPLI TABLET",
+   "barcode": 8697927094261,
+   "name": "DEXPADU 25 MG /500 MG 20 FILM KAPLI TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "deksketoprofen",
     "parasetamol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "gerçek yanlış"
+   "result": "different",
+   "manual_class": "real_ingredient_error"
   },
   {
-   "barkod": 8699514950202,
-   "ad": "SUBMEX 20 MG/0.8 ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR SIRINGA (1 SIRINGA)",
+   "barcode": 8699514950202,
+   "name": "SUBMEX 20 MG/0.8 ML ENJEKSIYONLUK COZELTI ICEREN KULLANIMA HAZIR SIRINGA (1 SIRINGA)",
    "atc": "L04AX03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Metotreksat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "metotreksat"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699559210040,
-   "ad": "PURINOL EFERVESAN 140 GR GRANUL",
+   "barcode": 8699559210040,
+   "name": "PURINOL EFERVESAN 140 GR GRANUL",
    "atc": "J01XX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Metenamin Hippurat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "metenamin",
     "metenamin anhidrometilensitrat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "normalleştirme"
+   "result": "different",
+   "manual_class": "normalization"
   },
   {
-   "barkod": 8682340179008,
-   "ad": "DIDERAL 40 MG FILM KAPLI TABLET (50 TABLET)",
+   "barcode": 8682340179008,
+   "name": "DIDERAL 40 MG FILM KAPLI TABLET (50 TABLET)",
    "atc": "C07AA05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Propranolol Hcl"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "propranolol"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699738050016,
-   "ad": "PRIDESMO 60 MCG DILALTI TABLET (30 TABLET)",
+   "barcode": 8699738050016,
+   "name": "PRIDESMO 60 MCG DILALTI TABLET (30 TABLET)",
    "atc": "H01BA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Desmopressin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desmopressin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   },
   {
-   "barkod": 8699566096385,
-   "ad": "GYREX 25 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
+   "barcode": 8699566096385,
+   "name": "GYREX 25 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
    "atc": "N05AH04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Ketiapin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ketiapin"
    ],
-   "sonuc": "esit",
-   "elle_sinif": ""
+   "result": "equal",
+   "manual_class": ""
   }
  ],
- "kub_farkli": [
+ "kub_different": [
   {
-   "barkod": 8680131757268,
-   "ad": "PRIZIN 12,5 MG /25 MG TABLET (30 TABLET)",
+   "barcode": 8680131757268,
+   "name": "PRIZIN 12,5 MG /25 MG TABLET (30 TABLET)",
    "atc": "R06AE55",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Meklizin Dihidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "meklizin",
     "piridoksin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680150650120,
-   "ad": "FERIFER 100 MG/5 ML ORAL COZELTI ICEREN 28 KASIK",
+   "barcode": 8680150650120,
+   "name": "FERIFER 100 MG/5 ML ORAL COZELTI ICEREN 28 KASIK",
    "atc": "B03AB05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Demri III Polimaltoz Kompleksi"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "demir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680199012088,
-   "ad": "MELIMIN 450 MG/50 MG TABLET (60 ADET)",
+   "barcode": 8680199012088,
+   "name": "MELIMIN 450 MG/50 MG TABLET (60 ADET)",
    "atc": "C05CA53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Diosmin",
     "Hesperidin",
     "Askorbik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "diosmin",
     "hesperidin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680199093803,
-   "ad": "ROTAZAR PLUS 150MG/12.5MG FILM TABLET (28 TABLET)",
+   "barcode": 8680199093803,
+   "name": "ROTAZAR PLUS 150MG/12.5MG FILM TABLET (28 TABLET)",
    "atc": "C09DA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Irbesartan",
     "Hidroklortiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680199093827,
-   "ad": "ROTAZAR PLUS 300MG/12.5MG FILM TABLET (28 TABLET)",
+   "barcode": 8680199093827,
+   "name": "ROTAZAR PLUS 300MG/12.5MG FILM TABLET (28 TABLET)",
    "atc": "C09DA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Irbesartan",
     "Hidroklortiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680352001041,
-   "ad": "MEKLIFEM 12,5 MG/25 MG TABLET (30 ADET)",
+   "barcode": 8680352001041,
+   "name": "MEKLIFEM 12,5 MG/25 MG TABLET (30 ADET)",
    "atc": "R06AE55",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Meklizin Dihidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "meklizin",
     "piridoksin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680381900216,
-   "ad": "BUTOPAN 10 MG FILM KAPLI TABLET (20 ADET)",
+   "barcode": 8680381900216,
+   "name": "BUTOPAN 10 MG FILM KAPLI TABLET (20 ADET)",
    "atc": "A03BB01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Hiyosin-n-butilbromür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "skopolamin-n-butil"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680400770684,
-   "ad": "PARICAVER 5 MCG/1 ML IV ENJEKSIYONLUK COZELTI ICEREN AMPUL (5 AMPUL)",
+   "barcode": 8680400770684,
+   "name": "PARICAVER 5 MCG/1 ML IV ENJEKSIYONLUK COZELTI ICEREN AMPUL (5 AMPUL)",
    "atc": "H05BX02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parikalsitol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sinde",
     "parikalsitol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680400770691,
-   "ad": "PARICAVER 10 MCG/2 ML IV ENJEKSIYONLUK COZELTI ICEREN AMPUL (5 AMPUL)",
+   "barcode": 8680400770691,
+   "name": "PARICAVER 10 MCG/2 ML IV ENJEKSIYONLUK COZELTI ICEREN AMPUL (5 AMPUL)",
    "atc": "H05BX02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parikalsitol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sinde",
     "parikalsitol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680400771155,
-   "ad": "DIPROVER 2 MG + 5 MG/ML ENJEKSIYONLUK SUSPANSIYON",
+   "barcode": 8680400771155,
+   "name": "DIPROVER 2 MG + 5 MG/ML ENJEKSIYONLUK SUSPANSIYON",
    "atc": "H02AB01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Betametazon SodyumFosfat   Betametazon Asetat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "betametazon",
     "betametazon dipropionat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680656080117,
-   "ad": "LUCRIN DEPOT 1 AY IM/SC 3,75 MG KULLANIMA HAZIR TOZ VE COZUCU ICEREN CIFT BOLMELI ENJEKTOR",
+   "barcode": 8680656080117,
+   "name": "LUCRIN DEPOT 1 AY IM/SC 3,75 MG KULLANIMA HAZIR TOZ VE COZUCU ICEREN CIFT BOLMELI ENJEKTOR",
    "atc": "L02AE02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Leuprorelin Asetat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "löprolid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680656080124,
-   "ad": "LUCRIN DEPOT 3 AY IM/SC 11,25 MG KULLANIMA HAZIR TOZ VE COZUCU ICEREN CIFT BOLMELI ENJEKTOR",
+   "barcode": 8680656080124,
+   "name": "LUCRIN DEPOT 3 AY IM/SC 11,25 MG KULLANIMA HAZIR TOZ VE COZUCU ICEREN CIFT BOLMELI ENJEKTOR",
    "atc": "L02AE02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Leuprorelin Asetat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "löprolid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680760092235,
-   "ad": "IBUCOLD C 200 MG/30 MG/300 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
+   "barcode": 8680760092235,
+   "name": "IBUCOLD C 200 MG/30 MG/300 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
    "atc": "M01AE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İbuprofen",
     "Psödoefedrin hidroklorür",
     "Klorfeniramin maleat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ibuprofen",
     "psödoefedrin",
     "askorbik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (IBUCOLD C)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (IBUCOLD C)"
   },
   {
-   "barkod": 8680881020469,
-   "ad": "MULTICOLD 200/250/50 MG 20 EFERVESAN TABLET",
+   "barcode": 8680881020469,
+   "name": "MULTICOLD 200/250/50 MG 20 EFERVESAN TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "asetilsalisilik asit",
     "kafein"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8680881035470,
-   "ad": "DEXFULL SR 75 MG 20 FILM TABLET",
+   "barcode": 8680881035470,
+   "name": "DEXFULL SR 75 MG 20 FILM TABLET",
    "atc": "M01AE17",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Deksketoprofen Trometamol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "deksketoprofen",
     "yardrmci rnadd\"l\"",
     "laktoz dc",
     "lesitin [soya ]"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8680952000260,
-   "ad": "BICNU 100 MG ENJEKSIYONLUK COZELTI ICIN TOZ",
+   "barcode": 8680952000260,
+   "name": "BICNU 100 MG ENJEKSIYONLUK COZELTI ICIN TOZ",
    "atc": "L01AD01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Karmustin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "çözeltinin",
     "propilen glikol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8681026050297,
-   "ad": "DROSPERA 3 MG/0,02 MG (24+4) FILM KAPLI TABLET",
+   "barcode": 8681026050297,
+   "name": "DROSPERA 3 MG/0,02 MG (24+4) FILM KAPLI TABLET",
    "atc": "G03AA12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Drospirenon/etinil Estradiol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "biri",
     "drospirenon"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8681026050969,
-   "ad": "DROSPERA 3 MG/0,02 MG FILM KAPLI TABLET (84 TABLET)",
+   "barcode": 8681026050969,
+   "name": "DROSPERA 3 MG/0,02 MG FILM KAPLI TABLET (84 TABLET)",
    "atc": "G03AA12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Drospirenon/etinil Estradiol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "biri",
     "drospirenon"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8681291090431,
-   "ad": "PANADOL MIGRESTOP 24 FILM TABLET",
+   "barcode": 8681291090431,
+   "name": "PANADOL MIGRESTOP 24 FILM TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "asetil salisilik asit",
     "kafein"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8681428010592,
-   "ad": "VERMIDON PLUS 250/150/50 MG TABLET",
+   "barcode": 8681428010592,
+   "name": "VERMIDON PLUS 250/150/50 MG TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "propifenazon",
     "kafein"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8681911570015,
-   "ad": "ASE-COLD 120 MG + 50 MG + 1 MG / 5 ML PEDIATRIK SURUP (100 ML)",
+   "barcode": 8681911570015,
+   "name": "ASE-COLD 120 MG + 50 MG + 1 MG / 5 ML PEDIATRIK SURUP (100 ML)",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "oksolamin",
     "klorfeniramin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8681990009116,
-   "ad": "FUNGINAIL %5 TIRNAK CILASI, COZELTI (2,5 ML)",
+   "barcode": 8681990009116,
+   "name": "FUNGINAIL %5 TIRNAK CILASI, COZELTI (2,5 ML)",
    "atc": "D01AE16",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amorolfin Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "tırnak cilası",
     "amorolfin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8682340179305,
-   "ad": "TEPAKIT 100 MG INFUZYONLUK COZELTI HAZIRLAMADA KULLANILACAK KONSANTRE ICIN TOZ",
+   "barcode": 8682340179305,
+   "name": "TEPAKIT 100 MG INFUZYONLUK COZELTI HAZIRLAMADA KULLANILACAK KONSANTRE ICIN TOZ",
    "atc": "L01AC01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "thiotepa"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "tiyotepa",
     "enjeksiyonluk su"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8682758090018,
-   "ad": "DESMONT 5MG/10 MG 30 FILM KAPLI TABLET",
+   "barcode": 8682758090018,
+   "name": "DESMONT 5MG/10 MG 30 FILM KAPLI TABLET",
    "atc": "R03DC53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levosetirizin HCl",
     "montelukast sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desloratadin",
     "montelukast"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "levosetirizin / desloratadin"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "levosetirizin / desloratadin"
   },
   {
-   "barkod": 8682983334048,
-   "ad": "CONTRA-K 880 MG/G GRANUL",
+   "barcode": 8682983334048,
+   "name": "CONTRA-K 880 MG/G GRANUL",
    "atc": "V03AE01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Kalsiyum Polistiren Sülfonat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "granül",
     "polistiren sülfonat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8683280337039,
-   "ad": "CELESTONE CHRONODOSE 3 MG + 3 MG /1 ML ENJEKSIYONLUK SUSPANSIYON",
+   "barcode": 8683280337039,
+   "name": "CELESTONE CHRONODOSE 3 MG + 3 MG /1 ML ENJEKSIYONLUK SUSPANSIYON",
    "atc": "H02AB01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Betametazon SodyumFosfat   Betametazon Asetat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "betametazon"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8683280337084,
-   "ad": "DIPROSPAN 5 MG+2MG/ 1 ML ENJEKSIYONLUK SUSPANSIYON (1 AMPUL)",
+   "barcode": 8683280337084,
+   "name": "DIPROSPAN 5 MG+2MG/ 1 ML ENJEKSIYONLUK SUSPANSIYON (1 AMPUL)",
    "atc": "H02AB01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Betametazon SodyumFosfat   Betametazon Asetat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "betametazon dipropionat",
     "betametazon"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8683280337336,
-   "ad": "ORGAMETRIL 5 MG TABLET (30 TABLET)",
+   "barcode": 8683280337336,
+   "name": "ORGAMETRIL 5 MG TABLET (30 TABLET)",
    "atc": "G03DC03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Linestrenol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "linestrenol ihtiva etmektedir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8697621220638,
-   "ad": "PICOPREP ORAL COZELTI ICIN TOZ 2x16,1 G SASE",
+   "barcode": 8697621220638,
+   "name": "PICOPREP ORAL COZELTI ICIN TOZ 2x16,1 G SASE",
    "atc": "A06AB58",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sodyum Pikosülfat",
     "Hafif Magnezyum Oksit",
     "Anhidr Sitrik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "pikosülfat",
     "hafif oksit",
     "anhidrik sitrik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8697637750143,
-   "ad": "TURKTIPSAN LIDOKAIN HIDROKLORUR-ADRENALIN 40 MG+0.025 MG / 2 ML ENJEKSIYONLUK COZELTI ( 20 AMPUL)",
+   "barcode": 8697637750143,
+   "name": "TURKTIPSAN LIDOKAIN HIDROKLORUR-ADRENALIN 40 MG+0.025 MG / 2 ML ENJEKSIYONLUK COZELTI ( 20 AMPUL)",
    "atc": "N01BB52",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Lidokain hidroklorür",
     "Epinefrin baz"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "lidokain",
     "adrenalin baz"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8697927091604,
-   "ad": "AIRCOMB 5/10 MG 30 FILM KAPLI TABLET",
+   "barcode": 8697927091604,
+   "name": "AIRCOMB 5/10 MG 30 FILM KAPLI TABLET",
    "atc": "R03DC53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levosetirizin HCl",
     "montelukast sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desloratadin",
     "montelukast"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "levosetirizin / desloratadin"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "levosetirizin / desloratadin"
   },
   {
-   "barkod": 8697927094261,
-   "ad": "DEXPADU 25 MG /500 MG 20 FILM KAPLI TABLET",
+   "barcode": 8697927094261,
+   "name": "DEXPADU 25 MG /500 MG 20 FILM KAPLI TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "deksketoprofen",
     "parasetamol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8697927094292,
-   "ad": "DEXPADU 50 MG /500 MG 30 FILM KAPLI TABLET",
+   "barcode": 8697927094292,
+   "name": "DEXPADU 50 MG /500 MG 30 FILM KAPLI TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "deksketoprofen",
     "parasetamol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8698760790327,
-   "ad": "VEKLURY 100 MG INFUZYONLUK COZELTI KONSANTRESI ICIN TOZ (1 FLAKON)",
+   "barcode": 8698760790327,
+   "name": "VEKLURY 100 MG INFUZYONLUK COZELTI KONSANTRESI ICIN TOZ (1 FLAKON)",
    "atc": "J05AB16",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Remdesivir"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "rekonstitüsyonun ardından",
     "remdesivir çözeltisi"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699228090096,
-   "ad": "SEVIKAR 20/5 MG 28 FILM TABLET",
+   "barcode": 8699228090096,
+   "name": "SEVIKAR 20/5 MG 28 FILM TABLET",
    "atc": "C09DB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olmesartan Medoksomil",
     "Amlodipin Besilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olmesartan",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699228090102,
-   "ad": "SEVIKAR 40/5 MG 28 FILM TABLET",
+   "barcode": 8699228090102,
+   "name": "SEVIKAR 40/5 MG 28 FILM TABLET",
    "atc": "C09DB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olmesartan Medoksomil",
     "Amlodipin Besilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olmesartan",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699228090119,
-   "ad": "SEVIKAR 40/10 MG 28 FILM TABLET",
+   "barcode": 8699228090119,
+   "name": "SEVIKAR 40/10 MG 28 FILM TABLET",
    "atc": "C09DB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olmesartan Medoksomil",
     "Amlodipin Besilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olmesartan",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699262010289,
-   "ad": "TANSIFA PLUS 32 MG/5 MG/12.5 MG TABLET (28 TABLET)",
+   "barcode": 8699262010289,
+   "name": "TANSIFA PLUS 32 MG/5 MG/12.5 MG TABLET (28 TABLET)",
    "atc": "C09DX06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "kandesartan sileksetil_x000D_\namlodipin besilat_x000D_\nhidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "kandesartan",
     "amlodipin",
     "hidroklorotiazid mikronize"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699262010296,
-   "ad": "TANSIFA PLUS 32 MG/10 MG/12.5 MG TABLET (28 TABLET)",
+   "barcode": 8699262010296,
+   "name": "TANSIFA PLUS 32 MG/10 MG/12.5 MG TABLET (28 TABLET)",
    "atc": "C09DX06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "kandesartan sileksetil_x000D_\namlodipin besilat_x000D_\nhidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "kandesartan",
     "amlodipin",
     "hidroklorotiazid mikronize"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699262090649,
-   "ad": "IRDAPIN PLUS 150/5/12,5 MG 28 FİLM TABLET",
+   "barcode": 8699262090649,
+   "name": "IRDAPIN PLUS 150/5/12,5 MG 28 FİLM TABLET",
    "atc": "C09DX07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İrbesartan/amlodipin Besilat/hidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "amlodopin",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699262090656,
-   "ad": "IRDAPIN PLUS 150/10/12,5 MG 28 FİLM TABLET",
+   "barcode": 8699262090656,
+   "name": "IRDAPIN PLUS 150/10/12,5 MG 28 FİLM TABLET",
    "atc": "C09DX07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İrbesartan/amlodipin Besilat/hidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "amlodopin",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699262090663,
-   "ad": "IRDAPIN PLUS 300/5/12,5 MG 28 FILM TABLET",
+   "barcode": 8699262090663,
+   "name": "IRDAPIN PLUS 300/5/12,5 MG 28 FILM TABLET",
    "atc": "C09DX07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İrbesartan/amlodipin Besilat/hidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "amlodopin",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699262090670,
-   "ad": "IRDAPIN PLUS 300/10/12,5 MG 28 FİLM TABLET",
+   "barcode": 8699262090670,
+   "name": "IRDAPIN PLUS 300/10/12,5 MG 28 FİLM TABLET",
    "atc": "C09DX07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İrbesartan/amlodipin Besilat/hidroklorotiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "amlodopin",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699293168539,
-   "ad": "GENFEROL 100 MG GASTROREZISTAN SERT KAPSUL (30 KAPSUL)",
+   "barcode": 8699293168539,
+   "name": "GENFEROL 100 MG GASTROREZISTAN SERT KAPSUL (30 KAPSUL)",
    "atc": "B03AA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "ferrous glycine sulfate"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "içeriği",
     "demir glisin kompleksi"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699502093584,
-   "ad": "SEMPRIBAN 150 MG 3 TABLET",
+   "barcode": 8699502093584,
+   "name": "SEMPRIBAN 150 MG 3 TABLET",
    "atc": "M05BA06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İbandronik asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ibandronik asit",
     "monosodyum",
     "monohidrat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699505092645,
-   "ad": "COTELLIC 20 MG 63 FILM KAPLI TABLET",
+   "barcode": 8699505092645,
+   "name": "COTELLIC 20 MG 63 FILM KAPLI TABLET",
    "atc": "L01EE02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Kobimetinib Hemifumarat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "kobimetinib"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699505593210,
-   "ad": "EVRYSDI 0,75 MG/ML ORAL COZELTI HAZIRLAMAK ICIN TOZ (80 ML)",
+   "barcode": 8699505593210,
+   "name": "EVRYSDI 0,75 MG/ML ORAL COZELTI HAZIRLAMAK ICIN TOZ (80 ML)",
    "atc": "M09AX10",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "risdiplam"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "şişe",
     "sulandırmanın ardından",
     "risdiplam"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699508090020,
-   "ad": "AVMIGRAN 325 MG 20 TABLET",
+   "barcode": 8699508090020,
+   "name": "AVMIGRAN 325 MG 20 TABLET",
    "atc": "N02CA52",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Ergotamin Tartarat",
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ergotamin",
     "mekloksamin dihidrojen",
     "kafein",
     "parasetamol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699508790067,
-   "ad": "TAZERACIN 2,25 G IV ENJEKSIYON VE INFUZYON ICIN LIYOFILIZE TOZ ICEREN 1 FLAKON",
+   "barcode": 8699508790067,
+   "name": "TAZERACIN 2,25 G IV ENJEKSIYON VE INFUZYON ICIN LIYOFILIZE TOZ ICEREN 1 FLAKON",
    "atc": "J01CR05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Piperasilin sodyum Tazobaktam sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "piperasilin",
     "tazobaktam"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699508790074,
-   "ad": "TAZERACIN 4,5 G IV ENJEKSIYON VE INFUZYON ICIN LIYOFILIZE TOZ ICEREN 1 FLAKON",
+   "barcode": 8699508790074,
+   "name": "TAZERACIN 4,5 G IV ENJEKSIYON VE INFUZYON ICIN LIYOFILIZE TOZ ICEREN 1 FLAKON",
    "atc": "J01CR05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Piperasilin sodyum Tazobaktam sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "piperasilin",
     "tazobaktam"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699511010329,
-   "ad": "PERILOPIN 8 MG/5 MG TABLET (30 TABLET)",
+   "barcode": 8699511010329,
+   "name": "PERILOPIN 8 MG/5 MG TABLET (30 TABLET)",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699511010336,
-   "ad": "PERILOPIN 8 MG/10 MG TABLET (30 TABLET)",
+   "barcode": 8699511010336,
+   "name": "PERILOPIN 8 MG/10 MG TABLET (30 TABLET)",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699511010343,
-   "ad": "PERILOPIN 4 MG/5 MG TABLET (30 TABLET)",
+   "barcode": 8699511010343,
+   "name": "PERILOPIN 4 MG/5 MG TABLET (30 TABLET)",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699511010350,
-   "ad": "PERILOPIN 4 MG/10 MG TABLET (30 TABLET)",
+   "barcode": 8699511010350,
+   "name": "PERILOPIN 4 MG/10 MG TABLET (30 TABLET)",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699511170665,
-   "ad": "DOMIRPA HBS 100 MG/25 MG SERT KAPSUL (30 KAPSUL)",
+   "barcode": 8699511170665,
+   "name": "DOMIRPA HBS 100 MG/25 MG SERT KAPSUL (30 KAPSUL)",
    "atc": "N04BA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levodopa",
     "Benserazid Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "levodopa",
     "y 3 sert mara sert beyaz-krem 4 4.1 ndikasyonlar aydalanma 4.2 pozoloji dozaj",
     "uygulama dozaj",
@@ -2459,1217 +2459,1217 @@
     "bu nedenle kombinasyon hbs",
     "birlikte verilmemelidir gebelere verilmem"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514020110,
-   "ad": "AXIVOL PLUS 60/2,5 MG 20 EFERVESAN TABLET",
+   "barcode": 8699514020110,
+   "name": "AXIVOL PLUS 60/2,5 MG 20 EFERVESAN TABLET",
    "atc": "R01BA52",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Akrivastin",
     "Psödoefedrin HCL"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desloratadin",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (AXIVOL PLUS)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (AXIVOL PLUS)"
   },
   {
-   "barkod": 8699514020127,
-   "ad": "AXIVOL PLUS 120/2,5 MG 20 EFERVESAN TABLET",
+   "barcode": 8699514020127,
+   "name": "AXIVOL PLUS 120/2,5 MG 20 EFERVESAN TABLET",
    "atc": "R01BA52",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Akrivastin",
     "Psödoefedrin HCL"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desloratadin",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (AXIVOL PLUS)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (AXIVOL PLUS)"
   },
   {
-   "barkod": 8699514093923,
-   "ad": "DESCASE 5/10 MG 30 FILM KAPLI TABLET",
+   "barcode": 8699514093923,
+   "name": "DESCASE 5/10 MG 30 FILM KAPLI TABLET",
    "atc": "R03DC53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levosetirizin HCl",
     "montelukast sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desloratadin",
     "montelukast"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "levosetirizin / desloratadin"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "levosetirizin / desloratadin"
   },
   {
-   "barkod": 8699514094357,
-   "ad": "COLDAWAY C 200 MG/30 MG/300 MG FİLM TABLET (30 TABLET)",
+   "barcode": 8699514094357,
+   "name": "COLDAWAY C 200 MG/30 MG/300 MG FİLM TABLET (30 TABLET)",
    "atc": "M01AE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İbuprofen",
     "Psödoefedrin hidroklorür",
     "Klorfeniramin maleat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ibuprofen",
     "psödoefedrin",
     "askorbik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (COLDAWAY C)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (COLDAWAY C)"
   },
   {
-   "barkod": 8699514094760,
-   "ad": "THYROMAZOL 10 MG FILM KAPLI TABLET (50 TABLET)",
+   "barcode": 8699514094760,
+   "name": "THYROMAZOL 10 MG FILM KAPLI TABLET (50 TABLET)",
    "atc": "H03BB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Tiyamazol (metimazol)"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "metimazol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514095514,
-   "ad": "RUDISTA 85 MG/500 MG FILM KAPLI TABLET (6 TABLET)",
+   "barcode": 8699514095514,
+   "name": "RUDISTA 85 MG/500 MG FILM KAPLI TABLET (6 TABLET)",
    "atc": "N02CC51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "sumatriptan and naproxen"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sumatriptan",
     "naproksen"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514151340,
-   "ad": "REXAPIN PRO 3 MG / 25 MG KAPSUL (30 KAPSUL)",
+   "barcode": 8699514151340,
+   "name": "REXAPIN PRO 3 MG / 25 MG KAPSUL (30 KAPSUL)",
    "atc": "N06CA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "fluoxetine and psycholeptics"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olanzapin",
     "fluoksetin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514151364,
-   "ad": "REXAPIN PRO 6 MG/25 MG KAPSUL (30 KAPSUL)",
+   "barcode": 8699514151364,
+   "name": "REXAPIN PRO 6 MG/25 MG KAPSUL (30 KAPSUL)",
    "atc": "N06CA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "fluoxetine and psycholeptics"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olanzapin",
     "fluoksetin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514151388,
-   "ad": "REXAPIN PRO 6 MG/50 MG KAPSUL (30 KAPSUL)",
+   "barcode": 8699514151388,
+   "name": "REXAPIN PRO 6 MG/50 MG KAPSUL (30 KAPSUL)",
    "atc": "N06CA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "fluoxetine and psycholeptics"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olanzapin",
     "fluoksetin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514151401,
-   "ad": "REXAPIN PRO 12 MG / 25 MG KAPSUL (30 KAPSUL)",
+   "barcode": 8699514151401,
+   "name": "REXAPIN PRO 12 MG / 25 MG KAPSUL (30 KAPSUL)",
    "atc": "N06CA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "fluoxetine and psycholeptics"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olanzapin",
     "fluoksetin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514151425,
-   "ad": "REXAPIN PRO 12 MG / 50 MG KAPSUL (30 KAPSUL)",
+   "barcode": 8699514151425,
+   "name": "REXAPIN PRO 12 MG / 50 MG KAPSUL (30 KAPSUL)",
    "atc": "N06CA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "fluoxetine and psycholeptics"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olanzapin",
     "fluoksetin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514159162,
-   "ad": "CONTRAMAL 50 MG 20 KAPSUL",
+   "barcode": 8699514159162,
+   "name": "CONTRAMAL 50 MG 20 KAPSUL",
    "atc": "N02AX02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Tramadol Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "damla",
     "tramadol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514599197,
-   "ad": "CONTRAMAL 100 MG 10 ML DAMLA",
+   "barcode": 8699514599197,
+   "name": "CONTRAMAL 100 MG 10 ML DAMLA",
    "atc": "N02AX02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Tramadol Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "damla",
     "tramadol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699514759188,
-   "ad": "CONTRAMAL 100 MG 5 AMPUL",
+   "barcode": 8699514759188,
+   "name": "CONTRAMAL 100 MG 5 AMPUL",
    "atc": "N02AX02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Tramadol Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "damla",
     "tramadol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699522099573,
-   "ad": "DOVIPSA 50 MG/300 MG FILM KAPLI TABLET",
+   "barcode": 8699522099573,
+   "name": "DOVIPSA 50 MG/300 MG FILM KAPLI TABLET",
    "atc": "J05AR25",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "lamivudine and dolutegravir"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "dolutegravir",
     "lamivudin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699522285754,
-   "ad": "AUGMENTIN 200 MG+28,5 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 70 ML",
+   "barcode": 8699522285754,
+   "name": "AUGMENTIN 200 MG+28,5 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 70 ML",
    "atc": "J01CR02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amoksisilin",
     "Klavulanik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amoksisilin",
     "klavulanik asit",
     "hammadde kullanılmaktadır"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699522285792,
-   "ad": "AUGMENTIN 400 MG+57 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 70 ML",
+   "barcode": 8699522285792,
+   "name": "AUGMENTIN 400 MG+57 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 70 ML",
    "atc": "J01CR02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amoksisilin",
     "Klavulanik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amoksisilin",
     "klavulanik asit",
     "hammadde kullanılmaktadır"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699522285808,
-   "ad": "AUGMENTIN 400 MG+57 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 100 ML",
+   "barcode": 8699522285808,
+   "name": "AUGMENTIN 400 MG+57 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ 100 ML",
    "atc": "J01CR02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amoksisilin",
     "Klavulanik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amoksisilin",
     "klavulanik asit",
     "hammadde kullanılmaktadır"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699525096791,
-   "ad": "REVOPAG 25 MG FILM KAPLI TABLET (28 TABLET)",
+   "barcode": 8699525096791,
+   "name": "REVOPAG 25 MG FILM KAPLI TABLET (28 TABLET)",
    "atc": "B02BX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Eltrombopag Olamin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "eltrombopag seskietanolamin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699525098238,
-   "ad": "REVOPAG 25 MG 14 FILM KAPLI TABLET",
+   "barcode": 8699525098238,
+   "name": "REVOPAG 25 MG 14 FILM KAPLI TABLET",
    "atc": "B02BX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Eltrombopag Olamin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "eltrombopag seskietanolamin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699525098245,
-   "ad": "REVOPAG 50 MG 14 FILM KAPLI TABLET",
+   "barcode": 8699525098245,
+   "name": "REVOPAG 50 MG 14 FILM KAPLI TABLET",
    "atc": "B02BX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Eltrombopag Olamin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "eltrombopag seskietanolamin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699527573788,
-   "ad": "ALLERSET 1 MG/1 ML SURUP (200ML)",
+   "barcode": 8699527573788,
+   "name": "ALLERSET 1 MG/1 ML SURUP (200ML)",
    "atc": "R06AE07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Setirizin Dihidroklorur"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "şurupta",
     "setirizin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699540014503,
-   "ad": "KONVERIL PLUS 20 MG 20 TABLET",
+   "barcode": 8699540014503,
+   "name": "KONVERIL PLUS 20 MG 20 TABLET",
    "atc": "C09BA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "enalapril ve diüretikler"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "enalapril",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699540090637,
-   "ad": "LORCLAST 5/10 MG 30 FILM KAPLI TABLET",
+   "barcode": 8699540090637,
+   "name": "LORCLAST 5/10 MG 30 FILM KAPLI TABLET",
    "atc": "R03DC53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levosetirizin HCl",
     "montelukast sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "desloratadin",
     "montelukast"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "levosetirizin / desloratadin"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "levosetirizin / desloratadin"
   },
   {
-   "barkod": 8699540250130,
-   "ad": "TYLOL HOT C TEK KULLANIMLIK ORAL COZELTI HAZIRLAMAK ICIN TOZ (12 ADET)",
+   "barcode": 8699540250130,
+   "name": "TYLOL HOT C TEK KULLANIMLIK ORAL COZELTI HAZIRLAMAK ICIN TOZ (12 ADET)",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol kristal",
     "kafein susuz",
     "klorfeniramin",
     "askorbik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699543030043,
-   "ad": "FLUBEST SR 1,5 MG 30 UZATILMIS SALIMLI TABLET",
+   "barcode": 8699543030043,
+   "name": "FLUBEST SR 1,5 MG 30 UZATILMIS SALIMLI TABLET",
    "atc": "C03BA11",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İndepamid"
    ],
-   "kanit": "titck",
-   "kub_kume": [
+   "evidence": "titck",
+   "kub_set": [
     "indapamid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699543150437,
-   "ad": "RELIXAN 12 MG/50 MG SERT KAPSUL",
+   "barcode": 8699543150437,
+   "name": "RELIXAN 12 MG/50 MG SERT KAPSUL",
    "atc": "N06CA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "fluoxetine and psycholeptics"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olanzapin",
     "fluoksetin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699546090051,
-   "ad": "YAZZ 3 MG/0.02 MG FILM KAPLI TABLET, 28 (24+4) ADET",
+   "barcode": 8699546090051,
+   "name": "YAZZ 3 MG/0.02 MG FILM KAPLI TABLET, 28 (24+4) ADET",
    "atc": "G03AA12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Drospirenon/etinil Estradiol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "biri",
     "drospirenon"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699546090068,
-   "ad": "QLAIRISTA 28 FILM KAPLI TABLET",
+   "barcode": 8699546090068,
+   "name": "QLAIRISTA 28 FILM KAPLI TABLET",
    "atc": "G03AB08",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Estradiol valerat ve dienogest"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "hormon içeren 26 adet",
     "aşağıdaki sırayla ambalajda",
     "biri",
     "estradiol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699546093977,
-   "ad": "YASMIN PLUS 3 MG/30 MCG/451 MCG+451 MCG FILM KAPLI TABLET (28 TABLET)",
+   "barcode": 8699546093977,
+   "name": "YASMIN PLUS 3 MG/30 MCG/451 MCG+451 MCG FILM KAPLI TABLET (28 TABLET)",
    "atc": "G03AA12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Drospirenon/etinil Estradiol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "adet hormon içeren",
     "drospirenon",
     "etinilestradiol",
     "adet hormon içermeyen",
     "levomefolat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699546094189,
-   "ad": "YAZZ 3 MG/0.02 MG FILM KAPLI TABLET, 84 (3x(24+4)) ADET",
+   "barcode": 8699546094189,
+   "name": "YAZZ 3 MG/0.02 MG FILM KAPLI TABLET, 84 (3x(24+4)) ADET",
    "atc": "G03AA12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Drospirenon/etinil Estradiol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "biri",
     "drospirenon"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699548093050,
-   "ad": "TARKA FORTE 240/4 28 FILM TABLET",
+   "barcode": 8699548093050,
+   "name": "TARKA FORTE 240/4 28 FILM TABLET",
    "atc": "C09BB10",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Verapamil hidroklorür Trandolapril"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sürekli salım formunda verapamil",
     "trandolapril"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552010524,
-   "ad": "HYPERIUM 1 MG 30 TABLET",
+   "barcode": 8699552010524,
+   "name": "HYPERIUM 1 MG 30 TABLET",
    "atc": "C02AC06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Rilmenidin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "rilmenidin dihidrojen"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552010562,
-   "ad": "COVERSYL PLUS 4/1,25 MG 30 TABLET",
+   "barcode": 8699552010562,
+   "name": "COVERSYL PLUS 4/1,25 MG 30 TABLET",
    "atc": "C09BA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril tert-butilamin",
     "İndapamid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "indapamid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552010616,
-   "ad": "COVERAM 5 MG + 5 MG 30 FILM TABLET",
+   "barcode": 8699552010616,
+   "name": "COVERAM 5 MG + 5 MG 30 FILM TABLET",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552010623,
-   "ad": "COVERAM 5 MG + 10 MG 30 FILM TABLET",
+   "barcode": 8699552010623,
+   "name": "COVERAM 5 MG + 10 MG 30 FILM TABLET",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552010630,
-   "ad": "COVERAM 10 MG + 5 MG 30 FILM TABLET",
+   "barcode": 8699552010630,
+   "name": "COVERAM 10 MG + 5 MG 30 FILM TABLET",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552010647,
-   "ad": "COVERAM 10 MG + 10 MG 30 FILM TABLET",
+   "barcode": 8699552010647,
+   "name": "COVERAM 10 MG + 10 MG 30 FILM TABLET",
    "atc": "C09BB04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril arjinin",
     "amlodipin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552090472,
-   "ad": "COVERSYL PLUS 5 MG/1,25 MG 30 FILM KAPLI TABLET",
+   "barcode": 8699552090472,
+   "name": "COVERSYL PLUS 5 MG/1,25 MG 30 FILM KAPLI TABLET",
    "atc": "C09BA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril tert-butilamin",
     "İndapamid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "indapamid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699552090489,
-   "ad": "COVERSYL PLUS 10 MG/2,5 MG 30 FILM KAPLI TABLET",
+   "barcode": 8699552090489,
+   "name": "COVERSYL PLUS 10 MG/2,5 MG 30 FILM KAPLI TABLET",
    "atc": "C09BA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Perindopril tert-butilamin",
     "İndapamid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "perindopril",
     "indapamid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699559210033,
-   "ad": "PURINOL EFERVESAN 70 GR GRANUL",
+   "barcode": 8699559210033,
+   "name": "PURINOL EFERVESAN 70 GR GRANUL",
    "atc": "J01XX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Metenamin Hippurat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "metenamin",
     "metenamin anhidrometilensitrat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699559210040,
-   "ad": "PURINOL EFERVESAN 140 GR GRANUL",
+   "barcode": 8699559210040,
+   "name": "PURINOL EFERVESAN 140 GR GRANUL",
    "atc": "J01XX05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Metenamin Hippurat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "metenamin",
     "metenamin anhidrometilensitrat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699566093131,
-   "ad": "FORFLU 200 MG / 30 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
+   "barcode": 8699566093131,
+   "name": "FORFLU 200 MG / 30 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
    "atc": "M01AE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İbuprofen",
     "Psödoefedrin hidroklorür",
     "Klorfeniramin maleat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ibuprofen",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699566096286,
-   "ad": "SANTAFER FORT 100 MG / 0.35 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
+   "barcode": 8699566096286,
+   "name": "SANTAFER FORT 100 MG / 0.35 MG FILM KAPLI TABLET (30 FILM KAPLI TABLET)",
    "atc": "B03AD04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Demir III  Folik asit"
    ],
-   "kanit": "titck",
-   "kub_kume": [
+   "evidence": "titck",
+   "kub_set": [
     "demir iii hidroksit polimaltoz kompleksi",
     "folik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699569090458,
-   "ad": "KLAMOKS 625 MG 10 FILM TABLET",
+   "barcode": 8699569090458,
+   "name": "KLAMOKS 625 MG 10 FILM TABLET",
    "atc": "J01CR02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Amoksisilin",
     "Klavulanik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "amoksisilin dc",
     "klavulanik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699570090119,
-   "ad": "A-FERIN SINUS 20 FILM TABLET",
+   "barcode": 8699570090119,
+   "name": "A-FERIN SINUS 20 FILM TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "psödoefedrin",
     "triprolidin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699570570147,
-   "ad": "A-FERIN PLUS 1 MG+15 MG+160MG/5 ML PEDIYATRIK SURUP (100 ML)",
+   "barcode": 8699570570147,
+   "name": "A-FERIN PLUS 1 MG+15 MG+160MG/5 ML PEDIYATRIK SURUP (100 ML)",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "klorfeniramin",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699578092214,
-   "ad": "KATARIN FORTE 650 MG/200 MG/60 MG/4 MG 20 FILM KAPLI TABLET",
+   "barcode": 8699578092214,
+   "name": "KATARIN FORTE 650 MG/200 MG/60 MG/4 MG 20 FILM KAPLI TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "oksolamin",
     "klorfeniramin",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699578572211,
-   "ad": "KATARIN 120 MG + 50 MG +1 MG/5 ML PEDIATRIK SURUP, 100 ML",
+   "barcode": 8699578572211,
+   "name": "KATARIN 120 MG + 50 MG +1 MG/5 ML PEDIATRIK SURUP, 100 ML",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "oksolamin",
     "klorfeniramin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699580090628,
-   "ad": "VARIDOS 450 MG/50 MG FILM KAPLI TABLET",
+   "barcode": 8699580090628,
+   "name": "VARIDOS 450 MG/50 MG FILM KAPLI TABLET",
    "atc": "C05CA53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Diosmin",
     "Hesperidin",
     "Askorbik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "saflaştırılmış mikronize flavonoid fraksiyonu",
     "fraksiyon",
     "diosmin",
     "flavonoid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699580210019,
-   "ad": "OLEDRO HOT TEK DOZLUK EFERVESAN GRANUL ICEREN 12 POSET",
+   "barcode": 8699580210019,
+   "name": "OLEDRO HOT TEK DOZLUK EFERVESAN GRANUL ICEREN 12 POSET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "poşet",
     "parasetamol",
     "fenilefrin",
     "klorfeniramin",
     "oksolamin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699580570144,
-   "ad": "BICANA 1,5 MG/5 ML + 66,5 MG/5 ML SURUP (100 ML)",
+   "barcode": 8699580570144,
+   "name": "BICANA 1,5 MG/5 ML + 66,5 MG/5 ML SURUP (100 ML)",
    "atc": "R03CC53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Terbütalin Sülfat, 66,5 Mg Guaifenasin (gayakol Gliseril)"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "terbütalin",
     "guaifenesin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699586090271,
-   "ad": "LARGACTIL 100 MG KAPLI TABLET (30 TABLET)",
+   "barcode": 8699586090271,
+   "name": "LARGACTIL 100 MG KAPLI TABLET (30 TABLET)",
    "atc": "N05AA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Klorpromazin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "klorpromazin klorhidrat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699586750137,
-   "ad": "LARGACTIL 25 MG ENJEKSIYONLUK/INFUZYONLUK COZELTI ICEREN AMPUL (10 AMPUL)",
+   "barcode": 8699586750137,
+   "name": "LARGACTIL 25 MG ENJEKSIYONLUK/INFUZYONLUK COZELTI ICEREN AMPUL (10 AMPUL)",
    "atc": "N05AA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Klorpromazin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "klorpromazin klorhidrat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699587161116,
-   "ad": "FERRO SANOL DUODENAL 100 MG KAPSUL",
+   "barcode": 8699587161116,
+   "name": "FERRO SANOL DUODENAL 100 MG KAPSUL",
    "atc": "B03AA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "ferrous glycine sulfate"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "içeriği",
     "demir glisin-sülfat-kompleksi"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699587352187,
-   "ad": "ZALAIN % 2 20 GR KREM",
+   "barcode": 8699587352187,
+   "name": "ZALAIN % 2 20 GR KREM",
    "atc": "D01AC14",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sertakonazol nitrat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "zalain®",
     "sertakonazol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699587654069,
-   "ad": "ZALAIN % 2 COZELTI 30 ML",
+   "barcode": 8699587654069,
+   "name": "ZALAIN % 2 COZELTI 30 ML",
    "atc": "D01AC14",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Sertakonazol nitrat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "zalain®",
     "sertakonazol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699587751065,
-   "ad": "PERLINGANIT 10 MG/ 10 ML INFUZYONLUK COZELTI",
+   "barcode": 8699587751065,
+   "name": "PERLINGANIT 10 MG/ 10 ML INFUZYONLUK COZELTI",
    "atc": "C01DA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Nitrogliserin"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "gliseril trinitrat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699591090112,
-   "ad": "ASEKET 25/500 MG 20 FILM TABLET",
+   "barcode": 8699591090112,
+   "name": "ASEKET 25/500 MG 20 FILM TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "deksketoprofen"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699591650279,
-   "ad": "FERIFER-40 ORAL COZELTI 40 MG/5 ML 28 KASIK",
+   "barcode": 8699591650279,
+   "name": "FERIFER-40 ORAL COZELTI 40 MG/5 ML 28 KASIK",
    "atc": "B03AB05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Demri III Polimaltoz Kompleksi"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "demir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699591650293,
-   "ad": "FERIFER 100 MG/5 ML ORAL COZELTI ICEREN 28 KASIK",
+   "barcode": 8699591650293,
+   "name": "FERIFER 100 MG/5 ML ORAL COZELTI ICEREN 28 KASIK",
    "atc": "B03AB05",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Demri III Polimaltoz Kompleksi"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "demir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699593095290,
-   "ad": "PREZISTA 400 MG 60 FILM KAPLI TABLET",
+   "barcode": 8699593095290,
+   "name": "PREZISTA 400 MG 60 FILM KAPLI TABLET",
    "atc": "J05AE10",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Darunavir"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "darunavire karşılık gelen",
     "darunavir etanolat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699593095306,
-   "ad": "PREZISTA 600 MG 60 FILM KAPLI TABLET",
+   "barcode": 8699593095306,
+   "name": "PREZISTA 600 MG 60 FILM KAPLI TABLET",
    "atc": "J05AE10",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Darunavir"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "darunavire karşılık gelen",
     "darunavir etanolat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699593095672,
-   "ad": "OPSYNVI 10 MG/40 MG FILM KAPLI TABLET",
+   "barcode": 8699593095672,
+   "name": "OPSYNVI 10 MG/40 MG FILM KAPLI TABLET",
    "atc": "C02KX54",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "macitentan and tadalafil"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "masitentan",
     "tadalafil"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699593270024,
-   "ad": "VELETRI 1,5 MG INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ (1 FLAKON)",
+   "barcode": 8699593270024,
+   "name": "VELETRI 1,5 MG INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ (1 FLAKON)",
    "atc": "B01AC09",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Epoprostenol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olan",
     "sulandırılmış çözeltinin",
     "epoprostenol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699593950209,
-   "ad": "BYANNLI 1000 MG ENJEKSIYONLUK UZATILMIS SALIMLI SUSPANSIYON ICEREN KULLANIMA HAZIR ENJEKTOR (1 ADET)",
+   "barcode": 8699593950209,
+   "name": "BYANNLI 1000 MG ENJEKSIYONLUK UZATILMIS SALIMLI SUSPANSIYON ICEREN KULLANIMA HAZIR ENJEKTOR (1 ADET)",
    "atc": "N05AX13",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Paliperidon"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "kullanıma hazır enjektörün",
     "sinde",
     "paliperidon palmitat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699606795391,
-   "ad": "VANKOPOL 500 MG IV INFUZYONLUK VE ORAL COZELTI HAZIRLAMAK ICIN LIYOFILIZE TOZ, 1 FLAKON",
+   "barcode": 8699606795391,
+   "name": "VANKOPOL 500 MG IV INFUZYONLUK VE ORAL COZELTI HAZIRLAMAK ICIN LIYOFILIZE TOZ, 1 FLAKON",
    "atc": "J01XA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Vankomisin Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "liyofilize vankomisin",
     "enjeksiyonluk su",
     "solüsyon",
     "vankomisin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699606795407,
-   "ad": "VANKOPOL 1000 MG IV INFUZYONLUK VE ORAL COZELTI HAZIRLAMAK ICIN LIYOFILIZE TOZ, 1 FLAKON",
+   "barcode": 8699606795407,
+   "name": "VANKOPOL 1000 MG IV INFUZYONLUK VE ORAL COZELTI HAZIRLAMAK ICIN LIYOFILIZE TOZ, 1 FLAKON",
    "atc": "J01XA01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Vankomisin Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "liyofilize vankomisin",
     "enjeksiyonluk su",
     "solüsyon",
     "vankomisin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699606866688,
-   "ad": "FOSEMAZON 150 MG I.V. INFUZYONLUK COZELTI HAZIRLAMADA KULLANILACAK KONSANTRE ICIN TOZ",
+   "barcode": 8699606866688,
+   "name": "FOSEMAZON 150 MG I.V. INFUZYONLUK COZELTI HAZIRLAMADA KULLANILACAK KONSANTRE ICIN TOZ",
    "atc": "A04AD12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Aprepitant"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "çözünme",
     "işlemleri sonrası",
     "fosaprepitant"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (FOSEMAZON)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (FOSEMAZON)"
   },
   {
-   "barkod": 8699638154258,
-   "ad": "TETRADOX 100 MG 14 KAPSUL",
+   "barcode": 8699638154258,
+   "name": "TETRADOX 100 MG 14 KAPSUL",
    "atc": "J01AA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Doksisilin"
    ],
-   "kanit": "titck",
-   "kub_kume": [
+   "evidence": "titck",
+   "kub_set": [
     "doksisiklin hiklat",
     "potens üzerinden hesaplanmıştır"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699671020015,
-   "ad": "AFEBRYL 16 EFERVESAN TABLET",
+   "barcode": 8699671020015,
+   "name": "AFEBRYL 16 EFERVESAN TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "formül asetilsalisilik asit",
     "askorbik asit",
     "parasetamol"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699673098715,
-   "ad": "BIMIERE 100 MG FİLM KAPLI TABLET (2 TABLET)",
+   "barcode": 8699673098715,
+   "name": "BIMIERE 100 MG FİLM KAPLI TABLET (2 TABLET)",
    "atc": "N02CC08",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Lasmiditan Hemisüksinat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "lasmiditan"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699676951048,
-   "ad": "RYZODEG PENFILL 100 U/ML ENJEKSIYONLUK COZELTI ICEREN KARTUS (5 KARTUS)",
+   "barcode": 8699676951048,
+   "name": "RYZODEG PENFILL 100 U/ML ENJEKSIYONLUK COZELTI ICEREN KARTUS (5 KARTUS)",
    "atc": "A10AD06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İnsülin Degludek/insülin Aspart"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "nsülin degludek/insülin aspart 100 ünite/ml insülin degludek/insülin aspart 70/30",
     "insülin degludek",
     "sodyum klorür",
@@ -3687,564 +3687,564 @@
     "s subkütan ryzodeg® intravenöz ven içine ryzodeg® intramüsküler kas içine ryzodeg® insülin infüzyon çekilmemelidir b ryzodeg® subkütan na enjeksiyon",
     "ve kutanöz amiloidoz kull b ryzode"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699680030173,
-   "ad": "DOPADEX SR 25 MG/100 MG UZATILMIS SALIMLI 100 TABLET",
+   "barcode": 8699680030173,
+   "name": "DOPADEX SR 25 MG/100 MG UZATILMIS SALIMLI 100 TABLET",
    "atc": "N04BA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levodopa",
     "Benserazid Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "karbidopa",
     "levodopa"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (DOPADEX SR)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (DOPADEX SR)"
   },
   {
-   "barkod": 8699680030197,
-   "ad": "DOPADEX SR 50 MG/200 MG UZATILMIS SALIMLI 100 TABLET",
+   "barcode": 8699680030197,
+   "name": "DOPADEX SR 50 MG/200 MG UZATILMIS SALIMLI 100 TABLET",
    "atc": "N04BA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Levodopa",
     "Benserazid Hidroklorür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "karbidopa",
     "levodopa"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (DOPADEX SR)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (DOPADEX SR)"
   },
   {
-   "barkod": 8699680090771,
-   "ad": "VERAPIN FORTE 240 MG/4 MG 28 FILM TABLET",
+   "barcode": 8699680090771,
+   "name": "VERAPIN FORTE 240 MG/4 MG 28 FILM TABLET",
    "atc": "C09BB10",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Verapamil hidroklorür Trandolapril"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sürekli salõm formunda verapamil",
     "trandolapril"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699680091914,
-   "ad": "GRIPORT COLD 650 MG / 4 MG / 30 MG FILM KAPLI TABLET (20 TABLET)",
+   "barcode": 8699680091914,
+   "name": "GRIPORT COLD 650 MG / 4 MG / 30 MG FILM KAPLI TABLET (20 TABLET)",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "klorfeniramin",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699680091921,
-   "ad": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (30 TABLET)",
+   "barcode": 8699680091921,
+   "name": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (30 TABLET)",
    "atc": "M01AE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İbuprofen",
     "Psödoefedrin hidroklorür",
     "Klorfeniramin maleat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ibuprofen",
     "famotidin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699680092102,
-   "ad": "SUVALEN 85 MG/500 MG FILM KAPLI TABLET (6 ADET)",
+   "barcode": 8699680092102,
+   "name": "SUVALEN 85 MG/500 MG FILM KAPLI TABLET (6 ADET)",
    "atc": "N02CC51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "sumatriptan and naproxen"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sumatriptan",
     "31t"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699680092218,
-   "ad": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (14 TABLET)",
+   "barcode": 8699680092218,
+   "name": "FAMTREC 800 MG/26,6 MG FILM KAPLI TABLET (14 TABLET)",
    "atc": "M01AE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "İbuprofen",
     "Psödoefedrin hidroklorür",
     "Klorfeniramin maleat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ibuprofen",
     "famotidin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699693090133,
-   "ad": "GLYXAMBI 10/ 5 MG FILM KAPLI TABLET",
+   "barcode": 8699693090133,
+   "name": "GLYXAMBI 10/ 5 MG FILM KAPLI TABLET",
    "atc": "A10BD19",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "empagliflozin [vandf]",
     "linagliptin [vandf]"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "empagliflozin",
     "linagliptin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699693150059,
-   "ad": "PRADAXA 110 MG 60 SERT KAPSUL",
+   "barcode": 8699693150059,
+   "name": "PRADAXA 110 MG 60 SERT KAPSUL",
    "atc": "B01AE07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Dabigatran"
    ],
-   "kanit": "titck",
-   "kub_kume": [
+   "evidence": "titck",
+   "kub_set": [
     "dabigatran eteksilat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699693150127,
-   "ad": "PRADAXA 150 MG 60 SERT KAPSUL",
+   "barcode": 8699693150127,
+   "name": "PRADAXA 150 MG 60 SERT KAPSUL",
    "atc": "B01AE07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Dabigatran"
    ],
-   "kanit": "titck",
-   "kub_kume": [
+   "evidence": "titck",
+   "kub_set": [
     "dabigatran eteksilat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699705590057,
-   "ad": "ZATIFEX 1 MG/ML ORAL DAMLA, COZELTI",
+   "barcode": 8699705590057,
+   "name": "ZATIFEX 1 MG/ML ORAL DAMLA, COZELTI",
    "atc": "R06AX17",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Ketotifen Hidrojen Fumarat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "bazda",
     "ketotifen"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699708011481,
-   "ad": "CAFERGOT 1 MG/100 MG TABLET(30 TABLET)",
+   "barcode": 8699708011481,
+   "name": "CAFERGOT 1 MG/100 MG TABLET(30 TABLET)",
    "atc": "N02CA52",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Ergotamin Tartarat",
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ergotamin",
     "kafein"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (CAFERGOT)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (CAFERGOT)"
   },
   {
-   "barkod": 8699708240249,
-   "ad": "ANTI-POTASIUM 880 MG/G GRANUL",
+   "barcode": 8699708240249,
+   "name": "ANTI-POTASIUM 880 MG/G GRANUL",
    "atc": "V03AE01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Kalsiyum Polistiren Sülfonat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "granül",
     "polistiren sülfonat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699715030024,
-   "ad": "MIKOTU 180 MG GASTRO REZISTAN TABLET (120 TABLET)",
+   "barcode": 8699715030024,
+   "name": "MIKOTU 180 MG GASTRO REZISTAN TABLET (120 TABLET)",
    "atc": "L04AA06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Mikofenolik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "mikofenolat sodium"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699715772115,
-   "ad": "SKANITU 5 MMOL/10 ML ENJEKSIYONLUK COZELTI (1 FLAKON)",
+   "barcode": 8699715772115,
+   "name": "SKANITU 5 MMOL/10 ML ENJEKSIYONLUK COZELTI (1 FLAKON)",
    "atc": "V08CA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Gadoterik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "gadoterat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699715791345,
-   "ad": "BLEOMITU 15 MG ENJEKSIYONLUK/INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ",
+   "barcode": 8699715791345,
+   "name": "BLEOMITU 15 MG ENJEKSIYONLUK/INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ",
    "atc": "L01DC01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Bleomisin sülfat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "bleomisin",
     "olacak şekilde]"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699717010116,
-   "ad": "PAROL PLUS 30 TABLET",
+   "barcode": 8699717010116,
+   "name": "PAROL PLUS 30 TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "propifenazon",
     "kafein"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699717700079,
-   "ad": "PAROL 250 MG/5 ML 150 ML PLUS SUSPANSIYON",
+   "barcode": 8699717700079,
+   "name": "PAROL 250 MG/5 ML 150 ML PLUS SUSPANSIYON",
    "atc": "N02BE01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "propifenazon",
     "kafein"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699726156102,
-   "ad": "ZEPOSIA 0,23 MG VE 0,46 MG SERT KAPSUL TEDAVIYE BASLANGIC PAKETI (7 KAPSUL)",
+   "barcode": 8699726156102,
+   "name": "ZEPOSIA 0,23 MG VE 0,46 MG SERT KAPSUL TEDAVIYE BASLANGIC PAKETI (7 KAPSUL)",
    "atc": "L04AE02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "ozanimod"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "zeposia 0",
     "ozanimod"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699769090227,
-   "ad": "XADAGO 50 MG FILM KAPLI TABLET (30 TABLET)",
+   "barcode": 8699769090227,
+   "name": "XADAGO 50 MG FILM KAPLI TABLET (30 TABLET)",
    "atc": "N04BD03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Safinamid Metansülfonat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "safinamid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699769950064,
-   "ad": "HIBOR 7500 IU/0,3 ML KULLANIMA HAZIR 2 ENJEKTOR",
+   "barcode": 8699769950064,
+   "name": "HIBOR 7500 IU/0,3 ML KULLANIMA HAZIR 2 ENJEKTOR",
    "atc": "B01AB12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Bemiparin Sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "bemiparin",
     "edilmiştir potens",
     "verilmiştir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699769950071,
-   "ad": "HIBOR 10000 IU/0,4 ML KULLANIMA HAZIR 2 ENJEKTOR",
+   "barcode": 8699769950071,
+   "name": "HIBOR 10000 IU/0,4 ML KULLANIMA HAZIR 2 ENJEKTOR",
    "atc": "B01AB12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Bemiparin Sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "bemiparin",
     "edilmiştir potens",
     "verilmiştir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699769950101,
-   "ad": "HIBOR 5000 IU/0,2 ML KULLANIMA HAZIR 2 ENJEKTOR",
+   "barcode": 8699769950101,
+   "name": "HIBOR 5000 IU/0,2 ML KULLANIMA HAZIR 2 ENJEKTOR",
    "atc": "B01AB12",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Bemiparin Sodyum"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "bemiparin",
     "edilmiştir potens",
     "verilmiştir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699772157054,
-   "ad": "FERAMAT 100 MG 30 KAPSUL",
+   "barcode": 8699772157054,
+   "name": "FERAMAT 100 MG 30 KAPSUL",
    "atc": "B03AA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Ferro Fumarat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "pellet formunda ferro"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699783090463,
-   "ad": "CABOMETYX 60 MG FILM KAPLI TABLET",
+   "barcode": 8699783090463,
+   "name": "CABOMETYX 60 MG FILM KAPLI TABLET",
    "atc": "L01EX07",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Kabozantinib S-malat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "kabozantinib malat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699783240011,
-   "ad": "CONTRA-K 880 MG/G GRANUL",
+   "barcode": 8699783240011,
+   "name": "CONTRA-K 880 MG/G GRANUL",
    "atc": "V03AE01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Kalsiyum Polistiren Sülfonat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "granül",
     "polistiren sülfonat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699786570214,
-   "ad": "BRICANYL DUO 1,5 MG/5 ML + 66,5 MG/5 ML SURUP (100 ML)",
+   "barcode": 8699786570214,
+   "name": "BRICANYL DUO 1,5 MG/5 ML + 66,5 MG/5 ML SURUP (100 ML)",
    "atc": "R03CC53",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Terbütalin Sülfat, 66,5 Mg Guaifenasin (gayakol Gliseril)"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "terbütalin",
     "guaifenesin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699809097711,
-   "ad": "KARVEZIDE 150 MG/12,5 MG 28 TABLET",
+   "barcode": 8699809097711,
+   "name": "KARVEZIDE 150 MG/12,5 MG 28 TABLET",
    "atc": "C09DA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Irbesartan",
     "Hidroklortiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699809097728,
-   "ad": "KARVEZIDE 300 MG/12,5 MG 28 FILM KAPLI TABLET",
+   "barcode": 8699809097728,
+   "name": "KARVEZIDE 300 MG/12,5 MG 28 FILM KAPLI TABLET",
    "atc": "C09DA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Irbesartan",
     "Hidroklortiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699809097865,
-   "ad": "KARVEZIDE 300 MG/25 MG 28 FILM KAPLI TABLET",
+   "barcode": 8699809097865,
+   "name": "KARVEZIDE 300 MG/25 MG 28 FILM KAPLI TABLET",
    "atc": "C09DA04",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Irbesartan",
     "Hidroklortiyazid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "irbesartan",
     "hidroklorotiyazid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699819150376,
-   "ad": "URSODIN 250 MG 100 KAPSUL",
+   "barcode": 8699819150376,
+   "name": "URSODIN 250 MG 100 KAPSUL",
    "atc": "A05AA02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Ursodeoksikolik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "ursodin",
     "ursodeoksikolik asit"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699828010050,
-   "ad": "PARASINUS 500/30 MG TABLET (30 TABLET)",
+   "barcode": 8699828010050,
+   "name": "PARASINUS 500/30 MG TABLET (30 TABLET)",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "psödoefedrin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699828010418,
-   "ad": "GRIPAMOL TABLET",
+   "barcode": 8699828010418,
+   "name": "GRIPAMOL TABLET",
    "atc": "N02BE51",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Parasetamol",
     "Kafein"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "parasetamol",
     "klorfeniramin",
     "psödoefedrin",
     "dekstrometorfan"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "kafein kalıbı (parasetamol+kafein)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "kafein kalıbı (parasetamol+kafein)"
   },
   {
-   "barkod": 8699828090670,
-   "ad": "DECAVIT PRONATAL 30 FILM TABLET",
+   "barcode": 8699828090670,
+   "name": "DECAVIT PRONATAL 30 FILM TABLET",
    "atc": "A11AA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Multivitamin-mineral Kompleksi"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "vitamin a vitamini",
     "bi vitamini",
     "b2 vitamini",
@@ -4264,163 +4264,163 @@
     "mangan",
     "cinko"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699828090908,
-   "ad": "MOFECEPT 250 MG 100 FILM TABLET",
+   "barcode": 8699828090908,
+   "name": "MOFECEPT 250 MG 100 FILM TABLET",
    "atc": "L04AA06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Mikofenolik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "mikofenolat mofetil"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699828090915,
-   "ad": "MOFECEPT 500 MG 50 FILM TABLET",
+   "barcode": 8699828090915,
+   "name": "MOFECEPT 500 MG 50 FILM TABLET",
    "atc": "L04AA06",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Mikofenolik Asit"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "mikofenolat mofetil"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699828150053,
-   "ad": "LITHURIL 300 MG 100 KAPSUL",
+   "barcode": 8699828150053,
+   "name": "LITHURIL 300 MG 100 KAPSUL",
    "atc": "N05AN01",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Lityum Karbanot"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "lityum karbonat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699828750345,
-   "ad": "ARTROPAN 20 MG/ML ENJEKSIYONLUK SUSPANSIYON (1 AMPUL)",
+   "barcode": 8699828750345,
+   "name": "ARTROPAN 20 MG/ML ENJEKSIYONLUK SUSPANSIYON (1 AMPUL)",
    "atc": "H02AB08",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Triamsinolon asetonid"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "triamsinolon hekzasetonid"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (ARTROPAN)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (ARTROPAN)"
   },
   {
-   "barkod": 8699832090635,
-   "ad": "EXCALIBA 20/5 MG 28 FILM TABLET",
+   "barcode": 8699832090635,
+   "name": "EXCALIBA 20/5 MG 28 FILM TABLET",
    "atc": "C09DB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olmesartan Medoksomil",
     "Amlodipin Besilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olmesartan",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699832090642,
-   "ad": "EXCALIBA 40/5 MG 28 FILM TABLET",
+   "barcode": 8699832090642,
+   "name": "EXCALIBA 40/5 MG 28 FILM TABLET",
    "atc": "C09DB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olmesartan Medoksomil",
     "Amlodipin Besilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olmesartan",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699832090659,
-   "ad": "EXCALIBA 40/10 MG 28 FILM TABLET",
+   "barcode": 8699832090659,
+   "name": "EXCALIBA 40/10 MG 28 FILM TABLET",
    "atc": "C09DB02",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Olmesartan Medoksomil",
     "Amlodipin Besilat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "olmesartan",
     "amlodipin"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699844770785,
-   "ad": "MYOCRON 50 MG/5 ML IV ENJEKSIYONLUK COZELTI ICEREN 1 FLAKON",
+   "barcode": 8699844770785,
+   "name": "MYOCRON 50 MG/5 ML IV ENJEKSIYONLUK COZELTI ICEREN 1 FLAKON",
    "atc": "M03AC09",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Roküronyum Bromür"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "roküronyum ihtiva etmektedir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   },
   {
-   "barkod": 8699844772536,
-   "ad": "TESROJECT 250 MG/ML I.M. ENJEKSIYONLUK COZELTI",
+   "barcode": 8699844772536,
+   "name": "TESROJECT 250 MG/ML I.M. ENJEKSIYONLUK COZELTI",
    "atc": "G03BA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Testosteron Undekanoat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "testosteron propiyonat",
     "testosteron fenilpropiyonat",
     "testosteron izokaproat",
     "testosteron dekanoat"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": "tek tek sayılan (TESROJECT)"
+   "result": "different",
+   "manual_class": "",
+   "candidate": "tek tek sayılan (TESROJECT)"
   },
   {
-   "barkod": 8699874080359,
-   "ad": "SUSTANON 250 MG 1 AMPUL",
+   "barcode": 8699874080359,
+   "name": "SUSTANON 250 MG 1 AMPUL",
    "atc": "G03BA03",
-   "ilaclardb_etkenler": [
+   "ilaclardb_ingredients": [
     "Testosteron Undekanoat"
    ],
-   "kanit": "who",
-   "kub_kume": [
+   "evidence": "who",
+   "kub_set": [
     "sustanon",
     "maddeleri",
     "testosteron propiyonat",
@@ -4428,9 +4428,9 @@
     "testosteron izokaproat",
     "testosteron dekanoat bu dört bileşiğin tümü doğal hormonunun esterleridir"
    ],
-   "sonuc": "farkli",
-   "elle_sinif": "",
-   "aday": ""
+   "result": "different",
+   "manual_class": "",
+   "candidate": ""
   }
  ]
 }

@@ -95,8 +95,8 @@ class RuleBase:
         def read(model, file: Path):
             try:
                 return model.model_validate_json(file.read_bytes())
-            except ValidationError as hata:
-                raise ValueError(f"{file}: {hata}") from hata
+            except ValidationError as error:
+                raise ValueError(f"{file}: {error}") from error
 
         return cls(
             drug=read(DrugIdentityTable, drug_file),

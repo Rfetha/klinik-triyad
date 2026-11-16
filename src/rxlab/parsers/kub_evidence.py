@@ -95,14 +95,14 @@ class KubSource:
 
     def __init__(self, manifests: list[Path], txt_dir: Path):
         self._txt = Path(txt_dir)
-        self._dosya: dict[str, str] = {}
+        self._file: dict[str, str] = {}
         for path in manifests:
-            for g in json.loads(Path(path).read_text(encoding="utf-8"))["indirilen"]:
-                self._dosya[g["url"]] = f"{Path(g['dosya']).stem}.txt"
+            for g in json.loads(Path(path).read_text(encoding="utf-8"))["downloaded"]:
+                self._file[g["url"]] = f"{Path(g['file']).stem}.txt"
 
     def _document(self, record: dict) -> str | None:
         matched = _HREF.search(record.get("documentPathKub") or "")
-        name = self._dosya.get(matched.group(1)) if matched else None
+        name = self._file.get(matched.group(1)) if matched else None
         return name if name and (self._txt / name).is_file() else None
 
     def evidence(

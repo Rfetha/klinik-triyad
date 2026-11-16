@@ -21,34 +21,34 @@ SCAN_THRESHOLD_CHARS_PER_PAGE = 50
 
 
 def _read_text(path):
-    """('metinli'|'taranmis'|'hatali', sayfa_metinleri, ayrıntı). Onarılmış (kesik) PDF hatalı sayılır."""
+    """('with_text'|'scanned'|'broken', sayfa_metinleri, ayrıntı). Onarılmış (kesik) PDF hatalı sayılır."""
     try:
         with pymupdf.open(path) as doc:
             if doc.is_repaired or len(doc) == 0:
-                return "hatali", [], "kesik ya da onarılmış PDF"
+                return "broken", [], "truncated or repaired PDF"
             pages = [p.get_text() for p in doc]
     except pymupdf.FileDataError as e:  # boş dosya da bu sınıftan (EmptyFileError)
-        return "hatali", [], str(e)
+        return "broken", [], str(e)
     char = sum(len(s.strip()) for s in pages)
     if char / len(pages) < SCAN_THRESHOLD_CHARS_PER_PAGE:
-        return "taranmis", [], ""
-    return "metinli", pages, ""
+        return "scanned", [], ""
+    return "with_text", pages, ""
 
 
 def _previous_txt_names(txt_dir):
-    """Önceki koşunun `_ozet.json`unda metinli görünen PDF'lerin txt adları (hattın ürettiği dosyalar)."""
+    """Önceki koşunun `_summary.json`un with_text listesindeki PDF'lerin txt adları (hattın ürettiği dosyalar)."""
     try:
-        previous = json.loads((txt_dir / "_ozet.json").read_text(encoding="utf-8"))
+        previous = json.loads((txt_dir / "_summary.json").read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return set()
-    return {f"{Path(name).stem}.txt" for name in previous.get("metinli", [])}
+    return {f"{Path(name).stem}.txt" for name in previous.get("with_text", [])}
 
 
 def extract_text_dir(pdf_dir, txt_dir):
-    """Dizindeki her PDF için metinliyse <ad>.txt yazar; `_ozet.json` yazıp özeti döndürür.
+    """Dizindeki her PDF için metinliyse <ad>.txt yazar; `_summary.json` yazıp özeti döndürür.
 
     Koşu başında yalnız hattın önceki koşuda ürettiği ve bu koşuda PDF'i olan txt'ler silinir (eski metin
-    özetle çelişmesin); elle konmuş dosyaya dokunulmaz. Sembolik bağlı PDF okunmaz, hatalı listesine girer."""
+    özetle çelişmesin); elle konmuş dosyaya dokunulmaz. Sembolik bağlı PDF okunmaz, broken listesine girer."""
     txt_dir = Path(txt_dir)
     txt_dir.mkdir(parents=True, exist_ok=True)
     pdfs = sorted(p for p in Path(pdf_dir).iterdir() if p.suffix.lower() == ".pdf")
@@ -57,25 +57,25 @@ def extract_text_dir(pdf_dir, txt_dir):
         (txt_dir / name).unlink(
             missing_ok=True
         )  # bağsa bağın kendisi silinir, hedefi değil
-    summary = {"toplam": 0, "metinli": [], "taranmis": [], "hatali": []}
+    summary = {"total": 0, "with_text": [], "scanned": [], "broken": []}
     for pdf in pdfs:
-        summary["toplam"] += 1
+        summary["total"] += 1
         if pdf.is_symlink():
-            summary["hatali"].append(
-                {"dosya": pdf.name, "neden": "sembolik bağ izlenmez"}
+            summary["broken"].append(
+                {"file": pdf.name, "reason": "symlink not followed"}
             )
             continue
         status, pages, detail = _read_text(pdf)
-        if status == "hatali":
-            summary["hatali"].append({"dosya": pdf.name, "neden": detail})
+        if status == "broken":
+            summary["broken"].append({"file": pdf.name, "reason": detail})
             continue
         summary[status].append(pdf.name)
-        if status == "metinli":
+        if status == "with_text":
             (txt_dir / f"{pdf.stem}.txt").write_text(
                 "\n".join(f"<<<SAYFA {i + 1}>>>\n{s}" for i, s in enumerate(pages)),
                 encoding="utf-8",
             )
-    (txt_dir / "_ozet.json").write_text(
+    (txt_dir / "_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     return summary

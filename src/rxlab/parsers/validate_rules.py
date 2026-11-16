@@ -27,8 +27,8 @@ def file_errors(file: Path) -> list[str]:
         return ["şeması olmayan kural dosyası"]
     try:
         document = json.loads(file.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError) as hata:
-        return [f"okunamadı: {hata}"]
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        return [f"okunamadı: {error}"]
     return errors(file.stem, document)
 
 
