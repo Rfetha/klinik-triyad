@@ -6,7 +6,7 @@ import pytest
 from rxlab.contracts.ek4e import Ek4eRow, Ek4eTable
 from rxlab.contracts.enums import CheckType, FindingAction
 from rxlab.contracts.tool_output import is_regulatory_finding
-from rxlab.text import normalize_name
+from rxlab.text import normalize_class_key
 from rxlab.tools import rule_checks as ke
 from rxlab.tools.identity import IdentityResolver
 
@@ -58,9 +58,12 @@ def test_interaction_t3_colchicine_clarithromycin_class_and_conflict_heavier_tak
     assert len(conflict.drugs) == 2 and len(conflict.sources) == 2
 
 
-def test_interaction_class_key_generated_and_looked_up_with_normalize_name(rule_base):
-    assert "guclu cyp a inhibitorleri" in rule_base.drug_class_ingredients.drug_classes
-    assert normalize_name("güçlü CYP3A inhibitörleri") == "guclu cyp a inhibitorleri"
+def test_interaction_class_key_keeps_digits_k138(rule_base):
+    assert "guclu cyp3a4 inhibitorleri" in rule_base.drug_class_ingredients.drug_classes
+    assert (
+        normalize_class_key("güçlü CYP3A4 inhibitörleri")
+        == "guclu cyp3a4 inhibitorleri"
+    )
 
 
 def test_pregnancy_t3_29_y_f_pregnant_warfarin_contraindication(

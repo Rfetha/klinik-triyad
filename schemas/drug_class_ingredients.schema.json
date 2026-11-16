@@ -2,7 +2,7 @@
   "$defs": {
     "DrugClass": {
       "additionalProperties": false,
-      "description": "ingredients: sınıfın üyesi etken adları; atc_prefixes: ATC öneki taşıyan her ilaç üyedir.",
+      "description": "ingredients: sınıfın üyesi etken adları; atc_prefixes: ATC öneki taşıyan her ilaç üyedir.\n\naliases: kanonik anahtara inen çekimli yazımlar (\"... inhibitorlerinin\"); normalize_class_key\nbiçiminde, tablo genelinde tekil (K138).",
       "properties": {
         "ingredients": {
           "items": {
@@ -21,6 +21,13 @@
         "source": {
           "title": "Source",
           "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
         }
       },
       "required": [

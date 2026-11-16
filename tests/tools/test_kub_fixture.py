@@ -4,7 +4,7 @@ from pathlib import Path
 from rxlab.contracts.drug_class_ingredients import DrugClassIngredientTable
 from rxlab.contracts.kub import KubTable
 from rxlab.contracts.validate import errors
-from rxlab.text import normalize_name
+from rxlab.text import normalize_class_key
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "kub"
 
@@ -63,8 +63,8 @@ def test_rule_base_fixture_loads(rule_base):
     assert {"metformin", "gabapentin", "diklofenak"} <= set(rule_base.kub_ingredients())
 
 
-def test_kub_fixture_class_keys_and_references_same_as_normalize_name():
-    # Why: normalize_name rakamları atar ("cyp3a4" → "cyp a"); üreten ve arayan aynı fonksiyon olmalı.
+def test_kub_fixture_class_keys_and_references_in_normalize_class_key_form():
+    # Why: sınıf anahtarı rakamı korur (K138); üreten ve arayan aynı fonksiyon olmalı.
     classes = _document("drug_class_ingredient_fixture.json")["drug_classes"]
     kub = _document("kub_fixture.json")["rules"]
     references = {
@@ -76,4 +76,4 @@ def test_kub_fixture_class_keys_and_references_same_as_normalize_name():
     }
     references |= {a for k in kub for a in k["hypersensitivity"]}
     for name in [*classes, *references]:
-        assert normalize_name(name) == name
+        assert normalize_class_key(name) == name

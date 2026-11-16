@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from math import inf, nextafter
 
+from rxlab.contracts.drug_class_ingredients import DrugClass
 from rxlab.contracts.ek4e import Ek4eRow
 from rxlab.contracts.enums import CheckType, FindingAction, RenalMeasure
 from rxlab.contracts.kub import Band
@@ -18,7 +19,12 @@ from rxlab.contracts.ozarda import OzardaTest
 from rxlab.contracts.reading import Reading
 from rxlab.contracts.tool_output import Conflict, Finding, LabFlag
 from rxlab.parsers.icd import icd_covers
-from rxlab.text import normalize_icd10, normalize_name, normalize_unit
+from rxlab.text import (
+    normalize_class_key,
+    normalize_icd10,
+    normalize_name,
+    normalize_unit,
+)
 from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.invariance import RenalRanges
 from rxlab.tools.lab_engine import creatinine_mg_dl
@@ -412,12 +418,20 @@ def duplicate_therapy_findings(resolutions: Sequence[Resolution]) -> list[Findin
     ]  # fmt: skip
 
 
+def _find_drug_class(rule_base: RuleBase, partner: str) -> DrugClass | None:
+    """Sınıf anahtarı ya da takma adı (normalize_class_key, rakam korunur) partner'a eşit olan sınıf (K138)."""
+    key = normalize_class_key(partner)
+    return next(
+        (c for k, c in rule_base.drug_class_ingredients.drug_classes.items() if key == k or key in c.aliases),
+        None,
+    )  # fmt: skip
+
+
 def _matches_target(rule_base: RuleBase, partner: str, target: Resolution) -> bool:
-    """KÜB etkileşim `ile` öğesi hedef ilacın etkeni ya da sınıfı mı (sınıf anahtarı normalize_name, K35)."""
-    n = normalize_name(partner)
-    if n in target.ingredients:
+    """KÜB etkileşim `ile` öğesi hedef ilacın etkeni ya da sınıfı mı (sınıf anahtarı normalize_class_key + takma adlar, K35, K138)."""
+    if normalize_name(partner) in target.ingredients:
         return True
-    drug_class = rule_base.drug_class_ingredients.drug_classes.get(n)
+    drug_class = _find_drug_class(rule_base, partner)
     return drug_class is not None and (
         any(normalize_name(e) in target.ingredients for e in drug_class.ingredients)
         or (target.atc is not None and any(target.atc.startswith(o) for o in drug_class.atc_prefixes))
@@ -684,10 +698,12 @@ def _allergy_part_recognized(rule_base: RuleBase, candidates: list[str]) -> bool
 
 
 def _allergy_recognized(rule_base: RuleBase, x: str) -> bool:
-    """x bir etken, sınıf ya da KÜB aşırı duyarlılık adı mı (bilinen alerjen; bu ilaçla ilgisi sorulmaz)."""
+    """x bir etken, sınıf ya da KÜB aşırı duyarlılık adı mı (bilinen alerjen; bu ilaçla ilgisi sorulmaz).
+
+    Etkileşim sınıf tablosu (drug_class_ingredients) burada kullanılmaz: "nsaii", "statinler" gibi
+    anahtarlar alerjen sayılıp RULE_MISSING'i bastırırdı (K138 ölçümü)."""
     return (
         x in rule_base.kub_ingredients()
-        or x in rule_base.drug_class_ingredients.drug_classes
         or x in _ALLERGY_DRUG_CLASS_ATC
         or any(x == normalize_name(d) for k in rule_base.kub.rules for d in k.hypersensitivity)
         or any(
@@ -741,7 +757,7 @@ def allergy_findings(
         # ya da yalnız topikal kodlu): ilaç başına RULE_MISSING. Sınıf adı ve aspirin (ATC bilinir) hariç.
         atc_uncertain = (
             recognized and not aspirin and _cannot_link_to_family(allergen_atc)
-            and not any(x in _ALLERGY_DRUG_CLASS_ATC or x in rule_base.drug_class_ingredients.drug_classes for x in candidates)
+            and not any(x in _ALLERGY_DRUG_CLASS_ATC for x in candidates)
         )  # fmt: skip
         for c in resolutions:
             rules = [k for e in c.ingredients if (k := rule_base.kub_rule(e))]

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from rxlab.contracts.generate_schemas import SCHEMAS
 from rxlab.contracts.validate import errors
+from rxlab.text import normalize_class_key
 
 RULES_DIR = Path(__file__).resolve().parents[3] / "rules"
 
@@ -22,13 +23,43 @@ SCHEMALESS_ENTRIES = frozenset(
 )
 
 
+# Why: onaylı sınıf tablosunun dosya adı (rules/drug_class_ingredient.json) şema adından ("..._ingredients") farklıdır.
+CLASS_TABLE_STEMS = frozenset({"drug_class_ingredient", "drug_class_ingredients"})
+
+
+def class_table_errors(document: dict) -> list[str]:
+    """K138: anahtar ve takma adlar normalize_class_key biçiminde; takma ad hiçbir anahtar ya da başka takma adla çakışmaz."""
+    classes = document["drug_classes"]
+    issues = [
+        f"{kind} normal biçimde değil: {name!r}"
+        for key, drug_class in classes.items()
+        for kind, name in [
+            ("anahtar", key),
+            *(("takma ad", a) for a in drug_class.get("aliases", [])),
+        ]
+        if normalize_class_key(name) != name
+    ]
+    owner: dict[str, str] = dict.fromkeys(classes, "anahtar")
+    for key, drug_class in classes.items():
+        for alias in drug_class.get("aliases", []):
+            if alias in owner:
+                issues.append(
+                    f"takma ad çakışıyor: {alias!r} ({key!r}); zaten {owner[alias]!r}"
+                )
+            owner.setdefault(alias, key)
+    return issues
+
+
 def file_errors(file: Path) -> list[str]:
-    if file.stem not in SCHEMAS:
+    if file.stem not in SCHEMAS and file.stem not in CLASS_TABLE_STEMS:
         return ["şeması olmayan kural dosyası"]
     try:
         document = json.loads(file.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError) as error:
         return [f"okunamadı: {error}"]
+    if file.stem in CLASS_TABLE_STEMS:
+        issues = errors("drug_class_ingredients", document)
+        return issues or class_table_errors(document)
     return errors(file.stem, document)
 
 
