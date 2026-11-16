@@ -103,3 +103,13 @@ class Orchestrator:
             variant_labels,
             combine([decision.decision, *variant_labels]),
         )
+
+    def answer_ask(self, result: FlowResult, answer: str) -> FlowResult:
+        """SOR sonucuna hekim cevabını "Ek bilgi:" satırı olarak ekler, akışı baştan çalıştırır.
+
+        Tek tur; birden çok tur çağıranın işi. `rewrites=None`: eski notun ek yazımları yeni nota uymaz."""
+        if result.label is not DecisionLabel.ASK:
+            raise ValueError(
+                f"answer_ask yalnız SOR sonucuna uygulanır: {result.label}"
+            )
+        return self.run(f"{result.note}\nEk bilgi: {answer}")
