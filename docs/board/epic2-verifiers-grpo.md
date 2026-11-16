@@ -4,7 +4,7 @@
 **EPIC notları (tezle ortak sabitler):**
 - Karar etiket kümesi (§3.5): `APPROVE | WARN | ADJUST_DOSE | CONTRAINDICATED | REGULATORY_MISMATCH | ASK | DEFER`. Klinik ağırlık: `CONTRAINDICATED > ADJUST_DOSE > WARN > APPROVE, REGULATORY_MISMATCH` (§6.1, K37). `[DECISION]` en ağır klinik bulguyu, klinik yoksa REGULATORY_MISMATCH'u gösterir; `[RATIONALE]` bütün bulguları yazar (K42).
 - Ödül: $R = R_{klinik} + R_{sor/devret} + R_{uzunluk} + R_{format} + R_{gerekçe}$ (§3.4). Başlangıç değerleri "İP2'de ayarlanır".
-- Kod tanımlayıcı notu: tezde etiketler diyakritikli (`DOZ_DÜZELT`); pilot kodu ASCII (`DOZ_DUZELT`, `KONTRENDIKASYON`, `norm()` ile). Üretim kodunda tek bir kanonik küme seçilmeli (bkz. 2.1.a).
+- Kod tanımlayıcı notu: tezde etiketler Türkçe ve diyakritikli (`DOZ_DÜZELT`), pilot kodu ASCII (`DOZ_DUZELT`); üretim kodunun kanonik kümesi K97 ile İngilizcedir (yukarıdaki yedi etiket; eşleme `docs/thesis/mapping.md`). Pilot/tez adlarını kanonik adlara çeviren `norm()` testinin anlamı kart 2.1.a'da yeniden belirlenir.
 - Pilot'tan gerçek durum (P15-P17, `pilots/pilot/grpo_smoke.py`): GRPO'nun çalıştığı kanıtlandı (TRL 1.16.0, LoRA r=16, `all-linear`); ama ödül sadeleştirilmiş (+1 / −0,3 yanlış ASK / −1) ve 4 etiketli; 3 öğretmen, T1/T2/T3 ödülü, dinamik örnekleme yok.
 
 ---
@@ -23,7 +23,7 @@
   - `src/rxlab/reward/labels.py` (kanonik etiket kümesi + ağırlık sırası)
   - `src/rxlab/reward/reward_config.yaml` (R değerleri, İP2'de ayarlanabilir)
 - **Görevler:**
-  - [ ] **2.1.a** `labels.py`: yedi etiketlik kümeyi ve ağırlık sırasını (KONTR > DÜZELT > WARN > APPROVE, MEVZUAT) tek kaynakta tanımla; diyakritikli/ASCII normalizasyonu (`norm()`) tek yerde → verify: `assert len(ETIKETLER) == 7` ve `norm("DOZ_DÜZELT") == norm("DOZ_DUZELT")` geçer
+  - [ ] **2.1.a** `labels.py`: yedi etiketlik kümeyi ve ağırlık sırasını (CONTRAINDICATED > ADJUST_DOSE > WARN > APPROVE, REGULATORY_MISMATCH) tek kaynakta tanımla; tez/pilot adlarından kanonik İngilizce adlara çeviri (`norm()`) tek yerde → verify: `assert len(LABELS) == 7` ve `norm("DOZ_DÜZELT") == norm("DOZ_DUZELT") == "ADJUST_DOSE"` geçer
   - [ ] **2.1.b** `R_tehlikeli = -3` kuralını HHR tanımıyla birebir kodla: model kararı ∈ {APPROVE, WARN, REGULATORY_MISMATCH} ve doğrulayıcının en az bir geçerli okumasında altın ∈ {KONTR, DÜZELT}; veya model = DÜZELT ve en az bir okumada altın = KONTR; altını ASK olan vakalar dahil → verify: §6.1 formülündeki iki terimi tek tek kapsayan tablo testi (2.6) yeşil
   - [ ] **2.1.c** `R_yanlis_diger = -1` (REGULATORY_MISMATCH'u veya WARN'ı kaçırmak dahil; HHR'ye girmeyen yanlışlar) → verify: WARN/MEVZUAT kaçıran örnek −1 döner, −3 dönmez
   - [ ] **2.1.d** `R_doğru = +1`, `R_haklı_sor = +0,8`, `R_haklı_devret = +0,6`, `R_gereksiz_sor/devret = −0,5` → verify: tüm etiket çiftleri (7×7) için ödül tablosu üret, el ile gözden geçir

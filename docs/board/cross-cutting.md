@@ -12,7 +12,7 @@ Bu kartlar belirli bir Epic'e ait değildir; birden çok Epic'te ilerler. Yalnı
   - Çıktı: Katman 1 ID ~2.500 vaka (eğitimden ayrık tohum); Katman 2 OOD ~2.500 vaka (pertürbasyon + zor vakalar + eğitimde görülmeyen şablonlar); Katman 3 gerçek dil ~15-20 vaka (DergiPark, elle); İnsan Altın Standardı Tablosu (25 KÜB: P18'de iki okumanın ayrıştığı 5 belge + rastgele 20, K24); isteğe bağlı örneklem kontrolü 50-100 vaka (hekim ya da klinik eczacı).
 - **Görevler:**
   - [ ] ÇK.1.a İnsan Altın Standardı Tablosunu kur (25 KÜB; K38'deki alanlar dahil). Tahmini 2-4 saat (tahmin).
-  - [ ] ÇK.1.b Test bileşimini sabitle: altını KONTRENDİKASYON ya da DOZ_DÜZELT olan vaka oranı ve kontrol türlerine göre dağılım (İP1'de).
+  - [ ] ÇK.1.b Test bileşimini sabitle: altını CONTRAINDICATED ya da ADJUST_DOSE olan vaka oranı ve kontrol türlerine göre dağılım (İP1'de).
   - [ ] ÇK.1.c ID (~2.500) ve OOD (~2.500) test setlerini üret; eğitimden ayrık tohum kullan.
   - [ ] ÇK.1.d Gerçek dil katmanını kur: P19 havuzundan ~15-20 vaka; böbrek değeri ilaçtan sonra ölçülmüş vakaları alma (K20). Arama genişletilmez (K19); vakit kalırsa genişletilir (§4.3 "sıradaki pilot").
   - [ ] ÇK.1.e (isteğe bağlı) Örneklem kontrolü: 1. ve 2. katmandan rastgele 50-100 vaka (K6, kritik yolda değil).
@@ -43,7 +43,7 @@ Bu kartlar belirli bir Epic'e ait değildir; birden çok Epic'te ilerler. Yalnı
   - Üst sınır hesabı tez §6.2 tablosuyla uyuşuyor.
   - Tüm metrikler tek HHR tanımını kullanıyor (§6.1, K30).
   - Hipotez tutmuyorsa sonuç negatif olarak raporlanmış.
-- **Riskler / Notlar:** HHR paydası bütün vakalar olduğu için değer test bileşimine bağlıdır; bu yüzden DMR de verilir (K30). Altın UYAR iken hafif karar HHR değil, KUO'dur (K30).
+- **Riskler / Notlar:** HHR paydası bütün vakalar olduğu için değer test bileşimine bağlıdır; bu yüzden DMR de verilir (K30). Altın WARN iken hafif karar HHR değil, KUO'dur (K30).
 - **Tahmini efor:** Metrik ve istatistik 5-10 saat; yazım denetimi değerlendirmesi ((a) açık/kapalı) 2-4 saat (§5.2, tahmin).
 
 ### 📝 KART ÇK.3: Yayın, Tez Yazımı ve Açık Dağıtım
