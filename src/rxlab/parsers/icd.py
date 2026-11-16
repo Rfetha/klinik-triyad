@@ -2,7 +2,9 @@
 
 import re
 
-_CODE = re.compile(r"^([A-Z])(\d{2})(?:\.(\d{1,2}))?$")
+from rxlab.contracts.reading import ICD10_CODE_PATTERN
+
+_CODE = re.compile(f"^{ICD10_CODE_PATTERN}$")
 
 
 def icd_covers(rule_code: str, diagnosis_code: str) -> bool:
