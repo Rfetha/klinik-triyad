@@ -2,6 +2,7 @@ import pytest
 
 from rxlab.parsers import kub_scope as s
 
+ATC_NULL_AFTER = 158
 FREQUENT_AFTER = (
     257  # Why: 272 - 9 biyolojik - 6 invalid_root + 0 çakışma, 2026-11-16 ölçümü
 )
@@ -130,6 +131,8 @@ def test_select_sample_without_any_text_raises_naming_root():
     "line, expected",
     [
         ("ATC kodu: M05 BA07\n", "M05BA07"),
+        ("ATC kodu: \nB01AF02", "B01AF02"),
+        ("ATC Kodu \n : B03AB05", "B03AB05"),
         ("ATC Kodu : L04A B04", "L04AB04"),
         ("ATC kodu:  R06A E09", "R06AE09"),
         ("ATC sınıfı: N02BA01", "N02BA01"),
@@ -223,4 +226,5 @@ def test_real_scope_regenerated_counts():
     assert len(scope["roots"]) + len(scope["combinations"]) == s.SCOPE_TOTAL == 2772
     assert scope["frequent_before_exclusion"] == 272
     assert scope["frequent_count"] == FREQUENT_AFTER
+    assert scope["atc_null_count"] == ATC_NULL_AFTER
     assert len(sample) == s.SAMPLE_SIZE

@@ -54,7 +54,7 @@ INVALID_ROOTS = frozenset(
 # Why: KÜB başlığında "ATC kodu: M05 BA07" ve "ATC sınıfı: N02BA01" yazımları var; boşluklu kod birleştirilir.
 # Harf kısmı büyük harfle sınırlı (re.I yalnız etikette), yoksa "M05 ve" gibi sözcükler koda karışır.
 _KUB_ATC = re.compile(
-    r"(?i:ATC\s*(?:kodu|sınıfı))[ \t]*:?[ \t]*([A-Z][\dO]{2}[ \t]?[A-Z][ \t]?[A-Z][ \t]?[\dO]{2})(?![\dA-Z])"
+    r"(?i:ATC\s*(?:kodu|sınıfı))\s*:?\s*([A-Z][\dO]{2}[ \t]?[A-Z][ \t]?[A-Z][ \t]?[\dO]{2})(?![\dA-Z])"
 )
 # Why: K123 kararının tarihi; üretim deterministik kalsın diye sabit.
 SCOPE_DATE = "2026-11-16"
