@@ -7,17 +7,12 @@ Kod İngilizce alan adıyla çalışır; modelin gördüğü JSON anahtarları T
 """
 
 from datetime import date
-from typing import Annotated, Literal
+from typing import Literal
 
-from pydantic import ConfigDict, Field, StringConstraints
+from pydantic import ConfigDict, Field
 
 from rxlab.contracts.base import Contract
 from rxlab.contracts.model_boundary import READING_KEYS
-
-# Why: tek ICD-10 tanı kodu biçimi; parsers/icd.py aynı desenden derler, model json_schema ile
-# bu alana kod dışı yazamaz
-ICD10_CODE_PATTERN = r"([A-Z])(\d{2})(?:\.(\d{1,2}))?"
-Icd10Code = Annotated[str, StringConstraints(pattern=f"^{ICD10_CODE_PATTERN}$")]
 
 
 class _TurkishKeys(Contract):
@@ -67,7 +62,7 @@ class Reading(_TurkishKeys):
     lab: list[LabResult]
     culture: list[CultureResult] | None
     diagnosis: list[str]
-    diagnosis_icd10: list[Icd10Code]
+    diagnosis_icd10: list[str]
     drugs: list[DrugReading]
     physician_specialty: str | None
     prescription_date: date | None

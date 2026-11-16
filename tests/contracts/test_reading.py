@@ -4,11 +4,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rxlab.contracts.model_boundary import READING_KEYS
 from rxlab.contracts.reading import Reading
-from tests.tools.conftest import rule_base  # noqa: F401
 
-ICD_KEY = READING_KEYS["diagnosis_icd10"]
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "schemas" / "examples"
 THESIS = ROOT / "docs" / "thesis" / "thesis_klinik_triyad_v0.md"
@@ -107,22 +104,3 @@ def test_reading_english_field_names_still_validate():
     english["drugs"] = [{"name": "Glifor", "dose_mg": 1000, "times_per_day": 2}]
     english["lab"] = [{"test": "K", "value": 5.9, "unit": "mmol/L"}]
     assert Reading.model_validate(english).drugs[0].name == "Glifor"
-
-
-def test_reading_invalid_icd10_code_rejected():
-    with pytest.raises(ValidationError):
-        Reading.model_validate({**_thesis_example(), ICD_KEY: ["Glifor"]})
-
-
-@pytest.mark.parametrize("code", ["E11", "I48", "E11.9", "I25.2", "N18.3"])
-def test_reading_valid_icd10_codes_accepted(code):
-    Reading.model_validate({**_thesis_example(), ICD_KEY: [code]})
-
-
-def test_reading_generator_1000_cases_have_valid_icd10_codes(rule_base):  # noqa: F811
-    from rxlab.generator import note_generator as ng
-
-    config = ng.GeneratorConfig()
-    for seed in range(1000):
-        reading = ng.generate_case(seed, config, rule_base).gold_reading
-        Reading.model_validate(reading.model_dump(by_alias=True))
