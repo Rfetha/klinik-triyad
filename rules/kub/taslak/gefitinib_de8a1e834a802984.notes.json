@@ -1,0 +1,52 @@
+[
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "§4.2 s.2: 'kreatinin klirensi >20 ml/dak olduğunda doz ayarlaması gerekli değildir' (NO_ISSUE) ve 'kreatinin klirensi (≤ işareti metinde kayıp) 20 ml/dak olan hastalarda sadece sınırlı veri mevcuttur ... dikkatli olunması tavsiye edilmektedir' (LIMITED_DATA); iki bant yazıldı, birleşim yorumu koordinatöre ait."
+ },
+ {
+  "field": "bands[0]",
+  "rule_no": 4,
+  "note": "'sınırlı veri' ve 'dikkatli olunması tavsiye edilmektedir' aynı cümlede; LIMITED_DATA yazıldı (WARN de olabilir)."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 9,
+  "note": "Belgede 'maksimum' ifadesi yok, yalnız 'Önerilen günlük doz 250 mg'dır' (günde bir kez 250 mg tablet); 250 yazıldı."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "Bölüm 10 (KÜB'ün yenilenme tarihi) boş; ilk ruhsat 26.07.2017, yenilenme tarihi boş; null bırakıldı."
+ },
+ {
+  "field": "hypersensitivity",
+  "rule_no": 0,
+  "note": "§4.3 yalnız 'Etkin madde veya Bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda'; ilaç/sınıf adı yok, boş."
+ },
+ {
+  "field": "interactions[5]",
+  "rule_no": 6,
+  "note": "CYP2D6 substratları: 'doz modifikasyonu yapılması düşünülmelidir' koşullu azaltım; DOSE_LIMIT değil WARN yazıldı (metoprolol örnek substrat)."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "'açıkça gerekli olmadığı durumlarda ... kesinlikle kullanılmamalıdır' -> WARN (gerekmedikçe kullanılmamalıdır eşlemesi); 'kesinlikle' vurgusu var. Emzirme kontrendikasyonu kapsam dışı."
+ },
+ {
+  "field": "lab",
+  "rule_no": 0,
+  "note": "KC testi anormallikleri/ALT/AST yalnız uyarı metni, sayısal eşik yok."
+ },
+ {
+  "field": "bands",
+  "rule_no": 5,
+  "note": "Ortak uç 20 mL/dak (K133): '≤20' LIMITED_DATA ağır banda, '>20' NO_ISSUE; tam sayı emsaliyle LIMITED_DATA [null,21), NO_ISSUE [21,null) yazıldı."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "CYP3A4 indükleyicileri 'kaçınılmalıdır' K133 ile WARN eklendi. Vinorelbin yalnız §4.4 s.4'te, §4.5'te yok; yazılmadı. §4.4 'Daha önce EGFR yolak inhibitörü kullanmış hastalarda kullanılamaz' etkileşim değil."
+ }
+]

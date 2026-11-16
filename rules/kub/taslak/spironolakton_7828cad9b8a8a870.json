@@ -1,0 +1,167 @@
+{
+ "active_ingredient": "spironolakton",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Esansiyel hipertansiyonda",
+  "Primer hiperaldosteronizmli hastaların ameliyat öncesi kısa süreli tedavisinde",
+  "NYHA sınıf II-IV semptomatik sistolik kalp yetersizliği olan hastalarda, hastaneye yatışları ve erken ölüm riskini azaltmak için standart tedaviye ek olarak",
+  "Ödem ve/veya assit ile seyreden karaciğer sirozu",
+  "Nefrotik sendrom ve diğer ödemli durumlar dahil sekonder hiperaldosteronizmin bulunabileceği durumların tedavisinde",
+  "Diüretiklerin neden olduğu hipokalemi/hipomagnezemi tedavisinde",
+  "Primer hiperaldosteronizmin tanısını kesinleştirmede",
+  "Hirsutizm tedavisinde"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "ADE inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "trimetoprim / sülfametoksazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antihipertansif ajanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "non-steroid antienflamatuar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyum-tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "amonyum klorür",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "abirateron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "karbenoksolon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.5, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Esansiyel hipertansiyonda"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "Gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "ACE inhibitörleri aldosteron üretimini azaltacağından, özellikle böbrek yetersizliği tespit edilmiş olan hastalarda, SPYLACTON ile birlikte düzenli olarak kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ayrıca spironolakton ile, trimetoprim / sülfametoksazol (kotrimoksazol)’ün bir arada kullanımı klinikle uyumlu hiperkalemi ile sonuçlanabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Tedavi rejimine spironolakton eklendiğinde bu tip ilaçların dozları düşürülmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Tedavi rejimine spironolakton eklendiğinde bu tip ilaçların dozları düşürülmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "prostaglandinlerin intrarenal sentezini inhibe ederek diüretiklerin natriüretik etkinliğini azaltabilir ve spironolaktonun diüretik etkisini azaltabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "potasyum içeren tuzlar ile birlikte kullanılması ciddi hiperkalemiye sebep olabilmektedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Spironolaktonun serum digoksin konsantrasyonunu arttırdığı ve bazı serum digoksin"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Lityum genellikle diüretiklerle birlikte verilmemelidir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Kortikosteroidler ve/veya ACTH ile birlikte alındığında elektrolit deplesyonu şiddetlenebilir"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Spironolakton ile birlikte amonyum klorür ya da kolostiramin alan hastalarda hiperkalemik"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Spironolakton ile birlikte amonyum klorür ya da kolostiramin alan hastalarda hiperkalemik"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Abirateron ile kullanılması tavsiye edilmez."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbenoksolon sodyum retansiyonuna sebep olabileceğinden SPYLACTON’un etkinliğini azaltabilir. Birlikte kullanımından kaçınılmalıdır."
+  }
+ }
+}

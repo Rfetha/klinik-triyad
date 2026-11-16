@@ -1,0 +1,60 @@
+{
+  "active_ingredient": "siklobenzaprin",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "MAO inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.2"
+    },
+    {
+      "partner": "serotonerjik ilaçlar (SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "alkol, barbitüratlar ve diğer SSS depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "indication": [
+    "akut ağrılı kas iskelet sistemi hastalıklarına bağlı kas spazmları"
+  ],
+  "condition": null,
+  "source": "KÜB §4.5, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "bu ilaç gebelik sırasında ancak açıkça ihtiyaç varsa kullanılmalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Akut ağrılı kas iskelet sistemi hastalıklarına bağlı kas spazmlarının kısa süreli tedavisinde endikedir."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Monoamin oksidaz (MAO) inhibitörlerinin eşzamanlı kullanımı veya kesilmelerinden sonraki 14 gün içerisinde kullanılması."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Siklobenzaprin HCl alkolün, barbitüratların ve diğer SSS depresanlarının etkisini artırabilir."
+    }
+  }
+}

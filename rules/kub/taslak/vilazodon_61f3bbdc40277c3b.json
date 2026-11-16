@@ -1,0 +1,90 @@
+{
+  "active_ingredient": "vilazodon",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "Monoamine Oksidaz İnhibitörleri (MAOİ)",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Diğer Serotonerjik İlaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Antiplatelet Ajanlar ve Antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Güçlü CYP3A4 İnhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Digoksin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Santral Sinir Sistemi (SSS) üzerine etkili ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "indication": [
+    "majör depresif atak"
+  ],
+  "condition": null,
+  "source": "KÜB §4.5, s.8",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 13,
+      "quote": "ZİLADONE gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "ZİLADONE yetişkinlerde majör depresif atak belirtilerinin semptomatik olarak iyileştirilmesi için endikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vilazodon, linezolid veya intravenöz metilen mavisi gibi MAOI'ler de dahil olmak üzere MAOI'leri alan hastalarda kontrendikedir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Hastaları, özellikle Vilazodon başlangıcında, serotonin sendromunun belirti ve semptomları açısından izleyin."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Hastalara Vilazodon ve antiplatelet ajanları ve antikoagülanların birlikte kullanılması ile artan kanama riski hakkında bilgi verilmelidir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vilazodon dozu, güçlü bir CYP3A4 inhibitörünün birlikte kullanılmasıyla günde bir kez 20 mg'ı"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Vilazodon kullanımına başlamadan önce serum digoksin konsantrasyonlarını ölçün. İzlemeye devam edin ve gerekirse digoksin dozunu azaltın."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Vilazodon diğer SSS’nde etkili ilaçlarla birlikte kullanıldığında dikkatli olunmalıdır."
+    }
+  }
+}

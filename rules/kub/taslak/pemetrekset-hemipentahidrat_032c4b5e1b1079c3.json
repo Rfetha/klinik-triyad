@@ -1,0 +1,129 @@
+{
+  "active_ingredient": "pemetrekset-hemipentahidrat",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 45,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 45,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Malign plevral mezotelyoma",
+    "Non-skuamöz küçük hücreli dışı akciğer kanseri (KHDAK)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "sarıhumma aşısı",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "nefrotoksik ilaçlar (aminogligozid, kıvrım diüretikleri, platin bileşikleri, siklosporin)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "tübüler sekresyonla atılan maddeler (probenesid, penisilin)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "nonsteroidal antiinflamatuar ilaçlar (NSAİİ)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "zayıflatılmış canlı aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "oral antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    }
+  ],
+  "source": "KÜB §4.2, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Kreatinin klerensi 45 ml/dak’nın altında olan hastalarda pemetrekset kullanımı ile ilgili yeterli veri mevcut değildir; bu nedenle bu hastalarda pemetrekset kullanılması önerilmemektedir"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Kreatinin klerensi 45 ml/dak’nın altında olan hastalarda pemetrekset kullanımı ile ilgili yeterli veri mevcut değildir; bu nedenle bu hastalarda pemetrekset kullanılması önerilmemektedir"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Klinik çalışmalarda, kreatinin klerensi ≥ 45 ml/dak olan hastalar, tüm hastalar için önerilenler dışında bir doz ayarlamasına gereksinim duymamışlardır"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "belirgin şekilde gerekli olmadıkça gebelik döneminde kullanılmamalıdır"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Malign plevral mezotelyoma PREXET, daha önce kemoterapi almamış, rezeke edilemeyen malign plevral mezotelyoması olan hastaların tedavisinde platin ile kombine olarak endikedir. Non-skuamöz küçük hücreli dışı akciğer kanseri (KHDAK)"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Kontrendike eş zamanlı kullanım: Sarıhumma aşısı:"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Nefrotoksik ilaçların (ör. aminogligozid, kıvrım diüretikleri, platin bileşikleri, siklosporin) eş zamanlı olarak kullanılması, potansiyel olarak pemetreksetin klerensinin gecikmesine neden olabilir. Bu kombinasyon dikkatle kullanılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Pemetreksetin, tübüler sekresyonla atılan maddeler (ör. probenesid, penisilin) ile de eş zamanlı olarak kullanılması potansiyel olarak klerensinin gecikmesine neden olabilir. Bu ilaçlar pemetrekset ile kombine kullanıldığında dikkatli olunmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Bu nedenle, pemetrekset ile eş zamanlı olarak yüksek dozlarda NSAİİ ve asetilsalisilik asit alan normal böbrek fonksiyonu olan hastalarda (kreatinin klerensi ≥ 80 ml/dak) dikkatli olunmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Bu nedenle, pemetrekset ile eş zamanlı olarak yüksek dozlarda NSAİİ ve asetilsalisilik asit alan normal böbrek fonksiyonu olan hastalarda (kreatinin klerensi ≥ 80 ml/dak) dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Önerilmeyen eş zamanlı kullanım: Zayıflatılmış canlı aşılar (eş zamanlı kullanımı kontrendike olan sarıhumma dışında): Sistemik, olasılıkla ölümcül, hastalık riski."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "hastanın oral antikoagülanlar ile tedavisine karar verilmesi halinde daha sık INR (Uluslararası Normalleştirilmiş Değer) izlenmesini gerektirir."
+    }
+  }
+}

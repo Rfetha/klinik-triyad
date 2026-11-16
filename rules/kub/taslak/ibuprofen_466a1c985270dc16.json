@@ -1,0 +1,271 @@
+{
+ "active_ingredient": "ibuprofen",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 2400,
+ "indication": [
+  "Romatoid artrit",
+  "osteoartrit",
+  "ankilozan spondilit",
+  "akut gut artriti",
+  "akut kas-iskelet sistemi ağrıları",
+  "postoperatif ağrı",
+  "dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "aspirin",
+  "NSAİİ’ler"
+ ],
+ "interactions": [
+  {
+   "partner": "antitrombosit ajanlar (tiklopidin)",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "aspirin (asetilsalisilik asit)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "kardiyak glikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "sülfonilüre",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "antihipertansif ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "aminoglikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "ADE inhibitörleri ve anjiyotensin-II antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "beta-blokörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "selektif serotonin geri-alım inhibitörleri (SSRI)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dikumarol grubu (varfarin)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metotreksat (yüksek doz)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "diğer NSAİİ’ler (COX-2 inhibitörleri dahil)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "iki veya daha fazla NSAİİ",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.3, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Romatoid artrit, osteoartrit ve ankilozan spondilitin belirti ve bulgularının tedavisi ile akut gut artriti, akut kas-iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde endikedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Günlük doz, bölünmüş dozlar halinde verilen 2400 mg’ı geçmemelidir."
+  },
+  "measure": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "şiddetli böbrek yetmezliğinde (glomerular filtrasyon <30 mL/dak.)"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "Sonuç olarak, ibuprofen gebeliğin son trimesterinde kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "şiddetli böbrek yetmezliğinde (glomerular filtrasyon <30 mL/dak.)"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Çapraz reaksiyonlardan dolayı DOLVEN, daha önce, aspirin veya diğer NSAİİ’lere karşı astım, rinit, ürtiker gibi semptomların geliştiği hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Çapraz reaksiyonlardan dolayı DOLVEN, daha önce, aspirin veya diğer NSAİİ’lere karşı astım, rinit, ürtiker gibi semptomların geliştiği hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "NSAİİ’ler, trombosit fonksiyonunu inhibe ettikleri için tiklopidin gibi antitrombositer ajanlar ile kombine edilmemelidir"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Asetilsalisilik asit ve ibuprofenin eş zamanlı kullanımı, yan etkilerde artışa yol açma potansiyelinden ötürü, genellikle önerilmemektedir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "plazmada kardiyak glikozid (ör. digoksin) düzeylerini artırabilirler."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sülfonilüre tedavisi görmekte olan hastalarda ibuprofen kullanımı ile çok seyrek hipoglisemi rapor edilmiştir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Eş zamanlı zidovudin ve ibuprofen tedavisi alan HIV (+) hemofili hastalarında hematoma ve hemartroz riskinde artışa ilişkin belirti bulunmaktadır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "NSAİİ’ler diüretiklerin ve diğer antihipertansif ajanların ektisini azaltabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "NSAİİ’ler diüretiklerin ve diğer antihipertansif ajanların ektisini azaltabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Çocuklarda ibuprofen ve aminoglikozitlerin eşzamanlı kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİİ ve lityum birlikte kullanıldıklarında hastalar lityum toksisitesi açısından dikkatle izlenmelidir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Özellikle yaşlı hastalarda olmak üzere renal bozukluğu olan hastalarda kombinasyon tedavisi dikkatli bir şekilde uygulanmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİİ’ler, beta-adrenoseptör bloke edici ilaçların antihipertansif etkilerini azaltır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "SSRI ve NSAİİ’lerin her biri gastrointestinal sistem kanaması gibi artmış kanama riski taşır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "kombinasyon tedavilerinde böbrek fonksiyonları yakından izlenmelidir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bu ilaçlar en az 2 saat ara ile verilmelidir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Takrolimus: NSAİİ’ler takrolimus ile beraber verildiğinde böbrekte prostasiklin sentezinin"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "NSAİİ ve metotreksat arasında oluşabilecek olası etkileşim riski dikkate alınmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "DOLVEN ile aşağıdaki ajanların kombinasyonundan kaçınılmalıdır: Dikumarol grubu: Varfarin ve NSAİİ’lerin gastrointestinal kanama üzerindeki etkileri"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "yüksek dozdaki metotreksat tedavisinde NSAİİ kullanımından kaçınılmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "2 selektif inhibitörleri dâhil diğer NSAİİ’ler ile birlikte kullanımdan kaçınılmalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Diğer analjezikler: İki veya daha fazla NSAİİ’nin beraber kullanımı önlenmelidir."
+  }
+ }
+}

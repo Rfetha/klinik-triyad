@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Böbrek/karaciğer ağır bozulmuşta \"doz ayarlaması gerekli değildir\" (sayısız); band yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Koşullu ifade (yarar riski mazur gösterirse kullanılmalıdır): K133 kuralı 1 ile WARN yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Lityum: etkiyi potansiyalize etme olasılığı var ama \"zararlı olduğu yönünde veri yok\"; belirsiz, satır yazılmadı. Sitotoksik kemoterapi: 24 saat öncesi/sonrası \"kullanılmaması tavsiye edilir\" zamanlama kuralı; sınıf+zamanlama olduğu için yazılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "4.3: E. coli kaynaklı proteinlere ve filgrastime aşırı duyarlılık; ilaç/sınıf adı değil (üretim kaynaklı protein, etkenin kendisi) olduğu için yazılmadı. Karar yazara ait."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/kg ve MU/kg/gün (0.5 MU (5 mikrogram)/kg/gün) ve endikasyona göre değişiyor; null."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "KÜB yenilenme tarihi bölümü boş, ruhsat yenileme tarihi boş; kub_date null."
+  },
+  {
+    "field": "contraindications",
+    "rule_no": 0,
+    "note": "4.3: anormal sitogenetik bulguları ve ciddi konjenital nötropeni (Kostmann) hastalarında \"kullanılmamalıdır\" koşulsuz; hastalık kontrendikasyonu, şemada alan yok."
+  }
+]

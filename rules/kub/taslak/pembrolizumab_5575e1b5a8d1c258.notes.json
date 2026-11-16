@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "4.2 s.7: 'Hafif veya orta derecede böbrek yetmezliğinde doz ayarlaması gerekmemektedir; şiddetlide çalışılmamıştır': sayısız, band yazılmadı (ayar gerekmez + veri sınırlı birleşimi)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 3,
+    "note": "4.2 immün aracılı advers reaksiyon tablosunda nefrit için kreatinin ÜNL derecelendirmesi (Derece 2: 1,5-3 kat, Derece >=3: ÜNL'nin >3 katı; 'ertele/kalıcı kes'): toksisite yönetimi, ilacın böbrek dozu değil; band ve lab yazılmadı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 2,
+    "note": "4.2: ALT/AST >=3 kat ÜNL ve bilirubin eşiklerinde ilaç ertelenir ya da kalıcı kesilir (hepatit toksisite yönetimi, aksitinib kombinasyonu); durdur eylemi ve tablo biçimi nedeniyle lab yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz 3 haftada bir 200 mg ya da 6 haftada bir 400 mg (günlük değil); null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Kadının klinik durumu pembrolizumab tedavisini mutlaka gerektirmedikçe gebelik döneminde kullanılmamalıdır' gerekmedikçe kalıbı, WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "4.5: pembrolizumaba başlamadan önce sistemik kortikosteroid/immünosupresanlardan 'kaçınılmalıdır' -> WARN (K133); başlandıktan sonra kullanılabilir koşulu alıntının dışında."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "12 endikasyon başlığı s.1-4 boyunca; tek alıntı yalnız melanom cümlesini kapsıyor (alıntı sayfa işareti aşamaz), diğer öğeler s.2-4'teki başlıklardan alındı. Başlıklar belgenin adlarıyla, kısaltmalar eklendi."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "4.3'te yalnız 'etkin madde veya yardımcı maddelere aşırı duyarlılık'; yazılmadı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Bölüm 10 boş; ruhsat yenileme 17.06.2021 revizyon tarihi olarak yazılmadı, null."
+  }
+]

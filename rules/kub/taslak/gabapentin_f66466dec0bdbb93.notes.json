@@ -1,0 +1,37 @@
+[
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ün yenilenme tarihi' başlığı boş; yalnız ruhsat tarihleri (ilk 01/08/2001, yenileme 30/01/2014); null"
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Tablo 2: ≥80 satırı bant yazılmadı (normal_max olarak alındı); dipnot a 'kreatinin klirensi <79 mL/dak doz azaltılmalıdır' tablo 50-79 ve ≥80 satırlarıyla uyuşmuyor, tablo esas alındı"
+  },
+  {
+    "field": "bands",
+    "rule_no": 7,
+    "note": "Satırlar doz aralığı veriyor (15-29: 150-600; <15: 150-300); üst sınır max_mg_per_day alındı. Dipnot b: 150 mg = gün aşırı 300 mg; dipnot c: <15'te orantılı azaltma"
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "3.600 mg/gün epilepsi ve nöropatik ağrı için aynı (s.3), tablo ≥80 satırından alındı"
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Gebelik hükmü 'kullanılmamalıdır/kontrendike' demiyor; 'klinik açıdan endike ise ilk üç ayda kullanılabilir' (s.11); null"
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: SSS depresanları/opioid vaka raporları (eylem yok, opioid için gözlem+doz azaltma yazıldı); antasit 'en az 2 saat geçmeden kullanılmamalıdır' (zamanlama, tabloya oturmuyor); simetidin; bitkisel ürünler kapsam dışı"
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Kontrendikasyon yalnız etken madde/§6.1 yardımcı maddeleri; ilaç/sınıf adı yok. Akut pankreatit kontrendikasyonu alan dışı (s.5)"
+  }
+]

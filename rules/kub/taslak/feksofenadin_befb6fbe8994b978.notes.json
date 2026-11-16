@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Böbrek/karaciğer yetmezliğinde 'çok sınırlı veri, dikkatle uygulanmalıdır' (4.2, 4.4); sayı yok, band yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "4.2: 'önerilen doz günde tek doz 180 mg'; önerilen doz, günlük maksimum olarak yazılmamış (4.9'da maksimum tolere doz saptanmamış), null bırakıldı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır' gerekmedikçe kullanılmamalı kalıbı, WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "4.5: eritromisin/ketokonazol (P-gp inhibitörleri) plazma düzeyini 2-3 kat artırır ama advers artış yok, eylem sözü yok; alüminyum/magnezyum hidroksit antasitler için '2 saat ara bırakılması önerilir' (zamanlama, eylem etiketi tabloda yok): çift yazılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "4.3'te yalnız 'bileşenlerinden herhangi birine' kalıbı var, yazılmadı. 12 yaş altı kontrendike (yaş, şemada alan yok)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Bölüm 10 boş; ilk ruhsat 09.08.2000 revizyon değil, null."
+  }
+]

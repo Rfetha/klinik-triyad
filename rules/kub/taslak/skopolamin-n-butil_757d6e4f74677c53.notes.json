@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Böbrek/karaciğer fonksiyon bozukluğunda 'doktor kontrolü altında dikkatle kullanılmalıdır' (4.2); sayı yok, band yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "4.6: 'Önlem olarak, gebelik döneminde BUTOPAN kullanımından kaçınılmalıdır' -> WARN (K133)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "4.5: metoklopramid gibi dopamin antagonistleriyle 'her iki ilacın GI motilite etkileri azalabilir' (etki artışı değil, tabloda yok), yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Tek cümlede 8 sınıf/etken sayılıyor ('antikolinerjik etkilerini arttırabilir'), her biri ayrı WARN çifti; aynı alıntı hepsine bağlı. Örnekler (tiotropium, ipratropium, atropin) çiftlere açılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "4.3'te yalnız etkenin kendisi ve 'diğer maddelere' var; yazılmadı. Diğer kontrendikasyonlar (glokom, ileus, taşikardi vb.) şemada alan yok."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Bölüm 10 '-'; ilk ruhsat 15.06.2020 revizyon değil, null."
+  }
+]

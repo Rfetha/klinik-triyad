@@ -1,0 +1,62 @@
+[
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "Böbrek: 'ciddi böbrek fonksiyon bozukluğunda kullanılmamalıdır / kontrendikedir' (s.3, s.4) sayısız sözel eşik; bant yazılmadı."
+ },
+ {
+  "field": "bands",
+  "rule_no": 2,
+  "note": "§4.4 s.5: 'serum kreatinini > 4 mg/dl olan hastalarda tedavi durdurulmalı' (SCr eşiği + durdur eylemi, şiddetli kalp yetmezliği bağlamı); K131 tablosunda durdur eylemi yok, bant yazılmadı."
+ },
+ {
+  "field": "lab",
+  "rule_no": 2,
+  "note": "§4.4 s.5: 'Serum potasyumu >5 mEq/L ... tedavi durdurulmalı' (K eşiği + durdur eylemi, birim mEq/L); lab yazılmadı. s.4 '4.3: hiperkalemisi olan hastalarda kontrendike' sayısız."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 9,
+  "note": "Endikasyona göre farklı dozlar (100, 200-400, 400 mg vb.); tek normal maksimum yok, null."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "KÜB'ün yenilenme tarihi (bölüm 10) boş; yalnız ilk ruhsat tarihi 25.12.2024 ve ruhsat yenileme tarihi boş var; null bırakıldı."
+ },
+ {
+  "field": "hypersensitivity",
+  "rule_no": 0,
+  "note": "§4.3: 'Spironolaktona veya diğer yardımcı maddelere karşı hassasiyet'; etkenin kendisi, çapraz duyarlılık sınıfı yok; boş bırakıldı."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "§4.3'te 'Eplerenon ile birlikte kullanıldığında kontrendikedir' (s.4) var, §4.5'te yok; §4.5 kapsamı dışı olarak yazılmadı."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 0,
+  "note": "ACE inhibitörleri: 'özellikle böbrek yetersizliği olan hastalarda ... düzenli olarak kullanılmamalıdır' koşullu/belirsiz; tabloya göre CONTRAINDICATED yazıldı, karar koordinatöre ait. Aynı çift s.5-6'da hiperkalemi uyarısında WARN olarak da geçer."
+ },
+ {
+  "field": "interactions[7]",
+  "rule_no": 0,
+  "note": "lityum: 'genellikle ... verilmemelidir' koşulsuz değil, WARN yazıldı."
+ },
+ {
+  "field": "interactions[5]",
+  "rule_no": 0,
+  "note": "Kaynak alıntısı iki sayfaya taşıyor (s.5-6); s.5 kısmı alındı. NSAID alıntısı s.5, aynı bilgi s.6'da da var."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "'Gerekli olmadıkça kullanılmamalıdır' -> WARN; aynı bölümde 'yarar risk değerlendirmesi' var."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Alkol/barbitürat/narkotik, antipirin, kas gevşeticiler yazılmadı (düşük öncelik). Karbenoksolon 'kaçınılmalıdır' K133 ile WARN yazıldı."
+ }
+]

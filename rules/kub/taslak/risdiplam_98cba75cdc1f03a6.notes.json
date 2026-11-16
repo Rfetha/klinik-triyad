@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Böbrek yetmezliğinde \"doz ayarlaması yapmaya gerek yoktur\" (sayısız); band yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MATE1/MATE2-K substratları: \"izlenmeli\" ve koşullu \"dozunun azaltılması dikkate alınmalıdır\" (kural 6 türü); WARN yazıldı, partner sınıf olarak yazıldı, metformin yalnız örnek."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Nusinersen: \"birlikte kullanımını destekleyici güvenlilik ve etkililik verisi bulunmamaktadır\" K131 tablosuna oturmuyor, yazılmadı. İtrakonazol/CYP3A ve midazolam: \"doz ayarı gerektirmez\", etkileşim yok; yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "\"gebe kadınlarda ve doğum kontrol yöntemi kullanmayan gebelik potansiyeli olan kadınlarda kullanımı önerilmez\": önerilmez -> WARN yazıldı; koşullu (doğum kontrolü kullanmayan) kısım var."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Yalnız risdiplam ya da yardımcı maddelere aşırı duyarlılık; ilaç/sınıf adı yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz yaş ve kg başına mg/kg (0,15-0,25 mg/kg); günlük sabit maksimum yok, null."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "KÜB yenilenme tarihi boş; ilk ruhsat tarihi 15.10.2024; kub_date null."
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ün yenilenme tarihi' boş, 'Ruhsat yenileme tarihi' boş; yalnız ilk ruhsat 25.08.2008; null"
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Tablo 2: ≥80 satırı (900-3.600) bant yazılmadı, normal_max olarak alındı; dipnot a '<79' ile tablo 50-79/≥80 çelişir (conflicts)"
+  },
+  {
+    "field": "bands",
+    "rule_no": 7,
+    "note": "Satırlar doz aralığı veriyor (15-29: 150-600; <15: 150-300); aralığın üst sınırı max_mg_per_day alındı. <15 için dipnot c orantılı azaltma; dipnot b 150 mg = gün aşırı 300 mg"
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "3.600 mg/gün hem epilepsi hem nöropatik ağrı için aynı (s.3), tablo ≥80 satırından alındı"
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yararı riskten açıkça fazla olmadığı sürece ... kullanılmamalıdır' koşullu → WARN; 'Gebelik kategorisi: C' kılavuzda yok"
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: SSS depresanları/opioidler (s.8: yalnız vaka raporları/endişe, eylem yok); antasitler (s.9: 'en az 2 saat geçmeden kullanılmamalıdır' zamanlama kuralı, tabloya oturmuyor; s.2 de 2 saat); simetidin (klinik önemi yok); bitkisel ürünler kapsam dışı. Morfin: gözlem + doz azaltma birlikte, ağır olan DOSE_LIMIT yazıldı"
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Yalnız gabapentin/yardımcı madde; ayrıca akut pankreatit kontrendikasyonu (s.5) alan dışı"
+  }
+]

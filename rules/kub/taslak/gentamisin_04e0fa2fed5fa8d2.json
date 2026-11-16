@@ -1,0 +1,196 @@
+{
+  "active_ingredient": "gentamisin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": 31,
+      "upper": 71,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 10,
+      "upper": 31,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 80
+    },
+    {
+      "lower": 5,
+      "upper": 10,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "aminoglikozitler"
+  ],
+  "interactions": [
+    {
+      "partner": "sefalosporinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "güçlü diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "amfoterisin B",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sisplatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kürar tipi kas gevşeticiler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "botulinum toksini",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "neostigmin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "piridostigmin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "oral antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "bifosfonatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "indometazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "indication": [
+    "gentamisine duyarlı bakterilerin neden olduğu ciddi enfeksiyonlar"
+  ],
+  "condition": null,
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Sefalosporinlerin, özellikle sefaloridin’in gentamisin ile birlikte kullanımı nefrotoksisite riskini artırabilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Etakrinik asit ve furosemid gibi güçlü diüretikler ototoksisite riskini artırabilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Amfoterisin B ile birlikte kullanımı nefrotoksisite riskini artırabilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Sisplatin ve siklosporin gibi ilaçlar gentamisin ile birlikte kullanıldığında nefrotoksisite riskini artırabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Sisplatin ve siklosporin gibi ilaçlar gentamisin ile birlikte kullanıldığında nefrotoksisite riskini artırabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Aminoglikozitlerin (gentamisin dahil) anestezi sırasında kürar tipi kas gevşeticilerle birlikte uygulanması nöromüsküler blokaja ve solunum paralizisine neden olabilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Botulinum toksini ile birlikte kullanımı, nöromüsküler blokajın artışı nedeniyle toksisite riskini artırabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Gentamisin neostigmin ve piridostigminin etkilerini antagonize eder."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Gentamisin neostigmin ve piridostigminin etkilerini antagonize eder."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Oral antikoagülanlarla eş zamanlı kullanım, trombin düzeylerinde azalmaya ve kanama riskinde artışa neden olabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bifosfonatlarla birlikte kullanım, hipokalsemi riskini artırabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "İndometazin ile birlikte kullanımı yenidoğanlarda gentamisin plazma konsantrasyonlarını artırabilir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "30 – 70 12 saatte bir 80 mg"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "10 – 30 Günde 80 mg"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "5 – 10 Her 48 saatte bir 80 mg"
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klirensi (GFR)"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "Gentamisin, beklenen yararların olası risklerden ağır bastığı yaşamı tehdit eden durumlar haricinde gebelikte kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Gentamisine, diger aminoglikozitlere, sodyum metabisülfite, metil paraben ve propil parabene veya içeriğindeki yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlığı olan kişilerde,"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Gentamisine duyarlı bakterilerin neden olduğu ciddi enfeksiyonların tedavisinde endikedir."
+    }
+  }
+}

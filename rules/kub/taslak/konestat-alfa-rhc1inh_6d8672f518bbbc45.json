@@ -1,0 +1,40 @@
+{
+  "active_ingredient": "konestat-alfa-rhc1inh",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "doku tipi plazminojen aktivatörü (tPA)",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.4"
+    }
+  ],
+  "indication": [
+    "C1 esteraz inhibitör eksikliğine bağlı herediter anjiyoödem (HAE) akut anjiyoödem ataklarının tedavisi"
+  ],
+  "condition": null,
+  "source": "KÜB §4.6, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "Tedaviyi sürdüren hekim elde edilecek yararların olası risklerden daha fazla olduğuna karar vermedikçe, RUCONEST’in gebelik sırasında kullanılması önerilmez."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bu nedenle RUCONEST, tPA ile aynı anda uygulanmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "RUCONEST, C1 esteraz inhibitör eksikliğine bağlı olarak herediteranjiyoödemi (HAE) bulunan erişkinlerde, adolesanlarda ve çocuklardaki (2 yaş ve üzeri), akut anjiyoödem ataklarının tedavi edilmesinde endikedir."
+    }
+  }
+}

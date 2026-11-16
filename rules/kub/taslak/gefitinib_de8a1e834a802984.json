@@ -1,0 +1,143 @@
+{
+ "active_ingredient": "gefitinib",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 21,
+   "action": "LIMITED_DATA",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 21,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 250,
+ "indication": [
+  "Epidermal büyüme faktörü reseptörü (EGFR) gen exon 19 delesyonu ve/veya exon 21 mutasyonu, akredite bir laboratuvarda gösterilmiş metastatik non-skuamöz küçük hücreli dışı akciğer kanseri"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "potent CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP2D6 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "proton pompası inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "H2 reseptör-antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP2D6 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Epidermal büyüme faktörü reseptörü (EGFR) gen exon 19 delesyonu ve/veya exon 21 mutasyonu, akredite bir laboratuvarda gösterilmiş metastatik non-skuamöz küçük hücreli dışı akciğer kanseri hastalarında progresyona kadar kullanımı endikedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen günlük doz 250 mg’dır."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "kreatinin klirensi >20 ml/dak olduğunda doz ayarlaması gerekli değildir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "IRESSA açıkça gerekli olmadığı durumlarda gebelik sırasında kesinlikle kullanılmamalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "sadece sınırlı veri mevcuttur ve bu hastalarda dikkatli olunması tavsiye edilmektedir"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "kreatinin klirensi >20 ml/dak olduğunda doz ayarlaması gerekli değildir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 inhibitörleriyle eşzamanlı tedavi uygulanması durumlarında hasta gefitinibin istenmeyen reaksiyonları için yakından izlenmelidir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Eğer kuvvetli bir CYP2D6 inhibitörü ile eşzamanlı tedavi başlatılmışsa, hasta istenmeyen reaksiyonlar için yakından izlenmelidir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Gastrik pH’da sürekli olarak anlamlı artışa neden olan maddeler gefitinib plazma konsantrasyonlarını azaltabilir ve bu yüzden gefitinib etkililiğini azaltabilirler."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Gastrik pH’da sürekli olarak anlamlı artışa neden olan maddeler gefitinib plazma konsantrasyonlarını azaltabilir ve bu yüzden gefitinib etkililiğini azaltabilirler."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kısa etkili antasitlerin yüksek dozları gefitinib uygulanmasına yakın bir zamanda düzenli olarak alınırlarsa benzer bir etkiye sahip olabilirler."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "özellikle dar terapötik indeksi olan ürünler için CYP2D6 substratında doz modifikasyonu yapılması düşünülmelidir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "INR yükselişleri ve/veya kanama olayları eşzamanlı olarak varfarin kullanan bazı hastalarda bildirilmiştir"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4’ü indükleyen tıbbi ürünlerle eşzamanlı tedaviden (örn. fenitoin, karbamazepin, rifampisin, barbitüratlar veya St John’s wort, Hypericum perforatum) kaçınılmalıdır."
+  }
+ }
+}

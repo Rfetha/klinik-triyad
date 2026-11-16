@@ -1,0 +1,111 @@
+{
+  "active_ingredient": "gabapentin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 15,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 300
+    },
+    {
+      "lower": 15,
+      "upper": 30,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 600
+    },
+    {
+      "lower": 30,
+      "upper": 50,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 900
+    },
+    {
+      "lower": 50,
+      "upper": 80,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 1800
+    }
+  ],
+  "normal_max_mg_per_day": 3600,
+  "indication": [
+    "Epilepsi",
+    "Periferik nöropatik ağrının tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": null,
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "opioid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "merkezi etkili ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "source": "KÜB §4.2, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Böbrek fonksiyonu kreatinin klirensi (ml/dakika)"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "<15 c 150 b -300"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "15-29 150b-600"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "30-49 300-900"
+    },
+    "bands[3]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "50-79 600-1.800"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "≥80 900-3.600"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Epilepsi Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, basit ya da kompleks parsiyel konvülsiyonlu yetişkin ve 12 yaş üstü çocuk hastaların tedavisinde monoterapi (yeni tanı konulan konvülsiyonlu hastaların tedavisi dahil) ya da ek tedavi olarak kullanılır. Not: 12 yaşından küçük çocuklarda monoterapi ile ilgili olarak yeterli deneyim yoktur. Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, parsiyel konvülsiyonlu 6 yaş ve daha büyük çocukların ek tedavisinde kullanılır (bölüm 5.1’e bakınız). Periferik nöropatik ağrının tedavisi Ağrılı diyabetik nöropati, postherpetik nevralji, spinal kord hasarı sonrası gelişen periferik nöropatik ağrıda endikedir. Lomber disk hernisi veya lomber spinal stenoza bağlı radikülopati gibi kronik dönemdeki ağrıların semptomatik tedavisinde klasik analjezik tedavilere yanıt alamayan hastalarda kullanılır."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Bu nedenle opioid ile eş zamanlı gabapentin kullanması gereken hastalar somnolans, sedasyon ve solunum depresyonu gibi merkezi sinir sistemi (MSS) depresyon belirtileri için dikkatlice gözlemlenmelidir ve gabapentin veya opioid dozu uygun olarak azaltılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
+    }
+  }
+}

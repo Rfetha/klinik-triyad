@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "4.2 tablo sütunları dağınık; satır eşlemesi 'CrCl aralığı → doz' okundu. Ortak uçlar K133/K37 ile ağır eylemli banda: 30 DOSE_LIMIT bandında ([10,31)), 10 DOSE_LIMIT bandında; WARN 30-70 → [31,71), 5-10 → [5,10). >70 (8 saatte bir 80 mg) ve <5 (hemodiyaliz) bantları yazılmadı (normal bant mı, koşullu mu belirsiz)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "30-70: '12 saatte bir 80 mg' mg/gün olarak yazılmadığından (hesaplama yasak) DOSE_LIMIT yerine WARN; 5-10 '48 saatte bir 80 mg' de aynı gerekçeyle WARN."
+  },
+  {
+    "field": "measure",
+    "rule_no": 0,
+    "note": "Tablo başlığı 'Kreatinin klirensi (GFR) (ml/min)': hem klirens hem GFR; kreatinin klirensi dendiği için CrCl alındı. Tabloda ayrıca kandaki üre sütunu var (kod kapsamı dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "3-5 mg/kg/gün (mg/kg) ve endikasyona/yaşa göre farklı dozlar; mg/gün yazılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "4.3: 'Myastenia Gravis'de' kontrendikasyonu aşırı duyarlılık değil, yazılmadı. Yardımcı maddeler (sodyum metabisülfit, parabenler) yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "4.5 ifadeleri 'riskini artırabilir / neden olabilir / antagonize eder' WARN olarak alındı. Sisplatin ve siklosporin ile neostigmin ve piridostigmin aynı cümle alıntısını paylaşır."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Bölüm 10 başlığından sonra tarih yok; ruhsat yenileme 03.10.1996 KÜB tarihi sayılmadı."
+  }
+]

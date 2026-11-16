@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 4,
+    "note": "CrCl <45: 'yeterli veri mevcut değildir; bu nedenle ... önerilmemektedir' (önerilmez + sınırlı veri aynı cümlede); WARN yazıldı"
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 5,
+    "note": "CrCl ≥45 'doz ayarlaması gerekmedi' NO_ISSUE yazıldı; ayrıca 45-79'da NSAİİ kaçınma uyarısı (s.5-7) bant değil"
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz 500 mg/m2 (VYA'ya göre, günlük mg değil); null"
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ün yenilenme tarihi' başlığı boş; yalnız ruhsat tarihleri var (ilk 11.09.2013, yenileme 21.12.2018); null bırakıldı"
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Tedavi başlangıç koşulları (MNS, trombosit Özarda kodsuz; bilirubin ≤1,5 x ÜSN, AP/AST/ALT ≤3 x ÜSN s.2) eylemsiz koşul olduğu için lab'e yazılmadı"
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Gebelik kategorisi: D' ayrıca yazıyor; kılavuz tablosunda yok, kullanılmadı. 'gerekli olmadıkça kullanılmamalıdır' → WARN"
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "NSAİİ/asetilsalisilik asit: CrCl ≥80'de 'dikkatli olunmalıdır' (WARN yazıldı); CrCl 45-79'da 'kaçınılmalıdır' (s.7) K133 ile WARN, aynı çiftler (NSAİİ, asetilsalisilik asit) zaten WARN. Nefrotoksikler ve probenesid için 'dikkatle kullanılmalıdır' WARN; canlı aşılar 'önerilmeyen' WARN"
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Yalnız pemetrekset/yardımcı madde aşırı duyarlılığı; ayrı ilaç/sınıf yok"
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Hamilelikte 'kullanılmamalıdır' koşullu ('belirgin şekilde gerekli olmadıkça'), WARN"
+  }
+]

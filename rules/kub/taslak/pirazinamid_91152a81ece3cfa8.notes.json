@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "CrCl <30 mL/dk: 'doz ayarlaması gerekir', doz haftada 3 kez 20-30 mg/kg (mg/kg, günlük mg yok): DOSE_LIMIT yazılamadı, WARN yazıldı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'Günlük doz 3 g'ı geçmemelidir' (günlük rejim, 15-30 mg/kg/gün); aralıklı rejim ayrıca haftada 3 kez 35 mg/kg: iki rejim, 3000 günlük rejimden alındı."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 2,
+    "note": "4.4: ALT > 3 x ULN'de 'mümkünse kaçınılmalıdır' (gerekmedikçe kullanılmamalı sayıldı, WARN); ayrıca transaminaz ULN'nin 5 katı ya da belirtiyle 3 katı olunca ilaç 'kesilmeli ve yeniden başlanmamalıdır' (durdur eylemi, tabloda yok, yazılmadı)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Sadece çok gerekliyse fayda-zarar oranı dikkate alınarak kullanımına karar verilmelidir' gerekmedikçe kullanılmamalı kalıbına yakın sayılıp WARN yazıldı; kesin kalıp değil."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "'Hepatotoksik ilaçlarla (örn. rifampisin, izoniyazid, etiyonamid)' sınıf adı yazıldı, örnekler çiftlere açılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Allopurinol (pirazinamid kaynaklı hiperürisemide etkisiz, eylem yok) ve 4.6'daki 'östrojenlerin kontraseptif etkisini azaltabilir' yazılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "4.3'te yalnız 'Pirazinamid'e ve yardımcı maddelere' var (etken kendisi); 4.4'teki çapraz duyarlılık (etionamid, izoniyazid, nikotinik asit) 4.3 kontrendikasyonu değil, yazılmadı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 13,
+    "note": "Ciddi karaciğer hastalığı ve akut gut 4.3 kontrendikasyonu (sayısız, şemada alan yok); yazılmadı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Bölüm 10 boş; ilk ruhsat 10.10.2007 revizyon değil, null."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "Metin OCR bozuk ('tuberkulozun turn formlarmin'); değer düzeltilmiş yazımla."
+  }
+]

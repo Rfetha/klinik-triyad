@@ -1,0 +1,61 @@
+{
+  "active_ingredient": "pembrolizumab",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "sistemik kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "immünosupresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    }
+  ],
+  "indication": [
+    "melanom",
+    "küçük hücreli dışı akciğer kanseri (KHDAK)",
+    "ürotelyal karsinom",
+    "skuamöz hücreli baş boyun karsinomu (SHBBK)",
+    "renal hücreli karsinom (RCC)",
+    "klasik Hodgkin lenfoma (cHL)",
+    "özofagus karsinomu",
+    "kolorektal kanser (mCRC)",
+    "üçlü negatif meme kanseri (TNBC)",
+    "mikrosatellit instabilitesi yüksek (MSI-H) veya uyumsuzluk onarım eksikliği (dMMR) izlenen solid tümörlü kanser",
+    "rahim ağzı kanseri",
+    "gastrik veya gastroözofageal bileşke (GEJ) adenokarsinomu"
+  ],
+  "condition": null,
+  "source": "KÜB §4.6, s.14",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 14,
+      "quote": "Kadının klinik durumu pembrolizumab tedavisini mutlaka gerektirmedikçe KEYTRUDA gebelik döneminde kullanılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "KEYTRUDA’nın, rezeke edilemeyen veya metastatik malign melanoma tedavisinde daha önce en az bir seri sistemik tedaviden sonra hastalık progresyonu gösteren ECOG performans skoru (PS) 0-1 olan, daha önce PD-1 ve PD-L1 inhibitör tedavisi almayan hastaların tedavisinde progresyona kadar kullanımı endikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Pembrolizumaba başlamadan önce sistemik kortikosteroidlerin veya immünosupresanların kullanımından kaçınılmalıdır çünkü bunların pembrolizumabın farmakodinamik aktivitesi ve etkililiği ile etkileşim potansiyeli mevcuttur."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Pembrolizumaba başlamadan önce sistemik kortikosteroidlerin veya immünosupresanların kullanımından kaçınılmalıdır çünkü bunların pembrolizumabın farmakodinamik aktivitesi ve etkililiği ile etkileşim potansiyeli mevcuttur."
+    }
+  }
+}

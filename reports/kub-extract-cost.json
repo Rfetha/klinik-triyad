@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "task": "9.5b (Kart 1.7.d, K121)",
+    "date": "2026-11-16",
+    "model": "sonnet (Claude Code alt ajanı)",
+    "note": "duration_s okuyucunun bildirdiği belge başı süredir (komut aralığı; reader-2 tahmini). Belge başı token ölçülmedi; ajan başı duvar süresi ve toplam token agents altında. Düzeltme turu ayrıca eklenir. Uyum turu (K133) ajan başı eklendi; tokens alanı o turun ek token sayısıdır."
+  },
+  "records": [
+    {
+      "document_id": "pembrolizumab_5575e1b5a8d1c258",
+      "agent": "reader-1",
+      "duration_s": 26
+    },
+    {
+      "document_id": "levokloperastin-fendizoat_16b3fe37fd077a93",
+      "agent": "reader-1",
+      "duration_s": 19
+    },
+    {
+      "document_id": "pirazinamid_91152a81ece3cfa8",
+      "agent": "reader-1",
+      "duration_s": 35
+    },
+    {
+      "document_id": "skopolamin-n-butil_757d6e4f74677c53",
+      "agent": "reader-1",
+      "duration_s": 14
+    },
+    {
+      "document_id": "feksofenadin_befb6fbe8994b978",
+      "agent": "reader-1",
+      "duration_s": 13
+    },
+    {
+      "document_id": "etanersept_f0b73df9eea482ff",
+      "agent": "reader-2",
+      "duration_s": 90
+    },
+    {
+      "document_id": "emicizumab_830aed8ccb5963e4",
+      "agent": "reader-2",
+      "duration_s": 80
+    },
+    {
+      "document_id": "tamsulosin_d71eacfe08e5078b",
+      "agent": "reader-2",
+      "duration_s": 60
+    },
+    {
+      "document_id": "konestat-alfa-rhc1inh_6d8672f518bbbc45",
+      "agent": "reader-2",
+      "duration_s": 60
+    },
+    {
+      "document_id": "gentamisin_04e0fa2fed5fa8d2",
+      "agent": "reader-2",
+      "duration_s": 120
+    },
+    {
+      "document_id": "vilazodon_61f3bbdc40277c3b",
+      "agent": "reader-3",
+      "duration_s": 29
+    },
+    {
+      "document_id": "filgrastim-rekombinant-insan-g_3ef0fa219ff6019a",
+      "agent": "reader-3",
+      "duration_s": 29
+    },
+    {
+      "document_id": "risdiplam_98cba75cdc1f03a6",
+      "agent": "reader-3",
+      "duration_s": 13
+    },
+    {
+      "document_id": "siklobenzaprin_4de92979c9dc62da",
+      "agent": "reader-3",
+      "duration_s": 20
+    },
+    {
+      "document_id": "silodosin_a111599e0901358c",
+      "agent": "reader-3",
+      "duration_s": 19
+    },
+    {
+      "document_id": "ibuprofen_a8468ca7d015bf59",
+      "agent": "reader-4",
+      "duration_s": 49
+    },
+    {
+      "document_id": "ibuprofen_466a1c985270dc16",
+      "agent": "reader-4",
+      "duration_s": 53
+    },
+    {
+      "document_id": "gefitinib_de8a1e834a802984",
+      "agent": "reader-4",
+      "duration_s": 32
+    },
+    {
+      "document_id": "spironolakton_46b323315df23e19",
+      "agent": "reader-4",
+      "duration_s": 54
+    },
+    {
+      "document_id": "spironolakton_7828cad9b8a8a870",
+      "agent": "reader-4",
+      "duration_s": 21
+    },
+    {
+      "document_id": "pemetrekset-hemipentahidrat_032c4b5e1b1079c3",
+      "agent": "reader-5",
+      "duration_s": 51
+    },
+    {
+      "document_id": "gabapentin_e0dfc731a44c6c7e",
+      "agent": "reader-5",
+      "duration_s": 33
+    },
+    {
+      "document_id": "gabapentin_f66466dec0bdbb93",
+      "agent": "reader-5",
+      "duration_s": 21
+    },
+    {
+      "document_id": "venlafaksine_2af1ea7ca1e2472e",
+      "agent": "reader-5",
+      "duration_s": 27
+    },
+    {
+      "document_id": "alendronik-asit_761683161a003788",
+      "agent": "reader-5",
+      "duration_s": 19
+    }
+  ],
+  "agents": [
+    {
+      "agent": "reader-1",
+      "wall_s": 130.7,
+      "tokens": 123369,
+      "documents": 5,
+      "round": "ilk"
+    },
+    {
+      "agent": "reader-2",
+      "wall_s": 141.6,
+      "tokens": 113239,
+      "documents": 5,
+      "round": "ilk"
+    },
+    {
+      "agent": "reader-3",
+      "wall_s": 146.5,
+      "tokens": 114399,
+      "documents": 5,
+      "round": "ilk"
+    },
+    {
+      "agent": "reader-4",
+      "wall_s": 237.2,
+      "tokens": 166557,
+      "documents": 5,
+      "round": "ilk"
+    },
+    {
+      "agent": "reader-5",
+      "wall_s": 181.0,
+      "tokens": 131720,
+      "documents": 5,
+      "round": "ilk"
+    },
+    {
+      "agent": "reader-1",
+      "round": "uyum (K133)",
+      "wall_s": 18.9,
+      "tokens": 3405,
+      "edit_s": 10,
+      "documents": 5
+    },
+    {
+      "agent": "reader-2",
+      "round": "uyum (K133)",
+      "wall_s": 30.6,
+      "tokens": 8833,
+      "edit_s": 9,
+      "documents": 5
+    },
+    {
+      "agent": "reader-3",
+      "round": "uyum (K133)",
+      "wall_s": 22.8,
+      "tokens": 5417,
+      "edit_s": 20,
+      "documents": 5
+    },
+    {
+      "agent": "reader-4",
+      "round": "uyum (K133)",
+      "wall_s": 66.5,
+      "tokens": 15212,
+      "edit_s": 55,
+      "documents": 5
+    },
+    {
+      "agent": "reader-5",
+      "round": "uyum (K133)",
+      "wall_s": 32.2,
+      "tokens": 8330,
+      "edit_s": 90,
+      "documents": 5
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "§4.2 s.2 böbrek yetmezliğinde 'dikkatli olunmalıdır', doz 'en düşük düzeyde tutulmalı'; §4.4 s.6 'ileri böbrek yetmezliği ... kullanımı önerilmez' sayısız sözel eşik: bant yazılmadı. Yalnız §4.3'teki GFR <30 kontrendikasyonu bant yapıldı (ölçü: 'glomerular filtrasyon', mL/dak)."
+ },
+ {
+  "field": "bands[0]",
+  "rule_no": 10,
+  "note": "§4.3 'şiddetli böbrek yetmezliğinde (glomerular filtrasyon <30 mL/dak.)' madde işareti listesinde diğer koşullarla (karaciğer, kalp yetmezliği) birlikte; GFR olarak okundu, koşulsuz kontrendikasyon sayıldı."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 9,
+  "note": "Önerilen doz 1200-1800 mg/gün, idame 600-1200, üst sınır 'bölünmüş dozlar halinde verilen 2400 mg'ı geçmemelidir' (s.1); 2400 yazıldı. Jüvenil romatoid artrit için 40 mg/kg ayrı (yazılmadı)."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 10,
+  "note": "Trimesterlere bağlı: 1.-2. trimesterde 'kesin olarak gerekli olmadıkça verilmemelidir' (WARN eşdeğeri, s.12), 3. trimesterde kontrendike (s.2, s.12). Tek alan olduğu için ağır olan CONTRAINDICATED yazıldı; koşullu kontrendikasyon, karar koordinatöre ait."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "Bölüm 10 (KÜB'ün yenilenme tarihi) boş, ruhsat yenileme tarihi boş; yalnız ilk ruhsat 24/11/2021 var; null bırakıldı."
+ },
+ {
+  "field": "hypersensitivity",
+  "rule_no": 0,
+  "note": "Etkin maddeye (ibuprofen) aşırı duyarlılık etkenin kendisi olduğundan yazılmadı; çapraz reaksiyon maddesi aspirin ve diğer NSAİİ yazıldı (s.3). Anlam: 'astım, rinit, ürtiker gibi semptomların geliştiği hastalarda' koşullu."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 0,
+  "note": "'kombine edilmemelidir' -> CONTRAINDICATED (birlikte kullanılmamalı eşlemesi); belge cümlesi 'aşağıya bakınız' ile devam ediyor."
+ },
+ {
+  "field": "interactions[5]",
+  "rule_no": 0,
+  "note": "§4.5 başlığı 'aşağıdaki ajanlar ile kullanılması durumunda doz ayarlaması gerekebilir' altında diüretik/antihipertansif; cümle yalnız 'etkisini azaltabilir', WARN yazıldı."
+ },
+ {
+  "field": "interactions[14]",
+  "rule_no": 0,
+  "note": "Takrolimus alıntısı sayfa sonundaki kısmı kapsıyor; cümle s.11 başında."
+ },
+ {
+  "field": "lab",
+  "rule_no": 0,
+  "note": "ALT/AST artışları (s.6-7, 'normalin üst sınırının yaklaşık üç katı') advers etki bildirimi, kısıt değil; lab yazılmadı."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "'kaçınılmalıdır'/'önlenmelidir' K133 ile WARN: varfarin, yüksek doz metotreksat, diğer NSAİİ'ler ve COX-2 inhibitörleri eklendi. Dikumarol alıntısı §4.5 başlık cümlesi ile ilk satırı birleştirir (s.8). Ginkgo biloba bitkisel, kapsam dışı."
+ }
+]

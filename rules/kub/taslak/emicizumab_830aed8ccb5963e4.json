@@ -1,0 +1,60 @@
+{
+  "active_ingredient": "emicizumab",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "aPCC",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "rFVIIa",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "FVIII",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "indication": [
+    "hemofili A"
+  ],
+  "condition": null,
+  "source": "KÜB §4.6, s.9",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 9,
+      "quote": "HEMLIBRA, gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Klinik deneyim, emicizumab ve aPCC arasında bir ilaç etkileşimi olduğuna işaret etmektedir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Klinik öncesi deneylere dayalı olarak, emicizumab ile rFVIIa veya FVIII için bir hiperkoagülabilite olasılığı mevcuttur."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Klinik öncesi deneylere dayalı olarak, emicizumab ile rFVIIa veya FVIII için bir hiperkoagülabilite olasılığı mevcuttur."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "HEMLIBRA, faktör VIII inhibitörlü ya da inhibitörsüz hemofili A (konjenital faktör VIII eksikliği) hastalarında rutin profilakside endikedir."
+    }
+  }
+}

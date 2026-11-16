@@ -1,0 +1,121 @@
+{
+  "active_ingredient": "venlafaksine",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": 10,
+      "upper": 71,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Major depresyon",
+    "Major depresyonun nüksünün ve yeni episodların engellenmesi",
+    "Yaygın anksiyete bozukluğu (YAB)",
+    "Sosyal fobi",
+    "Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "MAOI (monoamin oksidaz inhibitörleri)",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "SSRI",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "SNRI",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "triptanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "serotonin öncülleri (triptofan ürünleri)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "haloperidol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Glomerüler filtrasyon hızı 10-70 ml/dakika olan hastalarda venlafaksinin toplam günlük dozu % 25-50 oranında azaltılmalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Glomerüler filtrasyon hızı 10-70 ml/dakika olan hastalarda venlafaksinin toplam günlük dozu % 25-50 oranında azaltılmalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Major depresyonun tedavisinde, - Major depresyonun nüksünün ve yeni episodların engellenmesinde, - Yaygın anksiyete bozukluğu (YAB) tedavisinde, - Sosyal fobi tedavisinde, - Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "Venlafaksin sadece potansiyel yararı risklerinden fazla ise gebe kadınlara verilmelidir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Venlafaksinin MAOI ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "venlafaksin merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar ile birlikte kullanıldığında dikkatli olunması tavsiye edilmektedir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Venlafaksinin serotonin öncülleri (triptofan ürünleri gibi) ile birlikte kullanılması tavsiye edilmemektedir"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Venlafaksinin haloperidol ile birlikte kullanımının, serum ilaç düzeylerinde yükselme ve laboratuvar değerlerinde değişiklikler gibi etkileşimlere neden olduğu bildirilmiştir."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "active_ingredient": "risdiplam",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "MATE1 ve MATE2-K aracılığıyla elimine edilen tıbbi ürünler (metformin gibi)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    }
+  ],
+  "indication": [
+    "5q spinal müsküler atrofi (SMA)"
+  ],
+  "condition": null,
+  "source": "KÜB §4.5, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "EVRYSDI’nin gebe kadınlarda ve doğum kontrol yöntemi kullanmayan gebelik potansiyeli olan kadınlarda kullanımı önerilmez"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "EVRYSDI, klinik olarak SMA Tip 1, Tip 2 veya Tip 3 veya 1-4 arası SMN2 kopya sayısı olan, hastalarda 5q spinal müsküler atrofi (SMA) tedavisi için endikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "İn vitro veriler ışığında, risdiplam MATE1 veya MATE2-K aracılığıyla elimine edilen metformin gibi tıbbi ürünlerin plazma konsantrasyonlarını arttırabilir. Başka bir ilaçla birlikte uygulanması mecbursa, ilaca bağlı toksisiteler izlenmeli ve gerekli durumda birlikte uygulanan tıbbi ürünün dozunun azaltılması dikkate alınmalıdır."
+    }
+  }
+}
