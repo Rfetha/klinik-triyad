@@ -18,7 +18,7 @@ from rxlab.contracts.ozarda import OzardaTest
 from rxlab.contracts.reading import Reading
 from rxlab.contracts.tool_output import Conflict, Finding, LabFlag
 from rxlab.parsers.icd import icd_covers
-from rxlab.text import normalize_name, normalize_unit
+from rxlab.text import normalize_icd10, normalize_name, normalize_unit
 from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.invariance import RenalRanges
 from rxlab.tools.lab_engine import creatinine_mg_dl
@@ -289,22 +289,11 @@ _COVERS, _NOT_COVERS = "kapsar", "kapsamaz"  # bilinmeyen tanının iki temsilci
 
 
 _ICD_FORMAT = re.compile(r"[A-Z]\d{2}(\.\d{1,2})?")
-_DOTLESS_ICD = re.compile(r"([A-Z]\d{2})(\d+)")
-
-
-def _icd_normalize(raw: str) -> str:
-    """Büyük harf; noktasız "E119" 3. karakterden sonra noktalanır (K66). Geçersizse olduğu gibi döner."""
-    code = raw.strip().upper()
-    return (
-        _DOTLESS_ICD.sub(r"\1.\2", code, count=1)
-        if _DOTLESS_ICD.fullmatch(code)
-        else code
-    )
 
 
 def valid_icd_codes(reading: Reading) -> list[str]:
     """K66 normalleştirmesinden sonra geçerli biçimde olan tanı kodları; geçersizler atlanır."""
-    codes = (_icd_normalize(raw) for raw in reading.diagnosis_icd10)
+    codes = (normalize_icd10(raw) for raw in reading.diagnosis_icd10)
     return [c for c in codes if _ICD_FORMAT.fullmatch(c)]
 
 
@@ -319,7 +308,7 @@ def _diagnosis_candidates(
     """
     if reading.diagnosis_icd10:
         return {
-            f"icd_{i}": [code] if _ICD_FORMAT.fullmatch(code := _icd_normalize(raw)) else [_COVERS, _NOT_COVERS]
+            f"icd_{i}": [code] if _ICD_FORMAT.fullmatch(code := normalize_icd10(raw)) else [_COVERS, _NOT_COVERS]
             for i, raw in enumerate(reading.diagnosis_icd10)
         }  # fmt: skip
     name_code: dict[str, list[str]] = {}

@@ -28,3 +28,16 @@ def normalize_name(text: str) -> str:
 def normalize_unit(unit: str) -> str:
     # Why: Özarda PDF'i Yunanca mu (U+03BC), Reading sözleşmesi mikro işareti (U+00B5) kullanır
     return unit.replace("μ", "µ")
+
+
+_DOTLESS_ICD = re.compile(r"([A-Z]\d{2})(\d+)")
+
+
+def normalize_icd10(raw: str) -> str:
+    """Büyük harf; noktasız "E119" 3. karakterden sonra noktalanır (K66). Geçersizse olduğu gibi döner."""
+    code = raw.strip().upper()
+    return (
+        _DOTLESS_ICD.sub(r"\1.\2", code, count=1)
+        if _DOTLESS_ICD.fullmatch(code)
+        else code
+    )
