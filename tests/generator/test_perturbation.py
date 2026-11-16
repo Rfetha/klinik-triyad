@@ -37,6 +37,103 @@ def _glifor_case(rule_base):
     return ng.Case(text, reading, None)
 
 
+def _full_case(rule_base, **update):
+    base = _glifor_case(rule_base).gold_reading
+    fields = {
+        "diagnosis": ["HT"],
+        "diagnosis_icd10": ["I10"],
+        "creatinine": 1.1,
+        "creatinine_unit": "mg/dL",
+    }
+    fields.update(update)
+    reading = Reading.model_validate(base.model_copy(update=fields).model_dump())
+    text = ng.render_note(reading, ng.NoteStyle.PLAIN, random.Random(1))
+    return ng.Case(text, reading, None)
+
+
+def _first(kind, case, rule_base):
+    resolver = IdentityResolver(rule_base)
+    for seed in range(30):
+        v = pt.make_variant(case, kind, random.Random(seed), rule_base, resolver)
+        if v is not None:
+            return v
+    raise AssertionError(f"{kind} üretilemedi")
+
+
+def test_make_variant_drug_name_changes_name_keeps_ingredient(rule_base):
+    case = _full_case(rule_base)
+    v = _first(pt.VariantKind.DRUG_NAME, case, rule_base)
+    new = v.gold_reading.drugs[0]
+    assert new.name != "Glifor" and new.name in v.note_text
+    assert (new.dose_mg, new.times_per_day) == (1000, 2)
+    r = IdentityResolver(rule_base).resolve(new)
+    assert r.ingredients == ("metformin",)
+
+
+def test_make_variant_format_changes_style(rule_base):
+    case = _full_case(rule_base)
+    v = _first(pt.VariantKind.FORMAT, case, rule_base)
+    assert pt._style_of(v.note_text) is not pt.NoteStyle.PLAIN
+
+
+def test_make_variant_format_to_unitless_drops_units(rule_base):
+    case = _full_case(rule_base)
+    styles = set()
+    for seed in range(40):
+        v = pt.make_variant(case, pt.VariantKind.FORMAT, random.Random(seed), rule_base)
+        styles.add(pt._style_of(v.note_text))
+        if pt._style_of(v.note_text) is pt.NoteStyle.UNITLESS:
+            assert v.gold_reading.creatinine_unit is None
+            assert "mg/dL" not in v.note_text and "mg/dl" not in v.note_text
+    assert pt.NoteStyle.UNITLESS in styles
+
+
+def test_make_variant_format_never_unitless_for_micromolar(rule_base):
+    case = _full_case(rule_base, creatinine=97.0, creatinine_unit="µmol/L")
+    for seed in range(60):
+        v = pt.make_variant(case, pt.VariantKind.FORMAT, random.Random(seed), rule_base)
+        assert pt._style_of(v.note_text) is not pt.NoteStyle.UNITLESS
+        assert v.gold_reading.creatinine_unit == "µmol/L"
+
+
+def test_make_variant_abbreviation_changes_dose_writing_or_diagnosis(rule_base):
+    case = _full_case(rule_base)
+    for seed in range(30):
+        v = pt.make_variant(
+            case, pt.VariantKind.ABBREVIATION, random.Random(seed), rule_base
+        )
+        assert v is not None
+        assert v.gold_reading.diagnosis != case.gold_reading.diagnosis or (
+            pt._drug_part(v.note_text) != pt._drug_part(case.note_text)
+        )
+        assert v.gold_reading.diagnosis_icd10 == ["I10"]
+    diagnoses = {
+        tuple(
+            pt.make_variant(
+                case, pt.VariantKind.ABBREVIATION, random.Random(s), rule_base
+            ).gold_reading.diagnosis
+        )
+        for s in range(30)
+    }
+    assert ("Hipertansiyon",) in diagnoses
+
+
+def test_make_variant_abbreviation_changes_drug_line_without_synonym(rule_base):
+    case = _full_case(rule_base, diagnosis=["Epilepsi"], diagnosis_icd10=["G40"])
+    v = _first(pt.VariantKind.ABBREVIATION, case, rule_base)
+    assert v.gold_reading == case.gold_reading
+    assert pt._drug_part(v.note_text) != pt._drug_part(case.note_text)
+
+
+def test_make_variant_typo_applies_pattern_keeps_values(rule_base):
+    case = _full_case(rule_base)
+    v = _first(pt.VariantKind.TYPO, case, rule_base)
+    assert v.gold_reading == case.gold_reading
+    assert v.note_text != case.note_text
+    assert any(b in v.note_text for _, b in pt._TYPOS)
+    assert "Glifor" in v.note_text and "1,1" in v.note_text.replace(".", ",")
+
+
 def test_glifor_matofin_resolve_to_metformin(rule_base):
     resolver = IdentityResolver(rule_base)
     for name in ("Glifor", "Matofin"):
@@ -102,19 +199,6 @@ def test_variant_cases_returns_fewer_without_silent_repeat(
     )
     got = pt.variant_cases(case, 5, 1, rule_base)
     assert [v.note_text for v in got] == ["tek ek yazım"]
-
-
-def test_variant_cases_unitless_format_gold_drops_units(rule_base):
-    case = _glifor_case(rule_base)
-    base = case.gold_reading.model_copy(
-        update={"creatinine": 1.1, "creatinine_unit": "mg/dL"}
-    )
-    case = ng.Case(case.note_text, base, None)
-    for seed in range(30):
-        for v in pt.variant_cases(case, 6, seed, rule_base):
-            if "kre " in v.note_text:  # birimsiz telegrafik biçim
-                assert v.gold_reading.creatinine_unit is None
-                assert " mg/dL" not in v.note_text
 
 
 def test_typo_never_touches_drug_name(rule_base, cases):

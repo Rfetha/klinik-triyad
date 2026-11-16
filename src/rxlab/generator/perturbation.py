@@ -39,6 +39,11 @@ def _style_of(note_text: str) -> NoteStyle:
     return NoteStyle.PLAIN if note_text.endswith(".") else NoteStyle.UNITLESS
 
 
+def _drug_part(note_text: str) -> str:
+    """Rp/ kısmı; ondalık ayracı farkı yazım değişikliği sayılmaz."""
+    return note_text[note_text.find("Rp/") :].replace(",", ".")
+
+
 def _equivalent_name(
     drug: DrugReading,
     resolver: IdentityResolver,
@@ -90,7 +95,15 @@ def make_variant(
         drugs[i] = drugs[i].model_copy(update={"name": name})
         reading = _updated(reading, drugs=drugs)
     elif kind is VariantKind.FORMAT:
-        style = rng.choice([s for s in NoteStyle if s is not style])
+        # Why: birimsiz değerler mg/dL ölçeğinde okunur; µmol/L değer çevrilmeden birimsiz yazılamaz
+        micromolar = reading.creatinine_unit == "µmol/L"
+        style = rng.choice(
+            [
+                s
+                for s in NoteStyle
+                if s is not style and not (micromolar and s is NoteStyle.UNITLESS)
+            ]
+        )
         if (
             style is NoteStyle.UNITLESS
         ):  # birimsiz biçim birim yazmaz; altın da yazanı yansıtır
@@ -106,7 +119,13 @@ def make_variant(
             diagnosis = [rng.choice([x for x in group if x != d]) if d in group else d
                          for d in reading.diagnosis]  # fmt: skip
             reading = _updated(reading, diagnosis=diagnosis)
-        # öbür kısaltma türü ("2x1" ↔ "günde 2 kez") render_note'un rng'sinden gelir
+        # öbür kısaltma türü ("2x1" ↔ "günde 2 kez"): ilaç satırı yazımı değişene kadar yeniden dök
+        changed = reading != case.gold_reading
+        for _ in range(8):
+            text = render_note(reading, style, rng)
+            if changed or _drug_part(text) != _drug_part(case.note_text):
+                return Case(text, reading, case.hard_case_type)
+        return None
     text = render_note(reading, style, rng)
     if kind is VariantKind.TYPO:
         found = [(a, b) for a, b in _TYPOS if a in text]
