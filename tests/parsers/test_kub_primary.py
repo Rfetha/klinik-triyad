@@ -6,7 +6,7 @@ T, S, TR = p.TextState.TEXT, p.TextState.SCANNED, p.TextState.TRUNCATED
 
 
 TEXTLESS = (46, 23)
-REASONS = {"newer_other_doc": 463, "target": 2199, "target_textless_other_doc": 41}
+REASONS = {"newer_other_doc": 463, "target": 2181, "target_textless_other_doc": 41}
 
 
 def _doc(doc_id, date, state=T, firm=None, target=False, root="R"):
@@ -165,7 +165,7 @@ HEDEF = p.KUB / "hedef.json"
 def test_real_scope_regenerated_counts_and_check_matches_committed(monkeypatch):
     out = p.build_all()
     pr, tl = out["primary"], out["textless"]
-    assert len(pr["roots"]) + len(tl["roots"]) == 1699
+    assert len(pr["roots"]) + len(tl["roots"]) == 1681
     assert len(pr["combinations"]) + len(tl["combinations"]) == 1073
     assert (len(tl["roots"]), len(tl["combinations"])) == TEXTLESS
     assert pr["meta"]["reason_counts"] == REASONS

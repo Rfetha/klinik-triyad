@@ -7,14 +7,15 @@
    "K65",
    "K70",
    "K120",
-   "K124"
+   "K124",
+   "K129"
   ],
   "reason_counts": {
    "newer_other_doc": 463,
-   "target": 2199,
+   "target": 2181,
    "target_textless_other_doc": 41
   },
-  "note": "Kombinasyonda aday havuzu bileşen kümesi grubudur (`group`); satır yine K70 hedefi başınadır. `invalid_root`: K124 listesi."
+  "note": "Kombinasyonda aday havuzu bileşen kümesi grubudur (`group`); satır yine K70 hedefi başınadır. `invalid_root`: K124/K129 listesi. Kombinasyon gruplamasında esterler aynı etken sayılır (K129 (3), K8); ester ve kuvvet farkı 9.5 çıkarımında çelişki olarak izlenir."
  },
  "roots": [
   {
@@ -961,17 +962,6 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "92065f4555f36baa",
-   "invalid_root": false
-  },
-  {
-   "root": "AMOROLFIN",
-   "doc_id": "81d1e6c1d5450e1e",
-   "kub_date": "2025-09-02",
-   "firm": "PHARMA PLANT İLAÇ SAN. VE TİC. A.Ş.",
-   "product": "FUNGİNAİL %5 TIRNAK CİLASI, ÇÖZELTİ",
-   "reason": "target",
-   "candidates": 2,
-   "target_doc_id": "81d1e6c1d5450e1e",
    "invalid_root": false
   },
   {
@@ -2237,7 +2227,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "92ddf2bdf7054246",
-   "invalid_root": false
+   "invalid_root": true
   },
   {
    "root": "BLEOMISIN",
@@ -2666,17 +2656,6 @@
    "reason": "target",
    "candidates": 37,
    "target_doc_id": "8c287dae4d1286cf",
-   "invalid_root": false
-  },
-  {
-   "root": "CINKO PIRITYON",
-   "doc_id": "5a445cd949680eac",
-   "kub_date": "2016-04-08",
-   "firm": "DROGSAN İLAÇLARI SAN. VE TİC. A.Ş.",
-   "product": "ZİNTİON SÜSPANSİYON",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "5a445cd949680eac",
    "invalid_root": false
   },
   {
@@ -3736,7 +3715,7 @@
    "invalid_root": false
   },
   {
-   "root": "DIMETIL",
+   "root": "DIMETIL FUMARAT",
    "doc_id": "60268cb099fe4460",
    "kub_date": "2026-08-28",
    "firm": "ABDİ İBRAHİM İLAÇ SANAYİ VE TİCARET A.Ş.",
@@ -3744,7 +3723,7 @@
    "reason": "target",
    "candidates": 13,
    "target_doc_id": "60268cb099fe4460",
-   "invalid_root": true
+   "invalid_root": false
   },
   {
    "root": "DIPIRIDAMOL",
@@ -6879,7 +6858,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "ab395c50d1a29884",
-   "invalid_root": false
+   "invalid_root": true
   },
   {
    "root": "IDARUBISIN",
@@ -8290,17 +8269,6 @@
    "invalid_root": false
   },
   {
-   "root": "KALSIPOTRIOL",
-   "doc_id": "7f03e05ce6d7084f",
-   "kub_date": "2019-10-25",
-   "firm": "ABDİ İBRAHİM İLAÇ SAN. VE TİC. A.Ş.",
-   "product": "PSORCUTAN 0,05 MG/ML SCALP ÇÖZELTİ",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "7f03e05ce6d7084f",
-   "invalid_root": false
-  },
-  {
    "root": "KALSITRIOL",
    "doc_id": "c53bf4d8f425a90a",
    "kub_date": "2025-11-25",
@@ -8807,17 +8775,6 @@
    "invalid_root": false
   },
   {
-   "root": "KLOBETAZOL 17-PROPIYONAT",
-   "doc_id": "e3f028673eca77f1",
-   "kub_date": "2025-03-19",
-   "firm": "VEFA İLAÇ SAN. VE TİC. A.Ş.",
-   "product": "VEFDERM %0.05 DERIYE UYGULANACAK ÇöZELTI",
-   "reason": "target",
-   "candidates": 2,
-   "target_doc_id": "e3f028673eca77f1",
-   "invalid_root": false
-  },
-  {
    "root": "KLODRONAT",
    "doc_id": "29ad6630079bec0d",
    "kub_date": "2010-07-19",
@@ -9088,8 +9045,8 @@
    "firm": "Argis İlaç San. ve Tic. A.Ş.",
    "product": "D3 TOTAL 200.000 I.U./10 ML ORAL DAMLA, çöZELTI",
    "reason": "newer_other_doc",
-   "candidates": 10,
-   "target_doc_id": "5e7441108619426d",
+   "candidates": 72,
+   "target_doc_id": "ae2568f332b0839a",
    "invalid_root": false
   },
   {
@@ -9102,17 +9059,6 @@
    "candidates": 1,
    "target_doc_id": "bbb1d90038da767b",
    "invalid_root": false
-  },
-  {
-   "root": "KOLEKALSIFEROL VITAMIN D3",
-   "doc_id": "ae2568f332b0839a",
-   "kub_date": "2026-09-29",
-   "firm": "Vefa İlaç San. ve Tic. A.Ş.",
-   "product": "D-COLEFOR 50.000 I.U. YUMUşAK KAPSüL",
-   "reason": "target",
-   "candidates": 33,
-   "target_doc_id": "ae2568f332b0839a",
-   "invalid_root": true
   },
   {
    "root": "KOLESEVELAM",
@@ -9288,7 +9234,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "f8b64b74639e16a3",
-   "invalid_root": false
+   "invalid_root": true
   },
   {
    "root": "KUB ICERIGINE BAKINIZ",
@@ -9299,7 +9245,7 @@
    "reason": "target",
    "candidates": 5,
    "target_doc_id": "228fb53cf4da719c",
-   "invalid_root": false
+   "invalid_root": true
   },
   {
    "root": "KUB ICERIGINE BAKINIZ.",
@@ -9310,7 +9256,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "453bb92a31e183a1",
-   "invalid_root": false
+   "invalid_root": true
   },
   {
    "root": "KUB'E BAKINIZ",
@@ -9321,7 +9267,7 @@
    "reason": "target",
    "candidates": 2,
    "target_doc_id": "7143f7ab41e9d7c2",
-   "invalid_root": false
+   "invalid_root": true
   },
   {
    "root": "KUB.E BAKINIZ",
@@ -9332,7 +9278,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "ff6b17e32f42a143",
-   "invalid_root": false
+   "invalid_root": true
   },
   {
    "root": "KUBE BAKINIZ",
@@ -10864,17 +10810,6 @@
    "invalid_root": false
   },
   {
-   "root": "METILPREDNISOLON ASEPONAT",
-   "doc_id": "a40cfcea61fdead1",
-   "kub_date": "2026-06-23",
-   "firm": "TRİPHARMA İLAÇ SAN. VE TİC A.Ş.",
-   "product": "ECTOPİX S % 0.1 ÇÖZELTİ",
-   "reason": "target",
-   "candidates": 3,
-   "target_doc_id": "a40cfcea61fdead1",
-   "invalid_root": false
-  },
-  {
    "root": "METILPREDNIZOLON",
    "doc_id": "153ebd2484b4778f",
    "kub_date": "2026-04-12",
@@ -11367,17 +11302,6 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "fb3807ea00d7095f",
-   "invalid_root": false
-  },
-  {
-   "root": "MOMETAZON FUROAT",
-   "doc_id": "f44e978e7b7f9707",
-   "kub_date": "2026-09-30",
-   "firm": "KURTSAN İLAÇLARI A.Ş.",
-   "product": "K-MEXADER %0.1 ÇÖZELTİ",
-   "reason": "target",
-   "candidates": 2,
-   "target_doc_id": "f44e978e7b7f9707",
    "invalid_root": false
   },
   {
@@ -12093,17 +12017,6 @@
    "reason": "target",
    "candidates": 6,
    "target_doc_id": "40cdf1e80edd8a52",
-   "invalid_root": false
-  },
-  {
-   "root": "OKSIMETAZOLIN",
-   "doc_id": "8d3c85311f86d30e",
-   "kub_date": "2025-05-09",
-   "firm": "PALMER İLAÇ TİCARET A.Ş.",
-   "product": "İLIADIN MERCK %0,025 DAMLA, ÇÖZELTİ",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "8d3c85311f86d30e",
    "invalid_root": false
   },
   {
@@ -13416,17 +13329,6 @@
    "invalid_root": false
   },
   {
-   "root": "POLIVINILPROLIDON IYOT",
-   "doc_id": "b213b854de9cd541",
-   "kub_date": "2023-05-25",
-   "firm": "TOPRAK İLAÇ VE KİMYEVİ MAD. SAN VE TİC. A.Ş.",
-   "product": "İODEKS %10 SOLÜSYON",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "b213b854de9cd541",
-   "invalid_root": false
-  },
-  {
    "root": "POMALIDOMID",
    "doc_id": "48ce3ce5a4bf684e",
    "kub_date": "2025-10-16",
@@ -14076,17 +13978,6 @@
    "invalid_root": false
   },
   {
-   "root": "RETINOIK ASIT A VITAMINI",
-   "doc_id": "f57a455859af7a31",
-   "kub_date": "2020-05-05",
-   "firm": "Hüsnü Arsan İlaçları A.Ş.",
-   "product": "AKNEVİT SOLÜSYON",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "f57a455859af7a31",
-   "invalid_root": false
-  },
-  {
    "root": "RETINOL PALMITAT VITAMIN A",
    "doc_id": "f68cd2998dfe4755",
    "kub_date": "2015-01-07",
@@ -14095,17 +13986,6 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "f68cd2998dfe4755",
-   "invalid_root": false
-  },
-  {
-   "root": "RHUBARB KOKU EKSTRESI",
-   "doc_id": "2c3627c997bc2ff6",
-   "kub_date": "2026-02-07",
-   "firm": "İNSİA İLAÇ SAN. VE TİC. A.Ş.",
-   "product": "PIRALDYNE 10 MG+50 MG/1 ML ORAL MUKOZAYA UYGULANACAK ÇöZELTI",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "2c3627c997bc2ff6",
    "invalid_root": false
   },
   {
@@ -15184,17 +15064,6 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "d8ced0572ac4bbfa",
-   "invalid_root": false
-  },
-  {
-   "root": "SERTAKONAZOL",
-   "doc_id": "862a2aad51febc93",
-   "kub_date": "2022-10-06",
-   "firm": "ADEKA İLAÇ SAN. VE TİC. A.Ş.",
-   "product": "ZALAIN %2 ÇÖZELTI",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "862a2aad51febc93",
    "invalid_root": false
   },
   {
@@ -16727,17 +16596,6 @@
    "invalid_root": false
   },
   {
-   "root": "TIOKONAZOL",
-   "doc_id": "ac766fe96f13326a",
-   "kub_date": "2023-03-23",
-   "firm": "AVİXA İLAÇ SAN. VE TİC. LTD. ŞTİ.",
-   "product": "DERMO-REST %28 TIRNAK ÇÖZELTİSİ",
-   "reason": "target",
-   "candidates": 3,
-   "target_doc_id": "ac766fe96f13326a",
-   "invalid_root": false
-  },
-  {
    "root": "TIROFIBAN",
    "doc_id": "979f073db518dcf9",
    "kub_date": "2023-11-24",
@@ -16900,17 +16758,6 @@
    "reason": "newer_other_doc",
    "candidates": 13,
    "target_doc_id": "6b6dbd476ff52e28",
-   "invalid_root": false
-  },
-  {
-   "root": "TOLNAFTAT",
-   "doc_id": "7c6dd29d3c920ce9",
-   "kub_date": "2026-02-21",
-   "firm": "ADEKA İLAÇ SANAYİ VE TİCARET A.Ş.",
-   "product": "MIKODERM %1 ÇöZELTI",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "7c6dd29d3c920ce9",
    "invalid_root": false
   },
   {
@@ -17365,17 +17212,6 @@
    "invalid_root": false
   },
   {
-   "root": "URE",
-   "doc_id": "083820d66f7e7816",
-   "kub_date": "2026-09-05",
-   "firm": "ORBİS PHARMA İLAÇ VE KİMYA KOZMETİK MEDİKAL SAN. TİC. LTD. ŞTİ.",
-   "product": "ELSPAR HYDRO %10 DERİYE UYGULANACAK EMÜLSİYON",
-   "reason": "target",
-   "candidates": 12,
-   "target_doc_id": "083820d66f7e7816",
-   "invalid_root": true
-  },
-  {
    "root": "UROFOLLITROPIN",
    "doc_id": "c5c958c76d64b678",
    "kub_date": "2018-08-29",
@@ -17827,17 +17663,6 @@
    "invalid_root": false
   },
   {
-   "root": "VITAMIN D3",
-   "doc_id": "d2e506f6670fc22b",
-   "kub_date": "2025-12-29",
-   "firm": "Vefa İlaç San. ve Tic. A.Ş.",
-   "product": "D-COLEFOR 4.000 IU YUMUşAK KAPSüL",
-   "reason": "target",
-   "candidates": 16,
-   "target_doc_id": "d2e506f6670fc22b",
-   "invalid_root": true
-  },
-  {
    "root": "VITAMIN D3 GENISTEIN",
    "doc_id": "ced319679a8d87e9",
    "kub_date": "2020-05-22",
@@ -17847,17 +17672,6 @@
    "candidates": 1,
    "target_doc_id": "ced319679a8d87e9",
    "invalid_root": false
-  },
-  {
-   "root": "VITAMIN D3 KOLEKALSIFEROL",
-   "doc_id": "20d8b37bc74ebc7f",
-   "kub_date": "2025-10-27",
-   "firm": "WORLD MEDICINE İLAÇ SAN. VE TİC. A.Ş.",
-   "product": "COLEDAN-D3 150.000 I.U./10 ML ORAL DAMLA,ÇÖZELTİ(ÜRETİM YERİ: ÇERKEZKÖY/TEKİRDAĞ)",
-   "reason": "target",
-   "candidates": 20,
-   "target_doc_id": "20d8b37bc74ebc7f",
-   "invalid_root": true
   },
   {
    "root": "VITAMIN E",
@@ -18022,17 +17836,6 @@
    "reason": "target",
    "candidates": 6,
    "target_doc_id": "0e40a6a32886fe64",
-   "invalid_root": false
-  },
-  {
-   "root": "ZINK PIRITION",
-   "doc_id": "1aec7bdbcd62c256",
-   "kub_date": "2021-12-25",
-   "firm": "BERKO İLAÇ VE KİMYA SAN. A.Ş.",
-   "product": "ZETİON %2 SÜSPANSİYON",
-   "reason": "target",
-   "candidates": 1,
-   "target_doc_id": "1aec7bdbcd62c256",
    "invalid_root": false
   },
   {
@@ -18775,7 +18578,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "7d88a1cdc10ad705",
-   "invalid_root": false,
+   "invalid_root": true,
    "group": "AMINOASITLER KUB + APOS + E BAKINIZ"
   },
   {
@@ -19951,7 +19754,7 @@
    "reason": "target",
    "candidates": 5,
    "target_doc_id": "36a4d8879f4646a0",
-   "invalid_root": false,
+   "invalid_root": true,
    "group": "APOS + BIRDEN COK ETKIN MADDE ICERDIGINDEN KUB + E BAKINIZ"
   },
   {
@@ -22675,7 +22478,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "887b89d1ae65be88",
-   "invalid_root": false,
+   "invalid_root": true,
    "group": "5 MG TOPLAM RUSKOGENINLERE EKSTRAKSIYON YONTEMI + 5:1 ICERIR. + ELDE EDILEN RUSKOGENIN + HER BIR KAPSUL ETKIN MADDE OLARAK 4 + NEORUSKOGENIN KARISIMI ESDEGER 225 MG TAVSAN MEMESI KOK + RIZOMU RUSCI RADIX ET RHIZOMA KURU EKSTRESI DER: 5-8"
   },
   {
@@ -23681,7 +23484,7 @@
    "firm": "BERAT BERAN İLAÇ SAN. VE TİC. LTD. ŞTİ",
    "product": "POROKS-D3 1000 MG/880 IU EFERVESAN GRANüL İçEREN SAşE",
    "reason": "target",
-   "candidates": 5,
+   "candidates": 6,
    "target_doc_id": "5260a6b78ccc08a1",
    "invalid_root": false,
    "group": "KALSIYUM KARBONAT + VITAMIN D3"
@@ -23741,7 +23544,7 @@
    "firm": "ITF İLAÇ SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
    "product": "ZENTIUS D  600 MG/400 I.U. ÇIĞNEME TABLETI",
    "reason": "newer_other_doc",
-   "candidates": 7,
+   "candidates": 10,
    "target_doc_id": "024ee47717beb43a",
    "invalid_root": false,
    "group": "KALSIYUM KARBONAT + KOLEKALSIFEROL"
@@ -23777,7 +23580,7 @@
    "firm": "BERAT BERAN İLAÇ SAN. VE TİC. LTD. ŞTİ",
    "product": "POROKS-D3 1000 MG/880 IU EFERVESAN GRANüL İçEREN SAşE",
    "reason": "target_textless_other_doc",
-   "candidates": 5,
+   "candidates": 6,
    "target_doc_id": "fa61c0d8805d7f60",
    "invalid_root": false,
    "group": "KALSIYUM KARBONAT + VITAMIN D3"
@@ -23813,7 +23616,7 @@
    "firm": "ITF İLAÇ SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
    "product": "ZENTIUS D  600 MG/400 I.U. ÇIĞNEME TABLETI",
    "reason": "target",
-   "candidates": 7,
+   "candidates": 10,
    "target_doc_id": "3425ab2648f1312c",
    "invalid_root": false,
    "group": "KALSIYUM KARBONAT + KOLEKALSIFEROL"
@@ -23861,7 +23664,7 @@
    "firm": "BERAT BERAN İLAÇ SAN. VE TİC. LTD. ŞTİ",
    "product": "POROKS-D3 1000 MG/880 IU EFERVESAN GRANüL İçEREN SAşE",
    "reason": "newer_other_doc",
-   "candidates": 5,
+   "candidates": 6,
    "target_doc_id": "6fca188972e6cc07",
    "invalid_root": false,
    "group": "KALSIYUM KARBONAT + VITAMIN D3"
@@ -23897,7 +23700,7 @@
    "firm": "ITF İLAÇ SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
    "product": "ZENTIUS D  600 MG/400 I.U. ÇIĞNEME TABLETI",
    "reason": "newer_other_doc",
-   "candidates": 7,
+   "candidates": 10,
    "target_doc_id": "d1e9fbcaf3ace2ad",
    "invalid_root": false,
    "group": "KALSIYUM KARBONAT + KOLEKALSIFEROL"
@@ -24331,7 +24134,7 @@
    "reason": "target",
    "candidates": 8,
    "target_doc_id": "1552c3f1eabea218",
-   "invalid_root": false,
+   "invalid_root": true,
    "group": "APOS + E BAKINIZ + KUB"
   },
   {
@@ -24343,7 +24146,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "150d9693584ea21a",
-   "invalid_root": false,
+   "invalid_root": true,
    "group": "APOS + E BAKINIZ. + KUB"
   },
   {
@@ -24355,7 +24158,7 @@
    "reason": "target",
    "candidates": 1,
    "target_doc_id": "144a08a511d0f5a0",
-   "invalid_root": false,
+   "invalid_root": true,
    "group": "APOS + KUBE BAKINIZ"
   },
   {
