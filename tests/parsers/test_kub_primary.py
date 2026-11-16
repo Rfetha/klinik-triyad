@@ -5,6 +5,10 @@ from rxlab.parsers import kub_primary as p
 T, S, TR = p.TextState.TEXT, p.TextState.SCANNED, p.TextState.TRUNCATED
 
 
+TEXTLESS = (46, 23)
+REASONS = {"newer_other_doc": 463, "target": 2199, "target_textless_other_doc": 41}
+
+
 def _doc(doc_id, date, state=T, firm=None, target=False, root="R"):
     return p.Doc(
         root, doc_id, firm or f"firm-{doc_id}", f"prod-{doc_id}", date, state, target
@@ -113,15 +117,56 @@ def test_main_check_detects_drift_and_accepts_identical(tmp_path, monkeypatch):
     assert p.main(["x"]) == 2
 
 
+def test_combination_group_ignores_order_separator_and_salt_words():
+    g = p.combination_group
+    assert g("AMOKSISILIN + KLAVULANIK ASIT") == g("KLAVULANIK ASIT/AMOKSISILIN")
+    assert g("AMPISILIN SODYUM + SULBAKTAM SODYUM") == g("SULBAKTAM, AMPISILIN")
+    assert g("A + B") != g("A + C")
+
+
+def test_build_files_group_rescues_textless_target_from_other_spelling():
+    docs = [
+        p.Doc("A + B", "t", "F1", "pt", "2020-01-01", S, True, group="G"),
+        p.Doc("A, B", "x", "F2", "px", "2019-01-01", T, True, group="G"),
+        p.Doc("B/A", "y", "F3", "py", "2021-01-01", T, False, group="G"),
+    ]
+    out = p.build_files(docs, combinations={"A + B", "A, B"})
+    rows = {r["combination"]: r for r in out["primary"]["combinations"]}
+    assert set(rows) == {"A + B", "A, B"} and out["textless"]["count"] == 0
+    assert rows["A + B"]["doc_id"] == "y"
+    assert rows["A + B"]["reason"] == "target_textless_other_doc"
+    assert rows["A, B"]["reason"] == "newer_other_doc"
+    assert len(out["conflicts"]["combinations"]) == 1  # grup başına tek satır
+
+
+def test_build_files_flags_invalid_root_and_keeps_it_out_of_conflicts():
+    docs = [
+        _doc("a", "2020-01-01", firm="F1", target=True, root="KUBE BAKINIZ"),
+        _doc("b", "2021-01-01", firm="F2", root="KUBE BAKINIZ"),
+        _doc("c", "2020-01-01", target=True, root="ASPIRIN"),
+    ]
+    out = p.build_files(docs, combinations=set())
+    flags = {r["root"]: r["invalid_root"] for r in out["primary"]["roots"]}
+    assert flags == {"ASPIRIN": False, "KUBE BAKINIZ": True}
+    assert out["conflicts"]["roots"] == []
+
+
+def test_build_files_two_undated_candidates_tie_by_target_then_doc_id():
+    docs = [_doc("b", None), _doc("a", None, target=True)]
+    assert p.choose_primary(docs).doc_id == "a"
+
+
 HEDEF = p.KUB / "hedef.json"
 
 
 @pytest.mark.skipif(
     not HEDEF.exists(), reason="sources/kub/hedef.json yok (sources/ git dışı)"
 )
-def test_real_scope_regenerated_counts():
+def test_real_scope_regenerated_counts_and_check_matches_committed(monkeypatch):
     out = p.build_all()
     pr, tl = out["primary"], out["textless"]
     assert len(pr["roots"]) + len(tl["roots"]) == 1699
     assert len(pr["combinations"]) + len(tl["combinations"]) == 1073
-    assert len(tl["roots"]) + len(tl["combinations"]) == tl["count"]
+    assert (len(tl["roots"]), len(tl["combinations"])) == TEXTLESS
+    assert pr["meta"]["reason_counts"] == REASONS
+    assert p.main(["x", "check"]) == 0

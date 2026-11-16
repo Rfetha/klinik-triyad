@@ -6,10 +6,11 @@ yazar, `check` yeniden üretip birebir karşılaştırır. sources/ güvenilmez 
 
 import json
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
 
+from rxlab.parsers.kub_scope import INVALID_ROOTS
 from rxlab.parsers.kub_targets import COMBINATION, normalize, path, root
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -43,6 +44,9 @@ class Doc:
     kub_date: str | None
     state: TextState
     is_target: bool
+    group: str | None = (
+        None  # kombinasyonda yazım varyantlarını birleştiren anahtar; yoksa root
+    )
 
 
 @dataclass(frozen=True)
@@ -96,43 +100,67 @@ def choose_primary(docs):
     )
 
 
-def _rows(items, combinations, build):
+def combination_group(name):
+    """Kombinasyonun bileşen kümesi: ayırıcıya göre böl, tuz sözcüklerini `root` ile at, sırala."""
+    parts = (root(normalize(c)) for c in COMBINATION.split(normalize(name)))
+    return " + ".join(sorted(p for p in parts if p))
+
+
+def _split(rows, combinations):
     """Kök ve kombinasyon bölümlerini ayırır; kombinasyon satırında anahtar adı `combination`."""
     out = {"roots": [], "combinations": []}
-    for item in sorted(items, key=lambda i: i.root):
-        row = build(item)
-        if item.root in combinations:
+    for row in sorted(rows, key=lambda r: r["root"]):
+        if row["root"] in combinations:
             out["combinations"].append({"combination": row.pop("root"), **row})
         else:
             out["roots"].append(row)
     return out
 
 
-def _primary_row(p):
-    return {**p.__dict__, "reason": p.reason.value}
-
-
-def _textless_row(t):
-    return {"root": t.root, "reason": t.reason.value, "doc_ids": list(t.doc_ids)}
-
-
 def build_files(docs, combinations, meta=None):
-    by_root = {}
+    by_group = {}
     for d in docs:
-        by_root.setdefault(d.root, []).append(d)
-    chosen = [choose_primary(v) for v in by_root.values()]
-    primaries = [c for c in chosen if isinstance(c, Primary)]
-    textless = [c for c in chosen if isinstance(c, Textless)]
-    conflicts = []
-    for pr in sorted(primaries, key=lambda c: c.root):
-        texts = sorted(
-            (d for d in by_root[pr.root] if d.state is TextState.TEXT), key=_order
-        )
-        if len({d.firm for d in texts}) > 1:
-            conflicts.append(
+        by_group.setdefault(d.group or d.root, []).append(d)
+    primary_rows, textless_rows, conflict_rows, reasons = [], [], [], {}
+    for group, pool in sorted(by_group.items()):
+        targets = sorted((d for d in pool if d.is_target), key=lambda d: d.root)
+        chosen = [
+            choose_primary(
+                [replace(d, root=t.root, is_target=d.doc_id == t.doc_id) for d in pool]
+            )
+            for t in targets
+        ]
+        for c in chosen:
+            if isinstance(c, Textless):
+                textless_rows.append(
+                    {
+                        "root": c.root,
+                        "reason": c.reason.value,
+                        "doc_ids": list(c.doc_ids),
+                    }
+                )
+                continue
+            reasons[c.reason.value] = reasons.get(c.reason.value, 0) + 1
+            primary_rows.append(
                 {
-                    "root": pr.root,
-                    "primary_doc_id": pr.doc_id,
+                    **c.__dict__,
+                    "reason": c.reason.value,
+                    "invalid_root": c.root in INVALID_ROOTS,
+                    **({"group": group} if c.root in combinations else {}),
+                }
+            )
+        texts = sorted((d for d in pool if d.state is TextState.TEXT), key=_order)
+        first = next((c for c in chosen if isinstance(c, Primary)), None)
+        if (
+            first
+            and not any(t.root in INVALID_ROOTS for t in targets)
+            and len({d.firm for d in texts}) > 1
+        ):
+            conflict_rows.append(
+                {
+                    "root": first.root,
+                    "targets": [t.root for t in targets],
+                    "primary_doc_id": first.doc_id,
                     "candidates": [
                         {"doc_id": d.doc_id, "firm": d.firm, "kub_date": d.kub_date}
                         for d in sorted(texts, key=lambda d: d.doc_id)
@@ -143,42 +171,33 @@ def build_files(docs, combinations, meta=None):
     meta = {
         **(meta or {}),
         "date": DATE,
-        "decisions": ["K8", "K70", "K120"],
+        "decisions": ["K8", "K65", "K70", "K120", "K124"],
     }
-    textless_rows = _rows(textless, combinations, _textless_row)
-    conflict_rows = _rows(
-        [_Keyed(c["root"], c) for c in conflicts], combinations, lambda k: dict(k.row)
-    )
-    reasons = {}
-    for pr in primaries:
-        reasons[pr.reason.value] = reasons.get(pr.reason.value, 0) + 1
     return {
         "primary": {
-            "meta": {**meta, "reason_counts": dict(sorted(reasons.items()))},
-            **_rows(primaries, combinations, _primary_row),
+            "meta": {
+                **meta,
+                "reason_counts": dict(sorted(reasons.items())),
+                "note": "Kombinasyonda aday havuzu bileşen kümesi grubudur (`group`); satır yine K70 hedefi başınadır. `invalid_root`: K124 listesi.",
+            },
+            **_split(primary_rows, combinations),
         },
         "textless": {
             "meta": {
                 **meta,
                 "note": "DEVRET (K120): metinli aday yok; OCR yapılmaz.",
             },
-            "count": len(textless),
-            **textless_rows,
+            "count": len(textless_rows),
+            **_split(textless_rows, combinations),
         },
         "conflicts": {
             "meta": {
                 **meta,
-                "note": "İskelet: metinli birden çok firma KÜB'ü olan kökler. `differences` kural çıkarımından (9.5) sonra doldurulur.",
+                "note": "İskelet: metinli birden çok firma KÜB'ü olan kök/gruplar (kombinasyonda grup başına tek satır, `targets` K70 yazımları). `differences` kural çıkarımından (9.5) sonra doldurulur. invalid_root kökler girmez.",
             },
-            **conflict_rows,
+            **_split(conflict_rows, combinations),
         },
     }
-
-
-@dataclass(frozen=True)
-class _Keyed:
-    root: str
-    row: dict
 
 
 def _load(name):
@@ -210,8 +229,8 @@ def load_docs():
     hedef = _load("hedef.json")
     target_ids = {r["doc_id"] for r in hedef["root"] + hedef["combination"]}
     states = _text_states()
-    scope_keys = {
-        r.get("root") or r["combination"] for r in hedef["root"] + hedef["combination"]
+    scope_groups = {r["root"] for r in hedef["root"]} | {
+        combination_group(r["combination"]) for r in hedef["combination"]
     }
     docs, combinations, seen = [], set(), set()
     sources = [
@@ -230,9 +249,10 @@ def load_docs():
         seen.add(r["doc_id"])
         is_combination = bool(COMBINATION.search(ai))
         # Why: hedef_tum'daki `root` alanı kub_targets.root ile uyumsuz; yalnız hedef, güncel ve elle satırlarının anahtarı güvenilir.
-        trusted = r.get("combination") or r.get("root") if "route" in r else None
+        trusted = (r.get("combination") or r.get("root")) if "route" in r else None
         key = trusted or (ai if is_combination else root(ai))
-        if key not in scope_keys:
+        group = combination_group(key) if is_combination else key
+        if group not in scope_groups:
             continue  # Why: kapsam K70'in 2.772 hedefidir; hedefi olmayan kök (ör. yalnız topikal) alınmaz.
         if is_combination:
             combinations.add(key)
@@ -245,6 +265,7 @@ def load_docs():
                 r["kub_date"],
                 states.get(r["doc_id"], TextState.MISSING),
                 r["doc_id"] in target_ids,
+                group,
             )
         )
     return (
