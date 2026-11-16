@@ -218,6 +218,8 @@ Tez §3.5'teki çok bulgulu örnek kodda şöyledir (gerekçe metni Türkçe kal
 | `ilac_etken_duzeltme_onayli.json`, `ilac_ilaclardb_ham.json`, `ilac_kub_farkli_onayli.json`, `ilac_tutarlilik_denetim.json`, `ilac_kimlik_birlesik.json` | `drug_ingredient_correction_approved.json`, `drug_ilaclardb_raw.json`, `drug_kub_mismatch_approved.json`, `drug_consistency_audit.json`, `data/drug_identity.json` |
 | (yeni, tezde karşılığı yok, K102) | `drug_unsourced_approved.json`, `schemas/drug_unsourced_approved.schema.json` |
 | `kub_fikstur.json`, `sinif_etken_fikstur.json` | `kub_fixture.json`, `drug_class_ingredient_fixture.json` |
+| `uretici/not_uretici.py`, `zor_vaka.py`, `perturbasyon.py`, `etiketleyici.py` (plan) | `generator/note_generator.py`, `generator/hard_case.py`, `generator/perturbation.py`, `generator/labeler.py` (K104) |
+| `data/gercek_dil_kural.md` | `data/real_language_rules.md` (K101) |
 
 Değişmeyenler: `src/rxlab/` paket adı, `ek4a`/`ek4d`/`ek4d_atc`/`ek4e`/`eucast`/`ozarda`/`atc_who` dosya adları, `kub.*` adları, `ckpt/`, `p13.json` (pilot kopyası ve Türkçe lab test adları dahil).
 
@@ -232,6 +234,8 @@ Değişmeyenler: `src/rxlab/` paket adı, `ek4a`/`ek4d`/`ek4d_atc`/`ek4e`/`eucas
 | `mevzuat_bulgusu_mu`, `MEVZUAT_KONTROLLERI` | `is_regulatory_finding`, `REGULATORY_CHECKS` |
 | `KuralTabani`, `KimlikCozucu`, `Cozum` | `RuleBase`, `IdentityResolver`, `Resolution` |
 | `calistir` | `run_checks` |
+| `vaka_uret`, `Vaka` (`not_metni`, `okuma_altin`, `zor_tur`), `UreticiAyari`, `ek_yazimlar`, `etiketle`, `EtiketliVaka` (`karar`, `arac_cikti`, `dusunme_hedefi`) | `generate_case`, `Case` (`note_text`, `gold_reading`, `hard_case_type`), `GeneratorConfig`, `variant_notes` (+ `rule_base`), `label_case`, `LabeledCase` (`decision`, `tool_output`, `think_target`) (K104) |
+| HAS-BLED eksik alan `kan_basinci_sbp`, `alkol` | `systolic_bp`, `alcohol` (K97 kalıntısı, `f12007e`; `inr_ttr`, `creatinine_unit` aynı) |
 | `Sinif` (denetim sınıfı), `KubDurumu`, `AtcDurumu`, `KubFarkliSinif`, `AtcYontemi`, `HataTuru` | `ConsistencyClass`, `KubStatus`, `AtcStatus`, `KubMismatchClass`, `AtcMethod`, `FormatErrorKind` |
 
 ## 9. KÜB hattı: JSON anahtarları, değerler, yerel adlar (K97 katman C-3)
