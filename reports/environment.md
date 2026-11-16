@@ -16,12 +16,12 @@ Notlar:
 
 ## ML yığını (ÇK.4.a, K136)
 
-Sabitleme dosyaları: `pyproject.toml` + `uv.lock` (`uv sync`). Yerel ve Modal L40S aynı kilit dosyasını kullanır. Ortam dosyası tezle birlikte `uv.lock` olarak verilir (R7, P20).
+Sabitleme dosyaları: `pyproject.toml` + `uv.lock` (`uv sync`). Modal L40S'te aynı kilidin çalıştığı henüz doğrulanmadı. Ortam dosyası tezle birlikte `uv.lock` olarak verilir (R7, P20).
 
 | Bileşen | Sürüm |
 |---|---|
 | torch | 2.14.0+cu130 (`download.pytorch.org/whl/cu130`; arch listesi sm_75..sm_120) |
-| torchvision / torchaudio | 0.29.0+cu130 / 2.11.0 (vLLM'in sabitlediği sürümler) |
+| torchvision / torchaudio | 0.29.0 / 2.11.0 (kilit dosyasında PyPI'dan, +cu130 eki yok; vLLM'in sabitlediği sürümler) |
 | transformers | 5.22.2 (vLLM'in `<5.21` kısıtı `override-dependencies` ile geçersiz kılındı) |
 | TRL / vLLM | 1.16.0 / 0.33.0 |
 | Python | 3.12 |
