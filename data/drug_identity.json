@@ -1,7 +1,7 @@
 {
  "meta": {
   "table": "drug_identity",
-  "source": "rules/archive/: drug_ilaclardb_raw.json, drug_ingredient_correction_approved.json, drug_kub_mismatch_approved.json, drug_consistency_audit.json",
+  "source": "rules/archive/: drug_ilaclardb_raw.json, drug_ingredient_correction_approved.json, drug_kub_mismatch_approved.json, drug_consistency_audit.json, drug_unsourced_approved.json",
   "rule_version_date": "2026-10-12",
   "valid_until": null
  },
@@ -9,7 +9,8 @@
   "drug_ilaclardb_raw.json": "2026-10-12",
   "drug_ingredient_correction_approved.json": "2026-11-14",
   "drug_kub_mismatch_approved.json": "2026-11-14",
-  "drug_consistency_audit.json": "2026-11-16"
+  "drug_consistency_audit.json": "2026-11-16",
+  "drug_unsourced_approved.json": "2026-11-16"
  },
  "approval_date": "2026-11-14",
  "products": [

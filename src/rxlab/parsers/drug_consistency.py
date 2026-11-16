@@ -24,6 +24,7 @@ from rxlab.contracts.drug_consistency import (
     ProductResult,
 )
 from rxlab.contracts.drug_correction import DrugCorrection, DrugCorrectionTable
+from rxlab.contracts.drug_unsourced import DrugUnsourcedTable, UnsourcedProduct
 from rxlab.contracts.table_meta import TableMeta
 from rxlab.parsers.titck_match import titck_index, titck_ingredient
 from rxlab.text import normalize_name
@@ -721,6 +722,7 @@ def audit(
     kub: "KubSource | None" = None,
     kub_manual: dict[int, KubMismatchDecision] | None = None,
     correction: dict[int, DrugCorrection] | None = None,
+    marked: dict[int, UnsourcedProduct] | None = None,
 ) -> DrugConsistencyTable:
     names = who["names"]
     index = titck_index(titck_list)
@@ -844,6 +846,11 @@ def audit(
                         kub=kub_evidence,
                     )
                 )
+        if m := (marked or {}).get(u["barcode"]):
+            if u["ingredients"]:
+                raise ValueError(f"etkeni dolu ürün işaretlenemez: {u['barcode']}")
+            drug_class = "not_audited" if m.reason == "unsourced" else "out_of_audit"
+            reason, evidence = m.reason, "none"
         count[drug_class] += 1
         d = (correction or {}).get(u["barcode"])
         products.append(
@@ -945,6 +952,14 @@ if __name__ == "__main__":
             correction_path.read_text(encoding="utf-8")
         ).corrections
     }
+    marked = {
+        x.barcode: x
+        for x in DrugUnsourcedTable.model_validate_json(
+            Path("rules/archive/drug_unsourced_approved.json").read_text(
+                encoding="utf-8"
+            )
+        ).products
+    }
     table = audit(
         json.loads(Path(k).read_text(encoding="utf-8")),
         json.loads(Path(w).read_text(encoding="utf-8")),
@@ -952,6 +967,7 @@ if __name__ == "__main__":
         kub=kub,
         kub_manual=kub_manual,
         correction=correction,
+        marked=marked,
     )
     Path(c).write_text(
         json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",

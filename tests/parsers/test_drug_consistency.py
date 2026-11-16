@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from rxlab.contracts.drug_correction import DrugCorrection
+from rxlab.contracts.drug_unsourced import UnsourcedProduct
 from rxlab.parsers.drug_consistency import (
     LETTER_EQUIVALENTS,
     SYSTEMATIC_SPELLING,
@@ -1110,3 +1111,20 @@ def test_audit_products_carry_raw_and_corrected_audit_separately_same_count():
         "consistent",
     )
     assert (b.raw.consistency_class, b.corrected) == ("consistent", None)
+
+
+def test_audit_marked_products_out_of_audit_or_unsourced_ingredient_filled_rejected():
+    u = lambda b, et: {"barcode": b, "name": "X", "atc": "V06DB", "ingredients": et}
+    marked = {
+        1: UnsourcedProduct(barcode=1, name="X", reason="not_a_drug", rationale="r"),
+        2: UnsourcedProduct(barcode=2, name="X", reason="unsourced", rationale="r"),
+    }
+    t = audit(
+        {"products": [u(1, []), u(2, []), u(3, [])]}, {"names": {}}, [], marked=marked
+    )
+    assert t.counts["out_of_audit"] == 1 and t.counts["not_audited"] == 2
+    assert t.unaudited_reasons == {"unsourced": 1, "no_ingredient": 1}
+    assert [p.barcode for p in t.out_of_audit] == [1]
+    assert t.out_of_audit[0].reason == "not_a_drug"
+    with pytest.raises(ValueError, match="etkeni dolu"):
+        audit({"products": [u(1, ["x"])]}, {"names": {}}, [], marked=marked)

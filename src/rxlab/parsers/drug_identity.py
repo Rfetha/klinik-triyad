@@ -20,6 +20,7 @@ from rxlab.contracts.drug_identity import (
     KubMismatchApproval,
 )
 from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable
+from rxlab.contracts.drug_unsourced import DrugUnsourcedTable
 from rxlab.contracts.table_meta import TableMeta
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -30,6 +31,7 @@ SOURCES = {
     "drug_ingredient_correction_approved.json": DrugCorrectionTable,
     "drug_kub_mismatch_approved.json": KubMismatchManualTable,
     "drug_consistency_audit.json": DrugConsistencyTable,
+    "drug_unsourced_approved.json": DrugUnsourcedTable,
 }
 # Why: iki haneli ve üstü; "K1" (vitamin K1) karar numarası değildir
 _K = re.compile(r"\bK\d{2,}\b(?! emsali)")
@@ -44,6 +46,7 @@ def combine(
     correction: DrugCorrectionTable,
     kub_different: KubMismatchManualTable,
     audit_result: DrugConsistencyTable,
+    unsourced: DrugUnsourcedTable,
 ) -> DrugIdentityTable:
     """Ürün başına bir satır; tablolar birbiriyle tutmuyorsa ValueError."""
     corrections = {d.barcode: d for d in correction.corrections}
@@ -68,6 +71,16 @@ def combine(
             raise ValueError(
                 f"{name} tablosu ham tabloyla tutmuyor: {sorted(missing)[:5]}"
             )
+    raw_by_barcode = {u.barcode: u for u in raw.products}
+    for m in unsourced.products:
+        u = raw_by_barcode.get(m.barcode)
+        if u is None:
+            raise ValueError(f"işaretli ürün ham tabloda yok: {m.barcode}")
+        if u.ingredients or m.barcode in corrections:
+            raise ValueError(f"işaretli ürünün etkeni dolu ya da onaylı: {m.barcode}")
+        raw_audit = audits[m.barcode].raw
+        if raw_audit.reason != m.reason:
+            raise ValueError(f"işaret ile denetim tutmuyor: {m.barcode}")
     products = []
     for u in raw.products:
         d, f, manual_audit = (
@@ -107,6 +120,7 @@ def combine(
             "drug_ingredient_correction_approved.json": correction.meta.rule_version_date,
             "drug_kub_mismatch_approved.json": kub_different.meta.rule_version_date,
             "drug_consistency_audit.json": audit_result.meta.rule_version_date,
+            "drug_unsourced_approved.json": unsourced.meta.rule_version_date,
         },
         approval_date=correction.approval_date,
         products=products,
@@ -114,11 +128,11 @@ def combine(
 
 
 def main() -> None:
-    raw, flat, different, manual_audit = (
+    raw, flat, different, manual_audit, unsourced = (
         m.model_validate_json((ARCHIVE / name).read_bytes())
         for name, m in SOURCES.items()
     )
-    table = combine(raw, flat, different, manual_audit)
+    table = combine(raw, flat, different, manual_audit, unsourced)
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(
         json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",

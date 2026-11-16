@@ -14,6 +14,7 @@ from rxlab.contracts.drug_consistency import DrugConsistencyTable
 from rxlab.contracts.drug_correction import DrugCorrectionTable
 from rxlab.contracts.drug_identity import DrugIdentityTable
 from rxlab.contracts.drug_identity_raw import DrugIdentityRawTable
+from rxlab.contracts.drug_unsourced import DrugUnsourcedTable
 from rxlab.contracts.ek4a import Ek4aTable
 from rxlab.contracts.ek4d import Ek4dTable
 from rxlab.contracts.ek4d_atc import (
@@ -55,6 +56,7 @@ SCHEMAS: dict[str, type[BaseModel]] = {
     "drug_consistency_audit": DrugConsistencyTable,
     "drug_class_ingredients": DrugClassIngredientTable,
     "drug_ingredient_correction_approved": DrugCorrectionTable,
+    "drug_unsourced_approved": DrugUnsourcedTable,
 }
 
 

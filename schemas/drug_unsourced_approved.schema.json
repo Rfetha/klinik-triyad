@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "TableMeta": {
+      "additionalProperties": false,
+      "description": "rule_version_date geçerliliğin başlangıcıdır; güncel tabloda valid_until None (K52).",
+      "properties": {
+        "table": {
+          "title": "Table",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "rule_version_date": {
+          "format": "date",
+          "title": "Rule Version Date",
+          "type": "string"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "table",
+        "source",
+        "rule_version_date",
+        "valid_until"
+      ],
+      "title": "TableMeta",
+      "type": "object"
+    },
+    "UnsourcedProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "barcode": {
+          "title": "Barcode",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "not_a_drug",
+            "kub_out_of_evidence",
+            "unsourced"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "barcode",
+        "name",
+        "reason",
+        "rationale"
+      ],
+      "title": "UnsourcedProduct",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "rules/archive/drug_unsourced_approved.json; yalnız etkeni boş ürünleri içerir.",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/TableMeta"
+    },
+    "approval_date": {
+      "format": "date",
+      "title": "Approval Date",
+      "type": "string"
+    },
+    "products": {
+      "items": {
+        "$ref": "#/$defs/UnsourcedProduct"
+      },
+      "title": "Products",
+      "type": "array"
+    }
+  },
+  "required": [
+    "meta",
+    "approval_date",
+    "products"
+  ],
+  "title": "DrugUnsourcedTable",
+  "type": "object"
+}

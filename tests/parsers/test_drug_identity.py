@@ -30,7 +30,7 @@ def test_combined_file_matches_regenerated_from_sources(sources, combined):
 
 
 def test_combined_7987_products_counts_equal_audit_count(sources, combined):
-    raw, _, _, audit_result = sources
+    raw, _, _, audit_result, _ = sources
     assert [u.barcode for u in combined.products] == [u.barcode for u in raw.products]
     assert len(combined.products) == 7987
     count = Counter(u.consistency_class for u in combined.products)
@@ -44,7 +44,7 @@ def test_rule_base_combined_file_gives_identical_result_to_old_separate_file_pat
     sources,
 ):
     """Eski yol (K60, K64): tutarsız ve denetim dışı liste + onaylı düzeltme dosyası, çalışma anında."""
-    raw, correction, _, audit_result = sources
+    raw, correction, _, audit_result, _ = sources
     old_inconsistent = {u.barcode for u in audit_result.inconsistent}
     old_out_of_audit = {u.barcode for u in audit_result.out_of_audit}
     old_correction = {d.barcode: d for d in correction.corrections}
@@ -75,10 +75,10 @@ def test_combined_raw_and_corrected_audit_separate_fields(combined):
 
 
 def test_combine_barcode_not_matching_table_rejected(sources):
-    raw, correction, different, audit_result = sources
+    raw, correction, different, audit_result, unsourced = sources
     missing = raw.model_copy(update={"products": raw.products[:-1]})
     with pytest.raises(ValueError, match="denetim"):
-        combine(missing, correction, different, audit_result)
+        combine(missing, correction, different, audit_result, unsourced)
 
 
 def test_combined_table_duplicate_barcode_rejected(combined):
@@ -111,7 +111,7 @@ def test_combined_product_unapproved_atc_not_matching_raw_atc_rejected(combined)
 
 
 def test_combine_correction_barcode_absent_from_raw_rejected(sources):
-    raw, correction, different, audit_result = sources
+    raw, correction, different, audit_result, unsourced = sources
     missing = raw.model_copy(update={"products": raw.products[1:]})
     audit_result = audit_result.model_copy(
         update={
@@ -125,19 +125,19 @@ def test_combine_correction_barcode_absent_from_raw_rejected(sources):
     )
     correction = correction.model_copy(update={"corrections": [flat]})
     with pytest.raises(ValueError, match="düzeltme"):
-        combine(missing, correction, different, audit_result)
+        combine(missing, correction, different, audit_result, unsourced)
 
 
 def test_combine_kub_mismatch_barcode_absent_from_raw_rejected(sources):
-    raw, correction, different, audit_result = sources
+    raw, correction, different, audit_result, unsourced = sources
     k = different.decisions[0].model_copy(update={"barcode": 1})
     different = different.model_copy(update={"decisions": [k]})
     with pytest.raises(ValueError, match="KÜB farklı"):
-        combine(raw, correction, different, audit_result)
+        combine(raw, correction, different, audit_result, unsourced)
 
 
 def test_combine_duplicate_raw_barcode_rejected(sources):
-    raw, correction, different, audit_result = sources
+    raw, correction, different, audit_result, unsourced = sources
     duplicated = raw.model_copy(update={"products": [*raw.products, raw.products[0]]})
     with pytest.raises(ValueError, match="yinelenen"):
-        combine(duplicated, correction, different, audit_result)
+        combine(duplicated, correction, different, audit_result, unsourced)
