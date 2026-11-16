@@ -27,7 +27,8 @@ class LabeledCase:
 
 
 def _num(value: float) -> str:
-    return f"{value:.1f}".replace(".", ",").removesuffix(",0")
+    # Why: araç değeri aynen aktarılır; yalnız float gürültüsü (4 ondalık sonrası) atılır
+    return f"{round(value, 4):g}".replace(".", ",")
 
 
 def _range(r: Range) -> str:

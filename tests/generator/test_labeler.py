@@ -90,3 +90,20 @@ def test_decision_target_roundtrip_every_label_ask_has_missing(scanned):
             assert out.missing
         seen.add(out.decision)
     assert seen == set(DecisionLabel)
+
+
+def test_decision_target_lab_line_keeps_reference_limits_and_value_unrounded(rule_base):
+    # rules/ozarda.json Mg E+K: 0,77-1,06 mmol/L
+    reading = _reading(
+        [("Glifor", 1000, 1)], lab=[LabResult(test="Mg", value=0.45, unit="mmol/L")]
+    )
+    out = parse_decision(decision_target(label_case(_case(reading), rule_base)))
+    assert "0,45" in out.lab and "0,77-1,06" in out.lab
+
+
+def test_num_keeps_two_decimals_and_drops_float_noise():
+    from rxlab.generator.labeler import _num
+
+    assert [_num(v) for v in (0.27, 0.05, 1.45, 4.25, 0.25, 2.0, 0.1 + 0.2)] == [
+        "0,27", "0,05", "1,45", "4,25", "0,25", "2", "0,3",
+    ]  # fmt: skip
