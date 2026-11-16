@@ -5,6 +5,7 @@ Tekrarlanabilirlik için kullanılan araç ve model sürümleri (ÇK.4, R7).
 | Bileşen | Sürüm / kaynak | Kayıt tarihi |
 |---|---|---|
 | llama.cpp | `v0.9.0` (kararlı sürüm, 04.11.2026), commit `cd959bae99ff4bed22bef2604f45241c09bbb8c8`; CPU derlemesi (`betikler/llama_kur.sh`), `$HOME/code/rxlab-llama.cpp` | 2026-11-12 |
+| llama.cpp CUDA | Aynı commit (`cd959ba`), ayrı dizin `$HOME/code/rxlab-llama.cpp/build-cuda`; CUDA 13.0 (nvcc 13.0.88, `$HOME/code/cuda-13.0`, kütüphaneler `lib/` altında), `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120` (RTX 5070 Ti Laptop, 12 GB; WSL sürücüsü 617.14), bağlayıcı `-L$C/lib -Wl,-rpath,$C/lib` (exe ve shared; yoksa `libcudart.so.13` bağlanamaz). Başlatma `RXLAB_GPU=1 bash scripts/start_server.sh` (`-ngl 99`). Ölçüm: tek istekte üretim 261 tok/s (CPU P3: 17-23). Geliştirme ve testler içindir; tezin süre ölçümü (1.3.g, §3.6) CPU derlemesiyle yapılır | 2026-11-16 |
 | cmake | 4.4.4 (`uv tool install cmake`) | 2026-11-12 |
 | ckpt0 GGUF | `Qwen/Qwen3.5-2B` (HF snapshot `15852e8c16360a2fea060d615a32b45270f8a8fc`) → bf16 → Q4_0, `betikler/gguf_cevir.sh` (llama.cpp v0.9.0); 1.236.741.216 bayt (P3: 1,14 GiB); sha256 `8ae5bd25dd07db9c4bc1c7bb11a88afbbbc5b1b0758ca8bbc81b01c3cc1d2a16`; `ckpt/ckpt0/qwen3.5-2b-q4_0.gguf` | 2026-11-12 |
 
