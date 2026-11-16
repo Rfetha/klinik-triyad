@@ -6,7 +6,12 @@ import pytest
 from pydantic import ValidationError
 
 from rxlab.contracts.reading_schema import reading_schema
-from rxlab.orchestrator.client import FakeClient, LlamaServerClient, Thinking
+from rxlab.orchestrator.client import (
+    FakeClient,
+    LlamaServerClient,
+    Thinking,
+    TruncatedOutput,
+)
 from rxlab.orchestrator.orchestrator import (
     READING_MAX_TOKENS,
     READING_PROMPT,
@@ -85,11 +90,15 @@ def test_read_note_100_generated_notes_no_syntax_or_schema_error(rule_base):
         os.environ.get("RXLAB_LLAMA_URL", "http://localhost:8080")
     )
     config = ng.GeneratorConfig()
-    errors, agree, total = [], {}, 0
+    # Why: K134 kesilme ayrıca sayılır ve raporlanır; "0 kesilme" ölçütü SFT sonrası ckpt1'e taşındı (Kart 1.4.g / 1.3.g)
+    errors, truncated, agree, total = [], [], {}, 0
     for seed in range(100):
         case = ng.generate_case(seed, config, rule_base)
         try:
             got = read_note(client, case.note_text)
+        except TruncatedOutput:
+            truncated.append(seed)
+            continue
         except (ValidationError, ValueError) as exc:
             errors.append((seed, repr(exc)[:200]))
             continue
@@ -107,6 +116,7 @@ def test_read_note_100_generated_notes_no_syntax_or_schema_error(rule_base):
         for key, ok in checks.items():
             agree[key] = agree.get(key, 0) + ok
     print(f"\nhata: {len(errors)}/100 {errors}")
+    print(f"kesilme: {len(truncated)}/100 {truncated}")
     for key, n in agree.items():
         print(f"uyum {key}: {n}/{total}")
     assert errors == []
