@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from rxlab.parsers import gold_selection as g
 
 
@@ -58,10 +60,18 @@ def test_gold_selection_every_text_path_exists():
             assert (g.ROOT / d["text_path"]).is_file()
 
 
-def test_gold_selection_template_has_25_rules_with_only_ingredient_filled():
+def test_gold_selection_template_keys_equal_25_selected_documents_in_order():
+    s = _selection()
+    t = g.build_template(s)
+    assert list(t["documents"]) == _ids(s["p18_documents"]) + _ids(
+        s["random_documents"]
+    )
+
+
+def test_gold_selection_template_has_only_ingredient_filled():
     t = g.build_template(_selection())
-    assert len(t["rules"]) == 25
-    for rule in t["rules"]:
+    assert len(t["documents"]) == 25
+    for rule in t["documents"].values():
         assert rule["active_ingredient"]
         assert all(
             v in (None, "", []) for k, v in rule.items() if k != "active_ingredient"
@@ -79,3 +89,42 @@ def test_gold_selection_committed_files_equal_cli_output(tmp_path, monkeypatch):
     assert (tmp_path / "t.json").read_text(encoding="utf-8") == g.ROOT.joinpath(
         "data/gold/human_gold_25.template.json"
     ).read_text(encoding="utf-8")
+
+
+def _filled():
+    s = _selection()
+    t = g.build_template(s)
+    example = json.loads(
+        (g.ROOT / "schemas/examples/kub.metformin.json").read_text(encoding="utf-8")
+    )
+    t["meta"] = example["meta"]
+    first = next(iter(t["documents"]))
+    t["documents"] = {first: example["rules"][0]}
+    return s, t, first
+
+
+def test_gold_selection_validate_empty_template_raises():
+    s = _selection()
+    with pytest.raises(ValueError):
+        g.validate_filled(g.build_template(s), s)
+
+
+def test_gold_selection_validate_filled_single_document_passes_with_matching_keys():
+    _, t, first = _filled()
+    s = {"p18_documents": [{"document_id": first}], "random_documents": []}
+    g.validate_filled(t, s)
+
+
+def test_gold_selection_validate_wrong_key_raises():
+    _, t, _ = _filled()
+    s = {"p18_documents": [{"document_id": "baska_0000"}], "random_documents": []}
+    with pytest.raises(ValueError, match="anahtar"):
+        g.validate_filled(t, s)
+
+
+def test_gold_selection_validate_invalid_rule_names_document():
+    s, t, first = _filled()
+    t["documents"][first]["measure"] = None  # bands dolu, measure yok
+    s = {"p18_documents": [{"document_id": first}], "random_documents": []}
+    with pytest.raises(ValueError, match=first):
+        g.validate_filled(t, s)

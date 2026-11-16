@@ -1,12 +1,17 @@
-"""Kart 1.6.a (K112, K115): insan altın tablosu için 25 belge seçimi ve boş şablon.
+"""Kart 1.6.a (K112, K115, K116): insan altın tablosu için 25 belge seçimi ve boş şablon.
 
 Kullanım: `uv run python -m rxlab.parsers.gold_selection` -> data/gold/selection.json ve
 data/gold/human_gold_25.template.json. Hiçbir KÜB değeri doldurulmaz (R9, K24): yalnız etken adı yazılır.
+Doğrulama: `python -m rxlab.parsers.gold_selection validate <dosya>`.
 """
 
 import json
 import random
+import sys
 from pathlib import Path
+
+from rxlab.contracts.kub import KubRule
+from rxlab.contracts.table_meta import TableMeta
 
 ROOT = Path(__file__).resolve().parents[3]
 SEED = 20261116
@@ -79,7 +84,7 @@ def build_selection() -> dict:
 
 
 def build_template(selection: dict) -> dict:
-    """KubTable biçiminde iskelet; etken adı dışındaki her değer boş (şemadan geçmesi beklenmez)."""
+    """Belge bazlı iskelet (K116): kimlik -> boş KubRule; etken adı dışındaki her değer boş."""
     documents = selection["p18_documents"] + selection["random_documents"]
     return {
         "meta": {
@@ -88,8 +93,8 @@ def build_template(selection: dict) -> dict:
             "rule_version_date": None,
             "valid_until": None,
         },
-        "rules": [
-            {
+        "documents": {
+            d["document_id"]: {
                 "active_ingredient": d["active_ingredient"],
                 "kub_date": None,
                 "measure": None,
@@ -105,11 +110,37 @@ def build_template(selection: dict) -> dict:
                 "conflicts": [],
             }
             for d in documents
-        ],
+        },
     }
 
 
-def main() -> None:
+def validate_filled(filled: dict, selection: dict) -> None:
+    """Doldurulmuş dosyayı doğrular; ilk hatada belge kimliğiyle ValueError."""
+    expected = {
+        d["document_id"]
+        for d in selection["p18_documents"] + selection["random_documents"]
+    }
+    if set(filled["documents"]) != expected:
+        raise ValueError(
+            f"anahtar kümesi seçimle eşleşmiyor: eksik {sorted(expected - set(filled['documents']))}, "
+            f"fazla {sorted(set(filled['documents']) - expected)}"
+        )
+    TableMeta.model_validate(filled["meta"])
+    for document_id, rule in filled["documents"].items():
+        try:
+            KubRule.model_validate(rule)
+        except ValueError as error:
+            raise ValueError(f"{document_id}: {error}") from error
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["validate"]:
+        validate_filled(
+            json.loads(Path(argv[1]).read_text(encoding="utf-8")),
+            json.loads(SELECTION_PATH.read_text(encoding="utf-8")),
+        )
+        return 0
     selection = build_selection()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for path, document in (
@@ -119,7 +150,8 @@ def main() -> None:
         path.write_text(
             json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
