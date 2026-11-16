@@ -23,7 +23,7 @@ Kurallar:
 - `LAB` ve `EKSİK` boşsa yazılmayabilir; tezin çok bulgulu örneği yalnız `AKSIYON` ve `GEREKÇE` satırlarıyla yazılmıştır.
 - Düşünme uzunluğu (≤ 250 token) ayrıştırıcıda değil, tokenizer'ın olduğu yerde denetlenir.
 
-Hata türleri (kodda İngilizce; ödülde ayrı sayılır): `THINK_NOT_CLOSED`, `LINE_INVALID`, `ORDER_INVALID`, `DECISION_INVALID`, `RATIONALE_EMPTY`, `MISSING_REQUIRED`.
+Hata türleri (kodda İngilizce; ödülde ayrı sayılır): `THINK_NOT_CLOSED`, `LINE_INVALID`, `ORDER_INVALID`, `DECISION_INVALID`, `RATIONALE_EMPTY`, `MISSING_REQUIRED` (`parse_decision`); `THINK_TOO_LONG` (düşünme > 250 token; tokenizer gerektirdiği için `orchestrator/decision_check.py` `check_decision` denetler). Model çıktısı `max_tokens`'ta kesilirse (`finish_reason == "length"`) istemci ayrı bir `TruncatedOutput` hatası yükseltir; bu biçim hatası değil kesilmedir (Kart 1.4 DoD "kesilme %0").
 
 Örnek (tez §3.5, çok bulgulu, birebir):
 
