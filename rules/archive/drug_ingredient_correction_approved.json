@@ -1,7 +1,7 @@
 {
  "meta": {
   "table": "drug_ingredient_correction_approved",
-  "source": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73, K74, K75, K80, K81, K82, K88, K91, K93, K94, K100)",
+  "source": "ilaclardb etken ↔ ATC tutarsızlıkları: TİTCK etkin madde, WHO ATC ve ürün KÜB Bölüm 2 \"Etkin madde\"; elle düzeltme (K60, K64, K71, K73, K74, K75, K80, K81, K82, K88, K91, K93, K94, K100, K128)",
   "rule_version_date": "2026-11-14",
   "valid_until": null
  },
@@ -12878,6 +12878,1396 @@
     "trimetobenzamid hidroklorür"
    ],
    "rationale": "K100 (K86): ilaclardb etkeni boş; KÜB trimetobenzamid-hcl_a7c312c0d65fafc0.txt: \"Etken madde: Trimetobenzamid HC1 50 mg / 0,5 ml\"; kullanıcı onayı 2026-11-16; not: OCR/kısaltma notu: KÜB metninde 'HC1' (rakam 1) HCl'dir, etken trimetobenzamid hidroklorür; kuvvet/form farkı: KÜB/katalog başlığındaki kuvvet ya da form ürünle farklı olabilir (marka kardeşi): AMETIK 1,5 G/ 15 ML DAMLA, ÇöZELTI"
+  },
+  {
+   "barcode": 8680184750018,
+   "name": "ZOLAMID 5 MG/5 ML ENJEKSIYONLUK COZELTI ICEREN 5 AMPUL",
+   "atc": "N05CD08",
+   "ingredients": [
+    "midazolam"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB mi-dazolam_6e7744899411f36c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir ampul 5 mg midazolam içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZOLAMİD 5 mg/5 ml I.V./I.M./Rektal kullanım için çözelti içeren ampul Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: form farkli (urun ['COZELTI', 'ENJ'], KUB ['COZELTI'])"
+  },
+  {
+   "barcode": 8680184750025,
+   "name": "ZOLAMID 15 MG/3 ML IV ENJEKSIYONLUK COZELTI ICEREN 5 AMPUL",
+   "atc": "N05CD08",
+   "ingredients": [
+    "midazolam"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB mi-dazolam_6e7744899411f36c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir ampul 5 mg midazolam içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZOLAMİD 5 mg/5 ml I.V./I.M./Rektal kullanım için çözelti içeren ampul Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['15'], KUB basligi ['5']); form farkli (urun ['COZELTI', 'ENJ'], KUB ['COZELTI'])"
+  },
+  {
+   "barcode": 8680184750032,
+   "name": "ZOLAMID 50 MG/10 ML ENJEKSIYONLUK COZELTI ICEREN 5 AMPUL",
+   "atc": "N05CD08",
+   "ingredients": [
+    "midazolam"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB mi-dazolam_6e7744899411f36c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir ampul 5 mg midazolam içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZOLAMİD 5 mg/5 ml I.V./I.M./Rektal kullanım için çözelti içeren ampul Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['50'], KUB basligi ['5']); form farkli (urun ['COZELTI', 'ENJ'], KUB ['COZELTI'])"
+  },
+  {
+   "barcode": 8680184790106,
+   "name": "PROGAS 40 MG IV ENJ. TOZ ICEREN 1 FLAKON",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol_0f98fd058608c769.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol.....................40 mg (sodyum seskihidrat olarak)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROGAS 40mg I.V. enjeksiyonluk liyofilize toz içeren flakon\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680184790144,
+   "name": "OMEREF 40 MG IV ENJEKSIYON ICIN LIYOFILIZE TOZ ICEREN FLAKON",
+   "atc": "A02BC01",
+   "ingredients": [
+    "omeprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB omeprazol-sodyum_206fa650e5c8ffa2.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Omeprazol sodyum....................42,6 mg (40 mg omeprazole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"OMEREF 40 mg İ.V. enjeksiyon için liyofilize toz içeren flakon\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680199001877,
+   "name": "PLAPANT 40 MG IV ENJEKSIYONLUK COZELTI ICIN LIYOFILIZE TOZ ICEREN 1 FLAKON",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodyum-seski-hi-dr_4c8f89c867a54f1e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol sodyum seskihidrat 45,11 mg (40 mg Pantoprazol’e eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PLAPANT 40 mg. IV Enjeksiyonluk Çözelti Hazırlamak İçin Liyofilize Toz Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680199272604,
+   "name": "ROXIPIME 1 GR IM/IV ENJEKTABL TOZ ICEREN 1 FLAKON",
+   "atc": "J01DE01",
+   "ingredients": [
+    "sefepim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefepi-m-hi-droklor-r_41f074abc40c0c2d.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon toz halde 2 g sefepime eşdeğer miktarda sefepim hidroklorür içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ROXİPİME 2 g IV Enjeksiyon ve İnfüzyon İçin Toz İçeren Flakon\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['2']); form farkli (urun ['ENJ', 'TOZ'], KUB ['INF', 'TOZ'])"
+  },
+  {
+   "barcode": 8680199284133,
+   "name": "ZIROMIN 200 MG/5 ML ORAL SUSPANSIYON HAZIRLAMAK ICIN KURU TOZ",
+   "atc": "J01FA10",
+   "ingredients": [
+    "azitromisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB azi-tromi-si-n-di-hi-drat_fec4a2fe75fb949f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon; Azitromisin dihidrat 524,10 mg (500 mg azitromisin’e eşdeğer) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZİROMİN 500 mg İ.V. liyofilize enjeksiyonluk toz içeren flakon\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['200'], KUB basligi ['500']); form farkli (urun ['SUSP', 'TOZ'], KUB ['ENJ', 'TOZ'])"
+  },
+  {
+   "barcode": 8680199615708,
+   "name": "BRITIL % 1 5 ML GOZ DAMLASI",
+   "atc": "S01EC04",
+   "ingredients": [
+    "brinzolamid",
+    "timolol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB brinzolamid-timolol-maleat_4cacbcf4a162a8e3.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 ml süspansiyon; Brinzolamid 10 mg/ml Timolol 5 mg/ml (6,8 mg timolol maleat’a eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"BRİTİL-T 10 mg/ml + 5 mg/ml Göz Damlası, Süspansiyon\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['10', '5'])"
+  },
+  {
+   "barcode": 8680199617887,
+   "name": "PALLADA % 0.2 OFTALMIK SOLUSYON 2,5 ML",
+   "atc": "S01GX09",
+   "ingredients": [
+    "olopatadin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB olopatadi-n-hi-droklor-r_717033c3a8667e24.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Olopatadin hidroklorür 1,11 mg/ml (1 mg Olopatadin’e eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PALLADA % 0.1 Göz Damlası Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.2'], KUB basligi ['0.1'])"
+  },
+  {
+   "barcode": 8680199715842,
+   "name": "APFECTO % 0,3 OFTALMIK SUSP. 1,7 ML",
+   "atc": "S01BC10",
+   "ingredients": [
+    "nepafenak"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB nepafenak_4de0ff4a2f38065e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Nepafenak 3.00 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"APFECTO %0.3 göz damlası, süspansiyon\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680202600073,
+   "name": "POTASYUM KLORUR ONFARMA %7,5 10 ML 10 AMPUL",
+   "atc": "B05XA01",
+   "ingredients": [
+    "potasyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB potasyum-klor-r_850e7bf488daf33c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"10 ml’lik ampul 750 mg (75 mg/ml) potasyum klorür içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"POTASYUM KLORÜR ONFARMA %7.5 IV infüzyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680222790129,
+   "name": "PASMOL 40 MG ENJEKSIYONLUK COZELTI HAZIRLAMAK ICIN TOZ (1 FLAKON)",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol_c3383ed2bdc3ec7f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol 40 mg (45,12 mg Pantoprazol sodyum seskihidrat olarak),\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PASMOL 40 mg enjeksiyonluk çözelti hazırlamak için toz Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680683590023,
+   "name": "ABILIFY 1 MG/ML ORAL SOLUSYON 150 ML",
+   "atc": "N05AX12",
+   "ingredients": [
+    "aripiprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ari-pi-prazol-monohi-drat_3bec9b61e09e0e23.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir enjektabl toz içeren flakon etkin madde olarak 300 mg aripiprazol içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ABILIFY MAINTENA 300 mg uzun salımlı IM enjeksiyon için süspansiyon içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['300'])"
+  },
+  {
+   "barcode": 8680712790097,
+   "name": "PANTOZOL 40 MG IV ENJ. TOZ ICEREN 1 FLAKON",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-pantoprazol_967df53555aa538c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol 40 mg (sodyum seskihidrat olarak)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PANTOZOL 40 mg IV enjeksiyonluk liyofilize toz içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680741520917,
+   "name": "CLENID 80 MCG INHALASYON ICIN OLCULU DOZLU AEROSOL 120 DOZ",
+   "atc": "R03BA08",
+   "ingredients": [
+    "siklesonid"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB siklesonid_2a8a4bb917579e35.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 uygulama (ağız kısmından çıkan doz): Siklesonid 160 mikrogram\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"CLENİD 160 mcg inhalasyon için ölçülü dozlu aerosol\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['80'], KUB basligi ['160'])"
+  },
+  {
+   "barcode": 8680741520924,
+   "name": "CLENID 160 MCG INHALASYON ICIN OLCULU DOZLU AEROSOL 120 DOZ",
+   "atc": "R03BA08",
+   "ingredients": [
+    "siklesonid"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB siklesonid_2a8a4bb917579e35.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 uygulama (ağız kısmından çıkan doz): Siklesonid 160 mikrogram\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"CLENİD 160 mcg inhalasyon için ölçülü dozlu aerosol\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8680760700055,
+   "name": "CEFDIFIX 250 MG/5 ML ORAL SUSPANSYON HAZIRLAMAK ICIN TOZ (100 ML)",
+   "atc": "J01DD15",
+   "ingredients": [
+    "sefdinir"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefdi-ni-r_1ab58b718f87b43f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Sefdinir 600 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"CEFDİFİX 600 mg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['600']); form farkli (urun ['TOZ'], KUB ['TABLET'])"
+  },
+  {
+   "barcode": 8681026050310,
+   "name": "DESIRETT 75 MIKROGRAM 28 FILM TABLET",
+   "atc": "G03AC09",
+   "ingredients": [
+    "desogestrel"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB desogestrel_864aaf0b721dc208.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Desogestrel…………………..75 mcg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"DESİRETT 75 mcg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8681308271013,
+   "name": "ERAXIS 100 MG INF. COZ. ICIN TOZ ICEREN 1 FLAKON VE COZUCU",
+   "atc": "J02AX06",
+   "ingredients": [
+    "anidulafungin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB anidulafungin_7639e84f0e3efdce.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Anidulafungin 100 mg Çözündürülerek hazırlanan çözelti 3,33 mg/mL anidulafungin, seyreltilmiş çözelti ise 0,77 mg/mL anidulafungin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"Eraxis 100 mg IV İnfüzyonluk Çözelti Hazırlamak İçin Toz Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8681308651020,
+   "name": "DERMO TROSYD %28  5 ML SOLUSYON",
+   "atc": "D01AC07",
+   "ingredients": [
+    "tiokonazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB tiokonazol_4c2ba8af23bb3dea.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Tiokonazol 2.80 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"DERMO-TROSYD %28 tırnak solüsyonu\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8681308771070,
+   "name": "DEPO-PROVERA 150 MG/ML STERIL AKOZ SUSPANSIYON",
+   "atc": "G03AC06",
+   "ingredients": [
+    "medroksiprogesteron"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB medroksiprogesteron_f859097364112275.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Medroksiprogesteron asetat 150 mg/mL\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"DEPO-PROVERA 150 mg/mL IM enjeksiyonluk süspansiyon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8681308777621,
+   "name": "TORISEL 25 MG/ML IV INFUZYONLUK COZELTI ICIN KONSANTRAT 1 FLAKON",
+   "atc": "L01EG01",
+   "ingredients": [
+    "temsirolimus"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB temsirolimus_5da2b78d819b407d.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her konsantrat flakon 25 mg/mL (toplamda 30 mg) temsirolimus içerir. Kullanım için hazırlandığında, çözelti 10 mg/mL temsirolimus içermektedir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TORISEL® 25 mg/mL i.v. infüzyonluk çözelti içeren flakon Steril Sitotoksik\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8681801350888,
+   "name": "TERBIN % 1 KREM (30 G)",
+   "atc": "D01AE15",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hcl_586c40c6abc98dee.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"250 mg terbinafin’e eşdeğer 281,25 mg terbinafin HCl içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"® TERBİN 250 mg tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['250']); form farkli (urun ['KREM'], KUB ['TABLET'])"
+  },
+  {
+   "barcode": 8681911350020,
+   "name": "KLOBATE %0,05 50 G KREM",
+   "atc": "D07AD01",
+   "ingredients": [
+    "klobetazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB klobetazol-17-propi-yonat_2b96efa2019b6c15.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"% 0,05 klobetazol 17-propiyonat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"KLOBATE % 0,05 krem\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.05', '50'], KUB basligi ['0.05'])"
+  },
+  {
+   "barcode": 8681911370011,
+   "name": "KLOBATE %0,05 50 G MERHEM",
+   "atc": "D07AD01",
+   "ingredients": [
+    "klobetazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB klobetazol-17-propi-yonat_2b96efa2019b6c15.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"% 0,05 klobetazol 17-propiyonat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"KLOBATE % 0,05 krem\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.05', '50'], KUB basligi ['0.05']); form farkli (urun ['MERHEM'], KUB ['KREM'])"
+  },
+  {
+   "barcode": 8683280337312,
+   "name": "ORGALUTRAN 0,25 MG/0.5 ML 1 HAZIR SIRINGA",
+   "atc": "H01CC01",
+   "ingredients": [
+    "ganireliks"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ganireliks_59631ddaba9a4442.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her kullanıma hazır dolu enjektör 0,5 ml sulu çözelti içerisinde 0,25 mg ganireliks içermektedir. Etkin madde ganireliks, doğal bulunan gonadotropin salgılatıcı hormona (GnRH) yönelik yüksek antagonistik aktiviteye sahip bir sentetik dekapeptidtir. Doğal GnRH dekapeptid’in 1, 2, 3, 6, 8 ve 10’uncu\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ORGALUTRAN 0,25 mg/0,5 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8683280337329,
+   "name": "ORGALUTRAN 0,25MG/0,5 ML ENJ.COZ. 5 SIRINGA",
+   "atc": "H01CC01",
+   "ingredients": [
+    "ganireliks"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ganireliks_59631ddaba9a4442.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her kullanıma hazır dolu enjektör 0,5 ml sulu çözelti içerisinde 0,25 mg ganireliks içermektedir. Etkin madde ganireliks, doğal bulunan gonadotropin salgılatıcı hormona (GnRH) yönelik yüksek antagonistik aktiviteye sahip bir sentetik dekapeptidtir. Doğal GnRH dekapeptid’in 1, 2, 3, 6, 8 ve 10’uncu\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ORGALUTRAN 0,25 mg/0,5 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8697637680013,
+   "name": "TTS IZOTONIK %0.9 SODYUM KLORUR CERRAHI KULLANIM ICIN IRIGASYON COZELTISI 500 ML (SETSIZ)",
+   "atc": "B05CB01",
+   "ingredients": [
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sodyum-klor-r_105a039ee15ff59e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözelti 0.9 g sodyum klorür içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TTS İzotonik Sodyum Klorür Cerrahi Kullanım İçin İrigasyon Çözeltisi\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.9'], KUB basligi [])"
+  },
+  {
+   "barcode": 8697637680020,
+   "name": "TTS IZOTONIK %0.9 SODYUM KLORUR CERRAHI KULLANIM ICIN IRIGASYON COZELTISI 1000 ML (SETSIZ)",
+   "atc": "B05CB01",
+   "ingredients": [
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sodyum-klor-r_105a039ee15ff59e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözelti 0.9 g sodyum klorür içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TTS İzotonik Sodyum Klorür Cerrahi Kullanım İçin İrigasyon Çözeltisi\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.9'], KUB basligi [])"
+  },
+  {
+   "barcode": 8697637691620,
+   "name": "NEOFLEKS IZOPLEN-P %5 DEKSTROZLU DENGELI ELEKTROLIT ICEREN INFUZYON ICIN COZELTI 500 ML (SETLI)",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum laktat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "bisülfit"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB dekstroz-monohi-drat-sodyum-la_227afed8a3e17093.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Beher 100 mL’de ; Dekstroz monohidrat 5.5 g Sodyum laktat(%100) 0.26 g Potasyum klorür 0.13 g Magnezyum klorür heksahidrat 0.031 g Dibazik potasyum fosfat 0.026 g Sodyum bisülfit 0.021 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"NEOFLEKS İZOPLEN-P % 5 Dekstrozlu Dengeli Elektrolit İçeren İnfüzyon İçin Çözelti\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8697637691651,
+   "name": "NEOFLEKS RINGER COZELTISI 1000 ML SETLI",
+   "atc": "B05BB01",
+   "ingredients": [
+    "sodyum klorür",
+    "kalsiyum klorür",
+    "potasyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sodyum-klorur-kalsiyum-klorur-_b7ed119539c8796c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml’de, Sodyum Klorür……………………………………. 860 mg Kalsiyum Klorür.2H2O…………………………… 33 mg Potasyum Klorür…………………………………... 30 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"NEOFLEKS RİNGER ÇÖZELTİSİ %0,860 Sodyum Klorür - %0,030 Potasyum Klorür - %0,033 Kalsiyum Klorür Dihidrat\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8697637691668,
+   "name": "NEOFLEKS RINGER COZELTISI 1000 ML SETSIZ",
+   "atc": "B05BB01",
+   "ingredients": [
+    "sodyum klorür",
+    "kalsiyum klorür",
+    "potasyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sodyum-klorur-kalsiyum-klorur-_b7ed119539c8796c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml’de, Sodyum Klorür……………………………………. 860 mg Kalsiyum Klorür.2H2O…………………………… 33 mg Potasyum Klorür…………………………………... 30 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"NEOFLEKS RİNGER ÇÖZELTİSİ %0,860 Sodyum Klorür - %0,030 Potasyum Klorür - %0,033 Kalsiyum Klorür Dihidrat\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8697637691675,
+   "name": "NEOFLEKS RINGER COZELTISI 2000 ML SETLI",
+   "atc": "B05BB01",
+   "ingredients": [
+    "sodyum klorür",
+    "kalsiyum klorür",
+    "potasyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sodyum-klorur-kalsiyum-klorur-_b7ed119539c8796c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml’de, Sodyum Klorür……………………………………. 860 mg Kalsiyum Klorür.2H2O…………………………… 33 mg Potasyum Klorür…………………………………... 30 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"NEOFLEKS RİNGER ÇÖZELTİSİ %0,860 Sodyum Klorür - %0,030 Potasyum Klorür - %0,033 Kalsiyum Klorür Dihidrat\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8697637691682,
+   "name": "NEOFLEKS RINGER COZELTISI 2000 ML SETSIZ",
+   "atc": "B05BB01",
+   "ingredients": [
+    "sodyum klorür",
+    "kalsiyum klorür",
+    "potasyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sodyum-klorur-kalsiyum-klorur-_b7ed119539c8796c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml’de, Sodyum Klorür……………………………………. 860 mg Kalsiyum Klorür.2H2O…………………………… 33 mg Potasyum Klorür…………………………………... 30 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"NEOFLEKS RİNGER ÇÖZELTİSİ %0,860 Sodyum Klorür - %0,030 Potasyum Klorür - %0,033 Kalsiyum Klorür Dihidrat\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8697637750327,
+   "name": "TURKTIPSAN GENTAMISIN SULFAT 80 MG/ 2 ML IM/ IV ENJEKSIYONLUK / INFUZYONLUK COZELTI (1 AMPUL)",
+   "atc": "J01GB03",
+   "ingredients": [
+    "gentamisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gentami-si-n-s-lfat_052a80c7949a06b4.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Gentamisin (sülfat olarak) 20 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TURKTIPSAN GENTAMİSİN SÜLFAT 20 mg/2 ml IM/IV enjeksiyonluk/infüzyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['80'], KUB basligi ['20']); form farkli (urun ['COZELTI', 'ENJ'], KUB ['COZELTI'])"
+  },
+  {
+   "barcode": 8699043890321,
+   "name": "PROGRAF 0,5 MG 50 KAPSUL",
+   "atc": "L04AD02",
+   "ingredients": [
+    "takrolimus"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB takrolimus_3c9ef3b23537fa49.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Takrolimus 5 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROGRAFTM 5 mg sert jelatin kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.5'], KUB basligi ['5'])"
+  },
+  {
+   "barcode": 8699043890338,
+   "name": "PROGRAF 1 MG 50 KAPSUL",
+   "atc": "L04AD02",
+   "ingredients": [
+    "takrolimus"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB takrolimus_3c9ef3b23537fa49.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Takrolimus 5 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROGRAFTM 5 mg sert jelatin kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['5'])"
+  },
+  {
+   "barcode": 8699043890345,
+   "name": "PROGRAF 5 MG 50 KAPSUL",
+   "atc": "L04AD02",
+   "ingredients": [
+    "takrolimus"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB takrolimus_3c9ef3b23537fa49.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Takrolimus 5 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROGRAFTM 5 mg sert jelatin kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699043890352,
+   "name": "PROGRAF 5 MG/ML KONSANTRE IV INFUZYON ICIN SOLUSYON ICEREN 10 AMPUL",
+   "atc": "L04AD02",
+   "ingredients": [
+    "takrolimus"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB takrolimus_3c9ef3b23537fa49.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Takrolimus 5 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROGRAFTM 5 mg sert jelatin kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: form farkli (urun ['INF'], KUB ['KAPSUL'])"
+  },
+  {
+   "barcode": 8699293075813,
+   "name": "RIPAZOL 10 MG 28 AGIZDA DAGILAN TABLET",
+   "atc": "N05AX12",
+   "ingredients": [
+    "aripiprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ari-pi-prazol_680e9df26959f26e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Aripiprazol 5.00 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"RİPAZOL 5 mg ağızda dağılan tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['10'], KUB basligi ['5'])"
+  },
+  {
+   "barcode": 8699293075882,
+   "name": "RIPAZOL 5 MG AGIZDA DAGILAN 28 TABLET",
+   "atc": "N05AX12",
+   "ingredients": [
+    "aripiprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ari-pi-prazol_680e9df26959f26e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Aripiprazol 5.00 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"RİPAZOL 5 mg ağızda dağılan tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699490561119,
+   "name": "EXOCIN %0,3 5 ML STERIL OFTALMIK SOLUSYONU",
+   "atc": "S01AE01",
+   "ingredients": [
+    "ofloksasin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ofloksasi-n_7d17b0cce87065cb.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her ml’de 3 mg ofloksasin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EXOCIN %0.3 göz damlası, çözelti\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699508270538,
+   "name": "IESETUM IM/IV+ERT 500 MG 1 FLAKON",
+   "atc": "J01DD02",
+   "ingredients": [
+    "seftazidim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB seftazidim_0b2db1e31cda3f9a.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakonda; Seftazidim (INN) ................................... 2 g (2329.65 mg Seftazidim pentahidrat’a eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İESETUM® 2 g IV enjeksiyonluk çözelti hazırlamak için toz Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['500'], KUB basligi ['2'])"
+  },
+  {
+   "barcode": 8699508270545,
+   "name": "IESETUM IV/IM 10 ML 1 FLAKON",
+   "atc": "J01DD02",
+   "ingredients": [
+    "seftazidim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB seftazidim_0b2db1e31cda3f9a.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakonda; Seftazidim (INN) ................................... 2 g (2329.65 mg Seftazidim pentahidrat’a eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İESETUM® 2 g IV enjeksiyonluk çözelti hazırlamak için toz Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699508690503,
+   "name": "ISOSOL-P %5 DEKSTROZ 500 ML SOLUSYON(SETSIZ)",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "magnezyum klorür",
+    "potasyum klorür",
+    "sodyum laktat",
+    "dibazik potasyum fosfat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB birden-cok-etkin-madde-icerdig_36a4d8879f4646a0.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Dekstroz, H2O: 5 g Magnezyum klorür, 6H2O: 0.031 g Potasyum klorür: 0.13 g Sodyum laktat (%100'lük): 0.26 g Dibazik potasyum fosfat: 0.026 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İSOSOL-P %5 DEKSTROZLU PEDİYATRİK İDAME SOLÜSYONU\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699514080053,
+   "name": "DEMAX EASYTAB 10 MG 100 AGIZDA DAGILAN TABLET",
+   "atc": "N06DX01",
+   "ingredients": [
+    "memantin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB memanti-n-hcl_fab5b0bc9b265b94.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Memantin HCI 10.00 mg/tb (8.31 mg memantin’e eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"DEMAX EASYTAB 10 mg ağızda dağılan tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699514080541,
+   "name": "DEMAX EASYTAB 10 MG 30 AGIZDA DAGILAN TABLET",
+   "atc": "N06DX01",
+   "ingredients": [
+    "memantin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB memanti-n-hcl_fab5b0bc9b265b94.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Memantin HCI 10.00 mg/tb (8.31 mg memantin’e eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"DEMAX EASYTAB 10 mg ağızda dağılan tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699514350118,
+   "name": "ACNELYSE %0,05 KREM",
+   "atc": "D10AD01",
+   "ingredients": [
+    "retinoik asit"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB retinoik-asit-tretinoin_356525f85de11b4f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 g kremde; Retinoik asit (tretinoin) 1,15 mg (% 15 eksez doz)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ACNELYSE %0.1 krem\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.05'], KUB basligi ['0.1'])"
+  },
+  {
+   "barcode": 8699514350170,
+   "name": "ACNELYSE %0,025 KREM (20 G)",
+   "atc": "D10AD01",
+   "ingredients": [
+    "retinoik asit"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB retinoik-asit-tretinoin_356525f85de11b4f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 g kremde; Retinoik asit (tretinoin) 1,15 mg (% 15 eksez doz)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ACNELYSE %0.1 krem\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.025'], KUB basligi ['0.1'])"
+  },
+  {
+   "barcode": 8699514355908,
+   "name": "ACNELYSE %0,1 KREM",
+   "atc": "D10AD01",
+   "ingredients": [
+    "retinoik asit"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB retinoik-asit-tretinoin_356525f85de11b4f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 g kremde; Retinoik asit (tretinoin) 1,15 mg (% 15 eksez doz)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ACNELYSE %0.1 krem\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699514610205,
+   "name": "OFNOL FRESH %0.1 + %0.15 STERIL OFT. COZELTI",
+   "atc": "S01GX09",
+   "ingredients": [
+    "olopatadin",
+    "sodyum hiyalüronat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB olopatadi-n-sodyum-hi-yal-rona_140a8e8c00b40d42.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Olopatadin hidroklorür (1 mg Olopatadin’e eşdeğer) 1.11 mg/ml Sodyum hiyalüronat 1.50 mg/ml\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"OFNOL FRESH %0.1 + %0.15 steril oftalmik çözelti\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699516042240,
+   "name": "PANTO 40 MG 14 TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol_1ea82b8269bd55c0.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol 40 mg (45,1 mg sodyum seskihidrat olarak)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PANTO® 40 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699516042257,
+   "name": "PANTO 40 MG 28 TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol_1ea82b8269bd55c0.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol 40 mg (45,1 mg sodyum seskihidrat olarak)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PANTO® 40 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699516044510,
+   "name": "PANTO 20 MG 28 ENTERIK KAPLI TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol_1ea82b8269bd55c0.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol 40 mg (45,1 mg sodyum seskihidrat olarak)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PANTO® 40 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['20'], KUB basligi ['40'])"
+  },
+  {
+   "barcode": 8699525013422,
+   "name": "TEKFIN 250 MG 14 TABLET",
+   "atc": "D01BA02",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hi-droklor-r_240e443248783e10.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Terbinafin hidroklorür 10 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TEKFİN sprey dermal % 1\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['1']); form farkli (urun ['TABLET'], KUB ['SPREY'])"
+  },
+  {
+   "barcode": 8699525013439,
+   "name": "TEKFIN 250 MG 28 TABLET",
+   "atc": "D01BA02",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hi-droklor-r_240e443248783e10.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Terbinafin hidroklorür 10 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TEKFİN sprey dermal % 1\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['1']); form farkli (urun ['TABLET'], KUB ['SPREY'])"
+  },
+  {
+   "barcode": 8699525043924,
+   "name": "PANDEV 20 MG 28 ENTERIK KAPLI TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodyum-seski-hi-dr_105ab16b8c4ca439.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon etkin madde olarak 40 mg pantoprazole eşdeğer miktarda 45,11 mg pantoprazol sodyum seskihidrat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PANDEV 40 mg I.V. enjeksiyonluk liyofilize toz içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['20'], KUB basligi ['40']); form farkli (urun ['TABLET'], KUB ['ENJ', 'TOZ'])"
+  },
+  {
+   "barcode": 8699525043948,
+   "name": "PANDEV 40 MG 28 ENTERIK KAPLI TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodyum-seski-hi-dr_105ab16b8c4ca439.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon etkin madde olarak 40 mg pantoprazole eşdeğer miktarda 45,11 mg pantoprazol sodyum seskihidrat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PANDEV 40 mg I.V. enjeksiyonluk liyofilize toz içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: form farkli (urun ['TABLET'], KUB ['ENJ', 'TOZ'])"
+  },
+  {
+   "barcode": 8699525094582,
+   "name": "AURORIX 150 MG 30 FILM KAPLI TABLET",
+   "atc": "N06AG02",
+   "ingredients": [
+    "moklobemid"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB moklobemid_b059b2be4024f16e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Moklobemid 300.00 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"AURORİX® 300 mg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['150'], KUB basligi ['300'])"
+  },
+  {
+   "barcode": 8699525094599,
+   "name": "AURORIX 300 MG 30 FILM KAPLI TABLET",
+   "atc": "N06AG02",
+   "ingredients": [
+    "moklobemid"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB moklobemid_b059b2be4024f16e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Moklobemid 300.00 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"AURORİX® 300 mg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699525287465,
+   "name": "ENCEF 125 MG/5ML 100 ML ORAL SUSPANSIYON ICIN KURU TOZ",
+   "atc": "J01DD15",
+   "ingredients": [
+    "sefdinir"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefdi-ni-r_9781909543c77c40.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Sefdinir 600 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ENCEF 600 mg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['125'], KUB basligi ['600']); form farkli (urun ['SUSP', 'TOZ'], KUB ['TABLET'])"
+  },
+  {
+   "barcode": 8699525287489,
+   "name": "ENCEF 250 MG/5ML 100 ML ORAL SUSPANSIYON ICIN KURU TOZ",
+   "atc": "J01DD15",
+   "ingredients": [
+    "sefdinir"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefdi-ni-r_9781909543c77c40.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Sefdinir 600 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ENCEF 600 mg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['600']); form farkli (urun ['SUSP', 'TOZ'], KUB ['TABLET'])"
+  },
+  {
+   "barcode": 8699525353757,
+   "name": "TEKFIN %1 15 GR KREM",
+   "atc": "D01AE15",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hi-droklor-r_240e443248783e10.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Terbinafin hidroklorür 10 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TEKFİN sprey dermal % 1\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1', '15'], KUB basligi ['1']); form farkli (urun ['KREM'], KUB ['SPREY'])"
+  },
+  {
+   "barcode": 8699525353900,
+   "name": "TEKFIN %1 30 GR KREM",
+   "atc": "D01AE15",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hi-droklor-r_240e443248783e10.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Terbinafin hidroklorür 10 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TEKFİN sprey dermal % 1\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1', '30'], KUB basligi ['1']); form farkli (urun ['KREM'], KUB ['SPREY'])"
+  },
+  {
+   "barcode": 8699525750525,
+   "name": "DIFILIN 300 MG 6 AMPUL",
+   "atc": "R03DA01",
+   "ingredients": [
+    "dihidroksipropilteofilin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB dihidroksipropilteofilin_cfd07ad727fd0d22.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir 3 ml’lik ampul 300 mg Dihidroksipropilteofilin içermektedir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"DİFİLİN 300 mg/ 3 ml İ.M. ampul\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699535890068,
+   "name": "BİOKADİN 200 MG VAJİNAL SUPPOZİTUVAR",
+   "atc": "G01AX11",
+   "ingredients": [
+    "povidon iyot"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB povidon-iyot_5b28a0818508bc6f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Povidon iyot ……………… 200 mg / sup.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"BİOKADİN 200 mg Vajinal Supozituvar Povidon iyot\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699536040035,
+   "name": "PANTHEC 20 MG 28 ENT.TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol_5f910b9c2142f25d.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol sodyum seskihidrat 22,55 mg (20 mg pantoprazole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PANTHEC 20 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699536650098,
+   "name": "IGNIS 1MG/ML ORAL SOLUSYON 150 ML",
+   "atc": "N05AX12",
+   "ingredients": [
+    "aripiprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ari-pi-prazol_86e88dc7923ba045.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Aripiprazol monohidrat 5,2 mg (5 mg aripiprazole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İGNİS 5 mg tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['5'])"
+  },
+  {
+   "barcode": 8699540040151,
+   "name": "PULCET 40 MG 14 ENTERIK TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodyum-seski-hi-dr_b0727522e16132ee.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol sodyum seskihidrat ……….……….22.55 mg (20 mg pantoprazole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PULCET 20 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['40'], KUB basligi ['20'])"
+  },
+  {
+   "barcode": 8699540040168,
+   "name": "PULCET 40 MG 28 E.TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodyum-seski-hi-dr_b0727522e16132ee.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol sodyum seskihidrat ……….……….22.55 mg (20 mg pantoprazole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PULCET 20 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['40'], KUB basligi ['20'])"
+  },
+  {
+   "barcode": 8699541273404,
+   "name": "BETAKSIM 500 MG 1 AMPUL",
+   "atc": "J01DD01",
+   "ingredients": [
+    "sefotaksim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefotaksi-m-sodyum_0adf07c1b883ece8.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Sefotaksim sodyum 524 mg + %5 eksez doz (500 mg sefotaksime eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"BETAKSİM® 500 mg IM/IV enjeksiyonluk toz içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699541273503,
+   "name": "BETAKSIM 1 GR 1 AMPUL",
+   "atc": "J01DD01",
+   "ingredients": [
+    "sefotaksim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefotaksi-m-sodyum_0adf07c1b883ece8.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Sefotaksim sodyum 524 mg + %5 eksez doz (500 mg sefotaksime eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"BETAKSİM® 500 mg IM/IV enjeksiyonluk toz içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['500'])"
+  },
+  {
+   "barcode": 8699543040042,
+   "name": "PROTINUM 40 MG 14 TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodium_aa437932bfb3e18a.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir enterik kaplı tablet 40 mg pantoprazole eşdeğer 45,1 mg pantoprazol sodyum seskihidrat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROTİNUM® 40 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699543040059,
+   "name": "PROTINUM 40 MG 28 TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodium_aa437932bfb3e18a.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir enterik kaplı tablet 40 mg pantoprazole eşdeğer 45,1 mg pantoprazol sodyum seskihidrat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROTİNUM® 40 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699543040110,
+   "name": "PROTINUM 20 MG 28 TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodium_aa437932bfb3e18a.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir enterik kaplı tablet 40 mg pantoprazole eşdeğer 45,1 mg pantoprazol sodyum seskihidrat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROTİNUM® 40 mg enterik kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['20'], KUB basligi ['40'])"
+  },
+  {
+   "barcode": 8699546772438,
+   "name": "GADOVIST 1 MMOL/ML .ENJ.SOL. ICEREN 30 ML 1 SISE",
+   "atc": "V08CA09",
+   "ingredients": [
+    "gadobutrol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gadobutrol_42845c23b1555781.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 mL 1,0 mmol gadobutrol (604,72 mg gadobutrole eşdeğer) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"GADOVIST® 1.0 mmol / mL IV enjeksiyonluk çözelti içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699546773428,
+   "name": "GADOVIST 1.0 1X7,5 ML FLAKON",
+   "atc": "V08CA09",
+   "ingredients": [
+    "gadobutrol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gadobutrol_42845c23b1555781.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 mL 1,0 mmol gadobutrol (604,72 mg gadobutrole eşdeğer) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"GADOVIST® 1.0 mmol / mL IV enjeksiyonluk çözelti içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699546778638,
+   "name": "GADOVIST 1 MMOL/ML .ENJ.SOL. ICEREN 15 ML 1 FLAKON",
+   "atc": "V08CA09",
+   "ingredients": [
+    "gadobutrol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gadobutrol_42845c23b1555781.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 mL 1,0 mmol gadobutrol (604,72 mg gadobutrole eşdeğer) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"GADOVIST® 1.0 mmol / mL IV enjeksiyonluk çözelti içeren flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699546778706,
+   "name": "UROGRAFIN %76 100 ML SISE",
+   "atc": "V08AA01",
+   "ingredients": [
+    "sodyum amidotrizoat",
+    "meglumin amidotrizoat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sodyum-amidotrizoat-meglumin-a_75fa9467ff3a3720.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 mL çözeltide 100 mg sodyum amidotrizoat ve 660 mg meglumin amidotrizoat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"UROGRAFIN® % 76 IV Enjeksiyon ve İnfüzyon İçin Çözelti\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699559010282,
+   "name": "TERMINUS 250 MG 14 TABLET",
+   "atc": "D01BA02",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hi-droklor-r_753c3c4c8fe818b7.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir gram çözelti için Terbinafin HCl 10 mg (8,8 mg terbinafin baza eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TERMİNUS %1 Dermal Sprey Çözelti\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['1']); form farkli (urun ['TABLET'], KUB ['COZELTI', 'SPREY'])"
+  },
+  {
+   "barcode": 8699559010299,
+   "name": "TERMINUS 250 MG 28 TABLET",
+   "atc": "D01BA02",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hi-droklor-r_753c3c4c8fe818b7.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir gram çözelti için Terbinafin HCl 10 mg (8,8 mg terbinafin baza eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TERMİNUS %1 Dermal Sprey Çözelti\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['1']); form farkli (urun ['TABLET'], KUB ['COZELTI', 'SPREY'])"
+  },
+  {
+   "barcode": 8699559190038,
+   "name": "AKNETRENT 10 MG YUMUSAK JELATIN 30 KAPSUL",
+   "atc": "D10BA01",
+   "ingredients": [
+    "izotretinoin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB i-zotreti-noi-n_d2320bc8a12cc032.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir yumuşak kapsül 20 mg izotretinoin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"AKNETRENT® 20 mg yumuşak kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['10'], KUB basligi ['20'])"
+  },
+  {
+   "barcode": 8699559190045,
+   "name": "AKNETRENT 20 MG YUMUSAK JELATIN 30 KAPSUL",
+   "atc": "D10BA01",
+   "ingredients": [
+    "izotretinoin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB i-zotreti-noi-n_d2320bc8a12cc032.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir yumuşak kapsül 20 mg izotretinoin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"AKNETRENT® 20 mg yumuşak kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699559350036,
+   "name": "TERMINUS %1 30 GR KREM",
+   "atc": "D01AE15",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hi-droklor-r_753c3c4c8fe818b7.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Bir gram çözelti için Terbinafin HCl 10 mg (8,8 mg terbinafin baza eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TERMİNUS %1 Dermal Sprey Çözelti\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1', '30'], KUB basligi ['1']); form farkli (urun ['KREM'], KUB ['COZELTI', 'SPREY'])"
+  },
+  {
+   "barcode": 8699561460082,
+   "name": "UREDERM HYDRO %10 100 MG 200 GR LOSYON",
+   "atc": "D02AE01",
+   "ingredients": [
+    "üre"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB re_36747d74fcb22d40.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 g emülsiyon içerisinde: Üre 100 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ÜREDERM HYDRO %10 emülsiyon\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['10', '100', '200'], KUB basligi ['10'])"
+  },
+  {
+   "barcode": 8699561460099,
+   "name": "UREDERM LIPO %10 100 MG 200 GR LOSYON",
+   "atc": "D02AE01",
+   "ingredients": [
+    "üre"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB re_1b8d081957aa2a86.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 g emülsiyon içerisinde: Üre (Karbamid) 100 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ÜREDERM LİPO %10 emülsiyon\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['10', '100', '200'], KUB basligi ['10'])"
+  },
+  {
+   "barcode": 8699569280408,
+   "name": "CEFTINEX 125 MG/5 ML 100 ML ORAL SUSPANSIYON",
+   "atc": "J01DD15",
+   "ingredients": [
+    "sefdinir"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefdinir_80887d29aa43106e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 5 mL süspansiyon 125 mg sefdinir içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"CEFTİNEX 125 mg/5 mL oral süspansiyon hazırlamak için kuru toz.\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699569280439,
+   "name": "CEFTINEX 250 MG/5 ML 100 ML ORAL SUSPANSIYON ICIN KURU TOZ",
+   "atc": "J01DD15",
+   "ingredients": [
+    "sefdinir"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefdinir_80887d29aa43106e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 5 mL süspansiyon 125 mg sefdinir içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"CEFTİNEX 125 mg/5 mL oral süspansiyon hazırlamak için kuru toz.\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['125']); form farkli (urun ['SUSP', 'TOZ'], KUB ['SUSP'])"
+  },
+  {
+   "barcode": 8699569350088,
+   "name": "TERBONILE %1 15 GR KREM",
+   "atc": "D01AE15",
+   "ingredients": [
+    "terbinafin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB terbi-nafi-n-hcl_f103b8b68956fe62.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Terbinafin HCl 281,3 mg (250 mg terbinafine eşdeğer miktarda)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"TERBONİLE 250 mg tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1', '15'], KUB basligi ['250']); form farkli (urun ['KREM'], KUB ['TABLET'])"
+  },
+  {
+   "barcode": 8699572170031,
+   "name": "EFEXOR XR 75 MG 28 KAPSUL",
+   "atc": "N06AX16",
+   "ingredients": [
+    "venlafaksin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB venlafaksin_00e945651247c904.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her mikropellet kapsül uzatılmış salım formülasyonu 75 mg venlafaksine eşdeğer 84,85 mg venlafaksin HCl (hidroklorür tuzu) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EFEXOR® XR 75 mg mikropellet kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699572170048,
+   "name": "EFEXOR XR 150 MG 28 KAPSUL",
+   "atc": "N06AX16",
+   "ingredients": [
+    "venlafaksin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB venlafaksin_00e945651247c904.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her mikropellet kapsül uzatılmış salım formülasyonu 75 mg venlafaksine eşdeğer 84,85 mg venlafaksin HCl (hidroklorür tuzu) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EFEXOR® XR 75 mg mikropellet kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['150'], KUB basligi ['75'])"
+  },
+  {
+   "barcode": 8699578280017,
+   "name": "AZELTIN 200 MG 15 ML ORAL SUSPANSIYON",
+   "atc": "J01FA10",
+   "ingredients": [
+    "azitromisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB azi-tromi-si-n-di-hi-drat_1728f3f81143fd23.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Azitromisin dihidrat 262.05 mg (250 mg azitromisine eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"AZELTİN® 250 mg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['200'], KUB basligi ['250']); form farkli (urun ['SUSP'], KUB ['TABLET'])"
+  },
+  {
+   "barcode": 8699578280024,
+   "name": "AZELTIN 200 MG 30 ML ORAL SUSPANSIYON",
+   "atc": "J01FA10",
+   "ingredients": [
+    "azitromisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB azi-tromi-si-n-di-hi-drat_1728f3f81143fd23.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Azitromisin dihidrat 262.05 mg (250 mg azitromisine eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"AZELTİN® 250 mg film kaplı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['200'], KUB basligi ['250']); form farkli (urun ['SUSP'], KUB ['TABLET'])"
+  },
+  {
+   "barcode": 8699580040012,
+   "name": "PROTECH 40 MG 14 ENTERIK KAPLI TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodyum-seskihidrat_5c6908cb3d2e4c20.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol Sodyum Seskihidrat 22,60 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROTECH 20 mg Enterik Kaplı Tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['40'], KUB basligi ['20'])"
+  },
+  {
+   "barcode": 8699580040029,
+   "name": "PROTECH 40 MG 28 ENT.KAPLI TABLET",
+   "atc": "A02BC02",
+   "ingredients": [
+    "pantoprazol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB pantoprazol-sodyum-seskihidrat_5c6908cb3d2e4c20.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Pantoprazol Sodyum Seskihidrat 22,60 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"PROTECH 20 mg Enterik Kaplı Tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['40'], KUB basligi ['20'])"
+  },
+  {
+   "barcode": 8699580190052,
+   "name": "ZORETANIN 10 MG 30 KAPSUL",
+   "atc": "D10BA01",
+   "ingredients": [
+    "izotretinoin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB izotretinoin_709ea5661a7c76ba.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir yumuşak jelatin kapsül 20 mg izotretinoin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZORETANİN 20 mg yumuşak jelatin kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['10'], KUB basligi ['20'])"
+  },
+  {
+   "barcode": 8699580190069,
+   "name": "ZORETANIN 20 MG 30 KAPSUL",
+   "atc": "D10BA01",
+   "ingredients": [
+    "izotretinoin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB izotretinoin_709ea5661a7c76ba.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir yumuşak jelatin kapsül 20 mg izotretinoin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZORETANİN 20 mg yumuşak jelatin kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699587171054,
+   "name": "MONOKET LONG 50 MG DEGISTIRILMIS SALIMLI KAPSUL",
+   "atc": "C01DA14",
+   "ingredients": [
+    "isosorbid-5-mononitrat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB i-sosorbid-5-mononitrat_055b1604ee633cf7.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"İsosorbid - 5 –mononitrat 50.0 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"MONOKET LONG® 50 mg Retard Kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699606691792,
+   "name": "POLIFLEKS IZOLEN-M %5 DEKSTROZLU 250 ML PVC SOLUSYON(SETLI)",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB k-b-e-bakiniz_81f14f29b44fb5fe.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 mL çözeltide: Dekstroz anhidr : 5 g Sodyum asetat : 0,28 g Potasyum klorür : 0,15 g Dibazik potasyum fosfat : 0,13 g Sodyum klorür : 0,091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"POLİFLEKS İZOLEN-M %5 dekstrozlu I.V. infüzyon için çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699606691839,
+   "name": "POLIFLEKS IZOLEN-M %5 DEKSTROZLU 1000 ML PVC SOLUSYON(SETLI)",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB k-b-e-bakiniz_81f14f29b44fb5fe.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 mL çözeltide: Dekstroz anhidr : 5 g Sodyum asetat : 0,28 g Potasyum klorür : 0,15 g Dibazik potasyum fosfat : 0,13 g Sodyum klorür : 0,091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"POLİFLEKS İZOLEN-M %5 dekstrozlu I.V. infüzyon için çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699606693116,
+   "name": "POLIFLEKS IZOLEN-P %5 DEKSTROZ ELEKTROLIT SOLUSYON 250 ML PVC TORBA SETLI",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum laktat",
+    "potasyum klorür",
+    "magnezyum klorür hekzahidrat",
+    "dibazik potasyum fosfat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB dekstroz-anhidr-sodyum-laktat-_0c2b64fdc9407690.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 mL çözeltide: Dekstroz anhidr: 5 g Sodyum laktat: 0,26 g Potasyum klorür: 0,13 g Magnezyum klorür hekzahidrat: 0,031 g Dibazik potasyum fosfat: 0,026 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"POLİFLEKS İZOLEN-P %5 dekstrozlu elektrolit I.V. infüzyon için çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699606693154,
+   "name": "POLIFLEKS IZOLEN-P %5 DEKSTROZLU ELEKTROLIT SOLUSYON 1000 ML (SETLI)",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum laktat",
+    "potasyum klorür",
+    "magnezyum klorür hekzahidrat",
+    "dibazik potasyum fosfat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB dekstroz-anhidr-sodyum-laktat-_0c2b64fdc9407690.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 mL çözeltide: Dekstroz anhidr: 5 g Sodyum laktat: 0,26 g Potasyum klorür: 0,13 g Magnezyum klorür hekzahidrat: 0,031 g Dibazik potasyum fosfat: 0,026 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"POLİFLEKS İZOLEN-P %5 dekstrozlu elektrolit I.V. infüzyon için çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699607750047,
+   "name": "ADRENALIN COD.GALEN 0,5 MG 10 AMPUL",
+   "atc": "C01CA24",
+   "ingredients": [
+    "adrenalin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB adrenali-n-baz-adrenali-n-bi-t_68bfab120601fcf5.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 mg adrenalin (1 mg adrenalin baz + %10 eksez doza ekivalan miktarda 1,98 mg adrenalin bitartarat)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ADRENALİN 1 mg/1 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.5'], KUB basligi ['1'])"
+  },
+  {
+   "barcode": 8699607750054,
+   "name": "ADRENALIN BAS.GALEN 0,25 MG 10 AMPUL",
+   "atc": "C01CA24",
+   "ingredients": [
+    "adrenalin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB adrenali-n-baz-adrenali-n-bi-t_68bfab120601fcf5.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 mg adrenalin (1 mg adrenalin baz + %10 eksez doza ekivalan miktarda 1,98 mg adrenalin bitartarat)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ADRENALİN 1 mg/1 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.25'], KUB basligi ['1'])"
+  },
+  {
+   "barcode": 8699638015207,
+   "name": "MODIODAL 100 MG 30 TABLET",
+   "atc": "N06BA07",
+   "ingredients": [
+    "modafinil"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB modafinil_213229623c9b4eab.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her tablet içinde etkin madde olarak 100 mg modafinil bulunur.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"MODIODAL® 100 mg Tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699650772126,
+   "name": "MEXTU 500 MG/20 ML IM/IV/IA/IT ENJEKSIYONLUK COZELTI ICEREN 1 FLAKON",
+   "atc": "L01BA01",
+   "ingredients": [
+    "metotreksat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB metotreksat_1d73fc769e55fdaf.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Metotreksat 5000 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"MEXTU® 5000 mg/50 ml IM/IV/IA enjeksiyon ve infüzyon için çözelti içeren flakon Steril, sitotoksik\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['500'], KUB basligi ['5000']); form farkli (urun ['COZELTI', 'ENJ'], KUB ['COZELTI', 'INF'])"
+  },
+  {
+   "barcode": 8699650772164,
+   "name": "EPIRITU 50 MG/25 ML IV INTRAVEZIKAL INFUZYON ICIN KONSANTRE COZELTI ICEREN 1 FLAKON",
+   "atc": "L01DB03",
+   "ingredients": [
+    "epirubisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB epi-rubi-si-n-hi-droklor-r_6838993c66806bb0.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon 200 mg epirubisin HCl içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EPİRİTU 200 mg/100 mL IV/intravezikal infüzyon için konsantre çözelti içeren flakon\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['50'], KUB basligi ['200'])"
+  },
+  {
+   "barcode": 8699702611540,
+   "name": "ZARIDINEX %0,3 5 ML STERIL GOZ DAMLASI",
+   "atc": "S01AE01",
+   "ingredients": [
+    "ofloksasin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB ofloksasi-n_406f2e8e8de879c6.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her ml’de 3 mg ofloksasin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZARİDİNEX % 0.3 steril göz damlası, çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699702775129,
+   "name": "BIEMIB 3,5 MG IV/SC ENJEKSIYONLUK COZELTI ICIN LIYOFILIZE TOZ ICEREN FLAKON",
+   "atc": "L01XG01",
+   "ingredients": [
+    "bortezomib"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB bortezomi-b_175107adae175059.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her flakon 3,5 mg bortezomib (mannitol boronik ester olarak) içerir. Subkütan enjeksiyon için sulandırılan çözelti 2,5 mg/ml bortezomib içerir. İntravenöz enjeksiyon için sulandırılan çözelti 1 mg/ml bortezomib içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"BİEMİB 3,5 mg IV/SC enjeksiyonluk çözelti için toz içeren flakon Steril, Sitotoksik\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699708751837,
+   "name": "AETHOXYSKLEROL % 0.5 I.V. ENJEKSIYONLUK COZELTI ICEREN AMPUL ( 2 ML X 6 AMPUL )",
+   "atc": "C05BB02",
+   "ingredients": [
+    "lauromacrogol 400"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB lauromacrogol-400_15e96bfa25edc098.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 ml enjeksiyonluk çözeltide; Lauromacrogol 400 (Polidokanol) 10 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"AETHOXYSKLEROL® % 1 I.V. Enjeksiyonluk Çözelti İçeren Flakon Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.5'], KUB basligi ['1'])"
+  },
+  {
+   "barcode": 8699715772108,
+   "name": "MISINTU 20 MG ENJEKSIYONLUK / INFUZYONLUK COZELTI HAZIRLAMAK ICIN TOZ (1 FLAKON)",
+   "atc": "L01DC03",
+   "ingredients": [
+    "mitomisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB mitomisin_daea71332177f5d3.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"20 mg Mitomisin içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"MİSİNTU 20 mg Enjeksiyonluk/İnfüzyonluk Çözelti Hazırlamak İçin Toz Steril, Sitotoksik\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: form farkli (urun ['COZELTI', 'ENJ', 'TOZ'], KUB ['COZELTI', 'TOZ'])"
+  },
+  {
+   "barcode": 8699715772146,
+   "name": "ONKOVIST 7,5 MMOL / 7,5 ML ENJEKSIYONLUK COZELTI",
+   "atc": "V08CA09",
+   "ingredients": [
+    "gadobutrol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gadobutrol-monohidrat_0fbb7e7abeb0694f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 mL çözelti, 1 mmol gadobutrol (604,72 mg gadobutrole eş değer) içerir. 30 ml içeriği: 30 mmol gadobutrol (18,1416 g gadobutrole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ONKOVİST 30 mmol/30 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699715772153,
+   "name": "ONKOVIST 15 MMOL / 15 ML ENJEKSIYONLUK COZELTI",
+   "atc": "V08CA09",
+   "ingredients": [
+    "gadobutrol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gadobutrol-monohidrat_0fbb7e7abeb0694f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 mL çözelti, 1 mmol gadobutrol (604,72 mg gadobutrole eş değer) içerir. 30 ml içeriği: 30 mmol gadobutrol (18,1416 g gadobutrole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ONKOVİST 30 mmol/30 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699715772160,
+   "name": "ONKOVIST 30 MMOL / 30 ML ENJEKSIYONLUK COZELTI",
+   "atc": "V08CA09",
+   "ingredients": [
+    "gadobutrol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gadobutrol-monohidrat_0fbb7e7abeb0694f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 mL çözelti, 1 mmol gadobutrol (604,72 mg gadobutrole eş değer) içerir. 30 ml içeriği: 30 mmol gadobutrol (18,1416 g gadobutrole eşdeğer)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ONKOVİST 30 mmol/30 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699738170011,
+   "name": "VENEGIS XR 37,5 MG UZATILMIS SALIMLI 28 SERT KAPSUL",
+   "atc": "N06AX16",
+   "ingredients": [
+    "venlafaksin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB venlafaksi-n-hi-droklor-r_01e3dd9cd187c957.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her kapsül 150 mg venlafaksine eşdeğer 169,68 mg venlafaksin HCl (hidroklorür tuzu) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"VENEGIS XR 150 mg Uzatılmış Salımlı Sert Kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['37.5'], KUB basligi ['150'])"
+  },
+  {
+   "barcode": 8699738170028,
+   "name": "VENEGIS XR 75 MG UZATILMIS SALIMLI 28 SERT KAPSUL",
+   "atc": "N06AX16",
+   "ingredients": [
+    "venlafaksin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB venlafaksi-n-hi-droklor-r_01e3dd9cd187c957.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her kapsül 150 mg venlafaksine eşdeğer 169,68 mg venlafaksin HCl (hidroklorür tuzu) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"VENEGIS XR 150 mg Uzatılmış Salımlı Sert Kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['75'], KUB basligi ['150'])"
+  },
+  {
+   "barcode": 8699738170035,
+   "name": "VENEGIS XR 150 MG UZATILMIS SALIMLI 28 SERT KAPSUL",
+   "atc": "N06AX16",
+   "ingredients": [
+    "venlafaksin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB venlafaksi-n-hi-droklor-r_01e3dd9cd187c957.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her kapsül 150 mg venlafaksine eşdeğer 169,68 mg venlafaksin HCl (hidroklorür tuzu) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"VENEGIS XR 150 mg Uzatılmış Salımlı Sert Kapsül\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699759610015,
+   "name": "XALATAN % 0,005 GOZ DAMLASI",
+   "atc": "S01EE01",
+   "ingredients": [
+    "latanoprost"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB latanoprost_8c9c04352a7a12a6.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Latanoprost 50 mikrogram\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"XALATAN % 0,005 Göz Damlası, Çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699783010263,
+   "name": "MODIOGEN 200 MG CENTIKLI TABLET (30 CENTIKLI TABLET)",
+   "atc": "N06BA07",
+   "ingredients": [
+    "modafinil"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB modafi-ni-l_bd0275710f2d7a00.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her tablet içinde etkin madde olarak 100 mg modafinil bulunur.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"MODİOGEN 100 mg tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['200'], KUB basligi ['100'])"
+  },
+  {
+   "barcode": 8699783770297,
+   "name": "GENBUTROL 7,5 MMOL/7,5 ML ENJEKSIYONLUK COZELTI",
+   "atc": "V08CA09",
+   "ingredients": [
+    "gadobutrol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gadobutrol-monohdirat_46807ee375042a6f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her flakon etkin madde olarak 30 mmol gadobutrol (18,1416 g gadobutrole eşdeğer 18,686 g gadobutrol monohidrat) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"GENBUTROL 30 mmol/30 mL enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788690088,
+   "name": "IZOMIX 1/3 500 ML SOL SETSIZ SISE",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB dekstroz-monohi-drat-sodyum-kl_2a60b5fd300e0bfc.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözelti: Dekstroz monohidrat 2.50 g Sodyum klorür 0.45 g Çözeltinin iyon konsantrasyonları:  Sodyum: 77 mEq/l  Klorür: 77 mEq/l Osmolarite: 280 mosm/L\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İZOMİX 1/2 BİOSEL ENJEKTABL SOLÜSYONU\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788690163,
+   "name": "IZOLEKS-P %5 DEKSTROZ SOL 500 ML SETSIZ",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum laktat",
+    "potasyum klorür",
+    "magnezyum klorür hekzahidrat",
+    "dibazik potasyum fosfat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB k-b-apos-e-bakiniz_66dcf56aa4ba710f.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Dekstroz monohidrat 5.0 g Sodyum laktat 0.26 g Potasyum klorür 0.13 g Magnezyum klorür hekzahidrat 0.031 g Dibazik potasyum fosfat 0.026 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İzoleks-P %5 Dekstroz Biosel Solüsyonu\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788691023,
+   "name": "IZOMIX 1/4 1000 ML SOL SETLI SISE",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB dekstroz-monohi-drat-sodyum-kl_2a60b5fd300e0bfc.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözelti: Dekstroz monohidrat 2.50 g Sodyum klorür 0.45 g Çözeltinin iyon konsantrasyonları:  Sodyum: 77 mEq/l  Klorür: 77 mEq/l Osmolarite: 280 mosm/L\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İZOMİX 1/2 BİOSEL ENJEKTABL SOLÜSYONU\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788691061,
+   "name": "IZOLEKS-M %5 DEKSTROZ BIOSEL SOL 1000 ML SETLI SISE",
+   "atc": "B05BB02",
+   "ingredients": [
+    "glukoz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB glukoz-monohidrat-sodyum-aseta_1bef61cb0a51e7b0.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Glukoz monohidrat 5 g Sodyum asetat 0.28 g Potasyum klorür 0.15 g Dibazik potasyum fosfat 0.13 g Sodyum klorür 0.091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İZOLEKS-M %5 DEKSTROZ BİOSEL SOLÜSYONU\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788692563,
+   "name": "BIOFLEKS IZOLEKS-M %5 DEKSTROZ BIOSEL SOL 250 ML SETLI",
+   "atc": "B05BB02",
+   "ingredients": [
+    "glukoz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB glukoz-monohidrat-sodyum-aseta_fbaaa2a2e20419d6.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Glukoz monohidrat 5 g Sodyum asetat 0.28 g Potasyum klorür 0.15 g Dibazik potasyum fosfat 0.13 g Sodyum klorür 0.091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"Biofleks İzoleks-M %5 Dekstroz çözeltisi Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788694086,
+   "name": "BIOFLEKS IZOLEKS-M %5 DEKSTROZ BIOSEL SOL 500 ML SETLI",
+   "atc": "B05BB02",
+   "ingredients": [
+    "glukoz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB glukoz-monohidrat-sodyum-aseta_fbaaa2a2e20419d6.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Glukoz monohidrat 5 g Sodyum asetat 0.28 g Potasyum klorür 0.15 g Dibazik potasyum fosfat 0.13 g Sodyum klorür 0.091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"Biofleks İzoleks-M %5 Dekstroz çözeltisi Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788695076,
+   "name": "IZOMIX 1/2 500 ML SOL SETLI SISE",
+   "atc": "B05BB02",
+   "ingredients": [
+    "dekstroz",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB dekstroz-monohi-drat-sodyum-kl_2a60b5fd300e0bfc.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözelti: Dekstroz monohidrat 2.50 g Sodyum klorür 0.45 g Çözeltinin iyon konsantrasyonları:  Sodyum: 77 mEq/l  Klorür: 77 mEq/l Osmolarite: 280 mosm/L\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İZOMİX 1/2 BİOSEL ENJEKTABL SOLÜSYONU\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788695151,
+   "name": "IZOLEKS-M %5 DEKSTROZ BIOSEL SOL 500 ML SETLI SISE",
+   "atc": "B05BB02",
+   "ingredients": [
+    "glukoz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB glukoz-monohidrat-sodyum-aseta_1bef61cb0a51e7b0.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Glukoz monohidrat 5 g Sodyum asetat 0.28 g Potasyum klorür 0.15 g Dibazik potasyum fosfat 0.13 g Sodyum klorür 0.091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"İZOLEKS-M %5 DEKSTROZ BİOSEL SOLÜSYONU\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788698084,
+   "name": "BIOFLEKS IZOLEKS-M %5DEKS 500 ML SOLUSYON SETSIZ",
+   "atc": "B05BB02",
+   "ingredients": [
+    "glukoz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB glukoz-monohidrat-sodyum-aseta_fbaaa2a2e20419d6.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Glukoz monohidrat 5 g Sodyum asetat 0.28 g Potasyum klorür 0.15 g Dibazik potasyum fosfat 0.13 g Sodyum klorür 0.091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"Biofleks İzoleks-M %5 Dekstroz çözeltisi Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788750027,
+   "name": "ADRENALIN 1 MG 10 AMPUL",
+   "atc": "C01CA24",
+   "ingredients": [
+    "adrenalin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB adrenali-n-baz-adrenali-n-bi-t_68bfab120601fcf5.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 mg adrenalin (1 mg adrenalin baz + %10 eksez doza ekivalan miktarda 1,98 mg adrenalin bitartarat)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ADRENALİN 1 mg/1 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699788750041,
+   "name": "ADRENALIN 0,5 MG 10 AMPUL",
+   "atc": "C01CA24",
+   "ingredients": [
+    "adrenalin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB adrenali-n-baz-adrenali-n-bi-t_68bfab120601fcf5.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 mg adrenalin (1 mg adrenalin baz + %10 eksez doza ekivalan miktarda 1,98 mg adrenalin bitartarat)\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ADRENALİN 1 mg/1 ml enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.5'], KUB basligi ['1'])"
+  },
+  {
+   "barcode": 8699788751390,
+   "name": "GENTHAVER 160 MG IM/IV INFUZYON ICIN SOLUSYON ICEREN 2ML X 1 AMPUL",
+   "atc": "J01GB03",
+   "ingredients": [
+    "gentamisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB gentami-si-n-s-lfat_4269d87d40224e10.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 2 mL ampul 120 mg gentamisine eşdeğer miktarda gentamisin sülfat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"GENTHAVER 120 mg/ 2 mL IM/IV infüzyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['160'], KUB basligi ['120']); form farkli (urun ['INF'], KUB ['COZELTI'])"
+  },
+  {
+   "barcode": 8699795750201,
+   "name": "CLOPIXOL DEPOT 200 MG 1 AMPUL",
+   "atc": "N05AF05",
+   "ingredients": [
+    "zuklopentiksol dekanoat"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB zuklopentiksol-dekanoat_86da35df024ed4cc.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"1 ml çözelti, 200 mg zuklopentiksol dekanoat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"CLOPIXOL® DEPOT 200 mg/ml IM enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699795750225,
+   "name": "CLOPIXOL ACUPHASE 50 MG 1 AMPUL",
+   "atc": "N05AF05",
+   "ingredients": [
+    "zuklopentiksol"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB zuklopenti-ksol-asetat_6d79dd1ca449165e.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 1 ml çözelti, 50 mg zuklopentiksol asetat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"CLOPIXOL-ACUPHASE® 50 mg/ml IM enjeksiyonluk çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699809756656,
+   "name": "RIFOCIN 125 MG/1,5 ML 1 AMPUL",
+   "atc": "J04AB03",
+   "ingredients": [
+    "rifamisin sv"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB rifamisin-sv-aktif_1fae0d89f8332d16.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 10 mL çözelti içeren şişenin bileşimi; Rifamisin SV aktif 100 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"RİFOCİN %1 kulak damlası\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['125'], KUB basligi ['1'])"
+  },
+  {
+   "barcode": 8699809756663,
+   "name": "RIFOCIN 250 MG /3 ML 1 AMPUL",
+   "atc": "J04AB03",
+   "ingredients": [
+    "rifamisin sv"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB rifamisin-sv-aktif_1fae0d89f8332d16.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 10 mL çözelti içeren şişenin bileşimi; Rifamisin SV aktif 100 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"RİFOCİN %1 kulak damlası\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['250'], KUB basligi ['1'])"
+  },
+  {
+   "barcode": 8699814270260,
+   "name": "EQITAX 0,5 GR IM/IV ENJ.TOZ ICEREN 1 FLAKON",
+   "atc": "J01DD01",
+   "ingredients": [
+    "sefotaksim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefotaksi-m-sodyum_4332a701b6817ddd.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon 1 g sefotaksime eşdeğer miktarda 1.048 g sefotaksim sodyum içerir. Her bir flakon 50.6 mg (2.2 mmol) sodyum içerir. Çözücü Ampul: Her bir çözücü ampul 4 ml enjeksiyonluk su içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EQİTAX® 1 g IM/IV enjeksiyonluk çözelti hazırlamak için toz Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.5'], KUB basligi ['1'])"
+  },
+  {
+   "barcode": 8699814270277,
+   "name": "EQITAX 1 GR IM/IV ENJ.TOZ ICEREN 15 ML 1 FLAKON+ 4 ML COZ. AMPUL",
+   "atc": "J01DD01",
+   "ingredients": [
+    "sefotaksim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB sefotaksi-m-sodyum_4332a701b6817ddd.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon 1 g sefotaksime eşdeğer miktarda 1.048 g sefotaksim sodyum içerir. Her bir flakon 50.6 mg (2.2 mmol) sodyum içerir. Çözücü Ampul: Her bir çözücü ampul 4 ml enjeksiyonluk su içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EQİTAX® 1 g IM/IV enjeksiyonluk çözelti hazırlamak için toz Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699814270321,
+   "name": "ZIDIM 0,5 GR 1 FLAKON",
+   "atc": "J01DD02",
+   "ingredients": [
+    "seftazidim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB seftazi-di-m-pentahi-drat_7f037654e2ce3cfb.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon 2000 mg seftazidime eşdeğer 2329,65 mg seftazidim pentahidrat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZİDİM® 2 g IV enjeksiyonluk çözelti hazırlamak için toz ve çözücü Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['0.5'], KUB basligi ['2'])"
+  },
+  {
+   "barcode": 8699814270338,
+   "name": "ZIDIM 1 GR 1 FLAKON",
+   "atc": "J01DD02",
+   "ingredients": [
+    "seftazidim"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB seftazi-di-m-pentahi-drat_7f037654e2ce3cfb.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon 2000 mg seftazidime eşdeğer 2329,65 mg seftazidim pentahidrat içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ZİDİM® 2 g IV enjeksiyonluk çözelti hazırlamak için toz ve çözücü Steril\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['1'], KUB basligi ['2'])"
+  },
+  {
+   "barcode": 8699828690948,
+   "name": "ISOLYTE-M %5 DEKSTROZ PVC  1000 ML(SETSIZ)",
+   "atc": "B05BB02",
+   "ingredients": [
+    "glukoz",
+    "sodyum asetat",
+    "potasyum klorür",
+    "dibazik potasyum fosfat",
+    "sodyum klorür"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB birden-ok-etkin-madde-i-erdi-i_b0854dd1a886c66d.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her 100 ml çözeltide: Glukoz monohidrat: 5 g Sodyum asetat: 0.28 g Potasyum klorür: 0.15 g Dibazik potasyum fosfat: 0.13 g Sodyum klorür: 0.091 g\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"ISOLYTE-M SOLÜSYONU %5 DEKSTROZLU (CAM ŞİŞEDE)\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699828750123,
+   "name": "RIF 125 MG IM ENJEKSIYONLUK COZELTI (1 AMPUL)",
+   "atc": "J04AB03",
+   "ingredients": [
+    "rifamisin sv",
+    "lidokain"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB rifamisin-sv-lidokain-hidroklo_97cd05c5c818205c.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Rifamisin SV sodyum 125 mg Lidokain hidroklorür 5 mg\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"RİF 125 mg/1,5 mL IM Enjeksiyonluk Çözelti Steril\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699828760153,
+   "name": "EPIRUBICIN KOCAK 100 MG/50 ML IV INF. HAZIRLAMAK ICIN KONSANTRE COZELTI ICEREN FLAKON",
+   "atc": "L01DB03",
+   "ingredients": [
+    "epirubisin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB epirubisin-hcl_b8f426de14c9e788.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir flakon 100 mg epirubisin HCl içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EPİRUBİCİN KOÇAK 100 mg/50 ml I.V. / İntravesikal İnfüzyon Hazırlamak İçin Konsantre Çözelti İçeren Flakon Steril-apirojen\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699874080120,
+   "name": "EMSELEX 7,5 MG 28 UZATILMIS SALIM TABLET",
+   "atc": "G04BD10",
+   "ingredients": [
+    "darifenasin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB darifenasin-hidrobrom-r_e1f4690d2e106ee9.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir tablet 15 mg darifenasin (hidrobromür olarak) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EMSELEX 15 mg uzatılmış salımlı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128); kuvvet/form farkı: kuvvet farkli (urun ['7.5'], KUB basligi ['15'])"
+  },
+  {
+   "barcode": 8699874080137,
+   "name": "EMSELEX 15 MG 28 UZATILMIS SALIM TABLET",
+   "atc": "G04BD10",
+   "ingredients": [
+    "darifenasin"
+   ],
+   "rationale": "K128 (K86): ilaclardb etkeni boş; KÜB darifenasin-hidrobrom-r_e1f4690d2e106ee9.txt (sayfa 1) Bölüm 2 Etkin madde bloğu: \"Her bir tablet 15 mg darifenasin (hidrobromür olarak) içerir.\"; kullanıcı onayı 2026-11-16 (K128); not: marka düzeyi eşleme: ürün adı KÜB başlığı \"EMSELEX 15 mg uzatılmış salımlı tablet\" ile aynı markadır (K71'den bilinçli sapma, K128)"
+  },
+  {
+   "barcode": 8699708380075,
+   "name": "IMEX 20 GR MERHEM",
+   "atc": "D10AF05",
+   "ingredients": [
+    "nadifloksasin"
+   ],
+   "rationale": "K128 (K86): ATC 5 karakter (D10AF); WHO ATC D10AF05 = 'nadifloxacin' (rules/atc_who.json), ürünün etkeni nadifloksasin ve D10AF altında etkenle tutarlı tek 7 karakterli kod bu; kullanıcı onayı 2026-11-16 (K128)"
   }
  ]
 }

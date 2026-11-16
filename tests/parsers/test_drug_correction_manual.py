@@ -29,6 +29,11 @@ K93_COUNT = 743  # 752 taslak, 9 OCR bozuk/kesik alıntı yazılmadı
 APPROVAL_K94 = "K94 (K86): ilaclardb etkeni boş; KÜB "
 K94_COUNT = 72  # 67 ilaç + 5 aşı; 3 bitkisel/takviye yazılmadı
 APPROVAL_K100 = "K100 (K86): ilaclardb etkeni boş; "
+APPROVAL_K128 = "K128 (K86): ilaclardb etkeni boş; KÜB "
+K128_COUNT = (
+    146  # 147 yüksek güvenli taslak; POLIVIT ("B vitamini" belirsiz, K102) yazılmadı
+)
+IMEX = 8699708380075  # K128: yalnız ATC D10AF -> D10AF05
 K100_COUNT = 60  # 67 KÜB metni/katalog; 3 OCR bozuk, 3 bitkisel ve POLIVIT (kısaltmalı katalog) yazılmadı
 K100_UNWRITTEN = {
     8681697750090, 8699578350420, 8699638015207,  # LEKARNITIN, CORBINAL, MODIODAL (OCR bozuk)
@@ -188,6 +193,8 @@ def test_drug_correction_manual_k77_65_records_kub_quoted_atc_same_ayra_absent()
         + K93_COUNT
         + K94_COUNT
         + K100_COUNT
+        + K128_COUNT
+        + 1  # IMEX (ATC)
     )
     assert AYRA_8 not in {d.barcode for d in _correction().corrections}
     assert not any("pending" in d.rationale for d in k77.values())
@@ -219,6 +226,7 @@ def test_drug_correction_manual_every_record_carries_k73_or_k74_or_k81_approval(
         or APPROVAL_K93 in d.rationale
         or APPROVAL_K94 in d.rationale
         or APPROVAL_K100 in d.rationale
+        or "(K128)" in d.rationale
         for d in t.corrections
     )
 
@@ -266,7 +274,7 @@ def test_drug_correction_manual_atc_changes_only_in_k74_decisions():
         for d in _correction().corrections
         if d.atc != identity[d.barcode]["atc"]
     }
-    assert changed == ATC_CHANGED
+    assert changed == ATC_CHANGED | {IMEX}  # IMEX: K128, 5 karakterli ATC tamamlandı
 
 
 def test_drug_correction_manual_k74_atc_decisions():
@@ -618,7 +626,8 @@ def test_drug_correction_manual_k100_60_records_empty_ingredient_kub_or_catalog_
     identity = _identity()
     k100 = {b: x for b, x in d.items() if APPROVAL_K100 in x.rationale}
     assert len(k100) == K100_COUNT
-    assert not K100_UNWRITTEN & d.keys()
+    # MODIODAL: K100'de OCR bozuktu, K128'de temiz KÜB başlığıyla yazıldı
+    assert not (K100_UNWRITTEN - {8699638015207}) & d.keys()
     assert all(
         identity[b]["ingredients"] == []
         and x.atc == identity[b]["atc"]
@@ -650,3 +659,24 @@ def test_drug_correction_manual_k100_ingredient_names_same_kub_source_same_name(
     assert d[8681413880353].ingredients == d[8681413880377].ingredients  # PHYSIONEAL
     assert d[8680881010071].ingredients == ["ezetimib"]  # katalog: tr küçük harf
     assert d[8680678181014].ingredients == ["tirofiban hidroklorür monohidrat"]
+
+
+def test_drug_correction_manual_k128_146_ingredients_kub_quoted_plus_imex_atc_d10af05():
+    d = {x.barcode: x for x in _correction().corrections}
+    identity = _identity()
+    k128 = {b: x for b, x in d.items() if APPROVAL_K128 in x.rationale}
+    assert len(k128) == K128_COUNT and 8699514574934 not in d  # POLIVIT yazılmadı
+    assert all(
+        identity[b]["ingredients"] == []
+        and x.atc == identity[b]["atc"]
+        and x.ingredients
+        for b, x in k128.items()
+    )
+    assert all(
+        ".txt (sayfa " in x.rationale
+        and "marka düzeyi eşleme" in x.rationale
+        and "K71'den bilinçli sapma" in x.rationale
+        and "kullanıcı onayı 2026-11-16 (K128)" in x.rationale
+        for x in k128.values()
+    )
+    assert d[IMEX].atc == "D10AF05" and d[IMEX].ingredients == ["nadifloksasin"]

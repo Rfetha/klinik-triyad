@@ -29,12 +29,12 @@ def combined() -> DrugIdentityTable:
     return DrugIdentityTable.model_validate_json(OUTPUT.read_bytes())
 
 
-def test_drug_unsourced_k100_624_products_233_out_of_audit_391_unsourced(marked):
-    assert len(marked.products) == 624
+def test_drug_unsourced_k100_k128_1029_products_259_out_of_audit_770_unsourced(marked):
+    assert len(marked.products) == 1029  # K100 624 + K128 405
     assert Counter(p.reason for p in marked.products) == {
         "not_a_drug": 226,
-        "kub_out_of_evidence": 7,
-        "unsourced": 391,
+        "kub_out_of_evidence": 33,  # 7 + 26 (K128)
+        "unsourced": 770,  # 391 + 379 (K128)
     }
     assert all("kullanıcı onayı 2026-11-16" in p.rationale for p in marked.products)
 
@@ -49,26 +49,26 @@ def test_drug_unsourced_every_barcode_in_identity_empty_ingredient_not_corrected
         assert u.reason == p.reason
 
 
-def test_drug_unsourced_class_counts_out_of_audit_578_not_audited_1931(combined):
+def test_drug_unsourced_class_counts_out_of_audit_604_not_audited_1905(combined):
     assert Counter(u.consistency_class for u in combined.products) == {
         "consistent": 4873,
         "inconsistent": 391,
         "uncertain": 143,
-        "out_of_audit": 578,
-        "not_audited": 1931,
+        "out_of_audit": 604,
+        "not_audited": 1905,
         "kub_ingredient": 71,
     }
     not_audited = Counter(
         u.reason for u in combined.products if u.consistency_class == "not_audited"
     )
     assert not_audited == {
-        "no_ingredient": 1448,
-        "unsourced": 391,
+        "no_ingredient": 1043,
+        "unsourced": 770,
         "atc_not_7_chars": 92,
     }
 
 
-def test_drug_unsourced_old_out_of_audit_345_unchanged_difference_exactly_233_marked(
+def test_drug_unsourced_old_out_of_audit_345_unchanged_difference_exactly_259_marked(
     marked, combined
 ):
     # Why: eski 345'in hepsi etkenli üründü (ATC 7 karakter değil / KÜB kanıt dışı dalı etken ister)
@@ -79,11 +79,11 @@ def test_drug_unsourced_old_out_of_audit_345_unchanged_difference_exactly_233_ma
     marked_out = {p.barcode for p in marked.products if p.reason != "unsourced"}
     assert (
         len(out & with_ingredient) == 345
-    )  # fark: yalnız işaretli 233 (220 K100 kanıt dışı + 13 kaynaksız V01AA alerjen)
-    assert out - with_ingredient == marked_out and len(marked_out) == 233
+    )  # fark: yalnız işaretli 259 (233 K100 + 26 K128 kanıt dışı)
+    assert out - with_ingredient == marked_out and len(marked_out) == 259
 
 
-def test_drug_unsourced_rule_base_out_of_audit_only_marked_233_added_unsourced_not(
+def test_drug_unsourced_rule_base_out_of_audit_only_marked_259_added_unsourced_not(
     marked, combined
 ):
     rule_base = RuleBase.load(ROOT / "rules", KUB, CLASS, OUTPUT)
@@ -97,7 +97,7 @@ def test_drug_unsourced_rule_base_out_of_audit_only_marked_233_added_unsourced_n
     assert (
         sum(rule_base.is_out_of_audit(u.barcode) for u in combined.products)
         == uncorrected
-        == 576
+        == 602
     )
 
 
