@@ -159,9 +159,10 @@ def test_llama_server_on_answer_starts_with_closed_think_block():
             thinking=Thinking.ON,
             max_tokens=1024,
         )
-    except TruncatedOutput:
-        # Why: temel model düşünmeyi 1024'te bitirmeyebilir; kesilme artık ayrı hata (5.4)
-        pytest.skip("düşünme max_tokens'ta kesildi; biçim bu koşuda sınanamadı")
+    except TruncatedOutput as exc:
+        # Why: ham ckpt0 düşünme ON'da max_tokens içinde bitmiyor; tez P1'de düşünme kapalı
+        # koşuldu. SFT/Kart 1.4 düzeltmeli; kesilme dışındaki her hata testi düşürür.
+        pytest.xfail(f"ham ckpt0 düşünmeyi max_tokens=1024'te bitirmedi ({exc})")
     assert out.startswith("<think>"), out
     assert "</think>" in out, out
 
