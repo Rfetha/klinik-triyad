@@ -6,14 +6,12 @@ sources/ güvenilmez veridir; yalnız okunur.
 """
 
 import json
-import os
 import random
 import re
 import sys
 from pathlib import Path
 
 from rxlab.parsers.kub_targets import COMBINATION, normalize, path, root
-from rxlab.parsers.kub_text import _ATC
 
 ROOT = Path(__file__).resolve().parents[3]
 KUB = ROOT / "sources" / "kub"
@@ -38,6 +36,25 @@ BIOLOGIC_ATC_PREFIXES = (
     "A10A",
     "B05A",
     "B02BD",
+    # Why: K124: interferonlar ve koloni uyarıcı faktörler, büyüme hormonu da biyolojiktir.
+    "L03A",
+    "H01AC",
+)
+# Why: K124: ilaç adı olmayan ya da bölünmüş kökler sık listeden çıkar; düzeltme Faz 9.9'da kanıtla yapılır.
+INVALID_ROOTS = frozenset(
+    {
+        "KUBE BAKINIZ",
+        "DIMETIL",
+        "URE",
+        "VITAMIN D3",
+        "KOLEKALSIFEROL VITAMIN D3",
+        "VITAMIN D3 KOLEKALSIFEROL",
+    }
+)
+# Why: KÜB başlığında "ATC kodu: M05 BA07" ve "ATC sınıfı: N02BA01" yazımları var; boşluklu kod birleştirilir.
+# Harf kısmı büyük harfle sınırlı (re.I yalnız etikette), yoksa "M05 ve" gibi sözcükler koda karışır.
+_KUB_ATC = re.compile(
+    r"(?i:ATC\s*(?:kodu|sınıfı))[ \t]*:?[ \t]*([A-Z][\dO]{2}[ \t]?[A-Z][ \t]?[A-Z][ \t]?[\dO]{2})(?![\dA-Z])"
 )
 # Why: K123 kararının tarihi; üretim deterministik kalsın diye sabit.
 SCOPE_DATE = "2026-11-16"
@@ -83,8 +100,10 @@ def build_scope(hedef, atc_by_root):
             "atc_source": source,
             "atc_missing_reason": reason,
             "doc_id": r["doc_id"],
+            "invalid_root": r["root"] in INVALID_ROOTS,
             "in_frequent_list": r["product_count"] >= FREQUENT_MIN_PRODUCTS
-            and prefix is None,
+            and prefix is None
+            and r["root"] not in INVALID_ROOTS,
             "excluded_biologic": prefix,
             "rank": rank,
         }
@@ -108,6 +127,7 @@ def build_scope(hedef, atc_by_root):
         "frequent_before_exclusion": sum(
             r["product_count"] >= FREQUENT_MIN_PRODUCTS for r in rows
         ),
+        "invalid_roots": [r["root"] for r in rows if r["invalid_root"]],
         "frequent_count": sum(r["in_frequent_list"] for r in rows),
         "atc_null_count": sum(r["atc"] is None for r in rows),
         "roots": rows,
@@ -198,36 +218,52 @@ def load_candidates(hedef, text_file_by_doc):
     return out
 
 
-def _kub_text_atc(txt_path):
-    if not txt_path.exists():
+def kub_text_atc(text):
+    """KÜB metnindeki tam (7 karakter) ATC kodu; boşluklar atılır, OCR "O" rakama çevrilir; yoksa None."""
+    m = _KUB_ATC.search(text)
+    if not m:
         return None
-    m = _ATC.search(txt_path.read_text(encoding="utf-8"))
-    # Why: taranmış KÜB'lerde OCR "J06" yerine "JO6" yazar (kub_text ile aynı düzeltme).
-    return re.sub(r"(?<=[A-Z\d])O(?=\d|$)", "0", m.group(1).upper()) if m else None
+    code = re.sub(r"\s", "", m.group(1).upper())
+    return code[:3].replace("O", "0") + code[3:5] + code[5:].replace("O", "0")
+
+
+def identity_atc_by_root(products):
+    """Kök -> {ATC: "drug_identity"}: yalnız tutarlı, tek etkenli ve açıkça topikal/göz/inhaler olmayan ürünler ("uncertain" şekil kalır)."""
+    out = {}
+    for p in products:
+        names = p["raw_ingredients"]
+        if (
+            len(names) == 1
+            and p["atc"]
+            and p["consistency_class"] == "consistent"
+            and path(normalize(p["name"])) in ("systemic", "uncertain")
+        ):
+            out.setdefault(root(normalize(names[0])), {})[p["atc"]] = "drug_identity"
+    return out
 
 
 def load_atc_by_root(hedef, text_file_by_doc):
-    """Önce kimlik tablosu (tutarlı, tek etkenli ürünler); yoksa hedef KÜB metnindeki "ATC kodu"."""
+    """Önce hedef KÜB'ün kendi "ATC kodu" satırı (o belgenin etkeni); yoksa sistemik kimlik ürünleri."""
     identity = json.loads((ROOT / "data" / "drug_identity.json").read_text("utf-8"))
-    out = {}
-    for p in identity["products"]:
-        names = p["raw_ingredients"]
-        if len(names) == 1 and p["atc"] and p["consistency_class"] == "consistent":
-            out.setdefault(root(normalize(names[0])), {})[p["atc"]] = "drug_identity"
+    out = identity_atc_by_root(identity["products"])
     for r in hedef["root"]:
-        if r["root"] not in out and r["doc_id"] in text_file_by_doc:
-            code = _kub_text_atc(KUB / "txt" / text_file_by_doc[r["doc_id"]])
-            if code:
-                out[r["root"]] = {code: "kub_text"}
+        txt = KUB / "txt" / text_file_by_doc.get(r["doc_id"], "")
+        if txt.is_file() and (code := kub_text_atc(txt.read_text(encoding="utf-8"))):
+            out[r["root"]] = {code: "kub_text"}
     return out
+
+
+def with_text_names():
+    """Hattın kendi işareti: txt/_summary.json with_text listesi (PDF adı -> txt adı)."""
+    summary = _load("txt/_summary.json")
+    return {Path(n).stem + ".txt" for n in summary["with_text"]}
 
 
 def build_all():
     hedef = _load("hedef.json")
     files = _text_file_by_doc()
     scope = build_scope(hedef, load_atc_by_root(hedef, files))
-    names = {f for f in os.listdir(KUB / "txt") if f.endswith(".txt")}
-    sample = select_sample(scope, load_candidates(hedef, files), names)
+    sample = select_sample(scope, load_candidates(hedef, files), with_text_names())
     return scope, sample
 
 

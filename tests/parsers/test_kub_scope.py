@@ -1,9 +1,10 @@
-import json
-from pathlib import Path
-
 import pytest
 
 from rxlab.parsers import kub_scope as s
+
+FREQUENT_AFTER = (
+    257  # Why: 272 - 9 biyolojik - 6 invalid_root + 0 çakışma, 2026-11-16 ölçümü
+)
 
 
 def _root(root, count, doc="d"):
@@ -76,7 +77,7 @@ def test_build_scope_combination_has_own_rank_and_never_in_frequent_list():
     assert all("in_frequent_list" not in c for c in sc["combinations"])
 
 
-def _cand(doc, date, text=True, root="A"):
+def _cand(doc, date):
     return {
         "doc_id": doc,
         "product": f"P-{doc}",
@@ -125,16 +126,101 @@ def test_select_sample_without_any_text_raises_naming_root():
         _sample(["A"], {"A": [_cand("x", "2020-01-01")]}, set(), size=1)
 
 
-REAL = Path(__file__).resolve().parents[2] / "sources" / "kub" / "hedef.json"
+@pytest.mark.parametrize(
+    "line, expected",
+    [
+        ("ATC kodu: M05 BA07\n", "M05BA07"),
+        ("ATC Kodu : L04A B04", "L04AB04"),
+        ("ATC kodu:  R06A E09", "R06AE09"),
+        ("ATC sınıfı: N02BA01", "N02BA01"),
+        ("ATC kodu: JO6BA01", "J06BA01"),
+        ("ATC kodu: M05", None),
+        ("ATC kodu: M05 ve diğer", None),
+        ("Farmakoterapötik grup: Bifosfonat", None),
+    ],
+)
+def test_kub_text_atc_reads_full_code_only(line, expected):
+    assert s.kub_text_atc("5.1 Farmakodinamik özellikler\n" + line) == expected
+
+
+def _product(name, atc, ingredients=("X",), cls="consistent"):
+    return {
+        "name": name,
+        "atc": atc,
+        "raw_ingredients": list(ingredients),
+        "consistency_class": cls,
+    }
+
+
+def test_identity_atc_by_root_skips_topical_combination_and_inconsistent():
+    got = s.identity_atc_by_root(
+        [
+            _product(
+                "GENTA 80 MG ENJEKSIYONLUK COZELTI", "J01GB03", ["GENTAMISIN SULFAT"]
+            ),
+            _product("GENTA GOZ DAMLASI", "S01AA11", ["GENTAMISIN SULFAT"]),
+            _product("X KREM", "D06AX07", ["GENTAMISIN"]),
+            _product("A TABLET", "N02BE01", ["PARASETAMOL", "KAFEIN"]),
+            _product("B TABLET", "N02BE51", ["PARASETAMOL"], cls="inconsistent"),
+        ]
+    )
+    assert got == {"GENTAMISIN": {"J01GB03": "drug_identity"}}
+
+
+def test_load_atc_by_root_prefers_target_kub_code_over_identity(tmp_path, monkeypatch):
+    (tmp_path / "txt").mkdir()
+    (tmp_path / "txt" / "a.txt").write_text("ATC kodu: M05 BA07", encoding="utf-8")
+    monkeypatch.setattr(s, "KUB", tmp_path)
+    monkeypatch.setattr(
+        s,
+        "identity_atc_by_root",
+        lambda _: {
+            "A": {"S01XX01": "drug_identity"},
+            "B": {"N02BE01": "drug_identity"},
+        },
+    )
+    monkeypatch.setattr(s, "ROOT", tmp_path)
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "drug_identity.json").write_text(
+        '{"products": []}', encoding="utf-8"
+    )
+    hedef = {"root": [_root("A", 1), _root("B", 1)]}
+    got = s.load_atc_by_root(hedef, {"d-A": "a.txt", "d-B": "b.txt"})
+    assert got == {"A": {"M05BA07": "kub_text"}, "B": {"N02BE01": "drug_identity"}}
+
+
+def test_build_scope_invalid_root_leaves_frequent_list_but_keeps_rank():
+    sc = _scope([_root("KUBE BAKINIZ", 20), _root("OK", 15)])
+    bad = _row(sc, "KUBE BAKINIZ")
+    assert (bad["invalid_root"], bad["in_frequent_list"], bad["rank"]) == (
+        True,
+        False,
+        1,
+    )
+    assert sc["invalid_roots"] == ["KUBE BAKINIZ"] and sc["frequent_count"] == 1
+
+
+def test_main_check_detects_drift_and_accepts_identical(tmp_path, monkeypatch):
+    monkeypatch.setattr(s, "build_all", lambda: ({"a": 1}, [{"b": 2}]))
+    monkeypatch.setattr(s, "SCOPE_PATH", tmp_path / "scope.json")
+    monkeypatch.setattr(s, "SAMPLE_PATH", tmp_path / "sample.json")
+    assert s.main(["x", "check"]) == 1
+    assert s.main(["x", "build"]) == 0
+    assert s.main(["x", "check"]) == 0
+    (tmp_path / "scope.json").write_text("{}", encoding="utf-8")
+    assert s.main(["x", "check"]) == 1
+    assert s.main(["x"]) == 2
+
+
+HEDEF = s.KUB / "hedef.json"
 
 
 @pytest.mark.skipif(
-    not REAL.exists(), reason="sources/kub/hedef.json yok (sources/ git dışı)"
+    not HEDEF.exists(), reason="sources/kub/hedef.json yok (sources/ git dışı)"
 )
-def test_real_scope_covers_2772_and_counts():
-    sc = json.loads(
-        (REAL.parents[2] / "rules" / "kub" / "scope.json").read_text("utf-8")
-    )
-    assert len(sc["roots"]) + len(sc["combinations"]) == s.SCOPE_TOTAL == 2772
-    assert sc["frequent_before_exclusion"] == 272
-    print(sc["frequent_count"], sc["atc_null_count"])
+def test_real_scope_regenerated_counts():
+    scope, sample = s.build_all()
+    assert len(scope["roots"]) + len(scope["combinations"]) == s.SCOPE_TOTAL == 2772
+    assert scope["frequent_before_exclusion"] == 272
+    assert scope["frequent_count"] == FREQUENT_AFTER
+    assert len(sample) == s.SAMPLE_SIZE
