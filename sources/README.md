@@ -1,4 +1,4 @@
-# kaynak/
+# sources/
 
 İndirilen ham kaynaklar. **Git dışıdır** (yalnız bu dosya izlenir); hepsi yeniden indirilebilir.
 
@@ -11,4 +11,4 @@
 | `ozarda/` | Özarda 2014 (CCLM) Türk referans aralıkları | 1.1 |
 | `dergipark/` | DergiPark olgu sunumları (gerçek dil dilimi) | ÇK.1 |
 
-Pilot indirme betikleri: `pilotlar/kub/scripts/indir.py`, `pilotlar/kub_genis/scripts/indir.py`, `pilotlar/dergipark/scripts/fetch_articles.py`. Üretim karşılıkları ilgili kartta `src/rxlab/parse/` altına gelir.
+Pilot indirme betikleri: `pilots/kub/scripts/indir.py`, `pilots/kub_genis/scripts/indir.py`, `pilots/dergipark/scripts/fetch_articles.py`. Üretim karşılıkları ilgili kartta `src/rxlab/parsers/` altına gelir.
