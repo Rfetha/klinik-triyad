@@ -95,6 +95,12 @@ def _display_name(name_normalized: str, rng: random.Random) -> str:
     return rng.choice((str.title, str.upper))(name_normalized)
 
 
+def _ingredients(rule_base: RuleBase, product) -> list[str]:
+    # Why: ham etiket tutarsız olabilir (dapagliflozin ürünleri "Flurbiprofen" yazılı); onaylı düzeltme esastır (K60)
+    corrected = rule_base.correction(product.barcode)
+    return corrected.ingredients if corrected else product.ingredients
+
+
 def kub_drug_name(
     ingredient: str,
     rule_base: RuleBase,
@@ -106,7 +112,8 @@ def kub_drug_name(
     None: bu etken için çözülen ad bulunamadı (çağıran başka etken seçer)."""
     products = [
         p for p in rule_base.drug_identity_raw.products
-        if any(ingredient in i.casefold() for i in p.ingredients) and len(p.name_normalized) >= 3
+        if any(ingredient in normalize_name(i) for i in _ingredients(rule_base, p))
+        and len(p.name_normalized) >= 3
     ]  # fmt: skip
     rng.shuffle(products)
     for p in products[:8]:

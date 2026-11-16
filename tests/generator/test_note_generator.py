@@ -431,3 +431,22 @@ def test_matched_diagnosis_avoids_star_nodes_k48(rule_base):
             seed, GeneratorConfig(diagnosis_match_share=1.0), rule_base
         ).gold_reading
         assert not any(icd_covers(i, c) for i in star_icd for c in g.diagnosis_icd10)
+
+
+def test_kub_drug_name_covers_every_fixture_ingredient_including_accented(rule_base):
+    resolver = IdentityResolver(rule_base)
+    rng = random.Random(4)
+    missing = []
+    for ingredient in sorted(rule_base.kub_ingredients()):
+        drawn = [kub_drug_name(ingredient, rule_base, resolver, rng) for _ in range(10)]
+        names = [d[0] for d in drawn if d]
+        if not names:
+            missing.append(ingredient)
+        for name in names:
+            got = resolver.resolve(
+                DrugReading(name=name, dose_mg=None, times_per_day=None)
+            )
+            assert got.ingredients == (ingredient,), (name, ingredient)
+    assert (
+        missing == []
+    )  # 14 etkenin hepsi (kolsisin = "Kolşisin" dahil) çözülen ad verir
