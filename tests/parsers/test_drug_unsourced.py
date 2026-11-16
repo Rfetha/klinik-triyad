@@ -4,7 +4,7 @@ import pytest
 
 from rxlab.contracts.drug_identity import DrugIdentityTable
 from rxlab.contracts.drug_unsourced import DrugUnsourcedTable
-from rxlab.parsers.drug_identity import ARCHIVE, OUTPUT
+from rxlab.parsers.drug_identity import ARCHIVE, OUTPUT, SOURCES, combine
 from rxlab.tools.rule_base import RuleBase
 from tests.parsers.test_drug_identity import CLASS, KUB, ROOT
 
@@ -17,16 +17,24 @@ def marked() -> DrugUnsourcedTable:
 
 
 @pytest.fixture(scope="module")
+def sources():
+    return [
+        m.model_validate_json((ARCHIVE / name).read_bytes())
+        for name, m in SOURCES.items()
+    ]
+
+
+@pytest.fixture(scope="module")
 def combined() -> DrugIdentityTable:
     return DrugIdentityTable.model_validate_json(OUTPUT.read_bytes())
 
 
-def test_drug_unsourced_k100_624_products_220_out_of_audit_404_unsourced(marked):
+def test_drug_unsourced_k100_624_products_233_out_of_audit_391_unsourced(marked):
     assert len(marked.products) == 624
     assert Counter(p.reason for p in marked.products) == {
-        "not_a_drug": 213,
+        "not_a_drug": 226,
         "kub_out_of_evidence": 7,
-        "unsourced": 404,
+        "unsourced": 391,
     }
     assert all("kullanıcı onayı 2026-11-16" in p.rationale for p in marked.products)
 
@@ -41,13 +49,13 @@ def test_drug_unsourced_every_barcode_in_identity_empty_ingredient_not_corrected
         assert u.reason == p.reason
 
 
-def test_drug_unsourced_class_counts_out_of_audit_565_not_audited_1944(combined):
+def test_drug_unsourced_class_counts_out_of_audit_578_not_audited_1931(combined):
     assert Counter(u.consistency_class for u in combined.products) == {
         "consistent": 4873,
         "inconsistent": 391,
         "uncertain": 143,
-        "out_of_audit": 565,
-        "not_audited": 1944,
+        "out_of_audit": 578,
+        "not_audited": 1931,
         "kub_ingredient": 71,
     }
     not_audited = Counter(
@@ -60,7 +68,7 @@ def test_drug_unsourced_class_counts_out_of_audit_565_not_audited_1944(combined)
     }
 
 
-def test_drug_unsourced_old_out_of_audit_345_unchanged_difference_exactly_220_marked(
+def test_drug_unsourced_old_out_of_audit_345_unchanged_difference_exactly_233_marked(
     marked, combined
 ):
     # Why: eski 345'in hepsi etkenli üründü (ATC 7 karakter değil / KÜB kanıt dışı dalı etken ister)
@@ -69,11 +77,13 @@ def test_drug_unsourced_old_out_of_audit_345_unchanged_difference_exactly_220_ma
     }
     with_ingredient = {u.barcode for u in combined.products if u.raw_ingredients}
     marked_out = {p.barcode for p in marked.products if p.reason != "unsourced"}
-    assert len(out & with_ingredient) == 345
-    assert out - with_ingredient == marked_out and len(marked_out) == 220
+    assert (
+        len(out & with_ingredient) == 345
+    )  # fark: yalnız işaretli 233 (220 K100 kanıt dışı + 13 kaynaksız V01AA alerjen)
+    assert out - with_ingredient == marked_out and len(marked_out) == 233
 
 
-def test_drug_unsourced_rule_base_out_of_audit_only_marked_220_added_unsourced_not(
+def test_drug_unsourced_rule_base_out_of_audit_only_marked_233_added_unsourced_not(
     marked, combined
 ):
     rule_base = RuleBase.load(ROOT / "rules", KUB, CLASS, OUTPUT)
@@ -87,7 +97,7 @@ def test_drug_unsourced_rule_base_out_of_audit_only_marked_220_added_unsourced_n
     assert (
         sum(rule_base.is_out_of_audit(u.barcode) for u in combined.products)
         == uncorrected
-        == 563
+        == 576
     )
 
 
@@ -100,3 +110,77 @@ def test_drug_unsourced_who_candidates_and_ingredient_products_untouched(
     assert not any(
         u.raw_ingredients for u in combined.products if u.barcode in marked_barcodes
     )
+
+
+def test_drug_unsourced_v01aa_all_not_a_drug_same_atc_same_reason(marked, combined):
+    v01aa = {u.barcode for u in combined.products if u.raw_atc.startswith("V01AA")}
+    flagged = {p.barcode: p.reason for p in marked.products if p.barcode in v01aa}
+    assert len(flagged) == 53 and set(flagged.values()) == {"not_a_drug"}
+
+
+def test_drug_unsourced_onco_tice_rationale_intravesical_bcg_immunotherapy(marked):
+    p = next(p for p in marked.products if p.barcode == 8699636790403)
+    assert "intravezikal BCG immünoterapisi" in p.rationale and "aşı" not in p.rationale
+
+
+def test_combine_marked_barcode_absent_from_raw_rejected(sources):
+    raw, correction, different, audit_result, unsourced = sources
+    ghost = unsourced.products[0].model_copy(update={"barcode": 1})
+    with pytest.raises(ValueError, match="ham tabloda yok"):
+        combine(
+            raw,
+            correction,
+            different,
+            audit_result,
+            unsourced.model_copy(update={"products": [ghost]}),
+        )
+
+
+def test_combine_marked_product_with_ingredient_rejected(sources):
+    raw, correction, different, audit_result, unsourced = sources
+    filled = next(u.barcode for u in raw.products if u.ingredients)
+    bad = unsourced.products[0].model_copy(update={"barcode": filled})
+    with pytest.raises(ValueError, match="etkeni dolu"):
+        combine(
+            raw,
+            correction,
+            different,
+            audit_result,
+            unsourced.model_copy(update={"products": [bad]}),
+        )
+
+
+def test_combine_marked_product_with_approved_correction_rejected(sources):
+    raw, correction, different, audit_result, unsourced = sources
+    b = correction.corrections[0].barcode
+    bad = unsourced.products[0].model_copy(update={"barcode": b})
+    with pytest.raises(ValueError, match="etkeni dolu ya da onaylı"):
+        combine(
+            raw,
+            correction,
+            different,
+            audit_result,
+            unsourced.model_copy(update={"products": [bad]}),
+        )
+
+
+def test_combine_marked_reason_not_matching_audit_rejected(sources):
+    raw, correction, different, audit_result, unsourced = sources
+    p = unsourced.products[0]
+    other = "unsourced" if p.reason != "unsourced" else "not_a_drug"
+    bad = p.model_copy(update={"reason": other})
+    with pytest.raises(ValueError, match="tutmuyor"):
+        combine(
+            raw,
+            correction,
+            different,
+            audit_result,
+            unsourced.model_copy(update={"products": [bad]}),
+        )
+
+
+def test_drug_unsourced_table_duplicate_barcode_rejected(marked):
+    document = marked.model_dump(mode="json")
+    document["products"][1]["barcode"] = document["products"][0]["barcode"]
+    with pytest.raises(ValueError, match="barcode"):
+        DrugUnsourcedTable.model_validate(document)
