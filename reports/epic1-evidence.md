@@ -76,6 +76,10 @@ Tablonun tamamı 1.438 satır (567 sayısal). Tezde hedef sayı yok. `validate_r
 
 `src/rxlab/parsers/validate_rules.py` (`7bd1cf9` `1807c14`): `uv run python -m rxlab.parsers.validate_rules rules` → 8 OK, 0 HATA, 2 ATLA (şemasız elle girdi: `atc_etken_elle`, `ek4e_elle`), çıkış 0; bozuk JSON, boş dizin ya da eskimiş istisna → çıkış 1.
 
+### 1.1.m
+
+Birleşik ilaç kimlik veri seti (K89, K96): `data/drug_identity.json`, ürün başına bir satır (7.987), tek komut `uv run python -m rxlab.parsers.drug_identity`; `RuleBase` yalnız bu dosyayı okur; kaynak tablolar `rules/archive/` altında yeniden adlandırıldı · `e99b237`, `20bf757`, `13fb746`, `6f7833f`, `9739fe8`, `ed9b36c` · kanıt: `uv run pytest` 1.392 geçti (2026-11-16). JSON/CSV dışa aktarım ve lisans soruları K96 ile kalktı.
+
 ## Kart 1.2
 
 ### Kart 1.2 geçmiş
@@ -151,6 +155,69 @@ Doğrulama komutu `uv run python -m rxlab.contracts.validate <şema> <dosya>`: `
 - Metin hattı: PyMuPDF 1.28.2 (`6eb0972`, K65), `src/rxlab/parsers/kub_text.py` (`8e7f5b0`): 2.818 PDF, 2.709 metinli, 106 taranmış, 3 kesik → `sources/kub/txt/`; etkin madde ayrıştırıcısı `05be632`, düzeltmeleri `d6553e0` `d15fcfb` `05088e5` `4dd0344` `7167739`.
 - K70: KÜB kural tabanı kapsamı 2.772 hedef (tez K7'den bilinçli sapma; 1.7.a sıklık listesi öncelik sırası); K71: marka_form kardeş KÜB kanıt sayılır.
 - Not: pano 1.7.a ~200-300 etken diyor, indirme 2.772 hedefli (toplama kapsamı, 1.7.a'nın listesi değil); bu karar `docs/decisions.md`'de kayıtlı değil, kullanıcıya sorulup onaylanınca yazılmalı. Pano 1.1'deki `parse_kub.py` bu karta taşındı.
+
+## Kart 1.8
+
+Kanıt satırları 2026-11-16'da panodan değiştirilmeden taşındı.
+
+### 1.8.a
+
+`src/rxlab/generator/note_generator.py` (`generate_case`, `Case.gold_reading`); `tests/generator/test_note_generator.py::test_gold_reading_passes_model_and_json_schema` (model + `reading.schema.json`); `uv run pytest -m slow tests/generator` (koordinatör, llama-server açık): tekil not 5.000/5.000 = %100 (P11 %98,8). Commit `6fd7eed`, `db62bd5`, `3840c65`; bağımsız inceleme onaylı.
+
+### 1.8.b
+
+3 format (`NoteStyle`: düz, tablo, kısaltmalı); 5.000 notta kreatinin birimi µmol/L 1.518, birimsiz 1.505, mg/dL 1.381, yazılmamış 596; ortalama 259 karakter (`tests/generator/test_measurement.py`, slow). 20 not bağımsız okuyucu ajanca okundu: altın okuma hatası 0/20; 5'i Durak B'de kullanıcıya gösterildi. Gürültü kalıpları yalnız `pilots/dergipark/sonuc.md`'den (`data/real_language_rules.md`).
+
+### 1.8.c
+
+`src/rxlab/generator/hard_case.py` (`generate_hard_case`, `HardCaseType` 9 tür); tür etiketi `Case.hard_case_type` (tezdeki `zor_tur`); `tests/generator/test_hard_case.py` her tür için koşulsuz test. "Çelişkili KÜB" Kart 1.7.c sonrasına ertelendi (K104-3). I kategorisi `INTERMEDIATE_SUSCEPTIBILITY`. Commit `1943264`, `49bc7bb`; onaylı.
+
+### 1.8.d
+
+`src/rxlab/generator/perturbation.py` (`variant_notes`, `variant_cases`, `make_variant`, `VariantKind`: DRUG_NAME, FORMAT, ABBREVIATION, TYPO); karar değişen ek yazım atılır. 1.000 tohum (koordinatör, slow): uygulanabilir 3.221 (DRUG_NAME 316, FORMAT 1.000, ABBREVIATION 939, TYPO 966), atılan 0. Commit `e07de6f`, `5c6d551`; onaylı.
+
+### 1.8.e
+
+`src/rxlab/generator/labeler.py` (`label_case` → `LabeledCase`); `tests/generator/test_labeler.py` tez §3.5 örneği ADJUST_DOSE + gerekçede WARN ve REGULATORY_MISMATCH. 5.000 vaka (4.000 normal + 1.000 zor, fikstür KÜB; koordinatör, slow): DEFER 1.131, CONTRAINDICATED 987, APPROVE 977, ASK 976 (%19,52), ADJUST_DOSE 418, REGULATORY_MISMATCH 335, WARN 176. Bulgu türü: EK4D 9.022, RENAL 4.143, EK4E 1.302, ANTIBIOGRAM 432, DUPLICATE_THERAPY 294, INTERACTION 255, PREGNANCY 233, ALLERGY 223, LAB 205, IDENTITY 168, RISK_SCORE 165. ASK alanları: weight_kg 375, creatinine 191, pregnancy 173, age 108, culture 104, times_per_day 82, sex 52, dose_mg 47, alcohol 27, inr_ttr 21, diagnosis_icd10 4, systolic_bp 2. A10B mükerrer WARN 80. Commit `3ed0dca`, `f12007e`, `d8d796e`; onaylı. Not: hedef biçimi Faz 5.0'da K106 (Türkçe satır/etiket), K107 (kısa kaynak), K109 (yalnız sorunlu bulgular) ile değişir; etiket kararları değişmez.
+
+### 1.8.f
+
+`labeler.reading_target` (1. çağrı: not → altın JSON), `decision_target` (2. çağrı: `<think>` + `[DECISION]`…; 7 etiket `parse_decision` gidiş-dönüş). Token (Qwen3.5-2B GGUF tokenizer, llama-server `/tokenize`; `tests/generator/test_labeler_measurement.py`, koordinatör yeniden koştu): ortalama 78,9 / p95 103 / en fazla 161; > 250: 0. İstem şablonu Faz 5'te (Kart 1.3). Not: K108 ("~" tam sayı) ve K106 Türkçe biçimiyle Faz 5.0'da token yeniden ölçülür.
+
+### 1.8.i
+
+`data/real_language_rules.md` (tezdeki `data/gercek_dil_kural.md`, K101 adı) K19, K20, K21/K63 ve paylaşım kuralını içerir; vaka çıkarımı İP4'e bırakıldı. Commit `887cc23`.
+
+## Pano metinleri (2026-11-16'da değiştirilmeden taşındı)
+
+Kart özetleri kısaltılırken panodan çıkan tam metinler.
+
+### Kart 1.1 Durum (2026-11-16)
+
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-16):** 1.1.a-m bitti (1.1.h kural sayısı raporu 2026-11-16, `epic1-evidence.md` §1.1.h); açık: 1.1.n (K86 kısmen yazıldı). K89 birleşik dosya `data/drug_identity.json` (7.987 ürün; 5 kaynak tablo `rules/archive/`; tek komut `uv run python -m rxlab.parsers.drug_identity`); `RuleBase` yalnız birleşik dosyayı okur. Güncel sayılar (7.987 ürün): consistent 4.873, inconsistent 391, uncertain 143, out_of_audit 578, not_audited 1.931 (no_ingredient 1.448 + unsourced 391 + atc_not_7_chars 92), kub_ingredient 71; onaylı düzeltme 1.351 (+60). Onaylı düzeltme ham denetimi değiştirmez (K93), bu yüzden not_audited sayısını azaltmaz. Doğrulama (2026-11-16): `uv run pytest` 1.392 geçti; `ruff check` temiz; `validate_rules` 16 OK, 0 HATA, 3 ATLA. Kapsam ölçümü (2026-11-16, K103): çözülen 6.401, etkeni yok (K55) 956, denetim dışı (K64) 563 (K102 öncesi), onay bekleyen 3 (PREDNOL ×2, RESOURCE GLUTAMINE), ilaç adı belirsiz 64. Kart 1.7'ye devredilenler: 1.067 taranmış belge, NEOVEN, KLOGEL-A 75/75, PREDNOL ×2, RESOURCE GLUTAMINE, AYRA PLUS, KÜB ayrıştırıcı çöp jetonları, 3 bitkisel takviye. Literatür: `sources/literatur/`; `score_guideline.md`'deki "tam metin okunmadı" yerleri birincil kaynaktan kontrol edilmedi.
+
+### Kart 1.2 Durum (2026-11-16)
+
+- **Durum:** `[IN PROGRESS]` — **Güncel (2026-11-16):** 1.2.a-l hepsi `[x]` (DoD kanıtı `reports/epic1-evidence.md` §Kart 1.2.e-l); Faz 3 durağı `5a11f51`. 8.4 antibiyogram motoru bitti (`antibiogram_engine.py`, `eucast_interpretations` alanı; 3 tur bağımsız inceleme, düzeltmeler `d0635cb`, `16eabc8`; fail-open'lar kapatıldı). I kategorisi: bulgu `FindingAction.DOSE_LIMIT`, karar etiketi ADJUST_DOSE (`verifier.py:12`). EUCAST soruları K95 ile kapandı (`valid_until` boş, Türkçe ad alanı yok, spektrum yalnız E. coli). K97: modüller `rule_checks.py`, `invariance.py`, `tool_output.py` (`run_checks`), `verifier.py` adlarıyla İngilizce. `uv run pytest` 1.392 geçti, ruff temiz (2026-11-16). Ertelenen küçük bulgular: `task-8.4-report.md`. Kart `[DONE]` olmaz: 1.1, 1.7 açık.
+
+### Kart 1.8 Durum, eski kısım (2026-11-14 akşam)
+
+**Eski (2026-11-14 akşam):** üretim kodu (`src/rxlab/generator/`) henüz yok; Faz 4'te yazılacak. Adımlar K76 ile onaylı: önce 8.4 (antibiyogram), sonra 4.1-4.4; 4.5 (sft_ilk 600, dogrulama 400) KÜB'e bağlı 2.8 onaylarını bekler; 4.1'de 20 notu ajan okur, 5'ine kullanıcı bakar; 4.4 token ölçümü llama-server ile (slow test). Dayanak: `pilots/scripts/degismezlik.py` (129 satır; P11 üretici + etiketleyici, böbrek kurallarıyla) ve `pilots/degismezlik/sft.jsonl` (5.000 not; alanlar `not_`, `dusunme`, `etiket`, `taban`; örnek: "42Y, eGFR 90 mL/dk. Reçete: Pedifen 600 mg günde 2 kez"). P11: 5.000 not 0,08 sn, tekil not 4.938/5.000, ortalama 47 karakter, "üretici şu an sade". Lab paneli, kültür, gebelik, alerji, çoklu ilaç, tanı/ICD, hekim branşı, reçete tarihi, pertürbasyon motoru ve zor vakalar yok. *(Pano orijinalinde bu iş kalemi yoktu.)*
+
+### Bitmiş görevlerin tam metni (görev ve verify)
+
+- [x] **1.1.h** EUCAST sürümünü sabitle (tek sürüm, K40); sınır değer tablosunun makineyle okunabilirliğini ölç (tezde "sıradaki pilot"). → verify: seçilen sürüm numarası ve tarihi `eucast.json` içinde yazılı; poliklinikte sık etkenler için kural sayısı raporlanır (sayı tezde belirtilmemiş). · kanıt: `epic1-evidence.md` §1.1.h (2026-11-16): sürüm v16.1, `rule_version_date` 2026-06-24, `valid_until` boş (K95); 10 etkenin sayısal satırı 15 (E. faecalis) ile 55 (E. coli) arası, tekil sayısal antibiyotik 14 ile 44 arası, hepsi ad eşlemesinde; `validate_rules` 16 OK, 0 HATA, 3 ATLA.
+- [x] **1.2.e** Değişmezlik (b) — böbrek dışı alanlar: 15-49 yaş kadında gebelik yazılmamışsa {var, yok} (K43); risk skoru yazılmayan bileşenleri {var, yok} (K41); kültürde reçetedeki antibiyotik yoksa S, I, R (K40). → verify: tez örneği "32 y K, Coumadin, gebelik yazılmamış" → karar kümesi {CONTRAINDICATED, …} ≠ tek eleman → ASK [MISSING: pregnancy]; "55 y K" vakasında gebelik denenmez. · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
+- [x] **1.2.i** `antibiogram_engine.py` — MIC → S/I/R (EUCAST), R → tedavi etkisiz, I → yüksek doz rejimi, beklenen doğal direnç, de-eskalasyon (spektrum tablosu). **Çekirdek, süre taşarsa ilk düşen (K40, K34).** → verify: tez örnekleri: siprofloksasin R → CONTRAINDICATED bulgusu; I → ADJUST_DOSE bulgusu; S + nitrofurantoin S → UYAR (de-eskalasyon); kültürde antibiyotik test edilmemiş → S, I, R denenir, karar değişiyor. *2026-11-15: kod ve testler tamam (`43f37cf`, `d0635cb`, `16eabc8`); tez antibiyogram satırları testli.* · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
+- [x] **1.2.k** `tool_output.py` — tek giriş noktası: 1. çağrı JSON'u → araç çıktısı (etken madde ve ATC; eGFR/CrCl veya aralık; günlük doz; KÜB bantları ve kaynağı; Özarda işaretleri; EUCAST yorumu; etkileşen çiftler ve şiddeti; mükerrer sınıf; gebelik/aşırı duyarlılık kuralı; risk skorları; EK-4/D düğüm sonucu; EK-4/E yetki koşulu; kural sürüm tarihi — §3.5 listesi). Çıktı Kart 1.5 `arac_cikti` şemasından geçer. → verify: §3.5 listesindeki 13 öğenin her biri çıktıda alan olarak bulunur; şema doğrulaması geçer. *2026-11-15: `eucast_interpretations` alanı şemada (`96ec42a`), §3.5 13/13 testli.* · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
+- [x] **1.2.l** Birim testleri (`tests/tools/`): tezde tablo olarak verilen her T1, T2, T3 örnek vakası bir test (fonksiyon adları `test_<unit>_<context>_<expected>`). → verify: `pytest` yeşil; T1 5 + T2 12 + T3 14 örnek satırı karşılığı test var. *2026-11-15: T2 antibiyogram 4 satırı eklendi, tez satırları 31/31 testli.* · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
+- [x] **1.8.a** Not üreticisini genişlet: demografi, gebelik, alerjiler, tanı (EK-4/D'den; AF, kalp yetmezliği gibi skor bileşenleri dahil), lab paneli (ölçek ve format çeşitli; Özarda aralıklarına göre), kültür raporu (etken; S/I/R ya da MIC, EUCAST'e göre), çoklu ilaçlı reçete (marka, etken madde, steno "Rp/ Glifor 1000 2x1"), hekim branşı, reçete tarihi. Üreticinin alanları aynı zamanda 1. çağrının **altın okuma etiketi**. → verify: üretilen her notun yanında `okuma_altin` JSON'u var ve Kart 1.5 `reading.schema.json`'dan geçer; 5.000 notta tekil oran P11 ile (4.938/5.000 = %98,8) kıyaslı raporlanır.
+- [x] **1.8.b** Yazım tarzı: DergiPark örneklerinden yazım gürültüsü ("kreatin", "GFR 50ml/sn", "3X2,25 gr") ve birim/format çeşitliliği (düz, tablo, birimsiz kısaltma; ⅓ µmol/L — P13 formatları) ekle. → verify: 3 format × birim varyantı üretim istatistiği raporlanır; örnek 20 not elle okunup biçim makullüğü kontrol edilir.
+- [x] **1.8.c** Zor vaka üreteci (K12): çoklu ilaç, eşiğe ±3 yakın eGFR, birimsiz değer, ölçü uyuşmazlığı (CrCl ↔ eGFR), eksik kilo, çelişkili KÜB, etkileşen çiftler, eşik sınırında lab değeri, gebeliği yazılmamış kadın hasta, I kategorisinde etken. → verify: her zor vaka türü için en az 1 üretici fonksiyon + 1 birim test; üretilen vakada ilgili tür etiketi (`zor_tur`) var.
+- [x] **1.8.d** Pertürbasyon motoru: eşdeğer ilaç adı (Glifor ↔ Matofin ↔ metformin; ilaclardb), format çevirimi, yazım hatası ve kısaltma. → verify: aynı vakanın pertürbasyonlarında doğrulayıcı kararı hepsinde aynı (otomatik denetim: pertürbasyon sonrası doğrulayıcı kararı değişen vaka 0 ya da atılır); örnek Glifor → Matofin → metformin.
+- [x] **1.8.e** Etiketleyici: doğrulayıcı (Kart 1.2 bulguları) + değişmezlik (b) → etiket ∈ {APPROVE, WARN, ADJUST_DOSE, CONTRAINDICATED, REGULATORY_MISMATCH, ASK, DEFER}; çok bulgulu vakada en ağır klinik bulgu `[DECISION]`'da, bütün bulgular `[RATIONALE]`'de (K42; öncelik CONTRAINDICATED > ADJUST_DOSE > WARN > APPROVE; klinik bulgu yoksa REGULATORY_MISMATCH). Eksik bilgide karar kümesi tek elemanlıysa o karar, değilse ASK. → verify: tez §3.5 çok bulgulu örneği ("72 y E, kre 1,8; Tanı: HT; Glifor + Arveles + Voltaren") ADJUST_DOSE + gerekçede WARN ve REGULATORY_MISMATCH ile etiketlenir; bulgu türüne göre dağılım raporlanır.
+- [x] **1.8.f** Kısa Türkçe `<think>` hedef metni üretimi (≤250 token sınırı; P12 hedefi ortalama ~49,9 token) ve araç çıktısı bağlamıyla 2. çağrı eğitim örneği biçimi; ayrıca 1. çağrı (okuma) eğitim örneği (not → altın JSON). → verify: 5.000 hedef metinde Qwen3.5-2B tokenizer'ıyla ortalama / p95 / en fazla token ölçülür (P12 değerleri: 49,9 / 57 / 63) ve ≤250 sınırının hiçbir örnekte aşılmadığı doğrulanır.
+- [x] **1.8.i** DergiPark gerçek dil seti (3. katman) için havuz ve kurallar not edilir (K19: P19'daki 45 makalelik havuzdan, arama genişletilmez; K20: olaydan sonra ölçülmüş böbrek değerli vaka alınmaz; yalnız DOI + etiket paylaşılır, metin yayımlanmaz). Elle ~15-20 vaka çıkarımı İP4'tedir (§5.2: 12-24 saat). → verify: bu karta yalnız kural notu eklenir (`data/gercek_dil_kural.md`); vaka çıkarımı bu kartın kapsamı dışı olarak işaretli.
 
 ## Pano durum metinleri (2026-11-15'te değiştirilmeden taşındı)
 
