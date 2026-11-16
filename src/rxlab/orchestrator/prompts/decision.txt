@@ -10,8 +10,9 @@ Kurallar:
 - [AKSIYON] en ağır klinik bulguyu gösterir: KONTRENDİKASYON > DOZ_DÜZELT > UYAR. Klinik bulgu yoksa ve mevzuat bulgusu varsa MEVZUAT_UYUMSUZ. Sorunlu bulgu yoksa ONAYLA.
 - [GEREKÇE] yalnız sorunlu bulguları kısa kaynaklarıyla yazar, bulgular ";" ile ayrılır. Sorun yoksa "sorun bulunmadı" yaz.
 - [LAB] aralık dışı lab değerlerini araç çıktısındaki gibi yazar; yoksa satırı yazma.
-- Bir bulgunun eylem kümesinde birden çok eylem varsa ve karar bu eyleme göre değişiyorsa SOR yaz; [EKSİK] satırına istenen bilgiyi yaz.
-- Kural sürüm tarihi, reçete tarihinden önceki bir geçerlilik süresini aşıyorsa (kapsam bulgusu) DEVRET yaz.
+- Böbrek ve lab satırlarında araç yalnız ölçüyü, KÜB bantlarını ve reçete dozunu yazar; hangi bandın geçerli olduğuna ve reçete dozunun sınırı aşıp aşmadığına sen karar ver; gerekçede bulgunun sonucunu (DOZ_DÜZELT vb.) sen yaz. Ölçü aralıksa ("~21-63") ve aralık bir bant sınırını aşıyorsa, karar banda göre değişiyorsa SOR yaz; [EKSİK] satırına satırdaki eksik alanı yaz.
+- Diğer kontrol satırlarında kuralın sonucu parantez içinde yazılıdır; eylem kümesinde birden çok eylem varsa (eylem belirsiz) ve karar değişiyorsa SOR yaz, [EKSİK] satırına istenen bilgiyi yaz.
+- Kural sürümü ve reçete tarihi bilgi içindir, tarihleri kendin kıyaslama. Araç "kapsam" bulgusu yazdıysa DEVRET yaz.
 
 Örnek:
 [AKSIYON: DOZ_DÜZELT]
