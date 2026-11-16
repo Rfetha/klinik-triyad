@@ -11,7 +11,15 @@ from enum import StrEnum
 from pathlib import Path
 
 from rxlab.parsers.kub_scope import INVALID_ROOTS
-from rxlab.parsers.kub_targets import COMBINATION, normalize, path, root
+from rxlab.parsers.kub_targets import (
+    COMBINATION,
+    identify,
+    load_root_overrides,
+    load_route_overrides,
+    normalize,
+    root,
+    route_of,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 KUB = ROOT / "sources" / "kub"
@@ -171,14 +179,14 @@ def build_files(docs, combinations, meta=None):
     meta = {
         **(meta or {}),
         "date": DATE,
-        "decisions": ["K8", "K65", "K70", "K120", "K124"],
+        "decisions": ["K8", "K65", "K70", "K120", "K124", "K129"],
     }
     return {
         "primary": {
             "meta": {
                 **meta,
                 "reason_counts": dict(sorted(reasons.items())),
-                "note": "Kombinasyonda aday havuzu bileşen kümesi grubudur (`group`); satır yine K70 hedefi başınadır. `invalid_root`: K124 listesi.",
+                "note": "Kombinasyonda aday havuzu bileşen kümesi grubudur (`group`); satır yine K70 hedefi başınadır. `invalid_root`: K124/K129 listesi. Kombinasyon gruplamasında esterler aynı etken sayılır (K129 (3), K8); ester ve kuvvet farkı 9.5 çıkarımında çelişki olarak izlenir.",
             },
             **_split(primary_rows, combinations),
         },
@@ -227,6 +235,7 @@ def load_docs():
     """Aday kaynakları: hedef (K70), hedef_tum (katalogun kalanı), hedef_guncel (yeni KÜB), hedef_elle.
     Anahtar: tek etkende kub_targets.root, kombinasyonda normalize(etken). (docs, kombinasyon anahtarları)."""
     hedef = _load("hedef.json")
+    root_overrides, route_overrides = load_root_overrides(), load_route_overrides()
     target_ids = {r["doc_id"] for r in hedef["root"] + hedef["combination"]}
     states = _text_states()
     scope_groups = {r["root"] for r in hedef["root"]} | {
@@ -244,13 +253,18 @@ def load_docs():
     ]
     for r in (r for rows in sources for r in rows):
         ai = normalize(r["active_ingredient"])
-        if r["doc_id"] in seen or path(normalize(r["product"])) != "systemic":
+        if (
+            r["doc_id"] in seen
+            or route_of(r["doc_id"], normalize(r["product"]), route_overrides)
+            != "systemic"
+        ):
             continue
         seen.add(r["doc_id"])
-        is_combination = bool(COMBINATION.search(ai))
+        kind, derived_key = identify(ai, root_overrides)
+        is_combination = kind == "combination"
         # Why: hedef_tum'daki `root` alanı kub_targets.root ile uyumsuz; yalnız hedef, güncel ve elle satırlarının anahtarı güvenilir.
         trusted = (r.get("combination") or r.get("root")) if "route" in r else None
-        key = trusted or (ai if is_combination else root(ai))
+        key = trusted or derived_key
         group = combination_group(key) if is_combination else key
         if group not in scope_groups:
             continue  # Why: kapsam K70'in 2.772 hedefidir; hedefi olmayan kök (ör. yalnız topikal) alınmaz.

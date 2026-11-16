@@ -177,7 +177,7 @@ def test_load_atc_by_root_prefers_target_kub_code_over_identity(tmp_path, monkey
     monkeypatch.setattr(
         s,
         "identity_atc_by_root",
-        lambda _: {
+        lambda _, __=None: {
             "A": {"S01XX01": "drug_identity"},
             "B": {"N02BE01": "drug_identity"},
         },
@@ -204,15 +204,20 @@ def test_build_scope_invalid_root_leaves_frequent_list_but_keeps_rank():
 
 
 def test_main_check_detects_drift_and_accepts_identical(tmp_path, monkeypatch):
-    monkeypatch.setattr(s, "build_all", lambda: ({"a": 1}, [{"b": 2}]))
+    monkeypatch.setattr(s, "build_all", lambda: {"a": 1})
     monkeypatch.setattr(s, "SCOPE_PATH", tmp_path / "scope.json")
-    monkeypatch.setattr(s, "SAMPLE_PATH", tmp_path / "sample.json")
+    sample = tmp_path / "sample.json"
+    sample.write_text("donuk", encoding="utf-8")
+    monkeypatch.setattr(s, "SAMPLE_PATH", sample)
     assert s.main(["x", "check"]) == 1
     assert s.main(["x", "build"]) == 0
     assert s.main(["x", "check"]) == 0
     (tmp_path / "scope.json").write_text("{}", encoding="utf-8")
     assert s.main(["x", "check"]) == 1
     assert s.main(["x"]) == 2
+    assert (
+        sample.read_text(encoding="utf-8") == "donuk"
+    )  # K126: örneklem dosyası dokunulmaz
 
 
 HEDEF = s.KUB / "hedef.json"
@@ -222,9 +227,49 @@ HEDEF = s.KUB / "hedef.json"
     not HEDEF.exists(), reason="sources/kub/hedef.json yok (sources/ git dışı)"
 )
 def test_real_scope_regenerated_counts():
-    scope, sample = s.build_all()
+    scope = s.build_all()
     assert len(scope["roots"]) + len(scope["combinations"]) == s.SCOPE_TOTAL == 2772
     assert scope["frequent_before_exclusion"] == 272
     assert scope["frequent_count"] == FREQUENT_AFTER
     assert scope["atc_null_count"] == ATC_NULL_AFTER
-    assert len(sample) == s.SAMPLE_SIZE
+
+
+# Why: K129 (2): 9.34 incelemesindeki 14 çöp anahtar; tek liste kub_scope.INVALID_ROOTS.
+K129_JUNK_ROOTS = (
+    "BKZ. KUB",
+    "ICERIGE BAKINIZ",
+    "KUB E BAKINIZ",
+    "KUB ICERIGINE BAKINIZ",
+    "KUB ICERIGINE BAKINIZ.",
+    "KUB'E BAKINIZ",
+    "KUB.E BAKINIZ",
+    "AMINOASITLER (KUB&APOS;E BAKINIZ)",
+    "BIRDEN COK ETKIN MADDE ICERDIGINDEN KUB&APOS;E BAKINIZ",
+    "KUB&APOS;E BAKINIZ",
+    "KUB&APOS;E BAKINIZ.",
+    "KUBE BAKINIZ&APOS;",
+    "KT ICERIGINE BAKINIZ",
+)
+NEOVEN_ROOT_PREFIX = "HER BIR KAPSUL ETKIN MADDE OLARAK 4,5 MG"
+
+
+def test_invalid_roots_include_k129_junk_keys():
+    assert (
+        len(K129_JUNK_ROOTS) == 13
+    )  # 14. anahtar NEOVEN: uzun dizge, aşağıda önek ile
+    assert set(K129_JUNK_ROOTS) <= s.INVALID_ROOTS
+    assert sum(r.startswith(NEOVEN_ROOT_PREFIX) for r in s.INVALID_ROOTS) == 1
+    assert "SAKUBITRIL" not in s.INVALID_ROOTS
+
+
+def test_identity_atc_by_root_applies_root_override():
+    products = [
+        {
+            "raw_ingredients": ["Vitamin D3"],
+            "atc": "A11CC05",
+            "consistency_class": "consistent",
+            "name": "D VIT KAPSUL",
+        }
+    ]
+    got = s.identity_atc_by_root(products, {"VITAMIN D3": {"root": "KOLEKALSIFEROL"}})
+    assert got == {"KOLEKALSIFEROL": {"A11CC05": "drug_identity"}}

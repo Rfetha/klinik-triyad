@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "decision": "K129",
+  "note": "Anahtar: normalize(katalog etken dizgesi). Kanıt: task-9.9-k124-draft.json."
+ },
+ "overrides": [
+  {
+   "ai": "DIMETIL FUMARAT",
+   "root": "DIMETIL FUMARAT",
+   "evidence": "KÜB dimetil_60268cb099fe4460.txt s.1: \"Her bir kapsül 120 mg dimetil fumarat içerir.\"; ATC kodu: L04AX07 = WHO dimethyl fumarate",
+   "decision": "K129"
+  },
+  {
+   "ai": "KOLEKALSIFEROL (VITAMIN D3)",
+   "root": "KOLEKALSIFEROL",
+   "evidence": "KÜB kolekalsiferol-vitamin-d3_ae2568f332b0839a.txt s.1: \"Her bir yumuşak kapsül 50.000 I.U. Kolekalsiferol (1250 mikrogram Vitamin D3) (koyun yününden elde edilen) içerir.\"; ATCkodu: A11CC05 = WHO colecalciferol",
+   "decision": "K129"
+  },
+  {
+   "ai": "KOLEKALSIFEROL (VITAMIN D3 )",
+   "root": "KOLEKALSIFEROL",
+   "evidence": "KÜB kolekalsiferol-vitamin-d3_ae2568f332b0839a.txt s.1: \"Her bir yumuşak kapsül 50.000 I.U. Kolekalsiferol (1250 mikrogram Vitamin D3) (koyun yününden elde edilen) içerir.\"; ATCkodu: A11CC05 = WHO colecalciferol",
+   "decision": "K129"
+  },
+  {
+   "ai": "VITAMIN D3 (KOLEKALSIFEROL)",
+   "root": "KOLEKALSIFEROL",
+   "evidence": "KÜB vitamin-d3-kolekalsiferol_20d8b37bc74ebc7f.txt s.1: \"Her 1 mL’lik oral damla 15.000 I.U.’e eşdeğer 0.375 mg vitamin D3 içerir.\"; ATC kodu: A11CC05 = WHO colecalciferol",
+   "decision": "K129"
+  },
+  {
+   "ai": "VITAMIN D3 ( KOLEKALSIFEROL )",
+   "root": "KOLEKALSIFEROL",
+   "evidence": "KÜB vitamin-d3-kolekalsiferol_20d8b37bc74ebc7f.txt s.1: \"Her 1 mL’lik oral damla 15.000 I.U.’e eşdeğer 0.375 mg vitamin D3 içerir.\"; ATC kodu: A11CC05 = WHO colecalciferol",
+   "decision": "K129"
+  },
+  {
+   "ai": "VITAMIN D3",
+   "root": "KOLEKALSIFEROL",
+   "evidence": "KÜB vitamin-d3_d2e506f6670fc22b.txt s.1: \"Her bir yumuşak kapsül 4.000 I.U. kolekalsiferol (100 mcg vitamin D3) (koyun yününden elde edilen) içerir.\"; ATC Kodu: A11CC05 = WHO colecalciferol",
+   "decision": "K129"
+  },
+  {
+   "ai": "KALSIYUM KARBONAT VITAMIN D3",
+   "combination": "KALSIYUM KARBONAT, VITAMIN D3",
+   "evidence": "Katalog etken dizgesi \"KALSİYUM KARBONAT VİTAMİN D3\" (CALCI-NET D3 x2, FORTECAL D3); iki etkenli ürün, SALT ayıklamasıyla VITAMIN D3 köküne düşüyordu (task-9.9-report.md §5)",
+   "decision": "K129"
+  }
+ ]
+}

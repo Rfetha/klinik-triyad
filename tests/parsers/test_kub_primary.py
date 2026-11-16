@@ -170,3 +170,9 @@ def test_real_scope_regenerated_counts_and_check_matches_committed(monkeypatch):
     assert (len(tl["roots"]), len(tl["combinations"])) == TEXTLESS
     assert pr["meta"]["reason_counts"] == REASONS
     assert p.main(["x", "check"]) == 0
+
+
+def test_build_files_note_mentions_ester_conflict_tracking():
+    files = p.build_files([], set())
+    assert "ester" in files["primary"]["meta"]["note"]
+    assert "K129" in files["primary"]["meta"]["decisions"]

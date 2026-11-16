@@ -1,7 +1,7 @@
 """Faz 9.1 (Kart 1.7.a, K119, K123): KÜB kural çıkarma kapsamı, sık ilaç listesi ve sıklık örneklemi.
 
-Kullanım: `python -m rxlab.parsers.kub_scope build|check`; `build` rules/kub/scope.json ve
-rules/kub/frequency_sample.json'u yazar, `check` ikisini yeniden üretip birebir karşılaştırır.
+Kullanım: `python -m rxlab.parsers.kub_scope build|check`; `build` rules/kub/scope.json'u yazar, `check` yeniden üretip birebir karşılaştırır
+(frequency_sample.json donuk: K126).
 sources/ güvenilmez veridir; yalnız okunur.
 """
 
@@ -11,7 +11,14 @@ import re
 import sys
 from pathlib import Path
 
-from rxlab.parsers.kub_targets import COMBINATION, normalize, path, root
+from rxlab.parsers.kub_targets import (
+    COMBINATION,
+    load_root_overrides,
+    normalize,
+    path,
+    root,
+    route_match,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 KUB = ROOT / "sources" / "kub"
@@ -49,6 +56,21 @@ INVALID_ROOTS = frozenset(
         "VITAMIN D3",
         "KOLEKALSIFEROL VITAMIN D3",
         "VITAMIN D3 KOLEKALSIFEROL",
+        # Why: K129 (2): "KÜB'e bakınız" yazımları ve ilaç adı olmayan etken dizgeleri (9.34 incelemesi, 14 anahtar).
+        "BKZ. KUB",
+        "ICERIGE BAKINIZ",
+        "KUB E BAKINIZ",
+        "KUB ICERIGINE BAKINIZ",
+        "KUB ICERIGINE BAKINIZ.",
+        "KUB'E BAKINIZ",
+        "KUB.E BAKINIZ",
+        "AMINOASITLER (KUB&APOS;E BAKINIZ)",
+        "BIRDEN COK ETKIN MADDE ICERDIGINDEN KUB&APOS;E BAKINIZ",
+        "KUB&APOS;E BAKINIZ",
+        "KUB&APOS;E BAKINIZ.",
+        "KUBE BAKINIZ&APOS;",
+        "KT ICERIGINE BAKINIZ",
+        "HER BIR KAPSUL ETKIN MADDE OLARAK 4,5 MG TOPLAM RUSKOGENINLERE (EKSTRAKSIYON YONTEMI ILE ELDE EDILEN RUSKOGENIN/NEORUSKOGENIN KARISIMI) ESDEGER 225 MG TAVSAN MEMESI KOK VE RIZOMU (RUSCI RADIX ET RHIZOMA) KURU EKSTRESI (DER: 5-8,5:1) ICERIR.",
     }
 )
 # Why: KÜB başlığında "ATC kodu: M05 BA07" ve "ATC sınıfı: N02BA01" yazımları var; boşluklu kod birleştirilir.
@@ -227,7 +249,7 @@ def kub_text_atc(text):
     return code[:3].replace("O", "0") + code[3:5] + code[5:].replace("O", "0")
 
 
-def identity_atc_by_root(products):
+def identity_atc_by_root(products, root_overrides=None):
     """Kök -> {ATC: "drug_identity"}: yalnız tutarlı, tek etkenli ve açıkça topikal/göz/inhaler olmayan ürünler ("uncertain" şekil kalır)."""
     out = {}
     for p in products:
@@ -236,16 +258,18 @@ def identity_atc_by_root(products):
             len(names) == 1
             and p["atc"]
             and p["consistency_class"] == "consistent"
-            and path(normalize(p["name"])) in ("systemic", "uncertain")
+            and route_match(normalize(p["name"]))[0] in ("systemic", "uncertain")
         ):
-            out.setdefault(root(normalize(names[0])), {})[p["atc"]] = "drug_identity"
+            n = normalize(names[0])
+            key = (root_overrides or {}).get(n, {}).get("root") or root(n)
+            out.setdefault(key, {})[p["atc"]] = "drug_identity"
     return out
 
 
-def load_atc_by_root(hedef, text_file_by_doc):
+def load_atc_by_root(hedef, text_file_by_doc, root_overrides=None):
     """Önce hedef KÜB'ün kendi "ATC kodu" satırı (o belgenin etkeni); yoksa sistemik kimlik ürünleri."""
     identity = json.loads((ROOT / "data" / "drug_identity.json").read_text("utf-8"))
-    out = identity_atc_by_root(identity["products"])
+    out = identity_atc_by_root(identity["products"], root_overrides)
     for r in hedef["root"]:
         txt = KUB / "txt" / text_file_by_doc.get(r["doc_id"], "")
         if txt.is_file() and (code := kub_text_atc(txt.read_text(encoding="utf-8"))):
@@ -262,9 +286,7 @@ def with_text_names():
 def build_all():
     hedef = _load("hedef.json")
     files = _text_file_by_doc()
-    scope = build_scope(hedef, load_atc_by_root(hedef, files))
-    sample = select_sample(scope, load_candidates(hedef, files), with_text_names())
-    return scope, sample
+    return build_scope(hedef, load_atc_by_root(hedef, files, load_root_overrides()))
 
 
 def _dump(data):
@@ -277,20 +299,16 @@ def main(argv):
             "Kullanım: python -m rxlab.parsers.kub_scope build|check", file=sys.stderr
         )
         return 2
-    scope, sample = build_all()
-    pairs = ((SCOPE_PATH, _dump(scope)), (SAMPLE_PATH, _dump(sample)))
+    text = _dump(build_all())
+    # Why: K126: frequency_sample.json DONUK; yeniden üretimi kapatıldı, build yazmaz, check karşılaştırmaz.
+    # select_sample/load_candidates yalnız örneklemi yeniden açacak karar için duruyor.
     if argv[1] == "build":
-        for p, text in pairs:
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(text, encoding="utf-8")
-        print(f"yazıldı: {SCOPE_PATH.name}, {SAMPLE_PATH.name}")
+        SCOPE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        SCOPE_PATH.write_text(text, encoding="utf-8")
+        print(f"yazıldı: {SCOPE_PATH.name}")
         return 0
-    stale = [
-        p.name
-        for p, text in pairs
-        if not p.exists() or p.read_text(encoding="utf-8") != text
-    ]
-    print("FARKLI: " + ", ".join(stale) if stale else "OK: iki dosya birebir aynı")
+    stale = not SCOPE_PATH.exists() or SCOPE_PATH.read_text(encoding="utf-8") != text
+    print("FARKLI: " + SCOPE_PATH.name if stale else "OK: scope.json birebir aynı")
     return 1 if stale else 0
 
 
