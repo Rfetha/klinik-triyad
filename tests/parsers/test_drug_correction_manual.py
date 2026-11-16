@@ -33,6 +33,16 @@ APPROVAL_K128 = "K128 (K86): ilaclardb etkeni boş; KÜB "
 K128_COUNT = (
     146  # 147 yüksek güvenli taslak; POLIVIT ("B vitamini" belirsiz, K102) yazılmadı
 )
+APPROVAL_K132 = "K132 (K86): ilaclardb etkeni boş; KÜB "
+K132_MEDIUM_COUNT = (
+    20  # 16 mannitol, 3 magnezyum sülfat, 1 sultamisilin (marka birden çok KÜB'e gider)
+)
+K132_CONFLICT = {
+    8697927522504: "R03AL02",  # IPRALEV
+    8699514110002: "R02AA",  # LYSOBACT, ATC değişmez
+    8699772340012: "M02AC",  # JELGO, ATC değişmez
+}
+IPRALEV = 8697927522504
 IMEX = 8699708380075  # K128: yalnız ATC D10AF -> D10AF05
 K100_COUNT = 60  # 67 KÜB metni/katalog; 3 OCR bozuk, 3 bitkisel ve POLIVIT (kısaltmalı katalog) yazılmadı
 K100_UNWRITTEN = {
@@ -195,6 +205,8 @@ def test_drug_correction_manual_k77_65_records_kub_quoted_atc_same_ayra_absent()
         + K100_COUNT
         + K128_COUNT
         + 1  # IMEX (ATC)
+        + K132_MEDIUM_COUNT
+        + len(K132_CONFLICT)
     )
     assert AYRA_8 not in {d.barcode for d in _correction().corrections}
     assert not any("pending" in d.rationale for d in k77.values())
@@ -227,6 +239,7 @@ def test_drug_correction_manual_every_record_carries_k73_or_k74_or_k81_approval(
         or APPROVAL_K94 in d.rationale
         or APPROVAL_K100 in d.rationale
         or "(K128)" in d.rationale
+        or "(K132)" in d.rationale
         for d in t.corrections
     )
 
@@ -274,7 +287,10 @@ def test_drug_correction_manual_atc_changes_only_in_k74_decisions():
         for d in _correction().corrections
         if d.atc != identity[d.barcode]["atc"]
     }
-    assert changed == ATC_CHANGED | {IMEX}  # IMEX: K128, 5 karakterli ATC tamamlandı
+    assert changed == ATC_CHANGED | {
+        IMEX,
+        IPRALEV,
+    }  # K128 IMEX, K132 IPRALEV: 5 karakterli ATC tamamlandı
 
 
 def test_drug_correction_manual_k74_atc_decisions():
@@ -680,3 +696,56 @@ def test_drug_correction_manual_k128_146_ingredients_kub_quoted_plus_imex_atc_d1
         for x in k128.values()
     )
     assert d[IMEX].atc == "D10AF05" and d[IMEX].ingredients == ["nadifloksasin"]
+
+
+def _fold_words(text: str) -> str:
+    text = text.translate(str.maketrans("İIı", "iii")).lower()
+    return " " + " ".join(re.sub(r"[^a-zçğıöşü0-9]+", " ", text).split()) + " "
+
+
+def test_drug_correction_manual_k128_k132_every_ingredient_name_is_a_whole_word_run_in_rationale_quote():
+    checked = 0
+    for x in _correction().corrections:
+        m = re.search(r'Etkin madde bloğu: "(.*?)"; kullanıcı onayı', x.rationale)
+        if not m or not (APPROVAL_K128 in x.rationale or "K132 (K86)" in x.rationale):
+            continue
+        quote = _fold_words(m.group(1))
+        for name in x.ingredients:
+            assert _fold_words(name) in quote, (x.name, name)
+        checked += 1
+    assert checked == K128_COUNT + K132_MEDIUM_COUNT + len(K132_CONFLICT)
+
+
+def test_drug_correction_manual_neofleks_izoplen_p_keeps_magnesium_chloride_and_sodium_bisulfite():
+    d = {x.barcode: x for x in _correction().corrections}
+    assert d[8697637691620].ingredients == [
+        "dekstroz", "sodyum laktat", "potasyum klorür", "magnezyum klorür",
+        "dibazik potasyum fosfat", "sodyum bisülfit",
+    ]  # fmt: skip
+    assert "onay sonrası düzeltme" in d[8697637691620].rationale
+
+
+def test_drug_correction_manual_k132_post_approval_fixes_and_medium_20_and_conflicts():
+    d = {x.barcode: x for x in _correction().corrections}
+    for b in (8699814270260, 8699814270277, 8699546778706):
+        assert "onay sonrası düzeltme, K132" in d[b].rationale
+    assert d[8699546778706].ingredients == [
+        "sodyum amidotrizoat",
+        "meglumin amidotrizoat",
+    ]
+    medium = [x for x in d.values() if APPROVAL_K132 in x.rationale]
+    assert len(medium) == K132_MEDIUM_COUNT
+    assert {tuple(x.ingredients) for x in medium} == {
+        ("mannitol",),
+        ("magnezyum sülfat",),
+        ("sultamisilin",),
+    }
+    assert all("kuvvet/form farkı" in x.rationale for x in medium)
+    for b, atc in K132_CONFLICT.items():
+        assert d[b].atc == atc and "(K132)" in d[b].rationale
+    assert d[IPRALEV].ingredients == ["ipratropium bromür", "levosalbutamol sülfat"]
+    assert d[8699514110002].ingredients == [
+        "lizozim hidroklorür",
+        "piridoksin hidroklorür",
+    ]
+    assert d[8699772340012].ingredients == ["essin", "dietilamin salisilat"]
