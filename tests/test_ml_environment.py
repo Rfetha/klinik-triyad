@@ -10,6 +10,8 @@ CKPT = Path(__file__).resolve().parents[1] / "ckpt"
 
 
 def test_ml_environment_pinned_versions_match_rule_8():
+    import causal_conv1d
+    import peft
     import transformers
     import trl
     import vllm
@@ -17,6 +19,8 @@ def test_ml_environment_pinned_versions_match_rule_8():
     assert transformers.__version__ == "5.22.2"
     assert trl.__version__.startswith("1.16")
     assert vllm.__version__.startswith("0.33")
+    assert peft.__version__ == "0.19.1"
+    assert causal_conv1d.__version__ == "1.7.0"
 
 
 def test_ml_environment_cuda_tensor_op_runs_on_gpu():

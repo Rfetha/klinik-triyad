@@ -16,7 +16,7 @@ Notlar:
 
 ## ML yığını (ÇK.4.a, K136)
 
-Sabitleme dosyaları: `pyproject.toml` + `uv.lock` (`uv sync`). Modal L40S'te aynı kilidin çalıştığı henüz doğrulanmadı. Ortam dosyası tezle birlikte `uv.lock` olarak verilir (R7, P20).
+Sabitleme dosyaları: `pyproject.toml` + `uv.lock`; ML yığını `ml` bağımlılık grubundadır: `uv sync --group ml` (temel kurulum hafif kalır). causal-conv1d derlemesi için yukarıdaki ortam değişkenleri gerekir. Modal L40S'te aynı kilidin çalıştığı henüz doğrulanmadı. Ortam dosyası tezle birlikte `uv.lock` olarak verilir (R7, P20).
 
 | Bileşen | Sürüm |
 |---|---|
@@ -24,7 +24,9 @@ Sabitleme dosyaları: `pyproject.toml` + `uv.lock` (`uv sync`). Modal L40S'te ay
 | torchvision / torchaudio | 0.29.0 / 2.11.0 (kilit dosyasında PyPI'dan, +cu130 eki yok; vLLM'in sabitlediği sürümler) |
 | transformers | 5.22.2 (vLLM'in `<5.21` kısıtı `override-dependencies` ile geçersiz kılındı) |
 | TRL / vLLM | 1.16.0 / 0.33.0 |
+| peft | 0.19.1 |
+| causal-conv1d | 1.7.0, kaynaktan derlendi (nvcc 13.0.88, `CUDA_HOME=$HOME/code/cuda-13.0`, `TORCH_CUDA_ARCH_LIST=12.0`, `CAUSAL_CONV1D_FORCE_BUILD=TRUE`; `no-build-isolation-package`; derleme 8 dk 49 sn) |
 | Python | 3.12 |
 | GPU / sürücü | RTX 5070 Ti Laptop (sm_120), 12 GB; sürücü 615.78 (WSL, KMD 617.14), CUDA UMD 13.4 |
 
-Duman testi: `uv run pytest -m slow tests/test_ml_environment.py` (2 geçti, 1 atlandı: `ckpt/` altında yalnız GGUF var, HF tokenizer yok). causal-conv1d (kaynaktan derleme, R7) bu kartta kurulmadı; SFT ısınması 1.4'te gerekirse eklenir.
+Duman testi: `uv run --group ml pytest -m slow tests/test_ml_environment.py` (2 geçti, 1 atlandı: `ckpt/` altında yalnız GGUF var, HF tokenizer yok).

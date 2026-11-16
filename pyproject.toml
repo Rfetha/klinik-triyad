@@ -10,10 +10,6 @@ dependencies = [
     "openpyxl>=3.1.5",
     "pydantic>=2.14.3",
     "pymupdf==1.28.2",
-    "torch==2.14.0",
-    "transformers==5.22.2",
-    "trl==1.16.0",
-    "vllm==0.33.0",
 ]
 
 [dependency-groups]
@@ -21,10 +17,20 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
+ml = [
+    "torch==2.14.0",
+    "transformers==5.22.2",
+    "trl==1.16.0",
+    "peft==0.19.1",
+    "vllm==0.33.0",
+    "causal-conv1d==1.7.0",
+]
 
 # Why: vLLM 0.33 resmi olarak transformers<5.21 ister; proje 5.22.2 ile çalıştı (CLAUDE.md kural 8, R7, P20)
 [tool.uv]
 override-dependencies = ["transformers==5.22.2"]
+# Why: causal-conv1d kaynaktan derlenir ve derleme sırasında kurulu torch'u ister (R7)
+no-build-isolation-package = ["causal-conv1d"]
 
 # Why: RTX 5070 Ti (sm_120) için CUDA 13.0 derlemesi; sürücü CUDA 13.4'e kadar destekler
 [tool.uv.sources]
