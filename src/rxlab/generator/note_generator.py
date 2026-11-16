@@ -1,7 +1,8 @@
 """Not üreticisi: altın okuma çizer, onu Türkçe poliklinik notuna döker (Kart 1.8.a-b, K104).
 
 Altın okuma notta yazanın alanlara dökülmüşüdür: altında olan her değer notta görünür,
-`diagnosis_icd10` yalnız notta yazılı kodlardır (K127); vakanın gerçek kodları `Case.true_icd10`'dadır. Yazım kalıpları `pilots/dergipark/sonuc.md` §2'den alınmıştır.
+`diagnosis_icd10` yalnız notta yazılı kodlardır (K127); vakanın gerçek kodları `Case.true_icd10`'dadır.
+Yazım kalıpları `pilots/dergipark/sonuc.md` §2'den alınmıştır.
 """
 
 import random

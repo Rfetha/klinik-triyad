@@ -5,15 +5,20 @@ import re
 
 from rxlab.contracts.model_boundary import READING_KEYS
 from rxlab.contracts.reading import MAX_DIAGNOSES, Reading
+from rxlab.text import normalize_icd10
 
-# Harf + 2 rakam + isteğe bağlı ".1-2 rakam"; sözcük içi (B12, ab12) ve noktasız alt kod (E119)
-# eşleşmez. Kod nottaki yazımıyla alınır (büyük harf, noktalı): normalleştirme yok, araç K66 ile yapar.
-_ICD10 = re.compile(r"(?<![A-Za-z0-9])[A-Z]\d{2}(?:\.\d{1,2})?(?![A-Za-z0-9])")
+# Notta yazılı ICD-10 benzeri belirteç: harf + 2 rakam + isteğe bağlı alt kod (".9", ",9", "9", ".649",
+# "3x"); sözcük içi (ab12) eşleşmez. Belirteç araçla AYNI normalleştirmeyle (büyük harf, noktasız
+# alt kod noktalanır; K66) alınır, geçersizse (E11,9, E11.649, N18.3X) olduğu gibi kalır: üst koda
+# kesilmez, aracın K66 yolu bilinmeyen sayar. En çok 12 karakter (Icd10Code sınırı).
+_ICD10_TOKEN = re.compile(
+    r"(?<![A-Za-z0-9])[A-Za-z]\d{2}(?:[.,]?\d[0-9A-Za-z]{0,7})?(?![A-Za-z0-9])"
+)
 
 
 def note_icd10_codes(note: str) -> list[str]:
-    """Notta yazılı ICD-10 kodları, ilk görülme sırasıyla, tekrarsız."""
-    return list(dict.fromkeys(_ICD10.findall(note)))
+    """Notta yazılı ICD-10 benzeri belirteçler, normalleştirilmiş, ilk görülme sırasıyla, tekrarsız."""
+    return list(dict.fromkeys(normalize_icd10(t) for t in _ICD10_TOKEN.findall(note)))
 
 
 def reading_schema(note: str) -> dict:

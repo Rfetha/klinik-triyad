@@ -30,7 +30,16 @@ def test_note_icd10_codes_no_code_gives_empty():
             ["A52.7", "T86", "E10", "E14"],
         ),
         ("I10, I10 yinelenir", ["I10"]),
-        ("B123 ve X1 ve ab12 ve E119 yazım değil", []),
+        ("X1 ve ab12 ve 3E11 kod değil", []),
+        ("HT I10,I48 yazıldı", ["I10", "I48"]),
+        ("Tanı E119.", ["E11.9"]),
+        ("tanı e11.9", ["E11.9"]),
+        (
+            "Tanı E11,9",
+            ["E11,9"],
+        ),  # geçersiz biçim üst koda kesilmez (K66 yolu bilinmeyen sayar)
+        ("Tanı E11.649", ["E11.649"]),
+        ("Tanı N18.3x", ["N18.3X"]),
     ],
 )
 def test_note_icd10_codes_formats(note, codes):
