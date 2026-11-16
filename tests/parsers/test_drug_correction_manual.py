@@ -29,11 +29,11 @@ K93_COUNT = 743  # 752 taslak, 9 OCR bozuk/kesik alıntı yazılmadı
 APPROVAL_K94 = "K94 (K86): ilaclardb etkeni boş; KÜB "
 K94_COUNT = 72  # 67 ilaç + 5 aşı; 3 bitkisel/takviye yazılmadı
 APPROVAL_K100 = "K100 (K86): ilaclardb etkeni boş; "
-K100_COUNT = 59  # 67 KÜB metni/katalog; 3 OCR bozuk, 3 bitkisel, AMETIK (OCR 'HC1') ve POLIVIT (kısaltmalı katalog) yazılmadı
+K100_COUNT = 60  # 67 KÜB metni/katalog; 3 OCR bozuk, 3 bitkisel ve POLIVIT (kısaltmalı katalog) yazılmadı
 K100_UNWRITTEN = {
     8681697750090, 8699578350420, 8699638015207,  # LEKARNITIN, CORBINAL, MODIODAL (OCR bozuk)
     8680952380911, 8699514093640, 8680952510929,  # AGNUCASTON, VENOTREX, OSTEOFLEX (bitkisel)
-    8699512590011, 8699514574934,  # AMETIK, POLIVIT
+    8699514574934,  # POLIVIT
 }  # fmt: skip
 STRENGTH_NOTE = "kuvvet/form farkı: KÜB başlığındaki kuvvet ürünle farklı olabilir"
 BOTULINUM = (8684172950008, 8680869372016)  # BOCOUTURE, NABOTA
@@ -613,7 +613,7 @@ def test_drug_correction_manual_k94_72_records_empty_ingredient_out_of_evidence_
     }
 
 
-def test_drug_correction_manual_k100_59_records_empty_ingredient_kub_or_catalog_quoted_atc_same():
+def test_drug_correction_manual_k100_60_records_empty_ingredient_kub_or_catalog_quoted_atc_same():
     d = {x.barcode: x for x in _correction().corrections}
     identity = _identity()
     k100 = {b: x for b, x in d.items() if APPROVAL_K100 in x.rationale}
@@ -643,6 +643,10 @@ def test_drug_correction_manual_k100_ingredient_names_same_kub_source_same_name(
         tuple(d[b].ingredients)
         for b in (8699514010197, 8699514010944, 8699808010032, 8699808010049)
     } == {("levotiroksin sodyum",)}  # LEVOTIRON, EUTHYROX
+    assert d[8699512590011].ingredients == [
+        "trimetobenzamid hidroklorür"
+    ]  # AMETIK: KÜB "HC1" = HCl
+    assert "HC1" in d[8699512590011].rationale and "OCR" in d[8699512590011].rationale
     assert d[8681413880353].ingredients == d[8681413880377].ingredients  # PHYSIONEAL
     assert d[8680881010071].ingredients == ["ezetimib"]  # katalog: tr küçük harf
     assert d[8680678181014].ingredients == ["tirofiban hidroklorür monohidrat"]

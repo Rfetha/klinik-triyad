@@ -36,8 +36,10 @@ def test_combined_7987_products_counts_equal_audit_count(sources, combined):
     count = Counter(u.consistency_class for u in combined.products)
     assert dict(count) == audit_result.counts
     assert count["consistent"] == 4873 and count["inconsistent"] == 391
-    assert count["uncertain"] == 143 and count["out_of_audit"] == 345
-    assert count["not_audited"] == 2164
+    assert (
+        count["uncertain"] == 143 and count["out_of_audit"] == 565
+    )  # 345 + 220 kanıt dışı (K100)
+    assert count["not_audited"] == 1944  # 2164 - 220 (K100)
 
 
 def test_rule_base_combined_file_gives_identical_result_to_old_separate_file_path(
