@@ -181,7 +181,17 @@
 
 ### [~] 📝 KART 1.6: İnsan Altın Standardı Tablosu (K24) — 🔄 DEVAM EDİYOR
 - **Durum:** `[IN PROGRESS]` (**Güncel 2026-11-16 gece:** 25 belge seçildi (1.6.a `[x]`); boş şablon `data/gold/human_gold_25.template.json` yazarı bekliyor, yazar altını sonra dolduracağını bildirdi. Körlük (K24): `rules/kub/taslak/` altındaki 25 taslak altın tamamlanana kadar açılmaz, 1.7.f ve K14 ölçümü buna bağlı. — Önceki not: K112-K115 ile 1.6.a seçimi ve şablon Faz 5 ile paralel hazırlanıyor; değerleri yazar doldurur, R9; klasör `data/gold/`, K101) — Dayanak (kısmi): pilotta elle okunmuş eşik altınları var: `pilots/kub/data/altin.json` (10 geliştirme KÜB'ü), `altin_holdout.json` (7), `pilots/kub_genis/data/altin_sayisal.json` (15 sayısal KÜB), ve P18 kör ikinci okuma (`pilots/ikinci_okuyucu/okuma.json`, `uyum.json`, `notlar.md`). Bunlar LLM ajanı okumasıdır (tez P18 sınırı: "birinci okuma de insan değil") ve K38 alanlarını (lab, gebelik, aşırı duyarlılık, §4.5 çiftleri) içermez; **yazarın 25 KÜB'ü elle doldurduğu tablo yok.**
-- **Duraklatma (2026-11-17, kullanıcı kararı):** `data/gold/human_gold_25.template.json` yazarda doluyor; kaynak KÜB tam metniyle doğrulanacak (K24 ile uyumlu, yeni karar yok). Sonraki oturumda altın hazır olacak (kullanıcı); `epic1-final` 9.2 ile başlar. Taslaklar altın hazır olana kadar açılmaz.
+- **Güncel (2026-11-17 gece, K139-K141; aktif goal `gold-1.6`, kart `[DONE]` olunca iş durur):**
+  - **Doldurma:** Yazar altını sıfırdan elle doldurmadı. Opus alt ajanları 25 belgeyi yalnız `selection.json` `text_path` yerel metinlerinden ön-doldurdu; sonnet ajanı bağımsız inceledi; yazar satır satır onaylar (K139).
+  - **Reddedilen dolum:** Web'den başka ürün KÜB'leriyle yapılan önceki dolum kullanılmadı: `KubRule` şemasına uymuyordu ve seçilen belgelerden değildi.
+  - **Dosyalar:** ön-dolum `data/gold/human_gold_25.template.json`, 197 not `human_gold_25.template.notes.json`.
+  - **Doğrulama:** belge başına şema, alıntı ve Özarda kodu 25/25; `gold_selection validate` çıkış 0.
+  - **Okuma kuralları:** K140 ve K141 (D1-D12).
+  - **Sayılar:** 31 böbrek bandı, 13 lab, 360 etkileşim, 28 aşırı duyarlılık; `normal_max` 11, gebelik 22, `kub_date` 1 belgede dolu (K133).
+  - **Körlük:** `rules/kub/taslak/` açılmadı (K24).
+  - **Kalan:** ikinci tur review'u, tur 3, 1.6.b, 1.6.f, yazar onayı; sıra planda "Aktif goal: `gold-1.6`".
+  - **DoD çelişkisi:** "Altın yazar tarafından elle doldurulur" maddesi K139 ile "ajan ön-dolumu + yazar onayı" oldu; daha yeni karar geçerlidir.
+- **Duraklatma (2026-11-17, kullanıcı kararı; K139 ile aşıldı):** `data/gold/human_gold_25.template.json` yazarda doluyor; kaynak KÜB tam metniyle doğrulanacak (K24 ile uyumlu, yeni karar yok). Sonraki oturumda altın hazır olacak (kullanıcı); `epic1-final` 9.2 ile başlar. Taslaklar altın hazır olana kadar açılmaz.
 - **Tez referansı:** §3.2 "KÜB kural tabanı" (İnsan Altın Standardı Tablosu, K24), §5.1, §5.2 (2-4 saat), K14, K24, K38, P18.
 - **Hedef:** İP1 başında yazarın 25 KÜB'ü doğrudan metinden okuyup alanları elle doldurması; büyük model taslağının doğruluğunu ölçecek altın.
 - **Bağlam / Neden:** P18 iki okumanın uyumunu (alan 149/150) gösterdi ama bu yalnız tekrarlanabilirliktir, doğruluk değil (R9). Doğruluk yazarın insan altınıyla ölçülür (K24). 2027-01 kontrol noktası bu tabloya dayanır (§8).
@@ -198,7 +208,7 @@
 - **Kabul Kriteri (DoD):**
   - 25 KÜB için eksiksiz altın tablo (böbrek alanları + K38 alanları), şemadan geçer.
   - Tablo, büyük model taslağının alan bazında doğruluğunu ölçmeye hazır (Kart 1.7.f).
-  - Altın tablonun yazar tarafından elle doldurulduğu kayıt altında (tez R9 gereği: LLM okuması altın sayılmaz).
+  - Altın tablonun yazar tarafından elle doldurulduğu kayıt altında (tez R9 gereği: LLM okuması altın sayılmaz). *K139 (2026-11-17) ile: ajan ön-dolumu + bağımsız inceleme + yazarın satır satır onayı; onay kayıt altında.*
 - **Riskler / Notlar:**
   - R9: P18'in iki okuyucusu da aynı model ailesinden; yalnız yazarın elle okuması insan altınıdır.
   - Kart 1.7 için yeniden kullanılabilir olan pilot altın dosyaları (`altin*.json`) LLM okumasıdır; sınıflandırma/regex geliştirme setinde kullanılabilir, nihai doğruluk iddiasında kullanılmaz.
