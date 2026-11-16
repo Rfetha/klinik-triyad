@@ -95,3 +95,10 @@ def test_kub_field_source_empty_quote_rejected():
     }
     with pytest.raises(ValidationError):
         KubTable.model_validate(document)
+
+
+def test_kub_field_source_whitespace_only_quote_rejected():
+    from rxlab.contracts.kub import FieldSource
+
+    with pytest.raises(ValidationError):
+        FieldSource(section="4.2", page=None, quote=" \n\t")

@@ -127,3 +127,31 @@ def test_check_evidence_cli_exit_codes(tmp_path, capsys):
     assert c.main([str(ok), str(txt)]) == 0
     assert c.main([str(bad), str(txt)]) == 1
     assert "pregnancy" in capsys.readouterr().out
+
+
+def test_check_evidence_whitespace_only_quote_fails():
+    from rxlab.contracts.kub import FieldSource
+
+    blank = FieldSource.model_construct(section="4.2", page=None, quote=" \n\t")
+    r = _rule(pregnancy="WARN")
+    object.__setattr__(r, "field_sources", {"pregnancy": blank})
+    assert _kinds(r) == [K.QUOTE_NOT_FOUND]
+
+
+def test_check_evidence_empty_indication_list_needs_no_evidence():
+    assert _kinds(_rule(indication=[])) == []
+    assert _kinds(_rule(indication=["x"])) == [K.MISSING_SOURCE]
+
+
+def test_check_evidence_quote_with_page_marker_fails():
+    r = _rule(
+        pregnancy="WARN",
+        field_sources={"pregnancy": _src("Başlık sayfası <<<SAYFA 2>>> GFR 30")},
+    )
+    assert _kinds(r) == [K.QUOTE_NOT_FOUND]
+
+
+def test_check_evidence_cli_bad_arguments_exit_2(capsys):
+    assert c.main([]) == 2
+    assert c.main(["yok.json", "yok.txt"]) == 2
+    assert "Kullanım" in capsys.readouterr().err

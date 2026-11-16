@@ -45,7 +45,7 @@ def _filled_paths(rule: KubRule) -> list[str]:
         value = getattr(rule, name)
         if isinstance(value, list) and name != "indication":
             paths += [f"{name}[{i}]" for i in range(len(value))]
-        elif value is not None:
+        elif value is not None and value != []:
             paths.append(name)
     return paths
 
@@ -61,7 +61,10 @@ def _valid_paths(rule: KubRule) -> set[str]:
 
 
 def check_evidence(rule: KubRule, text: str) -> list[EvidenceError]:
-    """Boş liste = geçti. Alıntı denetimi uydurma yasağının otomatik kanıtıdır (K24)."""
+    """Boş liste = geçti. Alıntı denetimi uydurma yasağının otomatik kanıtıdır (K24).
+
+    Muaf alanlar (EVIDENCE_EXEMPT_FIELDS) bilinmeyen anahtar sayılır: kanıt bağlanırsa UNKNOWN_FIELD.
+    """
     errors = [
         EvidenceError(EvidenceErrorKind.MISSING_SOURCE, p)
         for p in _filled_paths(rule)
@@ -73,7 +76,7 @@ def check_evidence(rule: KubRule, text: str) -> list[EvidenceError]:
             errors.append(EvidenceError(EvidenceErrorKind.UNKNOWN_FIELD, path))
             continue
         quote = _squash(src.quote)
-        if quote not in whole:
+        if not quote or _PAGE_MARK.search(quote) or quote not in whole:
             errors.append(EvidenceError(EvidenceErrorKind.QUOTE_NOT_FOUND, path))
         elif src.page is not None and quote not in pages.get(src.page, ""):
             errors.append(EvidenceError(EvidenceErrorKind.QUOTE_WRONG_PAGE, path))
@@ -81,9 +84,18 @@ def check_evidence(rule: KubRule, text: str) -> list[EvidenceError]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    rule_path, text_path = (argv if argv is not None else sys.argv[1:])[:2]
-    rule = KubRule.model_validate_json(Path(rule_path).read_text(encoding="utf-8"))
-    errors = check_evidence(rule, Path(text_path).read_text(encoding="utf-8"))
+    args = argv if argv is not None else sys.argv[1:]
+    usage = "Kullanım: python -m rxlab.parsers.kub_evidence_check <kural.json> <kub_metni.txt>"
+    if len(args) != 2:
+        print(usage, file=sys.stderr)
+        return 2
+    try:
+        rule = KubRule.model_validate_json(Path(args[0]).read_text(encoding="utf-8"))
+        text = Path(args[1]).read_text(encoding="utf-8")
+    except (OSError, ValueError) as e:  # ValidationError, ValueError alt sınıfıdır
+        print(f"{usage}\n{e}", file=sys.stderr)
+        return 2
+    errors = check_evidence(rule, text)
     for e in errors:
         print(f"{e.kind} {e.field}")
     return 1 if errors else 0

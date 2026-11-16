@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from rxlab.contracts.base import Contract
 from rxlab.contracts.enums import FindingAction, RenalMeasure
@@ -66,6 +66,13 @@ class FieldSource(Contract):
     section: str
     page: int | None
     quote: str = Field(min_length=1)
+
+    @field_validator("quote")
+    @classmethod
+    def _quote_not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("quote yalnız boşluktan oluşamaz")
+        return v
 
 
 # Why: belge üst verisi ve türetilmiş alanlar KÜB alıntısıyla desteklenmez (K122).
