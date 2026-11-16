@@ -1,0 +1,262 @@
+"""Faz 9.1 (Kart 1.7.a, K119, K123): KÜB kural çıkarma kapsamı, sık ilaç listesi ve sıklık örneklemi.
+
+Kullanım: `python -m rxlab.parsers.kub_scope build|check`; `build` rules/kub/scope.json ve
+rules/kub/frequency_sample.json'u yazar, `check` ikisini yeniden üretip birebir karşılaştırır.
+sources/ güvenilmez veridir; yalnız okunur.
+"""
+
+import json
+import os
+import random
+import re
+import sys
+from pathlib import Path
+
+from rxlab.parsers.kub_targets import COMBINATION, normalize, path, root
+from rxlab.parsers.kub_text import _ATC
+
+ROOT = Path(__file__).resolve().parents[3]
+KUB = ROOT / "sources" / "kub"
+SCOPE_PATH = ROOT / "rules" / "kub" / "scope.json"
+SAMPLE_PATH = ROOT / "rules" / "kub" / "frequency_sample.json"
+
+# Why: K123 (1): kesim N değil eşik; biyolojik ayıklamadan önce 272 kök.
+FREQUENT_MIN_PRODUCTS = 12
+# Why: K123 (4): listeden 40 kök, tohum 42 (P10 kalıbı: önce sıralı, sonra örneklem).
+SAMPLE_SIZE = 40
+SAMPLE_SEED = 42
+# Why: K119: kapsam 2.772 = 1.699 sistemik kök + 1.073 kombinasyon; ayıklananlar DEVRET olmaz.
+SCOPE_TOTAL = 2772
+# Why: K123 (2): "küçük molekül" ATC ile ayıklanır; bu 9 biyolojik grup koordinatör önerisidir.
+BIOLOGIC_ATC_PREFIXES = (
+    "L01F",
+    "L04AB",
+    "L04AC",
+    "L04AG",
+    "J06",
+    "J07",
+    "A10A",
+    "B05A",
+    "B02BD",
+)
+# Why: K123 kararının tarihi; üretim deterministik kalsın diye sabit.
+SCOPE_DATE = "2026-11-16"
+
+_MANIFESTS = ("", "_birlesik", "_tum", "_guncel", "_elle")
+
+
+def _biologic_prefix(code):
+    return next((p for p in BIOLOGIC_ATC_PREFIXES if code.startswith(p)), None)
+
+
+def _atc_fields(codes):
+    """(atc, atc_source, missing_reason, excluded_prefix, is_conflict). Tüm kodlar biyolojikse ayıklanır;
+    bir kısmı biyolojikse çelişki sayılır, kök listede kalır ve raporlanır (sessiz seçim yok)."""
+    if not codes:
+        return (
+            None,
+            None,
+            "ATC bulunamadı (kimlik tablosunda ve KÜB metninde yok)",
+            None,
+            False,
+        )
+    sorted_codes = sorted(codes)
+    prefixes = [_biologic_prefix(c) for c in sorted_codes]
+    sources = sorted(set(codes.values()))
+    if all(prefixes):
+        return sorted_codes, sources, None, prefixes[0], False
+    return sorted_codes, sources, None, None, any(prefixes)
+
+
+def build_scope(hedef, atc_by_root):
+    """hedef: kub_targets çıktısı; atc_by_root: kök -> {ATC kodu: kaynak}. Saf; dosya okumaz."""
+    ordered = sorted(hedef["root"], key=lambda r: (-r["product_count"], r["root"]))
+    rows, excluded, conflicts = [], [], []
+    for rank, r in enumerate(ordered, 1):
+        atc, source, reason, prefix, conflict = _atc_fields(
+            atc_by_root.get(r["root"], {})
+        )
+        row = {
+            "root": r["root"],
+            "product_count": r["product_count"],
+            "atc": atc,
+            "atc_source": source,
+            "atc_missing_reason": reason,
+            "doc_id": r["doc_id"],
+            "in_frequent_list": r["product_count"] >= FREQUENT_MIN_PRODUCTS
+            and prefix is None,
+            "excluded_biologic": prefix,
+            "rank": rank,
+        }
+        rows.append(row)
+        if prefix and r["product_count"] >= FREQUENT_MIN_PRODUCTS:
+            excluded.append({k: row[k] for k in ("root", "atc", "excluded_biologic")})
+        if conflict:
+            conflicts.append({"root": r["root"], "atc": atc})
+    combos = sorted(
+        hedef["combination"], key=lambda c: (-c["product_count"], c["combination"])
+    )
+    return {
+        "meta": {
+            "source": "sources/kub/hedef.json",
+            "date": SCOPE_DATE,
+            "decisions": ["K119", "K123"],
+            "frequent_min_products": FREQUENT_MIN_PRODUCTS,
+            "biologic_atc_prefixes": list(BIOLOGIC_ATC_PREFIXES),
+            "note": "product_count sıklığın vekilidir (katalogdaki ürün sayısı), reçete sıklığı değil.",
+        },
+        "frequent_before_exclusion": sum(
+            r["product_count"] >= FREQUENT_MIN_PRODUCTS for r in rows
+        ),
+        "frequent_count": sum(r["in_frequent_list"] for r in rows),
+        "atc_null_count": sum(r["atc"] is None for r in rows),
+        "roots": rows,
+        "combinations": [
+            {
+                "combination": c["combination"],
+                "product_count": c["product_count"],
+                "doc_id": c["doc_id"],
+                "combination_rank": i,
+            }
+            for i, c in enumerate(combos, 1)
+        ],
+        "excluded_biologic": excluded,
+        "atc_conflicts": conflicts,
+    }
+
+
+def _newest_text_first(candidate):
+    # Why: P10/kub_targets ile aynı sıra: en yeni tarih, eşitlikte en küçük doc_id; boş tarih en sonda.
+    return (
+        -int((candidate["kub_date"] or "0000-00-00").replace("-", "")),
+        candidate["doc_id"],
+    )
+
+
+def select_sample(scope, candidates, txt_names, size=SAMPLE_SIZE):
+    """Sık listeden sıralı kökler üzerinde Random(42).sample; her kök için en güncel metinli KÜB.
+    candidates: kök -> [{doc_id, product, firm, kub_date, text_file}]; metinli = text_file in txt_names."""
+    frequent = sorted(r["root"] for r in scope["roots"] if r["in_frequent_list"])
+    target_of = {r["root"]: r["doc_id"] for r in scope["roots"]}
+    rows = []
+    for name in random.Random(SAMPLE_SEED).sample(frequent, size):
+        with_text = [c for c in candidates.get(name, []) if c["text_file"] in txt_names]
+        if not with_text:
+            raise ValueError(f"{name}: metinli KÜB yok")
+        best = min(with_text, key=_newest_text_first)
+        rows.append(
+            {
+                "root": name,
+                "doc_id": best["doc_id"],
+                "product": best["product"],
+                "firm": best["firm"],
+                "kub_date": best["kub_date"],
+                "text_file": f"sources/kub/txt/{best['text_file']}",
+                "target_doc_id": target_of[name],
+                "target_has_text": any(
+                    c["doc_id"] == target_of[name] for c in with_text
+                ),
+                "class": None,
+                "quote": None,
+            }
+        )
+    return rows
+
+
+def _load(name):
+    return json.loads((KUB / name).read_text(encoding="utf-8"))
+
+
+def _text_file_by_doc():
+    files = {}
+    for suffix in _MANIFESTS:
+        for d in _load(f"manifest{suffix}.json")["downloaded"]:
+            files.setdefault(d["doc_id"], Path(d["file"]).stem + ".txt")
+    return files
+
+
+def load_candidates(hedef, text_file_by_doc):
+    """Kök -> indirilmiş sistemik tek etkenli KÜB'ler (hedef + hedef_tum; kök kub_targets.root ile yeniden türetilir)."""
+    out, seen = {}, set()
+    for r in hedef["root"] + _load("hedef_tum.json")["root"]:
+        ai = normalize(r.get("active_ingredient"))
+        if r["doc_id"] in seen or r["doc_id"] not in text_file_by_doc:
+            continue
+        if path(normalize(r["product"])) != "systemic" or COMBINATION.search(ai):
+            continue
+        seen.add(r["doc_id"])
+        name = r["root"] if "product_count" in r else root(ai)
+        out.setdefault(name, []).append(
+            {
+                "doc_id": r["doc_id"],
+                "product": r["product"],
+                "firm": r["firm"],
+                "kub_date": r["kub_date"],
+                "text_file": text_file_by_doc[r["doc_id"]],
+            }
+        )
+    return out
+
+
+def _kub_text_atc(txt_path):
+    if not txt_path.exists():
+        return None
+    m = _ATC.search(txt_path.read_text(encoding="utf-8"))
+    # Why: taranmış KÜB'lerde OCR "J06" yerine "JO6" yazar (kub_text ile aynı düzeltme).
+    return re.sub(r"(?<=[A-Z\d])O(?=\d|$)", "0", m.group(1).upper()) if m else None
+
+
+def load_atc_by_root(hedef, text_file_by_doc):
+    """Önce kimlik tablosu (tutarlı, tek etkenli ürünler); yoksa hedef KÜB metnindeki "ATC kodu"."""
+    identity = json.loads((ROOT / "data" / "drug_identity.json").read_text("utf-8"))
+    out = {}
+    for p in identity["products"]:
+        names = p["raw_ingredients"]
+        if len(names) == 1 and p["atc"] and p["consistency_class"] == "consistent":
+            out.setdefault(root(normalize(names[0])), {})[p["atc"]] = "drug_identity"
+    for r in hedef["root"]:
+        if r["root"] not in out and r["doc_id"] in text_file_by_doc:
+            code = _kub_text_atc(KUB / "txt" / text_file_by_doc[r["doc_id"]])
+            if code:
+                out[r["root"]] = {code: "kub_text"}
+    return out
+
+
+def build_all():
+    hedef = _load("hedef.json")
+    files = _text_file_by_doc()
+    scope = build_scope(hedef, load_atc_by_root(hedef, files))
+    names = {f for f in os.listdir(KUB / "txt") if f.endswith(".txt")}
+    sample = select_sample(scope, load_candidates(hedef, files), names)
+    return scope, sample
+
+
+def _dump(data):
+    return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+
+
+def main(argv):
+    if len(argv) != 2 or argv[1] not in ("build", "check"):
+        print(
+            "Kullanım: python -m rxlab.parsers.kub_scope build|check", file=sys.stderr
+        )
+        return 2
+    scope, sample = build_all()
+    pairs = ((SCOPE_PATH, _dump(scope)), (SAMPLE_PATH, _dump(sample)))
+    if argv[1] == "build":
+        for p, text in pairs:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+        print(f"yazıldı: {SCOPE_PATH.name}, {SAMPLE_PATH.name}")
+        return 0
+    stale = [
+        p.name
+        for p, text in pairs
+        if not p.exists() or p.read_text(encoding="utf-8") != text
+    ]
+    print("FARKLI: " + ", ".join(stale) if stale else "OK: iki dosya birebir aynı")
+    return 1 if stale else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
