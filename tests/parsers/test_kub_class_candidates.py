@@ -1,6 +1,7 @@
 import json
 
 from rxlab.parsers import kub_class_candidates as c
+from rxlab.text import normalize_class_key
 
 
 def _page(n, body):
@@ -83,10 +84,12 @@ def test_section_45_accepts_heading_without_space_after_dot():
 
 
 def test_class_key_keeps_digits_so_cyp_isoforms_stay_apart():
-    assert c.class_key("CYP3A4 inhibitörleri") == "cyp3a4 inhibitorleri"
-    assert c.class_key("CYP1A2 inhibitörleri") != c.class_key("CYP3A4 inhibitörleri")
-    assert c.class_key("COX-2 inhibitörleri") == "cox 2 inhibitorleri"
-    assert c.class_key("H1 reseptör antagonistleri") != c.class_key(
+    assert normalize_class_key("CYP3A4 inhibitörleri") == "cyp3a4 inhibitorleri"
+    assert normalize_class_key("CYP1A2 inhibitörleri") != normalize_class_key(
+        "CYP3A4 inhibitörleri"
+    )
+    assert normalize_class_key("COX-2 inhibitörleri") == "cox 2 inhibitorleri"
+    assert normalize_class_key("H1 reseptör antagonistleri") != normalize_class_key(
         "H2 reseptör antagonistleri"
     )
 

@@ -25,6 +25,11 @@ def normalize_name(text: str) -> str:
     return " ".join(s for s in words if s not in _DROPPED)
 
 
+def normalize_class_key(text: str) -> str:
+    """Sınıf anahtarı: normalize_name gibi katlanır ama rakam korunur, sözcük atılmaz (K138: CYP3A4 ≠ CYP1A2, H1 ≠ H2)."""
+    return " ".join(re.findall(r"[^\W_]+", _lowercase(text).translate(_FOLD)))
+
+
 def normalize_unit(unit: str) -> str:
     # Why: Özarda PDF'i Yunanca mu (U+03BC), Reading sözleşmesi mikro işareti (U+00B5) kullanır
     return unit.replace("μ", "µ")

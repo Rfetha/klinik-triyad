@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+from rxlab.text import normalize_class_key
+
 _PAGE = re.compile(r"<<<SAYFA (\d+)>>>")
 _HEADING_TAIL = r"\.?\s*(?:[A-ZÇĞİÖŞÜ]|(?i:di[ğg]er)|$)"
 _START = re.compile(rf"^\s*4\.5{_HEADING_TAIL}")
@@ -93,13 +95,8 @@ def _fold(text):
     return text.replace("İ", "i").lower().translate(_FOLD)
 
 
-def class_key(text):
-    """Sınıf anahtarı: normalize_name gibi ama rakam korunur (K138: CYP3A4 ≠ CYP1A2, H1 ≠ H2)."""
-    return " ".join(re.findall(r"[^\W_]+", _fold(text)))
-
-
-LEXICON = {class_key(name): re.compile(p) for name, p in _LEXICON.items()}
-DISPLAY_NAME = {class_key(name): name for name in _LEXICON}
+LEXICON = {normalize_class_key(name): re.compile(p) for name, p in _LEXICON.items()}
+DISPLAY_NAME = {normalize_class_key(name): name for name in _LEXICON}
 
 
 def _clean(text):
@@ -145,7 +142,7 @@ def class_forms(pages):
         for key, pattern in LEXICON.items():
             for m in pattern.finditer(folded):
                 end = m.end() + len(re.match(r"\w*", folded[m.end() :]).group())
-                surface = class_key(text[m.start() : end])
+                surface = normalize_class_key(text[m.start() : end])
                 if surface != key:
                     forms.setdefault(key, set()).add(surface)
     return forms
