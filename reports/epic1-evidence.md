@@ -145,6 +145,15 @@ Karar biçimi `schemas/decision.regex.md`: `<think>` ≤250 token, 7'li enum, `[
 
 Doğrulama komutu `uv run python -m rxlab.contracts.validate <şema> <dosya>`: `test_ornek_belge_kendi_semasindan_gecer` (4 örnek), `test_dogrula_eksik_zorunlu_alani_reddeder`.
 
+## Kart 1.6
+
+### §1.6.a (2026-11-16, Faz 5 ile paralel, K112)
+
+- Seçim `data/gold/selection.json` (`uv run python -m rxlab.parsers.gold_selection`): tohum 20261116; P18'in iki okumanın ayrıştığı 5 belgesi (emicizumab, risdiplam, etanersept, pembrolizumab, tamsulosin; adlar tez satır 456/521, `uyum.json` yalnız sayıyı doğrular: 4 `[iii, ii-U]` + tamsulosin, K115) + kalan 47'den 20 rastgele; 27 geliştirme belgesi ayrı; 5 + 20 + 27 = 52, kesişim 0.
+- Şablon `data/gold/human_gold_25.template.json`: belge kimliği → `KubRule` iskeleti (K116; spironolakton, ibuprofen, gabapentin ikişer belge); yalnız `active_ingredient` dolu, başka değer yok (R9). Doğrulama `uv run python -m rxlab.parsers.gold_selection validate <dosya>` (boş şablon hata verir, beklenen). Kılavuz `data/gold/README.md`.
+- Testler: `tests/parsers/test_gold_selection.py` 12 geçti (koordinatör yeniden koştu); ruff temiz. Commit `9052b1f`, `762bea2`; bağımsız inceleme onaylı (0 kritik, 0 önemli).
+- Değerleri yazar doldurur (1.6.b-f açık).
+
 ## Kart 1.7
 
 ### Kart 1.7 geçmiş
