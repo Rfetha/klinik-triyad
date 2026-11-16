@@ -5,8 +5,9 @@ Bölümler: ortak, böbrek (3.5), lab (3.5), T1 (EK-4/D), T3 (mükerrer, etkile�
 """
 
 import difflib
+import operator
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 from math import inf, nextafter
@@ -427,13 +428,25 @@ def _find_drug_class(rule_base: RuleBase, partner: str) -> DrugClass | None:
     )  # fmt: skip
 
 
-def _matches_target(rule_base: RuleBase, partner: str, target: Resolution) -> bool:
-    """KÜB etkileşim `ile` öğesi hedef ilacın etkeni ya da sınıfı mı (sınıf anahtarı normalize_class_key + takma adlar, K35, K138)."""
-    if normalize_name(partner) in target.ingredients:
+def _matches_target(
+    rule_base: RuleBase,
+    partner: str,
+    target: Resolution,
+    same_ingredient: Callable[[str, str], bool] = operator.eq,
+) -> bool:
+    """KÜB etkileşim `ile` öğesi hedef ilacın etkeni ya da sınıfı mı (sınıf anahtarı normalize_class_key + takma adlar, K35, K138).
+
+    same_ingredient(hedef etkeni, ad): varsayılan eşitlik (alerji, K75); etkileşim `_component_matches`
+    geçirir (tuz/bağlaç artığı eşleşir, etken sözcüğü artığı eşleşmez; K67)."""
+
+    def has(name: str) -> bool:
+        return any(same_ingredient(e, normalize_name(name)) for e in target.ingredients)
+
+    if has(partner):
         return True
     drug_class = _find_drug_class(rule_base, partner)
     return drug_class is not None and (
-        any(normalize_name(e) in target.ingredients for e in drug_class.ingredients)
+        any(has(e) for e in drug_class.ingredients)
         or (target.atc is not None and any(target.atc.startswith(o) for o in drug_class.atc_prefixes))
     )  # fmt: skip
 
@@ -448,7 +461,7 @@ def _interactions(
             for ingredient in source_drug.ingredients:
                 rule = rule_base.kub_rule(ingredient)
                 for e in rule.interactions if rule else []:
-                    if _matches_target(rule_base, e.partner, target):
+                    if _matches_target(rule_base, e.partner, target, _component_matches):
                         matches.append((e.action, e.source, ingredient))
         if not matches:
             continue

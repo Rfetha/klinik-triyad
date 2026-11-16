@@ -8,6 +8,7 @@ import pytest
 from rxlab.contracts.enums import FindingAction
 from rxlab.tools import rule_checks as ke
 from rxlab.tools.identity import IdentityResolver
+from rxlab.tools.resolution import Resolution
 from rxlab.tools.rule_base import RuleBase
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -120,3 +121,44 @@ def test_allergy_findings_ignore_interaction_class_table(
         )
 
     assert run(with_class) == run(rule_base)
+
+
+def test_interaction_salted_identity_ingredient_matches_class_member(
+    tmp_path, make_reading
+):
+    # R1: Faverin → "fluvoksamin maleat"; sınıf üyesi "fluvoksamin" (tuz eki eşleşmeyi bozmamalı)
+    classes = {"guclu cyp1a2 inhibitorleri": _class(["fluvoksamin"])}
+    rule_base = _rule_base(tmp_path, "güçlü CYP1A2 inhibitörleri", classes)
+    (finding,) = _findings(rule_base, make_reading, "Faverin")
+    assert finding.action_set == [FindingAction.CONTRAINDICATED]
+
+
+def test_interaction_direct_partner_matches_salted_identity_ingredient(
+    tmp_path, make_reading
+):
+    rule_base = _rule_base(tmp_path, "fluvoksamin", {})
+    (finding,) = _findings(rule_base, make_reading, "Faverin")
+    assert finding.action_set == [FindingAction.CONTRAINDICATED]
+
+
+def test_matches_target_ingredient_word_residue_is_not_a_match_k67(rule_base):
+    target = Resolution(
+        "Tienam",
+        ("imipenem monohidrat silastatin sodyum",),
+        None,
+        None,
+        None,
+        False,
+        (),
+    )
+    assert not ke._matches_target(rule_base, "imipenem", target)
+    assert ke._matches_target(
+        rule_base, "imipenem monohidrat silastatin sodyum", target
+    )
+
+
+def test_matches_target_salt_tolerance_only_when_matcher_passed(rule_base):
+    # K75: alerji yolu varsayılan eşitliği kullanır ("demir sülfat" ≠ "demir"); etkileşim yolu tuz artığını tolere eder
+    target = Resolution("X", ("demir",), None, 0.0, 0.0, (), ())
+    assert not ke._matches_target(rule_base, "demir sulfat", target)
+    assert ke._matches_target(rule_base, "demir sulfat", target, ke._component_matches)
