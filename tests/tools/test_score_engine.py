@@ -239,10 +239,40 @@ def test_score_has_bled_unitless_creatinine_unit_uncertain_component_unknown_k68
     assert "creatinine_unit" in findings[0].missing_fields
 
 
-def test_score_invalid_icd_code_does_not_crash_and_counts_nothing_k66(make_reading):
-    o = make_reading(age=60, diagnosis_icd10=["Glifor", "xyz", "", "I48.0", "I50.9"])
-    scores, _ = score_findings(o, [BELOC])
-    assert scores[0].value.upper == 1  # yalnız geçerli I50.9 (KY) sayılır
+def test_score_invalid_icd_code_does_not_crash_unresolved_components_become_range_k66(
+    make_reading,
+):
+    o = make_reading(age=60, diagnosis_icd10=["Glifor", "I48.0", "I50.9"])
+    scores, findings = score_findings(o, [])
+    assert (scores[0].value.lower, scores[0].value.upper) == (
+        1,
+        6,
+    )  # KY kesin; HT, DM, inme, damar belirsiz
+    assert findings[0].action_set == [
+        FindingAction.WARN
+    ]  # KY zaten eşiği aşar: eylem belirsiz değil
+
+
+def test_score_garbled_af_code_without_anticoagulant_does_not_pass_silently_k66(
+    make_reading,
+):
+    o = make_reading(age=70, diagnosis_icd10=["I48O"])
+    scores, findings = score_findings(o, [])
+    assert scores and scores[0].value.lower >= 1
+    assert findings and set(findings[0].action_set) >= {FindingAction.WARN}
+    assert FindingAction.NO_ISSUE in findings[0].action_set
+    assert findings[0].missing_fields == ["diagnosis_icd10"]
+
+
+def test_score_valid_codes_keep_components_definite_with_no_invalid(
+    make_reading,
+):
+    o = make_reading(
+        age=60, diagnosis_icd10=["I48.0", "I50.9", "E11", "I10", "I63.9", "I25.2"]
+    )
+    scores, findings = score_findings(o, [BELOC])
+    assert scores[0].value.upper == 6  # KY HT DM 1+1+1, inme 2, damar 1, yaş 60
+    assert findings[0].missing_fields == []
 
 
 def test_score_lowercase_and_dotless_icd_read_via_k66(make_reading):

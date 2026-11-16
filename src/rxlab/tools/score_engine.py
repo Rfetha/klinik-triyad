@@ -1,7 +1,7 @@
 """Risk skorları (K51, K56, K57): CHA₂DS₂-VA ve HAS-BLED. Kaynak: rules/score_guideline.md."""
 
 from collections.abc import Sequence
-from itertools import product
+from itertools import combinations, product
 
 from rxlab.contracts.enums import CheckType, FindingAction
 from rxlab.contracts.reading import Reading
@@ -60,6 +60,23 @@ def _var(reading: Reading, component: str) -> bool:
     ) or any(normalize_name(t) in _NAME[component] for t in reading.diagnosis)
 
 
+def _unknown(reading: Reading, components: Sequence[str]) -> list[str]:
+    """K66/K41: geçersiz biçimli kod varsa kesinleşmemiş bileşenler "bilinmiyor"dur ({var, yok} denenir)."""
+    invalid = len(valid_icd_codes(reading)) < len(reading.diagnosis_icd10)
+    return [c for c in components if invalid and not _var(reading, c)]
+
+
+def _assumptions(unknown: Sequence[str]) -> list[frozenset[str]]:
+    """Bilinmeyen bileşenlerin her alt kümesi "var" varsayımıdır; bilinmeyen yoksa tek boş küme."""
+    return [
+        frozenset(c) for n in range(len(unknown) + 1) for c in combinations(unknown, n)
+    ]
+
+
+def _holds(reading: Reading, component: str, assumed: frozenset[str]) -> bool:
+    return component in assumed or _var(reading, component)
+
+
 def _has_atc(resolutions: Sequence[Resolution], prefixes: tuple[str, ...]) -> bool:
     return any(c.atc is not None and c.atc.startswith(prefixes) for c in resolutions)
 
@@ -68,9 +85,9 @@ def _age_candidates(reading: Reading) -> list[float]:
     return [reading.age] if reading.age is not None else list(AGE_ENDPOINTS)
 
 
-def _cha2ds2_va_points(reading: Reading, age: float) -> int:
+def _cha2ds2_va_points(reading: Reading, age: float, assumed: frozenset[str]) -> int:
     point = sum(
-        p * _var(reading, b)
+        p * _holds(reading, b, assumed)
         for b, p in (("ky", 1), ("ht", 1), ("dm", 1), ("inme", 2), ("damar", 1))
     )
     return point + (
@@ -78,17 +95,30 @@ def _cha2ds2_va_points(reading: Reading, age: float) -> int:
     )  # yaş basamaklarından yalnız biri
 
 
-def _cha2ds2_va(reading: Reading) -> tuple[ScoreResult, list[Finding]]:
+def _cha2ds2_va(
+    reading: Reading, af_unknown: bool
+) -> tuple[ScoreResult, list[Finding]]:
     ages = _age_candidates(reading)
-    points = [_cha2ds2_va_points(reading, y) for y in ages]
+    unknown = _unknown(reading, ("ky", "ht", "dm", "inme", "damar")) + (
+        ["af"] if af_unknown else []
+    )
+    assumptions = _assumptions(unknown)
+    # AF "yok" varsayımında skor hesaplanmaz (AF yoksa skor da yoktur): aralık AF'li varsayımlardan
+    points = [
+        _cha2ds2_va_points(reading, y, a)
+        for y in ages
+        for a in assumptions
+        if not af_unknown or "af" in a
+    ]
     score = ScoreResult(
         name="CHA2DS2-VA", value=Range(lower=min(points), upper=max(points))
     )
     item_set, missing = action_set(
-        {"age": ages},
-        lambda age: (
+        {"age": ages, "diagnosis_icd10": assumptions},
+        lambda age, diagnosis_icd10: (
             FindingAction.WARN
-            if _cha2ds2_va_points(reading, age)
+            if (not af_unknown or "af" in diagnosis_icd10)
+            and _cha2ds2_va_points(reading, age, diagnosis_icd10)
             else FindingAction.NO_ISSUE
         ),
     )
@@ -117,24 +147,33 @@ def _has_bled(
     # Table 10 (ESC 2020 s.404): yalnız Reading'dan türetilebilen kesin bileşenler
     creatinine_high = _creatinine_high(reading)
     renal_uncertain = creatinine_high is None and not _var(reading, "bobrek_ileri")
-    constant = (
-        (_var(reading, "bobrek_ileri") or bool(creatinine_high))
-        + _var(reading, "siroz")
-        + _var(reading, "inme_hs")
-        + _var(reading, "kanama")
-        + _has_atc(resolutions, _NSAI_ANTIPLATELET)
-    )
+    unknown = _unknown(reading, ("bobrek_ileri", "siroz", "inme_hs", "kanama", "ht"))
+    nsai_antiplatelet = _has_atc(resolutions, _NSAI_ANTIPLATELET)
     vka = _has_atc(resolutions, (_VKA,))  # L yalnız VKA alanda (Table 10 dipnot b)
     candidates = {
         "age": _age_candidates(reading),
-        "systolic_bp": [0, 1] if _var(reading, "ht") else [0],  # H yalnız HT tanısında
+        "systolic_bp": [0, 1]
+        if _var(reading, "ht") or "ht" in unknown
+        else [0],  # H yalnız HT tanısında
         "inr_ttr": [0, 1] if vka else [0],
         "alcohol": [0, 1],
         "creatinine_unit": [0, 1] if renal_uncertain else [0],
+        "diagnosis_icd10": _assumptions(unknown),
     }
 
-    def point(age, systolic_bp, inr_ttr, alcohol, creatinine_unit):
-        return constant + (age > 65) + systolic_bp + inr_ttr + alcohol + creatinine_unit
+    def point(age, systolic_bp, inr_ttr, alcohol, creatinine_unit, diagnosis_icd10):
+        def held(c):
+            return _holds(reading, c, diagnosis_icd10)
+
+        constant = (
+            (held("bobrek_ileri") or bool(creatinine_high))
+            + held("siroz")
+            + held("inme_hs")
+            + held("kanama")
+            + nsai_antiplatelet
+        )
+        h = systolic_bp * (held("ht") or "ht" not in unknown)
+        return constant + (age > 65) + h + inr_ttr + alcohol + creatinine_unit
 
     def evaluate(**selection):
         return (
@@ -180,11 +219,12 @@ def score_findings(
     reading: Reading, resolutions: Sequence[Resolution]
 ) -> tuple[list[ScoreResult], list[Finding]]:
     """AF yoksa ([], []). Antikoagülan varsa HAS-BLED, yoksa CHA2DS2-VA; saf işlev."""
-    if not _var(reading, "af"):
+    af_unknown = bool(_unknown(reading, ("af",)))
+    if not _var(reading, "af") and not af_unknown:
         return [], []
     score, findings = (
         _has_bled(reading, resolutions)
         if _has_atc(resolutions, _ANTICOAGULANT)
-        else _cha2ds2_va(reading)
+        else _cha2ds2_va(reading, af_unknown)
     )
     return [score], findings
