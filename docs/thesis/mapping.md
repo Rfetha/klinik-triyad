@@ -232,3 +232,34 @@ Değişmeyenler: `src/rxlab/` paket adı, `ek4a`/`ek4d`/`ek4d_atc`/`ek4e`/`eucas
 | `KuralTabani`, `KimlikCozucu`, `Cozum` | `RuleBase`, `IdentityResolver`, `Resolution` |
 | `calistir` | `run_checks` |
 | `Sinif` (denetim sınıfı), `KubDurumu`, `AtcDurumu`, `KubFarkliSinif`, `AtcYontemi`, `HataTuru` | `ConsistencyClass`, `KubStatus`, `AtcStatus`, `KubMismatchClass`, `AtcMethod`, `FormatErrorKind` |
+
+## 9. KÜB hattı: JSON anahtarları, değerler, yerel adlar (K97 katman C-3)
+
+Kapsam: `parsers/kub_targets.py`, `kub_download.py`, `kub_text.py`, `kub_evidence.py`, `kub_sampling.py`, `scripts/kub_watch.sh`, `scripts/kub_parallel_watch.py`, `sources/kub/` altındaki git dışı ara dosyalar (yeniden indirilmedi; anahtar ve değerler yerinde yeniden yazıldı, biçim ve kayıt sayıları aynı) ve `reports/2.8-kub-sampling.{json,md}`. Anlam değişmedi.
+
+| Dosya / bağlam | Eski → yeni anahtar |
+|---|---|
+| hedef (`hedef*.json`, `parca*/hedef_*.json`) üst düzey | `kok` → `root`; `kombinasyon` → `combination`; `sayim` → `counts` |
+| hedef kaydı | `urun` → `product`; `etken` → `active_ingredient`; `firma` → `firm`; `kub_tarihi` → `kub_date`; `yol` → `route`; `urun_sayisi` → `product_count`; `kok` → `root`; `kombinasyon` → `combination`; `yerine` → `replaces`; `eslesme` → `match`; `not` → `note`; `doc_id`, `url` aynı |
+| `counts` (hedef.json) | `urun` → `products`; `kok_toplam` → `root_total`; `kok_sistemik` → `root_systemic`; `kombinasyon_sistemik` → `combination_systemic`; `urun_yol` → `products_by_route` |
+| `counts` (hedef_guncel.json) | `guncel` → `current`; `yeni_kub` → `new_kub`; `yalniz_adla` → `name_only`; `bulunamadi` → `not_found` |
+| manifest (`manifest*.json`) | `indirilen` → `downloaded`; `basarisiz` → `failed`; `atlanan` → `skipped` (yalnız `download()` dönüş sayıları) |
+| manifest `downloaded` kaydı | `dosya` → `file`; `bayt` → `size_bytes`; `sure_sn` → `duration_s`; `eski_2015_oncesi` → `is_pre_2015`; `kok`/`kombinasyon`/`urun`/`firma`/`kub_tarihi` hedef kaydıyla aynı eşleme; `sha256`, `doc_id`, `url` aynı |
+| manifest `failed` kaydı | `neden` → `reason`; `not` → `note` |
+| `txt/_ozet.json` → `txt/_summary.json` | `toplam` → `total`; `metinli` → `with_text`; `taranmis` → `scanned`; `hatali` → `broken`; kayıtta `dosya` → `file`, `neden` → `reason` |
+| `kub_sampling` JSON | `tohum` → `seed`; `tutarli_evren` → `consistent_universe`; `kube_ulasilan` → `kub_reached`; `kube_ulasilan_durum` → `kub_reached_status`; `orneklem_sonuc` → `sample_result`; `gercek_yanlis` → `real_errors`; `karar_verilen` → `decided`; `wilson_karar_verilen` → `wilson_decided`; `orneklem` → `sample`; `kub_farkli` → `kub_different` |
+| `kub_sampling` satırı ve tablo sütunu | `barkod` → `barcode`; `ad` → `name`; `kanit` → `evidence`; `ilaclardb_etkenler` → `ilaclardb_ingredients`; `kub_kume` → `kub_set`; `sonuc` → `result`; `elle_sinif` → `manual_class`; `aday` → `candidate`; `atc` aynı |
+
+| Alan | Eski değer → yeni değer |
+|---|---|
+| `route` (`yol`; `products_by_route` anahtarları) | `sistemik` → `systemic`; `belirsiz` → `uncertain`; `goz` → `eye`; `deri/topikal` → `skin/topical`; `kulak/burun/agiz` → `ear/nose/mouth`; `inhaler/sprey` → `inhaler/spray`; `vajinal/rektal` → `vaginal/rectal`; `diger yerel` → `other local` |
+| `match` (`eslesme`) | `urun+firma` → `product+firm`; `yalniz_urun_adi` → `product_name_only` |
+| manifest `reason` (`neden`) | `PDF değil` → `not a PDF`; `URL izinli değil` → `URL not allowed`; `HTTP 500 (4 deneme)` → `HTTP 500 (4 attempts)` (`deneme` → `attempts`; `HTTP 4xx/5xx` aynı) |
+| `txt/_summary.json` `broken[].reason` | `kesik ya da onarılmış PDF` → `truncated or repaired PDF`; `sembolik bağ izlenmez` → `symlink not followed` |
+| kub_text okuma durumu (`_read_text`) | `metinli` → `with_text`; `taranmis` → `scanned`; `hatali` → `broken` |
+| `manual_class` (`MANUAL_CLASS`) | `gerçek yanlış` → `real_ingredient_error`; `ayrıştırıcı` → `parser_error`; `normalleştirme` → `normalization` (bölüm 6 `KubMismatchClass` ile aynı değerler); `ölçüm dışı` → `out_of_measurement`; boş aynı |
+| `result` ve `kub_reached_status`/`sample_result` anahtarları | bölüm 6 `KubStatus`: `esit` → `equal`; `farkli` → `different`; `kanit_disi` → `out_of_evidence`; `bulunamadi` → `not_found` (`reports/2.8-kub-sampling.json` bu adlarla üretimden önce eski adlarla kalmıştı; sayılar aynı, yalnız ad) |
+
+Yerel adlar: `KubSource._dosya` → `_file`; `parse_ozarda._araliklar5/_araliklar6` → `_ranges5/_ranges6`; `except ... as hata` → `as error` (`rule_base.py`, `validate_rules.py`); `drug_consistency` CLI çıktı etiketi `kub_kaniti:` → `kub_evidence:`; `kub_watch.sh` ve `kub_parallel_watch.py` içi `hedef/toplam/indirilen/kalan/hiz/yuzde/cubuk/simdi/gecmis/aralik` → `targets_path/total/downloaded/remaining/rate/percent/bar/now/history/interval`, `say` → `count`, `PARCA` → `PART_DIR`, CLI argümanları `yenileme_sn`/`parca_dizini` → `refresh_s`/`part_dir`.
+
+Bilinçli değişmeyenler: (a) `txt/*.txt` içindeki `<<<SAYFA n>>>` sayfa işareti: ayrıştırıcı bu işareti küçük harfle bazı "farklı" satırlarının `kub_set` gürültüsüne sızdırıyor; adı değiştirmek bu değerleri değiştirir (davranış eşdeğerliği bozulur). (b) `sources/kub/` dosya ve klasör adları (`hedef*.json`, `parca*`, `katalog`, `olcum`, `yeniden`, `titck_liste`, `*_elle`, `*_guncel`, `*_tum`, `manifest_birlesik`, `KAYNAK.txt`); kodda yalnız `manifest`, `manifest_guncel`, `manifest_elle` ve `titck_liste/liste.json` sabit yazılıdır. (c) `sources/kub/titck_liste/{liste,fark}.json` ve `katalog/` (harici ham veri ve elle üretilmiş ölçüm dosyaları; repoda üreticisi yok). (d) Serbest metinler: `note` değerleri, `candidate` cümleleri ("tek tek sayılan ..."), rapor metni, pymupdf hata iletisi (`Failed to open file 'kaynak/kub/pdf/...'`).
