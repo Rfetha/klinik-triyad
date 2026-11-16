@@ -1,0 +1,270 @@
+{
+  "seed": 20261116,
+  "method": "P18'de iki okumanın ayrıştığı 5 belge tez §3.2 satır 521'deki adlardan alınır (uyum.json yalnız sayı doğrulamasıdır: 4 tür farkı, 1 alan farkı); P18'in okuduğu 52 metinli KÜB'ün kalan 47'sinden sorted(kalan) üzerinde random.Random(20261116).sample ile 20 belge seçilir; kalan 27 geliştirme kümesidir.",
+  "p18_documents": [
+    {
+      "document_id": "emicizumab_830aed8ccb5963e4",
+      "active_ingredient": "emicizumab",
+      "text_path": "pilots/kub_genis/txt/emicizumab_830aed8ccb5963e4.txt"
+    },
+    {
+      "document_id": "risdiplam_98cba75cdc1f03a6",
+      "active_ingredient": "risdiplam",
+      "text_path": "pilots/kub_genis/txt/risdiplam_98cba75cdc1f03a6.txt"
+    },
+    {
+      "document_id": "etanersept_f0b73df9eea482ff",
+      "active_ingredient": "etanersept",
+      "text_path": "pilots/kub_genis/txt/etanersept_f0b73df9eea482ff.txt"
+    },
+    {
+      "document_id": "pembrolizumab_5575e1b5a8d1c258",
+      "active_ingredient": "pembrolizumab",
+      "text_path": "pilots/kub_genis/txt/pembrolizumab_5575e1b5a8d1c258.txt"
+    },
+    {
+      "document_id": "tamsulosin_d71eacfe08e5078b",
+      "active_ingredient": "tamsulosin",
+      "text_path": "pilots/kub_genis/txt/tamsulosin_d71eacfe08e5078b.txt"
+    }
+  ],
+  "random_documents": [
+    {
+      "document_id": "filgrastim-rekombinant-insan-g_3ef0fa219ff6019a",
+      "active_ingredient": "filgrastim-rekombinant-insan-g",
+      "text_path": "pilots/kub_genis/txt/filgrastim-rekombinant-insan-g_3ef0fa219ff6019a.txt"
+    },
+    {
+      "document_id": "vilazodon_61f3bbdc40277c3b",
+      "active_ingredient": "vilazodon",
+      "text_path": "pilots/kub_genis/txt/vilazodon_61f3bbdc40277c3b.txt"
+    },
+    {
+      "document_id": "spironolakton_46b323315df23e19",
+      "active_ingredient": "spironolakton",
+      "text_path": "pilots/kub/txt/spironolakton_46b323315df23e19.txt"
+    },
+    {
+      "document_id": "levokloperastin-fendizoat_16b3fe37fd077a93",
+      "active_ingredient": "levokloperastin-fendizoat",
+      "text_path": "pilots/kub_genis/txt/levokloperastin-fendizoat_16b3fe37fd077a93.txt"
+    },
+    {
+      "document_id": "ibuprofen_a8468ca7d015bf59",
+      "active_ingredient": "ibuprofen",
+      "text_path": "pilots/kub/txt/ibuprofen_a8468ca7d015bf59.txt"
+    },
+    {
+      "document_id": "pemetrekset-hemipentahidrat_032c4b5e1b1079c3",
+      "active_ingredient": "pemetrekset-hemipentahidrat",
+      "text_path": "pilots/kub_genis/txt/pemetrekset-hemipentahidrat_032c4b5e1b1079c3.txt"
+    },
+    {
+      "document_id": "ibuprofen_466a1c985270dc16",
+      "active_ingredient": "ibuprofen",
+      "text_path": "pilots/kub/txt/ibuprofen_466a1c985270dc16.txt"
+    },
+    {
+      "document_id": "siklobenzaprin_4de92979c9dc62da",
+      "active_ingredient": "siklobenzaprin",
+      "text_path": "pilots/kub_genis/txt/siklobenzaprin_4de92979c9dc62da.txt"
+    },
+    {
+      "document_id": "alendronik-asit_761683161a003788",
+      "active_ingredient": "alendronik-asit",
+      "text_path": "pilots/kub_genis/txt/alendronik-asit_761683161a003788.txt"
+    },
+    {
+      "document_id": "spironolakton_7828cad9b8a8a870",
+      "active_ingredient": "spironolakton",
+      "text_path": "pilots/kub/txt/spironolakton_7828cad9b8a8a870.txt"
+    },
+    {
+      "document_id": "feksofenadin_befb6fbe8994b978",
+      "active_ingredient": "feksofenadin",
+      "text_path": "pilots/kub_genis/txt/feksofenadin_befb6fbe8994b978.txt"
+    },
+    {
+      "document_id": "skopolamin-n-butil_757d6e4f74677c53",
+      "active_ingredient": "skopolamin-n-butil",
+      "text_path": "pilots/kub_genis/txt/skopolamin-n-butil_757d6e4f74677c53.txt"
+    },
+    {
+      "document_id": "pirazinamid_91152a81ece3cfa8",
+      "active_ingredient": "pirazinamid",
+      "text_path": "pilots/kub_genis/txt/pirazinamid_91152a81ece3cfa8.txt"
+    },
+    {
+      "document_id": "silodosin_a111599e0901358c",
+      "active_ingredient": "silodosin",
+      "text_path": "pilots/kub_genis/txt/silodosin_a111599e0901358c.txt"
+    },
+    {
+      "document_id": "konestat-alfa-rhc1inh_6d8672f518bbbc45",
+      "active_ingredient": "konestat-alfa-rhc1inh",
+      "text_path": "pilots/kub_genis/txt/konestat-alfa-rhc1inh_6d8672f518bbbc45.txt"
+    },
+    {
+      "document_id": "gabapentin_e0dfc731a44c6c7e",
+      "active_ingredient": "gabapentin",
+      "text_path": "pilots/kub/txt/gabapentin_e0dfc731a44c6c7e.txt"
+    },
+    {
+      "document_id": "gentamisin_04e0fa2fed5fa8d2",
+      "active_ingredient": "gentamisin",
+      "text_path": "pilots/kub_genis/txt/gentamisin_04e0fa2fed5fa8d2.txt"
+    },
+    {
+      "document_id": "gabapentin_f66466dec0bdbb93",
+      "active_ingredient": "gabapentin",
+      "text_path": "pilots/kub/txt/gabapentin_f66466dec0bdbb93.txt"
+    },
+    {
+      "document_id": "venlafaksine_2af1ea7ca1e2472e",
+      "active_ingredient": "venlafaksine",
+      "text_path": "pilots/kub_genis/txt/venlafaksine_2af1ea7ca1e2472e.txt"
+    },
+    {
+      "document_id": "gefitinib_de8a1e834a802984",
+      "active_ingredient": "gefitinib",
+      "text_path": "pilots/kub_genis/txt/gefitinib_de8a1e834a802984.txt"
+    }
+  ],
+  "development_documents": [
+    {
+      "document_id": "alfa-lipoik-asit_c103b4ed3d3e2114",
+      "active_ingredient": "alfa-lipoik-asit",
+      "text_path": "pilots/kub_genis/txt/alfa-lipoik-asit_c103b4ed3d3e2114.txt"
+    },
+    {
+      "document_id": "alprazolam_299ed65f2f8753a5",
+      "active_ingredient": "alprazolam",
+      "text_path": "pilots/kub_genis/txt/alprazolam_299ed65f2f8753a5.txt"
+    },
+    {
+      "document_id": "bempedoik-asit_dd0defc80353997d",
+      "active_ingredient": "bempedoik-asit",
+      "text_path": "pilots/kub_genis/txt/bempedoik-asit_dd0defc80353997d.txt"
+    },
+    {
+      "document_id": "beraktant_3d1514927033e281",
+      "active_ingredient": "beraktant",
+      "text_path": "pilots/kub_genis/txt/beraktant_3d1514927033e281.txt"
+    },
+    {
+      "document_id": "bivalirudin_4a22dc06980cac2c",
+      "active_ingredient": "bivalirudin",
+      "text_path": "pilots/kub_genis/txt/bivalirudin_4a22dc06980cac2c.txt"
+    },
+    {
+      "document_id": "bromokriptin_0d24c0c55537b46f",
+      "active_ingredient": "bromokriptin",
+      "text_path": "pilots/kub_genis/txt/bromokriptin_0d24c0c55537b46f.txt"
+    },
+    {
+      "document_id": "dabigatran_5bd83410dd4df479",
+      "active_ingredient": "dabigatran",
+      "text_path": "pilots/kub/txt/dabigatran_5bd83410dd4df479.txt"
+    },
+    {
+      "document_id": "dabigatran_d4c3140179acb4b9",
+      "active_ingredient": "dabigatran",
+      "text_path": "pilots/kub/txt/dabigatran_d4c3140179acb4b9.txt"
+    },
+    {
+      "document_id": "deferoksamin_f9d13aecaca37b27",
+      "active_ingredient": "deferoksamin",
+      "text_path": "pilots/kub_genis/txt/deferoksamin_f9d13aecaca37b27.txt"
+    },
+    {
+      "document_id": "demir-proteinsuksinilat_f23d788428da7048",
+      "active_ingredient": "demir-proteinsuksinilat",
+      "text_path": "pilots/kub_genis/txt/demir-proteinsuksinilat_f23d788428da7048.txt"
+    },
+    {
+      "document_id": "estramustin_fb69bd12c82fe19d",
+      "active_ingredient": "estramustin",
+      "text_path": "pilots/kub_genis/txt/estramustin_fb69bd12c82fe19d.txt"
+    },
+    {
+      "document_id": "gabapentin_5d29ff6457f67300",
+      "active_ingredient": "gabapentin",
+      "text_path": "pilots/kub/txt/gabapentin_5d29ff6457f67300.txt"
+    },
+    {
+      "document_id": "ibuprofen_088d213219454fbd",
+      "active_ingredient": "ibuprofen",
+      "text_path": "pilots/kub/txt/ibuprofen_088d213219454fbd.txt"
+    },
+    {
+      "document_id": "ibuprofen_ed4eacc211abfcb2",
+      "active_ingredient": "ibuprofen",
+      "text_path": "pilots/kub/txt/ibuprofen_ed4eacc211abfcb2.txt"
+    },
+    {
+      "document_id": "krizotinib_61dead7ecee64adf",
+      "active_ingredient": "krizotinib",
+      "text_path": "pilots/kub_genis/txt/krizotinib_61dead7ecee64adf.txt"
+    },
+    {
+      "document_id": "metformin_342ded9d0e221b1e",
+      "active_ingredient": "metformin",
+      "text_path": "pilots/kub/txt/metformin_342ded9d0e221b1e.txt"
+    },
+    {
+      "document_id": "metformin_4001415818f0c5f1",
+      "active_ingredient": "metformin",
+      "text_path": "pilots/kub/txt/metformin_4001415818f0c5f1.txt"
+    },
+    {
+      "document_id": "metformin_aa5f9b404b5e6bdd",
+      "active_ingredient": "metformin",
+      "text_path": "pilots/kub/txt/metformin_aa5f9b404b5e6bdd.txt"
+    },
+    {
+      "document_id": "mifamurtid_4ddd77f9187379ba",
+      "active_ingredient": "mifamurtid",
+      "text_path": "pilots/kub_genis/txt/mifamurtid_4ddd77f9187379ba.txt"
+    },
+    {
+      "document_id": "o-beta-hidroksietil-rutosid-ok_398cef5111c52f00",
+      "active_ingredient": "o-beta-hidroksietil-rutosid-ok",
+      "text_path": "pilots/kub_genis/txt/o-beta-hidroksietil-rutosid-ok_398cef5111c52f00.txt"
+    },
+    {
+      "document_id": "ondansetron-hcl-dihidrat_746d0ea21ee0522f",
+      "active_ingredient": "ondansetron-hcl-dihidrat",
+      "text_path": "pilots/kub_genis/txt/ondansetron-hcl-dihidrat_746d0ea21ee0522f.txt"
+    },
+    {
+      "document_id": "rekombinant-rsv-glikoprotein-f_ed2993ed8b1a4e1f",
+      "active_ingredient": "rekombinant-rsv-glikoprotein-f",
+      "text_path": "pilots/kub_genis/txt/rekombinant-rsv-glikoprotein-f_ed2993ed8b1a4e1f.txt"
+    },
+    {
+      "document_id": "sefodizim_5af0db1b40db6237",
+      "active_ingredient": "sefodizim",
+      "text_path": "pilots/kub_genis/txt/sefodizim_5af0db1b40db6237.txt"
+    },
+    {
+      "document_id": "spironolakton_21c7af3d57526547",
+      "active_ingredient": "spironolakton",
+      "text_path": "pilots/kub/txt/spironolakton_21c7af3d57526547.txt"
+    },
+    {
+      "document_id": "tafamidis_bb3e35926ddfe288",
+      "active_ingredient": "tafamidis",
+      "text_path": "pilots/kub_genis/txt/tafamidis_bb3e35926ddfe288.txt"
+    },
+    {
+      "document_id": "tavsan-kaynakli-anti-insan-tim_0a8e22c761554245",
+      "active_ingredient": "tavsan-kaynakli-anti-insan-tim",
+      "text_path": "pilots/kub_genis/txt/tavsan-kaynakli-anti-insan-tim_0a8e22c761554245.txt"
+    },
+    {
+      "document_id": "tiklopidin_0978e15a7ef15b36",
+      "active_ingredient": "tiklopidin",
+      "text_path": "pilots/kub_genis/txt/tiklopidin_0978e15a7ef15b36.txt"
+    }
+  ]
+}
