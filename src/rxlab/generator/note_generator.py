@@ -52,7 +52,7 @@ class Case:
     note_text: str
     gold_reading: Reading
     hard_case_type: HardCaseType | None
-    # K127: vakanın gerçek kodları (araç ve etiketleyici); yok ise gold_reading'inki geçerlidir
+    # K127, K137: vakanın gerçek kodları; yalnız analiz için, etikete girmez
     true_icd10: list[str] | None = None
 
     @property
@@ -64,11 +64,20 @@ class Case:
 
 
 def make_case(
-    note_text: str, reading: Reading, hard_case_type: HardCaseType | None
+    note_text: str,
+    reading: Reading,
+    hard_case_type: HardCaseType | None,
+    true_icd10: list[str] | None = None,
 ) -> Case:
-    """`reading` gerçek kodları taşır; altına yalnız not metninde yazılı kodlar girer (K127)."""
+    """Altına yalnız not metninde yazılı kodlar girer (K127). Gerçek kodlar `true_icd10`, yoksa
+    `reading`'inkidir; etikete girmez (K137)."""
     gold = reading.model_copy(update={"diagnosis_icd10": note_icd10_codes(note_text)})
-    return Case(note_text, gold, hard_case_type, reading.diagnosis_icd10)
+    return Case(
+        note_text,
+        gold,
+        hard_case_type,
+        reading.diagnosis_icd10 if true_icd10 is None else true_icd10,
+    )
 
 
 # K58: poliklinikte sık 10 etken

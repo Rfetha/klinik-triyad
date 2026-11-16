@@ -285,3 +285,14 @@ def test_antibiogram_sentence_with_narrower_susceptible_has_no_rationale_separat
     text = _antibiogram(finding, _Context(None, tool_output, None))
     assert "daha dar spektrumlu sefuroksim, ampisilin duyarlı" in text
     assert ";" not in text
+
+
+def test_label_case_label_comes_from_note_faithful_gold_reading_k137(rule_base):
+    from rxlab.generator import note_generator as ng
+    from rxlab.tools.tool_output import run_checks
+    from rxlab.verifier.verifier import decide
+
+    for seed in range(1000):
+        case = ng.generate_case(seed, ng.GeneratorConfig(), rule_base)
+        expected = decide(run_checks(case.gold_reading, rule_base).findings)
+        assert label_case(case, rule_base).decision == expected, seed

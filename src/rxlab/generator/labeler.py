@@ -338,14 +338,14 @@ def _think(decision: Decision, tool_output: ToolOutput) -> str:
 
 
 def label_case(case: Case, rule_base: RuleBase) -> LabeledCase:
-    tool_output = run_checks(case.true_reading, rule_base)
+    tool_output = run_checks(case.gold_reading, rule_base)
     decision = decide(tool_output.findings)
     return LabeledCase(
         case,
         decision,
         tool_output,
         _think(decision, tool_output),
-        _rationale(case.true_reading, tool_output, rule_base),
+        _rationale(case.gold_reading, tool_output, rule_base),
     )
 
 

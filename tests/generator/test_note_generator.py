@@ -474,7 +474,7 @@ def test_generate_case_true_icd10_stays_in_true_reading(rule_base):
     )
 
 
-def test_label_distribution_over_1000_seeds_unchanged_by_icd10_gold_fix(rule_base):
+def test_label_distribution_over_1000_seeds_k137(rule_base):
     from collections import Counter
 
     from rxlab.generator.labeler import label_case
@@ -485,7 +485,9 @@ def test_label_distribution_over_1000_seeds_unchanged_by_icd10_gold_fix(rule_bas
         ).decision.label.name
         for s in range(1000)
     )
-    assert counts == {  # K127 öncesi ölçüm
-        "ADJUST_DOSE": 46, "APPROVE": 236, "ASK": 176, "CONTRAINDICATED": 162,
-        "DEFER": 263, "REGULATORY_MISMATCH": 81, "WARN": 36,
+    # Why: K137 etiket notta yazılandan türetilir; K127 öncesi dağılım ADJUST_DOSE 46, APPROVE 236,
+    # ASK 176, CONTRAINDICATED 162, DEFER 263, REGULATORY_MISMATCH 81, WARN 36 idi (46 tohum değişti)
+    assert counts == {
+        "ADJUST_DOSE": 46, "APPROVE": 222, "ASK": 211, "CONTRAINDICATED": 162,
+        "DEFER": 258, "REGULATORY_MISMATCH": 68, "WARN": 33,
     }  # fmt: skip
