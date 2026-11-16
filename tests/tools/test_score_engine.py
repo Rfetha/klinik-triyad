@@ -54,15 +54,15 @@ def test_score_78_y_af_ht_dm_beloc_no_anticoagulant_warn(make_reading):
     _, b = score_findings(
         make_reading(age=78, sex="K", diagnosis=["AF", "HT", "DM"]), [BELOC]
     )
-    assert [x.action_set for x in b] == [[FindingAction.UYAR]] and b[
+    assert [x.action_set for x in b] == [[FindingAction.WARN]] and b[
         0
-    ].check is CheckType.SKOR
+    ].check is CheckType.RISK_SCORE
     assert "OAK önerilir" in b[0].rule and "s.3342" in b[0].source
 
 
 def test_score_cha2ds2_va_one_warn_and_iia_in_rationale(make_reading):
     _, b = score_findings(make_reading(age=70, diagnosis=["AF"]), [BELOC])
-    assert b[0].action_set == [FindingAction.UYAR] and "IIa" in b[0].rule
+    assert b[0].action_set == [FindingAction.WARN] and "IIa" in b[0].rule
 
 
 def test_score_cha2ds2_va_zero_produces_no_finding_score_returned_k57(make_reading):
@@ -82,7 +82,7 @@ def test_score_af_also_recognized_by_icd(make_reading):
 def test_score_no_age_component_range_and_uncertain_set_age_missing(make_reading):
     scores, b = score_findings(make_reading(diagnosis=["AF"]), [BELOC])
     assert (scores[0].value.lower, scores[0].value.upper) == (0, 2)
-    assert set(b[0].action_set) == {FindingAction.UYGUN, FindingAction.UYAR} and b[
+    assert set(b[0].action_set) == {FindingAction.NO_ISSUE, FindingAction.WARN} and b[
         0
     ].missing_fields == ["age"]
 
@@ -92,7 +92,7 @@ def test_score_has_bled_three_definite_points_with_anticoagulant_warn(make_readi
     _, b = score_findings(
         make_reading(age=80, diagnosis=["AF", "inme"]), [VARFARIN, IBUPROFEN]
     )
-    assert b[0].action_set == [FindingAction.UYAR] and "OAK" in b[0].rule
+    assert b[0].action_set == [FindingAction.WARN] and "OAK" in b[0].rule
     assert "kesme" in b[0].rule and "s.409" in b[0].source  # K56: kesme önerisi yok
 
 
@@ -102,7 +102,7 @@ def test_score_has_bled_uncertain_ttr_and_alcohol_gives_missing_field_for_ask(
     _, b = score_findings(
         make_reading(age=70, diagnosis=["AF"]), [VARFARIN]
     )  # E 1; L, alkol bilinmiyor
-    assert set(b[0].action_set) == {FindingAction.UYGUN, FindingAction.UYAR}
+    assert set(b[0].action_set) == {FindingAction.NO_ISSUE, FindingAction.WARN}
     assert set(b[0].missing_fields) == {"inr_ttr", "alkol"}
 
 
@@ -166,7 +166,7 @@ def test_score_has_bled_hemorrhagic_stroke_scores_from_s_and_b(make_reading):
     _, b = score_findings(
         make_reading(age=70, diagnosis_icd10=["I48", "I61"]), [VARFARIN]
     )
-    assert b[0].action_set == [FindingAction.UYAR] and b[0].missing_fields == []
+    assert b[0].action_set == [FindingAction.WARN] and b[0].missing_fields == []
 
 
 @pytest.mark.parametrize("code", ["G45", "I74.0"])
@@ -235,5 +235,5 @@ def test_score_has_bled_unitless_creatinine_unit_uncertain_component_unknown_k68
     )
     scores, findings = score_findings(o, [APIXABAN])
     assert (scores[0].value.lower, scores[0].value.upper) == (2, 4)
-    assert set(findings[0].action_set) == {FindingAction.UYGUN, FindingAction.UYAR}
+    assert set(findings[0].action_set) == {FindingAction.NO_ISSUE, FindingAction.WARN}
     assert "creatinine_unit" in findings[0].missing_fields

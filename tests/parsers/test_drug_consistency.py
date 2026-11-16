@@ -42,31 +42,31 @@ def test_canonical_letter_equivalence_equates_two_spellings(tr, narrowest):
 
 
 def test_classify_ingredient_name_same_as_who_name_consistent():
-    assert classify(["Pramipeksol"], "pramipexole")[0] == "tutarli"
-    assert classify(["Deferasiroks"], "deferasirox")[0] == "tutarli"
+    assert classify(["Pramipeksol"], "pramipexole")[0] == "consistent"
+    assert classify(["Deferasiroks"], "deferasirox")[0] == "consistent"
 
 
 def test_classify_salt_suffix_dropped():
-    assert classify(["Metformin HCl"], "metformin")[0] == "tutarli"
+    assert classify(["Metformin HCl"], "metformin")[0] == "consistent"
 
 
 def test_classify_other_ingredient_inconsistent():
-    assert classify(["Flurbiprofen"], "dapagliflozin") == ("tutarsiz", "hic_eslesme")
+    assert classify(["Flurbiprofen"], "dapagliflozin") == ("inconsistent", "no_match")
 
 
 def test_classify_missing_ingredient_in_combination_uncertain():
     assert classify(["metformin"], "metformin and vildagliptin") == (
-        "belirsiz",
-        "kismi_eslesme",
+        "uncertain",
+        "partial_match",
     )
     assert (
         classify(["vildagliptin", "metformin hcl"], "metformin and vildagliptin")[0]
-        == "tutarli"
+        == "consistent"
     )
 
 
 def test_classify_near_spelling_uncertain():
-    assert classify(["Temozolamid"], "temozolomide") == ("belirsiz", "yakin_eslesme")
+    assert classify(["Temozolamid"], "temozolomide") == ("uncertain", "near_match")
 
 
 def test_audit_separates_unaudited_by_reason():
@@ -82,17 +82,17 @@ def test_audit_separates_unaudited_by_reason():
     }
     t = audit(identity, {"names": {"A10BK01": "dapagliflozin"}}, [])
     assert t.counts == {
-        "tutarli": 1,
-        "tutarsiz": 1,
-        "belirsiz": 0,
-        "denetim_disi": 0,
-        "denetlenmedi": 3,
-        "kub_etken": 0,
+        "consistent": 1,
+        "inconsistent": 1,
+        "uncertain": 0,
+        "out_of_audit": 0,
+        "not_audited": 3,
+        "kub_ingredient": 0,
     }
     assert t.unaudited_reasons == {
-        "etken_yok": 1,
-        "atc_7_karakter_degil": 1,
-        "who_adi_yok": 1,
+        "no_ingredient": 1,
+        "atc_not_7_chars": 1,
+        "who_name_missing": 1,
     }
     assert t.inconsistent[0].barcode == 1
 
@@ -111,7 +111,7 @@ def test_audit_separates_unaudited_by_reason():
     ],
 )
 def test_classify_known_synonym_name_consistent(ingredients, who):
-    assert classify(ingredients, who)[0] == "tutarli"
+    assert classify(ingredients, who)[0] == "consistent"
 
 
 @pytest.mark.parametrize(
@@ -125,7 +125,7 @@ def test_classify_known_synonym_name_consistent(ingredients, who):
     ],
 )
 def test_classify_who_name_is_group_name_uncertain(who):
-    assert classify(["Parasetamol"], who) == ("belirsiz", "who_adi_grup")
+    assert classify(["Parasetamol"], who) == ("uncertain", "who_name_is_group")
 
 
 @pytest.mark.parametrize(
@@ -170,7 +170,7 @@ def test_classify_who_name_is_group_name_uncertain(who):
     ],
 )
 def test_classify_synonym_spelling_and_class_word_consistent(ingredients, who):
-    assert classify(ingredients, who)[0] == "tutarli"
+    assert classify(ingredients, who)[0] == "consistent"
 
 
 @pytest.mark.parametrize(
@@ -188,13 +188,13 @@ def test_classify_synonym_spelling_and_class_word_consistent(ingredients, who):
     ],
 )
 def test_classify_genuine_inconsistency_stays_inconsistent(ingredients, who):
-    assert classify(ingredients, who)[0] == "tutarsiz"
+    assert classify(ingredients, who)[0] == "inconsistent"
 
 
 def test_classify_imidazole_corticosteroid_class_non_member_uncertain():
     who = "imidazoles/triazoles in combination with corticosteroids"
-    assert classify(["Flukonazol", "Triamsinolon"], who)[0] == "belirsiz"
-    assert classify(["Mikonazol", "Parasetamol"], who)[0] != "tutarli"
+    assert classify(["Flukonazol", "Triamsinolon"], who)[0] == "uncertain"
+    assert classify(["Mikonazol", "Parasetamol"], who)[0] != "consistent"
 
 
 @pytest.mark.parametrize(
@@ -212,11 +212,14 @@ def test_canonical_new_letter_equivalences(tr, narrowest):
 
 
 def test_classify_salt_word_is_the_name_itself_not_dropped():
-    assert classify(["Sodyum Klorür"], "sodium chloride")[0] == "tutarli"
+    assert classify(["Sodyum Klorür"], "sodium chloride")[0] == "consistent"
 
 
 def test_classify_who_name_without_content_word_counted_as_group():
-    assert classify(["Parasetamol"], "combinations") == ("belirsiz", "who_adi_grup")
+    assert classify(["Parasetamol"], "combinations") == (
+        "uncertain",
+        "who_name_is_group",
+    )
 
 
 def test_audit_group_name_written_to_out_of_audit_list():
@@ -226,9 +229,9 @@ def test_audit_group_name_written_to_out_of_audit_list():
         ]
     }
     t = audit(identity, {"names": {"A01AD11": "various"}}, [])
-    assert t.counts["denetim_disi"] == 1
+    assert t.counts["out_of_audit"] == 1
     assert t.out_of_audit[0].barcode == 1
-    assert t.out_of_audit[0].reason == "who_adi_grup"
+    assert t.out_of_audit[0].reason == "who_name_is_group"
     assert t.uncertain == [] and t.inconsistent == []
 
 
@@ -243,24 +246,24 @@ TITCK = [
 def test_titck_ingredient_step_exact():
     assert titck_ingredient("DAPRENZA 10 MG FILM TABLET", titck_index(TITCK)) == (
         "DAPAGLİFLOZİN",
-        "tam",
+        "exact",
     )
 
 
 def test_titck_ingredient_step_prefix_before_parenthesis():
     name = "DAPRENZA 10 MG FILM TABLET (28 TABLET)"
-    assert titck_ingredient(name, titck_index(TITCK)) == ("DAPAGLİFLOZİN", "onek")
+    assert titck_ingredient(name, titck_index(TITCK)) == ("DAPAGLİFLOZİN", "prefix")
 
 
 def test_titck_ingredient_step_brand_form_extra_alphabetic_word_may_be_form():
     # KARDORITM PLUS adaya ad dışı sözcük (PLUS) katar; düz form seçilir
     assert titck_ingredient("KARDORITM 5 MG 30 TABLET", titck_index(TITCK)) == (
         "BİSOPROLOL FUMARAT",
-        "marka_form",
+        "brand_form",
     )
     assert titck_ingredient("ALEVE 220 MG 20 FILM TABLET", titck_index(TITCK)) == (
         "NAPROKSEN SODYUM",
-        "marka_form",
+        "brand_form",
     )
 
 
@@ -282,14 +285,14 @@ def test_titck_ingredient_brand_form_distinguishing_word_missing_in_candidate_fa
     name, items
 ):
     records = [{"name": n, "element": e} for n, e in items]
-    assert titck_ingredient(name, titck_index(records))[1] == "marka"
+    assert titck_ingredient(name, titck_index(records))[1] == "brand"
 
 
 def test_titck_ingredient_brand_form_only_form_and_dose_extra_in_product_kept():
     records = [{"name": "FOO 5 MG FILM TABLET", "element": "X"}]
     assert titck_ingredient("FOO 5 MG 30 FILM KAPLI TABLET", titck_index(records)) == (
         "X",
-        "marka_form",
+        "brand_form",
     )
 
 
@@ -298,7 +301,7 @@ def test_titck_ingredient_step_brand_second_word():
         {"name": "FOO BAR PLUS JEL", "element": "X"},
         {"name": "FOO BAZ PLUS JEL", "element": "Y"},
     ]
-    assert titck_ingredient("FOO BAR 5 MG", titck_index(items)) == ("X", "marka_ikinci")
+    assert titck_ingredient("FOO BAR 5 MG", titck_index(items)) == ("X", "brand_second")
 
 
 def test_titck_ingredient_step_brand_only_single_ingredient_weak_evidence():
@@ -306,7 +309,7 @@ def test_titck_ingredient_step_brand_only_single_ingredient_weak_evidence():
         {"name": "FOO PLUS JEL", "element": "X"},
         {"name": "FOO KREM DUO", "element": "X"},
     ]
-    assert titck_ingredient("FOO 5 MG", titck_index(items)) == ("X", "marka")
+    assert titck_ingredient("FOO 5 MG", titck_index(items)) == ("X", "brand")
 
 
 def test_titck_ingredient_same_brand_different_ingredient_and_form_not_separated_gives_no_result():
@@ -323,32 +326,32 @@ def test_titck_ingredient_unknown_brand_none():
 
 def test_verdict_titck_ingredient_conflicting_inconsistent():
     assert verdict(["Flurbiprofen"], "dapagliflozin", ["DAPAGLİFLOZİN"]) == (
-        "tutarsiz",
-        "etken_titck_ile_celisiyor",
+        "inconsistent",
+        "ingredient_conflicts_with_titck",
         "titck",
     )
 
 
 def test_verdict_group_name_without_titck_out_of_audit():
     assert verdict(["Benzidamin"], "various", None) == (
-        "denetim_disi",
-        "who_adi_grup",
-        "yok",
+        "out_of_audit",
+        "who_name_is_group",
+        "none",
     )
 
 
 def test_verdict_paired_who_name_consistent_with_titck():
     # "Mukopolisakkarit" ↔ "organo-heparinoid" eşanlamlı değil; TİTCK da WHO'ya uymaz: ATC şüpheli
     assert verdict(["Prednasinolon"], "desonide", ["PREDNASİNOLON"]) == (
-        "tutarsiz",
-        "atc_etken_titck_ile_celisiyor",
+        "inconsistent",
+        "atc_ingredient_conflicts_with_titck",
         "titck",
     )
 
 
 def test_verdict_near_spelling_confirmed_by_titck_consistent():
     assert verdict(["Temozolamid"], "temozolomide", ["TEMOZOLOMİD"]) == (
-        "tutarli",
+        "consistent",
         "",
         "titck",
     )
@@ -356,22 +359,22 @@ def test_verdict_near_spelling_confirmed_by_titck_consistent():
 
 def test_verdict_no_titck_near_spelling_stays_uncertain():
     assert verdict(["Temozolamid"], "temozolomide", None) == (
-        "belirsiz",
-        "yakin_eslesme",
+        "uncertain",
+        "near_match",
         "who",
     )
 
 
 def test_verdict_who_consistent_titck_not_consulted():
     assert verdict(["Dapagliflozin"], "dapagliflozin", ["BAŞKA"]) == (
-        "tutarli",
+        "consistent",
         "",
         "who",
     )
 
 
 def test_classify_different_salt_names_not_consistent():
-    assert classify(["Sodyum Klorür"], "potassium chloride")[0] != "tutarli"
+    assert classify(["Sodyum Klorür"], "potassium chloride")[0] != "consistent"
 
 
 # Tur 3: yakın yazım kanıt değildir (aynı sınıftan farklı etkenler)
@@ -390,7 +393,7 @@ def test_classify_different_salt_names_not_consistent():
     ],
 )
 def test_verdict_near_spelling_alone_not_consistent(ingredients, who, titck):
-    assert verdict(ingredients, who, titck)[0] != "tutarli"
+    assert verdict(ingredients, who, titck)[0] != "consistent"
 
 
 @pytest.mark.parametrize(
@@ -402,33 +405,33 @@ def test_verdict_near_spelling_alone_not_consistent(ingredients, who, titck):
     ],
 )
 def test_classify_enantiomer_and_different_inn_do_not_merge(a, b):
-    assert classify([a], b)[0] != "tutarli"
-    assert classify([b], a)[0] != "tutarli"
+    assert classify([a], b)[0] != "consistent"
+    assert classify([b], a)[0] != "consistent"
 
 
 def test_verdict_brand_only_step_inconsistency_already_proven_by_who():
-    assert verdict(["Flurbiprofen"], "dapagliflozin", ["DAPAGLİFLOZİN"], "marka") == (
-        "tutarsiz",
-        "hic_eslesme",
+    assert verdict(["Flurbiprofen"], "dapagliflozin", ["DAPAGLİFLOZİN"], "brand") == (
+        "inconsistent",
+        "no_match",
         "who",
     )
 
 
 def test_verdict_brand_only_step_titck_evidence_gives_no_verdict():
     args = (["Metformin"], "metformin and vildagliptin", ["METFORMİN", "VİLDAGLİPTİN"])
-    assert verdict(*args, "marka") == (
-        "belirsiz",
-        "titck_yalniz_marka_eslemesi",
+    assert verdict(*args, "brand") == (
+        "uncertain",
+        "titck_brand_only_match",
         "titck",
     )
-    assert verdict(*args, "tam") == ("tutarli", "", "titck")
-    assert verdict(["Benzidamin"], "various", ["BENZİDAMİN"], "marka")[0] == "belirsiz"
+    assert verdict(*args, "exact") == ("consistent", "", "titck")
+    assert verdict(["Benzidamin"], "various", ["BENZİDAMİN"], "brand")[0] == "uncertain"
 
 
 def test_verdict_group_name_titck_compatible_atc_unverified_out_of_audit():
-    assert verdict(["Benzidamin"], "various", ["BENZİDAMİN HCL"], "tam") == (
-        "denetim_disi",
-        "who_adi_grup_titck_uyumlu",
+    assert verdict(["Benzidamin"], "various", ["BENZİDAMİN HCL"], "exact") == (
+        "out_of_audit",
+        "who_name_group_titck_consistent",
         "titck",
     )
 
@@ -444,12 +447,13 @@ def test_verdict_group_name_titck_compatible_atc_unverified_out_of_audit():
 def test_classify_combination_partner_absent_in_product_not_consistent(
     ingredients, who
 ):
-    assert classify(ingredients, who)[0] != "tutarli"
+    assert classify(ingredients, who)[0] != "consistent"
 
 
 def test_classify_benzathine_present_in_who_name_consistent():
     assert (
-        classify(["Benzatin penisilin"], "benzathine benzylpenicillin")[0] == "tutarli"
+        classify(["Benzatin penisilin"], "benzathine benzylpenicillin")[0]
+        == "consistent"
     )
 
 
@@ -478,19 +482,19 @@ def test_atc_who_same_fourth_level_different_single_ingredient_codes_mismatch():
                 pair += 1
                 s = classify([single[a]], single[b], dictionary)
                 k = verdict(
-                    [single[a]], single[b], [single[a].upper()], "tam", dictionary
+                    [single[a]], single[b], [single[a].upper()], "exact", dictionary
                 )
-                if s[0] == "tutarli" or k[0] == "tutarli":
+                if s[0] == "consistent" or k[0] == "consistent":
                     compatible += 1
                     bad.append((single[a], single[b], s, k))
     assert pair  # veri boş değil
-    # yakın yazım kanıt değil: tutarli sonucu 0; yakin_eslesme yalnız belirsiz
+    # yakın yazım kanıt değil: consistent sonucu 0; near_match yalnız belirsiz
     assert compatible == 0, bad[:10]
 
 
 def test_classify_kolsisin_colchicine_consistent_but_near_spelling_not_evidence():
-    assert classify(["Kolşisin"], "colchicine") == ("tutarli", "")
-    assert classify(["Temozolamid"], "temozolomide") == ("belirsiz", "yakin_eslesme")
+    assert classify(["Kolşisin"], "colchicine") == ("consistent", "")
+    assert classify(["Temozolamid"], "temozolomide") == ("uncertain", "near_match")
 
 
 # Tur 4: sınıf sözcüğünü karşılayan ortak etken WHO ATC'de o sınıfta olmalı
@@ -505,7 +509,7 @@ def test_classify_kolsisin_colchicine_consistent_but_near_spelling_not_evidence(
     ],
 )
 def test_classify_class_partner_not_in_who_atc_class_not_consistent(ingredients, who):
-    assert classify(ingredients, who)[0] == "belirsiz"
+    assert classify(ingredients, who)[0] == "uncertain"
 
 
 def test_verdict_herpazon_acyclovir_does_not_replace_antibiotic_fusidic_acid_does():
@@ -515,18 +519,18 @@ def test_verdict_herpazon_acyclovir_does_not_replace_antibiotic_fusidic_acid_doe
             own,
             "hydrocortisone and antibiotics",
             ["ASİKLOVİR", "HİDROKORTİZON"],
-            "tam",
+            "exact",
         )[0]
-        == "belirsiz"
+        == "uncertain"
     )
     assert (
         verdict(
             own,
             "hydrocortisone and antibiotics",
             ["FUSİDİK ASİT", "HİDROKORTİZON"],
-            "tam",
+            "exact",
         )[0]
-        == "tutarli"
+        == "consistent"
     )
 
 
@@ -538,7 +542,8 @@ def test_verdict_omegaven_fish_oil_epa_dha_same_drug_not_inconsistent():
         "GLISEROL",
     ]
     assert (
-        verdict(["Balik Yagi"], "fat emulsions", titck, "marka_ikinci")[0] == "belirsiz"
+        verdict(["Balik Yagi"], "fat emulsions", titck, "brand_second")[0]
+        == "uncertain"
     )
 
 
@@ -546,9 +551,9 @@ def test_verdict_polyethylene_glycol_3350_macrogol_combination_consistent_unrela
     # K82: INN macrogol = polietilen glikol (WHO A06AD65 "macrogol, combinations")
     assert (
         verdict(["polietilen glikol 3350"], "macrogol, combinations", None)[0]
-        == "tutarli"
+        == "consistent"
     )
-    assert verdict(["Metformin"], "macrogol, combinations", None)[0] == "tutarsiz"
+    assert verdict(["Metformin"], "macrogol, combinations", None)[0] == "inconsistent"
 
 
 # Tur 4: sistematik yazım farkları (son d↔t, çoğul -s, Türkçe iyelik, ö↔e)
@@ -586,7 +591,7 @@ def test_canonical_systematic_spelling_difference_equates(tr, narrowest):
     ],
 )
 def test_classify_systematic_spelling_difference_consistent(ingredients, who):
-    assert classify(ingredients, who)[0] == "tutarli"
+    assert classify(ingredients, who)[0] == "consistent"
 
 
 @pytest.mark.parametrize(
@@ -600,7 +605,7 @@ def test_classify_systematic_spelling_difference_consistent(ingredients, who):
     ],
 )
 def test_classify_typo_and_different_ingredient_not_consistent(ingredients, who):
-    assert classify(ingredients, who)[0] != "tutarli"
+    assert classify(ingredients, who)[0] != "consistent"
 
 
 def _old_canonical(word):
@@ -649,7 +654,7 @@ def test_systematic_spelling_rules_are_position_bound():
     ],
 )
 def test_classify_sourced_synonym_type4_consistent(ingredients, who):
-    assert classify(ingredients, who)[0] == "tutarli"
+    assert classify(ingredients, who)[0] == "consistent"
 
 
 def test_audit_atc_completion_suggestion_does_not_change_class():
@@ -659,9 +664,9 @@ def test_audit_atc_completion_suggestion_does_not_change_class():
         ]
     }
     t = audit(identity, {"names": {"A10BK01": "dapagliflozin"}}, [])
-    assert t.counts["denetlenmedi"] == 1 and t.counts["tutarli"] == 0
+    assert t.counts["not_audited"] == 1 and t.counts["consistent"] == 0
     assert [(o.status, list(o.codes)) for o in t.atc_suggestions] == [
-        ("tek_kod", ["A10BK01"])
+        ("single_code", ["A10BK01"])
     ]
 
 
@@ -684,7 +689,7 @@ def test_audit_atc_completion_suggestion_does_not_change_class():
     ],
 )
 def test_classify_k68_class_member_consistent(ingredients, who):
-    assert classify(ingredients, who) == ("tutarli", "")
+    assert classify(ingredients, who) == ("consistent", "")
 
 
 @pytest.mark.parametrize(
@@ -699,7 +704,7 @@ def test_classify_k68_class_member_consistent(ingredients, who):
     ],
 )
 def test_classify_k68_class_membership_does_not_cross_to_other_class(ingredients, who):
-    assert classify(ingredients, who)[0] != "tutarli"
+    assert classify(ingredients, who)[0] != "consistent"
 
 
 # Tur 5: K68 INN ↔ USAN/BAN eşanlamları
@@ -718,7 +723,7 @@ def test_classify_k68_class_membership_does_not_cross_to_other_class(ingredients
     ],
 )
 def test_classify_k68_inn_usan_name_pair_consistent(ingredients, who):
-    assert classify(ingredients, who)[0] == "tutarli"
+    assert classify(ingredients, who)[0] == "consistent"
 
 
 def test_tokens_k68_chlorphenamine_and_chlorpheniramine_same_ingredient():
@@ -738,7 +743,7 @@ def test_tokens_k68_chlorphenamine_and_chlorpheniramine_same_ingredient():
 def test_classify_k68_similarly_spelled_different_ingredient_not_consistent(
     ingredients, who
 ):
-    assert classify(ingredients, who)[0] != "tutarli"
+    assert classify(ingredients, who)[0] != "consistent"
 
 
 # Tur 5: K67 yöntem kısayolu çıktıda görünür
@@ -752,8 +757,8 @@ def test_audit_shortcut_based_product_listed_under_separate_key_and_barcode():
     u = lambda b, et: {"barcode": b, "name": "X", "atc": "J01XB01", "ingredients": et}
     identity = {"products": [u(1, ["Kolistimetat Sodyum"]), u(2, ["Kolistin"])]}
     t = audit(identity, {"names": {"J01XB01": "colistin"}}, [])
-    assert t.counts["tutarli"] == 2
-    assert t.consistent_evidence == {"kisayol:kolistimetat": 1, "who": 1}
+    assert t.counts["consistent"] == 2
+    assert t.consistent_evidence == {"shortcut:kolistimetat": 1, "who": 1}
     assert t.relies_on_shortcut == {"kolistimetat": [1]}
 
 
@@ -839,7 +844,7 @@ def test_systematic_spelling_who_ilaclardb_titck_word_pool_no_collision():
         assert all(_edge_diff(classes[0], x) <= 2 for x in classes[1:]), g
 
 
-# Tur 5: marka_form ayırt edici sözcükler: uygulama yolu yazımları, harf+rakam sözcükleri, simetri
+# Tur 5: brand_form ayırt edici sözcükler: uygulama yolu yazımları, harf+rakam sözcükleri, simetri
 def _brand_step(name, candidate):
     record = [{"name": candidate, "element": "X"}]
     return titck_ingredient(name, titck_index(record))[1]
@@ -860,7 +865,7 @@ def _brand_step(name, candidate):
 def test_titck_ingredient_brand_form_route_and_letter_digit_word_missing_in_candidate_brand(
     name,
 ):
-    assert _brand_step(name, "TESTX 500 MG FILM KAPLI TABLET") == "marka"
+    assert _brand_step(name, "TESTX 500 MG FILM KAPLI TABLET") == "brand"
 
 
 @pytest.mark.parametrize(
@@ -874,7 +879,7 @@ def test_titck_ingredient_brand_form_route_and_letter_digit_word_missing_in_cand
 def test_titck_ingredient_brand_form_extra_route_and_letter_digit_word_in_candidate_brand(
     candidate,
 ):
-    assert _brand_step("TESTX 500 MG 28 TABLET", candidate) == "marka"
+    assert _brand_step("TESTX 500 MG 28 TABLET", candidate) == "brand"
 
 
 @pytest.mark.parametrize(
@@ -888,7 +893,7 @@ def test_titck_ingredient_brand_form_extra_route_and_letter_digit_word_in_candid
 def test_titck_ingredient_brand_form_same_route_and_letter_digit_word_matches(
     name, candidate
 ):
-    assert _brand_step(name, candidate) == "marka_form"
+    assert _brand_step(name, candidate) == "brand_form"
 
 
 def test_audit_who_group_code_flagged_in_valid_atc_suggestion():
@@ -900,15 +905,15 @@ def test_audit_who_group_code_flagged_in_valid_atc_suggestion():
     who = {"names": {}, "group_names": {"B03AC": "iron, parenteral preparations"}}
     t = audit(identity, who, [])
     assert [(o.status, o.group_name) for o in t.atc_suggestions] == [
-        ("who_grup_kodu_gecerli", "iron, parenteral preparations")
+        ("who_group_code_valid", "iron, parenteral preparations")
     ]
 
 
 # K74: karbidopa dekarboksilaz inhibitörü; ön-ilaç adları yöntem kısayolu
 def test_classify_k74_carbidopa_decarboxylase_inhibitor_member_consistent():
     who = "levodopa and decarboxylase inhibitor"
-    assert classify(["Levodopa", "Karbidopa"], who) == ("tutarli", "")
-    assert classify(["Levodopa", "Klavulanik Asit"], who)[0] != "tutarli"
+    assert classify(["Levodopa", "Karbidopa"], who) == ("consistent", "")
+    assert classify(["Levodopa", "Klavulanik Asit"], who)[0] != "consistent"
 
 
 @pytest.mark.parametrize(
@@ -921,15 +926,15 @@ def test_classify_k74_carbidopa_decarboxylase_inhibitor_member_consistent():
 def test_classify_k74_prodrug_shortcut_consistent_and_flagged(
     ingredients, who, shortcut
 ):
-    assert classify(ingredients, who) == ("tutarli", "")
+    assert classify(ingredients, who) == ("consistent", "")
     assert shortcut_name(ingredients) == shortcut
 
 
 def test_classify_k74_prodrug_shortcut_does_not_affect_active_form_or_other_ingredient():
     assert shortcut_name(["Aprepitant"]) is None
     assert shortcut_name(["Mikofenolik Asit"]) is None
-    assert classify(["Mikofenolik Asit"], "mycophenolic acid") == ("tutarli", "")
-    assert classify(["Fosaprepitant"], "ondansetron")[0] != "tutarli"
+    assert classify(["Mikofenolik Asit"], "mycophenolic acid") == ("consistent", "")
+    assert classify(["Fosaprepitant"], "ondansetron")[0] != "consistent"
 
 
 def test_kub_source_same_url_in_multiple_manifests_no_collision(tmp_path):
@@ -953,19 +958,19 @@ def test_audit_non_drug_atc_out_of_audit_even_if_not_7_chars():
     u = lambda atc, b: {"barcode": b, "name": "X", "atc": atc, "ingredients": ["y"]}
     identity = {"products": [u("V07AY", 1), u("V04CL", 2), u("V07", 3)]}
     t = audit(identity, {"names": {}, "group_names": {"V04CL": "tests"}}, [])
-    assert (t.counts["denetim_disi"], t.counts["denetlenmedi"]) == (2, 1)
-    assert {r.reason for r in t.out_of_audit} == {"ilac_degil"}
-    assert t.unaudited_reasons == {"atc_7_karakter_degil": 1}
+    assert (t.counts["out_of_audit"], t.counts["not_audited"]) == (2, 1)
+    assert {r.reason for r in t.out_of_audit} == {"not_a_drug"}
+    assert t.unaudited_reasons == {"atc_not_7_chars": 1}
 
 
 def test_audit_k85_v06_nutrition_product_not_drug_drug_atc_unaffected():
     u = lambda atc, b: {"barcode": b, "name": "X", "atc": atc, "ingredients": ["y"]}
     identity = {"products": [u("V06D", 1), u("V06DF", 2), u("M01AE", 3)]}
     t = audit(identity, {"names": {}, "group_names": {}}, [])
-    assert (t.counts["denetim_disi"], t.counts["denetlenmedi"]) == (2, 1)
+    assert (t.counts["out_of_audit"], t.counts["not_audited"]) == (2, 1)
     assert {(r.barcode, r.reason) for r in t.out_of_audit} == {
-        (1, "ilac_degil"),
-        (2, "ilac_degil"),
+        (1, "not_a_drug"),
+        (2, "not_a_drug"),
     }
 
 
@@ -993,7 +998,7 @@ def test_audit_k85_v06_nutrition_product_not_drug_drug_atc_unaffected():
     ],
 )  # fmt: skip
 def test_verdict_k90_verified_synonym_consistent(ingredients, who, titck):
-    assert verdict(ingredients, who, titck)[0] == "tutarli"
+    assert verdict(ingredients, who, titck)[0] == "consistent"
 
 
 def test_tokens_k90_levothyroxine_not_broken_by_thyroxine_synonym():
@@ -1003,7 +1008,7 @@ def test_tokens_k90_levothyroxine_not_broken_by_thyroxine_synonym():
 def test_verdict_k90_aluminium_magnesium_hydroxide_antacid_stays_consistent():
     ingredients = ["Alüminyum hidroksit", "Magnezyum hidroksit"]
     who = "aluminium hydroxide and magnesium hydroxide"
-    assert verdict(ingredients, who, [])[0] == "tutarli"
+    assert verdict(ingredients, who, [])[0] == "consistent"
 
 
 @pytest.mark.parametrize(
@@ -1018,22 +1023,22 @@ def test_verdict_k90_aluminium_magnesium_hydroxide_antacid_stays_consistent():
 def test_verdict_k90_narrow_synonym_does_not_make_other_ingredient_consistent(
     ingredients, who
 ):
-    assert verdict(ingredients, who, [])[0] != "tutarli"
+    assert verdict(ingredients, who, [])[0] != "consistent"
 
 
 # K90 (inceleme düzeltmesi): çiftin satırı silinirse kırılan gerçek ürün kayıtları
-# (etkenler, WHO adı, TİTCK etkenleri, TİTCK eşleme adımı; ilac_kimlik + TİTCK listesinden)
+# (etkenler, WHO adı, TİTCK etkenleri, TİTCK eşleme adımı; drug_ilaclardb_raw + TİTCK listesinden)
 @pytest.mark.parametrize(
     ("ingredients", "who", "titck", "step"),
     [
-        (["Kolekalsiferol (vitamin D3)"], "colecalciferol", ["VİTAMİN D3"], "marka_form"),  # DESIFEROL S
+        (["Kolekalsiferol (vitamin D3)"], "colecalciferol", ["VİTAMİN D3"], "brand_form"),  # DESIFEROL S
         (["Clostridium botulinum tip A toksin-hemaglutinin kompleksi"], "botulinum toxin", [], ""),  # BOTOX
-        (["Siyanokobalamin (vit. B12)"], "cyanocobalamin", ["B12 VİTAMİNİ"], "marka_form"),  # COBALEX
-        (["Klobetazon 17-bütirat"], "clobetasone", ["KLOBETAZON 17-BÜTIRAT"], "marka_form"),  # EUMOVATE
-        (["Demir III  Folik asit"], "ferric oxide polymaltose complexes and folic acid", ["DEMIR III", "FOLIK ASIT"], "marka_form"),  # MALTOFER FOL
-        (["Vitamin K1 (fitomenadion)"], "phytomenadione", ["VITAMIN K1 (FITOMENADION)"], "onek"),  # SELOVITA-K1
-        (["aritilmiş tetanoz toksoidi (alüminyum hidroksite adsorbe)"], "tetanus toxoid", ["ARITILMIŞ TETANOZ TOKSOİDİ (ALÜMİNYUM HİDROKSİTE ADSORBE)"], "marka"),  # TETAVAX
-        (["Alfa Lipoik Asit (tioktik Asit)"], "thioctic acid", ["ALFA LİPOİK ASİT"], "marka_form"),  # ALATAB
+        (["Siyanokobalamin (vit. B12)"], "cyanocobalamin", ["B12 VİTAMİNİ"], "brand_form"),  # COBALEX
+        (["Klobetazon 17-bütirat"], "clobetasone", ["KLOBETAZON 17-BÜTIRAT"], "brand_form"),  # EUMOVATE
+        (["Demir III  Folik asit"], "ferric oxide polymaltose complexes and folic acid", ["DEMIR III", "FOLIK ASIT"], "brand_form"),  # MALTOFER FOL
+        (["Vitamin K1 (fitomenadion)"], "phytomenadione", ["VITAMIN K1 (FITOMENADION)"], "prefix"),  # SELOVITA-K1
+        (["aritilmiş tetanoz toksoidi (alüminyum hidroksite adsorbe)"], "tetanus toxoid", ["ARITILMIŞ TETANOZ TOKSOİDİ (ALÜMİNYUM HİDROKSİTE ADSORBE)"], "brand"),  # TETAVAX
+        (["Alfa Lipoik Asit (tioktik Asit)"], "thioctic acid", ["ALFA LİPOİK ASİT"], "brand_form"),  # ALATAB
     ],
 )  # fmt: skip
 def test_verdict_k90_synonym_real_product_consistent_with_titck(
@@ -1042,7 +1047,7 @@ def test_verdict_k90_synonym_real_product_consistent_with_titck(
     names = json.loads(Path("rules/atc_who.json").read_text(encoding="utf-8"))["names"]
     assert (
         verdict(ingredients, who, titck, step, ingredient_dictionary(names))[0]
-        == "tutarli"
+        == "consistent"
     )
 
 
@@ -1101,7 +1106,7 @@ def test_audit_products_carry_raw_and_corrected_audit_separately_same_count():
     assert t.counts == count
     (a, b) = t.products
     assert (a.raw.consistency_class, a.corrected.consistency_class) == (
-        "tutarsiz",
-        "tutarli",
+        "inconsistent",
+        "consistent",
     )
-    assert (b.raw.consistency_class, b.corrected) == ("tutarli", None)
+    assert (b.raw.consistency_class, b.corrected) == ("consistent", None)

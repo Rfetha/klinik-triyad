@@ -14,8 +14,8 @@ OFF_SCALE_S = 0.001
 class MicBreakpoint(Contract):
     """Tablodaki bir satır. page+row xlsx'te hücreyi bulur (S ≤ B, R > C sütunu).
 
-    status: sayisal = temiz sayı; parantez = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;
-    ie = yetersiz kanıt; not = sınır dipnotta; yok = "-", NA ya da IP.
+    status: numeric = temiz sayı; parenthesis = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;
+    ie = yetersiz kanıt; note = sınır dipnotta; none = "-", NA ya da IP.
     """
 
     page: str
@@ -23,7 +23,7 @@ class MicBreakpoint(Contract):
     name: str  # sayfadaki yazılışıyla, endikasyon ve tür kısıtı dahil
     antibiotic: str  # ad'ın ilk bölümü ("Ciprofloxacin"); ad eşleme tablosunun anahtarı
     scope: str  # ad'ın geri kalanı ham: "iv", "oral (uncomplicated UTI only)", ", E. coli"; 8.4 yorumlar
-    status: Literal["sayisal", "parantez", "ie", "not", "yok"]
+    status: Literal["numeric", "parenthesis", "ie", "note", "none"]
     s_max: float | None
     r_above: float | None
     s_raw: str
@@ -33,7 +33,7 @@ class MicBreakpoint(Contract):
 
     @model_validator(mode="after")
     def _status_field_consistent(self):
-        is_numeric = self.status in ("sayisal", "parantez")
+        is_numeric = self.status in ("numeric", "parenthesis")
         if (self.s_max is not None, self.r_above is not None) != (
             is_numeric,
             is_numeric,
@@ -44,7 +44,7 @@ class MicBreakpoint(Contract):
         return self
 
     def interpret(self, mic: float) -> Literal["S", "I", "R"]:
-        if self.status != "sayisal":
+        if self.status != "numeric":
             raise ValueError(
                 f"{self.page}!{self.row} {self.name}: status {self.status}"
             )

@@ -51,16 +51,16 @@ def _cell(value) -> tuple[str, str]:
 def _status(s: str, r: str):
     """(durum, S, R). S ve R hücresi v16.1'de hep aynı sınıftadır; değilse hata (sessiz geçmez)."""
     if _NUMBER.match(s) and _NUMBER.match(r):
-        return "sayisal", float(s), float(r)
+        return "numeric", float(s), float(r)
     ps, pr = _PARENTHESIS.match(s), _PARENTHESIS.match(r)
     if ps and pr:
-        return "parantez", float(ps[1]), float(pr[1])
+        return "parenthesis", float(ps[1]), float(pr[1])
     if s == r == "IE":
         return "ie", None, None
     if s.startswith("Note") and r.startswith("Note"):
-        return "not", None, None
+        return "note", None, None
     if s in _NONE and r in _NONE:
-        return "yok", None, None
+        return "none", None, None
     raise ValueError(f"tanınmayan MIC hücresi: {s!r} / {r!r}")
 
 

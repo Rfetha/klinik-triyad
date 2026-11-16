@@ -1,12 +1,12 @@
 {
   "meta": {
-    "table": "ilac_tutarlilik",
+    "table": "drug_consistency_audit",
     "source": "drug_ilaclardb_raw.json ↔ atc_who.json (örnek satır)",
     "rule_version_date": "2026-11-13",
     "valid_until": null
   },
-  "counts": {"tutarli": 1, "tutarsiz": 1, "belirsiz": 0, "denetim_disi": 0, "denetlenmedi": 1},
-  "unaudited_reasons": {"etken_yok": 1},
+  "counts": {"consistent": 1, "inconsistent": 1, "uncertain": 0, "out_of_audit": 0, "not_audited": 1},
+  "unaudited_reasons": {"no_ingredient": 1},
   "inconsistent": [
     {
       "barcode": 8699000000001,
@@ -14,7 +14,7 @@
       "atc": "A10BK01",
       "ingredients": ["Flurbiprofen"],
       "who_name": "dapagliflozin",
-      "reason": "etken_titck_ile_celisiyor",
+      "reason": "ingredient_conflicts_with_titck",
       "evidence": "titck",
       "titck_ingredient": ["DAPAGLİFLOZİN"]
     }

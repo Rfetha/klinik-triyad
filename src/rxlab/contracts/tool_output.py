@@ -27,7 +27,7 @@ class Range(Contract):
 
 
 class DrugIdentity(Contract):
-    """active_ingredient None ise kimlik çözülemedi (KIMLIK bulgusu ayrıca döner)."""
+    """active_ingredient None ise kimlik çözülemedi (IDENTITY bulgusu ayrıca döner)."""
 
     read_name: str
     active_ingredient: str | None
@@ -49,7 +49,7 @@ class LabFlag(Contract):
     test: str
     value: float
     unit: str
-    status: Literal["DUSUK", "YUKSEK"]
+    status: Literal["LOW", "HIGH"]
     lower_limit: float
     upper_limit: float
 
@@ -98,14 +98,14 @@ class Conflict(Contract):
 class EucastInterpretation(Contract):
     """Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).
 
-    source: kultur = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;
-    beklenen_direnc = doğal direnç (R sayılır); test_edilmedi = kültürde yok (kategori None).
+    source: culture = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;
+    expected_resistance = doğal direnç (R sayılır); not_tested = kültürde yok (kategori None).
     """
 
     organism: str
     antibiotic: str
     category: Literal["S", "I", "R"] | None
-    source: Literal["kultur", "mic", "beklenen_direnc", "test_edilmedi"]
+    source: Literal["culture", "mic", "expected_resistance", "not_tested"]
     mic: float | None
     s_max: float | None
     r_above: float | None
@@ -125,7 +125,7 @@ class ToolOutput(Contract):
 
 
 # Why: SUT EK-4/D (muafiyet) ve EK-4/E (yetki) mevzuattır, klinik değildir (CLAUDE.md kural 4,
-# K23); KURAL_EKSIK bu kontrollerden geliyorsa mevzuat DEVRET'i olur. Tek tanım burada;
+# K23); RULE_MISSING bu kontrollerden geliyorsa mevzuat DEFER'i olur. Tek tanım burada;
 # doğrulayıcı araca bağlanmadan buradan alır (K26).
 REGULATORY_CHECKS = frozenset({CheckType.EK4D, CheckType.EK4E})
 

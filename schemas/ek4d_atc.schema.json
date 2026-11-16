@@ -2,7 +2,7 @@
   "$defs": {
     "AtcLink": {
       "additionalProperties": false,
-      "description": "atc: tam/onek6 yönteminde tam ATC kodları; elle yönteminde ATC önekleri (kod da olabilir).",
+      "description": "atc: exact/prefix6 yönteminde tam ATC kodları; manual yönteminde ATC önekleri (kod da olabilir).",
       "properties": {
         "no": {
           "title": "No",
@@ -21,9 +21,9 @@
         },
         "method": {
           "enum": [
-            "tam",
-            "onek6",
-            "elle"
+            "exact",
+            "prefix6",
+            "manual"
           ],
           "title": "Method",
           "type": "string"

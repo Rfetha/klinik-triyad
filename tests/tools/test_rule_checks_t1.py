@@ -39,26 +39,29 @@ def test_ek4d_t1_row_1_type_2_dm_glifor_compliant(rule_base, make_reading):
         [("Glifor", 1000, 2)], diagnosis=["Tip 2 DM"], diagnosis_icd10=["E11"]
     )
     (b,) = _ek4d(rule_base, o)
-    assert (b.check, b.action_set) == (CheckType.EK4D, [FindingAction.UYGUN])
+    assert (b.check, b.action_set) == (CheckType.EK4D, [FindingAction.NO_ISSUE])
 
 
 def test_ek4d_free_text_matches_exactly_by_ek4d_name_k28(rule_base, make_reading):
     o = make_reading(
         [("Glifor", 1000, 2)], diagnosis=["İnsülin-bağımlı olmayan Diyabetes mellitüs"]
     )
-    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.UYGUN]
+    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.NO_ISSUE]
 
 
 def test_ek4d_t1_row_2_i10_glifor_regulatory_mismatch(rule_base, make_reading):
     o = make_reading([("Glifor", 1000, 2)], diagnosis_icd10=["I10"])
-    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.MEVZUAT_UYUMSUZ]
+    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.REGULATORY_MISMATCH]
 
 
 def test_ek4d_t1_row_3_no_diagnosis_uncertain_set_diagnosis_icd10_missing_k28(
     rule_base, make_reading
 ):
     (b,) = _ek4d(rule_base, make_reading([("Glifor", 1000, 2)]))
-    assert set(b.action_set) == {FindingAction.UYGUN, FindingAction.MEVZUAT_UYUMSUZ}
+    assert set(b.action_set) == {
+        FindingAction.NO_ISSUE,
+        FindingAction.REGULATORY_MISMATCH,
+    }
     assert b.missing_fields == ["diagnosis_icd10"]
 
 
@@ -76,7 +79,7 @@ def test_ek4d_t1_row_4_forziga_real_data_k83_starred_leaf_compliant(
     resolutions = [IdentityResolver(rule_base).resolve(i) for i in o.drugs]
     assert [b for c in resolutions for b in c.findings] == []
     assert ek4d_findings(rule_base, o, resolutions)[0].action_set == [
-        FindingAction.UYGUN
+        FindingAction.NO_ISSUE
     ]
 
 
@@ -91,7 +94,7 @@ def test_ek4d_t1_row_4_after_k60_correction_starred_leaf_compliant(
     ]
     t = replace(t, ek4d_atc=t.ek4d_atc.model_copy(update={"links": links}))
     o = make_reading([("Forziga", 10, 1)], diagnosis_icd10=["I50"])
-    assert _ek4d(t, o)[0].action_set == [FindingAction.UYGUN]
+    assert _ek4d(t, o)[0].action_set == [FindingAction.NO_ISSUE]
 
 
 def test_ek4d_starred_leaf_without_indication_data_missing_rule_k48(
@@ -104,13 +107,13 @@ def test_ek4d_starred_leaf_without_indication_data_missing_rule_k48(
     t = _corrected_rule_base(tmp_path, "A10BD15")
     t = replace(t, kub=empty)
     o = make_reading([("Forziga", 10, 1)], diagnosis_icd10=["I50"])
-    assert _ek4d(t, o)[0].action_set == [FindingAction.KURAL_EKSIK]
+    assert _ek4d(t, o)[0].action_set == [FindingAction.RULE_MISSING]
 
 
 def test_ek4d_leaf_with_empty_disease_field_missing_rule(rule_base, make_reading):
     # Voltaren M01AB05 → 9.2.21 (M01A), hastalik alanı boş
     o = make_reading([("Voltaren", 75, 2)], diagnosis_icd10=["M54"])
-    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.KURAL_EKSIK]
+    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.RULE_MISSING]
 
 
 def test_ek4d_drug_absent_from_ek4d_produces_no_finding(rule_base, make_reading):
@@ -138,7 +141,9 @@ def test_ek4d_free_text_diagnosis_with_icd_written_ignored_k65(rule_base, make_r
         [("Glifor", 1000, 2)], diagnosis=["Hipertansiyon"], diagnosis_icd10=["I10"]
     )
     (b,) = _ek4d(rule_base, o)
-    assert b.action_set == [FindingAction.MEVZUAT_UYUMSUZ] and b.missing_fields == []
+    assert (
+        b.action_set == [FindingAction.REGULATORY_MISMATCH] and b.missing_fields == []
+    )
 
 
 def test_ek4d_icd_written_unmatched_abbreviation_produces_no_false_ask_k65(
@@ -147,7 +152,7 @@ def test_ek4d_icd_written_unmatched_abbreviation_produces_no_false_ask_k65(
     o = make_reading(
         [("Glifor", 1000, 2)], diagnosis=["Tip 2 DM"], diagnosis_icd10=["I10"]
     )
-    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.MEVZUAT_UYUMSUZ]
+    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.REGULATORY_MISMATCH]
 
 
 def test_ek4d_empty_icd_free_text_path_k28_as_before(rule_base, make_reading):
@@ -158,7 +163,7 @@ def test_ek4d_empty_icd_free_text_path_k28_as_before(rule_base, make_reading):
 
 def test_ek4d_lowercase_icd_uppercased(rule_base, make_reading):
     o = make_reading([("Glifor", 1000, 2)], diagnosis_icd10=["e11"])
-    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.UYGUN]
+    assert _ek4d(rule_base, o)[0].action_set == [FindingAction.NO_ISSUE]
 
 
 def test_ek4d_invalid_format_icd_does_not_crash_unmatchable_diagnosis_ask(
@@ -168,8 +173,8 @@ def test_ek4d_invalid_format_icd_does_not_crash_unmatchable_diagnosis_ask(
         o = make_reading([("Glifor", 1000, 2)], diagnosis_icd10=[code])
         (b,) = _ek4d(rule_base, o)
         assert set(b.action_set) == {
-            FindingAction.UYGUN,
-            FindingAction.MEVZUAT_UYUMSUZ,
+            FindingAction.NO_ISSUE,
+            FindingAction.REGULATORY_MISMATCH,
         }, code
         assert b.missing_fields == ["diagnosis_icd10"]
 
@@ -179,7 +184,7 @@ def test_ek4d_dotless_icd_k66_read_as_dotted(rule_base, make_reading):
     for code in ("E119", " e119 "):
         o = make_reading([("Glifor", 1000, 2)], diagnosis_icd10=[code])
         (b,) = _ek4d(rule_base, o)
-        assert b.action_set == [FindingAction.UYGUN], code
+        assert b.action_set == [FindingAction.NO_ISSUE], code
     from rxlab.tools.rule_checks import _diagnosis_candidates
 
     assert _diagnosis_candidates(rule_base, make_reading(diagnosis_icd10=["E119"])) == {
@@ -200,7 +205,7 @@ def test_ek4d_k66_af_warfarin_leaf_with_own_icd_compliant(rule_base, make_readin
     # 4.3.3 Antikoagülanlar (I48, I49.5): yaprağın kendi ICD'si, hastalık düğümününki (I47-I49) değil
     o = make_reading([("Warfmadin", 5, 1)], diagnosis_icd10=["I48"])
     (b,) = _ek4d(rule_base, o)
-    assert b.action_set == [FindingAction.UYGUN]
+    assert b.action_set == [FindingAction.NO_ISSUE]
 
 
 def test_ek4d_k66_8_2_anticoagulant_compliant_by_blood_disease_icd(
@@ -209,23 +214,23 @@ def test_ek4d_k66_8_2_anticoagulant_compliant_by_blood_disease_icd(
     # 8.2.4 Antikoagülanlar: hastalık kümesi 8.1'deki kan hastalıkları (D61 aplastik anemi)
     o = make_reading([("Warfmadin", 5, 1)], diagnosis_icd10=["D61"])
     (b,) = _ek4d(rule_base, o)
-    assert b.action_set == [FindingAction.UYGUN]
+    assert b.action_set == [FindingAction.NO_ISSUE]
 
 
 def test_ek4d_k66_warfarin_unrelated_icd_regulatory_mismatch(rule_base, make_reading):
     o = make_reading([("Warfmadin", 5, 1)], diagnosis_icd10=["E11"])
     (b,) = _ek4d(rule_base, o)
-    assert b.action_set == [FindingAction.MEVZUAT_UYUMSUZ]
+    assert b.action_set == [FindingAction.REGULATORY_MISMATCH]
 
 
 @pytest.mark.parametrize(
     ("icd", "expected"),
     [
-        ("I25.1", FindingAction.MEVZUAT_UYUMSUZ),  # SUT 4.2.7 yalnız I25.2-I25.5
-        ("Z95.0", FindingAction.MEVZUAT_UYUMSUZ),  # SUT 4.2.7 yalnız Z95.1-Z95.9
-        ("Z950", FindingAction.MEVZUAT_UYUMSUZ),
-        ("I25.3", FindingAction.UYGUN),
-        ("Z95.1", FindingAction.UYGUN),
+        ("I25.1", FindingAction.REGULATORY_MISMATCH),  # SUT 4.2.7 yalnız I25.2-I25.5
+        ("Z95.0", FindingAction.REGULATORY_MISMATCH),  # SUT 4.2.7 yalnız Z95.1-Z95.9
+        ("Z950", FindingAction.REGULATORY_MISMATCH),
+        ("I25.3", FindingAction.NO_ISSUE),
+        ("Z95.1", FindingAction.NO_ISSUE),
     ],
 )
 def test_ek4d_icd_range_at_subcode_level_warfarin(
@@ -242,14 +247,14 @@ def test_ek4d_k67_8_2_anticoagulant_compliant_by_8_1_unnumbered_heading_icds(
 ):
     o = make_reading([("Warfmadin", 5, 1)], diagnosis_icd10=[icd])
     (b,) = _ek4d(rule_base, o)
-    assert b.action_set == [FindingAction.UYGUN]
+    assert b.action_set == [FindingAction.NO_ISSUE]
 
 
 def test_ek4d_k67_8_2_starred_leaf_union_node_indication_not_tried_missing_rule(
     rule_base, make_reading
 ):
     # Ö1: 8.2.x yaprağının hastalık düğümü ("Yalnızca bu hastalıkların...") hastalık adı değildir;
-    # KÜB endikasyonu olsa bile ad eşleşmesi denenmez (K59-5): MEVZUAT_UYUMSUZ değil KURAL_EKSIK
+    # KÜB endikasyonu olsa bile ad eşleşmesi denenmez (K59-5): REGULATORY_MISMATCH değil RULE_MISSING
     from rxlab.tools.resolution import Resolution
 
     example = next(
@@ -267,4 +272,4 @@ def test_ek4d_k67_8_2_starred_leaf_union_node_indication_not_tried_missing_rule(
     c = Resolution("Granocyte", ("filgrastim",), "L03AA02", 0.0, float("inf"), (), ())
     o = make_reading(diagnosis_icd10=["D61"])
     (b,) = ek4d_findings(t, o, [c])
-    assert b.action_set == [FindingAction.KURAL_EKSIK]
+    assert b.action_set == [FindingAction.RULE_MISSING]

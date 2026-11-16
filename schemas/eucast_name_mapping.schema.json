@@ -2,7 +2,7 @@
   "$defs": {
     "NameMapping": {
       "additionalProperties": false,
-      "description": "etken_yok: ilaclardb'de ürün var ama etken alanı boş (K55); urun_yok: bu ATC'li ürün yok;\nsupheli: ürünlerin etken alanı ATC ile tutarsız; atc_belirsiz: ATC kararlaştırılamadı.",
+      "description": "no_ingredient: ilaclardb'de ürün var ama etken alanı boş (K55); no_product: bu ATC'li ürün yok;\nsuspicious: ürünlerin etken alanı ATC ile tutarsız; atc_uncertain: ATC kararlaştırılamadı.",
       "properties": {
         "eucast_name": {
           "title": "Eucast Name",
@@ -28,11 +28,11 @@
         },
         "status": {
           "enum": [
-            "tek_etken",
-            "etken_yok",
-            "urun_yok",
-            "supheli",
-            "atc_belirsiz"
+            "single_ingredient",
+            "no_ingredient",
+            "no_product",
+            "suspicious",
+            "atc_uncertain"
           ],
           "title": "Status",
           "type": "string"

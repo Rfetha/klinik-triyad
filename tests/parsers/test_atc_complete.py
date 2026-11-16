@@ -19,32 +19,32 @@ def status(atc, ingredients):
 
 def test_complete_atc_single_ingredient_prefix_suggests_single_code():
     o = status("M01AE", ["İbuprofen"])
-    assert (o.status, o.codes) == ("tek_kod", {"M01AE01": "ibuprofen"})
+    assert (o.status, o.codes) == ("single_code", {"M01AE01": "ibuprofen"})
 
 
 def test_complete_atc_multiple_matching_codes_all_listed():
     o = status("S01AA", ["Fusidik asit"])
-    assert o.status == "cok_kod"
+    assert o.status == "multiple_codes"
     assert set(o.codes) == {"S01AA13", "S01AA14"}
 
 
 def test_complete_atc_near_spelling_is_not_evidence():
-    assert status("M01AE", ["Ibuprofin"]).status == "eslesen_kod_yok"
+    assert status("M01AE", ["Ibuprofin"]).status == "no_matching_code"
 
 
 def test_complete_atc_code_outside_prefix_not_suggested():
-    assert status("M01AG", ["İbuprofen"]).status == "eslesen_kod_yok"
+    assert status("M01AG", ["İbuprofen"]).status == "no_matching_code"
 
 
 def test_complete_atc_multi_ingredient_ingredientless_and_non_drug_kept_separate():
-    assert status("A01AD", ["Benzidamin", "Klorheksidin"]).status == "cok_etkenli"
-    assert status("A01AD", ["Benzidamin / Klorheksidin"]).status == "cok_etkenli"
-    assert status("A01AD", []).status == "etken_yok"
+    assert status("A01AD", ["Benzidamin", "Klorheksidin"]).status == "multi_ingredient"
+    assert status("A01AD", ["Benzidamin / Klorheksidin"]).status == "multi_ingredient"
+    assert status("A01AD", []).status == "no_ingredient"
     assert (
         status("V07AY", ["Other non-therapeutic auxiliary products"]).status
-        == "ilac_degil"
+        == "not_a_drug"
     )
-    assert status("V06D", ["Levofloksasin"]).status == "ilac_degil"
+    assert status("V06D", ["Levofloksasin"]).status == "not_a_drug"
 
 
 def test_complete_atc_seven_char_atc_not_listed():
@@ -55,11 +55,11 @@ def test_complete_atc_valid_who_group_code_not_counted_missing():
     identity = {"products": [product("B03AC", ["Demir sükroz"], "DEMROSE")]}
     o = complete_atc(identity, NAMES, {"B03AC": "iron, parenteral preparations"})[0]
     assert (o.status, o.group_name, o.codes) == (
-        "who_grup_kodu_gecerli",
+        "who_group_code_valid",
         "iron, parenteral preparations",
         {},
     )
 
 
 def test_complete_atc_code_absent_from_group_table_handled_as_before():
-    assert status("A01AD", ["Flurbiprofen"]).status == "eslesen_kod_yok"
+    assert status("A01AD", ["Flurbiprofen"]).status == "no_matching_code"

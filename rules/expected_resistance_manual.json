@@ -1,6 +1,6 @@
 {
  "meta": {
-  "table": "beklenen_direnc",
+  "table": "expected_resistance_manual",
   "source": "EUCAST Expected Resistant Phenotypes v1.2, Ocak 2023; sources/eucast/KAYNAK.txt; elle tablo, kullanici onayli",
   "rule_version_date": "2023-01-13",
   "valid_until": null
@@ -13,14 +13,14 @@
    "erp_page": 3,
    "erp_row": null,
    "erp_row_name": null,
-   "erp_binding": "satir_yok",
+   "erp_binding": "no_row",
    "agents": [
     {
      "name": "Benzylpenicillin",
      "atc": [
       "J01CE01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -28,7 +28,7 @@
      "atc": [
       "J01XA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -38,7 +38,7 @@
       "J01XA04",
       "J01XA05"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
@@ -46,7 +46,7 @@
      "atc": [
       "J01XC01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -54,7 +54,7 @@
      "atc": [
       "J01FA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
     },
     {
@@ -62,7 +62,7 @@
      "atc": [
       "J01FF"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -70,7 +70,7 @@
      "atc": [
       "J01FG"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -78,7 +78,7 @@
      "atc": [
       "J04AB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -87,7 +87,7 @@
       "J01XX08",
       "J01XX11"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
@@ -98,7 +98,7 @@
    "erp_page": 3,
    "erp_row": "1.7",
    "erp_row_name": "Klebsiella pneumoniae complex",
-   "erp_binding": "dogrudan",
+   "erp_binding": "direct",
    "agents": [
     {
      "name": "Ampicillin/Amoxicillin",
@@ -106,7 +106,7 @@
       "J01CA01",
       "J01CA04"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -114,7 +114,7 @@
      "atc": [
       "J01CA13"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -122,7 +122,7 @@
      "atc": [
       "J01CE01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -130,7 +130,7 @@
      "atc": [
       "J01XA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -140,7 +140,7 @@
       "J01XA04",
       "J01XA05"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
@@ -148,7 +148,7 @@
      "atc": [
       "J01XC01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -156,7 +156,7 @@
      "atc": [
       "J01FA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
     },
     {
@@ -164,7 +164,7 @@
      "atc": [
       "J01FF"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -172,7 +172,7 @@
      "atc": [
       "J01FG"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -180,7 +180,7 @@
      "atc": [
       "J04AB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -189,7 +189,7 @@
       "J01XX08",
       "J01XX11"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
@@ -200,14 +200,14 @@
    "erp_page": 3,
    "erp_row": "1.12",
    "erp_row_name": "Proteus mirabilis",
-   "erp_binding": "dogrudan",
+   "erp_binding": "direct",
    "agents": [
     {
      "name": "Tetracyclines",
      "atc": [
       "J01AA"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -215,7 +215,7 @@
      "atc": [
       "J01XB"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -223,7 +223,7 @@
      "atc": [
       "J01XE01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -231,7 +231,7 @@
      "atc": [
       "J01CE01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -239,7 +239,7 @@
      "atc": [
       "J01XA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -249,7 +249,7 @@
       "J01XA04",
       "J01XA05"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
@@ -257,7 +257,7 @@
      "atc": [
       "J01XC01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -265,7 +265,7 @@
      "atc": [
       "J01FA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ERP Not 1: azitromisin tifo/paratifoda, eritromisin gezgin diyaresinde etkili (bazi istisnalar)"
     },
     {
@@ -273,7 +273,7 @@
      "atc": [
       "J01FF"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -281,7 +281,7 @@
      "atc": [
       "J01FG"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -289,7 +289,7 @@
      "atc": [
       "J04AB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -298,7 +298,7 @@
       "J01XX08",
       "J01XX11"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
@@ -309,14 +309,14 @@
    "erp_page": 7,
    "erp_row": "4.7",
    "erp_row_name": "Enterococcus faecalis",
-   "erp_binding": "dogrudan",
+   "erp_binding": "direct",
    "agents": [
     {
      "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -324,7 +324,7 @@
      "atc": [
       "J01DD02"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -336,7 +336,7 @@
       "J01DE",
       "J01DI"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": "ajan onerisi: ATC onekleri; ceftazidime ayri satir"
     },
     {
@@ -344,7 +344,7 @@
      "atc": [
       "J01G"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": "R1: dusuk duzey direnc (LLR); hucrede 'R' ve ERP Not 1"
     },
     {
@@ -352,7 +352,7 @@
      "atc": [
       "J01FA"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -360,7 +360,7 @@
      "atc": [
       "J01FF01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -368,7 +368,7 @@
      "atc": [
       "J01FG02"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -376,7 +376,7 @@
      "atc": [
       "J01E"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": "ajan onerisi: J01E sulfonamid ve trimetoprim grubu; trimetoprim ayri belirtilmemis"
     },
     {
@@ -384,7 +384,7 @@
      "atc": [
       "J01DF01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -392,7 +392,7 @@
      "atc": [
       "J01CA17"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -400,7 +400,7 @@
      "atc": [
       "J01XB"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -408,7 +408,7 @@
      "atc": [
       "J01MB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     }
    ]
@@ -419,7 +419,7 @@
    "erp_page": 5,
    "erp_row": "2.7",
    "erp_row_name": "Pseudomonas aeruginosa",
-   "erp_binding": "dogrudan",
+   "erp_binding": "direct",
    "agents": [
     {
      "name": "Ampicillin/Amoxicillin",
@@ -427,7 +427,7 @@
       "J01CA01",
       "J01CA04"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -435,7 +435,7 @@
      "atc": [
       "J01CR02"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -443,7 +443,7 @@
      "atc": [
       "J01CR01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -452,7 +452,7 @@
       "J01DD01",
       "J01DD04"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -460,7 +460,7 @@
      "atc": [
       "J01DH03"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -468,7 +468,7 @@
      "atc": [
       "J01BA01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -477,7 +477,7 @@
       "J01GB04",
       "J01GB05"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": "hucrede 'R' degil 'Note 5'; Not 5: kanamisin ve neomisine direncli (dusuk duzey APH(3')-IIb). Aminoglikozid sutunu genel R degil"
     },
     {
@@ -485,7 +485,7 @@
      "atc": [
       "J01EA01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -493,7 +493,7 @@
      "atc": [
       "J01AA"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -501,7 +501,7 @@
      "atc": [
       "J01AA12"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -509,7 +509,7 @@
      "atc": [
       "J01CE01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -518,7 +518,7 @@
       "J01DB",
       "J01DC"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -526,7 +526,7 @@
      "atc": [
       "J01XA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -536,7 +536,7 @@
       "J01XA04",
       "J01XA05"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
@@ -544,7 +544,7 @@
      "atc": [
       "J01XC01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -552,7 +552,7 @@
      "atc": [
       "J01FA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -560,7 +560,7 @@
      "atc": [
       "J01FF"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -568,7 +568,7 @@
      "atc": [
       "J01FG"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -576,7 +576,7 @@
      "atc": [
       "J04AB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -585,7 +585,7 @@
       "J01XX08",
       "J01XX11"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
@@ -596,14 +596,14 @@
    "erp_page": 7,
    "erp_row": "4.5",
    "erp_row_name": "Other coagulase-negative staphylococci and S. aureus",
-   "erp_binding": "dogrudan",
+   "erp_binding": "direct",
    "agents": [
     {
      "name": "Ceftazidime",
      "atc": [
       "J01DD02"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -611,7 +611,7 @@
      "atc": [
       "J01DF01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -619,7 +619,7 @@
      "atc": [
       "J01CA17"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -627,7 +627,7 @@
      "atc": [
       "J01XB"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -635,7 +635,7 @@
      "atc": [
       "J01MB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     }
    ]
@@ -646,14 +646,14 @@
    "erp_page": 7,
    "erp_row": "4.6",
    "erp_row_name": "Streptococcus spp.",
-   "erp_binding": "cins_satirindan_yorum",
+   "erp_binding": "genus_row_inference",
    "agents": [
     {
      "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -661,7 +661,7 @@
      "atc": [
       "J01DD02"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -669,7 +669,7 @@
      "atc": [
       "J01G"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": "R1: dusuk duzey direnc (LLR)"
     },
     {
@@ -677,7 +677,7 @@
      "atc": [
       "J01DF01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -685,7 +685,7 @@
      "atc": [
       "J01CA17"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -693,7 +693,7 @@
      "atc": [
       "J01XB"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -701,7 +701,7 @@
      "atc": [
       "J01MB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     }
    ]
@@ -712,14 +712,14 @@
    "erp_page": 7,
    "erp_row": "4.6",
    "erp_row_name": "Streptococcus spp.",
-   "erp_binding": "cins_satirindan_yorum",
+   "erp_binding": "genus_row_inference",
    "agents": [
     {
      "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -727,7 +727,7 @@
      "atc": [
       "J01DD02"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -735,7 +735,7 @@
      "atc": [
       "J01G"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": "R1: dusuk duzey direnc (LLR)"
     },
     {
@@ -743,7 +743,7 @@
      "atc": [
       "J01DF01"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -751,7 +751,7 @@
      "atc": [
       "J01CA17"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -759,7 +759,7 @@
      "atc": [
       "J01XB"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -767,7 +767,7 @@
      "atc": [
       "J01MB02"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     }
    ]
@@ -778,14 +778,14 @@
    "erp_page": 6,
    "erp_row": "3.1",
    "erp_row_name": "Haemophilus influenzae",
-   "erp_binding": "dogrudan",
+   "erp_binding": "direct",
    "agents": [
     {
      "name": "Fusidic acid",
      "atc": [
       "J01XC01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -793,7 +793,7 @@
      "atc": [
       "J01FG"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -801,7 +801,7 @@
      "atc": [
       "J01XA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -811,7 +811,7 @@
       "J01XA04",
       "J01XA05"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
@@ -819,7 +819,7 @@
      "atc": [
       "J01FF"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -828,7 +828,7 @@
       "J01XX08",
       "J01XX11"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]
@@ -839,14 +839,14 @@
    "erp_page": 6,
    "erp_row": "3.2",
    "erp_row_name": "Moraxella catarrhalis",
-   "erp_binding": "dogrudan",
+   "erp_binding": "direct",
    "agents": [
     {
      "name": "Trimethoprim",
      "atc": [
       "J01EA01"
      ],
-     "location": "tur_satiri",
+     "location": "species_row",
      "footnote": null
     },
     {
@@ -854,7 +854,7 @@
      "atc": [
       "J01XA"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -864,7 +864,7 @@
       "J01XA04",
       "J01XA05"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: telavancin, dalbavancin, oritavancin"
     },
     {
@@ -872,7 +872,7 @@
      "atc": [
       "J01FF"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": null
     },
     {
@@ -881,7 +881,7 @@
       "J01XX08",
       "J01XX11"
      ],
-     "location": "tablo_basligi",
+     "location": "table_heading",
      "footnote": "ajan onerisi: linezolid, tedizolid"
     }
    ]

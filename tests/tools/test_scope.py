@@ -8,7 +8,7 @@ from rxlab.tools.scope import scope_findings
 def test_scope_pediatric_patient_out_of_scope_k49(make_reading, example_rule_base):
     b = scope_findings(make_reading(age=12), example_rule_base)
     assert [(x.check, x.action_set) for x in b] == [
-        (CheckType.KAPSAM, [FindingAction.KAPSAM_DISI])
+        (CheckType.SCOPE, [FindingAction.OUT_OF_SCOPE])
     ]
 
 
@@ -29,7 +29,7 @@ def test_scope_t1_row_5_prescription_2026_06_table_2025_12_out_of_scope_k52(
     b = scope_findings(
         make_reading(prescription_date=date(2026, 6, 15)), _old_ek4d(example_rule_base)
     )
-    assert [x.action_set for x in b] == [[FindingAction.KAPSAM_DISI]]
+    assert [x.action_set for x in b] == [[FindingAction.OUT_OF_SCOPE]]
     assert "ek4d" in b[0].rule
 
 
@@ -45,7 +45,7 @@ def test_scope_no_prescription_date_and_expired_table_uncertain_set(
     make_reading, example_rule_base
 ):
     b = scope_findings(make_reading(), _old_ek4d(example_rule_base))
-    assert b[0].action_set == [FindingAction.UYGUN, FindingAction.KAPSAM_DISI]
+    assert b[0].action_set == [FindingAction.NO_ISSUE, FindingAction.OUT_OF_SCOPE]
     assert b[0].missing_fields == ["prescription_date"]
 
 
@@ -81,7 +81,7 @@ def test_scope_prescription_before_rule_version_date_produces_no_finding(
 
 def test_scope_age_17_out_of_scope(make_reading, example_rule_base):
     b = scope_findings(make_reading(age=17), example_rule_base)
-    assert [x.action_set for x in b] == [[FindingAction.KAPSAM_DISI]]
+    assert [x.action_set for x in b] == [[FindingAction.OUT_OF_SCOPE]]
 
 
 def test_scope_pediatric_and_expired_table_produce_two_findings(

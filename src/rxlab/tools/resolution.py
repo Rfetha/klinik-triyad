@@ -14,7 +14,7 @@ class Resolution:
     dose_low: float  # günlük mg; bilinmiyorsa 0.0
     dose_high: float  # günlük mg; bilinmiyorsa inf
     dose_missing_fields: tuple[str, ...]  # "doz_mg" ve/ya da "kez_gun"
-    findings: tuple[Finding, ...]  # KIMLIK bulguları
+    findings: tuple[Finding, ...]  # IDENTITY bulguları
 
     @property
     def identity(self) -> DrugIdentity:

@@ -46,7 +46,7 @@ Kılavuz skoru "tek geçerli araç" saymaz (s. 3341): "in the absence of other l
 
 ## 2. HAS-BLED (ESC 2020; K56)
 
-Seçim (K56): HAS-BLED ≥3 eşiği korunur, kaynağı ESC 2020. UYAR bulgusu "yakın izlem ve değiştirilebilir risk faktörleri" demektir; OAK'ı kesme önerisi **yapılmaz**.
+Seçim (K56): HAS-BLED ≥3 eşiği korunur, kaynağı ESC 2020. WARN bulgusu "yakın izlem ve değiştirilebilir risk faktörleri" demektir; OAK'ı kesme önerisi **yapılmaz**.
 
 ### 2.1 Bileşenler ve puanlar
 
@@ -67,7 +67,7 @@ Tablo: "Maximum score 9" (s. 404). Alıntı: "TTR <60% in patient receiving VKA"
 ### 2.2 Eşik ve öneri
 
 - **ESC 2020**, "Recommendations for the prevention of thrombo-embolic events in AF" tablosu (devamı), s. 409, **IIa / B**: "the HAS-BLED score should be considered to help address modifiable bleeding risk factors, and to identify patients at high risk of bleeding (HAS-BLED score ≥3) for early and more frequent clinical review and follow-up." Aynı öneri 2024 kılavuzunda Table 4'ün 2020 sütununda da görülür (s. 3325).
-- **ESC 2020 metni** (Bölüm 10.1.2, s. 404): "A high bleeding risk score should not lead to withholding OAC, as the net clinical benefit of OAC is even greater amongst such patients." Yüksek riskli hastalar "reviewed earlier (for instance in 4 weeks rather than 4-6 months) and more frequently". Bu, K56'nın UYAR anlamının dayanağıdır.
+- **ESC 2020 metni** (Bölüm 10.1.2, s. 404): "A high bleeding risk score should not lead to withholding OAC, as the net clinical benefit of OAC is even greater amongst such patients." Yüksek riskli hastalar "reviewed earlier (for instance in 4 weeks rather than 4-6 months) and more frequently". Bu, K56'nın WARN anlamının dayanağıdır.
 - **ESC 2024 ile ayrışma (K56'da kayıtlı):** 2024 aynı öneriyi taşımaz. Table 4'te 2020 öneri sol sütunda, 2024 sütunu yalnız "Assessment and management of modifiable bleeding risk factors is recommended in all patients eligible for oral anticoagulation" der (I / B; s. 3325). Bölüm 6.7.1: "This task force does not recommend a specific bleeding risk score given the uncertainty in accuracy and potential adverse implications of not providing appropriate OAC" (s. 3348). Recommendation Table 12, s. 3348: "Use of bleeding risk scores to decide on starting or withdrawing oral anticoagulation is not recommended in patients with AF to avoid under-use of anticoagulation." (III / B). Tez metninde ayrışma gerekçesi: skor yalnız izlem sıklığını ve değiştirilebilir faktörleri belirlemek için kullanılır, OAK kararını vermez; bu 2024'ün III/B önerisiyle çelişmez.
 - ESC 2020'de de HAS-BLED ≥3, DAPT/antiplatelet ile birlikte DOAK dozu seçiminde "yüksek kanama riski" olarak geçer ("Recommendations for patients with AF and an ACS, PCI, or CCS" tablosu, s. 434; IIa / B). Bu belgede ayrıntıya girilmedi (kart kapsamı dışı).
 
@@ -77,15 +77,15 @@ Tablo: "Maximum score 9" (s. 404). Alıntı: "TTR <60% in patient receiving VKA"
 
 **CHA₂DS₂-VA (sürüm: ESC 2024)**
 - Bileşenler ve puanlar: §1.1 tablosu (C 1, H 1, A≥75 2, D 1, S 2, V 1, A 65-74 1). Cinsiyet puanı yok.
-- Eşik ≥2: "OAK önerilir" (§1.2, Recommendation Table 6, I / C, s. 3342). AF + antikoagülan yok + skor ≥2 → UYAR bulgusu bu satıra dayanır.
-- Skor = 1: "düşünülmelidir" (IIa / C). Bulgu şiddeti **kılavuzda belirtilmemiş**; karar: UYAR, gerekçede IIa (kullanıcı 2026-11-13, K57).
-- Skor 0: kılavuzda belirtilmemiş (bkz. §1.2); karar: bulgu yok, ONAYLA (kullanıcı 2026-11-13, K57).
+- Eşik ≥2: "OAK önerilir" (§1.2, Recommendation Table 6, I / C, s. 3342). AF + antikoagülan yok + skor ≥2 → WARN bulgusu bu satıra dayanır.
+- Skor = 1: "düşünülmelidir" (IIa / C). Bulgu şiddeti **kılavuzda belirtilmemiş**; karar: WARN, gerekçede IIa (kullanıcı 2026-11-13, K57).
+- Skor 0: kılavuzda belirtilmemiş (bkz. §1.2); karar: bulgu yok, APPROVE (kullanıcı 2026-11-13, K57).
 - Hipertrofik KMP / amiloidoz: skordan bağımsız OAK (I / B); araç bu istisnayı uygulayacaksa bu satıra dayanır.
 - Eksik bileşen: kılavuzda belirtilmemiş; {var, yok} denemesi planın yöntemidir (kart 1.2.j).
 
 **HAS-BLED (sürüm: ESC 2020, K56)**
 - Bileşenler ve puanlar: §2.1 tablosu (H 1, A 1+1, S 1, B 1, L 1, E 1, D 1+1; en çok 9; Table 10, s. 404). Not: L yalnız VKA alanda sayılır (dipnot b).
-- Eşik ≥3 = yüksek kanama riski: §2.2 (ESC 2020, s. 409, IIa / B). "Antikoagülan varken HAS-BLED ≥3 → UYAR" bulgusunun anlamı: daha erken ve sık klinik izlem, değiştirilebilir risk faktörlerinin (kontrolsüz HT, NSAİİ/antiplatelet, alkol, VKA'da TTR) gözden geçirilmesi. Bulgu metni OAK'ı kesmeyi ya da vermemeyi **önermez** (2020 s. 404: yüksek skor OAK'ı engellememeli).
+- Eşik ≥3 = yüksek kanama riski: §2.2 (ESC 2020, s. 409, IIa / B). "Antikoagülan varken HAS-BLED ≥3 → WARN" bulgusunun anlamı: daha erken ve sık klinik izlem, değiştirilebilir risk faktörlerinin (kontrolsüz HT, NSAİİ/antiplatelet, alkol, VKA'da TTR) gözden geçirilmesi. Bulgu metni OAK'ı kesmeyi ya da vermemeyi **önermez** (2020 s. 404: yüksek skor OAK'ı engellememeli).
 - 2024 ile ayrışma §2.2'de kayıtlıdır (Rec. Table 12 III/B ve "does not recommend a specific bleeding risk score", s. 3348).
 - HAS-BLED'de ≥3 dışında bir basamak (ör. 0-2 düşük) için kılavuzda ayrı öneri yoktur: kılavuzda belirtilmemiş.
 - Eksik bileşen: kılavuzda belirtilmemiş; {var, yok} denemesi planın yöntemidir.

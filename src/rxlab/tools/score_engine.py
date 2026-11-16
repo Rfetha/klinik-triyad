@@ -84,12 +84,12 @@ def _cha2ds2_va(reading: Reading) -> tuple[ScoreResult, list[Finding]]:
     item_set, missing = action_set(
         {"age": ages},
         lambda age: (
-            FindingAction.UYAR
+            FindingAction.WARN
             if _cha2ds2_va_points(reading, age)
-            else FindingAction.UYGUN
+            else FindingAction.NO_ISSUE
         ),
     )
-    if item_set == [FindingAction.UYGUN]:  # K57: skor 0 → bulgu yok
+    if item_set == [FindingAction.NO_ISSUE]:  # K57: skor 0 → bulgu yok
         return score, []
     rule = "; ".join(
         _CHA_RULE[digit] for digit in (2, 1) if any(min(p, 2) == digit for p in points)
@@ -139,7 +139,7 @@ def _has_bled(
 
     def evaluate(**selection):
         return (
-            FindingAction.UYAR if point(**selection) >= 3 else FindingAction.UYGUN
+            FindingAction.WARN if point(**selection) >= 3 else FindingAction.NO_ISSUE
         )  # ESC 2020 s.409 eşiği
 
     points = [point(*s) for s in product(*candidates.values())]
@@ -147,7 +147,7 @@ def _has_bled(
         name="HAS-BLED", value=Range(lower=min(points), upper=max(points))
     )
     item_set, missing = action_set(candidates, evaluate)
-    if item_set == [FindingAction.UYGUN]:
+    if item_set == [FindingAction.NO_ISSUE]:
         return score, []
     rule = (
         "HAS-BLED >= 3: yakın izlem ve değiştirilebilir risk faktörlerinin gözden geçirilmesi; "
@@ -172,7 +172,7 @@ def _finding(
     missing: list[str],
 ) -> Finding:
     return Finding(
-        check=CheckType.SKOR, drugs=[], rule=rule, source=source,
+        check=CheckType.RISK_SCORE, drugs=[], rule=rule, source=source,
         action_set=item_set, missing_fields=missing, value=value,
     )  # fmt: skip
 

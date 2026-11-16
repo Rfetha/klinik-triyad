@@ -7,8 +7,8 @@
   "scores": [],
   "findings": [
     {
-      "check": "BOBREK", "drugs": ["metformin"], "rule": "eGFR < 30: KONTRENDIKASYON",
-      "source": "KÜB §4.2", "action_set": ["KONTRENDIKASYON"], "missing_fields": [],
+      "check": "RENAL", "drugs": ["metformin"], "rule": "eGFR < 30: CONTRAINDICATED",
+      "source": "KÜB §4.2", "action_set": ["CONTRAINDICATED"], "missing_fields": [],
       "value": "eGFR 25,2 mL/dk/1,73 m² (CKD-EPI 2021)"
     }
   ],

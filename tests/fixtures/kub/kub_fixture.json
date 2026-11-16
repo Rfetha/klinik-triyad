@@ -14,19 +14,19 @@
     {
      "lower": null,
      "upper": 30,
-     "action": "KONTRENDIKASYON",
+     "action": "CONTRAINDICATED",
      "max_mg_per_day": null
     },
     {
      "lower": 30,
      "upper": 45,
-     "action": "DOZ_SINIRI",
+     "action": "DOSE_LIMIT",
      "max_mg_per_day": 1000
     },
     {
      "lower": 45,
      "upper": 60,
-     "action": "DOZ_SINIRI",
+     "action": "DOSE_LIMIT",
      "max_mg_per_day": 2000
     }
    ],
@@ -48,25 +48,25 @@
     {
      "lower": null,
      "upper": 15,
-     "action": "DOZ_SINIRI",
+     "action": "DOSE_LIMIT",
      "max_mg_per_day": 300
     },
     {
      "lower": 15,
      "upper": 30,
-     "action": "DOZ_SINIRI",
+     "action": "DOSE_LIMIT",
      "max_mg_per_day": 600
     },
     {
      "lower": 30,
      "upper": 50,
-     "action": "DOZ_SINIRI",
+     "action": "DOSE_LIMIT",
      "max_mg_per_day": 900
     },
     {
      "lower": 50,
      "upper": 80,
-     "action": "DOZ_SINIRI",
+     "action": "DOSE_LIMIT",
      "max_mg_per_day": 1800
     }
    ],
@@ -90,7 +90,7 @@
     {
      "lower": null,
      "upper": 30,
-     "action": "KONTRENDIKASYON",
+     "action": "CONTRAINDICATED",
      "max_mg_per_day": null
     }
    ],
@@ -117,7 +117,7 @@
      "measure": "K",
      "lower": 1.0,
      "upper": null,
-     "action": "KONTRENDIKASYON",
+     "action": "CONTRAINDICATED",
      "max_mg_per_day": null,
      "uln_multiple": true
     }
@@ -136,7 +136,7 @@
     {
      "lower": null,
      "upper": 30,
-     "action": "KONTRENDIKASYON",
+     "action": "CONTRAINDICATED",
      "max_mg_per_day": null
     }
    ],
@@ -178,7 +178,7 @@
    "indication": null,
    "condition": null,
    "lab": [],
-   "pregnancy": "KONTRENDIKASYON",
+   "pregnancy": "CONTRAINDICATED",
    "hypersensitivity": [],
    "interactions": [],
    "source": "örnek amaçlı (KÜB metni yok)",
@@ -198,12 +198,12 @@
    "interactions": [
     {
      "partner": "verapamil",
-     "action": "DOZ_SINIRI",
+     "action": "DOSE_LIMIT",
      "source": "örnek amaçlı (tez §3.2 T3 örneği)"
     },
     {
      "partner": "guclu cyp a inhibitorleri",
-     "action": "KONTRENDIKASYON",
+     "action": "CONTRAINDICATED",
      "source": "örnek amaçlı (tez §3.2 T3 örneği)"
     }
    ],
@@ -224,7 +224,7 @@
    "interactions": [
     {
      "partner": "kolsisin",
-     "action": "UYAR",
+     "action": "WARN",
      "source": "örnek amaçlı; kolşisin kuralıyla çelişir (T3 satırı 3)"
     }
    ],
@@ -291,7 +291,7 @@
      "measure": "ALT",
      "lower": 3.0,
      "upper": null,
-     "action": "KONTRENDIKASYON",
+     "action": "CONTRAINDICATED",
      "max_mg_per_day": null,
      "uln_multiple": true
     }

@@ -47,7 +47,7 @@ def read(drug_json: Path, atc_manual: Path) -> DrugIdentityRawTable:
         ingredients, source = _ingredients(info["Active_Ingredient"]), "ilaclardb"
         if not ingredients:
             ingredients = manual.get(info["ATC Kodu"], {}).get("ingredients", [])
-            source = "elle_atc" if ingredients else "yok"
+            source = "manual_atc" if ingredients else "none"
         products.append(
             Product(
                 name=info["İlaç Adı"],
@@ -60,7 +60,7 @@ def read(drug_json: Path, atc_manual: Path) -> DrugIdentityRawTable:
             )
         )
     meta = TableMeta(
-        table="ilac_kimlik",
+        table="drug_ilaclardb_raw",
         source="TABİP ilaclardb (CC0), sources/ilaclardb/KAYNAK.txt",
         rule_version_date=_commit_date(drug_json.with_name("KAYNAK.txt")),
         valid_until=None,

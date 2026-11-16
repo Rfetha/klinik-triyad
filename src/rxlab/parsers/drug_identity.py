@@ -97,7 +97,7 @@ def combine(
         )  # fmt: skip
     return DrugIdentityTable(
         meta=TableMeta(
-            table="ilac_kimlik_birlesik",
+            table="drug_identity",
             source="rules/archive/: " + ", ".join(SOURCES),
             rule_version_date=raw.meta.rule_version_date,
             valid_until=None,

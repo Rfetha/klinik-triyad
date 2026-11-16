@@ -61,7 +61,9 @@ def _draft(**rows):
         meta=META,
         approval_date=None,
         rows={
-            no: DrugClassRow(name="a", kind="sinif", atc_prefixes=prefix, rationale="g")
+            no: DrugClassRow(
+                name="a", kind="drug_class", atc_prefixes=prefix, rationale="g"
+            )
             for no, prefix in rows.items()
         },
     )
@@ -74,7 +76,7 @@ def _ek4d(*nodes):
 def test_match_ingredient_salt_suffix_at_word_boundary_counts_as_exact():
     method, atc, candidates = match_ingredient("Levofloksasin", ingredient_index(DRUG))
     assert (method, atc, candidates) == (
-        "tam",
+        "exact",
         ["J01MA12"],
         ["levofloksasin hemihidrat"],
     )
@@ -83,13 +85,13 @@ def test_match_ingredient_salt_suffix_at_word_boundary_counts_as_exact():
 def test_match_ingredient_spelling_variant_matches_by_folding_turkish_letters():
     assert (
         match_ingredient("Trimetazidin Dihidroklorür", ingredient_index(DRUG))[0]
-        == "tam"
+        == "exact"
     )
 
 
 def test_match_ingredient_single_candidate_six_letter_prefix_matches():
     method, atc, _ = match_ingredient("Lamotrigin", ingredient_index(DRUG))
-    assert (method, atc) == ("onek6", ["N03AX09"])
+    assert (method, atc) == ("prefix6", ["N03AX09"])
 
 
 def test_match_ingredient_multiple_candidates_no_match_lists_candidates_in_reason():
@@ -108,13 +110,13 @@ def test_match_ingredient_name_shorter_than_five_letters_does_not_prefix_match()
 
 def test_match_filled_draft_row_overrides_automatic_match():
     atc, _ = match(_ek4d(_node("1", "Lamotrigin")), DRUG, _draft(**{"1": ["N03AX"]}))
-    assert [(b.method, b.atc) for b in atc.links] == [("elle", ["N03AX"])]
+    assert [(b.method, b.atc) for b in atc.links] == [("manual", ["N03AX"])]
 
 
 def test_match_automatically_unmatched_linked_manually_by_filled_draft_row():
     ek4d = _ek4d(_node("1", "Digoxin", True))
     atc, unmatched = match(ek4d, DRUG, _draft(**{"1": ["C01AA05"]}))
-    assert [(b.method, b.atc) for b in atc.links] == [("elle", ["C01AA05"])]
+    assert [(b.method, b.atc) for b in atc.links] == [("manual", ["C01AA05"])]
     assert unmatched.unmatched == []
 
 

@@ -24,8 +24,8 @@ def test_renal_findings_t2_row_1_egfr_25_metformin_contraindication(
     )
     (b,) = _renal(rule_base, o)
     assert (b.check, b.action_set, b.missing_fields) == (
-        CheckType.BOBREK,
-        [FindingAction.KONTRENDIKASYON],
+        CheckType.RENAL,
+        [FindingAction.CONTRAINDICATED],
         [],
     )
     assert "KÜB" in b.source or "altin.json" in b.source
@@ -39,7 +39,7 @@ def test_renal_findings_t2_row_2_egfr_40_dose_2000_dose_limit(rule_base, make_re
         creatinine=1.8,
         creatinine_unit="mg/dL",
     )
-    assert _renal(rule_base, o)[0].action_set == [FindingAction.DOZ_SINIRI]
+    assert _renal(rule_base, o)[0].action_set == [FindingAction.DOSE_LIMIT]
 
 
 def test_renal_findings_t2_row_2_same_case_dose_1000_compliant(rule_base, make_reading):
@@ -50,14 +50,14 @@ def test_renal_findings_t2_row_2_same_case_dose_1000_compliant(rule_base, make_r
         creatinine=1.8,
         creatinine_unit="mg/dL",
     )
-    assert _renal(rule_base, o)[0].action_set == [FindingAction.UYGUN]
+    assert _renal(rule_base, o)[0].action_set == [FindingAction.NO_ISSUE]
 
 
 def test_renal_findings_t2_row_3_renal_normal_not_in_band_compliant_k21(
     rule_base, make_reading
 ):
     o = make_reading([("Glifor", 1000, 2)], renal_normal_stated=True)
-    assert _renal(rule_base, o)[0].action_set == [FindingAction.UYGUN]
+    assert _renal(rule_base, o)[0].action_set == [FindingAction.NO_ISSUE]
 
 
 def test_renal_findings_t2_row_4_neurontin_no_age_and_strength_always_same_decision(
@@ -67,7 +67,7 @@ def test_renal_findings_t2_row_4_neurontin_no_age_and_strength_always_same_decis
         [("Neurontin", None, 1)], sex="E", creatinine=0.7, creatinine_unit="mg/dL"
     )
     (b,) = _renal(rule_base, o)
-    assert b.action_set == [FindingAction.UYGUN] and b.missing_fields == []
+    assert b.action_set == [FindingAction.NO_ISSUE] and b.missing_fields == []
 
 
 def test_renal_findings_t2_row_5_no_weight_uncertain_set_weight_missing(
@@ -84,8 +84,8 @@ def test_renal_findings_t2_row_5_no_weight_uncertain_set_weight_missing(
         rule_base, o
     )  # CrCl 23,7-71,1; 900 mg/gün: [15,30) 600 aşılır, [30,50) 900 aşılmaz
     assert set(b.action_set) == {
-        FindingAction.DOZ_SINIRI,
-        FindingAction.UYGUN,
+        FindingAction.DOSE_LIMIT,
+        FindingAction.NO_ISSUE,
     } and b.missing_fields == ["weight_kg"]
 
 
@@ -99,7 +99,7 @@ def test_renal_findings_t2_row_5_band_not_exceeded_that_bands_decision_k9(
         creatinine=1.5,
         creatinine_unit="mg/dL",
     )
-    assert _renal(rule_base, o)[0].action_set == [FindingAction.UYGUN]
+    assert _renal(rule_base, o)[0].action_set == [FindingAction.NO_ISSUE]
 
 
 def test_renal_findings_egfr_rule_no_weight_weight_not_counted_missing(
@@ -122,7 +122,7 @@ def test_renal_findings_no_sex_two_candidates_evaluated_separately(
         None, ((25.0, 25.0), (80.0, 80.0)), ((25.0, 25.0), (80.0, 80.0)), ("sex",)
     )
     (b,) = _renal(rule_base, o, a)
-    assert set(b.action_set) == {FindingAction.KONTRENDIKASYON, FindingAction.UYGUN}
+    assert set(b.action_set) == {FindingAction.CONTRAINDICATED, FindingAction.NO_ISSUE}
     assert b.missing_fields == ["sex"]
 
 
@@ -134,7 +134,9 @@ def test_renal_findings_drug_without_kub_rule_missing_rule_k7(rule_base, make_re
         creatinine=1.0,
         creatinine_unit="mg/dL",
     )
-    assert [b.action_set for b in _renal(rule_base, o)] == [[FindingAction.KURAL_EKSIK]]
+    assert [b.action_set for b in _renal(rule_base, o)] == [
+        [FindingAction.RULE_MISSING]
+    ]
 
 
 def test_renal_findings_bandless_rule_normal_max_exceeded_dose_limit_d8(
@@ -147,7 +149,7 @@ def test_renal_findings_bandless_rule_normal_max_exceeded_dose_limit_d8(
         creatinine=1.0,
         creatinine_unit="mg/dL",
     )
-    assert _renal(rule_base, o)[0].action_set == [FindingAction.DOZ_SINIRI]  # 600 > 400
+    assert _renal(rule_base, o)[0].action_set == [FindingAction.DOSE_LIMIT]  # 600 > 400
 
 
 def test_renal_findings_region_not_covered_by_band_normal_max_exceeded_dose_limit_d8(
@@ -161,7 +163,7 @@ def test_renal_findings_region_not_covered_by_band_normal_max_exceeded_dose_limi
         creatinine_unit="mg/dL",
     )
     assert _renal(rule_base, o)[0].action_set == [
-        FindingAction.DOZ_SINIRI
+        FindingAction.DOSE_LIMIT
     ]  # eGFR >60 boşluk; 4000 > 3000
 
 
@@ -170,7 +172,7 @@ def test_renal_findings_upper_bound_exclusive_exactly_30_enters_second_band(
 ):
     a = RenalRanges(None, ((30.0, 30.0),), ((30.0, 30.0),), ())
     assert _renal(rule_base, make_reading([("Glifor", 1000, 1)]), a)[0].action_set == [
-        FindingAction.UYGUN
+        FindingAction.NO_ISSUE
     ]
 
 
@@ -181,7 +183,7 @@ def test_renal_findings_metformin_boundary_value_half_open(
     a = RenalRanges(None, ((egfr, egfr),), ((egfr, egfr),), ())
     (b,) = _renal(rule_base, make_reading([("Glifor", 1000, 2)]), a)
     assert b.action_set == (
-        [FindingAction.KONTRENDIKASYON] if egfr < 30 else [FindingAction.DOZ_SINIRI]
+        [FindingAction.CONTRAINDICATED] if egfr < 30 else [FindingAction.DOSE_LIMIT]
     )
 
 

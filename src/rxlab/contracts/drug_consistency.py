@@ -7,24 +7,29 @@ from pydantic import Field, model_validator
 from rxlab.contracts.base import Contract
 from rxlab.contracts.table_meta import TableMeta
 
-# kub_etken: etken KÜB ile doğrulandı, ATC doğrulanmadı (K71); araç etkeni kullanır, ATC'si onay oturumunda sorulur
+# kub_ingredient: etken KÜB ile doğrulandı, ATC doğrulanmadı (K71); araç etkeni kullanır, ATC'si onay oturumunda sorulur
 ConsistencyClass = Literal[
-    "tutarli", "tutarsiz", "belirsiz", "denetim_disi", "denetlenmedi", "kub_etken"
+    "consistent",
+    "inconsistent",
+    "uncertain",
+    "out_of_audit",
+    "not_audited",
+    "kub_ingredient",
 ]
 
 
-KubStatus = Literal["esit", "farkli", "kanit_disi", "bulunamadi", "ulasilamadi"]
+KubStatus = Literal["equal", "different", "out_of_evidence", "not_found", "unreachable"]
 
 
 class KubEvidence(Contract):
-    """Ürünün KENDİ KÜB'ünün "Etkin madde" kümesi (K64); yalnız `esit` tutarlılık kanıtıdır."""
+    """Ürünün KENDİ KÜB'ünün "Etkin madde" kümesi (K64); yalnız `equal` tutarlılık kanıtıdır."""
 
     status: KubStatus
-    step: str = ""  # TİTCK ürün adı eşlemesinin adımı (tam | onek | marka_form)
+    step: str = ""  # TİTCK ürün adı eşlemesinin adımı (exact | prefix | brand_form)
     file: str = ""  # kullanılan KÜB txt dosyası; birden çok belgede ilki
     set: list[str] = Field(default_factory=list)  # KÜB'ten çıkan etkin madde adları
     reason: str = ""
-    sibling: bool = False  # marka_form adımında ürünün gücü ya da formu eşleşen kayıtla tutmuyor: kardeş KÜB (K71)
+    sibling: bool = False  # brand_form adımında ürünün gücü ya da formu eşleşen kayıtla tutmuyor: kardeş KÜB (K71)
 
 
 class Audit(Contract):
@@ -53,11 +58,11 @@ class ProductResult(Contract):
     atc: str
     ingredients: list[str]
     who_name: str  # ATC kodunun WHO adı
-    reason: str  # hic_eslesme | kismi_eslesme | yakin_eslesme | ...
+    reason: str  # no_match | partial_match | near_match | ...
     titck_step: str = (
-        ""  # tam | onek | marka_form | marka_ikinci | marka; eşleşme yoksa boş
+        ""  # exact | prefix | brand_form | brand_second | brand; eşleşme yoksa boş
     )
-    evidence: str = "who"  # kararı veren kaynak: "who" | "titck" | "yok"
+    evidence: str = "who"  # kararı veren kaynak: "who" | "titck" | "none"
     titck_ingredient: list[str] = Field(
         default_factory=list
     )  # TİTCK etkin maddeleri; eşleşme yoksa boş
@@ -65,7 +70,7 @@ class ProductResult(Contract):
 
 
 class KubResult(Contract):
-    """Sınıfı KÜB ile değişen ya da listede yer almayan (tutarlı/denetlenmedi) ürünün KÜB kanıtı."""
+    """Sınıfı KÜB ile değişen ya da listede yer almayan (tutarlı/not_audited) ürünün KÜB kanıtı."""
 
     barcode: int
     name: str
@@ -74,13 +79,13 @@ class KubResult(Contract):
 
 
 AtcStatus = Literal[
-    "tek_kod",
-    "cok_kod",
-    "eslesen_kod_yok",
-    "cok_etkenli",
-    "etken_yok",
-    "ilac_degil",
-    "who_grup_kodu_gecerli",  # ATC WHO'da 4./5. düzeyde sonlanan geçerli koddur; tamamlanması gerekmez
+    "single_code",
+    "multiple_codes",
+    "no_matching_code",
+    "multi_ingredient",
+    "no_ingredient",
+    "not_a_drug",
+    "who_group_code_valid",  # ATC WHO'da 4./5. düzeyde sonlanan geçerli koddur; tamamlanması gerekmez
 ]
 
 
@@ -95,13 +100,15 @@ class AtcSuggestion(Contract):
     codes: dict[str, str] = Field(
         default_factory=dict
     )  # önekle başlayan ve etken adına uyan WHO kodu → WHO adı
-    group_name: str = ""  # who_grup_kodu_gecerli ise kodun WHO grup adı
+    group_name: str = ""  # who_group_code_valid ise kodun WHO grup adı
 
 
 class DrugConsistencyTable(Contract):
     meta: TableMeta
     counts: dict[ConsistencyClass, int]
-    unaudited_reasons: dict[str, int]  # etken_yok | atc_7_karakter_degil | who_adi_yok
+    unaudited_reasons: dict[
+        str, int
+    ]  # no_ingredient | atc_not_7_chars | who_name_missing
     inconsistent: list[ProductResult]
     uncertain: list[ProductResult]
     consistent_evidence: dict[str, int] = Field(
@@ -112,16 +119,16 @@ class DrugConsistencyTable(Contract):
     )  # WHO adı grup adı, TİTCK da karar veremedi
     atc_suggestions: list[AtcSuggestion] = Field(
         default_factory=list
-    )  # atc_7_karakter_degil ve etkensiz ürünler için tamamlama önerisi
+    )  # atc_not_7_chars ve etkensiz ürünler için tamamlama önerisi
     relies_on_shortcut: dict[str, list[int]] = Field(
         default_factory=dict
     )  # yöntem kısayolu (WHO eşanlamı değil, K67) → tutarlı sayılan ürün barkodları
-    kub_evidence_available: Literal["var", "yok"] = (
-        "yok"  # "yok": sources/kub bulunamadı, adım atlandı
+    kub_evidence_available: Literal["present", "none"] = (
+        "none"  # "none": sources/kub bulunamadı, adım atlandı
     )
     kub_results: list[KubResult] = Field(
         default_factory=list
-    )  # sınıfı KÜB ile tutarlı olan + denetlenmedi ürünler; tutarsız/belirsiz/denetim_disi listelerinde kub alanı
+    )  # sınıfı KÜB ile tutarlı olan + not_audited ürünler; inconsistent/uncertain/out_of_audit listelerinde kub alanı
     kub_measurement: dict[str, dict[str, int]] = Field(
         default_factory=dict
     )  # önceki sınıf → KÜB durumu → ürün sayısı (kapsam)
@@ -130,9 +137,7 @@ class DrugConsistencyTable(Contract):
     )  # ürün başına son sınıf (K89); counts bunun özetidir
 
 
-KubMismatchClass = Literal[
-    "gercek_etken_hatasi", "ayristirici_hatasi", "normallestirme"
-]
+KubMismatchClass = Literal["real_ingredient_error", "parser_error", "normalization"]
 
 
 class KubMismatchDecision(Contract):
@@ -140,27 +145,27 @@ class KubMismatchDecision(Contract):
 
     barcode: int
     name: str
-    mismatch_class: KubMismatchClass  # gercek_etken_hatasi | ayristirici_hatasi | normallestirme (tuz/eş ad, etken doğru)
+    mismatch_class: KubMismatchClass  # real_ingredient_error | parser_error | normalization (tuz/eş ad, etken doğru)
     rationale: str
     kub_active_ingredient_line: str = (
-        ""  # KÜB'den alıntı; gercek_etken_hatasi için zorunlu
+        ""  # KÜB'den alıntı; real_ingredient_error için zorunlu
     )
 
     @model_validator(mode="after")
     def _quote_required(self) -> "KubMismatchDecision":
         if (
-            self.mismatch_class == "gercek_etken_hatasi"
+            self.mismatch_class == "real_ingredient_error"
             and not self.kub_active_ingredient_line
         ):
             raise ValueError(
-                "gercek_etken_hatasi için KÜB etkin madde alıntısı gerekir"
+                "real_ingredient_error için KÜB etkin madde alıntısı gerekir"
             )
         return self
 
 
 class KubMismatchManualTable(Contract):
-    """rules/archive/drug_kub_mismatch_approved.json; kullanıcı 2.8 onayına kadar `onay` bekliyor kalır."""
+    """rules/archive/drug_kub_mismatch_approved.json; kullanıcı 2.8 onayına kadar `approval` pending kalır."""
 
     meta: TableMeta
-    approval: Literal["bekliyor", "onaylandi"] = "bekliyor"
+    approval: Literal["pending", "approved"] = "pending"
     decisions: list[KubMismatchDecision]

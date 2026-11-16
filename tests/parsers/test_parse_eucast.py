@@ -73,7 +73,7 @@ def _limit(status, s=None, r=None):
 
 
 def test_interpret_s_equals_r_has_no_i():
-    assert [_limit("sayisal", 64, 64).interpret(m) for m in (64, 65)] == ["S", "R"]
+    assert [_limit("numeric", 64, 64).interpret(m) for m in (64, 65)] == ["S", "R"]
 
 
 def test_interpret_non_numeric_case_raises_error():
@@ -83,6 +83,6 @@ def test_interpret_non_numeric_case_raises_error():
 
 def test_mic_breakpoint_status_field_inconsistent_validator_rejects():
     with pytest.raises(ValueError):
-        _limit("sayisal")
+        _limit("numeric")
     with pytest.raises(ValueError):
         _limit("ie", 1, 2)

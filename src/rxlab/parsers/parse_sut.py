@@ -153,7 +153,7 @@ def _merge_blood_diseases(nodes: list[Node], union: list[str]) -> list[Node]:
     """8.2 "Yalnızca bu hastalıkların tedavisine yönelik..." düğümüne 8.1 bölümündeki (numarasız alt başlıklar
     dahil) bütün ICD kodlarının birleşimini verir (K66, K67); ICD'siz 8.2.x yaprakları bu düğümün hastalığına bağlanır (K66).
 
-    Why: SUT 8.2, 8.1 hastalıklarını gösterir ama ICD yazmaz; ICD'siz yaprak denetimde hep KURAL_EKSIK
+    Why: SUT 8.2, 8.1 hastalıklarını gösterir ama ICD yazmaz; ICD'siz yaprak denetimde hep RULE_MISSING
     kalırdı. Kendi ICD'si olan 8.2.x yaprağı (Şelatörler) olduğu gibi kalır.
     """
     source = next((d for d in nodes if d.no == "8.1"), None)

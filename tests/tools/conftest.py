@@ -62,19 +62,19 @@ def synthetic_drug_file(
     path: Path, *, inconsistent=(), out_of_audit=(), correction=None, reset_class=True
 ) -> Path:
     """Gerçek birleşik dosyadan SENTETİK varyant: onaylı düzeltmelerin hepsi silinir, `duzeltme`
-    {barkod: {atc, etkenler, ek_atc}} yazılır; sinif_sifirla ise tüm ürünler 'tutarli' olur,
-    sonra `tutarsiz` ve `denetim_disi` barkodları işaretlenir."""
+    {barkod: {atc, etkenler, ek_atc}} yazılır; sinif_sifirla ise tüm ürünler 'consistent' olur,
+    sonra `inconsistent` ve `out_of_audit` barkodları işaretlenir."""
     document = json.loads(DRUG_FILE.read_text(encoding="utf-8"))
     flag = {
-        **dict.fromkeys(inconsistent, "tutarsiz"),
-        **dict.fromkeys(out_of_audit, "denetim_disi"),
+        **dict.fromkeys(inconsistent, "inconsistent"),
+        **dict.fromkeys(out_of_audit, "out_of_audit"),
     }
     correction = correction or {}
     for u in document["products"]:
         u["approved"] = u["corrected_audit"] = None
         u["atc"] = u["raw_atc"]
         if reset_class or u["barcode"] in flag:
-            drug_class = flag.get(u["barcode"], "tutarli")
+            drug_class = flag.get(u["barcode"], "consistent")
             u["consistency_class"] = u["raw_audit"]["consistency_class"] = drug_class
             u["reason"] = u["raw_audit"]["reason"] = ""
         if d := correction.get(u["barcode"]):

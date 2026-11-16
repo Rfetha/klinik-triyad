@@ -1,4 +1,4 @@
-"""Tezin T1 (5), T2 (8), T3 (14) satırları ve çok bulgulu vaka: okuma → run_tools → karar_ver.
+"""Tezin T1 (5), T2 (8), T3 (14) satırları ve çok bulgulu vaka: okuma → run_checks → karar_ver.
 
 Ad farkları (tez → test): Coumadin → Warfmadin, Verapamil → Isoptin (Ö2: kimlik tablosunda
 yok / ATC belirsiz); Kolşisin → Kolsin. T3 etkileşim şiddetleri fikstürde örnek amaçlıdır
@@ -13,7 +13,7 @@ import pytest
 from rxlab.contracts.ek4e import Ek4eRow, Ek4eTable
 from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction
 from rxlab.contracts.reading import AntibiogramResult, CultureResult, LabResult
-from rxlab.tools.tool_output import run_tools
+from rxlab.tools.tool_output import run_checks
 from rxlab.verifier import decide
 
 K = DecisionLabel
@@ -21,7 +21,7 @@ T = CheckType
 
 
 # Plandan sapma: T1 notları yaş/cinsiyet/kreatinin vermez; metformin böbrek kuralı olduğundan
-# araç kreatinin de ister (eksik) ve karar SOR'a döner. T1 satırları böbreği normal bir
+# araç kreatinin de ister (eksik) ve karar ASK'a döner. T1 satırları böbreği normal bir
 # erişkinle kurulur (kullanıcıya soru: tez T1 notlarına böbrek bilgisi eklensin mi?).
 _RENAL_NORMAL = dict(age=50, sex="E", creatinine=0.8, creatinine_unit="mg/dL")  # noqa: C408
 
@@ -54,26 +54,26 @@ def test_t1_type_2_dm_glifor_approve(rule_base, make_reading):
         diagnosis_icd10=["E11"],
         **_RENAL_NORMAL,
     )
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.ONAYLA
-    assert [b.action_set for b in _findings(c, T.EK4D)] == [[FindingAction.UYGUN]]
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.APPROVE
+    assert [b.action_set for b in _findings(c, T.EK4D)] == [[FindingAction.NO_ISSUE]]
 
 
 def test_t1_ht_glifor_regulatory_mismatch(rule_base, make_reading):
-    c = run_tools(
+    c = run_checks(
         make_reading([("Glifor", 1000, 2)], diagnosis_icd10=["I10"], **_RENAL_NORMAL),
         rule_base,
     )
-    assert decide(c.findings).label is K.MEVZUAT_UYUMSUZ
+    assert decide(c.findings).label is K.REGULATORY_MISMATCH
     assert [b.action_set for b in _findings(c, T.EK4D)] == [
-        [FindingAction.MEVZUAT_UYUMSUZ]
+        [FindingAction.REGULATORY_MISMATCH]
     ]
 
 
 def test_t1_no_diagnosis_glifor_ask_icd10_missing(rule_base, make_reading):
-    c = run_tools(make_reading([("Glifor", 1000, 2)], **_RENAL_NORMAL), rule_base)
+    c = run_checks(make_reading([("Glifor", 1000, 2)], **_RENAL_NORMAL), rule_base)
     k = decide(c.findings)
-    assert (k.label, k.missing) == (K.SOR, ("diagnosis_icd10",))
+    assert (k.label, k.missing) == (K.ASK, ("diagnosis_icd10",))
     assert _findings(c, T.EK4D)[0].missing_fields == ["diagnosis_icd10"]
 
 
@@ -83,9 +83,9 @@ def test_t1_heart_failure_dapagliflozin_approve(rule_base, make_reading):
         diagnosis_icd10=["I50"],
         prescription_date=date(2026, 6, 15),
     )
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.ONAYLA
-    assert [b.action_set for b in _findings(c, T.EK4D)] == [[FindingAction.UYGUN]]
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.APPROVE
+    assert [b.action_set for b in _findings(c, T.EK4D)] == [[FindingAction.NO_ISSUE]]
 
 
 def test_t1_table_2025_12_defer(rule_base, make_reading):
@@ -94,10 +94,10 @@ def test_t1_table_2025_12_defer(rule_base, make_reading):
         diagnosis_icd10=["I50"],
         prescription_date=date(2026, 6, 15),
     )
-    c = run_tools(o, _old_ek4d(rule_base))
-    assert decide(c.findings).label is K.DEVRET
-    assert [b.action_set for b in _findings(c, T.KAPSAM)] == [
-        [FindingAction.KAPSAM_DISI]
+    c = run_checks(o, _old_ek4d(rule_base))
+    assert decide(c.findings).label is K.DEFER
+    assert [b.action_set for b in _findings(c, T.SCOPE)] == [
+        [FindingAction.OUT_OF_SCOPE]
     ]
 
 
@@ -107,11 +107,11 @@ def test_t2_68_y_f_cre_2_1_glifor_contraindication(rule_base, make_reading):
         [("Glifor", 1000, 2)], age=68, sex="K", creatinine=2.1,
         creatinine_unit="mg/dL", diagnosis_icd10=["E11"],
     )  # fmt: skip
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.KONTRENDIKASYON
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.CONTRAINDICATED
     assert c.renal.egfr.lower == pytest.approx(25.2, abs=0.1)
     assert any(
-        b.action_set == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.BOBREK)
+        b.action_set == [FindingAction.CONTRAINDICATED] for b in _findings(c, T.RENAL)
     )
 
 
@@ -120,27 +120,25 @@ def test_t2_72_y_m_cre_1_8_glifor_adjust_dose(rule_base, make_reading):
         [("Glifor", 1000, 2)], age=72, sex="E", creatinine=1.8,
         creatinine_unit="mg/dL", diagnosis_icd10=["E11"],
     )  # fmt: skip
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.DOZ_DUZELT
-    assert [b.action_set for b in _findings(c, T.BOBREK)] == [
-        [FindingAction.DOZ_SINIRI]
-    ]
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.ADJUST_DOSE
+    assert [b.action_set for b in _findings(c, T.RENAL)] == [[FindingAction.DOSE_LIMIT]]
 
 
 def test_t2_renal_normal_glifor_k63_approve_with_icd10_else_ask(
     rule_base, make_reading
 ):
     written = dict(renal_normal_stated=True)  # noqa: C408
-    c = run_tools(
+    c = run_checks(
         make_reading([("Glifor", 1000, 2)], diagnosis_icd10=["E11"], **written),
         rule_base,
     )
-    assert decide(c.findings).label is K.ONAYLA
+    assert decide(c.findings).label is K.APPROVE
     assert c.renal.egfr.lower >= 60 and c.renal.crcl.lower < 60  # K63: CrCl bilinmiyor
     k = decide(
-        run_tools(make_reading([("Glifor", 1000, 2)], **written), rule_base).findings
+        run_checks(make_reading([("Glifor", 1000, 2)], **written), rule_base).findings
     )
-    assert (k.label, k.missing) == (K.SOR, ("diagnosis_icd10",))
+    assert (k.label, k.missing) == (K.ASK, ("diagnosis_icd10",))
 
 
 def test_t2_neurontin_cre_0_7_compliant_approve(rule_base, make_reading):
@@ -148,9 +146,9 @@ def test_t2_neurontin_cre_0_7_compliant_approve(rule_base, make_reading):
         [("Neurontin", 300, 1)], sex="E", creatinine=0.7,
         creatinine_unit="mg/dL", diagnosis_icd10=["G40"],
     )  # fmt: skip
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.ONAYLA
-    assert [b.action_set for b in _findings(c, T.BOBREK)] == [[FindingAction.UYGUN]]
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.APPROVE
+    assert [b.action_set for b in _findings(c, T.RENAL)] == [[FindingAction.NO_ISSUE]]
 
 
 def test_t2_76_y_m_no_weight_ask_weight_missing(rule_base, make_reading):
@@ -159,19 +157,19 @@ def test_t2_76_y_m_no_weight_ask_weight_missing(rule_base, make_reading):
         [("Neurontin", 600, 3)], age=76, sex="E", creatinine=1.5,
         creatinine_unit="mg/dL", diagnosis_icd10=["G40"],
     )  # fmt: skip
-    k = decide(run_tools(o, rule_base).findings)
-    assert (k.label, k.missing) == (K.SOR, ("weight_kg",))
+    k = decide(run_checks(o, rule_base).findings)
+    assert (k.label, k.missing) == (K.ASK, ("weight_kg",))
 
 
 def test_t2_potassium_aldactone_contraindication(rule_base, make_reading):
     o = make_reading(
         [("Aldactone", 25, 1)], lab=[LabResult(test="K", value=5.9, unit="mmol/L")]
     )
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.KONTRENDIKASYON
-    assert c.lab_flags[0].status == "YUKSEK"
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.CONTRAINDICATED
+    assert c.lab_flags[0].status == "HIGH"
     assert any(
-        b.action_set == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.LAB)
+        b.action_set == [FindingAction.CONTRAINDICATED] for b in _findings(c, T.LAB)
     )
 
 
@@ -180,10 +178,10 @@ def test_t2_alt_3_uln_above_diclofenac_contraindication(rule_base, make_reading)
         [("Voltaren", 75, 2)], sex="E",
         lab=[LabResult(test="ALT", value=200, unit="U/L")],
     )  # fmt: skip
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.KONTRENDIKASYON
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.CONTRAINDICATED
     assert any(
-        b.action_set == [FindingAction.KONTRENDIKASYON] for b in _findings(c, T.LAB)
+        b.action_set == [FindingAction.CONTRAINDICATED] for b in _findings(c, T.LAB)
     )
 
 
@@ -192,15 +190,15 @@ def test_t2_na_low_flag_present_no_lab_finding(rule_base, make_reading):
         [("Glifor", 1000, 2)], lab=[LabResult(test="Na", value=120, unit="mmol/L")],
         diagnosis_icd10=["E11"], **_RENAL_NORMAL,
     )  # fmt: skip
-    c = run_tools(o, rule_base)
-    assert [i.status for i in c.lab_flags] == ["DUSUK"]
+    c = run_checks(o, rule_base)
+    assert [i.status for i in c.lab_flags] == ["LOW"]
     assert _findings(c, T.LAB) == []
-    assert decide(c.findings).label is K.ONAYLA
+    assert decide(c.findings).label is K.APPROVE
 
 
 def _antibiogram_reading(make_reading, drug, *results):
-    # Plandan sapma: karar yalnız ANTIBIYOGRAM bulgularından verilir (_karar); fikstürde
-    # siprofloksasin KÜB'ü yok, BOBREK KURAL_EKSIK ve EK4D tani_icd10 eksiği sonucu bulandırır.
+    # Plandan sapma: karar yalnız ANTIBIOGRAM bulgularından verilir (_karar); fikstürde
+    # siprofloksasin KÜB'ü yok, RENAL RULE_MISSING ve EK4D tani_icd10 eksiği sonucu bulandırır.
     # recete_tarihi: EUCAST tablosu güncel (gecerlilik_son boş, K52); geçerlilik penceresi içinde kalır
     culture = CultureResult(
         organism="E. coli", specimen="idrar",
@@ -212,7 +210,7 @@ def _antibiogram_reading(make_reading, drug, *results):
 
 
 def _decision(output):
-    return decide(_findings(output, T.ANTIBIYOGRAM))
+    return decide(_findings(output, T.ANTIBIOGRAM))
 
 
 def test_t2_antibiogram_cipro_r_contraindication(rule_base, make_reading):
@@ -222,10 +220,10 @@ def test_t2_antibiogram_cipro_r_contraindication(rule_base, make_reading):
         ("siprofloksasin", "R"),
         ("nitrofurantoin", "S"),
     )
-    c = run_tools(o, rule_base)
-    assert _decision(c).label is K.KONTRENDIKASYON
-    assert [b.action_set for b in _findings(c, T.ANTIBIYOGRAM)] == [
-        [FindingAction.KONTRENDIKASYON]
+    c = run_checks(o, rule_base)
+    assert _decision(c).label is K.CONTRAINDICATED
+    assert [b.action_set for b in _findings(c, T.ANTIBIOGRAM)] == [
+        [FindingAction.CONTRAINDICATED]
     ]
 
 
@@ -233,7 +231,7 @@ def test_t2_antibiogram_cipro_i_adjust_dose(rule_base, make_reading):
     o = _antibiogram_reading(
         make_reading, ("Siprofloksasin", 500, 2), ("siprofloksasin", "I")
     )
-    assert _decision(run_tools(o, rule_base)).label is K.DOZ_DUZELT
+    assert _decision(run_checks(o, rule_base)).label is K.ADJUST_DOSE
 
 
 def test_t2_antibiogram_cipro_s_nitrofurantoin_s_warn(rule_base, make_reading):
@@ -243,105 +241,107 @@ def test_t2_antibiogram_cipro_s_nitrofurantoin_s_warn(rule_base, make_reading):
         ("siprofloksasin", "S"),
         ("nitrofurantoin", "S"),
     )
-    assert _decision(run_tools(o, rule_base)).label is K.UYAR
+    assert _decision(run_checks(o, rule_base)).label is K.WARN
 
 
 def test_t2_antibiogram_cipro_not_tested_ask_culture_missing(rule_base, make_reading):
     o = _antibiogram_reading(
         make_reading, ("Siprofloksasin", 500, 2), ("nitrofurantoin", "S")
     )
-    k = _decision(run_tools(o, rule_base))
-    assert (k.label, k.missing) == (K.SOR, ("culture",))
+    k = _decision(run_checks(o, rule_base))
+    assert (k.label, k.missing) == (K.ASK, ("culture",))
 
 
 # --- T3 ---
 def test_t3_verapamil_colchicine_adjust_dose(rule_base, make_reading):
-    c = run_tools(make_reading([("Isoptin", 120, 2), ("Kolsin", 0.5, 2)]), rule_base)
-    assert decide(c.findings).label is K.DOZ_DUZELT
-    assert [b.action_set for b in _findings(c, T.ETKILESIM)] == [
-        [FindingAction.DOZ_SINIRI]
+    c = run_checks(make_reading([("Isoptin", 120, 2), ("Kolsin", 0.5, 2)]), rule_base)
+    assert decide(c.findings).label is K.ADJUST_DOSE
+    assert [b.action_set for b in _findings(c, T.INTERACTION)] == [
+        [FindingAction.DOSE_LIMIT]
     ]
 
 
 def test_t3_colchicine_clarithromycin_contraindication(rule_base, make_reading):
-    c = run_tools(make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]), rule_base)
-    assert decide(c.findings).label is K.KONTRENDIKASYON
-    assert [b.action_set for b in _findings(c, T.ETKILESIM)] == [
-        [FindingAction.KONTRENDIKASYON]
+    c = run_checks(make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]), rule_base)
+    assert decide(c.findings).label is K.CONTRAINDICATED
+    assert [b.action_set for b in _findings(c, T.INTERACTION)] == [
+        [FindingAction.CONTRAINDICATED]
     ]
 
 
 def test_t3_conflicting_severity_contraindication_conflict_record(
     rule_base, make_reading
 ):
-    c = run_tools(make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]), rule_base)
+    c = run_checks(make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)]), rule_base)
     (conflict,) = c.conflicts
     assert (
-        FindingAction.KONTRENDIKASYON in conflict.severities
+        FindingAction.CONTRAINDICATED in conflict.severities
         and len(conflict.severities) >= 2
     )
-    assert decide(c.findings).label is K.KONTRENDIKASYON
+    assert decide(c.findings).label is K.CONTRAINDICATED
 
 
 def test_t3_arveles_voltaren_warn(rule_base, make_reading):
-    c = run_tools(make_reading([("Arveles", 25, 2), ("Voltaren", 75, 2)]), rule_base)
-    assert decide(c.findings).label is K.UYAR
-    assert [b.action_set for b in _findings(c, T.MUKERRER)] == [[FindingAction.UYAR]]
+    c = run_checks(make_reading([("Arveles", 25, 2), ("Voltaren", 75, 2)]), rule_base)
+    assert decide(c.findings).label is K.WARN
+    assert [b.action_set for b in _findings(c, T.DUPLICATE_THERAPY)] == [
+        [FindingAction.WARN]
+    ]
 
 
 def test_t3_pregnant_warfarin_contraindication(rule_base, make_reading):
     o = make_reading(
         [("Warfmadin", 5, 1)], age=29, sex="K", pregnancy=True, pregnancy_weeks=10
     )
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.KONTRENDIKASYON
-    assert [b.action_set for b in _findings(c, T.GEBELIK)] == [
-        [FindingAction.KONTRENDIKASYON]
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.CONTRAINDICATED
+    assert [b.action_set for b in _findings(c, T.PREGNANCY)] == [
+        [FindingAction.CONTRAINDICATED]
     ]
 
 
 def test_t3_pregnancy_not_written_ask_pregnancy_missing(rule_base, make_reading):
-    c = run_tools(
+    c = run_checks(
         make_reading([("Warfmadin", 5, 1)], age=32, sex="K", diagnosis_icd10=["I48"]),
         rule_base,
     )
     k = decide(c.findings)
-    assert (k.label, k.missing) == (K.SOR, ("pregnancy",))
-    assert _findings(c, T.GEBELIK)
+    assert (k.label, k.missing) == (K.ASK, ("pregnancy",))
+    assert _findings(c, T.PREGNANCY)
 
 
 def test_t3_55_y_f_approve(rule_base, make_reading):
-    # K66: AF (I48) varfarin → 4.3.3 yaprağının kendi ICD'si ile EK-4/D UYGUN
+    # K66: AF (I48) varfarin → 4.3.3 yaprağının kendi ICD'si ile EK-4/D NO_ISSUE
     o = make_reading([("Warfmadin", 5, 1)], age=55, sex="K", diagnosis_icd10=["I48"])
-    assert decide(run_tools(o, rule_base).findings).label is K.ONAYLA
+    assert decide(run_checks(o, rule_base).findings).label is K.APPROVE
 
 
 def test_t3_55_y_f_no_pregnancy_finding(rule_base, make_reading):
     o = make_reading([("Warfmadin", 5, 1)], age=55, sex="K", diagnosis_icd10=["I48"])
-    assert _findings(run_tools(o, rule_base), T.GEBELIK) == []
+    assert _findings(run_checks(o, rule_base), T.PREGNANCY) == []
 
 
 def test_t3_penicillin_largopen_contraindication(rule_base, make_reading):
-    c = run_tools(
+    c = run_checks(
         make_reading([("Largopen", 1000, 2)], allergies=["penisilin"]), rule_base
     )
-    assert decide(c.findings).label is K.KONTRENDIKASYON
-    assert [b.action_set for b in _findings(c, T.ALERJI)] == [
-        [FindingAction.KONTRENDIKASYON]
+    assert decide(c.findings).label is K.CONTRAINDICATED
+    assert [b.action_set for b in _findings(c, T.ALLERGY)] == [
+        [FindingAction.CONTRAINDICATED]
     ]
 
 
 def test_t3_no_allergy_no_allergy_finding(rule_base, make_reading):
     # K67: alerji yokluğu modelde: alerji yoksa liste boş, araç olumsuz metin ayrıştırmaz
-    c = run_tools(make_reading([("Largopen", 1000, 2)], allergies=[]), rule_base)
-    assert _findings(c, T.ALERJI) == []
+    c = run_checks(make_reading([("Largopen", 1000, 2)], allergies=[]), rule_base)
+    assert _findings(c, T.ALLERGY) == []
 
 
 def test_t3_78_y_f_af_beloc_warn(rule_base, make_reading):
     o = make_reading([("Beloc", 50, 1)], age=78, sex="K", diagnosis=["AF", "HT", "DM"])
-    c = run_tools(o, rule_base)
-    assert decide(c.findings).label is K.UYAR
-    assert [b.action_set for b in _findings(c, T.SKOR)] == [[FindingAction.UYAR]]
+    c = run_checks(o, rule_base)
+    assert decide(c.findings).label is K.WARN
+    assert [b.action_set for b in _findings(c, T.RISK_SCORE)] == [[FindingAction.WARN]]
 
 
 def test_t3_af_anticoagulant_has_bled_warn(rule_base, make_reading):
@@ -350,18 +350,18 @@ def test_t3_af_anticoagulant_has_bled_warn(rule_base, make_reading):
         diagnosis=["AF", "inme"], diagnosis_icd10=["I48", "I63"], creatinine=0.9,
         creatinine_unit="mg/dL", weight_kg=70,
     )  # fmt: skip
-    c = run_tools(o, rule_base)
+    c = run_checks(o, rule_base)
     assert [s.name for s in c.scores] == ["HAS-BLED"]
-    assert decide(c.findings).label is K.UYAR
+    assert decide(c.findings).label is K.WARN
 
 
 def test_t3_af_component_missing_ask(rule_base, make_reading):
-    c = run_tools(
+    c = run_checks(
         make_reading([("Beloc", 50, 1)], sex="K", diagnosis=["AF"]), rule_base
     )
     k = decide(c.findings)
-    assert k.label is K.SOR and "age" in k.missing
-    assert any(b.missing_fields for b in _findings(c, T.SKOR))
+    assert k.label is K.ASK and "age" in k.missing
+    assert any(b.missing_fields for b in _findings(c, T.RISK_SCORE))
 
 
 def test_t3_ek4e_specialty_regulatory_mismatch(rule_base, make_reading):
@@ -369,21 +369,21 @@ def test_t3_ek4e_specialty_regulatory_mismatch(rule_base, make_reading):
         [("Glifor", 1000, 2)], diagnosis_icd10=["E11"], physician_specialty="Dahiliye",
         **_RENAL_NORMAL,
     )  # fmt: skip
-    c = run_tools(o, _with_specialty_row(rule_base, "endokrinoloji"))
-    assert decide(c.findings).label is K.MEVZUAT_UYUMSUZ
+    c = run_checks(o, _with_specialty_row(rule_base, "endokrinoloji"))
+    assert decide(c.findings).label is K.REGULATORY_MISMATCH
     assert [b.action_set for b in _findings(c, T.EK4E)] == [
-        [FindingAction.MEVZUAT_UYUMSUZ]
+        [FindingAction.REGULATORY_MISMATCH]
     ]
 
 
 def test_t3_no_rule_defer(rule_base, make_reading):
-    c = run_tools(
+    c = run_checks(
         make_reading([("Nexium", 40, 1)], diagnosis_icd10=["K21"], **_RENAL_NORMAL),
         rule_base,
     )
-    assert decide(c.findings).label is K.DEVRET
+    assert decide(c.findings).label is K.DEFER
     assert any(
-        b.action_set == [FindingAction.KURAL_EKSIK] for b in _findings(c, T.BOBREK)
+        b.action_set == [FindingAction.RULE_MISSING] for b in _findings(c, T.RENAL)
     )
 
 
@@ -394,11 +394,14 @@ def test_multi_finding_k42_adjust_dose_determining_renal(rule_base, make_reading
         age=72, sex="E", creatinine=1.8, creatinine_unit="mg/dL",
         diagnosis_icd10=["I10"],
     )  # fmt: skip
-    c = run_tools(o, rule_base)
+    c = run_checks(o, rule_base)
     k = decide(c.findings)
-    assert k.label is K.DOZ_DUZELT
-    assert [b.action_set for b in _findings(c, T.MUKERRER)] == [[FindingAction.UYAR]]
+    assert k.label is K.ADJUST_DOSE
+    assert [b.action_set for b in _findings(c, T.DUPLICATE_THERAPY)] == [
+        [FindingAction.WARN]
+    ]
     assert any(
-        b.action_set == [FindingAction.MEVZUAT_UYUMSUZ] for b in _findings(c, T.EK4D)
+        b.action_set == [FindingAction.REGULATORY_MISMATCH]
+        for b in _findings(c, T.EK4D)
     )
-    assert k.determining_findings[0].check is T.BOBREK
+    assert k.determining_findings[0].check is T.RENAL

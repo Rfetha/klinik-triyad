@@ -87,8 +87,8 @@ def test_resolve_ingredient_name_root_found_from_known_kub_ingredient(identity_t
     # etken adıyla ATC belirsiz: C08DA01 ve kombinasyon C09BB10
     v = _resolve(IdentityResolver(rule_base), "Verapamil", 120, 2)
     assert v.ingredients == () and v.atc is None
-    assert v.findings[0].check is CheckType.KIMLIK
-    assert v.findings[0].action_set == [FindingAction.KURAL_EKSIK]
+    assert v.findings[0].check is CheckType.IDENTITY
+    assert v.findings[0].action_set == [FindingAction.RULE_MISSING]
 
 
 def test_resolve_largopen_ingredient_manual_atc_amoxicillin_j01ca04_k55(resolver):
@@ -98,8 +98,8 @@ def test_resolve_largopen_ingredient_manual_atc_amoxicillin_j01ca04_k55(resolver
 
 def test_resolve_unknown_name_returns_identity_finding(resolver):
     c = _resolve(resolver, "Zzyxqol")
-    assert c.atc is None and c.findings[0].check is CheckType.KIMLIK
-    assert c.findings[0].action_set == [FindingAction.KURAL_EKSIK]
+    assert c.atc is None and c.findings[0].check is CheckType.IDENTITY
+    assert c.findings[0].action_set == [FindingAction.RULE_MISSING]
 
 
 def test_resolve_near_spelling_not_resolved_no_fuzzy_match(resolver):
@@ -131,7 +131,7 @@ def test_resolve_forziga_inconsistent_without_correction_awaits_approval_identit
         1,
     )
     assert c.ingredients == () and c.atc is None
-    assert c.findings[0].check is CheckType.KIMLIK
+    assert c.findings[0].check is CheckType.IDENTITY
     assert "K60 onay bekleyen tutarsızlık" in c.findings[0].rule
 
 
@@ -209,7 +209,7 @@ def test_resolve_forziga_out_of_audit_awaits_approval_k64_identity_finding(tmp_p
     rule_base = _rule_base(tmp_path, out_of_audit=[FORZIGA_BARCODE])
     c = _resolve(IdentityResolver(rule_base), "Forziga", 10, 1)
     assert c.ingredients == () and c.atc is None
-    assert c.findings[0].check is CheckType.KIMLIK
+    assert c.findings[0].check is CheckType.IDENTITY
     assert "K64 denetim dışı" in c.findings[0].rule
     assert "K60" not in c.findings[0].rule
 
@@ -241,7 +241,7 @@ def test_resolve_k69_more_than_half_of_candidates_inconsistent_not_resolved(tmp_
     rule_base = _rule_base(tmp_path, inconsistent=list(SANOSITA[:2]))
     c = _resolve(IdentityResolver(rule_base), "Sanosita Plus Kapli", 50, 1)
     assert c.atc is None and "K69 çoğunluk tutarsız" in c.findings[0].rule
-    assert c.findings[0].action_set == [FindingAction.KURAL_EKSIK]
+    assert c.findings[0].action_set == [FindingAction.RULE_MISSING]
 
 
 def test_resolve_k69_inconsistent_minority_resolved_by_consistent_majority(tmp_path):

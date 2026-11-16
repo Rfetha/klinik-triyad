@@ -18,11 +18,11 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "schemas" / "examples"
 
 def _finding(**changed) -> Finding:
     fields = {
-        "check": "BOBREK",
+        "check": "RENAL",
         "drugs": ["metformin"],
-        "rule": "eGFR < 30: KONTRENDIKASYON",
+        "rule": "eGFR < 30: CONTRAINDICATED",
         "source": "KÜB §4.2",
-        "action_set": ["KONTRENDIKASYON"],
+        "action_set": ["CONTRAINDICATED"],
         "missing_fields": [],
     }
     return Finding(**{**fields, **changed})
@@ -39,7 +39,7 @@ def test_range_exact_value_is_single_point():
 
 def test_finding_uncertain_action_set_requires_missing_fields():
     with pytest.raises(ValidationError, match="missing_fields"):
-        _finding(action_set=["KONTRENDIKASYON", "UYGUN"])
+        _finding(action_set=["CONTRAINDICATED", "NO_ISSUE"])
 
 
 def test_finding_definite_action_set_carries_no_missing_fields():
@@ -48,13 +48,13 @@ def test_finding_definite_action_set_carries_no_missing_fields():
 
 
 def test_finding_uncertain_set_with_missing_fields_passes():
-    finding = _finding(action_set=["DOZ_SINIRI", "UYGUN"], missing_fields=["kilo"])
-    assert finding.action_set == [FindingAction.DOZ_SINIRI, FindingAction.UYGUN]
+    finding = _finding(action_set=["DOSE_LIMIT", "NO_ISSUE"], missing_fields=["kilo"])
+    assert finding.action_set == [FindingAction.DOSE_LIMIT, FindingAction.NO_ISSUE]
 
 
 def test_finding_duplicate_action_rejected():
     with pytest.raises(ValidationError, match="tekrar"):
-        _finding(action_set=["UYAR", "UYAR"], missing_fields=["kilo"])
+        _finding(action_set=["WARN", "WARN"], missing_fields=["kilo"])
 
 
 def test_tool_output_thesis_t2_example_passes():
@@ -62,22 +62,22 @@ def test_tool_output_thesis_t2_example_passes():
         (EXAMPLES / "tool_output.example.json").read_text(encoding="utf-8")
     )
     output = ToolOutput.model_validate(document)
-    assert output.findings[0].action_set == [FindingAction.KONTRENDIKASYON]
+    assert output.findings[0].action_set == [FindingAction.CONTRAINDICATED]
     assert output.renal.egfr == Range.exact(25.2)
 
 
 def test_conflict_carries_pair_severity_and_source():
     c = Conflict(
         drugs=["kolsisin", "verapamil"],
-        severities=["KONTRENDIKASYON", "UYAR"],
+        severities=["CONTRAINDICATED", "WARN"],
         sources=["KÜB kolşisin §4.5", "KÜB verapamil §4.5"],
     )
-    assert c.severities == [FindingAction.KONTRENDIKASYON, FindingAction.UYAR]
+    assert c.severities == [FindingAction.CONTRAINDICATED, FindingAction.WARN]
 
 
 def test_conflict_single_severity_is_not_conflict():
     with pytest.raises(ValidationError, match="şiddet"):
-        Conflict(drugs=["a", "b"], severities=["UYAR"], sources=["x"])
+        Conflict(drugs=["a", "b"], severities=["WARN"], sources=["x"])
 
 
 def test_tool_output_conflicts_required():
@@ -90,7 +90,7 @@ def test_tool_output_conflicts_required():
 
 
 def _finding_check(
-    check: CheckType, action: FindingAction = FindingAction.KURAL_EKSIK
+    check: CheckType, action: FindingAction = FindingAction.RULE_MISSING
 ) -> Finding:
     return Finding(
         check=check, drugs=["x"], rule="k", source="s",
@@ -113,9 +113,9 @@ def test_is_regulatory_finding_other_checks_are_clinical(check):
 
 def test_conflict_drug_pair_requires_exactly_two_drugs():
     with pytest.raises(ValidationError):
-        Conflict(drugs=["a"], severities=["UYAR", "UYGUN"], sources=["x"])
+        Conflict(drugs=["a"], severities=["WARN", "NO_ISSUE"], sources=["x"])
 
 
 def test_conflict_without_source_rejected():
     with pytest.raises(ValidationError):
-        Conflict(drugs=["a", "b"], severities=["UYAR", "UYGUN"], sources=[])
+        Conflict(drugs=["a", "b"], severities=["WARN", "NO_ISSUE"], sources=[])

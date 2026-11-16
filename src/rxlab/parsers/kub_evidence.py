@@ -1,6 +1,6 @@
 """Ürünün kendi KÜB'ünden "Etkin madde" kanıtı (K64, üçüncü kanıt).
 
-Yol: ilaclardb ürün adı -> TİTCK ad eşlemesi (tam/önek/marka_form) -> liste.json documentPathKub URL'si
+Yol: ilaclardb ürün adı -> TİTCK ad eşlemesi (exact/prefix/brand_form) -> liste.json documentPathKub URL'si
 -> manifest url (tam eşitlik) -> txt. Etken kökü üzerinden başka firmanın KÜB'ü kullanılmaz (döngüsel
 kanıt). Yalnız kanonik küme EŞİTLİĞİ kanıttır; alt küme ve kesişim değil.
 """
@@ -18,8 +18,8 @@ from rxlab.parsers.kub_text import (
 )
 from rxlab.parsers.titck_match import _name, titck_match
 
-# marka ve marka_ikinci zayıf eşlemedir: başka ürünün KÜB'üne götürebilir
-_RELIABLE_STEPS = ("tam", "onek", "marka_form")
+# brand ve brand_second zayıf eşlemedir: başka ürünün KÜB'üne götürebilir
+_RELIABLE_STEPS = ("exact", "prefix", "brand_form")
 _HREF = re.compile(r'href="(https?://[^"]+)"')
 _CLAVULANATE = re.compile(r"klavulanat", re.IGNORECASE)
 
@@ -110,14 +110,14 @@ class KubSource:
     ) -> KubEvidence:
         matched = titck_match(product_name, index)
         if not matched:
-            return KubEvidence(status="ulasilamadi", reason="titck_eslesmesi_yok")
+            return KubEvidence(status="unreachable", reason="titck_match_missing")
         step, records = matched
         if step not in _RELIABLE_STEPS:
-            return KubEvidence(status="ulasilamadi", step=step, reason="zayif_eslesme")
+            return KubEvidence(status="unreachable", step=step, reason="weak_match")
         documents = sorted({b for k in records if (b := self._document(k))})
         if not documents:
             return KubEvidence(
-                status="ulasilamadi", step=step, reason="kub_dosyasi_yok"
+                status="unreachable", step=step, reason="kub_file_missing"
             )
         results = [
             self._one_document(b, step, ingredients, records[0]["element"])
@@ -127,13 +127,13 @@ class KubSource:
         chosen = next(
             (
                 s
-                for status in ("farkli", "kanit_disi", "bulunamadi")
+                for status in ("different", "out_of_evidence", "not_found")
                 for s in results
                 if s.status == status
             ),
             results[0],
         )
-        if step == "marka_form" and _is_sibling(product_name, records):
+        if step == "brand_form" and _is_sibling(product_name, records):
             return chosen.model_copy(update={"sibling": True})
         return chosen
 
@@ -144,11 +144,11 @@ class KubSource:
         names = kub_active_ingredients(text)
         if isinstance(names, ActiveIngredientNotFound):
             return KubEvidence(
-                status="bulunamadi", step=step, file=file, reason=names.reason
+                status="not_found", step=step, file=file, reason=names.reason
             )
         if isinstance(names, ActiveIngredientOutOfEvidence):
             return KubEvidence(
-                status="kanit_disi",
+                status="out_of_evidence",
                 step=step,
                 file=file,
                 set=names.names,
@@ -158,10 +158,10 @@ class KubSource:
         if not ingredients or _canonical_set(names) != _canonical_set(
             _split(ingredients)
         ):
-            return KubEvidence(status="farkli", **shared)
+            return KubEvidence(status="different", **shared)
         # Why: KÜB'ten adlar sessizce düşmüş olabilir (SİMGAST, POROKS-D3, PAXLOVID); TİTCK'te daha çok etken varsa eşitlik kanıt değil
         if _ingredient_count(element) > len(names):
             return KubEvidence(
-                status="farkli", reason="titck_etken_sayisi_fazla", **shared
+                status="different", reason="titck_ingredient_count_exceeded", **shared
             )
-        return KubEvidence(status="esit", **shared)
+        return KubEvidence(status="equal", **shared)

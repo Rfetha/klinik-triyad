@@ -28,11 +28,11 @@
         },
         "action": {
           "enum": [
-            "KONTRENDIKASYON",
-            "DOZ_SINIRI",
-            "UYAR",
-            "UYGUN",
-            "VERI_SINIRLI"
+            "CONTRAINDICATED",
+            "DOSE_LIMIT",
+            "WARN",
+            "NO_ISSUE",
+            "LIMITED_DATA"
           ],
           "title": "Action",
           "type": "string"
@@ -68,9 +68,9 @@
         },
         "action": {
           "enum": [
-            "KONTRENDIKASYON",
-            "DOZ_SINIRI",
-            "UYAR"
+            "CONTRAINDICATED",
+            "DOSE_LIMIT",
+            "WARN"
           ],
           "title": "Action",
           "type": "string"
@@ -171,8 +171,8 @@
           "anyOf": [
             {
               "enum": [
-                "KONTRENDIKASYON",
-                "UYAR"
+                "CONTRAINDICATED",
+                "WARN"
               ],
               "type": "string"
             },
@@ -254,11 +254,11 @@
         },
         "action": {
           "enum": [
-            "KONTRENDIKASYON",
-            "DOZ_SINIRI",
-            "UYAR",
-            "UYGUN",
-            "VERI_SINIRLI"
+            "CONTRAINDICATED",
+            "DOSE_LIMIT",
+            "WARN",
+            "NO_ISSUE",
+            "LIMITED_DATA"
           ],
           "title": "Action",
           "type": "string"

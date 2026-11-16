@@ -6,41 +6,41 @@ from enum import StrEnum
 class FindingAction(StrEnum):
     """Kuralın söylediği ya da aracın bir kontrolde vardığı sonuç (ASCII, §3.2 KÜB şeması)."""
 
-    KONTRENDIKASYON = "KONTRENDIKASYON"
-    DOZ_SINIRI = "DOZ_SINIRI"
-    UYAR = "UYAR"
-    UYGUN = "UYGUN"
-    VERI_SINIRLI = "VERI_SINIRLI"
-    MEVZUAT_UYUMSUZ = "MEVZUAT_UYUMSUZ"
-    KURAL_EKSIK = "KURAL_EKSIK"
-    KAPSAM_DISI = "KAPSAM_DISI"
+    CONTRAINDICATED = "CONTRAINDICATED"
+    DOSE_LIMIT = "DOSE_LIMIT"
+    WARN = "WARN"
+    NO_ISSUE = "NO_ISSUE"
+    LIMITED_DATA = "LIMITED_DATA"
+    REGULATORY_MISMATCH = "REGULATORY_MISMATCH"
+    RULE_MISSING = "RULE_MISSING"
+    OUT_OF_SCOPE = "OUT_OF_SCOPE"
 
 
 class DecisionLabel(StrEnum):
-    """Kararın [AKSIYON] satırındaki yedi değer (§3.5); değerler Türkçe karakterli."""
+    """Kararın [DECISION] satırındaki yedi değer (§3.5)."""
 
-    ONAYLA = "ONAYLA"
-    UYAR = "UYAR"
-    DOZ_DUZELT = "DOZ_DÜZELT"
-    KONTRENDIKASYON = "KONTRENDİKASYON"
-    MEVZUAT_UYUMSUZ = "MEVZUAT_UYUMSUZ"
-    SOR = "SOR"
-    DEVRET = "DEVRET"
+    APPROVE = "APPROVE"
+    WARN = "WARN"
+    ADJUST_DOSE = "ADJUST_DOSE"
+    CONTRAINDICATED = "CONTRAINDICATED"
+    REGULATORY_MISMATCH = "REGULATORY_MISMATCH"
+    ASK = "ASK"
+    DEFER = "DEFER"
 
 
 class CheckType(StrEnum):
-    KIMLIK = "KIMLIK"
-    BOBREK = "BOBREK"
+    IDENTITY = "IDENTITY"
+    RENAL = "RENAL"
     LAB = "LAB"
-    ETKILESIM = "ETKILESIM"
-    MUKERRER = "MUKERRER"
-    GEBELIK = "GEBELIK"
-    ALERJI = "ALERJI"
+    INTERACTION = "INTERACTION"
+    DUPLICATE_THERAPY = "DUPLICATE_THERAPY"
+    PREGNANCY = "PREGNANCY"
+    ALLERGY = "ALLERGY"
     EK4D = "EK4D"
     EK4E = "EK4E"
-    SKOR = "SKOR"
-    ANTIBIYOGRAM = "ANTIBIYOGRAM"
-    KAPSAM = "KAPSAM"
+    RISK_SCORE = "RISK_SCORE"
+    ANTIBIOGRAM = "ANTIBIOGRAM"
+    SCOPE = "SCOPE"
 
 
 class RenalMeasure(StrEnum):

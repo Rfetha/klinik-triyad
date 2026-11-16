@@ -2,7 +2,7 @@
   "$defs": {
     "MicBreakpoint": {
       "additionalProperties": false,
-      "description": "Tablodaki bir satır. page+row xlsx'te hücreyi bulur (S ≤ B, R > C sütunu).\n\nstatus: sayisal = temiz sayı; parantez = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;\nie = yetersiz kanıt; not = sınır dipnotta; yok = \"-\", NA ya da IP.",
+      "description": "Tablodaki bir satır. page+row xlsx'te hücreyi bulur (S ≤ B, R > C sütunu).\n\nstatus: numeric = temiz sayı; parenthesis = ECOFF tabanlı (Not 11-12), sınıflama yapılmaz;\nie = yetersiz kanıt; note = sınır dipnotta; none = \"-\", NA ya da IP.",
       "properties": {
         "page": {
           "title": "Page",
@@ -26,11 +26,11 @@
         },
         "status": {
           "enum": [
-            "sayisal",
-            "parantez",
+            "numeric",
+            "parenthesis",
             "ie",
-            "not",
-            "yok"
+            "note",
+            "none"
           ],
           "title": "Status",
           "type": "string"

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "table": "eucast_ad_esleme",
+    "table": "eucast_name_mapping",
     "source": "ATC: ajan onerisi (WHO ATC ile kullanici dogrular); ilaclardb_etkenler: sources/ilaclardb/ilac.json'da o ATC'li urunlerin Active_Ingredient degerleri; kullanıcı onaylı (K62, 2026-11-13)",
     "rule_version_date": "2026-11-13",
     "valid_until": null
@@ -12,7 +12,7 @@
       "ilaclardb_ingredients": [
         "Amikasin Sülfat"
       ],
-      "status": "tek_etken"
+      "status": "single_ingredient"
     },
     {
       "eucast_name": "Amoxicillin",
@@ -20,7 +20,7 @@
       "ilaclardb_ingredients": [
         "Etken maddesi bilgisi bulunamadı."
       ],
-      "status": "etken_yok"
+      "status": "no_ingredient"
     }
   ]
 }

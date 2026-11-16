@@ -1,5 +1,5 @@
 {
-  "meta": {"table": "ilac_kimlik_birlesik", "source": "örnek amaçlı; rules/archive/ kaynak tablolarından üretilir", "rule_version_date": "2026-11-13", "valid_until": null},
+  "meta": {"table": "drug_identity", "source": "örnek amaçlı; rules/archive/ kaynak tablolarından üretilir", "rule_version_date": "2026-11-13", "valid_until": null},
   "source_versions": {"drug_ilaclardb_raw.json": "2026-11-13", "drug_ingredient_correction_approved.json": "2026-11-13", "drug_kub_mismatch_approved.json": "2026-11-13", "drug_consistency_audit.json": "2026-11-13"},
   "approval_date": "2026-11-13",
   "products": [
@@ -7,9 +7,9 @@
       "barcode": 8699000000000, "name": "ÖRNEK 10 MG TABLET", "name_normalized": "ornek", "strength_mg": 10.0,
       "raw_ingredients": ["Flurbiprofen"], "ingredient_source": "ilaclardb", "raw_atc": "A10BK01",
       "approved": {"name": "ÖRNEK 10 MG TABLET", "ingredients": ["Dapagliflozin"], "atc": "A10BK01", "extra_atc": [], "is_group_code": false, "rationale": "örnek amaçlı: ATC dapagliflozin, kayıtlı etken başka ilaç (K60)", "decision_ref": "K60"},
-      "atc": "A10BK01", "consistency_class": "tutarsiz", "reason": "hic_eslesme",
-      "raw_audit": {"consistency_class": "tutarsiz", "reason": "hic_eslesme", "evidence": "who", "who_name": "dapagliflozin", "titck_ingredient": [], "titck_step": ""},
-      "corrected_audit": {"consistency_class": "tutarli", "reason": "", "evidence": "who", "who_name": "dapagliflozin", "titck_ingredient": [], "titck_step": ""},
+      "atc": "A10BK01", "consistency_class": "inconsistent", "reason": "no_match",
+      "raw_audit": {"consistency_class": "inconsistent", "reason": "no_match", "evidence": "who", "who_name": "dapagliflozin", "titck_ingredient": [], "titck_step": ""},
+      "corrected_audit": {"consistency_class": "consistent", "reason": "", "evidence": "who", "who_name": "dapagliflozin", "titck_ingredient": [], "titck_step": ""},
       "kub": null, "kub_mismatch": null
     }
   ]

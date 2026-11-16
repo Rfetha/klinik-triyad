@@ -1,7 +1,7 @@
 """İlaç adını TİTCK KÜB listesindeki etkin maddeye eşler (ikinci kanıt, K60).
 
-liste.json indirilmiş güvenilmez veridir; yalnız JSON olarak okunur. Eşleme sırası: tam ad,
-"(" öncesi önek, marka + ikinci sözcük, marka. Aynı eşleşme kümesi farklı etkin madde
+liste.json indirilmiş güvenilmez veridir; yalnız JSON olarak okunur. Eşleme sırası: exact (tam ad),
+prefix ("(" öncesi önek), brand_second (marka + ikinci sözcük), brand. Aynı eşleşme kümesi farklı etkin madde
 veriyorsa (aynı markanın başka formu) sonuç yoktur.
 """
 
@@ -87,7 +87,7 @@ def _distinguishing(word: str) -> bool:
     return re.fullmatch(r"[A-Z]+\d+", word) is not None
 
 
-STEPS = ("tam", "onek", "marka_form", "marka_ikinci", "marka")
+STEPS = ("exact", "prefix", "brand_form", "brand_second", "brand")
 
 
 def titck_match(
@@ -95,8 +95,8 @@ def titck_match(
 ) -> tuple[str, list[dict]] | None:
     """(eşleme adımı, eşleşen ham kayıtlar); eşleşme yoksa ya da etkin madde farklıysa None.
 
-    Adımlar: tam ad; "(" öncesi önek; marka_form (adayın ad dışı sözcükleri yalnız form/doz, üründeki ayırt edici sözcükler adayda);
-    marka_ikinci (marka + ikinci sözcük); marka (yalnız ilk sözcük, zayıf kanıt). Eşleşen kayıtların hepsi aynı etkin maddeyi taşır.
+    Adımlar: exact (tam ad); prefix ("(" öncesi önek); brand_form (adayın ad dışı sözcükleri yalnız form/doz, üründeki ayırt edici sözcükler adayda);
+    brand_second (marka + ikinci sözcük); brand (yalnız ilk sözcük, zayıf kanıt). Eşleşen kayıtların hepsi aynı etkin maddeyi taşır.
     """
     full_match, prefix = _name(name), _name(re.sub(r"\(.*", "", name))
     words = full_match.split()

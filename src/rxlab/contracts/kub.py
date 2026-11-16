@@ -10,11 +10,11 @@ from rxlab.contracts.enums import FindingAction, RenalMeasure
 from rxlab.contracts.table_meta import TableMeta
 
 BandAction = Literal[
-    FindingAction.KONTRENDIKASYON,
-    FindingAction.DOZ_SINIRI,
-    FindingAction.UYAR,
-    FindingAction.UYGUN,
-    FindingAction.VERI_SINIRLI,
+    FindingAction.CONTRAINDICATED,
+    FindingAction.DOSE_LIMIT,
+    FindingAction.WARN,
+    FindingAction.NO_ISSUE,
+    FindingAction.LIMITED_DATA,
 ]
 
 
@@ -34,11 +34,11 @@ class Band(Contract):
             and self.lower >= self.upper
         ):
             raise ValueError("bantta lower < upper olmalı")
-        if (self.action == FindingAction.DOZ_SINIRI) != (
+        if (self.action == FindingAction.DOSE_LIMIT) != (
             self.max_mg_per_day is not None
         ):
             raise ValueError(
-                "max_mg_per_day yalnız DOZ_SINIRI bandında ve orada zorunlu"
+                "max_mg_per_day yalnız DOSE_LIMIT bandında ve orada zorunlu"
             )
         return self
 
@@ -55,7 +55,7 @@ class InteractionRule(Contract):
 
     partner: str
     action: Literal[
-        FindingAction.KONTRENDIKASYON, FindingAction.DOZ_SINIRI, FindingAction.UYAR
+        FindingAction.CONTRAINDICATED, FindingAction.DOSE_LIMIT, FindingAction.WARN
     ]
     source: str
 
@@ -69,7 +69,7 @@ class KubRule(Contract):
     indication: list[str] | None
     condition: str | None
     lab: list[LabRule]
-    pregnancy: Literal[FindingAction.KONTRENDIKASYON, FindingAction.UYAR] | None
+    pregnancy: Literal[FindingAction.CONTRAINDICATED, FindingAction.WARN] | None
     hypersensitivity: list[str]
     interactions: list[InteractionRule]
     source: str

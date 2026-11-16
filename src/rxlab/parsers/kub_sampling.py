@@ -107,11 +107,11 @@ def generate() -> dict:
         consistency_class, _, evidence = verdict(
             u["ingredients"], names[u["atc"]], titck, step, dictionary
         )
-        if consistency_class != "tutarli":
+        if consistency_class != "consistent":
             continue
         consistent += 1
         k = kub.evidence(u["name"], u["ingredients"], index)
-        if k.status != "ulasilamadi":
+        if k.status != "unreachable":
             universe.append((u, evidence, k))
     universe.sort(key=lambda x: x[0]["barcode"])
     reached = len(universe)
@@ -135,7 +135,7 @@ def generate() -> dict:
             kub_count,
             k,
             MANUAL_CLASS.get(
-                u["barcode"], "" if k.status != "kanit_disi" else "ölçüm dışı"
+                u["barcode"], "" if k.status != "out_of_evidence" else "ölçüm dışı"
             ),
         )
         for u, kub_count, k in sample
@@ -143,7 +143,7 @@ def generate() -> dict:
     different = [
         {**row(u, kub_count, k, ""), "aday": _candidate(u)}
         for u, kub_count, k in universe
-        if k.status == "farkli"
+        if k.status == "different"
     ]
     result_count: dict[str, int] = {}
     for s in example_rows:
@@ -152,7 +152,7 @@ def generate() -> dict:
     for _, _, k in universe:
         universe_count[k.status] = universe_count.get(k.status, 0) + 1
     genuine = sum(1 for s in example_rows if s["elle_sinif"] == GENUINE_ERROR)
-    decision_given = result_count.get("esit", 0) + result_count.get("farkli", 0)
+    decision_given = result_count.get("equal", 0) + result_count.get("different", 0)
     return {
         "tohum": SEED,
         "tutarli_evren": consistent,

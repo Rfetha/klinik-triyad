@@ -102,7 +102,7 @@ def test_is_unapproved_inconsistent_with_approved_correction_false_and_correctio
 def test_is_unapproved_inconsistent_real_combined_file_corrected_false_other_true():
     rule_base = _load(ROOT / "rules")
     inconsistent = [
-        u for u in rule_base.drug.products if u.consistency_class == "tutarsiz"
+        u for u in rule_base.drug.products if u.consistency_class == "inconsistent"
     ]
     corrected = next(u.barcode for u in inconsistent if u.approved)
     other_one = next(u.barcode for u in inconsistent if not u.approved)

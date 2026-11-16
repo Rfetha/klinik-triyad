@@ -1,6 +1,6 @@
 {
   "meta": {
-    "table": "beklenen_direnc",
+    "table": "expected_resistance_manual",
     "source": "EUCAST Expected Resistant Phenotypes v1.2, Ocak 2023; sources/eucast/KAYNAK.txt; elle tablo, kullanici onayli",
     "rule_version_date": "2023-01-13",
     "valid_until": null
@@ -13,14 +13,14 @@
       "erp_page": 7,
       "erp_row": "4.6",
       "erp_row_name": "Streptococcus spp.",
-      "erp_binding": "cins_satirindan_yorum",
+      "erp_binding": "genus_row_inference",
       "agents": [
         {
           "name": "Fusidic acid",
           "atc": [
             "J01XC01"
           ],
-          "location": "tur_satiri",
+          "location": "species_row",
           "footnote": null
         }
       ]

@@ -9,8 +9,8 @@ from rxlab.contracts.table_meta import TableMeta
 class Product(Contract):
     name: str
     name_normalized: str
-    ingredients: list[str]  # boş = etken bilinmiyor (DEVRET kaynağı)
-    ingredient_source: Literal["ilaclardb", "elle_atc", "yok"]
+    ingredients: list[str]  # boş = etken bilinmiyor (DEFER kaynağı)
+    ingredient_source: Literal["ilaclardb", "manual_atc", "none"]
     atc: str
     barcode: int
     strength_mg: float | None  # ürün adından; tablet gücü için (K47)

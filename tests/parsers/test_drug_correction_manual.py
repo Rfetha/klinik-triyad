@@ -150,7 +150,7 @@ def _genuine_ingredient_errors():
             encoding="utf-8"
         )
     )
-    return [k for k in manual.decisions if k.mismatch_class == "gercek_etken_hatasi"]
+    return [k for k in manual.decisions if k.mismatch_class == "real_ingredient_error"]
 
 
 def test_drug_correction_manual_k77_65_records_kub_quoted_atc_same_ayra_absent():
@@ -181,7 +181,7 @@ def test_drug_correction_manual_k77_65_records_kub_quoted_atc_same_ayra_absent()
         + K94_COUNT
     )
     assert AYRA_8 not in {d.barcode for d in _correction().corrections}
-    assert not any("bekliyor" in d.rationale for d in k77.values())
+    assert not any("pending" in d.rationale for d in k77.values())
     assert all(
         ".txt" in d.rationale and d.atc == identity[b]["atc"] for b, d in k77.items()
     )
@@ -221,7 +221,7 @@ def test_drug_kub_mismatch_manual_ester_prodrug_ten_products_genuine_ingredient_
     )
     chosen = [k for k in manual.decisions if k.barcode in ESTER_PRODRUG]
     assert len(chosen) == 10
-    assert all(k.mismatch_class == "gercek_etken_hatasi" for k in chosen)
+    assert all(k.mismatch_class == "real_ingredient_error" for k in chosen)
     assert all("K73: ester/ön-ilaç adı yanlış" in k.rationale for k in chosen)
     assert len(_genuine_ingredient_errors()) == 55
 
@@ -233,7 +233,7 @@ def test_drug_correction_manual_genuine_ingredient_errors_kub_quoted_and_consist
     for k in _genuine_ingredient_errors():
         d = correction[k.barcode]
         assert ".txt" in d.rationale and k.kub_active_ingredient_line in d.rationale
-        assert classify(d.ingredients, who[d.atc])[0] == "tutarli", d.name
+        assert classify(d.ingredients, who[d.atc])[0] == "consistent", d.name
 
 
 def test_drug_correction_manual_five_unwritable_products_written_with_k74_kub_ingredient():
@@ -347,7 +347,7 @@ def test_drug_correction_manual_inconsistent_products_without_titck_not_written_
     correction = {d.barcode for d in _correction().corrections}
     # K73: TİTCK kaydı olmayan ya da yalnız marka eşlemeli ürünler KÜB indirmesi bitene kadar tutarsız kalır
     titcksiz = {
-        u["barcode"] for u in t["inconsistent"] if u["titck_step"] in ("", "marka")
+        u["barcode"] for u in t["inconsistent"] if u["titck_step"] in ("", "brand")
     }
     # K80: KÜB alıntısı ve kullanıcı onayıyla yazılan 57 kayıt bu kuralın dışındadır
     assert titcksiz and not titcksiz & correction - K80 - K81_INGREDIENT.keys() - K82
@@ -363,7 +363,9 @@ def test_drug_correction_manual_rule_base_unapproved_inconsistent_gate_excludes_
         RULE.parent / "data" / "drug_identity.json",
     )
     inconsistent = {
-        u.barcode for u in rule_base.drug.products if u.consistency_class == "tutarsiz"
+        u.barcode
+        for u in rule_base.drug.products
+        if u.consistency_class == "inconsistent"
     }
     unapproved = {b for b in inconsistent if rule_base.is_unapproved_inconsistent(b)}
     written = {d.barcode for d in _correction().corrections}
@@ -409,7 +411,7 @@ def test_drug_correction_manual_bifleks_dextran_ingredient_kub_dextran_and_dextr
 
 
 def test_drug_correction_manual_neoven_not_in_approved_records_real_ingredient_asked_after_kub_download():
-    # NEOVEN tutarlılık tablosunda "denetlenmedi" (ATC 5 karakter), "tutarsiz" değil: kapı onu işaretlemez
+    # NEOVEN tutarlılık tablosunda "not_audited" (ATC 5 karakter), "inconsistent" değil: kapı onu işaretlemez
     assert NEOVEN not in {d.barcode for d in _correction().corrections}
     example = RULE.parent / "schemas" / "examples"
     rule_base = RuleBase.load(
@@ -428,7 +430,7 @@ def test_drug_correction_manual_k80_57_records_approved_atc_same_unwritten_absen
         K80
     ) == 57
     assert not K80_UNWRITTEN & d.keys()
-    assert not any("bekliyor" in d[b].rationale for b in K80)
+    assert not any("pending" in d[b].rationale for b in K80)
     assert all(d[b].atc == identity[b]["atc"] for b in K80)
     # kaynak biçimi: KÜB alıntısı (.txt) ya da yalnız TİTCK dayanağı (NEOFLEKS: KÜB yok)
     assert all(".txt" in d[b].rationale or "TİTCK" in d[b].rationale for b in K80)
@@ -477,7 +479,7 @@ def test_drug_correction_manual_k82_11_d01ac20_ingredient_correction_atc_same_ku
     assert all(
         ".txt" in d[b].rationale and "Etkin madde" in d[b].rationale for b in K82
     )
-    assert not any("bekliyor" in d[b].rationale for b in K82)
+    assert not any("pending" in d[b].rationale for b in K82)
     assert (
         8699561340094 in d and APPROVAL_K81 in d[8699561340094].rationale
     )  # EKZE-MANT K81

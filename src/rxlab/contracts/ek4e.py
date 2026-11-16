@@ -19,7 +19,7 @@ class Ek4eRow(Contract):
     report_required: bool | None  # None: metin söylemiyor
     extra_condition: str | None  # koda eklenen koşul (endikasyon, doz, madde atfı)
     free_text: bool  # kural hücresi yalnız kod (+ parantezli koşul) değil
-    defer: bool  # yapılandırılamadı: karar anında DEVRET
+    defer: bool  # yapılandırılamadı: karar anında DEFER
     structured_on: date | None  # kullanıcı onay tarihi; onaydan önce None
 
 

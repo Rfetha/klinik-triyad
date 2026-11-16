@@ -2,7 +2,7 @@
 
 Karşılaştırma jeton kümesi üzerindedir: WHO adındaki her içerik jetonu, ürünün etken
 adlarındaki bir jetonla (harf denklikleri uygulanmış biçimde) eşleşmelidir. Tek etkenli ve
-kombinasyon ürünlerinde aynı kural işler; kombinasyonda eksik jeton `kismi_eslesme` (belirsiz) verir.
+kombinasyon ürünlerinde aynı kural işler; kombinasyonda eksik jeton `partial_match` (uncertain) verir.
 Kullanım: python -I -m rxlab.parsers.drug_consistency [drug_ilaclardb_raw.json] [atc_who.json] [titck liste.json] [cikti.json]
 """
 
@@ -53,8 +53,8 @@ LETTER_EQUIVALENTS = (
 )
 
 # Sistematik TR↔EN yazım farkları: her kural sözcük başına ya da sonuna bağlıdır, genel harf denkliği
-# değil. Kaynak: tur 3 incelemesi (yakin_eslesme'nin typo olmayan kısmı); kural eklenince negatif küme
-# (aynı 4. düzey farklı INN çiftleri) 0 "tutarli" ve WHO sözcük dağarcığında 0 yeni INN çakışması
+# değil. Kaynak: tur 3 incelemesi (near_match'nin typo olmayan kısmı); kural eklenince negatif küme
+# (aynı 4. düzey farklı INN çiftleri) 0 "consistent" ve WHO sözcük dağarcığında 0 yeni INN çakışması
 # testle korunur.
 SYSTEMATIC_SPELLING = (
     (r"^ostr", "estr"),  # östradiol/östriol/östrojen ↔ estradiol (ö→o katlanır)
@@ -208,7 +208,7 @@ _STOP_RAW = [
     "levorotatory",
 ]
 
-# WHO adı etken değil ATC grubu adıysa karşılaştırma anlamsız (belirsiz, who_adi_grup)
+# WHO adı etken değil ATC grubu adıysa karşılaştırma anlamsız (uncertain, who_name_is_group)
 GROUP_WORDS = frozenset(
     [
         "various",
@@ -376,11 +376,11 @@ SYNONYMS = (
 METHOD_SHORTCUTS = (
     # K67 (2026-11-14, kullanıcı onayı): kolistimetat = kolistin. Colistimethate colistin'in prodrug/tuz
     # formu (ayrı INN, aynı ATC J01XB01); WHO sayfası colistimethate'i anmaz. Dayanan ürünler çıktıda
-    # `kisayola_dayanan` ve `tutarli_kanit["kisayol:kolistimetat"]` ile görünür.
+    # `relies_on_shortcut` ve `consistent_evidence["shortcut:kolistimetat"]` ile görünür.
     (r"kolistimetat", "colistin"),
     # K74 (2026-11-14, kullanıcı onayı): ön-ilaçlar aktif forma iner (K67 emsali). Fosaprepitant
     # aprepitant'ın IV ön-ilacı (WHO A04AD12 aprepitant), mikofenolat mofetil mikofenolik asidin
-    # (WHO L04AA06 mycophenolic acid). Dayanan ürünler `kisayola_dayanan` ve `tutarli_kanit`ta görünür.
+    # (WHO L04AA06 mycophenolic acid). Dayanan ürünler `relies_on_shortcut` ve `consistent_evidence`ta görünür.
     (r"fosaprepitant", "aprepitant"),
     (r"mikofenolat mofetil", "mikofenolik asit"),
 )
@@ -396,7 +396,7 @@ _CLASS_EXPRESSIONS = (
 # WHO ATC sınıf sözcüğü ("losartan and diuretics") → o sınıfta kabul edilen tek maddeler.
 # Kaynak: WHO ATC/DDD dizini (sources/who_atc/ altındaki sayfalar, 2026-11-14): C03AA, C03BA, C03BC,
 # C03BD, C03BX, C03CA, C03CC, C03CD, C03CX, C03DA, C03DB, C03XA tek madde satırları; S01A, D08A, N02,
-# G03C, J01CG ilgili grup sayfaları. Ortak etken bu kümede değilse WHO sınıfta doğrulayamaz: belirsiz.
+# G03C, J01CG ilgili grup sayfaları. Ortak etken bu kümede değilse WHO sınıfta doğrulayamaz: uncertain.
 # K68 (2026-11-14, kullanıcı onayı): klavulanik asit ve benserazid WHO'da tek başına kodsuzdur; üyelikleri
 # WHO J01CR02 "amoxicillin and beta-lactamase inhibitor" ve N04BA02 "levodopa and decarboxylase
 # inhibitor" adlarındaki sınıf sözcüğünden elle yazıldı (ürün KÜB'ü varsa "Etkin madde" satırı ayrıca kanıt).
@@ -463,7 +463,7 @@ _CLASS_MEMBERS_RAW = {
 # Tuz değil etkenin biçimini değiştiren sözcükler: ürün adında olup WHO adında yoksa uyum olmaz
 _QUALIFIER_RAW = ("benzathine", "procaine")
 
-# Yakın eşleşme yalnız "belirsiz" sonucudur, hiçbir yerde kanıt sayılmaz (dapagliflozin/empagliflozin 0,85)
+# Yakın eşleşme yalnız "uncertain" sonucudur, hiçbir yerde kanıt sayılmaz (dapagliflozin/empagliflozin 0,85)
 NEAREST_THRESHOLD = 0.8
 
 
@@ -534,25 +534,25 @@ def ingredient_dictionary(names: dict[str, str]) -> frozenset[str]:
 def classify(
     ingredients: list[str], who_name: str, dictionary: frozenset[str] = frozenset()
 ) -> tuple[str, str]:
-    """(sinif, neden). sinif: tutarli | tutarsiz | belirsiz.
+    """(class, reason). class: consistent | inconsistent | uncertain.
 
     `sozluk` verilirse: tek maddeli WHO adına karşı üründe sözlükte geçen fazladan madde adı
     (insulin lispro ↔ "insulin") kısmi eşleşmedir.
     """
     if GROUP_WORDS & set(normalize_name(who_name).split()):
-        return "belirsiz", "who_adi_grup"
+        return "uncertain", "who_name_is_group"
     who = tokens(who_name)
     product = set().union(*(tokens(e) for e in ingredients))
     if not who:
-        return "belirsiz", "who_adi_grup"
+        return "uncertain", "who_name_is_group"
     drug_class = who & CLASS_MAJORITY
     who -= drug_class
     members = frozenset().union(*(CLASS_MEMBERS[x] for x in drug_class))
     if not who:
         # Ad yalnız sınıf sözcüklerinden oluşur: her sınıftan üye var, fazla madde yok
         if all(product & CLASS_MEMBERS[x] for x in drug_class) and product <= members:
-            return "tutarli", ""
-        return "belirsiz", "who_adi_grup"
+            return "consistent", ""
+        return "uncertain", "who_name_is_group"
     full_match = {w for w in who if w in product}
     near = {
         w
@@ -563,23 +563,23 @@ def classify(
     }
     if full_match == who and drug_class and not (product - full_match) & members:
         # ortak WHO'da o sınıfta değil ya da yok: tek etken, kombinasyon ATC'si
-        return "belirsiz", "kismi_eslesme"
+        return "uncertain", "partial_match"
     if full_match == who and product & QUALIFIERS - who:
-        return "belirsiz", "kismi_eslesme"
+        return "uncertain", "partial_match"
     if (
         full_match == who
         and not drug_class
         and _single_ingredient(who_name)
         and (product - who) & dictionary
     ):
-        return "belirsiz", "kismi_eslesme"
+        return "uncertain", "partial_match"
     if full_match == who:
-        return "tutarli", ""
+        return "consistent", ""
     if full_match | near == who:
-        return "belirsiz", "yakin_eslesme"
+        return "uncertain", "near_match"
     if full_match or near:
-        return "belirsiz", "kismi_eslesme"
-    return "tutarsiz", "hic_eslesme"
+        return "uncertain", "partial_match"
+    return "inconsistent", "no_match"
 
 
 def atc_single_component_in_combination(
@@ -604,7 +604,7 @@ def atc_single_component_in_combination(
 
 def _compatible(result: tuple[str, str]) -> bool:
     # Why: yakın yazım kanıt değildir; dapagliflozin/empagliflozin gibi farklı etkenler benzer
-    return result[0] == "tutarli"
+    return result[0] == "consistent"
 
 
 def verdict(
@@ -614,27 +614,27 @@ def verdict(
     step: str | None = None,
     dictionary: frozenset[str] = frozenset(),
 ) -> tuple[str, str, str]:
-    """(sinif, neden, kanit). sinif: tutarli | tutarsiz | belirsiz | denetim_disi.
+    """(class, reason, evidence). class: consistent | inconsistent | uncertain | out_of_audit.
 
     WHO adı birincil kanıt. TİTCK etkin maddesi (varsa) ikinci kanıttır: ilaclardb etkeniyle
     uyumluysa ürünün bilinen etkenleri iki kaynağın birleşimidir ve WHO adı onunla
     karşılaştırılır (eşanlamlı, sınıf sözcüğü farkları kapanır); çelişiyorsa etken yanlıştır.
-    `adim` TİTCK eşlemesinin adımıdır; "marka" zayıf kanıttır, tek başına karar vermez.
+    `adim` TİTCK eşlemesinin adımıdır; "brand" zayıf kanıttır, tek başına karar vermez.
     """
     drug_class, reason = classify(ingredients, who_name, dictionary)
-    if drug_class == "tutarli":
+    if drug_class == "consistent":
         return drug_class, "", "who"
     if not titck:
-        if reason == "who_adi_grup":
-            return "denetim_disi", reason, "yok"
+        if reason == "who_name_is_group":
+            return "out_of_audit", reason, "none"
         return drug_class, reason, "who"
-    if step == "marka" and drug_class == "tutarsiz":
+    if step == "brand" and drug_class == "inconsistent":
         return drug_class, reason, "who"
     result = _decide_with_titck(
         ingredients, who_name, titck, drug_class, reason, dictionary
     )
-    if step == "marka" and result[0] in ("tutarli", "tutarsiz", "denetim_disi"):
-        return "belirsiz", "titck_yalniz_marka_eslemesi", "titck"
+    if step == "brand" and result[0] in ("consistent", "inconsistent", "out_of_audit"):
+        return "uncertain", "titck_brand_only_match", "titck"
     return result
 
 
@@ -647,20 +647,20 @@ def _decide_with_titck(
     dictionary: frozenset[str],
 ) -> tuple[str, str, str]:
     ingredient_titck = classify(ingredients, ", ".join(titck))
-    if ingredient_titck[0] == "tutarsiz":
-        if drug_class == "tutarsiz" or reason == "who_adi_grup":
-            return "tutarsiz", "etken_titck_ile_celisiyor", "titck"
+    if ingredient_titck[0] == "inconsistent":
+        if drug_class == "inconsistent" or reason == "who_name_is_group":
+            return "inconsistent", "ingredient_conflicts_with_titck", "titck"
         return drug_class, reason, "who"
-    if reason == "who_adi_grup":
+    if reason == "who_name_is_group":
         # Why: grup adı ATC'yi doğrulamaz; yalnız ilaclardb ile TİTCK'in uyuştuğunu söyler
         if _compatible(ingredient_titck):
-            return "denetim_disi", "who_adi_grup_titck_uyumlu", "titck"
-        return "belirsiz", "titck_kismi_eslesme", "titck"
+            return "out_of_audit", "who_name_group_titck_consistent", "titck"
+        return "uncertain", "titck_partial_match", "titck"
     union = classify(ingredients + titck, who_name, dictionary)
     if _compatible(union):
-        return "tutarli", "", "titck"
-    if union[0] == "tutarsiz" and _compatible(ingredient_titck):
-        return "tutarsiz", "atc_etken_titck_ile_celisiyor", "titck"
+        return "consistent", "", "titck"
+    if union[0] == "inconsistent" and _compatible(ingredient_titck):
+        return "inconsistent", "atc_ingredient_conflicts_with_titck", "titck"
     return union[0], union[1], "titck"
 
 
@@ -674,9 +674,9 @@ def _titck_ingredients(name: str, index: dict | None) -> tuple[list[str], str]:
 # K79, K85: ilaç değil (tanı/yardımcı madde, V06 besin/mama/diyet ürünü); ATC'si 7 karakter olmasa da denetim dışı
 NON_DRUG_ATC_PREFIX = ("V07AY", "V04CL", "V06")
 
-# KÜB eşitliği bu sınıflardaki ürünü "kub_etken" yapar (K64, K71: etken doğrulanır, ATC doğrulanmaz);
+# KÜB eşitliği bu sınıflardaki ürünü "kub_ingredient" yapar (K64, K71: etken doğrulanır, ATC doğrulanmaz);
 # tutarsız ürünlerde yalnız kanıt eklenir
-_KUB_VERIFIABLE = ("belirsiz", "denetim_disi", "denetlenmedi")
+_KUB_VERIFIABLE = ("uncertain", "out_of_audit", "not_audited")
 
 
 def _corrected_audit(
@@ -687,20 +687,20 @@ def _corrected_audit(
     if len(d.atc) != 7:
         drug_not = d.atc.startswith(NON_DRUG_ATC_PREFIX)
         drug_class, reason = (
-            ("denetim_disi", "ilac_degil") if drug_not
-            else ("denetlenmedi", "atc_7_karakter_degil")
+            ("out_of_audit", "not_a_drug") if drug_not
+            else ("not_audited", "atc_not_7_chars")
         )  # fmt: skip
         return Audit(
             consistency_class=drug_class,
             reason=reason,
-            evidence="yok",
+            evidence="none",
             who_name=who_name,
         )
     if d.atc not in names:
         return Audit(
-            consistency_class="denetlenmedi",
-            reason="who_adi_yok",
-            evidence="yok",
+            consistency_class="not_audited",
+            reason="who_name_missing",
+            evidence="none",
             who_name=who_name,
         )
     titck, step = _titck_ingredients(d.name, index)
@@ -728,12 +728,12 @@ def audit(
     group_names = who.get("group_names", {})
     count = dict.fromkeys(
         (
-            "tutarli",
-            "tutarsiz",
-            "belirsiz",
-            "denetim_disi",
-            "denetlenmedi",
-            "kub_etken",
+            "consistent",
+            "inconsistent",
+            "uncertain",
+            "out_of_audit",
+            "not_audited",
+            "kub_ingredient",
         ),
         0,
     )
@@ -744,30 +744,30 @@ def audit(
     kub_measurement: dict[str, dict[str, int]] = {}
     products: list[ProductAudit] = []
     items: dict[str, list[ProductResult]] = {
-        "tutarsiz": [], "belirsiz": [], "denetim_disi": []
+        "inconsistent": [], "uncertain": [], "out_of_audit": []
     }  # fmt: skip
     for u in identity["products"]:
         if not u["ingredients"]:
-            red = "etken_yok"
+            red = "no_ingredient"
         elif len(u["atc"]) != 7:
-            red = "atc_7_karakter_degil"
+            red = "atc_not_7_chars"
         elif u["atc"] not in names:
-            red = "who_adi_yok"
+            red = "who_name_missing"
         else:
             red = None
-        if red == "atc_7_karakter_degil" and u["atc"].startswith(NON_DRUG_ATC_PREFIX):
+        if red == "atc_not_7_chars" and u["atc"].startswith(NON_DRUG_ATC_PREFIX):
             drug_class, reason, evidence, titck, step = (
-                "denetim_disi",
-                "ilac_degil",
-                "yok",
+                "out_of_audit",
+                "not_a_drug",
+                "none",
                 [],
                 "",
             )
         elif red:
             drug_class, reason, evidence, titck, step = (
-                "denetlenmedi",
+                "not_audited",
                 red,
-                "yok",
+                "none",
                 [],
                 "",
             )
@@ -784,48 +784,56 @@ def audit(
             measurement[kub_evidence.status] = (
                 measurement.get(kub_evidence.status, 0) + 1
             )
-            if previous == "tutarli":
+            if previous == "consistent":
                 manual_decision = (kub_manual or {}).get(u["barcode"])
-                save = kub_evidence.status == "farkli" or (
-                    kub_evidence.status == "esit" and kub_evidence.sibling
+                save = kub_evidence.status == "different" or (
+                    kub_evidence.status == "equal" and kub_evidence.sibling
                 )
-                if kub_evidence.status == "farkli" and manual_decision is None:
+                if kub_evidence.status == "different" and manual_decision is None:
                     # K71: sınıflanıp onaylanana kadar tutarsız (onay bekliyor); sessizce tutarlı kalmaz
                     drug_class, reason, evidence = (
-                        "tutarsiz",
-                        "kub_farkli_siniflanmamis",
+                        "inconsistent",
+                        "kub_mismatch_unclassified",
                         "kub",
                     )
                 elif (
-                    kub_evidence.status == "farkli"
-                    and manual_decision.mismatch_class == "gercek_etken_hatasi"
+                    kub_evidence.status == "different"
+                    and manual_decision.mismatch_class == "real_ingredient_error"
                 ):
-                    drug_class, reason, evidence = "tutarsiz", "kub_etken_farkli", "kub"
-            elif kub_evidence.status == "esit" and previous in _KUB_VERIFIABLE:
+                    drug_class, reason, evidence = (
+                        "inconsistent",
+                        "kub_ingredient_differs",
+                        "kub",
+                    )
+            elif kub_evidence.status == "equal" and previous in _KUB_VERIFIABLE:
                 save = True
                 if (
-                    previous == "belirsiz"
-                    and reason == "kismi_eslesme"
+                    previous == "uncertain"
+                    and reason == "partial_match"
                     and not kub_evidence.sibling
                     and atc_single_component_in_combination(
                         u["ingredients"], names[u["atc"]], dictionary
                     )
                 ):
                     # K90: ATC kombinasyonun bir bileşenini adlandırır, KÜB kümesi ilaclardb'ye eşit
-                    drug_class, reason, evidence = "tutarli", "", "kub"
+                    drug_class, reason, evidence = "consistent", "", "kub"
                 else:
-                    drug_class, reason, evidence = "kub_etken", "", "kub"
+                    drug_class, reason, evidence = "kub_ingredient", "", "kub"
             elif (
-                red == "atc_7_karakter_degil"
-                and previous == "denetlenmedi"
-                and kub_evidence.status == "kanit_disi"
+                red == "atc_not_7_chars"
+                and previous == "not_audited"
+                and kub_evidence.status == "out_of_evidence"
             ):
                 # K79: KÜB etkeni karşılaştırılamaz (bitkisel, biyolojik, aşı)
                 save = True
-                drug_class, reason, evidence = "denetim_disi", "kub_kanit_disi", "kub"
+                drug_class, reason, evidence = (
+                    "out_of_audit",
+                    "kub_out_of_evidence",
+                    "kub",
+                )
             else:
                 save = (
-                    previous == "denetlenmedi" and kub_evidence.status != "ulasilamadi"
+                    previous == "not_audited" and kub_evidence.status != "unreachable"
                 )
             if save:
                 kub_results.append(
@@ -849,13 +857,13 @@ def audit(
                 corrected=d and _corrected_audit(d, names, group_names, index, dictionary),
             )
         )  # fmt: skip
-        if drug_class == "denetlenmedi":
+        if drug_class == "not_audited":
             reasons[reason] = reasons.get(reason, 0) + 1
             continue
-        if drug_class == "tutarli":
+        if drug_class == "consistent":
             shortcut = shortcut_name(u["ingredients"] + titck)
             key = (
-                f"kisayol:{shortcut}" if shortcut
+                f"shortcut:{shortcut}" if shortcut
                 else evidence if evidence in ("who", "kub") else f"titck:{step}"
             )  # fmt: skip
             if shortcut:
@@ -870,7 +878,7 @@ def audit(
                 )
             )  # fmt: skip
     upper = TableMeta(
-        table="ilac_tutarlilik",
+        table="drug_consistency_audit",
         source="drug_ilaclardb_raw.json ↔ atc_who.json (WHO ATC/DDD Index) ↔ TİTCK KÜB listesi",
         rule_version_date=today or date.today(),
         valid_until=None,
@@ -885,13 +893,13 @@ def audit(
         unaudited_reasons=reasons,
         consistent_evidence=consistent_evidence,
         relies_on_shortcut=shortcut_based,
-        kub_evidence_available="var" if kub else "yok",
+        kub_evidence_available="present" if kub else "none",
         kub_results=kub_results,
         kub_measurement=kub_measurement,
         products=products,
-        inconsistent=items["tutarsiz"],
-        uncertain=items["belirsiz"],
-        out_of_audit=items["denetim_disi"],
+        inconsistent=items["inconsistent"],
+        uncertain=items["uncertain"],
+        out_of_audit=items["out_of_audit"],
     )
 
 
@@ -949,7 +957,7 @@ if __name__ == "__main__":
         json.dumps(table.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    pending = sum(u.reason == "kub_farkli_siniflanmamis" for u in table.inconsistent)
+    pending = sum(u.reason == "kub_mismatch_unclassified" for u in table.inconsistent)
     print(
         table.counts,
         table.unaudited_reasons,

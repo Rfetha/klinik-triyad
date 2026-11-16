@@ -11,9 +11,9 @@ from rxlab.tools.scope import scope_findings
 from rxlab.tools.score_engine import score_findings
 
 
-def run_tools(reading: Reading, rule_base: RuleBase) -> ToolOutput:
-    """Saf ve deterministik. Sıra: KAPSAM, KIMLIK, BOBREK, LAB, MUKERRER, ETKILESIM, GEBELIK,
-    ALERJI, ANTIBIYOGRAM, EK4D, EK4E, SKOR."""
+def run_checks(reading: Reading, rule_base: RuleBase) -> ToolOutput:
+    """Saf ve deterministik. Sıra: SCOPE, IDENTITY, RENAL, LAB, DUPLICATE_THERAPY, INTERACTION, PREGNANCY,
+    ALLERGY, ANTIBIOGRAM, EK4D, EK4E, RISK_SCORE."""
     resolver = IdentityResolver(rule_base)
     resolutions = [resolver.resolve(i) for i in reading.drugs]
     interval = renal_ranges(reading)

@@ -138,8 +138,8 @@ class IdentityResolver:
 
 def _identity_finding(name: str, reason: str) -> Finding:
     return Finding(
-        check=CheckType.KIMLIK, drugs=[name], rule=reason, source=_SOURCE,
-        action_set=[FindingAction.KURAL_EKSIK], missing_fields=[],
+        check=CheckType.IDENTITY, drugs=[name], rule=reason, source=_SOURCE,
+        action_set=[FindingAction.RULE_MISSING], missing_fields=[],
     )  # fmt: skip
 
 

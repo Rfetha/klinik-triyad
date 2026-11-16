@@ -27,7 +27,7 @@ def test_mapping_single_ingredient_row_carries_one_raw_value(table):
     assert all(
         len(e.ilaclardb_ingredients) == 1
         for e in table.mapping
-        if e.status == "tek_etken"
+        if e.status == "single_ingredient"
     )
 
 
@@ -35,7 +35,7 @@ def test_mapping_single_ingredient_row_carries_one_raw_value(table):
 def test_mapping_covers_every_antibiotic_in_numeric_rows(table):
     required = {
         s.antibiotic for s in read(XLSX)
-        if s.page in APPROVED_PAGES and s.status in ("sayisal", "parantez")
+        if s.page in APPROVED_PAGES and s.status in ("numeric", "parenthesis")
     }  # fmt: skip
     assert required == {e.eucast_name for e in table.mapping}
 

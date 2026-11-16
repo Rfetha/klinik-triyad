@@ -13,7 +13,7 @@ import pytest
 from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction
 from rxlab.contracts.reading import AntibiogramResult, CultureResult
 from rxlab.tools.antibiogram_engine import antibiogram_findings
-from rxlab.tools.tool_output import run_tools
+from rxlab.tools.tool_output import run_checks
 from rxlab.verifier import decide
 
 CIPRO = ("Siprofloksasin", 500, 2)
@@ -57,20 +57,20 @@ def test_antibiogram_resistant_r_contraindication(rule_base, make_reading):
         rule_base, make_reading, [CIPRO],
         _culture(("siprofloksasin", "R", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
-    assert [(y.category, y.source) for y in interpretations] == [("R", "kultur")]
-    assert [b.action_set for b in findings] == [[FindingAction.KONTRENDIKASYON]]
-    assert findings[0].check is CheckType.ANTIBIYOGRAM
+    assert [(y.category, y.source) for y in interpretations] == [("R", "culture")]
+    assert [b.action_set for b in findings] == [[FindingAction.CONTRAINDICATED]]
+    assert findings[0].check is CheckType.ANTIBIOGRAM
 
 
 def test_antibiogram_i_category_dose_limit_finding_decision_adjust_dose(
     rule_base, make_reading
 ):
-    # Zincir kilidi: bulgu tarafında DOZ_SINIRI, doğrulayıcıda DOZ_DÜZELT (tez: I → DOZ_DÜZELT)
+    # Zincir kilidi: bulgu tarafında DOSE_LIMIT, doğrulayıcıda ADJUST_DOSE (tez: I → ADJUST_DOSE)
     _, findings = _run_engine(
         rule_base, make_reading, [CIPRO], _culture(("siprofloksasin", "I", None))
     )
-    assert [b.action_set for b in findings] == [[FindingAction.DOZ_SINIRI]]
-    assert decide(findings).label is DecisionLabel.DOZ_DUZELT
+    assert [b.action_set for b in findings] == [[FindingAction.DOSE_LIMIT]]
+    assert decide(findings).label is DecisionLabel.ADJUST_DOSE
 
 
 def test_antibiogram_narrowest_drug_s_no_finding(rule_base, make_reading):
@@ -90,7 +90,7 @@ def test_antibiogram_s_and_narrower_also_s_warn_de_escalation(rule_base, make_re
         _culture(("siprofloksasin", "S", None), ("nitrofurantoin", "S", None)),
     )  # fmt: skip
     assert interpretations[0].narrower_susceptible == ["nitrofurantoin"]
-    assert [b.action_set for b in findings] == [[FindingAction.UYAR]]
+    assert [b.action_set for b in findings] == [[FindingAction.WARN]]
 
 
 def test_antibiogram_s_and_narrower_r_no_finding(rule_base, make_reading):
@@ -107,17 +107,15 @@ def test_antibiogram_absent_from_culture_not_tested_and_uncertain_set(
     interpretations, findings = _run_engine(
         rule_base, make_reading, [CIPRO], _culture(("nitrofurantoin", "S", None))
     )
-    assert [(y.category, y.source) for y in interpretations] == [
-        (None, "test_edilmedi")
-    ]
+    assert [(y.category, y.source) for y in interpretations] == [(None, "not_tested")]
     (b,) = findings
     assert b.action_set == [
-        FindingAction.KONTRENDIKASYON,
-        FindingAction.DOZ_SINIRI,
-        FindingAction.UYAR,
+        FindingAction.CONTRAINDICATED,
+        FindingAction.DOSE_LIMIT,
+        FindingAction.WARN,
     ]
     assert b.missing_fields == ["culture"]
-    assert decide(findings).label is DecisionLabel.SOR
+    assert decide(findings).label is DecisionLabel.ASK
 
 
 def test_antibiogram_mic_only_s_by_eucast_breakpoint(rule_base, make_reading):
@@ -138,14 +136,14 @@ def test_antibiogram_mic_only_above_breakpoint_r_contraindication(
         rule_base, make_reading, [NITRO], _culture(("nitrofurantoin", None, 128.0))
     )
     assert interpretations[0].category == "R"
-    assert [b.action_set for b in findings] == [[FindingAction.KONTRENDIKASYON]]
+    assert [b.action_set for b in findings] == [[FindingAction.CONTRAINDICATED]]
 
 
 def test_antibiogram_written_category_outranks_mic(rule_base, make_reading):
     interpretations, _ = _run_engine(
         rule_base, make_reading, [NITRO], _culture(("nitrofurantoin", "S", 128.0))
     )
-    assert (interpretations[0].category, interpretations[0].source) == ("S", "kultur")
+    assert (interpretations[0].category, interpretations[0].source) == ("S", "culture")
 
 
 def test_antibiogram_expected_resistance_r_even_if_culture_says_s(
@@ -157,9 +155,9 @@ def test_antibiogram_expected_resistance_r_even_if_culture_says_s(
         _culture(("nitrofurantoin", "S", None), ingredient="Proteus mirabilis"),
     )  # fmt: skip
     assert [(y.category, y.source) for y in interpretations] == [
-        ("R", "beklenen_direnc")
+        ("R", "expected_resistance")
     ]
-    assert [b.action_set for b in findings] == [[FindingAction.KONTRENDIKASYON]]
+    assert [b.action_set for b in findings] == [[FindingAction.CONTRAINDICATED]]
 
 
 def test_antibiogram_unknown_organism_works_with_written_category(
@@ -170,10 +168,10 @@ def test_antibiogram_unknown_organism_works_with_written_category(
         _culture(("siprofloksasin", "R", None), ingredient="Citrobacter freundii"),
     )  # fmt: skip
     assert interpretations[0].organism == "Citrobacter freundii"
-    # KURAL_EKSIK: etken tabloda tanımlı değil, doğal direnç/UYAR denetlenemedi
+    # RULE_MISSING: etken tabloda tanımlı değil, doğal direnç/WARN denetlenemedi
     assert [b.action_set for b in findings] == [
-        [FindingAction.KONTRENDIKASYON],
-        [FindingAction.KURAL_EKSIK],
+        [FindingAction.CONTRAINDICATED],
+        [FindingAction.RULE_MISSING],
     ]
 
 
@@ -186,21 +184,24 @@ def test_antibiogram_non_antibiotic_drug_ignored(rule_base, make_reading):
     ) == ([], [])
 
 
-def test_run_tools_reading_with_culture_fills_interpretations_and_sources(
+def test_run_checks_reading_with_culture_fills_interpretations_and_sources(
     rule_base, make_reading
 ):
     o = make_reading(
         [CIPRO], culture=_culture(("siprofloksasin", "R", None)),
         prescription_date=date(2026, 11, 1),
     )  # fmt: skip
-    c = run_tools(o, rule_base)
+    c = run_checks(o, rule_base)
     assert [y.category for y in c.eucast_interpretations] == ["R"]
-    assert {"eucast", "eucast_ad_esleme", "spektrum_tablosu", "beklenen_direnc"} <= {
-        u.table for u in c.rule_versions
-    }
+    assert {
+        "eucast",
+        "eucast_name_mapping",
+        "spectrum_table",
+        "expected_resistance_manual",
+    } <= {u.table for u in c.rule_versions}
 
 
-def test_run_tools_prescription_after_eucast_validity_out_of_scope_only_if_culture(
+def test_run_checks_prescription_after_eucast_validity_out_of_scope_only_if_culture(
     rule_base, make_reading
 ):
     # Güncel tabloda geçerlilik sonu boş (K52); biten tablo fikstür olarak yerelde kurulur
@@ -209,14 +210,14 @@ def test_run_tools_prescription_after_eucast_validity_out_of_scope_only_if_cultu
         rule_base, eucast=rule_base.eucast.model_copy(update={"meta": upper})
     )
     culture = _culture(("siprofloksasin", "R", None))
-    with_culture = run_tools(
+    with_culture = run_checks(
         make_reading([CIPRO], culture=culture, prescription_date=date(2027, 1, 1)),
         rule_base,
     )
-    without_culture = run_tools(
+    without_culture = run_checks(
         make_reading([CIPRO], prescription_date=date(2027, 1, 1)), rule_base
     )
-    scope = lambda c: [b.rule for b in c.findings if b.check is CheckType.KAPSAM]
+    scope = lambda c: [b.rule for b in c.findings if b.check is CheckType.SCOPE]
     assert any("eucast" in k for k in scope(with_culture))
     assert not any("eucast" in k for k in scope(without_culture))
 
@@ -231,7 +232,7 @@ def test_antibiogram_duplicate_row_worst_category_wins(rule_base, make_reading, 
     worst = "R" if "R" in order else "I"
     assert interpretations[0].category == worst
     assert [b.action_set for b in findings] == [
-        [FindingAction.KONTRENDIKASYON if worst == "R" else FindingAction.DOZ_SINIRI]
+        [FindingAction.CONTRAINDICATED if worst == "R" else FindingAction.DOSE_LIMIT]
     ]
 
 
@@ -249,15 +250,15 @@ def test_antibiogram_mic_uncertain_row_category_not_derived_indication_asked(
         rule_base, make_reading, [drug], _culture((ab, None, mic))
     )
     assert [(y.category, y.source, y.mic) for y in interpretations] == [
-        (None, "test_edilmedi", mic)
+        (None, "not_tested", mic)
     ]
     (b,) = findings
     assert b.missing_fields == ["indication"]
-    assert decide(findings).label is DecisionLabel.SOR
+    assert decide(findings).label is DecisionLabel.ASK
 
 
 def _rule_missing(findings):
-    return [b for b in findings if b.action_set == [FindingAction.KURAL_EKSIK]]
+    return [b for b in findings if b.action_set == [FindingAction.RULE_MISSING]]
 
 
 def test_antibiogram_organism_unrecognized_missing_rule_finding_also_produced(
@@ -268,7 +269,7 @@ def test_antibiogram_organism_unrecognized_missing_rule_finding_also_produced(
         _culture(("siprofloksasin", "S", None), ingredient="Citrobacter freundii"),
     )  # fmt: skip
     assert len(_rule_missing(findings)) == 1
-    assert decide(findings).label is DecisionLabel.DEVRET
+    assert decide(findings).label is DecisionLabel.DEFER
 
 
 def test_antibiogram_known_organism_produces_no_missing_rule(rule_base, make_reading):
@@ -281,7 +282,7 @@ def test_antibiogram_known_organism_produces_no_missing_rule(rule_base, make_rea
 def test_antibiogram_antibiotic_absent_from_mapping_with_culture_missing_rule(
     rule_base, make_reading
 ):
-    # J01CE02 (fenoksimetilpenisilin) eucast_ad_esleme'de yok
+    # J01CE02 (fenoksimetilpenisilin) eucast_name_mapping'de yok
     interpretations, findings = _run_engine(
         rule_base, make_reading, [("Fenopen", 1200000, 2)], _culture(("siprofloksasin", "R", None))
     )  # fmt: skip
@@ -312,10 +313,10 @@ def test_antibiogram_definite_s_or_i_with_uncertain_mic_row_ask_indication(
         _culture((ab, exact, None), (ab, None, uncertain_mic)),
     )
     assert [(y.category, y.source, y.mic) for y in interpretations] == [
-        (None, "test_edilmedi", uncertain_mic)
+        (None, "not_tested", uncertain_mic)
     ]
     assert [b.missing_fields for b in findings] == [["indication"]]
-    assert decide(findings).label is DecisionLabel.SOR
+    assert decide(findings).label is DecisionLabel.ASK
 
 
 def test_antibiogram_definite_r_with_uncertain_mic_row_stays_r(rule_base, make_reading):
@@ -324,4 +325,4 @@ def test_antibiogram_definite_r_with_uncertain_mic_row_stays_r(rule_base, make_r
         _culture(("siprofloksasin", None, 0.25), ("siprofloksasin", "R", None)),
     )  # fmt: skip
     assert interpretations[0].category == "R"
-    assert [b.action_set for b in findings] == [[FindingAction.KONTRENDIKASYON]]
+    assert [b.action_set for b in findings] == [[FindingAction.CONTRAINDICATED]]

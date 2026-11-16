@@ -6,7 +6,7 @@ import pytest
 from rxlab.contracts.enums import CheckType
 from rxlab.contracts.reading import LabResult
 from rxlab.contracts.validate import errors
-from rxlab.tools.tool_output import run_tools
+from rxlab.tools.tool_output import run_checks
 from tests.tools.conftest import ROOT
 
 ITEMS = {
@@ -14,15 +14,17 @@ ITEMS = {
     "egfr_crcl": lambda c: c.renal.egfr is not None and c.renal.crcl is not None,
     "gunluk_doz": lambda c: all(i.daily_dose_mg is not None for i in c.drugs),
     "kub_bantlari_ve_kaynagi": lambda c: any(
-        b.check is CheckType.BOBREK and b.source for b in c.findings
+        b.check is CheckType.RENAL and b.source for b in c.findings
     ),
     "ozarda_isaretleri": lambda c: len(c.lab_flags) >= 1,
     "etkilesen_ciftler": lambda c: any(
-        b.check is CheckType.ETKILESIM for b in c.findings
+        b.check is CheckType.INTERACTION for b in c.findings
     ),
-    "mukerrer_sinif": lambda c: any(b.check is CheckType.MUKERRER for b in c.findings),
+    "mukerrer_sinif": lambda c: any(
+        b.check is CheckType.DUPLICATE_THERAPY for b in c.findings
+    ),
     "gebelik_asiri_duyarlilik": lambda c: any(
-        b.check in (CheckType.GEBELIK, CheckType.ALERJI) for b in c.findings
+        b.check in (CheckType.PREGNANCY, CheckType.ALLERGY) for b in c.findings
     ),
     "risk_skorlari": lambda c: len(c.scores) >= 1,
     "ek4d_dugum_sonucu": lambda c: any(b.check is CheckType.EK4D for b in c.findings),
@@ -50,19 +52,19 @@ def _case(make_reading):
 
 @pytest.fixture
 def output(rule_base, make_reading):
-    return run_tools(_case(make_reading), rule_base)
+    return run_checks(_case(make_reading), rule_base)
 
 
-def test_run_tools_output_passes_schema(output):
+def test_run_checks_output_passes_schema(output):
     assert errors("tool_output", output.model_dump(mode="json")) == []
 
 
 @pytest.mark.parametrize("name", [a for a in ITEMS if a != "ek4e_yetki_kosulu"])
-def test_run_tools_12_of_13_items_filled_ek4e_in_separate_test(output, name):
+def test_run_checks_12_of_13_items_filled_ek4e_in_separate_test(output, name):
     assert ITEMS[name](output), name
 
 
-def test_run_tools_ek4e_item_filled_with_synthetic_row(rule_base, make_reading):
+def test_run_checks_ek4e_item_filled_with_synthetic_row(rule_base, make_reading):
     from dataclasses import replace
     from datetime import date
 
@@ -78,30 +80,30 @@ def test_run_tools_ek4e_item_filled_with_synthetic_row(rule_base, make_reading):
         rule_base,
         ek4e=Ek4eTable(meta=rule_base.ek4e.meta, code_definitions={}, rows=[row]),
     )
-    assert ITEMS["ek4e_yetki_kosulu"](run_tools(_case(make_reading), t))
+    assert ITEMS["ek4e_yetki_kosulu"](run_checks(_case(make_reading), t))
 
 
-def test_run_tools_rerun_gives_same_output(rule_base, make_reading):
+def test_run_checks_rerun_gives_same_output(rule_base, make_reading):
     o = _case(make_reading)
-    assert run_tools(o, rule_base) == run_tools(o, rule_base)
+    assert run_checks(o, rule_base) == run_checks(o, rule_base)
 
 
-def test_run_tools_rule_versions_come_from_rule_base(rule_base, output):
+def test_run_checks_rule_versions_come_from_rule_base(rule_base, output):
     assert output.rule_versions == rule_base.table_metas()
 
 
-def test_run_tools_conflicts_come_from_interaction_conflicts(rule_base, make_reading):
+def test_run_checks_conflicts_come_from_interaction_conflicts(rule_base, make_reading):
     o = make_reading([("Kolsin", 0.5, 2), ("Klacid", 500, 2)])
-    assert len(run_tools(o, rule_base).conflicts) == 1
+    assert len(run_checks(o, rule_base).conflicts) == 1
 
 
-def test_run_tools_per_case_duration_ms_measured(rule_base, make_reading, capsys):
+def test_run_checks_per_case_duration_ms_measured(rule_base, make_reading, capsys):
     # Yalnız ölçer ve raporlar: tezde süre ölçütü yok (eşik assert'ü yok)
     o = _case(make_reading)
     n = 20
     t0 = time.perf_counter()
     for _ in range(n):
-        run_tools(o, rule_base)
+        run_checks(o, rule_base)
     with capsys.disabled():
         print(f"\nvaka_basina_ms={(time.perf_counter() - t0) / n * 1000:.2f}")
 
@@ -113,7 +115,7 @@ P13 = json.loads((ROOT / "tests" / "fixtures" / "p13.json").read_text(encoding="
     "v",
     [pytest.param(v, id=f"{v['yas']}{v['cinsiyet']}-{v['kre_v']}") for v in P13],
 )
-def test_run_tools_p13_case_egfr_lower_within_0_2_of_pilot_value(
+def test_run_checks_p13_case_egfr_lower_within_0_2_of_pilot_value(
     rule_base, make_reading, v
 ):
     # pilot girdisi 2 basamağa yuvarlanmış (K65): kre_mg mg/dL olarak verilir, araç yuvarlamaz
@@ -121,5 +123,5 @@ def test_run_tools_p13_case_egfr_lower_within_0_2_of_pilot_value(
         age=v["yas"], sex=v["cinsiyet"],
         creatinine=v["kre_mg"], creatinine_unit="mg/dL",
     )  # fmt: skip
-    egfr = run_tools(o, rule_base).renal.egfr
+    egfr = run_checks(o, rule_base).renal.egfr
     assert egfr.lower == pytest.approx(v["egfr_hesap"], abs=0.2), v

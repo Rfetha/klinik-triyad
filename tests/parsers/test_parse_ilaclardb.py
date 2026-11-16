@@ -50,10 +50,10 @@ def test_read_ingredient_split_manual_table_fills_empty_ingredient(tmp_path):
     )
     assert (b.ingredients, b.ingredient_source, b.strength_mg) == (
         ["ibuprofen"],
-        "elle_atc",
+        "manual_atc",
         400.5,
     )
-    assert (c.ingredients, c.ingredient_source, c.strength_mg) == ([], "yok", None)
+    assert (c.ingredients, c.ingredient_source, c.strength_mg) == ([], "none", None)
     assert d.ingredients == ["Serotip 6B, 7F, 9V", "2,4-D"]
     assert str(table.meta.rule_version_date) == "2026-10-12"
 
@@ -63,7 +63,7 @@ def test_real_data_product_count_and_empty_ingredient_counts():
     table = read(DRUG_JSON, ATC_MANUAL)
     assert len(table.products) == 7987
     empty = [u for u in table.products if not u.ingredients]
-    manual = [u for u in table.products if u.ingredient_source == "elle_atc"]
+    manual = [u for u in table.products if u.ingredient_source == "manual_atc"]
     assert len(empty) + len(manual) == 2137
     # M01AE01 29 (Brufen, Pedifen) + M01AE51 26 (Pedifen Cold & Flu) + J01CA04 10 (Largopen)
     assert len(manual) == 65

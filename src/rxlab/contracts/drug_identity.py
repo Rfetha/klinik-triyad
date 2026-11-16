@@ -48,7 +48,7 @@ class DrugIdentityProduct(Contract):
     name_normalized: str
     strength_mg: float | None
     raw_ingredients: list[str]  # ilaclardb; boş = etken bilinmiyor
-    ingredient_source: Literal["ilaclardb", "elle_atc", "yok"]
+    ingredient_source: Literal["ilaclardb", "manual_atc", "none"]
     raw_atc: str  # ilaclardb
     approved: ApprovedCorrection | None
     atc: str  # geçerli ATC: onaylı düzeltme varsa onun ATC'si, yoksa ham

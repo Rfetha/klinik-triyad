@@ -41,19 +41,19 @@ def _finding(check, drugs, rule, source, actions, missing=(), value=None) -> Fin
 def _point_action(
     bands: Sequence[Band], normal_max: float | None, x: float, dose: float
 ) -> FindingAction:
-    """x ölçü değerindeki eylem. Bant [alt, ust); bantların dışı UYGUN, normal_maks aşımı DOZ_SINIRI (D8, K59-10)."""
+    """x ölçü değerindeki eylem. Bant [alt, ust); bantların dışı NO_ISSUE, normal_max_mg_per_day aşımı DOSE_LIMIT (D8, K59-10)."""
     matched = [
         b for b in bands
         if (b.lower is None or x >= b.lower) and (b.upper is None or x < b.upper)
     ]  # fmt: skip
     if not matched:
         overshoot = normal_max is not None and dose > normal_max
-        return FindingAction.DOZ_SINIRI if overshoot else FindingAction.UYGUN
+        return FindingAction.DOSE_LIMIT if overshoot else FindingAction.NO_ISSUE
     # Why: örtüşen bantta en ağır eylem alınır (FindingAction sırası ağırdan hafife)
     return min(
         (
-            FindingAction.UYGUN
-            if b.action is FindingAction.DOZ_SINIRI and dose <= b.max_mg_per_day
+            FindingAction.NO_ISSUE
+            if b.action is FindingAction.DOSE_LIMIT and dose <= b.max_mg_per_day
             else b.action
             for b in matched
         ),
@@ -71,10 +71,10 @@ def _set(
     """Ölçü noktaları × günlük doz uçlarının eylem kümesi (sweep.eylem_kumesi) ve eksik Okuma alanları.
 
     eksik_adlari: "olcu" ve "doz" eksenlerinin belirsizse hangi Okuma alanlarına karşılık geldiği.
-    Doz ekseni yalnız doza duyarlı kuralda (DOZ_SINIRI bandı ya da normal_maks) taranır.
+    Doz ekseni yalnız doza duyarlı kuralda (DOSE_LIMIT bandı ya da normal_max_mg_per_day) taranır.
     """
     dose_susceptible = normal_max is not None or any(
-        b.action is FindingAction.DOZ_SINIRI for b in bands
+        b.action is FindingAction.DOSE_LIMIT for b in bands
     )
     doses = sorted(set(doz)) if dose_susceptible else [doz[0]]
     sorted_items, uncertain = action_set(
@@ -110,15 +110,15 @@ def _points_in_interval(lo: float, hi: float, bands: Sequence[Band]) -> set[floa
 def renal_findings(
     rule_base: RuleBase, resolutions: Sequence[Resolution], renal: RenalRanges
 ) -> list[Finding]:
-    """Etken başına en çok bir BOBREK bulgusu: KÜB kuralı yoksa KURAL_EKSIK (K7); kimliği çözülemeyen ilaç bulgu üretmez."""
+    """Etken başına en çok bir RENAL bulgusu: KÜB kuralı yoksa RULE_MISSING (K7); kimliği çözülemeyen ilaç bulgu üretmez."""
     findings = []
     for c in resolutions:
         for ingredient in c.ingredients:
             rule = rule_base.kub_rule(ingredient)
             if rule is None:
                 findings.append(_finding(
-                    CheckType.BOBREK, [ingredient], "KÜB kuralı yok (K7)",
-                    "KÜB kural tabanı", [FindingAction.KURAL_EKSIK],
+                    CheckType.RENAL, [ingredient], "KÜB kuralı yok (K7)",
+                    "KÜB kural tabanı", [FindingAction.RULE_MISSING],
                 ))  # fmt: skip
                 continue
             if not rule.bands and rule.normal_max_mg_per_day is None:
@@ -130,7 +130,7 @@ def renal_findings(
                     RenalMeasure.SCR: (renal.creatinine_mg_dl or (0.0, inf),),
                 }[rule.measure]  # fmt: skip
                 related = _RENAL_RELATED_MISSING[rule.measure]
-            else:  # yalnız normal_maks_mg_gun: ölçüden bağımsız
+            else:  # yalnız normal_max_mg_per_day: ölçüden bağımsız
                 ranges, related = ((0.0, inf),), ()
             candidate_points = {
                 n for lo, hi in ranges for n in _points_in_interval(lo, hi, rule.bands)
@@ -139,9 +139,9 @@ def renal_findings(
                 rule.bands, rule.normal_max_mg_per_day, sorted(candidate_points), (c.dose_low, c.dose_high),
                 {"measure": [e for e in renal.missing if e in related], "doz": c.dose_missing_fields},
             )  # fmt: skip
-            name = rule.measure.value if rule.bands else "normal_maks_mg_gun"
+            name = rule.measure.value if rule.bands else "normal_max_mg_per_day"
             findings.append(_finding(
-                CheckType.BOBREK, [ingredient], f"KÜB böbrek kademesi ({name})", rule.source, sorted_items, missing,
+                CheckType.RENAL, [ingredient], f"KÜB böbrek kademesi ({name})", rule.source, sorted_items, missing,
                 value=f"{name} {min(a for a, _ in ranges):g}-{max(u for _, u in ranges):g}",
             ))  # fmt: skip
     return findings
@@ -226,7 +226,7 @@ def lab_flags(rule_base: RuleBase, reading: Reading) -> list[LabFlag]:
     """Özarda referans aralığı dışındaki değerler (K39).
 
     Cinsiyet bilinmiyorsa değer hiçbir adayın aralığında değilse işaretlenir; iki cinsiyet
-    aralığı ayrıksa aradaki boşluk da işarettir (en yakın aralığa göre DUSUK/YUKSEK).
+    aralığı ayrıksa aradaki boşluk da işarettir (en yakın aralığa göre LOW/HIGH).
     """
     flags = []
     for o in _lab_measurements(rule_base, reading):
@@ -237,7 +237,7 @@ def lab_flags(rule_base: RuleBase, reading: Reading) -> list[LabFlag]:
         )
         flags.append(LabFlag(
             test=o.code, value=o.value, unit=o.unit,
-            status="DUSUK" if o.value < lower else "YUKSEK", lower_limit=lower, upper_limit=upper,
+            status="LOW" if o.value < lower else "HIGH", lower_limit=lower, upper_limit=upper,
         ))  # fmt: skip
     return flags
 
@@ -246,10 +246,10 @@ def lab_findings(
     rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
     """KÜB'de eşiği olmayan test bulgu üretmez (K39). Birimi çevrilemeyen değer, yalnız reçetedeki
-    bir etkenin KÜB kuralı o testi kullanıyorsa LAB KURAL_EKSIK olur.
+    bir etkenin KÜB kuralı o testi kullanıyorsa LAB RULE_MISSING olur.
 
     Ö7/K59-7: spironolakton "K > ÜSN" yorumu fikstürdedir; bant [alt, ust) olduğundan K = ÜSN
-    (oran tam 1,0) da kuralı uygular (KONTRENDIKASYON). KÜB "> 3 × ÜSN" yazan kuralda da tam
+    (oran tam 1,0) da kuralı uygular (CONTRAINDICATED). KÜB "> 3 × ÜSN" yazan kuralda da tam
     3,0 × ÜSN uygulanır; sınır değeri yorumu kullanıcı onayına bağlıdır.
     """
     findings = []
@@ -263,7 +263,7 @@ def lab_findings(
                 if o.value is None:
                     findings.append(_finding(
                         CheckType.LAB, [ingredient], f"{o.test}: birim çevrilemedi",
-                        "rules/ozarda.json", [FindingAction.KURAL_EKSIK],
+                        "rules/ozarda.json", [FindingAction.RULE_MISSING],
                     ))  # fmt: skip
                     continue
                 # ÜSN cinsiyet adayına göre değişir; usn_kati olmayan kuralda değer olduğu gibi
@@ -336,11 +336,11 @@ def _diagnosis_candidates(
 
 
 def _combine(statuses: Sequence[FindingAction]) -> FindingAction:
-    """Alternatif yapraklar/satırlar: biri UYGUN ise UYGUN; değilse biri KURAL_EKSIK ise o; değilse MEVZUAT_UYUMSUZ."""
-    for e in (FindingAction.UYGUN, FindingAction.KURAL_EKSIK):
+    """Alternatif yapraklar/satırlar: biri NO_ISSUE ise NO_ISSUE; değilse biri RULE_MISSING ise o; değilse REGULATORY_MISMATCH."""
+    for e in (FindingAction.NO_ISSUE, FindingAction.RULE_MISSING):
         if e in statuses:
             return e
-    return FindingAction.MEVZUAT_UYUMSUZ
+    return FindingAction.REGULATORY_MISMATCH
 
 
 _UNION_NODE_NAME = "yalnizca bu hastaliklarin"
@@ -352,7 +352,7 @@ def ek4d_findings(
     """İlaç başına en çok bir EK-4/D bulgusu (mevzuat, K23). EK-4/D'de bağı olmayan ilaç bulgu üretmez.
 
     Yaprak ATC bağı: ilacın ATC'si bağın ATC önekiyle başlar. Hastalık düğümünün ICD'si yoksa,
-    ya da (*) yaprakta KÜB endikasyonu yoksa (K48) yaprak KURAL_EKSIK'tir.
+    ya da (*) yaprakta KÜB endikasyonu yoksa (K48) yaprak RULE_MISSING'tir.
     """
     nodes = {d.no: d for d in rule_base.ek4d.nodes}
     candidates = _diagnosis_candidates(rule_base, reading)
@@ -375,10 +375,10 @@ def ek4d_findings(
             # K66: yaprağın kendi ICD'si (ör. 4.3.3 AF: I48, I49.5) hastalık düğümününkinden önce gelir
             icd = y.icd or (disease.icd if disease else [])
             if disease is None or not icd or (y.star and not endikasyonlar):
-                return FindingAction.KURAL_EKSIK
+                return FindingAction.RULE_MISSING
             # K67: birleşim düğümü ("Yalnızca bu hastalıkların...") hastalık adı değildir; endikasyon eşleşmesi denenmez
             if y.star and normalize_name(disease.name).startswith(_UNION_NODE_NAME):
-                return FindingAction.KURAL_EKSIK
+                return FindingAction.RULE_MISSING
             compatible = not y.star or any(
                 set(normalize_name(disease.name).split()) == set(normalize_name(e).split())
                 for items in endikasyonlar for e in items
@@ -387,7 +387,9 @@ def ek4d_findings(
                 k == _COVERS or (k != _NOT_COVERS and any(icd_covers(i, k) for i in icd))
                 for k in codes
             )  # fmt: skip
-            return FindingAction.UYGUN if covers else FindingAction.MEVZUAT_UYUMSUZ
+            return (
+                FindingAction.NO_ISSUE if covers else FindingAction.REGULATORY_MISMATCH
+            )
 
         sorted_items, uncertain = action_set(
             candidates,
@@ -406,10 +408,10 @@ def ek4d_findings(
 
 
 def duplicate_therapy_findings(resolutions: Sequence[Resolution]) -> list[Finding]:
-    """ATC 3. düzey (ilk 4 karakter) aynı olan her çift UYAR (K50)."""
+    """ATC 3. düzey (ilk 4 karakter) aynı olan her çift WARN (K50)."""
     return [
-        _finding(CheckType.MUKERRER, [a.name, b.name], f"ATC {a.atc[:4]} tekrarı",
-               "ATC 3. düzey (K50)", [FindingAction.UYAR])
+        _finding(CheckType.DUPLICATE_THERAPY, [a.name, b.name], f"ATC {a.atc[:4]} tekrarı",
+               "ATC 3. düzey (K50)", [FindingAction.WARN])
         for a, b in combinations(resolutions, 2)
         if a.atc is not None and b.atc is not None and a.atc[:4] == b.atc[:4]
     ]  # fmt: skip
@@ -451,7 +453,7 @@ def _interactions(
             )
         kub_diff = sorted(set(kub_severity.values()), key=list(FindingAction).index)
         finding = _finding(
-            CheckType.ETKILESIM, [a.name, b.name], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k, _ in matches)),
+            CheckType.INTERACTION, [a.name, b.name], "KÜB etkileşim", "; ".join(dict.fromkeys(k for _, k, _ in matches)),
             [severities[0]], value=f"{a.name} + {b.name}",
         )  # fmt: skip
         conflict = (
@@ -466,7 +468,7 @@ def _interactions(
 def interaction_findings(
     rule_base: RuleBase, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
-    """Çift başına tek bulgu; iki KÜB farklı şiddet verirse ağır olan (KONTRENDIKASYON > DOZ_SINIRI > UYAR)."""
+    """Çift başına tek bulgu; iki KÜB farklı şiddet verirse ağır olan (CONTRAINDICATED > DOSE_LIMIT > WARN)."""
     return [b for b, _ in _interactions(rule_base, resolutions)]
 
 
@@ -500,11 +502,11 @@ def pregnancy_findings(
                 lambda age, pregnancy, rule=rule: (
                     rule.pregnancy
                     if pregnancy and PREGNANCY_AGE_RANGE[0] <= age <= PREGNANCY_AGE_RANGE[1]
-                    else FindingAction.UYGUN
+                    else FindingAction.NO_ISSUE
                 ),
             )  # fmt: skip
             findings.append(_finding(
-                CheckType.GEBELIK, [c.name], "KÜB gebelik (K43)", rule.source, sorted_items, uncertain,
+                CheckType.PREGNANCY, [c.name], "KÜB gebelik (K43)", rule.source, sorted_items, uncertain,
             ))  # fmt: skip
     return findings
 
@@ -530,7 +532,7 @@ _ALLERGY_DRUG_CLASS_ATC = {
 # alerjisi sefalosporine sıçrardı (K66: sınıflar arası geçiş yok).
 _ALLERGY_MEMBERSHIP_CLASSES = ("penisilin", "sefalosporin", "karbapenem")
 # K73: çapraz sınıfı tanımlı aile → (sistemik önekler, topikal önekler). Tanınan alerjenin ATC'si aileye
-# yalnız topikal ya da kombinasyon koduyla bağlanıyorsa sınıf üyeliği belirlenemez (KURAL_EKSIK).
+# yalnız topikal ya da kombinasyon koduyla bağlanıyorsa sınıf üyeliği belirlenemez (RULE_MISSING).
 # WHO ATC/DDD Index (sources/who_atc): M01A "Antiinflammatory and antirheumatic products, non-steroids";
 # M02AA "Antiinflammatory preparations, non-steroids for topical use"; S01BC "Antiinflammatory agents,
 # non-steroids" (göz; S01BC11 bromfenak); A01AD "Other agents for local oral treatment" (flurbiprofen
@@ -574,12 +576,12 @@ def _is_aspirin(name: str) -> bool:
 # K71/K74: WHO ATC M01A "Antiinflammatory and antirheumatic products, non-steroids"; M02AA topikal NSAİİ;
 # N02BA salisilatlar (diflunisal N02BA11).
 _NSAII_ATC = ("M01A", "M02AA", "N02BA")
-# Alerjen tarafı sistemik kodlarla sınırlı: yalnız topikal kodlu alerjen sınıf belirlenemez (K73, DEVRET).
+# Alerjen tarafı sistemik kodlarla sınırlı: yalnız topikal kodlu alerjen sınıf belirlenemez (K73, DEFER).
 _NSAII_ALLERGEN_ATC = ("M01A", "N02BA")
 
 # İlaç dışı alerjen (K71, K72 onaylı): normalize_name edilmiş tam eşleşme; bulgu üretmez.
 # iyot (kontrast, povidon iyot), sülfa (sülfonamid ilaç sınıfı), "gıda", "ilaç", yumurta (propofol),
-# fıstık (yer fıstığı yağı yardımcı madde) ve deniz ürünleri BİLEREK yok (K67/K72: DEVRET).
+# fıstık (yer fıstığı yağı yardımcı madde) ve deniz ürünleri BİLEREK yok (K67/K72: DEFER).
 _NON_DRUG_ALLERGENS = frozenset({
     "lateks",  # doğal kauçuk lateksi: ilaç etkeni değil, ATC yok
     "polen",  # çevresel solunum alerjeni
@@ -641,7 +643,7 @@ def _allergy_candidates(rule_base: RuleBase, text: str) -> list[tuple[str, list[
     """Alerji öğesi → (parça, aday alerjen adları) listesi (K67, K74).
 
     Araç olumsuzluk aramaz: olumsuz ifade taşıyan ("yok", "değil", "hayır", "(-)" vb.) ya da ad
-    çıkarılamayan parçanın aday listesi boştur (tanınmayan, KURAL_EKSIK); sessizce atlanan parça yok.
+    çıkarılamayan parçanın aday listesi boştur (tanınmayan, RULE_MISSING); sessizce atlanan parça yok.
     ';' öğeyi böler; "X ve Y" ve "X, Y" yalnız bütün parçalar tanınırsa bölünür, yoksa öğenin tamamı tanınmaz.
     """
     result = []
@@ -714,9 +716,9 @@ def _is_nsaii_drug(resolver: IdentityResolver, c: Resolution) -> bool:
 def allergy_findings(
     rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
-    """Alerji eşleşmesi KONTRENDIKASYON (K43): etken, sınıf (tablo ya da WHO ATC öneki) ya da KÜB aşırı duyarlılık.
+    """Alerji eşleşmesi CONTRAINDICATED (K43): etken, sınıf (tablo ya da WHO ATC öneki) ya da KÜB aşırı duyarlılık.
 
-    Tanınmayan alerjen (etken/sınıf/aşırı duyarlılık değil) sessiz geçilmez: her ilaç için KURAL_EKSIK.
+    Tanınmayan alerjen (etken/sınıf/aşırı duyarlılık değil) sessiz geçilmez: her ilaç için RULE_MISSING.
     """
     findings = []
     resolver = IdentityResolver(rule_base)
@@ -739,9 +741,9 @@ def allergy_findings(
         nsaii = any(atc.startswith(_NSAII_ALLERGEN_ATC) for atc in allergen_atc)
         aspirin = any(
             _is_aspirin(x) for x in candidates
-        )  # K72: aspirin ↔ M01A iki yönlü UYAR (Khan 2022)
+        )  # K72: aspirin ↔ M01A iki yönlü WARN (Khan 2022)
         # K72: tanınan etken ama sınıf üyeliği belirlenemiyor (ATC kümesi boş: yalnız kombinasyonda geçer;
-        # ya da yalnız topikal kodlu): ilaç başına KURAL_EKSIK. Sınıf adı ve aspirin (ATC bilinir) hariç.
+        # ya da yalnız topikal kodlu): ilaç başına RULE_MISSING. Sınıf adı ve aspirin (ATC bilinir) hariç.
         atc_uncertain = (
             recognized and not aspirin and _cannot_link_to_family(allergen_atc)
             and not any(x in _ALLERGY_DRUG_CLASS_ATC or x in rule_base.drug_class_ingredients.drug_classes for x in candidates)
@@ -766,8 +768,8 @@ def allergy_findings(
                 for x in candidates
             ):
                 findings.append(_finding(
-                    CheckType.ALERJI, [c.name], f"alerji: {part}", "okuma.alerjiler ve KÜB (K43)",
-                    [FindingAction.KONTRENDIKASYON],
+                    CheckType.ALLERGY, [c.name], f"alerji: {part}", "okuma.alerjiler ve KÜB (K43)",
+                    [FindingAction.CONTRAINDICATED],
                 ))  # fmt: skip
             elif drug_out_of:
                 continue
@@ -777,21 +779,21 @@ def allergy_findings(
                 for o in _ALLERGY_DRUG_CLASS_ATC[drug_class]
             ):
                 findings.append(_finding(
-                    CheckType.ALERJI, [c.name], f"alerji: {part} (aynı sınıf)",
-                    "okuma.alerjiler, WHO ATC sınıf üyeliği (K71)", [FindingAction.KONTRENDIKASYON],
+                    CheckType.ALLERGY, [c.name], f"alerji: {part} (aynı sınıf)",
+                    "okuma.alerjiler, WHO ATC sınıf üyeliği (K71)", [FindingAction.CONTRAINDICATED],
                 ))  # fmt: skip
             elif ((nsaii or aspirin) and _is_nsaii_drug(resolver, c)) or (
                 nsaii and any(_is_aspirin(e) for e in c.ingredients)
             ):
                 findings.append(_finding(
-                    CheckType.ALERJI, [c.name], f"alerji: {part} (NSAİİ/aspirin, farklı etken)",
-                    "okuma.alerjiler, ATC M01A/M02AA/N02BA, Khan 2022 (K71, K74)", [FindingAction.UYAR],
+                    CheckType.ALLERGY, [c.name], f"alerji: {part} (NSAİİ/aspirin, farklı etken)",
+                    "okuma.alerjiler, ATC M01A/M02AA/N02BA, Khan 2022 (K71, K74)", [FindingAction.WARN],
                 ))  # fmt: skip
             elif not recognized or atc_uncertain:
                 findings.append(_finding(
-                    CheckType.ALERJI, [c.name], f"alerji metni tanınmadı: {part}",
+                    CheckType.ALLERGY, [c.name], f"alerji metni tanınmadı: {part}",
                     "okuma.alerjiler: etken, sınıf (ATC) ya da KÜB aşırı duyarlılıkla eşlenemedi (K67, K72)",
-                    [FindingAction.KURAL_EKSIK],
+                    [FindingAction.RULE_MISSING],
                 ))  # fmt: skip
     return findings
 
@@ -910,8 +912,8 @@ def _combination_words(
 def ek4e_findings(
     rule_base: RuleBase, reading: Reading, resolutions: Sequence[Resolution]
 ) -> list[Finding]:
-    """EK-4/E reçete yetkisi (mevzuat, K23). Faz 3 yalnız KY (UYGUN) ve saf branş koşulunu hükme bağlar (Ö5);
-    rapor, ek koşul, devret ve diğer kodlar KURAL_EKSIK. Satırı olmayan etken bulgu üretmez."""
+    """EK-4/E reçete yetkisi (mevzuat, K23). Faz 3 yalnız KY (NO_ISSUE) ve saf branş koşulunu hükme bağlar (Ö5);
+    rapor, ek koşul, devret ve diğer kodlar RULE_MISSING. Satırı olmayan etken bulgu üretmez."""
     findings = []
     specialty_candidates = (
         [normalize_name(reading.physician_specialty)]
@@ -921,17 +923,17 @@ def ek4e_findings(
 
     def row_status(s: Ek4eRow, brans: str) -> FindingAction:
         if s.defer or s.report_required is not None or s.extra_condition is not None:
-            return FindingAction.KURAL_EKSIK
+            return FindingAction.RULE_MISSING
         if s.codes == ["KY"]:
-            return FindingAction.UYGUN
+            return FindingAction.NO_ISSUE
         if s.specialties and not s.codes:
             allowed = {normalize_name(b) for b in s.specialties}
             return (
-                FindingAction.UYGUN
+                FindingAction.NO_ISSUE
                 if brans == _COVERS or brans in allowed
-                else FindingAction.MEVZUAT_UYUMSUZ
+                else FindingAction.REGULATORY_MISMATCH
             )
-        return FindingAction.KURAL_EKSIK
+        return FindingAction.RULE_MISSING
 
     split_rows = [(s, *_parse_ek4e_row(s.drug)) for s in rule_base.ek4e.rows if s.valid]
     for c in resolutions:
@@ -971,7 +973,7 @@ def ek4e_findings(
                 findings.append(_finding(
                     CheckType.EK4E, [c.name],
                     "EK-4/E: kombinasyonun tüm bileşenlerini kapsayan satır yok",
-                    rule_base.ek4e.meta.source, [FindingAction.KURAL_EKSIK],
+                    rule_base.ek4e.meta.source, [FindingAction.RULE_MISSING],
                 ))  # fmt: skip
             continue
 
@@ -981,7 +983,7 @@ def ek4e_findings(
                 paths.setdefault(path, []).append(row_status(s, physician_specialty))
             statuses = {_combine(d) for d in paths.values()}
             # Why: satırlar yola göre ayrılıyor ve ilacın yolu bilinmiyor; sonuç yola bağlıysa kural eksik
-            return statuses.pop() if len(statuses) == 1 else FindingAction.KURAL_EKSIK
+            return statuses.pop() if len(statuses) == 1 else FindingAction.RULE_MISSING
 
         sorted_items, uncertain = action_set(
             {"physician_specialty": specialty_candidates}, drug_status

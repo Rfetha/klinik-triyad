@@ -9,9 +9,9 @@
     {
       "active_ingredient": "metformin", "kub_date": "2026-08-25", "measure": "GFR",
       "bands": [
-        {"lower": null, "upper": 30, "action": "KONTRENDIKASYON"},
-        {"lower": 30, "upper": 45, "action": "DOZ_SINIRI", "max_mg_per_day": 1000},
-        {"lower": 45, "upper": 60, "action": "DOZ_SINIRI", "max_mg_per_day": 2000}
+        {"lower": null, "upper": 30, "action": "CONTRAINDICATED"},
+        {"lower": 30, "upper": 45, "action": "DOSE_LIMIT", "max_mg_per_day": 1000},
+        {"lower": 45, "upper": 60, "action": "DOSE_LIMIT", "max_mg_per_day": 2000}
       ],
       "normal_max_mg_per_day": 3000, "indication": null, "condition": null,
       "lab": [], "pregnancy": null, "hypersensitivity": [], "interactions": [],

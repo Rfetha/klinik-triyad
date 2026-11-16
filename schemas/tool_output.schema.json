@@ -2,18 +2,18 @@
   "$defs": {
     "CheckType": {
       "enum": [
-        "KIMLIK",
-        "BOBREK",
+        "IDENTITY",
+        "RENAL",
         "LAB",
-        "ETKILESIM",
-        "MUKERRER",
-        "GEBELIK",
-        "ALERJI",
+        "INTERACTION",
+        "DUPLICATE_THERAPY",
+        "PREGNANCY",
+        "ALLERGY",
         "EK4D",
         "EK4E",
-        "SKOR",
-        "ANTIBIYOGRAM",
-        "KAPSAM"
+        "RISK_SCORE",
+        "ANTIBIOGRAM",
+        "SCOPE"
       ],
       "title": "CheckType",
       "type": "string"
@@ -57,7 +57,7 @@
     },
     "DrugIdentity": {
       "additionalProperties": false,
-      "description": "active_ingredient None ise kimlik çözülemedi (KIMLIK bulgusu ayrıca döner).",
+      "description": "active_ingredient None ise kimlik çözülemedi (IDENTITY bulgusu ayrıca döner).",
       "properties": {
         "read_name": {
           "title": "Read Name",
@@ -107,7 +107,7 @@
     },
     "EucastInterpretation": {
       "additionalProperties": false,
-      "description": "Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).\n\nsource: kultur = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;\nbeklenen_direnc = doğal direnç (R sayılır); test_edilmedi = kültürde yok (kategori None).",
+      "description": "Reçetedeki antibiyotiğin kültürdeki etkene karşı EUCAST yorumu (§3.5, K40).\n\nsource: culture = kültürde yazılı S/I/R; mic = MIC EUCAST sınırıyla çevrildi;\nexpected_resistance = doğal direnç (R sayılır); not_tested = kültürde yok (kategori None).",
       "properties": {
         "organism": {
           "title": "Organism",
@@ -135,10 +135,10 @@
         },
         "source": {
           "enum": [
-            "kultur",
+            "culture",
             "mic",
-            "beklenen_direnc",
-            "test_edilmedi"
+            "expected_resistance",
+            "not_tested"
           ],
           "title": "Source",
           "type": "string"
@@ -261,14 +261,14 @@
     "FindingAction": {
       "description": "Kuralın söylediği ya da aracın bir kontrolde vardığı sonuç (ASCII, §3.2 KÜB şeması).",
       "enum": [
-        "KONTRENDIKASYON",
-        "DOZ_SINIRI",
-        "UYAR",
-        "UYGUN",
-        "VERI_SINIRLI",
-        "MEVZUAT_UYUMSUZ",
-        "KURAL_EKSIK",
-        "KAPSAM_DISI"
+        "CONTRAINDICATED",
+        "DOSE_LIMIT",
+        "WARN",
+        "NO_ISSUE",
+        "LIMITED_DATA",
+        "REGULATORY_MISMATCH",
+        "RULE_MISSING",
+        "OUT_OF_SCOPE"
       ],
       "title": "FindingAction",
       "type": "string"
@@ -291,8 +291,8 @@
         },
         "status": {
           "enum": [
-            "DUSUK",
-            "YUKSEK"
+            "LOW",
+            "HIGH"
           ],
           "title": "Status",
           "type": "string"

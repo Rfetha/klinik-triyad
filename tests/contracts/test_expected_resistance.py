@@ -52,14 +52,14 @@ def test_table_e_coli_not_resistant_to_nitrofurantoin(table):
 
 def test_table_e_coli_has_no_species_specific_row(table):
     e = _ingredient(table, "Escherichia coli")
-    assert e.erp_row is None and all(a.location == "tablo_basligi" for a in e.agents)
-    assert e.erp_binding == "satir_yok"
+    assert e.erp_row is None and all(a.location == "table_heading" for a in e.agents)
+    assert e.erp_binding == "no_row"
 
 
 @pytest.mark.parametrize("name", ["Streptococcus pyogenes", "Streptococcus pneumoniae"])
 def test_table_streptococcus_interpretation_flagged_from_genus_row(table, name):
     e = _ingredient(table, name)
-    assert (e.erp_row, e.erp_binding) == ("4.6", "cins_satirindan_yorum")
+    assert (e.erp_row, e.erp_binding) == ("4.6", "genus_row_inference")
 
 
 def test_table_other_ingredients_link_directly(table):
@@ -69,7 +69,7 @@ def test_table_other_ingredients_link_directly(table):
         "Streptococcus pneumoniae",
     }
     assert all(
-        e.erp_binding == "dogrudan"
+        e.erp_binding == "direct"
         for e in table.organisms
         if e.organism not in interpretation
     )

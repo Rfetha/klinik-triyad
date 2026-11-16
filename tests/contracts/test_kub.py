@@ -20,9 +20,9 @@ def _metformin() -> dict:
 def test_kub_thesis_metformin_example_passes():
     bands = KubTable.model_validate(_metformin()).rules[0].bands
     assert [b.action for b in bands] == [
-        FindingAction.KONTRENDIKASYON,
-        FindingAction.DOZ_SINIRI,
-        FindingAction.DOZ_SINIRI,
+        FindingAction.CONTRAINDICATED,
+        FindingAction.DOSE_LIMIT,
+        FindingAction.DOSE_LIMIT,
     ]
     assert [b.max_mg_per_day for b in bands] == [None, 1000, 2000]
 

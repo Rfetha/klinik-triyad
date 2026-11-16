@@ -2,7 +2,7 @@
 
 Öneri yalnız taslağa girer; kullanıcı onayı olmadan düzeltme tablosuna yazılmaz. Tek etkenli ürünün
 etken adı (yakın yazım kanıt değil) eksik ATC önekiyle başlayan tek maddeli WHO adlarıyla karşılaştırılır.
-WHO'da 5. düzeyi olmayan 4./5. düzey kodlar (A02AH, B03AC...) eksik değildir: `who_grup_kodu_gecerli`.
+WHO'da 5. düzeyi olmayan 4./5. düzey kodlar (A02AH, B03AC...) eksik değildir: `who_group_code_valid`.
 """
 
 import re
@@ -22,22 +22,26 @@ def _status(
     u: dict, names: dict[str, str], group_names: dict[str, str]
 ) -> tuple[str, dict[str, str]]:
     if u["atc"].startswith(_NOT_DRUG):
-        return "ilac_degil", {}
+        return "not_a_drug", {}
     if u["atc"] in group_names:
-        return "who_grup_kodu_gecerli", {}
+        return "who_group_code_valid", {}
     if not u["ingredients"]:
-        return "etken_yok", {}
+        return "no_ingredient", {}
     if len(u["ingredients"]) > 1 or re.search(r"[/+;,]| ve ", u["ingredients"][0]):
-        return "cok_etkenli", {}
+        return "multi_ingredient", {}
     codes = {
         code: name
         for code, name in names.items()
         if code.startswith(u["atc"])
         and _single_ingredient(name)
-        and classify(u["ingredients"], name)[0] == "tutarli"
+        and classify(u["ingredients"], name)[0] == "consistent"
     }
     return (
-        "tek_kod" if len(codes) == 1 else "cok_kod" if codes else "eslesen_kod_yok"
+        "single_code"
+        if len(codes) == 1
+        else "multiple_codes"
+        if codes
+        else "no_matching_code"
     ), codes
 
 

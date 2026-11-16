@@ -6,11 +6,11 @@ from typing import Literal
 from rxlab.contracts.base import Contract
 from rxlab.contracts.table_meta import TableMeta
 
-AtcMethod = Literal["tam", "onek6", "elle"]
+AtcMethod = Literal["exact", "prefix6", "manual"]
 
 
 class AtcLink(Contract):
-    """atc: tam/onek6 yönteminde tam ATC kodları; elle yönteminde ATC önekleri (kod da olabilir)."""
+    """atc: exact/prefix6 yönteminde tam ATC kodları; manual yönteminde ATC önekleri (kod da olabilir)."""
 
     no: str
     name: str
@@ -39,7 +39,7 @@ class DrugClassRow(Contract):
 
     name: str
     kind: Literal[
-        "sinif", "etken"
+        "drug_class", "ingredient"
     ]  # sezgisel sinif bayrağına güvenilmez; elle belirlenir
     atc_prefixes: list[str]  # boş = gerekçelendirilemedi
     rationale: str

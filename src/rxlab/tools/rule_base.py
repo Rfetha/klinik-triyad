@@ -74,8 +74,8 @@ class RuleBase:
         object.__setattr__(self, "_correction_index", correction)
         # Why: onaylı düzeltmesi olan ürün kimlik çözümünden çıkarılmaz (K60, K64)
         for name, drug_class in (
-            ("_inconsistent_barcodes", "tutarsiz"),
-            ("_out_of_audit_barcodes", "denetim_disi"),
+            ("_inconsistent_barcodes", "inconsistent"),
+            ("_out_of_audit_barcodes", "out_of_audit"),
         ):
             object.__setattr__(
                 self, name,

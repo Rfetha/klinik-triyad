@@ -42,10 +42,10 @@ _SOURCE_ERP = "rules/expected_resistance_manual.json (EUCAST ERP v1.2, K40)"
 
 
 class _Measurement(NamedTuple):
-    """kategori None: MIC var ama EUCAST satırı tek kategoriye varmıyor (kaynak test_edilmedi)."""
+    """kategori None: MIC var ama EUCAST satırı tek kategoriye varmıyor (kaynak not_tested)."""
 
     category: Category | None
-    source: Literal["kultur", "mic", "test_edilmedi"]
+    source: Literal["culture", "mic", "not_tested"]
     mic: float | None
     breakpoint: MicBreakpoint | None
 
@@ -55,7 +55,7 @@ _WEIGHT = {"S": 0, "I": 1, "R": 2}
 
 def _names(e: NameMapping) -> frozenset[str]:
     names = {normalize_name(e.eucast_name)}
-    if e.status == "tek_etken":
+    if e.status == "single_ingredient":
         names |= {normalize_name(x) for x in e.ilaclardb_ingredients}
     return frozenset(names)
 
@@ -77,7 +77,7 @@ def _limit_category(
         if s.page == _PAGE.get(organism) and s.antibiotic == mapping.eucast_name
         and ("," not in s.scope or short in s.scope.rpartition(",")[2])
     ]  # fmt: skip
-    if not candidates or any(s.status != "sayisal" for s in candidates):
+    if not candidates or any(s.status != "numeric" for s in candidates):
         return None
     categories = {s.interpret(mic) for s in candidates}
     if len(categories) != 1:
@@ -95,13 +95,13 @@ def _measurement(
         if normalize_name(a.antibiotic) not in _names(mapping):
             continue
         if a.result is not None:
-            measurements.append(_Measurement(a.result, "kultur", a.mic, None))
+            measurements.append(_Measurement(a.result, "culture", a.mic, None))
         elif a.mic is not None:
             c = _limit_category(rule_base, organism, mapping, a.mic)
             measurements.append(
                 _Measurement(c[0], "mic", a.mic, c[1])
                 if c
-                else _Measurement(None, "test_edilmedi", a.mic, None)
+                else _Measurement(None, "not_tested", a.mic, None)
             )
     exact = [o for o in measurements if o.category]
     worst = max(exact, key=lambda o: _WEIGHT[o.category], default=None)
@@ -131,10 +131,10 @@ def _narrower_susceptible(
 
 def _action(category: Category, narrower: list[str]) -> FindingAction:
     if category == "R":
-        return FindingAction.KONTRENDIKASYON
+        return FindingAction.CONTRAINDICATED
     if category == "I":
-        return FindingAction.DOZ_SINIRI
-    return FindingAction.UYAR if narrower else FindingAction.UYGUN
+        return FindingAction.DOSE_LIMIT
+    return FindingAction.WARN if narrower else FindingAction.NO_ISSUE
 
 
 def _is_expected_resistance(rule_base: RuleBase, organism: str, atc: str) -> bool:
@@ -149,7 +149,7 @@ def _finding(
     c: Resolution, organism: str, rule: str, source: str, actions, missing
 ) -> Finding:
     return Finding(
-        check=CheckType.ANTIBIYOGRAM, drugs=[c.read_name], rule=f"{organism}: {c.name} {rule}",
+        check=CheckType.ANTIBIOGRAM, drugs=[c.read_name], rule=f"{organism}: {c.name} {rule}",
         source=source, action_set=actions, missing_fields=missing,
     )  # fmt: skip
 
@@ -172,7 +172,7 @@ def _interpret(
 
 
 def _rule_missing(c: Resolution, organism: str, reason: str) -> Finding:
-    return _finding(c, organism, reason, _SOURCE, [FindingAction.KURAL_EKSIK], [])
+    return _finding(c, organism, reason, _SOURCE, [FindingAction.RULE_MISSING], [])
 
 
 def _drug(
@@ -190,10 +190,10 @@ def _drug(
             organism,
             "beklenen doğal direnç (R)",
             _SOURCE_ERP,
-            [FindingAction.KONTRENDIKASYON],
+            [FindingAction.CONTRAINDICATED],
             [],
         )
-        return _interpret(organism, c, "R", "beklenen_direnc", []), [finding, *ek]
+        return _interpret(organism, c, "R", "expected_resistance", []), [finding, *ek]
     mapping = next(
         (e for e in rule_base.eucast_name_mapping.mapping if e.atc == c.atc), None
     )
@@ -218,7 +218,7 @@ def _drug(
         finding = _finding(
             c, organism, reason, _SOURCE, item_set, [missing] if uncertain else []
         )
-        return _interpret(organism, c, None, "test_edilmedi", narrow, measurement), [
+        return _interpret(organism, c, None, "not_tested", narrow, measurement), [
             finding,
             *ek,
         ]
@@ -226,7 +226,7 @@ def _drug(
         organism, c, measurement.category, measurement.source, narrow, measurement
     )
     action = _action(measurement.category, narrow)
-    if action is FindingAction.UYGUN:
+    if action is FindingAction.NO_ISSUE:
         return interpretation, ek
     return interpretation, [
         _finding(
@@ -247,7 +247,7 @@ def antibiogram_findings(
     """Kültürdeki her etken × reçetedeki her antibiyotik (ATC J01, J04AB). Kültür yoksa boş.
 
     Etkenin beklenen doğal direnci, kültürde yazılandan önce gelir (R sayılır). Kural bulunamayan
-    durumlar KURAL_EKSIK bulgusudur, sessiz atlanmaz.
+    durumlar RULE_MISSING bulgusudur, sessiz atlanmaz.
     """
     results = [
         _drug(rule_base, culture, organism, c)
