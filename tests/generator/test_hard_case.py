@@ -8,7 +8,7 @@ from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction, Renal
 from rxlab.contracts.reading import Reading
 from rxlab.contracts.validate import errors
 from rxlab.generator.hard_case import HardCaseType, generate_hard_case
-from rxlab.generator.note_generator import GeneratorConfig
+from rxlab.generator.note_generator import GeneratorConfig, ek4d_atc_icd_specs
 from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.invariance import renal_ranges
 from rxlab.tools.lab_engine import ckd_epi_2021, creatinine_mg_dl
@@ -152,9 +152,6 @@ def test_missing_weight_has_crcl_drug_creatinine_and_no_weight(cases, rule_base)
             rule_base.kub_rule(i).measure is RenalMeasure.CRCL
             for i in _ingredients(case, rule_base)
         )
-        assert (
-            "weight_kg" in run_checks(r, rule_base).renal.__class__.model_fields or True
-        )
         assert any(
             "weight_kg" in f.missing_fields
             for f in _findings(case, rule_base, CheckType.RENAL)
@@ -242,3 +239,28 @@ def test_intermediate_susceptibility_antibiogram_gives_dose_limit_and_adjust_dos
         assert (
             decide(run_checks(r, rule_base).findings).label is DecisionLabel.ADJUST_DOSE
         )
+
+
+@pytest.mark.parametrize("kind", list(HardCaseType))
+def test_hard_case_full_diagnosis_match_share_gives_no_t1_mismatch_for_linked_drugs(
+    kind, rule_base
+):
+    config = GeneratorConfig(diagnosis_match_share=1.0)
+    for seed in range(15):
+        case = generate_hard_case(seed, kind, config, rule_base)
+        resolver = IdentityResolver(rule_base)
+        linked_drugs = sum(
+            bool(a and ek4d_atc_icd_specs(a, rule_base))
+            for a in (resolver.resolve(d).atc for d in case.gold_reading.drugs)
+        )
+        if not linked_drugs:
+            continue
+        mismatches = [
+            f
+            for f in _findings(case, rule_base, CheckType.EK4D)
+            if FindingAction.REGULATORY_MISMATCH in f.action_set
+        ]
+        # K105 bir ilaca tanı uydurur (taban üretici gibi): en az bir bağlı ilaç uyumsuz değildir
+        assert len(mismatches) < linked_drugs, (seed, mismatches)
+        if len(case.gold_reading.drugs) == 1:
+            assert not mismatches, (seed, mismatches)

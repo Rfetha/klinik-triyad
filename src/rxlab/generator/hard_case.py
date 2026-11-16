@@ -23,7 +23,8 @@ from rxlab.contracts.reading import (
     LabResult,
     Reading,
 )
-from rxlab.text import normalize_name, normalize_unit
+from rxlab.parsers.icd import icd_covers
+from rxlab.text import normalize_unit
 from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.lab_engine import (
     UMOL_DIVISOR,
@@ -57,34 +58,11 @@ _SPECIMENS = ("idrar", "kan", "balgam")
 _ISOLATED = {"allergies": [], "culture": None}
 
 
-def _product_name(
-    ingredient: str, rng: random.Random, rule_base: RuleBase, resolver: IdentityResolver
-) -> tuple[str, float | None] | None:
-    """kub_drug_name; bulamazsa ham etken adı normalize_name ile aranır.
-
-    Why: kub_drug_name casefold ile arar, "Kolşisin" ≠ "kolsisin" olduğundan kolsisin hiç çıkmaz."""
-    drawn = ng.kub_drug_name(ingredient, rule_base, resolver, rng)
-    if drawn:
-        return drawn
-    products = [
-        p for p in rule_base.drug_identity_raw.products
-        if any(ingredient in normalize_name(i) for i in p.ingredients) and len(p.name_normalized) >= 3
-    ]  # fmt: skip
-    rng.shuffle(products)
-    for p in products[:8]:
-        name = p.name_normalized.title()
-        if resolver.resolve(
-            DrugReading(name=name, dose_mg=None, times_per_day=None)
-        ).ingredients == (ingredient,):
-            return name, p.strength_mg
-    return None
-
-
 def _drug(
     ingredient: str, rng: random.Random, rule_base: RuleBase, resolver: IdentityResolver
 ) -> DrugReading:
     for _ in range(20):
-        drawn = _product_name(ingredient, rng, rule_base, resolver)
+        drawn = ng.kub_drug_name(ingredient, rule_base, resolver, rng)
         if drawn:
             return DrugReading(
                 name=drawn[0], dose_mg=drawn[1], times_per_day=rng.choice((1, 2, 3))
@@ -206,6 +184,7 @@ def _measure_mismatch(rng, base, config, rule_base, resolver) -> dict:
     patient = _random_patient(base, rng)
     if rng.random() < 0.5:
         # KÜB CrCl ister, notta yalnız eGFR yazılı
+        # Why: yazılı eGFR 15-90 ve aşağıdaki bant orta noktaları tezde belirtilmemiş, üretici ayarı
         ingredient = rng.choice(_renal_ingredients(rule_base, RenalMeasure.CRCL))
         return {
             **patient, "creatinine": None, "creatinine_unit": None,
@@ -354,6 +333,31 @@ _BUILDERS: dict[HardCaseType, Callable[..., dict]] = {
 }
 
 
+def _matched_diagnosis(
+    rng: random.Random,
+    drugs: list[DrugReading],
+    rule_base: RuleBase,
+    resolver: IdentityResolver,
+) -> dict:
+    """K105: ilaçlardan birinin ATC'sini kapsayan EK-4/D tanısı (note_generator._matching_row ile aynı seçim); yoksa {}."""
+    star_icd = [i for n in rule_base.ek4d.nodes if n.star for i in n.icd]
+    rows = [r for r in rule_base.ek4d.rows if r.icd and "*" not in r.name]
+    atcs = [a for d in drugs if (a := resolver.resolve(d).atc)]
+    rng.shuffle(atcs)
+    for atc in atcs:
+        specs = ng.ek4d_atc_icd_specs(atc, rule_base)
+        rng.shuffle(specs)
+        for spec in specs:
+            covered = [
+                r for r in rows if icd_covers(spec, r.icd)
+                and not any(icd_covers(i, r.icd) for i in star_icd)
+            ]  # fmt: skip
+            if covered:
+                row = rng.choice(covered)
+                return {"diagnosis": [row.name], "diagnosis_icd10": [row.icd]}
+    return {}
+
+
 def _style(reading: Reading, rng: random.Random):
     """Birimsiz biçim yalnız hiçbir değerin birimi yoksa (P13); kreatinini birimsiz vaka bunu seçer."""
     unitless = reading.creatinine_unit is None and all(
@@ -371,8 +375,16 @@ def generate_hard_case(
     """Aynı (seed, kind, config) → aynı vaka; altın okuma Reading şemasından geçer."""
     rng = random.Random(f"{kind.value}:{seed}")
     base = ng.generate_case(seed, config, rule_base).gold_reading
-    updates = _BUILDERS[kind](rng, base, config, rule_base, IdentityResolver(rule_base))
+    resolver = IdentityResolver(rule_base)
+    updates = _BUILDERS[kind](rng, base, config, rule_base, resolver)
     if kind is not HardCaseType.POLYPHARMACY:
         updates = {**_ISOLATED, **updates}
+    if (
+        rng.random() < config.diagnosis_match_share
+    ):  # drugs değişti: tanı yeniden seçilir
+        updates = {
+            **updates,
+            **_matched_diagnosis(rng, updates["drugs"], rule_base, resolver),
+        }
     reading = Reading.model_validate(base.model_copy(update=updates).model_dump())
     return ng.Case(ng.render_note(reading, _style(reading, rng), rng), reading, kind)
