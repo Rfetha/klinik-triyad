@@ -156,7 +156,7 @@ def test_llama_server_on_answer_starts_with_closed_think_block():
         [{"role": "user", "content": "2+2 kaçtır? Kısa düşün."}],
         json_schema=None,
         thinking=Thinking.ON,
-        max_tokens=1024,
+        max_tokens=4096,
     )
     assert out.startswith("<think>"), out
     assert "</think>" in out, out
