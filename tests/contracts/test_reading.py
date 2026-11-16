@@ -6,7 +6,9 @@ from pydantic import ValidationError
 
 from rxlab.contracts.reading import Reading
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "schemas" / "examples"
+ROOT = Path(__file__).resolve().parents[2]
+EXAMPLES = ROOT / "schemas" / "examples"
+THESIS = ROOT / "docs" / "thesis" / "thesis_klinik_triyad_v0.md"
 
 
 def _thesis_example() -> dict:
@@ -27,28 +29,28 @@ def test_reading_unknown_field_rejected():
 
 def test_reading_thesis_field_missing_rejected():
     document = _thesis_example()
-    del document["creatinine_unit"]
+    del document["kreatinin_birim"]
     with pytest.raises(ValidationError):
         Reading.model_validate(document)
 
 
 def test_reading_creatinine_unit_closed_set():
     with pytest.raises(ValidationError):
-        Reading.model_validate({**_thesis_example(), "creatinine_unit": "mmol/L"})
+        Reading.model_validate({**_thesis_example(), "kreatinin_birim": "mmol/L"})
 
 
 def test_reading_culture_carries_multiple_organisms():
     culture = [
         {
-            "organism": "E. coli",
-            "specimen": "idrar",
-            "antibiogram": [
-                {"antibiotic": "siprofloksasin", "result": "R", "mic": None}
+            "etken": "E. coli",
+            "numune": "idrar",
+            "antibiyogram": [
+                {"antibiyotik": "siprofloksasin", "sonuc": "R", "mic": None}
             ],
         },
-        {"organism": "K. pneumoniae", "specimen": "idrar", "antibiogram": []},
+        {"etken": "K. pneumoniae", "numune": "idrar", "antibiyogram": []},
     ]
-    reading = Reading.model_validate({**_thesis_example(), "culture": culture})
+    reading = Reading.model_validate({**_thesis_example(), "kultur": culture})
     assert [k.organism for k in reading.culture] == ["E. coli", "K. pneumoniae"]
 
 
@@ -56,9 +58,9 @@ def test_reading_pregnancy_week_and_renal_normal_flag_read():
     reading = Reading.model_validate(
         {
             **_thesis_example(),
-            "pregnancy": True,
-            "pregnancy_weeks": 10,
-            "renal_normal_stated": True,
+            "gebelik": True,
+            "gebelik_hafta": 10,
+            "bobrek_normal_yazili": True,
         }
     )
     assert (
@@ -70,3 +72,35 @@ def test_reading_pregnancy_week_and_renal_normal_flag_read():
         10,
         True,
     )
+
+
+def _thesis_json() -> str:
+    text = THESIS.read_text(encoding="utf-8")
+    start = text.index('{"yas": 68')
+    return text[start : text.index("```", start)].strip()
+
+
+def test_reading_thesis_file_example_validates_and_roundtrips_to_same_json():
+    raw = _thesis_json()
+    reading = Reading.model_validate_json(raw)
+    assert reading.age == 68 and reading.drugs[0].times_per_day == 2
+    assert reading.model_dump(mode="json") == json.loads(raw) | {
+        "gebelik_hafta": None,
+        "bobrek_normal_yazili": None,
+    }
+
+
+def test_reading_json_output_and_schema_use_turkish_keys():
+    reading = Reading.model_validate_json(_thesis_json())
+    assert '"yas":68' in reading.model_dump_json()
+    properties = Reading.model_json_schema()["properties"]
+    assert "yas" in properties and "age" not in properties
+
+
+def test_reading_english_field_names_still_validate():
+    english = {
+        k: v for k, v in Reading.model_validate_json(_thesis_json()).__dict__.items()
+    }
+    english["drugs"] = [{"name": "Glifor", "dose_mg": 1000, "times_per_day": 2}]
+    english["lab"] = [{"test": "K", "value": 5.9, "unit": "mmol/L"}]
+    assert Reading.model_validate(english).drugs[0].name == "Glifor"

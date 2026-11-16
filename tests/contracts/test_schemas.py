@@ -28,8 +28,8 @@ def test_validate_missing_required_field_rejects(tmp_path, capsys):
     document = json.loads(
         (SCHEMA_DIR / "examples" / "reading.thesis.json").read_text(encoding="utf-8")
     )
-    del document["drugs"]
+    del document["ilaclar"]
     broken = tmp_path / "bozuk.json"
     broken.write_text(json.dumps(document), encoding="utf-8")
     assert main(["reading", str(broken)]) == 1
-    assert "drugs" in capsys.readouterr().out
+    assert "ilaclar" in capsys.readouterr().out

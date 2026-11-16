@@ -2,41 +2,53 @@
 
 Model hesap yapmaz; yazılmayan alan None kalır. Tezdeki alanlar zorunludur (değeri
 None olabilir); K47 ile eklenen alanlar isteğe bağlıdır, böylece §3.5 örneği aynen geçer.
+Kod İngilizce alan adıyla çalışır; modelin gördüğü JSON anahtarları Türkçedir (alias,
+`model_boundary.READING_KEYS`, K113); İngilizce anahtarlı girdi de doğrulanır.
 """
 
 from datetime import date
 from typing import Literal
 
-from pydantic import Field
+from pydantic import ConfigDict, Field
 
 from rxlab.contracts.base import Contract
+from rxlab.contracts.model_boundary import READING_KEYS
 
 
-class LabResult(Contract):
+class _TurkishKeys(Contract):
+    model_config = ConfigDict(
+        alias_generator=lambda name: READING_KEYS[name],
+        validate_by_name=True,
+        validate_by_alias=True,
+        serialize_by_alias=True,
+    )
+
+
+class LabResult(_TurkishKeys):
     test: str
     value: float
     unit: str | None
 
 
-class AntibiogramResult(Contract):
+class AntibiogramResult(_TurkishKeys):
     antibiotic: str
     result: Literal["S", "I", "R"] | None
     mic: float | None
 
 
-class CultureResult(Contract):
+class CultureResult(_TurkishKeys):
     organism: str
     specimen: str | None
     antibiogram: list[AntibiogramResult]
 
 
-class DrugReading(Contract):
+class DrugReading(_TurkishKeys):
     name: str
     dose_mg: float | None
     times_per_day: int | None
 
 
-class Reading(Contract):
+class Reading(_TurkishKeys):
     age: int | None
     sex: Literal["K", "E"] | None
     weight_kg: float | None

@@ -3,11 +3,11 @@
     "AntibiogramResult": {
       "additionalProperties": false,
       "properties": {
-        "antibiotic": {
-          "title": "Antibiotic",
+        "antibiyotik": {
+          "title": "Antibiyotik",
           "type": "string"
         },
-        "result": {
+        "sonuc": {
           "anyOf": [
             {
               "enum": [
@@ -21,7 +21,7 @@
               "type": "null"
             }
           ],
-          "title": "Result"
+          "title": "Sonuc"
         },
         "mic": {
           "anyOf": [
@@ -36,8 +36,8 @@
         }
       },
       "required": [
-        "antibiotic",
-        "result",
+        "antibiyotik",
+        "sonuc",
         "mic"
       ],
       "title": "AntibiogramResult",
@@ -46,11 +46,11 @@
     "CultureResult": {
       "additionalProperties": false,
       "properties": {
-        "organism": {
-          "title": "Organism",
+        "etken": {
+          "title": "Etken",
           "type": "string"
         },
-        "specimen": {
+        "numune": {
           "anyOf": [
             {
               "type": "string"
@@ -59,20 +59,20 @@
               "type": "null"
             }
           ],
-          "title": "Specimen"
+          "title": "Numune"
         },
-        "antibiogram": {
+        "antibiyogram": {
           "items": {
             "$ref": "#/$defs/AntibiogramResult"
           },
-          "title": "Antibiogram",
+          "title": "Antibiyogram",
           "type": "array"
         }
       },
       "required": [
-        "organism",
-        "specimen",
-        "antibiogram"
+        "etken",
+        "numune",
+        "antibiyogram"
       ],
       "title": "CultureResult",
       "type": "object"
@@ -80,11 +80,11 @@
     "DrugReading": {
       "additionalProperties": false,
       "properties": {
-        "name": {
-          "title": "Name",
+        "ad": {
+          "title": "Ad",
           "type": "string"
         },
-        "dose_mg": {
+        "doz_mg": {
           "anyOf": [
             {
               "type": "number"
@@ -93,9 +93,9 @@
               "type": "null"
             }
           ],
-          "title": "Dose Mg"
+          "title": "Doz Mg"
         },
-        "times_per_day": {
+        "kez_gun": {
           "anyOf": [
             {
               "type": "integer"
@@ -104,13 +104,13 @@
               "type": "null"
             }
           ],
-          "title": "Times Per Day"
+          "title": "Kez Gun"
         }
       },
       "required": [
-        "name",
-        "dose_mg",
-        "times_per_day"
+        "ad",
+        "doz_mg",
+        "kez_gun"
       ],
       "title": "DrugReading",
       "type": "object"
@@ -122,11 +122,11 @@
           "title": "Test",
           "type": "string"
         },
-        "value": {
-          "title": "Value",
+        "deger": {
+          "title": "Deger",
           "type": "number"
         },
-        "unit": {
+        "birim": {
           "anyOf": [
             {
               "type": "string"
@@ -135,13 +135,13 @@
               "type": "null"
             }
           ],
-          "title": "Unit"
+          "title": "Birim"
         }
       },
       "required": [
         "test",
-        "value",
-        "unit"
+        "deger",
+        "birim"
       ],
       "title": "LabResult",
       "type": "object"
@@ -149,7 +149,7 @@
   },
   "additionalProperties": false,
   "properties": {
-    "age": {
+    "yas": {
       "anyOf": [
         {
           "type": "integer"
@@ -158,9 +158,9 @@
           "type": "null"
         }
       ],
-      "title": "Age"
+      "title": "Yas"
     },
-    "sex": {
+    "cinsiyet": {
       "anyOf": [
         {
           "enum": [
@@ -173,9 +173,9 @@
           "type": "null"
         }
       ],
-      "title": "Sex"
+      "title": "Cinsiyet"
     },
-    "weight_kg": {
+    "kilo_kg": {
       "anyOf": [
         {
           "type": "number"
@@ -184,9 +184,9 @@
           "type": "null"
         }
       ],
-      "title": "Weight Kg"
+      "title": "Kilo Kg"
     },
-    "pregnancy": {
+    "gebelik": {
       "anyOf": [
         {
           "type": "boolean"
@@ -195,17 +195,17 @@
           "type": "null"
         }
       ],
-      "title": "Pregnancy"
+      "title": "Gebelik"
     },
-    "allergies": {
+    "alerjiler": {
       "description": "Yalnız alerjen adları (etken ya da sınıf); alerji yoksa ya da yazılmamışsa boş liste; olumsuz ifade yazılmaz (K67).",
       "items": {
         "type": "string"
       },
-      "title": "Allergies",
+      "title": "Alerjiler",
       "type": "array"
     },
-    "creatinine": {
+    "kreatinin": {
       "anyOf": [
         {
           "type": "number"
@@ -214,9 +214,9 @@
           "type": "null"
         }
       ],
-      "title": "Creatinine"
+      "title": "Kreatinin"
     },
-    "creatinine_unit": {
+    "kreatinin_birim": {
       "anyOf": [
         {
           "enum": [
@@ -229,9 +229,9 @@
           "type": "null"
         }
       ],
-      "title": "Creatinine Unit"
+      "title": "Kreatinin Birim"
     },
-    "egfr_stated": {
+    "egfr_yazili": {
       "anyOf": [
         {
           "type": "number"
@@ -240,7 +240,7 @@
           "type": "null"
         }
       ],
-      "title": "Egfr Stated"
+      "title": "Egfr Yazili"
     },
     "lab": {
       "items": {
@@ -249,7 +249,7 @@
       "title": "Lab",
       "type": "array"
     },
-    "culture": {
+    "kultur": {
       "anyOf": [
         {
           "items": {
@@ -261,30 +261,30 @@
           "type": "null"
         }
       ],
-      "title": "Culture"
+      "title": "Kultur"
     },
-    "diagnosis": {
+    "tani": {
       "items": {
         "type": "string"
       },
-      "title": "Diagnosis",
+      "title": "Tani",
       "type": "array"
     },
-    "diagnosis_icd10": {
+    "tani_icd10": {
       "items": {
         "type": "string"
       },
-      "title": "Diagnosis Icd10",
+      "title": "Tani Icd10",
       "type": "array"
     },
-    "drugs": {
+    "ilaclar": {
       "items": {
         "$ref": "#/$defs/DrugReading"
       },
-      "title": "Drugs",
+      "title": "Ilaclar",
       "type": "array"
     },
-    "physician_specialty": {
+    "hekim_brans": {
       "anyOf": [
         {
           "type": "string"
@@ -293,9 +293,9 @@
           "type": "null"
         }
       ],
-      "title": "Physician Specialty"
+      "title": "Hekim Brans"
     },
-    "prescription_date": {
+    "recete_tarihi": {
       "anyOf": [
         {
           "format": "date",
@@ -305,9 +305,9 @@
           "type": "null"
         }
       ],
-      "title": "Prescription Date"
+      "title": "Recete Tarihi"
     },
-    "pregnancy_weeks": {
+    "gebelik_hafta": {
       "anyOf": [
         {
           "type": "integer"
@@ -317,9 +317,9 @@
         }
       ],
       "default": null,
-      "title": "Pregnancy Weeks"
+      "title": "Gebelik Hafta"
     },
-    "renal_normal_stated": {
+    "bobrek_normal_yazili": {
       "anyOf": [
         {
           "type": "boolean"
@@ -329,25 +329,25 @@
         }
       ],
       "default": null,
-      "title": "Renal Normal Stated"
+      "title": "Bobrek Normal Yazili"
     }
   },
   "required": [
-    "age",
-    "sex",
-    "weight_kg",
-    "pregnancy",
-    "allergies",
-    "creatinine",
-    "creatinine_unit",
-    "egfr_stated",
+    "yas",
+    "cinsiyet",
+    "kilo_kg",
+    "gebelik",
+    "alerjiler",
+    "kreatinin",
+    "kreatinin_birim",
+    "egfr_yazili",
     "lab",
-    "culture",
-    "diagnosis",
-    "diagnosis_icd10",
-    "drugs",
-    "physician_specialty",
-    "prescription_date"
+    "kultur",
+    "tani",
+    "tani_icd10",
+    "ilaclar",
+    "hekim_brans",
+    "recete_tarihi"
   ],
   "title": "Reading",
   "type": "object"

@@ -1,21 +1,40 @@
-"""Etiketleyici ve eğitim hedefleri (Kart 1.8.e-f, K104).
+"""Etiketleyici ve eğitim hedefleri (Kart 1.8.e-f, K104, K106-K109, K113).
 
 Etiket yalnız araç + doğrulayıcıdan gelir (K30); burada karar mantığı yoktur. Hedefler
-yalnız modelin yazacağı kısımdır: 1. çağrı = altın okumanın JSON'u, 2. çağrı = <think> + etiket
-satırları. İstem şablonu Faz 5'indir (orchestrator/prompts/).
+yalnız modelin yazacağı kısımdır: 1. çağrı = altın okumanın Türkçe anahtarlı JSON'u,
+2. çağrı = <think> + etiket satırları. Modelin gördüğü her ad Türkçedir
+(`contracts/model_boundary.py`); `Finding.rule` ve `Finding.source` metni hedefe girmez,
+gerekçe cümleleri yapısal alanlardan Türkçe şablonla kurulur. İstem şablonu Faz 5'indir.
 """
 
+import re
 from dataclasses import dataclass
+from math import floor
 
-from rxlab.contracts.enums import DecisionLabel
+from rxlab.contracts.enums import CheckType, DecisionLabel, FindingAction
+from rxlab.contracts.kub import Band
+from rxlab.contracts.model_boundary import (
+    ACTION_TR,
+    CHECK_TR,
+    DECISION_LABEL_TR,
+    LAB_STATUS_TR,
+    LINE_ACTION,
+    LINE_LAB,
+    LINE_MISSING,
+    LINE_RATIONALE,
+    MISSING_FIELD_TR,
+)
+from rxlab.contracts.reading import Reading
 from rxlab.contracts.tool_output import Finding, Range, ToolOutput
 from rxlab.generator.note_generator import Case
 from rxlab.tools.rule_base import RuleBase
 from rxlab.tools.tool_output import run_checks
 from rxlab.verifier.verifier import Decision, decide
 
-# decision.regex.md: bulgu yoksa da [RATIONALE] boş olamaz
-_NO_FINDING_RATIONALE = "Kural tabanında bu reçete için bulgu yok."
+# decision.regex.md: [GEREKÇE] boş olamaz; yalnız sorunlu bulgular yazılır (K109)
+_NO_PROBLEM_RATIONALE = "sorun bulunmadı"
+_KUB_SECTION = re.compile(r"§4\.\d+")
+_RENAL_MEASURE_NAME = {"GFR": "eGFR", "CrCl": "CrCl"}
 
 
 @dataclass(frozen=True)
@@ -24,6 +43,7 @@ class LabeledCase:
     decision: Decision
     tool_output: ToolOutput
     think_target: str
+    rationale_target: str
 
 
 def _num(value: float) -> str:
@@ -37,31 +57,244 @@ def _range(r: Range) -> str:
     return f"{_num(r.lower)}-{_num(r.upper)}"
 
 
+def _approx(r: Range) -> str:
+    """Hesaplanan değer (eGFR, CrCl): "~" ile tam sayı ya da aralık (K108)."""
+    lower, upper = floor(r.lower + 0.5), floor(r.upper + 0.5)
+    return f"~{lower}" if lower == upper else f"~{lower}-{upper}"
+
+
+def _is_problematic(finding: Finding) -> bool:
+    return set(finding.action_set) != {FindingAction.NO_ISSUE}
+
+
 def _actions(finding: Finding) -> str:
-    return "/".join(a.value for a in finding.action_set)
+    return "/".join(ACTION_TR[a] for a in finding.action_set)
 
 
-def _finding_text(finding: Finding) -> str:
-    value = f" ({finding.value})" if finding.value else ""
-    return (
-        f"{finding.rule} [{finding.check.value}] {' + '.join(finding.drugs)}: "
-        f"{_actions(finding)}{value}; kaynak: {finding.source}"
+def _drugs(finding: Finding) -> str:
+    return " + ".join(finding.drugs)
+
+
+def _max_dose(
+    bands: list[Band], normal_max: float | None, measure: Range | None
+) -> float | None:
+    """Böbrek ölçü aralığıyla kesişen tek DOSE_LIMIT bandının azami dozu; belirsizse None."""
+    if not bands:
+        return normal_max
+    if measure is None:
+        return None
+    limits = [
+        b.max_mg_per_day
+        for b in bands
+        if b.action is FindingAction.DOSE_LIMIT
+        and (b.lower is None or b.lower <= measure.upper)
+        and (b.upper is None or measure.lower < b.upper)
+    ]
+    return limits[0] if len(limits) == 1 else None
+
+
+def _renal_measure(rule_measure, tool_output: ToolOutput) -> tuple[str, Range | None]:
+    renal = tool_output.renal
+    if rule_measure.value == "SCr":
+        r = renal.creatinine_mg_dl
+        return (f"kreatinin {_range(r)} mg/dL" if r else "kreatinin"), r
+    r = renal.egfr if rule_measure.value == "GFR" else renal.crcl
+    name = _RENAL_MEASURE_NAME[rule_measure.value]
+    return (f"{name} {_approx(r)}" if r else name), r
+
+
+# --- gerekçe cümleleri: kontrol türü başına Türkçe şablon -----------------------------
+
+
+def _renal(f: Finding, ctx) -> str:
+    drug = _drugs(f)
+    if f.action_set == [FindingAction.RULE_MISSING]:
+        return f"{drug} için KÜB kuralı bulunamadı"
+    rule = ctx.rule_base.kub_rule(f.drugs[0])
+    measure_text, measure = (
+        _renal_measure(rule.measure, ctx.tool_output) if rule.bands else (None, None)
     )
+    limit = _max_dose(rule.bands, rule.normal_max_mg_per_day, measure)
+    if limit is not None:
+        tail = f"{drug} en fazla {_num(limit)} mg/gün"
+    elif set(f.action_set) == {FindingAction.CONTRAINDICATED}:
+        tail = f"{drug} kullanılmamalı"
+    else:
+        tail = f"{drug} için böbrek kademesi"
+    return f"{measure_text}, {tail}" if measure_text else tail
 
 
-def _one_line(text: str) -> str:
-    return " ".join(text.split())
+def _lab(f: Finding, ctx) -> str:
+    # Why: Finding.value araçta "<kod> <değer> <birim>" biçiminde yazılır (rule_checks)
+    code, value, unit = re.fullmatch(r"(\S+) (\S+) (.+)", f.value).groups()
+    return f"{code} {_num(float(value))} {unit}, {_drugs(f)} için KÜB lab kuralı"
+
+
+def _pregnancy(f: Finding, ctx) -> str:
+    if FindingAction.CONTRAINDICATED in f.action_set:
+        return f"{_drugs(f)} gebelikte kullanılmamalı"
+    return f"{_drugs(f)} gebelikte izlem gerektirir"
+
+
+def _allergy(f: Finding, ctx) -> str:
+    allergen = re.match(r"alerji(?: metni tanınmadı)?: (.*?)(?: \(.*\))?$", f.rule)[1]
+    drug = _drugs(f)
+    if f.action_set == [FindingAction.RULE_MISSING]:
+        return f"{allergen} alerjisi ilaç sınıfıyla eşlenemedi, {drug} denetlenemedi"
+    if f.action_set == [FindingAction.WARN]:
+        return f"{allergen} alerjisi var, {drug} farklı etken ama çapraz reaksiyon olabilir"
+    return f"{allergen} alerjisi var, {drug} kullanılmamalı"
+
+
+def _interaction(f: Finding, ctx) -> str:
+    pair = " ile ".join(f.drugs)
+    if FindingAction.CONTRAINDICATED in f.action_set:
+        return f"{pair} birlikte kullanılmamalı"
+    return f"{pair} etkileşimi"
+
+
+def _duplicate(f: Finding, ctx) -> str:
+    return f"mükerrer tedavi, {_drugs(f)}"
+
+
+def _ek4d(f: Finding, ctx) -> str:
+    drug = _drugs(f)
+    if FindingAction.REGULATORY_MISMATCH in f.action_set:
+        if len(f.action_set) == 1:
+            return (
+                f"{drug} yazılı tanının düğümünde değil, katılım payı hastadan alınır"
+            )
+        return f"{drug} için katılım payı muafiyeti yazılı tanıya bağlı"
+    return f"{drug} için EK-4/D düğümü belirlenemedi"
+
+
+def _ek4e(f: Finding, ctx) -> str:
+    drug = _drugs(f)
+    if f.action_set == [FindingAction.REGULATORY_MISMATCH]:
+        return f"{drug} için reçeteyi yazan hekimin branşı koşulu sağlamıyor"
+    return f"{drug} için hekim branşı koşulu belirsiz"
+
+
+def _risk_score(f: Finding, ctx) -> str:
+    name, number = f.value.rsplit(" ", 1)
+    return f"{name} skoru {number}"
+
+
+def _antibiogram(f: Finding, ctx) -> str:
+    organism = f.rule.split(": ", 1)[0]
+    read_name = f.drugs[0]
+    identity = next(d for d in ctx.tool_output.drugs if d.read_name == read_name)
+    drug = identity.active_ingredient or read_name
+    if f.action_set == [FindingAction.RULE_MISSING]:
+        return f"{organism} için {drug} EUCAST'te değerlendirilemedi"
+    interpretation = next(
+        i
+        for i in ctx.tool_output.eucast_interpretations
+        if i.organism == organism and i.antibiotic == drug
+    )
+    if interpretation.source == "expected_resistance":
+        return f"{organism} için {drug} doğal dirençli"
+    if interpretation.source == "not_tested":
+        return f"{organism} için {drug} kültürde test edilmedi"
+    text = f"{organism} için {drug} kültür sonucu {interpretation.category}"
+    if interpretation.narrower_susceptible:
+        narrow = ", ".join(interpretation.narrower_susceptible)
+        text += f"; daha dar spektrumlu {narrow} duyarlı"
+    return text
+
+
+def _identity(f: Finding, ctx) -> str:
+    return f"{_drugs(f)} etken maddeye eşlenemedi"
+
+
+def _scope(f: Finding, ctx) -> str:
+    age = ctx.reading.age
+    if age is not None and age < 18:
+        return "hasta 18 yaşından küçük, çocuk hastalar kapsam dışı"
+    if f.missing_fields:
+        return "reçete tarihi yok, kural tablosunun geçerlilik süresi denetlenemedi"
+    return "reçete tarihi bir kural tablosunun geçerlilik süresinden sonra"
+
+
+_SENTENCE = {
+    CheckType.IDENTITY: _identity,
+    CheckType.RENAL: _renal,
+    CheckType.LAB: _lab,
+    CheckType.INTERACTION: _interaction,
+    CheckType.DUPLICATE_THERAPY: _duplicate,
+    CheckType.PREGNANCY: _pregnancy,
+    CheckType.ALLERGY: _allergy,
+    CheckType.EK4D: _ek4d,
+    CheckType.EK4E: _ek4e,
+    CheckType.RISK_SCORE: _risk_score,
+    CheckType.ANTIBIOGRAM: _antibiogram,
+    CheckType.SCOPE: _scope,
+}
+
+
+def _kub_source(finding: Finding) -> str:
+    section = _KUB_SECTION.search(finding.source)
+    return f"KÜB {section[0]}" if section else "KÜB"
+
+
+def _short_source(f: Finding) -> str:
+    """Kısa kaynak (K107, K113-3); dosya yolu, RG tarihi ve tam atıf hedefe girmez."""
+    match f.check:
+        case (
+            CheckType.RENAL
+            | CheckType.LAB
+            | CheckType.PREGNANCY
+            | CheckType.INTERACTION
+        ):
+            return _kub_source(f)
+        case CheckType.ALLERGY:
+            return _kub_source(f) if "KÜB" in f.source else "Alerji kaydı"
+        case CheckType.EK4D:
+            leaves = re.search(r"yaprak (.+)", f.rule)[1].split(", ")
+            return "SUT EK-4/D" + (f" {', '.join(leaves)}" if len(leaves) <= 2 else "")
+        case CheckType.EK4E:
+            return "SUT EK-4/E"
+        case CheckType.ANTIBIOGRAM:
+            return "EUCAST"
+        case CheckType.RISK_SCORE:
+            return "ESC 2024" if "ESC 2024" in f.source else "ESC 2020"
+        case CheckType.DUPLICATE_THERAPY:
+            return f"ATC {re.search(r'ATC (\S+)', f.rule)[1]}"
+        case CheckType.IDENTITY:
+            return "İlaç kimliği"
+        case CheckType.SCOPE:
+            return "Kapsam"
+
+
+@dataclass(frozen=True)
+class _Context:
+    reading: Reading
+    tool_output: ToolOutput
+    rule_base: RuleBase
+
+
+def _rationale(reading: Reading, tool_output: ToolOutput, rule_base: RuleBase) -> str:
+    ctx = _Context(reading, tool_output, rule_base)
+    items = [
+        f"{_short_source(f)}: {_SENTENCE[f.check](f, ctx)} ({_actions(f)})"
+        for f in tool_output.findings
+        if _is_problematic(f)
+    ]
+    return "; ".join(items) or _NO_PROBLEM_RATIONALE
 
 
 def _think(decision: Decision, tool_output: ToolOutput) -> str:
     parts = []
     renal = tool_output.renal
     values = [
-        f"{n} {_range(r)}" for n, r in (("eGFR", renal.egfr), ("CrCl", renal.crcl)) if r
+        f"{n} {_approx(r)}"
+        for n, r in (("eGFR", renal.egfr), ("CrCl", renal.crcl))
+        if r
     ]
     if values:
         parts.append(", ".join(values) + ".")
-    shown = {d for f in decision.determining_findings for d in f.drugs}
+    determining = [f for f in decision.determining_findings if _is_problematic(f)]
+    shown = {d for f in determining for d in f.drugs}
     doses = [
         f"{i.active_ingredient} {_range(i.daily_dose_mg)} mg/gün"
         for i in tool_output.drugs
@@ -69,30 +302,40 @@ def _think(decision: Decision, tool_output: ToolOutput) -> str:
     ]
     if doses:
         parts.append("Günlük doz: " + ", ".join(doses) + ".")
-    if decision.determining_findings:
+    if determining:
         parts.append(
             "Belirleyen bulgular: "
             + "; ".join(
-                f"{f.check.value} {' + '.join(f.drugs)} {_actions(f)}"
-                for f in decision.determining_findings
+                " ".join([CHECK_TR[f.check], *f.drugs, _actions(f)])
+                for f in determining
             )
             + "."
         )
     else:
-        parts.append("Bulgu yok.")
-    others = len(tool_output.findings) - len(decision.determining_findings)
+        parts.append("Sorunlu bulgu yok.")
+    others = sum(1 for f in tool_output.findings if _is_problematic(f)) - len(
+        determining
+    )
     if others:
         parts.append(f"Diğer {others} bulgu gerekçede.")
     if decision.missing:
-        parts.append("Eksik: " + ", ".join(decision.missing) + ".")
-    parts.append(f"Karar: {decision.label.value}.")
+        parts.append(
+            "Eksik: " + ", ".join(MISSING_FIELD_TR[m] for m in decision.missing) + "."
+        )
+    parts.append(f"Karar: {DECISION_LABEL_TR[decision.label]}.")
     return " ".join(parts)
 
 
 def label_case(case: Case, rule_base: RuleBase) -> LabeledCase:
     tool_output = run_checks(case.gold_reading, rule_base)
     decision = decide(tool_output.findings)
-    return LabeledCase(case, decision, tool_output, _think(decision, tool_output))
+    return LabeledCase(
+        case,
+        decision,
+        tool_output,
+        _think(decision, tool_output),
+        _rationale(case.gold_reading, tool_output, rule_base),
+    )
 
 
 def reading_target(case: Case) -> str:
@@ -101,23 +344,18 @@ def reading_target(case: Case) -> str:
 
 def decision_target(labeled: LabeledCase) -> str:
     """2. çağrı hedefi; parse_decision ile ayrışır, ayrışan etiket decision.label'dır."""
-    findings = labeled.tool_output.findings
-    rationale = (
-        "; ".join(_one_line(_finding_text(f)) for f in findings)
-        if findings
-        else _NO_FINDING_RATIONALE
-    )
     lines = [
         f"<think>{labeled.think_target}</think>",
-        f"[DECISION: {labeled.decision.label.value}]",
-        f"[RATIONALE: {rationale}]",
+        f"[{LINE_ACTION}: {DECISION_LABEL_TR[labeled.decision.label]}]",
+        f"[{LINE_RATIONALE}: {labeled.rationale_target}]",
     ]
     lab = "; ".join(
-        f"{f.test} {_num(f.value)} {f.unit} {f.status} (referans {_num(f.lower_limit)}-{_num(f.upper_limit)})"
+        f"{f.test} {_num(f.value)} {f.unit} ({LAB_STATUS_TR[f.status]})"
         for f in labeled.tool_output.lab_flags
     )
     if lab:
-        lines.append(f"[LAB: {lab}]")
+        lines.append(f"[{LINE_LAB}: {lab}]")
     if labeled.decision.label is DecisionLabel.ASK:
-        lines.append(f"[MISSING: {', '.join(labeled.decision.missing)}]")
+        missing = ", ".join(MISSING_FIELD_TR[m] for m in labeled.decision.missing)
+        lines.append(f"[{LINE_MISSING}: {missing}]")
     return "\n".join(lines)
