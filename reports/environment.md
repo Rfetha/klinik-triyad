@@ -13,3 +13,18 @@ Notlar:
 - Pilotun P3 GGUF'u (`~/code/kiyas_out`) artık yok ve Qwen resmî GGUF yayınlamıyor; ckpt0 bu yüzden yeniden dönüştürüldü (kullanıcı kararı 2026-11-12).
 - Dönüştürücünün transformers 4.57'si `qwen3_5` mimarisini tanımıyor, `config.json`'u doğrudan okuyarak devam ediyor. Doğrulama: 5 Türkçe tıbbi metinde llama-server `/tokenize` ile HF `tokenizer.json` token dizileri birebir aynı; sohbet şablonu `enable_thinking=false` iken boş `<think>\n\n</think>` ekliyor, `true` iken `<think>` açık bırakıyor (K53).
 - llama.cpp derlemesinde web arayüzü dosyaları indirilemedi ("UI: download dist.tar.gz.sha256 from b1 failed"). Tezde yalnız OpenAI uyumlu API kullanılır; arayüz gerekmez.
+
+## ML yığını (ÇK.4.a, K136)
+
+Sabitleme dosyaları: `pyproject.toml` + `uv.lock` (`uv sync`). Yerel ve Modal L40S aynı kilit dosyasını kullanır. Ortam dosyası tezle birlikte `uv.lock` olarak verilir (R7, P20).
+
+| Bileşen | Sürüm |
+|---|---|
+| torch | 2.14.0+cu130 (`download.pytorch.org/whl/cu130`; arch listesi sm_75..sm_120) |
+| torchvision / torchaudio | 0.29.0+cu130 / 2.11.0 (vLLM'in sabitlediği sürümler) |
+| transformers | 5.22.2 (vLLM'in `<5.21` kısıtı `override-dependencies` ile geçersiz kılındı) |
+| TRL / vLLM | 1.16.0 / 0.33.0 |
+| Python | 3.12 |
+| GPU / sürücü | RTX 5070 Ti Laptop (sm_120), 12 GB; sürücü 615.78 (WSL, KMD 617.14), CUDA UMD 13.4 |
+
+Duman testi: `uv run pytest -m slow tests/test_ml_environment.py` (2 geçti, 1 atlandı: `ckpt/` altında yalnız GGUF var, HF tokenizer yok). causal-conv1d (kaynaktan derleme, R7) bu kartta kurulmadı; SFT ısınması 1.4'te gerekirse eklenir.
