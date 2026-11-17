@@ -1,0 +1,82 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 4,
+    "note": "§4.2 s.3 'Ağır böbrek yetmezliği ... yeterli deneyim olmadığı için ... dikkatli olunmalıdır' → KDIGO [null,30); eylem fiili 'dikkatli' → WARN (K149-2); bölümde ölçü adı yok → GFR (D20)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "'Böbrek yetmezliği olan hastalarda doz ayarlaması gerekmez' (§4.2 s.3) derecesiz; NO_ISSUE bandı yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık erişkin 'maksimum' yok; endikasyona göre farklı: parenteral 'günde bir kez 20-40 mg' (reflü özofajiti 40 mg, semptomatik reflü / NSAİİ ülseri 20 mg), kanamalı ülserde 80 mg bolus + 72 saat 8 mg/saat (hesap gerektirir) → null (K140-2) (UÇ: 40 okunabilir). Şiddetli karaciğer yetmezliğinde GÖRH 'maksimum 20 mg doz aşılmamalıdır'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Ancak mutlaka gerekiyorsa gebe kadınlara bu ilacı verirken dikkatli olunmalıdır' → WARN (koşullu izin + dikkat, K131)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 maddesi s.4-5'e bölünüyor; alıntı s.4'teki kısımla sınırlı. 'Etkin maddeye' → esomeprazol (K140-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.7 'esomeprazol ve nelfinavirin birlikte uygulanması kontrendikedir' aynı CI."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 7,
+    "note": "'birlikte uygulanması önerilmez' (§4.4 s.6, §4.5 s.7) ana hüküm WARN. Ardından 'birlikte kullanılmasının zorunlu olduğu durumlarda ... atazanavir dozu 400 mg’a 100 mg ritonavir ile arttırılabilir ancak 20 mg esomeprazol dozu aşılmamalıdır' yasağın kaçış koşulundaki doz cümlesi; K156-3 ile eylemi değiştirmedi (UÇ: DOSE_LIMIT okunabilir)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.5 s.9 'Önlem olarak, klopidogrel ile birlikte kullanılmaması tavsiye edilmelidir' aynı WARN."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "PK verisi omeprazolle (sakinavir/ritonavir serum düzeyi %80-100 artış); eylemsiz PK → WARN (K140-6). Darunavir, amprenavir, lopinavir 'etkisi yoktur' yazılmadı; ritonavir rejimin parçası, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 12,
+    "note": "'Yüksek dozda metotreksat verildiğinde ... durdurulması düşünülebilir' doz koşullu, kaçışlı → WARN (K156-4); doz ayarı fiili değil (esomeprazolü geçici kesme)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "'gerekirse takrolimus dozu ayarlanmalıdır' koşullu doz ayarı ana yönergede → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Emilim artışı (s.8 'digoksin gibi ilaçların emilimi artabilir', biyoyararlanım %10) ve 'yaşlı hastalara yüksek dozlarda esomeprazol verildiğinde dikkatli olunmalıdır' → WARN. §4.4 hipomagnezemi 'PPI’ları digoksin gibi ilaçlar ya da hipomagnezemiye neden olabilecek ilaçlarla (örn. diüretikler) birlikte alan hastalar' hasta grubu listesi (K156-2), ayrıca yazılmadı."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 6,
+    "note": "'dozun azaltılması gerekebilir' → DOSE_LIMIT (K155-1). §4.4 s.6 'CYP2C19 ile metabolize olan ilaçlar ile etkileşim göz önüne alınmalıdır' eş ad, WARN; ağır eylemin cümlesindeki ad yazıldı (K157-2). Diazepam (§4.5 s.8 klirens %45 azalma, WARN) ve fenitoin (s.8 'plazma konsantrasyonlarının izlenmesi tavsiye edilmektedir', WARN) ayrı başlıklarda da geçiyor; ağır DOSE_LIMIT kaldı (K141-12)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Substrat olarak PK artışı (omeprazol verisi) WARN. İnhibitör olarak omeprazol EAA %280 artışı 'Bu durumların hiçbirinde esomeprazolün düzenli olarak doz ayarlaması gerekmemiştir' kapsamında, ayrı eylem yok."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Ad başlıktaki yazımla; alıntı başlık + cümle. St. John’s wort bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: sisaprid PK artışı ama 'QTc aralığında gözlenen hafif uzamanın ... artmadığı görülmüştür' (K142-14); amoksisilin, kinidin, naproksen, rofekoksib 'klinik olarak belirgin hiçbir etkisi olmadığı'; klaritromisin ve 'CYP2C19 ve CYP3A4’ün kombine bir inhibitörü' esomeprazol maruziyet artışı 'doz ayarlaması gerekmemiştir' (şiddetli karaciğer yetmezliğinde 'doz ayarlaması düşünülmelidir' hasta koşuluna bağlı, K156-2); kontraseptifler 'etkileşme beklenmemektedir'."
+  }
+]

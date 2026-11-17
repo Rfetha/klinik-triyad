@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.9 CrCl <30 'dikkatli bir şekilde dozlanmalı ve istenen etki için titre edilmelidir' → WARN [null,30). CrCl <10 cümlesi yalnız PK/YBÜ birikim bildirimi, eylem yok; bant olmadı. §4.4 s.10 'Kronik böbrek yetmezliği olan hastalar' yüksek risk listesinde derecesiz, bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Günlük doz yok: dozlar işlem başına toplam (bilinçli sedasyon 3,5-7,5 mg; '5 mg’ın üzerinde doz uygulanması genelde gerekmez'), mg/kg ve mg/kg/saat (anestezi, YBÜ) → null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.18 'gerekli görülmedikçe gebelik döneminde kesinlikle kullanılmamalıdır' → 'gerekmedikçe kullanılmamalıdır' WARN (K131); 'kesinlikle' koşulu kaldırmıyor. 'Sezaryen için kullanımından kaçınılması tercih edilir' de WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "MSS depresanları sınıfının yazımları tek partner (K156-6): 'MSS depresanlarla' (§4.4 s.13, kaçınılmalıdır), 'merkezi sinir sistemi (MSS) depresanları' (§4.5 s.17), 'MSS depresanı' (§4.4 s.11 myastenia cümlesi). Myastenia gravisli hastada 'MSS depresanı ve/veya kas gevşetici' cümlesi hasta koşuluna bağlı (K156-2), ayrıca yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 12,
+    "note": "Opioidler §4.5 s.18 'Eş zamanlı kullanımın dozu ve süresi sınırlandırılmalıdır' ve §4.4 s.13 'en düşük etkili doz kullanılmalı ve tedavi süresi mümkün oldukça kısa olmalıdır' → doz sınırlaması ana yönerge, DOSE_LIMIT (K155-1; gabapentin emsali). §4.5 s.17 'opiat türevleri' eş ad (K156-6), nota. §4.2 s.5 'Aynı anda narkotik kullanılıyorsa midazolam dozu azaltılmalıdır' §4.2'de (kılavuz çift bölümleri §4.3-4.5), ayrı partner yazılmadı; opioidler satırı kapsıyor."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "UÇ: CYP3A sınıf adı belgede birden çok yazımla geçiyor: 'CYP3A inhibitör ve uyarıcılarının' (§4.5 s.14, 'Doz ayarlamasının ... yapılması gereklidir' DOSE_LIMIT), 'CYP3A4 inhibitörleri veya indükleyicileri' (eylemsiz), 'bir CYP3A4 inhibitörüyle' (s.14-15 'dikkate alınmalıdır'), §4.4 s.12 'CYP3A4’ü inhibe eden veya indükleyen bileşikler ... dozunun ... ayarlanması gerekebilir', başlıklar 'CYP3A inhibe edici ilaçlar' / 'CYP3A uyarıcı ilaçlar'. Eksiltili 'CYP3A inhibitör' (K147-3) inhibitör sınıfı, 'CYP3A indükleyicisi' (s.15 'daha yüksek bir doz gerekebilir', DOSE_LIMIT) indükleyici sınıfı olarak yazıldı; 'güçlü CYP3A4 inhibitörleri' ayrı alt sınıf."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "UÇ: Ketokonazol s.15 iki yönerge: 'bir yoğun bakım ünitesinde veya klinik gözlem ... ortamda uygulanmalıdır' ve 'ilacın aralıklarla verilmesi ve doz ayarlaması yapılmasına dikkat edilmelidir'. Doz ayarı 'dikkat edilmelidir'in nesnesi; ana yönerge sayıldı → DOSE_LIMIT (K155-1). K156-3 ile ana fiil 'dikkat' okunursa WARN. Aynı karar 'diğer azol antifungal ilaçlar' ('Aynı öneri ... geçerli olabilir') ve HIV proteaz inhibitörleri ('tedavi koşulları ... ketokonazol ile beraber kullanımı bölümünde anlatılan gibi olmalıdır'; sakinavir, lopinavir, ritonavir sınıf örneği K140-3) satırlarını belirler."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Azol sınıfı başlığı 'Azole antifungaller:' ve 'azol antifungallerden' yazımları nota (K156-6); partner adı eylem cümlesindeki 'diğer azol antifungal ilaçlar'dan. Üyeler (vorikonazol, flukonazol, itrakonazol, posakonazol) yalnız PK → WARN (K140-6). Makrolid ve kalsiyum kanal blokörleri başlıkları eylemsiz, sınıf partneri yazılmadı; üyeler PK → WARN."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 0,
+    "note": "'H1-antihistaminikler' metinde satır sonunda bölünmüş ('H1-' / 'antihistaminikler'); alıntıda boşluk tek boşluğa indiğinden 'H1- antihistaminikler' görünür, ad birleşik yazıldı. Liste cümlesi 'Bunlara ... dahildir' fiilsiz, önceki 'artmış sedasyon ... sonuçlanması muhtemeldir' cümlesinin eylemini alır (K156-7) → WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: tikagrelor ('yalnızca küçük etkilere sahiptir', K142-14), St John’s wort (bitkisel, K35), valproik asit ('artış olması dışlanamaz ancak ... klinik önemi bilinmemektedir'; PK değişikliği bildirilmiyor), §4.2 dozlama cümleleri (narkotik, güçlü analjezikler 'analjezik ajan daha önce verilmelidir', 'Başka İ.V. veya inhalasyon ajanları ... ilk dozu ... azaltılabilir', antikolinerjik maddeler 'beraber de uygulanabilir'), §4.9 flumazenil/trisiklik antidepresanlar. 'Alkol ve ilaç bağımlılığı olan hastalar' hasta koşulu."
+  }
+]

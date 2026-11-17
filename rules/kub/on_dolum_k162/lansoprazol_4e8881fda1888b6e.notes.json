@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda doz ayarlanması gerekmez' derecesiz ifade; KDIGO bandı yazılmadı (K143 kapsam dışı, kural 1)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık genel maksimum yok; doz endikasyona göre farklı: çoğu endikasyonda günde 1 kez 30 mg, profilakside 15 mg, H. pylori'de günde 2 kez 30 mg, Zollinger-Ellison'da başlangıç 60 mg ve '180 mg’a kadar günlük dozlar kullanılmıştır'. Tek 'aşılmaması' ifadesi geriyatrik popülasyona özgü ('Klinik zorunluluk yoksa günlük 30 mg dozun aşılmaması gerekir', s.4) → null (P18 kural 9). Bkz. UÇ."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.10 'gebelik döneminde lansoprazol kullanımı önerilmemektedir' → WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'birlikte alınmamalıdır' koşulsuz → CI. §4.4/§4.5 'Atazanavir ve nelfinavir gibi ... HIV proteaz inhibitörleri ... önerilmez' (WARN) ve antiretroviral örneği; ağır eylem kalır (K141-12)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.3 'rilpivirin içeren ilaçlarla kontrendikedir'; partner etken adıyla yazıldı (belgede §4.5 'rilpivirin' olarak da geçiyor)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 (öncelikle yüksek doz) PK artışı + 'proton pompası inhibitörünün geçici olarak kesilmesi düşünülebilir' koşullu → WARN; §4.5 s.9 aynı içerik (PK)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "'Lansoprazolün HIV proteaz inhibitörleri ile birlikte uygulanması kaçınılmazsa, yakın klinik izleme önerilir'; §4.4 ve §4.5 aynı cümle, ilk geçen §4.4 yazıldı."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "§4.5 alt başlık + 'absorpsiyonunu engelleyebilir' PK cümlesi, eylem fiili yok → WARN (K140-6)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "'maruziyetin azalması, antiviral etkiyi azaltabilir' eylemsiz → WARN. 'Lansoprazol ile klinik olarak anlamlı etkileşimlere yol açmayan başka antiretroviral ilaçlar da vardır' cümlesi sınıfı daraltıyor; sınıf satırı yine de örnekli cümleden alındı."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 6,
+    "note": "'gerektiğinde digoksin dozu ayarlanmalıdır' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Cümle 'bu enzim tarafından metabolize edilen ve dar bir terapötik alanı olan ilaçlarla ... dikkatli olunmalıdır' (dar terapötik aralık niteleyici); sınıf adı ilk cümleden."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 6,
+    "note": "'doz azaltılması göz önünde bulundurulmalıdır' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "PK azalma, eylem fiili yok → WARN (K140-6). St John’s wort bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "'lansoprazol, bu ilaçların kullanımından en az 1 saat sonra alınmalıdır' zaman aralığı yönergesi → WARN (K156-4)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 s.9 'Klaritromisinin diğer ilaçlarla birlikte uygulanması ... kontrendikedir' klaritromisinin kendi etkileşimleri için genel uyarı (lansoprazol-klaritromisin H. pylori kombinasyonu §4.2'de önerilir), amoksisilin; P-gp (yalnız in vitro, K146 D19); NSAİ ('önemli klinik bir çalışma yoktur'); §4.4 s.6 hipomagnezemi 'PPI’ları digoksin gibi ilaçlar ya da hipomagnezemiye neden olabilecek ilaçlarla (örn.; diüretikler) birlikte alan hastalar' (uzun süre tedavi ile aynı hasta grubu listesi, K156-2; digoksin §4.5'ten DOSE_LIMIT); §4.4 s.6 NSAİ yüksek risk listesindeki kortikosteroidler/antikoagülanlar (risk faktörü, K141-10); CgA, sekretin stimülasyon testi ve THC idrar testi etkileşimleri (laboratuvar testi)."
+  }
+]

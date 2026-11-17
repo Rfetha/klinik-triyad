@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'Kreatin klirensi' (yazım belgede böyle) <20 mL/dakika/1,73 m2 ya da SAPD: 'günlük sefiksim dozu 1x200 mg olmalıdır' → DOSE_LIMIT 200. Diyaliz koşulu aynı cümlede; [null,20) içinde kaldı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Önemli derecede böbrek işlev bozukluğu olan hastalarda doz azaltılmalıdır' ve §4.4 s.3 'belirgin böbrek fonksiyon bozukluğu olan hastalarda dikkatle uygulanmalıdır' sözel derece KDIGO tablosunda yok ('önemli/belirgin'); sayısal bant (<20) dışında bant yazılmadı (K143 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Günlük önerilen doz 400 mg’dır' tek değer (yetişkin ve 12 yaş üstü) → 400 (K140-2); açık maksimum ifadesi yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'doktor tarafından gerekli görülmedikçe gebelikte kullanılmamalıdır' ve 'Gebe kadınlara verilirken tedbirli olunmalıdır' → WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 s.2 penisilin alerjisi olanlarda 'dikkatli olunmalıdır' §4.3 kontrendikasyonu değil; yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Belgedeki ifadeyle 'varfarin potasyum' (K142-16); örnek olarak verildi (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: idrar glukoz testi (Benedict/Fehling/bakır sülfat) ve direkt Coombs testi yalancı pozitifliği (laboratuvar testi etkileşimi, ilaç çifti değil); §4.4 psödomembranöz kolitte oral vankomisin tedavi önerisi."
+  }
+]

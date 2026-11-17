@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'ciddi karaciğer ve böbrek bozukluğunda kullanımı kontrendikedir' ve §4.3 'Ciddi böbrek veya karaciğer fonksiyon bozukluğu' sayısız sözel derece → K143/D21 'ciddi' [null,30) CONTRAINDICATED. Derecenin geçtiği bölümlerde ölçü adı yok → GFR (K146 D20). §4.4 'diyaliz hastalarında kullanımına ilişkin herhangi bir deneyim kazanılmamıştır' [null,30) içinde kalır; §4.2 'böbrek yetmezliğinde kullanıma ilişkin bilgiler sınırlıdır' derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık 'maksimum / aşmamalı' yok; titrasyon üst ucu 'günlük doz 1 mg- 2 mg- 3mg- 4 mg – 6mg’a kadar artırılabilir' (K140-2 aralık üst ucu) → 6. 'Günde 6 mg’dan daha yüksek dozlar sadece hastaların çok küçük kısmında etkilidir' 6 mg üstünü yasaklamıyor; olağan idame 1-4 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.6 'glimepirid gebeliğin tamamı boyunca kullanılmamalıdır' koşulsuz → CONTRAINDICATED; 'gebelik tespit edilirse, mümkün olan en kısa sürede insülin tedavisine geçilmelidir' aynı yönde (K156-11)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.5 artış ve azalma listeleri fiilsiz; başlık cümlesi 'kan glukozunu düşüren etkisinin artması / azalması ... aşağıdaki ilaçlarla alındığında oluşabilir' (etkisi artabilir/azalabilir) → WARN (K155-2, K156-7). 'İnsülin ve metformin gibi diğer oral antidiyabetikler' üç partner (K140-3). Doz/süre nitelikleri ('pentoksifilin (yüksek doz parenteral)', 'laksatifler (uzun süreli kullanım)', 'nikotinik asit (yüksek dozlarda)') eylemi değiştirmez, nota. 'östrojenler ve progestojenler' ile 'anabolik steroidler ve erkek seks hormonları' ayrı partner."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Rifampisin ve flukonazol CYP2C9 cümlesinde örnek (K140-3); rifampisin azalma listesinde, flukonazol artış listesinde de geçiyor, eylem aynı (WARN), tek satır (K141-12). Alıntıdaki 'Rifampisin' / 'Flukonazol' büyük harfli yazım."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "İlk cümlede eksiltili 'CYP2C9 indükleyicileri ... veya inhibitörleri'; tam ad 'CYP2C9 inhibitörlerinden' hemen sonraki cümlede geçtiğinden alıntı iki cümleyi kapsar."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Eş ad 'kumarin türevlerinin' (s.5 'Glimepiridle kumarin türevlerinin etkisi artabilir ya da azalabilir', WARN) nota; ilk geçen 'kumarin deriveleri' yazıldı, eylem aynı (K156-6)."
+  },
+  {
+    "field": "interactions[55]",
+    "rule_no": 0,
+    "note": "'Beta-blokörler' yazımı (sempatolitik cümlesi) aynı partner, nota (K156-6). 'sempatolitik ilaçlar' artış listesindeki 'sempatolitikler' ile eş ad (K156-6); guanetidin bu cümlede örnek (K140-3), eylemsiz PD bildirimi (adrenerjik belirtiler azalabilir) → WARN. Klonidin, rezerpin H2 cümlesinde de geçiyor, tek satır."
+  },
+  {
+    "field": "interactions[61]",
+    "rule_no": 0,
+    "note": "Kolesevelam 'glimepirid kolesevelamdan en az 4 saat önce uygulanmalıdır': zaman aralığıyla çözülen etkileşim, yasak değil → WARN (K156-4 'gerekirse 2 saat ara' emsali). 'Safra asidi bağlayan reçineler' başlık sınıfı + örnek ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.4 hipoglisemi risk faktörü listesi ('Alkol tüketimi, özellikle öğün atlama ile bir arada olan', 'Belirli diğer bazı ilaçlarla birlikte uygulama', K141-10; alkol §4.5 cümlesinden alındı, K156-1). §4.2 metformin/insülin kombine tedavi ve diğer oral antidiyabetiklerden geçiş cümleleri dozlama talimatı (§4.2), çift değil; insülin/metformin/oral antidiyabetikler §4.5 artış listesinden."
+  }
+]

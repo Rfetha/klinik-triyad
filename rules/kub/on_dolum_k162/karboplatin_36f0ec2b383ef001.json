@@ -1,0 +1,198 @@
+{
+  "active_ingredient": "karboplatin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 41,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 41,
+      "upper": 60,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Over karsinomu",
+    "Germ hücreli tümörler",
+    "Küçük hücreli akciğer kanseri",
+    "Diğer maligniteler: Küçük hücreli dışı akciğer kanseri, malign mezotelyoma, meme kanseri, baş-boyun kanserleri (larinks kanseri, nazofarinks kanseri), özofagus kanseri, mide kanseri, pankreas kanseri, mesane kanseri, yumuşak doku ve kemik sarkomları, lenfomalar, primeri bilinmeyen maligniteler, cildin invazif yassı hücreli kanserleri, beyin tümörleri, melanom, nöroblastom, myelom, Wilm’s tümörü, hepatoblastom"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "karboplatin",
+    "platin içeren bileşikler"
+  ],
+  "interactions": [
+    {
+      "partner": "miyelosüpresif maddeler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "Sarı humma aşısı",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "canlı aşı",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "oral antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fosfenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "aminoglikozid antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kıvrım diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [
+    "§4.2 s.2 tabloda 'Kreatinin Klerensi 16-40 mL/dak. → 200 mg/m2 IV' başlangıç dozu ile §4.3 s.3 'şiddetli böbrek yetmezliği (kreatinin klerensi <30 mL/dak) olan hastalarda' kontrendikasyonu [16,30) aralığında çelişiyor: ağır eylem CONTRAINDICATED [null,30) esas alındı, tablo satırı [30,41) WARN olarak kırpıldı; '≤15 mL/dak yeterli veri yok' da CI bandında kaldı.",
+    "§4.3 s.3 'Gebe kadınlarda' kontrendike ile §4.6 s.6 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) çelişiyor: en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+  ],
+  "field_sources": {
+    "measure": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Öncesinde mevcut olan şiddetli böbrek yetmezliği (kreatinin klerensi <30 mL/dak) olan hastalarda,"
+    },
+    "bands[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Öncesinde mevcut olan şiddetli böbrek yetmezliği (kreatinin klerensi <30 mL/dak) olan hastalarda,"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "16-40 mL/dak. 200 mg/m2 IV"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "41-59 mL/dak. 250 mg/m2 IV"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "− Over karsinomu, − Germ hücreli tümörler, − Küçük hücreli akciğer kanseri, − Diğer maligniteler:"
+    },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "CARBOPLATIN–KOÇAK aşağıdaki durumlarda kontrendikedir. − Karboplatin ve/veya platin içeren bileşiklere ve ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olan hastalarda, − Şiddetli miyelosüpresyonlu hastalarda, − Öncesinde mevcut olan şiddetli böbrek yetmezliği (kreatinin klerensi <30 mL/dak) olan hastalarda, − Gebe kadınlarda,"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Karboplatin ve/veya platin içeren bileşiklere ve ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olan hastalarda,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Karboplatin ve/veya platin içeren bileşiklere ve ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olan hastalarda,"
+    },
+    "interactions[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Diğer miyelosüpresif maddelerle kombinasyon halinde optimal karboplatin kullanımı seçilen rejim ve dozlam planına göre dozaj ayarlamaları gerektirmektedir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Eşzamanlı kullanım kontrendikasyonu: - Sarı humma aşısı: Ölümcül yaygın aşı hastalığı riski (Bkz. bölüm 4.3)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Karboplatin verilen hastalara canlı aşı uygulamasından kaçınılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Hastanın oral antikoagülanlar ile tedavisine kadar verildiğinde, hastalıklar sırasında koagülasyon eğilimindeki değişkenliğin fazla olması ve oral antikoagülan ve antikanser kemoterapi arasındaki etkileşim olasılığı, INR (Uluslararası Normalize Edilmiş Oran) izleme sıklığının artırılmasını gerektirir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Tavsiye edilmeyen eş zamanlı kullanım - Canlı atenüe aşılar (sarı humma haricinde): Sistemik, olasılıkla ölümcül hastalık riski. Bu risk, altta yatan hastalık nedeniyle immün sistemi baskılanmış hastalarda artmıştır. Bu durumda (poliomyelit) inaktif aşı kullanılır. - Fenitoin, fosfenitoin"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Tavsiye edilmeyen eş zamanlı kullanım - Canlı atenüe aşılar (sarı humma haricinde): Sistemik, olasılıkla ölümcül hastalık riski. Bu risk, altta yatan hastalık nedeniyle immün sistemi baskılanmış hastalarda artmıştır. Bu durumda (poliomyelit) inaktif aşı kullanılır. - Fenitoin, fosfenitoin"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Dikkat edilmesi gereken eşzamanlı kullanım - Siklosporin (ve ekstrapolasyon ile takrolimus ve sirolimus): Lenfoproliferasyon riski ile birlikte aşırı immünosüpresyon."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Dikkat edilmesi gereken eşzamanlı kullanım - Siklosporin (ve ekstrapolasyon ile takrolimus ve sirolimus): Lenfoproliferasyon riski ile birlikte aşırı immünosüpresyon."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Dikkat edilmesi gereken eşzamanlı kullanım - Siklosporin (ve ekstrapolasyon ile takrolimus ve sirolimus): Lenfoproliferasyon riski ile birlikte aşırı immünosüpresyon."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Karboplatin ile aminoglikozid antibiyotiklerin eşzamanlı kullanımı, özellikle böbrek yetmezliği olan hastalarda kümülatif nefrotoksisite ve kulak toksisitesi nedeniyle dikkate alınmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Karboplatin ile kıvrım diüretiklerinin eşzamanlı kullanımı, kümülatif nefrotoksisite ve kulak toksisitesi nedeniyle dikkate alınmalıdır."
+    }
+  }
+}

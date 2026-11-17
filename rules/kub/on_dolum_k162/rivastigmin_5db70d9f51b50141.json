@@ -1,0 +1,421 @@
+{
+  "active_ingredient": "rivastigmin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Alzheimer hastalığındaki hafif-orta şiddetteki demansın semptomatik tedavisi",
+    "Parkinson hastalığına eşlik eden hafif-orta şiddetteki demansın semptomatik tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "rivastigmin",
+    "karbamat türevleri"
+  ],
+  "interactions": [
+    {
+      "partner": "süksinilkolin tipi kas gevşetici ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "anestetik ajanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "diğer kolinomimetik ilaçlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "antikolinerjik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "oksibütinin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "tolterodin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "beta-blokörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "atenolol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "diğer bradikardi ajanları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sınıf III anti-aritmik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "kalsiyum kanalı antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "digitalis glikozidi",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "pilokarpin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "QT uzaması veya torsades de pointesi indükleyen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "fenotiyazinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "klorpromazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "levomepromazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "benzamidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sülpirid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sültopirid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "amisülpirid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "tiyapirid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "veralipirid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "pimozid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "haloperidol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "droperidol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sisapirid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sitalopram",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "difemanil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "eritromisin IV",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "halofantrin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "mizolastin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "metadon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "pentamidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "moksifloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafiften ortaya değişen derecede böbrek/karaciğer yetmezliği olan hastalarda doz ayarlaması gerekli değildir."
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafiften ortaya değişen derecede böbrek/karaciğer yetmezliği olan hastalarda doz ayarlaması gerekli değildir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Alzheimer hastalığındaki veya Parkinson hastalığına eşlik eden hafif-orta şiddetteki demansın semptomatik tedavisi."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "Rivastigmin, gerekli olmadıkça gebelik döneminde kesinlikle kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Rivastigmine, diğer karbamat türevlerine veya formülasyonda yer alan yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılık durumunda,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Rivastigmine, diğer karbamat türevlerine veya formülasyonda yer alan yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılık durumunda,"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bir kolinesteraz inhibitörü olması nedeniyle rivastigmin, anestezi sırasında süksinilkolin tipi kas gevşetici ilaçların etkilerini artırabilir. Anestetik ajanlar seçilirken dikkatli olunmalıdır. Gerektiği takdirde olası doz ayarlamaları veya tedavinin geçici olarak durdurulması düşünülebilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bir kolinesteraz inhibitörü olması nedeniyle rivastigmin, anestezi sırasında süksinilkolin tipi kas gevşetici ilaçların etkilerini artırabilir. Anestetik ajanlar seçilirken dikkatli olunmalıdır. Gerektiği takdirde olası doz ayarlamaları veya tedavinin geçici olarak durdurulması düşünülebilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Rivastigmin, farmakodinamik ve olası aditif etkileri göz önünde tutularak, diğer kolinomimetik ilaçlarla birlikte kullanılmamalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Rivastigmin antikolinerjik ilaçların aktivitesini olumsuz etkileyebilir (örn. oksibütinin, tolterodin)."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Rivastigmin antikolinerjik ilaçların aktivitesini olumsuz etkileyebilir (örn. oksibütinin, tolterodin)."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Rivastigmin antikolinerjik ilaçların aktivitesini olumsuz etkileyebilir (örn. oksibütinin, tolterodin)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Çeşitli beta-blokörlerin (atenolol dahil) rivastigmin ile kombine kullanımı sırasında bradikardiye (senkopa neden olabilir) yol açan aditif etkiler bildirilmiştir. Kardiyovasküler beta-blokörlerin daha büyük bir risk oluşturmaları beklenmektedir; fakat diğer beta-blokörleri kullanan hastalardan da alınan raporlar bulunmaktadır. Dolayısıyla, rivastigmin beta-blokörlerle ve aynı zamanda diğer bradikardi ajanlarıyla (örn., sınıf III anti-aritmik ajanlar, kalsiyum kanalı antagonistleri, digitalis glikozidi, pilokarpin) kombine edildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Çeşitli beta-blokörlerin (atenolol dahil) rivastigmin ile kombine kullanımı sırasında bradikardiye (senkopa neden olabilir) yol açan aditif etkiler bildirilmiştir. Kardiyovasküler beta-blokörlerin daha büyük bir risk oluşturmaları beklenmektedir; fakat diğer beta-blokörleri kullanan hastalardan da alınan raporlar bulunmaktadır. Dolayısıyla, rivastigmin beta-blokörlerle ve aynı zamanda diğer bradikardi ajanlarıyla (örn., sınıf III anti-aritmik ajanlar, kalsiyum kanalı antagonistleri, digitalis glikozidi, pilokarpin) kombine edildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Çeşitli beta-blokörlerin (atenolol dahil) rivastigmin ile kombine kullanımı sırasında bradikardiye (senkopa neden olabilir) yol açan aditif etkiler bildirilmiştir. Kardiyovasküler beta-blokörlerin daha büyük bir risk oluşturmaları beklenmektedir; fakat diğer beta-blokörleri kullanan hastalardan da alınan raporlar bulunmaktadır. Dolayısıyla, rivastigmin beta-blokörlerle ve aynı zamanda diğer bradikardi ajanlarıyla (örn., sınıf III anti-aritmik ajanlar, kalsiyum kanalı antagonistleri, digitalis glikozidi, pilokarpin) kombine edildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Çeşitli beta-blokörlerin (atenolol dahil) rivastigmin ile kombine kullanımı sırasında bradikardiye (senkopa neden olabilir) yol açan aditif etkiler bildirilmiştir. Kardiyovasküler beta-blokörlerin daha büyük bir risk oluşturmaları beklenmektedir; fakat diğer beta-blokörleri kullanan hastalardan da alınan raporlar bulunmaktadır. Dolayısıyla, rivastigmin beta-blokörlerle ve aynı zamanda diğer bradikardi ajanlarıyla (örn., sınıf III anti-aritmik ajanlar, kalsiyum kanalı antagonistleri, digitalis glikozidi, pilokarpin) kombine edildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Çeşitli beta-blokörlerin (atenolol dahil) rivastigmin ile kombine kullanımı sırasında bradikardiye (senkopa neden olabilir) yol açan aditif etkiler bildirilmiştir. Kardiyovasküler beta-blokörlerin daha büyük bir risk oluşturmaları beklenmektedir; fakat diğer beta-blokörleri kullanan hastalardan da alınan raporlar bulunmaktadır. Dolayısıyla, rivastigmin beta-blokörlerle ve aynı zamanda diğer bradikardi ajanlarıyla (örn., sınıf III anti-aritmik ajanlar, kalsiyum kanalı antagonistleri, digitalis glikozidi, pilokarpin) kombine edildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Çeşitli beta-blokörlerin (atenolol dahil) rivastigmin ile kombine kullanımı sırasında bradikardiye (senkopa neden olabilir) yol açan aditif etkiler bildirilmiştir. Kardiyovasküler beta-blokörlerin daha büyük bir risk oluşturmaları beklenmektedir; fakat diğer beta-blokörleri kullanan hastalardan da alınan raporlar bulunmaktadır. Dolayısıyla, rivastigmin beta-blokörlerle ve aynı zamanda diğer bradikardi ajanlarıyla (örn., sınıf III anti-aritmik ajanlar, kalsiyum kanalı antagonistleri, digitalis glikozidi, pilokarpin) kombine edildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Çeşitli beta-blokörlerin (atenolol dahil) rivastigmin ile kombine kullanımı sırasında bradikardiye (senkopa neden olabilir) yol açan aditif etkiler bildirilmiştir. Kardiyovasküler beta-blokörlerin daha büyük bir risk oluşturmaları beklenmektedir; fakat diğer beta-blokörleri kullanan hastalardan da alınan raporlar bulunmaktadır. Dolayısıyla, rivastigmin beta-blokörlerle ve aynı zamanda diğer bradikardi ajanlarıyla (örn., sınıf III anti-aritmik ajanlar, kalsiyum kanalı antagonistleri, digitalis glikozidi, pilokarpin) kombine edildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bradikardi, torsades de pointes oluşumunda bir risk faktörü oluşturduğundan, rivastigminin antipsikotikler, yani bazı fenotiyazinler (klorpromazin, levomepromazin), benzamidler (sülpirid, sültopirid, amisülpirid, tiyapirid, veralipirid), pimozid, haloperidol, droperidol, sisapirid, sitalopram, difemanil, eritromisin IV, halofantrin, mizolastin, metadon, pentamidin ve moksifloksasin gibi QT uzaması veya torsades de pointesi indükleyen tıbbi ürünlerle eşzamanlı kullanımında dikkatli olunmalıdır. Klinik takip (EKG) gerekli olabilir."
+    }
+  }
+}

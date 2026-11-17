@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Ciddi renal fonksiyon bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 ml/ dak.) ... eliminasyon kinetiği ... etkilenmekte' eylemsiz PK cümlesi; eylem 'Böbrek yetmezliğinde doz aralığı, genel ampisilin uygulamasında olduğu gibi, uzatılır.' derecesiz ve mg'sız. Bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "§4.2 s.1 'tavsiye edilen toplam günlük doz her 12 saatte bir alınan 375 - 750 mg'dır' çelişik: 'toplam günlük' 750 mg mı, doz başına 375-750 mg (günde 2 kez, 1500 mg) mı belirsiz; çocukta '(her 12 saatte 375-750 mg)'. Hesap gerektirebilir -> null (K140-2). UÇ."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.5 'kaçınılması tercih edilmelidir' (K133 kaçınılmalı -> WARN) ve 'sadece potansiyel yarar, potansiyel riskten fazla ise gebelik esnasında kullanılmalıdır' (koşullu izin -> WARN). Kategori B."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Sultimisiline' yazım hatası; belgede doğrusu 'sultamisilin' geçiyor -> 'sultamisilin' (K158 ilkesi). 'diğer penisilinlere' -> 'penisilinler'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Allopurinol: PK değişikliği yok, advers olay (deri döküntüsü) artışı -> WARN (K156-5)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Bakteriostatik ilaçlar: 'birlikte tedaviden kaçınmak en iyisidir' -> WARN (K133). Parantezdeki örnekler ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Başlık adı 'Östrojen içeren Oral Kontraseptifler' alındı; metindeki 'oral kontraseptifler' eş ad, nota (K156-6). Eylem 'alternatif veya ilave bir kontraseptif yöntem seçeneği sağlanmalıdır' -> WARN. §4.6 s.5 aynı içerik."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 6,
+    "note": "Metotreksat: 'Hastalar yakından izlenmelidir. Kalsiyum folinat dozunun artırılması ... gerekebilir.' Doz artışı fiili K155-1 gereği DOSE_LIMIT; ancak doz değişikliği çiftin iki ilacına değil, üçüncü ilaca (kalsiyum folinat kurtarma) ait. UÇ: WARN (izlem ana yönerge) de savunulabilir."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "NSAİİ: eylemsiz PK ('eliminasyonunu uzatabilir') -> WARN (K140-6); başlık sınıfı ve örnekler ayrı partner."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Probenesid: eylemsiz PK + toksisite riski artışı -> WARN (K140-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: laboratuvar test etkileşimleri (Benedict, Fehling, Clinitest; östriol düşüşü). §4.4 s.2-3 sefalosporin çapraz aşırı duyarlılık hasta öyküsü (§4.3'te sayılmıyor)."
+  }
+]

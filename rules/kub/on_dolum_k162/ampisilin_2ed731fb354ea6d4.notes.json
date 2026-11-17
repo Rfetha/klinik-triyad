@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 azaltım oranla veriliyor ('normal doz 2/3 oranında azaltılmalı' CrCl 20-30; '1/3 oranında azaltılmalıdır' CrCl <20); günlük mg belgede yok, 'ciddi böbrek yetmezliği olan hastalarda 8 saatte 1 g ampisilin dozu aşılmamalıdır' günlük toplam için hesap gerektirir (K24) → iki bant DOSE_LIMIT yerine WARN. 'Kreatinin klerensi 30 mL/dk’dan fazla ... doz ayarlaması gerekli değildir' açık ifade → NO_ISSUE [31,null) (K140-7 '>30' → 31; komşu '20-30' → [20,31)). Başlık cümlesi '30 mL/dk veya daha az glomerüler filtrasyon hızındaki' GFR diyor, kademeler kreatinin klerensiyle; measure CrCl."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günlük doz 6 g’a kadar yükseltilebilir' → 6000 mg (g→mg birim okuması, metformin emsali). Çocukta 'maks. 1 g' doz başına."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.4 'Gebe kadınlara verilirken tedbirli olunmalıdır' → 'dikkatli' eşdeğeri WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Etken madde ... aşırı duyarlı kişilerde' → ampisilin (K140-1). 'Beta-laktam grubu (penisilinler, sefalosporinler vb.) antibiyotiklere' sınıf ve parantez içi alt sınıflar ayrı öğe; sınıf adı parantez dışı sözcükler birleştirilerek yazıldı. 'Ampisiline bağlı sarılık/karaciğer bozukluğu öyküsü' aşırı duyarlılık değil, yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 6,
+    "note": "§4.4 s.3 'oral antikoagülanların dozunda ayarlama yapılması gerekebilir' → DOSE_LIMIT (K155-1); 'antikoagülanlar' sınıfı aynı pasajda 'uygun izleme yapılmalıdır' ve §4.5 'etkilerini arttırabilir' → WARN; 'Kumarin çeşidi antikoagülanlar' §4.5 ayrı alt sınıf (K141-12)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 11,
+    "note": "UÇ: Aminoglikozitler §4.5 'in vitro inaktivasyon gözlendiği için bir arada kullanılmamalıdır': koşulsuz 'kullanılmamalıdır' → CONTRAINDICATED (K131) yazıldı. Gerekçe in vitro geçimsizlik (aynı enjektör/infüzyonda karıştırma okunabilir); K146 D19 (yalnız in vitro) ya da K147-1 emsali (konestat 'aynı anda uygulanmamalıdır' → WARN) uygulanırsa WARN ya da silinir. Ampisilin + aminoglikozit klinik kombinasyonunu engelleyeceği için yazara."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 bakteriyostatik antibiyotikler (kloramfenikol, eritromisin, sülfonamid, tetrasiklinler) 'in vitro gösterilmiş olmakla beraber klinik açıdan geçerliliği iyi dökümante edilmemiştir' (K146 D19). §4.4 s.4 'Bu durumda anti-peristaltik ilaçlar kontrendikedir' antibiyotikle ilişkili kolit koşuluna bağlı (K156-2). Laboratuvar testi etkileşimi (Clinitest, Benedict, Fehling) ilaç değil. §4.6 'östrojen içeren oral kontraseptifler' oral kontraseptifler satırında."
+  }
+]

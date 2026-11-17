@@ -1,0 +1,167 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Sayısal böbrek eşiği yok: §4.2 s.4-5 'eGFR, birden fazla ölçümde başlangıç değerinin %25'inin altına düşerse, CYLORİN dozu %25 ile %50 oranında azaltılmalıdır ... bir ay içerisinde başarılı olmazsa ... kesilmelidir' başlangıca göre göreli düşüş (mutlak mL/dk değil) ve ilaca bağlı nefrotoksisite yönetimi (P18 kural 3); bant yazılmadı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.8 'Nefrotik sendromlu hastalar hariç olmak üzere böbrek fonksiyonu bozulmuş olan hastalar siklosporin almamalıdır' (transplantasyon dışı endikasyonlar) ve §4.4 s.14 'Renal fonksiyon yetmezliği olan hastalarda ... siklosporin uygulanmamalıdır' derecesiz ve endikasyon koşullu; KDIGO bandı yok (K143 kapsam dışı). Nefrotik sendromda başlangıç 2,5 mg/kg/gün mg/kg. 'Siklosporinin renal eliminasyonu minimal düzeydedir'."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Bütün dozlar mg/kg (ör. transplantasyon dışı 'toplam günlük doz 5 mg/kg’ı aşmamalıdır', nefrotik sendromda erişkin 5 / çocuk 6 mg/kg/gün, üveitte 7 mg/kg) → null (P18 kural 8)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Bilirubin, potasyum, magnezyum, ürik asit ve lipid izlemi öneriliyor ama sayısal eşik yok; LabRule yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.22 'yarar ... riskten daha fazla olmadıkça gebelik sırasında kullanılmamalıdır' K131 koşullu izin → WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "§4.3 'P-gp veya OATP substratları olan ilaçlarla ve yüksek plazma konsantrasyonları ciddi ve/veya yaşamı tehdit edici olaylarla ilişkilendirilen bosentan, dabigatran eteksilat ve aliskiren gibi ilaçlarla kombinasyon' kontrendike: örnekler ayrı partner CI (K140-3). Sınıf ifadesi ('... substratları olan ilaçlar') yüksek konsantrasyon koşuluyla daraltılmış ve isim öbeği değil; sınıf partneri yazılmadı. §4.5 s.20-21'de üçü de 'önerilmemektedir' (WARN); ağır eylem CI kalır (K141-12). Bosentan ayrıca s.18 azaltan ilaçlar listesinde."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.10 'birlikte multipl immünosupresan (siklosporin dahil) içeren tedavi şekli dikkatle uygulanmalıdır' → WARN; ad belgedeki tekil biçimle. §4.2'de 'diğer immünosupresanlarla birlikte verildiğinde ... daha düşük dozlar verilebilir' (§4.2, izin veren)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "§4.5 s.21 'ACE inhibitörleri' eş ad (K156-6); eylem eşit WARN, ilk geçen ad."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "§4.4 s.13 ve §4.5 s.21 'kaçınılmalıdır' → WARN (K133)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "§4.4 s.13 'kaçınılmalıdır' ve §4.5 s.19 'sakınmak gerekir' → WARN."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 6,
+    "note": "'statinler' eş ad. §4.4 s.13 'statinlerin dozajı düşürülmelidir' ve §4.5 s.20 'gerektiğinde doz azaltılmalı veya ilacın alımı kesilmelidir' → DOSE_LIMIT (K155-1). Tablo 1 statinleri s.20 'söz konusu statinlerin dozajı ... azaltılmalıdır' cümlesinin işaret ettiği fiilsiz liste → DOSE_LIMIT (K156-7); alıntı cümle + tablo. Miyopati/rabdomiyoliz durumunda geçici durdurma hasta koşullu."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "§4.4 s.13 'kombinasyonundan kaçınılmalıdır' + 'dikkatle, en az 3 saat aralıkla verilmelidir' ve §4.5 s.20 'dikkatli olunmalıdır' → WARN."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "§4.4 s.16 (atopik dermatitte) 'birlikte kullanımından kaçınılmalıdır veya eğer başka seçenek yoksa ... yakından izlenmesi önerilir' WARN; §4.5 s.18 'Eritromisin ... 4-7 kat artırabilir' PK. Eş yazım (büyük harf) tek partner, ilk geçen (K156-6)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "§4.5 s.17 'Tüm CYP3A4 ve/veya P-gp indükleyicilerinin siklosporin düzeylerini azaltması beklenir' PK → WARN (K140-6). s.18 örnek listesi (Barbitüratlar ... terbinafin) fiilsiz, önceki cümlenin (s.17) eylemini alır (K156-7); alıntı sayfa sınırı nedeniyle yalnız liste. 'Siklosporin düzeylerini artıran etkileşimler' altındaki 'Tüm CYP3A4 ve/veya P-gp indükleyicileri siklosporin düzeylerininde artışa yol açabilir' metin hatası (inhibitör olmalı) ayrı partner yazılmadı. Hypericum perforatum (§4.3 kontrendike) bitkisel, K35 gereği yazılmadı."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 0,
+    "note": "Listede 'sulfadimidin i.v'; yol niteleyici partner adına eklenmedi."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 0,
+    "note": "Belgede 'tiklodipin' yazımı (muhtemelen tiklopidin); doğru yazım belgede geçmiyor → aynen kaldı (K158)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 6,
+    "note": "'siklosporin dozlarının 3 ila 5 kat artırılması gerekebilir' → DOSE_LIMIT (K155-1, artış). Ayrıca azaltan listede."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 6,
+    "note": "'siklosporin dozunda %50’lik artış veya intravenöz uygulamaya geçiş gerekli olabilir' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.17 'Siklosporinin biyoyararlanımını azalttığı ya da artırdığı bilinen tıbbi ürünler: Transplant hastalarında ... siklosporin dozajında ayarlama yapılması gerekmektedir' üst başlığı, K155-2 gereği bir sonraki başlıkta ('Siklosporin düzeylerini azaltan etkileşimler') bitiyor sayıldı; listelerin üyeleri kendi cümlelerinden (PK → WARN) eylem aldı. Üst başlık kapsamı listeleri de kapsıyorsa üyeler DOSE_LIMIT olur. Bkz. UÇ."
+  },
+  {
+    "field": "interactions[79]",
+    "rule_no": 6,
+    "note": "Artıran listede (WARN) ve s.20 'gerektiğinde doz azaltılmalı veya ilacın alımı kesilmelidir' (DOSE_LIMIT, K155-1); ağır eylem DOSE_LIMIT. Digoksin aynı cümle."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "Listede 'metilprednizolon (yüksek doz)'; doz niteleyici partner adına eklenmedi."
+  },
+  {
+    "field": "interactions[58]",
+    "rule_no": 6,
+    "note": "'dikkatle uygulanmalı ve yan etkiler yakından izlenmelidir' + ana yönerge cümlesi 'Transplant alıcılarında ... gerekirse siklosporin dozunu ayarlayın' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[59]",
+    "rule_no": 0,
+    "note": "Nefrotoksik sinerji listesi 'siklosporinle birlikte kullanırken dikkat edilmelidir' → WARN. Sonraki paragraf 'Eğer renal fonksiyonda anlamlı bir bozulma ortaya çıkarsa birlikte uygulanan ilacın dozu azaltılmalı veya alternatif bir tedavi uygulanmalıdır' genel ('Başka ilaçlarla') ve koşullu; listeye bağlanmadı (K156-3)."
+  },
+  {
+    "field": "interactions[65]",
+    "rule_no": 0,
+    "note": "Metin 'trimetoprim (+ sulfametoksazol)'; sulfametoksazol ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[69]",
+    "rule_no": 0,
+    "note": "§4.4 s.15 (RA) 'non-steroid antiinflamatuvar bir ilaçla birlikte tedaviye başlandığında ... daha sık ölçüm yapılmalıdır' ve §4.2 'non-steroid antiinflamatuar ilaçlarla (NSAİİ) kombine edilebilir' eş adlar; WARN, eylemli §4.5 adı yazıldı. Diklofenak s.20-21 biyoyararlanım artışı + renal yetersizlik de WARN. 'Düşük ilk-geçiş etkisine sahip NSAİİ’ler (örn.: asetil salisilik asit) ... biyoyararlanımda artış beklenmez' yazılmadı."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "§4.4 s.15 'özel dikkat sarf edilmelidir' ve §4.5 s.19 nefrotoksik liste; WARN. §4.2 RA'da metotreksatla kombinasyon izinli."
+  },
+  {
+    "field": "interactions[77]",
+    "rule_no": 6,
+    "note": "HCV doğrudan etkili antiviral tedavisi; etki dolaylı (karaciğer fonksiyonu değişimi) ama 'siklosporinde olası doz ayarlaması gereklidir' → DOSE_LIMIT (K155-1). Partner adı 'DAA tedavisi' belgedeki ifade; sınıf tablosu çözmeli."
+  },
+  {
+    "field": "interactions[82]",
+    "rule_no": 0,
+    "note": "PK değil, gingival hiperplazi oranı artışı → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[83]",
+    "rule_no": 0,
+    "note": "s.21 serum kreatinin yükselmesi ve everolimus/sirolimus kan düzeylerinin artması → WARN (PK, K140-6). 'siklosporin dozunun azaltılmasıyla, sıklıkla geri dönüşümlüdür' betimleme, yönerge değil (K156-3)."
+  },
+  {
+    "field": "interactions[87]",
+    "rule_no": 0,
+    "note": "'çok yüksek dozlarda siklosporinin bir arada uygulandığı onkoloji hastalarında' maruziyet artışı; PK → WARN."
+  },
+  {
+    "field": "interactions[91]",
+    "rule_no": 0,
+    "note": "Mikofenolik asit maruziyeti %20-50 azalabilir (s.21-22), 'bu bilgi dikkate alınmalıdır' → WARN; alıntı sayfa sınırında kesildi (s.21)."
+  },
+  {
+    "field": "interactions[93]",
+    "rule_no": 6,
+    "note": "Eltrombopag maruziyeti azalıyor; 'eltrombopag dozunun arttırılması gerekebilir' → DOSE_LIMIT (K155-1, artış)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.13 'CYP3A4 ve/veya P-gp inhibisyonu ya da indüksiyonu yoluyla siklosporin plazma konsantrasyonlarını önemli oranda artıran ya da azaltan ilaçlar', 'Siklosporin düzeylerini artıran etkin maddeler ya da nefrotoksik sinerji gösteren maddeler', 'bu enzim ve/veya taşıyıcının substratları olan ... maddeler' (isim öbeği olmayan üst sınıf tanımları; üyeler ayrı yazıldı); İsradipin ('tercih edilmelidir', öneri); §4.4 s.11 'hepatotoksik potansiyeli olan, eşzamanlı kullanılan ilaçlar' (komplike edici faktör listesi, K141-10); UVB/PUVA fotokemoterapisi (ilaç-ilaç çifti değil); greyfurt (gıda, K35); Hypericum perforatum / sarı kantaron (bitkisel, K35; §4.3 kontrendike); etanol yardımcı maddesi (etkileşim değil); s.21 'Düşük ilk-geçiş etkisine sahip NSAİİ’ler (örn.: asetil salisilik asit)' artış beklenmez."
+  }
+]

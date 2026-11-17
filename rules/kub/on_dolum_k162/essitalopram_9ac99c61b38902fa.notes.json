@@ -1,0 +1,112 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 'Böbrek işlevi ciddi olarak azalmış (CLCR < 30 ml / dakika) hastalarda dikkatli olunmalıdır' -> [null,30) WARN, ölçü CLCR -> CrCl."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 1,
+    "note": "'Hafif veya orta dereceli böbrek işlev bozukluğu olanlarda doz ayarlaması gerekmez' sözel hafif+orta -> [30,90) NO_ISSUE (K143 §5 birleşik aralık); ölçü kayıttaki sayısal bandın ölçüsü (CrCl)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'65 yaş altındaki erişkinlerde maksimum doz 20 mg/gün' -> 20 (tüm endikasyonlarda 'günde maksimum 20 mg'). 65 yaş üstü 'maksimum dozu 10 mg/gün'; karaciğer yetmezliği ve CYP2C19 zayıf metabolize edicilerde 10 mg'a kadar."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'kesinlikle gerekli değilse ve risk/yarar oranı dikkatle değerlendirilmeden hamilelerde kullanılmamalıdır' -> koşullu izin WARN (K131/K133). Kategori C."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 ilk ad; §4.5 'Irreversibl non-selektif MAOI’ler' / 'non-selektif irreversibl MAOI’ler ile beraber kullanımı kontrendikedir' eş ad (K156-6). Zaman penceresi: MAOI kesildikten 14 gün sonra başlanabilir; MAOI'den en az 7 gün önce essitalopram kesilmeli (K157-1, CONTRAINDICATED kalır)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.3 koşulsuz 'kontrendikedir' (moklobemid, linezolid). §4.5'te kaçış cümlesi var: moklobemid 'Eğer bu kombinasyon gerekli ise, tedaviye önerilen en küçük dozla başlanması ve mutlaka klinik izlem yapılması önerilir', linezolid 'verilmemelidir. Eğer bu kombinasyon gerekli ise, yakın klinik takip ile minimum dozda verilmelidir'. Ağır hüküm (§4.3) yazıldı; K157-1 kaçış okumasıyla WARN olabilir. UÇ olarak işaretlendi. 'reversibl non-selektif MAO-inhibitörü' linezolidin niteliği, ayrı sınıf partneri yazılmadı."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.3 ilk ad; §4.5 s.11 'QT aralığını uzatan tıbbi ürünler' / 'QT aralığını uzatan diğer tıbbi ürünler' eş ad (K156-6). §4.5 listesindeki sınıflar ve 'ör:' adları ayrı CONTRAINDICATED partner (K140-3, K142-13)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "K158: QT listesindeki 'fentiyazin türevleri' yazım hatası; doğru yazım 'fenotiyazinler' belgede (§4.4 s.7, §4.5 s.11 nöbet listesi) geçiyor -> partner 'fenotiyazinler', alıntı değişmedi. Nöbet listesindeki 'fenotiyazinler' (WARN) aynı partner, ağır CONTRAINDICATED kaldı (K156-6)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "QT listesi 'antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol)' koşulsuz CONTRAINDICATED. Eş adlar nota (K156-6): nöbet listesindeki 'nöroleptikler (fenotiyazinler, tiyoksantenler, butirofenonlar)' (WARN) ve CYP2D6 'risperidon, tiyoridazin ve haloperidol gibi antipsikotikler' (DOSE_LIMIT). Haloperidol de CONTRAINDICATED (QT listesi). Tiyoksantenler, butirofenonlar nöbet listesinden WARN."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "QT listesi CONTRAINDICATED; nöbet listesindeki 'trisiklikler' (WARN) eş ad, nota. 'antidepresanlar' ayrı (daha geniş) sınıf: nöbet listesi WARN, CYP2D6 'desipramin, klomipramin ve nortriptilin gibi antidepresanlar ... Doz ayarlaması gerekebilir' DOSE_LIMIT -> ağır olan DOSE_LIMIT yazıldı (alıntı CYP2D6 cümlesi)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Sınıflar belgenin ifadesiyle 'bazı antimikrobiyal ajanlar', 'bazı antihistaminikler' yazıldı (yasak sınıfın tümüne değil 'bazı' üyelerine; adı geçen üyeler ayrı CONTRAINDICATED). Eritromisin listede 'eritromisin IV' (yol partneri tanımlıyor, K157-1 CONTRAINDICATED); partner adı 'eritromisin'. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 6,
+    "note": "§4.4 Diyabet: 'İnsülin ve/veya oral hipoglisemik ilacın dozunun yeniden ayarlanması gerekebilir' -> DOSE_LIMIT (K155-1). Paragraf diyabetli hasta başlığı altında; K156-2 (hasta koşuluna bağlı madde) okunursa yazılmaz. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "§4.4 'Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla ... dikkatli olunmalıdır' -> WARN; §4.5 'Kullanımı önlem gerektiren kombinasyonlar: Serotonerjik ilaçlar ... opioidler (tramadol dahil) ve triptanlar (sumatriptan dahil)' eş ad (K156-6). Triptofan §4.5 'Lityum, triptofan ... dikkatli olunmalıdır' ile aynı (WARN). Tramadol nöbet listesinde de (WARN)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 0,
+    "note": "'dikkatli olunmalıdır' -> WARN; '10 mg/gün’e kadar olan selejilin dozu ile birlikte rasemik sitalopram güvenle kullanılmıştır' nota."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "§4.5 alt başlık 'Nöbet eşiğini düşüren ilaçlar' + 'Nöbet eşiğini düşürebilen diğer ilaçlarla [...] birlikte kullanırken dikkatli olunmalıdır' -> WARN; köşeli parantezdeki sınıf ve adlar ayrı (K140-3, K142-13)."
+  },
+  {
+    "field": "interactions[40]",
+    "rule_no": 0,
+    "note": "K156-1: 'farmakodinamik veya farmakokinetik etkileşme beklenmemektedir. Ancak ... alkol ile birlikte kullanımı önerilmez' -> eylem fiili önerilmez, WARN."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "§4.5 cümle sayfa kırılmasıyla bölünmüş ('Non-' s.11, 'steroidal antiinflamatuvar ilaçlarla (NSAID) ...' s.12); alıntı s.12 parçası, partner adı alıntıdaki 'NSAID'. 'Kullanımı önlem gerektiren kombinasyonlar' başlığı altında eylemsiz -> WARN (K155-2)."
+  },
+  {
+    "field": "interactions[42]",
+    "rule_no": 6,
+    "note": "Omeprazol (EAA ~%50) ve simetidin (~%70) PK artışı; 'CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile ... essitalopram dozunda azaltma yapmak gerekebilir' -> DOSE_LIMIT (K155-1). Fluvoksamin ayrıca SSRI (SSRI’lar WARN ayrı partner). Tiklopidin §4.4 kanama listesinde de geçer (orada K156-2 nedeniyle yazılmadı)."
+  },
+  {
+    "field": "interactions[49]",
+    "rule_no": 6,
+    "note": "CYP2D6 paragrafı: 'birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir.' -> DOSE_LIMIT (K155-1; ayrı ana cümle). 'bu enzim' = CYP2D6; sınıf adı belgedeki ifadeyle, 'CYP2D6' eklenmedi. Metoprolol 'kardiyak yetmezlikte kullanıldığında' nitelemeli; DOSE_LIMIT eylemi nitelemeyle değişmedi (nota). Desipramin ve metoprolol plazma düzeyi iki katına çıkmış."
+  },
+  {
+    "field": "interactions[59]",
+    "rule_no": 0,
+    "note": "'Yapılan in vitro çalışmalar, essitalopramın CYP2C19’un zayıf inhibisyonuna neden olduğunu da göstermiştir. CYP2C19 ile metabolize edilen ilaçlarla birlikte kullanılırken dikkatli olunmalıdır.' in vitro bulgu ama eylem fiili var -> WARN yazıldı; D19 (yalnız in vitro PK) okunursa yazılmaz. UÇ (sefazolin UÇ-1 ile aynı tür)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar (K156-2 hasta grubu listeleri, §4.4): s.7 kanama 'Özellikle oral antikoagülanlar ve trombosit fonksiyonunu etkilediği bilinen bazı ilaçlarla (örneğin; atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların çoğu, asetilsalisilikasit ve non-steroid antienflamatuvar ilaçlar (NSAID), tiklopidin ve dipiridamol) birlikte SSRI kullananlarda ve kanama eğilimi olduğu bilinen hastalarda ... dikkatli olunmalıdır' (asetilsalisilik asit, dipiridamol, atipik antipsikotikler bu yüzden partner değil); s.7 hiponatremi 'Yaşlı hastalar, sirozu olanlar veya birlikte hiponatremi oluşturduğu bilinen ilaçlar kullanmakta olan hastalar gibi'; s.9 'eş zamanlı hastalık veya ilaç kullanımı nedeniyle hipokalemi ya da hipomagnezemiye yatkınlığı olanlarda'. St. John’s Wort bitkisel (K35). EKT ilaç değil."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat 17.04.2019 kullanılmadı (K133) -> null."
+  }
+]

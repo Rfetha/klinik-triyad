@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "Sözel 'Şiddetli böbrek yetmezliği' -> KDIGO [null,30) (§5); 'dikkatli kullanılmalıdır' WARN; 'Doz ayarlaması düşünülmelidir' mg vermiyor -> DOSE_LIMIT değil WARN. §4.2 ve §4.4 s.2'de ölçü adı yok -> GFR (K146 D20; §5.2'deki 'Kronik böbrek yetmezliği' sayılmaz). §4.4 s.2 'Şiddetli böbrek yetmezliği durumunda , DORANİT dikkatli kullanılmalıdır' aynı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık maksimum yok; erişkin/12 yaş üstü tek değer 'günde bir kere 10 mL (5 mg)' (K140-2). Belge şurup (0,5 mg/mL)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin madde' -> etken adı (K140-1); 'loratadine' -> 'loratadin'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol (K156-1): 'DORANİT alkolün performansı zayıflatıcı etkisini artırmamıştır' ama pazarlama sonrası vakalar nedeniyle 'dikkatli olunması önerilmektedir' açık eylem -> WARN. Eritromisin, ketokonazol 'klinik olarak anlamlı bir etkileşim gözlemlenmemiştir' yazılmadı. §4.4 s.3 propilen glikol + 'Etanol gibi alkol dehidrogenazları için herhangi bir substrat' yardımcı madde uyarısı (<5 yaş), eylemsiz; yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' -> WARN (K131). Kategori C."
+  }
+]

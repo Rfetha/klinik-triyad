@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'kreatinin klerensi 50 mL/dak altında ... önerilmez' → <50 WARN; §4.3 <30 CONTRAINDICATED ile örtüşmesin diye [30,50) (K141-11). Aynı cümledeki 'serum kreatinini 300 mcmol/L üzerinde' SCr ölçüsü mg/dL değil, dönüştürülmedi ve yazılmadı (tek measure CrCl). §4.2 s.2 'böbrek bozukluğu olan hastalarda ... önerilmez' derecesiz. 'yeterince araştırılmamıştır' + 'önerilmez' aynı cümlede → WARN (K149-2)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Günde tek doz TERBİSİL 250 mg tablet' tek değerli önerilen doz (K140-2); 40 kg üstü çocukta da 250 mg."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'Karaciğer fonksiyon testlerinde yükselme durumunda TERBİSİL hemen bırakılmalıdır' sayısal eşik yok; lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "'Bu ilaçların birlikte kullanılması gerektiğinde, TERBİSİL dozajının uygun şekilde ayarlanması gerekebilir' iki genel sınıfa ait → DOSE_LIMIT (K155-1). Ardından gelen 'Aşağıdaki tıbbi ürünler terbinafinin etkisini ya da plazma konsantrasyonunu artırabilir/azaltabilir:' başlıkları yeni başlık (K155-2 kapsamı), simetidin, flukonazol, ketokonazol, amiodaron, rifampisin kendi PK cümleleriyle WARN (K140-6)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "CYP2D6 sınıfları: §4.4 'özellikle ... kullanan hastalar eğer birlikte kullandıkları ilacın tedavi aralığı da darsa takip edilmelidir' (cümle s.3-s.4'e taşıyor; trisiklik antidepresanlar ve beta blokerler s.3 kısmında, alıntıları §4.5 s.4 'klinik açıdan anlamlı olabilir' cümlesinden). Eş adlar: 'beta blokerler' (§4.4) / 'β-blokerler' (§4.5), 'SSRI'/'SSRI’lar', 'TCA’lar', 'MAO-İ’ler' (K156-6; β-blokerler adı alıntının cümlesinden, K157-2)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: terfenadin, triazolam, tolbutamid, oral kontraseptifler (ihmal edilebilir; menstrüel düzensizlik insidansı tek başına OK ile aynı), antipirin, digoksin, flukonazol PK'sı, kotrimoksazol (trimetoprim, sülfametoksazol), zidovudin, teofilin ('klinik açıdan anlamlı bir etkileşim söz konusu değildir')."
+  }
+]

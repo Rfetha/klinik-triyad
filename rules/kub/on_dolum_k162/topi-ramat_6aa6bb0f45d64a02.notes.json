@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'kreatinin klirensi ≤ 70 mL/dak ... dikkatli olunmalıdır' ve §4.4 s.7 'CLCR ≤70 mL/dak ... dikkatle uygulanmalıdır' → WARN; '≤70' tamsayı → upper 71. Son evre böbrek yetmezliğinde hemodiyaliz günlerinde 'yarım günlük doza eşit olan ek doz' (doz artışı, günlük mg yok) bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre farklı maksimum: epilepside adjuvan 'Günlük maksimum doz 1.000 mg’dır' (s.2), monoterapi 'önerilen günlük maksimum doz 500 mg' (s.3), migren profilaksisi önerilen 100 mg/gün. K156-8: açık maksimumların en yüksek erişkin değeri 1000; endikasyon koşulu bu notta."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "UÇ: Gebelik hükmü endikasyona bağlı: migren profilaksisinde koşulsuz 'hamilelerde kontrendikedir', epilepside 'uygun bir alternatif tedavi olmadığı sürece' (kaçışlı, K156-4 okumasıyla WARN), genel §4.6 s.14 'gerekli olmadıkça ... kullanılmamalıdır' (WARN). K156-11 en ağır hüküm → CONTRAINDICATED; endikasyon bir koşul sayılırsa WARN. Çelişki conflicts'ta."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'Bu ürünün içerdiği herhangi bir maddeye' kalıbı → boş. Soya/fıstık alerjisi §4.4 yardımcı madde (lesitin)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Metabolik asidozda serum bikarbonat 'Eğer metabolik asidoz gelişirse ve devam ederse, topiramat dozu azaltılmalı ya da titrasyon ile tedavi kesilmelidir': sayısal eşik yok, bikarbonat Özarda kodu değil → LabRule yok."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Fenitoin / karbamazepin s.10 'TOPİMOL dozajında ayarlama yapılmasını gerektirebilir' → DOSE_LIMIT (K155-1). Fenitoin ayrıca s.9 'fenitoin düzeyleri izlenmelidir' (WARN), ağır olan kaldı (K141-12). §4.2 s.2 aynı içerik ve 'Enzim indükleyici ilaçlara son verildiğinde ... dozunun azaltılmasına gerek görülebilir' (§4.2, çift bölümü değil)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Valproik asit: topiramat PK'sı değişmiyor ('dozunun ayarlanmasını gerektirmez') ama hiperamonyemi (±ensefalopati) ve hipotermi advers olayları bildiriliyor → WARN (K156-5). §4.5 s.13 'valproatı' / 'VPA' yazımları nota (K156-6)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "CYP2C19 cümlesi 'bu enzim yolu ile metabolize olan diğer maddeler ile (örneğin; ...) etkileşime geçebilir' eylemsiz olası etkileşim → WARN (K140-6 benzeri). Sınıfın belgede ad olarak kullanılabilir bir yazımı yok, sınıf satırı yazılmadı; yalnız örnekler (K140-3): diazepam, imipramin, moklobemid, proguanil, omeprazol."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Başlık 'MSS depresanları' ve 'MSS’yi deprese eden başka ilaçların' (ilk cümle, 'değerlendirilmemiştir') eş ad (K156-6); ad eylem cümlesinden ('kullanılmaması önerilmektedir' → WARN). Alkol aynı cümleden partner (K156-1)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Kontraseptif bileşeni: valproik asitle birlikte topiramat EE (etinil östradiol) EAA'sını %18-30 düşürüyor; belgede ad 'etinil östradiol (EE)' olarak tanıtılıp sonra 'EE' kullanılıyor, alıntının geçtiği yazım 'EE'. 'Gözlenen bu değişikliklerin klinik önemi bilinmemektedir' K142-14 istisnası ('klinik önem taşımaz') değil → WARN (K140-6). NET 'belirgin olarak etkilememiştir' → yazılmadı. §4.6 'kombine oral kontraseptif ürünleri' §4.6'da (çift bölümü değil), nota."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Risperidon: toplam aktif madde PK'sında 'klinik olarak anlamlı değişiklik görülmemiştir', ama advers olaylar daha sık → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 6,
+    "note": "HCTZ 'topiramat dozunun ayarlanmasını gerektirebilir' → DOSE_LIMIT (K155-1). Eylem cümlesinde kısaltma 'HCTZ' geçiyor; tam ad 'Hidroklorotiazid' aynı paragrafın başlığında, alıntı başlıktan eylem cümlesine kadar alındı; ad tam yazımla. K157-2 dar okunursa 'HCTZ'."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "'kaçınılmalıdır' → WARN. Başlık 'Nefrolitiyazise yatkınlık oluşturan ajanlar' ve §4.4 s.7 'nefrolitiyazise yol açabilen başka ilaçlar' eş ad (K156-6), nota."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Ek PK tablosu (s.13-14; diltiazem/venlafaksin/flunarizin satırları metinde §4.6 başlığının altına kaymış, tablo §4.5'e ait): ≤%15'i aşan değişim bildiren satırlar eylemsiz PK → WARN (K140-6): amitriptilin (nortriptilin metaboliti +%20), haloperidol (indirgenmiş metabolit +%31), propranolol (4-OH propranolol +%17; topiramat +%9-17), diltiazem (-%25; topiramat +%20), flunarizin (+%16). '↔' satırları (dihidroergotamin, sumatriptan, pizotifen, venlafaksin) yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: lamotrijin, fenobarbital, primidon (etkisiz / çalışma yok), St. John’s Wort (bitkisel, K35), noretindron (NET, etkilenmedi), §4.4 s.8 asidoza yatkınlık 'bazı ilaçlar' (risk faktörü listesi, K141-10)."
+  }
+]

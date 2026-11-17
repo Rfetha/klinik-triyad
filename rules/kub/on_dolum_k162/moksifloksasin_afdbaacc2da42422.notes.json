@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 5,
+    "note": "§4.2 s.4 'Böbrek bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 mL/dakika/1,73m2 dahil) ve ... kronik diyaliz hastalarında doz ayarlaması gerekmemektedir.' Açık sayı yalnız ≤30 -> [null,31) NO_ISSUE (tamsayı ≤a -> a+1). Cümle bütün böbrek bozukluğu derecelerini kapsıyor; 30 üstü için sayı yok, bant yazılmadı. UÇ: [null,90) da okunabilir. Birim mL/dakika/1,73m2 CrCl olarak alındı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.4 s.9 'Böbrek bozuklukları olan yaşlı hastalar yeterli sıvı alımına devam edemiyorlarsa AVELOX’u dikkatle kullanmalıdır' derecesiz, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde bir kez 400 mg’dır ... ve bu doz aşılmamalıdır' tüm endikasyonlar için tek değer."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "§4.3 'transaminaz düzeyleri normal üst sınırın 5 katından fazla artmış hastalarda kontrendikedir' ALT ve AST iki LabRule (rosuvastatin emsali); '5 katından fazla' ÜSN katı -> lower=5 (K141-9). 'Klinik verilerin sınırlı olması nedeniyle' gerekçe, fiil kontrendikedir (K149-2). Child Pugh C ve düzeltilmemiş hipokalemi sayısız, lab yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 s.4 'Gebelik ve emzirme döneminde ... kontrendikedir' ve §4.6 s.13 'hamile kadınlarda kullanılmamalıdır' -> CONTRAINDICATED. Kategori C."
+  },
+  {
+    "field": "hypersensitivity[1]",
+    "rule_no": 0,
+    "note": "'diğer kinolonlara' sınıf -> 'kinolonlar'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'QT aralığını uzatan diğer ilaçlarla eşzamanlı olarak kullanılmamalıdır' CI; §4.5 s.11 'QTc aralığını uzatabilen diğer tıbbi ürünler' aynı sınıfın yazım varyantı, nota (K146 D18). §4.4 s.5 'QTc-uzatıcı ilaçlara' eylemsiz."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.5 s.11 başlık 'AVELOX’un aşağıdaki tıbbi ürünlerden herhangi biriyle birlikte kullanımı kontrendikedir' altındaki liste fiilsiz -> başlığın eylemi CONTRAINDICATED (K155-2, K156-7); sınıf ve örnekler ayrı partner (K140-3). 'eritromisin IV', 'vinkamin IV' uygulama yolu partneri tanımlıyor, yol ad içinde bırakıldı (K157-1). 'antimalaryaller özellikle halofantrin': sınıf ve örnek. 'Diğerleri' partner değil."
+  },
+  {
+    "field": "interactions[32]",
+    "rule_no": 0,
+    "note": "Potasyum düşürücüler: §4.4 s.6 'Potasyum düzeylerini azaltabilen ilaçlar ... dikkatlice kullanılmalıdır' ilk geçen ad; §4.5 s.11 'potasyum seviyelerini düşürmek için ilaç' varyantı nota. Örnekler (loop ve tiyazid tipi diüretikler, laksatifler, lavmanlar, kortikosteroidler, amfoterisin B) ayrı partner WARN. 'laksatifler ve lavmanlar (yüksek dozlarda)' doz niteliği; WARN zaten."
+  },
+  {
+    "field": "interactions[36]",
+    "rule_no": 0,
+    "note": "Kortikosteroidler: §4.4 s.8 'eş zamanlı kortikosteroid kullanımından kaçınılmalıdır' WARN (ilk geçen); §4.4 s.9 'Tendinopati belirtileri meydana gelirse kortikosteroidler kullanılmamalıdır' koşullu yasak WARN (K156-4); §4.4 s.9 'sistemik kortikosteroidler ile aynı anda tedavi edilen hastalarda da artabilir' eylemsiz risk; §4.5 s.11 örnek. Tek partner (K156-6)."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "§4.4 s.8 'Ciddi diyare gelişen hastalarda peristaltizmi inhibe eden ilaçların kullanımı kontrendikedir.' hasta koşuluyla nitelenmiş yasak -> WARN (K156-4). Hasta durumu cümlesi sayılıp yazılmaması da savunulabilir (K140-4)."
+  },
+  {
+    "field": "interactions[40]",
+    "rule_no": 0,
+    "note": "Bivalan/trivalan katyonlar: '6 saatlik bir zaman aralığı uygulanmalıdır' zaman ayrımı -> WARN (K156-4). 'didanozin tabletler' -> 'didanozin'; 'demir ve çinko içeren ajanlar' -> 'demir', 'çinko'. Başlıktaki 'Antasitler, mineraller ve multi-vitaminler' yazılmadı (konu başlığı; eylem cümlesindeki adlar alındı)."
+  },
+  {
+    "field": "interactions[46]",
+    "rule_no": 6,
+    "note": "INR: 'Gerekirse oral antikoagülan dozu uygun şekilde ayarlanmalıdır.' -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: glibenklamid ('klinik açıdan bir etkileşim gözlenmemiştir'); ranitidin, kalsiyum içeren preparatlar, teofilin, siklosporin, oral kontraseptifler, itrakonazol, morfin, probenesid ('etkileşimin olmadığını'); digoksin ('herhangi bir önlem gerekli değildir'); gıda ve süt ürünleri. §4.4 s.10 disglisemi 'eşzamanlı oral hipoglisemik ilaç (örn. sülfonilüre) veya insülin tedavisi alan yaşlı diyabetik hastalarda ortaya çıkmıştır' risk grubu, eylem diyabetik hastaya (K141-10). §4.4 s.10 PID'de 'başka bir uygun antibiyotikle (örn. sefalosporin) eş zamanlı' tedavi önerisi, etkileşim değil."
+  }
+]

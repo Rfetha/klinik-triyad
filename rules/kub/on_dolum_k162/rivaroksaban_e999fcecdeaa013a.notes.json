@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.5 ve §4.4 s.9 'Kreatinin klirensi <15 mL/dak olan hastalarda kullanılması önerilmemektedir' → WARN."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 9,
+    "note": "15-29 ve 30-49 mL/dak için aynı doz listesi, endikasyona göre farklı: NVAF 'önerilen günlük doz, günde bir kez 15 mg'; DVT/PE 'ilk 3 hafta günde iki kez 15 mg' (30 mg/gün), sonra 20 mg, kanama riski yüksekse '15 mg’a ... doz azaltılması düşünülmelidir'; 10 mg uzatılmış tedavide doz ayarı yok. En açık okunan günlük değer 15 mg → DOSE_LIMIT 15 (iki endikasyonda da azaltılmış doz). DVT başlangıç fazındaki 30 mg/gün bu bandı aşar; yazar seçsin (bkz. UÇ). 15-29'da ayrıca 'dikkatli kullanılmalıdır' (WARN); K37 ağır olan DOSE_LIMIT."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 9,
+    "note": "30-49 → [30,50) (a-b → [a,b+1)). Değer bands[1] ile aynı gerekçeyle 15. PKG/stent NVAF hastasında orta böbrek yetmezliği (30-49) için 'günde bir kez 10 mg ... sınırlı deneyim' P2Y12 kombinasyonuna özgü, bant değeri yapılmadı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Çocuklarda 'glomerüler filtrasyon hızı < 50 mL/dak/1,73 m2 ... tavsiye edilmez' ve '50 - ≤ 80 ... doz ayarlaması gerekmez' pediyatrik bantlar; erişkin CrCl kaydına girmedi (tek measure)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "NVAF 'Önerilen doz günde 1 kez 20 mg’dır. Bu doz aynı zamanda önerilen maksimum dozdur' → 20 (K156-8). DVT/PE ilk 21 gün 2×15 mg (toplam 30 mg/gün, tablo s.3) 'maksimum' diye verilmemiş; uzatılmış tedavide 10 ya da 20 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve laktasyon döneminde' ve §4.6 'gebelikte kontrendikedir' → CONTRAINDICATED."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "§4.3 'herhangi bir diğer antikoagülan ilaçla [örn. ...] eşzamanlı tedavi' kontrendike; istisna: kateter açıklığı için UFH dozları ve 'antikoagülan tedavide geçiş yapılan özel koşullar'. İstisna geçiş prosedürüne ve kateter dozuna ait, eşzamanlı tedavi yasağı koşulsuz okundu → CI; K157-1 'kaçış' okumasıyla WARN da olabilir (bkz. UÇ). §4.5 s.13 'diğer antikoagülanlarla eşzamanlı tedavi gören hastalarda dikkatli olunmalıdır' (WARN) eş ad, ağır eylem kalır (K156-6). Sınıf örnekleri ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 10,
+    "note": "Listede 'UFH' kısaltmasıyla da geçiyor; ilk geçen tam ad yazıldı. Kateter açıklığı dozları istisna."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.5 s.13 enoksaparin ile anti-Xa aktivitesine ilave etki (PK etkilenmemiş); ağır eylem §4.3 CI."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "§4.5 s.14 varfarin geçişinde INR artışı; ağır eylem §4.3 CI (oral antikoagülan örneği). VKA geçiş yönergesi (§4.2) çift değil."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "§4.5 s.12 'azol antimikotikler ... sistemik tedavi gören hastalarda kullanılması önerilmemektedir' eş ad; ilk geçen §4.4 yazımı (K146 D18). 'sistematik/sistemik tedavi' yol niteleyici; eylem 'önerilmemektedir' WARN."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "Eş adlar 'NSAİİ’lar' (§4.4, §4.5 s.14 'NSAİİ’lar (asetilsalisilik asit dahil) ve trombosit agregasyon inhibitörleri ... dikkatli olunmalıdır'), 'ASA'; 'seçici serotonin geri alım inhibitörleri (SSRI)', 'serotonin norepinefrin gerialım inhibitörleri (SNRI)' §4.5 s.14 'SSRI’lar/SNRI’lar' kanama riski; tek partner, ilk geçen ad (K156-6). Naproksen ('klinik olarak önemli bir uzama gözlenmemiştir') ve 500 mg ASA tek doz ('klinik olarak anlamlı ... etkileşimler gözlemlenmemiştir') PK/PD cümleleri ayrıca yazılmadı."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 6,
+    "note": "PK artışı (EAA 1,5 kat) + 'çoğu hastada klinik olarak anlamlı olması muhtemel olmamakla birlikte, yüksek risk taşıyan hastalarda potansiyel olarak anlamlı olabilir'. K156-5 ('klinik anlamlılık ihtimali yok') tam karşılamıyor, yüksek riskte anlamlı olabilir dendiği için WARN (K140-6). Eritromisin ve flukonazol aynı kalıp. Bkz. UÇ."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 0,
+    "note": "'sınırlı olduğu göz önüne alındığında ... kaçınılmalıdır' → WARN (K133, sınırlı veri gerekçe)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 0,
+    "note": "PK etkileşimi yok, bir alt grupta kanama zamanında artış → advers olay artışı WARN (K156-5)."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "'hasta ... yakından izlenmediği sürece ... kaçınılmalıdır' → WARN. St. John bitkisi (sarı kantaron) bitkisel, yazılmadı (K35). Rifampisin yalnız PK cümlesiyle (EAA %50↓) ve sınıf üyesi; WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: midazolam, digoksin, atorvastatin, omeprazol ('klinik olarak anlamlı farmakokinetik ya da farmakodinamik etkileşim gözlenmemiştir'); naproksen; §4.4 s.9 'Rivaroksaban'ın plazma konsantrasyonlarını artıran diğer ilaçları eş zamanlı olarak alan böbrek yetmezliği olan hastalarda ONAXAN® dikkatli kullanılmalıdır' (böbrek yetmezliği koşuluna bağlı, K156-2); §4.4 s.8 yüksek kanama riskli hastalarda ikili antiplatelet tedavisi (hasta koşulu); §4.4 s.11 spinal hematom risk faktörü 'hemostazı etkileyen tıbbi ürünlerin eşzamanlı kullanımı' (K141-10); §4.2 VKA/parenteral antikoagülan geçiş yönergeleri; §4.5 'CYP3A4 ve P-gp inhibitörleri' başlığı konu başlığı (eylemli sınıf cümlesi yok, üyeler ayrı yazıldı); §4.2 PKG'de P2Y12 inhibitörü + azaltılmış doz 'sınırlı deneyim'."
+  }
+]

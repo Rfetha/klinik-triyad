@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Dozlar belgede tuz (pramipeksol dihidroklorür monohidrat) ve baz olarak çift verilir; tablet gücü tuz (0,5 mg) olduğundan max_mg_per_day ve normal_max tuz mg değeriyle yazıldı (baz: 1,1 / 1,57 / 3,3 mg). Birim seçimi yazara."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 7,
+    "note": "CrCl 20-50: başlangıç 'günde iki kez 0,125 mg tuz' (0,25 mg/gün), açık 'Günlük maksimum 2,25 mg ... aşılmamalıdır' -> DOSE_LIMIT 2.25 (K156-8 ilk cümle; pregabalin emsali: açık maksimum varken başlangıç dozu nota). '20-50' -> [20,51), '>50' -> [51,null) (K140-7). <20: başlangıç 0,125 mg, maksimum 1,5 mg."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 0,
+    "note": "'>50 ... azaltılması gerekli değildir' açık doz ayarı gerekmez ifadesi -> NO_ISSUE (K155-3). Bantlar Parkinson hastalığı bölümünden; huzursuz bacak sendromu bölümünde (s.4) 'Kreatinin klerensi 20 mL/dk'nın üzerinde olan hastalarda günlük dozun azaltılması gerekli değildir' ve 'Hemodiyaliz hastalarında ya da şiddetli böbrek yetmezliği olan hastalarda ... çalışma yapılmamıştır' (HBS dozu en çok 0,75 mg). Endikasyona göre farklı; belge içi çelişki sayılmadı. İdame sırasında CrCl azalırsa dozun aynı oranda azaltılması (%) bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Parkinson 'Maksimum günlük doz 4,5 mg tuz (3,3 mg baz)’dır' -> 4.5 (tuz; K156-8 en yüksek erişkin değer). Huzursuz bacak sendromu 'günde maksimum 0,75 mg tuza (0,54 mg baz) kadar'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'açıkça gerekli olmadığı sürece kullanılmamalı, yalnızca potansiyel yararları ... ağır bastığında kullanılmalıdır' -> WARN (K131/K133). Kategori C."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Levodopa: §4.2 s.2 'levodopa dozunun azaltılması önerilir', §4.4 'Eğer diskinezi ortaya çıkarsa, levodopa dozu azaltılmalıdır', §4.5 'levodopa dozunun azaltılması ... önerilmektedir' -> DOSE_LIMIT (§4.5 'Selejilin ve levodopa ile farmakokinetik etkileşim bulunmamaktadır'; doz eylemi PD gerekçeli)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'PEXA® dozu artırılırken, diğer antiparkinson ilaçların dozlarının sabit tutulması önerilmektedir' doz ayarı değil sabit tutma önerisi; eylemli önlem -> WARN. Alternatif: yazılmaz."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "K156-6: §4.4 'başka sedatif ilaçlar ya da alkol' ilk geçen; §4.5 s.7 'başka sedasyon yapıcı ilaçlar ya da alkol ... dikkatli olmaları tavsiye edilmelidir' eş ad (WARN), nota. Alkol K156-1 ile WARN partner."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.4 ve §4.5 'Antipsikotik ilaçların pramipeksol ile birlikte kullanılmasından kaçınılmalıdır' -> WARN."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "'pramipeksol dozunun azaltılması düşünülmelidir' -> DOSE_LIMIT (K155-1); sınıf başlığı ve 'gibi' ile sayılan simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin, prokainamid ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: plazma proteinlerine bağlanmayı/biyotransformasyonu etkileyen ilaçlar ('etkileşim olasılığı yok gibidir'); antikolinerjik ilaçlar ('etkileşim potansiyeli kısıtlıdır; ancak antikolinerjiklerle etkileşim incelenmemiştir', K142-14/D19); selejilin ('farmakokinetik etkileşim bulunmamaktadır')."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat 24.09.2022 kullanılmadı (K133) -> null."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek yetmezliği: Günlük dozaj, dozaj sıklığı ve uygulama yolunda değişiklik yapmaya gerek yoktur' derecesiz; bant yazılmadı (§5 kapsam dışı). §5.2 'kreatinin klirensi 15-60' PK verisi, başka bölüm."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Enjeksiyon KÜB'ü: yalnız tek doz sınırı var ('tek doz IV ondansetron dozu 16 mg’ı aşmamalıdır'; 75 yaş üstü 8 mg); günlük maksimum yok → null. §4.6 hayvan verisinde 'önerilen maksimum 24 mg/gün insan oral dozu' oral form ve başka bölüm (UÇ). Karaciğer yetmezliğinde 'günlük toplam doz 8 mg’ı aşmamalıdır'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "En ağır trimester: 1. trimester 'kullanılmamalıdır' koşulsuz → CONTRAINDICATED; 2. ve 3. trimester 'kullanımı önerilmemektedir' WARN (K133)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'İlacın bileşimindeki maddelerden herhangi birine aşırı duyarlılık' kalıbı; yazılmadı. §4.4 'Diğer selektif 5-HT3 reseptör antagonistlerine karşı aşırı duyarlılık' §4.3 kontrendikasyonu değil."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.6 'Apomorfin' başlığı altında aynı cümle (CONTRAINDICATED). Cümledeki ad 'apomorfin hidroklorür' (tuz); başlık adı 'apomorfin' yazıldı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.5 s.6 'seçici serotonin geri alım inhibitörleri (SSRI’lar)' ve 'SSRI’lar ve SNRI’lar' kısaltmaları eş ad; §4.4'teki ilk ad yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Eş ad: §4.5 eylem cümlesindeki 'QT aralığını uzatan ... ilaçlar' ile 'QT uzamasına yol açan ilaçlar' tek partner; eylem cümlesindeki ad bağlaçla bölündüğü (ve/veya) için ikinci cümlenin düz adı yazıldı, alıntı iki cümleyi birlikte taşıyor. §4.4 'QT uzamasına ya da elektrolit anomalilerine sebep olan diğer tıbbi ürünleri kullanan hastalarda' hasta grubu listesi (K156-2)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Belgede 'doksurubisin' yazılmış; doğru yazım 'Doksorubisin' §6.6'da geçiyor → partner doğru yazımla (K158). 'ketakonazol' yazımının doğrusu belgede geçmiyor, hatalı ad kaldı."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 PK etkileşimi yok ('farmakokinetik olarak etkileşmediğini'), ancak analjezik etkide azalma bildiriliyor → etkisi azalabilir WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: 'alkol, temazepam, furosemid, tramadol, alfentanil, morfin, lidokain, tiyopental ve propofol ile ... farmakokinetik olarak etkileşmediğini' (tramadol PD etkisi hariç); CYP inhibisyonu 'çok az değişikliğe ... ya da herhangi bir değişikliğe neden olmamaktadır'; deksametazon ile antiemetik etki artışı tedavi önerisi; §4.4 'Hepatotoksik kemoterapi gören pediyatrik hastalarda ... hepatik işlevler yakından izlenmelidir' hasta grubu (K156-2)."
+  }
+]

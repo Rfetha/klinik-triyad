@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 5,
+    "note": "NO_ISSUE açık 'doz ayarlamasına gerek yoktur' ifadesine verildi (K155-3); alt sınır tablo '≥ 40' (metin '40 üstünde'), conflicts'ta. Tablo satırı '12 saatte bir 100*** veya 200** mg'."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "10-39 → '24 saatte bir 100*** veya 200** mg': günde bir kez, üst uç 200 mg/gün (100 mg seçeneği 100 mg form için, dipnot ***). Tablo satırları sütun kaymasıyla sıralı okundu (≥40 → 12 saat, 10-39 → 24 saat, <10 → 48 saat, hemodiyaliz → her diyalizden sonra)."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 8,
+    "note": "<10 → '48 saatte bir 100*** veya 200** mg' günlük doz değil (iki günde bir); günlük mg hesap gerektirir → DOSE_LIMIT yazılmadı, WARN (kılavuz §4 bands). Hemodiyaliz 'Her diyalizden sonra 100*** veya 200** mg' ayrı koşul, [null,10) içinde kaldı. §4.4 s.3 'Şiddetli böbrek yetmezliği olan hastalarda, günlük dozun kreatinin klirensine göre azaltılması gerekli olabilir' sayısal tabloyla kapsandı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok; günlük doz endikasyona göre 200 mg (tonsillit/farenjit, alt İYE, gonokokal üretrit) ya da 400 mg (diğerleri) → null (P18 kural 9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.6 'gerektiğinde, gebelik sırasında sefpodoksim kullanımı düşünülebilir' izin veren; aynı bölümde 'Gebe kadınlara verilirken dikkatli olunmalıdır' → WARN."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Soya yağı / fıstık alerjisi yardımcı madde, yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "H2 antagonistleri/antasidler: PK azalma (K140-6) + 'mineral tipi antiasitler ve ranitidin gibi H2 blokörleri ... 2 veya 3 saat sonra alınmalıdır' zaman aralığı (K156-4 → WARN). 'mineral tipi antiasitler' ve 'H2 blokörleri' eş ad, ilk geçen 'antasidler' / 'Histamin-H2 antagonistleri' yazıldı (K156-6). 'gastrik pH’ı nötralize eden veya asit sekresyonlarını inhibe eden ilaçlar' iki sınıfın birleşik tarifi, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'Peristaltik hareketi önleyen tıbbi ürünler kullanılmamalıdır' antibiyotikle ilişkili kolit / diyare bağlamında (hasta koşuluyla nitelenmiş yasak, K156-4 → WARN)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.5 'Klinik çalışmalar sırasında klinik olarak anlamlı ilaç etkileşimi bildirilmemiştir' genel cümle; tekil çiftler eylem/PK cümleleriyle yazıldı. 'Sefotaksim dahil beta-laktamlar' ensefalopati riski etkenin kendi sınıfı, partner değil. Benedict/Fehling idrar glukoz testi lab-test etkileşimi, kapsam dışı."
+  }
+]

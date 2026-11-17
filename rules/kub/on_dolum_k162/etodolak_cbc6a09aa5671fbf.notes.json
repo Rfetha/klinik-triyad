@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Sözel 'ilerlemiş böbrek hastalığı ... tedavi önerilmez' (§4.4 s.6) → KDIGO [null,30) WARN (§5, K146 D21 'ileri'); bölümde ölçü adı yok → GFR (D20)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "§4.2 s.2 'Hafif ve orta şiddette böbrek yetmezliği bulunan hastalarda yapılan çalışmalarda (kreatinin klerensi 37-88 mL/dak.) ... anlamlı fark görülmemiştir' PK bulgusu, açık 'doz ayarı gerekmez' yok → NO_ISSUE bandı yazılmadı (K155-3). Hemodiyaliz PK cümlesi bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 'Maksimum günlük doz 1200 mg’ı aşmamalıdır' (erişkin)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "En ağır: son trimester kontrendike (§4.3 s.3, §4.6 s.14). İlk iki trimester 'potansiyel faydanın ... riski aştığı durumlar haricinde kullanılmamalıdır' (WARN); §4.4 'gebeliğin geç dönemlerinde kullanılması önerilmez'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Ad başlıktaki yazımla; cümlede satır kırılmasıyla 'ADE- inhibitörlerinin'. 'göz önünde tutulmalıdır' → dikkat WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Aspirin ile bir NSAİ ilacm eşzamanlı kullanılması ciddi gastrointestinal etki riskini artırır' aynı WARN. §4.5 'Bu etkileşmenin klinik anlamı bilinmemektedir' klinik önemsizlik değil; ana fiil 'önerilmemektedir'."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Başlık 'Siklooksijenaz-2 seçici inhibitörü dahil diğer analjezikler'; eylem 'İki veya daha fazla NSAİ ilacın ... kaçınılmalıdır' → WARN. Başlıktaki 'diğer analjezikler' eylem cümlesinde geçmediği için ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Eş yazım 'Tiyazid' §4.4 s.4'te önce geçiyor; o cümle sayfa sonunda bölündüğü için eylem ve alıntı §4.5'teki 'tiazidlerin' cümlesinden alındı (K157-2). §4.5 eylemi 'dikkatle izlenmelidir'."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "§4.4 s.4-5 'Tiyazid ya da kıvrım diretiği kullanan hastalar NSAİ ilaçlar aldığı zaman, bu ilaçlara cevaplar bozulabilir': cümle iki sayfaya bölünüyor, alıntı s.4'teki kısımla sınırlı (eylem 'cevaplar bozulabilir' s.5'te). 'diretiği' yazım hatası; doğru yazım 'kıvrım diüretiği' belgede geçmiyor, hatalı ad kaldı (K158)."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "s.12 'Anti-koagülan ajanlar (örn., varfarin, heparin)' satırında da geçiyor, aynı WARN; tek partner (K141-12)."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "'mifepriston kullanıldıktan 8-12 gün sonrasına kadar ... kullanılmamalıdır' zaman penceresi yasağı uzatıyor → CONTRAINDICATED (K157-1)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Hayvan çalışmasına dayanan advers olay artışı (konvülsiyon), eylem fiili yok → WARN (K156-5)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.4 s.5 gastrointestinal kanama risk faktörleri listesi (oral kortikosteroid, antikoagülan, alkol kullanma) (K141-10); renal risk grubu 'diüretik ve ADE inhibitorü kullananlar' (K141-10); 'antikoagülan uygulanan hastalar gibi ... dikkatle izlenmelidir' hasta grubu (K156-2); §5.2 'fenitoin, glibürid, furosemid ya da hidroklorotiyazid' etkileşme görülmez (başka bölüm); ilaç/laboratuvar testi etkileşmeleri."
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Tablo s.3 iki sütunlu (kreatinin klerensi ve serum kreatinin); CrCl sütunu esas alındı (metin 'dozaj kreatinin klerensine göre belirlenebilir'). '≥ 55 / ≤ 1,5 Normal doz ve normal doz aralığı' normal satır, bant yazılmadı (K155-3)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Üç bant da yalnız doz aralığı/oranı veriyor ('Normal doz, her 8 saatte bir', 'Normal dozun yarısı, her 12 saatte bir', 'her 18-24 saatte bir'); günlük mg yazılı değil, hesap gerektirir (§2) -> DOSE_LIMIT yerine WARN. '≤ 10' -> [null,11), '11-34' -> [11,35), '35-54' -> [35,55)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Pediyatrik böbrek yönergesi s.5: 'kreatinin klerensi 40 – 20 mL/dk' normal günlük dozun %25'i, '20 – 5 mL/dk' %10'u; yüzde/mg/kg, bant yazılmadı. Hemodiyaliz 'diyaliz koşullarına bağlıdır'."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "K156-8: erişkinde en yüksek üst sınır 'Şiddetli enfeksiyonlarda, günde 6 g'a kadar' -> 6000 (seftriakson K157-3 '4 g'a çıkabilir' emsali). Duyarlı mikroorganizma 1-2 g, orta duyarlı 3-4 g; pediyatrik mg/kg; perioperatif profilaksi tek dozlar."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'ancak dikkatli bir yarar-risk değerlendirmesi yapıldıktan sonra uygulanmalıdır' (koşullu izin, K131/K133 WARN) ve 'gerekli olmadığı durumlarda kullanımından önlem olarak kaçınılması tercih edilir' (kaçınılmalı, WARN). Gebelik kategorisi B."
+  },
+  {
+    "field": "hypersensitivity[1]",
+    "rule_no": 0,
+    "note": "§4.3 'şiddetli aşırı duyarlılık (örn. anafilaktik reaksiyon) öyküsü' koşulu; sınıf ve parantez içi alt sınıflar ayrı öğe (amoksisilin emsali). Sefalosporin sınıfı §4.3'te yok (§4.4 'sefalosporinler ... ciddi aşırı duyarlılık öyküsü olup olmadığı belirlenmelidir' uyarı), yazılmadı. Lidokain/amid tipi lokal anestezik aşırı duyarlılığı yalnız lidokain çözücüsü kullanılırsa; yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Bakteriyostatik antibiyotikler: 'in vitro ortamda gözlenen antagonistik etki potansiyeli ... göz önünde bulundurulmalıdır' eylem fiilli PD cümlesi -> WARN, sınıf ve örnekler ayrı (K140-3). D19/K146 yalnız in vitro PK cümlesini dışlar; bu cümle PK değil. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Probenesid: yalnız PK ('böbrek klerensi azalır'), eylemsiz -> WARN (K140-6)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Antikoagülanlar: 'yüksek dozlarda eş zamanlı kullanım sırasında, pıhtılaşma parametreleri izlenmelidir' -> WARN. 'florokinolonlar, makrolidler, siklinler, kotrimoksazol' INR bozukluğuyla ilişkili diğer antibiyotik sınıfları, sefazolin partneri değil; yazılmadı."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Nefrotoksik maddeler: başlık + 'Sefazolin ile birlikte uygulandığında, böbrek fonksiyon testleri dikkatle izlenmelidir' (s.8) -> WARN; sınıflar ve örnekler ayrı partner (K140-3). 'yüksek doz metotreksat' partner adı 'metotreksat' (doz niteliği WARN'ı değiştirmez); 'bazı antiviraller' -> 'antiviraller'. 'antibiyotikler' belgedeki sınıf adı, çok geniş."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.4 s.6 'aminoglikozitler veya güçlü diüretikler (örn. furosemid) gibi potansiyel olarak nefrotoksik ajanlar alan hastalarda böbrek fonksiyonlarının izlenmesi önerilir' maksimum doz alan ağır hasta grubuyla birlikte (K156-2; aynı partnerler §4.5'te). §4.4 psödomembranöz kolitte 'antiperistaltik ajanlar kontrendikedir' hasta durumu (K140-4, amoksisilin emsali). §4.5 'K1 vitamini' paragrafı K1 vitamini metabolizmasına etki ve 'K1 vitamini takviyesi gerektirebilir' (eş ilaç riski değil, tedavi önerisi); yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Lidokain: çözücü olarak kullanılan lidokain çözeltisi 'asla intravenöz olarak uygulanmamalıdır' (§4.3, §4.4) ve 30 aylıktan küçüklerde lidokainle çözülmemelidir; ilaç-ilaç çifti değil hazırlama/yol kuralı, yazılmadı. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat tarihi 10.12.2025 kullanılmadı (K133) -> null."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 ve §4.4 s.3 'Bu hastalarda amlodipin normal dozlarda kullanılabilir. Amlodipin plazma konsantrasyon değişiklikleri, böbrek yetmezliğinin derecesi ile ilişkili değildir.' derecesiz; sözel bant yazılmadı (§5 kapsam dışı), measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'doz maksimum 10 mg'a artırılabilir' (günde bir defa) → 10. Pediyatrik 6-17 yaş üst 5 mg/gün."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'ancak daha güvenli bir tedavi alternatifi bulunmadığı ... hallerde tavsiye edilebilir' koşullu izin → WARN (K131 koşullu izin satırı)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.5 s.4 başlık 'CYP3A4 inhibitörleri:' ve cümledeki 'Güçlü veya orta CYP3A4 inhibitörleri' eş ad, ilk geçen başlık adı yazıldı (K156-6). 'Bu nedenle klinik takip ve doz ayarlaması gerekebilir' → DOSE_LIMIT (K155-1). Liste belgenin yazdığı gibi: 'nevirapine' (yazım belgede bu), 'rifampisin' makrolid listesinde geçiyor; rifampisin ayrıca güçlü CYP3A4 indükleyicileri listesinde (aynı DOSE_LIMIT), tek partner (K141-12)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 6,
+    "note": "'özellikle güçlü CYP3A4 indükleyicileri (örn. ...) ... kan basıncının izlenmesi ve doz ayarlaması yapılması düşünülmelidir' → DOSE_LIMIT (K155-1). 'CYP3A4’ün bilinen indükleyicileri' ve başlık 'CYP3A4 indükleyicileri' eş ad. Sarı kantaron bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Dantrolen (infüzyon): eylem 'kalsiyum kanal blokörlerinin birlikte uygulanmasından kaçınılması önerilmektedir' (WARN, K133); 'malign hipertermi yatkınlığı olan hastalarda ve malign hiperterminin tedavisinde' hasta koşuluyla nitelenmiş (K156-4 → WARN). Cümle dantroleni adıyla değil başlıkla bağlıyor."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 6,
+    "note": "Takrolimus ve siklosporin: doz ayarı partner ilacın dozu ('takrolimus için doz ayarlaması', 'siklosporinin dozu düşürülmelidir'); K155-1 gereği DOSE_LIMIT."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: greyfurt suyu (gıda, K35), simetidin ('farmakokinetiğini değiştirmemiştir'), sildenafil (eylemsiz, bağımsız KB etkisi), atorvastatin, digoksin, varfarin (değişiklik yok), digoksin/fenitoin/varfarin/indometasin protein bağlanması (in vitro, etki yok), §4.2 tiyazid diüretikleri/beta blokörler/ADE inhibitörleri ('dozunun ayarlanması gerekmez')."
+  }
+]

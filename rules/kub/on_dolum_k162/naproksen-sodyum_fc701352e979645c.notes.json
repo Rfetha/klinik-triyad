@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 '30 mL/dk.'nin altına düşmesi durumunda naproksen verilmemelidir' koşulsuz -> CONTRAINDICATED [null,30); §4.3 'Ciddi böbrek (kreatinin klirensi 30 ml/dk’nın altında) ... yetmezliğinde' ve §4.2 'Ciddi böbrek yetmezliğinde kontrendikedir' aynı. §4.4 s.7 'ilerlemiş böbrek hastalığı ... kaçınılmalıdır' (sözel ileri [null,30) WARN) sayısal CI bandı içinde kaldı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 10,
+    "note": "§4.2 s.2 'Kreatinin klirensi 30 mL/dk.'nin üzerinde olan böbrek yetmezliklerinde ... doz azaltımı gereklidir' ve 'Böbrek fonksiyon bozukluğu olan hastalar, günde 2 kez, 1 film kaplı tabletten fazlasını almamalıdır'; §4.4 s.7 'kreatinin klerensi dakikada 30 ml'den fazla olan ... çok dikkatli kullanılmalıdır'. Alt sınır sayısal (>30 -> 31) ama üst sınır derecesiz 'böbrek yetmezliği'; günlük mg yazılı değil (2×220 mg hesap). Bant yazılmadı (§5 derecesiz ifade). UÇ olarak işaretlendi."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.4 s.6 'Sodyum ve su tutulumu gözlenen hafif böbrek hasarı olan hastalarda doz olabildikçe düşük tutulmalıdır' hasta koşuluyla nitelenmiş, günlük mg yok; bant yazılmadı (kural 12)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 'Erişkinlerde günde 2 - 3 kez, 1 tablet' ve 'günde 3 tabletten fazla alınmamalıdır' tablet sayısı; mg/gün için 3×220 mg hesap gerekir (K140-2, §2) -> null. Yaşlılarda 'günde 2 tabletten fazla kullanılmamalıdır'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "K156-11 / K133: 3. trimester 'kontrendikedir' (§4.3, §4.6 s.15) en ağır -> CONTRAINDICATED; 1. ve 2. trimester 'kesinlikle gerekli olmadıkça ... verilmemelidir' (WARN); §4.4 'Gebeliğin son döneminde ... kullanımından kaçınılmalıdır'. Kategori 1.-2. trimester C, 3. trimester D."
+  },
+  {
+    "field": "hypersensitivity[3]",
+    "rule_no": 0,
+    "note": "§4.3 'ibuprofen, asetilsalisilik asit veya diğer non-steroidal antiinflamatuvar/analjezik ilaçlara karşı hipersensitivite reaksiyonları ... gösteren hastalarda kontrendikedir'; sınıf belgenin yazımıyla."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Siklooksijenaz 2 spesifik inhibitörleri içeren NSAİİ'lerle eş zamanlı kullanımda' koşulsuz kontrendikasyon -> NSAİİ'ler ve COX-2 inhibitörleri CONTRAINDICATED (K156-6, K157-2: ad ağır eylem cümlesindeki yazım). Eş adlar (WARN, nota): §4.4 s.4 'COX-2 selektif inhibitörler dahil diğer steroid olmayan antiinflamatuvar ilaçlarla (NSAİİ) birlikte kullanımından kaçınılmalıdır', §4.4 s.5 'seçici siklooksijenaz-2 inhibitörleri de dahil olmak üzere NSAİİ’lerle birlikte kullanımından kaçınılmalıdır', §4.5 s.11 'Salisilatlar ve COX 2 inhibitörleri dahil diğer NSAİİ’ler ... kaçınılmalıdır'."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.4 s.7 (Anafilaktoid reaksiyonlar) 'ALEVE hastalara asetilsalisilik asit ile birlikte verilmemelidir.' koşulsuz yazım -> CONTRAINDICATED (K131); §4.5 s.11 'naproksen ve asetilsalisilik asidin eş zamanlı uygulanması genellikle önerilmez' (K156-4 'genellikle' -> WARN) ve 'klinik ilgisi bilinmemektedir' nota. Cümle bağlamı aspirin triadı olan hasta (izleyen cümle) olabilir; UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Tiyazid ya da loop diüretiği kullanan hastalarda ... yanıt bozulabilir' eylemsiz etkileşim bildirimi -> WARN. 'Tiyazid' §4.5 'tiazidler' ile aynı etken sınıfı; tek partner 'tiazidler' (§4.5 eylemli paragraf) yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.10 başlık 'aşağıdaki tıbbi ürünlerle eş zamanlı tedavi görmekte olan hastalarda her zaman ihtiyatla kullanılmalıdır' (WARN) kapsamı §4.5 sonuna kadar; fiilsiz maddeler (takrolimus, kortikosteroidler, trombosit agregasyonunu inhibe eden ilaçlar, kinolonlar, zidovudin, SSRI, triamteren, anjiyotensin II reseptör antagonistleri başlık satırı) WARN aldı (K155-2)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "'kaçınılmalı veya naproksen dozu düşürülmelidir' -> ağır olan DOSE_LIMIT."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "Fenitoin, lityum, kardiyak glikozitler: 'izleme ve gerekirse doz ayarlaması önerilir' -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "K156-6: 'ACE (Anjiotensin Dönüştürücü Enzim) inhibitörleri' (s.11) = 'ACE inhibitörü' (s.13 'ACE inhibitörü, Anjiyotensin-II-Antagonistler: ... kontrol edilmesi önerilir'); 'anjiyotensin II reseptör antagonistleri' (s.11) = 'Anjiyotensin-II-Antagonistler' (s.13); hepsi WARN, ilk ad kaldı. 'Diüretikler' başlığı s.12'de ikinci kez (WARN) tek partner."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "'Varfarin' s.12'de ayrı başlıkla da geçer ('GI kanama üzerindeki etkileri sinerjiktir', eylemsiz -> başlık WARN); tek partner."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "K156-1: §4.5 'Alkol: ... eş zamanlı kullanımdan kaçınılmalıdır' -> WARN. §4.4 s.6 risk faktörü listesindeki 'alkol kullanımı' eylemsiz."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.4 s.6 Gİ risk faktörü listesi (oral kortikosteroid, varfarin benzeri antikoagülan, SSRI, asetilsalisilik asit gibi antiplatelet ajanlar; K141-10); §4.4 s.6 renal risk listesi 'diüretik ve ACE inhibitörleri kullanan hastalar' ve s.7 'diüretik tedavisi gören hastalar gibi bu gruba dahil edilmelidir ... günlük dozun azaltılması değerlendirilmelidir' (hasta grubu, K156-2); §4.4 s.5 'asetilsalisilik asit veya gastrointestinal riskleri artıran başka tıbbi ürünlerle eş zamanlı tedaviye gerek duyan hastalar için, koruyucu tıbbi ürünler (mesela mizoprostol ya da proton pompası inhibitörleri) ile kombine tedavi düşünülmelidir' (hasta grubu listesi, K156-2; koruyucu ajan önerisi); §4.4 s.10 'koagülasyon bozuklukları olan ya da antikoagülan kullanan hastalar dikkatle takip edilmelidir' (hasta grubu; antikoagülan §4.5'ten); §4.4 kortikosteroid kesilmesi paragrafı (etkileşim değil)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ruhsat yenileme 14.12.2015 kullanılmadı (K133) -> null."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "§4.2 s.2 (ve §4.5 s.5 tekrar) tablo 'Başlangıç Dozu (Gün 1)': 41-59 mL/dak → 250 mg/m2 IV, 16-40 mL/dak → 200 mg/m2 IV. Doz mg/m2 ve kür başına (günlük mg değil) -> DOSE_LIMIT değil WARN (§4 bands kuralı). 41-59 -> [41,60); 16-40 -> [16,41) ama §4.3 <30 CI ile örtüşen kısım ağır eyleme gider (K141-11) -> [30,41) WARN. '≤15 mL/dak ... yeterli veriler mevcut değildir' (LIMITED_DATA) CI bandının içinde kaldı. 'Kreatinin klerens değerleri <60 mL/dak. olan hastalar ... daha yüksek risk' eylemsiz. 41 alt sınırı tablodan; 60 tablodaki 59+1."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Önerilen doz 400 mg/m2, 4 haftada bir tek doz (kür başına, mg/m2) -> günlük mg değil, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebe kadınlarda' kontrendike (alıntı başlık cümlesinden 'Gebe kadınlarda' maddesine kadar, tek sayfa) ve §4.6 'gerekli olmadıkça ... kullanılmamalıdır' -> en ağır CONTRAINDICATED (K156-11); conflicts'ta. Kategori D."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.2 s.2 'Diğer miyelosüpresif maddelerle kombinasyon halinde ... dozaj ayarlamaları gerektirmektedir' -> DOSE_LIMIT (K155-1). §4.4 s.3 'diğer miyelosüpresif tedavi şekilleri ile kombinasyon tedavisi ... çok dikkatli biçimde planlanmalıdır' (WARN) eş ad, nota (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Sarı humma aşısı: §4.3 s.3 'Sarı humma aşısı ile eşzamanlı kullanım' ve §4.5 'Eşzamanlı kullanım kontrendikasyonu' -> CONTRAINDICATED."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Canlı aşılar: §4.4 s.4 'canlı aşı uygulamasından kaçınılmalıdır' -> WARN; §4.5 s.5 'Tavsiye edilmeyen eş zamanlı kullanım - Canlı atenüe aşılar (sarı humma haricinde)' WARN; §4.4 'canlı veya canlı atenüe aşı' eş adlar, nota (K156-6). Partner adı eylem cümlesindeki yazım (K157-2). Sarı humma aşısı üyesi ayrı CI partner (K141-12)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Oral antikoagülanlar: 'INR ... izleme sıklığının artırılmasını gerektirir' -> WARN."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Fenitoin, fosfenitoin: §4.5 'Tavsiye edilmeyen eş zamanlı kullanım' başlığı altında fiilsiz madde -> WARN (K155-2). Metindeki 'feniotinin' yazım hatası; partner 'Fenitoin' (K158)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "'Dikkat edilmesi gereken eşzamanlı kullanım' başlığı: Siklosporin ve '(ve ekstrapolasyon ile takrolimus ve sirolimus)' WARN (K155-2, K140-3). Aminoglikozidler: başlık 'Aminoglikozidler', eylem cümlesinde 'aminoglikozid antibiyotiklerin' -> eylem cümlesi yazımı (K157-2); 'Kıvrım diüretikleri' başlık/cümle aynı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.4 s.3 'önceden tedavi görmüş (özellikle sisplatin ile) ... hasta gruplarında ... dozları uygun şekilde azaltılmalı' önceki tedavi/hasta grubu, çift değil (K156-2); §4.4 s.4 nörotoksisite 'önceden sisplatin ile tedavi görmüş hastalarda artar' risk grubu (K141-10); siklofosfamid kombinasyonu geriatrik gözlem, eylemsiz; alüminyum içeren iğne/set (cihaz); 'Ölü veya inaktive aşılar uygulanabilir' izin."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Nötrofil ≥2.000/mm3 ve trombosit ≥100.000/mm3 kür tekrarı eşiği: Özarda kodu yok ve kür öncesi eşik (K142-15); yazılmadı."
+  }
+]

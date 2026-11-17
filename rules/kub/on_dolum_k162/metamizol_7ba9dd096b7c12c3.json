@@ -1,0 +1,217 @@
+{
+  "active_ingredient": "metamizol",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "LIMITED_DATA",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 4000,
+  "indication": [
+    "Yaralanma veya cerrahi sonrası akut şiddetli ağrı",
+    "Kolik",
+    "Tümör ağrısı",
+    "Başka terapötik önlemlerin endike olmadığı diğer akut veya kronik şiddetli ağrı",
+    "Diğer önlemlere yanıt vermeyen yüksek ateş"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "metamizol",
+    "pirazolonlar",
+    "pirazolidinler",
+    "narkotik olmayan analjezikler",
+    "salisilatlar",
+    "parasetamol",
+    "diklofenak",
+    "ibuprofen",
+    "indometazin",
+    "naproksen"
+  ],
+  "interactions": [
+    {
+      "partner": "bupropion",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "metadon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "valproat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sertralin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "klorpromazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "aspirin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Genel sağlık durumu bozuk olan ve kreatinin klirensi düşük olan hastalarda, GERALGİNE®- M metabolizması ürünlerinin eliminasyonunda gecikme olabileceğinden, doz azaltılmalıdır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Aşağıdaki tablo ağırlığa veya yaşa bağlı olarak önerilen bir defalık doz ve maksimum günlük dozu göstermektedir: Vücut ağırlığı Tek doz Maksimum günlük doz kg yaş ml mg ml mg 5-8 3-11 aylık 1-2 50-100 4-8 200-400 9-15 1-3 yaş 2-5 100-250 8-20 400-1.000 16-23 4-6 yaş 3-8 150-400 12-32 600-1.600 24-30 7-9 yaş 4-10 200-500 16-40 800-2.000 31-45 10-12 yaş 5-14 250-700 20-56 1.000-2.800 46-53 13-14 yaş 8-18 400-900 32-72 1.600-3.600 >53 ≥ 15 yaş 10-20 500-1.000 40-80 2.000-4.000"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 9,
+      "quote": "Üçüncü trimesterde metamizol kullanımı fetotoksisite (böbrek yetmezliği ve duktus arteriozus konstriksiyonu) ile ilişkilidir ve bu nedenle metamizol kullanımı gebeliğin üçüncü trimesterinde kontrendikedir"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "• Yaralanma veya cerrahi sonrası akut şiddetli ağrı • Kolik • Tümör ağrısı • Başka terapötik önlemlerin endike olmadığı diğer akut veya kronik şiddetli ağrı • Diğer önlemlere yanıt vermeyen yüksek ateş"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Şiddetli böbrek ya da karaciğer yetmezliği olan hastalarda uzun dönemli tedavi ile ilgili olarak kazanılmış yeterli deneyim mevcut değildir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Metamizole ya da diğer pirazolonlara veya pirazolidinlere karşı aşırı duyarlılık."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Metamizole ya da diğer pirazolonlara veya pirazolidinlere karşı aşırı duyarlılık."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Metamizole ya da diğer pirazolonlara veya pirazolidinlere karşı aşırı duyarlılık."
+    },
+    "hypersensitivity[3]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bilinen analjezik astım sendromu olan veya bilinen ürtiker-anjiyoödem analjezik intoleransı olan hastalar (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar (örn. ürtiker, rinit, anjiyoödem) gelişen hastalar,"
+    },
+    "hypersensitivity[4]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bilinen analjezik astım sendromu olan veya bilinen ürtiker-anjiyoödem analjezik intoleransı olan hastalar (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar (örn. ürtiker, rinit, anjiyoödem) gelişen hastalar,"
+    },
+    "hypersensitivity[5]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bilinen analjezik astım sendromu olan veya bilinen ürtiker-anjiyoödem analjezik intoleransı olan hastalar (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar (örn. ürtiker, rinit, anjiyoödem) gelişen hastalar,"
+    },
+    "hypersensitivity[6]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bilinen analjezik astım sendromu olan veya bilinen ürtiker-anjiyoödem analjezik intoleransı olan hastalar (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar (örn. ürtiker, rinit, anjiyoödem) gelişen hastalar,"
+    },
+    "hypersensitivity[7]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bilinen analjezik astım sendromu olan veya bilinen ürtiker-anjiyoödem analjezik intoleransı olan hastalar (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar (örn. ürtiker, rinit, anjiyoödem) gelişen hastalar,"
+    },
+    "hypersensitivity[8]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bilinen analjezik astım sendromu olan veya bilinen ürtiker-anjiyoödem analjezik intoleransı olan hastalar (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar (örn. ürtiker, rinit, anjiyoödem) gelişen hastalar,"
+    },
+    "hypersensitivity[9]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bilinen analjezik astım sendromu olan veya bilinen ürtiker-anjiyoödem analjezik intoleransı olan hastalar (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar (örn. ürtiker, rinit, anjiyoödem) gelişen hastalar,"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Metamizolün bupropion, efavirenz, metadon, valproat, siklosporin, takrolimus veya sertralin ile birlikte uygulanması, bu ilaçların plazma konsantrasyonlarında azalmaya ve klinik etkinlikte potansiyel bir azalmaya neden olabilir. Bu nedenle, metamizol eşzamanlı uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Metamizolün bupropion, efavirenz, metadon, valproat, siklosporin, takrolimus veya sertralin ile birlikte uygulanması, bu ilaçların plazma konsantrasyonlarında azalmaya ve klinik etkinlikte potansiyel bir azalmaya neden olabilir. Bu nedenle, metamizol eşzamanlı uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Metamizolün bupropion, efavirenz, metadon, valproat, siklosporin, takrolimus veya sertralin ile birlikte uygulanması, bu ilaçların plazma konsantrasyonlarında azalmaya ve klinik etkinlikte potansiyel bir azalmaya neden olabilir. Bu nedenle, metamizol eşzamanlı uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Metamizolün bupropion, efavirenz, metadon, valproat, siklosporin, takrolimus veya sertralin ile birlikte uygulanması, bu ilaçların plazma konsantrasyonlarında azalmaya ve klinik etkinlikte potansiyel bir azalmaya neden olabilir. Bu nedenle, metamizol eşzamanlı uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Metamizolün bupropion, efavirenz, metadon, valproat, siklosporin, takrolimus veya sertralin ile birlikte uygulanması, bu ilaçların plazma konsantrasyonlarında azalmaya ve klinik etkinlikte potansiyel bir azalmaya neden olabilir. Bu nedenle, metamizol eşzamanlı uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Metamizolün bupropion, efavirenz, metadon, valproat, siklosporin, takrolimus veya sertralin ile birlikte uygulanması, bu ilaçların plazma konsantrasyonlarında azalmaya ve klinik etkinlikte potansiyel bir azalmaya neden olabilir. Bu nedenle, metamizol eşzamanlı uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Metamizolün bupropion, efavirenz, metadon, valproat, siklosporin, takrolimus veya sertralin ile birlikte uygulanması, bu ilaçların plazma konsantrasyonlarında azalmaya ve klinik etkinlikte potansiyel bir azalmaya neden olabilir. Bu nedenle, metamizol eşzamanlı uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "GERALGİNE®-M klorpromazinle birlikte kullanıldığında ağır hipotermi oluşabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Metotreksata metamizol eklenmesi, özelikle yaşlı hastalarda metotreksatın hematotoksisitesini artırabilir. Bu nedenle bu kombinasyondan kaçınılmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Metamizol eş zamanlı alındığında asetilsalisilik asidin trombosit agregasyonu üzerindeki etkisini azaltabilir. Bu nedenle bu kombinasyon kardiyoproteksiyon amacıyla düşük doz aspirin kullanan hastalarda dikkatli kullanılmalıdır."
+    }
+  }
+}

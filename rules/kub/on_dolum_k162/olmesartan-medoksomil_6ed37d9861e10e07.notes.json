@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands[1]",
+    "rule_no": 5,
+    "note": "'kreatinin klirensi 20-60 mL/dak ... maksimum doz, her gün 20 mg' -> [20,61) DOSE_LIMIT 20 (tamsayı a-b -> [a, b+1)); 'sınırlı deneyim' gerekçe."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 4,
+    "note": "'< 20 mL/dak ... sadece sınırlı deneyim olduğu için ... kullanımı önerilmemektedir' -> [null,20) WARN (K149-2: eylem fiilli cümlede sınırlı deneyim gerekçe). §4.4 s.3 aynı (< 20 önerilmez); son dönem (< 12 mL/dak) ve transplantasyon 'hiçbir deneyim yoktur' WARN bandının içinde kaldı (P18 kural 1/4 türevi)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde maksimum 40 mg’a artırılabilir' (yetişkin; 35 kg üstü çocukta da 40, altında 20). Orta karaciğer yetmezliğinde 'günlük maksimum doz 20 mg’ı aşmamalıdır' (karaciğer, lab değil)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik' ve §4.6 'gebelikte kontrendikedir', 'gebelik döneminde kullanılmamalıdır', 'Gebelik teşhis edildiğinde ... hemen kesilmeli' -> CONTRAINDICATED. Kategori D."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin maddeye' -> belgenin etken adı 'olmesartan medoksomil' (K140-1); paket etkeni 'olmesartan'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "Aliskiren: §4.3 s.3 'OLMETEC® ile aliskiren içeren ilaçların birlikte kullanımı, diyabetes mellitus veya böbrek yetmezliği (GFR<60 mL/dak/1,73 m2) olan hastalarda kontrendikedir' hasta koşuluyla nitelenmiş yasak -> WARN (K156-4, K157-1: koşul yasağı daraltıyor); §4.4 s.4 'aliskirenin birlikte kullanılması önerilmez' WARN; §4.5 s.5 aynı koşullu kontrendikasyon. Tek partner, eylem cümlesi yazımı 'aliskiren'; 'aliskiren içeren ilaçlar' nota. UÇ (HHR açısından önemli koşullu CI)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "ADE-inhibitörleri / anjiyotensin II reseptör blokerleri: §4.4 'birlikte kullanılması önerilmez' WARN; 'Diyabetik nefropatisi bulunan hastalarda ... birlikte kullanılmamalıdır' koşullu yasak WARN (K156-4). §4.5 'ARB veya ADE inhibitörlerinin aliskirenle kullanımı ...' ve 'anjiyotensin II-reseptör blokerleri' yazımı nota (K156-6)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 RAAS'ı etkileyen tıbbi ürünlerin eşzamanlı kullanımı 'fayda-risk oranı değerlendirilmeli' -> WARN; alıntı tek sayfa sınırı nedeniyle s.3'teki kısım. §4.4 s.4 hiperkalemi risk faktörü listesi (potasyum içeren tuz ikame ürünleri, ADE inhibitörleri, NSAİİ’lar, heparin, siklosporin, takrolimus, trimetoprim...) eylemsiz risk faktörü, çift sayılmadı (K141-10); siklosporin, takrolimus, trimetoprim bu yüzden yazılmadı."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Lityum: §4.4 ve §4.5 s.6 'önerilmez' -> WARN."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Potasyum: §4.5 s.6 'bu gibi ilaçların birlikte kullanımı önerilmez' -> WARN; liste ve örnek heparin ayrı partner. 'potasyum içeren tuz ikame ürünleri' ilaç listesinde eylemle geçtiği için yazıldı (gıda sayılması da savunulabilir)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "NSAİİ: akut böbrek yetmezliği riski + 'böbrek fonksiyonunun izlenmesi ... önerilmelidir' -> WARN; '>3 g/gün dozlarında asetilsalisilik asit' ve 'COX-2 inhibitörleri' örnek partner. Başlıktaki 'NSAİİ’lar' kısaltması nota."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Kolesevelam: 'en az 4 saat önce uygulanması düşünülmelidir' zaman ayrımı -> WARN (K156-4). Başlık 'Safra asidi bağlayıcı madde kolesevelam'; sınıf ayrı yazılmadı (yalnız tek etkenin niteleyicisi)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: antasit (alüminyum magnezyum hidroksit) s.6 'biyoyararlanımında makul bir azalma' ama s.6 'Diğer bileşikler' paragrafında aynı antasit için 'Klinik olarak önemli hiçbir etkileşim gözlenmemiştir' (K142-14); varfarin, digoksin, hidroklorotiyazid, pravastatin (etkileşim yok); CYP450 'klinik olarak anlamlı hiçbir etkileşim beklenmemektedir'. §4.4 'Kuvvetli diüretik tedavi' hacim azalması hasta durumu."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Potasyum/kreatinin izlemi sayısız; lab yazılmadı."
+  }
+]

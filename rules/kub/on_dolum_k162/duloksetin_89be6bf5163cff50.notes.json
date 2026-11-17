@@ -1,0 +1,82 @@
+[
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "s.1 'Önerilen KOMOX® dozu ... günde iki kez 40 mg’dır': açık maksimum yok, günlük toplam hesap gerektiriyor (2×40) → null (K140-2, K156-8)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Hemodiyaliz uygulanan ağır böbrek yetmezliği bulunan hastalarda (kreatinin klerensi < 30 mL/dakika) duloksetin plazma konsantrasyonunda artış gözlenir' ayrı bant değil; §4.3 s.2 'Ağır böbrek bozukluğu olanlarda (kreatinin klerensi < 30 mL/dakika) kullanılmamalıdır' [null,30) CI ile tutarlı. 30-80 NO_ISSUE bandı [30,81) (a-b → [a,b+1)); >80 için ayrı ifade yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.8 'yalnızca potansiyel yararın fetüs üzerindeki potansiyel riskten fazla olduğu durumlarda kullanılmalıdır' K131 koşullu izin → WARN; §4.3'te gebelik hükmü yok."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.6 'seçici olmayan, irreversibl monoamin oksidaz inhibitörleri (MAOI) ile birlikte veya MAOI tedavisi kesildikten sonra en az 14 gün içinde kullanılmamalıdır' aynı sınıfın eş adı (K156-6), eylem eşit CI; §4.3'teki ilk geçen ad yazıldı. §4.4 s.3 'MAOİ’leri gibi serotonin metabolizmasını bozan ajanlarla' genel MAOİ ifadesi ayrı partner yazılmadı (belge MAOİ'yi seçici olmayan CI / seçici geri dönüşümlü WARN diye ayırıyor)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.5 s.6 'fluvoksamin gibi güçlü CYP1A2 inhibitörleri ile birlikte kullanılmamalıdır' (CI) aynı sınıfın yazım varyantı sayıldı (K146 D18/K156-6); ilk geçen §4.3 ifadesi 'CYP1A2 inhibitörleri' yazıldı. Fluvoksamin §4.5'te de CI."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "§4.5 s.6 'SSRI gibi serotonerjik antidepresanlar ... önerilmemektedir' (WARN) eş ad 'SSRI'; eylem eşit, ilk geçen §4.4 'SSRI’lar' yazıldı. §4.4 cümlesi 'serotonin sendromu meydana gelebilir' PK dışı advers olay riski → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 metninde 'SNRI trisiklik antidepresanlar' virgülsüz; SNRI ve trisiklik antidepresanlar ayrı örnek sayıldı (K142-13). Yazar doğrulasın."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "§4.5 s.6 'klomipramin veya amitriptilin gibi trisiklikler ... önerilmemektedir' eş ad 'trisiklikler' (WARN); ilk geçen ifade 'trisiklik antidepresanlar' (§4.4 s.3) yazıldı, alıntı adı ve eylemi taşıyan §4.5 CYP2D6 cümlesi."
+  },
+  {
+    "field": "interactions[34]",
+    "rule_no": 0,
+    "note": "CYP2D6 başlığı altındaki sınıf; 'Ağırlıklı olarak CYP2D6 ile metabolize olan' ifadesi isim öbeği olmadığından ayrı sınıf partneri kurulmadı."
+  },
+  {
+    "field": "interactions[38]",
+    "rule_no": 6,
+    "note": "Yalnız PK (EAA 3 kat), eylem cümlesi yok → WARN (K140-6)."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 tek başına 'X ile tedavi edilen hastalarda dikkatle kullanılmalıdır' cümlesi; başka hasta koşuluna bağlı değil, liste içinde değil → K156-2 dışı, WARN çift yazıldı."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "'hastaya verilmemelidir' koşulsuz yasak → CI (K131)."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "Alkol eylemli cümlede ('dikkatle kullanılmalıdır') → WARN partner (K156-1)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Sınıf adı §4.5 alt başlığından alındı; cümledeki 'santral sinir sitemine etki eden diğer ilaçlar' ifadesi yazım hatalı ve 'diğer' ekli olduğundan başlık adı kullanıldı (K158: belgede 'sistemi' doğru yazımı başlıkta geçiyor)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: tolterodin (EAA %71↑ ama 'aktif 5-hidroksil metabolitinin farmakokinetiğini etkilemez. Bu nedenle doz ayarlaması önerilmemektedir', K156-5); teofilin ('anlamlı derecede etkilenmez'); alüminyum/magnezyum antiasitler ve famotidin ('anlamlı bir etkiye neden olmamıştır'); CYP3A / oral kontraseptifler (yalnız in vitro, K146 D19); sigara (ilaç değil); sarı kantaron (bitkisel, K35); varfarin (INR artışı bildirilmiş ama 'klinik olarak anlamlı bir değişime neden olmamıştır', K142-14; oral antikoagülan sınıfı WARN olarak var)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156-2 gereği yazılmadı: §4.4 s.4 'Trombosit fonksiyonlarını etkilediği bilinen tıbbi ürünler (örn. non steroidal antiinflamatuvarlar veya asetilsalisilik asit) ve antikoagülan alan hastalarda ve bilinen kanama eğilimi olan hastalarda dikkatle kullanılmalıdır' (hasta grubu listesi + kanama eğilimi koşulu); §4.4 s.5 'diüretik alan hastalarda hiponatremi riski' (yaşlı/sirotik/dehidrate listesi)."
+  }
+]

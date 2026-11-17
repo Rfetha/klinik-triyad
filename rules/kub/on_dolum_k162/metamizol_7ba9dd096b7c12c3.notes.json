@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "Sözel derece 'Şiddetli böbrek ya da karaciğer yetmezliği' + 'uzun dönemli tedavi ile ilgili ... yeterli deneyim mevcut değildir' (eylem fiili yok) → [null,30) LIMITED_DATA (K143). Deneyim eksikliği 'uzun dönemli tedavi' ile nitelenmiş; kısa süreli tedavi için 'dozun azaltılması gerekmez' derecesiz. Ölçü: §4.2 aynı bölümde 'kreatinin klirensi düşük olan hastalar' geçiyor → CrCl (K146 D20: derecenin geçtiği bölüm)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek ya da karaciğer bozukluğu olan hastalarda ... tekrarlanan yüksek dozlardan kaçınılmalıdır', 'kreatinin klirensi düşük olan hastalarda ... doz azaltılmalıdır' ve §4.4 s.7 'böbrek ya da karaciğer bozukluğu olan hastalarda, yalnızca ciddi bir fayda-risk analizi yapıldıktan sonra' derecesiz ve sayısız; bant yazılmadı (K143 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "s.2 tablo '>53 kg, ≥ 15 yaş ... Maksimum günlük doz 2.000-4.000 mg' → aralığın üst ucu 4000 (K140-2, K156-8). Alıntı tablo başlığı ile satırı birlikte taşıyor. s.1 'tek doz olarak 1.000 mg ... günde 4 kez' ile tutarlı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Trimestere göre değişiyor: 1. ve 2. trimester 'gerekli olmadıkça ... kullanılmamalıdır' ve 'genel olarak ... önerilmez' (WARN); 3. trimester §4.3 ve §4.6 s.9 kontrendike. §4.6 s.9 ayrıca 'Metamizol gebelik döneminde kontrendikedir'. En ağır trimester CONTRAINDICATED yazıldı (K133, K156-11)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Bilinen analjezik astım sendromu ... (salisilatlar, parasetamol veya diklofenak, ibuprofen, indometazin, naproksen gibi diğer narkotik olmayan analjeziklere karşı bronkospazm ya da diğer anafilaktoid reaksiyonlar ... gelişen hastalar' anafilaktoid reaksiyon öyküsü kontrendikasyonu; aşırı duyarlılık maddesi olarak sınıf ve örnekler yazıldı (K140-3 benzeri). Yazar bu maddenin 'aşırı duyarlılık' sayılıp sayılmayacağına karar versin. 'Metamizol, diğer pirazolonlar veya pirazolidinlerin neden olduğu agranülositoz öyküsü' de aynı adları taşıyor."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.7 enzim indüksiyonu (CYP2B6, CYP3A4) ile plazma konsantrasyonu azalması + 'dikkatli olunması önerilir' → WARN; yedi etken aynı cümle."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "'ağır hipotermi oluşabilir' advers olay, eylem fiili yok → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "'özelikle yaşlı hastalarda' niteleyicisi hematotoksisite artışında; eylem 'kombinasyondan kaçınılmalıdır' → WARN."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Eylem cümlesindeki ad 'düşük doz aspirin' yazıldı (K157-2); aynı pasajda 'asetilsalisilik asidin' (çekimli) geçiyor, 'asetilsalisilik asit' yalın hali metinde birebir yok. 'kardiyoproteksiyon amacıyla düşük doz' kullanım koşulu → WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 s.8 'Pirazolonlar ile oral antikoagülanlar, kaptopril, lityum ve triamteren arasında etkileşimler olduğu ve kombine kullanımda antihipertansiflerin ve diüretiklerin etkinliğinin değişebildiği bilinmektedir. Metamizolün bu etkileşimlere ne düzeyde neden olduğu bilinmemektedir.' (sınıf düzeyinde, metamizol için bilinmiyor; eylem ve PK bildirimi yok, K142-14 'değerlendirilmemiştir' emsali). Bkz. UÇ. Ayrıca: laboratuvar testleri (Trinder) etkileşimi; §4.4 'Alkol intoleransı olan hastalar' (hasta durumu, alkol etkileşimi değil); antibiyotik tedavisinde agranülositoz semptomlarının maskelenmesi (eylemsiz)."
+  }
+]

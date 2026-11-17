@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "Sözel 'Hafiften ortaya değişen derecede böbrek/karaciğer yetmezliği ... doz ayarlaması gerekli değildir' → birleşik [30,90) NO_ISSUE (§5); §4.2'de ölçü adı yok → GFR (K146 D20). Aynı paragraf: 'orta şiddette böbrek ... yetmezliklerinde artmış maruziyet nedeniyle ... doz titrasyonu önerileri yakından takip edilmelidir' (izlem ifadesi K131 tablosunda yok, bant eylemini değiştirmedi; WARN okunursa [30,60) ayrı bant). Şiddetli böbrek yetmezliği için hüküm yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Önerilen maksimal günlük doz, günde iki defa 6 miligramdır' günlük toplam hesap gerektirir (2×6) → null (K140-2). §5.1 '6-12 mg/gün' klinik çalışma dozu, §4.2 değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kesinlikle kullanılmamalıdır' → K131 'gerekmedikçe kullanılmamalıdır' WARN."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 ikinci madde 'Rivastigmin transdermal flaster ile alerjik kontakt dermatiti düşündüren uygulama bölgesi reaksiyonlarına ilişkin öykü' etken kendisi, ayrı öğe yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Süksinilkolin tipi kas gevşeticiler / anestetik ajanlar: 'dikkatli olunmalıdır' + 'Gerektiği takdirde olası doz ayarlamaları ... düşünülebilir' ayrı cümlenin ana yönergesi → DOSE_LIMIT (K155-1); hangi ilacın dozu olduğu belirtilmemiş."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "'diğer kolinomimetik ilaçlarla birlikte kullanılmamalıdır' gerekçe ('farmakodinamik ve olası aditif etkileri göz önünde tutularak') koşul değil → koşulsuz CONTRAINDICATED (K131)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "'Kardiyovasküler beta-blokörler' alt grup olarak risk cümlesinde geçiyor, eylem 'beta-blokörlerle ... dikkatli olunmalıdır' sınıfına ait; ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "QT listesi: 'eritromisin IV' yol partneri tanımladığı için belgedeki yazımla (K157-1). §4.4 s.3 'QT uzaması ve/veya torsade de pointese neden olduğu bilinen tıbbi ürünleri eşzamanlı olarak kullananlar' risk listesi (K141-10), §4.5 çiftiyle kapsandı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: digoksin, varfarin, diazepam, fluoksetin ('farmakokinetik etkileşim görülmemiştir'), CYP450 ile metabolize edilen ilaçlar ('etkileşimler beklenmez'), 'diğer maddelerin butirilkolinesteraz aracılı metabolizmasını inhibe edebilir' (partner adı yok)."
+  }
+]

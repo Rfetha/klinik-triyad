@@ -1,0 +1,627 @@
+{
+  "active_ingredient": "imatinib",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 800,
+  "indication": [
+    "Birinci basamak tedavi olarak kemik iliği transplantasyonunun düşünülmediği, yeni tanı konmuş Philadelphia kromozomu (bcr-abl) pozitif (Ph+) kronik miyeloid lösemi (KML)",
+    "İnterferon-alfa tedavisinin başarısızlığından sonra kronik faz Ph+ KML; akselere faz ya da blast krizindeki Ph+ KML",
+    "Yeni tanı konulan Philadelphia kromozomu pozitif akut lenfoblastik lösemi (Ph+ ALL), kemoterapi ile entegre",
+    "Nüks eden veya dirençli Ph+ ALL, monoterapi",
+    "Trombosit kaynaklı büyüme faktörü reseptörü (PDGFR) geni yeniden düzenlemeleri ile ilişkili miyelodisplastik/miyeloproliferatif hastalıklar (MDS/MPD)",
+    "İleri derecede hipereozinofilik sendrom (HES) ve/veya FIP1L1-PDGFRα yeniden düzenlemesi olan kronik eozinofilik lösemi (CEL)",
+    "Kit (CD 117) pozitif rezeke edilemeyen ve/veya metastatik malign gastrointestinal stromal tümörler (GIST)",
+    "Opere edilmiş, C-KIT reseptörü pozitif, AFIP kriterlerine göre yüksek riskli ya da tümör perforasyonu olan GIST'te adjuvan tedavi",
+    "Rezeke edilemeyen, cerrahi için uygun olmayan tekrarlayan ve/veya metastatik dermatofibrosarkoma protuberans (DFSP)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "imatinib"
+  ],
+  "interactions": [
+    {
+      "partner": "proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "azol antifungaller",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "belirli makrolitler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "dar terapötik pencereye sahip CYP3A4 substratları",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "pimozid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "ergotamin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "diergotamin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "fentanil",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "alfentanil",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "terfenadin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "bortezomib",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "dosetaksel",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "kinidin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "kumarin türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "kuvvetli CYP3A4 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "deksametazon",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "fosfenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "pirimidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "enzim indükleyici antiepileptik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "okskarbazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "CYP3A4 aktivitesini inhibe eden maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "indinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "lopinavir/ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "telaprevir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "nelfinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "boseprevir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "posakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "varikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "telitromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "simvastatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "CYP3A4 tarafından metabolize edilen diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "triazolo-benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "dihidropiridin kalsiyum kanal blokörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "bazı HMG-KoA redüktaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "statinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "dar terapötik pencereye sahip CYP2D6 substratları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "metoprolol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "parasetamol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Levotiroksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "kemoterapi rejimleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "L-asparaginaz",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    }
+  ],
+  "source": "KÜB §4.4, s.10",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.4",
+      "page": 10,
+      "quote": "Şiddetli böbrek bozukluğu olan hastalar dikkatle tedavi edilmelidir."
+    },
+    "bands[0]": {
+      "section": "4.4",
+      "page": 10,
+      "quote": "Şiddetli böbrek bozukluğu olan hastalar dikkatle tedavi edilmelidir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "600 mg’dan maksimum 800 mg’a (günde iki kez 400 mg olarak verilir) kadar doz artışları düşünülebilir"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "GLİTİNİB, aşağıdakilerin tedavisinde endikedir:"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 12,
+      "quote": "GLİTİNİB, kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "Aktif maddeye veya eksipiyanlardan herhangi birine karşı aşırı duyarlılık (bkz. Bölüm 6.1)."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[15]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "GLİTİNİB, proteaz inhibitörleri, azol antifungaller, belirli makrolitler (bkz. Bölüm 4.5), dar terapötik pencereye sahip CYP3A4 substratları (örn. siklosporin, pimozid, takrolimus, sirolimus, ergotamin, diergotamin, fentanil, alfentanil, terfenadin, bortezomib, dosetaksel, kinidin) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "İmatinib kullanımı ile birlikte bilinen artmış kanama riski nedeniyle (örn. hemoraji), anti-koagülasyon gerektiren hastalar, varfarin gibi kumarin türevleri yerine düşük molekül ağırlıklı ya da standart heparin ile tedavi edilmelidir."
+    },
+    "interactions[18]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "İmatinib ve CYP3A4 enzimini indükleyen tıbbi ürünlerin (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya Hypericum perforatum [Sarı kantaron]) birlikte eşzamanlı kullanımı, GLİTİNİB maruziyetini önemli ölçüde azaltarak terapötik başarısızlık riskini artırabilir. Bu nedenle kuvvetli CYP3A4 indükleyicilerinin ve imatinibin birlikte eşzamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "İmatinib ve CYP3A4 enzimini indükleyen tıbbi ürünlerin (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya Hypericum perforatum [Sarı kantaron]) birlikte eşzamanlı kullanımı, GLİTİNİB maruziyetini önemli ölçüde azaltarak terapötik başarısızlık riskini artırabilir. Bu nedenle kuvvetli CYP3A4 indükleyicilerinin ve imatinibin birlikte eşzamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[20]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "İmatinib ve CYP3A4 enzimini indükleyen tıbbi ürünlerin (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya Hypericum perforatum [Sarı kantaron]) birlikte eşzamanlı kullanımı, GLİTİNİB maruziyetini önemli ölçüde azaltarak terapötik başarısızlık riskini artırabilir. Bu nedenle kuvvetli CYP3A4 indükleyicilerinin ve imatinibin birlikte eşzamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "İmatinib ve CYP3A4 enzimini indükleyen tıbbi ürünlerin (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya Hypericum perforatum [Sarı kantaron]) birlikte eşzamanlı kullanımı, GLİTİNİB maruziyetini önemli ölçüde azaltarak terapötik başarısızlık riskini artırabilir. Bu nedenle kuvvetli CYP3A4 indükleyicilerinin ve imatinibin birlikte eşzamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[22]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "İmatinib ve CYP3A4 enzimini indükleyen tıbbi ürünlerin (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya Hypericum perforatum [Sarı kantaron]) birlikte eşzamanlı kullanımı, GLİTİNİB maruziyetini önemli ölçüde azaltarak terapötik başarısızlık riskini artırabilir. Bu nedenle kuvvetli CYP3A4 indükleyicilerinin ve imatinibin birlikte eşzamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[23]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "İmatinib ve CYP3A4 enzimini indükleyen tıbbi ürünlerin (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya Hypericum perforatum [Sarı kantaron]) birlikte eşzamanlı kullanımı, GLİTİNİB maruziyetini önemli ölçüde azaltarak terapötik başarısızlık riskini artırabilir. Bu nedenle kuvvetli CYP3A4 indükleyicilerinin ve imatinibin birlikte eşzamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 aktivitesini indükleyen maddeler (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital, fosfenitoin, pirimidon ya da St. John’s Wort olarak da bilinen Hypericum perforatum) GLİTİNİB’e maruz kalmayı anlamlı şekilde azaltabilir ve potansiyel olarak tedavinin başarısızlık riskini arttırabilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 aktivitesini indükleyen maddeler (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital, fosfenitoin, pirimidon ya da St. John’s Wort olarak da bilinen Hypericum perforatum) GLİTİNİB’e maruz kalmayı anlamlı şekilde azaltabilir ve potansiyel olarak tedavinin başarısızlık riskini arttırabilir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "İmatinib ile tedavi edilen malign gliomalı hastalarda karbamazepin, okskarbazepin ve fenitoin gibi enzim indükleyici antiepileptik ilaçlar (EIAED’ler) alırken benzer sonuçlar gözlenmiştir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "İmatinib ile tedavi edilen malign gliomalı hastalarda karbamazepin, okskarbazepin ve fenitoin gibi enzim indükleyici antiepileptik ilaçlar (EIAED’ler) alırken benzer sonuçlar gözlenmiştir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sitokrom P450 izoenzimlerinden CYP3A4 aktivitesini inhibe eden maddeler (örn. indinavir, lopinavir/ritonavir, ritonavir, sakinavir, telaprevir, nelfinavir ve boseprevir gibi proteaz inhibitörleri; ketokonazol, itrakonazol, posakonazol ve varikonazol gibi azol antifungal ajanlar; eritromisin, klaritromisin ve telitromisin gibi belirli makrolidler) metabolizmayı azaltabilir ve imatinib konsantrasyonlarını artırabilirler. Sağlıklı deneklere tek doz ketokonazol (bir CYP3A4 inhibitörü) ile birlikte uygulandığında, imatinibe maruz kalma durumunda anlamlı bir artış ortaya çıkmıştır (imatinibin ortalama Cmaks ve EAA değerleri sırasıyla %26 ve %40 artmıştır). GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "İmatinib, simvastatinin (CYP3A4 substratı) ortalama Cmaks ve EAA değerlerini sırasıyla 2- ve 3,5 kat artırmaktadır ve bu durum CYP3A4’ün imatinib tarafından inhibe edildiğini göstermektedir."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "GLİTİNİB, CYP3A4 tarafından metabolize edilen diğer ilaçların plazma konsantrasyonunu artırabilir (örn. triazolo-benzodiazepinler, dihidropiridin kalsiyum kanal blokörleri, bazı HMG-KoA redüktaz inhibitörleri, örn. statinler, vs.)."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "GLİTİNİB, CYP3A4 tarafından metabolize edilen diğer ilaçların plazma konsantrasyonunu artırabilir (örn. triazolo-benzodiazepinler, dihidropiridin kalsiyum kanal blokörleri, bazı HMG-KoA redüktaz inhibitörleri, örn. statinler, vs.)."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "GLİTİNİB, CYP3A4 tarafından metabolize edilen diğer ilaçların plazma konsantrasyonunu artırabilir (örn. triazolo-benzodiazepinler, dihidropiridin kalsiyum kanal blokörleri, bazı HMG-KoA redüktaz inhibitörleri, örn. statinler, vs.)."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "GLİTİNİB, CYP3A4 tarafından metabolize edilen diğer ilaçların plazma konsantrasyonunu artırabilir (örn. triazolo-benzodiazepinler, dihidropiridin kalsiyum kanal blokörleri, bazı HMG-KoA redüktaz inhibitörleri, örn. statinler, vs.)."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "GLİTİNİB, CYP3A4 tarafından metabolize edilen diğer ilaçların plazma konsantrasyonunu artırabilir (örn. triazolo-benzodiazepinler, dihidropiridin kalsiyum kanal blokörleri, bazı HMG-KoA redüktaz inhibitörleri, örn. statinler, vs.)."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "İmatinib, CYP2D6 substratları ile birlikte uygulandığında doz ayarlamalarının gerekli olmadığı görülmektedir ancak metoprolol gibi dar terapötik pencereye sahip CYP2D6 substratları ile dikkatli olunması tavsiye edilir."
+    },
+    "interactions[50]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "İmatinib, CYP2D6 substratları ile birlikte uygulandığında doz ayarlamalarının gerekli olmadığı görülmektedir ancak metoprolol gibi dar terapötik pencereye sahip CYP2D6 substratları ile dikkatli olunması tavsiye edilir."
+    },
+    "interactions[51]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Bu nedenle yüksek dozda GLİTİNİB ve parasetamol birlikte eşzamanlı kullanılırken dikkatli olunmalıdır."
+    },
+    "interactions[52]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Levotiroksin kullanan tiroidektomi hastalarında GLİTİNİB birlikte uygulandığında levotiroksine plazma maruziyeti azalabilir (bkz. Bölüm 4.4). Bu nedenle dikkat önerilir."
+    },
+    "interactions[53]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Ph+ ALL hastalarında kemoterapiyle birlikte imatinib uygulanmasıyla ilgili klinik deneyim bulunmaktadır (bkz Bölüm 5.1), ancak imatinib ve kemoterapi rejimleri arasındaki ilaç-ilaç etkileşimleri iyi tanımlanmamıştır. İmatinibin advers etkileri, örn. hepatotoksisite, miyelosupresyon ya da diğerleri artış gösterebilir ve L-asparaginaz ile eşzamanlı kullanımın hepatatoksite artışıyla ilişkili olabileceği bildirilmiştir (bkz. Bölüm 4.8). Bu nedenle, GLİTİNİB’in kombinasyonda kullanımı özel dikkat gerektirmektedir."
+    },
+    "interactions[54]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Ph+ ALL hastalarında kemoterapiyle birlikte imatinib uygulanmasıyla ilgili klinik deneyim bulunmaktadır (bkz Bölüm 5.1), ancak imatinib ve kemoterapi rejimleri arasındaki ilaç-ilaç etkileşimleri iyi tanımlanmamıştır. İmatinibin advers etkileri, örn. hepatotoksisite, miyelosupresyon ya da diğerleri artış gösterebilir ve L-asparaginaz ile eşzamanlı kullanımın hepatatoksite artışıyla ilişkili olabileceği bildirilmiştir (bkz. Bölüm 4.8). Bu nedenle, GLİTİNİB’in kombinasyonda kullanımı özel dikkat gerektirmektedir."
+    },
+    "interactions[55]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "GLİTİNİB metotreksat ile birlikte verildiğinde dikkatli olunması önerilir."
+    }
+  }
+}

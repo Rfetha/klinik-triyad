@@ -1,0 +1,263 @@
+{
+  "active_ingredient": "lansoprazol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Duodenal ülser ve gastrik ülser",
+    "Reflü özofajit tedavisi ve profilaksisi",
+    "Helicobacter pylori (H. pylori)’nin neden olduğu ülserlerin tedavisi için uygun antibiyotik ile birlikte H.pylori eradikasyonu",
+    "Sürekli NSAİ ilaç tedavisi gereken hastalardaki NSAİ ilaç ile ilişkili duodenal ve benign gastrik ülser tedavisi ve profilaksisi",
+    "Semptomatik gastroözofageal reflü hastalığı",
+    "Eroziv özofajit tedavisi",
+    "Zollinger-Ellison sendromunun da dahil olduğu patolojik hipersekresyon durumları"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "lansoprazol"
+  ],
+  "interactions": [
+    {
+      "partner": "atazanavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "rilpivirin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "HIV proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "nelfinavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "Absorpsiyonu pH’a bağımlı olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "antiretroviral ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Mikofenolat mofetil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Digoksin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "CYP3A4 ile metabolize olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Teofilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "CYP2C19 veya CYP3A4 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Fluvoksamin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "enzim indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Sükralfat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antiasitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "source": "KÜB §4.5, s.8",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "Bu sebeple gebelik döneminde lansoprazol kullanımı önerilmemektedir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": " Duodenal ülser ve gastrik ülser,  Reflü özofajit tedavisi ve profilaksisi,  Helicobacter pylori (H. pylori)’nin neden olduğu ülserlerin tedavisi için uygun antibiyotik ile birlikte H.pylori eradikasyonu,  Sürekli NSAİ ilaç tedavisi gereken hastalardaki NSAİ ilaç ile ilişkili duodenal ve benign gastrik ülser tedavisi ve profilaksisi,  Semptomatik gastroözofageal reflü hastalığı,  Eroziv özofajit tedavisi,  Zollinger-Ellison sendromunun da dahil olduğu patolojik hipersekresyon durumları."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "DEGASTROL, lansoprazole veya içerdiği diğer maddelere karşı duyarlılığı olan hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Lansoprazol atazanavir ile birlikte alınmamalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Lansoprazol dahil olmak üzere proton pompası inhibitörleri, rilpivirin içeren ilaçlarla kontrendikedir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Literatür, proton pompası inhibitörlerinin metotreksat ile (öncelikle yüksek dozda) eş zamanlı kullanımının metotreksat ve/veya metabolitinin serum düzeylerini yükseltebileceğini ve uzatabileceğini, muhtemelen metotreksat toksisitelerine yol açabileceğini belirtmektedir. Yüksek doz metotreksat uygulamasında, bazı hastalarda proton pompası inhibitörünün geçici olarak kesilmesi düşünülebilir."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Atazanavir ve nelfinavir gibi absorpsiyonları asidik intragastrik pH’a bağlı olan HIV proteaz inhibitörleri ile lansoprazolün birlikte uygulanması, biyoyararlanımlarındaki önemli azalma nedeniyle önerilmez"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Atazanavir ve nelfinavir gibi absorpsiyonları asidik intragastrik pH’a bağlı olan HIV proteaz inhibitörleri ile lansoprazolün birlikte uygulanması, biyoyararlanımlarındaki önemli azalma nedeniyle önerilmez"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Absorpsiyonu pH’a bağımlı olan ilaçlar Lansoprazol, mide pH’ının biyoyararlanım için kritik olduğu durumlarda ilaçların absorpsiyonunu engelleyebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Lansoprazol ile birlikte kullanıldığında bazı antiretroviral ilaçlara (örn.; rilpivirin, atazanavir ve nelfinavir) maruziyetin azalması, antiviral etkiyi azaltabilir ve ilaç direnci gelişimini teşvik edebilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lansoprazol ile birlikte kullanıldığında diğer antiretroviral ilaçlara (örn.; sakinavir) artan maruziyet, antiretroviral ilaçların toksisitesini artırabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Ketokonazol ve itrakonazol: Ketokonazol ve itrakonazolün gastrointestinal kanaldan absorpsiyonu mide asidi varlığında artar. Lansoprazol kullanımı ketokonazol ve itrakonazolün alt-terapötik konsantrasyonlarına yol açabileceğinden kombinasyondan kaçınılmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Ketokonazol ve itrakonazol: Ketokonazol ve itrakonazolün gastrointestinal kanaldan absorpsiyonu mide asidi varlığında artar. Lansoprazol kullanımı ketokonazol ve itrakonazolün alt-terapötik konsantrasyonlarına yol açabileceğinden kombinasyondan kaçınılmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Mikofenolat mofetil (MMF): Sağlıklı gönüllülerde ve MMF alan organ nakli hastalarında PPI’lerin birlikte uygulanmasının, muhtemelen artan gastrik pH’da MMF çözünürlüğündeki azalmaya bağlı olarak aktif metabolit olan mikofenolik asit (MPA) maruziyetini azalttığı bildirilmiştir. Lansoprazol ve MMF alan organ nakli hastalarında azalmış MPA maruziyetinin organ reddi üzerindeki klinik önemi belirlenmemiştir. MMF alan organ nakli hastalarında lansoprazol dikkatli kullanılmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Digoksin: Lansoprazol ve digoksinin birlikte kullanımı digoksin plazma seviyelerinde artışa yol açabilir. Bu sebeple lansoprazol ile tedaviye başlanırken ve sonlandırılırken digoksin plazma seviyeleri takip edilmeli ve gerektiğinde digoksin dozu ayarlanmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lansoprazol CYP3A4 ile metabolize olan ilaçların plazma konsantrasyonlarını artırabilir. Lansoprazolün bu enzim tarafından metabolize edilen ve dar bir terapötik alanı olan ilaçlarla birlikte kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lansoprazol ve varfarin ile birlikte tedavi edilen hastaların, INR ve protrombin zamanındaki artış açısından izlenmesi gerekebilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Teofilin: Lansoprazol teofilinin plazma konsantrasyonunu azaltarak o dozda beklenen klinik etkisini düşürebilir. İki ilacın birlikte kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lansoprazol ile birlikte tedavi başlatılırken veya sonlandırılırken takrolimusun plazma konsantrasyonlarının takip edilmesi önerilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "CYP2C19 veya CYP3A4 inhibitörleri Güçlü inhibitörlerle birlikte kullanıldığında lansoprazol maruziyetinin artması beklenir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Fluvoksamin: Lansoprazolün CYP2C19 inhibitörü fluvoksamin ile birlikte kullanımı sırasında doz azaltılması göz önünde bulundurulmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Rifampisin ve St John’s wort (Hypericum perforatum) gibi CYP2C19 veya CYP3A4’ü etkileyen enzim indükleyicileri lansoprazolün serum konsantrasyonlarını belirgin şekilde azaltabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Rifampisin ve St John’s wort (Hypericum perforatum) gibi CYP2C19 veya CYP3A4’ü etkileyen enzim indükleyicileri lansoprazolün serum konsantrasyonlarını belirgin şekilde azaltabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Sükralfat/antiasitler: Sükralfat/antiasitler lansoprazolün biyoyararlanımını azaltabilir. Bu yüzden lansoprazol, bu ilaçların kullanımından en az 1 saat sonra alınmalıdır."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Sükralfat/antiasitler: Sükralfat/antiasitler lansoprazolün biyoyararlanımını azaltabilir. Bu yüzden lansoprazol, bu ilaçların kullanımından en az 1 saat sonra alınmalıdır."
+    }
+  }
+}

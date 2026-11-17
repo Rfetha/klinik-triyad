@@ -1,0 +1,540 @@
+{
+  "active_ingredient": "ramipril",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 20,
+      "action": "LIMITED_DATA",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 20,
+      "upper": 51,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 5
+    }
+  ],
+  "normal_max_mg_per_day": 10,
+  "indication": [
+    "Hipertansiyon",
+    "konjestif kalp yetmezliği",
+    "miyokard infarktüsü",
+    "inme ve kardiyovasküler nedenli ölüm riskinde azalma",
+    "kardiyovasküler olay geçirme riski yüksek hastalarda miyokard infarktüsü, inme veya kardiyovasküler ölüm risklerini azaltma"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "ramipril",
+    "anjiyotensin dönüştürücü enzim (ADE) inhibitörleri"
+  ],
+  "interactions": [
+    {
+      "partner": "sakubitril/valsartan",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "aliskiren",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "anjiyotensin II reseptör blokerleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "Potasyum tuzları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "heparin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "plazma potasyumunu artıran etkin maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "trimetoprim",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Antihipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "nitratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "anestezikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "baklofen",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "alfuzosin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "doksazosin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "prazosin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "tamsulosin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "terazosin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Vazopresör sempatomimetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "izoproterenol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "dobutamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "dopamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "epinefrin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Allopurinol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "immünsüpressif ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "prokainamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sitostatikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kan tablosunu değiştirebilen diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Lityum tuzları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "antidiyabetik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "İnsülin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Nonsteroidal antiinflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "mTOR inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "temsirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "everolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "vildagliptin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "DPP IV inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "NEP inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "rasekadotril",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Kreatinin klerensi (Vücut yüzey alanı başına 1,73 m2 ) 20–50 ml/dak arasındaki değerlerde böbrek fonksiyon bozukluğu olan hastalarda tedaviye günde 1 defa 1,25 mg GENPRİXA ile başlanır. Böyle vakalarda uygulanacak en yüksek günlük doz 5 mg’dır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Genel idame dozu günde 2,5 ila 5 mg ramiprildir; izin verilebilen maksimum günlük doz 10 mg’dır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 9,
+      "quote": "GENPRİXA, gebelikte kontrendikedir (bkz. Bölüm 4.3)."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "• Hipertansiyon, konjestif kalp yetmezliği, miyokard infarktüsü, inme ve kardiyovasküler nedenli ölüm riskinde azalma • Koroner arter hastalığı, inme, periferik vasküler hastalık veya diyabet ile birlikte en az bir kardiyovasküler risk faktörü (hipertansiyon, artmış total kolesterol düzeyi, düşük HDL düzeyi, sigara kullanımı veya mikroalbuminüri) taşıyan kardiyovasküler olay geçirme riski yüksek hastalarda miyokard infarktüsü, inme veya kardiyovasküler ölüm risklerini azaltmada endikedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "GENPRİXA’nın çocuklarda, şiddetli böbrek fonksiyon bozukluğu olan hastalarda ve diyaliz hastalarında (kreatinin klerensi 20 ml/dk.’dan düşük olanlar, vücut yüzey alanı başına 1,73 m2) kullanımı ile ilgili yeterli deneyim kazanılamamıştır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Kreatinin klerensi (Vücut yüzey alanı başına 1,73 m2 ) 20–50 ml/dak arasındaki değerlerde böbrek fonksiyon bozukluğu olan hastalarda tedaviye günde 1 defa 1,25 mg GENPRİXA ile başlanır. Böyle vakalarda uygulanacak en yüksek günlük doz 5 mg’dır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ramiprile, diğer anjiyotensin dönüştürücü enzim (ADE) inhibitörlerine veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık gösteren hastalar."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ramiprile, diğer anjiyotensin dönüştürücü enzim (ADE) inhibitörlerine veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık gösteren hastalar."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ramipril, aşağıdaki durumlarda kullanılmamalıdır: − Ramiprile, diğer anjiyotensin dönüştürücü enzim (ADE) inhibitörlerine veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık gösteren hastalar. − Anjiyoödem geçmişi olan hastalar (kalıtsal, idiyopatik veya ADE inhibitörleri veya anjiyotensin II reseptör antagonistleri (AIIRA) ile geçmiş bir anjiyoödeme bağlı olarak). − Eş zamanlı olarak sakubitril/valsartan tedavisi"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "RAAS’ın dual blokajına yol açtığından ADE inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "RAAS’ın dual blokajına yol açtığından ADE inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Potasyum tuzları, heparin, potasyum tutucu diüretikler ve diğer plazma potasyumunu artıran etkin maddeler (anjiyotensin II antagonistleri, trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları, takrolimus, siklosporini içerir): Hiperkalemi meydana gelebilir, bu nedenle, serum potasyumunun yakından takip edilmesi önerilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Potasyum tuzları, heparin, potasyum tutucu diüretikler ve diğer plazma potasyumunu artıran etkin maddeler (anjiyotensin II antagonistleri, trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları, takrolimus, siklosporini içerir): Hiperkalemi meydana gelebilir, bu nedenle, serum potasyumunun yakından takip edilmesi önerilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Potasyum tuzları, heparin, potasyum tutucu diüretikler ve diğer plazma potasyumunu artıran etkin maddeler (anjiyotensin II antagonistleri, trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları, takrolimus, siklosporini içerir): Hiperkalemi meydana gelebilir, bu nedenle, serum potasyumunun yakından takip edilmesi önerilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Potasyum tuzları, heparin, potasyum tutucu diüretikler ve diğer plazma potasyumunu artıran etkin maddeler (anjiyotensin II antagonistleri, trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları, takrolimus, siklosporini içerir): Hiperkalemi meydana gelebilir, bu nedenle, serum potasyumunun yakından takip edilmesi önerilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Potasyum tuzları, heparin, potasyum tutucu diüretikler ve diğer plazma potasyumunu artıran etkin maddeler (anjiyotensin II antagonistleri, trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları, takrolimus, siklosporini içerir): Hiperkalemi meydana gelebilir, bu nedenle, serum potasyumunun yakından takip edilmesi önerilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Potasyum tuzları, heparin, potasyum tutucu diüretikler ve diğer plazma potasyumunu artıran etkin maddeler (anjiyotensin II antagonistleri, trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları, takrolimus, siklosporini içerir): Hiperkalemi meydana gelebilir, bu nedenle, serum potasyumunun yakından takip edilmesi önerilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Potasyum tuzları, heparin, potasyum tutucu diüretikler ve diğer plazma potasyumunu artıran etkin maddeler (anjiyotensin II antagonistleri, trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları, takrolimus, siklosporini içerir): Hiperkalemi meydana gelebilir, bu nedenle, serum potasyumunun yakından takip edilmesi önerilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Antihipertansif ajanlar (örn. diüretikler) veya kan basıncını düşerebilen diğer ilaçlar (örn. nitratlar,"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Antihipertansif ajanlar (örn. diüretikler) veya kan basıncını düşerebilen diğer ilaçlar (örn. nitratlar,"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Antihipertansif ajanlar (örn. diüretikler) veya kan basıncını düşerebilen diğer ilaçlar (örn. nitratlar,"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "trisiklik antidepresanlar, anestezikler, akut alkol alımı, baklofen, alfuzosin, doksazosin, prazosin, tamsulosin, terazosin): Hipotansiyon riskinin şiddetlenmesi beklenir"
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vazopresör sempatomimetikler ve GENPRİXA’nın antihipertansif etkisini azaltabilecek diğer maddeler (örneğin izoproterenol, dobutamin, dopamin, epinefrin): Kan basıncı takibi tavsiye edilmektedir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vazopresör sempatomimetikler ve GENPRİXA’nın antihipertansif etkisini azaltabilecek diğer maddeler (örneğin izoproterenol, dobutamin, dopamin, epinefrin): Kan basıncı takibi tavsiye edilmektedir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vazopresör sempatomimetikler ve GENPRİXA’nın antihipertansif etkisini azaltabilecek diğer maddeler (örneğin izoproterenol, dobutamin, dopamin, epinefrin): Kan basıncı takibi tavsiye edilmektedir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vazopresör sempatomimetikler ve GENPRİXA’nın antihipertansif etkisini azaltabilecek diğer maddeler (örneğin izoproterenol, dobutamin, dopamin, epinefrin): Kan basıncı takibi tavsiye edilmektedir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vazopresör sempatomimetikler ve GENPRİXA’nın antihipertansif etkisini azaltabilecek diğer maddeler (örneğin izoproterenol, dobutamin, dopamin, epinefrin): Kan basıncı takibi tavsiye edilmektedir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Allopurinol, immünsüpressif ilaçlar, kortikosteroidler, prokainamid, sitostatikler ve kan tablosunu değiştirebilen diğer ilaçlar: Hematolojik reaksiyonların olasılığı artar"
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Allopurinol, immünsüpressif ilaçlar, kortikosteroidler, prokainamid, sitostatikler ve kan tablosunu değiştirebilen diğer ilaçlar: Hematolojik reaksiyonların olasılığı artar"
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Allopurinol, immünsüpressif ilaçlar, kortikosteroidler, prokainamid, sitostatikler ve kan tablosunu değiştirebilen diğer ilaçlar: Hematolojik reaksiyonların olasılığı artar"
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Allopurinol, immünsüpressif ilaçlar, kortikosteroidler, prokainamid, sitostatikler ve kan tablosunu değiştirebilen diğer ilaçlar: Hematolojik reaksiyonların olasılığı artar"
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Allopurinol, immünsüpressif ilaçlar, kortikosteroidler, prokainamid, sitostatikler ve kan tablosunu değiştirebilen diğer ilaçlar: Hematolojik reaksiyonların olasılığı artar"
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Allopurinol, immünsüpressif ilaçlar, kortikosteroidler, prokainamid, sitostatikler ve kan tablosunu değiştirebilen diğer ilaçlar: Hematolojik reaksiyonların olasılığı artar"
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lityum tuzları: ADE inhibitörleri ile lityum atılımı azalabilir dolayısıyla lityuma bağlı toksisitenin artmasına yol açabilir. Bu nedenle lityum seviyeleri izlenmelidir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "İnsülin dahil antidiyabetik ajanlar: Hipoglisemik reaksiyonlara yol açabilir. Kan glikozu takibi tavsiye edilmektedir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "İnsülin dahil antidiyabetik ajanlar: Hipoglisemik reaksiyonlara yol açabilir. Kan glikozu takibi tavsiye edilmektedir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Nonsteroidal antiinflamatuvar ilaçlar ve asetilsalisilik asit: GENPRİXA’nın antihipertansif etkisinin zayıflaması beklenmektedir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Nonsteroidal antiinflamatuvar ilaçlar ve asetilsalisilik asit: GENPRİXA’nın antihipertansif etkisinin zayıflaması beklenmektedir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "mTOR inhibitörleri ya da DPP IV inhibitörleri: mTOR inhibitörleri (örn. temsirolimus, everolimus, sirolimus) ya da vildagliptin gibi ilaçların eş zamanlı kullanımı anjiyoödem riskini artırabilir. Tedaviye başlanırken dikkatli olunmalıdır"
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "mTOR inhibitörleri ya da DPP IV inhibitörleri: mTOR inhibitörleri (örn. temsirolimus, everolimus, sirolimus) ya da vildagliptin gibi ilaçların eş zamanlı kullanımı anjiyoödem riskini artırabilir. Tedaviye başlanırken dikkatli olunmalıdır"
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "mTOR inhibitörleri ya da DPP IV inhibitörleri: mTOR inhibitörleri (örn. temsirolimus, everolimus, sirolimus) ya da vildagliptin gibi ilaçların eş zamanlı kullanımı anjiyoödem riskini artırabilir. Tedaviye başlanırken dikkatli olunmalıdır"
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "mTOR inhibitörleri ya da DPP IV inhibitörleri: mTOR inhibitörleri (örn. temsirolimus, everolimus, sirolimus) ya da vildagliptin gibi ilaçların eş zamanlı kullanımı anjiyoödem riskini artırabilir. Tedaviye başlanırken dikkatli olunmalıdır"
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "mTOR inhibitörleri ya da DPP IV inhibitörleri: mTOR inhibitörleri (örn. temsirolimus, everolimus, sirolimus) ya da vildagliptin gibi ilaçların eş zamanlı kullanımı anjiyoödem riskini artırabilir. Tedaviye başlanırken dikkatli olunmalıdır"
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "mTOR inhibitörleri ya da DPP IV inhibitörleri: mTOR inhibitörleri (örn. temsirolimus, everolimus, sirolimus) ya da vildagliptin gibi ilaçların eş zamanlı kullanımı anjiyoödem riskini artırabilir. Tedaviye başlanırken dikkatli olunmalıdır"
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "ADE inhibitörleri ve rasekadotril gibi NEP inhibitörlerinin eş zamanlı olarak kullanımı ile anjiyoödem riskinde artış raporlanmıştır"
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "ADE inhibitörleri ve rasekadotril gibi NEP inhibitörlerinin eş zamanlı olarak kullanımı ile anjiyoödem riskinde artış raporlanmıştır"
+    }
+  }
+}

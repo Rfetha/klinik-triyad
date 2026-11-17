@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Tablo 2 (s.3) 'Kreatinin klirensi ≤10 mL/dk → Yarım doz (bk. Tablo 1)': günlük mg yok (Tablo 1 endikasyona göre 0,5-8 g) → DOSE_LIMIT değil WARN; ≤10 → [null, 11). §4.4 s.5 'Ciddi renal yetmezliği olanlarda doz, kreatinin klirensine göre ayarlanmalıdır' sözel 'ciddi' ([null,30)) aynı tabloya işaret ediyor; sayısal bant esas alındı, [11,30) sözel artığı yazılmadı (UÇ). Hemodiyaliz günü 'günlük 1 ila 2 g ... diyalizden sonra' ayrı koşul, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Tablo 1 günlük doz endikasyona göre farklı: komplike olmayan gonore 0,5-1 g, komplike olmayan/orta 2-6 g, ciddi 6-8 g; erişkin için açık 'maksimum' yok → null (K140-2). Tablo 3 dipnotu '*24 saat içinde 2 g aşılmamalıdır' çocuk satırına (IV*/IM*) bağlı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.7 'güvenilirliği henüz kanıtlanmamıştır ve bu nedenle hamilelik sırasında kullanılmamalıdır' koşulsuz 'kullanılmamalıdır' → CONTRAINDICATED (K131). Gerekçe veri eksikliği; Gebelik kategorisi B ve hayvan verisi zarar göstermiyor."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Daha önce sefalosporinlere ani-tip aşırı duyarlılığı olduğu bilinen hastalarda ... kesinlikle kontrendikedir' sefalosporinler ile aynı; penisiline duyarlılarda 'son derece temkinli' §4.4 uyarısı, §4.3 kontrendikasyonu değil, yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Eş ad 'Aminoglikozid antibiyotikler' (§4.5 s.6) aynı WARN; belgede ilk geçen §4.4 adı yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.5 pasajı 'Ancak önerilen dozlarda sefotaksim ile nefrotoksisitede artış beklenmez' ile bitiyor; eylem cümlesi ('dikkatli olunmalıdır', yüksek doz sefalosporin koşulu) açık olduğu için yazıldı, K142-14 'klinik olarak önemli değişiklik beklenmez' istisnası PK çiftine özgü sayıldı (UÇ). 'furosemid gibi' örneği ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.4 s.5 'Peristaltizmi baskılayan ilaçlar kullanılmamalıdır' psödomembranöz kolit hasta koşuluna bağlı (K156-2); oral vankomisin/metronidazol kolit tedavisi önerisi; %1 lidokain IM çözücü; Coombs ve idrar glukoz testi laboratuvar etkileşimi."
+  }
+]

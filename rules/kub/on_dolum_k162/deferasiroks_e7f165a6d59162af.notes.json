@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.5 ve §4.3 s.6 'Kreatinin klerensi <60 mL/dakika olan hastalarda ... kontrendikedir' -> [null,60) CONTRAINDICATED. CrCl ≥60 için hüküm yok."
+  },
+  {
+    "field": "bands",
+    "rule_no": 3,
+    "note": "§4.4 s.7-8 serum kreatinin eşikleri göreli: 'tedavi öncesi iki ölçümün ortalamasının >%33 üzerinde ... dozu 10 mg/kg azaltılabilir', 'Serum kreatinin >%33 oranından fazla yükselirse veya kreatinin klirensinin yaşa uygun normal aralığın altına düşmesi durumunda da DEFECEO tedavisi kesilmelidir'; çocukta 'yaşa uygun normal üst sınırın üzerine çıkarsa doz 10 mg/kg azaltılmalıdır'. Mutlak eşik yok (yüzde artış / yaşa göre normal), ilaç toksisitesi yönetimi; bant ya da lab yazılmadı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer: §4.4 s.8 'başlangıç karaciğer transaminaz düzeyleri normalin üst sınırının 5 katına kadar olan hastalarda başlatılmıştır' çalışma giriş ölçütü (eylemsiz); 'kalıcı ve progresif yükselme olduğu takdirde ... ara verilmelidir' sayısız 'ara ver' (K142-15). Lab yazılmadı. Child-Pugh C 'kullanılmamalıdır' sözel karaciğer derecesi, lab değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar yalnız mg/kg/gün: transfüzyona bağlı 20 mg/kg başlangıç, 'maksimum 40 mg/kg', '40 mg/kg’dan daha yüksek dozlar ... önerilmemektedir'; transfüzyona bağlı olmayan talasemide '20 mg/kg’den yüksek dozlar önerilmemektedir'. mg/gün yok -> null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'kesinlikle gerekli olmadıkça gebelik sırasında kullanılmaması önerilir' -> WARN (K131/K133). Kategori C."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.12 'doktor dikkatli bir risk-yarar değerlendirmesinin ardından bunun gerekli olduğunu düşünmediği sürece diğer demir şelatörleri ile birlikte kullanılmamalıdır' -> 'gerekmedikçe kullanılmamalıdır' WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'birlikte uygulanması, sistematik olarak değerlendirilmemiştir' ama eylem 'en az 2 saatlik bir aralık olmalıdır' (K156-4 'gerekirse 2 saat ara' -> WARN)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Midazolam: yalnız PK (%17 azalma), eylem cümlesi sınıf için -> WARN (K140-6); 'CYP3A4 tarafından metabolize edilen maddeler (örn. siklosporin, simvastatin, hormonal kontraseptifler)' 'dikkatli olunmalıdır' WARN, örnekler ayrı (K140-3). Hormonal kontraseptifler §4.6 'etkisini azaltabilir ... ek veya alternatif hormonal olmayan bir doğum kontrol yöntemi kullanmaları önerilir' ile aynı (WARN)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "'DEFECEO ve diğer CYP1A2 substratları arasında etkileşimler mümkündür' eylemsiz etkileşim bildirimi -> WARN (K140-6 yönü); PK değeri yok. Alternatif: yazılmaz."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 6,
+    "note": "'terapötik yanıta bağlı olarak DEFECEO dozunda bir artış düşünülmelidir' -> DOSE_LIMIT (K155-1); örnekler rifampisin, fenitoin, fenobarbital, ritonavir ayrı (K140-3)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Galyum: 'DEFECEO ve galyum kontrast maddeleri arasındaki etkileşimler, incelenmemiştir' + 'DEFECEO tedavisine galyum-67 sintigrafisinden en az 5 gün önce ara verilmesi önerilir'; zaman pencereli kesme önerisi 'önerilir' fiiliyle -> WARN yazıldı; ad eylem cümlesindeki yazım (K157-2). K157-1 zaman penceresi okumasıyla CONTRAINDICATED da olabilir (metformin iyotlu kontrast emsali '-melidir' fiilliydi). UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "§4.5 s.13 'gastrointestinal irritasyon riskini artırabilir' eylemsiz advers risk -> WARN (K156-5 ikinci yarı); sınıf ve örnekler (NSAİİ’ler, kortikosteroidler, oral bifosfonatlar) ve 'antikoagülan' ayrı. §4.4 s.10 aynı içerik 'dikkatli olunmalıdır' ile hasta grubu listesinde (trombositopeni ile birlikte; K156-2), §4.5 kaydı esas alındı; §4.4 yazımı 'NSAII'lar' nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: digoksin ('herhangi bir etkileşim gözlenmemiştir'); C vitamini ('sistematik olarak incelenmemiştir', D19); §4.4 s.7 'böbrek fonksiyonlarını baskılayabilecek tıbbi ürünler alan hastalar komplikasyon açısından artmış risk altında olabilir' risk faktörü (K141-10); deferoksamin §4.2 geçiş dozu ve §4.5 galyum açıklaması (etkileşim değil)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat 08.11.2023 kullanılmadı (K133) -> null."
+  }
+]

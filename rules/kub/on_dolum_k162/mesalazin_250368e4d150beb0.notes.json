@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Sözel 'Şiddetli böbrek ve karaciğer yetmezliği olan hastalarda kontrendikedir' (§4.2 s.2; §4.3 s.3 'Şiddetli böbrek veya karaciğer fonksiyonu bozukluklarında kontrendikedir') → KDIGO [null,30) CONTRAINDICATED (§5); bölümde ölçü adı yok → GFR (D20)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "'Böbrek fonksiyonları bozuk olan hastalarda kullanılması önerilmez' (§4.2 s.2, §4.4 s.3) derecesiz; bant yazılmadı. §4.4 'renal toksisite düşünülmelidir. Bu durumda, SALOFALK® derhal kesilmelidir' sayısal eşiksiz toksisite yönetimi (P18 kural 3)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Günlük doz endikasyona göre farklı aralık: Crohn akut 1,5 g–4,5 g, ülseratif kolit akut 1,5 g–3 g, idame 1,5 g; açık erişkin 'maksimum' sayısı yok (çocukta 'Toplam doz, maksimum yetişkin dozunu aşmamalıdır' sayı vermiyor) → null (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'ancak beklenen faydanın potansiyel riskten fazla olması halinde uygulanmalıdır' koşulla izin veren ifade → WARN (K131 tablosu, 'yararı risklerinden fazla ise verilmelidir')."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin maddeye' → belgenin etken adı (K140-1). §4.4 'Sülfasalazin içeren ilaçlarla yan etki görülme öyküsü olan hastalar ... yakın tıbbi gözetim' §4.3 kontrendikasyonu değil, yazılmadı."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Eylem fiili yok, 'antikoagülan etkinliğini azalttığına ilişkin zayıf kanıtlar' → etki azalması WARN (K140-6 emsali)."
+  }
+]

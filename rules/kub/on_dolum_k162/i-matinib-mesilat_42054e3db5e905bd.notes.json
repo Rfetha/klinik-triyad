@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "§4.4 s.10 sözel 'Şiddetli böbrek bozukluğu olan hastalar dikkatle tedavi edilmelidir.' -> KDIGO [null,30) WARN (§5); §4.4'te ölçü adı yok -> GFR. §4.2 s.7 'Böbrek fonksiyon bozukluğu olan hastalara veya diyaliz hastalarına başlangıç dozu olarak önerilen minimum günlük 400 mg doz verilmelidir. Ancak bu hastalarda dikkatli olunması önerilir.' derecesiz (minimum başlangıç dozu, üst sınır değil); bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "K156-8: açık maksimum 'maksimum 800 mg’a' (KML akselere faz/blast krizi; kronik fazda 800'e kadar artış, s.3). DFSP önerilen doz 800 mg/gün. Önerilen dozlar endikasyona göre 100-800 mg/gün; çocukta 340-570 mg/m2 (toplam 800 mg'ı geçmemeli)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 3,
+    "note": "§4.2 s.5 'Bilirubinde >3 x NKÜS veya karaciğer transaminazlarında >5 x NKÜS ... dönene kadar GLİTİNİB kesilmelidir' geçici kesme (ara ver), lab yazılmadı (§4.0, K142-15). ANC/trombosit eşikleri Özarda kodu yok. Karaciğer yetmezliği sınıflaması (bilirubin NÜS katı) yalnız minimum 400 mg dozu için, eylem yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır' -> WARN (K131). Kategori D."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Aktif maddeye' -> etken adı (K140-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.7 'proteaz inhibitörleri, azol antifungaller, belirli makrolitler ..., dar terapötik pencereye sahip CYP3A4 substratları (örn. ...) veya varfarin ve diğer kumarin türevleri ile birlikte verildiğinde dikkatli olunmalıdır' -> WARN; sınıf ve örnekler ayrı partner. §4.5 yazımları 'azol antifungal ajanlar', 'belirli makrolidler' ilk geçen yazımın varyantı, nota (K146 D18)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Kumarin: §4.4 'varfarin ve diğer kumarin türevleri ile ... dikkatli olunmalıdır' (WARN) ve §4.5 s.11 'varfarin gibi kumarin türevleri yerine düşük molekül ağırlıklı ya da standart heparin ile tedavi edilmelidir' (alternatif önerisi, açık yasak fiili yok) -> WARN. Heparin alternatif, partner değil."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "CYP3A4 indükleyiciler: §4.4 'kuvvetli CYP3A4 indükleyicilerinin ve imatinibin birlikte eşzamanlı uygulamasından kaçınılmalıdır' -> WARN; partner adı eylem cümlesindeki yazım (K157-2). 'CYP3A4 enzimini indükleyen tıbbi ürünler' (§4.4), 'CYP3A4 aktivitesini indükleyen maddeler' (§4.5 s.10), 'diğer güçlü CYP3A4 indükleyicileri' (§4.5 s.11 'kaçınılmalıdır') eş ad, nota (K156-6). Hypericum perforatum / St. John’s Wort bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[26]",
+    "rule_no": 0,
+    "note": "EIAED: s.11 'karbamazepin, okskarbazepin ve fenitoin gibi enzim indükleyici antiepileptik ilaçlar ... benzer sonuçlar' (EAA %73 azalma) PK -> WARN (K140-6); alt sınıf ayrı partner."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 0,
+    "note": "CYP3A4 inhibitörleri: s.10 'GLİTİNİB, CYP3A4 ailesinin inhibitörleri ile birlikte verilirken dikkatli olunmalıdır' -> WARN. İlk geçen yazım 'CYP3A4 aktivitesini inhibe eden maddeler' alındı; 'CYP3A4 ailesinin inhibitörleri' aynı alıntıda, nota (K146 D18). 'varikonazol' belgede bu yazımla geçiyor, doğru yazım ('vorikonazol') belgede yok -> aynen (K158). Sınıflar 'proteaz inhibitörleri', 'azol antifungaller', 'belirli makrolitler' zaten §4.4'ten yazıldı."
+  },
+  {
+    "field": "interactions[43]",
+    "rule_no": 0,
+    "note": "Simvastatin: eylemsiz PK (Cmaks/EAA 2 ve 3,5 kat) -> WARN (K140-6). 'CYP3A4 tarafından metabolize edilen diğer ilaçlar (örn. triazolo-benzodiazepinler, dihidropiridin kalsiyum kanal blokörleri, bazı HMG-KoA redüktaz inhibitörleri, örn. statinler)' 'artırabilir' PK -> WARN, sınıf ve örnekler ayrı."
+  },
+  {
+    "field": "interactions[49]",
+    "rule_no": 0,
+    "note": "CYP2D6: 'CYP2D6 substratları ile birlikte uygulandığında doz ayarlamalarının gerekli olmadığı' genel sınıf yazılmadı (K142-14); 'metoprolol gibi dar terapötik pencereye sahip CYP2D6 substratları ile dikkatli olunması' -> WARN. Parasetamol: in vivo 400/1000 mg'da görülmemiş ama 'yüksek dozda ... dikkatli olunmalıdır' açık eylem -> WARN."
+  },
+  {
+    "field": "interactions[53]",
+    "rule_no": 0,
+    "note": "Kemoterapi: s.11 'kemoterapi rejimleri ... kombinasyonda kullanımı özel dikkat gerektirmektedir' -> WARN; L-asparaginaz ayrı partner. §4.4 s.7-8 'yüksek doz kemoterapi rejimleri ile kombine edildiğinde ... artış bildirilmiştir' ve 'karaciğer fonksiyon bozukluğu ile ilişkili olduğu bilinen kemoterapi rejimleriyle ... karaciğer fonksiyonu dikkatle izlenmelidir' aynı sınıfın varyantları, nota."
+  },
+  {
+    "field": "interactions[55]",
+    "rule_no": 0,
+    "note": "Metotreksat: s.11 'özellikle metotreksat yüksek dozlarda (>500 mg/m²) kullanıldığında' + 'dikkatli olunması önerilir' -> WARN. Levotiroksin §4.4 s.7 'TSH düzeyleri yakından izlenmelidir' aynı çift. §4.4 s.8 profilaktik sistemik steroid önerisi tedavi önerisi, etkileşim değil."
+  }
+]

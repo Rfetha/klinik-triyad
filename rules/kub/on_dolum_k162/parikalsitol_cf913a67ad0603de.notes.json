@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'Periton diyaliz veya hemodiyaliz alan hastalarda doz ayarlaması gerekmemektedir': sayısal ya da sözel derece yok (endikasyon zaten hemodiyaliz hastası, KBY Evre 5) → bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mikrogram ve günlük değil (diyalizde gün aşırı bolus; 0,04-0,1 mikrogram/kg ya da iPTH/80 formülü). 'Klinik çalışmalarda güvenli bir şekilde uygulanan doz maksimum 40 mikrogram'a kadar çıkmıştır' doz başına çalışma değeri, günlük maksimum değil → null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal eşikler Özarda kodu olmayan ölçülerde: 'iPTH seviyesi 150 pg/ml’den daha az ... dozu azaltılmalıdır' (PTH), '65 mg2/dl2’den fazla devamlı yükselen düzeltilmiş Ca x P çarpımı ... dozu azaltılmalı ya da ilaç kesilmelidir' (Ca×P çarpımı; Ca tek başına sayısız 'hiperkalsemi'). LabRule yazılmadı. §4.3 'vitamin D toksisitesi, hiperkalsemi ... verilmemelidir' sayısız."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'bu ürünün içeriklerinden birine karşı hipersensitivitesi olan hastalara verilmemelidir' bileşen kalıbı; etken adı yok → boş."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.6 'hamilelikte ... önerilmemektedir' ve 'kesinlikle gerekli olmadıkça kullanılmamalıdır' ikisi de WARN (K131)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Digital toksisitesi' yazımı hatalı; belgede doğrusu 'dijital' geçiyor (aynı cümle ve §4.5 s.5 'PARİCAVER ile birlikte dijital verildiğinde dikkatli olunmalıdır') → partner 'dijital' (K158)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 'Fosfat veya vitamin D ilişkili tıbbi ürünler ... birlikte alınmamalıdır' koşulsuz → CONTRAINDICATED; eksiltili ifade iki partner: 'Fosfat' ve 'vitamin D ilişkili tıbbi ürünler' (K147-3, ad düzeltilmedi)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "UÇ: alüminyum içeren preparatlar 'kronik bir şekilde vitamin D tıbbi ürünleri ile birlikte kullanılmamalıdır': 'kronik' yasağı süreye göre daraltıyor (kısa süreli kullanım açık) → WARN (K156-4, K157-1 daraltan koşul). Zaman niteliği yasağı tanımlayan koşul sayılırsa CONTRAINDICATED. Örnekler: fosfat bağlayıcılar aynı eylem (K140-3); antiasitler Mg cümlesinden CONTRAINDICATED kaldı (K141-12, ağır olan)."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Antiasitler iki cümlede örnek: Mg cümlesi 'vitamin D preparatları ile beraber alınmamalıdır' (koşulsuz, CONTRAINDICATED) ve alüminyum cümlesi (WARN); ağır olan kaldı (K141-12)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.4 'hiperkalsemi gelişirse ve hasta kalsiyum kaynaklı fosfat bağlayıcı alıyorsa, kalsiyum kaynaklı fosfat bağlayıcının dozu azaltılmalı ya da kesilmelidir' hasta koşuluna bağlı (K156-2); §4.2 s.2 aynı içerik. §4.5 CYP450 inhibisyon/indüksiyon 'beklenmemektedir'. §4.9 kalsiyum desteği, fosfat/kortikosteroid tedavi önerisi (bölüm dışı). Etanol/propilen glikol yardımcı madde."
+  }
+]

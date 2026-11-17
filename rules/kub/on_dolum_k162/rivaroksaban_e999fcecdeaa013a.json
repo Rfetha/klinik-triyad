@@ -1,0 +1,445 @@
+{
+  "active_ingredient": "rivaroksaban",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 15,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 15,
+      "upper": 30,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 15
+    },
+    {
+      "lower": 30,
+      "upper": 50,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 15
+    },
+    {
+      "lower": 50,
+      "upper": 81,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 20,
+  "indication": [
+    "non-valvüler atriyal fibrilasyonu olan ve bir ya da birden fazla risk faktörüne sahip yetişkin hastalarda inme ve sistemik embolizmin önlenmesi",
+    "Derin Ven Trombozu (DVT) tedavisi ile akut DVT sonrası rekürren DVT ve Pulmoner Embolizmin (PE) önlenmesi",
+    "Pulmoner Embolizm (PE) tedavisi ile rekürren PE ve DVT’nin önlenmesi",
+    "çocuklarda ve 18 yaşın altındaki adolesanlarda venöz tromboembolizm (VTE) tedavisi ve VTE nüksünün önlenmesi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "rivaroksaban"
+  ],
+  "interactions": [
+    {
+      "partner": "antikoagülan ilaç",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "fraksiyone olmayan heparin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "düşük molekül ağırlıklı heparinler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "enoksaparin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "dalteparin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "heparin türevleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "fondaparinuks",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "oral antikoagülanlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "varfarin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "apiksaban",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "dabigatran eteksilat",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "edoksaban",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.8"
+    },
+    {
+      "partner": "Azol-antimikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "posakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "HIV proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "non-steroidal anti-inflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "trombosit agregasyon inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "seçici serotonin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "serotonin norepinefrin gerialım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "hemostazı etkileyen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Dronedaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Klopidogrel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "güçlü CYP3A4 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    }
+  ],
+  "source": "KÜB §4.2, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Kreatinin klerensi <15 mL/dak olan hastalarda ONAXAN® kullanımı önerilmemektedir"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Önerilen doz günde 1 kez 20 mg’dır. Bu doz aynı zamanda önerilen maksimum dozdur."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 15,
+      "quote": "Olası üreme toksisitesi, doğal olarak meydana gelen kanama riski ve rivaroksabanın plasentaya geçtiği yönündeki veriler nedeniyle ONAXAN® gebelikte kontrendikedir"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "ONAXAN® yetişkin hastalarda, Derin Ven Trombozu (DVT) tedavisi ile akut DVT sonrası rekürren DVT ve Pulmoner Embolizmin (PE) önlenmesinde endikedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Kreatinin klerensi <15 mL/dak olan hastalarda ONAXAN® kullanımı önerilmemektedir"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Orta derecede (kreatinin klerensi: 30-49 mL/dak) ve ciddi (kreatinin klerensi: 15-29 mL/dak) böbrek yetmezliği olan hastalarda aşağıda belirtilen dozlar uygulanmalıdır: • Non-valvüler atrial fibrilasyonu olan hastalarda inme ve sistemik embolizmin önlenmesinde önerilen günlük doz, günde bir kez 15 mg’dır"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Orta derecede (kreatinin klerensi: 30-49 mL/dak) ve ciddi (kreatinin klerensi: 15-29 mL/dak) böbrek yetmezliği olan hastalarda aşağıda belirtilen dozlar uygulanmalıdır: • Non-valvüler atrial fibrilasyonu olan hastalarda inme ve sistemik embolizmin önlenmesinde önerilen günlük doz, günde bir kez 15 mg’dır"
+    },
+    "bands[3]": {
+      "section": "4.2",
+      "page": 6,
+      "quote": "Hafif derecede böbrek yetmezliği (kreatinin klerensi: 50-80 mL/dak) olan hastalara ONAXAN® uygulandığında doz ayarlaması gerekmemektedir"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "ONAXAN® aşağıdaki hastalarda kontrendikedir: • Etkin maddeye ya da bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda,"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[2]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[3]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[4]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[5]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[6]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[7]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[8]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[9]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[10]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[11]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Açık bir santral venöz veya arteriyel kateterin açık kalması için gereken dozlarda fraksiyone olmayan heparin (UFH) kullanılan durumlar veya antikoagülan tedavide geçiş yapılan özel koşullar (bkz. Bölüm 4.2) hariç olmak üzere, herhangi bir diğer antikoagülan ilaçla [örn. UFH, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin vb.), heparin türevleri (fondaparinuks vb.) oral antikoagülanlar (varfarin, apiksaban, dabigatran eteksilat, edoksaban vb.)] eşzamanlı tedavi"
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Azol-antimikotikler (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ya da HIV proteaz inhibitörleri (ör. ritonavir) ile eşzamanlı sistematik tedavi gören hastalarda ONAXAN® önerilmemektedir."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Azol-antimikotikler (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ya da HIV proteaz inhibitörleri (ör. ritonavir) ile eşzamanlı sistematik tedavi gören hastalarda ONAXAN® önerilmemektedir."
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Azol-antimikotikler (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ya da HIV proteaz inhibitörleri (ör. ritonavir) ile eşzamanlı sistematik tedavi gören hastalarda ONAXAN® önerilmemektedir."
+    },
+    "interactions[15]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Azol-antimikotikler (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ya da HIV proteaz inhibitörleri (ör. ritonavir) ile eşzamanlı sistematik tedavi gören hastalarda ONAXAN® önerilmemektedir."
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Azol-antimikotikler (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ya da HIV proteaz inhibitörleri (ör. ritonavir) ile eşzamanlı sistematik tedavi gören hastalarda ONAXAN® önerilmemektedir."
+    },
+    "interactions[17]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Azol-antimikotikler (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ya da HIV proteaz inhibitörleri (ör. ritonavir) ile eşzamanlı sistematik tedavi gören hastalarda ONAXAN® önerilmemektedir."
+    },
+    "interactions[18]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Azol-antimikotikler (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ya da HIV proteaz inhibitörleri (ör. ritonavir) ile eşzamanlı sistematik tedavi gören hastalarda ONAXAN® önerilmemektedir."
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Hastalar, non-steroidal anti-inflamatuvar ilaçlar (NSAİİ’lar), asetilsalisilik asit (ASA), trombosit agregasyon inhibitörleri veya seçici serotonin geri alım inhibitörleri (SSRI) veya serotonin norepinefrin gerialım inhibitörleri (SNRI) gibi hemostazı etkileyen tıbbi ürünlerle eş zamanlı olarak tedavi edilirken dikkatli olunmalıdır."
+    },
+    "interactions[20]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Hastalar, non-steroidal anti-inflamatuvar ilaçlar (NSAİİ’lar), asetilsalisilik asit (ASA), trombosit agregasyon inhibitörleri veya seçici serotonin geri alım inhibitörleri (SSRI) veya serotonin norepinefrin gerialım inhibitörleri (SNRI) gibi hemostazı etkileyen tıbbi ürünlerle eş zamanlı olarak tedavi edilirken dikkatli olunmalıdır."
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Hastalar, non-steroidal anti-inflamatuvar ilaçlar (NSAİİ’lar), asetilsalisilik asit (ASA), trombosit agregasyon inhibitörleri veya seçici serotonin geri alım inhibitörleri (SSRI) veya serotonin norepinefrin gerialım inhibitörleri (SNRI) gibi hemostazı etkileyen tıbbi ürünlerle eş zamanlı olarak tedavi edilirken dikkatli olunmalıdır."
+    },
+    "interactions[22]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Hastalar, non-steroidal anti-inflamatuvar ilaçlar (NSAİİ’lar), asetilsalisilik asit (ASA), trombosit agregasyon inhibitörleri veya seçici serotonin geri alım inhibitörleri (SSRI) veya serotonin norepinefrin gerialım inhibitörleri (SNRI) gibi hemostazı etkileyen tıbbi ürünlerle eş zamanlı olarak tedavi edilirken dikkatli olunmalıdır."
+    },
+    "interactions[23]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Hastalar, non-steroidal anti-inflamatuvar ilaçlar (NSAİİ’lar), asetilsalisilik asit (ASA), trombosit agregasyon inhibitörleri veya seçici serotonin geri alım inhibitörleri (SSRI) veya serotonin norepinefrin gerialım inhibitörleri (SNRI) gibi hemostazı etkileyen tıbbi ürünlerle eş zamanlı olarak tedavi edilirken dikkatli olunmalıdır."
+    },
+    "interactions[24]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Hastalar, non-steroidal anti-inflamatuvar ilaçlar (NSAİİ’lar), asetilsalisilik asit (ASA), trombosit agregasyon inhibitörleri veya seçici serotonin geri alım inhibitörleri (SSRI) veya serotonin norepinefrin gerialım inhibitörleri (SNRI) gibi hemostazı etkileyen tıbbi ürünlerle eş zamanlı olarak tedavi edilirken dikkatli olunmalıdır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Örneğin güçlü bir CYP3A4 inhibitörü ve orta derecede bir P-gp inhibitörü olarak kabul edilen klaritromisin (günde iki kez 500 mg), ortalama rivaroksaban EAA’sında 1,5 kat ve Cmaks’ında 1,4 kat artışa yol açar. Klaritromisin ile etkileşimin çoğu hastada klinik olarak anlamlı olması muhtemel olmamakla birlikte, yüksek risk taşıyan hastalarda potansiyel olarak anlamlı olabilir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CYP3A4 ve P-gp’yi orta derecede inhibe eden eritromisin (500 mg günde üç kez), ortalama rivaroksaban EAA’sı ve Cmaks’ında 1,3 kat artışa neden olur. Eritromisin ile etkileşimin çoğu hastada klinik olarak anlamlı olması muhtemel olmamakla birlikte, yüksek risk taşıyan hastalarda potansiyel olarak anlamlı olabilir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta dereceli CYP3A4 inhibitörü olarak değerlendirilen flukonazol (günde bir kez 400 mg), ortalama rivaroksaban EAA değerinde 1,4 ve Cmaks değerinde 1,3 kat artışa yol açar. Flukonazol ile etkileşimin çoğu hastada klinik olarak anlamlı olması muhtemel olmamakla birlikte, yüksek risk taşıyan hastalarda potansiyel olarak anlamlı olabilir"
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Dronedaron ile mevcut klinik verilerin sınırlı olduğu göz önüne alındığında, rivaroksaban ile aynı anda uygulamadan kaçınılmalıdır."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Klopidogrel (300 mg yükleme dozu, ardından 75 mg idame dozu) rivaroksaban 15 mg ile farmakokinetik bir etkileşim göstermez, ancak hastaların bir alt grubunda kanama zamanında trombosit agregasyonu, P-selektin ya da GPIIb / IIIa reseptör seviyesi ile korelasyon göstermeyen artış gözlenmiştir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rivaroksabanın diğer güçlü CYP3A4 indükleyicileri (ör. fenitoin, karbamazepin, fenobarbital ya da St. John bitkisi (sarı kantaron otu (Hypericum perforatum)) ile eş zamanlı kullanımı da rivaroksaban plazma konsantrasyonunda azalmaya yol açabilir. Bu nedenle, hasta tromboz belirti ve bulguları açısından yakından izlenmediği sürece, güçlü CYP3A4 indükleyicileriyle eşzamanlı uygulamadan kaçınılmalıdır."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rivaroksabanın güçlü CYP3A4 indükleyicisi rifampisin ile beraber uygulanması, ortalama rivaroksaban EAA’sında yaklaşık % 50 azalma ile farmakodinamik etkilerinde paralel bir azalmaya neden olur."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rivaroksabanın diğer güçlü CYP3A4 indükleyicileri (ör. fenitoin, karbamazepin, fenobarbital ya da St. John bitkisi (sarı kantaron otu (Hypericum perforatum)) ile eş zamanlı kullanımı da rivaroksaban plazma konsantrasyonunda azalmaya yol açabilir. Bu nedenle, hasta tromboz belirti ve bulguları açısından yakından izlenmediği sürece, güçlü CYP3A4 indükleyicileriyle eşzamanlı uygulamadan kaçınılmalıdır."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rivaroksabanın diğer güçlü CYP3A4 indükleyicileri (ör. fenitoin, karbamazepin, fenobarbital ya da St. John bitkisi (sarı kantaron otu (Hypericum perforatum)) ile eş zamanlı kullanımı da rivaroksaban plazma konsantrasyonunda azalmaya yol açabilir. Bu nedenle, hasta tromboz belirti ve bulguları açısından yakından izlenmediği sürece, güçlü CYP3A4 indükleyicileriyle eşzamanlı uygulamadan kaçınılmalıdır."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rivaroksabanın diğer güçlü CYP3A4 indükleyicileri (ör. fenitoin, karbamazepin, fenobarbital ya da St. John bitkisi (sarı kantaron otu (Hypericum perforatum)) ile eş zamanlı kullanımı da rivaroksaban plazma konsantrasyonunda azalmaya yol açabilir. Bu nedenle, hasta tromboz belirti ve bulguları açısından yakından izlenmediği sürece, güçlü CYP3A4 indükleyicileriyle eşzamanlı uygulamadan kaçınılmalıdır."
+    }
+  }
+}

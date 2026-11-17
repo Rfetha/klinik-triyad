@@ -1,0 +1,985 @@
+{
+  "active_ingredient": "siklosporin",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Böbrek, karaciğer, kalp, akciğer, kalp-akciğer birlikte veya pankreasın allojenik transplantasyonlarında graft reddinin önlenmesi",
+    "Önceden diğer immünosupressif ilaçlarla tedavi görmüş hastalardaki organ reddinin tedavisi",
+    "Kemik iliği transplantasyonundan sonra graft reddinin önlenmesi",
+    "Graft-versus-host hastalığının (GVHD) önlenmesi veya tedavisi",
+    "Endojen üveit",
+    "Nefrotik sendrom",
+    "Romatoid artrit",
+    "Psoriasis",
+    "Atopik dermatit"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "siklosporin"
+  ],
+  "interactions": [
+    {
+      "partner": "bosentan",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.9"
+    },
+    {
+      "partner": "dabigatran eteksilat",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.9"
+    },
+    {
+      "partner": "aliskiren",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.9"
+    },
+    {
+      "partner": "immünosupresan",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.10"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.12"
+    },
+    {
+      "partner": "anjiyotensin dönüştürücü enzim inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.12"
+    },
+    {
+      "partner": "anjiyotensin II reseptör antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.12"
+    },
+    {
+      "partner": "potasyum içeren ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.12"
+    },
+    {
+      "partner": "potasyum tutucu ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "canlı zayıflatılmış aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.13"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.13"
+    },
+    {
+      "partner": "HMG-CoA redüktaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.13"
+    },
+    {
+      "partner": "Atorvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "Simvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "Fluvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "Lovastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "Pravastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "Rosuvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "Pitavastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "lerkanidipin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.13"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.15"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.16"
+    },
+    {
+      "partner": "CYP3A4 ve/veya P-gp indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "Barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "okskarbazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "nafsillin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "sulfadimidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Oktreotid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "probukol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "orlistat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "tiklodipin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "sülfinpirazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "terbinafin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Nikardipin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "metoklopramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "oral kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "metilprednizolon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "allopurinol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "kolik asit ve türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "imatinib",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "nefazodon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Makrolid antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Azitromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Azol antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Telaprevir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Danazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "Diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "kannabidiol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "aminoglikozitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "gentamisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "tobramisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "amfoterisin B",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "siprofloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "vankomisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "trimetoprim",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "fibrik asit türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "bezafibrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "fenofibrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "non-steroid antiinflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "diklofenak",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "naproksen",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "sulindak",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "melfalan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "histamin H2 reseptör antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "ranitidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "DAA tedavisi",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "digoksin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "kolşisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "prednisolon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "etopozid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "Nifedipin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "everolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "repaglinid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "ambrisentan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "Antrasiklin antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "doksorubisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "mitoksantron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "daunorubisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "mikofenolat sodyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "mikofenolat mofetil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "eltrombopag",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    }
+  ],
+  "source": "KÜB §4.5, s.18",
+  "conflicts": [],
+  "field_sources": {
+    "pregnancy": {
+      "section": "4.6",
+      "page": 22,
+      "quote": "CYLORİN annenin sağlayacağı potansiyel yarar fetüse yönelik potansiyel riskten daha fazla olmadıkça gebelik sırasında kullanılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Organ transplantasyonu Böbrek, karaciğer, kalp, akciğer, kalp-akciğer birlikte veya pankreasın allojenik transplantasyonlarında graft reddinin önlenmesinde. Önceden diğer immünosupressif ilaçlarla tedavi görmüş hastalardaki organ reddinin tedavisinde. Kemik iliği transplantasyonu Kemik iliği transplantasyonundan sonra graft reddinin önlenmesinde. Graft-versus-host hastalığının (GVHD) önlenmesinde veya tedavisinde."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 9,
+      "quote": "CYLORİN, siklosporine ya da içerdiği yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 9,
+      "quote": "Çoklu ilaç dışa akış (eflü) taşıyıcısı P-glikoprotein (P-gp) veya organik anyon taşıyıcı proteinlerin (OATP) substratları olan ilaçlarla ve yüksek plazma konsantrasyonları ciddi ve/veya yaşamı tehdit edici olaylarla ilişkilendirilen bosentan, dabigatran eteksilat ve aliskiren gibi ilaçlarla kombinasyon"
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 9,
+      "quote": "Çoklu ilaç dışa akış (eflü) taşıyıcısı P-glikoprotein (P-gp) veya organik anyon taşıyıcı proteinlerin (OATP) substratları olan ilaçlarla ve yüksek plazma konsantrasyonları ciddi ve/veya yaşamı tehdit edici olaylarla ilişkilendirilen bosentan, dabigatran eteksilat ve aliskiren gibi ilaçlarla kombinasyon"
+    },
+    "interactions[2]": {
+      "section": "4.3",
+      "page": 9,
+      "quote": "Çoklu ilaç dışa akış (eflü) taşıyıcısı P-glikoprotein (P-gp) veya organik anyon taşıyıcı proteinlerin (OATP) substratları olan ilaçlarla ve yüksek plazma konsantrasyonları ciddi ve/veya yaşamı tehdit edici olaylarla ilişkilendirilen bosentan, dabigatran eteksilat ve aliskiren gibi ilaçlarla kombinasyon"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 10,
+      "quote": "lenfoproliferatif bozukluklar ve bazılarında ölüm olayları da bildirilen solid organ tümörlerine yol açma potansiyeli yüzünden birlikte multipl immünosupresan (siklosporin dahil) içeren tedavi şekli dikkatle uygulanmalıdır"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 12,
+      "quote": "Siklosporinin potasyum tutucu diüretiklerle, anjiyotensin dönüştürücü enzim inhibitörleri, anjiyotensin II reseptör antagonistleri ve potasyum içeren ilaçlar ile birlikte kullanımında ve potasyumca zengin diyet uygulanan hastalarda kullanımında dikkatli olmak gerekmektedir"
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 12,
+      "quote": "Siklosporinin potasyum tutucu diüretiklerle, anjiyotensin dönüştürücü enzim inhibitörleri, anjiyotensin II reseptör antagonistleri ve potasyum içeren ilaçlar ile birlikte kullanımında ve potasyumca zengin diyet uygulanan hastalarda kullanımında dikkatli olmak gerekmektedir"
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 12,
+      "quote": "Siklosporinin potasyum tutucu diüretiklerle, anjiyotensin dönüştürücü enzim inhibitörleri, anjiyotensin II reseptör antagonistleri ve potasyum içeren ilaçlar ile birlikte kullanımında ve potasyumca zengin diyet uygulanan hastalarda kullanımında dikkatli olmak gerekmektedir"
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 12,
+      "quote": "Siklosporinin potasyum tutucu diüretiklerle, anjiyotensin dönüştürücü enzim inhibitörleri, anjiyotensin II reseptör antagonistleri ve potasyum içeren ilaçlar ile birlikte kullanımında ve potasyumca zengin diyet uygulanan hastalarda kullanımında dikkatli olmak gerekmektedir"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Serum potasyumunda anlamlı artışa neden olabildikleri için potasyum tutucu ilaçlar (örn. potasyum tutucu diüretikler, ACE inhibitörleri, anjiyotensin II reseptör antagonistleri) ya da potasyum içeren ilaçlar ile birlikte siklosporin kullanılırken dikkatli olunmalıdır"
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 13,
+      "quote": "Siklosporin tedavisi sırasında yapılan aşılar; beklenenden daha az etkili olabilir; canlı zayıflatılmış aşılardan kaçınılmalıdır"
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 13,
+      "quote": "Siklosporin ve takrolimusun eşzamanlı kullanımından kaçınılmalıdır"
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 13,
+      "quote": "Siklosporin, HMG-CoA redüktaz inhibitörlerine (statinler) maruziyeti artırır. Siklosporin ile bir arada uygulandıklarında statinlerin dozajı düşürülmelidir"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Bu statinler siklosporinle birlikte kullanılacaksa, söz konusu statinlerin dozajı, kısa ürün bilgisi (KÜB) önerileri uyarınca azaltılmalıdır. Siklosporin ile yaygın olarak kullanılan statinlerdeki maruziyet değişiklikleri Tablo 1'de özetlenmiştir. Miyopati belirtileri ve semptomları veren hastalarda veya rabdomiyoliz nedeniyle, böbrek yetmezliği dahil şiddetli böbrek hasarına zemin hazırlayan risk faktörleri mevcut olanlarda statin tedavisinin geçici olarak durdurulması veya statin tedavisinden vazgeçilmesi gerekebilir. Tablo 1 Yaygın olarak kullanılan statinlerin siklosporin ile maruziyette değişiklikler Statin Uygulanabilen dozlar Siklosporine maruziyette değişiklik (kat) Atorvastatin 10-80 mg 8-10 Simvastatin 10-80 mg 6-8 Fluvastatin 20-80 mg 2-4 Lovastatin 20-40 mg 5-8 Pravastatin 20-80 mg 5-10 Rosuvastatin 5-40 mg 5-10 Pitavastatin 1-4 mg 4-6"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Bu statinler siklosporinle birlikte kullanılacaksa, söz konusu statinlerin dozajı, kısa ürün bilgisi (KÜB) önerileri uyarınca azaltılmalıdır. Siklosporin ile yaygın olarak kullanılan statinlerdeki maruziyet değişiklikleri Tablo 1'de özetlenmiştir. Miyopati belirtileri ve semptomları veren hastalarda veya rabdomiyoliz nedeniyle, böbrek yetmezliği dahil şiddetli böbrek hasarına zemin hazırlayan risk faktörleri mevcut olanlarda statin tedavisinin geçici olarak durdurulması veya statin tedavisinden vazgeçilmesi gerekebilir. Tablo 1 Yaygın olarak kullanılan statinlerin siklosporin ile maruziyette değişiklikler Statin Uygulanabilen dozlar Siklosporine maruziyette değişiklik (kat) Atorvastatin 10-80 mg 8-10 Simvastatin 10-80 mg 6-8 Fluvastatin 20-80 mg 2-4 Lovastatin 20-40 mg 5-8 Pravastatin 20-80 mg 5-10 Rosuvastatin 5-40 mg 5-10 Pitavastatin 1-4 mg 4-6"
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Bu statinler siklosporinle birlikte kullanılacaksa, söz konusu statinlerin dozajı, kısa ürün bilgisi (KÜB) önerileri uyarınca azaltılmalıdır. Siklosporin ile yaygın olarak kullanılan statinlerdeki maruziyet değişiklikleri Tablo 1'de özetlenmiştir. Miyopati belirtileri ve semptomları veren hastalarda veya rabdomiyoliz nedeniyle, böbrek yetmezliği dahil şiddetli böbrek hasarına zemin hazırlayan risk faktörleri mevcut olanlarda statin tedavisinin geçici olarak durdurulması veya statin tedavisinden vazgeçilmesi gerekebilir. Tablo 1 Yaygın olarak kullanılan statinlerin siklosporin ile maruziyette değişiklikler Statin Uygulanabilen dozlar Siklosporine maruziyette değişiklik (kat) Atorvastatin 10-80 mg 8-10 Simvastatin 10-80 mg 6-8 Fluvastatin 20-80 mg 2-4 Lovastatin 20-40 mg 5-8 Pravastatin 20-80 mg 5-10 Rosuvastatin 5-40 mg 5-10 Pitavastatin 1-4 mg 4-6"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Bu statinler siklosporinle birlikte kullanılacaksa, söz konusu statinlerin dozajı, kısa ürün bilgisi (KÜB) önerileri uyarınca azaltılmalıdır. Siklosporin ile yaygın olarak kullanılan statinlerdeki maruziyet değişiklikleri Tablo 1'de özetlenmiştir. Miyopati belirtileri ve semptomları veren hastalarda veya rabdomiyoliz nedeniyle, böbrek yetmezliği dahil şiddetli böbrek hasarına zemin hazırlayan risk faktörleri mevcut olanlarda statin tedavisinin geçici olarak durdurulması veya statin tedavisinden vazgeçilmesi gerekebilir. Tablo 1 Yaygın olarak kullanılan statinlerin siklosporin ile maruziyette değişiklikler Statin Uygulanabilen dozlar Siklosporine maruziyette değişiklik (kat) Atorvastatin 10-80 mg 8-10 Simvastatin 10-80 mg 6-8 Fluvastatin 20-80 mg 2-4 Lovastatin 20-40 mg 5-8 Pravastatin 20-80 mg 5-10 Rosuvastatin 5-40 mg 5-10 Pitavastatin 1-4 mg 4-6"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Bu statinler siklosporinle birlikte kullanılacaksa, söz konusu statinlerin dozajı, kısa ürün bilgisi (KÜB) önerileri uyarınca azaltılmalıdır. Siklosporin ile yaygın olarak kullanılan statinlerdeki maruziyet değişiklikleri Tablo 1'de özetlenmiştir. Miyopati belirtileri ve semptomları veren hastalarda veya rabdomiyoliz nedeniyle, böbrek yetmezliği dahil şiddetli böbrek hasarına zemin hazırlayan risk faktörleri mevcut olanlarda statin tedavisinin geçici olarak durdurulması veya statin tedavisinden vazgeçilmesi gerekebilir. Tablo 1 Yaygın olarak kullanılan statinlerin siklosporin ile maruziyette değişiklikler Statin Uygulanabilen dozlar Siklosporine maruziyette değişiklik (kat) Atorvastatin 10-80 mg 8-10 Simvastatin 10-80 mg 6-8 Fluvastatin 20-80 mg 2-4 Lovastatin 20-40 mg 5-8 Pravastatin 20-80 mg 5-10 Rosuvastatin 5-40 mg 5-10 Pitavastatin 1-4 mg 4-6"
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Bu statinler siklosporinle birlikte kullanılacaksa, söz konusu statinlerin dozajı, kısa ürün bilgisi (KÜB) önerileri uyarınca azaltılmalıdır. Siklosporin ile yaygın olarak kullanılan statinlerdeki maruziyet değişiklikleri Tablo 1'de özetlenmiştir. Miyopati belirtileri ve semptomları veren hastalarda veya rabdomiyoliz nedeniyle, böbrek yetmezliği dahil şiddetli böbrek hasarına zemin hazırlayan risk faktörleri mevcut olanlarda statin tedavisinin geçici olarak durdurulması veya statin tedavisinden vazgeçilmesi gerekebilir. Tablo 1 Yaygın olarak kullanılan statinlerin siklosporin ile maruziyette değişiklikler Statin Uygulanabilen dozlar Siklosporine maruziyette değişiklik (kat) Atorvastatin 10-80 mg 8-10 Simvastatin 10-80 mg 6-8 Fluvastatin 20-80 mg 2-4 Lovastatin 20-40 mg 5-8 Pravastatin 20-80 mg 5-10 Rosuvastatin 5-40 mg 5-10 Pitavastatin 1-4 mg 4-6"
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Bu statinler siklosporinle birlikte kullanılacaksa, söz konusu statinlerin dozajı, kısa ürün bilgisi (KÜB) önerileri uyarınca azaltılmalıdır. Siklosporin ile yaygın olarak kullanılan statinlerdeki maruziyet değişiklikleri Tablo 1'de özetlenmiştir. Miyopati belirtileri ve semptomları veren hastalarda veya rabdomiyoliz nedeniyle, böbrek yetmezliği dahil şiddetli böbrek hasarına zemin hazırlayan risk faktörleri mevcut olanlarda statin tedavisinin geçici olarak durdurulması veya statin tedavisinden vazgeçilmesi gerekebilir. Tablo 1 Yaygın olarak kullanılan statinlerin siklosporin ile maruziyette değişiklikler Statin Uygulanabilen dozlar Siklosporine maruziyette değişiklik (kat) Atorvastatin 10-80 mg 8-10 Simvastatin 10-80 mg 6-8 Fluvastatin 20-80 mg 2-4 Lovastatin 20-40 mg 5-8 Pravastatin 20-80 mg 5-10 Rosuvastatin 5-40 mg 5-10 Pitavastatin 1-4 mg 4-6"
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 13,
+      "quote": "Bu nedenle siklosporin ile lerkanidipinin eşzamanlı kombinasyonundan kaçınılmalıdır."
+    },
+    "interactions[20]": {
+      "section": "4.4",
+      "page": 15,
+      "quote": "Eğer CYLORİN metotreksatla kombine olarak kullanılırsa, özel dikkat sarf edilmelidir."
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 16,
+      "quote": "Siklosporinin kan konsantrasyonlarını artırdığı bilinen (bkz., Bölüm 4.5 Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri bölümü) eritromisinin birlikte kullanımından kaçınılmalıdır"
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Tüm CYP3A4 ve/veya P-gp indükleyicilerinin siklosporin düzeylerini azaltması beklenir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Rifampisin, siklosporinin intestinal ve hepatik metabolizmasını indükler. Eşzamanlı uygulama sırasında siklosporin dozlarının 3 ila 5 kat artırılması gerekebilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Oktreotid,siklosporinin oral emilimini azaltır ve siklosporin dozunda %50’lik artış veya intravenöz uygulamaya geçiş gerekli olabilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Barbitüratlar, karbamazepin, okskarbazepin, fenitoin; nafsillin, sulfadimidin i.v; rifampisin; oktreotid; probukol; orlistat, hypericum perforatum (St. John's wort/sarı kantaron); tiklodipin, sülfinpirazon, terbinafin, bosentan."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Siklosporin düzeylerini artıran ilaçlara örnekler: Nikardipin, metoklopramid, oral kontraseptifler, metilprednizolon (yüksek doz), allopurinol, kolik asit ve türevleri, proteaz inhibitörleri, imatinib, kolşisin, nefazodon verilebilir."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Makrolid antibiyotikler: Eritromisin, siklosporin maruziyetini 4-7 kat artırabilir ki bu durum bazen nefrotoksisite ile sonuçlanabilir. Klaritromisinin, siklosporin maruziyetini iki katına çıkardığı bildirilmiştir. Azitromisin, siklosporin düzeyini yaklaşık %20 arttırır."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Makrolid antibiyotikler: Eritromisin, siklosporin maruziyetini 4-7 kat artırabilir ki bu durum bazen nefrotoksisite ile sonuçlanabilir. Klaritromisinin, siklosporin maruziyetini iki katına çıkardığı bildirilmiştir. Azitromisin, siklosporin düzeyini yaklaşık %20 arttırır."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Makrolid antibiyotikler: Eritromisin, siklosporin maruziyetini 4-7 kat artırabilir ki bu durum bazen nefrotoksisite ile sonuçlanabilir. Klaritromisinin, siklosporin maruziyetini iki katına çıkardığı bildirilmiştir. Azitromisin, siklosporin düzeyini yaklaşık %20 arttırır."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Azol antibiyotikler: Ketokonazol, flukonazol, itrakonazol ve vorikonazol, siklosporin maruziyetini iki kattan fazla artırabilir."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Azol antibiyotikler: Ketokonazol, flukonazol, itrakonazol ve vorikonazol, siklosporin maruziyetini iki kattan fazla artırabilir."
+    },
+    "interactions[50]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Azol antibiyotikler: Ketokonazol, flukonazol, itrakonazol ve vorikonazol, siklosporin maruziyetini iki kattan fazla artırabilir."
+    },
+    "interactions[51]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Azol antibiyotikler: Ketokonazol, flukonazol, itrakonazol ve vorikonazol, siklosporin maruziyetini iki kattan fazla artırabilir."
+    },
+    "interactions[52]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Azol antibiyotikler: Ketokonazol, flukonazol, itrakonazol ve vorikonazol, siklosporin maruziyetini iki kattan fazla artırabilir."
+    },
+    "interactions[53]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Verapamil, siklosporin kan konsantrasyonlarını 2-3 kat arttırır."
+    },
+    "interactions[54]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Telaprevir ile birlikte uygulama, siklosporinin doza normalize maruziyetinde (EAA) yaklaşık 4.64 kat artışa neden olmuştur."
+    },
+    "interactions[55]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Amiodaron, serum kreatininindeki artışla eşzamanlı olarak plazma siklosporin konsantrasyonunu arttırır."
+    },
+    "interactions[56]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Danazolun siklosporin kan konsantrasyonlarını yaklaşık %50 arttırdığı bildirilmiştir."
+    },
+    "interactions[57]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Diltiazem (90 mg/gün dozunda), siklosporin plazma konsantrasyonlarını %50'ye kadar artırabilir."
+    },
+    "interactions[58]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Bu nedenle siklosporin ve kannabidiol birlikte dikkatle uygulanmalı ve yan etkiler yakından izlenmelidir. Transplant alıcılarında siklosporin tam kan çukur konsantrasyonlarını izleyin ve gerekirse siklosporin dozunu ayarlayın."
+    },
+    "interactions[59]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[60]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[61]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[62]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[63]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[64]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[65]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[66]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[67]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[68]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[69]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[70]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[71]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[72]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[73]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[74]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[75]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[76]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Nefrotoksik sinerji gösteren aminoglikozitler (gentamisin, tobramisin dahil), amfoterisin B, siprofloksasin, vankomisin, trimetoprim (+ sulfametoksazol); fibrik asit türevleri (örn. bezafibrat, fenofibrat); non-steroid antiinflamatuvar ilaçlar (diklofenak, naproksen, sulindak dahil) melfalan, histamin H2 reseptör antagonistleri (örn. simetidin, ranitidin), metotreksat siklosporinle birlikte kullanırken dikkat edilmelidir"
+    },
+    "interactions[77]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Siklosporinin farmakokinetiği, DAA tedavisi sırasında HCV virüsünün klirensine bağlı olarak karaciğer fonksiyonundaki değişikliklerden etkilenebilir. Etkililiğin devamını sağlamak için yakın takip ve siklosporinde olası doz ayarlaması gereklidir."
+    },
+    "interactions[78]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Eğer siklosporinle birlikte digoksin, kolşisin veya HMG-CoA redüktaz inhibitörleri (statinler) kullanılırsa ilacın toksik etkilerini erken tespit edebilmek için yakın klinik takip yapılarak gerektiğinde doz azaltılmalı veya ilacın alımı kesilmelidir."
+    },
+    "interactions[79]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Eğer siklosporinle birlikte digoksin, kolşisin veya HMG-CoA redüktaz inhibitörleri (statinler) kullanılırsa ilacın toksik etkilerini erken tespit edebilmek için yakın klinik takip yapılarak gerektiğinde doz azaltılmalı veya ilacın alımı kesilmelidir."
+    },
+    "interactions[80]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Siklosporin ayrıca digoksin, kolşisin, prednisolon, HMG-CoA redüktaz inhibitörleri (statinler) ve etopozidin klerensini azaltabilir."
+    },
+    "interactions[81]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Siklosporin ayrıca digoksin, kolşisin, prednisolon, HMG-CoA redüktaz inhibitörleri (statinler) ve etopozidin klerensini azaltabilir."
+    },
+    "interactions[82]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Nifedipinin siklosporin ile eşzamanlı olarak verilmesi, siklosporin tek başına verildiğinde gözlemlenenden daha yüksek bir gingival hiperplazi oranına neden olabilir."
+    },
+    "interactions[83]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Birlikte siklosporin kullanılması, kandaki everolimus ve sirolimus düzeylerini anlamlı şekilde artırır."
+    },
+    "interactions[84]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Birlikte siklosporin kullanılması, kandaki everolimus ve sirolimus düzeylerini anlamlı şekilde artırır."
+    },
+    "interactions[85]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Siklosporin, repaglinidin plazma konsantrasyonlarını ve bu bağlamda hipoglisemi riskini arttırabilir."
+    },
+    "interactions[86]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Sağlıklı gönüllülerde ambrisentan ve siklosporinin çoklu doz uygulanması, ambrisentan maruziyetinde yaklaşık 2 katlık bir artışla sonuçlanırken siklosporin maruziyetinde marjinal bir artış olmuştur (yaklaşık %10)."
+    },
+    "interactions[87]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Antrasiklin antibiyotikler (örn. doksorubisin, mitoksantron, daunorubisin) ile çok yüksek dozlarda siklosporinin bir arada uygulandığı onkoloji hastalarında antrasiklin antibiyotiklerin maruziyetinde önemli bir artış gözlenmiştir."
+    },
+    "interactions[88]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Antrasiklin antibiyotikler (örn. doksorubisin, mitoksantron, daunorubisin) ile çok yüksek dozlarda siklosporinin bir arada uygulandığı onkoloji hastalarında antrasiklin antibiyotiklerin maruziyetinde önemli bir artış gözlenmiştir."
+    },
+    "interactions[89]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Antrasiklin antibiyotikler (örn. doksorubisin, mitoksantron, daunorubisin) ile çok yüksek dozlarda siklosporinin bir arada uygulandığı onkoloji hastalarında antrasiklin antibiyotiklerin maruziyetinde önemli bir artış gözlenmiştir."
+    },
+    "interactions[90]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Antrasiklin antibiyotikler (örn. doksorubisin, mitoksantron, daunorubisin) ile çok yüksek dozlarda siklosporinin bir arada uygulandığı onkoloji hastalarında antrasiklin antibiyotiklerin maruziyetinde önemli bir artış gözlenmiştir."
+    },
+    "interactions[91]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Transplant hastalarında siklosporin ile mikofenolat sodyum veya mikofenolat mofetilin eşzamanlı uygulanması, diğer immünosüpresanlarla karşılaştırıldığında mikofenolik asidin"
+    },
+    "interactions[92]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Transplant hastalarında siklosporin ile mikofenolat sodyum veya mikofenolat mofetilin eşzamanlı uygulanması, diğer immünosüpresanlarla karşılaştırıldığında mikofenolik asidin"
+    },
+    "interactions[93]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Bu trombosit sayımlarına göre eltrombopag dozunun arttırılması gerekebilir."
+    }
+  }
+}

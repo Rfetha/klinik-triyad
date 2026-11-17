@@ -1,0 +1,94 @@
+{
+  "active_ingredient": "sefiksim",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 20,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 200
+    }
+  ],
+  "normal_max_mg_per_day": 400,
+  "indication": [
+    "Akut otitis media",
+    "Akut sinüzit",
+    "Akut tonsillofarenjit veya farenjit",
+    "Kronik bronşitin akut bakteriyel alevlenmesi",
+    "Komplike olmayan üriner sistem enfeksiyonları",
+    "Komplike olmayan gonokokkal enfeksiyonlar"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "sefalosporinler"
+  ],
+  "interactions": [
+    {
+      "partner": "Antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "kumarin tipi antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "varfarin potasyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatin klirensi <20 mL/dakika/1,73 m 2 olan ya da devamlı ambulatuvar periton diyalizi uygulanan erişkinler ve 12 yaşından büyük çocuklarda günlük sefiksim dozu 1x200 mg olmalıdır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Günlük önerilen doz 400 mg’dır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "Bu nedenle SOLTREXAN, doktor tarafından gerekli görülmedikçe gebelikte kullanılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "- Akut otitis media: Streptococcus pneumoniae, Haemophilus influenzae ve Moraxella catarrhalis’in etken olduğu akut otitis media tedavisinde, - Akut sinüzit: Streptococcus pneumoniae, Haemophilus influenzae ve Moraxella catarrhalis’in etken olduğu akut sinüzit tedavisinde, - Akut tonsillofarenjit veya farenjit: Akut tonsillofarenjit veya farenjitte antimikrobiyal tedavi gerekliliği sadece Streptococcus pyogenes için gereklidir, - Kronik bronşitin akut bakteriyel alevlenmesinde (Streptococcus pneumoniae ve Haemophilus influenzae’nın neden olduğu), - Komplike olmayan üriner sistem enfeksiyonlarında, - Komplike olmayan gonokokkal enfeksiyonların tedavisinde endikedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatin klirensi <20 mL/dakika/1,73 m 2 olan ya da devamlı ambulatuvar periton diyalizi uygulanan erişkinler ve 12 yaşından büyük çocuklarda günlük sefiksim dozu 1x200 mg olmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Sefalosporinlere ya da içeriğindeki herhangi bir maddeye duyarlı olan kişilerde kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Antikoagülanlar: Diğer sefalosporinlerde olduğu gibi, birkaç hastada protrombin zamanlarında artış kaydedilmiştir. Bu nedenle antikoagülan tedavi alan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "SOLTREXAN, kumarin tipi antikoagülanlar (örn. varfarin potasyum) alan hastalarda dikkatli uygulanmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "SOLTREXAN, kumarin tipi antikoagülanlar (örn. varfarin potasyum) alan hastalarda dikkatli uygulanmalıdır."
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "active_ingredient": "ampisilin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 20,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 20,
+      "upper": 31,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 31,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 6000,
+  "indication": [
+    "solunum yolları enfeksiyonları (akut ve kronik bronşit, pnömoni, sinüzit, orta kulak iltihabı)",
+    "ürojenital enfeksiyonlar (sistit, üretrit, piyelonefrit, prostatit, gonore, septik abortus, puerperal enfeksiyonlar)",
+    "gastrointestinal enfeksiyonlar (enterit, kolanjit, enterokolit)",
+    "deri ve yumuşak doku enfeksiyonları (flebit, abse, erizipel, impetigo, enfekte akne)",
+    "septisemi",
+    "bakteriyel menenjit"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "ampisilin",
+    "beta-laktam grubu antibiyotikler",
+    "penisilinler",
+    "sefalosporinler"
+  ],
+  "interactions": [
+    {
+      "partner": "allopürinol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "oral antikoagülanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "oral kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "aminoglikozitler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "disülfiram",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Kumarin çeşidi antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi 30 mL/dk’dan fazla olan hastalarda doz ayarlaması gerekli değildir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi 20 mL/dk’nın altında ise, normal doz 1/3 oranında azaltılmalıdır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi 20-30 mL/dk ise, normal doz 2/3 oranında azaltılmalı,"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi 30 mL/dk’dan fazla olan hastalarda doz ayarlaması gerekli değildir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Enfeksiyonun ciddiyetine göre günlük doz 6 g’a kadar yükseltilebilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "PENORAL ampisiline duyarlı mikroorganizmaların neden olduğu akut ve kronik bronşit, pnömoni, sinüzit ve orta kulak iltihabı gibi solunum yolları enfeksiyonları; sistit, üretrit, piyelonefrit, prostatit, gonore, septik abortus ve puerperal enfeksiyonlar gibi ürojenital enfeksiyonlar; enterit, kolanjit, enterokolit gibi gastrointestinal enfeksiyonlar; flebit, abse, erizipel, impetigo ve enfekte akne gibi deri ve yumuşak doku enfeksiyonları ile septisemi ve bakteriyel menenjit tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Etken madde veya Bölüm 6.1’deki yardımcı maddelerden herhangi birine karşı aşırı duyarlı kişilerde, Beta-laktam grubu (penisilinler, sefalosporinler vb.) antibiyotiklere aşırı duyarlı kişilerde, Ampisiline bağlı sarılık/karaciğer bozukluğu öyküsü olanlarda kontrendikedir."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Beta-laktam grubu (penisilinler, sefalosporinler vb.) antibiyotiklere aşırı duyarlı kişilerde, Ampisiline bağlı sarılık/karaciğer bozukluğu öyküsü olanlarda kontrendikedir."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Beta-laktam grubu (penisilinler, sefalosporinler vb.) antibiyotiklere aşırı duyarlı kişilerde, Ampisiline bağlı sarılık/karaciğer bozukluğu öyküsü olanlarda kontrendikedir."
+    },
+    "hypersensitivity[3]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Beta-laktam grubu (penisilinler, sefalosporinler vb.) antibiyotiklere aşırı duyarlı kişilerde, Ampisiline bağlı sarılık/karaciğer bozukluğu öyküsü olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Ampisilinin, tedavisi sırasında, allopürinol ile birlikte kullanımı alerjik deri reaksiyonlarının görülme olasılığını artırabilir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Antikoagülanlar eş zamanlı reçete edildiğinde uygun izleme yapılmalıdır. Antikoagülasyonun istenilen düzeyde muhafaza edilmesi için, oral antikoagülanların dozunda ayarlama yapılması gerekebilir"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Antikoagülanlar eş zamanlı reçete edildiğinde uygun izleme yapılmalıdır. Antikoagülasyonun istenilen düzeyde muhafaza edilmesi için, oral antikoagülanların dozunda ayarlama yapılması gerekebilir"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Ampisilin uygulaması oral kontraseptiflerin etkisini azaltabilir. Tamamlayıcı hormonal olmayan kontraseptif destekler gerekebilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Probenesidle kullanımı: Ampisilinin renal tüplerden sekresyonunu azaltarak ampisilinin kan düzeylerinin artmasına ve/veya ampisilin toksisitesine neden olur."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Metotreksat ile etkileşim: Penisilinlerle eş zamanlı kullanım metotreksatın etkisini artırabilir ve bu sebeple metotreksatın istenmeyen etkilerini yoğunlaştırabilir. Kandaki metotreksat düzeyleri izlenmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Ampisilin ile aminoglikozitler arasında in vitro inaktivasyon gözlendiği için bir arada kullanılmamalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Ampisilin, disülfiram ve antikoagülanların etkilerini arttırabilir. Kumarin çeşidi antikoagülanların birlikte uygulanması kanama eğilimini artırabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Ampisilin, disülfiram ve antikoagülanların etkilerini arttırabilir. Kumarin çeşidi antikoagülanların birlikte uygulanması kanama eğilimini artırabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Ampisilin tedavisinde digoksinin eş zamanlı kullanımı emilimi artırabilir."
+    }
+  }
+}

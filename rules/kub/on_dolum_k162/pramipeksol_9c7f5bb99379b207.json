@@ -1,0 +1,212 @@
+{
+  "active_ingredient": "pramipeksol",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 20,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 1.5
+    },
+    {
+      "lower": 20,
+      "upper": 51,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 2.25
+    },
+    {
+      "lower": 51,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 4.5,
+  "indication": [
+    "idiyopatik Parkinson hastalığındaki bulgu ve belirtilerin tedavisi",
+    "orta ila şiddetli derecede idiyopatik huzursuz bacak sendromunun (HBS) semptomatik tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "pramipeksol"
+  ],
+  "interactions": [
+    {
+      "partner": "levodopa",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "diğer antiparkinson ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sedatif ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "antipsikotik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "aktif renal eliminasyon yolağı inhibitörleri/yarışmacıları",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "simetidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "amantadin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "meksiletin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "zidovudin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sisplatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "kinin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "prokainamid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Kreatinin klerensi 20-50 mL/dk arasında olan hastalarda"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Kreatinin klerensi 20 mL/dk'nın altındaki hastalarda günlük PEXA® dozu, günde tek doz şeklinde uygulanmalı ve günde 0,125 mg tuz (0,088 mg baz) ile başlanmalıdır. Günlük maksimum 1,5 mg pramipeksol tuz (1,1 mg baz) dozu aşılmamalıdır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Kreatinin klerensi 20-50 mL/dk arasında olan hastalarda başlangıçtaki günlük PEXA® tablet dozu, iki bölünmüş doz şeklinde uygulanmalı ve günde iki kez 0,125 mg tuz (0,088 mg baz) ile başlanmalıdır (0,25 mg/gün tuz / 0,176 mg/gün baz). Günlük maksimum 2,25 mg pramipeksol tuz (1,57 mg baz) dozu aşılmamalıdır."
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Kreatinin klerensi 50 mL/dk'nın üzerinde olan hastalarda, günlük dozun ya da doz uygulama sıklığının azaltılması gerekli değildir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Maksimum günlük doz 4,5 mg tuz (3,3 mg baz)’dır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "PEXA® erişkinlerde idiyopatik Parkinson hastalığındaki bulgu ve belirtilerin tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "PEXA® gebelik sırasında açıkça gerekli olmadığı sürece kullanılmamalı, yalnızca potansiyel yararları, fetüs üzerindeki olası riske ağır bastığında kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "Etkin maddeye ya da ürünün Bölüm 6.1’de listelenen herhangi bir bileşenine karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "PEXA® levodopa ile kombinasyon şeklinde verilirken, levodopa dozunun azaltılması ve PEXA® dozu artırılırken, diğer antiparkinson ilaçların dozlarının sabit tutulması önerilmektedir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "PEXA® levodopa ile kombinasyon şeklinde verilirken, levodopa dozunun azaltılması ve PEXA® dozu artırılırken, diğer antiparkinson ilaçların dozlarının sabit tutulması önerilmektedir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Olası aditif etkiler nedeniyle, hastalar pramipeksol ile birlikte başka sedatif ilaçlar ya da alkol alıyor ise, dikkatli olmaları yönünde uyarılmalıdır (bkz. Bölüm 4.5, 4.7 ve 4.8)."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Olası aditif etkiler nedeniyle, hastalar pramipeksol ile birlikte başka sedatif ilaçlar ya da alkol alıyor ise, dikkatli olmaları yönünde uyarılmalıdır (bkz. Bölüm 4.5, 4.7 ve 4.8)."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Antipsikotik ilaçların pramipeksol ile birlikte kullanılmasından kaçınılmalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Aktif renal eliminasyon yolağı inhibitörleri/yarışmacıları Simetidin, muhtemelen böbrek tübüllerindeki katyonik sekretuvar transport sistemini inhibe ederek, pramipeksolün renal klerensini yaklaşık % 34 oranında azaltmıştır. Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle, simetidin, amantadin, meksiletin, zidovudin, sisplatin, kinin ve prokainamid gibi bu aktif renal eliminasyon yolağını inhibe eden, ya da bu yolak ile elimine olan ilaçlar pramipeksol ile etkileşebilir ve pramipeksol klerensinde azalmaya yol açabilirler. Bu ilaçlar PEXA® ile birlikte uygulandığında, pramipeksol dozunun azaltılması düşünülmelidir."
+    }
+  }
+}

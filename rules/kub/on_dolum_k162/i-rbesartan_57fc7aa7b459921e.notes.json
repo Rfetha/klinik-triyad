@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek fonksiyon bozukluğu olan hastalarda doz ayarlaması gerekmez' derecesiz ifade (sayı ya da derece yok) → bant yazılmadı, measure null (§5 kapsam dışı). 'Hemodiyaliz hastalarında tedaviye daha düşük bir dozla başlanması (75 mg) düşünülmelidir' başlangıç dozu, diyaliz koşulu; bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık 'maksimum' yok. Hipertansiyonda önerilen 150 mg, yetersiz yanıtta 'doz 300 mg’a yükseltilebilir'; diyabetik böbrek hastalığında idame 'günde tek doz 300 mg’a titre edilmelidir' (s.1). İki endikasyonun üst ucu aynı (300) → K140-2 aralık üst ucu 300 yazıldı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'KARVEA’nın bileşimindeki herhangi bir maddeye aşırı duyarlılığı olanlarda' kalıbı; etken ya da sınıf adı yok → boş."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "Aliskiren §4.3 s.2 'diyabetes mellitus veya böbrek yetmezliği (GFR < 60 ...) olan hastalarda kontrendikedir' (aynısı §4.5 s.4): hasta koşuluyla daraltılmış yasak → WARN (K156-4, K157-1). §4.4 s.3 'aliskirenin birlikte kullanılması önerilmez' de WARN; alıntı adın tam geçtiği §4.3 cümlesi."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "ADE inhibitörleri §4.4 s.3 'önerilmez' WARN; 'Diyabetik nefropatisi bulunan hastalarda ADE inhibitörleri ve anjiyotensin II reseptör blokerleri birlikte kullanılmamalıdır' hasta koşullu → WARN (K156-4). Aynı sınıfın 'Anjiyotensin Dönüştürücü Enzim İnhibitörleri' (§4.4 s.4) ve 'anjiyotensin dönüştürücü enzim inhibitörleri' (§4.5 s.5, lityum bağlamı) yazımları tek partner (K156-6)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 6,
+    "note": "İnsülin / antidiyabetikler §4.4 s.3 'endike olduğunda ... bir doz ayarlaması gerekebilir' bağımsız ana cümle → DOSE_LIMIT (K155-1). §4.5 s.5 'repaglinid gibi antidiyabetik tedavilerde doz ayarlaması gerekebilir' aynı sınıf yazım varyantı ('antidiyabetik tedaviler'); ilk geçen 'antidiyabetikler' yazıldı (K146 D18), repaglinid ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "UÇ: §4.5 s.4 'Diğer antihipertansif ajanlar, irbesartanın hipotansif etkisini artırabilir' → WARN ('etkisi artabilir'); hemen ardından 'Bununla birlikte KARVEA, tiyazid diüretikleri, uzun etkili kalsiyum kanal blokerleri, beta blokerler gibi diğer antihipertansif ajanlarla birlikte güvenle kullanılmaktadır'. 'Güvenle kullanılmaktadır' K142-14 'istenmeyen olay artışı yok' gibi okunursa satır silinir. Güvenle cümlesindeki örnekler (tiyazid diüretikleri, uzun etkili kalsiyum kanal blokerleri, beta blokerler) partner yazılmadı."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Lityum §4.4 s.3 'tavsiye edilmez' ve §4.5 s.5 'Bu yüzden bu kombinasyon tavsiye edilmemektedir ... Eğer kombinasyon yarar sağlayacaksa serum lityum düzeylerinin dikkatli takibi önerilmektedir' → WARN."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "NSAİİ §4.5 s.5 'antihipertansif etkileri azalabilir' + 'Kombinasyon, özellikle yaşlı ve hacim eksikliği olan ... hastalarda dikkatli uygulanmalıdır' → WARN; parantezdeki örnekler ayrı partner (K140-3). Aynı sınıfın 'NSAİ ilaçların' yazımı nota (K156-6). Asetilsalisilik asit yalnız '> 3 g/gün' dozunda anılıyor; doz koşulu nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: hidroklorotiyazid (irbesartan PK etkilenmemiş), varfarin ('anlamlı ... etkileşme gözlenmemiştir'), rifampisin / CYP2C9 indüktörleri ('değerlendirilmemiştir', K142-14), digoksin (PK değişmemiş). §4.5 s.4 'ARB veya ADE inhibitörlerinin aliskirenle kullanımı ... kontrendikedir' aliskiren satırına katıldı."
+  }
+]

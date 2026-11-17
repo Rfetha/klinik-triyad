@@ -1,0 +1,216 @@
+{
+  "active_ingredient": "irbesartan",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 300,
+  "indication": [
+    "esansiyel hipertansiyon",
+    "Hipertansiyonlu ve tip 2 diabetes mellituslu hastalardaki böbrek hastalığı"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "aliskiren",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.2"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "anjiyotensin II reseptör blokerleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "insülin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "antidiyabetikler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "antihipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "potasyum takviye edici ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "potasyum içeren yapay tuz preparatları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "serum potasyum seviyesini artıran diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "heparin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "nonsteroid antiinflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "selektif COX-2 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "selektif olmayan NSAİİ",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "repaglinid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.5, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Günde tek doz 150 mg ile kan basıncı yeterli oranda kontrol altında tutulamayan hastalarda, doz 300 mg’a yükseltilebilir"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "KARVEA esansiyel hipertansiyon tedavisinde kullanılır. Hipertansiyonlu ve tip 2 diabetes mellituslu hastalardaki böbrek hastalığının tedavisinde antihipertansif tedavinin bir parçası olarak kullanılır"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "KARVEA gebelikte kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "KARVEA ile aliskiren içeren ilaçların birlikte kullanımı diyabetes mellitus veya böbrek yetmezliği (GFR < 60 mL/dak/1,73 m2 ) olan hastalarda kontrendikedir"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "RAAS’ın dual blokajına yol açtığından ADE inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "RAAS’ın dual blokajına yol açtığından ADE inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "İnsülin veya antidiyabetiklerle tedavi edilen hastalarda, uygun bir kan şekeri takibi düşünülmelidir; endike olduğunda insülin veya antidiyabetikler için bir doz ayarlaması gerekebilir"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "İnsülin veya antidiyabetiklerle tedavi edilen hastalarda, uygun bir kan şekeri takibi düşünülmelidir; endike olduğunda insülin veya antidiyabetikler için bir doz ayarlaması gerekebilir"
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "KARVEA ile lityumun kombine kullanımı tavsiye edilmez"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Diğer antihipertansif ajanlar, irbesartanın hipotansif etkisini artırabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Daha önce yüksek dozda diüretiklerle yapılan tedavi hacim azalmasına yol açabilir. Bu durumda KARVEA ile tedaviye başlandığında hipotansiyon riski gelişebilir"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "potasyum tutucu diüretikler, potasyum takviye edici ajanlar, potasyum içeren yapay tuz preparatları ya da serum potasyum seviyesini artıran diğer ilaçlarla (örneğin heparin) birlikte kullanımının serum potasyumunda artışa yol açabileceğini göstermiştir ve bundan dolayı tavsiye edilmez"
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "potasyum tutucu diüretikler, potasyum takviye edici ajanlar, potasyum içeren yapay tuz preparatları ya da serum potasyum seviyesini artıran diğer ilaçlarla (örneğin heparin) birlikte kullanımının serum potasyumunda artışa yol açabileceğini göstermiştir ve bundan dolayı tavsiye edilmez"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "potasyum tutucu diüretikler, potasyum takviye edici ajanlar, potasyum içeren yapay tuz preparatları ya da serum potasyum seviyesini artıran diğer ilaçlarla (örneğin heparin) birlikte kullanımının serum potasyumunda artışa yol açabileceğini göstermiştir ve bundan dolayı tavsiye edilmez"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "potasyum tutucu diüretikler, potasyum takviye edici ajanlar, potasyum içeren yapay tuz preparatları ya da serum potasyum seviyesini artıran diğer ilaçlarla (örneğin heparin) birlikte kullanımının serum potasyumunda artışa yol açabileceğini göstermiştir ve bundan dolayı tavsiye edilmez"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "potasyum tutucu diüretikler, potasyum takviye edici ajanlar, potasyum içeren yapay tuz preparatları ya da serum potasyum seviyesini artıran diğer ilaçlarla (örneğin heparin) birlikte kullanımının serum potasyumunda artışa yol açabileceğini göstermiştir ve bundan dolayı tavsiye edilmez"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Anjiyotensin II antagonistleri, nonsteroid antiinflamatuvar ilaçlarla (selektif COX-2 inhibitörleri, asetilsalisilik asit (> 3 g/gün)ve selektif olmayan NSAİİ gibi) aynı anda kullanıldıklarında, antihipertansif etkileri azalabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Anjiyotensin II antagonistleri, nonsteroid antiinflamatuvar ilaçlarla (selektif COX-2 inhibitörleri, asetilsalisilik asit (> 3 g/gün)ve selektif olmayan NSAİİ gibi) aynı anda kullanıldıklarında, antihipertansif etkileri azalabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Anjiyotensin II antagonistleri, nonsteroid antiinflamatuvar ilaçlarla (selektif COX-2 inhibitörleri, asetilsalisilik asit (> 3 g/gün)ve selektif olmayan NSAİİ gibi) aynı anda kullanıldıklarında, antihipertansif etkileri azalabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Anjiyotensin II antagonistleri, nonsteroid antiinflamatuvar ilaçlarla (selektif COX-2 inhibitörleri, asetilsalisilik asit (> 3 g/gün)ve selektif olmayan NSAİİ gibi) aynı anda kullanıldıklarında, antihipertansif etkileri azalabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bu nedenle repaglinid gibi antidiyabetik tedavilerde doz ayarlaması gerekebilir"
+    }
+  }
+}

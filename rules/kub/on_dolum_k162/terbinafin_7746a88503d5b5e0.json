@@ -1,0 +1,286 @@
+{
+  "active_ingredient": "terbinafin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 50,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 250,
+  "indication": [
+    "onikomikozis",
+    "tinea capitis",
+    "tinea pedis",
+    "tinea corporis",
+    "tinea cruris"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "terbinafin"
+  ],
+  "interactions": [
+    {
+      "partner": "metabolizmayı indükleyen ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sitokrom P450’yi inhibe eden ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "hem CYP2C9 hem de CYP3A4’ü inhibe eden diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "kafein",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "CYP2D6 tarafından metabolize edilen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "selektif serotonin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "B tipi monoamin oksidaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "β-blokerler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "desipramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "dekstrometorfan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kodein",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tramadol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.3, s.3",
+  "conflicts": [
+    "§4.6 s.6 'TERBİSİL gebelik sırasında kullanılmamalıdır' (koşulsuz, CONTRAINDICATED) ile aynı sayfada 'muhtemel yararlanma beklentisi, muhtemel riskleri geçmediği sürece TERBİSİL gebelik sırasında kullanılmamalıdır' (koşullu, WARN): en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+  ],
+  "field_sources": {
+    "bands[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Ciddi böbrek yetmezliği (kreatin klirensi <30 mL/dk)"
+    },
+    "bands[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Böbrek fonksiyon yetmezliği olan hastalarda (kreatinin klerensi 50 mL/dak altında olanlar veya serum kreatinini 300 mcmol/L üzerinde olanlar) oral terbinafin kullanımı yeterince araştırılmamıştır, bu nedenle de önerilmez"
+    },
+    "measure": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Böbrek fonksiyon yetmezliği olan hastalarda (kreatinin klerensi 50 mL/dak altında olanlar veya serum kreatinini 300 mcmol/L üzerinde olanlar) oral terbinafin kullanımı yeterince araştırılmamıştır, bu nedenle de önerilmez"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Yetişkinler: Günde tek doz TERBİSİL 250 mg tablet verilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "4.1. Terapötik endikasyonlar  Onikomikozis  Tinea capitis  Tinea pedis  Tinea corporis  Tinea cruris"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "TERBİSİL gebelik sırasında kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Terbinafine ve kullanılan yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Terbinafinin plazma klerensi, metabolizmayı indükleyen ilaçlar tarafından hızlandırılabilir ve sitokrom P450’yi inhibe eden ilaçlar tarafından inhibe edilebilir. Bu ilaçların birlikte kullanılması gerektiğinde, TERBİSİL dozajının uygun şekilde ayarlanması gerekebilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Terbinafinin plazma klerensi, metabolizmayı indükleyen ilaçlar tarafından hızlandırılabilir ve sitokrom P450’yi inhibe eden ilaçlar tarafından inhibe edilebilir. Bu ilaçların birlikte kullanılması gerektiğinde, TERBİSİL dozajının uygun şekilde ayarlanması gerekebilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Simetidin terbinafinin klerensini %33 azaltmıştır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Flukonazol hem CYP2C9 hem de CYP3A4 enzimlerinin inhibisyonu ile terbinafinin Cmax ve EAA değerlerini sırasıyla % 52 ve % 69 artırmıştır. Maruziyette benzer bir artış, ketokonazol ve amiodaron gibi hem CYP2C9 hem de CYP3A4’ü inhibe eden diğer ilaçlar terbinafin ile eşzamanlı olarak kullanıldığında meydana gelebilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Flukonazol hem CYP2C9 hem de CYP3A4 enzimlerinin inhibisyonu ile terbinafinin Cmax ve EAA değerlerini sırasıyla % 52 ve % 69 artırmıştır. Maruziyette benzer bir artış, ketokonazol ve amiodaron gibi hem CYP2C9 hem de CYP3A4’ü inhibe eden diğer ilaçlar terbinafin ile eşzamanlı olarak kullanıldığında meydana gelebilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Flukonazol hem CYP2C9 hem de CYP3A4 enzimlerinin inhibisyonu ile terbinafinin Cmax ve EAA değerlerini sırasıyla % 52 ve % 69 artırmıştır. Maruziyette benzer bir artış, ketokonazol ve amiodaron gibi hem CYP2C9 hem de CYP3A4’ü inhibe eden diğer ilaçlar terbinafin ile eşzamanlı olarak kullanıldığında meydana gelebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Flukonazol hem CYP2C9 hem de CYP3A4 enzimlerinin inhibisyonu ile terbinafinin Cmax ve EAA değerlerini sırasıyla % 52 ve % 69 artırmıştır. Maruziyette benzer bir artış, ketokonazol ve amiodaron gibi hem CYP2C9 hem de CYP3A4’ü inhibe eden diğer ilaçlar terbinafin ile eşzamanlı olarak kullanıldığında meydana gelebilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Rifampisin terbinafinin klerensini %100 artırmıştır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Terbinafin intravenöz yoldan uygulanan kafeinin klerensini %19 azaltmıştır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Varfarin: Terbinafin varfarinin etkilerini artırabilir."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "selektif serotonin geri alım inhibitörleri (SSRI), antiaritmikler (1A, 1B ve 1C sınıfı içeren) ve B tipi monoamin oksidaz inhibitörleri gibi başlıca CYP2D6 tarafından metabolize edilen ilaçları kullanan hastalar eğer birlikte kullandıkları ilacın tedavi aralığı da darsa takip edilmelidir (bkz. Bölüm 4.5. Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri)."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "selektif serotonin geri alım inhibitörleri (SSRI), antiaritmikler (1A, 1B ve 1C sınıfı içeren) ve B tipi monoamin oksidaz inhibitörleri gibi başlıca CYP2D6 tarafından metabolize edilen ilaçları kullanan hastalar eğer birlikte kullandıkları ilacın tedavi aralığı da darsa takip edilmelidir (bkz. Bölüm 4.5. Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri)."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "selektif serotonin geri alım inhibitörleri (SSRI), antiaritmikler (1A, 1B ve 1C sınıfı içeren) ve B tipi monoamin oksidaz inhibitörleri gibi başlıca CYP2D6 tarafından metabolize edilen ilaçları kullanan hastalar eğer birlikte kullandıkları ilacın tedavi aralığı da darsa takip edilmelidir (bkz. Bölüm 4.5. Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri)."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "selektif serotonin geri alım inhibitörleri (SSRI), antiaritmikler (1A, 1B ve 1C sınıfı içeren) ve B tipi monoamin oksidaz inhibitörleri gibi başlıca CYP2D6 tarafından metabolize edilen ilaçları kullanan hastalar eğer birlikte kullandıkları ilacın tedavi aralığı da darsa takip edilmelidir (bkz. Bölüm 4.5. Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri)."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Ağırlıklı olarak CYP2D6 ile metabolize edilen bileşikler: In vitro ve in vivo çalışmalar terbinafinin CYP2D6 aracılı metabolizmayı inhibe ettiğini göstermiştir. Bu bulgu, aynı zamanda dar bir terapötik pencereye sahip olan ve özellikle ağırlıklı olarak CYP2D6 ile metabolize edilen trisiklik antidepresanlar (TCA’lar), β-blokerler, selektif serotonin geri-alım inhibitörleri (SSRI’lar), antiaritmikler (1A, 1B ve 1C sınıfını içeren) ve B tipi monoamin oksidaz inhibitörleri (MAO-İ’ler) ilaç sınıflarının belirli üyeleri gibi bileşikler için, klinik açıdan anlamlı olabilir (bkz. Bölüm 4.4. Özel kullanım uyarıları ve önlemleri)."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Ağırlıklı olarak CYP2D6 ile metabolize edilen bileşikler: In vitro ve in vivo çalışmalar terbinafinin CYP2D6 aracılı metabolizmayı inhibe ettiğini göstermiştir. Bu bulgu, aynı zamanda dar bir terapötik pencereye sahip olan ve özellikle ağırlıklı olarak CYP2D6 ile metabolize edilen trisiklik antidepresanlar (TCA’lar), β-blokerler, selektif serotonin geri-alım inhibitörleri (SSRI’lar), antiaritmikler (1A, 1B ve 1C sınıfını içeren) ve B tipi monoamin oksidaz inhibitörleri (MAO-İ’ler) ilaç sınıflarının belirli üyeleri gibi bileşikler için, klinik açıdan anlamlı olabilir (bkz. Bölüm 4.4. Özel kullanım uyarıları ve önlemleri)."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Terbinafin desipraminin klerensini %82 azaltmıştır"
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kapsamlı dekstrometorfan (öksürük giderici ilaç ve CYP2D6 prob substratı) metabolizörleri olarak karakterize edilen sağlıklı gönüllülerde yapılan çalışmalarda, terbinafin idrardaki dekstrometorfan/dekstrorfan metabolik oranını ortalama 16 ila 97 kat artırmıştır. Böylece, terbinafin güçlü CYP2D6 metabolizörlerini, zayıf metabolizör durumuna dönüştürebilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Terbinafin siklosporinin klerensini %15 artırmıştır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Terbinafin kodein ve tramadolün etkilerini azaltabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Terbinafin kodein ve tramadolün etkilerini azaltabilir."
+    }
+  }
+}

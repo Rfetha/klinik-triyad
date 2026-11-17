@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek fonksiyonu bozulmuş hastalarda doz ayarlamasına gerek yoktur' derecesiz; sözel bant yazılmadı (§5 kapsam dışı), measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık erişkin maksimumu yok; endikasyona göre 20 mg (semptomatik GÖRH, idame, NSAİİ) ve nüks durumunda 40 mg ('doz günde 40 mg pantoprazole çıkartılır') → null. 'aşılmamalıdır' 20 mg yalnız koşullu: 40 kg altı çocuk, ağır karaciğer yetmezliği, HIV proteaz inhibitörü."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'Karaciğer enzimlerinin yükselmesi durumunda PROTİNUM® kullanımı kesilmelidir' (§4.2, §4.4) sayısal eşik yok, lab yazılmadı. Hipomagnezemi için magnezyum takibi sayısız."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "HIV proteaz inhibitörleri: §4.4 'önerilmez', §4.5 'tavsiye edilmemektedir'; kaçınılamazsa 'Günde 20 mg’lık pantoprazol dozu aşılmamalıdır. HIV proteaz inhibitörlerinin dozajının ayarlanması gerekebilir.' ayrı cümlelerde ana yönerge → DOSE_LIMIT (K155-1), ağır eylem kalır."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Metotreksat: 'yüksek doz metotreksat kullanılırken, pantoprazol kullanımının geçici olarak durdurulmasının değerlendirilmesi gerekebilir' dozla nitelenmiş ve koşullu → WARN (K156-4)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 6,
+    "note": "CYP2C19 inhibitörleri / fluvoksamin: 'pantoprazol dozunun azaltılması düşünülebilir' ana yönerge → DOSE_LIMIT (K155-1); 'uzun süre yüksek dozlarda' kullanım koşulu. Başlık 'CYP2C19’u inhibe eden veya indükleyen tıbbi ürünler' ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Enzim indükleyicileri: PK azalma, eylemsiz → WARN (K140-6). Sarı kantaron (Hypericum perforatum) bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Alkol §4.4 'alkol kullanımından kaçınılmalıdır' → WARN (K156-1, K133)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.3-4 'PPİ’leri digoksin gibi ilaçlar ya da hipomagnezemiye neden olabilecek ilaçlarla (örn. diüretikler) birlikte alan hastalar' (hasta grubu listesi, 'takip edebilirler'; K156-2); 'aynı enzim sistemi kullanılarak metabolize edilen diğer tıbbi ürünler ... etkileşimi göz ardı edilemez' (eylemsiz, PK bildirmiyor); karbamazepin, diazepam, glibenklamid, nifedipin, oral kontraseptif, kafein, teofilin, piroksikam, diklofenak, naproksen, metoprolol, etanol, digoksin, antasitler, klaritromisin, metronidazol, amoksisilin (klinik önemli etkileşim yok); B12 vitamini (diyet emilimi)."
+  }
+]

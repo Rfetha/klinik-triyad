@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Sözel 'İleri derecede böbrek yetmezliği ... kullanılmamalıdır' (§4.2 s.2) → KDIGO [null,30) CONTRAINDICATED (§5, K146 D21); bölümde ölçü adı yok → GFR (D20). §4.4 s.5 'İlerlemiş böbrek hastalığına sahip hastalarda ... önerilmez' aynı derece, WARN; ağır olan CI kaldı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.3 s.2 'renal yetmezliği olan hastalarda kontrendikedir' derecesiz; bant yazılmadı. §4.2 s.1 ve §4.4 s.5 'Böbrek fonksiyonlarında önemli derecede azalma olan hastalarda ... doz azaltımı gerekebilir' derecesiz ve günlük mg yok; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Genel 'günlük doz toplam 300 mg’a çıkarılabilir' (s.1); dismenore 'Maksimum günlük doz 300 mg’dır', RA/OA 'günde 200 ila 300 mg' aynı üst uç. Çoklu dozda en yüksek tek doz 100 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "En ağır trimester: 3. trimester kontrendike (§4.3 s.2 ve §4.6 s.11). 1. ve 2. trimester 'açıkça gerekli olmadıkça ... verilmemelidir' (WARN) (K133)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Eş ad (K156-6): §4.5 s.9 'Cox-2 inhibitörleri dahil olmak üzere iki veya daha fazla NSAİİ'nin eş zamanlı kullanımından kaçınılmalıdır' aynı partner ve eylem; §4.4 s.2'deki ilk ad yazıldı. 'Cox-2 inhibitörleri' yazımı COX-2 inhibitörleri ile tek partner."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Eş adlar 'diüretik ilaçlar' (§4.5 s.9 '... yakından izlenmelidir') aynı WARN; ADE inhibitörü/ARB/diüretik böbrek işlevi pasajı (s.8 'dikkate alınmalıdır', 'dikkatli olunmalıdır') aynı eylem."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Eş adlar 'beta blokerleri' (s.8) ve başlık 'Beta-adrenerjik blokör ajanlar'; eylem cümlesindeki yazım alındı (K157-2). Atenolol 'böyle bir etki görülmemiştir' yazılmadı."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Eş yazım 'tiyazidler' (§4.5 s.9 natriüretik etki azalması) aynı WARN; belgede ilk geçen 'Tiazidler' (§4.4 s.3) yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'Aspirin ve flurbiprofenin eşzamanlı kullanımı ciddi gastrointestinal olay riskini artırmaktadır' aynı WARN. §4.4 s.4 'düşük doz asetilsalisilik asit ... koruyucu ajanlarla kombinasyon tedavisi düşünülmelidir' çift sayılmadı."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "'alındıktan sonra 8-12 gün boyunca ... kullanılmamalıdır' zaman penceresi yasağı uzatıyor → CONTRAINDICATED (K157-1, mifepriston emsali)."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "Parantezdeki 'SSRI’ler' kısaltması aynı sınıfın eş adı, tek partner (K156-6). Eylem fiili yok, advers olay artışı → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Eylem fiilsiz advers olay artışı ('riskinde artma görülür') → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "Digoksin başlığı: 'digoksinin birlikte kullanılması her iki ilacın da kararlı durum serum konsantrasyonlarını değiştirmemiştir' → digoksin partner yazılmadı; ardından genel 'NSAİİ’ler ... glikozidlerin plazma düzeyini artırabilirler' sınıf PK cümlesi WARN (K140-6)."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "Eylemsiz PK bildirimi (absorpsiyon hızında azalma; miktar değişmiyor) → WARN (K140-6). Başlık 'Geriyatrik popülasyon' altında."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.4 s.4 'Gastrointestinal toksisite öyküsü olan hastalar ... oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin-geri alınım inhibitörleri ya da asetilsalisilik asit gibi antitrombosit ajanlar, birlikte kullanan hastalarda dikkatli' hasta koşuluna bağlı madde (K156-2); s.5 risk faktörü listesi (K141-10); simetidin/ranitidin 'Küçük fakat istatistiksel açıdan önemli bir artışın dışında, flurbiprofenin farmakokinetiğini etkilememişlerdir' (ana fiil 'etkilememişlerdir', yazılmadı); oral hipoglisemik ajanlar 'hipoglisemiye dair herhangi bir belirti veya semptoma rastlanmamıştır' (klinik önemsizlik)."
+  }
+]

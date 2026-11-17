@@ -1,0 +1,424 @@
+{
+  "active_ingredient": "midazolam",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Diagnostik veya terapötik girişimler öncesinde ve süresince, lokal anestezi ile birlikte ya da tek başına bilinçli sedasyon oluşturmak",
+    "Anestezi indüksiyonu öncesi premedikasyon",
+    "Anestezi indüksiyonu",
+    "Kombine anestezide sedatif olarak",
+    "Yoğun bakım ünitelerinde sedasyon oluşturmak"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "midazolam",
+    "benzodiazepinler"
+  ],
+  "interactions": [
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "MSS depresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.13"
+    },
+    {
+      "partner": "opioidler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "CYP3A inhibitör",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "güçlü CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "CYP3A indükleyicisi",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "azol antifungal ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "posakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "propofol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "HIV proteaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "lopinavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "Hepatit C virüsü (HCV) proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "boseprevir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "telaprevir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "atorvastatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "fentanil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "sedatif/hipnotik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "ketamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "etomidat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "sedatif antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "H1-antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "merkezi etkili antihipertansif ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "inhalasyon anestezikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    }
+  ],
+  "source": "KÜB §4.2, s.9",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 9,
+      "quote": "Şiddetli böbrek fonksiyon bozukluğu olan hastalarda (kreatinin klerensi <30 mL/dak) midazolam, muhtemelen klinik olarak önemli solunum ve kardiyovasküler depresyonu da içeren daha belirgin ve uzun süreli sedasyonla birlikte olabilir. Bu nedenle midazolam bu hasta popülasyonunda dikkatli bir şekilde dozlanmalı ve istenen etki için titre edilmelidir"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 9,
+      "quote": "Şiddetli böbrek fonksiyon bozukluğu olan hastalarda (kreatinin klerensi <30 mL/dak) midazolam, muhtemelen klinik olarak önemli solunum ve kardiyovasküler depresyonu da içeren daha belirgin ve uzun süreli sedasyonla birlikte olabilir. Bu nedenle midazolam bu hasta popülasyonunda dikkatli bir şekilde dozlanmalı ve istenen etki için titre edilmelidir"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Diagnostik veya terapötik girişimler öncesinde ve süresince, lokal anestezi ile birlikte ya da tek başına bilinçli sedasyon oluşturmak. • Anestezi o Anestezi indüksiyonu öncesi premedikasyon o Anestezi indüksiyonu o Kombine anestezide sedatif olarak • Yoğun bakım ünitelerinde sedasyon oluşturmak"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 18,
+      "quote": "Midazolam gerekli görülmedikçe gebelik döneminde kesinlikle kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 10,
+      "quote": "Midazolam, benzodiazepinler veya ilacın içerdiği diğer yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda ZOLAMİD kullanımı kontrendikedir."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 10,
+      "quote": "Midazolam, benzodiazepinler veya ilacın içerdiği diğer yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda ZOLAMİD kullanımı kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Alkol, midazolamın sedatif etkisini belirgin şekilde artırabilir. Midazolam uygulanması durumunda alkol alımından kesinlikle kaçınılmalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 13,
+      "quote": "ZOLAMİD’in alkol ve/veya MSS depresanlarla birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Benzodiazepinler veya midazolam gibi sedatif ilaçların opioidlerle birlikte kullanımı, ek MSS depresan etkisi nedeniyle sedasyon, solunum depresyonu, koma ve ölüm riskini artırır. Eş zamanlı kullanımın dozu ve süresi sınırlandırılmalıdır"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A inhibitör ve uyarıcılarının, plazma konsantrasyonlarını ve buna bağlı olarak midazolamın farmakodinamik özelliklerini arttırma ve azaltma potansiyelleri vardır. Doz ayarlamasının buna göre yapılması gereklidir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Özellikle, güçlü CYP3A4 inhibitörleri alan hastalara (ör. yoğun bakım sırasında) yüksek dozlarda veya uzun süreli midazolam infüzyonları uygulanması, uzun süreli hipnotik etkilere, anesteziden uyanmanın gecikmesine ve solunum depresyonuna neden olabilir ve bu nedenle doz ayarlamaları gerekebilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Midazolamın etkisi, bir CYP3A indükleyicisiyle birlikte uygulandığında daha zayıf olabilir veya daha kısa sürebilir ve daha yüksek bir doz gerekebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Eğer parenteral midazolam güçlü CYP3A inhibitörü ketokonazol ile beraber uygulanacaksa, solunum depresyonu ve/veya uzamış sedasyon durumuna karşı, bir yoğun bakım ünitesinde veya klinik gözlem ve gerekirse uygun medikal girişimin yapılabileceği bir ortamda uygulanmalıdır. Midazolamın özellikle birden fazla İ.V. dozu uygulanacaksa, ilacın aralıklarla verilmesi ve doz ayarlaması yapılmasına dikkat edilmelidir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Midazolamın özellikle birden fazla İ.V. dozu uygulanacaksa, ilacın aralıklarla verilmesi ve doz ayarlaması yapılmasına dikkat edilmelidir. Aynı öneri, daha az ölçüde de olsa, intravenöz uygulanan midazolamın artan sedatif etkileri bildirildiği için diğer azol antifungal ilaçlar için de geçerli olabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Vorikonazol, intravenöz uygulanan midazolamın plazma konsantrasyonlarını 3-4 kat artırırken, eliminasyon yarı ömrü de yaklaşık 3 kat artmıştır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Hem flukonazol hem de itrakonazol, intravenöz midazolamın plazma konsantrasyonlarını 2-3 kat arttırırken, atılım yarı-ömrünü itrakonazol 2,4 kat ve flukonazol 1,5 kat arttırmıştır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Hem flukonazol hem de itrakonazol, intravenöz midazolamın plazma konsantrasyonlarını 2-3 kat arttırırken, atılım yarı-ömrünü itrakonazol 2,4 kat ve flukonazol 1,5 kat arttırmıştır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Posakonazol, intravenöz midazolamın plazma konsantrasyonlarını yaklaşık 2 kat arttırmıştır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Eritromisin, midazolamın atılım yarı-ömrünün 1,5-1,8 kat arttırarak intravenöz midazolamın plazma konsantrasyonlarını 1,6-2 kat arttırmıştır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Klaritromisin, atılım yarı-ömrünün 1,5-2 kat arttırarak midazolamın plazma konsantrasyonlarını 2,5 kat arttırmıştır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "İntravenöz midazolamın dağılımı da intravenöz propofol ile değiştirilmiştir (EAA ve yarı ömür 1,6 kat artmıştır)."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Sakinavir ve diğer HIV proteaz inhibitörleri: Lopinavir ve ritonavir ile birlikte kullanımı üzerine, atılım yarı-ömrünün artmasına bağlı olarak, intravenöz midazolamın plazma konsantrasyonları 5,4 kat artmıştır. Eğer parenteral midazolam HIV proteaz inhibitörleri ile birlikte kullanılacaksa, tedavi koşulları azol antifungallerden ketokonazol ile beraber kullanımı bölümünde anlatılan gibi olmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Sakinavir ve diğer HIV proteaz inhibitörleri: Lopinavir ve ritonavir ile birlikte kullanımı üzerine, atılım yarı-ömrünün artmasına bağlı olarak, intravenöz midazolamın plazma konsantrasyonları 5,4 kat artmıştır. Eğer parenteral midazolam HIV proteaz inhibitörleri ile birlikte kullanılacaksa, tedavi koşulları azol antifungallerden ketokonazol ile beraber kullanımı bölümünde anlatılan gibi olmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Sakinavir ve diğer HIV proteaz inhibitörleri: Lopinavir ve ritonavir ile birlikte kullanımı üzerine, atılım yarı-ömrünün artmasına bağlı olarak, intravenöz midazolamın plazma konsantrasyonları 5,4 kat artmıştır. Eğer parenteral midazolam HIV proteaz inhibitörleri ile birlikte kullanılacaksa, tedavi koşulları azol antifungallerden ketokonazol ile beraber kullanımı bölümünde anlatılan gibi olmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Sakinavir ve diğer HIV proteaz inhibitörleri: Lopinavir ve ritonavir ile birlikte kullanımı üzerine, atılım yarı-ömrünün artmasına bağlı olarak, intravenöz midazolamın plazma konsantrasyonları 5,4 kat artmıştır. Eğer parenteral midazolam HIV proteaz inhibitörleri ile birlikte kullanılacaksa, tedavi koşulları azol antifungallerden ketokonazol ile beraber kullanımı bölümünde anlatılan gibi olmalıdır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Hepatit C virüsü (HCV) proteaz inhibitörleri: Boseprevir ve telaprevir midazolam klirensini azaltır. Bu etki, İ.V. uygulamasından sonra midazolam EAA’sında 3,4 kat artışa ve eliminasyon yarı ömründe 4 kat uzatmaya neden olmaktadır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Hepatit C virüsü (HCV) proteaz inhibitörleri: Boseprevir ve telaprevir midazolam klirensini azaltır. Bu etki, İ.V. uygulamasından sonra midazolam EAA’sında 3,4 kat artışa ve eliminasyon yarı ömründe 4 kat uzatmaya neden olmaktadır."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Hepatit C virüsü (HCV) proteaz inhibitörleri: Boseprevir ve telaprevir midazolam klirensini azaltır. Bu etki, İ.V. uygulamasından sonra midazolam EAA’sında 3,4 kat artışa ve eliminasyon yarı ömründe 4 kat uzatmaya neden olmaktadır."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Diltiazemin koroner arter baypas greftleme geçiren hastalara verilen tek dozu, intravenöz midazolamın plazma konsantrasyonunu %25 arttırmıştır ve atılım yarı-ömrünü yaklaşık %43 uzatmıştır."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Atorvastatin, kontrol grubuna kıyasla İ.V. midazolamın plazma konsantrasyonlarında yaklaşık 1,4 katlık bir artış göstermiştir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "İntravenöz fentanil, midazolam eliminasyonunun zayıf bir inhibitörüdür. İ.V. midazolamın EAA ve yarı ömrü, fentanil varlığında 1,5 kat artmıştır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Rifampisin, intravenöz midazolamın plazma konsantrasyonlarını 7 günlük 600 mg rifampisin kullanımı sonunda, yaklaşık %60 azaltmıştır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Midazolamın diğer sedatif/hipnotik ajanlarla ve merkezi sinir sistemi (MSS) depresanları, alkol dahil, ile birlikte uygulanmasının artmış sedasyon ve kardiyorespiratuvar depresyon ile sonuçlanması muhtemeldir. Bunlara opiat türevleri (analjezik, antitussif veya ilave tedaviler olarak kullanıldıklarında), antipsikotikler, anksiyolitik veya hipnotik olarak kullanılan diğer benzodiazepinler, barbitüratlar, propofol, ketamin, etomidat, sedatif antidepresanlar, H1- antihistaminikler ve merkezi etkili antihipertansif ilaçlar dahildir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Midazolam, inhalasyon anesteziklerinin minimum alveoler konsantrasyonunu azaltır."
+    }
+  }
+}

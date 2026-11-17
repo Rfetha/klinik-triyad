@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 4,
+    "note": "§4.4 s.3 'CrCl <10 ... deneyim bulunmamaktadır, bu nedenle ... dikkatli kullanılmalıdır' eylem fiilli cümle → WARN (K149-2). Komşu '>10' bandı K140-7 ile [11,null) olduğundan '<10' bandı [null,11) yazıldı (10 değeri belgede tanımsız)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 5,
+    "note": "'CrCl >10 ... doz ayarlamasına gerek bulunmamaktadır' (§4.4 s.3, §4.2 s.1 aynı) → NO_ISSUE [11,null) (K140-7, K155-3 açık ifade). Pediyatrik 'CrCl <30 ml/dak olan pediatrik hastalarda ... önerilmemektedir' ve '>30 ... doz ayarlaması gerekli değildir' çocuk kademesi, erişkin kayda yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık 'maksimum' yok; erişkin hipertansiyonda 'günde 1 defa 80 mg veya 160 mg', kontrol altına alınamazsa 'günlük ... 320 mg'a yükseltilebilir' üst değer alındı (K157-3 '4 g'a çıkabilir' emsali). Hafif-orta karaciğer yetmezliğinde '80 mg'ı aşmamalıdır'; pediyatrik kiloya göre maksimum 80/160/320 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelikte ... kontrendikedir'; §4.4 s.5 'Gebelik teşhis edildiğinde, AIIRA'lar ile tedaviye derhal son verilmeli', §4.6 'gebelik sırasında ... kullanılmamalıdır' aynı yönde (K156-11)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "§4.3 s.2 ve §4.5 s.5 'aliskiren içeren ilaçların birlikte kullanımı, diyabetes mellitus veya böbrek yetmezliği (GFR < 60 ml/dak/1.73 m2) olan hastalarda kontrendikedir' hasta koşuluyla nitelenmiş yasak → WARN (K156-4); §4.4 'birlikte kullanılması önerilmez' WARN alıntılandı. GFR<60 eşiği etkileşim koşulu, böbrek bandı yazılmadı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.4-5 'Diyabetik nefropatisi bulunan hastalarda ADE-inhibitörleri ve anjiyotensin II reseptör blokerleri birlikte kullanılmamalıdır' hasta koşullu yasak → WARN (K156-4); s.4 'valsartanın bir ADE inhibitörü ile kombinasyonu önerilmemektedir' aynı WARN. 'anjiyotensin II reseptör blokerleri' valsartanın kendi sınıfı (ikili ARB), partner yazılmadı."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 'Spironolakton, triamteren, amilorid gibi potasyum tutucu diüretiklerin' aynı sınıf; örnekler ayrı partner (K140-3). 'potasyum içeren yapay tuzlar / yapay sofra tuzları' gıda/tuz ürünü sayıldı, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 12,
+    "note": "NSAİİ cümlesinde 'asetil salisilik asit > 3 g/gün' doz koşullu; eylem 'dikkatli olunmalıdır' → WARN. NSAİİ eş adı 'NSAİİ'ler' ile tek partner; 'Anjiyotensin II antagonistleri NSAİİ'lerle eş zamanlı verildiğinde, antihipertansif etkide azalma' (s.5) aynı WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: üçlü kombinasyonlar ('bir ADE inhibitörü, bir beta blokörü ve VALCOR'un üçlü kombinasyonu ... önerilmemektedir'; 'Bir ADE-inhibitörü, bir mineralokortikoid reseptör antagonisti ve valsartandan oluşan üçlü kombinasyon da önerilmez') ikili çift değil (UÇ); taşıyıcı inhibitörleri (rifampin, siklosporin, ritonavir) in vitro veriye dayalı (K146 D19); dong quai/ephedra/yohimbin/ginseng/sarımsak bitkisel (K35); 'Klinik önemi olan herhangi bir ilaç etkileşimi bulunmamıştır' listesi (simetidin, varfarin, furosemid, digoksin, atenolol, indometazin, hidroklorotiyazid, amlodipin, glibenklamid) ve in vitro protein bağlanma (diklofenak, furosemid, varfarin); lityum + diüretik üçlü risk; pediyatrik 'renin anjiyotensin sistemini inhibe eden diğer maddeler' hasta koşuluna bağlı (K156-2); 'yüksek doz diüretik kullananlarda' hasta durumu."
+  }
+]

@@ -1,0 +1,304 @@
+{
+  "active_ingredient": "esomeprazol",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Özofajit ve/veya ciddi reflü semptomlu hastalarda gastro-özofajiyal reflü hastalığı",
+    "NSAİİ tedavisi ile ilişkili gastrik ülserlerin tedavisi",
+    "Risk altındaki hastalarda NSAİİ kullanımı ile ilişkili, gastrik ve duodenal ülserlerin önlenmesi",
+    "Akut kanamalı gastrik veya duodenal ülserli hastalarda terapötik endoskopi sonrası, tekrar kanamanın önlenmesi",
+    "Erozif reflü özofajiti olan hastalarda gastro-özofajiyal reflü hastalığı (GÖRH) ve/veya reflünün ciddi semptomları"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "esomeprazol",
+    "benzimidazol benzerleri"
+  ],
+  "interactions": [
+    {
+      "partner": "nelfinavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.5"
+    },
+    {
+      "partner": "atazanavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "klopidogrel",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "absorbsiyonu gastrik asit salgısından etkilenen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "erlotinib",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "CYP2C19 tarafından metabolize edilen tıbbi ürünler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "diazepam",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sitalopram",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "imipramin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "klomipramin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "silostazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "kumarin türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "CYP2C19 ve/veya CYP3A4’ü indükleyen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Ağır böbrek yetmezliği olan hastalarla ilgili yeterli deneyim olmadığı için, bu hastalar tedavi edilirken dikkatli olunmalıdır"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Ağır böbrek yetmezliği olan hastalarla ilgili yeterli deneyim olmadığı için, bu hastalar tedavi edilirken dikkatli olunmalıdır"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Özofajit ve/veya ciddi reflü semptomlu hastalarda gastro-özofajiyal reflü hastalığında, − NSAİİ tedavisi ile ilişkili gastrik ülserlerin tedavisinde, − Risk altındaki hastalarda NSAİİ kullanımı ile ilişkili, gastrik ve duodenal ülserlerin önlenmesinde."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "Ancak mutlaka gerekiyorsa gebe kadınlara bu ilacı verirken dikkatli olunmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Etkin maddeye, benzimidazol benzerlerine ya da Bölüm 6.1’de listelenen yardımcı"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Etkin maddeye, benzimidazol benzerlerine ya da Bölüm 6.1’de listelenen yardımcı"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "Esomeprazol, nelfinavir ile birlikte kullanılmamalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Esomeprazolün atazanavir ile birlikte uygulanması önerilmez"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Önlem olarak, esomeprazol ile klopidogrelin birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Omeprazol ile tedavi sırasında artan mide pH’ı proteaz inhibitörlerinin emilimini etkileyebilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Sakinavir için (ritonavir ile birlikte), omeprazol (günde 40 mg) ile birlikte kullanıldığında (%80-100) gibi artmış serum seviyeleri bildirilmiştir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Yüksek dozda metotreksat verildiğinde, esomeprazolün geçici süreli olarak kullanımının durdurulması düşünülebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Takrolimus konsantrasyonlarının ve böbrek fonksiyonunun (kreatinin klirensi) sıkı takibi yapılmalı ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Esomeprazol ve diğer PPI’lerle tedavi esnasında azalan mide asiditesine bağlı olarak, absorbsiyonu gastrik asit salgısından etkilenen ilaçların emilimi azalabilir ya da artabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Mide içi asidini azaltan diğer ilaçlarla olduğu gibi, esomeprazol tedavisi sırasında da ketokonazol, itrakonazol ve erlotinib emilimi azalırken digoksin gibi ilaçların emilimi artabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Mide içi asidini azaltan diğer ilaçlarla olduğu gibi, esomeprazol tedavisi sırasında da ketokonazol, itrakonazol ve erlotinib emilimi azalırken digoksin gibi ilaçların emilimi artabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Mide içi asidini azaltan diğer ilaçlarla olduğu gibi, esomeprazol tedavisi sırasında da ketokonazol, itrakonazol ve erlotinib emilimi azalırken digoksin gibi ilaçların emilimi artabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Uygulama sonrasında digoksinin terapötik tıbbi ürün izlemesi güçlendirilmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle, esomeprazol, diazepam, sitalopram, imipramin, klomipramin, fenitoin gibi CYP2C19 tarafından metabolize edilen tıbbi ürünlerle birlikte kullanıldığında, bu tıbbi ürünlerin plazma konsantrasyonu artabilir ve dozun azaltılması gerekebilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle, esomeprazol, diazepam, sitalopram, imipramin, klomipramin, fenitoin gibi CYP2C19 tarafından metabolize edilen tıbbi ürünlerle birlikte kullanıldığında, bu tıbbi ürünlerin plazma konsantrasyonu artabilir ve dozun azaltılması gerekebilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle, esomeprazol, diazepam, sitalopram, imipramin, klomipramin, fenitoin gibi CYP2C19 tarafından metabolize edilen tıbbi ürünlerle birlikte kullanıldığında, bu tıbbi ürünlerin plazma konsantrasyonu artabilir ve dozun azaltılması gerekebilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle, esomeprazol, diazepam, sitalopram, imipramin, klomipramin, fenitoin gibi CYP2C19 tarafından metabolize edilen tıbbi ürünlerle birlikte kullanıldığında, bu tıbbi ürünlerin plazma konsantrasyonu artabilir ve dozun azaltılması gerekebilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle, esomeprazol, diazepam, sitalopram, imipramin, klomipramin, fenitoin gibi CYP2C19 tarafından metabolize edilen tıbbi ürünlerle birlikte kullanıldığında, bu tıbbi ürünlerin plazma konsantrasyonu artabilir ve dozun azaltılması gerekebilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle, esomeprazol, diazepam, sitalopram, imipramin, klomipramin, fenitoin gibi CYP2C19 tarafından metabolize edilen tıbbi ürünlerle birlikte kullanıldığında, bu tıbbi ürünlerin plazma konsantrasyonu artabilir ve dozun azaltılması gerekebilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Omeprazol (günde bir kez 40 mg), vorikonazol (bir CYP2C19 substratı) Cmaks ve EAAƮ değerlerini sırasıyla %15 ve %41 arttırmıştır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sağlıklı gönüllülere 40 mg omeprazol uygulanan bir çapraz çalışmada, silostazolün Cmaks ve EAA değerleri sırasıyla %18 ve %26, aktif metabolitlerinden birinin değerleri sırasıyla %29 ve %69 artmıştır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Varfarin veya diğer kumarin türevlerini kullanan hastalar eş zamanlı esomeprazol kullanmaya başladığında ve esomeprazol tedavisi kesildiğinde varfarin plazma konsantrasyonlarının izlenmesi önerilmektedir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Varfarin veya diğer kumarin türevlerini kullanan hastalar eş zamanlı esomeprazol kullanmaya başladığında ve esomeprazol tedavisi kesildiğinde varfarin plazma konsantrasyonlarının izlenmesi önerilmektedir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP2C19 ve/veya CYP3A4’ü indükleyen tıbbi ürünler CYP2C19 veya CYP3A4 veya her ikisini indüklediği bilinen ilaçlar (rifampisin ve St. John’s wort gibi), esomeprazolün metabolizmasını arttırarak esomeprazol serum düzeylerinin azalmasına neden olabilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP2C19 ve/veya CYP3A4’ü indükleyen tıbbi ürünler CYP2C19 veya CYP3A4 veya her ikisini indüklediği bilinen ilaçlar (rifampisin ve St. John’s wort gibi), esomeprazolün metabolizmasını arttırarak esomeprazol serum düzeylerinin azalmasına neden olabilir."
+    }
+  }
+}

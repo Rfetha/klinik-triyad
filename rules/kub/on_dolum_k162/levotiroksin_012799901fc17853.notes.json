@@ -1,0 +1,92 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek/Karaciğer yetmezliği olan hastalarda özel bir doz ayarlamasına gerek yoktur.' derecesiz ifade; KDIGO bandı yazılmadı (§5 kapsam dışı), measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok; önerilen doz endikasyona göre farklı aralıklar (mikrogram/gün): guatr 75-200, erişkin hipotiroidi idame 100-200, tiroid kanseri baskılayıcı 150-300, hipertiroidide takviye 50-100 (s.2 tablo); çocukta mikrogram/m2. Tek değer yok -> null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 genel hüküm izin veriyor ('gebelik döneminde kullanılabilir', 'devam edilmelidir', kategori A). Sınırlayıcı hüküm yalnız hipertiroidide antitiroid kombinasyonu (§4.6 s.8 'gebelikte verilmez'; §4.3 s.3 'uygun değildir') ve tanı amaçlı süpresyon testi ('yapılmamalıdır', s.8). K156-11 en ağır hüküm + K156-4 koşulla nitelenmiş yasak -> WARN. UÇ: null (genel izin) da savunulabilir."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelikte hipertiroidizm tedavisi için levotiroksin ve antitiroid ilaç kombinasyonu ... uygun değildir' gebelik koşuluyla nitelenmiş ilaç-ilaç yasağı -> WARN (K156-4). §4.6 yazımı 'antitiroid ilaçlar' nota (K156-6). §4.4 s.4 'Hipertiroidik durumdaki hastalara, antitiroid ilaçlar ile ... takviye tedavisinden başka, levotiroksin verilmemelidir' hasta durumu, ayrıca çift sayılmadı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 'yüksek dozları özellikle ... beraber kullanılmamalıdır' doz ve 'özellikle' ile nitelenmiş yasak -> WARN (K156-4, K157-1). Sınıf ve örnek 'sempatomimetikler' ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Orlistat: §4.5 s.6 iki yerde ('Alüminyum ... Orlistat ve Sükralfat' listesi ve 'Orlistat:' maddesi) 2 saat ara -> WARN (K156-4). §4.4 s.4 'doktorlarına danışmaları önerilir; çünkü ... levotiroksinin dozunun ayarlanması gerekebilir' doz sözcüğü gerekçe yan cümlesinde, ana fiil 'önerilir' -> WARN (K156-3). Tek partner (K141-12)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Başlık 'Kumarin türevleri', eylem cümlesi 'antikoagülan ilaçların dozu ayarlanmalıdır' -> DOSE_LIMIT (K155-1). Başlık adı partner yazıldı; metindeki 'antikoagülan ilaçlar' aynı maddenin genel ifadesi, ayrı partner yazılmadı. §4.4 s.5 'antikoagülan tedavi alan hastalarda ... Bölüm 4.5’e bakınız' yönlendirme."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Fenitoin: 'Fenitoin:' maddesi (s.5-6, 'yakından takip edilmelidir') ve 'Salisilatlar, dikumarol, furosemid, klofibrat, fenitoin' PK maddesi (s.6) ikisi WARN; tek partner, ilk geçen yazım 'Fenitoin' (K156-6). İzleme cümlesi ('Tiroid hormon parametreleri yakından takip edilmelidir') s.6'da; alıntı adın geçtiği s.5 cümlesi."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Kolestiramin/kolestipol: '4-5 saat önce alınmalıdır' zaman ayrımıyla kaçış veren hüküm -> WARN (K156-4, 'gerekirse 2 saat ara' emsali). Başlık 'Kolestiramin, Kolestipol' ile metin yazımı aynı."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Alüminyum/magnezyum/simetikon/kalsiyum karbonat/kayekselat/demir/sükralfat (ve orlistat): 'en az 2 saat ara verilerek alınması gerekmektedir' -> WARN (K156-4). Başlıktaki 'Kalsiyum tuzları' eylem cümlesinde 'kalsiyum karbonat' olarak geçiyor; eylem cümlesi yazımı alındı (K157-2), 'Kalsiyum tuzları' nota."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Salisilatlar/dikumarol/furosemid/klofibrat: eylemsiz protein bağlanma (PK) bildirimi -> WARN (K140-6). Furosemid 'yüksek doz furosemid (250 mg)' doza nitelenmiş; ad 'furosemid' yazıldı. 'diğer maddeler' partner değil."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "PPI: 'Tiroid hormonu dozunun artırılması gerekli olabilir' -> DOSE_LIMIT (K155-1). Başlıktaki 'Proton pompa inhibitörleri' ilk geçen ad; 'PPI’lar' kısaltması nota (K156-6)."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "Propiltiourasil, glukokortikoidler, beta sempatolitikler, amiodaron, iyot içeren kontrast maddeler: s.7 'Bu maddeler, periferdeki T4’ ten T3 oluşumunu inhibe eder.' eylemsiz bildirim -> WARN (K140-6). Başlık s.6'da, açıklama s.7'de; alıntı adların geçtiği başlık (tek sayfa sınırı). Amiodaron için s.7 'çok dikkat edilmesi önerilir' cümlesi alındı."
+  },
+  {
+    "field": "interactions[35]",
+    "rule_no": 0,
+    "note": "Sertralin, klorokin/proguanil: 'etkinliğini azaltır' eylemsiz -> WARN (K140-6). 'klorokin/proguanil' belgedeki birleşik yazımla tek partner."
+  },
+  {
+    "field": "interactions[37]",
+    "rule_no": 0,
+    "note": "Enzim indükleyiciler: 'tiroid hormonu dozlarının artırılması gerekebilir' -> DOSE_LIMIT (K155-1). Sınıf eylem cümlesindeki yazımla ('enzim indükleyici tıbbi ürünler'); başlık 'Enzim indükleyen ilaçlar' nota. St John’s Wort bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[40]",
+    "rule_no": 0,
+    "note": "Östrojenler: 'levotiroksin ihtiyacı daha fazla olabilir' doz fiili yok -> WARN (K140-6 yönü). Partner başlık adı; metin 'Östrojen içeren kontraseptifler / hormon replasman tedavisi'. §4.6 s.7 'Östrojen içeren kontraseptifleri kullanan kadınlarda levotiroksin ihtiyacı artabilir' aynı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: soya içeren bileşikler (gıda, K35); St John’s Wort (bitkisel); biyotin (§4.4 s.5, §4.5 s.7: laboratuvar testi etkileşimi, ilaç etkisi değil; test yorumu uyarısı); §4.4 s.5 'Levotiroksin içeren başka bir ürüne geçiş' (aynı etken). Özel popülasyon/pediyatrik etkileşim çalışması yok."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab eşiği yok (TSH/T4 Özarda kodlu değil)."
+  }
+]

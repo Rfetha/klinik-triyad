@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 13,
+    "note": "Böbrek bandı yok: §4.2 'Böbrek/Karaciğer yetmezliği' başlığı altında yalnız karaciğer tablosu var; §5.2 'Böbrek yetmezliğinin paklitaksel atılımı üzerindeki etkisi araştırılmamıştır' (başka bölüm, derecesiz)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/m2 (175 mg/m2, 220 mg/m2, haftalık 80-100 mg/m2) ve endikasyona göre değişiyor; günlük mg yok, null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.2 karaciğer tablosu (s.3-4): 'Transaminaz Seviyeleri' sütunu ALT ve AST olarak açıldı (rosuvastatin emsali); 3 saatlik infüzyon satırı '≥ 10x NÜS veya >5 x NÜS Tavsiye edilmez' → ALT/AST [10,null), bilirubin [5,null) ÜSN katı WARN ('Tavsiye edilmez' = önerilmez; K156-10 benzeri, kür öncesi erteleme eşiği değil). 24 saatlik satırın bilirubin '>7.5 mg/dL' eşiği mg/dL (Özarda TBil µmol/L) → yazılmadı (birim dönüştürme yok). Ara satırlar mg/m2 doz azaltımı, günlük mg yok → DOSE_LIMIT yazılmadı; dipnot b 'Tavsiye edilen dozlar tedavinin ilk kürü içindir'."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Nötrofil eşikleri (§4.3 'başlangıç nötrofil sayısı 1,500 hücre/mm3’den düşük ... kontrendikedir', Kaposi 1,000; §4.2 trombosit >100,000) Özarda kodu yok → LabRule yazılmadı; ayrıca başlangıç/kür öncesi eşik (K142-15). 'Ciddi nötropeni (<500 hücre/mm3) ... doz %20 azaltılmalıdır' mg/gün değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'gebelik ve laktasyon döneminde kontrendikedir' en ağır hüküm (K156-11); §4.6 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' WARN; çelişki conflicts'a yazıldı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Cümledeki sınıf ifadesi bozuk ('CYP2C8 veya CYP3A4 substratları,nın inhibitörleri ... ya da indükleyicileri'); inhibitör ve indükleyici sınıf adları belgede düz bir ad olarak geçmiyor, sınıf satırı olarak yazılmadı, yalnız örnek etkenler yazıldı (UÇ). s.8 'Paklitakselin farmakokinetiği CYP2C8 ve/veya CYP3A4 substratları, indükleyiciler ya da inhibitörleri olan komponentlerle etkileşmeler sonucu in vivo olarak da değiştirilebilir' aynı sınıflar."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'TAXATU sisplatin ile kombine olarak verildiği zaman sisplatinden önce verilmelidir' (sıralama talimatı) aynı WARN; §4.5 PK/miyelosupresyon cümlesi alıntı."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 kardiyak izlem 'trastuzumab veya doksorubisin ile kombine kullanıldığında ... izlenmesi tavsiye edilir' ve §4.2 'doksorubisinden 24 saat sonra verilmelidir' aynı WARN."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "PK artışı (epirubisinol), 'klinik önemi bilinmemektedir' klinik önemsizlik değil → WARN (K140-6)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "§4.4 Pediyatrik Kullanım: yüksek doz paklitaksel çalışmasında MSS toksisitesinin 'Antihistaminlerin eşzamanlı kullanımı bu etkiyi yoğunlaştırabilir' → etkisi artabilir WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: in vitro inhibitörler (ketokonazol, verapamil, diazepam, kinidin, deksametazon, siklosporin, teniposid, etoposid, vinkristin; testosteron, 17α-etinil estradiol, retinoik asit, montelukast, quercetin) yalnız in vitro (K146 D19); simetidin 'Paklitakselin klerensi ... simetidinden etkilenmez'; ön tedavi ilaçları (deksametazon, difenhidramin, simetidin, ranitidin, famotidin) etkileşim değil; antrasiklin kümülatif doz değerlendirmesi kardiyak izlem talimatı; ürünün kendi alkol içeriği partner değil; radyoterapi ilaç değil."
+  }
+]

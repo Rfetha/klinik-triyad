@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.13 'Ciddi böbrek yetmezliği olan hastalarda dosetaksel tedavisi ile ilgili veri yoktur' eylem fiilsiz → sözel 'ciddi' [null,30) LIMITED_DATA (§5, K146 D21); bölümde ölçü adı yok → GFR (D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/m² ve üç haftada bir (75-100 mg/m²); günlük mg değil → null."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "Endikasyonlar s.1-3'e yayılıyor; alıntı s.1 meme kanseri kısmıyla sınırlı (tek sayfa kuralı). Diğer öğeler s.2 (trastuzumab, kapesitabin, KHDAK, prostat) ve s.3 (mide, baş-boyun)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "'Serum bilirubin düzeyi normal değerin üstünde olan ve/veya ...' → TBil >1×ÜSN [1,null) WARN ('kesinlikle endike olmadıkça ... kullanılmamalıdır' = K131 gerekmedikçe). Birleşik koşullar lab'e yazılmadı (LabRule tek ölçü): 'ALT ve AST >3,5×ÜSN + ALP >6×ÜSN' (aynı WARN), 'ALT ve/veya AST >1,5×ÜSN + ALP >2,5×ÜSN' → önerilen doz 75 mg/m² (mg/gün değil). Mide adenokarsinomu DCF: 'ALT/AST >1,5×ULN + ALP >2,5×ULN + bilirubin >1×ULN ... doz ayarlaması önerilmez ve dosetaksel kullanılmamalıdır' (s.12; endikasyona ve birleşik koşula bağlı)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Özarda kodu olmayan eşikler yazılmadı: nötrofil <1500 hücre/mm³ (§4.3 'kullanılmamalıdır'; §4.2 'verilmemelidir' kür öncesi eşik, K142-15), ağır nötropeni <500 hücre/mm³ doz azaltımı, trombosit <25000 / >100.000 hücre/mm³."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'açıkça belirtilmediği sürece gebelik sırasında kullanılmamalıdır' → K131 koşullu (gerekmedikçe) WARN. Gebelik kategorisi D."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.5 s.16 'Güçlü bir CYP3A4 inhibitörünün (örn. ...) eş zamanlı kullanımı kaçınılmazsa, yakın klinik gözetim gereklidir ve güçlü CYP3A4 inhibitörü ile tedavi sırasında dosetaksel doz ayarlaması uygun olabilir' → DOSE_LIMIT (K155-1). §4.4 s.14 'güçlü CYP3A4 inhibitörleriyle (örn. ...) eş zamanlı kullanımından kaçınılmalıdır' (WARN) aynı sınıf, eş ad; ad taşınan eylemin cümlesinden (K157-2)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Siklosporin, terfenadin, eritromisin, troleandomisin (ve ketokonazol): 'İn vitro araştırmalarda ... etkilendiği görülmüştür. Dolayısıyla DOXİTAX ve bu ilaçlar aynı anda uygulandıklarında dikkatli olunmalıdır' → eylem cümlesi var, WARN. Dayanak yalnız in vitro (K146 D19 sınırı)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Karboplatin: dosetaksel karboplatin klirensini ~%50 artırıyor (kontrolsüz tek çalışma), eylemsiz PK → WARN (K140-6)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Trastuzumab (kalp yetmezliği; 'temel kardiyak değerlendirme ... takip edilmelidir') ve doksorubisin/5-florourasil/siklofosfamid içeren rejimler (ventriküler aritmi; 'Temel kardiyak değerlendirme önerilir') §4.4 s.13: PK dışı advers olay + izlem → WARN (K156-5). 'özellikle antrasiklin (doksorubisin veya epirubisin) içeren kemoterapiyi takiben' risk faktörü, epirubisin yazılmadı (K141-10). Doksorubisin/siklofosfamid §4.5'te 'farmakokinetikleri etkilenmemiştir'."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: prednizon ('istatistiksel olarak anlamlı bir etkisi gözlenmemiştir'), eritromisin/difenhidramin/propranolol/propafenon/fenitoin/salisilat/sulfametoksazol/sodyum valproat/deksametazon/dijitoksin (in vitro protein bağlanması etkilenmedi), 'ikinci primer malignitelerle ilişkili olduğu bilinen antikanser tedaviler' (izlem, partner belirsiz), 'Etil alkol, propilen glikol veya etanol (etil alkol) içeren ilaçlar' (yardımcı madde etanol, küçük çocuk; eylem fiili yok)."
+  }
+]

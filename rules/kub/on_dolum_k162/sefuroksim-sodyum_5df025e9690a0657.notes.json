@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "CrCl <10: 'günde bir kez 750 mg yeterlidir' tek günlük değer (hesap yok) -> DOSE_LIMIT 750. Hemodiyalizde her diyaliz sonunda ilave 750 mg; periton diyalizi ve hemofiltrasyon dozları bant yazılmadı."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "CrCl 10-20: 'günde 2 kez 750 mg' günlük mg olarak yazılmamış (2×750 hesap, §2; amoksisilin emsali) -> DOSE_LIMIT yerine WARN. Hesapla 1500 olurdu. '10 ila 20' -> [10,21)."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 5,
+    "note": "'kreatinin klerensi 20 mL/dak. veya altına düşünceye kadar, standart dozu ... düşürmek gerekli değildir' -> >20 açık doz ayarı gerekmez, NO_ISSUE [21,null) (K140-7 a+1, K155-3)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Belgede 'maksimum' yok; erişkin genel kullanımda 'günlük 3 ila 6 g total doz' aralığının üst ucu 6000 (K140-2). Menenjit 'her sekiz saatte bir IV olarak 3 g' (hesapla 9 g; hesap yapılmadı). Çocuk dozları mg/kg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'Gebe kadınlara verilirken tedbirli olunmalıdır' -> 'dikkatli' WARN. Kategori B."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 etken adı vermiyor ('Sefalosporin antibiyotiklerine veya ürünün herhangi bir bileşenine'); 'etkin madde' kalıbı olmadığı için 'sefuroksim' ayrıca yazılmadı (K140-1 uygulanmaz). Beta-laktam satırı 'şiddetli hipersensitivite (örn. anaflaktik şok) geçmişi' koşullu; sınıf ve parantez içi adlar ayrı öğe."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 'Yüksek dozda sefalosporinlerle eş zamanlı olarak furosemid veya aminoglikozitler gibi güçlü diüretik tedavisi gören hastalarda ... bu kombinasyonun kullanımında dikkatli olunmalıdır' -> WARN (doz niteliği WARN'ı değiştirmez). §4.5 aynı cümlenin varyantı: 'furosemid gibi güçlü diüretiklerin veya aminoglikositler gibi potansiyel nefrotoksik preparasyonlarla'; eş adlar ('aminoglikositler', 'güçlü diüretikler') ilk geçen yazımla tek partner (K156-6, D18); 'potansiyel nefrotoksik preparasyonlar' yalnız §4.5'te."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.5 ve §4.6 'östrojen emiliminin ve kombine oral kontraseptiflerin etkilerinin azalmasına neden olabilir' eylemsiz -> WARN (K140-6 yönü). 'östrojen' ayrı partner yazılmadı (emilimi etkilenen hormon, ilaç adı olarak kontraseptif)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: glikozüri/Benedict/Fehling/ferrisiyanür ve alkalin pikrat kreatinin testleri (laboratuvar testi etkileşimi, ilaç değil); §4.4 akut hipersensitivite acil tedavisindeki epinefrin, antihistaminler, kortikosteroidler, presör aminler (tedavi önerisi)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' altında '-'; ruhsat yenileme 29.09.2017 kullanılmadı (K133) -> null."
+  }
+]

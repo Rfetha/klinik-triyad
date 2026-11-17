@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 4,
+    "note": "UÇ: CrCl <15 için §4.2 s.1 yalnız 'klinik deneyimler sınırlıdır' (LIMITED_DATA), §4.4 s.3 aynı cümleyi 'Bu hastalarda, kan basıncı yakından izlenerek AYRA dozu dikkatle titre edilmelidir' izliyor. Eylem fiili ayrı cümlede ama aynı popülasyona işaret ediyor → WARN alındı (K149-2'nin bitişik cümleye uzatılması; §5 öncelik ağır olan). K149-2 yalnız aynı cümle okunursa LIMITED_DATA. Derecesiz 'Hemodiyaliz hastaları da dahil böbrek yetmezliği olan hastalarda önerilen başlangıç dozu günde bir defada 4 mg' başlangıç dozu, bant değil; s.2 'böbrek yetmezliği ... olan hastalarda başlangıç dozunun ayarlanması gerekmez' (kalp yetmezliği) derecesiz. 'serum kreatinin düzeyi >265 mikromol/L (>3 mg/dL) olan hastaları kapsamamaktadır' çalışma dışlama ölçütü, eylem yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Hipertansiyon 'maksimum günde bir defa 32 mg’a yükseltilebilir' → 32; kalp yetmezliğinde hedef doz da '32 mg’lık günlük doz'."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'AYRA’nın içerdiği maddelerden herhangi birisine' kalıbı → boş."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve emzirme döneminde' ve §4.6 'gebelikte kullanımı kontrendikedir' → CONTRAINDICATED."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "Aliskiren §4.3 'diyabetes mellitus veya böbrek yetmezliği (GFR<60 ...) olan hastalarda kontrendikedir' hasta koşullu → WARN (K156-4); §4.4 'aliskirenin birlikte kullanılması önerilmez' WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "ADE inhibitörü yazımları ('ADE-inhibitörleri', 'ADE inhibitörleri', 'ADE-inhibitörü', 'bir ADE inhibitörüyle') tek partner, ilk geçen §4.4 s.3 yazımı (K156-6). Diyabetik nefropatide 'eşzamanlı olarak kullanılmamalıdır' hasta koşullu → WARN (K156-4). AIIRA / 'anjiyotensin II reseptör blokörleri' tek partner."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Üçlü kombinasyon (ADE-inhibitörü + mineralokortikoid reseptör antagonisti + kandesartan) 'önerilmez' → WARN; ikili kandesartan + MRA için ayrı hüküm yok, üçlü cümleden alındı. §4.2 s.2 ve §4.4 s.4 'Bir ADE inhibitörü, bir potasyum tutucu diüretik ... ve AYRA kombinasyonu önerilmez' potasyum tutucu diüretikler ve spironolakton satırlarına."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 eş ad 'potasyum düzeyini artıran tıbbi ürünler (örneğin; heparin)' ve 'potasyum preparatları / potasyum içeren yapay tuzlar' tekrarı 'Potasyum düzeyleri düzenli olarak izlenmelidir' WARN; ilk geçen §4.4 yazımları alındı (K156-6)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "NSAİ sınıfı 'NSAİ (non-steroidal antiinflamatuar) ilaçlar' ve 'NSAİ ilaçların' yazımları; partner adı 'NSAİ ilaçlar' (alıntıda 'selektif olmayan NSAİ ilaçlar' içinde ve s.5 ikinci paragrafta aynen). Örnekler ayrı partner (K140-3); 'asetilsalisilikasit' belgedeki bitişik yazımla (K147-3), '>3 g/gün' doz koşulu nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 s.5 hidroklorotiyazid, varfarin, digoksin, oral kontraseptifler (etinilöstradiol/levonorgestrel), glibenklamid, nifedipin, enalapril 'klinik olarak önemli bir ilaç etkileşimi belirlenmemiştir'. §4.4 s.4 'yüksek doz diüretik kullanan intravasküler sıvı kaybı olan hipertansif hastalarda' hasta koşulu (K156-2). §4.2 kalp yetmezliği eş tedavileri ('ADE inhibitörleri, beta-blokörler, diüretikler ve dijitaller ... birlikte verilebilir') izin cümlesi. Vazopresör ilaçlar tedavi önerisi."
+  }
+]

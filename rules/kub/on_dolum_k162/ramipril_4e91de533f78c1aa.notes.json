@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "<20 mL/dk: cümle 'Pediyatrik popülasyon' başlığı altında ama açıkça 'şiddetli böbrek fonksiyon bozukluğu olan hastalarda ve diyaliz hastalarında (kreatinin klerensi 20 ml/dk.’dan düşük olanlar...)' diyor; eylem fiili yok, 'yeterli deneyim kazanılamamıştır' → LIMITED_DATA."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 7,
+    "note": "20–50 mL/dk: başlangıç 1,25 mg/gün, 'uygulanacak en yüksek günlük doz 5 mg' → DOSE_LIMIT 5 (belgede açık maksimum). a-b → [20,51)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2-3 (MI/inme/KV ölüm riski azaltma ve nefropati endikasyonları) 'Kreatinin klerensi <0,6 ml/saniye olarak tanımlanan şiddetli böbrek bozukluğu olan hastalar yeterince araştırılmamıştır': birim ml/saniye (mL/dk değil), dönüştürülmedi, bant yazılmadı. §4.3 'böbrek yetmezliği (GFR<60 mL/dak/1,73 m2)' yalnız aliskiren birlikteliğinin koşulu; bant değil. >50 için ifade yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Hipertansiyon, konjestif kalp yetmezliği ve MI sonrası 'maksimum günlük doz 10 mg' → 10 (K156-8 en yüksek erişkin değer). Nefropati 'günde 1 kez 5 mg idame', '5 mg üzerindeki dozlar ... yeterince araştırılmamıştır'; karaciğer yetmezliğinde en yüksek 2,5 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Hamilelerde' kullanılmamalıdır, §4.6 'gebelikte kontrendikedir', §4.4 'Gebelik tanısı konduğunda ... derhal durdurulmalı' → CONTRAINDICATED; çelişki yok."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Anjiyoödem geçmişi olan hastalar (... ADE inhibitörleri veya anjiyotensin II reseptör antagonistleri (AIIRA) ile geçmiş bir anjiyoödeme bağlı olarak)' anjiyoödem öyküsü hasta durumu; aşırı duyarlılık maddesi olarak yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3, §4.4 s.6 ve §4.5 s.7-8'de kontrendike; ayrıca 36 saat bekleme penceresi (K157-1, CI kalır)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 10,
+    "note": "§4.3 s.4 'aliskirenin beraber kullanımı diyabetes mellitus veya böbrek yetmezliği (GFR<60 ...) olan hastalarda kontrendikedir' hasta koşuluyla nitelenmiş yasak → WARN (K156-4); §4.4 s.5 'birlikte kullanılması önerilmez' WARN ile aynı. Koşullu kontrendikasyon (P18 kural 10)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Eş adlar: §4.5 s.7 'anjiyotensin II antagonistleri' (potasyum artıran maddeler örneği, WARN), §4.3 'anjiyotensin II reseptör antagonistleri (AIIRA)' (anjiyoödem öyküsü bağlamı). Eylem eşit WARN; taşınan cümledeki ad yazıldı (K156-6, K157-2). §4.4 s.5 'Diyabetik nefropatisi olan hastalarda ADE inhibitörleri ve anjiyotensin II reseptör blokerleri birlikte kullanılmamalıdır' hasta koşullu → WARN (K156-4)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Metin 'trimetoprim ve sülfametoksazol ile sabit doz kombinasyonları'; trimetoprim partner yazıldı, sülfametoksazol ayrıca yazılmadı (kombinasyon ortağı). Yazar 'sülfametoksazol' ya da kombinasyon adı eklemek isteyebilir."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "'Hipotansiyon riskinin şiddetlenmesi beklenir' PK dışı advers etki, eylem fiili yok → WARN (K156-5). Alıntı s.7-8'e taşıyor; tek sayfaya sığan kısımlar alındı. 'kan basıncını düşerebilen diğer ilaçlar' (yazım 'düşerebilen') sınıf adı yazılmadı."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "§4.2 s.3-4 'Önceden diüretik tedavisi görmüş hastalarda ... mümkünse diüretik ilaç kesilmeli ... veya en azından diüretik dozu azaltılmalıdır ... başlangıç dozu genel olarak günde 1,25 mg’dır' §4.2'de (kılavuz yalnız §4.3/§4.4/§4.5 çiftlerini sayar); §4.5 WARN yazıldı. Bkz. UÇ."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "'akut alkol alımı' eylemli (hipotansiyon riski) listede → WARN partner 'alkol' (K156-1)."
+  },
+  {
+    "field": "interactions[27]",
+    "rule_no": 0,
+    "note": "'Hematolojik reaksiyonların olasılığı artar' eylem fiilsiz advers etki → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[36]",
+    "rule_no": 0,
+    "note": "Aynı paragrafta 'NSAİİ’ların' eş adı (K156-6); tek partner."
+  },
+  {
+    "field": "interactions[44]",
+    "rule_no": 0,
+    "note": "§4.5 alt başlığı 'Neprilisin (NEP) inhibitörleri'; cümledeki 'NEP inhibitörleri' yazıldı. Anjiyoödem riski artışı → WARN (K156-5). §4.4 s.6 aynı içerik."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: kanın negatif yüklü yüzeylerle temasına yol açan ekstrakorporeal tedaviler (poliakrilonitril membranlar, dekstran sülfat ile LDL aferezi; §4.3 kontrendike) prosedür, ilaç çifti değil; §4.4 hiperkalemi risk listesi ve 'kan sayımında değişikliklere yol açabilecek diğer ilaçlarla tedavi edilenler' (K156-2); §4.4 hipotansiyon riski listesinde 'hipotansiyon oluşturan ajanlarla uygulanan anestezi' (hasta grubu listesi); desensitizasyon (alerjen, ilaç değil)."
+  }
+]

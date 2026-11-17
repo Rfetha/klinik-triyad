@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 13,
+    "note": "§4.2 'MUSCOFLEX’in böbrek/karaciğer yetmezliği olan hastalardaki güvenlilik ve etkililiği incelenmemiştir' derecesiz ve sayısız; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde maksimum 16 mg' ve 'bir günde en fazla 4 kapsül (16 mg tiyokolşikosid/gün)'; §4.4 'Günlük maksimum 16 mg oral doz aşılmamalı' -> 16. Tedavi süresi ardışık 7 gün ile sınırlı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve emzirme döneminde' ve §4.6 'gebelik döneminde kontrendikedir' -> CONTRAINDICATED. Kategori X. Çocuk doğurma potansiyeli olup etkili kontrasepsiyon kullanmayan kadın ve erkekte de kontrendike (doğurganlık, kapsam dışı)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 s.2 'Eş zamanlı olarak NSAİİ veya parasetamol kullanan hastalarda ağır vakalar (ör. fulminan hepatit) bildirilmiştir.' eylemsiz 'X kullanan hastalarda' risk bildirimi (K140-4, K141-10); yazılmadı. §4.5 aynı zamanda 'steroid olmayan antiinflamatuvar ajanlar ... ile, başarılı ve güvenli bir şekilde birlikte uygulanmaktadır' diyor. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.5 'steroid olmayan antiinflamatuvar ajanlar, fenil butazon, analjezikler ve nörit tedavisinde kullanılan preparatlar, anabolik steroidler, sedatifler, barbituratlar ve süksinil kolin ile, başarılı ve güvenli bir şekilde birlikte uygulanmaktadır' (etkileşim yok bildirimi)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "'birbirlerinin etkisini artırabileceklerinden dolayı önerilmemektedir' -> WARN; düz kaslar üzerine etkili ilaç 'daha dikkatli olunmalı' -> WARN. Sınıf adları belgedeki ifadeyle (çekim eki atılarak)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ruhsat yenileme 31.05.2016 kullanılmadı (K133) -> null."
+  }
+]

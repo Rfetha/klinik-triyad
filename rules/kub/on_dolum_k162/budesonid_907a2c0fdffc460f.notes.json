@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalar için özel bir dozaj önerisi bulunmamaktadır' derecesiz ve eylemsiz; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok; remisyon indüksiyonunda üç endikasyonda da 'toplam günlük doz 9 mg' (tek değer, K140-2) → 9. İdame: mikroskopik kolit 6 mg ya da ortalama 4,5 mg, otoimmün hepatit 6 mg (ALT/AST yükselirse 9 mg'a çıkılır)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça (...) gebelik döneminde kullanılmamalıdır' → K131 WARN."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Laktoz (inek sütü kaynaklı) ve sukroz yardımcı madde, yazılmadı; §4.3 'Karaciğer sirozu' hasta durumu."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.4 'ketokonazol veya diğer CYP3A4 inhibitörleri' (ilk geçen) ve §4.5 'Kobisistat içeren ürünler dahil CYP3A inhibitörleri' ('Fayda ... ağır basmadıkça, kombinasyondan kaçınılmalıdır'; koşullu, WARN) eş ad (K156-6)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Ketokonazol: eylem cümlesi sayfa sınırında bölünüyor: s.5 '... Ketokonazol, budesonidden 12 saat sonra alındığında; plazma konsantrasyonu yaklaşık 3 kat artar. Doz' / s.6 'tavsiyeleri için yeterli veri olmadığı için kombinasyon yapılmamalıdır.' Koşulsuz 'yapılmamalıdır' → CONTRAINDICATED (gerekçe veri yokluğu, koşul değil); alıntı tek sayfa kuralı gereği s.6 kısmı, partner adı s.5'te. §4.4 'kaçınılmalıdır' (WARN) daha hafif, nota."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "'Ritonavir, itrakonazol, klaritromisin ve greyfurt suyu gibi diğer kuvvetli CYP3A4 inhibitörlerinin ... Bu nedenle budesonidin birlikte kullanımından kaçınılmalıdır' → WARN. Greyfurt suyu gıda, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 6,
+    "note": "CYP3A4 indükleyicileri / karbamazepin / rifampisin: 'Budesonidin dozunda ayarlama yapmak gerekebilir' → DOSE_LIMIT (K155-1); cümledeki 'CYP3A4’ü indükleyen ilaçlar' başlıkla eş ad."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 6,
+    "note": "CYP3A4 substratları ('CYP3A4 ile metabolize olan ilaçlar'): 'bu ilacın doz ayarlaması/ azaltılması gerekebilir' (partner ilacın dozu) → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Östrojen / oral kontraseptif: budesonid plazma konsantrasyonu ve etkide artış raporlanmış, eylemsiz → WARN (K140-6); 'düşük doz oral kontraseptif kombinasyonları ile gözlenmemiştir'."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "Kolestiramin / antiasitler: 'en az 2 saat arayla alınmalıdır' zaman aralığı → WARN (K156-4)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Canlı aşılar §4.4: 'Kronik glukokortikosteroid kullanan bireylere canlı aşılar yapılmamalıdır' kronik kullanım koşuluyla nitelenmiş yasak → WARN (K156-4). 'Diğer aşılara karşı antikor cevabı azalabilir' (sınıf belirsiz) yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: simetidin ('az, fakat önemsiz bir etki'), omeprazol ('etkisi yoktur'), §4.2 azatiyoprin ('budesonid, azatiyoprin ile kombine edilmelidir' tedavi önerisi, etkileşim değil), başka glukokortikosteroid tedavisinden geçiş (eşzamanlı değil), ACTH stimülasyon testi (lab testi)."
+  }
+]

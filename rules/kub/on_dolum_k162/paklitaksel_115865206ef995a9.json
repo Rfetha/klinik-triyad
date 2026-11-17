@@ -1,0 +1,225 @@
+{
+  "active_ingredient": "paklitaksel",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Platin içeren bir ilaç ile kombine olarak ilerlemiş veya metastatik over kanserinin birinci basamak tedavisi",
+    "İlerlemiş veya metastatik over kanserinin ikinci basamak tedavisi",
+    "nod pozitif meme kanserinin adjuvan tedavisi",
+    "ilerlemiş veya metastatik meme kanserinin birinci basamak tedavisi",
+    "metastatik meme kanserinin ikinci basamak tedavisi",
+    "küçük hücreli olmayan akciğer kanserinin birinci basamak tedavisi",
+    "AIDS’e bağlı Kaposi Sarkoma’nın ikinci basamak tedavisi"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 10,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 10,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    },
+    {
+      "lower": 5,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "TBil",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "paklitaksel"
+  ],
+  "interactions": [
+    {
+      "partner": "sisplatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "CYP2C8 veya CYP3A4 substratları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fluoksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "gemfibrozil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "nevirapin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "doksorubisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "epirubisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "trastuzumab",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "antihistaminler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    }
+  ],
+  "source": "KÜB §4.5, s.7",
+  "conflicts": [
+    "§4.3 s.4 'TAXATU, gebelik ve laktasyon döneminde kontrendikedir' ile §4.6 s.9 'TAXATU gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) çelişiyor: en ağır hüküm (§4.3, CONTRAINDICATED) alındı (K156-11)."
+  ],
+  "field_sources": {
+    "lab[0]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "≥ 10x NÜS veya >5 x NÜS Tavsiye edilmez."
+    },
+    "lab[1]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "≥ 10x NÜS veya >5 x NÜS Tavsiye edilmez."
+    },
+    "lab[2]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "≥ 10x NÜS veya >5 x NÜS Tavsiye edilmez."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Platin içeren bir ilaç ile kombine olarak ilerlemiş veya metastatik over kanserinin birinci basamak tedavisinde,"
+    },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "TAXATU, gebelik ve laktasyon döneminde kontrendikedir"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Paklitaksele veya özellikle polioksietillenmiş kastor yağı olmak üzere diğer bileşenlerine karşı alerjisi olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Klinik kombinasyon çalışmalarında paklitakselin sisplatinden ÖNCE uygulanması ile karşılaştırıldığında, paklitaksel sisplatinden SONRA verildiği zaman, daha belirgin miyelosupresyon ve paklitaksel klerensinde yaklaşık % 33 azalma görülür."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Paklitaksel bilinen sitokrom P450 izoenzimleri CYP2C8 veya CYP3A4 substratları,nın inhibitörleri (eritromisin, fluoksetin, gemfibrozil) ya da indükleyicileri (rifampisin, karbamazepin, fenitoin, efavirenz, nevirapin) ile eş zamanlı uygulandığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Doksorubisinin (ve aktif metaboliti doksorubisinolün) plazma seviyeleri paklitaksel ve doksorubisinin kombine uygulanması ile artabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Literatürdeki raporlar, bir epirubisin metaboliti olan epirubisinolün plazma seviyelerinin, paklitaksel ve epirubisin kombine halde kullanıldığında artabileceğini öne sürmektedir."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "TAXATU, metastatik meme kanserinin birinci basamak tedavisinde trastuzumab veya doksorubisin ile kombine kullanıldığında kardiyak fonksiyonların izlenmesi tavsiye edilir"
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Antihistaminlerin eşzamanlı kullanımı bu etkiyi yoğunlaştırabilir."
+    }
+  }
+}

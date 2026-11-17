@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Kemik metastazı/iskelet olayları önlenmesi için §4.2 s.3 tablo 'Başlangıçtaki kreatinin klerensi': >60 → 4 mg (normal satır, bant yazılmadı, K155-3); 50–60 → 3,5 mg; 40–49 → 3,3 mg; 30–39 → 3 mg. Doz 3-4 haftada bir tek infüzyon (günlük mg değil) -> DOSE_LIMIT değil WARN (§4 bands kuralı). Aralıklar [50,61), [40,50), [30,40)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "'Tedaviye başlamadan önce, kreatinin klerensi <30 mL/dk ... verilmesi önerilmemektedir' -> [null,30) WARN (K156-10 'başlanması önerilmez' türü). §4.4 s.4 'Böbrek yetmezliği olan hastalarda ... OSSİ kullanımı önerilmez' derecesiz."
+  },
+  {
+    "field": "bands",
+    "rule_no": 3,
+    "note": "Maligniteye bağlı hiperkalsemide (HCM) böbrek ölçüsü serum kreatinin: 'Serum kreatinin düzeyi < 400 micromol/L ya da < 4,5 mg/dL ... doz ayarlaması gerekli değildir' (s.2), 'şiddetli böbrek bozukluğu olan hastalarda ... yalnızca ... riskleri ve faydaları değerlendirildikten sonra düşünülmelidir'. Kayıtta tek measure (CrCl) olduğundan SCr bantları yazılmadı; endikasyona göre iki ayrı böbrek kuralı var. 'böbrek fonksiyonu kötüleşiyorsa, tedavi durdurulmalıdır' (SCr ≥0,5 / ≥1 mg/dL artış, göreli eşik) ve %10'a dönünce yeniden başlama: ara ver türü, bant değil (K142-15, P18 kural 2-3)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz '3 ila 4 haftada bir 4 mg' / hiperkalsemide 'tek doz 4 mg' -> günlük değil, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve emzirme durumlarında ... kontrendikedir'; §4.6 'gebelik sırasında kullanılmamalıdır' (CI) ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) -> en ağır CONTRAINDICATED (K156-11); conflicts'ta. Kategori D."
+  },
+  {
+    "field": "hypersensitivity[1]",
+    "rule_no": 0,
+    "note": "'diğer bifosfonatlara' -> 'bifosfonatlar'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 11,
+    "note": "§4.4 s.4 'osteoporoz ve kemiğin paget hastalığının tedavisinde de kullanılan [zoledronik asit içeren] ilaçlarla veya diğer bifosfonat türevlerini içeren ilaçlarla eşzamanlı tedavi görmemelidir' koşulsuz yasak -> CONTRAINDICATED (K131). Gerekçe 'kombine etkileri bilinmemektedir' (P18 kural 11 türevi, gerekçe bilinmezlik). Aynı etkenli zoledronik asit ürünleri ayrı partner yazılmadı (aynı etken)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.6 'hipokalsemiye yol açan diğer ilaçlarla birlikte uygulanırken dikkatli olunmalıdır' -> WARN; alıntı s.6'daki kısım."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.5 'Dikkate alınması gereken, öngörülen etkileşimler': aminoglikozidler, kalsitonin, loop diüretikleri 'dikkatli olunması önerilir' -> WARN."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Nefrotoksik ilaçlar §4.5 'dikkatli olunmalıdır' -> WARN; §4.4 s.4 'nefrotoksik ilaç kullanımı' risk faktörü listesi (K141-10) ayrıca yazılmadı."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Talidomid: 'böbrek fonksiyon bozukluğu riski artabilir' eylemsiz advers olay artışı -> WARN (K156-5); s.7'de iki kez (ikincisi 'böbrek yetmezliği riski')."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Anti-anjiyojenik: §4.5 s.7 iki yazım 'Anti-anjiyojenik tıbbi ürünler' (ilk) ve 'antianjiogenik ilaçlar' ('dikkat gösterilmelidir'); tek partner, ilk yazım (K146 D18). §4.4 s.5 ONJ risk faktörü listesi (kemoterapi, anjiyogenez inhibitörleri, kortikosteroidler) eylemsiz, yazılmadı (K141-10)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.2 s.2 'kalsiyum ya da Ringer Laktat çözeltisi gibi iki değerlikli katyon içeren diğer infüzyon solüsyonları ile karıştırılmamalıdır' fiziksel geçimsizlik (karıştırma), ilaç etkileşimi değil; 'antikanser ajanları, diüretikler, antibiyotikler ve analjeziklerle ... klinik açıdan belirgin etkileşimler meydana gelmemiştir'; §4.4 asetilsalisilik aside duyarlı astmatik hastalar (hasta durumu); kalsiyum ve D vitamini takviyesi önerisi; §4.4 s.6 dış kulak osteonekrozu risk faktörleri (steroid, kemoterapi)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "cCa >12 mg/dL endikasyon tanımı, kısıt değil; hipokalsemi düzeltme ve Ca/P/Mg izlemi sayısız. Lab yazılmadı."
+  }
+]

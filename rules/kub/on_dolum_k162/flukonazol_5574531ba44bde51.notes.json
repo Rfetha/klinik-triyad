@@ -1,0 +1,127 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "Tablo s.5: '>50 %100' normal satır, bant yazılmadı (K155-3). '≤50 (hemodiyalize girmeyen) %50' yüzde, günlük mg değil -> WARN [null,51) ('≤50' tamsayı -> üst 51). Koşul 'hemodiyalize girmeyen'; hemodiyalizde 'Her hemodiyaliz seansı sonrası %100'. Geriyatride (s.7) 'kreatinin klirensi <50 mL/dak' yazılıyor (tablo ≤50); tablo esas alındı. Tek doz tedavide 'doz ayarlaması gerekmemektedir'."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "K156-8 / K157-3 emsali: belgede 'maksimum' yazılmış erişkin değer yok; erişkin üst sınır 'Hayatı tehdit eden enfeksiyonlarda günlük doz 800 mg'a çıkarılabilir' (kriptokokal menenjit) -> 800. Koksidioidomikozda da 'günde 800 mg düşünülebilir'. Diğer endikasyonlar 50-400 mg/gün; haftalık 150-400 mg rejimleri; pediyatride 'günlük maksimum doz 400 mg’ı aşmamalıdır'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'standart dozu ve kısa dönem tedavisi gerekli olmadıkça ... kullanılmamalıdır' ve 'yüksek dozlarda ve/veya uzatılmış tedavi rejimi hayatı tehdit edici bir enfeksiyonun varlığı dışında hamilelik döneminde kullanılmamalıdır' koşullu (K131/K133 WARN). Gebelik kategorisi D; koşulsuz kontrendikasyon yok."
+  },
+  {
+    "field": "hypersensitivity[1]",
+    "rule_no": 0,
+    "note": "§4.3 'benzer azol bileşiklerine hassas olduğu bilinen hastalarda kullanılmamalıdır' -> 'azol bileşikleri'; etken için 'etkin maddeye' (K140-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Sınıf §4.3'te 'QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 enzimi aracılığıyla metabolize edilen ... diğer ilaçlar' biçiminde örneklerle; sürekli ad olarak §4.4 s.8 yazımı alındı (her ikisi CONTRAINDICATED; K156-6). Örnekler sisaprid, astemizol, eritromisin, pimozid, kinidin §4.3 ve §4.5'te ayrıca 'kontrendikedir'. Pimozid ve kinidin cümlelerindeki 'in vitro veya in vivo olarak incelenmiş olmasa da' eylem fiili (kontrendike) taşıdığından D19 dışında."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 10,
+    "note": "Terfenadin: 'günde 400 mg veya daha yüksek miktarlarda ... flukonazol alan hastalarda ... kontrendikedir' doza nitelenmiş yasak -> WARN (K156-4, K157-1); <400 mg/gün 'takip edilmelidir' (§4.4 s.9, §4.5 s.9)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Halofantrin §4.4 'tavsiye edilmemektedir', §4.5 'Aşağıdaki diğer tıbbi ürünler ile kullanımı tavsiye edilmez' başlığı ve 'birlikte kullanımından kaçınılmalıdır' -> WARN."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "K156-6: §4.5 s.11 genel cümle 'CYP2C9, CYP2C19 ve CYP3A4 tarafından metabolize edilen diğer bileşiklerin ... dikkatli olunmalı ve hastalar dikkatlice izlenmelidir' aynı sınıfın eş adı sayıldı (WARN); §4.4 ilk geçen yazım alındı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "§4.5 s.10 başlık 'Aşağıdaki diğer tıbbi ürünler ile birlikte kullanımı önlem ve doz ayarlaması gerektirir:' altındaki iki yön alt başlığı ('Diğer tıbbi ürünlerin flukonazol üzerine etkisi', 'Flukonazolün diğer tıbbi ürünler üzerine etkisi') eylemsiz alt başlık sayıldı; başlık kapsamı §4.5 sonuna kadar (K155-2). Kendi fiili olan maddeler kendi eylemini aldı (izle/dikkat -> WARN; doz ayarı/azaltım/'düşünülmeli'/'gerekebilir' -> DOSE_LIMIT, K155-1); fiilsiz maddeler (vinka alkaloidleri, vinkristin, vinblastin; immünosüpresörler sınıf satırı) başlığın DOSE_LIMIT'ini aldı. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Varfarin: paragrafın PK cümlesi + 'antikoagülan ilaç kullanan hastalarda, antikoagülan dozunun ayarlanması gerekli olabilmektedir' -> DOSE_LIMIT; alıntı aynı sayfada üç cümle. 'Kumarin tipi veya indandion antikoagülanları ... protrombin zamanı dikkatlice takip edilmelidir' (WARN) alt sınıflar; 'antikoagülan ilaçlar' sınıfı içinde kaldı, ayrı ad kurulmadı (belgede tek ad olarak geçmiyor)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 6,
+    "note": "Benzodiazepinler (kısa etkili) (midazolam, triazolam gibi): 'benzodiazepin dozunun azaltılması düşünülmeli' -> DOSE_LIMIT (K155-1); sınıf ve örnekler ayrı (K140-3). Midazolam 'oral kullanımı' bağlamında."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Kalsiyum kanal blokerleri: başlıkta 'Kalsiyum kanal blokörleri', metinde 'Kalsiyum kanal blokerleri' ve eylem cümlesinde 'kalsiyum kanal blokeri (KKB)'; tek partner (K156-6, K157-2). 'nifepidin' belgedeki yazım; doğru yazım 'nifedipin' belgede hiç geçmiyor, hatalı ad kaldı (K158)."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 6,
+    "note": "HMG-CoA redüktaz inhibitörleri: ana yönerge izlem ('gözlenmeli ve kreatinin kinaz izlenmelidir', WARN); CK artışı/miyopatide 'kesilmelidir' (hasta koşuluna bağlı) ve 'Bu durumdaki hastalarda, statin tedavisine daha düşük dozlarda devam etmek gerekebilir' -> K155-1 doz fiili 'gerekebilir' ile DOSE_LIMIT yazıldı. K156-3 (doz yalnız koşullu cümlede) okunursa WARN. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[35]",
+    "rule_no": 0,
+    "note": "K158: eylem cümlesi 'İvakraftor/ivakraftor' yazıyor; doğru yazım 'ivakaftor' belgede yalnız metabolit adında ('hidroksimetil-ivakaftor (M1)') geçiyor; K158 gereği partner 'ivakaftor', hatalı biçim 'ivakraftor' nota. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[36]",
+    "rule_no": 0,
+    "note": "Olaparib: 'kullanımı önerilmemektedir' (WARN) + 'olaparib dozu günde iki kez 200 mg ile sınırlandırılmalıdır' (DOSE_LIMIT); ağır olan DOSE_LIMIT yazıldı (§4.4/K37)."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "Everolimus: kendi paragrafı 'In vivo ve in vitro olarak çalışılmamıştır ancak ... artırabilir' (D19/K146 tek başına partner olmazdı); ancak 'İmmünosüpresörler (siklosporin, everolimus, sirolimus, takrolimus gibi)' sınıf satırında örnek olarak geçtiği için K140-3 ile sınıfın eylemi (DOSE_LIMIT) ve sınıf satırı alıntısıyla yazıldı. UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[41]",
+    "rule_no": 0,
+    "note": "Takrolimus: 'Oral olarak uygulanan takrolimus dozajı ... azaltılmalıdır' (IV'de anlamlı PK değişikliği yok); yol partneri tanımlıyor, DOSE_LIMIT (K157-1)."
+  },
+  {
+    "field": "interactions[45]",
+    "rule_no": 0,
+    "note": "NSAİİ: başlık 'Non-steroidal anti-inflamatuvar ilaçlar (NSAİİ)'; eylem cümlesindeki yazım 'NSAİİ' alındı (K157-2). Flurbiprofen ve ibuprofen paragrafın PK cümleleri + aynı paragrafın 'NSAİİ dozunun ayarlaması önerilmektedir' cümlesiyle DOSE_LIMIT. 'Özel olarak araştırılmadığı halde ... (Örn. naproksen, lornoksikam, meloksikam, diklofenak)' örnekleri K140-3 ile sınıfın DOSE_LIMIT'ini aldı; D19 'değerlendirilmemiştir' PK cümlesi okunursa yazılmazdı. UÇ (D19 ile K140-3 çakışması, everolimus ile aynı kök)."
+  },
+  {
+    "field": "interactions[54]",
+    "rule_no": 0,
+    "note": "Rifabutin: eylem cümlesinde 'ribafutin' yazım hatası; doğru yazım 'rifabutin' aynı paragrafta (K158)."
+  },
+  {
+    "field": "interactions[55]",
+    "rule_no": 6,
+    "note": "Sakinavir: 'sakinavir dozunun ayarlanması gerekebilir' -> DOSE_LIMIT. 'sakinavir/ritonavir ile etkileşim bildirilmemiştir' -> ritonavir yazılmadı."
+  },
+  {
+    "field": "interactions[56]",
+    "rule_no": 0,
+    "note": "Sülfonilüreler: eylem cümlesinde 'sülfanilüre' ve 'sulfonilüre' yazım hataları; doğru yazım 'sülfonilüreler' başlıkta ve metinde (K158). Örnekler klorpropamid, glibenklamid, glipizid, tolbutamid ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[67]",
+    "rule_no": 0,
+    "note": "Retinoik asit: başlık 'A Vitamini', metin 'All-trans retinoik asit (A vitamini asit formu)'; eylem cümlesi 'retinoik asidin birlikte kullanımında sakınca bulunmamaktadır, fakat yan etkiler konusunda dikkatli olunmalıdır' -> WARN; eş adlar tek partner (K156-6)."
+  },
+  {
+    "field": "interactions[69]",
+    "rule_no": 6,
+    "note": "Zidovudin: eylem cümlesinde 'Zidovidin' yazım hatası; doğru yazım 'zidovudin' aynı cümlede (K158). 'dozunun azaltılması düşünülmelidir' -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: simetidin, antiasitler ('klinik olarak anlamlı bir azalmaya neden olmadığı'); hidroklorotiyazid ('doz rejiminde değişime gerek bulunmamaktadır'); azitromisin ('anlamlı bir farmakokinetik etkileşime rastlanmamıştır'); kombine oral kontraseptifler ('etkililiği üzerine bir etkisi olması beklenmemektedir'); ritonavir (sakinavir/ritonavir etkileşim bildirilmemiş) (K140-6, K142-14). Amfoterisin B: yalnız farelerde PD sonuç ve 'klinik anlamlılığı bilinmemektedir'; PK bildirimi ve eylem yok, başlık DOSE_LIMIT'i uygulanmadı, yazılmadı (UÇ). §4.4 'Diğer tıbbi ürünlerin (örn. amiodaron) neden olduğu QT aralığının uzaması ... arttırılabilir' eylemsiz; amiodaron §4.5'ten. Ketokonazol §4.4 adrenal yetmezlik karşılaştırması, partner değil."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ün YENİLENME TARİHİ' başlığı boş; ruhsat yenileme 23.10.2009 kullanılmadı (K133) -> null."
+  }
+]

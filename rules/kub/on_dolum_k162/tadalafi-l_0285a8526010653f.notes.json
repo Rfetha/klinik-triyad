@@ -1,0 +1,82 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Böbrek bantları sözel (K143 §5): 'Hafif ile orta derece böbrek yetmezliği' [30,90), 'Ciddi böbrek yetmezliği' [null,30); bölümde ölçü adı yok -> GFR (K146 D20). Erişkin ve ≥40 kg pediatrik bölümünden; <40 kg pediatrikte başlangıç 10 mg, en çok 20 mg."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 7,
+    "note": "Hafif-orta: 'başlangıç dozu olarak 20 mg önerilmektedir. Kişideki etkinlik ve tolerabiliteye göre dozaj günde 40 mg’a kadar artırılabilir' -> açık bant maksimumu yok; K156-8 'bantlarda titrasyon öncesi sınır alınır' (memantin emsali) -> DOSE_LIMIT 20. Titre edilmiş üst değer 40 normal dozla aynı."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Ciddi: §4.2 'kullanılması önerilmemektedir' ve §4.4 s.4 'şiddetli böbrek yetmezliği olan hastalarda önerilmemektedir' (gerekçe 'sınırlı klinik deneyim', eylem fiili önerilmez -> WARN, K149-2)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Önerilen TADARTER dozu, günde bir kere alınmak üzere 40 mg’dır' ve 'önerilen doz aşılmamalıdır' -> 40 (erişkin ve ≥40 kg pediatrik; <40 kg 20 mg)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'Önlem olarak tadalafilin gebelik sırasında verilmemesi önerilir' 'önerilmez' gücünde -> WARN. Kategori B."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 ve §4.5 'herhangi bir formda organik nitrat kullanan hastalara tadalafil verilmesi kontrendikedir'; §4.5 başlığı 'Nitratlar' eş ad, ad eylem cümlesinden (K157-2)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.3 'riociguat gibi guanilat siklaz uyarıcıları ile birlikte uygulanması ... kontrendikedir'; §4.5 riociguat 'eş zamanlı kullanımı kontrendikedir'. Sınıf ve örnek ayrı (K140-3)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 'Alfa1 bloker kullanan hastalarda ... semptomatik hipotansiyona yol açabilir' (eylemsiz etki, WARN) + 'tadalafil ve doksazosin kombinasyonu önerilmemektedir' (WARN); §4.5 'alfa blokörün kan basıncı düşürücü etkisini belirgin şekilde artırmaktadır ... önerilmemektedir' eş ad. Alfuzosin ve tamsulosin 'bu etkiler ... gözlenmemiştir', yazılmadı."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 11,
+    "note": "§4.4 'Tadalafil ve diğer PDE5 inhibitörlerinin veya sertleşme bozukluğu için kullanılan diğer tedavilerin kombinasyonlarının güvenliliği ve etkililiği araştırılmamıştır. Hastalara, TADARTER’u bu ilaçlarla birlikte almamaları gerektiği bildirilmelidir.' koşulsuz 'almamaları gerektiği' -> CONTRAINDICATED (K131); gerekçe araştırılmamış güvenlilik/etkililik (P18 kural 11)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "'birlikte uygulanması durumunda dikkatli olunması önerilir' -> WARN; ad §4.4 başlığındaki yazım 'Prostasiklin ve analogları'."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "§4.5 alt başlıkları 'Azol antifungalleri (örn. ketokonazol)', 'Proteaz inhibitörleri (örn. ritonavir)', 'Endotelin-1-reseptör antagonistleri (örn. bosentan)', 'Antimikrobiyal ajanlar (örn. rifampisin)' sınıf satırı + örnek (K140-3); maddelerde yalnız PK değişikliği -> WARN (K140-6). Ketokonazol, ritonavir, rifampisin §4.4'te 'önerilmez' (WARN) ile tek partner. 'Antimikrobiyal ajanlar' çok geniş sınıf (yalnız CYP3A4 indükleyici rifampisin kastedilir); UÇ olarak işaretlendi."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Bosentan: §4.5 PK azalması (EAA %42) -> WARN (K140-6); §4.4 'Bosentan tedavisi gören hastalarda tadalafilin etkililiği kesin olarak gösterilmemiştir'. §4.5 'Özel popülasyonlar / Pediyatrik popülasyon' altında 'Bosentan kullanımıyla birlikte tadalafil için doz ayarlaması gerekli görülmemektedir' (K142-14 'doz ayarı gerekmez' -> yazılmaz okunabilir); cümle pediyatrik alt başlıkta olduğu için erişkin PK bildirimi esas alındı. UÇ olarak işaretlendi. 'diğer endotelin-1-reseptör antagonistleri ile kombinasyonundaki etkililik ve güvenliliği incelenmemiştir' (D19)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "K156-1/K156-5: 'alkol konsantrasyonları etkilenmedi ... tadalafil konsantrasyonunda da herhangi bir değişiklik gözlenmedi ... azalmayı güçlendirmedi ancak bazı vakalarda postural sersemlik ve ortostatik hipotansiyon gözlendi' -> PK değişmeden advers olay bildirimi WARN."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "Oral kontraseptifler: etinilöstradiol EAA %26, Cmaks %70 artış; 'Bu bulgunun klinik önemi belirsizdir' (klinik önem yok değil) -> WARN (K140-6); levonorgestrel 'istatistiksel olarak anlamlı bir ilişkisi olmamıştır' yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: antihipertansifler/kalsiyum kanal blokörleri ('genellikle önemsizdir ve klinik olarak anlamlı olması muhtemel değildir', K142-14); alfuzosin, tamsulosin (etki gözlenmedi); teofilin/CYP1A2 substratları ('farmakokinetik etkileşim gözlenmedi', küçük kalp hızı artışı); R-varfarin/CYP2C9 substratları ('belirgin etkisi yoktur'); asetilsalisilik asit (kanama zamanı artışını hızlandırmıyor); digoksin/P-glikoprotein substratları ('anlamlı derecede değiştirmemiştir'); terbutalin ('gözlenebilir ... klinik kanıtı açık değildir', ölçülmemiş PK, D19 yönü); levonorgestrel."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat 23.12.2022 kullanılmadı (K133) -> null."
+  }
+]

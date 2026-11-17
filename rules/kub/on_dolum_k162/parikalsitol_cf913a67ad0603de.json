@@ -1,0 +1,130 @@
+{
+  "active_ingredient": "parikalsitol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "hemodiyaliz gören kronik renal yetmezlikle birlikte olan sekonder hiperparatiroidizmin önlenmesi ve tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [
+    {
+      "partner": "dijital",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "Fosfat",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "vitamin D ilişkili tıbbi ürünler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "alüminyum içeren preparatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fosfat bağlayıcılar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Kalsiyum bağlayıcı preparatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tiyazid diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Magnezyum içeren preparatlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "antiasitler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.5, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "PARİCAVER hemodiyaliz gören kronik renal yetmezlikle birlikte olan sekonder hiperparatiroidizmin önlenmesinde ve tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "Bundan dolayı PARİCAVER kesinlikle gerekli olmadıkça kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Digital toksisitesi herhangi bir nedenden hiperkalsemi ile potansiyelize olur, bu nedenle parikalsitol ile birlikte dijital reçetelendiğinde dikkatli olunmalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Parikalsitol, ketokonazol ile beraber kullanılıyorsa dikkat edilmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Fosfat veya vitamin D ilişkili tıbbi ürünler, artan hiperkalsemi riski ve kalsiyum fosfor çarpımı (CaxP) yükselmesi nedeniyle parikalsitol ile birlikte alınmamalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Fosfat veya vitamin D ilişkili tıbbi ürünler, artan hiperkalsemi riski ve kalsiyum fosfor çarpımı (CaxP) yükselmesi nedeniyle parikalsitol ile birlikte alınmamalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Artmış alüminyum kan seviyesinden dolayı ve alüminyum kemik toksisitesi oluşabileceği için alüminyum içeren preparatlar (örn. antiasitler, fosfat bağlayıcılar) kronik bir şekilde vitamin D tıbbi ürünleri ile birlikte kullanılmamalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Artmış alüminyum kan seviyesinden dolayı ve alüminyum kemik toksisitesi oluşabileceği için alüminyum içeren preparatlar (örn. antiasitler, fosfat bağlayıcılar) kronik bir şekilde vitamin D tıbbi ürünleri ile birlikte kullanılmamalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum bağlayıcı preparatların veya tiyazid diüretiklerinin yüksek dozları hiperkalsemi riskini arttırabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum bağlayıcı preparatların veya tiyazid diüretiklerinin yüksek dozları hiperkalsemi riskini arttırabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Magnezyum içeren preparatlar (örn. antiasitler) vitamin D preparatları ile beraber alınmamalıdır, çünkü hipermagnezemi oluşabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Magnezyum içeren preparatlar (örn. antiasitler) vitamin D preparatları ile beraber alınmamalıdır, çünkü hipermagnezemi oluşabilir."
+    }
+  }
+}

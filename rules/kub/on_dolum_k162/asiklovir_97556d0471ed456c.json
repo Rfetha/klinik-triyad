@@ -1,0 +1,95 @@
+{
+  "active_ingredient": "asiklovir",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 10,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 10,
+      "upper": 26,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "ilk ve tekrarlayan genital Herpes simplex enfeksiyonları dahil olmak üzere derinin ve mukoz membranların Herpes simplex enfeksiyonlarının tedavisi",
+    "Bağışıklık sistemi normal hastalarda tekrarlayıcı Herpes simplex enfeksiyonlarının supresyonu",
+    "Varicella (suçiçeği) enfeksiyonları",
+    "Herpes zoster (zona) enfeksiyonu",
+    "Bağışıklığı yetersiz hastalarda Herpes simplex enfeksiyonlarının profilaksisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "asiklovir",
+    "valasiklovir"
+  ],
+  "interactions": [
+    {
+      "partner": "teofilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "nefrotoksik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ancak böbrek işlevi ciddi şekilde bozulmuş olan hastalarda (kreatinin klirensi dakikada 10 mL'nin altında), dozun günde 2 kez, yaklaşık 12 saatte bir 200 mg olarak ayarlanması önerilir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ancak böbrek işlevi ciddi şekilde bozulmuş olan hastalarda (kreatinin klirensi dakikada 10 mL'nin altında), dozun günde 2 kez, yaklaşık 12 saatte bir 200 mg olarak ayarlanması önerilir."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "böbrek işlevi az bozulmuş hastalarda (kreatinin klirensi 10 mL/dak-25 mL/dak arası) günde 3 defa, 8 saatte bir 800 mg"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Esas olarak ilk ve tekrarlayan genital Herpes simplex enfeksiyonları (yenidoğan HSV ve bağışıklık sistemi zayıf çocuklarda görülen şiddetli HSV enfeksiyonları hariç) dahil olmak üzere derinin ve mukoz membranların Herpes simplex enfeksiyonlarının tedavisinde, • Bağışıklık sistemi normal hastalarda tekrarlayıcı Herpes simplex enfeksiyonlarının supresyonunda (nükslerin önlenmesinde), • Varicella (suçiçeği) enfeksiyonlarında ve Herpes zoster (zona) enfeksiyonunda endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "Asiklovirin kullanımı ancak potansiyel yararların olası risklere ağır bastığı durumlarda düşünülmelidir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Asiklovir veya valasiklovire ya da Bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı bilinen hastalarda kontrendikedir."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Asiklovir veya valasiklovire ya da Bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı bilinen hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Beş erkek gönüllü üzerinde yapılan deneysel bir çalışma, asiklovir ile eşzamanlı tedavinin, toplam olarak uygulanan teofilin EAA'sını yaklaşık %50 oranında artırdığını göstermektedir. Asiklovir ile eşzamanlı tedavi sırasında plazma konsantrasyonlarının ölçülmesi önerilir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Diğer nefrotoksik ilaçlarla birlikte kullanıldığında böbrek yetmezliği riski artar."
+    }
+  }
+}

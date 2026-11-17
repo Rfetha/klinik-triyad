@@ -1,0 +1,691 @@
+{
+  "active_ingredient": "glimepirid",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 6,
+  "indication": [
+    "insüline bağımlı olmayan (Tip 2) diabetes mellitus"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "glimepirid",
+    "sülfonilüreler",
+    "sülfonamidler"
+  ],
+  "interactions": [
+    {
+      "partner": "CYP2C9 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "CYP2C9 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "insülin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "metformin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "oral antidiyabetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "anabolik steroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "erkek seks hormonları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kloramfenikol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kumarin deriveleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "siklofosfamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "disopiramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenfluramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fibratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fluoksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ifosfamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "MAO inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "mikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "paraaminosalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "pentoksifilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenilbutazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "azapropazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "oksifenbutazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kinolon antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "salisilatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sülfinpirazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sülfonamid antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tetrasiklinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tritokualin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "trofosfamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "allopürinol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sempatolitikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "asetazolamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "diazoksit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tiyazid diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "adrenalin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sempatomimetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "glukagon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "laksatifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "nikotinik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "nikotinik asit türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "östrojenler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "progestojenler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenotiyazinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "klorpromazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "salüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tiroidi uyaran ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "glukokortikoidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "H2 antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "beta blokörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "klonidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "rezerpin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "guanetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Safra asidi bağlayan reçineler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kolesevelam",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "GLİMAX®’ın ciddi karaciğer ve böbrek bozukluğunda kullanımı kontrendikedir."
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "GLİMAX®’ın ciddi karaciğer ve böbrek bozukluğunda kullanımı kontrendikedir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "kademeli ve her kademe arasında 1-2 haftalık aralar olacak şekilde günlük doz 1 mg- 2 mg- 3mg- 4 mg – 6mg’a kadar artırılabilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Kan şekeri düzeylerinin tek başına diyet, fiziksel egzersiz ve kilo kaybı ile yeterince kontrol edilemediği insüline bağımlı olmayan (Tip 2) diabetes mellitusta kullanılır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "Sonuç olarak, glimepirid gebeliğin tamamı boyunca kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "GLİMAX® aşağıdaki durumlarda kullanılmamalıdır: • Glimepiride, diğer sülfonilürelere veya sülfonamidlere veya bölüm 6.1’de verilen içeriğindeki diğer yardımcı maddelere karşı aşırı duyarlılığı olan hastalarda"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "GLİMAX® aşağıdaki durumlarda kullanılmamalıdır: • Glimepiride, diğer sülfonilürelere veya sülfonamidlere veya bölüm 6.1’de verilen içeriğindeki diğer yardımcı maddelere karşı aşırı duyarlılığı olan hastalarda"
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "GLİMAX® aşağıdaki durumlarda kullanılmamalıdır: • Glimepiride, diğer sülfonilürelere veya sülfonamidlere veya bölüm 6.1’de verilen içeriğindeki diğer yardımcı maddelere karşı aşırı duyarlılığı olan hastalarda"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Glimepirid, CYP2C9 indükleyicileri (örn. Rifampisin) veya inhibitörleri (örn. Flukonazol) ile birlikte uygulandığında bu durum dikkate alınmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Glimepirid, CYP2C9 indükleyicileri (örn. Rifampisin) veya inhibitörleri (örn. Flukonazol) ile birlikte uygulandığında bu durum dikkate alınmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Glimepirid, CYP2C9 indükleyicileri (örn. Rifampisin) veya inhibitörleri (örn. Flukonazol) ile birlikte uygulandığında bu durum dikkate alınmalıdır. Literatürde bildirilen bir in vivo etkileşim çalışmasından elde edilen sonuçlar, en güçlü CYP2C9 inhibitörlerinden biri olan flukonazol tarafından glimepirid EAA'sının yaklaşık 2 kat arttığını göstermektedir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Glimepirid, CYP2C9 indükleyicileri (örn. Rifampisin) veya inhibitörleri (örn. Flukonazol) ile birlikte uygulandığında bu durum dikkate alınmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin artması (böylece örneğin hipoglisemi) aşağıdaki ilaçlarla alındığında oluşabilir. İnsülin ve metformin gibi diğer oral antidiyabetikler, ADE inhibitörleri, anabolik steroidler ve erkek seks hormonları, kloramfenikol, kumarin deriveleri, siklofosfamid, disopiramid, fenfluramin, fibratlar, fluoksetin, ifosfamid, MAO inhibitörleri, mikonazol, flukonazol, paraaminosalisilik asit, pentoksifilin (yüksek doz parenteral), fenilbutazon, azapropazon, oksifenbutazon, probenesid, kinolon antibiyotikler, salisilatlar, sülfinpirazon, klaritromisin, sülfonamid antibiyotikler, tetrasiklinler, tritokualin, trofosfamid, allopürinol, sempatolitikler."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[50]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[51]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[52]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[53]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "GLİMAX®’ın kan glukozunu düşüren etkisinin azalması, böylece kan glukozu seviyesinin yükselmesi aşağıdaki ilaçlarla alındığında oluşabilir. Asetazolamid, barbitüratlar, diazoksit, tiyazid diüretikleri, (adrenalin) ve sempatomimetikler, glukagon, laksatifler (uzun süreli kullanım), nikotinik asit (yüksek dozlarda) ve nikotinik asit türevleri, östrojenler ve progestojenler, fenotiyazinler, klorpromazin, fenitoin, rifampisin, salüretikler, tiroidi uyaran ajanlar, glukokortikoidler."
+    },
+    "interactions[54]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "H2 antagonistleri, beta blokörler, klonidin ve rezerpin kan şekerini düşürücü etkinin artmasına ya da zayıflamasına yol açabilir."
+    },
+    "interactions[55]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "H2 antagonistleri, beta blokörler, klonidin ve rezerpin kan şekerini düşürücü etkinin artmasına ya da zayıflamasına yol açabilir."
+    },
+    "interactions[56]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "H2 antagonistleri, beta blokörler, klonidin ve rezerpin kan şekerini düşürücü etkinin artmasına ya da zayıflamasına yol açabilir."
+    },
+    "interactions[57]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "H2 antagonistleri, beta blokörler, klonidin ve rezerpin kan şekerini düşürücü etkinin artmasına ya da zayıflamasına yol açabilir."
+    },
+    "interactions[58]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Beta-blokörler, klonidin, guanetidin ve rezerpin gibi sempatolitik ilaçların etkisi altında, hipoglisemiye karşı adrenerjik karşı düzenleme (adrenerjik refleks) belirtileri azalmış olabilir ya da hiç olmayabilir."
+    },
+    "interactions[59]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Alkol alımı, GLİMAX®’ın kan şekerini düşürücü etkisini önceden tahmin edilemeyen bir biçimde artırabilir ya da zayıflatabilir."
+    },
+    "interactions[60]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Safra asidi bağlayan reçineler: Kolesevelam glimepiride bağlanır ve gastroinstestinal sistemden glimepiridin emilimini azaltır. Glimepirid kolesevelamdan en az 4 saat önce alındığında etkileşmenin olmadığı gözlenmiştir. Bu nedenle glimepirid kolesevelamdan en az 4 saat önce uygulanmalıdır."
+    },
+    "interactions[61]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Safra asidi bağlayan reçineler: Kolesevelam glimepiride bağlanır ve gastroinstestinal sistemden glimepiridin emilimini azaltır. Glimepirid kolesevelamdan en az 4 saat önce alındığında etkileşmenin olmadığı gözlenmiştir. Bu nedenle glimepirid kolesevelamdan en az 4 saat önce uygulanmalıdır."
+    }
+  }
+}

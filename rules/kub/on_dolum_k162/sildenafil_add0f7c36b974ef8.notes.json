@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 6,
+    "note": "§4.2 s.2 '<30 ml/dak dahil ... doz ayarlaması gerekli değildir' → [null,30) NO_ISSUE. Aynı paragraf: 'tedavi iyi tolere edilmediğinde ... günde iki kez 20 mg’a kadar doz azaltılması düşünülebilir' (koşullu azaltım; K155-1 yalnız etkileşim). DOSE_LIMIT 40 yazılmadı. 'böbrek yetmezliği olan hastalarda' derecesiz, [30,90) bandı yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "'Önerilen doz, günde üç kez 20 mg’dır' hesap gerektirir (3×20), açık maksimum yok → null (K140-2, K156-8). Pediyatrik ≤20 kg 3×10 mg, >20 kg 3×20 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Cümle s.9-s.10'a taşıyor: 'kesinlikle gerekli olmadıkça [s.10] gebe kadınlar RETOMİN kullanmamalıdır' → K131 koşullu izin WARN; alıntı s.9 kısmıyla sınırlandı. Kontrasepsiyon uygulamayan doğurganlık çağındaki kadında 'önerilmemektedir' (kapsam dışı)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.2 s.2 doz önerileri etkileşim kaynağı sayılmadı (rosuvastatin emsali): 'Eritromisin ve sakinavir gibi ... CYP3A4 inhibitörleri ... günde iki kez 20 mg’a kadar ... düşünülmelidir', 'Klaritromisin, telitromisin ve nefazadon ... günde bir kez 20 mg’a azaltılması önerilmektedir' (§4.5 s.7 'doz ayarlaması tavsiye edilir' ile zaten DOSE_LIMIT), 'CYP3A4 indükleyicileri ile ... doz ayarlamaları gerekli olabilir' (§4.5'te yalnız PK/izlem → WARN; §4.2 sayılırsa DOSE_LIMIT). §4.2 'nefazadon' yazım hatası, §4.5 'nefazodon' alındı (K158)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "§4.5 s.7 'Ketokonazol, itrakonazol, ritonavir gibi en potent CYP3A4 inhibitörleri' ve 'en potent CYP3A4 inhibitörlerinin' eş ad; §4.3 'En güçlü CYP3A4 inhibitörleri' (CI) tek partner (K156-6). Ritonavir ayrıca §4.5 s.7 'ritonavirin birlikte kullanımı kontrendikedir'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.9 'nitrik oksit salıveren bileşiklerin veya nitratların sildenafil ile beraber kullanılması kontrendikedir' eş ad; §4.3 'nitrik oksit donörleri' ilk geçen ad (K156-6)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "'orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin)' sınıf + örnek (K140-3); 'Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir' paragrafın ana yönergesi → DOSE_LIMIT (K155-1, K156-7). Sakinavir/eritromisin paragrafları s.7 ayrıca 'Doz önerileri için Bölüm 4.2’ye bakınız'."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "St. John’s Wort (sarı kantaron) bitkisel ürün, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "Beta blokör yalnız 'CYP3A4 substratı ile beta adrenerjik reseptör blokörü kombinasyonu' olarak geçiyor (%66 vs %43); tek başına partner yazılmadı."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 0,
+    "note": "Doksazosin: PK değil, eşzamanlı kullanımda semptomatik postüral hipotansiyon bildirimi → K156-5 ikinci yarı WARN. Amlodipin: ilave KB düşüşü 'sadece sildenafil verildiğinde görülen büyüklüğe benzer', eylemsiz; yazılmadı."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "Nikorandil: 'ciddi etkileşime girme potansiyeline sahiptir (bkz. Bölüm 4.3)'; kontrendikasyon fiili yok, nitrat CI'ına atıf → WARN. Yazar CI sayabilir."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 0,
+    "note": "K vitamini antagonistleri §4.4: 'Özellikle bağ dokusu hastalığına bağlı ... hastalarda' hasta koşuluyla nitelenmiş risk cümlesi; K156-2 (çift değil) ile 'etkisi artabilir' WARN arasında; WARN yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: simetidin, azitromisin ('Doz ayarlaması gerekli değildir'), greyfurt suyu (gıda, K35), antasidler, oral kontraseptifler, varfarin, tolbutamid, atorvastatin, asenokumarol, asetilsalisilik asit, alkol (etkileşim yok), teofilin/dipridamol ('bilgi bulunmamaktadır'), epoprostenol (yalnız 'değerlendirilmiştir'), sodyum nitroprusiyat (in vitro, D19)."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2-3 böbrek dozu yalnız doz × sıklık olarak veriliyor (CrCl <10: HSV 'günde 2 kez ... 200 mg', VZV 'günde 2 defa ... 800 mg'; CrCl 10-25: VZV 'günde 3 defa, 8 saatte bir 800 mg'); günlük mg belgede yazılı değil, hesap yapılmadı → DOSE_LIMIT yerine WARN. 10-25 bandı yalnız Varicella/Herpes zoster ve ağır immün yetmezlik için; HSV rejiminde 10-25 için ayar yok. Derecesiz 'Böbrek fonksiyon bozukluğu olan hastalara asiklovir uygulanırken dikkatli olunması tavsiye edilir' (s.2) bant olmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkinde açık maksimum yok; doz endikasyona göre farklı ve hesap gerektiriyor (HSV 5×200 mg, ağır immün yetmezlikte 5×400 mg; VZV 5×800 mg). s.3 'toplam doz günde 800 mg’ı geçmemek üzere' yalnız çocuk varicella (20 mg/kg) için; erişkin değeri değil (K156-8) → null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 s.4 probenesid, simetidin ve yüksek doz mikofenolat mofetil EAA artışı aynı pasajda 'asiklovirin geniş terapötik indeksi nedeniyle doz ayarlaması gerekli değildir' (K140-6 istisnası)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "UÇ: §4.4 s.4 'Diğer nefrotoksik ilaçlarla birlikte kullanıldığında böbrek yetmezliği riski artar' eylem fiilsiz; risk faktörü listesi değil, doğrudan birlikte kullanım cümlesi → 'etkisi artabilir' gibi WARN alındı (§4.5 kuralı). K140-4/K141-10 'X kullanan hastada risk artar' dışlaması olarak okunursa silinir; yazara."
+  }
+]
