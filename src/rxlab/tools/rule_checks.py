@@ -461,7 +461,9 @@ def _interactions(
             for ingredient in source_drug.ingredients:
                 rule = rule_base.kub_rule(ingredient)
                 for e in rule.interactions if rule else []:
-                    if _matches_target(rule_base, e.partner, target, _component_matches):
+                    if _matches_target(
+                        rule_base, e.partner, target, _component_matches
+                    ):
                         matches.append((e.action, e.source, ingredient))
         if not matches:
             continue
