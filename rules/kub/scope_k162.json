@@ -5,9 +5,25 @@
   "kurallar": [
    "onaylı tabandaki etkenler (rules/kub/onayli/_sources.json) hariç",
    "scope.json in_frequent_list kökleri rank (product_count azalan) sırasıyla +50'ye",
-   "biyolojik, metinsiz (textless) ve esas KÜB'ü olmayan kökler atlanır; skipped'a yazılır"
+   "kural çıkarmayacak çözelti/takviye (NO_RULE_ROOTS), biyolojik, metinsiz (textless) ve esas KÜB'ü olmayan kökler atlanır; skipped'a yazılır"
   ],
-  "skipped": []
+  "skipped": [
+   {
+    "etken": "SODYUM KLORUR",
+    "neden": "no_rule_expected",
+    "rank": 34
+   },
+   {
+    "etken": "DEKSTROZ",
+    "neden": "no_rule_expected",
+    "rank": 49
+   },
+   {
+    "etken": "CINKO",
+    "neden": "no_rule_expected",
+    "rank": 54
+   }
+  ]
  },
  "items": [
   {
@@ -79,13 +95,6 @@
    "product_count": 54,
    "document_id": "add0f7c36b974ef8",
    "text_path": "sources/kub/txt/sildenafil_add0f7c36b974ef8.txt"
-  },
-  {
-   "etken": "SODYUM KLORUR",
-   "neden": "frequent",
-   "product_count": 54,
-   "document_id": "0ade5509fce6fb54",
-   "text_path": "sources/kub/txt/sodyum-klorur_0ade5509fce6fb54.txt"
   },
   {
    "etken": "AMLODIPIN",
@@ -172,13 +181,6 @@
    "text_path": "sources/kub/txt/valsartan_5273f5fc3ddfb711.txt"
   },
   {
-   "etken": "DEKSTROZ",
-   "neden": "frequent",
-   "product_count": 41,
-   "document_id": "229b7894d6a52bec",
-   "text_path": "sources/kub/txt/dekstroz_229b7894d6a52bec.txt"
-  },
-  {
    "etken": "ONDANSETRON",
    "neden": "frequent",
    "product_count": 41,
@@ -198,13 +200,6 @@
    "product_count": 40,
    "document_id": "250368e4d150beb0",
    "text_path": "sources/kub/txt/mesalazin_250368e4d150beb0.txt"
-  },
-  {
-   "etken": "CINKO",
-   "neden": "frequent",
-   "product_count": 39,
-   "document_id": "8c287dae4d1286cf",
-   "text_path": "sources/kub/txt/cinko_8c287dae4d1286cf.txt"
   },
   {
    "etken": "ESOMEPRAZOL",
@@ -359,6 +354,27 @@
    "product_count": 33,
    "document_id": "d8e2035b1d5a96fb",
    "text_path": "sources/kub/txt/sefiksim_d8e2035b1d5a96fb.txt"
+  },
+  {
+   "etken": "SIKLOSPORIN",
+   "neden": "frequent",
+   "product_count": 33,
+   "document_id": "30ea7a77f7202e63",
+   "text_path": "sources/kub/txt/siklosporin_30ea7a77f7202e63.txt"
+  },
+  {
+   "etken": "LANSOPRAZOL",
+   "neden": "frequent",
+   "product_count": 32,
+   "document_id": "4e8881fda1888b6e",
+   "text_path": "sources/kub/txt/lansoprazol_4e8881fda1888b6e.txt"
+  },
+  {
+   "etken": "METAMIZOL",
+   "neden": "frequent",
+   "product_count": 32,
+   "document_id": "7ba9dd096b7c12c3",
+   "text_path": "sources/kub/txt/metamizol_7ba9dd096b7c12c3.txt"
   }
  ]
 }
