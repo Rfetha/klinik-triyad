@@ -8,7 +8,7 @@ Esas metin: `docs/thesis/thesis_klinik_triyad_v0.md` (tez §, P, R, K atıfları
 
 | Dosya | İçerik |
 |---|---|
-| [`epic1-data-tools-sft.md`](epic1-data-tools-sft.md) | EPIC 1 / İP1: Kart 1.1-1.9 |
+| [`epic1-data-tools-sft.md`](epic1-data-tools-sft.md) | EPIC 1 / İP1: Kart 1.1-1.10 |
 | [`epic2-verifiers-grpo.md`](epic2-verifiers-grpo.md) | EPIC 2 / İP2: Kart 2.1-2.14 ve pano-tez tutarsızlıkları |
 | [`epic3-distillation.md`](epic3-distillation.md) | EPIC 3 / İP3: Kart 3.1-3.8 |
 | [`epic4-deployment.md`](epic4-deployment.md) | EPIC 4 / İP4: Kart 4.1-4.9 |
@@ -65,7 +65,7 @@ Her kartta şu alanlar bulunur (boşsa "yok" yaz, alanı silme):
 
 | Epic | Durum (2026-11-16) | Dönem | Kart | Ana çıktı | Kontrol noktası |
 |---|---|---|---|---|---|
-| EPIC 1: İP1, Veri, Araçlar ve SFT | [~] DEVAM EDİYOR. 1.5 bitti. 1.1 (1.1.a-n bitti; kart `[DONE]` kullanıcı onayını bekler), 1.2 (a-l bitti; 1.1 ve 1.7 açık olduğu için `[DONE]` değil) ve 1.7 (1.7.a, c, d, f, g, h, i bitti: K14 negatif, kapsam ~50 etken, `rules/kub/onayli/` 50 etken; açık 1.7.e sınıf oranı ölçümü ve 9.10 gerçek taban) sürüyor. 1.8 (a-f, i bitti 2026-11-16; g-h KÜB onaylarını bekler) sürüyor. 1.3 (a-f bitti), 1.6 `[DONE]` 2026-11-17 (altın `data/gold/human_gold_25.json`, K139, K146-K149), 1.4 ve 1.9 sırada (1.4 Faz 6'da). Ölçüm 2026-11-16: `uv run pytest` 1.480 geçti, ruff temiz, `validate_rules` 16 OK | Kasım 2026 - Şubat 2027 | 1.1-1.9 | KÜB/SUT/EUCAST kural tabanı, araç katmanı, iki çağrılı akış, ckpt1 `TR-RxLab-Instruct` | 2027-01 (KÜB taslağı doğruluğu); 2027-02 (OOD doğruluk, kesilme, uçtan uca akış; okuma GRPO'da kalır mı) |
+| EPIC 1: İP1, Veri, Araçlar ve SFT | [~] DEVAM EDİYOR. 1.1, 1.2, 1.5, 1.6 ve 1.7 `[DONE]` (1.1, 1.2, 1.7 Faz 9 durağında 2026-11-17, K161; 1.7: K14 negatif, kapsam ~50 etken, `rules/kub/onayli/` 50 etken, etken kapsamı %2,9; kapsam genişletme kararı bekletiliyor, K161-3). 1.10 (etkileşim partneri eşleme iyileştirmesi) eklendi `[TODO]`. Kalanlar: 1.3.g-h, 1.4, 1.8.g-h, 1.9 (1.3 a-f bitti; 1.8 a-f, i bitti). Ölçüm 2026-11-16: `uv run pytest` 1.480 geçti, ruff temiz, `validate_rules` 16 OK | Kasım 2026 - Şubat 2027 | 1.1-1.10 | KÜB/SUT/EUCAST kural tabanı, araç katmanı, iki çağrılı akış, ckpt1 `TR-RxLab-Instruct` | 2027-01 (KÜB taslağı doğruluğu); 2027-02 (OOD doğruluk, kesilme, uçtan uca akış; okuma GRPO'da kalır mı) |
 | EPIC 2: İP2, Doğrulayıcılar ve Öğretmen GRPO | [ ] SIRADA | Mart - Haziran 2027 | 2.1-2.14 | T1, T2, T3, T2′ (ckpt2), ödül fonksiyonları | 2027-06 (T2 GRPO'nun SFT'ye göre HHR/USR iyileşmesi; harcanan saat) |
 | EPIC 3: İP3, Çoklu Öğretmen Damıtması | [ ] SIRADA | Temmuz - Ekim 2027 | 3.1-3.8 | ckpt3 `TR-RxLab-Agent`, TABAN, GRPO'suz SFT tabanı, kural kayması sonuçları | 2027-10 (öğrenci ile TABAN farkı) |
 | EPIC 4: İP4, Dağıtım ve Arayüz | [ ] SIRADA | Kasım 2027 - Şubat 2028 (Ocak-Şubat tampon) | 4.1-4.9 | ckpt4 GGUF, Streamlit demo, üç katmanlı test ve istatistik | Ayrı kontrol noktası tezde belirtilmemiş |
