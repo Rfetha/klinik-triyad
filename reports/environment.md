@@ -25,8 +25,8 @@ Sabitleme dosyaları: `pyproject.toml` + `uv.lock`; ML yığını `ml` bağıml�
 | transformers | 5.22.2 (vLLM'in `<5.21` kısıtı `override-dependencies` ile geçersiz kılındı) |
 | TRL / vLLM | 1.16.0 / 0.33.0 |
 | peft | 0.19.1 |
-| causal-conv1d | 1.7.0, kaynaktan derlendi (nvcc 13.0.88, `CUDA_HOME=$HOME/code/cuda-13.0`, `TORCH_CUDA_ARCH_LIST=12.0`, `CAUSAL_CONV1D_FORCE_BUILD=TRUE`; `no-build-isolation-package`; derleme 8 dk 49 sn) |
+| causal-conv1d | 1.7.0, kaynaktan derlendi (nvcc 13.0.88 (`nvcc --version` ile ölçüldü 2026-11-17), `CUDA_HOME=$HOME/code/cuda-13.0`, `TORCH_CUDA_ARCH_LIST=12.0`, `CAUSAL_CONV1D_FORCE_BUILD=TRUE`; `no-build-isolation-package`; derleme süresi ölçülmedi, önceki "8 dk 49 sn" kaydı kanıtsızdı) |
 | Python | 3.12 |
-| GPU / sürücü | RTX 5070 Ti Laptop (sm_120), 12 GB; sürücü 615.78 (WSL, KMD 617.14), CUDA UMD 13.4 |
+| GPU / sürücü | RTX 5070 Ti Laptop (sm_120), 12 GB; sürücü 615.78.02 (WSL, KMD 617.14), CUDA UMD 13.4 (`nvidia-smi` ile ölçüldü 2026-11-17) |
 
-Duman testi: `uv run --group ml pytest -m slow tests/test_ml_environment.py` (2 geçti, 1 atlandı: `ckpt/` altında yalnız GGUF var, HF tokenizer yok).
+Duman testi: `uv run --group ml pytest -m slow tests/test_ml_environment.py` (2 geçti, 1 atlandı: `ckpt/` altında yalnız GGUF var, HF tokenizer yok). GPU varken `torch.__version__ == "2.14.0+cu130"` ve `torch.version.cuda == "13.0"` tam eşitliği doğrulanır; `RXLAB_GPU=1` iken GPU görünmezse test başarısız olur, atlama yalnız GPU beklenmiyorken olur.

@@ -29,7 +29,9 @@ ml = [
 # Why: vLLM 0.33 resmi olarak transformers<5.21 ister; proje 5.22.2 ile çalıştı (CLAUDE.md kural 8, R7, P20)
 [tool.uv]
 override-dependencies = ["transformers==5.22.2"]
-# Why: causal-conv1d kaynaktan derlenir ve derleme sırasında kurulu torch'u ister (R7)
+# Why: causal-conv1d kaynaktan derlenir ve derleme sırasında kurulu torch'u ister (R7).
+# Derleme ortamı: CUDA_HOME=$HOME/code/cuda-13.0 TORCH_CUDA_ARCH_LIST=12.0 CAUSAL_CONV1D_FORCE_BUILD=TRUE
+# Sıra: derleme kurulu torch'u kullanır, bu yüzden torch causal-conv1d'den önce kurulu olmalıdır (temiz ortamda ilk `uv sync --group ml` bu sırayla doğrulanmadı)
 no-build-isolation-package = ["causal-conv1d"]
 
 # Why: RTX 5070 Ti (sm_120) için CUDA 13.0 derlemesi; sürücü CUDA 13.4'e kadar destekler
