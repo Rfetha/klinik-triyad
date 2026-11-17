@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2: 'böbrek fonksiyon bozukluğu olan hastalarda doz ayarlaması gerekli değildir' derecesiz ve sayısız; bant ve measure yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Genel doz aralığı 'günde bir defa 10 ila 80 mg' (s.1-2) üst ucu 80 alındı; HeFH/HoFH/pediyatrik de 80'e kadar, primer koruma 'doz 10 mg/gün' (daha yüksek doz gerekebilir) ayrıca yazılı."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "§4.3 'serum transaminaz ... NÜS 3 kat aşan' tek ifade; ALT ve AST olarak iki LabRule'a açıldı (lab[0] ALT, lab[1] AST). 'devamlı olarak' ve 'açıklanamayan' koşulu araçta ifade edilemez. §4.4 s.4 aynı eşikte 'dozun azaltılması ya da kesilmesi önerilir' ayrıca yazılı."
+  },
+  {
+    "field": "lab[2]",
+    "rule_no": 2,
+    "note": "CK: §4.4 s.5 '>NÜS'ün 10 katı ... atorvastatin kesilmelidir' koşulsuz; [10,null) yazıldı. Aynı sayfada 'kas semptomu varken >NÜS'ün 5 katı ise tedavi kesilmelidir' (semptom koşullu) yazılmadı; '5 kat ve fazla ise tedavi başlatılmamalıdır' başlangıç eşiği (K142-15) ve '<5 kat bile olsa kesilmesi düşünülmelidir' yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Hamile ... kadınlarda' ve §4.6 'gebelik döneminde kontrendikedir' (Gebelik kategorisi X) aynı yönde."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 7,
+    "note": "Güçlü CYP3A4 inhibitörleri: §4.4 'maksimum dozunun düşürülmesi önerilir' ve 'daha düşük bir dozla başlanması ... önerilir'; §4.5 s.8 'olabildiğince kaçınılmalıdır' (WARN) ve 'başlangıç ve maksimum dozlarının düşürülmesinin düşünülmesi' (kural 6). Ağır olan DOSE_LIMIT yazıldı; sınıf üyeleri (siklosporin ... darunavir) aynı eylemi aldı (K140-3)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Nelfinavir: Tablo 1 s.11 'Özel öneri yoktur'; miyopati tablosu s.14 ve §4.2 s.3 '40 mg ile sınırlandırılmalıdır'. Ağır olan DOSE_LIMIT yazıldı."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "Boseprevir: Tablo 1 s.12 'günlük doz 20 mg'ı geçmemelidir' ile miyopati tablosu s.14 ve §4.2 s.3 '40 mg' (boceprevir yazımı) belge içi farklı doz; eylem ikisinde de DOSE_LIMIT. Yazım: §4.4/§4.5'te ilk geçen 'boseprevir' alındı, 'boceprevir' (§4.2, s.14) varyant."
+  },
+  {
+    "field": "interactions[26]",
+    "rule_no": 0,
+    "note": "Telaprevir: §4.2 ve miyopati tablosu 'kaçınılmalıdır' (WARN). Tablo 1 s.10'da telaprevir ve siklosporin satırlarının 'Klinik Öneri' hücresi boş; tipranavir satırının '10 mg'ı aşmamalıdır' önerisinin birleşik hücre olarak bunları da kapsaması olası (metinde ayrık değil) — kapsıyorsa DOSE_LIMIT."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 6,
+    "note": "§4.5 s.8 güçlü CYP3A4 listesinde 'HCV tedavisinde kullanılan bazı antiviraller (örn., elbasvir/grazoprevir)' varyantı 'kaçınılmalıdır' + 'dozların düşürülmesinin düşünülmesi' ile geçer; §4.2 'hepatit C antiviral ajanları elbasvir/grazoprevir ... 20 mg/gün'ü geçmemelidir'. Sınıf WARN (§4.4) bırakıldı; DOSE_LIMIT alternatif."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 6,
+    "note": "Orta güçte CYP3A4 inhibitörleri: 'daha düşük bir maksimum dozunun düşünülmesi ... önerilir' (düşünülmeli azaltım). DOSE_LIMIT yazıldı, üyeler (diltiazem, verapamil, flukonazol) aynı eylemi aldı; alternatif WARN ('arttırabilir'). Diltiazem Tablo 1 yalnız 'takibi önerilir'. Amiodaron yalnız 'etkileşim çalışmaları yapılmamıştır' cümlesinde geçer, sınıf örneği değil; yazılmadı."
+  },
+  {
+    "field": "interactions[34]",
+    "rule_no": 12,
+    "note": "Fibrik asit türevleri: §4.2 'fibratların ... kombinasyonundan genellikle kaçınılmalıdır', §4.5 'en düşük atorvastatin dozu kullanılmalıdır' (en düşük doz, kural 12); WARN yazıldı. Yazım varyantı 'fibratlar' (§4.2)."
+  },
+  {
+    "field": "interactions[35]",
+    "rule_no": 7,
+    "note": "Gemfibrozil, fenofibrat ve boseprevir: Tablo 1 'Daha düşük başlama dozu ... önerilir' doz ayarı sayıldı (DOSE_LIMIT); başlangıç dozu olduğu için alternatif WARN."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "'CYP3A4 inhibitörleri' (§4.5 başlığı s.7) ve 'taşıyıcı proteinlerin inhibitörleri' genel sınıf satırları WARN; 'Transport proteinlerinin inhibitörleri', 'Taşıyıcı inhibitörleri' (s.8) ve §4.4 'taşıyıcı proteinler' yazımları varyant (K146 D18)."
+  },
+  {
+    "field": "interactions[42]",
+    "rule_no": 0,
+    "note": "Efavirenz: §4.5 CYP3A indükleyici örneği (PK azalma, WARN); Tablo 1 s.12 'Özel öneri yoktur'. Sınıf adı başlıktaki 'CYP3A4 indükleyiciler' alındı, cümledeki 'CYP3A indükleyicileri' varyant. Sarı kantaron otu bitkisel, yazılmadı."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Letermovir ile birlikte siklosporin kullananlarda atorvastatin 'tavsiye edilmez' (üçlü kombinasyon, WARN); letermovir ve siklosporin ayrı ayrı DOSE_LIMIT yazıldığı için ayrı satır açılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Tablo 1/2'de yalnız 'Özel öneri yoktur/yok' olan satırlar (amlodipin, simetidin, kolestipol, magnezyum-alüminyum hidroksit antasid, fenazon; Tablo 2 tipranavir/ritonavir, fosamprenavir) yazılmadı; kolestipol §4.5 metninde PK azalma (0,74) + lipid etkisi daha büyük. Greyfurt suyu gıda (K35). Digoksin satırı §4.5 'takip edilmelidir'."
+  }
+]

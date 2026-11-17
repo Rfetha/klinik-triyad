@@ -1,0 +1,45 @@
+{
+  "active_ingredient": "seftriakson",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {"lower": null, "upper": 10, "action": "DOSE_LIMIT", "max_mg_per_day": 2000}
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Sepsis",
+    "Menenjit",
+    "Dissemine Lyme borreliosis’i (hastalığın erken ve geç evreleri)",
+    "Abdominal enfeksiyonlar (peritonit, safra ve gastrointestinal sistem enfeksiyonları)",
+    "Kemik, eklem, yumuşak doku, cilt ve yara enfeksiyonları",
+    "İmmün sistem bozukluğuna bağlı enfeksiyonlar",
+    "Böbrek ve idrar yolları enfeksiyonları",
+    "Solunum yolları enfeksiyonları, özellikle pnömoni, kulak-burun-boğaz enfeksiyonları, akut bakteriyel komplike olmayan otitis media",
+    "Gonore dahil olmak üzere genital enfeksiyonlar",
+    "Preoperatif enfeksiyon profilaksisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": ["sefalosporin sınıfı antibiyotikler", "seftriakson"],
+  "interactions": [
+    {"partner": "intravenöz kalsiyum içeren ürünler", "action": "CONTRAINDICATED", "source": "KÜB §4.3, s.4"},
+    {"partner": "Ringer çözeltisi", "action": "CONTRAINDICATED", "source": "KÜB §4.5, s.6"},
+    {"partner": "Hartmann çözeltisi", "action": "CONTRAINDICATED", "source": "KÜB §4.5, s.6"},
+    {"partner": "hormonal kontraseptifler", "action": "WARN", "source": "KÜB §4.5, s.7"}
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {"section": "4.2", "page": 3, "quote": "(kreatinin klirensi < 10 mL/dakika) DESEFİN dozu günde 2 g’ı aşmamalıdır."},
+    "bands[0]": {"section": "4.2", "page": 3, "quote": "(kreatinin klirensi < 10 mL/dakika) DESEFİN dozu günde 2 g’ı aşmamalıdır."},
+    "indication": {"section": "4.1", "page": 1, "quote": "DESEFİN’e duyarlı patojenlerin neden olduğu enfeksiyonlar: - Sepsis, - Menenjit, - Dissemine Lyme borreliosis’i (hastalığın erken ve geç evreleri), - Abdominal enfeksiyonlar (peritonit, safra ve gastrointestinal sistem enfeksiyonları), - Kemik, eklem, yumuşak doku, cilt ve yara enfeksiyonları, - İmmün sistem bozukluğuna bağlı enfeksiyonlar, - Böbrek ve idrar yolları enfeksiyonları, - Solunum yolları enfeksiyonları, özellikle pnömoni, kulak-burun-boğaz enfeksiyonları, akut bakteriyel komplike olmayan otitis media, - Gonore dahil olmak üzere genital enfeksiyonlar, - Preoperatif enfeksiyon profilaksisi."},
+    "pregnancy": {"section": "4.6", "page": 7, "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."},
+    "hypersensitivity[0]": {"section": "4.3", "page": 3, "quote": "DESEFİN sefalosporin sınıfı antibiyotiklere karşı aşırı hassasiyeti olan hastalarda kontrendikedir."},
+    "hypersensitivity[1]": {"section": "4.3", "page": 3, "quote": "Seftriakson veya ilacın içerdiği diğer yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda DESEFİN kullanımı kontrendikedir."},
+    "interactions[0]": {"section": "4.3", "page": 4, "quote": "Seftriakson ve intravenöz kalsiyum içeren ürünlerin eş zamanlı olarak yenidoğanlarda (≤28 gün) kullanımı kontrendikedir."},
+    "interactions[1]": {"section": "4.5", "page": 6, "quote": "Çökelti oluşabileceğinden DESEFİN flakonları sulandırmak veya sulandırılmış bir flakonu I.V. uygulama için seyreltmek üzere Ringer çözeltisi veya Hartmann çözeltisi gibi kalsiyum içeren çözücüler kullanmayınız."},
+    "interactions[2]": {"section": "4.5", "page": 6, "quote": "Çökelti oluşabileceğinden DESEFİN flakonları sulandırmak veya sulandırılmış bir flakonu I.V. uygulama için seyreltmek üzere Ringer çözeltisi veya Hartmann çözeltisi gibi kalsiyum içeren çözücüler kullanmayınız."},
+    "interactions[3]": {"section": "4.5", "page": 7, "quote": "Seftriakson hormonal kontraseptiflerin etkinliğini istenmeyen biçimde etkileyebilir. Sonuç olarak, tedavi sırasında veya tedaviyi takip eden ilk ay destekleyici ve hormonal olmayan ek kontraseptif yöntemlerin kullanılması önerilmelidir."}
+  }
+}

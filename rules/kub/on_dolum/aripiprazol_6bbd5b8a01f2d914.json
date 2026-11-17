@@ -1,0 +1,312 @@
+{
+  "active_ingredient": "aripiprazol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "şizofreni tedavisi (akut şizofreni epizodlarının tedavisi ve idame tedavisi sırasında klinik düzelmenin devamlılığı)",
+    "Bipolar I Bozuklukla ilişkili akut manik epizodların tedavisi",
+    "son epizodu manik ya da karma olan bipolar I hastalarında stabilitenin sağlanması ve reküransın önlenmesi",
+    "antidepresan tedaviye dirençli majör depresyon hastalarında antidepresan tedaviyi güçlendirmek için ekleme tedavisi",
+    "otistik bozukluk ile ilişkili irritabilitenin tedavisi",
+    "Tourette hastalığının tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "aripiprazol"
+  ],
+  "interactions": [
+    {
+      "partner": "santral etki gösteren diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "antihipertansif bileşikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "QT uzaması ya da elektrolit dengesinin bozulmasına sebep olduğu bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "güçlü CYP2D6 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kinidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fluoksetin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "paroksetin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kuvvetli CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "HIV proteaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "essitalopram",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kuvvetli CYP3A4 indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "rifabutin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "primidon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "nevirafin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "serotonerjik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "SSRI",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "SNRI",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "stimulanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    }
+  ],
+  "source": "KÜB §4.5, s.8",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "MADEPZOL yetişkin ve ergenlerde (13-17 yaş) şizofreni tedavisinde (akut şizofreni epizodlarının tedavisinde ve idame tedavisi sırasında klinik düzelmenin devamlılığında) endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "MADEPZOL gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Aripiprazole veya diğer bileşenlerine karşı alerjisi olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "MADEPZOL santral etki gösteren diğer ilaçlarla veya alkolle birlikte alındığı zaman dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "bazı antihipertansif bileşiklerin etkisini artırma potansiyeline sahiptir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Eğer aripiprazol QT uzaması ya da elektrolit dengesinin bozulmasına sebep olduğu bilinen ilaçlarla birlikte kullanırsa, dikkatli bir şekilde kullanmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Fluoksetin ve paroksetin gibi diğer kuvvetli CYP2D6 (kinidin) inhibitörlerinin de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz azaltması uygulanmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Kinidinle birlikte uygulanması durumunda MADEPZOL dozu, normal dozun yaklaşık yarısına indirilmelidir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Fluoksetin ve paroksetin gibi diğer kuvvetli CYP2D6 (kinidin) inhibitörlerinin de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz azaltması uygulanmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Fluoksetin ve paroksetin gibi diğer kuvvetli CYP2D6 (kinidin) inhibitörlerinin de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz azaltması uygulanmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "İtrakonazol ve HIV proteaz inhibitörleri gibi diğer kuvvetli CYP3A4 inhibitörlerinin de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz azaltması uygulanmalıdır"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Ketokonazol ile birlikte uygulanması durumunda MADEPZOL dozu, normal dozun yaklaşık yarısına indirilmelidir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "İtrakonazol ve HIV proteaz inhibitörleri gibi diğer kuvvetli CYP3A4 inhibitörlerinin de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz azaltması uygulanmalıdır"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "İtrakonazol ve HIV proteaz inhibitörleri gibi diğer kuvvetli CYP3A4 inhibitörlerinin de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz azaltması uygulanmalıdır"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Zayıf CYP3A4 (ör., diltiazem ya da essitalopram) ya da CYP2D6 inhibitörleri, MADEPZOL ile birlikte uygulandığı zaman, aripiprazol konsantrasyonlarında bir miktar artış görülmesi beklenebilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Zayıf CYP3A4 (ör., diltiazem ya da essitalopram) ya da CYP2D6 inhibitörleri, MADEPZOL ile birlikte uygulandığı zaman, aripiprazol konsantrasyonlarında bir miktar artış görülmesi beklenebilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "MADEPZOL karbamazepin ile birlikte kullanıldığında, MADEPZOL dozu iki katına çıkartılmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer kuvvetli CYP3A4 indükleyicilerinin (rifampisin, rifabutin, fenitoin, fenobarbital, primidon, efavirenz, nevirafin ve St. John's Wort gibi) de benzer etkiler göstermesi beklenir ve bu yüzden benzer doz artırılması uygulanmalıdır."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "belirti ve bulgular özellikle SSRI/SNRI gibi diğer serotonerjik ilaçlar veya aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar ile birlikte kullanılan vakalarda gözlenmektedir"
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "belirti ve bulgular özellikle SSRI/SNRI gibi diğer serotonerjik ilaçlar veya aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar ile birlikte kullanılan vakalarda gözlenmektedir"
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "belirti ve bulgular özellikle SSRI/SNRI gibi diğer serotonerjik ilaçlar veya aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar ile birlikte kullanılan vakalarda gözlenmektedir"
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "belirti ve bulgular özellikle SSRI/SNRI gibi diğer serotonerjik ilaçlar veya aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar ile birlikte kullanılan vakalarda gözlenmektedir"
+    },
+    "interactions[26]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "aripiprazol ile stimulanların birlikte kullanılmasına ilişkin az güvenlilik verisi bulunmaktadır. Bu sebeple, bu ilaçların birlikte uygulanması sırasında daha dikkatli olunmalıdır."
+    }
+  }
+}

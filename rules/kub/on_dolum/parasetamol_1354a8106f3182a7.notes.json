@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 '(kreatinin klirensi ≤30 mL/dak) her uygulamanın en az 6 saatlik ara ile yapılması önerilir': yalnız doz aralığı veriyor, günlük mg yok; DOSE_LIMIT yerine WARN yazıldı (§4.4 s.4 aynı eşikte 'dikkatli kullanılmalıdır' ile uyumlu). '≤30' tamsayı CrCl için upper=31 yazıldı (a-b → b+1 emsali)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz kiloya göre: ≤10 kg 30 mg/kg, >10-≤33 kg 60 mg/kg (en çok 2 g), >33-≤50 kg 60 mg/kg (en çok 3 g), >50 kg 'Maksimum günlük doz 4 g’ı aşmamalıdır'. >50 kg satırındaki 4 g = 4000 mg/gün yazıldı; yazar kiloya bağlı olduğu için null tercih edebilir. Ayrıca alkol alanlarda 2 g/gün, kronik/aktif karaciğer hastalığında 3 g/gün sınırı var (kapsam dışı alan)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "Probenesid: 'parasetamol dozunun azaltılması düşünülmelidir' (koşullu azaltım) DOSE_LIMIT yazıldı; WARN de okunabilir."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 6,
+    "note": "Antikoagülanlar: s.6 enzim indükleyen listesinde 'dikkatli' (WARN) ve 'antikoagülan doz ayarlaması gerekli olabilir' (koşullu); ağır olan DOSE_LIMIT yazıldı. Parantezdeki '(kumarin veya indandion türevi)' alt sınıfları metinde aynen geçen partner adı olarak kurulamadı ('kumarin', 'indandion türevi'), yazılmadı."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Salisilatlar: 'kombine dozunun ... aşmaması önerilir' doz üst sınırı olarak DOSE_LIMIT yazıldı."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "İzoniazid belgede iki yazımla geçiyor: 'izoniazid' (s.6, ilk geçen, yazıldı) ve 'izoniyazidin parasetamol ile birlikte kullanımı hepatotoksisite riskinin artmasına neden olabilir' (s.6); tek partner (K146 D18)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: genel cümle 'PİROFEN diğer ilaçlar ile birlikte uygulandığında istenmeyen etkilerin oluşma riskini arttırabilir', etanol/alkol (tıbbi ürün değil), §4.4 s.4 'uygulanan diğer ilaçların parasetamol içerip içermedikleri kontrol edilmelidir' (aynı etkenin mükerrer kullanımı, partner adı yok)."
+  }
+]

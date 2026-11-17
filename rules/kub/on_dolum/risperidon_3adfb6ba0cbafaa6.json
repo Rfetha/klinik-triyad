@@ -1,0 +1,530 @@
+{
+  "active_ingredient": "risperidon",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "şizofreni",
+    "bipolar bozukluğun manik epizodu",
+    "agresif veya diğer yıkıcı davranışların ön planda olduğu davranış ve diğer yıkıcı davranış bozuklukları",
+    "çocuklarda ve ergenlerde otistik bozukluğa bağlı huzursuzluk"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "risperidon"
+  ],
+  "interactions": [
+    {
+      "partner": "furosemid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "güçlü diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "antihipertansif tedavi",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "psikostimulanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "metilfenidat",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "santral sinir sistemi depresanı",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.10"
+    },
+    {
+      "partner": "QT aralığını uzattığı bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "dizopiramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "prokainamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "propafenon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "sotalol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "amitiriptilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "tetrasiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "maprotilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "antimalaryal ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "meflokin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "merkezi sinir sistemini etkileyen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "opiatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "levodopa",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "dopamin agonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "paliperidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "güçlü CYP2D6 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "paroksetin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "kinidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "CYP3A4 ve/veya P-gp İnhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "CYP3A4 ve/veya P-gp İndükleyiciler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "fenobarbitaller",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "fenotiyazinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "ritonavir arttırılmış proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "beta blokörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "H2-reseptör antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "ranitidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fluoksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "sertralin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fluvoksamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    }
+  ],
+  "source": "KÜB §4.5, s.11",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "RİXPER, bipolar bozukluğun manik epizodunun tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 15,
+      "quote": "RİXPER kesinlikle gerekli olmadıkça gebelik sırasında kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "Risperidon veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Ancak, kullanım kararından önce dikkat edilmeli ve bu kombinasyonun veya diğer güçlü diüretiklerle birlikte uygulamanın risk ve yararları değerlendirilmelidir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Ancak, kullanım kararından önce dikkat edilmeli ve bu kombinasyonun veya diğer güçlü diüretiklerle birlikte uygulamanın risk ve yararları değerlendirilmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Risperidon ve antihipertansif tedavinin birlikte kullanımı ile pazarlama sonrası klinik açıdan önemli hipotansiyon gözlenmiştir."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Psikostimulanlarla (örn., metilfenidat) risperidonu birlikte kullanan hastalarda, ilaçlardan birini veya her ikisini ayarlarken ekstrapiramidal semptomlar ortaya çıkabileceği için dikkatli olunmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Psikostimulanlarla (örn., metilfenidat) risperidonu birlikte kullanan hastalarda, ilaçlardan birini veya her ikisini ayarlarken ekstrapiramidal semptomlar ortaya çıkabileceği için dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 10,
+      "quote": "Eş zamanlı olarak santral sinir sistemi depresanı kullanan hastalar ile uyku apnesi öyküsü olan ya da uyku apnesi riski taşıyan (örn; aşırı kilolu/obezler veya erkekler) hastalarda RİXPER kullanılırken dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer antipsikotiklerde olduğu gibi, antiaritmikler (örn. kinidin, dizopiramid, prokainamid, propafenon, amiodaron, sotalol), trisiklik antidepresanlar (örn. amitiriptilin), tetrasiklik antidepresanlar (örn. maprotilin), bazı antihistaminikler, diğer antipsikotikler, bazı antimalaryal ilaçlar (örn. kinidin ve meflokin) gibi QT aralığını uzattığı bilinen ilaçlar ile birlikte risperidon reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Risperidon, alkol, opiatlar, antihistaminikler ve benzodiazepinleri de içeren diğer merkezi sinir sistemini etkileyen maddelerle kombinasyon halinde kullanılırken sedasyonun artabileceği riskine karşı dikkatli olunmalıdır."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Risperidon, alkol, opiatlar, antihistaminikler ve benzodiazepinleri de içeren diğer merkezi sinir sistemini etkileyen maddelerle kombinasyon halinde kullanılırken sedasyonun artabileceği riskine karşı dikkatli olunmalıdır."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Risperidon, alkol, opiatlar, antihistaminikler ve benzodiazepinleri de içeren diğer merkezi sinir sistemini etkileyen maddelerle kombinasyon halinde kullanılırken sedasyonun artabileceği riskine karşı dikkatli olunmalıdır."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "RİXPER, levodopa ve diğer dopamin agonistlerinin etkilerini antagonize edebilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "RİXPER, levodopa ve diğer dopamin agonistlerinin etkilerini antagonize edebilir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Paliperidon, risperidonun aktif metaboliti olduğundan ve ikisinin kombinasyonu aditif aktif antipsikotik fraksiyon maruziyetine neden olabileceğinden oral RİXPER'in paliperidon ile eş zamanlı kullanımı önerilmez."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Özellikle yüksek dozlarda olmak üzere paroksetin, kinidin veya başka bir güçlü CYP2D6 inhibitörü ile birlikte başlatıldığında veya kesildiğinde RİXPER dozu doktorunuz tarafından tekrar değerlendirilmelidir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Özellikle yüksek dozlarda olmak üzere paroksetin, kinidin veya başka bir güçlü CYP2D6 inhibitörü ile birlikte başlatıldığında veya kesildiğinde RİXPER dozu doktorunuz tarafından tekrar değerlendirilmelidir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Özellikle yüksek dozlarda olmak üzere paroksetin, kinidin veya başka bir güçlü CYP2D6 inhibitörü ile birlikte başlatıldığında veya kesildiğinde RİXPER dozu doktorunuz tarafından tekrar değerlendirilmelidir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Itrakonazol veya diğer CYP3A4 ve/veya P-gp İnhibitörleri tedaviye eklendiğinde veya kesildiğinde RİXPER dozu doktorunuz tarafından tekrar değerlendirilmelidir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Itrakonazol veya diğer CYP3A4 ve/veya P-gp İnhibitörleri tedaviye eklendiğinde veya kesildiğinde RİXPER dozu doktorunuz tarafından tekrar değerlendirilmelidir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Karbamazepin veya diğer güçlü CYP3A4 ve/veya P-gp indükleyiciler tedaviye eklendiğinde veya kesildiğinde RİXPER dozu doktorunuz tarafından tekrar değerlendirilmelidir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Karbamazepin veya diğer güçlü CYP3A4 ve/veya P-gp indükleyiciler tedaviye eklendiğinde veya kesildiğinde RİXPER dozu doktorunuz tarafından tekrar değerlendirilmelidir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Güçlü CYP3A4 indükleyici ve P-gp indükleyici olan rifampisin, aktif antipisikotik fraksiyonun plazma konsantrasyonunu düşürür."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Fenitoin ve fenobarbitaller gibi hem P-glikoproteini hem de CYP3A4 hepatik enzimlerini indükleyen ilaçlarla da benzer etkiler görülebilir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Fenitoin ve fenobarbitaller gibi hem P-glikoproteini hem de CYP3A4 hepatik enzimlerini indükleyen ilaçlarla da benzer etkiler görülebilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Güçlü bir CYP3A4 inhibitörü ve P-gp inhibitörü olan ketokonazol, günde 200 mg dozunda risperidonun plazma konsantrasyonlarını artırmış ve 9-hidroksirisperidonun plazma konsantrasyonlarını düşürmüştür."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Fenotiyazinler, risperidonun plazma konsantrasyonlarını arttırabilirler ancak aktif antipsikotik fraksiyonun konsantrasyonunu etkilemezler."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Resmi bir çalışma bulunmamakla birlikte ritonavir güçlü bir CYP3A4 inhibitörü ve zayıf CYP2D6 inhibitörü olduğu için, ritonavir ve ritonavir arttırılmış proteaz inhibitörleri risperidonun aktif antipsikotik fraksiyonunun konsantrasyonlarını potansiyel olarak arttırırlar."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Resmi bir çalışma bulunmamakla birlikte ritonavir güçlü bir CYP3A4 inhibitörü ve zayıf CYP2D6 inhibitörü olduğu için, ritonavir ve ritonavir arttırılmış proteaz inhibitörleri risperidonun aktif antipsikotik fraksiyonunun konsantrasyonlarını potansiyel olarak arttırırlar."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Bazı beta blokörler, risperidonun plazma konsantrasyonlarını arttırabilirler ancak aktif antipsikotik fraksiyonun konsantrasyonunu etkilemezler."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta dereceli bir CYP 3A4 inhibitörü ve bir P-gp inhibitörü olan verapamil, risperidonun ve aktif antipsikotik fraksiyonunun plazma konsantrasyonlarını arttırır."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "H2-reseptör antagonistleri: Her ikisi de CYP2D6 ve CYP3A4’ün zayıf inhibitörleri olan simetidin ve ranitidin, risperidonun ve daha az bir oranla da aktif antipsikotik fraksiyonun biyoyararlanımını arttırırlar."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "H2-reseptör antagonistleri: Her ikisi de CYP2D6 ve CYP3A4’ün zayıf inhibitörleri olan simetidin ve ranitidin, risperidonun ve daha az bir oranla da aktif antipsikotik fraksiyonun biyoyararlanımını arttırırlar."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "H2-reseptör antagonistleri: Her ikisi de CYP2D6 ve CYP3A4’ün zayıf inhibitörleri olan simetidin ve ranitidin, risperidonun ve daha az bir oranla da aktif antipsikotik fraksiyonun biyoyararlanımını arttırırlar."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü bir CYP2D6 inhibitörü olan fluoksetin, aktif antipsikotik fraksiyonunu daha az olmak üzere, risperidonun plazma konsantrasyonlarını artırır."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Ancak sertralin veya fluvoksaminin günde 100 mg’dan yüksek olan dozları, risperidon etkin antipsikotik fraksiyonunun konsantrasyonlarını artırabilir."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Ancak sertralin veya fluvoksaminin günde 100 mg’dan yüksek olan dozları, risperidon etkin antipsikotik fraksiyonunun konsantrasyonlarını artırabilir."
+    }
+  }
+}

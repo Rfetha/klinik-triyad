@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands[1]",
+    "rule_no": 10,
+    "note": "CrCl <60 (orta): belge yalnız '40 mg’lık doz kontrendikedir' ve 'başlangıç dozu olarak 5 mg önerilir' diyor; günlük mg üst sınırı sayı olarak yok, DOSE_LIMIT yerine WARN yazıldı. Belge 40 mg tablet KÜB'üdür; ürün düzeyinde bu bant fiilen kontrendike. Alternatif: CONTRAINDICATED (40 mg ürün) ya da NO_ISSUE (sözel 'hafif ve orta ... doz ayarlamasına gerek yoktur')."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 1,
+    "note": "Hafif [60,90) sözel 'doz ayarlamasına gerek yoktur' (§5 KDIGO eşlemesi); üst sınır 90 tablodan."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Hiperkolesterolemi 'maksimum doz olan 40 mg' yazıldı; kardiyovasküler önleme 'kullanılan doz günde 20 mg', pediyatrik HoFH 'önerilen maksimum doz ... 20 mg'; c.521CC/c.421AA genotipte 'maksimum 20 mg'."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "§4.3 'herhangi bir serum transaminaz düzeyinde ... 3 katı oranında (3xULN) yükselme görülen aktif karaciğer hastalığı' ALT ve AST olarak iki LabRule'a açıldı; '3 katı oranında' sınırı lower=3. §4.4 s.7 '3 katından fazla ise ... kesilmeli veya doz azaltılmalıdır' aynı eşikte."
+  },
+  {
+    "field": "lab[2]",
+    "rule_no": 2,
+    "note": "CK >5xULN 'tedavi kesilmelidir' (§4.4 s.5) kas semptomlu hastada ölçülen değer bağlamında; [5,null) CONTRAINDICATED yazıldı. Başlangıçta 'CK>5xULN ise tedaviye başlanmamalıdır' başlangıç eşiği, yazılmadı (K142-15)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'gebelikte ... önerilmemektedir' ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN; aynı bölümde 'Gebelik fark edilir edilmez Crestor tedavisi derhal kesilmelidir' ve Gebelik kategorisi D. Alternatif: CONTRAINDICATED."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 10,
+    "note": "Fibratlar/gemfibrozil/fenofibrat: '40 mg dozunun bir fibratla ... kullanılması kontrendikedir' (§4.3, §4.4, §4.5; doza bağlı kontrendikasyon) + 'Bu tip hastalarda 5 mg dozla başlanmalıdır'; DOSE_LIMIT yazıldı. Alternatif: CONTRAINDICATED (ifade aynen 'kontrendikedir'; belge 40 mg ürün). Gemfibrozil ayrıca 'birlikte kullanılması önerilmez' (WARN) ve '20 mg’lık CRESTOR® dozu' (DOSE_LIMIT). Fenofibrat için s.8 'farmakokinetik yönden bir etkileşim beklenmez, ancak farmakodinamik etkileşim olabilir' ve s.11 'klinik olarak belirgin bir etkisi yoktur' listesi."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Atazanavir, lopinavir, ritonavir: belge 'Atazanavir/ritonavir veya lopinavir/ ritonavir kombinasyonu' der; etken başına ayrı partner yazıldı. Ritonavir ayrıca ombitasvir/paritaprevir/ritonavir/dasabuvir (2,6 kat), darunavir/ritonavir ve tipranavir/ritonavir satırlarında."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Tikagrelor Tablo 1'de yok; §4.5 'EAA değerini 2,3 kat arttırdığı' ve s.9 '2 kat veya daha fazlaysa tedaviye günde tek doz 5 mg CRESTOR® ile başlanmalıdır ... dozları ayarlanmalıdır' kuralıyla DOSE_LIMIT; §4.2 s.4 örnek listesinde de var. Alternatif WARN (eylem cümlesi yalnız 'göz önünde bulundurulmalıdır')."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 7,
+    "note": "Tablo 1 '2 katı veya 2 katından fazla artış' satırları (darolutamid ... vadadustat): eylem s.9 'dozları ayarlanmalıdır ... 2 kat veya daha fazlaysa 5 mg ile başlanmalıdır ... maksimum doz ... ayarlanmalıdır' cümlesinden; satır alıntısı yalnız EAA artışını taşır. DOSE_LIMIT yazıldı. Febukstat (1,9) ve gemfibrozil (1,9) bu başlık altında. '2 katından az' satırları (eltrombopag, darunavir, tipranavir, dronedaron, itrakonazol, ezetimib) için s.9 'başlangıç dozu azaltılmak zorunda değildir ancak ... 20 mg’ı geçecek şekilde yükseltilirse dikkatli olunmalıdır' → WARN. Fostamatnib ve febukstat belgedeki yazımla."
+  },
+  {
+    "field": "interactions[37]",
+    "rule_no": 0,
+    "note": "Tipranavir/ritonavir §4.2 s.4 örnek listesinde 'miyopati riski artar ... CRESTOR® dozunun ayarlanması ... değerlendirilmelidir' ile de geçer (§4.2 etkileşim kaynağı sayılmadı); Tablo 1'de 1,4 kat → WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.6 'diğer HMG-KoA redüktaz inhibitörlerini, gemfibrozil dahil fibrik asit türevlerini, siklosporin, nikotinik asit, azol grubu antifungaller, proteaz inhibitörleri ve makrolid antibiyotiklerle birlikte kullanan hastalarda miyozit ve miyopati insidansının arttığı gözlenmiştir' (diğer statinler için gözlem, eylemsiz; K140-4/K141-10). 'Klinik olarak belirgin bir etkisi yoktur' listesi (aleglitazar, fenofibrat, flukonazol, fosamprenavir/ritonavir, ketokonazol, rifampin, silimarin), klopidogrel (PBPK, anlamlı etkileşim yok), digoksin ('etkileşim beklenmez'), HRT (PK veri yok), baikalin (%47↓; bitkisel kökenli flavonoid, K35 sayıldı — yazar karar versin)."
+  }
+]

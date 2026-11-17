@@ -1,0 +1,388 @@
+{
+  "active_ingredient": "metformin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 45,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 1000
+    },
+    {
+      "lower": 45,
+      "upper": 60,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 2000
+    },
+    {
+      "lower": 60,
+      "upper": 90,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 3000
+    }
+  ],
+  "normal_max_mg_per_day": 3000,
+  "indication": [
+    "tip 2 diabetes mellitus",
+    "en az bir risk faktörü olan prediyabetik bireylerde tip 2 diabetes mellitusun önlenmesi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": null,
+  "hypersensitivity": [
+    "metformin"
+  ],
+  "interactions": [
+    {
+      "partner": "böbrek fonksiyonlarında akut bozulma yapabilecek tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "antihipertansifler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "non-steroidal anti-inflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "loop diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "anjiyotensin II reseptör antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "selektif siklo-oksijenaz (COX) II inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "insülin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "oral antidiyabetik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "sülfonilüreler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "meglitinidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "iyotlu kontrast maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "intrensek hiperglisemik aktiviteye sahip tıbbi ürünler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "glukokortikoidler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "sempatomimetikler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "OKT1 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "OKT1 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "OKT2 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "dolutegravir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "ranolazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "trimetoprim",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "vandetanib",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "izavukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "OKT1 ve OKT2 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "krizonitib",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "olaparib",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "GFR (mL/dak) Toplam maksimum günlük doz (günde 2 ya da 3’e bölünmüş şekilde)"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "<30 --- Metformin kontrendikedir."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "30- 44 1.000 mg"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "45- 59 2.000 mg"
+    },
+    "bands[3]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "60- 89 3.000 mg Böbrek fonksiyonundaki düşüş ile ilişkili olarak doz azaltımı düşünülebilir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Metforminin önerilen maksimum dozu üçe bölünmüş doz şeklinde günlük 3 g’dır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "DİAFORMİN®, tip 2 diabetes mellitus tedavisinde, özellikle fazla kilolu hastalarda kan şekeri kontrolünde tek başına diyet ve egzersizin yetersiz kaldığı durumlarda endikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Metformin veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Metformin kullanmakta olan hastalarda, antihipertansifler, diüretikler ya da non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) gibi, böbrek fonksiyonlarında akut bozulma yapabilecek tıbbi ürünler ile tedaviye dikkatle başlanmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Metformin kullanmakta olan hastalarda, antihipertansifler, diüretikler ya da non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) gibi, böbrek fonksiyonlarında akut bozulma yapabilecek tıbbi ürünler ile tedaviye dikkatle başlanmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Metformin kullanmakta olan hastalarda, antihipertansifler, diüretikler ya da non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) gibi, böbrek fonksiyonlarında akut bozulma yapabilecek tıbbi ürünler ile tedaviye dikkatle başlanmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Metformin kullanmakta olan hastalarda, antihipertansifler, diüretikler ya da non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) gibi, böbrek fonksiyonlarında akut bozulma yapabilecek tıbbi ürünler ile tedaviye dikkatle başlanmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bazı tıbbi ürünler böbrek fonksiyonlarını olumsuz şekilde etkileyebilir, bu da laktik asidoz riskini artırabilir, örn. özellikle loop diüretikleri olmak üzere, diüretikler, anjiyotensin II reseptör antagonistleri, ADE inhibitörleri, selektif siklo-oksijenaz (COX) II inhibitörleri içeren NSAİİ'ler."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bazı tıbbi ürünler böbrek fonksiyonlarını olumsuz şekilde etkileyebilir, bu da laktik asidoz riskini artırabilir, örn. özellikle loop diüretikleri olmak üzere, diüretikler, anjiyotensin II reseptör antagonistleri, ADE inhibitörleri, selektif siklo-oksijenaz (COX) II inhibitörleri içeren NSAİİ'ler."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bazı tıbbi ürünler böbrek fonksiyonlarını olumsuz şekilde etkileyebilir, bu da laktik asidoz riskini artırabilir, örn. özellikle loop diüretikleri olmak üzere, diüretikler, anjiyotensin II reseptör antagonistleri, ADE inhibitörleri, selektif siklo-oksijenaz (COX) II inhibitörleri içeren NSAİİ'ler."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bazı tıbbi ürünler böbrek fonksiyonlarını olumsuz şekilde etkileyebilir, bu da laktik asidoz riskini artırabilir, örn. özellikle loop diüretikleri olmak üzere, diüretikler, anjiyotensin II reseptör antagonistleri, ADE inhibitörleri, selektif siklo-oksijenaz (COX) II inhibitörleri içeren NSAİİ'ler."
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Metformin, tek başına hipoglisemiye neden olmaz, ancak insülin veya başka oral antidiyabetik ilaçlarla (örn; sülfonilüreler ya da meglitinidler) birlikte kullanıldığında bu duruma dikkat edilmesi gerekmektedir."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Metformin, tek başına hipoglisemiye neden olmaz, ancak insülin veya başka oral antidiyabetik ilaçlarla (örn; sülfonilüreler ya da meglitinidler) birlikte kullanıldığında bu duruma dikkat edilmesi gerekmektedir."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Metformin, tek başına hipoglisemiye neden olmaz, ancak insülin veya başka oral antidiyabetik ilaçlarla (örn; sülfonilüreler ya da meglitinidler) birlikte kullanıldığında bu duruma dikkat edilmesi gerekmektedir."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Metformin, tek başına hipoglisemiye neden olmaz, ancak insülin veya başka oral antidiyabetik ilaçlarla (örn; sülfonilüreler ya da meglitinidler) birlikte kullanıldığında bu duruma dikkat edilmesi gerekmektedir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Görüntüleme prosedürünün öncesinde veya uygulama sırasında metformin kullanımı kesilmelidir ve ancak 48 saat sonra böbrek fonksiyonlarının yeniden değerlendirilerek, normal bulunması halinde yeniden başlanmalıdır"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İhtiyaç duyulursa, söz konusu tıbbi ürünle tedavi sırasında ve ürünün kesilmesi sonrasında metformin dozu ayarlanmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İntrensek hiperglisemik aktiviteye sahip tıbbi ürünler [örn: glukokortikoidler (sistemik ve lokal olarak uygulanan) ve sempatomimetikler]:"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İntrensek hiperglisemik aktiviteye sahip tıbbi ürünler [örn: glukokortikoidler (sistemik ve lokal olarak uygulanan) ve sempatomimetikler]:"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Verapamil gibi OKT1 inhibitörleri metformin etkililiğini azaltabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Verapamil gibi OKT1 inhibitörleri metformin etkililiğini azaltabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Rifampisin gibi OKT1 indükleyicileri metforminin etkililiğini ve gastrointestinal absorpsiyonunu artırabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Rifampisin gibi OKT1 indükleyicileri metforminin etkililiğini ve gastrointestinal absorpsiyonunu artırabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin, dolutegravir, ranolazin, trimetoprim, vandetanib, izavukonazol gibi OKT2 inhibitörleri metforminin renal eliminasyonunu azaltabilir, böylece metforminin plazma konsantrasyonunda bir artışa neden olur."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin, dolutegravir, ranolazin, trimetoprim, vandetanib, izavukonazol gibi OKT2 inhibitörleri metforminin renal eliminasyonunu azaltabilir, böylece metforminin plazma konsantrasyonunda bir artışa neden olur."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin, dolutegravir, ranolazin, trimetoprim, vandetanib, izavukonazol gibi OKT2 inhibitörleri metforminin renal eliminasyonunu azaltabilir, böylece metforminin plazma konsantrasyonunda bir artışa neden olur."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin, dolutegravir, ranolazin, trimetoprim, vandetanib, izavukonazol gibi OKT2 inhibitörleri metforminin renal eliminasyonunu azaltabilir, böylece metforminin plazma konsantrasyonunda bir artışa neden olur."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin, dolutegravir, ranolazin, trimetoprim, vandetanib, izavukonazol gibi OKT2 inhibitörleri metforminin renal eliminasyonunu azaltabilir, böylece metforminin plazma konsantrasyonunda bir artışa neden olur."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin, dolutegravir, ranolazin, trimetoprim, vandetanib, izavukonazol gibi OKT2 inhibitörleri metforminin renal eliminasyonunu azaltabilir, böylece metforminin plazma konsantrasyonunda bir artışa neden olur."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin, dolutegravir, ranolazin, trimetoprim, vandetanib, izavukonazol gibi OKT2 inhibitörleri metforminin renal eliminasyonunu azaltabilir, böylece metforminin plazma konsantrasyonunda bir artışa neden olur."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Krizonitib ve olaparib gibi OKT1 ve OKT2 inhibitörleri metforminin etkililiğini ve renal eliminasyonunu değiştirebilir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Krizonitib ve olaparib gibi OKT1 ve OKT2 inhibitörleri metforminin etkililiğini ve renal eliminasyonunu değiştirebilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Krizonitib ve olaparib gibi OKT1 ve OKT2 inhibitörleri metforminin etkililiğini ve renal eliminasyonunu değiştirebilir."
+    }
+  }
+}

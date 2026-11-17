@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Tablo 2 '≥80' (900-3.600 mg/gün) normal fonksiyon sayıldı, bant yazılmadı (normal_max 3600); '50-79' → [50,80). Dipnot a '<79 mL/dak doz azaltılmalıdır' ile normal bandın alt sınırı 79/80 belirsiz (conflicts)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 7,
+    "note": "Tablo 2 'toplam günlük doz sınırları' aralık verir (600-1.800, 300-900, 150-600, 150-300); max_mg_per_day aralığın üst ucu. Dipnot b: 150 mg/gün 'gün aşırı 300 mg' şeklinde."
+  },
+  {
+    "field": "bands[3]",
+    "rule_no": 10,
+    "note": "<15: dipnot c 'günlük doz, kreatinin klirensi ile orantılı olarak azaltılmalıdır' (örn. 7,5 mL/dak → 15 mL/dak dozunun yarısı); 300 üst sınırı yazıldı. Hemodiyaliz: yükleme 300-400 mg, her 4 saatlik diyaliz sonrası 200-300 mg ek doz; 'Diyaliz uygulanmayan günlerde GABATEVA® kullanılmamalıdır' (anürik, hiç kullanmamış hasta). Diyaliz ayrı koşul olarak yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Epilepsi ve periferik nöropatik ağrıda aynı 'maksimum 3.600 mg/gün'; 'uzun süreli açık etiketli çalışmalarda 4.800 mg/güne kadar iyi tolere edilmiştir'; pediyatrik doz mg/kg (25-35 mg/kg, 50 mg/kg/gün'e kadar tolere)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 yalnız izin veriyor ('klinik açıdan endike ise hamileliğin ilk üç ayında kullanılabilir'; 'yeterli veri mevcut değildir', kategori C); sınırlayıcı hüküm yok, null (K140-8)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'santral sinir sistemi depresanları' ilk yazım (§4.4 s.6); 'MSS depresanları', 'SSS depresanları' (§4.4/4.5) varyant (K146 D18). Opioidler için ayrıca 'dikkatli olunması önerilir' ve opioidle ilişkili ölüm riski artışı; ağır olan DOSE_LIMIT ('uygun şekilde azaltılmalıdır', gabapentin ya da eş ilacın dozu)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Antasit: 'antasit kulllanılmasının ardından en az 2 saat geçmeden önce kullanılmamalıdır' zamanlama koşullu, koşulsuz yasak değil; WARN (biyoyararlanım %24 azalma)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: fenitoin, valproik asit, karbamazepin, fenobarbital, noretindron/etinil estradiol (PK etkileşim yok), probenesid (değişmez), simetidin ('klinik öneminin olmadığı düşünülmektedir'); alkol; bitkisel ürünler kediotu, sarı kantaron, kava biberi, gotu kola, çuha çiçeği ('birlikte kullanılmamalıdır'; K35 kapsam dışı)."
+  }
+]

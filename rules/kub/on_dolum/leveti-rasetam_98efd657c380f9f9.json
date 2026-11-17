@@ -1,0 +1,41 @@
+{
+  "active_ingredient": "levetirasetam",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {"lower": null, "upper": 30, "action": "WARN", "max_mg_per_day": null},
+    {"lower": 30, "upper": 50, "action": "WARN", "max_mg_per_day": null},
+    {"lower": 50, "upper": 80, "action": "WARN", "max_mg_per_day": null},
+    {"lower": 80, "upper": null, "action": "NO_ISSUE", "max_mg_per_day": null}
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "4 yaş ve üzerindeki çocuklarda ve erişkinlerde, sekonder jeneralize olan ya da olmayan parsiyel başlangıçlı nöbetlerde ilave tedavi",
+    "12 yaş üzerindeki Juvenil Miyoklonik Epilepsili adölesan ve erişkinlerde miyoklonik nöbetlerde ilave tedavi",
+    "İdiyopatik jeneralize epilepsili 12 yaş ve üzerindeki çocuklarda ve erişkinlerde primer jeneralize tonik-klonik nöbetlerde ilave tedavi",
+    "16 yaş ve üzeri hastalarda, sekonder jeneralize olan ya da olmayan parsiyel başlangıçlı nöbetlerin tedavisinde monoterapi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": ["levetirasetam", "pirolidon türevleri"],
+  "interactions": [
+    {"partner": "QTc aralığını etkileyen ilaçlar", "action": "WARN", "source": "KÜB §4.4, s.6"},
+    {"partner": "metotreksat", "action": "WARN", "source": "KÜB §4.5, s.7"}
+  ],
+  "source": "KÜB §4.2, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {"section": "4.2", "page": 3, "quote": "Bu doz tablosunu kullanabilmek için hastanın kreatinin klerensi (Clcr) ml/dak olarak hesaplanmalıdır."},
+    "bands[0]": {"section": "4.2", "page": 4, "quote": "Ağır <30 Günde iki kez 250-500 mg"},
+    "bands[1]": {"section": "4.2", "page": 4, "quote": "Orta 30-49 Günde iki kez 250-750 mg"},
+    "bands[2]": {"section": "4.2", "page": 4, "quote": "Hafif 50-79 Günde iki kez 500-1000 mg"},
+    "bands[3]": {"section": "4.2", "page": 4, "quote": "Normal ≥80 Günde iki kez 500-1500 mg"},
+    "indication": {"section": "4.1", "page": 1, "quote": "Oral uygulamanın geçici olarak mümkün olmadığı hastalar için alternatif olarak; • 4 yaş ve üzerindeki çocuklarda ve erişkinlerde, sekonder jeneralize olan ya da olmayan parsiyel başlangıçlı nöbetlerde ilave tedavi olarak, • 12 yaş üzerindeki Juvenil Miyoklonik Epilepsili adölesan ve erişkinlerde miyoklonik nöbetlerde ilave tedavi olarak, • İdiyopatik jeneralize epilepsili 12 yaş ve üzerindeki çocuklarda ve erişkinlerde primer jeneralize tonik-klonik nöbetlerde ilave tedavi olarak, • 16 yaş ve üzeri hastalarda, sekonder jeneralize olan ya da olmayan parsiyel başlangıçlı nöbetlerin tedavisinde monoterapi olarak kullanılır."},
+    "pregnancy": {"section": "4.6", "page": 9, "quote": "EPİXX hamilelikte ve çocuk doğurma potansiyeli olan kadınlarda klinik olarak gerekli olmadıkça kullanılmamalıdır."},
+    "hypersensitivity[0]": {"section": "4.3", "page": 5, "quote": "Levetirasetam, diğer pirolidon türevlerine veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda kontrendikedir."},
+    "hypersensitivity[1]": {"section": "4.3", "page": 5, "quote": "Levetirasetam, diğer pirolidon türevlerine veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda kontrendikedir."},
+    "interactions[0]": {"section": "4.4", "page": 6, "quote": "Levetirasetam; QTc aralığı uzaması olan, QTc aralığını etkileyen ilaçlarla eşzamanlı tedavi edilen veya önceden kardiyak hastalığı veya elektrolit bozuklukları var olan hastalarda dikkatle kullanılmalıdır."},
+    "interactions[1]": {"section": "4.5", "page": 7, "quote": "Bu iki ilacı birlikte kullanan hastaların kan metotreksat ve levetirasetam seviyeleri dikkatlice izlenmelidir."}
+  }
+}

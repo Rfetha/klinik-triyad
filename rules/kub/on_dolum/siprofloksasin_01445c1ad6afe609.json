@@ -1,0 +1,482 @@
+{
+  "active_ingredient": "siprofloksasin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 500
+    },
+    {
+      "lower": 30,
+      "upper": 61,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 61,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Kronik obstrüktif akciğer hastalığı alevlenmeleri",
+    "Kistik fibröz veya bronşektazide bronko-pulmoner enfeksiyonlar",
+    "Pnömoni",
+    "Kronik süpüratif otitis media",
+    "Özellikle Gram-negatif bakterilere bağlı olduğunda kronik sinüzitin akut alevlenmeleri",
+    "Komplike olmayan idrar yolu enfeksiyonları",
+    "Komplike idrar yolu enfeksiyonları",
+    "Piyelonefrit",
+    "Duyarlı Neisseria gonorrhoeae'ye bağlı gonokokal üretrit ve servisit",
+    "Duyarlı Neisseria gonorrhoeae'ye bağlı olgular dahil epididimo-orşit",
+    "Duyarlı Neisseria gonorrhoeae'ye bağlı olgular dahil pelvik inflamatuar hastalık",
+    "Prostatit",
+    "Gastrointestinal kanal enfeksiyonları (örn. seyahat diyaresi)",
+    "İntra-abdominal enfeksiyonlar",
+    "Gram-negatif bakterilerden ileri gelen deri ve yumuşak doku enfeksiyonları",
+    "Malign otitis externa",
+    "Kemik ve eklem enfeksiyonları",
+    "Neisseria meningitidis'e bağlı invaziv enfeksiyonların 18 yaş üzeri profilaksisi",
+    "Solunum yolu şarbonu (maruziyet sonrası profilaksi ve küratif tedavi)",
+    "bakteriyel enfeksiyon kaynaklı olduğu düşünülen nötropenik ateş",
+    "Pseudomonas aeruginosa'dan ileri gelen kistik fibrözde bronko-pulmoner enfeksiyonlar"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "siprofloksasin",
+    "kinolonlar"
+  ],
+  "interactions": [
+    {
+      "partner": "tizanidin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.10"
+    },
+    {
+      "partner": "Uzun QT sendromu / Torsades de Pointes’e neden olabilen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.10"
+    },
+    {
+      "partner": "Sınıf IA ve III antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "makrolidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "demir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "sukralfat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "antasitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "kuvvetli tamponlanmış ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "antiretroviral ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "polimerik fosfat bağlayıcılar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "sevelamer",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "lantan karbonat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "omeprazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "teofilin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "ksantin türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "kafein",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "pentoksifilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "vitamin K antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "asenokumarol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenprokumon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fluindion",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "duloksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "ropinirol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "lidokain",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "klozapin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "sildenafil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "agomelatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "zolpidem",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "olanzapin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.12"
+    }
+  ],
+  "source": "KÜB §4.2, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "bands[0]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "<30 >169 24 saatte bir 250-500 mg"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "30-60 124 ila 168 12 saatte bir 250-500 mg"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": ">60 <124 Bkz. Genel Doz"
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Kreatinin Klirensi [mL/dak./l,73 m2]"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 16,
+      "quote": "Bu nedenden dolayı, hamilelik boyunca siprofloksasin kullanımından kaçınılmalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 2,
+      "quote": "CİPRONATİN, aşağıdaki endikasyonların tedavisinde endikedir (Bkz. Bölüm 4.4 ve 5.1)."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "Siprofloksasin veya diğer kinolonlara ya da ürünün herhangi bir bileşenine (Bkz. Bölüm 6.1) karşı aşırı duyarlılık"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "Siprofloksasin veya diğer kinolonlara ya da ürünün herhangi bir bileşenine (Bkz. Bölüm 6.1) karşı aşırı duyarlılık"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Tizanidin içeren tedavi edici ürünler, CİPRONATİN ile birlikte uygulanmamalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 10,
+      "quote": "Dolayısıyla kortikosteroidlerin eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 10,
+      "quote": "Bu nedenle bu grup ilaçlarla birlikte CİPRONATİN kullanımından kaçınılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Siprofloksasin diğer florokinolonlarla benzer şekilde QT aralığını uzatan (örn. Sınıf IA ve III antiaritmikler, trisiklik antidepresanlar, makrolidler, antipsikotikler) ilaçlar ile birlikte kullanırken dikkatli olunmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Siprofloksasin diğer florokinolonlarla benzer şekilde QT aralığını uzatan (örn. Sınıf IA ve III antiaritmikler, trisiklik antidepresanlar, makrolidler, antipsikotikler) ilaçlar ile birlikte kullanırken dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Siprofloksasin diğer florokinolonlarla benzer şekilde QT aralığını uzatan (örn. Sınıf IA ve III antiaritmikler, trisiklik antidepresanlar, makrolidler, antipsikotikler) ilaçlar ile birlikte kullanırken dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Siprofloksasin diğer florokinolonlarla benzer şekilde QT aralığını uzatan (örn. Sınıf IA ve III antiaritmikler, trisiklik antidepresanlar, makrolidler, antipsikotikler) ilaçlar ile birlikte kullanırken dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "CİPRONATİN ile birlikte demir, sukralfat veya antasitler ve kuvvetli tamponlanmış ilaçlar (antiretroviral ilaçlar) ile magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler ve sevelamer, lantan karbonat gibi polimerik fosfat bağlayıcılar alındığında siprofloksasin absorbsiyonu azalır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Probenesid içeren tedavi edici ürünlerle birlikte kullanımı siprofloksasinin serum konsantrasyonunun yükselmesine yol açar."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Siprofloksasinin omeprazol içeren tedavi edici ürünlerle birlikte uygulanması, siprofloksasinin Cmaks ve EAA değerlerinde hafif bir düşüşe yol açabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Siprofloksasinin metotreksat ile eş zamanlı kullanımı önerilmez"
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CİPRONATİN ile teofilin içeren ürünlerin birlikte kullanımı durumunda, teofilin düzeyi izlenmeli ve teofilin dozu uygun şekilde azaltılmalıdır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Siprofloksasin ve kafein ya da pentoksifilin (okspentifilin) içeren ürünler eşzamanlı kullanıldığında, ksantin türevlerinin serum konsantrasyonlarının arttığı bildirilmiştir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Siprofloksasin ve kafein ya da pentoksifilin (okspentifilin) içeren ürünler eşzamanlı kullanıldığında, ksantin türevlerinin serum konsantrasyonlarının arttığı bildirilmiştir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Siprofloksasin ve kafein ya da pentoksifilin (okspentifilin) içeren ürünler eşzamanlı kullanıldığında, ksantin türevlerinin serum konsantrasyonlarının arttığı bildirilmiştir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Bu nedenle bu hastaların serum kreatinin düzeyleri sık sık (haftada iki kere) kontrol edilmelidir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CİPRONATİN’in bir vitamin K antagonistiyle eşzamanlı uygulanması bu ilaçların antikoagülan etkilerini arttırabilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CİPRONATİN bir vitamin K antagonistiyle (Örn. varfarin, asenokumarol, fenprokumon ya da fluindion) birlikte uygulandığı sırada ya da bu uygulamadan hemen sonra sık sık INR takibi yapılmalıdır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CİPRONATİN bir vitamin K antagonistiyle (Örn. varfarin, asenokumarol, fenprokumon ya da fluindion) birlikte uygulandığı sırada ya da bu uygulamadan hemen sonra sık sık INR takibi yapılmalıdır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CİPRONATİN bir vitamin K antagonistiyle (Örn. varfarin, asenokumarol, fenprokumon ya da fluindion) birlikte uygulandığı sırada ya da bu uygulamadan hemen sonra sık sık INR takibi yapılmalıdır."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CİPRONATİN bir vitamin K antagonistiyle (Örn. varfarin, asenokumarol, fenprokumon ya da fluindion) birlikte uygulandığı sırada ya da bu uygulamadan hemen sonra sık sık INR takibi yapılmalıdır."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Siprofloksasin ile olası bir etkileşime ait klinik veri olmamasına rağmen, eş zamanlı kullanımda benzer etkiler beklenebilir"
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "CİPRONATİN ile eşzamanlı ropinirol kullanılan hastalarda, ropinol ile ilişkili istenmeyen etkilerin izlenmesi ve uygun biçimde doz ayarlaması önerilmektedir"
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "lidokain tedavisi ile siprofloksasinin (CYP1A2 inhibitörü) birlikte kullanımının, lidokain (IV) klirensinde %22 oranında azalmaya yol açmıştır."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "CİPRONATİN ile eşzamanlı klozapin kullanımı sırasında/sonrasında, klinik izlem ve klozapin dozunun ayarlaması tavsiye edilmektedir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Dolayısıyla CİPRONATİN ile sildenafil tedavisi uygulanacak hastalarda, muhtemel fayda-risk dengesi göz önünde bulundurulmalıdır."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Bu durumdaki hastalarda fenitoin seviyelerinin izlenmesi tavsiye edilmektedir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "agomelatin ile birlikte siprofiloksasin kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Bu nedenle siprofiloksasin ile birlikte zolpidem kullanımı tavsiye edilmemektedir."
+    },
+    "interactions[37]": {
+      "section": "4.4",
+      "page": 12,
+      "quote": "Siprofloksasin ile birlikte bu molekülleri kullanan hastalar, doz aşımı bulguları açısından izlenmeli ve (örn. teofılin) serum konsantrasyonları takip edilmelidir."
+    }
+  }
+}

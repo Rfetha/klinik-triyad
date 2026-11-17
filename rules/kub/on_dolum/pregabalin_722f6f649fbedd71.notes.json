@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands[3]",
+    "rule_no": 5,
+    "note": "Tablo 1 ilk satırda eşik simgesi metinde kayıp ('  60'); komşu satır '30-<60' olduğundan '≥60' okunup lower=60 yazıldı. Bu bant normal dozu (maksimum 600 mg/gün) veriyor; tablo açık mg/gün üst sınırı verdiği için DOSE_LIMIT 600 yazıldı, yazar NO_ISSUE tercih edebilir."
+  },
+  {
+    "field": "bands",
+    "rule_no": 7,
+    "note": "Tablo 1 her bant için 'Başlangıç Dozu (mg/gün)' ve 'Maksimum Doz (mg/gün)' veriyor; max_mg_per_day maksimum sütunundan alındı. Hemodiyaliz sonrası ek doz (25-100 mg, tek doz) bant yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 s.5 alt GİS pasajı eylem fiilsiz ('bildirilmiştir'); 'konstipasyon yapma potansiyel olan ilaçlar' WARN yazıldı. Örnek 'opioid analjezikler' ayrı partner yazılmadı, aynı pasajda 'opioidler' ile aynı sınıfın yazım varyantı sayıldı ve eylemli cümledeki 'opioidler' yazıldı (belgede ilk geçen yazım 'opioid analjezikler'; K146 D18 gereği yazar bunu seçebilir)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 spinal kord hasarına bağlı ağrı bağlamında 'birlikte kullanılan diğer ilaçların (anti-spastik ajanlar gibi) ilave etkisi ile oluşabilir' → WARN; cümle hasta durumuna bağlı (K140-4 okumasıyla yazılmayabilir)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.5 klinik açıdan önemli PK etkileşimi gözlenmeyenler (fenitoin, karbamazepin, valproik asit, lamotrijin, gabapentin, oksikodon PK, lorazepam PK, etanol), klerense anlamlı etkisi olmayanlar (oral antidiyabetikler, diüretikler, insülin, fenobarbital, tiagabin, topiramat), oral kontraseptifler/noretisteron/etinil östradiol ('etkilemez'); etanol (tıbbi ürün değil). §4.4 s.3 'kilo artışı görülen diyabet hastalarında, hipoglisemik ilaçların dozu tekrar gözden geçirilmelidir' ve s.5 solunum depresyonu risk listesindeki 'eş zamanlı santral sinir sistemi baskılayıcı kullananlar' hasta durumu cümlesi sayıldı (K140-4, K141-10)."
+  }
+]

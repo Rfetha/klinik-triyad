@@ -1,0 +1,42 @@
+{
+  "active_ingredient": "dapagliflozin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {"lower": 26, "upper": 45, "action": "NO_ISSUE", "max_mg_per_day": null},
+    {"lower": 45, "upper": null, "action": "NO_ISSUE", "max_mg_per_day": null}
+  ],
+  "normal_max_mg_per_day": 10,
+  "indication": ["Tip 2 diabetes mellitus"],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": ["dapagliflozin"],
+  "interactions": [
+    {"partner": "diüretikler", "action": "WARN", "source": "KÜB §4.5, s.5"},
+    {"partner": "tiazid", "action": "WARN", "source": "KÜB §4.5, s.5"},
+    {"partner": "loop diüretikler", "action": "WARN", "source": "KÜB §4.5, s.5"},
+    {"partner": "insülin", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.5"},
+    {"partner": "insülin salgılatıcı ilaçlar", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.5"},
+    {"partner": "sülfonilüreler", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.5"},
+    {"partner": "lityum", "action": "WARN", "source": "KÜB §4.5, s.6"}
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {"section": "4.2", "page": 2, "quote": "Tablo 1. Tüm endikasyonlar için eGFR değerlerine göre kullanım önerileri"},
+    "bands[0]": {"section": "4.2", "page": 2, "quote": "25<eGFR <45 Günde bir kez 10 mg ağızdan Dapagliflozinin glikoz düşürücü etkililiği azalır."},
+    "bands[1]": {"section": "4.2", "page": 2, "quote": "eGFR ≥45 Günde bir kez 10 mg ağızdan"},
+    "normal_max_mg_per_day": {"section": "4.2", "page": 1, "quote": "Önerilen doz günde bir defa 10 mg dapagliflozindir."},
+    "indication": {"section": "4.1", "page": 1, "quote": "CALİRA erişkinlerde yetersiz kontrol edilen tip 2 diabetes mellitus tedavisi için diyet ve egzersize yardımcı olarak endikedir."},
+    "pregnancy": {"section": "4.6", "page": 7, "quote": "Bu nedenle gebeliğin ikinci ve üçüncü trimesterlerinde dapagliflozinin kullanılması önerilmemektedir."},
+    "hypersensitivity[0]": {"section": "4.3", "page": 2, "quote": "Dapagliflozin etkin maddesine veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık durumunda kontrendikedir."},
+    "interactions[0]": {"section": "4.5", "page": 5, "quote": "Dapagliflozin; tiazid ve loop diüretiklerin diüretik etkilerine katkıda bulunabilir ve dehidratasyon ve hipotansiyon riskini artırabilir"},
+    "interactions[1]": {"section": "4.5", "page": 5, "quote": "Dapagliflozin; tiazid ve loop diüretiklerin diüretik etkilerine katkıda bulunabilir ve dehidratasyon ve hipotansiyon riskini artırabilir"},
+    "interactions[2]": {"section": "4.5", "page": 5, "quote": "Dapagliflozin; tiazid ve loop diüretiklerin diüretik etkilerine katkıda bulunabilir ve dehidratasyon ve hipotansiyon riskini artırabilir"},
+    "interactions[3]": {"section": "4.5", "page": 5, "quote": "tip 2 diyabetli hastalarda dapagliflozin ile kombinasyon halinde kullanıldığında, hipoglisemi riskinin azaltılması için insülin veya insülin salgılatıcı ilacın daha düşük dozunun kullanılması gerekebilir"},
+    "interactions[4]": {"section": "4.5", "page": 5, "quote": "İnsülin ve sülfonilüreler gibi insülin salgılatıcı ilaçlar hipoglisemiye neden olur."},
+    "interactions[5]": {"section": "4.5", "page": 5, "quote": "İnsülin ve sülfonilüreler gibi insülin salgılatıcı ilaçlar hipoglisemiye neden olur."},
+    "interactions[6]": {"section": "4.5", "page": 6, "quote": "Dapagliflozin başlatıldıktan ve doz değişikliklerinden sonra serum lityum konsantrasyonu daha sık izlenmelidir."}
+  }
+}

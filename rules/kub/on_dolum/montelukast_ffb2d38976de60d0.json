@@ -1,0 +1,85 @@
+{
+  "active_ingredient": "montelukast",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 4,
+  "indication": [
+    "astım",
+    "egzersizin yol açtığı bronkokonstriksiyona bağlı astım profilaksisi",
+    "mevsimsel alerjik rinit",
+    "pereniyal alerjik rinit"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "montelukast"
+  ],
+  "interactions": [
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "CYP 3A4, 2C8 ve 2C9 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.5, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "12 aylık – 5 yaş arası pediyatrik hastalarda doz günde 1 paket 4 mg saşe."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "AİRFİX, 2 yaş ve üzeri çocuk ve yetişkinlerde mevsimsel alerjik rinit ve 6 ay ve daha büyük hastalarda pereniyal alerjik rinit semptomlarının giderilmesinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "AİRFİX gebelik döneminde sadece kesin bir gereklilik olduğuna karar verilirse kullanılabilir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bu ürünün etkin maddesine veya Bölüm 6.1’de listelenen herhangi bir bileşene karşı aşırı duyarlılığı olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Montelukast CYP 3A4, 2C8 ve 2C9 ile metabolize edildiğinden, özellikle çocuklara fenitoin, fenobarbital ve rifampisin gibi CYP 3A4, 2C8 ve 2C9 indükleyicileriyle birlikte montelukast uygulanırken dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Montelukast CYP 3A4, 2C8 ve 2C9 ile metabolize edildiğinden, özellikle çocuklara fenitoin, fenobarbital ve rifampisin gibi CYP 3A4, 2C8 ve 2C9 indükleyicileriyle birlikte montelukast uygulanırken dikkatli olunmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Montelukast CYP 3A4, 2C8 ve 2C9 ile metabolize edildiğinden, özellikle çocuklara fenitoin, fenobarbital ve rifampisin gibi CYP 3A4, 2C8 ve 2C9 indükleyicileriyle birlikte montelukast uygulanırken dikkatli olunmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Montelukast CYP 3A4, 2C8 ve 2C9 ile metabolize edildiğinden, özellikle çocuklara fenitoin, fenobarbital ve rifampisin gibi CYP 3A4, 2C8 ve 2C9 indükleyicileriyle birlikte montelukast uygulanırken dikkatli olunmalıdır."
+    }
+  }
+}

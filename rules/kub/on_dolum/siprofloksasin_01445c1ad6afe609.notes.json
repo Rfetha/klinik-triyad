@@ -1,0 +1,67 @@
+[
+  {
+    "field": "measure",
+    "rule_no": 0,
+    "note": "§4.2 s.5 tablo hem 'Kreatinin Klirensi [mL/dak./l,73 m2]' hem 'Serum Kreatinin [μmol/L]' sütunu veriyor; ölçü CrCl alındı (SCr sütunu µmol/L, bantlara yazılmadı)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'<30 ... 24 saatte bir 250-500 mg': 24 saatte tek doz günlük doz sayılarak üst uç 500 mg/gün DOSE_LIMIT yazıldı; 'günlük mg yazmıyor' okumasıyla WARN da olabilir. Hemodiyaliz ve periton diyalizi satırları (>169 µmol/L, 24 saatte bir 250-500 mg; hemodiyalizde 'diyaliz sonrası') ayrı bant yazılmadı, [null,30) içinde kaldı."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'30-60 ... 12 saatte bir 250-500 mg' günlük mg olarak yazmıyor (hesap gerekir: 2×250-500); DOSE_LIMIT yerine WARN yazıldı."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 5,
+    "note": "'>60 ... Bkz. Genel Doz' doz ayarı gerekmez sayılıp NO_ISSUE yazıldı; '>60' tamsayı CrCl için lower=61 ve komşu bant [30,61) (K140-7, K141-9)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre farklı ve hesap gerektiren dozlar ('Günde iki kez 500 mg ila 750 mg', 'Günde iki kez 250 mg ila 500 mg', 'Tek doz olarak 500 mg'); belgede günlük maksimum yok, null bırakıldı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "QT sınıfı belge içinde üç yazımla geçiyor: §4.4 s.10 'Uzun QT sendromu / Torsades de Pointes’e neden olabilen ilaçlar' (ilk geçen, 'kaçınılmalıdır' → WARN, yazıldı), §4.4 s.10 'QT aralığının uzamasına neden olabilecek ilaçların' (risk faktörü listesi), §4.5 s.13 başlık 'QT aralığını uzattığı bilinen ilaçlar' ('dikkatli olunmalıdır'); tek partner sayıldı (K146 D18). Örnek sınıflar §4.5 alıntısından ayrı partner yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Şelasyon pasajı (s.13) eylem cümlesi olarak yalnız zamanlama veriyor ('1-2 saat önce veya en az 4 saat sonra verilmelidir'); absorbsiyon azalması PK değişikliği olarak WARN yazıldı. 'magnezyum, alüminyum veya kalsiyum içeren tedavi edici ürünler' tek partner olarak aynen alındı. 'H2 reseptör blokörü sınıfı antasit ilaçlar' sınırlamanın dışında, yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Metoklopramid (s.13) yazılmadı: absorbsiyonu hızlandırır ama 'siprofloksasinin biyoyararlanımı üzerine etkisi yoktur'. Yazar PK değişikliği (K140-6) sayarsa WARN eklenir."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Pentoksifilinin parantez içi eş adı '(okspentifilin)' aynı etken, ayrı partner yazılmadı. Duloksetin ve agomelatin pasajlarındaki fluvoksamin siprofloksasinle çift değil, yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 s.12 CYP1A2 pasajı: 'bu enzim ile metabolize olan eş zamanlı uygulanan maddelerin (örn.teofilin, klozapin, olanzapin, ropinirol, tizanidin, duloksetin, agomelatin)' 'izlenmeli'; sınıf adı metinde aynen geçmediği için sınıf satırı kurulmadı, yalnız §4.5'te olmayan olanzapin WARN eklendi; diğer adlar §4.5'teki ağır/eşit satırlarıyla kaldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 s.11 Diglisemi: 'eş zamanlı oral hipoglisemik bir ajan (örn. glibenklamid) veya insülin ile tedavi edilen yaşlı diyabetik hastalarda ... bildirilmiştir' hasta durumu/risk cümlesi sayıldı, yazılmadı (K140-4). İzlem önerisi tüm diyabetik hastalar için."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Kortikosteroidler §4.4 s.10 'eş zamanlı kullanımından kaçınılmalıdır' → WARN; aynı yerde 'Tendinopati belirtileri ortaya çıktığı takdirde kortikosteroidler kullanılmamalıdır' koşullu, CONTRAINDICATED alınmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'hamilelik boyunca siprofloksasin kullanımından kaçınılmalıdır' → WARN (K133 'kaçınılmalıdır')."
+  }
+]

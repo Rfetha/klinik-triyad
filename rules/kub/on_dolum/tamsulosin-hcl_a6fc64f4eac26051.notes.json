@@ -1,0 +1,8 @@
+[
+  {"field": "bands[0]", "rule_no": 4, "note": "§4.4 s.3 'kreatinin klirensi 10 mL/dk'nın altında ... çalışmalar bulunmadığından, dikkatle ele alınmalıdır': 'dikkatle' eylem fiili aynı cümlede, sınırlı veri gerekçe -> WARN (K149-2)."},
+  {"field": "bands", "rule_no": 1, "note": "§4.2 s.2 'Böbrek yetmezliğinde doz ayarlamasına gerek yoktur' derecesiz; NO_ISSUE bandı yazılmadı. [10, null) için NO_ISSUE okunması yazara."},
+  {"field": "normal_max_mg_per_day", "rule_no": 0, "note": "§4.2 s.1 'günde bir kapsül'; kapsül gücü §2 s.1 'Her kapsül 0,4 mg tamsulosin hidroklorür içerir' (başka bölüm) -> 0.4 mg/gün (hidroklorür tuzu olarak)."},
+  {"field": "pregnancy", "rule_no": 13, "note": "§4.6 yalnız 'ÜROMAX® kadınlarda kullanım için endike değildir' diyor; K131 tablosuna oturmuyor, null."},
+  {"field": "interactions[2]", "rule_no": 0, "note": "Yazım varyantı (K146 D18): §4.4 s.3 'orta dereceli CYP3A4 inhibitörleri' ilk geçen; §4.5 s.4 'orta derecede CYP3A4 inhibitörleriyle (eritromisin)' nota düşüldü. Güçlü CYP3A4 inhibitörleri §4.5 s.4'te de 'verilmemelidir'."},
+  {"field": "interactions", "rule_no": 0, "note": "Yazılmayanlar: simetidin/furosemid 'dozun değiştirilmesi gerekmez'; atenolol, enalapril, teofilin 'etkileşim görülmemiştir'; paroksetin 'klinik önem taşımadığı'; in vitro serbest fraksiyon listesi. s.3 'Ancak diklofenak ve varfarin, tamsulosinin eliminasyon hızını arttırabilir' in vitro paragrafının içinde; in vivo PK değişikliği mi belirsiz, yazılmadı (yazar isterse diklofenak ve varfarin WARN, K140-6)."}
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[1]",
+    "rule_no": 9,
+    "note": "CrCl 10-50 → [10,51): profilakside 'Günde bir defa 1 film kaplı tablet' (tablet gücü 0,5 mg §1-2'de; 0,5 mg/gün), akut atakta 'Normal dozun yarısı (günde en fazla 3 mg)'. Açık günlük mg olan 3 yazıldı; profilaksi için 0,5 mg alternatif."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "<10 kontrendike (§4.3); §4.3 ayrıca 'Hemodiyaliz hastalarında' kontrendike (ayrı koşul, bant dışında). §4.4 'Karaciğer veya böbrek yetmezliği' dikkat derecesiz, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre farklı: akut gut atağı 'toplam 6 mg’lık maksimum doz' (atak başına), profilaksi günde 1-2 tablet, Ailevi Akdeniz Humması 'günde 2 mg’a kadar', Behçet 1-1,5 mg, perikardit/KV 0,5-1 mg; null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelikte kullanımı kontrendikedir' esas alındı (kategori D); §4.6 Ailevi Akdeniz Humması için koşullu izin ve gut için 'kaçınılmalıdır' (WARN) ile çelişir (conflicts). §4.6 alıntısı tek field_sources kaydına sığmadığı için yalnız conflicts metninde."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "P-gp ve güçlü CYP3A4 inhibitörleri: normal böbrek/karaciğer fonksiyonunda 'dozunun azaltılması önerilir' (DOSE_LIMIT); böbrek veya karaciğer fonksiyon bozukluğunda 'birlikte kullanımından kaçınılmalıdır' (§4.4 s.4, §4.5 s.6; WARN, organ bozukluğu koşullu). §4.2 s.3 'orta veya güçlü bir CYP3A4 inhibitörü ... maksimum oral kolşisin dozu azaltılmalı' — 'orta CYP3A4 inhibitörleri' yalnız §4.2'de, partner yazılmadı."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Ketokonazol: s.5 'ketokonazol', s.6 'ketakonazol' (yazım varyantı, ilk geçen alındı); DOSE_LIMIT s.6 güçlü CYP3A4 örneğinden. Kalsiyum kanalı: §4.4 'kalsiyum kanal blokerleri' ilk yazım, §4.5 'kalsiyum kanalı antagonistleri' varyant."
+  },
+  {
+    "field": "interactions[27]",
+    "rule_no": 0,
+    "note": "'Antineoplastik, sitolitik ilaçlar' iki partner olarak okundu ('antineoplastik', 'sitolitik ilaçlar'); ürik asit artışı/gut profilaksisi etkinliğinde azalma WARN. Siyanokobalamin: kolşisin B12 emilimini bozar (eylemsiz, K140-6 WARN)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 'kan sayımını etkileyebilecek veya karaciğer ve/veya böbrek fonksiyonu üzerinde olumsuz bir etkisi olabilecek ilaçların birlikte uygulanmasında dikkatli olunması önerilir' (eşlenemeyecek kadar genel tanım; alınırsa WARN); greyfurt suyu (gıda), alkol, radyasyon tedavisi."
+  }
+]
