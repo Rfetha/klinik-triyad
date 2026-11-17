@@ -1,12 +1,14 @@
 # İnsan altın tablosu (Kart 1.6, K24, K112, K115)
 
-Bu klasör yalnız **seçimi ve boş şablonu** içerir. Hiçbir KÜB değeri burada hazır yazılmadı; değerleri yazar belgeden elle doldurur (R9). Büyük modelin KÜB taslağı (Kart 1.7) bu tabloyla ölçülür.
+Bu klasör seçimi, boş şablonu ve **onaylı insan altınını** (`human_gold_25.json`, 2026-11-17, Kart 1.6 `[DONE]`) içerir. Değerler opus ajan ön-dolumudur; üç bağımsız inceleme ve yazar onayından geçti (K139, K146-K149; R9 sapması, K148). Büyük modelin KÜB taslağı (Kart 1.7) bu tabloyla ölçülür.
 
 | Dosya | İçerik |
 |---|---|
 | `selection.json` | tohum (20261116), yöntem cümlesi; `p18_documents` (5), `random_documents` (20), `development_documents` (27); her belgede `document_id`, `active_ingredient`, `text_path` |
-| `human_gold_25.template.json` | belge bazlı (K116): `meta` + `documents` (anahtar = belge kimliği, 25 anahtar, sıra: önce 5 P18, sonra 20 rastgele; değer = `KubRule`). 2026-11-17'den beri ajan ön-dolumu taşır (K139-K141); yazar onaylayınca `human_gold_25.json` olur. Boş iskelet `gold_selection` ile yeniden üretilir |
-| `human_gold_25.template.notes.json` | ön-dolumun belirsizlik ve null gerekçesi notları; `{"<document_id>": [{field, rule_no, note}]}` (`kub_extract.md` §6 biçimi) |
+| `human_gold_25.template.json` | boş iskelet (K116): `meta` + `documents` (anahtar = belge kimliği, 25 anahtar, sıra: önce 5 P18, sonra 20 rastgele; değer = `KubRule`); `gold_selection` ile yeniden üretilir |
+| `human_gold_25.json` | **onaylı altın** (aynı biçim, dolu); okuma kuralları D1-D21 (`kub_extract.md`, K140-K143, K146) |
+| `human_gold_25.notes.json` | belirsizlik ve **null gerekçesi** notları (K144); `{"<document_id>": [{field, rule_no, note}]}` (`kub_extract.md` §6) |
+| `p18_comparison.md` | P18 ikinci okumasıyla böbrek alanı uyumu (bilgi amaçlı, K145): `uv run python -m rxlab.parsers.gold_compare` |
 
 Üretim: `uv run python -m rxlab.parsers.gold_selection` (aynı çıktıyı verir).
 
@@ -29,7 +31,7 @@ Bu klasör yalnız **seçimi ve boş şablonu** içerir. Hiçbir KÜB değeri bu
 
 ## Gerekçeli `null`
 
-Şemada gerekçe alanı yok. Öneri (yazarın onayına kalır): `data/gold/null_reasons.json`, `{"<document_id>": {"<alan>": "<neden>"}}` biçiminde (etken değil belge kimliği); gerekçesiz `null` kabul edilmez. Onaylanmazsa alternatif: bu README'de tablo.
+Şemada gerekçe alanı yok. K144: gerekçeler `human_gold_25.notes.json`'dadır (ayrı `null_reasons.json` yok); `normal_max_mg_per_day` ya da `pregnancy` null, ya da `bands` boşsa o alanda not bulunur. Gerekçesiz `null` kabul edilmez.
 
 ## Doğrulama
 
@@ -37,4 +39,4 @@ Bu klasör yalnız **seçimi ve boş şablonu** içerir. Hiçbir KÜB değeri bu
 uv run python -m rxlab.parsers.gold_selection validate data/gold/human_gold_25.json
 ```
 
-`meta` → `TableMeta`, her belge → `KubRule`, anahtar kümesi `selection.json`'daki 25 kimlikle birebir; ilk hatada belge kimliğiyle hata verir (çıkış kodu 0 ise uygundur). Doldurulan dosya `human_gold_25.json` adıyla kaydedilir; yazarın elle doldurduğu not edilir (R9).
+`meta` → `TableMeta`, her belge → `KubRule`, anahtar kümesi `selection.json`'daki 25 kimlikle birebir; ilk hatada belge kimliğiyle hata verir (çıkış kodu 0 ise uygundur). Onaylı dosya `human_gold_25.json`'dır; doldurma yolu (ajan ön-dolumu + yazar onayı) `meta.source`'ta ve K139/K148'de kayıtlıdır (R9).

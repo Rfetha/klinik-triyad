@@ -30,3 +30,5 @@ Kaynak: tez §8 (R1-R4, R7-R19 ve kontrol noktaları tablosu). Kontrol noktası 
 | 2027-10 | Damıtılmış öğrenci ile TABAN farkı | 3.3, 3.4, 3.8 | Negatif sonuç da RS1'in cevabıdır; Yayın 2 buna göre kurulur |
 
 ---
+
+**Güncel (2026-11-17):** 2027-01 kontrol noktasının girdisi hazır: İnsan Altın Standardı Tablosu `data/gold/human_gold_25.json` (Kart 1.6 `[DONE]`; ajan ön-dolumu + yazar onayı, K139, K148). R9 notu: değerler LLM ön-dolumudur, yazar kural düzeyinde onayladı (K146-K149) ve kalan maddeler ajan kararıyla kapandı; K14 raporu bunu sınır olarak yazar. Ölçüm (9.7) taslak/kılavuz kararından sonra.

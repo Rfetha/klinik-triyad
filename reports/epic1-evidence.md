@@ -185,6 +185,18 @@ Faz 5 (goal `faz5-c`, 2026-11-16). Her adım TDD uygulayıcı + bağımsız ince
 - Testler: `tests/parsers/test_gold_selection.py` 12 geçti (koordinatör yeniden koştu); ruff temiz. Commit `9052b1f`, `762bea2`; bağımsız inceleme onaylı (0 kritik, 0 önemli).
 - Değerleri yazar doldurur (1.6.b-f açık).
 
+### §1.6.b-f ve DoD (2026-11-17, goal `gold-1.6`)
+
+- Altın: `data/gold/human_gold_25.json`, notlar `data/gold/human_gold_25.notes.json` (211); commit `ab0bc7f`. Şablon boş iskelete döndü.
+- Şema: `uv run python -m rxlab.parsers.gold_selection validate data/gold/human_gold_25.json` → çıkış 0 (25/25 `KubRule`, `TableMeta`, anahtar kümesi `selection.json` ile birebir).
+- Kaynak %100: 25 belgede `kub_evidence_check.check_evidence` → 498 dolu alan, hata 0 (`.is-gunlugu/altin/evidence_all.py`).
+- Gerekçeli null (K144): `normal_max`/`pregnancy` null ya da `bands` boşsa ilgili alanda not var; eksik 0.
+- 1.6.b (K143, D17): `kub_extract.md` §5 KDIGO eşlemesi; bant eklenen 5 belge (emicizumab, pembrolizumab, vilazodon, filgrastim, venlafaksin). Tür sınırı: emicizumab ve pembrolizumab LIMITED_DATA + NO_ISSUE bantlı, risdiplam ve etanersept bantsız → 4 belge tek sınıfa düşmüyor (P18 kural 1 iki belgede açık).
+- 1.6.f: `parsers/gold_compare.py` (`1fe8cfc`, 16 test, bağımsız inceleme bulguları uygulandı) → `data/gold/p18_comparison.md`. Uyum (bilgi, doğruluk değil, R9): kontr eşit 2 / karşılaştırılamaz 2; normal eşit 8 / farklı 6; birim eşit 14 / farklı 4.
+- DoD K139 (R9 sapması): opus ön-dolum, üç sonnet incelemesi, yazar onayı: 4 kural + 17 seçim + 3 netleştirme sorusu (K146, K147, K149); kalan 90 madde opus ajan kararı (73 ONAY, 15 DÜZELT, 2 UÇ → yazar, K148). Kayıt `.is-gunlugu/altin/onay_noktalari.md`, `onay_kararlari.md` (git dışı).
+- Körlük (K24): `rules/kub/taslak/` hiçbir turda açılmadı.
+- Testler: `uv run pytest tests/parsers` 760 geçti; ruff temiz.
+
 ## Kart 1.7
 
 ### Kart 1.7 geçmiş
