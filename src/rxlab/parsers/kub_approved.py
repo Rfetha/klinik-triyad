@@ -1,0 +1,112 @@
+"""Kart 1.7.g (K153): kapsamdaki etkenlerin onaylı KÜB kuralını `rules/kub/onayli/`'ya yazar.
+
+Kaynak: ön-dolum belgesi (`on_dolum/_packets.json`'da varsa), yoksa altın belge; ikisi de yoksa hata.
+Kaynak dosyalar yalnız okunur. Kullanım: `python -m rxlab.parsers.kub_approved build [--out-dir D]`.
+"""
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+from rxlab.contracts.kub import KubRule
+from rxlab.text import normalize_name
+
+ROOT = Path(__file__).resolve().parents[3]
+SCOPE = ROOT / "rules/kub/scope_k153.json"
+PRIMARY = ROOT / "rules/kub/primary.json"
+ON_DOLUM = ROOT / "rules/kub/on_dolum"
+GOLD = ROOT / "data/gold/human_gold_25.json"
+OUT_DIR = ROOT / "rules/kub/onayli"
+
+
+def _load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _hash(document_id: str) -> str:
+    return document_id.rsplit("_", 1)[-1]
+
+
+def select_sources(
+    scope, primary, on_dolum_dir: Path, gold
+) -> dict[str, tuple[str, str]]:
+    """etken → (kaynak, document_id); kaynak 'on_dolum' ya da 'gold'. Bulunamayan etkende ValueError."""
+    root_doc = {r["root"]: r["doc_id"] for r in primary["roots"]}
+    packets = {
+        _hash(p["document_id"]): p["document_id"]
+        for p in _load(on_dolum_dir / "_packets.json")
+    }
+    golds = {_hash(k): k for k in gold["documents"]}
+    chosen, missing = {}, []
+    for item in scope["items"]:
+        etken = item["etken"]
+        doc_id = root_doc.get(etken)
+        if doc_id in packets:
+            chosen[etken] = ("on_dolum", packets[doc_id])
+        elif doc_id in golds:
+            chosen[etken] = ("gold", golds[doc_id])
+        else:
+            missing.append(f"{etken} (doc_id={doc_id})")
+    if missing:
+        raise ValueError("kaynak bulunamadı: " + ", ".join(missing))
+    return chosen
+
+
+def build(
+    out_dir: Path,
+    scope_path=SCOPE,
+    primary_path=PRIMARY,
+    on_dolum_dir=ON_DOLUM,
+    gold_path=GOLD,
+):
+    """out_dir'i yeniden üretir; her kural KubRule'dan geçer. Döner: (etken → kaynak, active_ingredient farkları)."""
+    gold = _load(gold_path)
+    sources = select_sources(_load(scope_path), _load(primary_path), on_dolum_dir, gold)
+    rules = {}
+    for etken, (kind, doc_id) in sources.items():
+        raw = (
+            gold["documents"][doc_id]
+            if kind == "gold"
+            else _load(on_dolum_dir / f"{doc_id}.json")
+        )
+        KubRule.model_validate(raw)
+        rules[etken] = raw
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.json"):
+        old.unlink()
+    for etken, raw in rules.items():
+        slug = "_".join(normalize_name(etken).split())
+        (out_dir / f"{slug}.json").write_text(
+            json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
+    index = {e: {"source": k, "document_id": d} for e, (k, d) in sources.items()}
+    (out_dir / "_sources.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    diffs = {
+        e: raw["active_ingredient"]
+        for e, raw in rules.items()
+        if normalize_name(raw["active_ingredient"]) != normalize_name(e)
+    }
+    return index, diffs
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="kub_approved")
+    parser.add_argument("command", choices=["build"])
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    args = parser.parse_args(argv)
+    index, diffs = build(args.out_dir)
+    counts = Counter(v["source"] for v in index.values())
+    print(
+        f"kaynak: {dict(counts)}; dosya: {len(index)} (+ _sources.json) -> {args.out_dir}"
+    )
+    for etken, ai in diffs.items():
+        print(f"FARK active_ingredient: scope={etken!r} kaynak={ai!r}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
