@@ -1,11 +1,47 @@
 [
-  {"field": "bands", "rule_no": 1, "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda doz ayarlaması gerekmez.' derecesiz ifade; bant yazılmadı (§5 kapsam dışı)."},
-  {"field": "normal_max_mg_per_day", "rule_no": 9, "note": "Endikasyona göre farklı maksimum: şizofreni 'Günlük maksimum doz 30 mg'ı aşmamalıdır' (s.1-2), majör depresyon ekleme 'Maksimum günlük doz 15 mg'ı aşmamalıdır' (s.2), otistik irritabilite 'maksimum doz günde bir kere 15 mg' (s.2), Tourette 5-20 mg/gün (s.2-3); null bırakıldı."},
-  {"field": "interactions[3]", "rule_no": 0, "note": "Aynı sınıfın yazım varyantları: başlık 'Kinidin ve diğer güçlü CYP2D6 inhibitörleri' (s.8, ilk geçen) yazıldı; metindeki 'kuvvetli CYP2D6 (kinidin) inhibitörleri' ve 'kuvvetli CYP2D6 inhibitörü (kinidin)' bu partnere bağlandı (K146 D18)."},
-  {"field": "interactions", "rule_no": 0, "note": "s.8 'Zayıf CYP3A4 (ör., diltiazem ya da essitalopram) ya da CYP2D6 inhibitörleri ... bir miktar artış görülmesi beklenebilir': diltiazem ve essitalopram WARN yazıldı; sınıf satırları ('zayıf CYP3A4 inhibitörleri', 'zayıf CYP2D6 inhibitörleri') parantezle bölündüğü için metinde aynen geçen ad yok, kurulmadı. Yazar karar versin."},
-  {"field": "interactions", "rule_no": 0, "note": "Karbamazepin ve kuvvetli CYP3A4 indükleyicileri için metin doz artırımı ('iki katına çıkartılmalıdır', 'benzer doz artırılması') söylüyor; 'doz ayarı' → DOSE_LIMIT eşlemesiyle DOSE_LIMIT yazıldı. St. John's Wort bitkisel ürün, yazılmadı (K35)."},
-  {"field": "interactions", "rule_no": 0, "note": "Serotonin sendromu pasajı (s.9) eylem fiili içermiyor, yalnız 'SSRI/SNRI gibi diğer serotonerjik ilaçlar veya aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar ile birlikte kullanılan vakalarda gözlenmektedir'; 'etkisi artabilir' türü olarak WARN yazıldı (serotonerjik ilaçlar, SSRI, SNRI, aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar)."},
-  {"field": "interactions", "rule_no": 0, "note": "Yazılmayanlar: famotidin ('klinik bağlantılı olduğu kabul edilmemektedir'), valproat/lityum ('doz ayarlamasına gerek yoktur'), lamotirijin, dekstrometorfan, varfarin, omeprazol (önemli etki yok); alkol (§4.5 s.7 ve s.9, tıbbi ürün değil)."},
-  {"field": "interactions", "rule_no": 0, "note": "§4.4'te hasta durumu cümlesi içinde geçen ilaçlar yazılmadı (K140-4, K141-10): 'Eş zamanlı olarak santral sinir sistemi depresanı kullanan hastalar ... dikkatli olunmalıdır' (uyku apnesi, s.7), 'antikolinerjik aktivitesi olan ilaçlarla birlikte alımı' (vücut sıcaklığı, s.6), 'antihipertansif ilaçlarla tedavi' (hipotansiyon risk durumu, s.6)."},
-  {"field": "interactions", "rule_no": 0, "note": "§4.2 s.3-4 CYP doz kuralları (çok sayıda CYP3A4+CYP2D6 inhibitöründe '%25'e kadar azaltılması göz önünde bulundurulmalıdır', CYP2D6 zayıf metabolizör + CYP3A4 inhibitörü '%25') §4.5 dışında; ayrı partner yazılmadı."}
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda doz ayarlaması gerekmez.' derecesiz ifade; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre farklı maksimum: şizofreni 'Günlük maksimum doz 30 mg'ı aşmamalıdır' (s.1-2), majör depresyon ekleme 'Maksimum günlük doz 15 mg'ı aşmamalıdır' (s.2), otistik irritabilite 'maksimum doz günde bir kere 15 mg' (s.2), Tourette 5-20 mg/gün (s.2-3); null bırakıldı."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Aynı sınıfın yazım varyantları: başlık 'Kinidin ve diğer güçlü CYP2D6 inhibitörleri' (s.8, ilk geçen) yazıldı; metindeki 'kuvvetli CYP2D6 (kinidin) inhibitörleri' ve 'kuvvetli CYP2D6 inhibitörü (kinidin)' bu partnere bağlandı (K146 D18)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "s.8 'Zayıf CYP3A4 (ör., diltiazem ya da essitalopram) ya da CYP2D6 inhibitörleri ... bir miktar artış görülmesi beklenebilir': diltiazem ve essitalopram WARN yazıldı; sınıf satırları ('zayıf CYP3A4 inhibitörleri', 'zayıf CYP2D6 inhibitörleri') parantezle bölündüğü için metinde aynen geçen ad yok, kurulmadı. Yazar karar versin."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Karbamazepin ve kuvvetli CYP3A4 indükleyicileri: doz artırımı ('iki katına çıkartılmalıdır', 'benzer doz artırılması') → DOSE_LIMIT (K155-1). St. John's Wort bitkisel ürün, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Serotonin sendromu pasajı (s.9) eylem fiili içermiyor, yalnız 'SSRI/SNRI gibi diğer serotonerjik ilaçlar veya aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar ile birlikte kullanılan vakalarda gözlenmektedir'; 'etkisi artabilir' türü olarak WARN yazıldı (serotonerjik ilaçlar, SSRI, SNRI, aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: famotidin ('klinik bağlantılı olduğu kabul edilmemektedir'), valproat/lityum ('doz ayarlamasına gerek yoktur'), lamotirijin, dekstrometorfan, varfarin, omeprazol (önemli etki yok); alkol (§4.5 s.7 ve s.9, tıbbi ürün değil)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4'te hasta durumu cümlesi içinde geçen ilaçlar yazılmadı (K140-4, K141-10): 'Eş zamanlı olarak santral sinir sistemi depresanı kullanan hastalar ... dikkatli olunmalıdır' (uyku apnesi, s.7), 'antikolinerjik aktivitesi olan ilaçlarla birlikte alımı' (vücut sıcaklığı, s.6), 'antihipertansif ilaçlarla tedavi' (hipotansiyon risk durumu, s.6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.2 s.3-4 CYP doz kuralları (çok sayıda CYP3A4+CYP2D6 inhibitöründe '%25'e kadar azaltılması göz önünde bulundurulmalıdır', CYP2D6 zayıf metabolizör + CYP3A4 inhibitörü '%25') §4.5 dışında; ayrı partner yazılmadı."
+  }
 ]

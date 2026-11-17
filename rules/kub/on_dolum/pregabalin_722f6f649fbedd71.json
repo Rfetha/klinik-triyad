@@ -20,12 +20,6 @@
       "upper": 60,
       "action": "DOSE_LIMIT",
       "max_mg_per_day": 300
-    },
-    {
-      "lower": 60,
-      "upper": null,
-      "action": "DOSE_LIMIT",
-      "max_mg_per_day": 600
     }
   ],
   "normal_max_mg_per_day": 600,
@@ -70,6 +64,11 @@
       "partner": "oksikodon",
       "action": "WARN",
       "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "hipoglisemik ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.3"
     }
   ],
   "source": "KÜB §4.2, s.3",
@@ -89,11 +88,6 @@
       "section": "4.2",
       "page": 3,
       "quote": "30-<60 75 300 BID veya TID"
-    },
-    "bands[3]": {
-      "section": "4.2",
-      "page": 3,
-      "quote": "60 150 600 BID veya TID"
     },
     "measure": {
       "section": "4.2",
@@ -149,6 +143,11 @@
       "section": "4.5",
       "page": 7,
       "quote": "Pregabalin, kognitif ve gros motor fonksiyonlarda oksikodonun yol açtığı bozukluğa katkı sağlar gibi görünmektedir."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Şimdiye kadarki klinik deneyimlere göre, pregabalin tedavisi nedeniyle kilo artışı görülen diyabet hastalarında, hipoglisemik ilaçların dozu tekrar gözden geçirilmelidir."
     }
   }
 }

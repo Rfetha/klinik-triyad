@@ -1,13 +1,57 @@
 [
-  {"field": "bands[0]", "rule_no": 0, "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda PROBLOK için doz ayarlaması gerekli değildir' derecesiz (bant olmaz). §4.4 s.3 'İleri derecede böbrek yetmezliğinde ... dikkatli olunmalıdır' sözel derece 'ileri' → KDIGO [null,30) WARN; ölçü adı geçmediği için measure GFR. İki ifade çelişki sayılmadı (derecesiz NO_ISSUE ile derecelendirilmiş WARN); yazar §4.4 cümlesinin böbrek dozu kuralı sayılıp sayılmayacağını onaylamalı."},
-  {"field": "normal_max_mg_per_day", "rule_no": 9, "note": "Endikasyona göre farklı: hipertansiyon 100-200 mg, anjina 400 mg'a kadar, taşiaritmi 300 mg'a kadar, MI idame 200 mg, hipertiroidizm 400 mg'a kadar, palpitasyon/migren 200 mg. null bırakıldı."},
-  {"field": "interactions[1]", "rule_no": 0, "note": "§4.4 'verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır' yola bağlı (i.v.) koşulsuz yasak → CONTRAINDICATED; sınıf ve verapamil ayrı partner (K140-3). §4.5 s.4'te verapamil 'aşağıdaki kombinasyonlardan kaçınılmalıdır' altında (WARN); ağır olan tutuldu. Oral birliktelik için alternatif WARN."},
-  {"field": "interactions[3]", "rule_no": 6, "note": "§4.4 astım/KOAH bağlamında 'Beta 2 stimulanlarının dozunun arttırılması gerekebilir': partnerin dozu, koşullu ifade; DOSE_LIMIT yazıldı (alternatif: hasta durumu cümlesi sayıp yazmamak ya da WARN)."},
-  {"field": "interactions[15]", "rule_no": 6, "note": "§4.5 s.5 başlık 'Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir:' altındaki maddeler (amiodaron, sınıf I antiaritmikler, NSAİİ, dijital glikozidler, difenhidramin, diltiazem, epinefrin, fenilpropanolamin, kinidin, klonidin, rifampisin) başlıktaki 'doz ayarı' ile DOSE_LIMIT yazıldı; başlık alıntısı yalnız amiodaron alıntısında geçiyor, diğer maddelerin alıntısı kendi satırıdır (tek başına WARN destekler). 'gerekebilir' koşullu; alternatif hepsi WARN."},
-  {"field": "interactions[16]", "rule_no": 10, "note": "Sınıf I antiaritmikler: 'Bu kombinasyon ayrıca hasta sinüs sendromunda ve atriyoventriküler ileti bozukluğunda kullanılmamalıdır' hasta durumuna bağlı koşullu yasak; ağır eylem CONTRAINDICATED yazıldı (alternatif: başlıktan DOSE_LIMIT). Disopiramid etkileşimin belgelendiği çalışma ilacı olarak aynı eylemle eklendi."},
-  {"field": "interactions[11]", "rule_no": 0, "note": "Propafenon §4.5 s.4'te 'kaçınılmalıdır' (WARN) başlığı altında da var; CYP2D6 örneği olarak 'doz azaltılmalıdır' (DOSE_LIMIT) ağır olduğu için tutuldu. Kinidin (s.6) ve difenhidramin (s.5) kendi maddelerinde de geçiyor; CYP2D6 alıntısı tutuldu."},
-  {"field": "interactions[13]", "rule_no": 0, "note": "'Barbiturik asit türevleri: Barbitüratlar' aynı sınıfın iki adı; ilk geçen yazıldı (K146 D18), 'Barbitüratlar' yazılmadı. NSAİİ sınıfında 'NSAID-antiflojistik ilaçlar' yazımı da aynı nedenle yazılmadı. Sulindak ('muhtemelen görülmez') ve diklofenak ('negatif etkileşim çalışması') yazılmadı."},
-  {"field": "interactions[20]", "rule_no": 0, "note": "§4.4 s.3 'dijital preparatları ile kombine tedavide dikkatli olunmalıdır' (WARN) ile §4.5 s.5 'dijital glikozidler' (başlık nedeniyle DOSE_LIMIT) farklı sözcüklerle aynı sınıf olabilir; iki ayrı partner bırakıldı. Tek partnere indirilirse ağır olan dijital glikozidler/DOSE_LIMIT kalır."},
-  {"field": "interactions", "rule_no": 0, "note": "Yazılmayanlar: §4.4 'Feokromositoma hastasına PROBLOK verildiğinde, bir alfa blokör ile tedavi önerilmelidir' (eş tedavi önerisi); §4.4 'Normal dozda adrenalin tedavisi her zaman beklenen terapötik etkiyi doğurmaz' (anafilaksi; epinefrin §4.5'te zaten partner); §4.5 verapamil maddesindeki atenolol, propranolol, pindolol (beta blokör örnekleri, partner değil)."},
-  {"field": "lab", "rule_no": 0, "note": "§4.3 akut MI'da 'kalp hızı < 45 atım/dk, P-Q aralığı > 0.24 saniye veya sistolik kan basıncı < 100 mmHg' eşikleri Özarda kodu değil; lab yazılmadı."}
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda PROBLOK için doz ayarlaması gerekli değildir' derecesiz (bant olmaz). §4.4 s.3 'İleri derecede böbrek yetmezliğinde ... dikkatli olunmalıdır' sözel derece 'ileri' → KDIGO [null,30) WARN; ölçü adı geçmediği için measure GFR. İki ifade çelişki sayılmadı (derecesiz NO_ISSUE ile derecelendirilmiş WARN); yazar §4.4 cümlesinin böbrek dozu kuralı sayılıp sayılmayacağını onaylamalı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre farklı: hipertansiyon 100-200 mg, anjina 400 mg'a kadar, taşiaritmi 300 mg'a kadar, MI idame 200 mg, hipertiroidizm 400 mg'a kadar, palpitasyon/migren 200 mg. null bırakıldı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 'verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır' yola bağlı (i.v.) koşulsuz yasak → CONTRAINDICATED; sınıf ve verapamil ayrı partner (K140-3). §4.5 s.4'te verapamil 'aşağıdaki kombinasyonlardan kaçınılmalıdır' altında (WARN); ağır olan tutuldu. Oral birliktelik için alternatif WARN."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 astım/KOAH bağlamında 'Beta 2 stimulanlarının dozunun arttırılması gerekebilir' → DOSE_LIMIT (K155-1). Hasta durumu cümlesi sayılıp yazılmaması yazarın kararına kalır."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 başlık 'Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir:' kapsamı §4.5 sonuna kadar (sonraki başlık yok, K155-2). Kendi eylem fiili olmayan maddeler başlıktan DOSE_LIMIT aldı: amiodaron, NSAİİ, indometasin, dijital glikozidler, difenhidramin, diltiazem, epinefrin, epinefrin içeren lokal anestezikler, fenilpropanolamin, kinidin, rifampisin, inhalasyon anestezikleri, simetidin, hidralazin. Kendi fiili olanlar: sınıf I antiaritmikler/disopiramid 'kullanılmamalıdır' (CONTRAINDICATED), beta-blokör ilaçları ve MAO inhibitörü 'izlenmelidir' (WARN), oral antidiyabetikler 'ayarlanması gerekebilir' (DOSE_LIMIT). Klonidin maddesindeki 'beta-blokör tedavisine klonidinden günler önce son verilmelidir' K131 tablosunda eşlenen bir eylem değil; başlıktan DOSE_LIMIT tutuldu (alternatif WARN). 'kaçınılmalıdır' başlığı (s.4) barbiturik asit türevleri, pentobarbital, propafenon, verapamil maddelerini kapsar (fiilsiz → WARN; propafenon ve verapamil için daha ağır satır tutuldu)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 10,
+    "note": "Sınıf I antiaritmikler: 'Bu kombinasyon ayrıca hasta sinüs sendromunda ve atriyoventriküler ileti bozukluğunda kullanılmamalıdır' hasta durumuna bağlı koşullu yasak; ağır eylem CONTRAINDICATED yazıldı (alternatif: başlıktan DOSE_LIMIT). Disopiramid etkileşimin belgelendiği çalışma ilacı olarak aynı eylemle eklendi."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Propafenon §4.5 s.4'te 'kaçınılmalıdır' (WARN) başlığı altında da var; CYP2D6 örneği olarak 'doz azaltılmalıdır' (DOSE_LIMIT) ağır olduğu için tutuldu. Kinidin (s.6) ve difenhidramin (s.5) kendi maddelerinde de geçiyor; CYP2D6 alıntısı tutuldu."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "'Barbiturik asit türevleri: Barbitüratlar' aynı sınıfın iki adı; ilk geçen yazıldı (K146 D18), 'Barbitüratlar' yazılmadı. NSAİİ sınıfında 'NSAID-antiflojistik ilaçlar' yazımı da aynı nedenle yazılmadı. Sulindak ('muhtemelen görülmez') ve diklofenak ('negatif etkileşim çalışması') yazılmadı."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'dijital preparatları ile kombine tedavide dikkatli olunmalıdır' (WARN) ile §4.5 s.5 'dijital glikozidler' (başlık nedeniyle DOSE_LIMIT) farklı sözcüklerle aynı sınıf olabilir; iki ayrı partner bırakıldı. Tek partnere indirilirse ağır olan dijital glikozidler/DOSE_LIMIT kalır."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: §4.4 'Feokromositoma hastasına PROBLOK verildiğinde, bir alfa blokör ile tedavi önerilmelidir' (eş tedavi önerisi); §4.4 'Normal dozda adrenalin tedavisi her zaman beklenen terapötik etkiyi doğurmaz' (anafilaksi; epinefrin §4.5'te zaten partner); §4.5 verapamil maddesindeki atenolol, propranolol, pindolol (beta blokör örnekleri, partner değil)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.3 akut MI'da 'kalp hızı < 45 atım/dk, P-Q aralığı > 0.24 saniye veya sistolik kan basıncı < 100 mmHg' eşikleri Özarda kodu değil; lab yazılmadı."
+  }
 ]

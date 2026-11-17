@@ -1,9 +1,37 @@
 [
-  {"field": "bands", "rule_no": 1, "note": "§4.2 s.3 'Böbrek/Karaciğer yetmezliği: Bu hastalarda daha düşük bir başlangıç dozu (5 mg) düşünülmelidir.' derecesiz ve koşullu (düşünülmeli, başlangıç dozu); §4.4 s.7 'Böbrek hastalığı ... dikkatli kullanılmalıdır' derecesiz. Bant yazılmadı, measure null."},
-  {"field": "interactions[0]", "rule_no": 6, "note": "Karbamazepin: 'monitorizasyon tavsiye edilir ve eğer gerekirse olanzapin dozunda artış düşünülebilir' (s.8). İzleme → WARN; koşullu doz artışı DOSE_LIMIT sayılmadı. Sigara içme ilaç değil, yazılmadı."},
-  {"field": "interactions[1]", "rule_no": 6, "note": "CYP1A2 inhibitörü / fluvoksamin / siprofloksasin: 'daha düşük bir olanzapin başlangıç dozu düşünülmelidir' ve 'dozunun azaltılması düşünülmelidir' (s.8) koşullu azaltım; DOSE_LIMIT yazıldı (alternatif: WARN). Fluvoksaminde ayrıca Cmaks %54/%77, EAA %52/%108 artış bildirimi var."},
-  {"field": "interactions[5]", "rule_no": 0, "note": "Dopamin agonistleri §4.4 s.6'da da geçer ('olanzapin direkt ve indirekt dopamin agonistlerinin etkisini antagonize edebilir'); aynı eylem (WARN), tek partner olarak §4.5 satırı tutuldu. §4.4 s.4'teki 'dopamin agonistlerinin yol açtığı psikozun tedavisinde ... önerilmemektedir' hasta durumu cümlesi sayıldı."},
-  {"field": "interactions[9]", "rule_no": 0, "note": "§4.4 'diğer santral etkili ilaçlar' ile §4.5 'santral sinir sistemi depresyonuna neden olan ilaçlar' farklı ifadeli iki sınıf olarak ayrı yazıldı; D18 yazım varyantı sayılırsa ilk geçen (§4.4 'santral etkili ilaçlar') kalır. Alkol ilaç değil, yazılmadı."},
-  {"field": "interactions", "rule_no": 0, "note": "Yazılmadı: §4.4 s.6 nötropeni risk listesi 'nötropeniye yol açtığı bilinen ilaçları kullanan hastalarda ... dikkatli olunmalıdır' ve s.5 'potansiyel olarak hepatotoksik ilaçlarla tedavi edilen hastalarda dikkatli olunmalı' hasta durumu/risk listesi sayıldı (K141-10); valproat ile nötropeni bildirimi eylemsiz, §4.5 valproat doz ayarı gerekmez der. Fluoksetin, antiasit, simetidin, lityum, biperiden, trisiklik, varfarin, teofilin, diazepam: etkileşim yok / anlamlı etki yok."},
-  {"field": "kub_date", "rule_no": 0, "note": "§10 KÜB yenilenme tarihi '-'; null. İlk ruhsat tarihi 05.04.2010 kullanılmadı."}
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek/Karaciğer yetmezliği: Bu hastalarda daha düşük bir başlangıç dozu (5 mg) düşünülmelidir.' derecesiz ve koşullu (düşünülmeli, başlangıç dozu); §4.4 s.7 'Böbrek hastalığı ... dikkatli kullanılmalıdır' derecesiz. Bant yazılmadı, measure null."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Karbamazepin: 'monitorizasyon tavsiye edilir ve eğer gerekirse olanzapin dozunda artış düşünülebilir' (s.8) → K155-1 gereği DOSE_LIMIT. Sigara içme ilaç değil, yazılmadı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "CYP1A2 inhibitörü / fluvoksamin / siprofloksasin: 'daha düşük bir olanzapin başlangıç dozu düşünülmelidir' ve 'dozunun azaltılması düşünülmelidir' (s.8) → K155-1 gereği DOSE_LIMIT. Fluvoksaminde ayrıca Cmaks %54/%77, EAA %52/%108 artış bildirimi var."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Dopamin agonistleri §4.4 s.6'da da geçer ('olanzapin direkt ve indirekt dopamin agonistlerinin etkisini antagonize edebilir'); aynı eylem (WARN), tek partner olarak §4.5 satırı tutuldu. §4.4 s.4'teki 'dopamin agonistlerinin yol açtığı psikozun tedavisinde ... önerilmemektedir' hasta durumu cümlesi sayıldı."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "§4.4 'diğer santral etkili ilaçlar' ile §4.5 'santral sinir sistemi depresyonuna neden olan ilaçlar' farklı ifadeli iki sınıf olarak ayrı yazıldı; D18 yazım varyantı sayılırsa ilk geçen (§4.4 'santral etkili ilaçlar') kalır. Alkol ilaç değil, yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.6 nötropeni risk listesi 'nötropeniye yol açtığı bilinen ilaçları kullanan hastalarda ... dikkatli olunmalıdır' ve s.5 'potansiyel olarak hepatotoksik ilaçlarla tedavi edilen hastalarda dikkatli olunmalı' hasta durumu/risk listesi sayıldı (K141-10); valproat ile nötropeni bildirimi eylemsiz, §4.5 valproat doz ayarı gerekmez der. Fluoksetin, antiasit, simetidin, lityum, biperiden, trisiklik, varfarin, teofilin, diazepam: etkileşim yok / anlamlı etki yok."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "§10 KÜB yenilenme tarihi '-'; null. İlk ruhsat tarihi 05.04.2010 kullanılmadı."
+  }
 ]

@@ -1,8 +1,32 @@
 [
-  {"field": "bands[1]", "rule_no": 7, "note": "CrCl 30-49: 'günlük doz 10 mg olmalıdır. Tedavinin en az 7 günü boyunca iyi tolere edilirse, standart titrasyon programı uygulanmak koşuluyla, günlük doz, 20 mg düzeyine arttırılabilir.' Başlangıç dozu 10 mg yazıldı; titre edilmiş üst değer 20 mg (alternatif: 20 → normal maksimumla aynı)."},
-  {"field": "bands", "rule_no": 5, "note": "KÜB 5 mL/dk altını ve 80 mL/dk üstünü sayısal olarak tanımlamıyor; ağır bant alt sınırı 5 (belgedeki '5-29') olarak bırakıldı, <5 için bant yok."},
-  {"field": "interactions[9]", "rule_no": 6, "note": "Antispazmodik ajanlar, dantrolen, baklofen: 'doz ayarlaması gerektirebilir' (koşullu). Tablo 'doz ayarı' → DOSE_LIMIT ile yazıldı; alternatif WARN. Aynı karar interactions[9]-[11] için."},
-  {"field": "interactions", "rule_no": 0, "note": "Fenitoin: 'kombine kullanımının olası riskine ilişkin yayınlanmış bir tane vaka raporu bulunmaktadır' (s.3): eylem ve PK değişikliği yok; yazılmadı (alternatif WARN)."},
-  {"field": "interactions[1]", "rule_no": 0, "note": "Amantadin §4.4 s.2'de de 'kaçınılmalıdır' ile geçiyor; aynı eylem, §4.5 alıntısı tutuldu. Ketamin ve dekstrometorfan §4.5'te 'Aynı yaklaşım ... geçerli olabilir' diye geçiyor; eylem fiili §4.4'te olduğu için §4.4 alıntısı tutuldu. NMDA sınıfının §4.5 yazımları ('NMDA antagonistleri', 'NMDA -antagonistleri') belgede ilk geçen §4.4 yazımına bağlandı."},
-  {"field": "interactions", "rule_no": 0, "note": "§4.4 'alkalizan mide tamponlarının çok miktarda alınması' idrar pH'sını yükselten risk faktörü olarak geçiyor ('dikkatli izlenmesi gerekebilir'); risk faktörü listesi sayıldı, yazılmadı (K141-10). Gliburid/metformin, donepezil, galantamin: 'anlamlı etkileşim gözlenmemiştir', yazılmadı."}
+  {
+    "field": "bands[1]",
+    "rule_no": 7,
+    "note": "CrCl 30-49: 'günlük doz 10 mg olmalıdır. Tedavinin en az 7 günü boyunca iyi tolere edilirse, standart titrasyon programı uygulanmak koşuluyla, günlük doz, 20 mg düzeyine arttırılabilir.' Başlangıç dozu 10 mg yazıldı; titre edilmiş üst değer 20 mg (alternatif: 20 → normal maksimumla aynı)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "KÜB 5 mL/dk altını ve 80 mL/dk üstünü sayısal olarak tanımlamıyor; ağır bant alt sınırı 5 (belgedeki '5-29') olarak bırakıldı, <5 için bant yok."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Antispazmodik ajanlar, dantrolen, baklofen: 'doz ayarlaması gerektirebilir' → DOSE_LIMIT (K155-1); interactions[9]-[11]."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Fenitoin: 'kombine kullanımının olası riskine ilişkin yayınlanmış bir tane vaka raporu bulunmaktadır' (s.3): eylem ve PK değişikliği yok; yazılmadı (alternatif WARN)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Amantadin §4.4 s.2'de de 'kaçınılmalıdır' ile geçiyor; aynı eylem, §4.5 alıntısı tutuldu. Ketamin ve dekstrometorfan §4.5'te 'Aynı yaklaşım ... geçerli olabilir' diye geçiyor; eylem fiili §4.4'te olduğu için §4.4 alıntısı tutuldu. NMDA sınıfının §4.5 yazımları ('NMDA antagonistleri', 'NMDA -antagonistleri') belgede ilk geçen §4.4 yazımına bağlandı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 'alkalizan mide tamponlarının çok miktarda alınması' idrar pH'sını yükselten risk faktörü olarak geçiyor ('dikkatli izlenmesi gerekebilir'); risk faktörü listesi sayıldı, yazılmadı (K141-10). Gliburid/metformin, donepezil, galantamin: 'anlamlı etkileşim gözlenmemiştir', yazılmadı."
+  }
 ]

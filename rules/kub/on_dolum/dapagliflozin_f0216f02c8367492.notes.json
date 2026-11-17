@@ -1,7 +1,27 @@
 [
-  {"field": "bands", "rule_no": 0, "note": "s.2 §4.2 ve s.2 §4.4: 'GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez' / Tablo 1 'eGFR <25 Tedavi başlanması önerilmez'. Başlangıç eşiği olduğu için bant yazılmadı (K142-15); yazar isterse [null, 26) WARN bandı eklenebilir."},
-  {"field": "bands[0]", "rule_no": 5, "note": "Tablo 1 '25<eGFR <45' tamsayı GFR'de '>25' olarak lower=26 yazıldı (K140-7). Satır 10 mg (normal doz) verir ve s.2 'Böbrek fonksiyonuna göre herhangi bir doz ayarlaması yapılması gerekli değildir' der; NO_ISSUE. Aynı aralıkta glikoz düşürücü etkililiğin azaldığı ve GFR<45'te ek glikoz düşürücü tedavi düşünülmesi gerektiği yazılı (etkililik gerekçesi, doz kuralı değil)."},
-  {"field": "pregnancy", "rule_no": 0, "note": "Trimestere göre: s.7 '2. ve 3. trimesterlerde kullanılması önerilmemektedir' -> WARN yazıldı. Aynı bölümde s.7 'Gebelik saptandığında dapagliflozin tedavisi durdurulmalıdır' cümlesi K131 tablosunda yok; CONTRAINDICATED mı okunmalı yazar karar verir."},
-  {"field": "interactions[3]", "rule_no": 6, "note": "İnsülin / insülin salgılatıcı / sülfonilüreler: §4.5 'daha düşük dozunun kullanılması gerekebilir', §4.2 'daha düşük bir dozu düşünülebilir' (koşullu azaltım, partnerin dozu). 'doz ayarı' olarak DOSE_LIMIT yazıldı; WARN alternatifi yazara."},
-  {"field": "interactions", "rule_no": 0, "note": "Rifampisin (EAA %22 düşüş) ve mefenamik asit (EAA %55 artış) için §4.5 'Herhangi bir doz ayarlaması önerilmemektedir'; simvastatin artışı 'klinikte anlamlı olduğu düşünülmemektedir'; diğer indükleyiciler 'klinik olarak anlamlı bir etki beklenmemektedir'. K142-14 gereği yazılmadı."}
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "s.2 §4.2 ve s.2 §4.4: 'GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez' / Tablo 1 'eGFR <25 Tedavi başlanması önerilmez'. Başlangıç eşiği olduğu için bant yazılmadı (K142-15); yazar isterse [null, 26) WARN bandı eklenebilir."
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "K155-3: Tablo 1 'eGFR ≥45' ve '25<eGFR <45' satırları olağan doz (günde bir kez 10 mg) veriyor; normal satır sayıldı, bant yazılmadı. s.2 'Böbrek fonksiyonuna göre herhangi bir doz ayarlaması yapılması gerekli değildir' derecesiz (bant olmaz). Bant kalmadığı için measure null. GFR<45'te glikoz düşürücü etkililiğin azalması etkililik gerekçesi."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Trimestere göre: s.7 '2. ve 3. trimesterlerde kullanılması önerilmemektedir' -> WARN yazıldı. Aynı bölümde s.7 'Gebelik saptandığında dapagliflozin tedavisi durdurulmalıdır' cümlesi K131 tablosunda yok; CONTRAINDICATED mı okunmalı yazar karar verir."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 6,
+    "note": "İnsülin / insülin salgılatıcı / sülfonilüreler: §4.5 'daha düşük dozunun kullanılması gerekebilir' -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Rifampisin (EAA %22 düşüş) ve mefenamik asit (EAA %55 artış) için §4.5 'Herhangi bir doz ayarlaması önerilmemektedir'; simvastatin artışı 'klinikte anlamlı olduğu düşünülmemektedir'; diğer indükleyiciler 'klinik olarak anlamlı bir etki beklenmemektedir'. K142-14 gereği yazılmadı."
+  }
 ]

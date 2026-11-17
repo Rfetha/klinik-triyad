@@ -3,8 +3,18 @@
   "kub_date": null,
   "measure": "GFR",
   "bands": [
-    {"lower": null, "upper": 30, "action": "WARN", "max_mg_per_day": null},
-    {"lower": 30, "upper": 90, "action": "WARN", "max_mg_per_day": null}
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
   ],
   "normal_max_mg_per_day": 150,
   "indication": [
@@ -19,85 +29,386 @@
   "condition": null,
   "lab": [],
   "pregnancy": "CONTRAINDICATED",
-  "hypersensitivity": ["diklofenak", "ibuprofen", "asetilsalisilik asit", "nonsteroidal antienflamatuvar ilaçlar"],
+  "hypersensitivity": [
+    "diklofenak",
+    "ibuprofen",
+    "asetilsalisilik asit",
+    "nonsteroidal antienflamatuvar ilaçlar"
+  ],
   "interactions": [
-    {"partner": "sistemik NSAİ ilaçlar", "action": "CONTRAINDICATED", "source": "KÜB §4.4, s.5"},
-    {"partner": "siklooksijenaz-2 selektif inhibitörleri", "action": "CONTRAINDICATED", "source": "KÜB §4.4, s.5"},
-    {"partner": "ülserasyon ya da kanama riskini arttırabilecek ilaçlar", "action": "WARN", "source": "KÜB §4.4, s.6"},
-    {"partner": "sistemik kortikosteroidler", "action": "WARN", "source": "KÜB §4.4, s.6"},
-    {"partner": "antikoagülanlar", "action": "WARN", "source": "KÜB §4.4, s.6"},
-    {"partner": "varfarin", "action": "WARN", "source": "KÜB §4.4, s.6"},
-    {"partner": "selektif serotonin geri alım inhibitörleri", "action": "WARN", "source": "KÜB §4.4, s.6"},
-    {"partner": "anti-trombosit ajanlar", "action": "WARN", "source": "KÜB §4.4, s.6"},
-    {"partner": "asetilsalisilik asit", "action": "WARN", "source": "KÜB §4.4, s.6"},
-    {"partner": "böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler", "action": "WARN", "source": "KÜB §4.4, s.7"},
-    {"partner": "lityum", "action": "WARN", "source": "KÜB §4.5, s.12"},
-    {"partner": "digoksin", "action": "WARN", "source": "KÜB §4.5, s.12"},
-    {"partner": "diüretikler", "action": "WARN", "source": "KÜB §4.5, s.12"},
-    {"partner": "antihipertansif ajanlar", "action": "WARN", "source": "KÜB §4.5, s.12"},
-    {"partner": "beta-blokörler", "action": "WARN", "source": "KÜB §4.5, s.12"},
-    {"partner": "anjiyotensin dönüştürücü enzim (ADE) inhibitörleri", "action": "WARN", "source": "KÜB §4.5, s.12"},
-    {"partner": "potasyum tutucu diüretikler", "action": "WARN", "source": "KÜB §4.5, s.13"},
-    {"partner": "siklosporin", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.14"},
-    {"partner": "takrolimus", "action": "WARN", "source": "KÜB §4.5, s.13"},
-    {"partner": "trimetoprim", "action": "WARN", "source": "KÜB §4.5, s.13"},
-    {"partner": "furosemid", "action": "WARN", "source": "KÜB §4.5, s.13"},
-    {"partner": "tiyazidler", "action": "WARN", "source": "KÜB §4.5, s.13"},
-    {"partner": "antidiyabetik ilaçlar", "action": "WARN", "source": "KÜB §4.5, s.14"},
-    {"partner": "metotreksat", "action": "WARN", "source": "KÜB §4.5, s.14"},
-    {"partner": "kinolon grubu antibiyotikler", "action": "WARN", "source": "KÜB §4.5, s.14"},
-    {"partner": "fenitoin", "action": "WARN", "source": "KÜB §4.5, s.15"},
-    {"partner": "kolestipol", "action": "WARN", "source": "KÜB §4.5, s.15"},
-    {"partner": "kolestiramin", "action": "WARN", "source": "KÜB §4.5, s.15"},
-    {"partner": "kardiyak glikozidler", "action": "WARN", "source": "KÜB §4.5, s.15"},
-    {"partner": "mifepriston", "action": "CONTRAINDICATED", "source": "KÜB §4.5, s.15"},
-    {"partner": "güçlü CYP2C9 inhibitörleri", "action": "WARN", "source": "KÜB §4.5, s.15"},
-    {"partner": "vorikonazol", "action": "WARN", "source": "KÜB §4.5, s.15"}
+    {
+      "partner": "sistemik NSAİ ilaçlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "siklooksijenaz-2 selektif inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "ülserasyon ya da kanama riskini arttırabilecek ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "sistemik kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "selektif serotonin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "anti-trombosit ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antihipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "beta-blokörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "anjiyotensin dönüştürücü enzim (ADE) inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "trimetoprim",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "furosemid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "tiyazidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "antidiyabetik ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "kinolon grubu antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "kolestipol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "kolestiramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "kardiyak glikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "mifepriston",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "güçlü CYP2C9 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    }
   ],
   "source": "KÜB §4.2, s.3",
   "conflicts": [],
   "field_sources": {
-    "measure": {"section": "4.2", "page": 3, "quote": "Hafif ila orta şiddette böbrek yetmezliği olan hastalara TURKTIPSAN DİKLOFENAK SODYUM uygulanırken dikkat edilmelidir"},
-    "bands[0]": {"section": "4.4", "page": 8, "quote": "ilerlemiş böbrek hastalığı olan hastalarda TURKTIPSAN DİKLOFENAK SODYUM tedavisi önerilmemektedir."},
-    "bands[1]": {"section": "4.2", "page": 3, "quote": "Hafif ila orta şiddette böbrek yetmezliği olan hastalara TURKTIPSAN DİKLOFENAK SODYUM uygulanırken dikkat edilmelidir"},
-    "normal_max_mg_per_day": {"section": "4.2", "page": 2, "quote": "Alternatif olarak, günde en fazla 150 mg vermek koşuluyla, günde 75 mg’lık 1 ampul, diklofenak’ın diğer formlarıyla (tablet, supozituvar) ile kombine edilebilir."},
-    "indication": {"section": "4.1", "page": 1, "quote": "Osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulgularının tedavisi ile akut gut artriti, akut kas-iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde endikedir."},
-    "pregnancy": {"section": "4.3", "page": 3, "quote": "Gebeliğin son trimesterinde (bkz. Bölüm 4.6),"},
-    "hypersensitivity[0]": {"section": "4.3", "page": 3, "quote": "Etkin maddeye, sodyum metabisülfit ya da yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılığı olan kişilerde,"},
-    "hypersensitivity[1]": {"section": "4.3", "page": 3, "quote": "Daha önceden diğer nonsteroidal antienflamatuvar (NSAİ) ilaçlar gibi, diklofenak da ibuprofen, asetilsalisilik asit veya diğer nonsteroidal antienflamatuvar ilaçlarla kullanımı ile astım, anjiyoödem, ürtiker veya akut rinit atakları tetiklenen hastalarda (bkz. Bölüm 4.4 ve 4.5) kontrendikedir."},
-    "hypersensitivity[2]": {"section": "4.3", "page": 3, "quote": "Daha önceden diğer nonsteroidal antienflamatuvar (NSAİ) ilaçlar gibi, diklofenak da ibuprofen, asetilsalisilik asit veya diğer nonsteroidal antienflamatuvar ilaçlarla kullanımı ile astım, anjiyoödem, ürtiker veya akut rinit atakları tetiklenen hastalarda (bkz. Bölüm 4.4 ve 4.5) kontrendikedir."},
-    "hypersensitivity[3]": {"section": "4.3", "page": 3, "quote": "Daha önceden diğer nonsteroidal antienflamatuvar (NSAİ) ilaçlar gibi, diklofenak da ibuprofen, asetilsalisilik asit veya diğer nonsteroidal antienflamatuvar ilaçlarla kullanımı ile astım, anjiyoödem, ürtiker veya akut rinit atakları tetiklenen hastalarda (bkz. Bölüm 4.4 ve 4.5) kontrendikedir."},
-    "interactions[0]": {"section": "4.4", "page": 5, "quote": "TURKTIPSAN DİKLOFENAK SODYUM siklooksijenaz-2 selektif inhibitörleri gibi sistemik NSAİ ilaçlarla eşzamanlı kullanılmamalıdır (bkz. Bölüm 4.5)."},
-    "interactions[1]": {"section": "4.4", "page": 5, "quote": "TURKTIPSAN DİKLOFENAK SODYUM siklooksijenaz-2 selektif inhibitörleri gibi sistemik NSAİ ilaçlarla eşzamanlı kullanılmamalıdır (bkz. Bölüm 4.5)."},
-    "interactions[2]": {"section": "4.4", "page": 6, "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"},
-    "interactions[3]": {"section": "4.4", "page": 6, "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"},
-    "interactions[4]": {"section": "4.4", "page": 6, "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"},
-    "interactions[5]": {"section": "4.4", "page": 6, "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"},
-    "interactions[6]": {"section": "4.4", "page": 6, "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"},
-    "interactions[7]": {"section": "4.4", "page": 6, "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"},
-    "interactions[8]": {"section": "4.4", "page": 6, "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"},
-    "interactions[9]": {"section": "4.4", "page": 7, "quote": "diüretikler ya da böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler ile birlikte tedavi edilen hastalarda ve herhangi bir nedenle (örneğin majör cerrahi öncesi ve sonrası) gelişebilen önemli ekstraselüler hacim eksikliği olan hastalarda özel bir dikkat gereklidir"},
-    "interactions[10]": {"section": "4.5", "page": 12, "quote": "Dolayısıyla, NSAİİ’ler ve lityum eş zamanlı olarak verildiğinde hasta lityum toksisitesi yönünden dikkatle izlenmelidir."},
-    "interactions[11]": {"section": "4.5", "page": 12, "quote": "Birlikte kullanıldığında diklofenak, digoksinin plazma konsantrasyonlarını yükseltebilir. Serum digoksin düzeyinin takibi önerilir."},
-    "interactions[12]": {"section": "4.5", "page": 12, "quote": "Bu nedenle, kombinasyon dikkatli uygulanmalıdır ve özellikle yaşlılarda olmak üzere hastaların kan basınçları periyodik olarak takip edilmelidir."},
-    "interactions[13]": {"section": "4.5", "page": 12, "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."},
-    "interactions[14]": {"section": "4.5", "page": 12, "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."},
-    "interactions[15]": {"section": "4.5", "page": 12, "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."},
-    "interactions[16]": {"section": "4.5", "page": 13, "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"},
-    "interactions[17]": {"section": "4.5", "page": 14, "quote": "Bu nedenle; siklosporin kullanan hastalarda verilecek doz, siklosporin kullanmayan hastalara verilen dozdan daha düşük olmalıdır."},
-    "interactions[18]": {"section": "4.5", "page": 13, "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"},
-    "interactions[19]": {"section": "4.5", "page": 13, "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"},
-    "interactions[20]": {"section": "4.5", "page": 13, "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, diklofenak kullanımının bazı hastalarda furosemid ve tiyazidlerin natriüretik etkisini azaltabildiğini göstermektedir."},
-    "interactions[21]": {"section": "4.5", "page": 13, "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, diklofenak kullanımının bazı hastalarda furosemid ve tiyazidlerin natriüretik etkisini azaltabildiğini göstermektedir."},
-    "interactions[22]": {"section": "4.5", "page": 14, "quote": "Ancak, çok ender olarak diklofenak ile tedavi sırasında antidiyabetik ilaçların dozunu ayarlamayı gerektirecek hipoglisemik ve hiperglisemik etkiler bildirilmiştir. Bu nedenle birlikte uygulanmaları sırasında önlem olarak kan glukozu düzeyinin takibi önerilir."},
-    "interactions[23]": {"section": "4.5", "page": 14, "quote": "NSAİİ’ler metotreksat ile eş zamanlı uygulanıyorsa dikkati olunmalıdır."},
-    "interactions[24]": {"section": "4.5", "page": 14, "quote": "Kinolon grubu antibiyotikler: Kinolonlar ve NSAİ ilaçlar arasındaki etkileşim nedeniyle konvülsiyonlar meydana gelebilir."},
-    "interactions[25]": {"section": "4.5", "page": 15, "quote": "Diklofenak ile eş zamanlı fenitoin kullanımında, fenitoine maruziyette artış beklendiğinden, fenitoin plazma konsantrasyonu takip edilmelidir."},
-    "interactions[26]": {"section": "4.5", "page": 15, "quote": "Dolayısıyla, diklofenak uygulamasının kolestipol/kolestiramin uygulamasından en az bir saat önce veya 4 ila 6 saat sonra gerçekleştirilmesi önerilmektedir."},
-    "interactions[27]": {"section": "4.5", "page": 15, "quote": "Dolayısıyla, diklofenak uygulamasının kolestipol/kolestiramin uygulamasından en az bir saat önce veya 4 ila 6 saat sonra gerçekleştirilmesi önerilmektedir."},
-    "interactions[28]": {"section": "4.5", "page": 15, "quote": "Hastalarda kardiyak glikozidler ve NSAİİ’lerin birlikte kullanımı kalp yetmezliğini şiddetlendirebilir, GFR’yi azaltabilir ve plazma glikozid düzeylerini artırabilir."},
-    "interactions[29]": {"section": "4.5", "page": 15, "quote": "NSAİ ilaçlar mifepristonun etkisini azalttığından, mifepriston kullanımından sonra 8-12 gün NSAİ ilaçlar kullanılmamalıdır."},
-    "interactions[30]": {"section": "4.5", "page": 15, "quote": "diklofenak güçlü CYP2C9 inhibitörleri (vorikonazol gibi) ile birlikte reçete edildiğinde dikkat edilmesi önerilir."},
-    "interactions[31]": {"section": "4.5", "page": 15, "quote": "diklofenak güçlü CYP2C9 inhibitörleri (vorikonazol gibi) ile birlikte reçete edildiğinde dikkat edilmesi önerilir."}
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Hafif ila orta şiddette böbrek yetmezliği olan hastalara TURKTIPSAN DİKLOFENAK SODYUM uygulanırken dikkat edilmelidir"
+    },
+    "bands[0]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "ilerlemiş böbrek hastalığı olan hastalarda TURKTIPSAN DİKLOFENAK SODYUM tedavisi önerilmemektedir."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Hafif ila orta şiddette böbrek yetmezliği olan hastalara TURKTIPSAN DİKLOFENAK SODYUM uygulanırken dikkat edilmelidir"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Alternatif olarak, günde en fazla 150 mg vermek koşuluyla, günde 75 mg’lık 1 ampul, diklofenak’ın diğer formlarıyla (tablet, supozituvar) ile kombine edilebilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulgularının tedavisi ile akut gut artriti, akut kas-iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Gebeliğin son trimesterinde (bkz. Bölüm 4.6),"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin maddeye, sodyum metabisülfit ya da yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılığı olan kişilerde,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Daha önceden diğer nonsteroidal antienflamatuvar (NSAİ) ilaçlar gibi, diklofenak da ibuprofen, asetilsalisilik asit veya diğer nonsteroidal antienflamatuvar ilaçlarla kullanımı ile astım, anjiyoödem, ürtiker veya akut rinit atakları tetiklenen hastalarda (bkz. Bölüm 4.4 ve 4.5) kontrendikedir."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Daha önceden diğer nonsteroidal antienflamatuvar (NSAİ) ilaçlar gibi, diklofenak da ibuprofen, asetilsalisilik asit veya diğer nonsteroidal antienflamatuvar ilaçlarla kullanımı ile astım, anjiyoödem, ürtiker veya akut rinit atakları tetiklenen hastalarda (bkz. Bölüm 4.4 ve 4.5) kontrendikedir."
+    },
+    "hypersensitivity[3]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Daha önceden diğer nonsteroidal antienflamatuvar (NSAİ) ilaçlar gibi, diklofenak da ibuprofen, asetilsalisilik asit veya diğer nonsteroidal antienflamatuvar ilaçlarla kullanımı ile astım, anjiyoödem, ürtiker veya akut rinit atakları tetiklenen hastalarda (bkz. Bölüm 4.4 ve 4.5) kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "TURKTIPSAN DİKLOFENAK SODYUM siklooksijenaz-2 selektif inhibitörleri gibi sistemik NSAİ ilaçlarla eşzamanlı kullanılmamalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "TURKTIPSAN DİKLOFENAK SODYUM siklooksijenaz-2 selektif inhibitörleri gibi sistemik NSAİ ilaçlarla eşzamanlı kullanılmamalıdır (bkz. Bölüm 4.5)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "diüretikler ya da böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler ile birlikte tedavi edilen hastalarda ve herhangi bir nedenle (örneğin majör cerrahi öncesi ve sonrası) gelişebilen önemli ekstraselüler hacim eksikliği olan hastalarda özel bir dikkat gereklidir"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Dolayısıyla, NSAİİ’ler ve lityum eş zamanlı olarak verildiğinde hasta lityum toksisitesi yönünden dikkatle izlenmelidir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Birlikte kullanıldığında diklofenak, digoksinin plazma konsantrasyonlarını yükseltebilir. Serum digoksin düzeyinin takibi önerilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Bu nedenle, kombinasyon dikkatli uygulanmalıdır ve özellikle yaşlılarda olmak üzere hastaların kan basınçları periyodik olarak takip edilmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Bu nedenle; siklosporin kullanan hastalarda verilecek doz, siklosporin kullanmayan hastalara verilen dozdan daha düşük olmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, diklofenak kullanımının bazı hastalarda furosemid ve tiyazidlerin natriüretik etkisini azaltabildiğini göstermektedir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, diklofenak kullanımının bazı hastalarda furosemid ve tiyazidlerin natriüretik etkisini azaltabildiğini göstermektedir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Ancak, çok ender olarak diklofenak ile tedavi sırasında antidiyabetik ilaçların dozunu ayarlamayı gerektirecek hipoglisemik ve hiperglisemik etkiler bildirilmiştir. Bu nedenle birlikte uygulanmaları sırasında önlem olarak kan glukozu düzeyinin takibi önerilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "NSAİİ’ler metotreksat ile eş zamanlı uygulanıyorsa dikkati olunmalıdır."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Kinolon grubu antibiyotikler: Kinolonlar ve NSAİ ilaçlar arasındaki etkileşim nedeniyle konvülsiyonlar meydana gelebilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Diklofenak ile eş zamanlı fenitoin kullanımında, fenitoine maruziyette artış beklendiğinden, fenitoin plazma konsantrasyonu takip edilmelidir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Dolayısıyla, diklofenak uygulamasının kolestipol/kolestiramin uygulamasından en az bir saat önce veya 4 ila 6 saat sonra gerçekleştirilmesi önerilmektedir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Dolayısıyla, diklofenak uygulamasının kolestipol/kolestiramin uygulamasından en az bir saat önce veya 4 ila 6 saat sonra gerçekleştirilmesi önerilmektedir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Hastalarda kardiyak glikozidler ve NSAİİ’lerin birlikte kullanımı kalp yetmezliğini şiddetlendirebilir, GFR’yi azaltabilir ve plazma glikozid düzeylerini artırabilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "NSAİ ilaçlar mifepristonun etkisini azalttığından, mifepriston kullanımından sonra 8-12 gün NSAİ ilaçlar kullanılmamalıdır."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "diklofenak güçlü CYP2C9 inhibitörleri (vorikonazol gibi) ile birlikte reçete edildiğinde dikkat edilmesi önerilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "diklofenak güçlü CYP2C9 inhibitörleri (vorikonazol gibi) ile birlikte reçete edildiğinde dikkat edilmesi önerilir."
+    }
   }
 }

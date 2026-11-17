@@ -13,35 +13,133 @@
   "condition": null,
   "lab": [],
   "pregnancy": "WARN",
-  "hypersensitivity": ["olanzapin"],
+  "hypersensitivity": [
+    "olanzapin"
+  ],
   "interactions": [
-    {"partner": "karbamazepin", "action": "WARN", "source": "KÜB §4.5, s.8"},
-    {"partner": "CYP1A2 inhibitörü", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.8"},
-    {"partner": "fluvoksamin", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.8"},
-    {"partner": "siprofloksasin", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.8"},
-    {"partner": "aktif kömür", "action": "WARN", "source": "KÜB §4.5, s.8"},
-    {"partner": "dopamin agonistleri", "action": "WARN", "source": "KÜB §4.5, s.8"},
-    {"partner": "santral sinir sistemi depresyonuna neden olan ilaçlar", "action": "WARN", "source": "KÜB §4.5, s.8"},
-    {"partner": "anti-Parkinson ilaçları", "action": "WARN", "source": "KÜB §4.5, s.8"},
-    {"partner": "QTc aralığını artırdığı bilinen ilaçlar", "action": "WARN", "source": "KÜB §4.5, s.9"},
-    {"partner": "santral etkili ilaçlar", "action": "WARN", "source": "KÜB §4.4, s.6"}
+    {
+      "partner": "karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "CYP1A2 inhibitörü",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fluvoksamin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "siprofloksasin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "aktif kömür",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "dopamin agonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "santral sinir sistemi depresyonuna neden olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "anti-Parkinson ilaçları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "QTc aralığını artırdığı bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "santral etkili ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    }
   ],
   "source": "KÜB §4.5, s.8",
   "conflicts": [],
   "field_sources": {
-    "normal_max_mg_per_day": {"section": "4.2", "page": 2, "quote": "günlük doz, kişisel klinik duruma bakılarak günde 5-20 mg arasında ayarlanabilir."},
-    "indication": {"section": "4.1", "page": 1, "quote": "Olanzapin, şizofreni grubu psikotik bozuklukların tedavisinde endikedir. Olanzapin, başlangıç tedavisine yanıt vermiş hastaların idame tedavisinde klinik düzelmenin sağlanmasında etkilidir. Bipolar bozuklukta olanzapin, orta derece ile ağır manik dönemlerin tedavisinde ve reküransların önlenmesinde endikedir."},
-    "pregnancy": {"section": "4.6", "page": 9, "quote": "OLAXİNN, gerekli olmadıkça (yalnızca fetüse olabilecek potansiyel riskine karşın potansiyel yararları düşünülerek) gebelik döneminde kullanılmamalıdır."},
-    "hypersensitivity[0]": {"section": "4.3", "page": 4, "quote": "Etkin madde veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda ve bilinen dar açılı glokom riski taşıdığı bilinen hastalarda kontrendikedir."},
-    "interactions[0]": {"section": "4.5", "page": 8, "quote": "Olanzapin metabolizması sigara içme ve karbamazepinle indüklenip olanzapin konsantrasyonlarında azalmaya yol açabilir. Olanzapin klerensinde yalnızca hafiften orta dereceye kadar artış gözlenmiştir. Klinik sonuçlar sınırlı olmakla birlikte monitorizasyon tavsiye edilir"},
-    "interactions[1]": {"section": "4.5", "page": 8, "quote": "Bir CYP1A2 inhibitörü ile tedavi başlatılmışsa, olanzapin dozunun azaltılması düşünülmelidir."},
-    "interactions[2]": {"section": "4.5", "page": 8, "quote": "Fluvoksamin veya siprofloksasin gibi herhangi bir CYP1A2 inhibitörü kullanımında daha düşük bir olanzapin başlangıç dozu düşünülmelidir."},
-    "interactions[3]": {"section": "4.5", "page": 8, "quote": "Fluvoksamin veya siprofloksasin gibi herhangi bir CYP1A2 inhibitörü kullanımında daha düşük bir olanzapin başlangıç dozu düşünülmelidir."},
-    "interactions[4]": {"section": "4.5", "page": 8, "quote": "Aktif kömür oral olanzapin biyoyararlanımını %50-60 azalttığı için, olanzapinden en az 2 saat önce veya sonra alınmalıdır."},
-    "interactions[5]": {"section": "4.5", "page": 8, "quote": "Olanzapin, dopamin agonistlerin direkt ve indirekt etkilerini antagonize edebilir."},
-    "interactions[6]": {"section": "4.5", "page": 8, "quote": "Alkol ve santral sinir sistemi depresyonuna neden olan ilaçları kullanan hastalarda dikkatli olunmalıdır."},
-    "interactions[7]": {"section": "4.5", "page": 8, "quote": "Olanzapinin Parkinson hastası ve demansı olan hastalarda anti-Parkinson ilaçları ile birlikte kullanımı önerilmez (bkz bölüm 4.4)."},
-    "interactions[8]": {"section": "4.5", "page": 9, "quote": "Olanzapinin, QTc aralığını artırdığı bilinen ilaçlar ile beraber kullanımı sırasında dikkatli olunmalıdır (bkz bölüm 4.4)."},
-    "interactions[9]": {"section": "4.4", "page": 6, "quote": "Olanzapinin başlıca santral sinir sistemi (SSS) etkileriyle birlikte, diğer santral etkili ilaçlarla ve alkolle birlikte kullanımında dikkatli olunmalıdır."}
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "günlük doz, kişisel klinik duruma bakılarak günde 5-20 mg arasında ayarlanabilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Olanzapin, şizofreni grubu psikotik bozuklukların tedavisinde endikedir. Olanzapin, başlangıç tedavisine yanıt vermiş hastaların idame tedavisinde klinik düzelmenin sağlanmasında etkilidir. Bipolar bozuklukta olanzapin, orta derece ile ağır manik dönemlerin tedavisinde ve reküransların önlenmesinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 9,
+      "quote": "OLAXİNN, gerekli olmadıkça (yalnızca fetüse olabilecek potansiyel riskine karşın potansiyel yararları düşünülerek) gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Etkin madde veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda ve bilinen dar açılı glokom riski taşıdığı bilinen hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Olanzapin metabolizması sigara içme ve karbamazepinle indüklenip olanzapin konsantrasyonlarında azalmaya yol açabilir. Olanzapin klerensinde yalnızca hafiften orta dereceye kadar artış gözlenmiştir. Klinik sonuçlar sınırlı olmakla birlikte monitorizasyon tavsiye edilir ve eğer gerekirse olanzapin dozunda artış düşünülebilir (bkz. bölüm 4.2)."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bir CYP1A2 inhibitörü ile tedavi başlatılmışsa, olanzapin dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Fluvoksamin veya siprofloksasin gibi herhangi bir CYP1A2 inhibitörü kullanımında daha düşük bir olanzapin başlangıç dozu düşünülmelidir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Fluvoksamin veya siprofloksasin gibi herhangi bir CYP1A2 inhibitörü kullanımında daha düşük bir olanzapin başlangıç dozu düşünülmelidir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Aktif kömür oral olanzapin biyoyararlanımını %50-60 azalttığı için, olanzapinden en az 2 saat önce veya sonra alınmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Olanzapin, dopamin agonistlerin direkt ve indirekt etkilerini antagonize edebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Alkol ve santral sinir sistemi depresyonuna neden olan ilaçları kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Olanzapinin Parkinson hastası ve demansı olan hastalarda anti-Parkinson ilaçları ile birlikte kullanımı önerilmez (bkz bölüm 4.4)."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Olanzapinin, QTc aralığını artırdığı bilinen ilaçlar ile beraber kullanımı sırasında dikkatli olunmalıdır (bkz bölüm 4.4)."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Olanzapinin başlıca santral sinir sistemi (SSS) etkileriyle birlikte, diğer santral etkili ilaçlarla ve alkolle birlikte kullanımında dikkatli olunmalıdır."
+    }
   }
 }

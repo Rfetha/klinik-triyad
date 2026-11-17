@@ -1,12 +1,52 @@
 [
-  {"field": "bands", "rule_no": 1, "note": "§4.2 s.2 'böbrek fonksiyonları bozuk olan hastalarda dikkatli kullanılmalı' ve §4.4 s.4 'böbrek fonksiyon bozukluğu olan hastalarda verapamil dikkatle ve yakın takip altında' derecesiz ifade; bant ve measure yazılmadı (§5 kapsam dışı)."},
-  {"field": "normal_max_mg_per_day", "rule_no": 0, "note": "s.1 'Günlük doz, uzun dönemde 480 mg’ı aşmamalıdır ama kısa dönem için daha yüksek dozlar kullanılabilir.' 480 yazıldı; kısa dönem istisnası yazara."},
-  {"field": "pregnancy", "rule_no": 0, "note": "Trimestere göre (K133 en ağır): s.10 '1. ve 2. trimesterde kullanılmamalıdır' (koşulsuz) -> CONTRAINDICATED; 3. trimester 'sadece zorunlu endikasyon durumunda' (WARN); s.9 genel 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN)."},
-  {"field": "interactions[0]", "rule_no": 0, "note": "§4.3 kontrendikasyon yalnız 'intravenöz beta-bloker' (yoğun bakım hariç); oral beta-reseptör blokerleri ayrı partner olarak WARN (§4.4). §4.5 s.9 'intravenöz beta reseptör blokerleri ... uygulanmamalıdır' yazım varyantı, nota düşüldü. Araç uygulama yolunu ayırmıyorsa iki satır çakışır."},
-  {"field": "interactions[4]", "rule_no": 0, "note": "Yazım varyantları (K146 D18): §4.4 'dizopiramid' ilk geçen, §4.5 s.9 'disopiramid'; §4.4 'beta-reseptör blokerleri' (başlıkta 'beta blokerler', tabloda 'Beta blokerler', s.9 'beta reseptörü blokerleri'); 'HMG-CoA redüktaz inhibitörleri' = '(Statinler)'."},
-  {"field": "interactions[21]", "rule_no": 0, "note": "Kolşisin: tabloda 'Kolşisin dozunda azalma' (DOSE_LIMIT) ve '(eş zamanlı alınması tavsiye edilmez)' (WARN) aynı satırda; ağır olan DOSE_LIMIT yazıldı."},
-  {"field": "interactions[36]", "rule_no": 6, "note": "Everolimus, sirolimus 'doz ayarlaması gerekebilir', kas gevşeticiler 'dozunun düşürülmesi gerekebilmektedir', DOAK 'Gerekli olduğu durumlarda ... DOAK dozu azaltılmalıdır' koşullu azaltım; DOSE_LIMIT yazıldı."},
-  {"field": "interactions[39]", "rule_no": 12, "note": "HMG-CoA redüktaz inhibitörleri / atorvastatin / lovastatin: 'mümkün olan en düşük dozda başlanmalı ve yukarı doğru titre edilmelidir', 'statin dozunun azaltılması ... gündeme getirilmelidir' -> DOSE_LIMIT; simvastatin ayrıca 'dozunun uygun şekilde ayarlanması gerekir'. Fluvastatin, pravastatin, rosuvastatin 'etkileşim olasılıkları daha azdır' (eylemsiz) yazılmadı; sınıf açılırken dışlanması yazara."},
-  {"field": "interactions", "rule_no": 0, "note": "§4.5 PK tablosunun sınıf başlıkları (Alfa blokerler, Antiastmatikler, Antikonvülsanlar/Antiepileptikler, Antidepresanlar, Antidiyabetikler, Antigut, Antiinfektifler, Antineoplastikler, Azol grubu antifungaller, Barbitüratlar, Benzodiyazepinler ve diğer anksiyolitikler, Kalp glikozitleri, H2 Reseptör antagonistleri, İmmünolojikler/İmmünsüpresifler, Serotonin reseptör agonistleri, Ürikozürikler) sınıf için eylem bildirmeyen gruplama başlığı sayıldı; yalnız satırdaki etkenler yazıldı. Yazar sınıf satırı isterse eklenir."},
-  {"field": "interactions", "rule_no": 0, "note": "Yazılmayanlar: genel 'CYP3A4 yoluyla metabolize olan veya bir P-gp substratı' cümlesi (KÜB'de partner adı olarak geçmiyor); flekainid tablo satırı 'minimal etki' (partner §4.4'ten WARN); Timolol göz damlası tek olgu bildirimi (eylemsiz); s.9 'İntravenöz verapamil ile antiadrenerjik etkin maddelerin' cümlesi IV verapamile ait (ürün oral SR); 'kürar tip ve depolarize edici' alt tipleri ad değil; greyfurt suyu, St. John bitkisi (gıda/bitkisel, K35); Etanol (Alkol) ilaç değil sayıldı, yazara."}
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'böbrek fonksiyonları bozuk olan hastalarda dikkatli kullanılmalı' ve §4.4 s.4 'böbrek fonksiyon bozukluğu olan hastalarda verapamil dikkatle ve yakın takip altında' derecesiz ifade; bant ve measure yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "s.1 'Günlük doz, uzun dönemde 480 mg’ı aşmamalıdır ama kısa dönem için daha yüksek dozlar kullanılabilir.' 480 yazıldı; kısa dönem istisnası yazara."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Trimestere göre (K133 en ağır): s.10 '1. ve 2. trimesterde kullanılmamalıdır' (koşulsuz) -> CONTRAINDICATED; 3. trimester 'sadece zorunlu endikasyon durumunda' (WARN); s.9 genel 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 kontrendikasyon yalnız 'intravenöz beta-bloker' (yoğun bakım hariç); oral beta-reseptör blokerleri ayrı partner olarak WARN (§4.4). §4.5 s.9 'intravenöz beta reseptör blokerleri ... uygulanmamalıdır' yazım varyantı, nota düşüldü. Araç uygulama yolunu ayırmıyorsa iki satır çakışır."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Yazım varyantları (K146 D18): §4.4 'dizopiramid' ilk geçen, §4.5 s.9 'disopiramid'; §4.4 'beta-reseptör blokerleri' (başlıkta 'beta blokerler', tabloda 'Beta blokerler', s.9 'beta reseptörü blokerleri'); 'HMG-CoA redüktaz inhibitörleri' = '(Statinler)'."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Kolşisin: tabloda 'Kolşisin dozunda azalma' (DOSE_LIMIT) ve '(eş zamanlı alınması tavsiye edilmez)' (WARN) aynı satırda; ağır olan DOSE_LIMIT yazıldı."
+  },
+  {
+    "field": "interactions[36]",
+    "rule_no": 6,
+    "note": "Everolimus, sirolimus 'doz ayarlaması gerekebilir', kas gevşeticiler 'dozunun düşürülmesi gerekebilmektedir', DOAK 'Gerekli olduğu durumlarda ... DOAK dozu azaltılmalıdır' koşullu azaltım; DOSE_LIMIT yazıldı. K155-1 ile DOSE_LIMIT kesinleşti."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 12,
+    "note": "HMG-CoA redüktaz inhibitörleri / atorvastatin / lovastatin: 'mümkün olan en düşük dozda başlanmalı ve yukarı doğru titre edilmelidir', 'statin dozunun azaltılması ... gündeme getirilmelidir' -> DOSE_LIMIT; simvastatin ayrıca 'dozunun uygun şekilde ayarlanması gerekir'. Fluvastatin, pravastatin, rosuvastatin 'etkileşim olasılıkları daha azdır' (eylemsiz) yazılmadı; sınıf açılırken dışlanması yazara."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 PK tablosunun sınıf başlıkları (Alfa blokerler, Antiastmatikler, Antikonvülsanlar/Antiepileptikler, Antidepresanlar, Antidiyabetikler, Antigut, Antiinfektifler, Antineoplastikler, Azol grubu antifungaller, Barbitüratlar, Benzodiyazepinler ve diğer anksiyolitikler, Kalp glikozitleri, H2 Reseptör antagonistleri, İmmünolojikler/İmmünsüpresifler, Serotonin reseptör agonistleri, Ürikozürikler) sınıf için eylem bildirmeyen gruplama başlığı sayıldı; yalnız satırdaki etkenler yazıldı. Yazar sınıf satırı isterse eklenir."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: genel 'CYP3A4 yoluyla metabolize olan veya bir P-gp substratı' cümlesi (KÜB'de partner adı olarak geçmiyor); flekainid tablo satırı 'minimal etki' (partner §4.4'ten WARN); Timolol göz damlası tek olgu bildirimi (eylemsiz); s.9 'İntravenöz verapamil ile antiadrenerjik etkin maddelerin' cümlesi IV verapamile ait (ürün oral SR); 'kürar tip ve depolarize edici' alt tipleri ad değil; greyfurt suyu, St. John bitkisi (gıda/bitkisel, K35); Etanol (Alkol) ilaç değil sayıldı, yazara."
+  }
 ]

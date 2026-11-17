@@ -42,17 +42,17 @@
   {
     "field": "interactions[13]",
     "rule_no": 0,
-    "note": "Tikagrelor Tablo 1'de yok; §4.5 'EAA değerini 2,3 kat arttırdığı' ve s.9 '2 kat veya daha fazlaysa tedaviye günde tek doz 5 mg CRESTOR® ile başlanmalıdır ... dozları ayarlanmalıdır' kuralıyla DOSE_LIMIT; §4.2 s.4 örnek listesinde de var. Alternatif WARN (eylem cümlesi yalnız 'göz önünde bulundurulmalıdır')."
+    "note": "Tikagrelor Tablo 1'de yok; kendi başlığı ('Tikagrelor:') altındaki madde 'EAA ... 2,3 kat' ve 'göz önünde bulundurulmalıdır' der, doz fiili yok → WARN (K155-2: eylem maddenin kendi cümlesinden). §4.2 s.4 örnek listesinde 'dozunun ayarlanması ... değerlendirilmelidir' ile geçer (§4.2 etkileşim kaynağı sayılmadı; sayılırsa DOSE_LIMIT)."
   },
   {
     "field": "interactions[14]",
-    "rule_no": 7,
-    "note": "Tablo 1 '2 katı veya 2 katından fazla artış' satırları (darolutamid ... vadadustat): eylem s.9 'dozları ayarlanmalıdır ... 2 kat veya daha fazlaysa 5 mg ile başlanmalıdır ... maksimum doz ... ayarlanmalıdır' cümlesinden; satır alıntısı yalnız EAA artışını taşır. DOSE_LIMIT yazıldı. Febukstat (1,9) ve gemfibrozil (1,9) bu başlık altında. '2 katından az' satırları (eltrombopag, darunavir, tipranavir, dronedaron, itrakonazol, ezetimib) için s.9 'başlangıç dozu azaltılmak zorunda değildir ancak ... 20 mg’ı geçecek şekilde yükseltilirse dikkatli olunmalıdır' → WARN. Fostamatnib ve febukstat belgedeki yazımla."
+    "rule_no": 0,
+    "note": "Tablo 1 satırları s.9 'Rosuvastatin dozunda ayarlama gerektiren etkileşimler (ayrıca Bkz. Tablo 1)' başlığı kapsamında; satırda eylem fiili yok, başlığın eylemi geçer (K155-2). '2 katı veya fazla' satırları: 'dozları ayarlanmalıdır ... 5 mg ile başlanmalıdır' → DOSE_LIMIT. '2 katından az' satırları (eltrombopag, darunavir, tipranavir, dronedaron, itrakonazol, ezetimib): 'başlangıç dozu azaltılmak zorunda değildir ancak Crestor dozu 20 mg’ı geçecek şekilde yükseltilirse dikkatli olunmalıdır' doz artış fiili → DOSE_LIMIT (K155-1). Febukstat (1,9) ve gemfibrozil (1,9) '2 katı veya fazla' başlığı altında. Fostamatnib ve febukstat belgedeki yazımla."
   },
   {
-    "field": "interactions[37]",
+    "field": "interactions[45]",
     "rule_no": 0,
-    "note": "Tipranavir/ritonavir §4.2 s.4 örnek listesinde 'miyopati riski artar ... CRESTOR® dozunun ayarlanması ... değerlendirilmelidir' ile de geçer (§4.2 etkileşim kaynağı sayılmadı); Tablo 1'de 1,4 kat → WARN."
+    "note": "Oral kontraseptifler: 'Oral kontraseptif dozları belirlenirken, bu durum dikkate alınmalıdır' eş ilacın doz belirleme fiili → DOSE_LIMIT (K155-1); alternatif WARN (PK artışı). Vitamin K antagonistleri: 'dozun azaltılması INR düzeyini düşürür' öneri değil betimleme, 'INR’nin izlenmesi önerilir' → WARN."
   },
   {
     "field": "interactions",

@@ -27,7 +27,7 @@
   {
     "field": "interactions[2]",
     "rule_no": 7,
-    "note": "Güçlü CYP3A4 inhibitörleri: §4.4 'maksimum dozunun düşürülmesi önerilir' ve 'daha düşük bir dozla başlanması ... önerilir'; §4.5 s.8 'olabildiğince kaçınılmalıdır' (WARN) ve 'başlangıç ve maksimum dozlarının düşürülmesinin düşünülmesi' (kural 6). Ağır olan DOSE_LIMIT yazıldı; sınıf üyeleri (siklosporin ... darunavir) aynı eylemi aldı (K140-3)."
+    "note": "Güçlü CYP3A4 inhibitörleri: §4.4 'maksimum dozunun düşürülmesi önerilir' ve 'daha düşük bir dozla başlanması ... önerilir'; §4.5 s.8 'olabildiğince kaçınılmalıdır' (WARN) ve 'başlangıç ve maksimum dozlarının düşürülmesinin düşünülmesi' (K155-1). Ağır olan DOSE_LIMIT yazıldı; sınıf üyeleri (siklosporin ... darunavir) aynı eylemi aldı (K140-3)."
   },
   {
     "field": "interactions[22]",
@@ -46,13 +46,13 @@
   },
   {
     "field": "interactions[28]",
-    "rule_no": 6,
-    "note": "§4.5 s.8 güçlü CYP3A4 listesinde 'HCV tedavisinde kullanılan bazı antiviraller (örn., elbasvir/grazoprevir)' varyantı 'kaçınılmalıdır' + 'dozların düşürülmesinin düşünülmesi' ile geçer; §4.2 'hepatit C antiviral ajanları elbasvir/grazoprevir ... 20 mg/gün'ü geçmemelidir'. Sınıf WARN (§4.4) bırakıldı; DOSE_LIMIT alternatif."
+    "rule_no": 0,
+    "note": "HCV antiviraller sınıfı: §4.4 'miyopati riski de artar' (WARN) ile §4.5 s.8 güçlü CYP3A4 listesindeki varyant 'HCV tedavisinde kullanılan bazı antiviraller' + 'dozlarının düşürülmesinin düşünülmesi' (K155-1) → DOSE_LIMIT; ilk yazım 'hepatit C (HCV) tedavisinde kullanılan antiviraller' (K146 D18). Ledipasvir/sofosbuvir yalnız §4.4 listesinde, WARN."
   },
   {
     "field": "interactions[29]",
-    "rule_no": 6,
-    "note": "Orta güçte CYP3A4 inhibitörleri: 'daha düşük bir maksimum dozunun düşünülmesi ... önerilir' (düşünülmeli azaltım). DOSE_LIMIT yazıldı, üyeler (diltiazem, verapamil, flukonazol) aynı eylemi aldı; alternatif WARN ('arttırabilir'). Diltiazem Tablo 1 yalnız 'takibi önerilir'. Amiodaron yalnız 'etkileşim çalışmaları yapılmamıştır' cümlesinde geçer, sınıf örneği değil; yazılmadı."
+    "rule_no": 0,
+    "note": "Orta güçte CYP3A4 inhibitörleri ve üyeleri (diltiazem, verapamil, flukonazol): 'daha düşük bir maksimum dozunun düşünülmesi' → DOSE_LIMIT (K155-1). Amiodaron yalnız 'etkileşim çalışmaları yapılmamıştır' cümlesinde, sınıf örneği değil; yazılmadı."
   },
   {
     "field": "interactions[34]",
@@ -61,13 +61,13 @@
   },
   {
     "field": "interactions[35]",
-    "rule_no": 7,
-    "note": "Gemfibrozil, fenofibrat ve boseprevir: Tablo 1 'Daha düşük başlama dozu ... önerilir' doz ayarı sayıldı (DOSE_LIMIT); başlangıç dozu olduğu için alternatif WARN."
+    "rule_no": 0,
+    "note": "Gemfibrozil, fenofibrat, boseprevir: Tablo 1 'Daha düşük başlama dozu ... önerilir' doz azaltımı → DOSE_LIMIT (K155-1)."
   },
   {
     "field": "interactions[39]",
     "rule_no": 0,
-    "note": "'CYP3A4 inhibitörleri' (§4.5 başlığı s.7) ve 'taşıyıcı proteinlerin inhibitörleri' genel sınıf satırları WARN; 'Transport proteinlerinin inhibitörleri', 'Taşıyıcı inhibitörleri' (s.8) ve §4.4 'taşıyıcı proteinler' yazımları varyant (K146 D18)."
+    "note": "'CYP3A4 inhibitörleri' genel sınıf WARN (s.7). 'taşıyıcı proteinlerin inhibitörleri' (ilk temiz yazım s.7; 'Transport proteinlerinin inhibitörleri', 'Taşıyıcı inhibitörleri' s.8 ve §4.4 'taşıyıcı proteinler' varyant, K146 D18): s.8 'Taşıyıcı inhibitörleri' başlığı altında 'dozun azaltılması ... önerilir' → DOSE_LIMIT (K155-1, K155-2)."
   },
   {
     "field": "interactions[42]",

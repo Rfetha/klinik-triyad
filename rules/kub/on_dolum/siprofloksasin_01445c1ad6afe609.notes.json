@@ -15,9 +15,9 @@
     "note": "'30-60 ... 12 saatte bir 250-500 mg' günlük mg olarak yazmıyor (hesap gerekir: 2×250-500); DOSE_LIMIT yerine WARN yazıldı."
   },
   {
-    "field": "bands[2]",
+    "field": "bands[1]",
     "rule_no": 5,
-    "note": "'>60 ... Bkz. Genel Doz' doz ayarı gerekmez sayılıp NO_ISSUE yazıldı; '>60' tamsayı CrCl için lower=61 ve komşu bant [30,61) (K140-7, K141-9)."
+    "note": "'>60 ... Bkz. Genel Doz' normal satır, bant yazılmadı (K155-3). Komşu '30-60' bandının üst ucu '>60' tamsayı CrCl emsaliyle 61 (K140-7, K141-9)."
   },
   {
     "field": "normal_max_mg_per_day",

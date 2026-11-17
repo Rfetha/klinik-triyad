@@ -20,12 +20,6 @@
       "upper": 60,
       "action": "DOSE_LIMIT",
       "max_mg_per_day": 2000
-    },
-    {
-      "lower": 60,
-      "upper": 90,
-      "action": "DOSE_LIMIT",
-      "max_mg_per_day": 3000
     }
   ],
   "normal_max_mg_per_day": 3000,
@@ -122,72 +116,72 @@
     },
     {
       "partner": "OKT1 inhibitörleri",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "verapamil",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "OKT1 indükleyicileri",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "rifampisin",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "OKT2 inhibitörleri",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "simetidin",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "dolutegravir",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "ranolazin",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "trimetoprim",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "vandetanib",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "izavukonazol",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "OKT1 ve OKT2 inhibitörleri",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "krizonitib",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "olaparib",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     }
   ],
@@ -213,11 +207,6 @@
       "section": "4.2",
       "page": 2,
       "quote": "45- 59 2.000 mg"
-    },
-    "bands[3]": {
-      "section": "4.2",
-      "page": 2,
-      "quote": "60- 89 3.000 mg Böbrek fonksiyonundaki düşüş ile ilişkili olarak doz azaltımı düşünülebilir."
     },
     "normal_max_mg_per_day": {
       "section": "4.2",

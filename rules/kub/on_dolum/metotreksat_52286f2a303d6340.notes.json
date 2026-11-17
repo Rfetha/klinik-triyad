@@ -1,15 +1,67 @@
 [
-  {"field": "bands[1]", "rule_no": 8, "note": "CrCl 30-59 için tablo '%50' doz veriyor; günlük mg yok (doz haftalık), DOSE_LIMIT yazılamadı → WARN (kılavuz §4 bands)."},
-  {"field": "bands[2]", "rule_no": 5, "note": "CrCl ≥60 için tablo '%100' (tam doz) veriyor; 'doz ayarı gerekmez' anlamında NO_ISSUE yazıldı. Alternatif: bant yazmamak."},
-  {"field": "bands[0]", "rule_no": 0, "note": "<30 'SUBMEX kullanılmamalıdır' (s.3 tablo) ve §4.3 s.3 'Şiddetli renal yetmezlik (kreatinin klerensi 30 mL/dak’dan az)' kontrendikasyonu aynı bant; CONTRAINDICATED."},
-  {"field": "bands", "rule_no": 1, "note": "§4.4 s.5 'Serumkreatinin artarsa doz azaltılmalıdır' sayısız; bant yazılmadı. §4.2 geriyatrik 'azalan karaciğer ve böbrek fonksiyonlarına bağlı olarak yaşlı hastalarda doz azaltılmasına gidilebilir' derecesiz; bant yazılmadı."},
-  {"field": "normal_max_mg_per_day", "rule_no": 8, "note": "Dozlar haftalık: RA/PsA 'haftalık doz 30 mg’ı geçmemelidir', psöriyazis 25 mg/hafta, Crohn 25 mg/hafta başlangıç ve 15 mg/hafta idame, JİA mg/m2. Günlük değil ve endikasyona göre farklı (kural 9 da geçerli); null."},
-  {"field": "lab[0]", "rule_no": 0, "note": "'bilirubin > 5mg/dL (85,5 mikromol/L) ise, SUBMEX kontrendikedir' (§4.2 s.3; §4.3 s.3'te aynı eşik). KÜB µmol/L değerini kendisi veriyor, dönüşüm yapılmadı; 'bilirubin' total bilirubin (TBil) sayıldı. >a → lower=a (85.5)."},
-  {"field": "lab", "rule_no": 0, "note": "Yazılmayan lab ifadeleri: lökosit/trombosit 'belirgin düşüş' (sayı yok, Özarda kodu yok); 'Karaciğer enzimlerinde kalıcı bir artış ... dozun azaltılması veya tedavinin kesilmesi düşünülmelidir' (sayı yok); 'Transaminazlarda normalin iki ya da üç katı geçici yükselmeler ... bildirilmiştir' (sıklık bildirimi, eylem yok)."},
-  {"field": "interactions[5]", "rule_no": 0, "note": "Vitamin preparatları/folik asit/folinik asit 'etkililiğini azaltabilir' (§4.4 s.7, §4.5 s.9) → WARN. Ancak §4.2 s.2 'Mevcut tedavi kılavuzlarına göre folik asit ilavesi düşünülebilir' diyor; folik asit için WARN klinik olarak yazara bırakılır."},
-  {"field": "interactions[10]", "rule_no": 0, "note": "Salisilik asit içeren NSAİİ: hayvan deneyinde toksisite artışı, klinik çalışmada advers artışı yok, 'ancak yakın tıbbi gözetim altında devam edilebilir' → WARN. Ad, bölüm başlığındaki tam ifade."},
-  {"field": "interactions[4]", "rule_no": 0, "note": "§4.4 s.6 böbrek izlemi cümlesindeki sınıflar ('metotreksatın eliminasyonunu etkileyen ve böbrek hasarına neden olan ... tıbbi ürünler', 'potansiyel olarak kan oluşumunda bozukluğa neden olabilen tıbbi ürünler') belgede tek parça ad olarak geçmediği için partner yazılmadı; yalnız örnek 'non-steroid antiinflamatuvar ilaçlar' yazıldı (WARN, izleme)."},
-  {"field": "interactions", "rule_no": 0, "note": "Yazım varyantları tek partnere bağlandı (K146 D18): 'sülfanomidler' (s.9) → 'sülfonamidler' (s.8); 'trimetroprim-sülfametoksazol' / 'trimetroprim- sülfametoksazol' (s.9) → 'Trimetoprim/sülfametoksazol' (s.7); 'hepatotoksik ve hematotoksik tıbbi ürünler' (s.8) → 'hepatotoksik tıbbi ürünler' ve 'hematotoksik tıbbi ürünler' (s.5); bölüm başlığı 'Bağışıklık düzenleyici tıbbi ürünler' → eylem cümlesindeki 'immün modüle edici tıbbi ürünler'. Tekrarlar (leflunomid s.8-9, kloramfenikol s.9, tetrasiklinler s.8, sulfasalazin s.9, canlı aşılar §4.3 s.3 ve §4.5 s.10) bir kez yazıldı."},
-  {"field": "interactions[48]", "rule_no": 6, "note": "Merkaptopurinler: 'Bu nedenle bunların kombinasyonu doz ayarlaması gerektirebilir' koşullu; DOSE_LIMIT yazıldı (alternatif WARN). 'bunların' leflunomid paragrafında geçiyor; yalnız merkaptopurine bağlandı, leflunomid WARN kaldı."},
-  {"field": "interactions", "rule_no": 0, "note": "Yazılmayanlar: alkol ve kafein/teofilin içeren içecekler (gıda, K35); 'diğer antiromatizmal tıbbi ürünler' (altın bileşikleri, penisilamin, hidroksiklorokuin vb.) 'genellikle ... artış beklenmez'; sülfasalazin kombinasyonu ayrıca 'nadir vakalarda' (zaten WARN); PML için 'diğer immünosüpresif ilaçlarla kombinasyon' (eylemsiz risk bildirimi, K141-10); kalsiyumfolinat (nitröz oksit etkisini azaltan antidot); radyoterapi ve UV (ilaç değil)."}
+  {
+    "field": "bands[1]",
+    "rule_no": 8,
+    "note": "CrCl 30-59 için tablo '%50' doz veriyor; günlük mg yok (doz haftalık), DOSE_LIMIT yazılamadı → WARN (kılavuz §4 bands)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "<30 'SUBMEX kullanılmamalıdır' (s.3 tablo) ve §4.3 s.3 'Şiddetli renal yetmezlik (kreatinin klerensi 30 mL/dak’dan az)' kontrendikasyonu aynı bant; CONTRAINDICATED."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.4 s.5 'Serumkreatinin artarsa doz azaltılmalıdır' sayısız; bant yazılmadı. §4.2 geriyatrik 'azalan karaciğer ve böbrek fonksiyonlarına bağlı olarak yaşlı hastalarda doz azaltılmasına gidilebilir' derecesiz; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar haftalık: RA/PsA 'haftalık doz 30 mg’ı geçmemelidir', psöriyazis 25 mg/hafta, Crohn 25 mg/hafta başlangıç ve 15 mg/hafta idame, JİA mg/m2. Günlük değil ve endikasyona göre farklı (kural 9 da geçerli); null."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "'bilirubin > 5mg/dL (85,5 mikromol/L) ise, SUBMEX kontrendikedir' (§4.2 s.3; §4.3 s.3'te aynı eşik). KÜB µmol/L değerini kendisi veriyor, dönüşüm yapılmadı; 'bilirubin' total bilirubin (TBil) sayıldı. >a → lower=a (85.5)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Yazılmayan lab ifadeleri: lökosit/trombosit 'belirgin düşüş' (sayı yok, Özarda kodu yok); 'Karaciğer enzimlerinde kalıcı bir artış ... dozun azaltılması veya tedavinin kesilmesi düşünülmelidir' (sayı yok); 'Transaminazlarda normalin iki ya da üç katı geçici yükselmeler ... bildirilmiştir' (sıklık bildirimi, eylem yok)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Vitamin preparatları/folik asit/folinik asit 'etkililiğini azaltabilir' (§4.4 s.7, §4.5 s.9) → WARN. Ancak §4.2 s.2 'Mevcut tedavi kılavuzlarına göre folik asit ilavesi düşünülebilir' diyor; folik asit için WARN klinik olarak yazara bırakılır."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Salisilik asit içeren NSAİİ: hayvan deneyinde toksisite artışı, klinik çalışmada advers artışı yok, 'ancak yakın tıbbi gözetim altında devam edilebilir' → WARN. Ad, bölüm başlığındaki tam ifade."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.4 s.6 böbrek izlemi cümlesindeki sınıflar ('metotreksatın eliminasyonunu etkileyen ve böbrek hasarına neden olan ... tıbbi ürünler', 'potansiyel olarak kan oluşumunda bozukluğa neden olabilen tıbbi ürünler') belgede tek parça ad olarak geçmediği için partner yazılmadı; yalnız örnek 'non-steroid antiinflamatuvar ilaçlar' yazıldı (WARN, izleme)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazım varyantları tek partnere bağlandı (K146 D18): 'sülfanomidler' (s.9) → 'sülfonamidler' (s.8); 'trimetroprim-sülfametoksazol' / 'trimetroprim- sülfametoksazol' (s.9) → 'Trimetoprim/sülfametoksazol' (s.7); 'hepatotoksik ve hematotoksik tıbbi ürünler' (s.8) → 'hepatotoksik tıbbi ürünler' ve 'hematotoksik tıbbi ürünler' (s.5); bölüm başlığı 'Bağışıklık düzenleyici tıbbi ürünler' → eylem cümlesindeki 'immün modüle edici tıbbi ürünler'. Tekrarlar (leflunomid s.8-9, kloramfenikol s.9, tetrasiklinler s.8, sulfasalazin s.9, canlı aşılar §4.3 s.3 ve §4.5 s.10) bir kez yazıldı."
+  },
+  {
+    "field": "interactions[48]",
+    "rule_no": 0,
+    "note": "Merkaptopurinler: 'Bu nedenle bunların kombinasyonu doz ayarlaması gerektirebilir' → DOSE_LIMIT (K155-1). 'bunların' leflunomid paragrafında geçiyor; yalnız merkaptopurine bağlandı, leflunomid WARN kaldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmayanlar: alkol ve kafein/teofilin içeren içecekler (gıda, K35); 'diğer antiromatizmal tıbbi ürünler' (altın bileşikleri, penisilamin, hidroksiklorokuin vb.) 'genellikle ... artış beklenmez'; sülfasalazin kombinasyonu ayrıca 'nadir vakalarda' (zaten WARN); PML için 'diğer immünosüpresif ilaçlarla kombinasyon' (eylemsiz risk bildirimi, K141-10); kalsiyumfolinat (nitröz oksit etkisini azaltan antidot); radyoterapi ve UV (ilaç değil)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Tablodaki '≥60 %100' normal satırı K155-3 gereği bant yazılmadı."
+  }
 ]

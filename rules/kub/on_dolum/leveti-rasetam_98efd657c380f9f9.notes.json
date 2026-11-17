@@ -1,9 +1,37 @@
 [
-  {"field": "bands", "rule_no": 0, "note": "Erişkin tablosu (§4.2 s.4) dozları 'Günde iki kez X-Y mg' verir; günlük mg belgede yazmaz (hesap gerekir: ağır 2×500=1000, orta 2×750=1500, hafif 2×1000=2000). Kılavuz gereği bantlar DOSE_LIMIT yerine WARN yazıldı; yazar DOSE_LIMIT (1000/1500/2000) seçebilir."},
-  {"field": "bands[3]", "rule_no": 5, "note": "'Normal ≥80' satırı 'doz ayarı gerekmez' demez, olağan dozu (günde iki kez 500-1500 mg) verir; NO_ISSUE [80,null) olarak yazıldı. Yazar normal bandı hiç yazmamayı seçebilir."},
-  {"field": "bands[0]", "rule_no": 10, "note": "'Son dönem böbrek yetmezliği ve diyalizdeki hastalarda' ayrı satır: günde bir kez 500-1000 mg, ilk gün 750 mg yükleme, diyaliz sonrası 250-500 mg ek doz. Sayısal eşik yok, [null,30) içinde kaldı."},
-  {"field": "bands", "rule_no": 10, "note": "§4.2 s.5 ağır karaciğer yetmezliğinde 'kreatinin klerens değerinin <60 ml/dak/1,73 m2 olduğu durumlarda günlük idame dozunun %50 azaltılması önerilir': karaciğer koşuluna bağlı ve yüzde azaltım (mg/gün değil); bant yazılmadı. Çocuk/50 kg altı adölesan tablosu (s.4) mg/kg; bant yazılmadı."},
-  {"field": "normal_max_mg_per_day", "rule_no": 0, "note": "'doz, günde iki kez 1500 mg'a kadar çıkartılabilir' (§4.2 s.2) ve tablo 'Günde iki kez 500-1500 mg': günlük toplam hesap gerektirir (3000), K140-2 gereği null."},
-  {"field": "interactions", "rule_no": 0, "note": "Yazılmadı: probenesid (yalnız primer metabolitin renal klerensi inhibe; 'Buna rağmen bu metabolitin konsantrasyonu düşük kalır' — klinik önemsizlik ifadesi sayıldı; alternatif WARN); enzim indükleyici antiepileptikler (%20 klerens artışı, 'Doz ayarlaması gerekli değildir'); fenitoin, karbamazepin, valproik asit, fenobarbital, lamotrijin, gabapentin, primidon, oral kontraseptifler, digoksin, varfarin (etki yok); alkol (veri yok)."},
-  {"field": "kub_date", "rule_no": 0, "note": "§10 KÜB yenilenme tarihi boş; null. İlk ruhsat tarihi 16.11.2017 kullanılmadı."}
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Erişkin tablosu (§4.2 s.4) dozları 'Günde iki kez X-Y mg' verir; günlük mg belgede yazmaz (hesap gerekir: ağır 2×500=1000, orta 2×750=1500, hafif 2×1000=2000). Kılavuz gereği bantlar DOSE_LIMIT yerine WARN yazıldı; yazar DOSE_LIMIT (1000/1500/2000) seçebilir."
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "'Normal ≥80 Günde iki kez 500-1500 mg' satırı olağan doz; 'doz ayarı gerekmez' demediği için K155-3 gereği bant yazılmadı."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "'Son dönem böbrek yetmezliği ve diyalizdeki hastalarda' ayrı satır: günde bir kez 500-1000 mg, ilk gün 750 mg yükleme, diyaliz sonrası 250-500 mg ek doz. Sayısal eşik yok, [null,30) içinde kaldı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 10,
+    "note": "§4.2 s.5 ağır karaciğer yetmezliğinde 'kreatinin klerens değerinin <60 ml/dak/1,73 m2 olduğu durumlarda günlük idame dozunun %50 azaltılması önerilir': karaciğer koşuluna bağlı ve yüzde azaltım (mg/gün değil); bant yazılmadı. Çocuk/50 kg altı adölesan tablosu (s.4) mg/kg; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'doz, günde iki kez 1500 mg'a kadar çıkartılabilir' (§4.2 s.2) ve tablo 'Günde iki kez 500-1500 mg': günlük toplam hesap gerektirir (3000), K140-2 gereği null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: probenesid (yalnız primer metabolitin renal klerensi inhibe; 'Buna rağmen bu metabolitin konsantrasyonu düşük kalır' — klinik önemsizlik ifadesi sayıldı; alternatif WARN); enzim indükleyici antiepileptikler (%20 klerens artışı, 'Doz ayarlaması gerekli değildir'); fenitoin, karbamazepin, valproik asit, fenobarbital, lamotrijin, gabapentin, primidon, oral kontraseptifler, digoksin, varfarin (etki yok); alkol (veri yok)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "§10 KÜB yenilenme tarihi boş; null. İlk ruhsat tarihi 16.11.2017 kullanılmadı."
+  }
 ]
