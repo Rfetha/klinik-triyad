@@ -10,6 +10,8 @@ from rxlab.parsers.kub_scope_k153 import KUB, _item, _load
 OUT = KUB / "scope_k162.json"
 TARGET = 50
 DATE = "2026-11-17"
+# Why: kullanıcı kararı: kural çıkarmayacak infüzyon çözeltisi / takviye kökleri kapsam dışı
+NO_RULE_ROOTS = frozenset({"SODYUM KLORUR", "DEKSTROZ", "CINKO"})
 
 
 def build():
@@ -29,6 +31,8 @@ def build():
         # ya da metni yoksa sessiz geçilmez, nedeniyle meta'ya yazılır.
         if r["excluded_biologic"]:
             reason = "biologic"
+        elif root in NO_RULE_ROOTS:
+            reason = "no_rule_expected"
         elif root in textless:
             reason = "textless"
         elif root not in primary:
@@ -47,7 +51,7 @@ def build():
         "kurallar": [
             "onaylı tabandaki etkenler (rules/kub/onayli/_sources.json) hariç",
             "scope.json in_frequent_list kökleri rank (product_count azalan) sırasıyla +50'ye",
-            "biyolojik, metinsiz (textless) ve esas KÜB'ü olmayan kökler atlanır; skipped'a yazılır",
+            "kural çıkarmayacak çözelti/takviye (NO_RULE_ROOTS), biyolojik, metinsiz (textless) ve esas KÜB'ü olmayan kökler atlanır; skipped'a yazılır",
         ],
         "skipped": skipped,
     }

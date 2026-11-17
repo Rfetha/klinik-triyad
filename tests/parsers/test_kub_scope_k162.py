@@ -34,3 +34,13 @@ def test_scope_k162_no_textless_and_text_exists():
     for i in ITEMS:
         assert i["neden"] == "frequent" and i["etken"] not in textless
         assert not i.get("textless") and (ROOT / i["text_path"]).is_file()
+
+
+def test_scope_k162_excludes_no_rule_roots_and_records_them():
+    meta = _load("scope_k162.json")["meta"]
+    assert {"SODYUM KLORUR", "DEKSTROZ", "CINKO"}.isdisjoint(i["etken"] for i in ITEMS)
+    assert {s["etken"] for s in meta["skipped"]} == {
+        "SODYUM KLORUR",
+        "DEKSTROZ",
+        "CINKO",
+    }
