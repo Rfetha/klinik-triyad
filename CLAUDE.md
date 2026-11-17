@@ -16,7 +16,7 @@ Bütün yollar repo köküne görelidir. Tezdeki `PILOT/` = `pilots/`. Repo LF'd
 |---|---|---|
 | `src/rxlab/` | kod; alt paketler aşağıda | evet |
 | `tests/` | `src/rxlab` alt paketleriyle aynı yapı (`tests/contracts`, `tools`, `verifier`, `parsers`); ortak veri `tests/fixtures/` | evet |
-| `rules/` | üretilen kural tabanları; `rules/archive/` ilaç kimliği kaynak tabloları; `rules/kub/{taslak,onayli}/` | evet |
+| `rules/` | üretilen kural tabanları; `rules/archive/` ilaç kimliği kaynak tabloları; `rules/kub/{taslak,on_dolum,onayli}/` (`onayli/` 50 etken) ve `rules/kub/kub.json` (gerçek taban) | evet |
 | `schemas/` | JSON Schema'lar; `schemas/examples/` | evet |
 | `data/` | SFT, GRPO, test ve damıtma setleri; `data/drug_identity.json` birleşik ilaç kimlik dosyası (ürün başına bir satır; kaynak tablolar `rules/archive/`'de) | evet |
 | `runs/` | koşu başına config ve değerlendirme çıktısı | evet (`*/adapter/` hariç) |
@@ -35,7 +35,7 @@ Açık olanlar gerçek dosya adlarıyla yazılıdır; henüz açılmamış paket
 | Alt paket | İçerik | Kart |
 |---|---|---|
 | `contracts/` | Pydantic sözleşme modelleri: `reading.py`, `kub.py`, `table_meta.py`, `tool_output.py`, `decision.py`, `enums.py` ve kaynak tablo modelleri; `schemas/*.schema.json` bunlardan `generate_schemas.py` ile üretilir, `validate.py` doğrular | 1.5 |
-| `parsers/` | kaynak ayrıştırıcıları `parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`; ilaç kimliği ve tutarlılık `atc_who.py`, `atc_complete.py`, `icd.py`, `match_ek4d.py`, `titck_match.py`, `drug_identity.py`, `drug_consistency.py`; KÜB hattı `kub_targets.py`, `kub_download.py`, `kub_text.py`, `kub_evidence.py`, `kub_sampling.py` (KÜB kural ayrıştırıcısı 1.7'de açılır); `validate_rules.py` | 1.1, 1.7 |
+| `parsers/` | kaynak ayrıştırıcıları `parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`; ilaç kimliği ve tutarlılık `atc_who.py`, `atc_complete.py`, `icd.py`, `match_ek4d.py`, `titck_match.py`, `drug_identity.py`, `drug_consistency.py`; KÜB hattı `kub_targets.py`, `kub_download.py`, `kub_text.py`, `kub_evidence.py`, `kub_sampling.py`, `kub_extract.py`, `kub_accuracy.py`, `kub_approved.py`, `kub_base_measure.py`, `kub_scope_k153.py`; `validate_rules.py` | 1.1, 1.7 |
 | `tools/` | `lab_engine.py`, `invariance.py`, `rule_checks.py` (T1-T3, alerji, EK-4/D-E), `score_engine.py`, `antibiogram_engine.py`, `tool_output.py` (`run_checks` giriş noktası), `identity.py` (ilaç adı → etken/ATC, çalışma anı elle düzeltme), `rule_base.py` (kural tabanı yükleme), `resolution.py`, `scope.py`, `sweep.py` | 1.2 |
 | `verifier/` | `verifier.py`: bulgular → karar etiketi: eylem eşlemesi, K42 sırası, ASK/DEFER koşulları, tek HHR tanımı (araçtan ayrı, K26) | 1.2, 1.8, İP2 |
 | `orchestrator/` | `orchestrator.py`, `parse_decision.py`, `spell_check.py`, `prompts/` (henüz açılmadı; adlar planlanan) | 1.3 |
@@ -47,7 +47,7 @@ Açık olanlar gerçek dosya adlarıyla yazılıdır; henüz açılmamış paket
 | `evaluation/` | `eval_metrics.py`, `eval_rule_shift.py` (henüz açılmadı) | 3.7, 4.3, 4.4 |
 | `baseline/` | `rule_engine.py` (LLM'siz kural motoru; henüz açılmadı) | 4.5 |
 | `demo/` | `app.py` (Streamlit; henüz açılmadı) | 4.2 |
-| `selected_config.py` | seçilen modelin zorunlu ayarları, tek dosya (R19); düşünme bayrağı çağrı türüne göre (K53) (henüz açılmadı) | 1.4, 2.7, 4.1 |
+| `selected_config.py` | seçilen modelin zorunlu ayarları, tek dosya (R19); düşünme bayrağı çağrı türüne göre (K53); açık, 1.4, 2.7 ve 4.1'de genişler | 1.4, 2.7, 4.1 |
 | `text.py` | metin yardımcıları (paket kökünde) | |
 
 ## Çalışma Kuralları (ajanlar için)
