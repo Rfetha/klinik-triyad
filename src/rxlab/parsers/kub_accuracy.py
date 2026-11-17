@@ -1,6 +1,6 @@
 """K14 alan bazında doğruluk (K116 belge bazlı, K135 beş grup).
 
-DOĞRULUK TANIMI (9.7; kullanıcı onayı bekler). Karşılaştırma birimi bir "alan"dır; doğruluk =
+DOĞRULUK TANIMI (9.7; K151 ile onaylandı). Karşılaştırma birimi bir "alan"dır; doğruluk =
 eşleşen alan / karşılaştırılan alan, grup içinde belgeler arasında havuzlanır (mikro ortalama).
 - Skaler alanlar belge başına tam 1 birimdir, değerler birebir eşit olmalıdır: böbrek =
   measure + normal_max_mg_per_day (2 birim); gebelik = pregnancy (1 birim).
@@ -161,6 +161,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--threshold", type=float, default=0.85)
     a = ap.parse_args(argv)
     report = field_accuracy(load_drafts(a.drafts), load_gold(a.gold))
+    a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(render_markdown(report, a.threshold), encoding="utf-8")
 
 

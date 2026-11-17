@@ -172,3 +172,68 @@ def test_main_writes_report_and_set_mismatch_raises(tmp_path):
     (drafts / "b_2.json").write_text(_rule().model_dump_json())
     with pytest.raises(ValueError, match="belge kümeleri farklı"):
         main(["--gold", str(gold), "--drafts", str(drafts), "--out", str(out)])
+
+
+def _it(partner, action="WARN"):
+    return {"partner": partner, "action": action, "source": "s"}
+
+
+def test_field_accuracy_multiset_duplicate_in_gold_only_counts_once_matched():
+    gold = _rule(hypersensitivity=["a", "a"])
+    r = field_accuracy({"d": _rule(hypersensitivity=["a"])}, {"d": gold})
+    assert _tally(r, "d", Group.HYPERSENSITIVITY) == (1, 2)
+
+
+def test_field_accuracy_normal_max_mismatch_counts_one_of_two():
+    r = field_accuracy(
+        {"d": _rule(normal_max_mg_per_day=100)}, {"d": _rule(normal_max_mg_per_day=200)}
+    )
+    assert _tally(r, "d", Group.RENAL) == (1, 2)
+
+
+def test_field_accuracy_measure_value_vs_null_is_mismatch():
+    r = field_accuracy({"d": _rule()}, {"d": _rule(measure="GFR")})
+    assert _tally(r, "d", Group.RENAL) == (1, 2)
+
+
+def test_field_accuracy_band_action_difference_is_mismatch():
+    r = field_accuracy(
+        {"d": _rule(measure="GFR", bands=[_band(None, 30, "WARN")])},
+        {"d": _rule(measure="GFR", bands=[_band(None, 30, "CONTRAINDICATED")])},
+    )
+    assert _tally(r, "d", Group.RENAL) == (2, 4)
+
+
+def test_field_accuracy_band_max_mg_difference_is_mismatch():
+    r = field_accuracy(
+        {"d": _rule(measure="GFR", bands=[_band(30, 60, "DOSE_LIMIT", 500)])},
+        {"d": _rule(measure="GFR", bands=[_band(30, 60, "DOSE_LIMIT", 1000)])},
+    )
+    assert _tally(r, "d", Group.RENAL) == (2, 4)
+
+
+def test_field_accuracy_lab_measure_difference_is_mismatch():
+    def lab(m):
+        return {"lower": 3, "upper": None, "action": "WARN", "measure": m}
+
+    r = field_accuracy({"d": _rule(lab=[lab("ALT")])}, {"d": _rule(lab=[lab("AST")])})
+    assert _tally(r, "d", Group.LAB) == (0, 2)
+
+
+def test_field_accuracy_json_int_and_float_numbers_are_equal():
+    a = KubRule.model_validate_json(json.dumps({**EMPTY, "normal_max_mg_per_day": 5}))
+    b = KubRule.model_validate_json(json.dumps({**EMPTY, "normal_max_mg_per_day": 5.0}))
+    assert _tally(field_accuracy({"d": a}, {"d": b}), "d", Group.RENAL) == (2, 2)
+
+
+def test_field_accuracy_interaction_partner_is_exact_not_normalized():
+    r = field_accuracy(
+        {"d": _rule(interactions=[_it("Varfarin")])},
+        {"d": _rule(interactions=[_it("varfarin")])},
+    )
+    assert _tally(r, "d", Group.INTERACTION) == (0, 2)
+
+
+def test_render_markdown_zero_denominator_group_is_tanimsiz():
+    md = render_markdown(field_accuracy({"d": _rule()}, {"d": _rule()}), 0.85)
+    assert "| lab | 0 | 0 | tanımsız |  |" in md
