@@ -286,10 +286,7 @@ def test_ek4e_real_table_single_string_combination_sulbactam_not_linked_to_ampic
     rule_base, make_reading
 ):
     (b,) = _ek4e(rule_base, make_reading([("Sulbaksit", 1000, 3)]))
-    # K165: Sulbaksit artık iki bileşen (ampisilin, sulbaktam); EK-4/E satırı tek bileşen
-    # "Ampisilin Sulbaktam" olduğu için örtülmez: sessiz geçiş yok, kural eksik (satır 3 de bağlanmaz)
-    assert b.action_set == [FindingAction.RULE_MISSING]
-    assert "tüm bileşenlerini kapsayan satır yok" in b.rule
+    assert b.rule == "EK-4/E satır 4, 4.1"  # satır 3 (yalnız Ampisilin) yok
 
 
 def test_ek4e_single_string_combination_with_own_row_compliant(rule_base, make_reading):

@@ -977,9 +977,20 @@ def ek4e_findings(
                 if any(frozenset(w for b in lower for w in b.split()) == combination for lower in alts)
             ]  # fmt: skip
         else:
+            # Why: çok bileşenli ürün (K165 ayırıcısı) tek bileşenli satırla ("Ampisilin Sulbaktam") sözcük kümesi
+            # tam eşitse eşleşir; satırın sözcükleri ürününkini tam örtmezse (satır 3: yalnız Ampisilin) eşleşmez
+            product_words = (
+                frozenset(w for e in c.ingredients for w in e.split())
+                - _EK4E_SALT
+                - _EK4E_CONJUNCTION
+            )
             tam = [
                 (s, path) for s, alts, path in split_rows
-                if any(_alternative_covers(lower, c.ingredients, _ek4e_forms(s.drug)) for lower in alts)
+                if any(
+                    _alternative_covers(lower, c.ingredients, _ek4e_forms(s.drug))
+                    or (len(c.ingredients) > 1 and frozenset(w for b in lower for w in b.split()) == product_words)
+                    for lower in alts
+                )
             ]  # fmt: skip
         if not tam:
             # K59-5, K66: kombinasyon ürününün yalnız bir bileşeni satırlıysa bu sessiz geçilmez
