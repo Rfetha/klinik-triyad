@@ -1,0 +1,1 @@
+Ön-dolum (K153/K154), yazar onayı bekler. `python -m rxlab.parsers.kub_extract packets --scope rules/kub/scope_k153.json --out-dir rules/kub/on_dolum`; denetim: `validate --packets rules/kub/on_dolum/_packets.json`.

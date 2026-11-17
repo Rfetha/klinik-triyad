@@ -187,3 +187,47 @@ def test_validate_cost_malformed_roots():
         )
         != []
     )
+
+
+def test_scope_packets_k153_33_documents_esas_belge():
+    import pytest
+
+    scope = json.loads((x.ROOT / "rules/kub/scope_k153.json").read_text("utf-8"))
+    primary = json.loads(x.PRIMARY.read_text("utf-8"))
+    try:
+        pks = x.scope_packets(scope, primary, x.ROOT / "rules/kub/on_dolum")
+    except ValueError:
+        pytest.skip("sources/ metinleri yok")
+    assert len(pks) == 33
+    ids = {p.document_id for p in pks}
+    assert len(ids) == 33
+    esas = {r["root"]: r["doc_id"] for r in primary["roots"]}
+    esas0 = esas["TAMSULOSIN"]
+    assert any(i.endswith(esas0) for i in ids)
+    # altın belgesi esasla aynı 17 etken yok
+    assert not any(esas["EMICIZUMAB"] in i for i in ids)
+    assert any(esas["TAMSULOSIN"] in i for i in ids)
+
+
+def test_validate_with_packets_file_counts_missing_drafts(
+    tmp_path, monkeypatch, capsys
+):
+    monkeypatch.setattr(x, "ROOT", tmp_path)
+    (tmp_path / "t.txt").write_text(TEXT, encoding="utf-8")
+    pf = tmp_path / "_packets.json"
+    pf.write_text(
+        json.dumps(
+            [
+                {
+                    "document_id": "a_1",
+                    "active_ingredient": "a",
+                    "text_path": "t.txt",
+                    "output_path": "a_1.json",
+                    "notes_path": "a_1.notes.json",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    assert x.main(["validate", "--packets", str(pf)]) == 1
+    assert "eksik taslak 1" in capsys.readouterr().out
