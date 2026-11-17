@@ -56,7 +56,8 @@
     {"partner": "probenesid", "action": "DOSE_LIMIT", "source": "KÜB §4.5, s.11"},
     {"partner": "kardiyak glikozitler", "action": "WARN", "source": "KÜB §4.5, s.11"},
     {"partner": "mifepriston", "action": "CONTRAINDICATED", "source": "KÜB §4.5, s.11"},
-    {"partner": "kinolon antibiyotikleri", "action": "WARN", "source": "KÜB §4.5, s.11"}
+    {"partner": "kinolon antibiyotikleri", "action": "WARN", "source": "KÜB §4.5, s.11"},
+    {"partner": "kortikosteroidler", "action": "WARN", "source": "KÜB §4.5, s.10"}
   ],
   "source": "KÜB §4.2, s.2",
   "conflicts": [],
@@ -106,6 +107,7 @@
     "interactions[31]": {"section": "4.5", "page": 11, "quote": "-Probenesid: Deksketoprofenin plazma konsantrasyonları artabilir; bu etkileşme renal tübüler sekresyon bölgesindeki inhibitör bir mekanizmaya ve glukuronokonjugasyona bağlı olabilir ve deksketoprofen dozunun ayarlanmasını gerektirir."},
     "interactions[32]": {"section": "4.5", "page": 11, "quote": "-Kardiyak glikozitleri: NSAİİ’ler plazma glikozid konsantrasyonunu arttırabilirler."},
     "interactions[33]": {"section": "4.5", "page": 11, "quote": "NSAİİ’ler mifepriston alımından sonraki 8-12 gün içinde kullanılmamalıdır."},
-    "interactions[34]": {"section": "4.5", "page": 11, "quote": "-Kinolon antibiyotikleri: Hayvan deneklerinden elde edilen veriler, NSAİİ’ler ile birlikte yüksek dozda kinolon alımının, konvülsiyonların gelişme riskini artırabileceğini göstermektedir."}
+    "interactions[34]": {"section": "4.5", "page": 11, "quote": "-Kinolon antibiyotikleri: Hayvan deneklerinden elde edilen veriler, NSAİİ’ler ile birlikte yüksek dozda kinolon alımının, konvülsiyonların gelişme riskini artırabileceğini göstermektedir."},
+    "interactions[35]": {"section": "4.5", "page": 10, "quote": "-Kortikosteroidler: Gastrointestinal ülser veya kanama riskinde artış (bkz. Bölüm 4.4)."}
   }
 }

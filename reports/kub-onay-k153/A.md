@@ -1,0 +1,140 @@
+# K153 ön-dolum onay kararları — A grubu (12 belge)
+
+Karar ajanı: opus-karar-A (K148 yolu; K139, K153, K154, K155). Kural kaynağı: `src/rxlab/parsers/prompts/kub_extract.md`.
+Girdiler: review A (`review-A.md`), okuyucu uç durumları (`okuyucu-uc-durumlar.md`, opus-1 ve opus-2 bölümleri, REVIEW İŞARETİ satırları).
+Karar türleri: **ONAY** (değer kalır) · **DÜZELT** (kılavuz kuralıyla değiştirildi) · **UÇ** (kılavuz iki yönü de destekliyor ya da yeni kural gerekiyor; değer değişmedi, yazara sorulur).
+Doğrulama: 12 belgenin her birinde `uv run python -m rxlab.parsers.kub_extract validate --document <id> --packets rules/kub/on_dolum/_packets.json` çıkış 0 (şema 1/1, alıntısı eksik/yanlış 0, metinde bulunmayan alıntı 0).
+
+## dapagliflozin_f0216f02c8367492
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review I-1, okuyucu opus-1 #1 | bands / measure | `[]` / null → **UÇ** | — | s.2 §4.2 "tüm endikasyonlarda GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez." Kılavuz §4.0: "önerilmez → WARN" ve "sınırlı deneyim" gerekçe (K149-2) bandı destekliyor; aynı satır "başlangıç / kür öncesi eşikleri ... bant ya da lab olmaz (K142-15)" bandı dışlıyor. Cümle tam olarak bir başlangıç eşiği; iki kural çatışıyor. Bant yazılırsa sınır `[null, 25)`. |
+| 2 | review I-2 | notes (bands, rule_no 0) | "[null, 26) WARN bandı eklenebilir" → **DÜZELT** | "[null, 25) ..." | Kılavuz §4 bands: "<a" için `upper: a`; a+1 yalnız ">a" için (K140-7). "GFR < 25" → upper 25. Yalnız not metni değişti. |
+| 3 | okuyucu opus-1 #2 | pregnancy | WARN → **UÇ** | — | s.7 "Bu nedenle gebeliğin ikinci ve üçüncü trimesterlerinde dapagliflozinin kullanılması önerilmemektedir." (WARN) ve s.7 "Gebelik saptandığında dapagliflozin tedavisi durdurulmalıdır." §4.0'da "durdurulmalı" yalnız sayısal eşikle CONTRAINDICATED; eşiksiz "durdurulmalı" tabloda yok. En ağır trimester kuralı (K133) "durdurulmalı"yı eşleyemiyor; yeni kural gerekir. |
+| 4 | okuyucu opus-1 #3 | interactions[3]-[5] | DOSE_LIMIT → **ONAY** | — | s.5 "insülin veya insülin salgılatıcı ilacın daha düşük dozunun kullanılması gerekebilir". K155-1: koşullu doz azaltımı ("gerekebilir") → DOSE_LIMIT. |
+
+## levofloksasin_f59e79bfe537a46b
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1, okuyucu opus-1 #5 | interactions[4]-[6] (renal tübüler sekresyonu azaltan ilaçlar, probenesid, simetidin) | WARN → **UÇ** | — | s.9 "özellikle böbrek yetmezliği olan hastalarda dikkatli olunmalıdır." ile aynı pasajda s.9 "kinetik farklılıkların, klinik açıdan anlamlılık taşıması ihtimali yoktur." T3 satırı "dikkat → WARN" yazmayı, "Yazılmaz: metin ... 'klinik önem taşımaz' diyorsa" (K142-14) yazmamayı destekliyor; kılavuz hangisinin öncelikli olduğunu söylemiyor. |
+| 2 | review M-2 | interactions (bağırsak hareketlerini engelleyen ilaçlar) | yazılmadı → **ONAY** | — | s.5 "Eğer psödomembranöz enterokolitten şüpheleniliyorsa ... Bu klinik durumda, bağırsak hareketlerini engelleyen ilaçlar kontrendikedir." Kolit yönetimine ait hasta durumu cümlesi; kılavuz §4 interactions: "Hasta durumu cümleleri ... çift sayılmaz" (K140-4). |
+| 3 | okuyucu opus-1 #4 | bands[0]-[2] | WARN → **ONAY** | — | s.3 "50-20 mL/dakika ... 125 mg/24 saat ... 250 mg/24 saat ... 250 mg/12 saat": bant başına üç rejim, tek günlük mg yok, "mg/12 saat" toplamı hesap ister. §2 hesap yasağı; §4 bands "sayı belgede günlük mg olarak yoksa ... WARN yap". |
+| 4 | okuyucu opus-1 #6 | interactions[15] kortikosteroidler | WARN → **ONAY** | — | s.4 "Bu nedenle eş zamanlı kortikosteroid kullanımından kaçınılmalıdır." → §4.0 "kaçınılmalıdır → WARN". "Tendinopati belirtileri oluşursa kortikosteroidler kullanılmamalıdır" koşullu; CONTRAINDICATED yalnız koşulsuz "kullanılmamalıdır". |
+
+## verapamil_4c363844b1cebe7f
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | okuyucu opus-1 #7 | interactions (PK tablosu sınıf başlıkları) | yazılmadı → **ONAY** | — | s.5-7 tablo başlıkları ("Alfa blokerler", "Antiinfektifler", "Azol grubu antifungaller"...) sınıf için eylem ya da PK bildirmiyor; PK değişikliği satırdaki etkenlere ait (K140-6). K140-3 sınıf satırını yalnız sınıfın kendisi bir etkileşim cümlesinde geçip "ör./gibi/parantez" ile örneklendiğinde ister; gruplama başlığı bu değil. |
+| 2 | okuyucu opus-1 #8 | interactions[0] intravenöz beta-bloker (CI) + [5] beta-reseptör blokerleri (WARN) | → **ONAY** | — | s.3 §4.3 "Eş zamanlı intravenöz beta-bloker kullanan hastalar (yoğun bakım servisleri hariç ..." → CONTRAINDICATED; s.4 §4.4 oral sınıf "dikkat" → WARN. Belgede iki ayrı ad; K141-12 her satır kendi cümlesinin eylemini alır. Yol ayrımı araç düzeyinde bir konu, not mevcut. |
+| 3 | okuyucu opus-1 #9 | normal_max_mg_per_day | 480 → **ONAY** | — | s.1 "Günlük doz, uzun dönemde 480 mg’ı aşmamalıdır ama kısa dönem için daha yüksek dozlar kullanılabilir." §4 normal_max: "Maksimum / geçmemelidir" yazılır. Kısa dönem istisnası notta. |
+| 4 | okuyucu opus-1 #10a | interactions (Etanol / Alkol) | yazılmadı → **UÇ** | — | s.9 "Etanol (Alkol) Etanol yıkımında gecikme ve etanol plazma seviyesinde artışla birlikte alkolün etkisinde de artış görülebilir." PK bildirimi olarak WARN (K140-6) olurdu; kılavuz yalnız "Gıda ve bitkisel ürün etkileşimleri yazılmaz (K35)" diyor, alkolün bu kapsamda olup olmadığını söylemiyor. |
+| 5 | okuyucu opus-1 #10b | interactions (antiadrenerjik etkin maddeler) | yazılmadı → **UÇ** | — | s.9 "İntravenöz verapamil ile antiadrenerjik etkin maddelerin eşzamanlı uygulanması kan basıncında aşırı düşme meydana gelmesine neden olabilir." T3 "etkisi artabilir → WARN" yazmayı destekliyor; ürün oral SR ve cümle i.v. verapamile ait. Kılavuzda uygulama yoluna bağlı cümle kuralı yok. |
+
+## metformin_342ded9d0e221b1e
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1, okuyucu opus-1 #13 | interactions[12] iyotlu kontrast maddeler | WARN → **UÇ** (yalnız not metni düzeltildi) | — | s.5 "Önerilmeyen kombinasyonlar:" başlığı altında "Görüntüleme prosedürünün öncesinde veya uygulama sırasında metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır". K155-2: maddenin kendi fiili ("kesilmelidir") olduğundan başlığın WARN'ı doğrudan geçmez; "geçici kes" K131'de eşlenmiyor (K142-15 yalnız bant/lab için not der); "birlikte kullanılmamalı" okunursa CONTRAINDICATED. Not, K155-2'yi yanlış aktarıyordu; düzeltildi, değer bekliyor. |
+| 2 | review M-2, okuyucu opus-1 #15 | interactions (Alkol) | yazılmadı → **UÇ** | — | s.5 "Önerilmeyen kombinasyonlar: Alkol: Alkol intoksikasyonunda ... laktik asidoz riski artar". Başlık WARN verir (K155-2); alkolün K35 gıda/madde kapsamı kılavuzda tanımlı değil (verapamil #4 ile aynı soru). |
+| 3 | okuyucu opus-1 #11 | bands (60-89) | bant yok → **ONAY** | — | s.2 tablo "60- 89 3.000 mg ... doz azaltımı düşünülebilir". 3000 mg normal maksimumla aynı (olağan doz); K155-3: normal satır bant yazılmaz, NO_ISSUE yalnız açık "doz ayarı gerekmez" ifadesine verilir. |
+| 4 | okuyucu opus-1 #12 | pregnancy | null → **ONAY** | — | s.7 "Klinik olarak ihtiyaç duyulursa, gebelik sırasında ... metformin kullanımı düşünülebilir." Sınırlayıcı fiil yok, yalnız izin veriyor; §4 pregnancy: "Bölüm yalnız izin veriyorsa ... ve sınırlayıcı hüküm yoksa null" (K140-8). WARN satırındaki ifadelerin hepsi sınırlayıcı ("sadece", "açıkça", "verilmemelidir"). |
+| 5 | okuyucu opus-1 #14 | interactions[16]-[29] OKT partnerleri | DOSE_LIMIT → **ONAY** | — | s.6 "OKT inhibitörleri/indükleyicileri metforminin etkililiğini değiştirebileceğinden, gerekirse metformin dozunun ayarlanması düşünülebilir." K155-1: "düşünülebilir" doz ayarı → DOSE_LIMIT. |
+
+## kolekalsiferol_676c49327fedbc73
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1, okuyucu opus-1 #17 | hypersensitivity | ["D vitamini"] → **DÜZELT** | ["D vitamini", "kalsiyum"]; `hypersensitivity[1]` alıntı s.3 §4.3 "hastalarda ve kalsiyum hipersensivitesinde de kontrendikedir." | §4.3 kontrendikasyon listesinde madde adı verilen aşırı duyarlılık. Kılavuz §4 hypersensitivity: "§4.3'te kontrendikasyon olarak sayılan aşırı duyarlılık maddeleri: etken madde adı ..., belgenin kendi ifadesiyle". Kılavuz aşırı duyarlılığı alerji ve klinik durum diye ayırmıyor. Not güncellendi. |
+| 2 | review M-2, okuyucu opus-1 #16 | measure | GFR → **ONAY** | — | s.2 "Ağır böbrek yetmezliği olan hastalarda kontrendikedir." Sözel derecenin cümlesinde ölçü adı yok. Aynı paragraftaki "serum kreatinin seviyesi ölçülerek izlenmelidir" izlem cümlesi, eşik ölçüsü değil. §5 measure: "Hiç ölçü adı yoksa GFR". |
+
+## tamsulosin-hcl_a6fc64f4eac26051
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1 | normal_max_mg_per_day (alıntı) | 0.4, alıntı "günde bir kapsül" → **ONAY** | — | s.1 §4.2 "Kahvaltıdan ya da günün ilk öğününden sonra alınmak üzere, günde bir kapsül." Kılavuz §4 normal_max bu durumu açıkça düzenliyor: "'günde bir kapsül' ve kapsül gücü tek değerse güç yazılır (gücü başka yerdeyse not)"; §2 "Her kapsül 0,4 mg tamsulosin hidroklorür içerir." notta. |
+| 2 | review M-2, okuyucu opus-1 #18 | interactions (diklofenak, varfarin) | yazılmadı → **UÇ** | — | s.3 "İn vitro olarak diazepam, ... diklofenak, glibenklamid, simvastatin ve varfarin ... serbest tamsulosin fraksiyonlarını değiştirmez. ... Ancak diklofenak ve varfarin, tamsulosinin eliminasyon hızını arttırabilir." PK bildirimi → WARN (K140-6) ile "yalnız in vitro ... PK cümlesi yazılmaz" (K146 D19) çatışıyor; cümlenin in vitro paragrafına ait olup olmadığı metinden belli değil. |
+| 3 | okuyucu opus-1 #19 | bands ([10, null) NO_ISSUE) | yok → **ONAY** | — | s.2 "Böbrek yetmezliğinde doz ayarlamasına gerek yoktur" derecesiz. §5 "Derecesiz ifadeler ... bant olmaz"; K155-3 NO_ISSUE'yu yalnız sayısal banda verir. |
+| 4 | okuyucu opus-1 #20 | normal_max_mg_per_day | 0.4 (tuz) → **ONAY** | — | Kılavuz kapsül gücünün yazılmasını söylüyor; tuz/etken farkını §4 conflicts "Ester ya da kuvvet farkını (K129-3) sen yazma; sonradan hesaplanır" dışarıda bırakıyor. |
+
+## ketiapin_0c2f17b72c0671b6
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1, okuyucu opus-2 sapma | interactions[17] ad "Valproat" | → **UÇ** | — | Belgede ilk geçen yazım s.6 §4.4 "(ör: sodium valproate)" (eylemsiz geçiş önerisi), sonra s.9 "sodyum valproata", s.10 "sodyum valproat" ve eylemsiz cümle "Valproat, ketiapin veya her ikisini...". K146 D18 "belgede ilk geçen ifade" der, ama ilk geçen yer etkileşim cümlesi değil; D18'in etkileşimsiz ilk geçişi kapsayıp kapsamadığı kılavuzda yok. |
+| 2 | review M-1 (ek) | interactions[10] "Karbamazepin" büyük harf | → **ONAY** | — | s.6 cümle başı "Karbamazepin veya fenitoin gibi ...". Kılavuz §4 interactions "Ad: belgenin kendi ifadesiyle ...; kanonikleştirme ... yapılmaz" (K142-16). |
+| 3 | okuyucu opus-2 #20 | interactions[9]-[11] enzim indükleyiciler | WARN → **ONAY** | — | s.6 "ketiapin tedavisine başlama sadece hekimin ketiapinin yararlarının ... risklerden daha fazla olduğunu düşünmesi halinde olmalıdır." Koşulla izin veren ifade; §4.0 koşullu izin = "gerekmedikçe kullanılmamalıdır" → WARN. Koşulsuz yasak yok. |
+| 4 | okuyucu opus-2 #21 | interactions[16] lityum, [17] Valproat | WARN → **UÇ** | — | s.10 "Ketiapinle birlikte kullanıldığında lityumun farmakokinetiği, değişmemiştir." + "lityum eklenen grupta ... ekstrapiramidal ilintili olayların ..., somnolans ve kilo alma insidansı daha yüksekti"; s.10 "sodyum valproat ve ketiapinin farmakokinetikleri, klinikte önem taşıyacak şekilde değişmemiştir. ... lökopeni ve nötropeni insidansı daha yüksek bulunmuştur." Eylem fiili yok, PK değişmemiş (K140-6 karşılamıyor; K142-14 "klinik önem taşımaz" valproatta dışlıyor); advers olay artışı "etkisi artabilir → WARN" sayılabilir ya da §4.0 "Tabloya oturmayan ... cümle: alanı boş bırak". İki yön de savunulabilir. |
+| 5 | okuyucu opus-2 #22 | interactions[12] QT / elektrolit | → **ONAY** | — | s.10 "Ketiapin, elektrolit dengesizliğin veya QT aralığının uzamasına sebep olduğu bilinen ilaçlarla birlikte dikkatle kullanılmalıdır." QT kısmı s.7 "QT aralığını uzattığı bilinen ilaçlar" partnerinin varyantı (D18). "elektrolit dengesizliğine sebep olan ilaçlar" metinde tek parça geçmiyor; kılavuz "KÜB'de aynen geçmeyen ad kurma" (K147-3) kurmayı yasaklıyor. |
+| 6 | okuyucu opus-2 #23 | interactions (antidepresanlar, intihar) | yazılmadı → **ONAY** | — | s.4 "ketiapinin diğer antidepresanlarla birlikte kullanıldığı sürede ... kendine zarar verme ve intihar riskinde artış olduğunu göstermiştir." §4.4 gözlemsel risk bildirimi, eylemsiz; K141-10 "§4.4 risk faktörü listelerinde geçen ilaçlar (eylemsiz) çift sayılmaz". |
+
+## metotreksat_52286f2a303d6340
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1 | interactions partner büyük harf ("Vitamin preparatları", "Probenesid", "Siklosporin" ...) | → **ONAY** | — | Metindeki yazım (cümle/başlık başı); K142-16 kanonikleştirme yasak. Eşleştirmede büyük/küçük harf duyarlılığı araç konusu. |
+| 2 | okuyucu opus-2 #16 | bands (≥60 %100) | yok → **ONAY** | — | s.3 tablo "≥60 %100". K155-3: "%100" normal satır, bant yazılmaz. |
+| 3 | okuyucu opus-2 #17 | lab[0] TBil | lower 85.5 µmol/L CI → **ONAY** | — | s.3 "Eğer bilirubin > 5mg/dL (85,5 mikromol/L) ise, SUBMEX kontrendikedir." Özarda TBil birimi µmol/L; KÜB değeri kendisi veriyor (dönüşüm yok). Lab ">a" → `lower = a` (K141-9). |
+| 4 | okuyucu opus-2 #18 | interactions[5]-[7] vitamin/folik/folinik | WARN → **ONAY** | — | s.7 "Vitamin preparatları veya folik asit, folinik asit veya türevlerini içeren diğer ürünler metotreksatın etkililiğini azaltabilir." T3 "etkisi artabilir/dikkat" → WARN. §4.2 "folik asit ilavesi düşünülebilir" klinik öneri, etkileşimi dışlamıyor (notta). |
+| 5 | okuyucu opus-2 #19 | interactions[48] merkaptopurinler | DOSE_LIMIT → **ONAY** | — | s.9 "Bu nedenle bunların kombinasyonu doz ayarlaması gerektirebilir." K155-1 → DOSE_LIMIT. |
+| 6 | okuyucu opus-2 sapma | interactions[49] ad "immün modüle edici tıbbi ürünler" | → **UÇ** | — | s.9 alt başlık "Bağışıklık düzenleyici tıbbi ürünler" (ilk geçen), eylem cümlesi "metotreksat ile immün modüle edici tıbbi ürünlerin kombinasyonu dikkatli kullanılmalıdır." D18 ilk geçen ifadeyi ister; ilk geçen yer bölüm başlığı. D18'in başlığı kapsayıp kapsamadığı kılavuzda yok (ketiapin #1 ile aynı soru). |
+
+## seftriakson-disodyum_7c2748d41c6784d8
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1, okuyucu opus-2 #15 | interactions (amsakrin, vankomisin, flukonazol, aminoglikozidler) | yazılmadı → **UÇ** | — | s.6 "Literatür raporlarına göre, seftriakson; amsakrin, vankomisin, flukonazol ve aminoglikozidlerle geçimsizdir." Fiziksel/farmasötik geçimsizlik; eylem fiili ve PK bildirimi yok. Kılavuz geçimsizliği ne dahil ediyor ne dışlıyor. |
+| 2 | okuyucu opus-2 #11 | bands ([10, null) NO_ISSUE) | yok → **ONAY** | — | s.2 "Sadece böbrek fonksiyon bozukluğu olan, karaciğer fonksiyonları normal hastalarda DESEFİN dozunu azaltmaya gerek yoktur." derecesiz; §5 kapsam dışı, K155-3 NO_ISSUE yalnız sayısal bant. |
+| 3 | okuyucu opus-2 #12 | normal_max_mg_per_day | null → **ONAY** | — | s.1 "Normal olarak günde tek doz 1-2 g ... Ağır vakalarda ... günde tek doz, 4 g’a çıkabilir."; Lyme "en fazla 2 g", gonore 250 mg. §4 normal_max: "birden çok endikasyonda farklıysa yazma, not düş" (P18 kural 9). |
+| 4 | okuyucu opus-2 #13 | interactions[0] intravenöz kalsiyum içeren ürünler | CI → **ONAY** | — | s.4 §4.3 "Seftriakson ve intravenöz kalsiyum içeren ürünlerin eş zamanlı olarak yenidoğanlarda (≤28 gün) kullanımı kontrendikedir."; s.4 §4.4 "seftriakson farklı infüzyon yollarından olsa dahi hiçbir hastaya kalsiyum içeren çözeltilerle birlikte veya bunlarla karıştırılarak verilmemelidir". Koşulsuz "verilmemelidir" → §4.0 CONTRAINDICATED. WARN için kılavuzda dayanak yok. |
+| 5 | okuyucu opus-2 #14 | interactions[1]-[2] Ringer / Hartmann çözeltisi | CI → **UÇ** | — | s.6 "... Ringer çözeltisi veya Hartmann çözeltisi gibi kalsiyum içeren çözücüler kullanmayınız." Literal "kullanmayınız" CONTRAINDICATED verir; çözücü/sulandırma talimatı (farmasötik), ilaç-ilaç çifti olup olmadığı kılavuzda yok (no 1 ile aynı soru). |
+
+## metoprolol_c29441e12167b1a4
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review I-1, REVIEW İŞARETİ | interactions[25] klonidin | DOSE_LIMIT → **DÜZELT** | WARN; alıntı s.6 "Klonidinin ani kesilmesine bağlı hipertansif reaksiyon, beta blokörlerle birlikte kullanıldığında şiddetlenebilir." | Maddenin kendi eylem fiili var: s.6 "beta-blokör tedavisine klonidinden günler önce son verilmelidir." K155-2: "eylem maddenin kendi cümlesinden gelir; maddede eylem fiili yoksa başlığın eylemi geçer". Fiil varken başlıktan DOSE_LIMIT almak kuralın tersi. Maddenin kendi cümlesi "şiddetlenebilir" → T3 "etkisi artabilir → WARN". Not güncellendi. |
+| 2 | review I-2, okuyucu opus-2 #5 | bands[0] / measure | {null,30,WARN} / GFR → **UÇ** | — | s.3 §4.4 "İleri derecede böbrek yetmezliğinde, metabolik asidoz ile birlikte görülen şiddetli akut ciddi tabloda, dijital preparatları ile kombine tedavide dikkatli olunmalıdır."; s.2 §4.2 "Böbrek yetmezliği olan hastalarda PROBLOK için doz ayarlaması gerekli değildir." §5 "ileri → [null, 30)" bandı destekliyor; cümle birleşik koşul (böbrek + asidoz + dijital), P18 kural 10 kılavuzda çözülmemiş ve §6 "bandı YAZMA ya da en açık okunan haliyle yaz ve notla ... yazara aittir" diyor. Önerim: bant ve measure kaldırılsın (dijital partneri cümleyi zaten taşıyor). |
+| 3 | review I-3, okuyucu opus-2 #6 | interactions[1] verapamil | CI → **UÇ** | — | s.3 §4.4 "Beta blokörler ile tedavi edilen hastalara verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır."; s.4 §4.5 "PROBLOK ile tedavide aşağıdaki kombinasyonlardan kaçınılmalıdır: ... Verapamil:" (WARN). Yasak i.v. yola bağlı ve sınıfı adlandırıyor; "verapamil türü"nün K140-3 "ör./gibi" örneği sayılıp sayılmayacağı ve yol koşulu kılavuzda yok. CONTRAINDICATED oral birlikteliği de yasaklar; WARN i.v. yasağını kaybeder. |
+| 4 | review M-1, okuyucu opus-2 #10 | interactions[2] dijital preparatları (WARN) / [20] dijital glikozidler (DOSE_LIMIT) | iki partner → **UÇ** | — | s.3 "dijital preparatları ile kombine tedavide dikkatli olunmalıdır"; s.5 "Dijital glikozidler: Beta blokörler ile birlikte dijital glikozidler, atrioventriküler iletim süresini artırabilir". K146 D18 "yazım varyantları tek partner" der; bunlar yazım varyantı değil eş anlamlı iki terim. D18'in eş anlamlıları kapsayıp kapsamadığı kılavuzda yok. Tek partnere inerse: ad "dijital preparatları" (ilk geçen), eylem DOSE_LIMIT. |
+| 5 | review M-2, okuyucu opus-2 #7 | interactions[26], [29], [31], [32] rifampisin, inhalasyon anestezikleri, simetidin, hidralazin | DOSE_LIMIT → **ONAY** | — | s.5 başlık "Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir:", §4.6'ya kadar başka başlık yok. s.6 "İnhalasyon anestezikleri ... kardiyodepresan etkiyi güçlendirebilir.", "simetidin veya hidralazin uygulandığında ... plazma konsantrasyonu artabilir." eylem fiilsiz. K155-2: "maddede eylem fiili yoksa başlığın eylemi geçer. Başlığın kapsamı bir sonraki başlığa kadardır." Kendi fiili olan "izlenmelidir" (beta-blokör, MAO → WARN) ve "ayarlanması gerekebilir" (oral antidiyabetik → DOSE_LIMIT) doğru ayrılmış. |
+| 6 | review M-3, okuyucu opus-2 #8 | interactions[16]-[17] Antiaritmikler sınıf I, disopiramid | CI → **UÇ** | — | s.5 "Bu kombinasyon ayrıca “hasta sinüs sendromu”nda ve atriyoventriküler ileti bozukluğunda kullanılmamalıdır." Kendi fiili olduğu için başlık geçmez (K155-2). Ama fiil hasta durumuna bağlı; §4.0 CONTRAINDICATED yalnız koşulsuz "kullanılmamalıdır". Koşullu kontrendikasyon P18 kural 10, kılavuzda çözülmemiş. Seçenekler: CI / WARN / DOSE_LIMIT. |
+| 7 | okuyucu opus-2 #9 | interactions[3] Beta 2 stimulanları | DOSE_LIMIT → **ONAY** | — | s.3 §4.4 "Beta 2 stimulanlarının dozunun arttırılması gerekebilir." K155-1: koşullu doz artışı → DOSE_LIMIT. İlaç adı ve eylem taşıyan bir cümle; §4.4'te ilaç-ilaç çifti alınır. |
+
+## memantin_d9ae85a3c5240bbf
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | review M-1, okuyucu opus-2 #4 | interactions (fenitoin) | yazılmadı → **ONAY** | — | s.3 "Memantin ve fenitoinin kombine kullanımının olası riskine ilişkin yayınlanmış bir tane vaka raporu bulunmaktadır." Eylem fiili, PK değişikliği ve etki artışı ifadesi yok; §4.0 "Tabloya oturmayan ... cümle: alanı boş bırak, not". Not mevcut. |
+| 2 | okuyucu opus-2 #2 | bands[1] [30,50) max | 10 → **UÇ** | — | s.2 "Orta şiddette böbrek yetmezliği olan hastalarda (kreatinin klerensi 30- 49 ml/dak) günlük doz 10 mg olmalıdır." + "Tedavinin en az 7 günü boyunca iyi tolere edilirse, standart titrasyon programı uygulanmak koşuluyla, günlük doz, 20 mg düzeyine arttırılabilir." Titrasyonlu azaltılmış doz P18 kural 7, kılavuzda çözülmemiş (§6 "yazara/koordinatöre aittir"). |
+| 3 | okuyucu opus-2 #3 | interactions[9]-[11] antispazmodik ajanlar, dantrolen, baklofen | DOSE_LIMIT → **ONAY** | — | s.3 "... etkilerini modifiye edebilir ve doz ayarlaması gerektirebilir." K155-1 → DOSE_LIMIT. |
+
+## asetilsistein_0843ead24d8efe70
+
+| no | kaynak | alan | mevcut → karar | yeni değer | gerekçe |
+|---|---|---|---|---|---|
+| 1 | okuyucu opus-2 #1 | interactions[1]-[6] penisilinler, tetrasiklinler, sefalosporinler, aminoglikozidler, makrolidler, amfoterisin B | WARN → **UÇ** | — | s.5 "Bu ilaçlar asetilsisteinle eş zamanlı olarak kullanılmamalı, gerekli ise uygulama aralığı en az 2 saat olmalıdır." T3 "birlikte kullanılmamalı → CONTRAINDICATED" bir yönü, "gerekli ise" kaçışı ("gerekmedikçe kullanılmamalıdır → WARN") öbür yönü destekliyor. Yasak eş zamanlılığa; aralıklı kullanıma izin var. Kılavuzda zaman ayrımı kuralı yok. |
+
+Review A'nın "bulgu yok" dediği verapamil ve asetilsistein bölümleri ayrı satır almadı; okuyucu maddeleri yukarıda.
+
+## Sayılar
+
+| belge | ONAY | DÜZELT | UÇ |
+|---|---|---|---|
+| dapagliflozin | 1 | 1 | 2 |
+| levofloksasin | 3 | 0 | 1 |
+| verapamil | 3 | 0 | 2 |
+| metformin | 3 | 0 | 2 |
+| kolekalsiferol | 1 | 1 | 0 |
+| tamsulosin | 3 | 0 | 1 |
+| ketiapin | 4 | 0 | 2 |
+| metotreksat | 5 | 0 | 1 |
+| seftriakson | 3 | 0 | 2 |
+| metoprolol | 2 | 1 | 4 |
+| memantin | 2 | 0 | 1 |
+| asetilsistein | 0 | 0 | 1 |
+| **toplam** | **30** | **3** | **19** |
+
+Değişen dosyalar: `rules/kub/on_dolum/metoprolol_c29441e12167b1a4.json` + `.notes.json`, `kolekalsiferol_676c49327fedbc73.json` + `.notes.json`, `dapagliflozin_f0216f02c8367492.notes.json` (yalnız not), `metformin_342ded9d0e221b1e.notes.json` (yalnız not; değer UÇ'ta bekliyor).

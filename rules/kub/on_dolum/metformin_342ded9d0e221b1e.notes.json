@@ -22,7 +22,7 @@
   {
     "field": "interactions[12]",
     "rule_no": 0,
-    "note": "İyotlu kontrast maddeler §4.5 'Önerilmeyen kombinasyonlar' başlığında ve 'metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır' (geçici kesme). 'Önerilmez' -> WARN yazıldı; 'birlikte kullanılmamalı' okunursa CONTRAINDICATED. Aynı içerik §4.4 s.4'te. K155-2: madde cümlesindeki 'kesilmelidir' K131 eşlemesinde yok; başlığın eylemi ('Önerilmeyen') geçerli sayıldı."
+    "note": "İyotlu kontrast maddeler §4.5 'Önerilmeyen kombinasyonlar' başlığında ve 'metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır' (geçici kesme). 'Önerilmez' -> WARN yazıldı; 'birlikte kullanılmamalı' okunursa CONTRAINDICATED. Aynı içerik §4.4 s.4'te. K155-2: maddenin kendi eylem fiili ('kesilmelidir') olduğu için başlığın eylemi doğrudan geçmez; ancak geçici kesme K131'de eşlenmiyor. WARN kaldı, eylem yazara uç durum olarak soruldu (seçenekler: CONTRAINDICATED / WARN / yazmama)."
   },
   {
     "field": "interactions[13]",

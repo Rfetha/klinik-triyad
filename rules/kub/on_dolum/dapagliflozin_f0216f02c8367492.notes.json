@@ -2,7 +2,7 @@
   {
     "field": "bands",
     "rule_no": 0,
-    "note": "s.2 §4.2 ve s.2 §4.4: 'GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez' / Tablo 1 'eGFR <25 Tedavi başlanması önerilmez'. Başlangıç eşiği olduğu için bant yazılmadı (K142-15); yazar isterse [null, 26) WARN bandı eklenebilir."
+    "note": "s.2 §4.2 ve s.2 §4.4: 'GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez' / Tablo 1 'eGFR <25 Tedavi başlanması önerilmez'. Başlangıç eşiği olduğu için bant yazılmadı (K142-15); yazar isterse [null, 25) WARN bandı eklenebilir ('<a' → upper = a; a+1 yalnız '>a' için)."
   },
   {
     "field": "bands",

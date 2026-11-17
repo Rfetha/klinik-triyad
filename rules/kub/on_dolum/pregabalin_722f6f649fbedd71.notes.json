@@ -12,10 +12,10 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "§4.4 s.5 alt GİS pasajı eylem fiilsiz ('bildirilmiştir'); 'konstipasyon yapma potansiyel olan ilaçlar' WARN yazıldı. Örnek 'opioid analjezikler' ayrı partner yazılmadı, aynı pasajda 'opioidler' ile aynı sınıfın yazım varyantı sayıldı ve eylemli cümledeki 'opioidler' yazıldı (belgede ilk geçen yazım 'opioid analjezikler'; K146 D18 gereği yazar bunu seçebilir)."
+    "note": "§4.4 s.5 alt GİS pasajı eylem fiilsiz ('bildirilmiştir'); 'konstipasyon yapma potansiyel olan ilaçlar' WARN yazıldı. Onay (karar-B): örnek 'opioid analjezikler' belgede ilk geçen yazım olarak partner yazıldı (K140-3, K146 D18); aynı sınıfın sonraki yazımı 'opioidler' ('MMS depresyonu riski nedeniyle opioidlerle birlikte pregabalin reçete edilirken dikkatli olunması önerilir', §4.4 s.5, WARN; 'konstipasyonu önleyici tedbirler alınması düşünülmelidir') ve §4.5 'opioid' nota düştü; eylem iki yazımda da WARN."
   },
   {
-    "field": "interactions[6]",
+    "field": "interactions[5]",
     "rule_no": 6,
     "note": "§4.4 s.3 'kilo artışı görülen diyabet hastalarında, hipoglisemik ilaçların dozu tekrar gözden geçirilmelidir': doz fiili koşullu olsa da DOSE_LIMIT (K155-1); cümle hasta durumuna (kilo artışı) bağlı, yazar çift saymayabilir (K140-4)."
   },
@@ -25,9 +25,9 @@
     "note": "§4.4 s.5 solunum depresyonu risk listesi ('eş zamanlı santral sinir sistemi baskılayıcı kullananlar ... Bu hastalarda doz ayarlaması gerekebilir') hasta risk listesi sayıldı, çift yazılmadı (K141-10); çift sayılırsa K155-1 ile DOSE_LIMIT olur ve §4.5'teki 'merkezi sinir sistemini baskılayan ilaçlar' ile aynı sınıftır."
   },
   {
-    "field": "interactions[0]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "§4.4 s.5 spinal kord hasarına bağlı ağrı bağlamında 'birlikte kullanılan diğer ilaçların (anti-spastik ajanlar gibi) ilave etkisi ile oluşabilir' → WARN; cümle hasta durumuna bağlı (K140-4 okumasıyla yazılmayabilir)."
+    "note": "Onay (K148/K153, karar-B): 'anti-spastik ajanlar' satırı silindi. §4.4 s.5 'Bu artış tedavide birlikte kullanılan diğer ilaçların (anti-spastik ajanlar gibi) ilave etkisi ile oluşabilir' spinal kord hasarı popülasyonundaki advers olay artışının eylemsiz açıklaması; hasta durumu/risk cümlesi çift sayılmaz (K140-4, K141-10)."
   },
   {
     "field": "interactions",
