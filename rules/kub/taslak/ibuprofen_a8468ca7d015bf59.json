@@ -1,292 +1,388 @@
 {
- "active_ingredient": "ibuprofen",
- "kub_date": null,
- "measure": "GFR",
- "bands": [
-  {
-   "lower": null,
-   "upper": 30,
-   "action": "CONTRAINDICATED",
-   "max_mg_per_day": null
+  "active_ingredient": "ibuprofen",
+  "kub_date": null,
+  "measure": "GFR",
+  "condition": null,
+  "lab": [],
+  "conflicts": [],
+  "source": "KÜB §4.3, s.3",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 2400,
+  "indication": [
+    "Romatoid artrit",
+    "osteoartrit",
+    "ankilozan spondilit",
+    "akut gut artriti",
+    "akut kas-iskelet sistemi ağrıları",
+    "postoperatif ağrı",
+    "dismenore",
+    "hafif ve orta derecede ağrılar"
+  ],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "ibuprofen",
+    "aspirin",
+    "NSAİİ’ler"
+  ],
+  "interactions": [
+    {
+      "partner": "Dikumarol grubu",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "antitrombosit ajanlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tiklopidin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Kardiyak glikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Sülfonilüre",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Zidovudin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Diğer analjezikler ve siklooksijenaz-2 seçici inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Aminoglikozitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "ACE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "anjiyotensin-II antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "antihipertansifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "beta blokerler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Selektif serotonin geri-alım inhibitörleri (SSRIler)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Kaptopril",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Kolestiramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Tiazid ve loop-diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Furosemid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "CYP2C9 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Kinolon antibiyotikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    }
+  ],
+  "field_sources": {
+    "measure": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "şiddetli böbrek yetmezliğinde (glomerular filtrasyon < 30 mL/dak)"
+    },
+    "bands[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "şiddetli böbrek yetmezliğinde (glomerular filtrasyon < 30 mL/dak)"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Günlük doz, bölünmüş dozlar halinde verilen 2400 mg’ı geçmemelidir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Romatoid artrit, osteoartrit ve ankilozan spondilitin belirti ve bulgularının tedavisi ile akut gut artriti, akut kas-iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde; hafif ve orta derecede ağrıların rahatlatılmasında endikedir."
+    },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "hamileliğin 3. trimesterinde (bkz. Bölüm 4.6) kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "etkin madde ibuprofene ya da Bölüm 6.1’de listelenen yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olan hastalarda,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Çapraz reaksiyonlar nedeniyle BRUFEN, daha önce, ibuprofen, aspirin veya diğer NSAİİ’lere karşı astım, rinit, ürtiker, anjiyoödem ve alerjik tip reaksiyonlar gibi semptomların geliştiği hastalarda kontrendikedir."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Çapraz reaksiyonlar nedeniyle BRUFEN, daha önce, ibuprofen, aspirin veya diğer NSAİİ’lere karşı astım, rinit, ürtiker, anjiyoödem ve alerjik tip reaksiyonlar gibi semptomların geliştiği hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Dikumarol grubu: NSAİİ’ler varfarin gibi antikoagülanların etkisini artırabilir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Dikumarol grubu: NSAİİ’ler varfarin gibi antikoagülanların etkisini artırabilir"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antikoagülanlar ve antitrombosit ajanlar: NSAİİ’ler ile gastrointestinal kanama riskinde artış"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "NSAİİ’ler, trombosit fonksiyonunu inhibe ettikleri için tiklopidin gibi antitrombosit ajanlarla kombine edilmemelidir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "NSAİİ’ler, trombosit fonksiyonunu inhibe ettikleri için tiklopidin gibi antitrombosit ajanlarla kombine edilmemelidir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "yüksek dozdaki metotreksat tedavisinde NSAİİ kullanımından kaçınılmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "genellikle önerilmemektedir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Kardiyak glikozidler: NSAİİ’ler kardiyak yetmezliği alevlendirebilir, glomerüler filtrasyon hızını azaltabilir ve plazmada kardiyak glikozid (örn. digoksin) düzeylerini artırabilirler."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Kardiyak glikozidler: NSAİİ’ler kardiyak yetmezliği alevlendirebilir, glomerüler filtrasyon hızını azaltabilir ve plazmada kardiyak glikozid (örn. digoksin) düzeylerini artırabilirler."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Sülfonilüre: NSAİİ'ler, sülfonilüre ilaçlarının etkilerini güçlendirebilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Zidovudin: NSAİİ'ler zidovudin ile birlikte verildiğinde hematolojik toksisite riskinde artış."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diğer analjezikler ve siklooksijenaz-2 seçici inhibitörleri: COX-2 inhibitörleri de dahil olmak üzere iki veya daha fazla NSAİİ'nin eşzamanlı kullanımından kaçının, çünkü bu yan etki riskini artırabilir"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Aminoglikozitler: NSAİİ’ler aminoglikozitlerin atılımını azaltabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Uygun ise, lityum dozunu azaltmak amacıyla serum lityum seviyesi sık sık kontrol edilmedikçe kombinasyondan kaçınılmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ACE inhibitörleri, anjiyotensin-II antagonistleri, antihipertansifler, beta blokerler ve diüretikler: NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ACE inhibitörleri, anjiyotensin-II antagonistleri, antihipertansifler, beta blokerler ve diüretikler: NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ACE inhibitörleri, anjiyotensin-II antagonistleri, antihipertansifler, beta blokerler ve diüretikler: NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ACE inhibitörleri, anjiyotensin-II antagonistleri, antihipertansifler, beta blokerler ve diüretikler: NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ACE inhibitörleri, anjiyotensin-II antagonistleri, antihipertansifler, beta blokerler ve diüretikler: NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Selektif serotonin geri-alım inhibitörleri (SSRIler): SSRI ve NSAİİ’lerin her biri gastrointestinal sistem kanaması gibi kanama artışı riski taşır. Bu risk kombinasyon tedavisi ile artar."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Siklosporin: Siklosporinin NSAİİ’ler ile eşzamanlı kullanımında böbrekteki prostasiklin sentezinde azalmaya bağlı olarak nefrotoksisite riskinde artış görülebilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Kaptopril: Araştırmalar, ibuprofenin kaptoprilin sodyum atılımı üzerindeki etkisini yok ettiğini belirtmektedir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Kolestiramin: İbuprofenin, kolestiramin ile eşzamanlı uygulanması, ibuprofenin gastrointestinal sistemde absorbsiyonunu azaltabilir (% 25 oranında)."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Tiazid ve loop-diüretikleri (Furosemid): NSAİİler, muhtemelen prostaglandin sentezi inhibisyonu aracılığıyla, furosemid ve bumetanidin diüretik etkisini yok edebilir. Ayrıca tiyazidlerin antihipertansif etkisini de yok edebilirler."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Tiazid ve loop-diüretikleri (Furosemid): NSAİİler, muhtemelen prostaglandin sentezi inhibisyonu aracılığıyla, furosemid ve bumetanidin diüretik etkisini yok edebilir. Ayrıca tiyazidlerin antihipertansif etkisini de yok edebilirler."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Takrolimus: NSAİİ’ler takrolimus ile beraber verildiğinde böbrekte prostasiklin sentezinin azalmasına bağlı olarak nefrotoksisite riskinde artış olabilir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Kortikosteroidler: Eşzamanlı tedavi sonucunda gastrointestinal ülserasyon veya kanama riskinde artış meydana gelir"
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Özellikle yüksek dozdaki ibuprofenin vorikonazol veya flukonazol gibi potent CYP2C9 inhibitörleri ile birlikte uygulanması durumunda, ibuprofen dozunun düşürülmesi düşünülmelidir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Özellikle yüksek dozdaki ibuprofenin vorikonazol veya flukonazol gibi potent CYP2C9 inhibitörleri ile birlikte uygulanması durumunda, ibuprofen dozunun düşürülmesi düşünülmelidir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Özellikle yüksek dozdaki ibuprofenin vorikonazol veya flukonazol gibi potent CYP2C9 inhibitörleri ile birlikte uygulanması durumunda, ibuprofen dozunun düşürülmesi düşünülmelidir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Kinolon antibiyotikleri: Hayvan verileri, NSAİİ'lerin kinolon antibiyotiklerle ilişkili konvülsiyon riskini artırabileceğini göstermektedir. NSAİİ ve kinolon kullanan hastalarda konvülsiyon gelişme riski artabilir."
+    }
   }
- ],
- "normal_max_mg_per_day": 2400,
- "indication": [
-  "Romatoid artrit",
-  "osteoartrit",
-  "ankilozan spondilit",
-  "akut gut artriti",
-  "akut kas-iskelet sistemi ağrıları",
-  "postoperatif ağrı",
-  "dismenore",
-  "hafif ve orta derecede ağrılar"
- ],
- "condition": null,
- "lab": [],
- "pregnancy": "CONTRAINDICATED",
- "hypersensitivity": [
-  "aspirin",
-  "NSAİİ’ler"
- ],
- "interactions": [
-  {
-   "partner": "antitrombosit ajanlar (tiklopidin)",
-   "action": "CONTRAINDICATED",
-   "source": "KÜB §4.5, s.10"
-  },
-  {
-   "partner": "asetilsalisilik asit (aspirin)",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.10"
-  },
-  {
-   "partner": "kardiyak glikozidler",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.10"
-  },
-  {
-   "partner": "sülfonilüre",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "zidovudin",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "aminoglikozitler",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "lityum",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "ADE inhibitörleri",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "anjiyotensin-II antagonistleri",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "beta blokerler",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "diüretikler",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "selektif serotonin geri-alım inhibitörleri (SSRI)",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  },
-  {
-   "partner": "siklosporin",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.12"
-  },
-  {
-   "partner": "kolestiramin",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.12"
-  },
-  {
-   "partner": "takrolimus",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.12"
-  },
-  {
-   "partner": "kortikosteroidler",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.12"
-  },
-  {
-   "partner": "CYP2C9 inhibitörleri",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.12"
-  },
-  {
-   "partner": "kinolon antibiyotikleri",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.12"
-  },
-  {
-   "partner": "metotreksat",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.10"
-  },
-  {
-   "partner": "dikumarol grubu (varfarin)",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.10"
-  },
-  {
-   "partner": "metotreksat (yüksek doz)",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.10"
-  },
-  {
-   "partner": "diğer NSAİİ’ler (COX-2 inhibitörleri dahil)",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.11"
-  }
- ],
- "source": "KÜB §4.3, s.3",
- "conflicts": [],
- "field_sources": {
-  "indication": {
-   "section": "4.1",
-   "page": 1,
-   "quote": "Romatoid artrit, osteoartrit ve ankilozan spondilitin belirti ve bulgularının tedavisi ile akut gut artriti, akut kas-iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde; hafif ve orta derecede ağrıların rahatlatılmasında endikedir."
-  },
-  "normal_max_mg_per_day": {
-   "section": "4.2",
-   "page": 1,
-   "quote": "Günlük doz, bölünmüş dozlar halinde verilen 2400 mg’ı geçmemelidir."
-  },
-  "measure": {
-   "section": "4.3",
-   "page": 3,
-   "quote": "şiddetli böbrek yetmezliğinde (glomerular filtrasyon < 30 mL/dak),"
-  },
-  "pregnancy": {
-   "section": "4.6",
-   "page": 13,
-   "quote": "gebeliğin son trimesterinde kontrendikedir."
-  },
-  "bands[0]": {
-   "section": "4.3",
-   "page": 3,
-   "quote": "şiddetli böbrek yetmezliğinde (glomerular filtrasyon < 30 mL/dak),"
-  },
-  "hypersensitivity[0]": {
-   "section": "4.3",
-   "page": 3,
-   "quote": "ibuprofen, aspirin veya diğer NSAİİ’lere karşı astım, rinit, ürtiker, anjiyoödem ve alerjik tip reaksiyonlar gibi semptomların geliştiği hastalarda kontrendikedir."
-  },
-  "hypersensitivity[1]": {
-   "section": "4.3",
-   "page": 3,
-   "quote": "ibuprofen, aspirin veya diğer NSAİİ’lere karşı astım, rinit, ürtiker, anjiyoödem ve alerjik tip reaksiyonlar gibi semptomların geliştiği hastalarda kontrendikedir."
-  },
-  "interactions[0]": {
-   "section": "4.5",
-   "page": 10,
-   "quote": "NSAİİ’ler, trombosit fonksiyonunu inhibe ettikleri için tiklopidin gibi antitrombosit ajanlarla kombine edilmemelidir."
-  },
-  "interactions[1]": {
-   "section": "4.5",
-   "page": 10,
-   "quote": "genellikle önerilmemektedir."
-  },
-  "interactions[2]": {
-   "section": "4.5",
-   "page": 10,
-   "quote": "plazmada kardiyak glikozid (örn. digoksin) düzeylerini artırabilirler."
-  },
-  "interactions[3]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "Sülfonilüre: NSAİİ'ler, sülfonilüre ilaçlarının etkilerini güçlendirebilir."
-  },
-  "interactions[4]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "Zidovudin: NSAİİ'ler zidovudin ile birlikte verildiğinde hematolojik toksisite riskinde artış."
-  },
-  "interactions[5]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "Aminoglikozitler: NSAİİ’ler aminoglikozitlerin atılımını azaltabilir."
-  },
-  "interactions[6]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "NSAİİ'ler ve lityum aynı anda uygulandığında, hastalar lityum toksisitesi belirtileri açısından dikkatle gözlenmelidir."
-  },
-  "interactions[7]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
-  },
-  "interactions[8]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
-  },
-  "interactions[9]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
-  },
-  "interactions[10]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "NSAİİ'ler, ACE inhibitörleri, anjiyotensin-II reseptör antagonistleri, beta blokerler ve diüretikler gibi antihipertansiflerin etkisini azaltabilir."
-  },
-  "interactions[11]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "SSRI ve NSAİİ’lerin her biri gastrointestinal sistem kanaması gibi kanama artışı riski taşır."
-  },
-  "interactions[12]": {
-   "section": "4.5",
-   "page": 12,
-   "quote": "Bu nedenle, kombinasyon tedavilerinde böbrek fonksiyonları yakından izlenmelidir."
-  },
-  "interactions[13]": {
-   "section": "4.5",
-   "page": 12,
-   "quote": "Bu ilaçlar en az 2 saat ara ile verilmelidir."
-  },
-  "interactions[14]": {
-   "section": "4.5",
-   "page": 12,
-   "quote": "Takrolimus: NSAİİ’ler takrolimus ile beraber verildiğinde böbrekte prostasiklin sentezinin"
-  },
-  "interactions[15]": {
-   "section": "4.5",
-   "page": 12,
-   "quote": "Eşzamanlı tedavi sonucunda gastrointestinal ülserasyon veya kanama riskinde artış meydana gelir"
-  },
-  "interactions[16]": {
-   "section": "4.5",
-   "page": 12,
-   "quote": "ibuprofen dozunun düşürülmesi düşünülmelidir."
-  },
-  "interactions[17]": {
-   "section": "4.5",
-   "page": 12,
-   "quote": "NSAİİ ve kinolon kullanan hastalarda konvülsiyon gelişme riski artabilir."
-  },
-  "interactions[18]": {
-   "section": "4.5",
-   "page": 10,
-   "quote": "Özellikle böbrek yetmezliği olan hastalarda, düşük doz metotreksat tedavisinde NSAİİ ve metotreksat arasında"
-  },
-  "interactions[19]": {
-   "section": "4.5",
-   "page": 10,
-   "quote": "ile aşağıdaki ajanların birlikte kullanımından kaçınılmalıdır: Dikumarol grubu: NSAİİ’ler varfarin gibi antikoagülanların etkisini artırabilir"
-  },
-  "interactions[20]": {
-   "section": "4.5",
-   "page": 10,
-   "quote": "yüksek dozdaki metotreksat tedavisinde NSAİİ kullanımından kaçınılmalıdır."
-  },
-  "interactions[21]": {
-   "section": "4.5",
-   "page": 11,
-   "quote": "iki veya daha fazla NSAİİ'nin eşzamanlı kullanımından kaçının"
-  }
- }
 }

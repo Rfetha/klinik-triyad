@@ -1,62 +1,32 @@
 [
- {
-  "field": "bands",
-  "rule_no": 1,
-  "note": "Böbrek: 'ciddi böbrek fonksiyon bozukluğunda kullanılmamalıdır / kontrendikedir' (s.3, s.4) sayısız sözel eşik; bant yazılmadı."
- },
- {
-  "field": "bands",
-  "rule_no": 2,
-  "note": "§4.4 s.5: 'serum kreatinini > 4 mg/dl olan hastalarda tedavi durdurulmalı' (SCr eşiği + durdur eylemi, şiddetli kalp yetmezliği bağlamı); K131 tablosunda durdur eylemi yok, bant yazılmadı."
- },
- {
-  "field": "lab",
-  "rule_no": 2,
-  "note": "§4.4 s.5: 'Serum potasyumu >5 mEq/L ... tedavi durdurulmalı' (K eşiği + durdur eylemi, birim mEq/L); lab yazılmadı. s.4 '4.3: hiperkalemisi olan hastalarda kontrendike' sayısız."
- },
- {
-  "field": "normal_max_mg_per_day",
-  "rule_no": 9,
-  "note": "Endikasyona göre farklı dozlar (100, 200-400, 400 mg vb.); tek normal maksimum yok, null."
- },
- {
-  "field": "kub_date",
-  "rule_no": 0,
-  "note": "KÜB'ün yenilenme tarihi (bölüm 10) boş; yalnız ilk ruhsat tarihi 25.12.2024 ve ruhsat yenileme tarihi boş var; null bırakıldı."
- },
- {
-  "field": "hypersensitivity",
-  "rule_no": 0,
-  "note": "§4.3: 'Spironolaktona veya diğer yardımcı maddelere karşı hassasiyet'; etkenin kendisi, çapraz duyarlılık sınıfı yok; boş bırakıldı."
- },
- {
-  "field": "interactions",
-  "rule_no": 0,
-  "note": "§4.3'te 'Eplerenon ile birlikte kullanıldığında kontrendikedir' (s.4) var, §4.5'te yok; §4.5 kapsamı dışı olarak yazılmadı."
- },
- {
-  "field": "interactions[0]",
-  "rule_no": 0,
-  "note": "ACE inhibitörleri: 'özellikle böbrek yetersizliği olan hastalarda ... düzenli olarak kullanılmamalıdır' koşullu/belirsiz; tabloya göre CONTRAINDICATED yazıldı, karar koordinatöre ait. Aynı çift s.5-6'da hiperkalemi uyarısında WARN olarak da geçer."
- },
- {
-  "field": "interactions[7]",
-  "rule_no": 0,
-  "note": "lityum: 'genellikle ... verilmemelidir' koşulsuz değil, WARN yazıldı."
- },
- {
-  "field": "interactions[5]",
-  "rule_no": 0,
-  "note": "Kaynak alıntısı iki sayfaya taşıyor (s.5-6); s.5 kısmı alındı. NSAID alıntısı s.5, aynı bilgi s.6'da da var."
- },
- {
-  "field": "pregnancy",
-  "rule_no": 0,
-  "note": "'Gerekli olmadıkça kullanılmamalıdır' -> WARN; aynı bölümde 'yarar risk değerlendirmesi' var."
- },
- {
-  "field": "interactions",
-  "rule_no": 0,
-  "note": "Alkol/barbitürat/narkotik, antipirin, kas gevşeticiler yazılmadı (düşük öncelik). Karbenoksolon 'kaçınılmalıdır' K133 ile WARN yazıldı."
- }
+  {
+    "field": "bands",
+    "rule_no": 2,
+    "note": "s.5 'serum kreatinini > 4 mg/dl olan hastalarda tedavi durdurulmalı ya da bırakılmalıdır': D5/K140-5 gereği SCr bandı [4, null) CONTRAINDICATED yazıldı; eşik kalp yetmezliği/hiperkalemi izlemi bağlamında, ilaç toksisitesi yönetimi olabilir."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.3 (s.3) ve §4.2 (s.3) 'akut renal yetmezlik, anüri, böbrek fonksiyonlarının gerilemesi veya ciddi böbrek fonksiyon bozukluğunda kontrendikedir/kullanılmamalıdır' sözel derecedir (KDIGO [null,30) CONTRAINDICATED olurdu) fakat kayıtta tek measure var ve sayısal bant SCr: SCr üzerinde sözel [null,30) anlamsız olacağından yazılmadı; karar koordinatörde. Pediyatrik 'orta ila şiddetli böbrek yetersizliği kontrendikedir' koşullu (hasta grubu) olduğundan yazılmadı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "s.5 'serum potasyumu >5 mEq/L ... tedavi durdurulmalı' K için eşik ama birim mEq/L (Özarda mmol/L): dönüştürme yasağı gereği yazılmadı. s.2 başlangıç koşulu (K ≤5,0 mEq/L, SCr ≤2,5 mg/dL) başlangıç eşiği, yazılmadı (K142-15). 'Hiperkalemisi olan hastalarda kontrendikedir' sayısı yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre dozlar farklı (kalp yetersizliği 25-200 mg, sirotik assit 100-400 mg, hirsutizm 100-200 mg, tanı testi 400 mg): null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "ACE inhibitörleri s.5 'düzenli olarak kullanılmamalıdır' koşullu (özellikle böbrek yetersizliği), WARN yazıldı. Lityum 'genellikle ... verilmemelidir' WARN. Diüretikler/antihipertansif ajanlar 'dozları düşürülmelidir' DOSE_LIMIT. NSAİİ sınıfının yazım varyantları (§4.3 'non steroidal anti-inflamatuar ilaçlar', §4.5 'non-steroid antienflamatuar ilaçlar', 'Non steroidal antienflamatuar ilaçlar'), 'ADE inhibitörleri', 'Asetil salisilik asit', 'mefanamik asid' tek partner; ilk geçen yazıldı. Alkol, potasyumdan zengin diyet, potasyum tuzları (gıda), anestezide dikkat (hasta durumu), flurometrik/digoksin tetkik girişimi yazılmadı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "§10 'KÜB’ün yenilenme tarihi' başlığı altında tarih yok; ruhsat tarihi kullanılmadı: null."
+  }
 ]

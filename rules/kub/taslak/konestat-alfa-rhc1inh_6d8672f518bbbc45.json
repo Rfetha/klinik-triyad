@@ -4,37 +4,20 @@
   "measure": null,
   "bands": [],
   "normal_max_mg_per_day": null,
+  "indication": ["Akut anjiyoödem atakları (C1 esteraz inhibitör eksikliğine bağlı herediter anjiyoödem, HAE)"],
+  "condition": null,
   "lab": [],
   "pregnancy": "WARN",
-  "hypersensitivity": [],
+  "hypersensitivity": ["konestat alfa"],
   "interactions": [
-    {
-      "partner": "doku tipi plazminojen aktivatörü (tPA)",
-      "action": "CONTRAINDICATED",
-      "source": "KÜB §4.5, s.4"
-    }
+    {"partner": "tPA", "action": "CONTRAINDICATED", "source": "KÜB §4.5, s.4"}
   ],
-  "indication": [
-    "C1 esteraz inhibitör eksikliğine bağlı herediter anjiyoödem (HAE) akut anjiyoödem ataklarının tedavisi"
-  ],
-  "condition": null,
   "source": "KÜB §4.6, s.4",
   "conflicts": [],
   "field_sources": {
-    "pregnancy": {
-      "section": "4.6",
-      "page": 4,
-      "quote": "Tedaviyi sürdüren hekim elde edilecek yararların olası risklerden daha fazla olduğuna karar vermedikçe, RUCONEST’in gebelik sırasında kullanılması önerilmez."
-    },
-    "interactions[0]": {
-      "section": "4.5",
-      "page": 4,
-      "quote": "Bu nedenle RUCONEST, tPA ile aynı anda uygulanmamalıdır."
-    },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "RUCONEST, C1 esteraz inhibitör eksikliğine bağlı olarak herediteranjiyoödemi (HAE) bulunan erişkinlerde, adolesanlarda ve çocuklardaki (2 yaş ve üzeri), akut anjiyoödem ataklarının tedavi edilmesinde endikedir."
-    }
+    "indication": {"section": "4.1", "page": 1, "quote": "RUCONEST, C1 esteraz inhibitör eksikliğine bağlı olarak herediteranjiyoödemi (HAE) bulunan erişkinlerde, adolesanlarda ve çocuklardaki (2 yaş ve üzeri), akut anjiyoödem ataklarının tedavi edilmesinde endikedir."},
+    "pregnancy": {"section": "4.6", "page": 4, "quote": "Tedaviyi sürdüren hekim elde edilecek yararların olası risklerden daha fazla olduğuna karar vermedikçe, RUCONEST’in gebelik sırasında kullanılması önerilmez."},
+    "hypersensitivity[0]": {"section": "4.3", "page": 3, "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılıkta."},
+    "interactions[0]": {"section": "4.5", "page": 4, "quote": "Bu nedenle RUCONEST, tPA ile aynı anda uygulanmamalıdır."}
   }
 }

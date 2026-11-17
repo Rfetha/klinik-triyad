@@ -1,57 +1,57 @@
 [
  {
-  "field": "bands",
-  "rule_no": 1,
-  "note": "§4.2 s.2 böbrek yetmezliğinde 'dikkatli olunmalıdır', doz 'en düşük düzeyde tutulmalı'; §4.4 s.6 'ileri böbrek yetmezliği ... kullanımı önerilmez' sayısız sözel eşik: bant yazılmadı. Yalnız §4.3'teki GFR <30 kontrendikasyonu bant yapıldı (ölçü: 'glomerular filtrasyon', mL/dak)."
- },
- {
   "field": "bands[0]",
-  "rule_no": 10,
-  "note": "§4.3 'şiddetli böbrek yetmezliğinde (glomerular filtrasyon <30 mL/dak.)' madde işareti listesinde diğer koşullarla (karaciğer, kalp yetmezliği) birlikte; GFR olarak okundu, koşulsuz kontrendikasyon sayıldı."
+  "rule_no": 0,
+  "note": "§4.3 'şiddetli böbrek yetmezliğinde (glomerular filtrasyon <30 mL/dak.)' kontrendike → [null,30). §4.4 s.6 'ileri böbrek yetmezliğinde kullanımı önerilmez' derecesel/sayısız, sayısal bant esas alındı. §4.2 'böbrek yetmezliğinde dikkatli' derecesiz, bant değil (rule 1)."
  },
  {
   "field": "normal_max_mg_per_day",
-  "rule_no": 9,
-  "note": "Önerilen doz 1200-1800 mg/gün, idame 600-1200, üst sınır 'bölünmüş dozlar halinde verilen 2400 mg'ı geçmemelidir' (s.1); 2400 yazıldı. Jüvenil romatoid artrit için 40 mg/kg ayrı (yazılmadı)."
+  "rule_no": 0,
+  "note": "'Önerilen doz günde 1200-1800 mg' ama 'günlük doz 2400 mg’ı geçmemelidir' açık maksimum olduğu için 2400 yazıldı."
  },
  {
   "field": "pregnancy",
-  "rule_no": 10,
-  "note": "Trimesterlere bağlı: 1.-2. trimesterde 'kesin olarak gerekli olmadıkça verilmemelidir' (WARN eşdeğeri, s.12), 3. trimesterde kontrendike (s.2, s.12). Tek alan olduğu için ağır olan CONTRAINDICATED yazıldı; koşullu kontrendikasyon, karar koordinatöre ait."
- },
- {
-  "field": "kub_date",
   "rule_no": 0,
-  "note": "Bölüm 10 (KÜB'ün yenilenme tarihi) boş, ruhsat yenileme tarihi boş; yalnız ilk ruhsat 24/11/2021 var; null bırakıldı."
+  "note": "Trimester ayrımı (K133): 3. trimester kontrendike (s.12, 4.3 s.2), 1.-2. trimesterde 'kesin olarak gerekli olmadıkça verilmemelidir' (WARN). En ağır olan yazıldı."
  },
  {
   "field": "hypersensitivity",
   "rule_no": 0,
-  "note": "Etkin maddeye (ibuprofen) aşırı duyarlılık etkenin kendisi olduğundan yazılmadı; çapraz reaksiyon maddesi aspirin ve diğer NSAİİ yazıldı (s.3). Anlam: 'astım, rinit, ürtiker gibi semptomların geliştiği hastalarda' koşullu."
- },
- {
-  "field": "interactions[0]",
-  "rule_no": 0,
-  "note": "'kombine edilmemelidir' -> CONTRAINDICATED (birlikte kullanılmamalı eşlemesi); belge cümlesi 'aşağıya bakınız' ile devam ediyor."
- },
- {
-  "field": "interactions[5]",
-  "rule_no": 0,
-  "note": "§4.5 başlığı 'aşağıdaki ajanlar ile kullanılması durumunda doz ayarlaması gerekebilir' altında diüretik/antihipertansif; cümle yalnız 'etkisini azaltabilir', WARN yazıldı."
- },
- {
-  "field": "interactions[14]",
-  "rule_no": 0,
-  "note": "Takrolimus alıntısı sayfa sonundaki kısmı kapsıyor; cümle s.11 başında."
- },
- {
-  "field": "lab",
-  "rule_no": 0,
-  "note": "ALT/AST artışları (s.6-7, 'normalin üst sınırının yaklaşık üç katı') advers etki bildirimi, kısıt değil; lab yazılmadı."
+  "note": "[1] aspirin ve [2] NSAİİ’ler §4.3 çapraz reaksiyon kontrendikasyonu ('aspirin veya diğer NSAİİ’lere karşı astım, rinit, ürtiker gibi semptomların geliştiği hastalarda'): ad belgenin ifadesinden (NSAİİ’lere → NSAİİ’ler); aşırı duyarlılık maddesi sayıldı, tür belirsiz. §4.3 diğer maddeleri (GI kanama, kalp yetmezliği, KABG) hasta durumudur, yazılmadı."
  },
  {
   "field": "interactions",
   "rule_no": 0,
-  "note": "'kaçınılmalıdır'/'önlenmelidir' K133 ile WARN: varfarin, yüksek doz metotreksat, diğer NSAİİ'ler ve COX-2 inhibitörleri eklendi. Dikumarol alıntısı §4.5 başlık cümlesi ile ilk satırı birleştirir (s.8). Ginkgo biloba bitkisel, kapsam dışı."
+  "note": "§4.5 iki başlık: 'kombinasyonundan kaçınılmalıdır' (dikumarol…diğer analjezikler) ve 'doz ayarlaması gerekebilir' (diüretikler…kinolon). Başlıklar kaynak alıntıya sığmadığı için eylem her maddenin kendi cümlesinden alındı (azaltabilir/izlenmelidir/kaçınılmalıdır → WARN); 'doz ayarlaması gerekebilir' başlığı altındaki maddelerin DOSE_LIMIT olup olmadığı belirsiz (koordinatör kararı)."
+ },
+ {
+  "field": "interactions[3]",
+  "rule_no": 0,
+  "note": "Antitrombosit ajanlar/tiklopidin: 'kombine edilmemelidir' → CONTRAINDICATED (birlikte kullanılmamalı); başlık 'kaçınılmalıdır' (WARN) ve s.11 'GI kanama riskinde artış görülebilir' (WARN) ile çelişir; ağır olan yazıldı. Aspirin (Asetil salisilik asit) de ayrı §4.5 'önerilmemektedir' WARN."
+ },
+ {
+  "field": "interactions[5]",
+  "rule_no": 0,
+  "note": "Metotreksat iki yerde (s.9 yüksek doz 'kaçınılmalıdır'; s.11 düşük doz 'dikkate alınmalı/izlenmeli'), ikisi de WARN; s.9 alıntısı bırakıldı."
+ },
+ {
+  "field": "interactions[32]",
+  "rule_no": 6,
+  "note": "CYP2C9 inhibitörleri: 'ibuprofen dozunun düşürülmesi düşünülmelidir' koşullu azaltım; en açık okunuşla DOSE_LIMIT yazıldı (vorikonazol, flukonazol örnek ad olarak ayrı satır)."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Yazılmayan: mifepriston ('teorik olarak etkinlikte azalma' ama sınırlı kanıt olumsuz etkilemediğini gösteriyor). Sülfonilüre, zidovudin satırları eylem fiilsiz risk bildirimi (WARN okuması belirsiz). Alkol (§4.4 genel önlem) ilaç değil, yazılmadı."
+ },
+ {
+  "field": "lab",
+  "rule_no": 0,
+  "note": "§4.4 hepatik etkiler ALT/AST 'normalin üst sınırının yaklaşık üç katı' yalnız gözlem bildirimi, eylem yok; lab yazılmadı."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "'KÜB’ÜN YENİLENME TARİHİ' başlığından sonra tarih yok; null."
  }
 ]

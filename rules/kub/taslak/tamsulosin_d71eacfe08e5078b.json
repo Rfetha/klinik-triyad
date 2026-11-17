@@ -1,55 +1,33 @@
 {
-  "active_ingredient": "tamsulosin",
-  "kub_date": "2017-05-23",
-  "measure": null,
-  "bands": [],
-  "normal_max_mg_per_day": null,
-  "lab": [],
-  "pregnancy": null,
-  "hypersensitivity": [],
-  "interactions": [
-    {
-      "partner": "güçlü CYP3A4 inhibitörleri",
-      "action": "CONTRAINDICATED",
-      "source": "KÜB §4.5, s.3"
-    },
-    {
-      "partner": "orta derecede CYP3A4 inhibitörleri",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.3"
-    },
-    {
-      "partner": "diğer alfa1-adrenoreseptör antagonistleri",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.3"
-    }
-  ],
-  "indication": [
-    "benign prostat hiperplazisine (BPH) bağlı alt idrar yolu semptomları (AİYS)"
-  ],
-  "condition": null,
-  "source": "KÜB §4.5, s.3",
-  "conflicts": [],
-  "field_sources": {
-    "interactions[0]": {
-      "section": "4.5",
-      "page": 3,
-      "quote": "tamsulosin hidroklorür güçlü CYP3A4 inhibitörleriyle kombinasyon şeklinde verilmemelidir."
-    },
-    "interactions[1]": {
-      "section": "4.5",
-      "page": 3,
-      "quote": "Tamsulosin hidroklorür orta derecede CYP3A4 inhibitörleriyle (eritromisin) kombinasyon şeklinde kullanılırken dikkatli olunmalıdır."
-    },
-    "interactions[2]": {
-      "section": "4.5",
-      "page": 3,
-      "quote": "Diğer alfa1-adrenoreseptör antagonistleriyle birlikte uygulama, hipotansif etkilere yol açabilir."
-    },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "Benign prostat hiperplazisine (BPH) bağlı alt idrar yolu semptomlarında (AİYS) endikedir."
-    }
-  }
+ "active_ingredient": "tamsulosin",
+ "kub_date": "2017-05-23",
+ "measure": "CrCl",
+ "bands": [{"lower": null, "upper": 10, "action": "WARN", "max_mg_per_day": null}],
+ "normal_max_mg_per_day": 0.4,
+ "indication": ["Benign prostat hiperplazisine (BPH) bağlı alt idrar yolu semptomlarında (AİYS)"],
+ "condition": null,
+ "lab": [],
+ "pregnancy": null,
+ "hypersensitivity": ["tamsulosin hidroklorür"],
+ "interactions": [
+  {"partner": "güçlü CYP3A4 inhibitörleri", "action": "CONTRAINDICATED", "source": "KÜB §4.3, s.2"},
+  {"partner": "ketokonazol", "action": "CONTRAINDICATED", "source": "KÜB §4.3, s.2"},
+  {"partner": "orta dereceli CYP3A4 inhibitörleri", "action": "WARN", "source": "KÜB §4.4, s.2"},
+  {"partner": "eritromisin", "action": "WARN", "source": "KÜB §4.4, s.2"},
+  {"partner": "alfa1-adrenoreseptör antagonistleri", "action": "WARN", "source": "KÜB §4.5, s.3"}
+ ],
+ "source": "KÜB §4.4, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {"section": "4.4", "page": 2, "quote": "Şiddetli böbrek bozukluğu olan (kreatinin klerensi 10 mL/dk'nın altında) hastaların tedavisi, bu hastalar üzerinde yapılmış çalışmalar bulunmadığından, dikkatle ele alınmalıdır."},
+  "bands[0]": {"section": "4.4", "page": 2, "quote": "Şiddetli böbrek bozukluğu olan (kreatinin klerensi 10 mL/dk'nın altında) hastaların tedavisi, bu hastalar üzerinde yapılmış çalışmalar bulunmadığından, dikkatle ele alınmalıdır."},
+  "normal_max_mg_per_day": {"section": "4.2", "page": 1, "quote": "günde bir kapsül."},
+  "indication": {"section": "4.1", "page": 1, "quote": "Benign prostat hiperplazisine (BPH) bağlı alt idrar yolu semptomlarında (AİYS) endikedir."},
+  "hypersensitivity[0]": {"section": "4.3", "page": 2, "quote": "tamsulosin hidroklorür ya da yardımcı maddelerin herhangi birine karşı aşırı duyarlılık"},
+  "interactions[0]": {"section": "4.3", "page": 2, "quote": "Tamsulosin hidroklorür, güçlü CYP3A4 inhibitörleriyle (örn. ketokonazol) kombinasyon şeklinde kullanılmamalıdır"},
+  "interactions[1]": {"section": "4.3", "page": 2, "quote": "Tamsulosin hidroklorür, güçlü CYP3A4 inhibitörleriyle (örn. ketokonazol) kombinasyon şeklinde kullanılmamalıdır"},
+  "interactions[2]": {"section": "4.4", "page": 2, "quote": "Tamsulosin hidroklorür orta dereceli CYP3A4 inhibitörleriyle (örn. eritromisin) kombinasyon şeklinde kullanılırken dikkatli olunmalıdır"},
+  "interactions[3]": {"section": "4.4", "page": 2, "quote": "Tamsulosin hidroklorür orta dereceli CYP3A4 inhibitörleriyle (örn. eritromisin) kombinasyon şeklinde kullanılırken dikkatli olunmalıdır"},
+  "interactions[4]": {"section": "4.5", "page": 3, "quote": "Diğer alfa1-adrenoreseptör antagonistleriyle birlikte uygulama, hipotansif etkilere yol açabilir."}
+ }
 }

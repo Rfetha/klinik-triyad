@@ -1,27 +1,7 @@
 [
-  {
-    "field": "bands",
-    "rule_no": 0,
-    "note": "4.2 Böbrek yetmezliği: 'herhangi bir doz ayarlaması gerekli değildir' (sayısız); bant yazılmadı."
-  },
-  {
-    "field": "interactions[0]",
-    "rule_no": 0,
-    "note": "4.5: tPA ile 'aynı anda uygulanmamalıdır' (literatüre dayalı, 'kontrendike' denmemiş); koşulsuz 'uygulanmamalı' olarak CONTRAINDICATED alındı, WARN da olabilir."
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "4.3: 'tavşanlara karşı bilinen ya da kuşkulanılan alerji' ilaç/sınıf adı değil (hayvan alerjisi); yazılmadı."
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "Bölüm 10 başlığından sonra tarih yok; ilk ruhsat 10.11.2021 KÜB tarihi sayılmadı."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 8,
-    "note": "Doz U/kg ve ünite cinsinden, mg/gün değil; yazılmadı."
-  }
+  {"field": "bands", "rule_no": 0, "note": "§4.2 böbrek yetmezliğinde 'doz ayarı gerekli değildir' sayısal/dereceli eşik vermiyor, derecesiz; bant yazılmadı."},
+  {"field": "normal_max_mg_per_day", "rule_no": 8, "note": "Doz U/kg (50 U/kg) ve 4200 U; mg/gün değil; null."},
+  {"field": "hypersensitivity", "rule_no": 0, "note": "§4.3 'etkin madde' diyor, ad vermiyor: belgenin 'konestat alfa' adı yazıldı (paket adı konestat-alfa-rhc1inh). 'Tavşanlara karşı alerji' maddesi ilaç/sınıf adı olmadığı için yazılmadı."},
+  {"field": "pregnancy", "rule_no": 0, "note": "§4.6: 'faydası risklere ağır basmadıkça ... önerilmez' → WARN; 'gebe kadınlara tedbirli olunmalıdır' da WARN ile uyumlu."},
+  {"field": "interactions[0]", "rule_no": 0, "note": "tPA: 'aynı anda uygulanmamalıdır' → CONTRAINDICATED (birlikte kullanılmamalı)."}
 ]

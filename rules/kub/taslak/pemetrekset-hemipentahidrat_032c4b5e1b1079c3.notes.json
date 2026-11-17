@@ -2,46 +2,31 @@
   {
     "field": "bands",
     "rule_no": 4,
-    "note": "CrCl <45: 'yeterli veri mevcut değildir; bu nedenle ... önerilmemektedir' (önerilmez + sınırlı veri aynı cümlede); WARN yazıldı"
+    "note": "s.4: 'CrCl 45 ml/dak altında yeterli veri mevcut değildir; bu nedenle ... önerilmemektedir': eylem fiilinden WARN [null,45) yazıldı (K149-2)."
   },
   {
-    "field": "bands[1]",
+    "field": "bands",
     "rule_no": 5,
-    "note": "CrCl ≥45 'doz ayarlaması gerekmedi' NO_ISSUE yazıldı; ayrıca 45-79'da NSAİİ kaçınma uyarısı (s.5-7) bant değil"
+    "note": "'CrCl ≥ 45 ml/dak olan hastalar ... doz ayarlamasına gereksinim duymamışlardır' (s.4) cümlesinden [45, null) NO_ISSUE yazıldı; 'doz ayarı gerekmez' açık ifadesi olmadığından koordinatör karar versin. 45-79 CrCl yalnız NSAİİ önlemi (§4.4/4.5), bant yazılmadı."
   },
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 8,
-    "note": "Doz 500 mg/m2 (VYA'ya göre, günlük mg değil); null"
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "'KÜB'ün yenilenme tarihi' başlığı boş; yalnız ruhsat tarihleri var (ilk 11.09.2013, yenileme 21.12.2018); null bırakıldı"
+    "note": "Doz 500 mg/m2 (VYA'ya göre, 21 günlük kürde); mg/gün değil: null."
   },
   {
     "field": "lab",
     "rule_no": 0,
-    "note": "Tedavi başlangıç koşulları (MNS, trombosit Özarda kodsuz; bilirubin ≤1,5 x ÜSN, AP/AST/ALT ≤3 x ÜSN s.2) eylemsiz koşul olduğu için lab'e yazılmadı"
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "'Gebelik kategorisi: D' ayrıca yazıyor; kılavuz tablosunda yok, kullanılmadı. 'gerekli olmadıkça kullanılmamalıdır' → WARN"
+    "note": "Kür öncesi eşikler (MNS ≥1.500, trombosit ≥100.000, CrCl ≥45, toplam bilirubin ≤1,5×ÜSN, AP/AST/ALT ≤3×ÜSN; s.2) başlangıç koşulu: lab'e yazılmadı (K142-15). Tablo 1-3 doz ayarları Grade/hematolojik sayıma dayanır, Özarda kodlu lab değil."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "NSAİİ/asetilsalisilik asit: CrCl ≥80'de 'dikkatli olunmalıdır' (WARN yazıldı); CrCl 45-79'da 'kaçınılmalıdır' (s.7) K133 ile WARN, aynı çiftler (NSAİİ, asetilsalisilik asit) zaten WARN. Nefrotoksikler ve probenesid için 'dikkatle kullanılmalıdır' WARN; canlı aşılar 'önerilmeyen' WARN"
+    "note": "Sarıhumma aşısı CONTRAINDICATED, zayıflatılmış canlı aşılar 'önerilmeyen' WARN. NSAİİ bandı: yüksek doz (ibuprofen >1.600 mg/gün, aspirin ≥1,3 g) ve CrCl 45-79 koşullu; en açık okunan WARN yazıldı. Piroksikam/rofekoksib 'kesilmelidir' WARN yazıldı. Oral antikoagülanlar: 'daha sık INR izlenmesi' WARN."
   },
   {
-    "field": "hypersensitivity",
+    "field": "kub_date",
     "rule_no": 0,
-    "note": "Yalnız pemetrekset/yardımcı madde aşırı duyarlılığı; ayrı ilaç/sınıf yok"
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "Hamilelikte 'kullanılmamalıdır' koşullu ('belirgin şekilde gerekli olmadıkça'), WARN"
+    "note": "§10 'KÜB’ün yenilenme tarihi' başlığı altında tarih yok; ruhsat yenileme tarihi (21.12.2018) kullanılmadı: null."
   }
 ]

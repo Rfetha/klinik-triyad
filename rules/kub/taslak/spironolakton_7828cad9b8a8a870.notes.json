@@ -1,67 +1,37 @@
 [
- {
-  "field": "bands",
-  "rule_no": 1,
-  "note": "Böbrek: 'ciddi böbrek fonksiyon bozukluğunda kullanılmamalıdır / kontrendikedir' (s.3, s.4) sayısız sözel eşik; bant yazılmadı."
- },
- {
-  "field": "bands",
-  "rule_no": 2,
-  "note": "§4.4 s.5: 'serum kreatinini > 4 mg/dL olan hastalarda tedavi durdurulmalı' (SCr eşiği + durdur eylemi, şiddetli kalp yetmezliği bağlamı); K131 tablosunda durdur eylemi yok, bant yazılmadı."
- },
- {
-  "field": "lab",
-  "rule_no": 2,
-  "note": "§4.4 s.5: 'Serum potasyumu > 5 mEq/L ... tedavi durdurulmalı' (K eşiği + durdur eylemi, birim mEq/L); lab yazılmadı. §4.3 'hiperkalemisi olan hastalarda kontrendike' sayısız."
- },
- {
-  "field": "normal_max_mg_per_day",
-  "rule_no": 9,
-  "note": "Endikasyona göre farklı dozlar (100, 200-400, 400 mg vb.); tek normal maksimum yok, null."
- },
- {
-  "field": "hypersensitivity",
-  "rule_no": 0,
-  "note": "§4.3: 'Spironolaktona veya diğer yardımcı maddelere karşı hassasiyet'; etkenin kendisi, çapraz duyarlılık sınıfı yok; boş bırakıldı. Tartrazin (yardımcı madde) uyarısı da yazılmadı."
- },
- {
-  "field": "interactions",
-  "rule_no": 0,
-  "note": "§4.3'te 'Eplerenon ile birlikte kullanıldığında' kontrendike (s.4) var, §4.5'te yok; §4.5 kapsamı dışı olarak yazılmadı."
- },
- {
-  "field": "interactions[0]",
-  "rule_no": 0,
-  "note": "ACE inhibitörleri: 'özellikle böbrek yetersizliği olan hastalarda ... düzenli olarak kullanılmamalıdır' koşullu; tabloya göre CONTRAINDICATED yazıldı, karar koordinatöre ait."
- },
- {
-  "field": "interactions[7]",
-  "rule_no": 0,
-  "note": "lityum: 'genellikle ... verilmemelidir' koşulsuz değil, WARN yazıldı."
- },
- {
-  "field": "interactions[11]",
-  "rule_no": 0,
-  "note": "abirateron: 'tavsiye edilmez' -> WARN (önerilmez eşlemesi); alıntı cümlenin ikinci satırı, ilk satır etkileşimi bağlamı verir (s.7 başı: 'Spironolakton androjen reseptörüne bağlanır ... PSA seviyelerini artırabilir')."
- },
- {
-  "field": "interactions[5]",
-  "rule_no": 0,
-  "note": "Kaynak alıntısı sınıf listesinin son satırı; sınıf listesi (ADE inhibitörleri, ARB, aldosteron blokörleri, potasyum takviyeleri) ayrıca açılmadı."
- },
- {
-  "field": "pregnancy",
-  "rule_no": 0,
-  "note": "'Gerekli olmadıkça kullanılmamalıdır' -> WARN; aynı bölümde 'yarar risk değerlendirmesi' var."
- },
- {
-  "field": "kub_date",
-  "rule_no": 0,
-  "note": "Bölüm 10 (KÜB'ün yenilenme tarihi) boş; ruhsat yenileme tarihi (28.12.2021) K133 ile kullanılmaz; null."
- },
- {
-  "field": "interactions",
-  "rule_no": 0,
-  "note": "Alkol/barbitürat/narkotik, antipirin, kas gevşeticiler yazılmadı. Karbenoksolon 'kaçınılmalıdır' K133 ile WARN yazıldı."
- }
+  {
+    "field": "bands",
+    "rule_no": 2,
+    "note": "§4.4 şiddetli kalp yetmezliğinde 'serum kreatinini > 4 mg/dL olan hastalarda tedavi durdurulmalı ya da bırakılmalıdır': D5 uyarınca SCr bandı [4, null) CONTRAINDICATED (ondalık SCr ölçüsü, '>a' lower=a)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2/§4.3 'ciddi böbrek fonksiyon bozukluğunda kullanılmamalıdır/kontrendikedir' sözel; §5 uyarınca [null,30) olurdu ama kayıtta ölçü SCr (mg/dL) olduğundan 30 mg/dL anlamsız bant doğar; yazılmadı, kontrendikasyon sözel kaldı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Serum potasyumu > 5 mEq/L'de tedavi durdurulmalı (K, Özarda mmol/L; KÜB mEq/L verdiği için dönüştürülmedi, lab yazılmadı); 'serum potasyumu > 3,5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır' da yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Birden çok endikasyon, farklı günlük dozlar (kalp yetersizliği 25-200, asit 100/200-400, malign asit 100-200 (400'e kadar), nefrotik 100-200, hirsutizm 100-200, tanı testi 400); null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 10,
+    "note": "Eplerenon: '...Eplerenon ile birlikte kullanıldığında orta ila şiddetli böbrek yetersizliği olan pediyatrik hastalarda kontrendikedir' koşullu cümle; CONTRAINDICATED yazıldı. ACE inhibitörleri §4.5'te 'özellikle böbrek yetersizliği olan hastalarda düzenli olarak kullanılmamalıdır' (koşullu), §4.3 cümlesinden WARN. Lityum 'genellikle ... verilmemelidir' WARN. Antihipertansif/diüretik: 'dozları düşürülmelidir' DOSE_LIMIT."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Anestezi ('lokal veya genel anestezi almak zorunda kalan hastalarda dikkatli olunmalı'), gıda/potasyum diyet-tuz, oral potasyum takviyesi, flurometrik tayin, ikinci kez geçen NSAİİ/asetil salisilik asit yazımları (p7) ve diğer yazım varyantları (potasyum-tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, potasyum takviye ediciler) tekrar sayıldı, yazılmadı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "KÜB yenilenme tarihi boş; ruhsat yenileme tarihi 28.12.2021 kullanılmadı."
+  }
 ]

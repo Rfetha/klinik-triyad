@@ -1,32 +1,27 @@
 [
   {
     "field": "bands",
-    "rule_no": 1,
-    "note": "Böbrek/karaciğer yetmezliğinde 'çok sınırlı veri, dikkatle uygulanmalıdır' (4.2, 4.4); sayı yok, band yazılmadı."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 0,
-    "note": "4.2: 'önerilen doz günde tek doz 180 mg'; önerilen doz, günlük maksimum olarak yazılmamış (4.9'da maksimum tolere doz saptanmamış), null bırakıldı."
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "'Kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır' gerekmedikçe kullanılmamalı kalıbı, WARN."
-  },
-  {
-    "field": "interactions",
-    "rule_no": 0,
-    "note": "4.5: eritromisin/ketokonazol (P-gp inhibitörleri) plazma düzeyini 2-3 kat artırır ama advers artış yok, eylem sözü yok; alüminyum/magnezyum hidroksit antasitler için '2 saat ara bırakılması önerilir' (zamanlama, eylem etiketi tabloda yok): çift yazılmadı."
+    "rule_no": 4,
+    "note": "§4.2/§4.4: 'Böbrek veya karaciğer yetmezliği olan hastalarda ... çok sınırlı veri bulunmaktadır. ... dikkatle uygulanmalıdır': derecesiz (K143 kapsam dışı), sayısal eşik yok; bant yazılmadı."
   },
   {
     "field": "hypersensitivity",
     "rule_no": 0,
-    "note": "4.3'te yalnız 'bileşenlerinden herhangi birine' kalıbı var, yazılmadı. 12 yaş altı kontrendike (yaş, şemada alan yok)."
+    "note": "§4.3 'bileşenlerinden herhangi birine karşı aşırı duyarlı' kalıbı: etken/sınıf adı yok, yazılmadı. 12 yaş altı kontrendikasyonu (yaş) kapsam dışı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eritromisin/ketokonazol (P-gp inhibitörleri, plazma düzeyi 2-3 kat artış): aynı pasajda 'QT aralığı üzerinde etki gözlenmemiştir ... istenmeyen olaylarda artış yok' -> yazılmadı (K142-14). 'P-gp inhibitörleri veya indükleyicileri ... maruziyeti etkileyebilir' genel cümlesi de ayrı çift olarak yazılmadı. Omeprazol 'etkileşim gözlenmemiştir' yazılmadı. Apalutamid: EAA %30 düşüş, eylem cümlesi yok -> WARN (K140-6). Antasit: biyoyararlanım azalması, 2 saat ara önerisi -> WARN."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır' -> WARN (K131 koşullu gebelik)."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
-    "note": "Bölüm 10 boş; ilk ruhsat 09.08.2000 revizyon değil, null."
+    "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, değer yok; ruhsat tarihi kullanılmadı. null."
   }
 ]

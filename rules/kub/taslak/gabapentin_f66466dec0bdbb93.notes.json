@@ -1,37 +1,32 @@
 [
   {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "'KÜB'ün yenilenme tarihi' başlığı boş; yalnız ruhsat tarihleri (ilk 01/08/2001, yenileme 30/01/2014); null"
-  },
-  {
     "field": "bands",
     "rule_no": 5,
-    "note": "Tablo 2: ≥80 satırı bant yazılmadı (normal_max olarak alındı); dipnot a 'kreatinin klirensi <79 mL/dak doz azaltılmalıdır' tablo 50-79 ve ≥80 satırlarıyla uyuşmuyor, tablo esas alındı"
+    "note": "Tablo 2 '≥80 → 900-3.600' normal bant olarak yazılmadı (sözel 'doz ayarı gerekmez' yok). Aralık bantlarında doz üst ucu max_mg_per_day alındı; 15-29 ve <15 bantlarındaki 'b' dipnotu (150 mg/gün = gün aşırı 300 mg) yazılmadı; '<15 c' dipnotu orantılı azaltma (CrCl ile) bant dışı."
   },
   {
     "field": "bands",
-    "rule_no": 7,
-    "note": "Satırlar doz aralığı veriyor (15-29: 150-600; <15: 150-300); üst sınır max_mg_per_day alındı. Dipnot b: 150 mg = gün aşırı 300 mg; dipnot c: <15'te orantılı azaltma"
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 9,
-    "note": "3.600 mg/gün epilepsi ve nöropatik ağrı için aynı (s.3), tablo ≥80 satırından alındı"
+    "rule_no": 0,
+    "note": "Dipnot a 'kreatinin klirensi <79 mL/dak doz azaltılmalıdır' ile Tablo 2 '50-79' arasındaki 79/80 farkı conflicts'e yazıldı. Hemodiyaliz dozu (yükleme 300-400 mg, diyaliz sonrası 200-300 mg) bant dışı."
   },
   {
     "field": "pregnancy",
     "rule_no": 0,
-    "note": "Gebelik hükmü 'kullanılmamalıdır/kontrendike' demiyor; 'klinik açıdan endike ise ilk üç ayda kullanılabilir' (s.11); null"
+    "note": "§4.6: 'Gabapentin, klinik açıdan endike ise hamileliğin ilk üç ayında kullanılabilir' yalnız izin veriyor, sınırlayıcı hüküm yok: null (K140-8)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Epilepsi ve nöropatik ağrıda maksimum 3.600 mg/gün aynı; 4.800 mg/gün 'iyi tolere edilmiştir' (maksimum değil) yazılmadı; pediyatrik mg/kg."
   },
   {
     "field": "interactions",
-    "rule_no": 0,
-    "note": "Yazılmayanlar: SSS depresanları/opioid vaka raporları (eylem yok, opioid için gözlem+doz azaltma yazıldı); antasit 'en az 2 saat geçmeden kullanılmamalıdır' (zamanlama, tabloya oturmuyor); simetidin; bitkisel ürünler kapsam dışı"
+    "rule_no": 6,
+    "note": "Opioid: 'gabapentin veya opioid dozu uygun olarak azaltılmalıdır' DOSE_LIMIT yazıldı. Bitkisel ürünler (kediotu, sarı kantaron, kava biberi, gotu kola, çuha çiçeği) ve alkol kapsam dışı; fenitoin/valproik asit/karbamazepin/fenobarbital, oral kontraseptif, probenesid, simetidin (klinik önemi yok) yazılmadı."
   },
   {
-    "field": "hypersensitivity",
+    "field": "kub_date",
     "rule_no": 0,
-    "note": "Kontrendikasyon yalnız etken madde/§6.1 yardımcı maddeleri; ilaç/sınıf adı yok. Akut pankreatit kontrendikasyonu alan dışı (s.5)"
+    "note": "§'KÜB’ün yenilenme tarihi' başlığı altında tarih yok; null."
   }
 ]

@@ -2,31 +2,31 @@
   {
     "field": "bands",
     "rule_no": 1,
-    "note": "Böbrek/karaciğer fonksiyon bozukluğunda 'doktor kontrolü altında dikkatle kullanılmalıdır' (4.2); sayı yok, band yazılmadı."
+    "note": "§4.2 'Karaciğer ve böbrek fonksiyon bozukluğu olan hastalarda doktor kontrolü altında dikkatle kullanılmalıdır': derecesiz, sayısal eşik yok; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "§4.2 erişkin 'Günde 3-4 kez 1-2 film tablet' (10 mg tablet); mg/gün belgede yok, hesap gerekir (30-80 mg); null. 6-12 yaş dozu farklı."
   },
   {
     "field": "pregnancy",
     "rule_no": 0,
-    "note": "4.6: 'Önlem olarak, gebelik döneminde BUTOPAN kullanımından kaçınılmalıdır' -> WARN (K133)."
+    "note": "§4.6 'Önlem olarak, gebelik döneminde BUTOPAN kullanımından kaçınılmalıdır' ('kaçınılmalıdır' -> WARN, K133); gebelik kontrendikasyonu §4.3'te yok."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "4.5: metoklopramid gibi dopamin antagonistleriyle 'her iki ilacın GI motilite etkileri azalabilir' (etki artışı değil, tabloda yok), yazılmadı."
+    "note": "'etkilerini arttırabilir' -> WARN. 'trisiklik ve tetrasiklik antidepresanlar' belgede tek ifade olduğundan tek partner. Sınıf + örnek (tiotropium, ipratropium, atropin benzeri bileşikler) ayrı partner. Metoklopramid/dopamin antagonistleri: 'etkileri azalabilir' (PD etkileşim) -> WARN."
   },
   {
-    "field": "interactions[0]",
+    "field": "hypersensitivity[0]",
     "rule_no": 0,
-    "note": "Tek cümlede 8 sınıf/etken sayılıyor ('antikolinerjik etkilerini arttırabilir'), her biri ayrı WARN çifti; aynı alıntı hepsine bağlı. Örnekler (tiotropium, ipratropium, atropin) çiftlere açılmadı."
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "4.3'te yalnız etkenin kendisi ve 'diğer maddelere' var; yazılmadı. Diğer kontrendikasyonlar (glokom, ileus, taşikardi vb.) şemada alan yok."
+    "note": "§4.3 'skopolamin-N-butil bromür veya diğer maddelere karşı aşırı duyarlılık' -> etken adı yazıldı."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
-    "note": "Bölüm 10 '-'; ilk ruhsat 15.06.2020 revizyon değil, null."
+    "note": "§10 'KÜB'ün yenilenme tarihi' değeri '-'; ruhsat tarihi kullanılmadı. null."
   }
 ]

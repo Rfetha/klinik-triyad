@@ -1,22 +1,27 @@
 [
-  {
-    "field": "bands",
-    "rule_no": 13,
-    "note": "4.2 Böbrek/karaciğer yetmezliği: hafifte doz ayarı önerilmez, orta ve şiddetlide veri sınırlı/çalışılmamış; sayı yok, bant yazılmadı."
-  },
-  {
-    "field": "interactions",
-    "rule_no": 0,
-    "note": "4.5: aPCC için 'ilaç etkileşimi olduğuna işaret etmektedir' ve rFVIIa/FVIII için 'hiperkoagülabilite olasılığı' sözel ifade, K131 tablosunda tam karşılık yok; WARN yazıldı. rFVIIa ve FVIII aynı cümle alıntısını paylaşır. 4.4'te aPCC için daha sert uyarı (acilen kesilmeli, kaçınılmalı) var ama 4.5 dışı olduğundan alınmadı."
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "Bölüm 10 başlığı var, tarih boş; ruhsat yenileme 13.09.2024 KÜB tarihi sayılmadı."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 8,
-    "note": "Dozlar mg/kg ve haftalık/iki haftalık/dört haftalık; günlük maksimum yazılmadı."
-  }
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "Sözel derece (§5): hafif [60,90) 'doz ayarlamaları önerilmemektedir' = ayar gerekmez → NO_ISSUE; orta şiddetli [30,60) 'veriler sınırlıdır' → LIMITED_DATA; şiddetli [null,30) 'çalışılmamıştır' → LIMITED_DATA. Ölçü adı yok → GFR. Orta bandın cümlesi sayfa 3-4 arasında bölündüğü için alıntı yalnız sayfa 4 parçasıdır ('Orta şiddetli ...' sayfa 3 sonunda); hafif alıntısı böbrek ve karaciğeri birlikte söyler."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 8,
+  "note": "Doz mg/kg ve haftalık/2 haftalık/4 haftalık aralıklı (3 mg/kg yükleme, 1,5 mg/kg haftada 1, 3 mg/kg 2 haftada 1, 6 mg/kg 4 haftada 1); günlük mg değil, null."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN; aynı bölümde 'yalnızca potansiyel yarar riskten fazlaysa kullanılmalıdır' (WARN ile uyumlu)."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "aPCC: §4.5 'etkileşim olduğuna işaret etmektedir', §4.4 s.6 'aPCC kullanımından kaçınılmalıdır' → WARN (başlangıç ≤50 U/kg, 24 saatte ≤100 U/kg doz sınırı mg değil U/kg, DOSE_LIMIT yazılmadı). bypass edici ajanlar/rFVIIa/FVIII: 'dozu daha düşük olabilir' → WARN (koşullu azaltım, DOSE_LIMIT kuralının eşiği belirsiz). Yazılmayan: siklosporin, kinin, takrolimus (§4.4 TMA risk faktörü eşzamanlı ilaç, hasta durumu cümlesi). Bypass ajanlarının HEMLIBRA'dan önceki gün durdurulması tedavi geçişi, etkileşim satırı yazılmadı."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığından sonra tarih yok; null (ruhsat yenileme 13.09.2024 kullanılmadı)."
+ }
 ]

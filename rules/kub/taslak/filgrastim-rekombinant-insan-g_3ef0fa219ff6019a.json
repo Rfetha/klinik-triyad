@@ -1,19 +1,16 @@
 {
   "active_ingredient": "filgrastim-rekombinant-insan-g",
   "kub_date": null,
-  "measure": null,
-  "bands": [],
-  "normal_max_mg_per_day": null,
-  "lab": [],
-  "pregnancy": "WARN",
-  "hypersensitivity": [],
-  "interactions": [
+  "measure": "GFR",
+  "bands": [
     {
-      "partner": "5-floro-urasil",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.12"
+      "lower": null,
+      "upper": 30,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
     }
   ],
+  "normal_max_mg_per_day": null,
   "indication": [
     "Sitotoksik kemoterapi",
     "Periferik kan progenitör hücre (PKPH) mobilizasyonu",
@@ -22,23 +19,70 @@
     "Akut miyeloid lösemi (AML)"
   ],
   "condition": null,
-  "source": "KÜB §4.5, s.12",
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "filgrastim"
+  ],
+  "interactions": [
+    {
+      "partner": "5-floro-urasil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Miyelosupresif sitotoksik kemoterapi",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    }
+  ],
+  "source": "KÜB §4.2, s.5",
   "conflicts": [],
   "field_sources": {
-    "pregnancy": {
-      "section": "4.6",
-      "page": 12,
-      "quote": "Gebelikte ancak LEUKOPLUS® ile beklenen terapötik yarar fetusun karşılaşabileceği riski mazur gösterebildiği takdirde kullanılmalıdır."
+    "bands[0]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Böbrek ya da karaciğer fonksiyonları ağır derecede bozulmuş hastalarda yürütülen filgrastim çalışmalarında, bu ajanın normal bireylerdekine benzer bir farmakokinetik ve farmakodinamik profil gösterdiği ortaya konulmuştur. Bu durumlarda doz ayarlaması gerekli değildir."
     },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "Sitotoksik kemoterapi LEUKOPLUS®, kronik miyeloid lösemi ve miyelodisplastik sendromlar dışındaki malign hastalık nedeniyle sitotoksik kemoterapi gören hastalarda febril nötropeni oluşma sıklığının ve nötropeni süresinin azaltılmasında"
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "E. coli kaynaklı proteinlere, filgrastim veya ilacın içerdiği diğer yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda LEUKOPLUS® kullanımı kontrendikedir."
     },
     "interactions[0]": {
       "section": "4.5",
       "page": 12,
       "quote": "Filgrastim ile 5-floro-urasilin birlikte uygulandığı az sayıdaki hastanın ön bulgularına göre nötropeninin ağırlığı artabilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "LEUKOPLUS®'ın, sitotoksik kemoterapiden 24 saat öncesi ile 24 saat sonrası arasındaki sürede kullanılmaması tavsiye edilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Lityumun nötrofil salınımını artırması nedeniyle, LEUKOPLUS®'ın etkisini potansiyalize etme olasılığı vardır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 2,
+      "quote": "LEUKOPLUS®, indüksiyon veya konsolidasyon kemoterapisi gören hastalarda nötropeni süresinin ve ilgili klinik sekelin azaltılmasında endikedir."
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Böbrek ya da karaciğer fonksiyonları ağır derecede bozulmuş hastalarda yürütülen filgrastim çalışmalarında, bu ajanın normal bireylerdekine benzer bir farmakokinetik ve farmakodinamik profil gösterdiği ortaya konulmuştur. Bu durumlarda doz ayarlaması gerekli değildir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 12,
+      "quote": "Gebelikte ancak LEUKOPLUS® ile beklenen terapötik yarar fetusun karşılaşabileceği riski mazur gösterebildiği takdirde kullanılmalıdır."
     }
   }
 }

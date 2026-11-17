@@ -1,156 +1,339 @@
 {
- "active_ingredient": "spironolakton",
- "kub_date": null,
- "measure": null,
- "bands": [],
- "normal_max_mg_per_day": null,
- "indication": [
-  "Esansiyel hipertansiyonda",
-  "Primer hiperaldosteronizmli hastaların ameliyat öncesi kısa süreli tedavisinde",
-  "NYHA sınıf II-IV semptomatik sistolik kalp yetersizliği olan hastalarda, hastaneye yatışları ve erken ölüm riskini azaltmak için standart tedaviye ek olarak",
-  "Ödem ve/veya assit ile seyreden karaciğer sirozu, nefrotik sendrom ve diğer ödemli durumlar dahil sekonder hiperaldosteronizmin bulunabileceği durumların tedavisinde",
-  "Diüretiklerin neden olduğu hipokalemi/hipomagnezemi tedavisinde",
-  "Primer hiperaldosteronizmin tanısını kesinleştirmede",
-  "Hirsutizm tedavisinde"
- ],
- "condition": null,
- "lab": [],
- "pregnancy": "WARN",
- "hypersensitivity": [],
- "interactions": [
-  {
-   "partner": "ADE inhibitörleri",
-   "action": "CONTRAINDICATED",
-   "source": "KÜB §4.5, s.5"
-  },
-  {
-   "partner": "trimetoprim / sülfametoksazol",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.5"
-  },
-  {
-   "partner": "diüretikler",
-   "action": "DOSE_LIMIT",
-   "source": "KÜB §4.5, s.5"
-  },
-  {
-   "partner": "antihipertansif ajanlar",
-   "action": "DOSE_LIMIT",
-   "source": "KÜB §4.5, s.5"
-  },
-  {
-   "partner": "non-steroid antienflamatuar ilaçlar",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.5"
-  },
-  {
-   "partner": "potasyum-tutucu diüretikler",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.5"
-  },
-  {
-   "partner": "digoksin",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.6"
-  },
-  {
-   "partner": "lityum",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.6"
-  },
-  {
-   "partner": "kortikosteroidler",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.6"
-  },
-  {
-   "partner": "amonyum klorür",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.6"
-  },
-  {
-   "partner": "kolestiramin",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.6"
-  },
-  {
-   "partner": "karbenoksolon",
-   "action": "WARN",
-   "source": "KÜB §4.5, s.6"
+  "active_ingredient": "spironolakton",
+  "kub_date": null,
+  "measure": "SCr",
+  "condition": null,
+  "lab": [],
+  "conflicts": [],
+  "normal_max_mg_per_day": null,
+  "source": "KÜB §4.4, s.5",
+  "bands": [
+    {
+      "lower": 4,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    }
+  ],
+  "indication": [
+    "Esansiyel hipertansiyon",
+    "Primer hiperaldosteronizm",
+    "NYHA sınıf II-IV semptomatik sistolik kalp yetersizliği",
+    "Ödem ve/veya assit ile seyreden karaciğer sirozu, nefrotik sendrom ve diğer ödemli durumlar dahil sekonder hiperaldosteronizm",
+    "Diüretiklerin neden olduğu hipokalemi/hipomagnezemi",
+    "Hirsutizm"
+  ],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "spironolakton"
+  ],
+  "interactions": [
+    {
+      "partner": "Eplerenon",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "anjiyotensin II antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "aldosteron blokörleri",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "heparin",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "düşük moleküler ağırlıklı heparin",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "potasyum sağlayıcılar",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "non steroidal anti-inflamatuar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "ACE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "hiperkalemiye sebep olduğu bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "trimetoprim / sülfametoksazol (cotrimoksazol)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "antihipertansif ajanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Aspirin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "indometazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "mefenamik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Karbenoksolon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "antipirin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "barbitürat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "narkotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "ACTH",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "İskelet kas gevşeticiler, nondepolarizan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "tübokürarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "amonyum klorür",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "kolostiramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "field_sources": {
+    "measure": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Serum potasyumu >5 mEq/L ya da serum kreatinini > 4 mg/dl olan hastalarda tedavi durdurulmalı ya da bırakılmalıdır."
+    },
+    "bands[0]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Serum potasyumu >5 mEq/L ya da serum kreatinini > 4 mg/dl olan hastalarda tedavi durdurulmalı ya da bırakılmalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Esansiyel hipertansiyonda • Primer hiperaldosteronizmli hastaların ameliyat öncesi kısa süreli tedavisinde • NYHA sınıf II-IV semptomatik sistolik kalp yetersizliği olan hastalarda, hastaneye yatışları ve erken ölüm riskini azaltmak için standart tedaviye ek olarak • Ödem ve/veya assit ile seyreden karaciğer sirozu, nefrotik sendrom ve diğer ödemli durumlar dahil sekonder hiperaldosteronizmin bulunabileceği durumların tedavisinde (tek başına veya standart tedaviyle kombine olarak) • Diüretiklerin neden olduğu hipokalemi/hipomagnezemi tedavisinde (uygulanan tedaviye ek olarak) • Primer hiperaldosteronizmin tanısını kesinleştirmede • Hirsutizm tedavisinde"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "Gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Spironolaktona veya diğer yardımcı maddelere karşı hassasiyet durumlarında,"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Eplerenon ile birlikte kullanıldığında"
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "RİDAKTON, diğer potasyum tutucu diüretikler ile, ACE inhibitörleri ile, non steroidal anti-inflamatuar ilaçlar ile, anjiyotensin II antagonistleri ile, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılar ile, potasyum açısından zengin diyetler ile ya da potasyum içeren tuzlu maddeler ile birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
+    },
+    "interactions[2]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "RİDAKTON, diğer potasyum tutucu diüretikler ile, ACE inhibitörleri ile, non steroidal anti-inflamatuar ilaçlar ile, anjiyotensin II antagonistleri ile, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılar ile, potasyum açısından zengin diyetler ile ya da potasyum içeren tuzlu maddeler ile birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
+    },
+    "interactions[3]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "RİDAKTON, diğer potasyum tutucu diüretikler ile, ACE inhibitörleri ile, non steroidal anti-inflamatuar ilaçlar ile, anjiyotensin II antagonistleri ile, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılar ile, potasyum açısından zengin diyetler ile ya da potasyum içeren tuzlu maddeler ile birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
+    },
+    "interactions[4]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "RİDAKTON, diğer potasyum tutucu diüretikler ile, ACE inhibitörleri ile, non steroidal anti-inflamatuar ilaçlar ile, anjiyotensin II antagonistleri ile, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılar ile, potasyum açısından zengin diyetler ile ya da potasyum içeren tuzlu maddeler ile birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
+    },
+    "interactions[5]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "RİDAKTON, diğer potasyum tutucu diüretikler ile, ACE inhibitörleri ile, non steroidal anti-inflamatuar ilaçlar ile, anjiyotensin II antagonistleri ile, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılar ile, potasyum açısından zengin diyetler ile ya da potasyum içeren tuzlu maddeler ile birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
+    },
+    "interactions[6]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "RİDAKTON, diğer potasyum tutucu diüretikler ile, ACE inhibitörleri ile, non steroidal anti-inflamatuar ilaçlar ile, anjiyotensin II antagonistleri ile, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılar ile, potasyum açısından zengin diyetler ile ya da potasyum içeren tuzlu maddeler ile birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
+    },
+    "interactions[7]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "RİDAKTON, diğer potasyum tutucu diüretikler ile, ACE inhibitörleri ile, non steroidal anti-inflamatuar ilaçlar ile, anjiyotensin II antagonistleri ile, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılar ile, potasyum açısından zengin diyetler ile ya da potasyum içeren tuzlu maddeler ile birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "ACE inhibitörleri aldosteron üretimini azaltacağından, özellikle böbrek yetersizliği tespit edilmiş olan hastalarda, RİDAKTON ile birlikte düzenli olarak kullanılmamalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Spironolakton ile, hiperkalemiye sebep olduğu bilinen ilaçların bir arada kullanımı şiddetlihiperkalemi ile sonuçlanabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca spironolakton ile, trimetoprim / sülfametoksazol (cotrimoksazol)’ün bir arada kullanımı klinikle uyumlu hiperkalemi ile sonuçlanabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Spironolakton diğer diüretiklerle ve antihipertansif ajanlarla birlikte kullanıldığında potansiyalizasyon gösterebilir. Tedavi rejimine spironolakton eklendiğinde bu tip ilaçlarındozları düşürülmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Spironolakton diğer diüretiklerle ve antihipertansif ajanlarla birlikte kullanıldığında potansiyalizasyon gösterebilir. Tedavi rejimine spironolakton eklendiğinde bu tip ilaçlarındozları düşürülmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Aspirin, indometazin, mefenamik asit gibi non-steroid antienflamatuar ilaçlar, prostaglandinlerin intrarenal sentezini inhibe ederek diüretiklerin natriüretik etkinliğini azaltabilir ve spironolaktonun diüretik etkisini azaltabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Aspirin, indometazin, mefenamik asit gibi non-steroid antienflamatuar ilaçlar, prostaglandinlerin intrarenal sentezini inhibe ederek diüretiklerin natriüretik etkinliğini azaltabilir ve spironolaktonun diüretik etkisini azaltabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Aspirin, indometazin, mefenamik asit gibi non-steroid antienflamatuar ilaçlar, prostaglandinlerin intrarenal sentezini inhibe ederek diüretiklerin natriüretik etkinliğini azaltabilir ve spironolaktonun diüretik etkisini azaltabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Karbenoksolon sodyum retansiyonuna sebep olabileceğinden RİDAKTON ’un etkinliğini azaltabilir. Birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Spironolaktonun, digoksinin yarı ömrünü uzattığı gösterilmiştir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Spironolakton, antipirinin metabolizmasını artırır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Alkol, barbitürat ya da narkotiklerle birlikte alındığında ortostatik hipotansiyon potansiyelinde artış olabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Alkol, barbitürat ya da narkotiklerle birlikte alındığında ortostatik hipotansiyon potansiyelinde artış olabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kortikosteroidler ve/veya ACTH ile birlikte alındığında elektrolit deplesyonu şiddetlenebilir"
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kortikosteroidler ve/veya ACTH ile birlikte alındığında elektrolit deplesyonu şiddetlenebilir"
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İskelet kas gevşeticiler, nondepolarizan (örn. tübokürarin) ile birlikte alındığında kas gevşeticilere yanıtsız kalma oluşabilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İskelet kas gevşeticiler, nondepolarizan (örn. tübokürarin) ile birlikte alındığında kas gevşeticilere yanıtsız kalma oluşabilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Lityum genellikle diüretiklerle birlikte verilmemelidir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Spironolakton ile birlikte amonyum klorür ya da kolostiramin alan hastalarda hiperkalemik metabolik asidoz bildirilmiştir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Spironolakton ile birlikte amonyum klorür ya da kolostiramin alan hastalarda hiperkalemik metabolik asidoz bildirilmiştir."
+    }
   }
- ],
- "source": "KÜB §4.5, s.5",
- "conflicts": [],
- "field_sources": {
-  "indication": {
-   "section": "4.1",
-   "page": 1,
-   "quote": "Esansiyel hipertansiyonda"
-  },
-  "pregnancy": {
-   "section": "4.6",
-   "page": 7,
-   "quote": "Gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
-  },
-  "interactions[0]": {
-   "section": "4.5",
-   "page": 5,
-   "quote": "ACE inhibitörleri aldosteron üretimini azaltacağından, özellikle böbrek yetersizliği tespit edilmiş olan hastalarda, RİDAKTON ile birlikte düzenli olarak kullanılmamalıdır."
-  },
-  "interactions[1]": {
-   "section": "4.5",
-   "page": 5,
-   "quote": "spironolakton ile, trimetoprim / sülfametoksazol (cotrimoksazol)’ün bir arada kullanımı klinikle uyumlu hiperkalemi ile sonuçlanabilir."
-  },
-  "interactions[2]": {
-   "section": "4.5",
-   "page": 5,
-   "quote": "Tedavi rejimine spironolakton eklendiğinde bu tip ilaçlarındozları düşürülmelidir."
-  },
-  "interactions[3]": {
-   "section": "4.5",
-   "page": 5,
-   "quote": "Tedavi rejimine spironolakton eklendiğinde bu tip ilaçlarındozları düşürülmelidir."
-  },
-  "interactions[4]": {
-   "section": "4.5",
-   "page": 5,
-   "quote": "prostaglandinlerin intrarenal sentezini inhibe ederek diüretiklerin natriüretik etkinliğini azaltabilir ve spironolaktonun diüretik etkisini azaltabilir."
-  },
-  "interactions[5]": {
-   "section": "4.5",
-   "page": 5,
-   "quote": "RİDAKTON ’un; potasyum-tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör"
-  },
-  "interactions[6]": {
-   "section": "4.5",
-   "page": 6,
-   "quote": "Spironolaktonun serum digoksin konsantrasyonunu arttırdığı ve bazı serum digoksin tetkiklerini etkilediği bildirilmiştir."
-  },
-  "interactions[7]": {
-   "section": "4.5",
-   "page": 6,
-   "quote": "Lityum genellikle diüretiklerle birlikte verilmemelidir."
-  },
-  "interactions[8]": {
-   "section": "4.5",
-   "page": 6,
-   "quote": "Kortikosteroidler ve/veya ACTH ile birlikte alındığında elektrolit deplesyonu şiddetlenebilir"
-  },
-  "interactions[9]": {
-   "section": "4.5",
-   "page": 6,
-   "quote": "Spironolakton ile birlikte amonyum klorür ya da kolostiramin alan hastalarda hiperkalemik metabolik asidoz bildirilmiştir."
-  },
-  "interactions[10]": {
-   "section": "4.5",
-   "page": 6,
-   "quote": "Spironolakton ile birlikte amonyum klorür ya da kolostiramin alan hastalarda hiperkalemik metabolik asidoz bildirilmiştir."
-  },
-  "interactions[11]": {
-   "section": "4.5",
-   "page": 6,
-   "quote": "Karbenoksolon sodyum retansiyonuna sebep olabileceğinden RİDAKTON ’un etkinliğini azaltabilir. Birlikte kullanımından kaçınılmalıdır."
-  }
- }
 }

@@ -2,21 +2,31 @@
   {
     "field": "bands",
     "rule_no": 1,
-    "note": "Böbrek yetmezliğinde 'değerlendirilmediğinden dikkatli kullanılmalı' (4.2, 4.4); sayı yok, band yazılmadı."
+    "note": "§4.2/§4.4: 'Böbrek yetmezliği olan hastalarda değerlendirilmediğinden dikkatli kullanılmalıdır'; derecesiz, sayısal eşik yok, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Yetişkin 'Günde 3 kez 5 ml' (süspansiyon, 7,08 mg/ml levokloperastin fendizoat); mg/gün belgede yazmıyor, hesap yapılmadı; çocuk dozları farklı. null."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'etken madde ya da yardımcı maddelerden herhangi birine' diyor, etken adı vermiyor: belgenin etken adı yazıldı (K140-1)."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "'Merkezi sinir sistemini uyaran/deprese eden maddelerle etkileşime girebilir' (s.2): etki yönü yok, yazılmadı. Antihistaminik ve kas gevşetici için 'ilacın etkisini arttırabileceği' -> WARN."
+    "note": "§4.5 'etkileşime girebilir' / 'etkisini arttırabileceği' (eylem fiili yok) -> WARN. Partner adları çekim ekleriyle yazılan ifadeden ekler atılarak ('maddelerle'->'maddeler') alındı; sınıf etkene açılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 ve §4.6 aynı: gebelikte kontrendike (§4.6 'Gebelik kategorisi: D'). Ek koşul: 6 yaş altı kontrendikasyonu (yaş) kapsam dışı."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
-    "note": "Bölüm 10 (KÜB yenilenme tarihi) boş; ilk ruhsat 20.12.2018 revizyon tarihi değil, null."
-  },
-  {
-    "field": "indication",
-    "rule_no": 0,
-    "note": "Metin OCR bozuk; değer düzeltilmiş yazımla, alıntı bozuk haliyle."
+    "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, altı boş (metin burada bitiyor); ruhsat tarihi kullanılmadı. null."
   }
 ]

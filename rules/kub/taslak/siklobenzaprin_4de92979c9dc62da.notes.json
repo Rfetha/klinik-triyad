@@ -2,36 +2,26 @@
   {
     "field": "bands",
     "rule_no": 1,
-    "note": "Böbrek yetmezliği: \"güvenlilik ve etkililiği incelenmemiştir\" (veri yok); band yazılmadı."
+    "note": "Böbrek yetmezliği: 'güvenlilik ve etkililiği incelenmemiştir' derecesiz; bant yazılmadı."
   },
   {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "\"gebelik sırasında ancak açıkça ihtiyaç varsa kullanılmalıdır\" ve \"tedbirli olunmalıdır\": K131 tablosundaki \"gerekmedikçe kullanılmamalıdır\"/\"dikkatli\" benzeri okunup WARN yazıldı; birebir ifade değil."
-  },
-  {
-    "field": "interactions[0]",
-    "rule_no": 0,
-    "note": "MAO inhibitörü kontrendikasyonu §4.3 (ve §4.4 \"kontrendikedir\") içinde; §4.5 yalnız \"yaşamı tehdit eden etkileşim\" diyor, bu yüzden source §4.3 yazıldı, kılavuz §4.5 biçimini söylüyor."
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz 'günde üç kez 5 mg' (7,5-10 mg'a titre); günlük toplam hesap gerektirir, null bırakıldı."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Trisiklik antidepresanların guanetidin ve tramadol ile etkileşimleri siklobenzaprin için değil TCA sınıfı için yazılmış; yazılmadı. Naproksen: yalnız \"daha fazla yan etki\", yazılmadı."
+    "note": "'Trisiklik antidepresanlar guanetidin ... antihipertansif etkisini bloke edebilir' ve 'tramadol ... nöbet riski' cümleleri TCA sınıfı hakkında (siklobenzaprin değil), yazılmadı. §4.4 'antikolinerjik tedavi alan hastalarda dikkatli' hasta durumu cümlesi, yazılmadı. Aspirin/naproksen/diflunisal: önemli etki yok, yazılmadı."
   },
   {
-    "field": "hypersensitivity",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "4.3: yalnız \"herhangi bir bileşenine\" kalıbı; yazılmadı."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 0,
-    "note": "Doz günde üç kez 5 mg, 7,5 ya da 10 mg e yükseltilebilir; günlük toplam belgede yazmıyor (hesaplanmadı); null."
+    "note": "alkol/barbitüratlar/SSS depresanlar §4.4 cümlesinden (adlar §4.5'te çekimli); partner adı '§4.4 yazımı' ile alındı."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
-    "note": "KÜB yenilenme tarihi boş; ilk ruhsat tarihi 26.02.2022; kub_date null."
+    "note": "KÜB yenilenme tarihi boş."
   }
 ]

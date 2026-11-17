@@ -2,6 +2,10 @@
   "active_ingredient": "gabapentin",
   "kub_date": null,
   "measure": "CrCl",
+  "condition": null,
+  "lab": [],
+  "pregnancy": null,
+  "source": "KÜB §4.2, s.4",
   "bands": [
     {
       "lower": null,
@@ -28,23 +32,30 @@
       "max_mg_per_day": 1800
     }
   ],
+  "conflicts": [
+    "Tablo 2 '≥80' 900-3.600 (normal), '50-79' 600-1.800; dipnot a 'kreatinin klirensi <79 mL/dak doz azaltılmalıdır' (sayfa 4): tablo (80) esas alındı, 50-79 bandı [50,80) yazıldı."
+  ],
   "normal_max_mg_per_day": 3600,
   "indication": [
     "Epilepsi",
-    "Periferik nöropatik ağrının tedavisi"
+    "Periferik nöropatik ağrı"
   ],
-  "condition": null,
-  "lab": [],
-  "pregnancy": null,
-  "hypersensitivity": [],
+  "hypersensitivity": [
+    "gabapentin"
+  ],
   "interactions": [
+    {
+      "partner": "SSS depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
     {
       "partner": "opioid",
       "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.9"
     },
     {
-      "partner": "alkol",
+      "partner": "antasit",
       "action": "WARN",
       "source": "KÜB §4.5, s.9"
     },
@@ -54,8 +65,6 @@
       "source": "KÜB §4.5, s.9"
     }
   ],
-  "source": "KÜB §4.2, s.4",
-  "conflicts": [],
   "field_sources": {
     "measure": {
       "section": "4.2",
@@ -84,25 +93,35 @@
     },
     "normal_max_mg_per_day": {
       "section": "4.2",
-      "page": 4,
-      "quote": "≥80 900-3.600"
+      "page": 3,
+      "quote": "Daha sonra doz, hasta cevabı ve tolere edilebilirliğe dayanarak, 2-3 günde bir 300 mg/gün doz artışıyla, maksimum 3.600 mg/gün doza artırılabilir."
     },
     "indication": {
       "section": "4.1",
       "page": 1,
-      "quote": "Epilepsi Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, basit ya da kompleks parsiyel konvülsiyonlu yetişkin ve 12 yaş üstü çocuk hastaların tedavisinde monoterapi (yeni tanı konulan konvülsiyonlu hastaların tedavisi dahil) ya da ek tedavi olarak kullanılır. Not: 12 yaşından küçük çocuklarda monoterapi ile ilgili olarak yeterli deneyim yoktur. Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, parsiyel konvülsiyonlu 6 yaş ve daha büyük çocukların ek tedavisinde kullanılır (bölüm 5.1’e bakınız). Periferik nöropatik ağrının tedavisi Ağrılı diyabetik nöropati, postherpetik nevralji, spinal kord hasarı sonrası gelişen periferik nöropatik ağrıda endikedir. Lomber disk hernisi veya lomber spinal stenoza bağlı radikülopati gibi kronik dönemdeki ağrıların semptomatik tedavisinde klasik analjezik tedavilere yanıt alamayan hastalarda kullanılır."
+      "quote": "Epilepsi Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, basit ya da kompleks parsiyel konvülsiyonlu yetişkin ve 12 yaş üstü çocuk hastaların tedavisinde monoterapi (yeni tanı konulan konvülsiyonlu hastaların tedavisi dahil) ya da ek tedavi olarak kullanılır. Not: 12 yaşından küçük çocuklarda monoterapi ile ilgili olarak yeterli deneyim yoktur. Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, parsiyel konvülsiyonlu 6 yaş ve daha büyük çocukların ek tedavisinde kullanılır (bölüm 5.1’e bakınız). Periferik nöropatik ağrının tedavisi"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "Etkin madde gabapentin ile NEURONTİN, bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
     },
     "interactions[0]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Bu nedenle opioid ile eş zamanlı gabapentin kullanması gereken hastalar somnolans, sedasyon ve solunum depresyonu gibi merkezi sinir sistemi (MSS) depresyon belirtileri için dikkatlice gözlemlenmelidir ve gabapentin veya opioid dozu uygun olarak azaltılmalıdır."
+      "quote": "Opioidlerin de içinde bulunduğu SSS depresanlarının gabapentinle birlikte kullanımına bağlı olarak, solunum baskılanması, sedasyon ve ölüm ile ilgili spontan ve literatür vaka raporları bulunmaktadır."
     },
     "interactions[1]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
+      "quote": "Bu nedenle opioid ile eş zamanlı gabapentin kullanması gereken hastalar somnolans, sedasyon ve solunum depresyonu gibi merkezi sinir sistemi (MSS) depresyon belirtileri için dikkatlice gözlemlenmelidir ve gabapentin veya opioid dozu uygun olarak azaltılmalıdır."
     },
     "interactions[2]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Gabapentinin mide asidini nötralize eden magnezyum ya da alüminyum içeren ilaçlarla (antasit) birlikte kullanılması, gabapentinin biyoyararlanımını %24 oranında azaltabilir."
+    },
+    "interactions[3]": {
       "section": "4.5",
       "page": 9,
       "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."

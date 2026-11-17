@@ -4,6 +4,10 @@
   "measure": null,
   "bands": [],
   "normal_max_mg_per_day": null,
+  "indication": [
+    "Akut ağrılı kas iskelet sistemi hastalıklarına bağlı kas spazmlarının kısa süreli tedavisi"
+  ],
+  "condition": null,
   "lab": [],
   "pregnancy": "WARN",
   "hypersensitivity": [],
@@ -14,33 +18,64 @@
       "source": "KÜB §4.3, s.2"
     },
     {
-      "partner": "serotonerjik ilaçlar (SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil)",
+      "partner": "diğer serotonerjik ilaçlar",
       "action": "WARN",
       "source": "KÜB §4.5, s.3"
     },
     {
-      "partner": "alkol, barbitüratlar ve diğer SSS depresanları",
+      "partner": "SSRI’ler",
       "action": "WARN",
       "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "SNRI’ler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "TCA’lar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "tramadol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "bupropion",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "meperidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "SSS depresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
     }
   ],
-  "indication": [
-    "akut ağrılı kas iskelet sistemi hastalıklarına bağlı kas spazmları"
-  ],
-  "condition": null,
   "source": "KÜB §4.5, s.3",
   "conflicts": [],
   "field_sources": {
-    "pregnancy": {
-      "section": "4.6",
-      "page": 4,
-      "quote": "bu ilaç gebelik sırasında ancak açıkça ihtiyaç varsa kullanılmalıdır."
-    },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "Akut ağrılı kas iskelet sistemi hastalıklarına bağlı kas spazmlarının kısa süreli tedavisinde endikedir."
-    },
     "interactions[0]": {
       "section": "4.3",
       "page": 2,
@@ -49,12 +84,67 @@
     "interactions[1]": {
       "section": "4.5",
       "page": 3,
-      "quote": "Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
     },
     "interactions[2]": {
       "section": "4.5",
       "page": 3,
-      "quote": "Siklobenzaprin HCl alkolün, barbitüratların ve diğer SSS depresanlarının etkisini artırabilir."
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Serotonin sendromunun pazarlama sonrası vakaları siklobenzaprin hidroklorür ve SSRI’ler, SNRI’ler, TCA’lar, tramadol, bupropion, meperidin, verapamil veya MAO inhibitörleri gibi diğer ilaçların kombine kullanımı sırasında bildirilmiştir. Eğer siklobenzaprin hidroklorür ve diğer serotonerjik ilaçların kullanımı klinik olarak gerekliyse, özellikle de tedavinin başlatılmasında veya doz artışlarında dikkatli gözlem yapılması tavsiye edilmektedir."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Siklobenzaprin HCl alkol, barbitüratlar ve diğer SSS depresanların etkilerini artırabilir."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Siklobenzaprin HCl alkol, barbitüratlar ve diğer SSS depresanların etkilerini artırabilir."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Siklobenzaprin HCl alkol, barbitüratlar ve diğer SSS depresanların etkilerini artırabilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Akut ağrılı kas iskelet sistemi hastalıklarına bağlı kas spazmlarının kısa süreli tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "bu ilaç gebelik sırasında ancak açıkça ihtiyaç varsa kullanılmalıdır."
     }
   }
 }

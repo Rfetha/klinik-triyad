@@ -1,60 +1,83 @@
 {
-  "active_ingredient": "etanersept",
-  "kub_date": null,
-  "measure": null,
-  "bands": [],
-  "normal_max_mg_per_day": null,
-  "lab": [],
-  "pregnancy": "WARN",
-  "hypersensitivity": [],
-  "interactions": [
-    {
-      "partner": "anakinra",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.9"
-    },
-    {
-      "partner": "abatasept",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.9"
-    },
-    {
-      "partner": "sülfasalazin",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.9"
-    }
-  ],
-  "indication": [
-    "romatoid artrit"
-  ],
-  "condition": null,
-  "source": "KÜB §4.5, s.9",
-  "conflicts": [],
-  "field_sources": {
-    "interactions[0]": {
-      "section": "4.5",
-      "page": 9,
-      "quote": "ENBREL ve anakinra kombinasyonu klinik olarak sağlanan faydayı artırmadığından, birlikte kullanımları tavsiye edilmemektedir."
-    },
-    "interactions[1]": {
-      "section": "4.5",
-      "page": 9,
-      "quote": "Bu kombinasyonun daha fazla bir klinik yararı olmadığı kanıtlanmış olduğundan birlikte kullanım önerilmez (bkz bölüm 4.4)."
-    },
-    "interactions[2]": {
-      "section": "4.5",
-      "page": 9,
-      "quote": "Sülfasalazin ile kombinasyon tedavisinde dikkatli olunmalıdır."
-    },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "ENBREL yetişkinlerde metotreksat dahil (kontrendike değil ise), hastalığı modifiye edici antiromatizmal ilaçlara yeterli cevap alınamayan durumlarda tek başına veya metotreksat ile birlikte aktif romatoid artrit kontrolünde kullanılır."
-    },
-    "pregnancy": {
-      "section": "4.6",
-      "page": 10,
-      "quote": "ENBREL gebelik süresince sadece açıkça ihtiyaç olduğu durumlarda kullanılmalıdır."
-    }
+ "active_ingredient": "etanersept",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Romatoid artrit",
+  "Juvenil idiyopatik artrit",
+  "Psöriatik artrit",
+  "Ankilozan spondilit (AS)",
+  "Non-radyografik aksiyel spondiloartrit",
+  "Plak psöriazis",
+  "Pediyatrik plak psöriazis"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "etanersept"
+ ],
+ "interactions": [
+  {
+   "partner": "anakinra",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "abatasept",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "sülfasalazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Canlı aşılar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.7"
   }
+ ],
+ "source": "KÜB §4.5, s.9",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "ENBREL ve anakinra kombinasyonu klinik olarak sağlanan faydayı artırmadığından, birlikte kullanımları tavsiye edilmemektedir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Klinik çalışmalarda ENBREL ve abataseptin birlikte uygulanması ciddi advers etkilerin görülme sıklığının artması ile sonuçlanmıştır. Bu kombinasyonun daha fazla bir klinik yararı olmadığı kanıtlanmış olduğundan birlikte kullanım önerilmez"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sülfasalazin ile kombinasyon tedavisinde dikkatli olunmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Canlı aşılar, ENBREL ile birlikte verilmemelidir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ENBREL yetişkinlerde metotreksat dahil (kontrendike değil ise), hastalığı modifiye edici antiromatizmal ilaçlara yeterli cevap alınamayan durumlarda tek başına veya metotreksat ile birlikte aktif romatoid artrit kontrolünde kullanılır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "ENBREL gebelik süresince sadece açıkça ihtiyaç olduğu durumlarda kullanılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "İlacın etkin maddesine veya içindeki diğer maddelere aşırı hassasiyet ile sepsis veya sepsis riskinin bulunduğu durumlarda kullanılmamalıdır."
+  }
+ }
 }

@@ -4,44 +4,71 @@
   "measure": null,
   "bands": [],
   "normal_max_mg_per_day": null,
+  "indication": [
+    "Çeşitli nedenler ile ortaya çıkan öksürüğün semptomatik tedavisi"
+  ],
+  "condition": null,
   "lab": [],
   "pregnancy": "CONTRAINDICATED",
-  "hypersensitivity": [],
+  "hypersensitivity": [
+    "levokloperastin fendizoat"
+  ],
   "interactions": [
     {
-      "partner": "antihistaminik/antiserotonerjik etkili maddeler",
+      "partner": "merkezi sinir sistemini uyaran maddeler",
       "action": "WARN",
       "source": "KÜB §4.5, s.2"
     },
     {
-      "partner": "papaverin türlerini içeren kas gevşeticiler",
+      "partner": "deprese eden maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.2"
+    },
+    {
+      "partner": "Antihistaminik/antiserotonerjik etkili maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.2"
+    },
+    {
+      "partner": "papaverin türlerini içeren kas gevúeticiler",
       "action": "WARN",
       "source": "KÜB §4.5, s.2"
     }
   ],
-  "indication": [
-    "öksürüğün semptomatik tedavisi"
-  ],
-  "condition": null,
-  "source": "KÜB §4.6, s.2",
+  "source": "KÜB §4.3, s.2",
   "conflicts": [],
   "field_sources": {
-    "pregnancy": {
-      "section": "4.6",
-      "page": 2,
-      "quote": "FENTUS, gebelikte kontrendikedir."
-    },
     "indication": {
       "section": "4.1",
       "page": 1,
       "quote": "Çeúitli nedenler ile ortaya çÕkan öksürü÷ün semptomatik tedavisinde endikedir."
     },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Gebelikte kullanÕPÕ kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "FENTUS, etken madde ya da yardÕmcÕ maddelerden herhangi birine karúÕ aúÕUÕ duyarlÕOÕ÷Õ olanlarda kontrendikedir."
+    },
     "interactions[0]": {
+      "section": "4.5",
+      "page": 2,
+      "quote": "merkezi sinir sistemini uyaran maddelerle ya da deprese eden maddelerle etkileúime girebilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 2,
+      "quote": "merkezi sinir sistemini uyaran maddelerle ya da deprese eden maddelerle etkileúime girebilir."
+    },
+    "interactions[2]": {
       "section": "4.5",
       "page": 2,
       "quote": "Antihistaminik/antiserotonerjik etkili maddelerin, papaverin türlerini içeren kas gevúeticilerin, ilacÕn etkisini arttÕrabilece÷i olasÕOÕ÷ÕQÕ göz önünde bulundurmak gerekmektedir."
     },
-    "interactions[1]": {
+    "interactions[3]": {
       "section": "4.5",
       "page": 2,
       "quote": "Antihistaminik/antiserotonerjik etkili maddelerin, papaverin türlerini içeren kas gevúeticilerin, ilacÕn etkisini arttÕrabilece÷i olasÕOÕ÷ÕQÕ göz önünde bulundurmak gerekmektedir."

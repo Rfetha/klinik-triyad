@@ -1,42 +1,7 @@
 [
-  {
-    "field": "bands[1]",
-    "rule_no": 7,
-    "note": "CLCR 30-50: başlangıç dozu günlük 4 mg, bir hafta sonra bireysel cevaba göre 8 mg a yükseltilebilir; DOSE_LIMIT max 4 mg/gün en açık okunan hali olarak yazıldı, titre edilmiş azami doz 8 mg."
-  },
-  {
-    "field": "bands",
-    "rule_no": 5,
-    "note": "Ortak uç 50: K133 kuralı 3 ile ağır eylemli banda (DOSE_LIMIT) yazıldı, [30,51) ve [51,81). 81 ve üstü için normal bant belgede yok (yazılmadı)."
-  },
-  {
-    "field": "bands[0]",
-    "rule_no": 0,
-    "note": "CLCR <30: \"kullanımı önerilmez\" WARN yazıldı; ayrıca §4.2 ciddi böbrek yetmezliği için 4.4 ve 5.2 ye gönderme yapıyor, §4.4 metni bu belgede boş."
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "§4.6: \"yalnızca erkek hastalara yönelik olduğu için geçerli değildir\"; hüküm yok, null."
-  },
-  {
-    "field": "interactions",
-    "rule_no": 0,
-    "note": "Orta etkili CYP3A4 inhibitörleri (diltiazem) ve digoksin \"doz ayarlaması gerektirmez/gerekli değildir\", etkileşim yok; yazılmadı. PDE-5: \"izlenmelidir\" WARN."
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "4.3: yalnız etkin madde ya da yardımcı maddeler; ilaç/sınıf adı yok."
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "KÜB yenilenme tarihi bölümü boş; ilk ruhsat tarihi 03.08.2017; kub_date null."
-  },
-  {
-    "field": "measure",
-    "rule_no": 0,
-    "note": "Belgede \"CLCR\" yazıyor; CrCl yazıldı."
-  }
+  {"field": "bands", "rule_no": 7, "note": "CLCR 30-50: başlangıç 4 mg, bir hafta sonra 8 mg'a yükseltilebilir (titrasyon, max yok); bant yazılmadı."},
+  {"field": "bands[1]", "rule_no": 5, "note": "50-80 NO_ISSUE [51,81) yazıldı (a-b → [a,b+1) ve ortak uç 30-50 bandına ait varsayımı); 30-50 bandı yazılmadığı için alt sınır 50 de okunabilir."},
+  {"field": "bands[0]", "rule_no": 4, "note": "Ciddi (<30) 'önerilmez' → WARN; 'kullanımı önerilmez' cümlesinde sınırlı veri ifadesi yok."},
+  {"field": "pregnancy", "rule_no": 0, "note": "Yalnız erkek hastalara yönelik, gebelik hükmü yok (kategori B yazıyor); null."},
+  {"field": "interactions", "rule_no": 0, "note": "§4.5 girişindeki 'enzim/taşıyıcıyı inhibe eden/indükleyen maddeler (siklosporin, rifampisin, barbiratlar, karbamazepin, fenitoin) plazma konsantrasyonlarını etkileyebilir' genel cümlesi eylemsiz; çift yazılmadı. Orta CYP3A4 inhibitörü diltiazem ('doz ayarlaması gerektirmez') ve digoksin ('doz ayarlaması gerekli değildir') yazılmadı. Sildenafil/tadalafil izlem cümlesinde adla geçmediği için ayrı partner yapılmadı."}
 ]

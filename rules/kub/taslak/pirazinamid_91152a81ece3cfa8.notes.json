@@ -1,52 +1,47 @@
 [
   {
-    "field": "bands",
+    "field": "bands[0]",
     "rule_no": 0,
-    "note": "CrCl <30 mL/dk: 'doz ayarlaması gerekir', doz haftada 3 kez 20-30 mg/kg (mg/kg, günlük mg yok): DOSE_LIMIT yazılamadı, WARN yazıldı."
+    "note": "§4.2 'Kreatinin klirensi 30 mL/dk'nın altındaki hastalarda doz ayarlaması gerekir; haftada 3 defa 20-30 mg/kg' (§4.4 'Kreatinin klerinsi < 30 ml/dak. doz ayarı yapılmalıdır'): günlük mg yok (haftalık, mg/kg) -> DOSE_LIMIT yapılmadı, WARN yazıldı."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 8,
+    "note": "Bandın dozu haftada 3 kez, mg/kg: günlük mg olarak ifade edilemiyor, max_mg_per_day yazılmadı."
   },
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "'Günlük doz 3 g'ı geçmemelidir' (günlük rejim, 15-30 mg/kg/gün); aralıklı rejim ayrıca haftada 3 kez 35 mg/kg: iki rejim, 3000 günlük rejimden alındı."
+    "note": "'Günlük doz 3 g'ı geçmemelidir' -> 3000. Ayrıca 15-30 mg/kg/gün ve aralıklı rejim haftada 3 kez 35 mg/kg var (günlük olmayan/mg/kg); açık günlük maksimum olan 3 g alındı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 2,
+    "note": "§4.4: transaminaz ULN'nin 5 katı (semptomlu/semptomsuz) ya da sarılık/hepatit semptomuyla ULN'nin 3 katı ise ilaç kesilmeli ve yeniden başlanmamalı. 'transaminaz' ALT ve AST'ye çevrildi, 5x için CONTRAINDICATED yazıldı; 3x koşulu semptoma bağlı olduğundan lab olarak yazılmadı."
   },
   {
     "field": "lab[0]",
-    "rule_no": 2,
-    "note": "4.4: ALT > 3 x ULN'de 'mümkünse kaçınılmalıdır' (gerekmedikçe kullanılmamalı sayıldı, WARN); ayrıca transaminaz ULN'nin 5 katı ya da belirtiyle 3 katı olunca ilaç 'kesilmeli ve yeniden başlanmamalıdır' (durdur eylemi, tabloda yok, yazılmadı)."
+    "rule_no": 0,
+    "note": "'ALT > 3 x ULN olan hastalarda mümkünse kullanımdan kaçınılmalıdır' -> WARN [3,5); 5x'ten itibaren yukarıdaki kesilme eşiği (lab[1]) ile örtüşmesin diye bölündü."
   },
   {
     "field": "pregnancy",
     "rule_no": 0,
-    "note": "'Sadece çok gerekliyse fayda-zarar oranı dikkate alınarak kullanımına karar verilmelidir' gerekmedikçe kullanılmamalı kalıbına yakın sayılıp WARN yazıldı; kesin kalıp değil."
-  },
-  {
-    "field": "interactions[3]",
-    "rule_no": 0,
-    "note": "'Hepatotoksik ilaçlarla (örn. rifampisin, izoniyazid, etiyonamid)' sınıf adı yazıldı, örnekler çiftlere açılmadı."
+    "note": "'Sadece çok gerekliyse fayda-zarar oranı dikkate alınarak kullanımına karar verilmelidir' (§4.6) -> WARN (K131 koşullu gebelik)."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Allopurinol (pirazinamid kaynaklı hiperürisemide etkisiz, eylem yok) ve 4.6'daki 'östrojenlerin kontraseptif etkisini azaltabilir' yazılmadı."
+    "note": "§4.6'daki 'östrojenlerin kontraseptif etkilerini azaltabilir' ve §4.4'teki aşırı duyarlılık çapraz reaksiyon (etionamid, izoniazid, nikotinik asit) çift olarak yazılmadı. Hepatotoksik ilaçlar sınıf adı belgede OCR bozuk ('daclarla'), eksiltili haliyle 'Hepatotoksik daclar' yazıldı; ofloksasin/levofloksasin ve rifampisin/izoniyazid/etiyonamid ayrı partner."
   },
   {
-    "field": "hypersensitivity",
+    "field": "hypersensitivity[0]",
     "rule_no": 0,
-    "note": "4.3'te yalnız 'Pirazinamid'e ve yardımcı maddelere' var (etken kendisi); 4.4'teki çapraz duyarlılık (etionamid, izoniyazid, nikotinik asit) 4.3 kontrendikasyonu değil, yazılmadı."
-  },
-  {
-    "field": "bands",
-    "rule_no": 13,
-    "note": "Ciddi karaciğer hastalığı ve akut gut 4.3 kontrendikasyonu (sayısız, şemada alan yok); yazılmadı."
+    "note": "§4.3 'Pirazinamid'e ve ilacın içerisindeki yardımcı maddelerden...': etken adı yazıldı."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
-    "note": "Bölüm 10 boş; ilk ruhsat 10.10.2007 revizyon değil, null."
-  },
-  {
-    "field": "indication",
-    "rule_no": 0,
-    "note": "Metin OCR bozuk ('tuberkulozun turn formlarmin'); değer düzeltilmiş yazımla."
+    "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, değer yok; ruhsat tarihleri kullanılmadı. null."
   }
 ]

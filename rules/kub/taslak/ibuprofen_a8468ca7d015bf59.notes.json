@@ -1,62 +1,37 @@
 [
- {
-  "field": "bands",
-  "rule_no": 1,
-  "note": "§4.2 s.2 böbrek yetmezliğinde 'dikkatli olunmalıdır'; §4.2 s.1 'Renal yetmezlikte doz azaltılmalıdır' (sayısız); §4.4 'ileri böbrek hastalığında kullanımı önerilmez' (sayısız): bant yazılmadı. Yalnız §4.3 GFR <30 kontrendikasyonu bant yapıldı."
- },
- {
-  "field": "bands[0]",
-  "rule_no": 10,
-  "note": "§4.3 madde işaretli listede 'şiddetli böbrek yetmezliğinde (glomerular filtrasyon < 30 mL/dak),' diğer koşullarla aynı listede ve listenin sonunda 'kontrendikedir'; koşulsuz GFR kontrendikasyonu okundu."
- },
- {
-  "field": "normal_max_mg_per_day",
-  "rule_no": 9,
-  "note": "Önerilen 1200-1800 mg/gün, üst sınır 2400 (s.1; romatizmal hastalıkta 'Maksimum doz 24 saatte 2400 mg'); endikasyona göre farklı dozlar var (dismenore 1-3x400 vb.); 2400 maksimum olarak yazıldı. JIA 40 mg/kg yazılmadı."
- },
- {
-  "field": "pregnancy",
-  "rule_no": 10,
-  "note": "Trimesterlere bağlı: 1.-2. trimesterde 'kesin olarak gerekli olmadıkça verilmemelidir' (s.13), 3. trimesterde kontrendike (s.3, s.13). Tek alan, ağır olan CONTRAINDICATED yazıldı; koşullu kontrendikasyon."
- },
- {
-  "field": "kub_date",
-  "rule_no": 0,
-  "note": "Bölüm 10 (KÜB'ün yenilenme tarihi) boş; ilk ruhsat 19.11.2012, ruhsat yenileme tarihi '-'; null bırakıldı."
- },
- {
-  "field": "hypersensitivity",
-  "rule_no": 0,
-  "note": "Etkenin kendisine (ibuprofen) aşırı duyarlılık yazılmadı; aspirin ve diğer NSAİİ'ler yazıldı (s.3). Koşul: 'astım, rinit, ürtiker, anjiyoödem ve alerjik tip reaksiyonlar gibi semptomların geliştiği hastalarda'."
- },
- {
-  "field": "interactions[6]",
-  "rule_no": 6,
-  "note": "lityum: 'Uygun ise, lityum dozunu azaltmak amacıyla serum lityum seviyesi sık sık kontrol edilmedikçe kombinasyondan kaçınılmalıdır' koşullu kaçınma; WARN (izlenmeli) yazıldı."
- },
- {
-  "field": "interactions[16]",
-  "rule_no": 6,
-  "note": "CYP2C9 inhibitörleri (vorikonazol, flukonazol): 'ibuprofen dozunun düşürülmesi düşünülmelidir' koşullu azaltım; DOSE_LIMIT değil WARN yazıldı."
- },
- {
-  "field": "interactions[18]",
-  "rule_no": 0,
-  "note": "Metotreksat alıntısı s.10 sonu; yüksek doz için 'kaçınılmalıdır', düşük doz için dikkat; yalnız düşük doz cümlesi WARN yazıldı."
- },
- {
-  "field": "interactions[7]",
-  "rule_no": 0,
-  "note": "Dört sınıf aynı cümle/alıntıyla ayrı öğe açıldı (ADE inhibitörleri, ARB, beta blokerler, diüretikler); cümle 'antihipertansiflerin etkisini azaltabilir'."
- },
- {
-  "field": "lab",
-  "rule_no": 0,
-  "note": "Alıntılanmış ALT/AST ya da başka sayısal lab kısıtı yok."
- },
- {
-  "field": "interactions",
-  "rule_no": 0,
-  "note": "'kaçınılmalıdır'/'kaçının' K133 ile WARN: varfarin, yüksek doz metotreksat, iki veya daha fazla NSAİİ (COX-2 dahil; imperatif 'kaçının'). Ginkgo biloba bitkisel, kapsam dışı."
- }
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "1. ve 2. trimesterde 'kesin olarak gerekli olmadıkça BRUFEN verilmemelidir' (s.13, WARN); 3. trimesterde kontrendikedir: en ağır olan CONTRAINDICATED yazıldı (K133)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "s.8 'ileri böbrek hastalığı olan hastalarda BRUFEN kullanımı önerilmez' (WARN, [null,30)) ile s.3 sayısal GFR < 30 kontrendikedir aynı aralık: sayısal bant esas alındı. s.2 'Renal yetmezlikte doz azaltılmalıdır' derecesiz, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Önerilen doz 1200-1800 mg/gün, maksimum 2400 mg/gün (s.1); JIA için 40 mg/kg. Açık 'geçmemelidir' değeri 2400 yazıldı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "s.3 çapraz reaksiyon cümlesinden (astım, rinit, ürtiker... ibuprofen, aspirin veya diğer NSAİİ'lere karşı) 'aspirin' ve 'NSAİİ’ler' eklendi; kılavuzda tam bu tür için örnek yok, karar koordinatörde."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "CYP2C9 inhibitörleri (vorikonazol, flukonazol): 'ibuprofen dozunun düşürülmesi düşünülmelidir' koşullu azaltım; en açık okunan hali DOSE_LIMIT yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Mifepriston atlandı: 'teorik olarak etkililikte azalma' ile 'olumsuz etkilemediği' birlikte, belirsiz. Ginkgo biloba (bitkisel) kapsam dışı. Tiklopidin cümlesi 'kombine edilmemelidir' CONTRAINDICATED, aynı başlık altındaki genel 'kanama riskinde artış' WARN olarak Antikoagülanlar satırına yazıldı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "§10 'KÜB’ün yenilenme tarihi' başlığı altında tarih yok; null."
+  }
 ]

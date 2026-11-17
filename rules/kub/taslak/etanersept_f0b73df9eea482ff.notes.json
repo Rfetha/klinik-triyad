@@ -1,27 +1,37 @@
 [
-  {
-    "field": "bands",
-    "rule_no": 0,
-    "note": "4.2 Böbrek yetmezliği: 'Doz ayarlaması yapılmasına gerek yoktur' (sayısız); bant yazılmadı."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 8,
-    "note": "Dozlar haftalık (2x25 mg ya da 1x50 mg haftada); günlük maksimum yazılmadı."
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "Bölüm 10 'KÜB'ün yenileme tarihi' başlığı var, tarih boş; ruhsat yenileme 06.12.2013 KÜB tarihi sayılmadı."
-  },
-  {
-    "field": "indication",
-    "rule_no": 0,
-    "note": "4.1 metni kısmi görünüyor (RA ve çocuk plak psöriazis); diğer endikasyon başlıkları (JİA, PsA, AS, plak psöriazis yetişkin) 4.1'de yazılı değil, yalnız 4.2 başlıklarında; yalnız romatoid artrit yazıldı."
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "4.6: 'sadece açıkça ihtiyaç olduğu durumlarda kullanılmalıdır' koşullu gebelik ifadesi, K133 ile WARN."
-  }
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "§4.2 'Böbrek yetmezliği: Doz ayarlaması yapılmasına gerek yoktur' (s.3-4) ve §4.4 'Böbrek veya karaciğer bozukluğu ... doz ayarlaması gerekmez, klinik deneyim sınırlıdır' derecesiz/sayısız; bant ve measure yazılmadı."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 8,
+  "note": "Dozlar haftalık (haftada 2x25 mg veya 1x50 mg) ve JİA/pediyatrik için mg/kg (§4.2); günlük maksimum yazılmadı. Birden çok endikasyon (rule 9) de var."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "§4.6 'sadece açıkça ihtiyaç olduğu durumlarda kullanılmalıdır' → WARN (K131 koşullu gebelik ifadesi). Gebelik kategorisi B; emzirme kapsam dışı."
+ },
+ {
+  "field": "hypersensitivity",
+  "rule_no": 0,
+  "note": "§4.3 'İlacın etkin maddesine' → belgenin etken adı 'etanersept'. Aynı §4.3 cümlesi sepsis/sepsis riskini de kapsıyor (hasta durumu, yazılmadı); aktif enfeksiyonda başlanmaması ayrı cümle."
+ },
+ {
+  "field": "interactions[3]",
+  "rule_no": 0,
+  "note": "§4.4 Aşılama: 'Canlı aşılar, ENBREL ile birlikte verilmemelidir.' koşulsuz → CONTRAINDICATED; ilaç değil aşı sınıfı, istenirse WARN/çıkarılabilir."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "anakinra ve abatasept §4.4'te de 'önerilmez' (s.5); §4.5 alıntısı alındı, eylem aynı. Yazılmadı: metotreksat/digoksin/varfarin/NSAİİ/glukokortikoid ('etkileşim gözlenmemiştir'), anti-diyabetik ilaç hipoglisemi (hasta durumu), DMARD kombinasyonu 'güvenliliği belirlenmemiştir' (sınıf eylemsiz)."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, değer yok; ruhsat tarihleri kullanılmadı."
+ }
 ]

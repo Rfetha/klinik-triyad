@@ -1,12 +1,42 @@
 {
   "active_ingredient": "pembrolizumab",
   "kub_date": null,
-  "measure": null,
-  "bands": [],
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "LIMITED_DATA",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
   "normal_max_mg_per_day": null,
+  "indication": [
+    "Melanom",
+    "Küçük Hücreli Dışı Akciğer Kanseri (KHDAK)",
+    "Ürotelyal Karsinom",
+    "Skuamöz Hücreli Baş Boyun Karsinomu (SHBBK)",
+    "Renal Hücreli Karsinom (RCC)",
+    "Klasik Hodgkin Lenfoma (cHL)",
+    "Özofagus Karsinomu",
+    "Kolorektal Kanser (mCRC)",
+    "Üçlü Negatif Meme Kanseri (TNBC)",
+    "Mikrosatellit İnstabilitesi Yüksek (MSI-H) Veya Uyumsuzluk Onarım Eksikliği (dMMR) İzlenen Solid Tümörlü Kanser",
+    "Rahim Ağzı Kanseri",
+    "Gastrik veya Gastroözofageal Bileşke (GEJ) Adenokarsinomu"
+  ],
+  "condition": null,
   "lab": [],
   "pregnancy": "WARN",
-  "hypersensitivity": [],
+  "hypersensitivity": [
+    "pembrolizumab"
+  ],
   "interactions": [
     {
       "partner": "sistemik kortikosteroidler",
@@ -19,33 +49,38 @@
       "source": "KÜB §4.5, s.13"
     }
   ],
-  "indication": [
-    "melanom",
-    "küçük hücreli dışı akciğer kanseri (KHDAK)",
-    "ürotelyal karsinom",
-    "skuamöz hücreli baş boyun karsinomu (SHBBK)",
-    "renal hücreli karsinom (RCC)",
-    "klasik Hodgkin lenfoma (cHL)",
-    "özofagus karsinomu",
-    "kolorektal kanser (mCRC)",
-    "üçlü negatif meme kanseri (TNBC)",
-    "mikrosatellit instabilitesi yüksek (MSI-H) veya uyumsuzluk onarım eksikliği (dMMR) izlenen solid tümörlü kanser",
-    "rahim ağzı kanseri",
-    "gastrik veya gastroözofageal bileşke (GEJ) adenokarsinomu"
-  ],
-  "condition": null,
-  "source": "KÜB §4.6, s.14",
+  "source": "KÜB §4.2, s.7",
   "conflicts": [],
   "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "KEYTRUDA’nın, rezeke edilemeyen veya metastatik malign melanoma tedavisinde daha önce en az bir seri sistemik tedaviden sonra hastalık progresyonu gösteren ECOG performans skoru"
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 7,
+      "quote": "Hafif veya orta derecede böbrek yetmezliği olan hastalarda doz ayarlaması gerekmemektedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 7,
+      "quote": "KEYTRUDA şiddetli böbrek yetmezliği olan hastalarda çalışılmamıştır"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 7,
+      "quote": "Hafif veya orta derecede böbrek yetmezliği olan hastalarda doz ayarlaması gerekmemektedir."
+    },
     "pregnancy": {
       "section": "4.6",
       "page": 14,
       "quote": "Kadının klinik durumu pembrolizumab tedavisini mutlaka gerektirmedikçe KEYTRUDA gebelik döneminde kullanılmamalıdır."
     },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "KEYTRUDA’nın, rezeke edilemeyen veya metastatik malign melanoma tedavisinde daha önce en az bir seri sistemik tedaviden sonra hastalık progresyonu gösteren ECOG performans skoru (PS) 0-1 olan, daha önce PD-1 ve PD-L1 inhibitör tedavisi almayan hastaların tedavisinde progresyona kadar kullanımı endikedir."
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 8,
+      "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine aşırı duyarlılık."
     },
     "interactions[0]": {
       "section": "4.5",

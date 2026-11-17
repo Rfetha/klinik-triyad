@@ -1,32 +1,32 @@
 [
-  {
-    "field": "bands",
-    "rule_no": 6,
-    "note": "GFR 10-70 mL/dk: 'toplam günlük doz % 25-50 oranında azaltılmalıdır' (yüzde, mg yok) → WARN yazıldı; 70 dahil için upper=71; ayrıca 'kişiye göre doz ayarı gerekebilir'. GFR<10 için hüküm yok; hemodiyalizde %50 azaltma (bant dışı)"
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 9,
-    "note": "Endikasyona göre en fazla 375 (majör depresyon) / 225 mg (YAB, sosyal fobi, panik) günlük; tek değer yok; null"
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "'KÜB'ün yenilenme tarihi' boş; ruhsat yenileme tarihi '-'; yalnız ilk ruhsat 11.09.2008; null"
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "Koşullu ifade ('sadece potansiyel yararı risklerinden fazla ise ... verilmelidir', s.10) K133 ile WARN; Gebelik Kategorisi: C"
-  },
-  {
-    "field": "interactions",
-    "rule_no": 0,
-    "note": "Yazılmayanlar: simetidin (hafif artış beklenir), lityum/etanol (farmakokinetik etkileşim yok, alkol uyarısı), St. John's Wort (bitkisel). SSRI/SNRI/triptan: 'dikkatle gözlenmesi' WARN; ayrıca serotonin sendromu riski cümlesi (s.7) serotonerjik ajanlar için kontrendikasyon dili içermiyor"
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "Kontrendikasyonda yalnız venlafaksin/yardımcı madde aşırı hassasiyeti; MAOI etkileşim olarak yazıldı"
-  }
+ {
+  "field": "bands[0]",
+  "rule_no": 0,
+  "note": "GFR 10-70 mL/dk: toplam günlük doz % 25-50 azaltılmalı; mg/gün yok, bu yüzden DOSE_LIMIT yerine WARN; [10,71). Hemodiyaliz %50 azaltım ayrı koşul, yazılmadı. §4.4 s.5 'orta/ciddi renal yetmezlikte düşük doz gerekli olabilir' sayısal bant olduğu için kullanılmadı."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 9,
+  "note": "Endikasyona göre farklı: majör depresyonda en fazla 375 mg, YAB/panikte 225 mg, sosyal fobide 75 mg (225'e çıkarılabilir); null."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "Kategori C; 'sadece potansiyel yararı risklerinden fazla ise verilmelidir' → WARN. Trimester ayrımı yok."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "MAOI için §4.3/§4.4 aynı hüküm (kontrendike, MAOI sonrası 14 gün / venlafaksin sonrası 7 gün); tek MAOI satırı. Sınıf yazım varyantları (MAOI’ler, MAOI’lar) tek partner. Serotonerjik sınıf örnekleri (lityum, sibutramin, fentanil, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin) §4.5 listesindeki serotonin sendromu riski cümlesinden, sınıfın eylemi §4.4 s.5 'dikkatle izlenmesi önerilir' ile WARN alındı; bu liste cümlesi tek başına eylemsiz olduğundan bu satırlar belirsiz (K140-3 / K141-10 sınırı). St. John’s Wort (bitkisel), linezolid, metilen mavisi, antipsikotikler/dopamin antagonistleri (eylemsiz risk listesi) yazılmadı. Fentermin ve triptofan ürünleri 'dahil/gibi' örnek olarak ayrı partner."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "PK bildirimiyle WARN (K140-6): haloperidol, simetidin (hafif artış beklenir denmiş), desipramin, ketokonazol (CYP3A4 satırıyla birlikte), indinavir (klinik önemi bilinmemektedir). Yazılmadı: CYP2D6 inhibitörleri ('doz ayarlaması gerekmemektedir'), imipramin, diazepam, lityum PK, etanol (PK değişmedi; 'alkol almamaları konusunda uyarılmalı' ilaç değil), antikoagulan/trombosit inhibitörü (hasta durumu cümlesi), diüretik (risk faktörü)."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "'10. KÜB’ün YENİLENME TARİHİ' başlığından sonra tarih yok; null (ilk ruhsat 11.09.2008 kullanılmadı)."
+ }
 ]

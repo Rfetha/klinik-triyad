@@ -1,27 +1,7 @@
 [
-  {
-    "field": "bands",
-    "rule_no": 0,
-    "note": "4.2 Böbrek yetmezliği: 'doz ayarlamasına gerek yoktur' (sayısız); bant yazılmadı."
-  },
-  {
-    "field": "lab",
-    "rule_no": 0,
-    "note": "4.3: ortostatik hipotansiyon öyküsü ve şiddetli karaciğer yetmezliği kontrendikasyon, sayısal lab eşiği yok; yazılmadı."
-  },
-  {
-    "field": "interactions",
-    "rule_no": 0,
-    "note": "4.5: güçlü CYP3A4 inhibitörü için 4.3 kontrendikasyon, 4.5 'verilmemelidir'; CONTRAINDICATED alındı. Diklofenak ve varfarin eliminasyon hızını artırabilir (in vitro), tek yönlü PK ifadesi, K131'e oturmadığı için yazılmadı. Paroksetin: klinik önem yok, yazılmadı."
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "4.6: 'kadınlarda kullanım için endike değildir'; gebelik hükmü yok, null."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 0,
-    "note": "Doz 'günde bir kapsül', mg olarak yazılmadı; null."
-  }
+ {"field": "pregnancy", "rule_no": 0, "note": "§4.6: 'TAMİDRA kadınlarda kullanım için endike değildir' (s.3); K131 tablosuna oturmayan ifade, alan null bırakıldı."},
+ {"field": "bands", "rule_no": 1, "note": "§4.2 'Böbrek yetmezliğinde doz ayarlamasına gerek yoktur' derecesiz ve sayısız; bant yazılmadı. Yalnız §4.4 CrCl <10 mL/dk 'dikkatle ele alınmalıdır' → WARN bandı yazıldı (§4.4 bölümünden)."},
+ {"field": "interactions", "rule_no": 0, "note": "Diklofenak ve varfarin için 'eliminasyon hızını arttırabilir' yalnız in vitro serbest fraksiyon bağlamında (§4.5); simetidin/furosemid 'dozun değiştirilmesi gerekmez', paroksetin 'klinik önem taşımadığı' → yazılmadı."},
+ {"field": "interactions[2]", "rule_no": 0, "note": "§4.5'te aynı sınıf 'orta derecede CYP3A4 inhibitörleri' yazımıyla geçer (s.3); ilk geçen yazım (§4.4, 'orta dereceli') alındı."},
+ {"field": "hypersensitivity", "rule_no": 0, "note": "'tamsulosin hidroklorür' belgenin kendi ifadesi; yardımcı madde kalıbı yazılmadı."}
 ]

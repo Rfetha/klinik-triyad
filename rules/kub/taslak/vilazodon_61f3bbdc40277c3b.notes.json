@@ -2,36 +2,26 @@
   {
     "field": "bands",
     "rule_no": 1,
-    "note": "Böbrek yetmezliğinde (hafif, orta, şiddetli) doz ayarlaması önerilmez (§4.2, sayısız ifade); band yazılmadı."
+    "note": "Böbrek bölümü 'hafif, orta veya şiddetli ... doz ayarlaması önerilmez' tek cümle; sayısal eşik yok, ölçü adı yok (GFR varsayıldı); 'doz ayarlaması önerilmez' NO_ISSUE okundu, üç derece ayrı bant yazıldı."
   },
   {
-    "field": "interactions[3]",
-    "rule_no": 0,
-    "note": "Güçlü CYP3A4 inhibitörleri için \"günde bir kez 20 mg'ı aşmamalıdır\" (günlük üst sınır 20 mg); InteractionRule doz alanı taşımadığı için yalnız DOSE_LIMIT yazıldı, alıntı sayfa 8-9 arasında bölünüyor, sayfa 8 kısmı alındı."
+    "field": "normal_max_mg_per_day",
+    "rule_no": 7,
+    "note": "Başlangıç 10 mg (7 gün), 20 mg (en az 7 gün), sonra 40 mg; önerilen aralık 20-40 mg, üst uç 40 yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "Orta derecede güçlü CYP3A4 inhibitörü (eritromisin): doz 20 mg'a düşürülmesi yalnız tolere edilemeyen yan etkide; DOSE_LIMIT yazıldı. Digoksin: 'gerekirse doz azaltın' DOSE_LIMIT yazıldı. Güçlü CYP3A4 indükleyiciler: doz artırımı 'düşünülebilir', PK düşüşü bildirildiği için WARN."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Güçlü CYP3A4 indüktörlerinde \"dozajının arttırılması düşünülebilir\" K131 tablosuna oturmuyor; satır yazılmadı."
-  },
-  {
-    "field": "interactions[4]",
-    "rule_no": 0,
-    "note": "Digoksin: hem \"izleyin\" hem \"gerekirse digoksin dozunu azaltın\" var; ağır olan DOSE_LIMIT yazıldı, azaltım koşullu (\"gerekirse\")."
+    "note": "Plazma proteinine yüksek bağlı ilaçlar ve CYP2C8 substratları (yalnız in vitro/değerlendirilmemiş), Antidopaminerjik ilaçlar, St. John's Wort (bitkisel) yazılmadı."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
-    "note": "KÜB yenilenme tarihi ve ruhsat yenileme tarihi \"-\"; yalnız ilk ruhsat tarihi 23.08.2023 var, kub_date null bırakıldı."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 9,
-    "note": "Önerilen doz 20-40 mg günde bir kez (titrasyonlu); günlük maksimum açıkça yazılmadığı için null."
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "Yalnız etken ya da yardımcı maddelere genel aşırı duyarlılık; ilaç/sınıf adı yok."
+    "note": "KÜB yenilenme tarihi '-'; ruhsat tarihi kullanılmadı."
   }
 ]

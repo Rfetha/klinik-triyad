@@ -1,37 +1,37 @@
 [
-  {
-    "field": "bands",
-    "rule_no": 4,
-    "note": "CrCl <35: 'sınırlı deneyim olduğundan alendronat önerilmez' (önerilmez + sınırlı veri aynı cümlede) → WARN"
-  },
-  {
-    "field": "bands",
-    "rule_no": 5,
-    "note": "Eşik 35: '35'ten yüksek' ve '35'ten düşük' denmiş, tam 35 belirsiz; [null,35) ve [35,null) yazıldı. §4.4'te '<35' (s.4)"
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 8,
-    "note": "Önerilen doz haftada 1 kez 70 mg tablet; günlük değil; null"
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "'KÜB'ün yenilenme tarihi' boş, ruhsat yenileme tarihi boş; yalnız ilk ruhsat 29.03.2022; null"
-  },
-  {
-    "field": "pregnancy",
-    "rule_no": 0,
-    "note": "'gebelik sırasında kullanılmamalıdır' koşulsuz → CONTRAINDICATED (K131); ayrıca 'çocuk doğurma potansiyeli bulunan kadınlarda endike değildir'"
-  },
-  {
-    "field": "interactions",
-    "rule_no": 0,
-    "note": "Yazılmayanlar: yiyecek/içecek, kalsiyum preparatları, antasitler, oral ilaçlar (emilimi etkileyebilir, en az yarım saat bekleme, zamanlama kuralı, s.5); östrojen etkileşim yok"
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "Kontrendikasyonda yalnız alendronata/§6.1 yardımcı maddelere aşırı duyarlılık; hipokalsemi sayısız (lab'e yazılmadı, rule 0); özofagus anormallikleri alan dışı"
-  }
+ {
+  "field": "bands",
+  "rule_no": 4,
+  "note": "'35 mL/dak'dan düşük ... sınırlı deneyim olduğundan alendronat önerilmez' → WARN (eylem fiilden, K149-2). '>35 doz ayarı gerekmez' → NO_ISSUE; K140-7 uyarınca a+1: [null,36) ve [36,null) (K141-9). Aynı sınır §4.4'te '<35 mL/dak önerilmemektedir' (s.4)."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 8,
+  "note": "Önerilen doz haftada 1 kez 70 mg (§4.2, s.1); günlük değil, yazılmadı."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "§4.6 'FOSAMAX gebelik sırasında kullanılmamalıdır.' koşulsuz → CONTRAINDICATED; aynı bölümde çocuk doğurma potansiyeli olan kadınlarda 'endike değildir' ve hayvan üreme toksisitesi bilgisi var."
+ },
+ {
+  "field": "hypersensitivity",
+  "rule_no": 0,
+  "note": "§4.3 'Alendronata' → 'alendronat'; yardımcı madde atıfı yazılmadı."
+ },
+ {
+  "field": "lab",
+  "rule_no": 0,
+  "note": "§4.3 'Hipokalsemi' kontrendikasyonu sayısal eşik içermiyor (Ca lab kuralı yazılmadı)."
+ },
+ {
+  "field": "interactions[1]",
+  "rule_no": 0,
+  "note": "§4.5 'emilimini etkileyebilir' eylem cümlesiz PK etkisi (K140-6) → WARN; yiyecek/içecek ve 'bazı oral ilaçlar' (sınıf adı değil) yazılmadı."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, değer yok; ruhsat tarihi kullanılmadı."
+ }
 ]

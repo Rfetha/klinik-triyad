@@ -1,52 +1,47 @@
 [
  {
-  "field": "bands",
-  "rule_no": 1,
-  "note": "§4.2 s.2: 'kreatinin klirensi >20 ml/dak olduğunda doz ayarlaması gerekli değildir' (NO_ISSUE) ve 'kreatinin klirensi (≤ işareti metinde kayıp) 20 ml/dak olan hastalarda sadece sınırlı veri mevcuttur ... dikkatli olunması tavsiye edilmektedir' (LIMITED_DATA); iki bant yazıldı, birleşim yorumu koordinatöre ait."
- },
- {
   "field": "bands[0]",
   "rule_no": 4,
-  "note": "'sınırlı veri' ve 'dikkatli olunması tavsiye edilmektedir' aynı cümlede; LIMITED_DATA yazıldı (WARN de olabilir)."
- },
- {
-  "field": "normal_max_mg_per_day",
-  "rule_no": 9,
-  "note": "Belgede 'maksimum' ifadesi yok, yalnız 'Önerilen günlük doz 250 mg'dır' (günde bir kez 250 mg tablet); 250 yazıldı."
- },
- {
-  "field": "kub_date",
-  "rule_no": 0,
-  "note": "Bölüm 10 (KÜB'ün yenilenme tarihi) boş; ilk ruhsat 26.07.2017, yenilenme tarihi boş; null bırakıldı."
- },
- {
-  "field": "hypersensitivity",
-  "rule_no": 0,
-  "note": "§4.3 yalnız 'Etkin madde veya Bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda'; ilaç/sınıf adı yok, boş."
- },
- {
-  "field": "interactions[5]",
-  "rule_no": 6,
-  "note": "CYP2D6 substratları: 'doz modifikasyonu yapılması düşünülmelidir' koşullu azaltım; DOSE_LIMIT değil WARN yazıldı (metoprolol örnek substrat)."
+  "note": "§4.2 'Kreatinin klirensi  20 ml/dak olan hastalarda sadece sınırlı veri mevcuttur ... dikkatli olunması tavsiye edilmektedir': karşılaştırma işareti metinde özel karakter (U+F0A3, ≤ glifi) olarak duruyor, alıntıda aynen alındı. 'dikkatli' fiili nedeniyle WARN (K149-2); '≤20' okundu → [null,21) (a+1, K141-9). '>20 doz ayarı gerekli değil' → NO_ISSUE [21,null)."
  },
  {
   "field": "pregnancy",
   "rule_no": 0,
-  "note": "'açıkça gerekli olmadığı durumlarda ... kesinlikle kullanılmamalıdır' -> WARN (gerekmedikçe kullanılmamalıdır eşlemesi); 'kesinlikle' vurgusu var. Emzirme kontrendikasyonu kapsam dışı."
+  "note": "§4.6 'açıkça gerekli olmadığı durumlarda ... kesinlikle kullanılmamalıdır' koşullu → WARN. Emzirme kontrendike (§4.3/4.6) kapsam dışı."
  },
  {
-  "field": "lab",
+  "field": "hypersensitivity",
   "rule_no": 0,
-  "note": "KC testi anormallikleri/ALT/AST yalnız uyarı metni, sayısal eşik yok."
+  "note": "§4.3 'Etkin madde' → belgenin etken adı 'gefitinib' yazıldı (K140-1)."
  },
  {
-  "field": "bands",
-  "rule_no": 5,
-  "note": "Ortak uç 20 mL/dak (K133): '≤20' LIMITED_DATA ağır banda, '>20' NO_ISSUE; tam sayı emsaliyle LIMITED_DATA [null,21), NO_ISSUE [21,null) yazıldı."
+  "field": "interactions[0]",
+  "rule_no": 0,
+  "note": "CYP3A4 indükleyiciler için §4.4'te (ilk geçen) 'CYP3A4 indükleyiciler', §4.5'te 'CYP3A4’ü indükleyen tıbbi ürünler' varyantı; ilki yazıldı. St. John’s wort/Hypericum bitkisel ürün olduğu için yazılmadı. 'kaçınılmalıdır' → WARN."
+ },
+ {
+  "field": "interactions[5]",
+  "rule_no": 0,
+  "note": "CYP3A4 inhibitör sınıfı §4.4'te 'kuvvetli bir CYP3A4 inhibitörü' (s.4), §4.5'te 'Potent CYP3A4 aktivitesi inhibitörleri' (s.5); §4.5 yazımı alındı (örnek adlarıyla). Eylem cümlesi yok, yalnız PK artışı + yakın izlem → WARN (K140-6)."
+ },
+ {
+  "field": "interactions[20]",
+  "rule_no": 6,
+  "note": "CYP2D6 substratları (metoprolol EAA +%35): 'doz modifikasyonu yapılması düşünülmelidir' koşullu doz ayarı; DOSE_LIMIT yazıldı, WARN da okunabilir. Metoprolol ayrı partner yazılmadı (örnek, sınıf cümlesi dışında kalan sonuç cümlesi)."
  },
  {
   "field": "interactions",
   "rule_no": 0,
-  "note": "CYP3A4 indükleyicileri 'kaçınılmalıdır' K133 ile WARN eklendi. Vinorelbin yalnız §4.4 s.4'te, §4.5'te yok; yazılmadı. §4.4 'Daha önce EGFR yolak inhibitörü kullanmış hastalarda kullanılamaz' etkileşim değil."
+  "note": "Yazılmadı: 'Daha önce EGFR yolak inhibitörü kullanmış hastalarda kullanılamaz' (öykü), steroid/NSAİİ (GI perforasyon risk faktörü listesi, K141-10), sigara, in vitro Pgp/BCRP."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 0,
+  "note": "§4.2 'Önerilen günlük doz 250 mg' tek endikasyon; yazıldı."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, değer yok; ruhsat tarihi kullanılmadı."
  }
 ]

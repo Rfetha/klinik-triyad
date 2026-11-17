@@ -2,46 +2,46 @@
   {
     "field": "bands",
     "rule_no": 1,
-    "note": "4.2 s.7: 'Hafif veya orta derecede böbrek yetmezliğinde doz ayarlaması gerekmemektedir; şiddetlide çalışılmamıştır': sayısız, band yazılmadı (ayar gerekmez + veri sınırlı birleşimi)."
-  },
-  {
-    "field": "bands",
-    "rule_no": 3,
-    "note": "4.2 immün aracılı advers reaksiyon tablosunda nefrit için kreatinin ÜNL derecelendirmesi (Derece 2: 1,5-3 kat, Derece >=3: ÜNL'nin >3 katı; 'ertele/kalıcı kes'): toksisite yönetimi, ilacın böbrek dozu değil; band ve lab yazılmadı."
-  },
-  {
-    "field": "lab",
-    "rule_no": 2,
-    "note": "4.2: ALT/AST >=3 kat ÜNL ve bilirubin eşiklerinde ilaç ertelenir ya da kalıcı kesilir (hepatit toksisite yönetimi, aksitinib kombinasyonu); durdur eylemi ve tablo biçimi nedeniyle lab yazılmadı."
+    "note": "§4.2 'Hafif veya orta derecede böbrek yetmezliği ... doz ayarlaması gerekmemektedir' -> NO_ISSUE [30,90); 'şiddetli böbrek yetmezliği ... çalışılmamıştır' (eylem fiilsiz) -> LIMITED_DATA [null,30) (K143 §5). Sözel derece; belgede ölçü adı yok, measure GFR (varsayılan)."
   },
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 8,
-    "note": "Doz 3 haftada bir 200 mg ya da 6 haftada bir 400 mg (günlük değil); null."
+    "note": "Doz 3 haftada bir 200 mg veya 6 haftada bir 400 mg (günlük değil); pediyatrik mg/kg dozları var (rule 9). null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 3,
+    "note": "§4.2 Tablo 1 toksisite yönetimi eşikleri lab'e yazılmadı: Hepatit 'Derece 2 ve ÜNL'den >3-<5 kat AST/ALT ... ara veriniz'; 'Derece ≥3 ve AST veya ALT ÜNL'den >5 kat ya da total bilirubin ÜNL'den >3 kat ... Tedaviyi kalıcı olarak bırakınız'; Nefrit 'Derece ≥3 ve kreatininde ÜNL'nin >3 kat yükselme ... kalıcı bırakınız' (ÜNL katı, CTCAE derecesine bağlı, böbrek dozu değil)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 10,
+    "note": "§4.2 aksitinib kombinasyonu RCC: 'ALT veya AST ÜNL'nin 10 veya daha fazla katı veya ÜNL >3 katı ve eşzamanlı total bilirubin ≥2 katı ÜNL ise hem KEYTRUDA hem aksitinib kalıcı olarak kesilmelidir' koşullu (kombinasyon, bilirubin birleşimi), lab yazılmadı; '≥3 kat ÜNL ancak <10 kat ara verilmelidir' ara ver."
   },
   {
     "field": "pregnancy",
     "rule_no": 0,
-    "note": "'Kadının klinik durumu pembrolizumab tedavisini mutlaka gerektirmedikçe gebelik döneminde kullanılmamalıdır' gerekmedikçe kalıbı, WARN."
+    "note": "§4.6 'Kadının klinik durumu pembrolizumab tedavisini mutlaka gerektirmedikçe ... kullanılmamalıdır' -> WARN (K131 koşullu); gebelik kategorisi D. §4.3'te gebelik kontrendikasyonu yok."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin maddeye veya ... yardımcı maddelerden herhangi birine aşırı duyarlılık': etken adı yazıldı (K140-1)."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "4.5: pembrolizumaba başlamadan önce sistemik kortikosteroid/immünosupresanlardan 'kaçınılmalıdır' -> WARN (K133); başlandıktan sonra kullanılabilir koşulu alıntının dışında."
+    "note": "§4.5 'Pembrolizumaba başlamadan önce sistemik kortikosteroidlerin veya immünosupresanların kullanımından kaçınılmalıdır' -> WARN (K133); başlangıç öncesi koşullu, başladıktan sonra serbest. Partner adları ek atılarak yazıldı."
   },
   {
     "field": "indication",
     "rule_no": 0,
-    "note": "12 endikasyon başlığı s.1-4 boyunca; tek alıntı yalnız melanom cümlesini kapsıyor (alıntı sayfa işareti aşamaz), diğer öğeler s.2-4'teki başlıklardan alındı. Başlıklar belgenin adlarıyla, kısaltmalar eklendi."
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "4.3'te yalnız 'etkin madde veya yardımcı maddelere aşırı duyarlılık'; yazılmadı."
+    "note": "12 endikasyon başlığı §4.1 (s.1-4) başlık adlarıyla; field_sources tek kaydı yalnız ilk (melanom) cümlesini taşır."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
-    "note": "Bölüm 10 boş; ruhsat yenileme 17.06.2021 revizyon tarihi olarak yazılmadı, null."
+    "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, değer yok; ruhsat yenileme tarihi (17.06.2021) kullanılmadı. null."
   }
 ]

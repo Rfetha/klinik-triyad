@@ -36,15 +36,37 @@
   "condition": null,
   "lab": [],
   "pregnancy": "WARN",
-  "hypersensitivity": [],
+  "hypersensitivity": [
+    "gabapentin"
+  ],
   "interactions": [
+    {
+      "partner": "opioidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "santral sinir sistemi depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
     {
       "partner": "morfin",
       "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.8"
     },
     {
-      "partner": "alkol",
+      "partner": "magnezyum ya da alüminyum içeren ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antasit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Alkol",
       "action": "WARN",
       "source": "KÜB §4.5, s.9"
     },
@@ -56,14 +78,9 @@
   ],
   "source": "KÜB §4.2, s.4",
   "conflicts": [
-    "Tablo 2 '≥ 80' 900-3.600 ve '50-79' 600-1.800; dipnot a 'kreatinin klirensi < 79 mL/dak doz azaltılmalıdır' (sayfa 4): tablo satırları (80 ve 50-79) esas alındı"
+    "Tablo 2 '≥ 80' 900-3.600 (normal), '50-79' 600-1.800; dipnot a 'kreatinin klirensi < 79 mL/dak doz azaltılmalıdır' (sayfa 4): tablo (80) esas alındı"
   ],
   "field_sources": {
-    "measure": {
-      "section": "4.2",
-      "page": 4,
-      "quote": "kreatinin klirensi(ml/dakika)"
-    },
     "bands[0]": {
       "section": "4.2",
       "page": 4,
@@ -84,35 +101,65 @@
       "page": 4,
       "quote": "50-79 600-1.800"
     },
-    "normal_max_mg_per_day": {
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "Etkin madde gabapentin ile GABASET®, bileşimindeki herhangi bir maddeye karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "SSS depresyonu riski nedeniyle gabapentin opioidlerle birlikte kullanılırken dikkatli olunması önerilir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Opioid ve santral sinir sistemi depresanları ile eş zamanlı tedavi alan hastalar somnolans, sedasyon ve solunum baskılanması gibi santral sinir sistemi depresyonu belirtileri açısından dikkatle izlenmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle morfin ile eş zamanlı gabapentin kullanması gereken hastalar somnolans, sedasyon ve solunum depresyonu gibi merkezi sinir sistemi (MSS) depresyon belirtileri için dikkatlice gözlemlenmelidir ve gabapentin veya morfin dozu uygun olarak azaltılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Gabapentinin mide asidini nötralize eden magnezyum ya da alüminyum içeren ilaçlarla (antasit) birlikte kullanılması, gabapentinin biyoyararlanımını %24 oranında azaltabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Gabapentinin mide asidini nötralize eden magnezyum ya da alüminyum içeren ilaçlarla (antasit) birlikte kullanılması, gabapentinin biyoyararlanımını %24 oranında azaltabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, basit ya da kompleks parsiyel konvülsiyonlu yetişkin ve 12 yaş üstü çocuk hastaların tedavisinde monoterapi (yeni tanı konulan konvülsiyonlu hastaların tedavisi dahil) ya da ek tedavi olarak kullanılır."
+    },
+    "measure": {
       "section": "4.2",
       "page": 4,
-      "quote": "≥ 80 900-3.600"
+      "quote": "Böbrek fonksiyonu kreatinin klirensi(ml/dakika)"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Daha sonra doz, hasta cevabı ve tolere edilebilirliğe dayanarak, 2-3 günde bir 300 mg/gün doz artışıyla, maksimum 3.600 mg/gün doza artırılabilir."
     },
     "pregnancy": {
       "section": "4.6",
       "page": 10,
       "quote": "Gabapentin, anne için potansiyel yararı fetusa olan potansiyel riskten açıkça fazla olmadığı sürece hamilelik sırasında kullanılmamalıdır."
-    },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "Epilepsi Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, basit ya da kompleks parsiyel konvülsiyonlu yetişkin ve 12 yaş üstü çocuk hastaların tedavisinde monoterapi (yeni tanı konulan konvülsiyonlu hastaların tedavisi dahil) ya da ek tedavi olarak kullanılır. Not: 12 yaşından küçük çocuklarda monoterapi ile ilgili olarak yeterli deneyim yoktur. Sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği, parsiyel konvülsiyonlu 6 yaş ve daha büyük çocukların ek tedavisinde kullanılır. Yetişkinlerde nöropatik ağrı Ağrılı diyabetik nöropati, postherpetik nevralji, spinal kord hasarı sonrası gelişen nöropatik ağrıda endikedir. Lomber disk hernisi veya lomber spinal stenoza bağlı radikülopati gibi kronik dönemdeki ağrıların semptomatik tedavisinde klasik analjezik tedavilere yanıt alınamayan hastalarda kullanılır."
-    },
-    "interactions[0]": {
-      "section": "4.5",
-      "page": 8,
-      "quote": "morfin ile eş zamanlı gabapentin kullanması gereken hastalar somnolans, sedasyon ve solunum depresyonu gibi merkezi sinir sistemi (MSS) depresyon belirtileri için dikkatlice gözlemlenmelidir ve gabapentin veya morfin dozu uygun olarak azaltılmalıdır."
-    },
-    "interactions[1]": {
-      "section": "4.5",
-      "page": 9,
-      "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
-    },
-    "interactions[2]": {
-      "section": "4.5",
-      "page": 9,
-      "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
     }
   }
 }

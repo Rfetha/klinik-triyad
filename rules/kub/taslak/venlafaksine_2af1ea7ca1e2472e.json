@@ -1,121 +1,328 @@
 {
-  "active_ingredient": "venlafaksine",
-  "kub_date": null,
-  "measure": "GFR",
-  "bands": [
-    {
-      "lower": 10,
-      "upper": 71,
-      "action": "WARN",
-      "max_mg_per_day": null
-    }
-  ],
-  "normal_max_mg_per_day": null,
-  "indication": [
-    "Major depresyon",
-    "Major depresyonun nüksünün ve yeni episodların engellenmesi",
-    "Yaygın anksiyete bozukluğu (YAB)",
-    "Sosyal fobi",
-    "Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu"
-  ],
-  "condition": null,
-  "lab": [],
-  "pregnancy": "WARN",
-  "hypersensitivity": [],
-  "interactions": [
-    {
-      "partner": "MAOI (monoamin oksidaz inhibitörleri)",
-      "action": "CONTRAINDICATED",
-      "source": "KÜB §4.5, s.6"
-    },
-    {
-      "partner": "merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.7"
-    },
-    {
-      "partner": "SSRI",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.7"
-    },
-    {
-      "partner": "SNRI",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.7"
-    },
-    {
-      "partner": "triptanlar",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.7"
-    },
-    {
-      "partner": "serotonin öncülleri (triptofan ürünleri)",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.7"
-    },
-    {
-      "partner": "haloperidol",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.7"
-    }
-  ],
-  "source": "KÜB §4.2, s.2",
-  "conflicts": [],
-  "field_sources": {
-    "measure": {
-      "section": "4.2",
-      "page": 2,
-      "quote": "Glomerüler filtrasyon hızı 10-70 ml/dakika olan hastalarda venlafaksinin toplam günlük dozu % 25-50 oranında azaltılmalıdır."
-    },
-    "bands[0]": {
-      "section": "4.2",
-      "page": 2,
-      "quote": "Glomerüler filtrasyon hızı 10-70 ml/dakika olan hastalarda venlafaksinin toplam günlük dozu % 25-50 oranında azaltılmalıdır."
-    },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "Major depresyonun tedavisinde, - Major depresyonun nüksünün ve yeni episodların engellenmesinde, - Yaygın anksiyete bozukluğu (YAB) tedavisinde, - Sosyal fobi tedavisinde, - Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu tedavisinde endikedir."
-    },
-    "pregnancy": {
-      "section": "4.6",
-      "page": 10,
-      "quote": "Venlafaksin sadece potansiyel yararı risklerinden fazla ise gebe kadınlara verilmelidir."
-    },
-    "interactions[0]": {
-      "section": "4.5",
-      "page": 6,
-      "quote": "Venlafaksinin MAOI ile birlikte kullanımı kontrendikedir"
-    },
-    "interactions[1]": {
-      "section": "4.5",
-      "page": 7,
-      "quote": "venlafaksin merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar ile birlikte kullanıldığında dikkatli olunması tavsiye edilmektedir."
-    },
-    "interactions[2]": {
-      "section": "4.5",
-      "page": 7,
-      "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
-    },
-    "interactions[3]": {
-      "section": "4.5",
-      "page": 7,
-      "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
-    },
-    "interactions[4]": {
-      "section": "4.5",
-      "page": 7,
-      "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
-    },
-    "interactions[5]": {
-      "section": "4.5",
-      "page": 7,
-      "quote": "Venlafaksinin serotonin öncülleri (triptofan ürünleri gibi) ile birlikte kullanılması tavsiye edilmemektedir"
-    },
-    "interactions[6]": {
-      "section": "4.5",
-      "page": 7,
-      "quote": "Venlafaksinin haloperidol ile birlikte kullanımının, serum ilaç düzeylerinde yükselme ve laboratuvar değerlerinde değişiklikler gibi etkileşimlere neden olduğu bildirilmiştir."
-    }
+ "active_ingredient": "venlafaksine",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": 10,
+   "upper": 71,
+   "action": "WARN",
+   "max_mg_per_day": null
   }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Major depresyon",
+  "Major depresyonun nüksünün ve yeni episodların engellenmesi",
+  "Yaygın anksiyete bozukluğu (YAB)",
+  "Sosyal fobi",
+  "Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "venlafaksin"
+ ],
+ "interactions": [
+  {
+   "partner": "MAOI",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "serotonerjik ve/veya dopaminerjik nörotransmiter sistemlerini etkileyebilen diğer ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "SSRI",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "SNRI",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "triptan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sibutramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fentanil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "dekstrometorfan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "tapentadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "meperidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "methadon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "pentazosin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "serotonin öncülleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "triptofan ürünleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "zayıflatıcı ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "fentermin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "desipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metoprolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "indinavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "CYP2D6 ve 3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Glomerüler filtrasyon hızı 10-70 ml/dakika olan hastalarda venlafaksinin toplam günlük dozu % 25-50 oranında azaltılmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Glomerüler filtrasyon hızı 10-70 ml/dakika olan hastalarda venlafaksinin toplam günlük dozu % 25-50 oranında azaltılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "VENEGIS XR, - Major depresyonun tedavisinde, - Major depresyonun nüksünün ve yeni episodların engellenmesinde, - Yaygın anksiyete bozukluğu (YAB) tedavisinde, - Sosyal fobi tedavisinde, - Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "Venlafaksin sadece potansiyel yararı risklerinden fazla ise gebe kadınlara verilmelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "VENEGIS XR, venlafaksine veya formülasyondaki maddelerin herhangi birine aşırı hassasiyeti olduğu bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Venlafaksinin MAOI ile birlikte kullanımı kontrendikedir"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu nedenle, venlafaksin merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar ile birlikte kullanıldığında dikkatli olunması tavsiye edilmektedir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Venlafaksinin serotonerjik ve/veya dopaminerjik nörotransmiter sistemlerini etkileyebilen diğer ajanlarla birlikte kullanılmasının klinik olarak gerekli olması halinde hastanın, özellikle tedavinin başlatılması ve doz artırımları sırasında dikkatle izlenmesi önerilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Venlafaksin ile bir SSRI, SNRI veya triptanın birlikte uygulanması klinik olarak destekleniyor ise, özellikle tedavinin başlangıcında veya dozun yükseltilmesi durumunda hastanın dikkatle gözlenmesi önerilmektedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, lityum, sibutramin,fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, meperidin, methadon, pentazosin veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin metabolizmasını zayıflatan ilaçların (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Venlafaksinin serotonin öncülleri (triptofan ürünleri gibi) ile birlikte kullanılması tavsiye edilmemektedir"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Venlafaksinin serotonin öncülleri (triptofan ürünleri gibi) ile birlikte kullanılması tavsiye edilmemektedir"
+  },
+  "interactions[17]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Venlafaksin tedavisinin fentermin dahil, zayıflatıcı ajanlarla kombine kullanımında güvenirliliği ve etkinliği kanıtlanmamıştır. Venlafaksin hidroklorür ve zayıflatıcı ajanların beraber kullanımı önerilmemektedir."
+  },
+  "interactions[18]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Venlafaksin tedavisinin fentermin dahil, zayıflatıcı ajanlarla kombine kullanımında güvenirliliği ve etkinliği kanıtlanmamıştır. Venlafaksin hidroklorür ve zayıflatıcı ajanların beraber kullanımı önerilmemektedir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Venlafaksinin haloperidol ile birlikte kullanımının, serum ilaç düzeylerinde yükselme ve laboratuvar değerlerinde değişiklikler gibi etkileşimlere neden olduğu bildirilmiştir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Kararlı plazma konsantrasyonunda, simetidinin venlafaksinin ilk geçiş metabolizmasını inhibe ettiği gösterilmiştir;"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Ancak, venlafaksin ile beraber alındığında desipraminin EAA, Cmaks ve Cmin’ları aşağı yukarı % 35 artar."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Venlafaksin ve metoprololün birlikte uygulanmasında dikkatli olunmalıdır."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İndinavir ile yapılmış bir farmakokinetik çalışmalarda, indinavirin EAA değerinde %28, Cmaks değerinde ise %36 azalma görülmüştür."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "CYP3A4 inhibitörleri ve venlafaksinin birlikte kullanımı venlafaksin ve O-DV seviyelerini artırabilir (ketokonazol ile ilgili bölüme bakınız). Bu nedenle, hastanın tedavisinde CYP3A4 inhibitörü ve venlafaksinin birlikte yer alması durumunda dikkatli olunmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "CYP3A4 inhibitörleri ve venlafaksinin birlikte kullanımı venlafaksin ve O-DV seviyelerini artırabilir (ketokonazol ile ilgili bölüme bakınız). Bu nedenle, hastanın tedavisinde CYP3A4 inhibitörü ve venlafaksinin birlikte yer alması durumunda dikkatli olunmalıdır."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bu nedenle, venlafaksin ile birlikte bu iki enzim sisteminin her ikisinin de inhibisyonuna neden olan diğer ajan(lar) kullanılırken dikkatli olunmalıdır."
+  }
+ }
 }

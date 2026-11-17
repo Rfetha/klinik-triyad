@@ -2,6 +2,11 @@
   "active_ingredient": "pemetrekset-hemipentahidrat",
   "kub_date": null,
   "measure": "CrCl",
+  "condition": null,
+  "lab": [],
+  "conflicts": [],
+  "normal_max_mg_per_day": null,
+  "source": "KÜB §4.2, s.4",
   "bands": [
     {
       "lower": null,
@@ -16,43 +21,77 @@
       "max_mg_per_day": null
     }
   ],
-  "normal_max_mg_per_day": null,
   "indication": [
     "Malign plevral mezotelyoma",
     "Non-skuamöz küçük hücreli dışı akciğer kanseri (KHDAK)"
   ],
-  "condition": null,
-  "lab": [],
   "pregnancy": "WARN",
-  "hypersensitivity": [],
+  "hypersensitivity": [
+    "pemetrekset"
+  ],
   "interactions": [
     {
-      "partner": "sarıhumma aşısı",
-      "action": "CONTRAINDICATED",
+      "partner": "Nefrotoksik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "aminogligozid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "kıvrım diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "platin bileşikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "tübüler sekresyonla atılan maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "penisilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "NSAİİ",
+      "action": "WARN",
       "source": "KÜB §4.5, s.7"
     },
     {
-      "partner": "nefrotoksik ilaçlar (aminogligozid, kıvrım diüretikleri, platin bileşikleri, siklosporin)",
+      "partner": "ibuprofen",
       "action": "WARN",
-      "source": "KÜB §4.5, s.6"
-    },
-    {
-      "partner": "tübüler sekresyonla atılan maddeler (probenesid, penisilin)",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.6"
-    },
-    {
-      "partner": "nonsteroidal antiinflamatuar ilaçlar (NSAİİ)",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.6"
+      "source": "KÜB §4.5, s.7"
     },
     {
       "partner": "asetilsalisilik asit",
       "action": "WARN",
-      "source": "KÜB §4.5, s.6"
+      "source": "KÜB §4.5, s.7"
     },
     {
-      "partner": "zayıflatılmış canlı aşılar",
+      "partner": "piroksikam",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "rofekoksib",
       "action": "WARN",
       "source": "KÜB §4.5, s.7"
     },
@@ -60,10 +99,18 @@
       "partner": "oral antikoagülanlar",
       "action": "WARN",
       "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Sarıhumma aşısı",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Zayıflatılmış canlı aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
     }
   ],
-  "source": "KÜB §4.2, s.4",
-  "conflicts": [],
   "field_sources": {
     "measure": {
       "section": "4.2",
@@ -78,22 +125,27 @@
     "bands[1]": {
       "section": "4.2",
       "page": 4,
-      "quote": "Klinik çalışmalarda, kreatinin klerensi ≥ 45 ml/dak olan hastalar, tüm hastalar için önerilenler dışında bir doz ayarlamasına gereksinim duymamışlardır"
-    },
-    "pregnancy": {
-      "section": "4.6",
-      "page": 8,
-      "quote": "belirgin şekilde gerekli olmadıkça gebelik döneminde kullanılmamalıdır"
+      "quote": "Klinik çalışmalarda, kreatinin klerensi ≥ 45 ml/dak olan hastalar, tüm hastalar için önerilenler dışında bir doz ayarlamasına gereksinim duymamışlardır."
     },
     "indication": {
       "section": "4.1",
       "page": 1,
-      "quote": "Malign plevral mezotelyoma PREXET, daha önce kemoterapi almamış, rezeke edilemeyen malign plevral mezotelyoması olan hastaların tedavisinde platin ile kombine olarak endikedir. Non-skuamöz küçük hücreli dışı akciğer kanseri (KHDAK)"
+      "quote": "Malign plevral mezotelyoma PREXET, daha önce kemoterapi almamış, rezeke edilemeyen malign plevral mezotelyoması olan hastaların tedavisinde platin ile kombine olarak endikedir. Non-skuamöz küçük hücreli dışı akciğer kanseri (KHDAK) PREXET lokal ileri hastalık ya da metastatik evredeki küçük hücreli dışı akciğer kanserli hastaların, sadece non-skuamöz histolojik alt gruplarında olanlarında sisplatinle kombine olarak başlangıç tedavisinde endikedir (bkz. Bölüm 5.1)."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "PREXET, annenin gereksinimleri ve fetüs için riskin dikkatle değerlendirmesinden sonra, belirgin şekilde gerekli olmadıkça gebelik döneminde kullanılmamalıdır"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Pemetrekset veya ilacın Bölüm 6.1’de içerdiği maddelerden herhangi birine karşı bilinen aşırı duyarlılığı bulunan hastalarda kontrendikedir."
     },
     "interactions[0]": {
       "section": "4.5",
-      "page": 7,
-      "quote": "Kontrendike eş zamanlı kullanım: Sarıhumma aşısı:"
+      "page": 6,
+      "quote": "Nefrotoksik ilaçların (ör. aminogligozid, kıvrım diüretikleri, platin bileşikleri, siklosporin) eş zamanlı olarak kullanılması, potansiyel olarak pemetreksetin klerensinin gecikmesine neden olabilir. Bu kombinasyon dikkatle kullanılmalıdır."
     },
     "interactions[1]": {
       "section": "4.5",
@@ -103,27 +155,72 @@
     "interactions[2]": {
       "section": "4.5",
       "page": 6,
-      "quote": "Pemetreksetin, tübüler sekresyonla atılan maddeler (ör. probenesid, penisilin) ile de eş zamanlı olarak kullanılması potansiyel olarak klerensinin gecikmesine neden olabilir. Bu ilaçlar pemetrekset ile kombine kullanıldığında dikkatli olunmalıdır."
+      "quote": "Nefrotoksik ilaçların (ör. aminogligozid, kıvrım diüretikleri, platin bileşikleri, siklosporin) eş zamanlı olarak kullanılması, potansiyel olarak pemetreksetin klerensinin gecikmesine neden olabilir. Bu kombinasyon dikkatle kullanılmalıdır."
     },
     "interactions[3]": {
       "section": "4.5",
       "page": 6,
-      "quote": "Bu nedenle, pemetrekset ile eş zamanlı olarak yüksek dozlarda NSAİİ ve asetilsalisilik asit alan normal böbrek fonksiyonu olan hastalarda (kreatinin klerensi ≥ 80 ml/dak) dikkatli olunmalıdır."
+      "quote": "Nefrotoksik ilaçların (ör. aminogligozid, kıvrım diüretikleri, platin bileşikleri, siklosporin) eş zamanlı olarak kullanılması, potansiyel olarak pemetreksetin klerensinin gecikmesine neden olabilir. Bu kombinasyon dikkatle kullanılmalıdır."
     },
     "interactions[4]": {
       "section": "4.5",
       "page": 6,
-      "quote": "Bu nedenle, pemetrekset ile eş zamanlı olarak yüksek dozlarda NSAİİ ve asetilsalisilik asit alan normal böbrek fonksiyonu olan hastalarda (kreatinin klerensi ≥ 80 ml/dak) dikkatli olunmalıdır."
+      "quote": "Nefrotoksik ilaçların (ör. aminogligozid, kıvrım diüretikleri, platin bileşikleri, siklosporin) eş zamanlı olarak kullanılması, potansiyel olarak pemetreksetin klerensinin gecikmesine neden olabilir. Bu kombinasyon dikkatle kullanılmalıdır."
     },
     "interactions[5]": {
       "section": "4.5",
-      "page": 7,
-      "quote": "Önerilmeyen eş zamanlı kullanım: Zayıflatılmış canlı aşılar (eş zamanlı kullanımı kontrendike olan sarıhumma dışında): Sistemik, olasılıkla ölümcül, hastalık riski."
+      "page": 6,
+      "quote": "Pemetreksetin, tübüler sekresyonla atılan maddeler (ör. probenesid, penisilin) ile de eş zamanlı olarak kullanılması potansiyel olarak klerensinin gecikmesine neden olabilir. Bu ilaçlar pemetrekset ile kombine kullanıldığında dikkatli olunmalıdır."
     },
     "interactions[6]": {
       "section": "4.5",
+      "page": 6,
+      "quote": "Pemetreksetin, tübüler sekresyonla atılan maddeler (ör. probenesid, penisilin) ile de eş zamanlı olarak kullanılması potansiyel olarak klerensinin gecikmesine neden olabilir. Bu ilaçlar pemetrekset ile kombine kullanıldığında dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Pemetreksetin, tübüler sekresyonla atılan maddeler (ör. probenesid, penisilin) ile de eş zamanlı olarak kullanılması potansiyel olarak klerensinin gecikmesine neden olabilir. Bu ilaçlar pemetrekset ile kombine kullanıldığında dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
       "page": 7,
-      "quote": "hastanın oral antikoagülanlar ile tedavisine karar verilmesi halinde daha sık INR (Uluslararası Normalleştirilmiş Değer) izlenmesini gerektirir."
+      "quote": "Hafif ile orta derecede böbrek yetmezliği bulunan hastalarda (kreatinin klerensi 45-79 ml/dak), pemetrekset uygulamasının 2 gün öncesinden itibaren, uygulama gününde ve uygulamadan sonra en az 2 gün süreyle NSAİİ (ör. ibuprofen) veya yüksek dozlarda asetilsalisilik asit ile pemetreksetin eş zamanlı uygulamasından kaçınılmalıdır"
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hafif ile orta derecede böbrek yetmezliği bulunan hastalarda (kreatinin klerensi 45-79 ml/dak), pemetrekset uygulamasının 2 gün öncesinden itibaren, uygulama gününde ve uygulamadan sonra en az 2 gün süreyle NSAİİ (ör. ibuprofen) veya yüksek dozlarda asetilsalisilik asit ile pemetreksetin eş zamanlı uygulamasından kaçınılmalıdır"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hafif ile orta derecede böbrek yetmezliği bulunan hastalarda (kreatinin klerensi 45-79 ml/dak), pemetrekset uygulamasının 2 gün öncesinden itibaren, uygulama gününde ve uygulamadan sonra en az 2 gün süreyle NSAİİ (ör. ibuprofen) veya yüksek dozlarda asetilsalisilik asit ile pemetreksetin eş zamanlı uygulamasından kaçınılmalıdır"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Pemetreksetin, piroksikam veya rofekoksib gibi uzun yarılanma ömürlü NSAİİ ile potansiyel etkileşimine ilişkin veri bulunmadığı için hafif ya da orta derecede böbrek yetmezliği olan hastalarda bunların, pemetrekset uygulamasının en az 5 gün öncesinden itibaren, uygulama gününde ve uygulamadan sonra en az 2 gün süreyle eş zamanlı kullanımı kesilmelidir"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Pemetreksetin, piroksikam veya rofekoksib gibi uzun yarılanma ömürlü NSAİİ ile potansiyel etkileşimine ilişkin veri bulunmadığı için hafif ya da orta derecede böbrek yetmezliği olan hastalarda bunların, pemetrekset uygulamasının en az 5 gün öncesinden itibaren, uygulama gününde ve uygulamadan sonra en az 2 gün süreyle eş zamanlı kullanımı kesilmelidir"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "oral antikoagülanlar ile antikanser kemoterapisi arasındaki olası etkileşim, hastanın oral antikoagülanlar ile tedavisine karar verilmesi halinde daha sık INR (Uluslararası Normalleştirilmiş Değer) izlenmesini gerektirir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Kontrendike eş zamanlı kullanım: Sarıhumma aşısı: Ölümcül jeneralize aşı hastalığı riski"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Önerilmeyen eş zamanlı kullanım: Zayıflatılmış canlı aşılar (eş zamanlı kullanımı kontrendike olan sarıhumma dışında): Sistemik, olasılıkla ölümcül, hastalık riski."
     }
   }
 }

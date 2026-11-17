@@ -1,37 +1,52 @@
 [
-  {
-    "field": "bands",
-    "rule_no": 5,
-    "note": "4.2 tablo sütunları dağınık; satır eşlemesi 'CrCl aralığı → doz' okundu. Ortak uçlar K133/K37 ile ağır eylemli banda: 30 DOSE_LIMIT bandında ([10,31)), 10 DOSE_LIMIT bandında; WARN 30-70 → [31,71), 5-10 → [5,10). >70 (8 saatte bir 80 mg) ve <5 (hemodiyaliz) bantları yazılmadı (normal bant mı, koşullu mu belirsiz)."
-  },
-  {
-    "field": "bands[0]",
-    "rule_no": 0,
-    "note": "30-70: '12 saatte bir 80 mg' mg/gün olarak yazılmadığından (hesaplama yasak) DOSE_LIMIT yerine WARN; 5-10 '48 saatte bir 80 mg' de aynı gerekçeyle WARN."
-  },
-  {
-    "field": "measure",
-    "rule_no": 0,
-    "note": "Tablo başlığı 'Kreatinin klirensi (GFR) (ml/min)': hem klirens hem GFR; kreatinin klirensi dendiği için CrCl alındı. Tabloda ayrıca kandaki üre sütunu var (kod kapsamı dışı)."
-  },
-  {
-    "field": "normal_max_mg_per_day",
-    "rule_no": 9,
-    "note": "3-5 mg/kg/gün (mg/kg) ve endikasyona/yaşa göre farklı dozlar; mg/gün yazılmadı."
-  },
-  {
-    "field": "hypersensitivity",
-    "rule_no": 0,
-    "note": "4.3: 'Myastenia Gravis'de' kontrendikasyonu aşırı duyarlılık değil, yazılmadı. Yardımcı maddeler (sodyum metabisülfit, parabenler) yazılmadı."
-  },
-  {
-    "field": "interactions",
-    "rule_no": 0,
-    "note": "4.5 ifadeleri 'riskini artırabilir / neden olabilir / antagonize eder' WARN olarak alındı. Sisplatin ve siklosporin ile neostigmin ve piridostigmin aynı cümle alıntısını paylaşır."
-  },
-  {
-    "field": "kub_date",
-    "rule_no": 0,
-    "note": "Bölüm 10 başlığından sonra tarih yok; ruhsat yenileme 03.10.1996 KÜB tarihi sayılmadı."
-  }
+ {
+  "field": "bands",
+  "rule_no": 5,
+  "note": "§4.2 tablosu GFR/CrCl sütunu: >70 / 30-70 / 10-30 / 5-10 / <5 (hemodiyaliz). Ortak uç 30'u ağır eylemli (günlük 80 mg) bant aldı: [10,31) ve [31,71); 10 ortak ucu da [10,31)'e yazıldı, 5-10 → [5,10)."
+ },
+ {
+  "field": "bands",
+  "rule_no": 7,
+  "note": "'12 saatte bir 80 mg', '48 saatte bir 80 mg', 'diyaliz sonrası 80 mg' günlük mg değil aralık ayarı; hesap yapılmadı, bu bantlar WARN yazıldı. Yalnız 'Günde 80 mg' (10-30) DOSE_LIMIT 80. '>70 → 8 saate bir 80 mg' normal sıklık; eylem bildirmediği için bant yazılmadı."
+ },
+ {
+  "field": "bands[0]",
+  "rule_no": 10,
+  "note": "CrCl <5 satırı 'Haftada iki kez yapılan aralıklı hemodiyaliz' koşuluna bağlı (diyaliz sonrası 80 mg)."
+ },
+ {
+  "field": "measure",
+  "rule_no": 0,
+  "note": "Tablo başlığı 'Kreatinin klirensi (GFR) (ml/min)': ölçü kreatinin klirensi olarak CrCl yazıldı; sütun başlığı GFR adını da içeriyor."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 8,
+  "note": "Normal doz mg/kg/gün (3-5 mg/kg/gün, §4.2); yetişkin UYE için günde bir 160 mg yalnız idrar yolu endikasyonunda; yazılmadı."
+ },
+ {
+  "field": "hypersensitivity",
+  "rule_no": 0,
+  "note": "§4.3 'diger aminoglikozitlere' (metindeki yazım) → 'aminoglikozitler' yazıldı; 'diger' atıldı. Sodyum metabisülfit/paraben yardımcı madde, yazılmadı. Myastenia gravis kontrendikasyonu ayrı hasta durumu, yazılmadı."
+ },
+ {
+  "field": "interactions[15]",
+  "rule_no": 0,
+  "note": "§4.4 psödomembranöz kolit bağlamında 'Peristaltizmi inhibe eden ilaçlar kullanılmamalıdır' koşulsuz cümle olarak CONTRAINDICATED yazıldı; bağlam koşulluysa (ishal) WARN/çıkarılabilir."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "§4.6 'yaşamı tehdit eden durumlar haricinde gebelikte kullanılmamalıdır' ve §4.4 'yalnızca ... kesin olarak gerekli gördüğü' koşullu → WARN; Gebelik Kategorisi D ayrıca yazıldı."
+ },
+ {
+  "field": "kub_date",
+  "rule_no": 0,
+  "note": "§10 'KÜB'ün yenilenme tarihi' başlığı var, değer yok; ruhsat tarihleri kullanılmadı (null)."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "§6.2 geçimsizlikler (penisilin, heparin vb.) etkileşim değil, yazılmadı; 'sitotoksikler', 'kolinerjik ilaçlar' başlıkları ayrı partner yapılmadı, yalnız adı geçen etkenler."
+ }
 ]

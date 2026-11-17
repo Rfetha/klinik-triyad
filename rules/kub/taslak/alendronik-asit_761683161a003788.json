@@ -1,69 +1,96 @@
 {
-  "active_ingredient": "alendronik-asit",
-  "kub_date": null,
-  "measure": "CrCl",
-  "bands": [
-    {
-      "lower": null,
-      "upper": 35,
-      "action": "WARN",
-      "max_mg_per_day": null
-    },
-    {
-      "lower": 35,
-      "upper": null,
-      "action": "NO_ISSUE",
-      "max_mg_per_day": null
-    }
-  ],
-  "normal_max_mg_per_day": null,
-  "indication": [
-    "postmenopozal osteoporozlu kadınlarda osteoporoz",
-    "erkeklerdeki osteoporoz"
-  ],
-  "condition": null,
-  "lab": [],
-  "pregnancy": "CONTRAINDICATED",
-  "hypersensitivity": [],
-  "interactions": [
-    {
-      "partner": "non-steroidal antiinflamatuar ilaçlar (NSAİİ)",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.5"
-    }
-  ],
-  "source": "KÜB §4.2, s.2",
-  "conflicts": [],
-  "field_sources": {
-    "measure": {
-      "section": "4.2",
-      "page": 2,
-      "quote": "Kreatinin klirensi 35 mL/dak'dan düşük olan hastalar için sınırlı deneyim olduğundan alendronat önerilmez."
-    },
-    "bands[0]": {
-      "section": "4.2",
-      "page": 2,
-      "quote": "Kreatinin klirensi 35 mL/dak'dan düşük olan hastalar için sınırlı deneyim olduğundan alendronat önerilmez."
-    },
-    "bands[1]": {
-      "section": "4.2",
-      "page": 2,
-      "quote": "Kreatinin klirensi 35 mL/dak'dan yüksek olan hastalar için doz ayarlaması yapılması gerekmez."
-    },
-    "pregnancy": {
-      "section": "4.6",
-      "page": 5,
-      "quote": "FOSAMAX gebelik sırasında kullanılmamalıdır."
-    },
-    "indication": {
-      "section": "4.1",
-      "page": 1,
-      "quote": "FOSAMAX kalça ve vertebra kırıkları (vertebral kompresyon kırıkları) dahil olmak üzere kırıkların önlenmesi için postmenopozal osteoporozlu kadınlarda osteoporoz tedavisinde endikedir. FOSAMAX kırıkların önlenmesi için erkeklerdeki osteoporozun tedavisinde endikedir."
-    },
-    "interactions[0]": {
-      "section": "4.5",
-      "page": 5,
-      "quote": "Non-steroidal antiinflamatuar ilaçların kullanımı gastrointestinal iritasyon ile ilişkili olduğundan, bu ilaçlar alendronat ile birlikte kullanılırken dikkat edilmelidir."
-    }
+ "active_ingredient": "alendronik-asit",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 36,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 36,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
   }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "postmenopozal osteoporozlu kadınlarda osteoporoz tedavisinde",
+  "erkeklerdeki osteoporozun tedavisinde"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "alendronat"
+ ],
+ "interactions": [
+  {
+   "partner": "Non-steroidal antiinflamatuar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kalsiyum preparatları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "antasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 35 mL/dak'dan düşük olan hastalar için sınırlı deneyim olduğundan alendronat önerilmez."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 35 mL/dak'dan düşük olan hastalar için sınırlı deneyim olduğundan alendronat önerilmez."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 35 mL/dak'dan yüksek olan hastalar için doz ayarlaması yapılması gerekmez."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "kırıkların önlenmesi için postmenopozal osteoporozlu kadınlarda osteoporoz tedavisinde endikedir. FOSAMAX kırıkların önlenmesi için erkeklerdeki osteoporozun tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "FOSAMAX gebelik sırasında kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Alendronata veya bölüm 6.1’de listelenen herhangi bir yardımcı maddeye karşı aşırı duyarlılık,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non-steroidal antiinflamatuar ilaçların kullanımı gastrointestinal iritasyon ile ilişkili olduğundan, bu ilaçlar alendronat ile birlikte kullanılırken dikkat edilmelidir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte alındığında, yiyecekler ve içecekler (maden suyu dahil), kalsiyum preparatları, antasitler ve bazı oral ilaçlar alendronatın emilimini etkileyebilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte alındığında, yiyecekler ve içecekler (maden suyu dahil), kalsiyum preparatları, antasitler ve bazı oral ilaçlar alendronatın emilimini etkileyebilir."
+  }
+ }
 }
