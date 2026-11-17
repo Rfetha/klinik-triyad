@@ -11,9 +11,15 @@ from rxlab.text import normalize_name
 from rxlab.tools.resolution import Resolution
 from rxlab.tools.rule_base import RuleBase
 
-_COMPONENT_SEPARATOR = re.compile(r"\s+ve\s+|\+|/", re.IGNORECASE)
+# K165: "ve", "+", "/", bir yanı boşluklu tire (bitişik tire tuz/ön ek biçimidir, bölünmez), satır sonu/_x000D_ kalıntısı.
+# shortcut: tuz sonrası boşlukla ayrılmış bileşen yalnız "hidroklorür <sözcük>" için tanınır (hidrat/mikropellet hariç); yeni biçim çıkarsa genişlet.
+_COMPONENT_SEPARATOR = re.compile(
+    r"\s+ve\s+|\+|/|\s+-\s*|-\s+|_x000D_|[\r\n]+|(?<=hidroklorür)\s+(?!\S*hidrat|mikropellet)",
+    re.IGNORECASE,
+)
 # K163: aynı etken adı hem sistemik hem topikal ATC'ye düşerse topikaller elenir (göz/kulak, deri, topikal kas-iskelet).
 _TOPICAL_ATC_PREFIXES = ("S", "D", "M02")
+_SYSTEMIC_ANTIFUNGAL_PREFIX = "D01B"  # K165: D önekli ama sistemik, topikal sayılmaz
 _SOURCE = "rules/archive/drug_ilaclardb_raw.json (ilaclardb)"
 
 
@@ -70,7 +76,8 @@ class IdentityResolver:
         # Why: hepsi topikalse eleme yapılmaz; sessiz geçiş yok (K67/K72).
         systemic = [
             u for u in by_ingredient
-            if not self._atc_ingredients(u)[0].startswith(_TOPICAL_ATC_PREFIXES)
+            if not (atc := self._atc_ingredients(u)[0]).startswith(_TOPICAL_ATC_PREFIXES)
+            or atc.startswith(_SYSTEMIC_ANTIFUNGAL_PREFIX)
         ]  # fmt: skip
         return systemic or by_ingredient
 

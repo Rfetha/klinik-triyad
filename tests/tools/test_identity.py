@@ -84,11 +84,9 @@ def test_resolve_ingredient_name_root_found_from_known_kub_ingredient(identity_t
     )
     c = _resolve(IdentityResolver(rule_base), "Metformin")
     assert c.ingredients == ("metformin",) and c.atc == "A10BA02"
-    # etken adıyla ATC belirsiz: C08DA01 ve kombinasyon C09BB10
+    # K165: kombinasyon C09BB10 (verapamil + trandolapril) tekli etken adayından ayrılır
     v = _resolve(IdentityResolver(rule_base), "Verapamil", 120, 2)
-    assert v.ingredients == () and v.atc is None
-    assert v.findings[0].check is CheckType.IDENTITY
-    assert v.findings[0].action_set == [FindingAction.RULE_MISSING]
+    assert v.ingredients == ("verapamil",) and v.atc == "C08DA01" and not v.findings
 
 
 def test_resolve_largopen_ingredient_manual_atc_amoxicillin_j01ca04_k55(resolver):
@@ -340,6 +338,17 @@ def test_resolve_k75_amlipin_two_component_root(rule_base):
         # "ve" sözcük sınırında bölünür: Veris, Vera gibi sözcük içi/başı "ve" bölmez
         ("Primula Veris L. ve Primula Elatior", ("primula veris l", "primula elatior")),
         ("Veratrin", ("veratrin",)),
+        # K165: tire (bir yanı boşluklu), satır sonu kalıntısı ve tuz sonrası boşluk da ayırıcıdır
+        ("Ampisilin- Sulbaktam", ("ampisilin", "sulbaktam")),
+        ("Budesonid - Formoterol Fumarat", ("budesonid", "formoterol fumarat")),
+        (
+            "kandesartan sileksetil_x000D_\namlodipin besilat_x000D_\nhidroklorotiyazid",
+            ("kandesartan sileksetil", "amlodipin besilat", "hidroklorotiyazid"),
+        ),
+        ("Verapamil hidroklorür Trandolapril", ("verapamil", "trandolapril")),
+        # K165: bitişik tire (tuz/ön ek biçimi) ve tuza ait hidrat sözcüğü bölünmez
+        ("naproksen-sodyum", ("naproksen sodyum",)),
+        ("Verapamil Hidroklorür Dihidrat", ("verapamil",)),
     ],
 )
 def test_roots_k75_and_plus_slash_split_at_word_boundary(rule_base, raw, expected):
@@ -383,6 +392,10 @@ def _stub_resolver(*atcs, ingredient="x"):
         (("L04AX03", "L01BA01"), None),
         (("C08DA01", "C09BB10"), None),
         (("M01AB05", "M01AE01", "S01BC03"), None),  # elemeden sonra hâlâ iki sistemik
+        (
+            ("D01BA02", "D01AE15"),
+            "D01BA02",
+        ),  # K165: D01B sistemik antifungal topikal sayılmaz
     ],
 )
 def test_resolve_k163_topical_atc_prefixes_dropped_only_when_systemic_remains(
@@ -407,3 +420,25 @@ def test_resolve_k163_topical_atc_prefixes_dropped_only_when_systemic_remains(
 def test_resolve_k163_real_base_systemic_atc(real_rule_base, name, atc):
     c = _resolve(IdentityResolver(real_rule_base), name)
     assert c.atc == atc and not c.findings
+
+
+@pytest.mark.parametrize(
+    ("name", "atc"),
+    [
+        ("Ampisilin", "J01CA01"),
+        ("Kandesartan", "C09CA06"),
+        ("Verapamil", "C08DA01"),
+        ("Terbinafin", "D01BA02"),
+    ],
+)
+def test_resolve_k165_real_base_combination_and_d01b_resolved(
+    real_rule_base, name, atc
+):
+    c = _resolve(IdentityResolver(real_rule_base), name)
+    assert c.atc == atc and not c.findings
+
+
+@pytest.mark.parametrize("name", ["Budesonid", "Flurbiprofen", "Metotreksat"])
+def test_resolve_k165_real_base_still_ambiguous_no_silent_pass(real_rule_base, name):
+    c = _resolve(IdentityResolver(real_rule_base), name)
+    assert c.atc is None and c.findings
