@@ -25,6 +25,11 @@ NO_RULE_ROOTS = frozenset(
         "DARBEPOETIN ALFA", "METOKSI POLIETILEN GLIKOL-EPOETIN BETA", "INSAN NORMAL IMMUNGLOBULINI",
     }
 )  # fmt: skip
+# shortcut: elle derlenmiş liste (başka partideki/onaylı tabandaki etkenin tuz ya da yazım kopyası), tuz adı
+# normalizasyonu yok; yeni parti yeni kopya üretirse buraya eklenir.
+DUPLICATE_SALT_ROOTS = frozenset(
+    {"KLOPIDOGREL BISULFAT", "SUNITINIB", "ESSITALOPRAM OKZALAT"}
+)
 # Why: K75 tek etken; kombinasyon ürünü kökü ayırıcı taşır (K165 ayırıcıları)
 _COMBINATION = re.compile(r",|\+|/|- | VE ")
 
@@ -34,6 +39,8 @@ def _skip_reason(r, primary, textless):
         return "biologic"
     if r["root"] in NO_RULE_ROOTS:
         return "no_rule_expected"
+    if r["root"] in DUPLICATE_SALT_ROOTS:
+        return "duplicate_salt"
     if _COMBINATION.search(r["root"]):
         return "combination"
     if r["root"] in textless:

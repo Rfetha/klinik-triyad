@@ -110,6 +110,11 @@
     "rank": 268
    },
    {
+    "etken": "ESSITALOPRAM OKZALAT",
+    "neden": "duplicate_salt",
+    "rank": 275
+   },
+   {
     "etken": "MANNITOL",
     "neden": "no_rule_expected",
     "rank": 277
@@ -145,6 +150,11 @@
     "rank": 297
    },
    {
+    "etken": "SUNITINIB",
+    "neden": "duplicate_salt",
+    "rank": 301
+   },
+   {
     "etken": "AMPISILIN- SULBAKTAM",
     "neden": "combination",
     "rank": 303
@@ -168,6 +178,16 @@
     "etken": "IOHEKSOL",
     "neden": "no_rule_expected",
     "rank": 311
+   },
+   {
+    "etken": "KLOPIDOGREL BISULFAT",
+    "neden": "duplicate_salt",
+    "rank": 312
+   },
+   {
+    "etken": "MAGNEZYUM SULFAT HEPTAHIDRAT",
+    "neden": "no_rule_expected",
+    "rank": 315
    }
   ]
  },
@@ -334,13 +354,6 @@
    "text_path": "sources/kub/txt/erdostein_2b683539ef909c5f.txt"
   },
   {
-   "etken": "ESSITALOPRAM OKZALAT",
-   "neden": "rank_fill",
-   "product_count": 11,
-   "document_id": "09b0acede860127c",
-   "text_path": "sources/kub/txt/essitalopram-okzalat_09b0acede860127c.txt"
-  },
-  {
    "etken": "HIDROKORTIZON",
    "neden": "rank_fill",
    "product_count": 11,
@@ -467,13 +480,6 @@
    "text_path": "sources/kub/txt/simvastatin_f1c26b8a4c0a55ef.txt"
   },
   {
-   "etken": "SUNITINIB",
-   "neden": "rank_fill",
-   "product_count": 10,
-   "document_id": "ed85b9916fb73240",
-   "text_path": "sources/kub/txt/sunitinib_ed85b9916fb73240.txt"
-  },
-  {
    "etken": "ANIDULAFUNGIN",
    "neden": "rank_fill",
    "product_count": 9,
@@ -502,13 +508,6 @@
    "text_path": "sources/kub/txt/ibandronat_f251e3c294d57f5f.txt"
   },
   {
-   "etken": "KLOPIDOGREL BISULFAT",
-   "neden": "rank_fill",
-   "product_count": 9,
-   "document_id": "91050fc2caa80581",
-   "text_path": "sources/kub/txt/klopidogrel-bisulfat_91050fc2caa80581.txt"
-  },
-  {
    "etken": "LAUROMACROGOL 400",
    "neden": "rank_fill",
    "product_count": 9,
@@ -521,6 +520,27 @@
    "product_count": 9,
    "document_id": "e576ff1d16b8f1f7",
    "text_path": "sources/kub/txt/lornoksikam_e576ff1d16b8f1f7.txt"
+  },
+  {
+   "etken": "MASITENTAN",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "ab26c619d9d6670f",
+   "text_path": "sources/kub/txt/masitentan_ab26c619d9d6670f.txt"
+  },
+  {
+   "etken": "METILPREDNIZOLON",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "153ebd2484b4778f",
+   "text_path": "sources/kub/txt/metilprednizolon_153ebd2484b4778f.txt"
+  },
+  {
+   "etken": "MIKOFENOLAT MOFETIL",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "abb19abaaa3df34f",
+   "text_path": "sources/kub/txt/mikofenolat-mofetil_abb19abaaa3df34f.txt"
   }
  ]
 }

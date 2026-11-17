@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from rxlab.parsers.kub_scope_batch import NO_RULE_ROOTS, build
+from rxlab.parsers.kub_scope_batch import DUPLICATE_SALT_ROOTS, NO_RULE_ROOTS, build
 
 ROOT = Path(__file__).resolve().parents[2]
 KUB = ROOT / "rules/kub"
@@ -62,3 +62,9 @@ def test_build_is_deterministic_and_has_text():
     assert first == build("t", 50, APPROVED)
     for i in first["items"]:
         assert not i.get("textless") and (ROOT / i["text_path"]).is_file()
+
+
+def test_build_skips_duplicate_salt_roots():
+    meta = build("t", 200, APPROVED)["meta"]
+    by = {s["etken"]: s["neden"] for s in meta["skipped"]}
+    assert all(by.get(r) == "duplicate_salt" for r in DUPLICATE_SALT_ROOTS)
