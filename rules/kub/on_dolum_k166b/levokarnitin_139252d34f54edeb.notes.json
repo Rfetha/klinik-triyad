@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.3-4 'T-KARNİT infüzyon çözeltisi, konjestif kalp yetmezliği, şiddetli böbrek yetmezliği olan hastalarda ... büyük dikkatle kullanılmalıdır' (cümle s.4'te biter; alıntı s.3 kısmıyla sınırlı) -> şiddetli [null,30) WARN (K143). §4.4 s.4 'Diyaliz uygulanmakta olan veya ağır böbrek yetersizliği olan hastalarda ... oral formülasyonların yüksek dozlarda uzun süreli kullanımı önerilmemektedir' oral form/doz/süre koşullu, aynı bantta WARN. §4.2 s.3 'Hemodiyaliz uygulanan hastalara her diyaliz seansından sonra intravenöz 1 g ... (haftada 3 defa) yeterlidir' günlük doz değil, bant yazılmadı. §4.2-4.4'te ölçü adı yok -> GFR (D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Erişkin dozu mg/kg ('100 mg/kg/gün’e kadar', diyalizde '20 mg/kg' seans başına); 'en çok 3 g' yalnız çocuk ve bebekler için (K156-8 erişkin değer ister); oral idame 'günlük 1 g' yalnız hemodiyaliz idamesi. null bırakıldı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "İnsülin / oral hipoglisemik tedavi: §4.2 s.2, §4.4 s.3 ve §4.5 s.4 'hipoglisemiye yol açabilir ... plazma glukoz düzeyleri düzenli olarak izlenmelidir'; 'hipoglisemik tedavinin hemen ayarlanabilmesi için' yan cümle -> WARN (K156-3)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "'kumarin grubu ilaçlar' (§4.4 ve §4.5 aynı metin) INR kontrolü -> WARN; 'Söz konusu antikoagülanlar' aynı gruba gönderme, ayrı partner değil."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.3 'kortikosteroid veya kortikotropik ilaçlar ile tedavi edilen hastalarda büyük dikkatle kullanılmalıdır' hasta grubu listesi içinde (KKY, şiddetli böbrek yetmezliği, tuz tutulumuna bağlı ödem), K156-2."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve 'yalnızca, yararın ... üstün olması durumunda kullanılmalıdır' -> WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'L-karnitine' -> belgenin adı 'L-karnitin' yazıldı (paket etkeni levokarnitin)."
+  }
+]

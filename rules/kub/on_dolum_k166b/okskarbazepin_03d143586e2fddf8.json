@@ -1,0 +1,276 @@
+{
+  "active_ingredient": "okskarbazepin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 300
+    }
+  ],
+  "normal_max_mg_per_day": 2400,
+  "indication": [
+    "kısmi nöbetlerin (basit, kompleks ve ikincil olarak yaygın nöbetlere dönüşen kısmi nöbetlerin alt tipleri dahil) tedavisi",
+    "yaygın tonik-klonik nöbetlerin tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "okskarbazepin",
+    "eslikarbazepin"
+  ],
+  "interactions": [
+    {
+      "partner": "hormonal kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "sodyum seviyesini düşürücü ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "başlıca CYP2C19 ile metabolize olan tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "immünosupresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "oral kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "etinilestradiol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "levonorgestrel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "valproik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Güçlü sitokrom P450 enzimi ve/veya UGT indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "lamotrijin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antiepileptik tıbbi ürün",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "MAOİ'ler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "viloksazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "source": "KÜB §4.5, s.8",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Böbrek yetmezliği olan (kreatinin klerensi 30 ml / dakikadan düşük) hastalarda TRİLEPTAL tedavisine normal başlangıç dozunun yarısı (300 mg / gün) ile başlanmalı"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Böbrek yetmezliği olan (kreatinin klerensi 30 ml / dakikadan düşük) hastalarda TRİLEPTAL tedavisine normal başlangıç dozunun yarısı (300 mg / gün) ile başlanmalı"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Tavsiye edilen maksimum doz: Kontrollü hastane ortamında, 48 saat içinde günde 2.400 mg’ a kadar ulaşan doz artışı sağlanmıştır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "TRİLEPTAL, erişkinler ve 6 yaş ve üzeri çocuklarda kısmi nöbetlerin (basit, kompleks ve ikincil olarak yaygın nöbetlere dönüşen kısmi nöbetlerin alt tipleri dahil) ve yaygın tonik-klonik nöbetlerin tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "TRİLEPTAL kesinlikle gerekli olmadıkça (sadece faydasının fötusun karşı karşıya olduğu potansiyel riski göze alınır kıldığı) gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin madde okskarbazepine, eslikarbazepine veya bileşimindeki maddelerden herhangi birine aşırı duyarlılık."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin madde okskarbazepine, eslikarbazepine veya bileşimindeki maddelerden herhangi birine aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Doğurganlık yaşında olan kadın hastalara, hormonal kontraseptifler ile birlikte TRİLEPTAL kullanımının bu tip kontraseptiflerin etkisini azaltacağı bildirilmelidir"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Sedatif etkinin artma olasılığı nedeniyle TRİLEPTAL tedavisi ile birlikte alkol alındığında dikkatli olunmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "TRİLEPTAL ile tedavi edilen hastalar, sodyum seviyesini düşürücü ilaçlar almaya başladıklarında sodyum düzeylerinin aynı yaklaşımla izlenmesi gerekir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle yüksek dozlarda TRİLEPTAL başlıca CYP2C19 ile metabolize olan tıbbi ürünlerle (örn. feniotin) birlikte uygulandığında etkileşimler artabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Günde 1.200 mg’ın üstündeki dozlarda kullanılan okskarbazepin, birlikte kullanılan fenitoinin plazma düzeylerini yaklaşık % 40 arttırdığından fenitoin dozunun azaltılması gerekebilir"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Okskarbazepin ve onun farmakolojik olarak aktif metaboliti (monohidroksi türevi, MHD), in vitro ve in vivo ortamlarda, immünosupresanlar (örn. siklosporin, takrolimus), oral kontraseptifler (aşağıya bakınız) ve bu tıbbi ürünlerin daha düşük plazma konsantrasyonu (diğer antiepileptik tıbbi ürünler ile sonuçların özetlendiği aşağıdaki tabloya bakınız) ile sonuçlanan diğer bazı antiepileptik tıbbi ürünler (örn. karbamazepin) dahil çok sayıda ilacın metabolizmasından sorumlu olan sitokrom P450 enzimleri CYP3A4 ve CYP3A5’in zayıf indükleyicilerdir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Okskarbazepin ve onun farmakolojik olarak aktif metaboliti (monohidroksi türevi, MHD), in vitro ve in vivo ortamlarda, immünosupresanlar (örn. siklosporin, takrolimus), oral kontraseptifler (aşağıya bakınız) ve bu tıbbi ürünlerin daha düşük plazma konsantrasyonu (diğer antiepileptik tıbbi ürünler ile sonuçların özetlendiği aşağıdaki tabloya bakınız) ile sonuçlanan diğer bazı antiepileptik tıbbi ürünler (örn. karbamazepin) dahil çok sayıda ilacın metabolizmasından sorumlu olan sitokrom P450 enzimleri CYP3A4 ve CYP3A5’in zayıf indükleyicilerdir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Okskarbazepin ve onun farmakolojik olarak aktif metaboliti (monohidroksi türevi, MHD), in vitro ve in vivo ortamlarda, immünosupresanlar (örn. siklosporin, takrolimus), oral kontraseptifler (aşağıya bakınız) ve bu tıbbi ürünlerin daha düşük plazma konsantrasyonu (diğer antiepileptik tıbbi ürünler ile sonuçların özetlendiği aşağıdaki tabloya bakınız) ile sonuçlanan diğer bazı antiepileptik tıbbi ürünler (örn. karbamazepin) dahil çok sayıda ilacın metabolizmasından sorumlu olan sitokrom P450 enzimleri CYP3A4 ve CYP3A5’in zayıf indükleyicilerdir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Okskarbazepin ve onun farmakolojik olarak aktif metaboliti (monohidroksi türevi, MHD), in vitro ve in vivo ortamlarda, immünosupresanlar (örn. siklosporin, takrolimus), oral kontraseptifler (aşağıya bakınız) ve bu tıbbi ürünlerin daha düşük plazma konsantrasyonu (diğer antiepileptik tıbbi ürünler ile sonuçların özetlendiği aşağıdaki tabloya bakınız) ile sonuçlanan diğer bazı antiepileptik tıbbi ürünler (örn. karbamazepin) dahil çok sayıda ilacın metabolizmasından sorumlu olan sitokrom P450 enzimleri CYP3A4 ve CYP3A5’in zayıf indükleyicilerdir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Okskarbazepin ve onun farmakolojik olarak aktif metaboliti (monohidroksi türevi, MHD), in vitro ve in vivo ortamlarda, immünosupresanlar (örn. siklosporin, takrolimus), oral kontraseptifler (aşağıya bakınız) ve bu tıbbi ürünlerin daha düşük plazma konsantrasyonu (diğer antiepileptik tıbbi ürünler ile sonuçların özetlendiği aşağıdaki tabloya bakınız) ile sonuçlanan diğer bazı antiepileptik tıbbi ürünler (örn. karbamazepin) dahil çok sayıda ilacın metabolizmasından sorumlu olan sitokrom P450 enzimleri CYP3A4 ve CYP3A5’in zayıf indükleyicilerdir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "TRİLEPTAL’in oral kontraseptiflerin iki bileşeni olan etinilestradiol (EE) ve levonorgestreli (LNG) etkilediği gösterilmiştir. EE ve LNG’nin ortalama EAA değerleri sırasıyla, % 48-52 ve % 32-52 oranında azalmıştır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "TRİLEPTAL’in oral kontraseptiflerin iki bileşeni olan etinilestradiol (EE) ve levonorgestreli (LNG) etkilediği gösterilmiştir. EE ve LNG’nin ortalama EAA değerleri sırasıyla, % 48-52 ve % 32-52 oranında azalmıştır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Fenobarbital % 14 -15 artış % 30 - 31 azalma"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Valproik asit Etkisi yok % 0 -18 azalma"
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Güçlü sitokrom P450 enzimi ve/veya UGT indükleyicilerinin (yani, rifampisin, karbamazepin, fenitoin ve fenobarbiton) yetişkinlerde MHD plazma/serum düzeylerini azalttığı gösterilmiştir"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Güçlü sitokrom P450 enzimi ve/veya UGT indükleyicilerinin (yani, rifampisin, karbamazepin, fenitoin ve fenobarbiton) yetişkinlerde MHD plazma/serum düzeylerini azalttığı gösterilmiştir"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "TRİLEPTAL ile eşzamanlı olarak bir veya birkaç antiepileptik tıbbi ürün verildiğinde, başta lamotrijin ile birlikte tedavi edilen pediatrik hastalar olmak üzere, vaka bazında dikkatli bir doz ayarlaması ve/veya plazma seviyesi takibi göz önünde bulundurulabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "TRİLEPTAL ile eşzamanlı olarak bir veya birkaç antiepileptik tıbbi ürün verildiğinde, başta lamotrijin ile birlikte tedavi edilen pediatrik hastalar olmak üzere, vaka bazında dikkatli bir doz ayarlaması ve/veya plazma seviyesi takibi göz önünde bulundurulabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Okskarbazepin ve MAOİ'ler arasındaki etkileşim, oksikarbazepinin trisiklik antidepresanlara olan yapısal benzerliği nedeni ile teorik olarak mümkündür."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Viloksazin MHD’nin plazma seviyelerinde küçük değişiklikler meydana getirmiştir (birlikte uygulanım tekrarlandığında yaklaşık % 10 artış)."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Lityum ve okskarbazepin kombinasyonu artmış nörotoksisiteye neden olabilir."
+    }
+  }
+}

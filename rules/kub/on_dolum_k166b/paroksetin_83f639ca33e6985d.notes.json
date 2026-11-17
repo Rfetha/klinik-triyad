@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 12,
+    "note": "'Şiddetli böbrek yetmezliği (30 ml/dak.’dan düşük kreatinin klirensi) ... dozaj, dozaj aralığının alt sınırı ile kısıtlanmalıdır': sayısal eşik var, ama günlük mg yazılmıyor ve 'alt sınır' endikasyona göre değişiyor (MDB 20 mg, panik başlangıç 10 mg) → DOSE_LIMIT değil WARN. §4.4 s.5 'Şiddetli böbrek yetmezliği ... dikkatli olunmalıdır' aynı yönde."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "K156-8: 'maksimum' ile verilen en yüksek erişkin değer OKB ve panik bozuklukta 60 mg; MDB, sosyal anksiyete, YAB, TSSB'de maksimum 50 mg; yaşlıda 'günde 40 mg’a kadar'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır', 'gebelikte sadece kesin endikasyon varsa kullanılmalıdır', 'sadece potansiyel faydası olası riskten fazla ise' → WARN (kategori D, ilk trimester kardiyak malformasyon riski; kontrendikasyon cümlesi yok)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAO inhibitörleri koşulsuz kontrendike (§4.3, §4.5); geri dönüşsüz MAOİ sonrası 2 hafta, geri dönüşlü sonrası 24 saat, paroksetin kesildikten sonra 1 hafta bekleme zaman penceresi yasağı uzatır (K157-1). Eş ad 'MAO inhibitörleri' (§4.5) tek partner. Moklobemid §4.3 bekleme süresi cümlesinde geri dönüşlü MAOİ örneği → CI (K140-3, K157-1)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Metilen mavisi §4.5 s.7 MAO inhibitörleri kontrendikasyonunun parantezinde açıkça; §4.5 serotonerjik listede (WARN) da geçiyor, ağır eylem kaldı (K141-12). Metindeki 'metiltiyoniniyum klorürü' / 'metiltiyoninyum klorür' eş adları nota (K156-6)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Linezolid: §4.5 s.7 MAO inhibitörleri kontrendikasyonu linezolidi kapsıyor, ama §4.3 s.3 'Bazı özel koşullarda ... koşuluyla, PAXERA® ile kombine olarak verilebilir' kaçış veriyor → WARN (K156-4, K157-1). Belge içi çelişki: §4.5 'kontrendikedir' (CI) / §4.3 koşullu izin (WARN)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Tiyoridazin §4.3 'birlikte kullanılmamalıdır' + §4.5 s.7 'Tiyoridazin ve paroksetinin birlikte kullanımı kontrendikedir'; §4.5'teki 'tioridazin' yazımı eş ad (K156-6). CYP2D6 listesindeki tiyoridazin aynı partner."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'serotonin öncü maddeleri (L-triptofan, oksitriptan gibi) ile kombinasyon şeklinde kullanılmamalıdır' koşulsuz → CI; örnekler ayrı partner (K140-3). L-triptofan §4.5 serotonerjik listede WARN, ağır satır kaldı."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'Diyabet' alt başlığı: 'İnsülin ve/veya oral hipoglisemik ilacın dozunun ayarlanması gerekebilir' → DOSE_LIMIT (K155-1; irbesartan onaylı emsali). Hasta koşuluna (diyabet) bağlı madde sayılırsa K156-2 ile düşer; UÇ (okuyucu-3.md). 'oral hipoglisemik ilaç' adı metindeki 'oral hipoglisemik ilacın' ifadesinin yalın hâli (ünsüz yumuşaması; birebir alt dize değil)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Serotonerjik: s.7 başlık 'Serotonerjik ilaçlar' ve 'serotonerjik, serotonin ve/veya norepinefrinin geri alımını etkileyen veya analjezik ilaçlar' tek sınıf (eş ad, K156-6). Liste örnekleri ayrı partner (K140-3); St. John's Wort bitkisel (K35), yazılmadı. Linezolid, metilen mavisi, L-triptofan daha ağır satırlarda. §4.4 s.5 'diğer serotonerjik ve/veya nöroleptik ilaçlarla kombinasyon' eylemsiz risk cümlesi."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "QT: §4.4 s.6 'anti aritmik ilaçlar veya potansiyel olarak QT aralığını uzatabilecek diğer ilaçlar ile eş zamanlı olarak kullanan hastalarda' hasta grubu listesi içinde (K156-2), anti aritmik ilaçlar ayrı partner yazılmadı. §4.5 cümlesi s.7-s.8'e taşmıyor; alıntı s.7'deki kısım."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 6,
+    "note": "'bilinen bir ilaç metabolize eden enzim inhibitörü ile beraber verilecekse, doz aralığının alt sınırındaki dozlarda verilmesine dikkat edilmelidir' doz kısıtı ana yönerge → DOSE_LIMIT (K155-1). İndükleyiciler: 'başlangıç dozu ayarlamasına gerek yoktur' + 'Sonradan yapılacak herhangi bir doz ayarlaması ... klinik etki ... ile yönlendirilmelidir' → ana hüküm 'gerek yoktur', WARN seçildi (K156-3); DOSE_LIMIT okuması da mümkün, UÇ (okuyucu-3.md). Fosamprenavir/ritonavir paroksetini %55 düşürüyor (s.8), aynı WARN. Karbamazepin, fenitoin için s.8 'epileptik hastalarda ... farmakokinetik/farmakodinamik profilde herhangi bir etki yapmadığı görülmüştür' (sodyum valproat da), indükleyici örneği olarak WARN kaldı. s.7 'ilaç metabolize eden enzimleri indükleyen veya inhibe eden ilaçlardan etkilenebilir' genel cümlesi bu iki satırda."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 0,
+    "note": "Prosiklidin: 'Eğer antikolinerjik etkiler görülürse prosiklidin dozu azaltılmalıdır' koşullu doz azaltımı → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[32]",
+    "rule_no": 0,
+    "note": "CYP2D6 substratları: 'plazma konsantrasyonlarının artmasına yol açabilir' → WARN; sınıflar ve 'örneğin' adları ayrı partner (K140-3). 'bazı trisiklik antidepresanlar' / s.9 'çoğu trisiklik antidepresanlar (TSA)' / §4.4 'TCA'ların birçoğu' eş ad; 'fenotiyazin grubu nöroleptikler' / s.9 'fenotiazin' / §4.4 'fenotiyazinler' eş ad (K156-6). Metoprolol kalp yetmezliğinde 'önerilmez' → WARN."
+  },
+  {
+    "field": "interactions[45]",
+    "rule_no": 0,
+    "note": "Kanama: §4.4 s.6 'Oral antikoagulanlar, trombosit fonksiyonunu etkilediği bilinen ilaçlar ... birlikte bir SSRİ kullanan hastalarda ... dikkatli olunmalıdır' (hasta grubu biçimli §4.4 cümlesi) yerine §4.5 s.9 cümleleri alındı. NSAİİ eş adları ('NSAİİ'ler' §4.4). Başlıktaki 'diğer antitrombosit ilaçlar' fiilsiz başlık; s.9 'trombosit fonksiyonlarını etkilediği ... bilinen ilaçlar' satırına dahil."
+  },
+  {
+    "field": "interactions[52]",
+    "rule_no": 0,
+    "note": "Pravastatin: kan glukozunda artış → WARN. Aynı paragrafta 'Hem paroksetin hem de pravastatin kullanan diyabet hastalarında oral hipoglisemik ajanların ve/veya insülinin dozajında ayarlama gerekli olabilir' üçlü kombinasyon/hasta grubu; insülin satırı §4.4'ten."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: St. John's Wort (bitkisel, K35); sodyum valproat ('herhangi bir etki yapmadığı'); EKT (ilaç değil); §4.4 hiponatremi 'birlikte kullanılan ilaçlar' adsız."
+  }
+]

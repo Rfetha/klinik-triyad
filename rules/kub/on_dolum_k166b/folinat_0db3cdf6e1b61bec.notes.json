@@ -1,0 +1,52 @@
+[
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 epilepsi cümlesinin ana yönergesi 'klinik izleme önerilir ve gerekli durumlarda ... antiepileptik ilaç dozunun ayarlanması önerilir' → doz ayarı ana yönerge, DOSE_LIMIT (K155-1); fenobarbital, fenitoin, pirimidon, süksinimidler ayrı partner. Aynı adlar §4.5 s.7'de 'etkisini azaltabilir ve nöbet sıklığını artırabilir' (WARN) ile de geçiyor; ağır eylem kalır, §4.5 alıntısı nota (K141-12). 'anti-epileptik maddeler' sınıf satırı §4.5'ten WARN (K140-3)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "K158: §4.4 'pirimidon' yazım hatası; aynı belgede §4.5 s.7 doğru yazım 'primidon' geçiyor → partner 'primidon', alıntı (DOSE_LIMIT cümlesi) değişmedi."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "5-florourasil eş adları tek partner (K156-6): '5- florourasil' (§4.4 s.5 'toksisite görülmesi durumunda 5- florourasil dozu tek başına kullanım dozuna göre daha fazla azaltılmalıdır', DOSE_LIMIT), 'florourasil' (§4.4 s.6 'aynı intravenöz enjeksiyon veya infüzyonda florourasil ile karıştırilmamalıdır', karışım uyumsuzluğu, WARN, K164), '5-FU', '5-flurourasil'; §4.5 s.7 'etkililiğini ve toksisitesini artırır' (WARN). İki DOSE_LIMIT cümlesinden '5-florourasil' yazımlı s.6 cümlesi alıntılandı (K157-2)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "§4.5 s.7 folik asit antagonisti sınıfı ve örn. listesi (kotrimoksazol, primetamin, antifolik etkili antibiyotikler, metotreksat) 'etkisi azalabilir veya tamamen ortadan kalkabilir' → WARN, sınıf + her ad ayrı (K140-3). Metotreksat ayrıca §4.4 s.6 'merkezi sinir sistemi tümörlerinde tekrarlayan metotreksat uygulamalarından sonra ... kalsiyum folinatın aşırı yüksek dozlarından kaçınılmalıdır' (hasta koşuluna bağlı, WARN; aynı eylem). Metotreksat folinatın endikasyon eşidir (kurtarma tedavisi); satır belgenin §4.5 ifadesi olarak yazıldı."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Kloramfenikol: cümle 'folik asit' için ve 'Folat eksikliği olan hastalarda' koşullu; eylem fiili yok, 'antagonizmasına neden olabilir' etki bildirimi → WARN (K140-6 benzeri; koşul K156-4)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.5 'hidroksikarbamid, sitarabin, merkaptopurin, tiyoguanin' kaynaklı makrositozun 'kalsiyum folinat ile tedavi edilmemelidir' cümlesi bir hasta durumunun (ilaç kaynaklı makrositoz) tedavi yasağı, eşzamanlı kullanım yasağı değil (K140-4). §4.4 s.7 'metotreksat atılımını ya da serum albuminine bağlanmasını etkileyen ilaçlar' metotreksatın etkileşimi ('göz önünde bulundurulmalıdır'), folinat çifti değil. §4.2'deki trimetreksat/trimetoprim/pirimetamin antidot kullanımı bölüm kapsamı dışı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.8 '5-florourasil kullanımı genellikle hamilelik sırasında kontrendikedir ... bu aynı zamanda kalsiyum folinatın 5-florourasil ile birlikte kullanımı için de geçerlidir' 'genellikle' ve 5-FU birlikte kullanımıyla nitelenmiş yasak → WARN (K156-4, K157-1). Tek başına folinat için 'kalsiyum folinat kullanımı konusunda herhangi bir sınırlama yoktur' (metotreksat sonrası) izin cümlesi."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.4 böbrek yetmezliği: 'daha yüksek dozlarda kullanılması veya uygulamanın uzatılması gerekebilir', 'toksik reaksiyon riski daha yüksektir' sayısal eşik ve derece yok; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar mg/m2 ve endikasyon/rejime göre (metotreksat kurtarma 15 mg her 6 saat, 5-FU rejimleri 20-500 mg/m2, trimetoprim 3-10 mg/gün, primetamin 5-50 mg/gün); tek günlük maksimum yok → null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Rezidüel metotreksat düzeyine göre doz tablosu (≥0,5/1,0/2,0 mikromol/L) Özarda kodu değil ve folinat dozunu artırıyor; lab yazılmadı."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Tablo '<20 ml/dakika veya hemodiyaliz veya periton diyalizi → 100 mg/24 saat ya da 200 mg/48 saat': aynı bantta iki rejim (biri gün aşırı), günlük tek mg yok → WARN (K164). Dipnot ** 'Şiddetli böbrek bozukluğu olan hastalarda ya da diyaliz hastalarında ofloksasinin serum konsantrasyonu izlenmelidir'."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "Tablo '50-20 ml/dakika → 100-200 mg/24 saat' + dipnot '*Endikasyona veya doz aralığına göre' ve s.4 'Bireysel vakalarda ... yine de yukarıda verilen dozu artırmak gerekebilir': birim doz endikasyona bağlı, üst sınır kesin değil → tek DOSE_LIMIT yazılmadı, WARN (K164). İstenirse DOSE_LIMIT 200 (aralığın üst ucu, K140-2) okunabilir. Ortak uç 20 '50-20' bandında; [20,51) (a-b → [a,b+1))."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkin dozları 'günde iki kez 200 mg (günde iki kez 400 mg’a yükseltilebilir)', 'doz günde 2 x 400 mg ofloksasine yükseltilebilir' hesap gerektirir (K140-2 null); bağışıklığı baskılanmış hastada profilaksi 'günde 400 ile 600 mg'. Tek 'maksimum/aşmamalı' ifadesi şiddetli karaciğer bozukluğuna özel 'günlük maksimum doz 400 mg'ı (2 tablet) aşmamalıdır'; normal doz 800 mg/gün'e çıktığı için genel üst sınır yazılmadı. UÇ (okuyucu-3.md)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Hamilelik sırasında' kullanılmamalıdır ve §4.6 s.12 'gebelik döneminde kontrendikedir' aynı yönde."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.7 cümlesi 'yalnızca mevcut MSS lezyonları olan hastalarda ... çok dikkatli' → WARN. §4.5 s.11 'kinolonlar teofilin, steroid olmayan antiinflamatuvar ilaçlar veya serebral nöbet eşiğini düşüren diğer ajanlarla eş zamanlı verildiğinde serebral nöbet eşiğinde belirgin bir düşüş meydana gelebilir' aynı WARN; eş adlar ('steroid olmayan antiinflamatuvar ilaçlar', 'serebral nöbet eşiğini düşüren diğer ajanlar') belgede ilk geçen §4.4 adlarıyla tek partner (K156-6). §4.5 başlığındaki fenbufen fiilsiz, alıntı §4.4. Teofilin PK etkileşimi yok ama nöbet eşiği riski var."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "'eş zamanlı kortikosteroid kullanımından kaçınılmalıdır' → WARN (K131 kaçınılmalı); 'Tendinopati belirtileri oluşursa kortikosteroidler kullanılmamalıdır' koşullu → WARN. §4.4 s.10 'sistemik kortikosteroidlerle birlikte tedavi edilen hastalarda da artabilir' (aort anevrizması) aynı partner."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "'yaklaşık 2 saat önce alınmalıdır' zaman ayrımı → WARN (K156-4). §4.2 s.3 'Birlikte antiasid uygulanmasından kaçınılmalıdır' aynı yönde. Metal iyonları parantezinden demir ve çinko ayrı partner (K140-3); alüminyum ve magnezyum antasit satırında."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "QT: §4.4 s.9 risk faktörü listesi (K141-10) çift sayılmadı; §4.5 s.11 'dikkatli kullanılmalıdır' cümlesi alındı; parantez içi sınıflar ve 'örn.' adları ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.6 'Peristaltik hareketleri inhibe eden ilaçlar, bu gibi durumlarda kullanılmamalıdır' (K164 kolit kuralı); §4.4 s.9 'oral antidiyabetik ajan (örn. glibenklamid) veya insülin ile tedavi gören diyabetli hastalarda hipoglisemik koma' + 'Diyabetli hastalarda kan glukoz seviyesinin dikkatle takip edilmesi' hasta grubu (K156-2; glibenklamid §4.5'ten ayrıca yazıldı); §4.7 s.12-13 'alkolle bağlantılı olarak daha büyük ölçüde geçerlidir' (§4.7, eylemsiz); §4.4 aşırı duyarlılık şok tedavisi (antihistaminik, kortikosteroidler, sempatomimetikler) ve C. difficile tedavi örnekleri (vankomisin, teikoplanin, metronidazol) birlikte kullanım kısıtı değil; teofilin 'farmakokinetik etkileşimi bulunmamıştır' PK kısmı."
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek/Karaciğer yetmezliği: Laktüloza sistemik maruziyet ihmal edilebilir düzeyde olduğu için, özel doz önerisi bulunmamaktadır' derecesiz ve eşiksiz; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Doz mL/g cinsinden ve endikasyona göre farklı: konstipasyon erişkin başlangıç 15-45 mL (10-30 g laktüloz)/gün, idame 15-30 mL (10-20 g); HE 'Günde 3 defa 30-50 mL' (hesap gerektirir). Belgede 'maksimum/aşmamalı' yok; birden çok endikasyon -> null (P18 kural 8-9)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'Etkin maddeye' diyor -> etken adı yazıldı (K140-1); belge 'laktüloz'/'laktuloz' iki yazımı kullanıyor, paket adı 'laktuloz' alındı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "'diğer tıbbi ürünlerin (örneğin tiyazidler, diüretikler, kortikosteroidler ve amfoterisin B) neden olduğu potasyum kaybını artırabilir' eylemsiz etki -> WARN; sınıf adı belgede aynen bir ad olarak geçmiyor ('potasyum kaybına neden olan diğer tıbbi ürünler' kurulmadı, K142-16), yalnız örnekler partner (K140-3)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Gebe kadınlara verilirken tedbirli olunmalıdır' = dikkatli -> WARN (K131). Aynı bölümde 'hamilelik döneminde herhangi bir etkisi olması beklenmez' izin veren ifade; sınırlayıcı hüküm esas (K156-11)."
+  }
+]

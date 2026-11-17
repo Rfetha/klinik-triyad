@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda doz ayarlaması gerekmez' derecesiz ve sayısız (§5.2 'kreatinin klerensi 50-80' farmakokinetik çalışma, doz kuralı değil); NO_ISSUE bandı derece/sayı olmadan yazılmadı (K143 kapsam dışı, K155-3)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık erişkin 'maksimum' yok. 'Klasik doz günde bir kez 50 mg' (70 mg yükleme), ampirik tedavide 'günlük doz 70 mg’a çıkarılabilir', indükleyicilerle 70 mg -> erişkin üst değer 70 (K140-2, K157-3 emsali). '70 mg aşılmamalıdır' yalnız pediyatrik mg/m2 bağlamında; 150 mg yalnız çalışılmış doz."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kesin gereklilik olmadıkça kullanılmamalıdır' -> WARN (K131/K133)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "siklosporin: EAA %35 artış, ALT/AST ≤3×ULN geçici; 'karaciğer enzimlerinin yakından takip edilmesi gerektiği göz önüne alınmalıdır' -> WARN. '§4.5 siklosporin A' eş ad (K156-6). ALT/AST eşiği eylem eşiği değil, lab yazılmadı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "takrolimus: 'takrolimus dozajında uygun ayarlamalar yapılması zorunludur' -> DOSE_LIMIT (K155-1; partnerin dozu)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 6,
+    "note": "İndükleyiciler: §4.2 s.3 'Rifampin alan erişkin hastalar günde 70 mg CLAXOM almalıdır', 'Nevirapin, efavirenz, karbamazepin, deksametazon veya fenitoin alan hastalarda ... 70 mg’a çıkarılması gerekebilir', §4.5 s.7 'metabolik enzimleri indükleyen ilaçlarla ... 70 mg’a yükseltilmesi düşünülmelidir' doz artışı -> DOSE_LIMIT (K155-1). 'rifampisin' (§4.5) = 'Rifampin' eş ad, ilk geçen yazıldı (K156-6). Sınıfın eş adları ('İlaç klerens indükleyicileri' başlığı, 'ilaç klirensinin indükleyicileri', 'Metabolik enzimleri indükleyen diğer tıbbi ürünler', 'indükleyici ajanlar') tek partner; ad eylem cümlesinden (K157-2). Belgedeki 'efavirenz indükleyicileri' ifadesi ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: itrakonazol, amfoterisin B, mikofenolat (mofetil), nelfinavir ('klinik yönden önemli ölçüde değişmediğini', 'özel önlemlerin alınmasına gerek yoktur'); in vitro CYP verisi; §4.4 renal replasman tedavisinde poliakrilonitril membranlar (ilaç değil)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal eylem eşikli Özarda lab koşulu yok (ALT/AST ≤3×ULN yalnız gözlem)."
+  }
+]

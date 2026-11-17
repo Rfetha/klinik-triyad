@@ -1,0 +1,252 @@
+{
+  "active_ingredient": "tramadol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 400,
+  "indication": [
+    "Orta veya şiddetli ağrıların tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "tramadol"
+  ],
+  "interactions": [
+    {
+      "partner": "MAO inhibitörü",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "santral sinir sistemini deprese edici diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "selektif serotonin geri-alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "serotonin norepinefrin geri-alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "nöbet eşiğini düşürücü diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "bupropion",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "mirtazapin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "tetrahidrokanabinol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "serotonerjik tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "kumarin türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "CYP2D6'yı inhibe eden ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "ondansetron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "yatıştırıcı ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "source": "KÜB §4.5, s.7",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Özel klinik durumlar dışında (tümör ağrısı ve şiddetli postoperatif ağrı) tramadolün günlük dozu 400 mg’ı (160 damla) aşmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Orta veya şiddetli ağrıların tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "Bu yüzden CONTRAMAL Damla gebe kadınlarda kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin maddeye veya bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine aşırı duyarlılığı olanlarda,"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "MAO inhibitörü alan veya son 14 gün içinde MAO inhibitörü almış olan hastalarda,"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CONTRAMAL’in alkol dahil santral sinir sistemini deprese edici diğer tıbbi ürünlerle bir arada kullanımı SSS etkilerini potansiyalize edebilir"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CONTRAMAL’in alkol dahil santral sinir sistemini deprese edici diğer tıbbi ürünlerle bir arada kullanımı SSS etkilerini potansiyalize edebilir"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Birlikte veya öncesinde karbamazepin (enzim indükleyici) verilişi, analjezik etkiyi azaltabilir ve etki süresini kısaltabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Tramadol konvülsiyonlar oluşturabilir ve selektif serotonin geri-alım inhibitörleri (SSRİ), serotonin norepinefrin geri-alım inhibitörleri (SNRİ), trisiklik antidepresanlar, antipsikotikler ve nöbet eşiğini düşürücü diğer tıbbi ürünler (örn. bupropion, mirtazapin, tetrahidrokanabinol)’in konvülsiyonlara neden olma potansiyelini artırır."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Diğer serotonerjik tıbbi ürünlerle eş zamanlı tedavi klinik olarak endikeyse, özellikle tedavinin başlangıcında ve doz artışlarında hastanın dikkatli bir şekilde izlenmesi önerilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bazı hastalarda artmış INR ile majör kanama ve ekimozlar bildirildiğinden, tramadol ve kumarin türevleri (örneğin varfarin) birlikte uygulanırken dikkatli olunmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bazı hastalarda artmış INR ile majör kanama ve ekimozlar bildirildiğinden, tramadol ve kumarin türevleri (örneğin varfarin) birlikte uygulanırken dikkatli olunmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "CYP3A4’ü inhibe ettiği bilinen ketokonazol ve eritromisin gibi diğer aktif maddeler, tramadolün metabolizmasını (N-demetilasyon) ve muhtemelen aktif O-demetilli metabolitinin metabolizmasını inhibe edebilirler."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "CYP3A4’ü inhibe ettiği bilinen ketokonazol ve eritromisin gibi diğer aktif maddeler, tramadolün metabolizmasını (N-demetilasyon) ve muhtemelen aktif O-demetilli metabolitinin metabolizmasını inhibe edebilirler."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "CYP2D6'yı inhibe eden ilaçlar, tramadol hidroklorürün etkinliğini azaltabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Sınırlı sayıda çalışmada, antiemetik 5-HT3 antagonisti ondansetronun pre- veya postoperatif uygulanışı, postoperatif ağrısı olan hastalarda tramadol gereksinimini artırmıştır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioidlerin benzodiazepinler veya ilgili ilaçlar gibi yatıştırıcı ilaçlarla birlikte kullanımı, ilave bir SSS depresan etkisi nedeniyle sedasyon, solunum depresyonu, koma ve ölüm riskini artırır. Eş zamanlı kullanım dozu ve süresi sınırlı olmalıdır"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioidlerin benzodiazepinler veya ilgili ilaçlar gibi yatıştırıcı ilaçlarla birlikte kullanımı, ilave bir SSS depresan etkisi nedeniyle sedasyon, solunum depresyonu, koma ve ölüm riskini artırır. Eş zamanlı kullanım dozu ve süresi sınırlı olmalıdır"
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "active_ingredient": "fingolimod",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 0.5,
+  "indication": [
+    "çok aktif durumlarda relapsing remitting tipindeki erişkin ve 10 yaş ve üzerindeki pediyatrik MS hastalarının tedavisi (hastalık modifiye edici tekli tedavi)"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 3,
+      "upper": 5,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 5,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": 5,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    },
+    {
+      "lower": 5,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "fingolimod"
+  ],
+  "interactions": [
+    {
+      "partner": "Anti-neoplastik",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "immünosupresif",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "kortikosteroidler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "immün düzenleyici tedaviler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "natalizumab",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.11"
+    },
+    {
+      "partner": "teriflunomid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.11"
+    },
+    {
+      "partner": "alemtuzumab",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.11"
+    },
+    {
+      "partner": "mitoksantron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Canlı attenüe aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Beta blokörler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "kalsiyum kanal blokörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "kalp atım hızını düşürme olasılığı olan diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "ivabradin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "antikolinesteratik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "pilokarpin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "sınıf Ia ve III antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "atenolol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "CYP3A4’ü inhibe eden maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "azol anti-fungalleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "makrolidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "klaritsomisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "telitromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "potent CYP450 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.11"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "güçlü CYP3A4 enzim indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    }
+  ],
+  "source": "KÜB §4.5, s.14",
+  "conflicts": [
+    "§4.5 s.14 'Anti-neoplastik, immünosupresif (kortikosteroidler dahil) veya immün düzenleyici tedaviler ... eşzamanlı olarak kullanılmamalıdır' (koşulsuz, CONTRAINDICATED) ile §4.4 s.11 'Kortikosteroidlerle eşzamanlı uzun süre tedavi kullanma kararı dikkatle değerlendirildikten sonra alınmalıdır' (WARN) ve §4.5 s.14 'kısa bir kortikosteroid kürünün eşzamanlı olarak uygulanması, genel enfeksiyon oranını artırmamıştır': ağır eylem CONTRAINDICATED esas alındı (K141-12)."
+  ],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Önerilen doz aç veya tok karnına günde bir kez oral olarak alınabilen bir adet 0,5 mg kapsüldür."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "MYELİTU, hastalık modifiye edici tekli tedavi olarak, çok aktif durumlarda relapsing remitting tipindeki erişkin ve 10 yaş ve üzerindeki pediyatrik MS hastalarının tedavisinde şu durumlarda endikedir:"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 16,
+      "quote": "Sonuç olarak fingolimod gebelikte kontrendikedir (Bkz. Bölüm 4.3)."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin maddeye veya ürünün içeriğinde yer alan yardımcı maddelerden herhangi birine (Bkz. Bölüm 6.1) karşı aşırı duyarlılık,"
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Klinik semptomların yokluğunda, karaciğer transaminazları serum bilirubinde artış olmaksızın NÜS’ün 3 katından fazla ancak 5 katından az ise, daha fazla artış olup olmadığını belirlemek ve karaciğer disfonksiyonunun alternatif bir etiyolojisi olup olmadığını anlamak için serum bilirubin ve alkalen fosfataz (ALP) ölçümünü de içeren daha sık izleme yapılmalıdır. Karaciğer transaminazları serum bilirubinindeki herhangi bir artışla ilgili olarak NÜS’ün en az 5 katı veya NÜS’ün en az 3 katı ise, MYELİTU kesilmelidir."
+    },
+    "lab[1]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Klinik semptomların yokluğunda, karaciğer transaminazları serum bilirubinde artış olmaksızın NÜS’ün 3 katından fazla ancak 5 katından az ise, daha fazla artış olup olmadığını belirlemek ve karaciğer disfonksiyonunun alternatif bir etiyolojisi olup olmadığını anlamak için serum bilirubin ve alkalen fosfataz (ALP) ölçümünü de içeren daha sık izleme yapılmalıdır. Karaciğer transaminazları serum bilirubinindeki herhangi bir artışla ilgili olarak NÜS’ün en az 5 katı veya NÜS’ün en az 3 katı ise, MYELİTU kesilmelidir."
+    },
+    "lab[2]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Klinik semptomların yokluğunda, karaciğer transaminazları serum bilirubinde artış olmaksızın NÜS’ün 3 katından fazla ancak 5 katından az ise, daha fazla artış olup olmadığını belirlemek ve karaciğer disfonksiyonunun alternatif bir etiyolojisi olup olmadığını anlamak için serum bilirubin ve alkalen fosfataz (ALP) ölçümünü de içeren daha sık izleme yapılmalıdır. Karaciğer transaminazları serum bilirubinindeki herhangi bir artışla ilgili olarak NÜS’ün en az 5 katı veya NÜS’ün en az 3 katı ise, MYELİTU kesilmelidir."
+    },
+    "lab[3]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Klinik semptomların yokluğunda, karaciğer transaminazları serum bilirubinde artış olmaksızın NÜS’ün 3 katından fazla ancak 5 katından az ise, daha fazla artış olup olmadığını belirlemek ve karaciğer disfonksiyonunun alternatif bir etiyolojisi olup olmadığını anlamak için serum bilirubin ve alkalen fosfataz (ALP) ölçümünü de içeren daha sık izleme yapılmalıdır. Karaciğer transaminazları serum bilirubinindeki herhangi bir artışla ilgili olarak NÜS’ün en az 5 katı veya NÜS’ün en az 3 katı ise, MYELİTU kesilmelidir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Anti-neoplastik, immünosupresif (kortikosteroidler dahil) veya immün düzenleyici tedaviler ilave immün sistem etkilerini artırma riski nedeniyle eşzamanlı olarak kullanılmamalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Anti-neoplastik, immünosupresif (kortikosteroidler dahil) veya immün düzenleyici tedaviler ilave immün sistem etkilerini artırma riski nedeniyle eşzamanlı olarak kullanılmamalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Anti-neoplastik, immünosupresif (kortikosteroidler dahil) veya immün düzenleyici tedaviler ilave immün sistem etkilerini artırma riski nedeniyle eşzamanlı olarak kullanılmamalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Anti-neoplastik, immünosupresif (kortikosteroidler dahil) veya immün düzenleyici tedaviler ilave immün sistem etkilerini artırma riski nedeniyle eşzamanlı olarak kullanılmamalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 11,
+      "quote": "Hastalar natalizumab veya teriflunomidden MYELİTU’ya geçirildiğinde, potansiyel eşzamanlı immün etkilere dikkat edilmelidir."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 11,
+      "quote": "Hastalar natalizumab veya teriflunomidden MYELİTU’ya geçirildiğinde, potansiyel eşzamanlı immün etkilere dikkat edilmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 11,
+      "quote": "Bu etkilerin gerçek süresi bilinmediğinden, alemtuzumab sonrasında MYELİTU tedavisinin başlatılması, bu tedavinin faydaları net bir şekilde hasta için risklere ağır basmadığı sürece önerilmemektedir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Hastalar natalizumab, teriflunomide veya mitoksantron gibi immün etkileri olan uzun etkili tedavilerden geçirilirken dikkatli olunmalıdır"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Canlı attenüe aşıların kullanılması enfeksiyon riski taşıyabileceğinden, bu durumdan kaçınılmalıdır"
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[15]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[17]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Beta blokörler, kalp atım hızını düşüren kalsiyum kanal blokörleri (örn., verapamil veya diltiazem) ya da kalp atım hızını düşürme olasılığı olan diğer ilaçlar (örn., ivabradin, digoksin, antikolinesteratik ilaçlar veya pilokarpin) ile eşzamanlı tedavi görmekte olan hastalarda fingolimod ile deneyim sınırlıdır. Fingolimod tedavisine başlanması ayrıca kalp atım hızının yavaşlamasına da neden olduğundan Fingolimod ile bu ilaçların eşzamanlı kullanımı şiddetli bradikardiye veya kalp bloğuna neden olabilir. Kalp atım hızı üzerindeki potansiyel ilave etki nedeniyle, bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır (Bkz. Bölüm 4.5.). Bu tür hastalarda ancak beklenen faydalar, potansiyel risklere ağır bastığında MYELİTU tedavisi düşünülmelidir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Kalp hızı üzerindeki potansiyel ilave etkilerden dolayı beta blokörleri veya kalp hızını azaltabilecek sınıf Ia ve III antiaritmikler, kalsiyum kanalı blokörleri (verapamil veya diltiazem gibi), ivabradin, digoksin, antikolinesteratik ajanlar veya pilokarpin gibi diğer maddeleri kullanan hastalarda MYELİTU ile tedavi başlatılmamalıdır (bkz. Bölüm 4.4 ve 4.8). Bu tip hastalarda MYELİTU ile tedavi dikkate alınırsa, kalp hızını düşürmeyen tıbbi ürünlere geçiş konusunda bir kardiyologla konuşulmalı veya kalp hızını düşüren ilaç durdurulamazsa tedavinin başlangıcında uygun takip, en azından bir gecelik takip önerilmektedir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Fingolimod sağlıklı gönüllülerde yürütülen bir etkileşim çalışmasında atenolol ile birlikte kullanıldığında, fingolimod tedavisinin başlangıcında kalp hızında %15 ilave azalma meydana gelmiş olup, bu, diltiazem ile görülmeyen bir etkidir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Fingolimodun ketokonazol ile eşzamanlı olarak uygulanması CYP4F2 inhibisyonu ile fingolimod ve fingolimod fosfat maruziyetinde (EAA) 1,7 katlık bir artışla sonuçlanmıştır."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4’ü inhibe eden maddelerle (proteaz inhibitörleri, azol anti-fungalleri, klaritsomisin veya telitromisin gibi bazı makrolidler) dikkat gösterilmelidir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4’ü inhibe eden maddelerle (proteaz inhibitörleri, azol anti-fungalleri, klaritsomisin veya telitromisin gibi bazı makrolidler) dikkat gösterilmelidir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4’ü inhibe eden maddelerle (proteaz inhibitörleri, azol anti-fungalleri, klaritsomisin veya telitromisin gibi bazı makrolidler) dikkat gösterilmelidir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4’ü inhibe eden maddelerle (proteaz inhibitörleri, azol anti-fungalleri, klaritsomisin veya telitromisin gibi bazı makrolidler) dikkat gösterilmelidir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4’ü inhibe eden maddelerle (proteaz inhibitörleri, azol anti-fungalleri, klaritsomisin veya telitromisin gibi bazı makrolidler) dikkat gösterilmelidir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4’ü inhibe eden maddelerle (proteaz inhibitörleri, azol anti-fungalleri, klaritsomisin veya telitromisin gibi bazı makrolidler) dikkat gösterilmelidir."
+    },
+    "interactions[27]": {
+      "section": "4.4",
+      "page": 11,
+      "quote": "Fingolimodun potent CYP450 indükleyicileri ile kombinasyonu dikkatle kullanılmalıdır."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Kararlı durumda günde iki kez 600 mg karbamazepin ve tek bir doz fingolimod 2 mg’ın eşzamanlı olarak uygulanması fingolimodun ve metabolitinin EAA değerini yaklaşık %40 azaltmıştır."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "diğer güçlü CYP3A4 enzim indükleyicileri fingolimod ve metabolitinin EAA değerini en azından bu boyutta azaltabilir. Bu potansiyel olarak etkililiği bozabileceğinden, eşzamanlı olarak uygulanmasında dikkat gösterilmelidir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rifampisin, fenobarbital, fenitoin, efavirenz ve St. John’s wort (sarı kantaron) gibi"
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rifampisin, fenobarbital, fenitoin, efavirenz ve St. John’s wort (sarı kantaron) gibi"
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rifampisin, fenobarbital, fenitoin, efavirenz ve St. John’s wort (sarı kantaron) gibi"
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Rifampisin, fenobarbital, fenitoin, efavirenz ve St. John’s wort (sarı kantaron) gibi"
+    }
+  }
+}

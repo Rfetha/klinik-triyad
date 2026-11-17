@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "CrCl <30: Tablo 1 s.3 '48 saatte bir 4 mg/kg' / '48 saatte bir 6 mg/kg' doz aralığı ayarı mg/kg, günlük mg yok → DOSE_LIMIT değil WARN (§4 bands). Eylem 'sadece beklenen klinik faydanın potansiyel riske ağır bastığı düşünülüyorsa kullanılmalıdır' (K131 yarar/risk → WARN). Hemodiyaliz/SAPD aynı ayar (dipnot 2)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'Sınırlı klinik deneyim nedeniyle ... beklenen klinik yararın potansiyel riske ağır bastığı durumlarda kullanılmalıdır' → WARN (K149-2 sınırlı deneyim gerekçe); §4.4 s.8 '(kreatinin klirensi < 80 mL/dk) uygulanırken dikkat gösterilmelidir' aynı aralık. <80 → [30,80), <30 bandıyla örtüşmesin diye bölündü (K141-11). Tablo '≥ 30 mL/dk' normal doz satırı bant yazılmadı (K155-3)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/kg (24 saatte bir 4 ya da 6 mg/kg); günlük mg yazılmadı."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 2,
+    "note": "'CPK düzeyi normalin üst sınırının 5 katından fazla olursa, açıklanamayan kas semptomları varlığında DAPTOPOL kesilmelidir': kes + eşik D5'e göre CI, ama kas semptomu koşuluna bağlı → WARN yazıldı (K156-4; emsal: onaylı rosuvastatin CK >5xULN '... tedavi kesilmelidir' WARN). CPK → Özarda CK, ÜSN katı, >5 → lower 5 (K141-9). 'Başlangıçta CPK’si normalin üst sınırının 5 katından fazla olan hastalarda ... dikkate alınmalıdır ... izlenmelidir' başlangıç eşiği, ayrı yazılmadı (K142-15)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Koşullu yasak ('yararın riskten daha ağır bastığı düşünülmediği sürece uygulanmamalıdır') → WARN (K131, K156-4). §4.5 s.9 'miyopati ile ilişkili diğer tıbbi ürünlerin kullanımına bir süreliğine ara verilmesi düşünülmelidir' ve §4.5 s.8 'miyopatiyi tetikleyebilecek diğer ilaçlar' eş ad (K156-6). §4.4 s.6 CPK izlem listesi '(örn. HMG-CoA redüktaz) inhibitörler, fibratlar ve siklosporin)' hasta grubu listesi içinde; fibratlar ve siklosporin yazılmadı (K156-2)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.5'te sınıfın parantez örneği (K140-3); eylem aynı pasajın s.9 'ara verilmesi düşünülmelidir' / 'Birlikte uygulamadan kaçınılamıyorsa, CPK seviyeleri haftada bir kereden daha sık ölçülmeli' → WARN. Alıntı s.8'deki kısım (pasaj s.9'a taşıyor)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: aztreonam, varfarin, probenesid 'farmakokinetiği üzerinde herhangi bir etkisi olmamış'; simvastatin yalnız çalışılan ilaç olarak anılıyor; 'varfarin dışındaki antikoagülanlarla çalışma yapılmamıştır' (K142-14); PT/INR reaktif girişimi laboratuvar testi etkileşimi, ilaç çifti değil."
+  }
+]

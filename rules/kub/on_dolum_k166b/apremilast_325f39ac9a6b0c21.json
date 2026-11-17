@@ -1,0 +1,116 @@
+{
+  "active_ingredient": "apremilast",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 30
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "aktif psöriatik artrit (PsA)",
+    "orta ve şiddetli kronik plak tipi psöriazis"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "apremilast"
+  ],
+  "interactions": [
+    {
+      "partner": "güçlü CYP3A4 enzim indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Apremilast dozu ciddi böbrek yetmezliği (Cockcroft-Gault denklemi ile hesaplanan dakikada 30 ml’den az az kreatinin klirensi) olan hastalarda günde bir kez 30 mg’a azaltılmalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Apremilast dozu ciddi böbrek yetmezliği (Cockcroft-Gault denklemi ile hesaplanan dakikada 30 ml’den az az kreatinin klirensi) olan hastalarda günde bir kez 30 mg’a azaltılmalıdır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif ve orta şiddette böbrek yetmezliği olan hastalarda herhangi bir doz ayarlamasına gerek yoktur."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Psöriatik artrit Apremilast, tek başına veya Hastalığı Modifiye Edici Antiromatizmal İlaçlarla (DMARD’lar) kombinasyon halinde önceki DMARD tedavisine yetersiz yanıt veren veya tolere edemeyen yetişkin hastalarda aktif psöriatik artritin (PsA) tedavisinde endikedir (bölüm 5.1’e bakınız). Psöriazis Apremilast siklosporin, metotreksat veya psoralen ve ultraviyole-A ışığı (PUVA) dahil olmak üzere diğer sistemik tedavilere yanıt vermeyen, söz konusu tedavilere karşı kontrendikasyonu veya intoleransı bulunan yetişkin hastalarda orta ve şiddetli kronik plak tipi psöriazisin tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "Apremilast gebelik sırasında kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Etkin maddeye veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık geliştiği durumlarda."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Bu nedenle güçlü CYP3A4 enzim indükleyicilerinin (örn., rifampisin, fenobarbital, karbamazepin, fenitoin ve sarı kantaron) apremilast ile kullanımı önerilmemektedir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Bu nedenle güçlü CYP3A4 enzim indükleyicilerinin (örn., rifampisin, fenobarbital, karbamazepin, fenitoin ve sarı kantaron) apremilast ile kullanımı önerilmemektedir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Bu nedenle güçlü CYP3A4 enzim indükleyicilerinin (örn., rifampisin, fenobarbital, karbamazepin, fenitoin ve sarı kantaron) apremilast ile kullanımı önerilmemektedir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Bu nedenle güçlü CYP3A4 enzim indükleyicilerinin (örn., rifampisin, fenobarbital, karbamazepin, fenitoin ve sarı kantaron) apremilast ile kullanımı önerilmemektedir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Bu nedenle güçlü CYP3A4 enzim indükleyicilerinin (örn., rifampisin, fenobarbital, karbamazepin, fenitoin ve sarı kantaron) apremilast ile kullanımı önerilmemektedir."
+    }
+  }
+}

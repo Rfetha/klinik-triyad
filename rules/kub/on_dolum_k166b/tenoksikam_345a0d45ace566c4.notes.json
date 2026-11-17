@@ -1,0 +1,92 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Sözel derece: §4.2 s.2 'Ciddi böbrek yetmezliği olan hastalarda kullanılmamalıdır' (koşulsuz) ve §4.3 s.3 'ciddi kalp yetmezliği, böbrek ve karaciğer yetmezliği olan hastalarda' → [null,30) CONTRAINDICATED (K143, D21). §4.4 s.7 'ilerlemiş böbrek hastalığı bulunan hastalarda tenoksikam ile tedavi önerilmez' (WARN) aynı banda düşüyor, ağır olan CI kaldı. Ölçü adı derecenin geçtiği bölümde yok → GFR (D20)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'böbrek yetmezliği olan hastalarda ... böbrek fonksiyonlarının dikkatle izlenmesi önerilir' derecesiz; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "K156-8: 'aşmamalı' ile verilen tek değer 'Kronik bozukluklarda günde 20 mg’lık dozun üzerine çıkılmamalıdır' (kronik koşulu) → 20. Ancak postoperatif ağrıda 'önerilen doz, 5 gün süreyle günde 40 mg' ve akut gutta 2 gün 40 mg; 20 bu kısa süreli endikasyonların altında kalıyor (UÇ, okuyucu-2.md)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 s.3 ve §4.6 s.12 'Gebeliğin üçüncü trimestrinde TİLCOTİL kullanımı kontrendikedir' → en ağır trimester CI (K133); §4.6 'gebe kadınlara verilirken tedbirli olunmalıdır' (WARN) ilk iki trimester için, ayrım burada."
+  },
+  {
+    "field": "hypersensitivity[1]",
+    "rule_no": 0,
+    "note": "§4.3 'Salisilat veya diğer non-steroidal antiinflamatuvar (NSAİ) ilaçların astım, rinit veya ürtiker gibi semptomları oluşturduğu bilinen hastalarda' çapraz duyarlılık maddesi; NSAİİ emsalleriyle (naproksen, ibuprofen) aynı biçimde etken/sınıf adı yazıldı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "NSAİ ilaçlar: §4.4 s.3 'kaçınılmalıdır' ve §4.5 s.9 'diğer NSAİ ilaçlar ve asetilsalisilik asit ile eş zamanlı kullanımı önerilmemektedir' ikisi de WARN; sınıf ve COX-2 üyesi ayrı (K141-12)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'asetilsalisilik asit' (§4.5 s.9, WARN), 'salisilat' (§4.4 s.5 'salisilat gibi antitrombositik ilaçlar'), 'aspirin' (§4.4 s.6 'Aspirin ile bir NSAİ ilacın eş zamanlı kullanılması ciddi gastrointestinal etki riskini artırır'), başlık 'Asetilsalisilat ve salisilatlar'; tek partner. §4.5 s.9 'protein bağlanma oranı azalır. Bu etkileşimin klinik önemi bilinmemektedir' K142-14 istisnası değil."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "SSRI ve antitrombositik ilaçlar ayrıca §4.5 s.9 'gastrointestinal kanama riskinde artış olmaktadır' (WARN, aynı eylem)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Varfarin §4.4 s.5 sınıf örneği (K140-3). §4.5 s.11 'Önerilen dozlarda eş zamanlı varfarin ve fenprokumon ve düşük moleküler ağırlıklı heparin ile klinik olarak anlamlı bir etkileşim saptanmamıştır. Bununla birlikte ... eş zamanlı antikoagülan kullanan hastalar da dikkatli izlenmelidir' → sınıf WARN; fenprokumon ve DMAH 'anlamlı etkileşim saptanmamıştır' ile geçtiği için ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "§4.4 s.6 'Tiyazid ya da kıvrım diüretikleri ... tedavilerine cevapları bozulabilir' (WARN); 'Tiyazid' eş adı §4.5 'tiyazidler' satırında (K156-6)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "Takrolimus yalnız §4.5 s.10 başlığında ('Siklosporin ve Takrolimus') geçiyor; başlık altı cümlenin eylemi ('dikkatli olunmalıdır') başlıktaki her iki ada uygulandı (K155-2)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Kinolon: 'konvülsiyon gelişiminde risk artışı olabilmektedir' eylemsiz advers olay riski → WARN (K156-5). Başlık 'Kinolonlar'."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Potasyum tutucu diüretikler: 'eş zamanlı uygulanmamalıdır' koşulsuz → CONTRAINDICATED. 'Genel olarak tüm NSAİ ilaçlarda olduğu gibi' sınıf karşılaştırmasıdır, yasağı daraltan koşul ('genellikle') sayılmadı (K157-1)."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "Probenesid: 'plazma konsantrasyonunu artırabilir. Ancak bu gözlemin klinik önemi saptanmamıştır' → 'klinik önem taşımaz' değil, eylemsiz PK → WARN (K140-6; 'klinik önemi bilinmemektedir' emsali)."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "Oral antidiyabetikler: glibornürid, glibenklamid, tolbutamid 'klinik etkileri ... değişmemiştir' → ayrı partner yazılmadı; sınıf 'dikkatli izlenmelidir' → WARN."
+  },
+  {
+    "field": "interactions[26]",
+    "rule_no": 0,
+    "note": "Alkol eylemsiz advers etki ('gastrik mukoza hasarı daha fazla olur') → WARN (K156-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: santral etkili alfa agonisti, kalsiyum kanal blokörü, atenolol, dijital/digoksin, antasid, simetidin, altın, penisilamin (etkileşim yok/anlamlı değil). §4.4 s.7 'diüretik ve ADE inhibitörü kullananlar' ve s.8-9 'diüretik, kortikosteroid ve nefrotoksik etki gösterdiği bilinen ilaçlarla birlikte kullanıldığında' risk/hasta grubu listeleri (K141-10, K156-2). §4.2/§4.4 'düşük doz salisilat ya da gastrointestinal riski artıran diğer ilaçlar kullanan hastalar için koruyucu ilaçlarla (örn. mizoprostol ya da proton pompa inhibitörleri) kombine tedavi düşünülmelidir' yaşlı/ülser öyküsü hasta grubu (K156-2). 'Diüretikler ve antihipertansifler' başlığı eylemsiz sınıf başlığı, ayrı partner yazılmadı; altındaki adlar kendi cümleleriyle."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "ALT/AST 'normal düzeyin üst sınırının yaklaşık üç katı' sıklık bilgisi, eylem eşiği değil; plazma albümin 'belirgin düşme' sayısız. Lab yazılmadı."
+  }
+]

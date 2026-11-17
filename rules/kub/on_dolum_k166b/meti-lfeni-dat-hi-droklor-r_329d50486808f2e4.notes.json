@@ -1,0 +1,67 @@
+[
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAOİ: §4.3 s.6 'Non-selektif, geri dönüşsüz monoamin oksidaz inhibitörleriyle (MAOİ) yapılan tedavi sırasında ve bu inhibitörlerin kesilmesini takiben en az 14 günlük bir süre boyunca' kontrendike (zaman penceresi yasağı uzatıyor, K157-1) ve §4.5 s.16 'kullanılmamalıdır' → CONTRAINDICATED. Eş adlar (virgüllü §4.3 yazımı, 'MAOİ') tek partner; adı ve alıntıyı tek başına destekleyen §4.5 cümlesi (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 6,
+    "note": "PK cümlesi: 'adı geçen ilaçlar için doz ayarlaması yapmak ve ... izlemek gerekli olabilir' doz ayarı ana yönerge → DOSE_LIMIT (K155-1); sınıflar ve örnek adları ayrı partner (K140-3, K142-13). 'trisiklikler' eş adı 'trisiklik antidepresanlar' (s.16 dopamin agonistleri örneği, WARN) nota, ağır eylem kaldı (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'diğer ilaçlarla (özellikle terapötik aralığı dar olan ilaçlar) birlikte kullanırken dikkatli olunması önerilmektedir' → sınıf 'terapötik aralığı dar olan ilaçlar' WARN; 'diğer ilaçlar' genel ifade, partner değil."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Alkol eylemle geçiyor ('alkolden uzak durmaları önerilmektedir') → WARN (K156-1). In vitro %10 üzeri alkolde salım artışı gerekçe."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Serotonerjik ürünler: §4.4 s.12 ve §4.5 s.16 'birlikte kullanılması gerekliyse ... fark edilmesi önemlidir', 'şüpheli serotonin sendromu durumunda ... sonlandırılmalıdır' koşullu → WARN."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Halojenli anestezikler: 'Ameliyat planlanıyorsa, ameliyat günü metilfenidat kullanılmamalıdır' zamanla (ameliyat günü) nitelenmiş yasak → WARN (K156-4) seçildi; anestezik yalnız ameliyatta verildiğinden eşzamanlı kullanım fiilen yasak da okunabilir (UÇ, okuyucu-2.md)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "Klonidin/santral alfa-2 agonistleri: 'ani ölüm dahil ciddi advers olaylar bildirilmiştir' eylemsiz advers olay → WARN (K156-5). Eş yazım 'santral etkili alfa-2-agonistleri' nota (K156-6)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Dopaminerjik ilaçlar cümlesi 'dikkatli olunması önerilmektedir' → WARN; ardından gelen fiilsiz açıklama cümlesindeki dopamin agonistleri, DOPA, dopamin antagonistleri aynı eylemi alır (K156-7). 'antipsikotikler' iki cümlede, tek partner."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'Sitokrom P450 indükleyicileri veya inhibitörlerinin ... anlamlı herhangi bir etkiye sahip olması beklenmemektedir' (K142-14); §4.4 s.9 'kan basıncını arttıran eş zamanlı ilaç kullanımı gibi' ek risk faktörü listesi (K141-10; sınıf §4.5'ten zaten WARN)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 s.4 maksimum günlük doz çocuk/adolesan 54 mg, yetişkin (18-65 yaş) 72 mg, 'Bu dozların üstüne çıkılmamalıdır' → en yüksek erişkin değer 72 (K156-8)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.5 'böbrek yetmezliği olan hastalarda çalışılmamıştır', 'deneyim mevcut değildir', '... çok küçük bir etki yaratması beklenir. Doz ayarlaması gerekebilir' derecesiz; bant yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.17 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve 'Tedaviyi ertelemenin ... klinik karara varılmadığı sürece metilfenidat kullanımı gebelikte tavsiye edilmez' → WARN."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş; ruhsat yenileme 25.03.2010 kullanılmadı → null."
+  }
+]

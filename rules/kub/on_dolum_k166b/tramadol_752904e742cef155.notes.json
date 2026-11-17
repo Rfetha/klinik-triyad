@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek ve/veya karaciğer yetmezliği olan hastalarda tramadolün eliminasyonu gecikir. Bu hastalarda hekim ... doz aralığının uzatılmasını düşünebilir' derecesiz ve sayısız; bant yazılmadı (§5 kapsam dışı). Geriyatrik '75 yaşa kadar ... doz ayarlaması gerekli değildir' yaş koşulu, bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'tramadolün günlük dozu 400 mg’ı (160 damla) aşmamalıdır' açık maksimum (K156-8); 'Özel klinik durumlar dışında (tümör ağrısı ve şiddetli postoperatif ağrı)' istisna koşulu."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.8 'gebe kadınlarda kullanılmamalıdır' koşulsuz → CONTRAINDICATED; 'güvenliliği ile ilgili çok az bilgi' gerekçe."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAO inhibitörü: §4.3 s.3 'MAO inhibitörü alan veya son 14 gün içinde MAO inhibitörü almış olan hastalarda' kontrendike (zaman penceresi yasağı uzatıyor, K157-1) ve §4.5 s.6 'CONTRAMAL, MAO inhibitörleri ile kombine edilmemelidir' aynı CI; tek partner, ilk geçen ad (K156-6), §4.5 yazımı 'MAO inhibitörleri' nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.3 'Alkol, hipnotikler, analjezikler, opioidler veya psikotropik madde içeren ilaçlarla oluşan akut intoksikasyonlarda' hasta durumu (zehirlenme), çift değil; §4.4 s.4 'aynı zamanda merkezi sinir sistemini baskılayan ilaçlar kullanılıyorsa ... dikkatli uygulanmalıdır' hasta koşulu listesi içinde (K156-2), §4.5 'santral sinir sistemini deprese edici diğer tıbbi ürünler' satırı yazıldı; §4.4 'nöbet eşiğini düşüren başka ilaçlar kullanan hastalarda nöbet riskini artırır' eylemsiz risk faktörü (K141-10), §4.5 satırı yazıldı; simetidin 'klinik anlamı olan etkileşimlere yol açmasının zor olduğunu' (K140-6 istisnası); §4.5 petidin cümlesi MAOİ-petidin örneği, tramadol çifti değil."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Konvülsiyon cümlesi eylemsiz ('potansiyelini artırır') → WARN. Eş adlar: 'SSRİ', 'SNRİ' kısaltmaları ve s.7 serotonin sendromu cümlesindeki 'selektif serotonin geri-alım inhibitörleri (SSRİ) serotonin norepinefrin geri-alım inhibitörleri (SNRİ) gibi serotonerjik ilaçlarla, MAO inhibitörleri ..., trisiklik antidepresanlar ve mirtazapin' aynı partnerler, aynı WARN (K156-6)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Diğer serotonerjik tıbbi ürünlerle ... dikkatli bir şekilde izlenmesi önerilir' → WARN; §4.5 s.7 'serotonerjik ilaçlarla ... serotonin sendromuna neden olabilir' eş ad, nota (K156-6)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "'CYP3A4’ü inhibe ettiği bilinen ketokonazol ve eritromisin gibi diğer aktif maddeler ... inhibe edebilirler. Bu tip etkileşimlerin klinik önemi araştırılmamıştır' eylemsiz PK → WARN (K140-6; 'araştırılmamıştır' PK değişikliğini bildiren cümlenin ardından geldiği için K142-14 dışlaması uygulanmadı). Sınıf adı ('CYP3A4’ü inhibe ettiği bilinen ... diğer aktif maddeler') metinde bitişik geçmediği için sınıf satırı yazılmadı; yalnız örnekler."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 12,
+    "note": "Benzodiazepinler / yatıştırıcı ilaçlar: §4.5 s.8 'Eş zamanlı kullanım dozu ve süresi sınırlı olmalıdır' ana yönerge doz sınırlaması → DOSE_LIMIT (K155-1; midazolam onaylı 'opioidler' DOSE_LIMIT emsali). §4.4 s.6 'yalnızca alternatif tedavi seçenekleri olmayan hastalar için uygundur ... etkili olan en düşük doz kullanılmalı' aynı yönde; §4.4 'sedatifler' eş adı nota (K156-6). 'ilgili ilaçlar' partner yazılmadı (adsız)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab eşiği yok. 'Bu tıbbi ürün sukroz içermektedir' yardımcı madde; yazılmadı."
+  }
+]

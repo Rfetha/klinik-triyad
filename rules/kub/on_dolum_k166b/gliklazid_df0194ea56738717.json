@@ -1,0 +1,392 @@
+{
+ "active_ingredient": "gliklazid",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 120,
+ "indication": [
+  "insülinden bağımsız (tip 2) diyabet"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "gliklazid",
+  "sulfonilüreler",
+  "sulfonamidler"
+ ],
+ "interactions": [
+  {
+   "partner": "Mikonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Fenilbutazon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "antidiyabetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "insülin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "akarboz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "metformin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tiyazolidindionlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "dipeptidil peptidaz-4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "GLP-1 reseptör agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "beta-blokörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "anjiyotensin dönüştürücü enzim inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kaptopril",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "enalapril",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "histamin H2-reseptör antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "MAOIler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sülfonamidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "steroid olmayan antiinflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Danazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Klorpromazin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Glukokortikoidler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "tetrakosaktrin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Ritodrin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "salbutamol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "terbutalin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Beta-2 agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Florokinolonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Antikoagülanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.3, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Mikonazol (sistemik kullanım, oromukozal jel): Hipoglisemik etkiyi artırarak, komaya kadar gidebilen hipoglisemik semptomlara neden olabilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Fenilbutazon (sistemik kullanım): Sülfonilürelerin hipoglisemik etkisini artırır (plazma proteinlerine bağlanmasını değiştirir ve/veya eliminasyonu azaltır). Farklı bir antiinflamatuvar kullanılması önerilir aksi takdirde hastanın uyarılması ve kendi kendine takibin öneminin vurgulanması gereklidir. Gerekli görülürse, antiinflamatuvarlarla tedavi sırasında ve tedavi kesilmesi sonrasında doz ayarlaması yapılır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Alkol ve alkol içeren ilaç alımından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıdaki ilaçlarla birlikte kullanım sırasında kan şekerini düşürme etkisinin şiddetlenmesi ve dolayısıyla bazı durumlarda hipoglisemi mümkündür: diğer antidiyabetikler (insülin, akarboz, metformin, tiyazolidindionlar, dipeptidil peptidaz-4 inhibitörleri, GLP-1 reseptör agonistleri), beta-blokörler, flukonazol, anjiyotensin dönüştürücü enzim inhibitörleri (kaptopril, enalapril), histamin H2-reseptör antagonistleri, MAOIler, sülfonamidler, klaritromisin ve steroid olmayan antiinflamatuvar ilaçlar."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Danazol: Danazolün diyabetojenik etkisi bulunmaktadır. Eğer bu ilacın kullanımı kaçınılmazsa, hasta kendi kendine idrar ve kan şekerini takip etmesinin önemi konusunda uyarılmalıdır. Danazol kullanımı sırasında ve tedaviden sonra antidiyabetik dozunun ayarlanması gerekebilir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Klorpromazin (nöroleptik): yüksek dozlarda (> 100 mg/gün klorpromazin) kan şekeri düzeyini artırır (İnsülin salımının azalmasına neden olur). Hasta uyarılmalı ve kan şekerini kendi kendine takip etmesinin önemi vurgulanmalıdır. Nöroleptik ajan kullanımı sırasında ve tedaviden sonra antidiyabetik dozunun ayarlanması gerekebilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Glukokortikoidler (sistemik kullanım ve lokal kullanım: intra-artiküler, kutanöz ve rektal preparatlar ve tetrakosaktrin): Olası ketoz ile birlikte kan şekerinde artışa neden olur (glukokortikoidlere bağlı olarak karbonhidratlara toleransta azalma olmaktadır). Hasta, özellikle de tedavinin başında uyarılmalı ve kan şekerini kendi kendine takip etmesinin önemi vurgulanmalıdır. Glukokortikoid kullanımı sırasında ve tedaviden sonra antidiyabetik dozunun ayarlanması gerekebilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Glukokortikoidler (sistemik kullanım ve lokal kullanım: intra-artiküler, kutanöz ve rektal preparatlar ve tetrakosaktrin): Olası ketoz ile birlikte kan şekerinde artışa neden olur (glukokortikoidlere bağlı olarak karbonhidratlara toleransta azalma olmaktadır). Hasta, özellikle de tedavinin başında uyarılmalı ve kan şekerini kendi kendine takip etmesinin önemi vurgulanmalıdır. Glukokortikoid kullanımı sırasında ve tedaviden sonra antidiyabetik dozunun ayarlanması gerekebilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ritodrin, salbutamol, terbutalin: (I.V kullanım) Beta-2 agonistlerine bağlı olarak kan şeker düzeyi artar. Kan glukoz takibinin önemi vurgulanır. Eğer gerekli ise insülin tedavisine geçilir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ritodrin, salbutamol, terbutalin: (I.V kullanım) Beta-2 agonistlerine bağlı olarak kan şeker düzeyi artar. Kan glukoz takibinin önemi vurgulanır. Eğer gerekli ise insülin tedavisine geçilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ritodrin, salbutamol, terbutalin: (I.V kullanım) Beta-2 agonistlerine bağlı olarak kan şeker düzeyi artar. Kan glukoz takibinin önemi vurgulanır. Eğer gerekli ise insülin tedavisine geçilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ritodrin, salbutamol, terbutalin: (I.V kullanım) Beta-2 agonistlerine bağlı olarak kan şeker düzeyi artar. Kan glukoz takibinin önemi vurgulanır. Eğer gerekli ise insülin tedavisine geçilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Florokinolonlar MEDLAZİD ve florokinolonların birlikte kullanıldığı durumlarda, hasta disglisemi riskine karşı uyarılmalı ve kan şekeri takibinin önemi vurgulanmalıdır."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antikoagülanlar (varfarin). Birlikte kullanım sırasında sülfonilüreler antikoagülasyonun güçlenmesine sebep olabilir. Antikoagülan dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antikoagülanlar (varfarin). Birlikte kullanım sırasında sülfonilüreler antikoagülasyonun güçlenmesine sebep olabilir. Antikoagülan dozunun ayarlanması gerekli olabilir."
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Şiddetli böbrek veya şiddetli karaciğer yetmezliği (bu durumlarda insülin tedavisi önerilir),"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif ve orta şiddetli böbrek yetmezliği olan hastalara, normal böbrek işlevi olan hastalarda kullanılan tedavi rejimi dikkatli takip ile uygulanmalıdır."
+  },
+  "measure": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Şiddetli böbrek veya şiddetli karaciğer yetmezliği (bu durumlarda insülin tedavisi önerilir),"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen en yüksek günlük doz 120 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Yetişkinlerde, diyet, fiziksel egzersiz ve kilo vermenin tek başına kan şekeri kontrolünü sağlamada yetersiz kaldığı durumlarda, insülinden bağımsız (tip 2) diyabet tedavisinde."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Önleyici tedbir olarak hamilelik süresince gliklazid kullanımından kaçınılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Gliklazid, diğer sulfonilüreler, sulfonamidler ve yardımcı maddelerinden herhangi birine (Bölüm 6.1’de listelenmiştir) karşı aşırı duyarlılığı olanlarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Gliklazid, diğer sulfonilüreler, sulfonamidler ve yardımcı maddelerinden herhangi birine (Bölüm 6.1’de listelenmiştir) karşı aşırı duyarlılığı olanlarda,"
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Gliklazid, diğer sulfonilüreler, sulfonamidler ve yardımcı maddelerinden herhangi birine (Bölüm 6.1’de listelenmiştir) karşı aşırı duyarlılığı olanlarda,"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "Tablo 'Ağır < 30 → Üç günde bir kez 5 mg' ve 'Orta 30 - 49 → İki günde bir kez 5 mg': doz günlük mg değil (gün aşırı), DOSE_LIMIT yazılmadı, WARN (§4 bands kuralı; hesap yok). <10 kontrendike ile örtüşmesin diye ağır bant [10,30) (K141-11). Tablo '< 10 Kontrendikedir' satırı 'Son dönem böbrek yetmezliği ve diyalizdeki hastalarda'; §4.3 aynı eşiği koşulsuz 'Ağır böbrek yetmezliği (kreatinin klerensi 10 ml/dak'nın altında)' diye veriyor, CI bandın alıntısı §4.3."
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "'Hafif 50 - 79 → Günde bir kez 5 mg' normal doz ile aynı; açık 'doz ayarı gerekmez' yok, bant yazılmadı (K155-3). Sözel 'Orta-ağır şiddette böbrek yetmezliği olan hastalarda dozun ayarlanması önerilir' (s.1) sayısal bantlarla kapsanıyor."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Önerilen günlük doz 5 mg; kronik ürtikerde standart doza yanıtsızlıkta '20 mg’a kadar (4 katına kadar) artırılabilir' erişkin üst sınırı alındı (K156-8, K157-3 emsali). Endikasyon koşulu: kronik ürtiker."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 sınırlayıcı hüküm yok (kategori B, zarar bildirilmemiş); null (K140-8). Emzirme 'önerilmez' kapsam dışı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'diğer santral sinir sistemi depresanları'; alıntı s.3-s.4'e taşan cümlenin s.3 kısmı, eylem s.4 'uyanıklıkta ve performansın bozulmasında ilave düşüşlere neden olabilir' → WARN. Alkol §4.4 ve §4.5'te; tek satır (§4.4 'dikkatli olunması önerilir')."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Teofilin ve ritonavir çalışmaları rasemat setirizinle; eylem cümlesi yok, PK değişikliği → WARN (K140-6). Ritonavir dağılımındaki azalma aynı satırda."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: psödoefedrin, simetidin, ketokonazol, eritromisin, antipirin, azitromisin, glipizid, diazepam ('klinikte anlamlı advers etkileşimlerin ... olmadığı'); CYP3A4 indükleyicileri (çalışma yok); oral kontraseptifler (etkinlik azalması beklenmez); deri alerji testleri ilaç değil."
+  }
+]

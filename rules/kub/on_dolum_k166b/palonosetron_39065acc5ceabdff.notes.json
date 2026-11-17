@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek fonksiyon bozukluğu olan hastalarda doz ayarlaması gerekmez' derecesiz -> bant yazılmadı (§5 kapsam dışı). 'Hemodiyalize devam eden son safha böbrek hastaları için herhangi bir veri yoktur' diyalize bağlı ayrı koşul, bant yazılmadı. measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Erişkinde kemoterapi öncesi tek intravenöz bolus (250 mikrogram flakon; §4.2'de erişkin doz sayısı yazılı değil), günlük doz değil. 'maksimum toplam doz 1500 mikrogramı geçmemelidir' yalnız çocuklar (20 mikrogram/kg). null."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'diğer serotonerjik ilaçlar [SSRI ve SNRI dahil] ... serotonin sendromu ... hastanın uygun şekilde gözlenmesi önerilir' -> WARN; §4.5 s.4 'Serotonerjik ilaçlar (SSRI ve SNRI gibi)' eş ad (K156-6). Alt sınıflar ayrı partner (K142-13), uzun adlarıyla (SSRI/SNRI kısaltmaları eş ad)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.3 'anti-aritmik ajanları ya da QT uzamasına ya da elektrolit anormalliklerine neden olan diğer tıbbi ürünleri alan hastaları' QT hasta grubu listesi içinde (K156-2). §4.5: metoklopramid ('önemli bir farmakokinetik etkileşim görülmemiştir'), CYP2D6 indükleyicileri/inhibitörleri ('hiçbir önemli etki görülmemiştir'), kortikosteroidler, analjezikler, antiemetik, antispazmodikler, antikolinerjikler ('güvenli olarak uygulanabilir'), kemoterapötik ajanlar (preklinik, inhibe etmemiştir)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Doktor tarafından gerekli görülmediği sürece ... kullanılmamalıdır', 'tedbirli olunmalıdır', 'Gerekli olmadıkça kullanılmamalıdır' -> WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'Etkin madde' diyor -> etken adı (K140-1)."
+  }
+]

@@ -1,0 +1,409 @@
+{
+  "active_ingredient": "bosentan",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Primer (idiyopatik ve kalıtsal) pulmoner arteriyel hipertansiyon",
+    "Belirgin intersitisyel pulmoner hastalığın eşlik etmediği, sklerodermaya bağlı pulmoner arteriyel hipertansiyon",
+    "Ameliyat edilemeyen konjenital sistemik-pulmoner şanta bağlı gelişen pulmoner arteriyel hipertansiyon ile Eisenmenger fizyolojisi",
+    "dijital ülseri olan sistemik skleroz hastalarında yeni dijital ülser sayısının azaltılması"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 3,
+      "upper": 5,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 5,
+      "upper": 8,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 8,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": 5,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    },
+    {
+      "lower": 5,
+      "upper": 8,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    },
+    {
+      "lower": 8,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "bosentan"
+  ],
+  "interactions": [
+    {
+      "partner": "Siklosporin A",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "glibenklamid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "safra tuzu atım pompası inhibitörleri olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "bu izoenzimler ile metabolize olan ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "CYP2C9 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "güçlü bir CYP3A4 inhibitörü",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "CYP3A4 indükleyiciler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Lopinavir+ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "ritonavir-destekleyici proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Nevirapin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "hormonal kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "noretisteron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "etinil estradiol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "oral antikoagülan ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "simvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "sildenafil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "tadalafil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "source": "KÜB §4.5, s.7",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "- Egzersiz kapasitesi ve semptomlarının düzeltilmesi için fonksiyonel kapasitesi NYHA II, III veya IV olan; - Primer (idiyopatik ve kalıtsal) pulmoner arteriyel hipertansiyon, - Belirgin intersitisyel pulmoner hastalığın eşlik etmediği, sklerodermaya bağlı pulmoner arteriyel hipertansiyon, - Ameliyat edilemeyen konjenital sistemik-pulmoner şanta bağlı gelişen pulmoner arteriyel hipertansiyon ile Eisenmenger fizyolojisi. - DİAMOND ayrıca dijital ülseri olan sistemik skleroz hastalarında yeni dijital ülser sayısının azaltılmasında endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "DİAMOND gebelik döneminde kontrendikedir (Bkz. Bölüm 4.3)"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bosentan ya da ürünün içeriğindeki maddelerinden herhangi birisine karşı aşırı hassasiyet"
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "ALT/AST seviyeleri Tedavi ve gözlem tavsiyeleri Sonuç ikinci bir başka karaciğer testi ile doğrulanmalıdır; doğrulanması halinde, DİAMOND tedavisine azaltılmış dozda devam edilmesi veya DİAMOND uygulamasının durdurulmasına bireysel bazda karar verilmelidir (Bkz. Bölüm 4.2). En az iki haftada bir aminotransferaz seviyelerinin ölçülmesine devam edilmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde tedaviye devam edilmesi ya da aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine yeniden başlaması değerlendirilmelidir. Sonuç ikinci bir karaciğer testi ile doğrulanmalıdır, doğrulanması halinde tedavi durdurulmalı ve en az iki haftada bir aminotransferaz seviyeleri ölçülmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine devam edilip edilmeyeceği değerlendirilmelidir. Tedavi durdurulmalıdır ve yeniden DİAMOND tedavisine başlanması düşünülmemelidir. > 8 x ULN >3 ve ≤ 5 x ULN > 5 ve ≤ 8 x ULN"
+    },
+    "lab[1]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "ALT/AST seviyeleri Tedavi ve gözlem tavsiyeleri Sonuç ikinci bir başka karaciğer testi ile doğrulanmalıdır; doğrulanması halinde, DİAMOND tedavisine azaltılmış dozda devam edilmesi veya DİAMOND uygulamasının durdurulmasına bireysel bazda karar verilmelidir (Bkz. Bölüm 4.2). En az iki haftada bir aminotransferaz seviyelerinin ölçülmesine devam edilmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde tedaviye devam edilmesi ya da aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine yeniden başlaması değerlendirilmelidir. Sonuç ikinci bir karaciğer testi ile doğrulanmalıdır, doğrulanması halinde tedavi durdurulmalı ve en az iki haftada bir aminotransferaz seviyeleri ölçülmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine devam edilip edilmeyeceği değerlendirilmelidir. Tedavi durdurulmalıdır ve yeniden DİAMOND tedavisine başlanması düşünülmemelidir. > 8 x ULN >3 ve ≤ 5 x ULN > 5 ve ≤ 8 x ULN"
+    },
+    "lab[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "ALT/AST seviyeleri Tedavi ve gözlem tavsiyeleri Sonuç ikinci bir başka karaciğer testi ile doğrulanmalıdır; doğrulanması halinde, DİAMOND tedavisine azaltılmış dozda devam edilmesi veya DİAMOND uygulamasının durdurulmasına bireysel bazda karar verilmelidir (Bkz. Bölüm 4.2). En az iki haftada bir aminotransferaz seviyelerinin ölçülmesine devam edilmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde tedaviye devam edilmesi ya da aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine yeniden başlaması değerlendirilmelidir. Sonuç ikinci bir karaciğer testi ile doğrulanmalıdır, doğrulanması halinde tedavi durdurulmalı ve en az iki haftada bir aminotransferaz seviyeleri ölçülmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine devam edilip edilmeyeceği değerlendirilmelidir. Tedavi durdurulmalıdır ve yeniden DİAMOND tedavisine başlanması düşünülmemelidir. > 8 x ULN >3 ve ≤ 5 x ULN > 5 ve ≤ 8 x ULN"
+    },
+    "lab[3]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "ALT/AST seviyeleri Tedavi ve gözlem tavsiyeleri Sonuç ikinci bir başka karaciğer testi ile doğrulanmalıdır; doğrulanması halinde, DİAMOND tedavisine azaltılmış dozda devam edilmesi veya DİAMOND uygulamasının durdurulmasına bireysel bazda karar verilmelidir (Bkz. Bölüm 4.2). En az iki haftada bir aminotransferaz seviyelerinin ölçülmesine devam edilmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde tedaviye devam edilmesi ya da aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine yeniden başlaması değerlendirilmelidir. Sonuç ikinci bir karaciğer testi ile doğrulanmalıdır, doğrulanması halinde tedavi durdurulmalı ve en az iki haftada bir aminotransferaz seviyeleri ölçülmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine devam edilip edilmeyeceği değerlendirilmelidir. Tedavi durdurulmalıdır ve yeniden DİAMOND tedavisine başlanması düşünülmemelidir. > 8 x ULN >3 ve ≤ 5 x ULN > 5 ve ≤ 8 x ULN"
+    },
+    "lab[4]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "ALT/AST seviyeleri Tedavi ve gözlem tavsiyeleri Sonuç ikinci bir başka karaciğer testi ile doğrulanmalıdır; doğrulanması halinde, DİAMOND tedavisine azaltılmış dozda devam edilmesi veya DİAMOND uygulamasının durdurulmasına bireysel bazda karar verilmelidir (Bkz. Bölüm 4.2). En az iki haftada bir aminotransferaz seviyelerinin ölçülmesine devam edilmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde tedaviye devam edilmesi ya da aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine yeniden başlaması değerlendirilmelidir. Sonuç ikinci bir karaciğer testi ile doğrulanmalıdır, doğrulanması halinde tedavi durdurulmalı ve en az iki haftada bir aminotransferaz seviyeleri ölçülmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine devam edilip edilmeyeceği değerlendirilmelidir. Tedavi durdurulmalıdır ve yeniden DİAMOND tedavisine başlanması düşünülmemelidir. > 8 x ULN >3 ve ≤ 5 x ULN > 5 ve ≤ 8 x ULN"
+    },
+    "lab[5]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "ALT/AST seviyeleri Tedavi ve gözlem tavsiyeleri Sonuç ikinci bir başka karaciğer testi ile doğrulanmalıdır; doğrulanması halinde, DİAMOND tedavisine azaltılmış dozda devam edilmesi veya DİAMOND uygulamasının durdurulmasına bireysel bazda karar verilmelidir (Bkz. Bölüm 4.2). En az iki haftada bir aminotransferaz seviyelerinin ölçülmesine devam edilmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde tedaviye devam edilmesi ya da aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine yeniden başlaması değerlendirilmelidir. Sonuç ikinci bir karaciğer testi ile doğrulanmalıdır, doğrulanması halinde tedavi durdurulmalı ve en az iki haftada bir aminotransferaz seviyeleri ölçülmelidir. Aminotransferaz seviyelerinin tedavi öncesi değerlere geri dönmesi halinde aşağıda açıklanan şartlar doğrultusunda DİAMOND tedavisine devam edilip edilmeyeceği değerlendirilmelidir. Tedavi durdurulmalıdır ve yeniden DİAMOND tedavisine başlanması düşünülmemelidir. > 8 x ULN >3 ve ≤ 5 x ULN > 5 ve ≤ 8 x ULN"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Siklosporin A ile birlikte kullanım (Bkz. Bölüm 4.5)"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "kombinasyon kullanılmamalıdır (Bkz. Bölüm 4.4)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Karaciğer fonksiyon bozukluğu riski aynı zamanda bosentanın, rifampisin, glibenklamid ve siklosporin A gibi safra tuzu atım pompası inhibitörleri olan ilaçlarla birlikte alınması durumunda da artabilir ancak bu konudaki veriler sınırlıdır"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "DİAMOND’ın glibenklamid, flukonazol ve rifampisin ile birlikte kullanımı tavsiye edilmez."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "DİAMOND’ın glibenklamid, flukonazol ve rifampisin ile birlikte kullanımı tavsiye edilmez."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bosentan, sitokrom P450 (CYP) izoenzimleri CYP2C9 ve CYP3A4'ü indükler. Ayrıca in vitro veriler CYP2C19'un indüklendiğini gösterir. Buna göre DİAMOND ile birlikte kullanıldığında, bu izoenzimler ile metabolize olan ilaçların plazma konsantrasyonları düşecektir. Bu izoenzimler ile metabolize olan tıbbi ürünlerin etkililiğinin değişme olasılığı göz önünde bulundurulmalıdır. Bu ürünlerin dozajı, birlikte DİAMOND tedavisine başlanması, dozunun değişmesi veya kesilmesinden sonra ayarlanmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "CYP2C9 inhibitörlerinin bosentan konsantrasyonu üzerinde herhangi bir çalışması mevcut değildir. Kombinasyon dikkatle kullanılmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Aynı nedenden ötürü, güçlü bir CYP3A4 inhibitörünün (ketokonazol, itrakonazol ya da ritonavir gibi) ve CYP2C9 inhibitörünün (vorikonazol gibi) DİAMOND ile birlikte kullanımı tavsiye edilmemektedir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Aynı nedenden ötürü, güçlü bir CYP3A4 inhibitörünün (ketokonazol, itrakonazol ya da ritonavir gibi) ve CYP2C9 inhibitörünün (vorikonazol gibi) DİAMOND ile birlikte kullanımı tavsiye edilmemektedir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Aynı nedenden ötürü, güçlü bir CYP3A4 inhibitörünün (ketokonazol, itrakonazol ya da ritonavir gibi) ve CYP2C9 inhibitörünün (vorikonazol gibi) DİAMOND ile birlikte kullanımı tavsiye edilmemektedir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Aynı nedenden ötürü, güçlü bir CYP3A4 inhibitörünün (ketokonazol, itrakonazol ya da ritonavir gibi) ve CYP2C9 inhibitörünün (vorikonazol gibi) DİAMOND ile birlikte kullanımı tavsiye edilmemektedir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Aynı nedenden ötürü, güçlü bir CYP3A4 inhibitörünün (ketokonazol, itrakonazol ya da ritonavir gibi) ve CYP2C9 inhibitörünün (vorikonazol gibi) DİAMOND ile birlikte kullanımı tavsiye edilmemektedir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "DİAMOND ile birlikte kullanım, Takrolimus ve sirolimusun plazma konsantrasyonunda azalmaya sebep olabilir. Bu nedenle bu ilaçların birlikte kullanımı önerilmez."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "DİAMOND ile birlikte kullanım, Takrolimus ve sirolimusun plazma konsantrasyonunda azalmaya sebep olabilir. Bu nedenle bu ilaçların birlikte kullanımı önerilmez."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer CYP3A4 indükleyicilere (karbamazepin, fenobarbital, fenitoin, St. John's Wort) ait veri yoktur ama beraber kullanılmaları durumunda bosentana sistemik maruz kalmada azalmaya sebep olması beklenir. Klinik olarak anlamlı bir etki azalması göz ardı edilemez."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer CYP3A4 indükleyicilere (karbamazepin, fenobarbital, fenitoin, St. John's Wort) ait veri yoktur ama beraber kullanılmaları durumunda bosentana sistemik maruz kalmada azalmaya sebep olması beklenir. Klinik olarak anlamlı bir etki azalması göz ardı edilemez."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer CYP3A4 indükleyicilere (karbamazepin, fenobarbital, fenitoin, St. John's Wort) ait veri yoktur ama beraber kullanılmaları durumunda bosentana sistemik maruz kalmada azalmaya sebep olması beklenir. Klinik olarak anlamlı bir etki azalması göz ardı edilemez."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer CYP3A4 indükleyicilere (karbamazepin, fenobarbital, fenitoin, St. John's Wort) ait veri yoktur ama beraber kullanılmaları durumunda bosentana sistemik maruz kalmada azalmaya sebep olması beklenir. Klinik olarak anlamlı bir etki azalması göz ardı edilemez."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lopinavir+ritonavir kombinasyonunun veya diğer ritonavir+destekleyici proteaz inhibitörlerinin birlikte kullanımı sırasında hastaların DİAMOND'a karşı toleransı izlenmelidir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "HIV tedavisinin uygun bir şekilde izlenmesi tavsiye edilmektedir. Diğer ritonavir-destekleyici proteaz inhibitörleri ile de benzer etkilerin görülmesi beklenir"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Nevirapinin bilinen hepatotoksisitesi olduğundan bosentanın karaciğer toksisitesi ile birlikte karaciğerde birikeceği düşünülmektedir, bu nedenle bu kombinasyon önerilmez."
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "DİAMOND ile tedavi süresi boyunca hormonal kontraseptifler tek korunma yöntemi olamaz."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "7 gün boyunca günde 2 kez 125 mg bosentanın, 1 mg noretisteron ve 35 mikrogram etinil estradiolün tek dozu ile birlikte verilmesi, noretisteron ve etinil estradiolün EAA değerlerini sırasıyla %14 ve %31 düşürmüştür."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "7 gün boyunca günde 2 kez 125 mg bosentanın, 1 mg noretisteron ve 35 mikrogram etinil estradiolün tek dozu ile birlikte verilmesi, noretisteron ve etinil estradiolün EAA değerlerini sırasıyla %14 ve %31 düşürmüştür."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Bosentan tedavisine başlandığında varfarin ya da benzer oral antikoagülan ajanlar için herhangi bir doz ayarlamasına gerek yoktur ancak özellikle bosentan tedavisine başlama ve üst titrasyon dönemlerinde yoğunlaştırılmış INR kontrolü tavsiye edilmektedir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Bosentan tedavisine başlandığında varfarin ya da benzer oral antikoagülan ajanlar için herhangi bir doz ayarlamasına gerek yoktur ancak özellikle bosentan tedavisine başlama ve üst titrasyon dönemlerinde yoğunlaştırılmış INR kontrolü tavsiye edilmektedir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "5 gün boyunca günde iki kez 125 mg bosentan ile birlikte alımı simvastatin plazma konsantrasyonlarını (CYP3A4 substratı) ve onun aktif ß-hidroksi asit metabolitini sırasıyla %34 ve %46 oranında azaltmıştır. Bosentan plazma konsantrasyonları simvastatin ile birlikte kullanımdan etkilenmemiştir. Kolesterol seviyelerinin izlenmesi ve buna göre doz ayarlaması yapılması göz önünde tutulmalıdır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Sağlıklı deneklerde 6 gün boyunca günde 2 kez 125 mg bosentan (kararlı durum) ile günde 3 kez 80 mg sildenafil (kararlı durum) uygulandığında, sildenafil EAA'da %63 azalma ve bosentan EAA' da %50 artış olmuştur. Birlikte kullanımda dikkatli olunması önerilir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Bosentan (günde iki kez 125 mg), çoklu doz birlikte kullanımının ardından tadalafil (günde bir kez 40 mg) sistemik maruziyetini %42’ye ve Cmaks’ı %27’ye kadar azaltmıştır."
+    }
+  }
+}

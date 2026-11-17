@@ -1,0 +1,114 @@
+{
+  "active_ingredient": "setirizin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 15,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 15,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 60,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 5
+    }
+  ],
+  "normal_max_mg_per_day": 10,
+  "indication": [
+    "Alerjik rinitin nazal ve oküler semptomları",
+    "ürtikerin semptomları"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "setirizin",
+    "hidroksizin",
+    "piperazin türevleri"
+  ],
+  "interactions": [
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "santral sinir sistemi depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "bands[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "eGFR’nin (beklenen glomeruler filtrasyon hızı) 15 mL/dak’nın altında olduğu son dönem böbrek yetmezliğindeki hastalarda,"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ağır derecede azalmış renal fonksiyon 15 - < 30 diyaliz gerektirmeyen İki günde bir, bir kez 5 mg"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Orta derecede azalmış renal fonksiyon 30 – <60 Günde bir kez 5 mg"
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Beklenen Glomeruler Filtrasyon Hızı (eGFR) (mL/dak)"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "12 yaş üstü adölesan ve erişkinlerde: Günde bir kez 10 mg (günde bir kez 10 mL şurup (günde bir kez 2 tam kaşık))."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Alerjik rinitin nazal ve oküler semptomlarının tedavisinde ve ürtikerin semptomlarının tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "Gebe kadınlara ancak mutlak gerekli olduğunda uygulamalı ve verilirken tedbirli olunmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "ALLERSET®’in etkin maddesine veya yardımcı maddelerden herhangi birine, hidroksizine veya piperazin türevlerinden herhangi birine karşı aşırı duyarlılık öyküsü olan hastalarda,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "ALLERSET®’in etkin maddesine veya yardımcı maddelerden herhangi birine, hidroksizine veya piperazin türevlerinden herhangi birine karşı aşırı duyarlılık öyküsü olan hastalarda,"
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "ALLERSET®’in etkin maddesine veya yardımcı maddelerden herhangi birine, hidroksizine veya piperazin türevlerinden herhangi birine karşı aşırı duyarlılık öyküsü olan hastalarda,"
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Setirizin, terapötik dozlarda, alkol (kandaki 0,5 g/L’ lık bir alkol düzeyi için) ile klinik olarak anlamlı bir etkileşim göstermemiştir, ancak alkolle birlikte alındığında dikkatli olunması önerilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Setirizin alkolün (kandaki 0,5 g/L’lık bir alkol düzeyi için) etkilerini potansiyelize etmez, ancak duyarlı hastalarda, setirizinin alkol veya diğer santral sinir sistemi depresanları ile eşzamanlı kullanımı, uyanıklıkta azalmaya ve performans bozukluğuna yol açabilir."
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "active_ingredient": "deksametazon",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 80,
+  "indication": [
+    "kortikosteroidlerle tedaviye cevap veren enflamatuar, romatizmal ve alerjik vakalar",
+    "Alerjik hastalıklar",
+    "Romatizmal hastalıklar",
+    "Endokrin bozukluklar",
+    "Dermatolojik hastalıklar",
+    "Kollagen hastalıkları",
+    "Solunum sistemi hastalıkları",
+    "Oftalmik hastalıklar",
+    "Hematolojik bozukluklar",
+    "Neoplastik hastalıklar",
+    "Ödeme yol açan hastalıklar",
+    "Gastrointestinal sistem hastalıkları",
+    "Beyin ödemi",
+    "İntralezyonel tatbik gerektiren durumlar",
+    "Diğer hastalıklar: Nörolojik veya miyokarda ait semptomlara yol açan trichinosis, menenjit tüberküloz, periarteritis nodosa, Chauffard-Still sendromu"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "deksametazon"
+  ],
+  "interactions": [
+    {
+      "partner": "Canlı aşı",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "inaktif bakteri ve virüs aşıları",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "rifabutin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "efedrin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "karbamzepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenilbutazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "primidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "aminoglutetimid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Antikolinesterazlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Hipoglisemik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "insülin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "anti-hipertansifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "kardiyak glikozitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "asetazolamit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "kıvrım diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "tiazid diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "karbenoksolon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Kumarin antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "salisilatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "source": "KÜB §4.5, s.7",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Genellikle 4-20 mg'lık dozlarda verilirse de günde 80 mg hiçbir zaman aşılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "DEKSAMET, kortikosteroidlerle tedaviye cevap veren enflamatuar, romatizmal ve alerjik vakalarda kullanılır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "Ancak DEKSAMET gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Müstahzarın etkin maddesine karşı aşırı hassasiyeti olduğu bilinen şahıslarda,"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Canlı aşı uygulaması kontrendikedir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yine bu dozlardaki kortikosteroid kullanımı ile inaktif bakteri ve virüs aşılarının uygulanmasından sonra beklenen serum antikor cevabı oluşmayabilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin, rifabutin, efedrin, karbamzepin, fenilbutazon, fenobarbital, fenitoin, primidon ve aminoglutetimid; kortikosteroidlerin metabolizmasını geliştirir ve terapötik etkileri azalabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Antikolinesterazların etkileri, miyastenya gravisteki kortikosteroidler ile antagonize olur."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hipoglisemik ajanlar (insülin de dâhil olmak üzere), anti-hipertansifler, kardiyak glikozitler ve diüretiklerin istenen etkileri kortikosteroidlerle antagonize olur ve asetazolamit, kıvrım diüretikler, tiazid diüretikler ve karbenoksolonun hipokalemik etkileri artar."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Kumarin antikoagülanların etkisi, eş zamanlı kortikosteroid tedavisi ile artabilir ve spontane kanamadan kaçınmak için INR veya protrombin zamanının yakından izlenmesi gerekebilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Hipoprotrombinemi olan hastalarda salisilatlarla etkileşim olabilir."
+    }
+  }
+}

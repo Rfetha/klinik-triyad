@@ -1,0 +1,49 @@
+{
+  "active_ingredient": "simetikon",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Aşırı doygunluk hissi gibi gaza bağlı gastrointestinal şikayetlerin giderilmesinde, örn: meteorizm",
+    "Karın bölgesindeki radyolojik tetkiklerin örn: röntgen, ultrason ve gastroduodenoskopinin ön hazırlığında",
+    "Ameliyat sonrası gaz artışında"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "simetikon"
+  ],
+  "interactions": [
+    {
+      "partner": "levotiroksin içeren ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "source": "KÜB §4.5, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Aşırı doygunluk hissi gibi gaza bağlı gastrointestinal şikayetlerin giderilmesinde, örn: meteorizm,"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 3,
+      "quote": "METSİKON’un insanlarda yapılmış kontrollü çalışmalarının yetersiz olması nedeniyle hamilelerde yarar/zarar oranı değerlendirildikten sonra kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Etkin maddeye ve yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "METSİKON levotiroksin içeren ilaçlar ile birlikte kullanıldığında her iki ilaç uygulaması arasında en az 4 saat olması önerilir."
+    }
+  }
+}

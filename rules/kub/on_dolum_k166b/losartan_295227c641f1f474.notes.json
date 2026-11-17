@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "§4.4 s.3 'özellikle kalp yetmezliği olan ve kreatinin klirensi 30-50 mL/dak olan hastalar yakından takip edilmelidir': 'yakından takip' → WARN (K164 rivastigmin emsali), 'özellikle' daraltıcı (K157-1). 'kalp yetmezliği olan VE CrCl 30-50' birleşik koşul mu iki ayrı grup mu belirsiz; hiperkalemi izlem önerisi, doz kademesi değil. 30-50 → [30,51). UÇ (okuyucu-3.md)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek fonksiyon bozukluğu olan hastalarda ve hemodiyaliz hastalarında başlangıç dozunda ayarlama gerekmez' derecesiz; NO_ISSUE bandı yazılmadı (§5 kapsam dışı). §4.3 'aliskiren ... böbrek yetmezliği (GFR<60 mL/dak/1,73 m2)' etkileşim koşulu, bant değil (valsartan emsali)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık 'maksimum' yok; başlangıç 50 mg, 'günde 100 mg’a yükseltilmesiyle' / '100 mg’a çıkarılabilir' üst değer (K157-3 emsali; üç endikasyonda da 100 mg). Karaciğer bozukluğu öyküsünde 'daha düşük doz düşünülmelidir', 75 yaş üstü ve hacim azalmasında 25 mg başlangıç nota."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelikte' kontrendike; §4.6 s.7 'gebelik döneminde kullanılmamalıdır' koşulsuz; §4.4 s.5 'Gebelik saptandığı anda losartan tedavisi derhal bırakılmalı' (K156-11). Çelişki yok."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "§4.3 s.3 'aliskiren içeren ilaçlar ile beraber kullanımı diyabetes mellitus veya böbrek yetmezliği (GFR<60 mL/dak/1,73 m2) olan hastalarda kontrendikedir' hasta koşullu yasak → WARN (K156-4; valsartan/irbesartan/kandesartan emsali); §4.4 'önerilmez' alıntılandı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'Diyabetik nefropatisi bulunan hastalarda ADE-inhibitörleri ve anjiyotensin II reseptör blokerleri birlikte kullanılmamalıdır' hasta koşullu → WARN (K156-4). Eş ad 'ADE inhibitörleri' (s.5 ilk cümle), eylem cümlesindeki yazım alındı (K157-2). §4.5 s.6 lityum + ADE inhibitörleri cümlesi lityum kanıtı."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 'Kalp yetmezliği' paragrafında ama cümle genel kombinasyon hükmü ('dikkatli kullanılmalıdır') → WARN; K156-2 okumasıyla düşürülebilir."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Flukonazol (aktif metabolit −%50) ve rifampisin (−%40): 'Bu etkinin klinik önemi bilinmemektedir' — 'klinik önemi yok' değil; eylemsiz PK → WARN (K140-6). Fluvastatin 'fark saptanmamıştır' yazılmadı."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "§4.4 s.3-s.4 'Potasyum tutucu diüretikler, potasyum takviyeleri, potasyumlu tuz muadillerinin veya serum potasyum değerini arttırabilecek diğer ilaçların (örn. trimetoprim içeren ürünler) ... önerilmez' aynı WARN; eş adlar ('potasyumlu tuz muadilleri', 'serum potasyum değerini arttırabilecek diğer ilaçlar') §4.5 tek sayfa alıntısındaki adlarla birleşti (K156-6). Örnekler ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "NSAİİ: 'özellikle yaşlılara dikkatle uygulanmalıdır' → WARN; parantez içi alt sınıflar ve asetilsalisilik asit ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: greyfurt suyu (gıda, K35); fluvastatin (fark yok); §4.2 diüretik/hidroklorotiyazid, kalsiyum kanal blokörleri, alfa/beta blokörler, insülin, sülfonilüreler vb. 'birlikte uygulanabilir/kullanılabilir' izin cümleleri; §4.2 'yüksek doz diüretiklerle tedavi edilenler ... 25 mg başlangıç dozu' ve §4.4 'Aşırı diüretik tedavisi ... hacim azlığı' hasta durumu (K140-4, K156-2); 'Anjiyotensin II antagonistleri veya diüretiklerin NSAİİ’ler ile' üçlü risk; §4.4 bağırsak anjiyoödemi ARB sınıf etkisi (eş zamanlı kullanım değil)."
+  }
+]

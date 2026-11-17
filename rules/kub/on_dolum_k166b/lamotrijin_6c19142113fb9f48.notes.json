@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.10 'böbrek yetmezliği olan hastalara verilirken dikkatli olunmalıdır' ve §4.4 s.15 'böbrek yetmezliği olan hastalar tedavi edilirken dikkatli olunmalıdır' derecesiz; 'Son aşamada böbrek yetmezliği ... azaltılmış idame dozları ... etkili olabilir' sayı vermiyor. Bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkinde 'maksimum' ile verilen tek günlük değer bipolar + valproat rejimindeki 'maksimum günlük doz 200 mg' (s.7); indükleyicilerle 400 mg/gün hedef, 'Bazı hastalar ... 500 mg/gün / 700 mg/gün’e ihtiyaç duyarlar' (s.2-3). Doz eşlik eden ilaca ve endikasyona göre değişiyor; null bırakıldı. UÇ (okuyucu-3.md)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 6,
+    "note": "'uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)' ve §4.5 s.16 'Bu ilaçlar için özel dozlama kılavuzu Bölüm 4.2'de verilmiştir': §4.2 rejimleri doz değişikliğidir (valproat eklenince yarıya, kesilince 'iki katına çıkarılmalıdır'); doz ayarı ana yönerge sayılıp DOSE_LIMIT (K155-1). Aynı okuma: indükleyici AEİ'ler, rifampisin, lopinavir/ritonavir, atazanavir/ritonavir. UÇ olarak da işaretlendi."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Sınıf + 'örneağin' ile adı geçen etkenler ayrı partner (K140-3). Metindeki 'feonbarbiton' yazım hatası; doğrusu 'fenobarbiton' aynı alıntıda var (K158). Karbamazepin ayrıca 'karbamazepin dozunun azaltılması ile ortadan kalkar' (s.17) cümlesinde; tek satır, ağır eylem DOSE_LIMIT (K141-12)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Okskarbazepin: PK değişmedi ('metabolizmasını değiştirmemiştir'), standart rejim; karbamazepine benzer SSS advers etkisi bildirildi → WARN (K156-5)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Risperidon: PK etkisi klinik olarak anlamlı değil, ama somnolans 12/14 vs 1/20 → advers olay artışı WARN (K156-5). Alıntı s.19'a taşan cümlenin s.18 kısmı; devamı s.19 '20 hastanın 1’inde somnolans'."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Hormonal kontraseptifler §4.5 'idame dozunun arttırılması ya da azaltılması gerekecektir' → DOSE_LIMIT (K155-1). §4.4 s.15 kontraseptif etkinliğinde azalma uyarısı (WARN) aynı partnere, ağır satır kaldı. Tablo 6 'Etinilöstradiol/levonorgestrel kombinasyonu' ile §4.4 'Etinil östradiol/levonorgestrel' eş ad (K156-6); levonorgestrel PK'sındaki azalma ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "'Diğer oral kontraseptifler' hormonal kontraseptifler satırına dahil (eş ad); HRT ayrı partner, 'etkileyebilirler' → WARN."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "OCT2: in vitro temelli ama açık fiil 'dikkatli olunmalıdır' → WARN; sınıf ve 'gibi' ile geçen etkenler ayrı partner (K164, K140-3)."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "§4.4 kardiyak ileti paragrafı (yapısal kalp hastalığı bağlamı) içinde ama cümle genel eşzamanlı kullanım hükmü; WARN yazıldı. K156-2 okumasıyla düşürülebilir."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Aynı etkeni içeren başka preparat; 'doktora danışmadan verilmemelidir' koşullu → WARN (K156-4)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: Tablo 6 'çok az etkisi olan veya bir etkisi olmayan' sütunu (aripiprazol, bupropiyon, felbamat, gabapentin, lakozamid, levetirasetam, lityum, olanzapin, parasetamol, perampanel, pregabalin, zonisamid; okskarbazepin ve topiramat yukarıda kendi gerekçeleriyle) 's.16 Bu gibi ilaçların birlikte uygulanmasının bir klinik etkisinin olması genellikle beklenmez' (K142-14); aynı cümlenin devamı 'özellikle epilepsisi ... duyarlı olan hastalarda dikkatli olunmalıdır' UÇ (okuyucu-3.md). In vitro amitriptilin, bupropiyon, klonazepam, haloperidol, lorazepam, klozapin, fluoksetin, fenelzin, sertralin, trazodon, CYP2D6 (fiilsiz, K146 D19). Lityum, bupropiyon, felbamat, gabapentin (lamotrijin PK'sı), levetirasetam, pregabalin, zonisamid, lakosamid, perampanel ('klinik açıdan önemli olmadığı') etkisiz. 'Beraberinde valproat kullanımı' döküntü risk faktörü listesi (K141-10). 'enzim indükleyicileri ile kombinasyondan alınan cevaplar ... daha az' eylemsiz. 'Lamotrijin ile farmakokinetik etkileşimi henüz bilinmeyen AEİ’lar' yalnız §4.2 doz önerisi."
+  }
+]

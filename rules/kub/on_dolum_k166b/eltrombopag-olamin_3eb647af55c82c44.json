@@ -1,0 +1,318 @@
+{
+  "active_ingredient": "eltrombopag",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 100,
+  "indication": [
+    "diğer tedavilere dirençli kronik immün trombositopenik purpura (ITP) olan yetişkin hastaların tedavisi",
+    "tanıdan itibaren 6 ay veya daha uzun süren ve diğer tedavilere dirençli olan kronik immün trombositopenik purpura (ITP) olan 1 yaş ve üstü pediatrik hastaların tedavisi",
+    "kronik hepatit C virüsü (HCV) enfeksiyonu olan ve trombositopeni gelişen yetişkin hastalarda, sadece interferon bazlı tedavinin başlatılmasına ve sürdürülmesine olanak sağlamak için"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "eltrombopag"
+  ],
+  "interactions": [
+    {
+      "partner": "HMG-CoA redüktaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "rosuvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Pravastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "simvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "atorvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "fluvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "lovastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "OATP1B1 ve BCRP substratları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "topotekan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "boseprevir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Polivalan katyonlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "demir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "kalsiyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "magnezyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "alüminyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "selenyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "çinko",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antiasidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "mineral takviyeleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "lopinavir/ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "birden fazla enzimi inhibe eden ya da indükleyen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "fluvoksamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "ITP tedavisinde kullanılan diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    }
+  ],
+  "source": "KÜB §4.5, s.11",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Günde bir kez 100 mg eltrombopag dozu aşılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "TROTRAG, kronik hepatit C virüsü (HCV) enfeksiyonu olan ve trombositopeni gelişen yetişkin hastalarda, sadece interferon bazlı tedavinin başlatılmasına ve sürdürülmesine olanak sağlamak için endikedir"
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "ALT düzeyleri yükselirse (karaciğer fonksiyonu normal hastalarda normalin üst sınırının [x ULN] ≥3 katına çıkarsa veya tedavi öncesinde transaminazlarında yükselmeler olan hastalarda başlangıç değerinin ≥3 katı ya da >5xULN [hangisi daha düşükse]) ve aşağıdaki özellikler söz konusu ise eltrombopag kesilmelidir:"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 14,
+      "quote": "TROTRAG’ın gebelik sırasında kullanımı önerilmemektedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "TROTRAG, eltrombopag veya yardımcı maddelerinden herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "HMG-CoA redüktaz inhibitörleri: Beş gün süreyle günde bir kez 75 mg eltrombopag ile tek doz 10 mg OATP1B1 ve BCRP substratı rosuvastatin’in 39 sağlıklı erişkin deneğe uygulanımı plazma rosuvastatin Cmaks değerini %103 (%90 GA: %82, %126) ve EAA0-∞ değerini %55 (%90 GA: %42, %69) artırmıştır. Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil diğer HMG- CoA redüktaz inhibitörleri ile etkileşimler beklenmektedir. Eltrombopag ile birlikte uygulandığında daha düşük bir statin dozu düşünülmeli ve hasta statinlerin yan etkileri için dikkatli şekilde izlenmelidir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "HMG-CoA redüktaz inhibitörleri: Beş gün süreyle günde bir kez 75 mg eltrombopag ile tek doz 10 mg OATP1B1 ve BCRP substratı rosuvastatin’in 39 sağlıklı erişkin deneğe uygulanımı plazma rosuvastatin Cmaks değerini %103 (%90 GA: %82, %126) ve EAA0-∞ değerini %55 (%90 GA: %42, %69) artırmıştır. Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil diğer HMG- CoA redüktaz inhibitörleri ile etkileşimler beklenmektedir. Eltrombopag ile birlikte uygulandığında daha düşük bir statin dozu düşünülmeli ve hasta statinlerin yan etkileri için dikkatli şekilde izlenmelidir"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "HMG-CoA redüktaz inhibitörleri: Beş gün süreyle günde bir kez 75 mg eltrombopag ile tek doz 10 mg OATP1B1 ve BCRP substratı rosuvastatin’in 39 sağlıklı erişkin deneğe uygulanımı plazma rosuvastatin Cmaks değerini %103 (%90 GA: %82, %126) ve EAA0-∞ değerini %55 (%90 GA: %42, %69) artırmıştır. Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil diğer HMG- CoA redüktaz inhibitörleri ile etkileşimler beklenmektedir. Eltrombopag ile birlikte uygulandığında daha düşük bir statin dozu düşünülmeli ve hasta statinlerin yan etkileri için dikkatli şekilde izlenmelidir"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "HMG-CoA redüktaz inhibitörleri: Beş gün süreyle günde bir kez 75 mg eltrombopag ile tek doz 10 mg OATP1B1 ve BCRP substratı rosuvastatin’in 39 sağlıklı erişkin deneğe uygulanımı plazma rosuvastatin Cmaks değerini %103 (%90 GA: %82, %126) ve EAA0-∞ değerini %55 (%90 GA: %42, %69) artırmıştır. Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil diğer HMG- CoA redüktaz inhibitörleri ile etkileşimler beklenmektedir. Eltrombopag ile birlikte uygulandığında daha düşük bir statin dozu düşünülmeli ve hasta statinlerin yan etkileri için dikkatli şekilde izlenmelidir"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "HMG-CoA redüktaz inhibitörleri: Beş gün süreyle günde bir kez 75 mg eltrombopag ile tek doz 10 mg OATP1B1 ve BCRP substratı rosuvastatin’in 39 sağlıklı erişkin deneğe uygulanımı plazma rosuvastatin Cmaks değerini %103 (%90 GA: %82, %126) ve EAA0-∞ değerini %55 (%90 GA: %42, %69) artırmıştır. Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil diğer HMG- CoA redüktaz inhibitörleri ile etkileşimler beklenmektedir. Eltrombopag ile birlikte uygulandığında daha düşük bir statin dozu düşünülmeli ve hasta statinlerin yan etkileri için dikkatli şekilde izlenmelidir"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "HMG-CoA redüktaz inhibitörleri: Beş gün süreyle günde bir kez 75 mg eltrombopag ile tek doz 10 mg OATP1B1 ve BCRP substratı rosuvastatin’in 39 sağlıklı erişkin deneğe uygulanımı plazma rosuvastatin Cmaks değerini %103 (%90 GA: %82, %126) ve EAA0-∞ değerini %55 (%90 GA: %42, %69) artırmıştır. Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil diğer HMG- CoA redüktaz inhibitörleri ile etkileşimler beklenmektedir. Eltrombopag ile birlikte uygulandığında daha düşük bir statin dozu düşünülmeli ve hasta statinlerin yan etkileri için dikkatli şekilde izlenmelidir"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "HMG-CoA redüktaz inhibitörleri: Beş gün süreyle günde bir kez 75 mg eltrombopag ile tek doz 10 mg OATP1B1 ve BCRP substratı rosuvastatin’in 39 sağlıklı erişkin deneğe uygulanımı plazma rosuvastatin Cmaks değerini %103 (%90 GA: %82, %126) ve EAA0-∞ değerini %55 (%90 GA: %42, %69) artırmıştır. Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil diğer HMG- CoA redüktaz inhibitörleri ile etkileşimler beklenmektedir. Eltrombopag ile birlikte uygulandığında daha düşük bir statin dozu düşünülmeli ve hasta statinlerin yan etkileri için dikkatli şekilde izlenmelidir"
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "OATP1B1 ve BCRP substratları: Eltrombopag ile birlikte OATP1B1 (Örn. metotreksat) ve BCRP (Örn. topotekan ve metotreksat) substratlarının uygulanması sırasında dikkatli olunması gereklidir"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eltrombopag ile birlikte OATP1B1 (Örn. metotreksat) ve BCRP (Örn. topotekan ve metotreksat) substratlarının uygulanması sırasında dikkatli olunması gereklidir"
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eltrombopag ile birlikte OATP1B1 (Örn. metotreksat) ve BCRP (Örn. topotekan ve metotreksat) substratlarının uygulanması sırasında dikkatli olunması gereklidir"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Her 8 saatte bir 800 mg boseprevir ile 200 mg tek doz eltrombopagın birlikte uygulanması plazma boseprevir EAA(0-t)’yı değiştirmemiş, ancak Cmaks’ı %20 artırmış ve Cmin’i %32 azaltmıştır. Cmin’deki azalmanın klinik önemi belirlenmemiştir, HCV’nin baskılanması için artan klinik ve laboratuvar izlemesi önerilmektedir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Eltrombopag, siklosporin ile birlikte uygulandığında trombosit sayısı 2-3 hafta süreyle en az haftada bir kontrol edilmelidir. Trombosit sayısına dayalı olarak eltrombopag dozunun yükseltilmesi gerekebilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Polivalan katyonlar (şelasyon): Eltrombopag demir, kalsiyum, magnezyum, alüminyum, selenyum ve çinko gibi polivalan katyonları ile şelat oluşturur."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Polivalan katyonlar (şelasyon): Eltrombopag demir, kalsiyum, magnezyum, alüminyum, selenyum ve çinko gibi polivalan katyonları ile şelat oluşturur."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Polivalan katyonlar (şelasyon): Eltrombopag demir, kalsiyum, magnezyum, alüminyum, selenyum ve çinko gibi polivalan katyonları ile şelat oluşturur."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Polivalan katyonlar (şelasyon): Eltrombopag demir, kalsiyum, magnezyum, alüminyum, selenyum ve çinko gibi polivalan katyonları ile şelat oluşturur."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Polivalan katyonlar (şelasyon): Eltrombopag demir, kalsiyum, magnezyum, alüminyum, selenyum ve çinko gibi polivalan katyonları ile şelat oluşturur."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Polivalan katyonlar (şelasyon): Eltrombopag demir, kalsiyum, magnezyum, alüminyum, selenyum ve çinko gibi polivalan katyonları ile şelat oluşturur."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Polivalan katyonlar (şelasyon): Eltrombopag demir, kalsiyum, magnezyum, alüminyum, selenyum ve çinko gibi polivalan katyonları ile şelat oluşturur."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Şelasyona bağlı olarak eltrombopag emiliminde anlamlı düşüşün önlenmesi için eltrombopag; antiasidler, süt ürünleri veya mineral takviyeleri gibi polivalan katyonlar içeren diğer ürünlerden en az 2 saat önce veya 4 saat sonra uygulanmalıdır"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Şelasyona bağlı olarak eltrombopag emiliminde anlamlı düşüşün önlenmesi için eltrombopag; antiasidler, süt ürünleri veya mineral takviyeleri gibi polivalan katyonlar içeren diğer ürünlerden en az 2 saat önce veya 4 saat sonra uygulanmalıdır"
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Bu nedenle eltrombopag ve lopinavir/ritonavir birlikte uygulanırsa dikkatli olunmalıdır."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "diğer yandan; birden fazla enzimi inhibe eden ya da indükleyen tıbbi ürünlerin eltrombopag konsantrasyonlarını artırma (Örn. fluvoksamin) ya da azaltma (Örn. rifampisin) potansiyeli vardır."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "diğer yandan; birden fazla enzimi inhibe eden ya da indükleyen tıbbi ürünlerin eltrombopag konsantrasyonlarını artırma (Örn. fluvoksamin) ya da azaltma (Örn. rifampisin) potansiyeli vardır."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "diğer yandan; birden fazla enzimi inhibe eden ya da indükleyen tıbbi ürünlerin eltrombopag konsantrasyonlarını artırma (Örn. fluvoksamin) ya da azaltma (Örn. rifampisin) potansiyeli vardır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Trombosit sayıları eltrombopag ve ITP tedavisinde kullanılan diğer ilaçlar kombine halde kullanıldığında trombosit sayılarının önerilen aralık dışına çıkmasının önlenmesi için izlenmelidir"
+    }
+  }
+}

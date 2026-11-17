@@ -1,0 +1,92 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Şiddetli böbrek fonksiyon bozukluğu olan hastalarda (serum kreatinin> 5 mg/dl), 2,5 mg/dakika infüzyon hızının aşılmaması önerilmektedir': sayısal SCr eşiği, kısıt infüzyon hızı (yalnız i.v.), günlük mg değil → DOSE_LIMIT değil WARN; ondalık ölçü '>5' → lower 5 (K141-9)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 10,
+    "note": "§4.3 'Furosemide yanıt vermeyen anürik böbrek yetmezliği', 'Nefrotoksik veya hepatotoksik ajanlarla zehirlenme sonucu gelişen böbrek yetmezliği', 'Hepatik koma ile ilişkili böbrek yetmezliği' kontrendikasyonları koşullu (etiyoloji/yanıtsızlık), derece/eşik yok; bant yazılmadı. Diyaliz idame dozu 250-1500 mg/gün, kronik böbrek yetmezliğinde başlangıç 40-80 mg/gün (titrasyon) bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'önerilen maksimum günlük furosemid dozu 1500 mg’dır' (erişkin, i.v. ve oral; K156-8)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 ilk madde ikinci cümle 'Sulfonamidlere (örn. sulfonamid antibiyotikler veya sulfonilüreler) alerjik olan hastalar furosemide çapraz duyarlılık gösterebilir' kontrendikasyon fiili taşımıyor (bilgi cümlesi); yazılmadı (UÇ, okuyucu-2.md)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.3 'Şiddetli hipopotasemisi', 'Şiddetli hiponatremisi' sayısal eşik yok; lab yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.10 'beklenen yararın ... dikkatlice değerlendirmesinden sonra ve yalnızca kısa dönemler için kullanılmalıdır' ve 'gebelikte hipertansiyon ve ödemlerin rutin tedavisi için uygun değildir' → WARN (K131)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 'Önerilmeyen birlikte kullanımlar' başlığı kloral hidrat ve aminoglikozid maddelerini kapsar (K155-2); aminoglikozid maddesinin kendi fiili 'bu ilaçlar ancak zorlayıcı tıbbi nedenler varsa furosemid ile birlikte kullanılmalıdır' koşullu → WARN. Aminoglikozidler ayrıca s.9 nefrotoksik ilaçlar örneği (WARN, aynı eylem; K141-12)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Lityum tuzları §4.5 s.8 'lityum düzeylerinin dikkatle izlenmesi önerilmektedir' ve §4.4 s.5 hasta listesi maddesi 'Lityum tuzları ile eşzamanlı kullanımında (lityum seviyeleri takip edilmelidir'; aynı WARN."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 6,
+    "note": "ACE inhibitörü / ARB: 'furosemid uygulamasına geçici olarak ara verilmesi ya da en azından furosemid dozunun üç gün süreyle azaltılması düşünülmelidir' doz azaltımı ana yönerge → DOSE_LIMIT (K155-1). Eş ad 'anjiotensin dönüştürücü enzim inhibitörü (ACE inhibitörü)' önceki cümlede (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Risperidon: §4.4 s.6-7 mortalite artışı ve 'gerekli tedbirler alınmalı'; §4.5 aynı ifade → WARN. 'diğer etkili diüretikler' ayrı partner yazılmadı (risperidon cümlesinin parçası)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "Levotiroksin cümlesi s.8-s.9'a taşıyor; alıntı s.8 kısmı. Eylem s.9 'Tiroid hormonu seviyeleri takip edilmelidir' → WARN."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "NSAİİ: §4.5 s.9 sınıf + 'Asetilsalisilik asit' ayrı partner (K140-3); §4.4 s.6 eş ad 'NSAİİ’ler' ('diüretik etkisini azaltabilir', 'nefrotoksisite riskini arttırabilir') aynı WARN (K156-6). 'Salisilatlar' sınıfı ayrı partner."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "Hipokalemi cümlesindeki 'büyük miktarlarda meyan kökü' bitkisel ürün, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[37]",
+    "rule_no": 0,
+    "note": "Sefalosporinler ayrıca s.9-10 'Belli sefalosporinlerin yüksek dozları ve furosemid ile eş zamanlı tedavi gören hastalarda böbrek fonksiyon bozukluğu gelişebilir' (WARN, aynı)."
+  },
+  {
+    "field": "interactions[40]",
+    "rule_no": 0,
+    "note": "Radyokontrast: belgenin yazımı 'radiokontrast'; 'altındakihastaların' metindeki bitişik yazım alıntıda korunmuştur."
+  },
+  {
+    "field": "interactions[45]",
+    "rule_no": 0,
+    "note": "Fibrik asit türevleri: 'özellikle hipoalbuminemide' koşulu ve 'takip edilmelidir' → WARN."
+  },
+  {
+    "field": "interactions[48]",
+    "rule_no": 0,
+    "note": "Sorbitol §4.4 s.6 'dehidratasyonda artışa neden olabilir' eylemsiz advers etki → WARN (K156-5)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.5 'hipotansiyona neden olabilen başka ilaçlar kullanan hastalarda' risk grubu listesi (K141-10); §4.7 alkol (araç kullanma bölümü, kapsam dışı); §4.4 anafilaksi tedavisindeki epinefrin/metilprednisolon (tedavi önerisi); §4.2 'şırıngada başka ilaçlarla karıştırılmamalıdır' partner adı yok."
+  }
+]

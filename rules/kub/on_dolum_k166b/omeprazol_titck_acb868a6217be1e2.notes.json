@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda doz ayarlaması gerekmez' derecesiz; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "§4.2 'günde 40 mg' (oral tedaviye alternatif) ve Zollinger-Ellison 'Başlangıç için önerilen doz günde 60 mg olup, daha sık ve daha yüksek dozların kullanılması gerekebilir': endikasyona göre farklı, açık maksimum yok; yazılmadı. §4.4 atazanavirle 'omeprazol dozu 20 mg’ı geçmemelidir' etkileşim koşulu. Karaciğer yetmezliğinde 'günlük 10-20 mg doz yeterli olabilir'."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.2 'nelfinavir ile eş zamanlı kullanılmamalıdır' aynı hüküm."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "§4.4 s.2 ve §4.5 s.4 'eş zamanlı kullanılması tavsiye edilmez / önerilmemektedir' (WARN); kaçınılmazsa 'omeprazol dozu 20 mg’ı geçmemelidir' ana yönerge doz üst sınırı → DOSE_LIMIT ağır eylem (K155-1, K141-12). Ritonavir rejimin parçası, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 'CYP2C19 tarafından metabolize edilen tıbbi ürünler' başlığı eş ad; belgede ilk geçen §4.4 ifadesi yazıldı (K156-6). Örnekleri (diazepam, fenitoin, varfarin, diğer K vitamini antagonistleri, silostazol) ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'omeprazol ve klopidogrelin birlikte kullanımından kaçınılmalıdır' aynı hüküm."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 6,
+    "note": "'eğer fenitoin doz ayarlaması yapılmışsa ... ileri doz ayarlaması yapılmalıdır' ana yönerge doz ayarı → DOSE_LIMIT (K155-1, K156-3)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Belgede 'varfarin (R-varfarin)'; partner 'varfarin'."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "'sakinavir/ritonavir' kombinasyonu; yalnız sakinavir düzeyi artışı bildirildiği için partner sakinavir; ritonavir ayrı yazılmadı. Eylemsiz PK → WARN (K140-6)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 6,
+    "note": "'eğer gerekliyse takrolimus dozu ayarlanmalıdır' koşullu doz ayarı → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "'omeprazol uygulamasının geçici olarak bırakılması gerekebilir' yüksek doz koşuluyla nitelenmiş → WARN (K156-4)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 6,
+    "note": "'geçici olarak birlikte kullanıldığında ... doz ayarlaması gerekli değildir' ama 'şiddetli karaciğer bozukluğu olan hastalarda ve uzun dönemli tedavi gerekiyorsa, doz ayarlaması düşünülmelidir' → DOSE_LIMIT (K155-1, iki ifadeden ağır olan). Klaritromisin ve vorikonazol sınıf örnekleri (K140-3)."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Eylemsiz PK (serum düzeyi azalması) → WARN (K140-6); rifampisin sınıf örneği."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.3 hipomagnezemi 'PPI’ları digoksin gibi ilaçlar ya da hipomagnezemiye neden olabilecek ilaçlarla (öm. diüretikler) birlikte alan hastalar' hasta grubu listesi (K156-2); B12 vitamini emilimi (ilaç çifti değil); §4.6 'Doğum kontrol hapları ile omeprazol arasında herhangi bir etkileşim bildirilmemiştir' (K142-14)."
+  }
+]

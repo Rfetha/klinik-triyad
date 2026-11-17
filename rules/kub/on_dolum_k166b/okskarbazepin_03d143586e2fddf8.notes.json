@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 7,
+    "note": "CrCl <30: 'normal başlangıç dozunun yarısı (300 mg / gün) ile başlanmalı ve istenen klinik yanıtı elde etmek için doz yavaşça artırılmalıdır': titrasyon öncesi sınır 300 alındı (K156-8). §4.4 s.7 aynı aralık 'dikkat gösterilmelidir' (WARN) ve §4.2 s.3 yaşlılarda 'dozajın ayarlanması önerilmektedir' daha hafif/aynı; DOSE_LIMIT ağır olan."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Tavsiye edilen maksimum doz' başlığı altında erişkin 'günde 2.400 mg’ a kadar' (K156-8); 'Terapötik etkiler günde 600 mg ve 2.400 mg arasındaki dozlarda'. Çocuk maksimumu mg/kg (46 mg/kg/gün), yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kesinlikle gerekli olmadıkça ... kullanılmamalıdır' koşullu → WARN (K131)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Na '125 mmol/L altında serum sodyum düzeyleri gözlenmiştir' sıklık bildirimi, eylem eşiği değil; MHD < 35 mg/L Özarda kodu yok. lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.8 'hormonal kontraseptiflerle birlikte kullanımı bu kontraseptifleri etkisiz kılabilir' aynı partner."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Bağımsız cümle (izlenmesi gerekir) → WARN. Örnekler 'diüretikler, desmopressin', 'NSAİ ilaçlar (indometazin gibi)' §4.4 s.6 'Düşük sodyum düzeyi ile ilişkili böbrek bozukluğu olan veya ... tedavi gören hastalarda' hasta grubu cümlesinde; ayrı partner yazılmadı (K156-2)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Örnekteki 'feniotin' yazım hatası; fenitoin ayrı satırda DOSE_LIMIT (K158)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 6,
+    "note": "'fenitoin dozunun azaltılması gerekebilir' (s.9) ve 'birlikte uygulanan fenitoinde azaltma gerekebilir' (s.8) → DOSE_LIMIT (K155-1). Güçlü indükleyici listesindeki fenitoin aynı partner."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "CYP3A4/5 zayıf indüksiyonu 'in vitro ve in vivo' → eylemsiz PK WARN (K140-6); sınıf örnekleri siklosporin, takrolimus, karbamazepin (K140-3). s.8 'TRİLEPTAL tedavisinin kesilmesi durumunda, eşlik eden ilaçların dozunun azaltılması gerekebilir' partner adı vermiyor; DOSE_LIMIT'e taşınmadı (UÇ)."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Karbamazepin ayrıca tablo s.9 ve güçlü indükleyici listesinde; tek partner WARN."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "§4.6 s.10 'etinilöstradiol ve levonorgestrel içeren oral doğum kontrol ilaçları' eş yazım; ilk geçen 'etinilestradiol' (K156-6)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Tablo satırı; s.9 'fenobarbital düzeyinde az bir artış (% 15) gözlenir'; güçlü indükleyici listesindeki 'fenobarbiton' eş ad, ilk geçen 'Fenobarbital' (K156-6). Eylemsiz PK → WARN."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Tablo satırı: MHD üzerine %0-18 azalma; eylemsiz PK → WARN (K140-6). Klobazam, felbamat, lamotrijin tablo satırları 'Etkisi yok/Çalışılmamıştır' yazılmadı."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 6,
+    "note": "'dikkatli bir doz ayarlaması ve/veya plazma seviyesi takibi göz önünde bulundurulabilir' koşullu doz ayarı → DOSE_LIMIT (K155-1). Lamotrijin ayrıca 'advers olaylar ... riskinde artış'. §4.2 s.1 'birlikte alınan diğer antiepileptik ilacın/ilaçların dozunu azaltmak ... gerekebilir' aynı sınıf."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Eylemsiz, PK bildirmeyen 'teorik olarak mümkündür'; WARN yazıldı (UÇ)."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "Aynı pasajda 'Simetidin, eritromisin, viloksazin, varfarin ve dekstropropoksifenin MHD farmakokinetiği üzerinde etkileri yoktur' ile çelişiyor; %10 artış eylemsiz PK → WARN (UÇ)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: felodipin 'plazma düzeyleri önerilen terapötik aralıkta kalmıştır' (K156-5); verapamil 'klinik açıdan önemli olduğu düşünülmemektedir' (K142-14); simetidin, eritromisin, varfarin, dekstropropoksifen 'etkileri yoktur'; trisiklik antidepresanlar 'klinik açıdan anlamlı etkileşimler gözlenmemiştir'; UDP-glukuronil transferaz substratları in vitro, eylemsiz (D19); §4.2 s.2 ve §4.4 s.8 'Karaciğer enzimini indükleyen ilaçların eşzamanlı kullanımı' MHD izlem durum listesi maddesi (K156-2); §4.6 'valproatı da içeren politerapi' gebelik riski, çift değil."
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda doz ayarlaması gerekebilir: Kreatinin klirensi 10-50 mL/dk ise dozun %50-%100’ü ... <10 mL/dk ise dozun %50’si uygulanır.' Azaltım yüzde olarak, günlük mg yok -> DOSE_LIMIT değil WARN (kılavuz §4). '10-50' -> [10,51), '<10' -> [null,10). Normal böbrek bandı yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok; endikasyona göre farklı: akut gonore 'günde 3 tablet (3 g)' (tek seferlik, probenesidli), şiddetli enfeksiyon '8 saatte bir, günde üç kez ... 500 mg' (hesap gerektirir) -> null (K140-2, P18 kural 9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Gebe kadınlara verilirken tedbirli olunmalıdır.' 'dikkatli' gücünde -> WARN (K131). Kategori B."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Üçü de eylemsiz PK/PD bildirimi -> WARN (K140-6): antiasit ('Bir saat içinde alınan' zaman niteleyicisi partner tanımı), probenesid (atılım inhibisyonu; §4.2 'gerekirse probenesid ile birlikte kullanılabilir' izin), varfarin (protrombin zamanında uzama). Yazılmadı: H2 blokörleri ('etkili değildir'); §4.4 anafilakside epinefrin (tedavi, etkileşim değil); laboratuvar test etkileşimleri."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab koşulu yok."
+  }
+]

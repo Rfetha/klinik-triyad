@@ -1,0 +1,231 @@
+{
+  "active_ingredient": "sunitinib malat",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 60,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 75,
+  "indication": [
+    "imatinib mesilat tedavisine dirençli veya intoleran anrezektabl ve/veya metastatik gastrointestinal stromal tümörler (GİST)",
+    "ilerlemiş ve/veya metastatik renal hücreli karsinom (mRHK)",
+    "metastatik veya lokal ileri evrede olup cerrahi tedavisi mümkün olmayan, somatostatin analogları tedavisi sonu progresyon gelişen iyi differansiye pankreatik nöroendokrin tümörler (pNET)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "sunitinib malat"
+  ],
+  "interactions": [
+    {
+      "partner": "kuvvetli CYP3A4 indükleyici",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "CYP3A4 inhibitörü",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "Ketokonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "deksametazon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antikoagülan",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "asenokumarol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "i.v. bifosfonatlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "anti-diyabetik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Orta-ciddi böbrek yetmezliği olan hastalarda veya hemodiyalize giren son dönem böbrek yetmezliği hastalarına sunitinib verilirken başlangıç doz ayarlaması gerekli değildir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Orta-ciddi böbrek yetmezliği olan hastalarda veya hemodiyalize giren son dönem böbrek yetmezliği hastalarına sunitinib verilirken başlangıç doz ayarlaması gerekli değildir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Günlük dozlar 25 mg'ın altına düşmemeli ve 75 mg'ı geçmemelidir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "SUNİKSA, imatinib mesilat tedavisine dirençli veya intoleran anrezektabl ve/veya metastatik gastrointestinal stromal tümörlerin (GİST) tedavisinde endikedir. Metastatik Renal Hücreli Karsinom (mRHK) SUNİKSA, ilerlemiş ve/veya metastatik renal hücreli karsinom (mRHK) tedavisinde endikedir. Pankreatik Nöroendokrin Tümör (pNET) SUNİKSA, metastatik veya lokal ileri evrede olup cerrahi tedavisi mümkün olmayan, somatostatin analogları tedavisi sonu progresyon gelişen iyi differansiye pankreatik nöroendokrin tümörlerin (pNET) tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "SUNİKSA, potansiyel yararı fetüse olan potansiyel riskinden fazla olmadığı sürece, gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Sunitinib malat veya SUNİKSA kapsülleri bileşenlerinden herhangi birine aşırı duyarlılığı olan hastalarda kontrendikedir (Bkz. Bölüm 6.1)."
+    },
+    "interactions[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Rifampisin gibi kuvvetli CYP3A4 indükleyici ile birlikte SUNİKSA kullanımından sakınılmalıdır. Eğer kullanılması gerekiyorsa, kullanan hastalarda dozun 12,5 mg'lık miktarlarla (GİST ve mRHK için günde 87,5 mg'a kadar veya pNET için günde 62,5 mg’a kadar) artırılması gerekebilir."
+    },
+    "interactions[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Rifampisin gibi kuvvetli CYP3A4 indükleyici ile birlikte SUNİKSA kullanımından sakınılmalıdır. Eğer kullanılması gerekiyorsa, kullanan hastalarda dozun 12,5 mg'lık miktarlarla (GİST ve mRHK için günde 87,5 mg'a kadar veya pNET için günde 62,5 mg’a kadar) artırılması gerekebilir."
+    },
+    "interactions[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ketokonazol gibi CYP3A4 inhibitörü ile birlikte SUNİKSA kullanımından sakınılmalıdır. Eğer birlikte kullanılması mutlaka lazımsa kullanan hastalarda tolerabilite ve/veya klinik yanıta bağlı olarak SUNİKSA dozu 12,5 mg’lık kademelerle GİST ve mRHK için günlük minimum 37,5 mg’a veya pNET için günde 25 mg’a düşürülebilir."
+    },
+    "interactions[3]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ketokonazol gibi CYP3A4 inhibitörü ile birlikte SUNİKSA kullanımından sakınılmalıdır. Eğer birlikte kullanılması mutlaka lazımsa kullanan hastalarda tolerabilite ve/veya klinik yanıta bağlı olarak SUNİKSA dozu 12,5 mg’lık kademelerle GİST ve mRHK için günlük minimum 37,5 mg’a veya pNET için günde 25 mg’a düşürülebilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 sınıfından diğer inhibitörler (örn. itrakonazol, ritonavir, greyfurt suyu, eritromisin, klaritromisin) ile birlikte uygulanması sunitinib konsantrasyonlarını artırabilir. Bu nedenle, inhibitörlerle birlikte uygulamadan kaçınılmalıdır veya CYP3A4 inhibe edici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun GİST ve mRHK için günde minimum 37,5 mg’a ve pNET için 25 mg’a indirilmesi gerekebilir (Bkz. Bölüm 4.2)."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 sınıfından diğer inhibitörler (örn. itrakonazol, ritonavir, greyfurt suyu, eritromisin, klaritromisin) ile birlikte uygulanması sunitinib konsantrasyonlarını artırabilir. Bu nedenle, inhibitörlerle birlikte uygulamadan kaçınılmalıdır veya CYP3A4 inhibe edici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun GİST ve mRHK için günde minimum 37,5 mg’a ve pNET için 25 mg’a indirilmesi gerekebilir (Bkz. Bölüm 4.2)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 sınıfından diğer inhibitörler (örn. itrakonazol, ritonavir, greyfurt suyu, eritromisin, klaritromisin) ile birlikte uygulanması sunitinib konsantrasyonlarını artırabilir. Bu nedenle, inhibitörlerle birlikte uygulamadan kaçınılmalıdır veya CYP3A4 inhibe edici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun GİST ve mRHK için günde minimum 37,5 mg’a ve pNET için 25 mg’a indirilmesi gerekebilir (Bkz. Bölüm 4.2)."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 sınıfından diğer inhibitörler (örn. itrakonazol, ritonavir, greyfurt suyu, eritromisin, klaritromisin) ile birlikte uygulanması sunitinib konsantrasyonlarını artırabilir. Bu nedenle, inhibitörlerle birlikte uygulamadan kaçınılmalıdır veya CYP3A4 inhibe edici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun GİST ve mRHK için günde minimum 37,5 mg’a ve pNET için 25 mg’a indirilmesi gerekebilir (Bkz. Bölüm 4.2)."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 indükleyicileri (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya sarı kantaron olarak da bilinen Hypericum perforatum/St. John’s Wort) ile birlikte uygulanması sunitinib konsantrasyonlarını azaltabilir. Bu nedenle, indükleyicilerle birlikte uygulamasından kaçınılmalıdır veya CYP3A4 indükleyici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun 12,5 mg’lık artışlarla arttırılması gerekebilir"
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 indükleyicileri (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya sarı kantaron olarak da bilinen Hypericum perforatum/St. John’s Wort) ile birlikte uygulanması sunitinib konsantrasyonlarını azaltabilir. Bu nedenle, indükleyicilerle birlikte uygulamasından kaçınılmalıdır veya CYP3A4 indükleyici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun 12,5 mg’lık artışlarla arttırılması gerekebilir"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 indükleyicileri (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya sarı kantaron olarak da bilinen Hypericum perforatum/St. John’s Wort) ile birlikte uygulanması sunitinib konsantrasyonlarını azaltabilir. Bu nedenle, indükleyicilerle birlikte uygulamasından kaçınılmalıdır veya CYP3A4 indükleyici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun 12,5 mg’lık artışlarla arttırılması gerekebilir"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "SUNİKSA’nın potent CYP3A4 indükleyicileri (örn. deksametazon, fenitoin, karbamazepin, rifampisin, fenobarbital veya sarı kantaron olarak da bilinen Hypericum perforatum/St. John’s Wort) ile birlikte uygulanması sunitinib konsantrasyonlarını azaltabilir. Bu nedenle, indükleyicilerle birlikte uygulamasından kaçınılmalıdır veya CYP3A4 indükleyici potansiyeli olmayan veya en az potansiyeli olan alternatif bir eş zamanlı ilaç seçimi düşünülmelidir. Bunun mümkün olmadığı durumlarda, tolere edilebilirlik dikkatli şekilde izlenerek, sunitinib dozunun 12,5 mg’lık artışlarla arttırılması gerekebilir"
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Eş zamanlı olarak antikoagülan (örn.; varfarin, asenokumarol) tedavisi alan hastalar tam kan sayımı (trombositler), koagülan faktörler (PT/INR) ve fiziksel muayene ile periyodik olarak kontrol edilmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Eş zamanlı olarak antikoagülan (örn.; varfarin, asenokumarol) tedavisi alan hastalar tam kan sayımı (trombositler), koagülan faktörler (PT/INR) ve fiziksel muayene ile periyodik olarak kontrol edilmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Eş zamanlı olarak antikoagülan (örn.; varfarin, asenokumarol) tedavisi alan hastalar tam kan sayımı (trombositler), koagülan faktörler (PT/INR) ve fiziksel muayene ile periyodik olarak kontrol edilmelidir."
+    },
+    "interactions[15]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "SUNİKSA ve i.v. bifosfonatlar aynı anda veya ardı ardına kullanıldığında dikkatli olunmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Diyabet hastalarında hipoglisemi riskini en aza indirmek için kullanılan anti-diyabetik ilaçların dozunun ayarlanması gerekliliğini değerlendirmek için kan glukoz seviyesi düzenli olarak kontrol edilmelidir (Bkz. Bölüm 4.8)."
+    }
+  }
+}

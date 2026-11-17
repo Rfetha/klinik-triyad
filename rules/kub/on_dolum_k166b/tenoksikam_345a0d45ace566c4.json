@@ -1,0 +1,345 @@
+{
+  "active_ingredient": "tenoksikam",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 20,
+  "indication": [
+    "osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulgularının tedavisi",
+    "akut gut artriti",
+    "akut kas iskelet sistemi ağrıları",
+    "postoperatif ağrı",
+    "dismenore"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "tenoksikam",
+    "salisilat",
+    "non-steroidal antiinflamatuvar (NSAİ) ilaçlar"
+  ],
+  "interactions": [
+    {
+      "partner": "NSAİ ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "siklooksijenaz-2 (COX-2) selektif inhibitörler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "ülserasyon ya da kanama riskini artırabilecek ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "oral kortikosteroid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "selektif serotonin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "antitrombositik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "kıvrım diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "zidovudin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "mifepriston",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "kinolon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "furosemid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tiyazidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "hidroklorotiyazid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "alfa adrenerjik blokör",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "ARB",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "oral antidiyabetik ilaç",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ciddi böbrek yetmezliği olan hastalarda kullanılmamalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ciddi böbrek yetmezliği olan hastalarda kullanılmamalıdır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Kronik bozukluklarda günde 20 mg’lık dozun üzerine çıkılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "TİLCOTİL, osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulgularının tedavisi ile akut gut artriti, akut kas iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde etkilidir."
+    },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Gebeliğin son 3 ayında TİLCOTİL kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Tenoksikama veya TİLCOTİL’in bileşiminde bulunan yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Salisilat veya diğer non-steroidal antiinflamatuvar (NSAİ) ilaçların astım, rinit veya ürtiker gibi semptomları oluşturduğu bilinen hastalarda,"
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Salisilat veya diğer non-steroidal antiinflamatuvar (NSAİ) ilaçların astım, rinit veya ürtiker gibi semptomları oluşturduğu bilinen hastalarda,"
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Tenoksikamın siklooksijenaz-2 (COX-2) selektif inhibitörler dahil olmak üzere NSAİ ilaçlarla eş zamanlı olarak kullanımından kaçınılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Tenoksikamın siklooksijenaz-2 (COX-2) selektif inhibitörler dahil olmak üzere NSAİ ilaçlarla eş zamanlı olarak kullanımından kaçınılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Oral kortikosteroid, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da salisilat gibi antitrombositik ilaçlar gibi ülserasyon ya da kanama riskini artırabilecek ilaçlar ile eş zamanlı olarak TİLCOTİL kullanan hastalarda dikkatli olunması önerilmektedir"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Oral kortikosteroid, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da salisilat gibi antitrombositik ilaçlar gibi ülserasyon ya da kanama riskini artırabilecek ilaçlar ile eş zamanlı olarak TİLCOTİL kullanan hastalarda dikkatli olunması önerilmektedir"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Oral kortikosteroid, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da salisilat gibi antitrombositik ilaçlar gibi ülserasyon ya da kanama riskini artırabilecek ilaçlar ile eş zamanlı olarak TİLCOTİL kullanan hastalarda dikkatli olunması önerilmektedir"
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Oral kortikosteroid, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da salisilat gibi antitrombositik ilaçlar gibi ülserasyon ya da kanama riskini artırabilecek ilaçlar ile eş zamanlı olarak TİLCOTİL kullanan hastalarda dikkatli olunması önerilmektedir"
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Oral kortikosteroid, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da salisilat gibi antitrombositik ilaçlar gibi ülserasyon ya da kanama riskini artırabilecek ilaçlar ile eş zamanlı olarak TİLCOTİL kullanan hastalarda dikkatli olunması önerilmektedir"
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Oral kortikosteroid, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da salisilat gibi antitrombositik ilaçlar gibi ülserasyon ya da kanama riskini artırabilecek ilaçlar ile eş zamanlı olarak TİLCOTİL kullanan hastalarda dikkatli olunması önerilmektedir"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "TİLCOTİL’in, istenmeyen etkilerdeki risk artışı nedeniyle diğer NSAİ ilaçlar ve asetilsalisilik asit ile eş zamanlı kullanımı önerilmemektedir."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Tiyazid ya da kıvrım diüretikleri kullanan hastalar NSAİ ilaçlar aldıklarında tedavilerine cevapları bozulabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Bu nedenle, TİLCOTİL metotreksat ile eş zamanlı uygulandığında dikkatli olunmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "AİDS tedavisinde kullanılan zidovudin ile NSAİ ilaçların eş zamanlı kullanımında, tedaviye başladıktan bir hafta sonra ağır aneminin eşlik ettiği retikülositler üzerinden artmış eritrosit toksisitesi görülür. NSAİ ilaçlarla tedaviye başladıktan iki hafta sonra kan değerleri takip edilmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "NSAİ ilaçlar, mifepristonun etkisini azaltabileceğinden, mifepriston uygulanmasından sonraki 8-12 gün boyunca TİLCOTİL kullanılmamalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "TİLCOTİL ve lityumun eş zamanlı kullanımında bireyler lityum toksisitesi belirtileri için dikkatle izlenmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Siklosporin ve Takrolimus Nefrotoksisite riskini artırması nedeniyle, siklosporin ile NSAİ ilaçlar eş zamanlı kullanıldığında dikkatli olunmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Siklosporin ve Takrolimus Nefrotoksisite riskini artırması nedeniyle, siklosporin ile NSAİ ilaçlar eş zamanlı kullanıldığında dikkatli olunmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Kinolon kullanan hastalarda konvülsiyon gelişiminde risk artışı olabilmektedir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Genel olarak tüm NSAİ ilaçlarda olduğu gibi, TİLCOTİL potasyum tutucu diüretiklerle eş zamanlı uygulanmamalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Klinik çalışmalarda ve pazarlama sonrası gözlemlerde tenoksikamın bazı hastalarda furosemid ve tiyazidlerin natriüretik etkilerini azaltabileceği görülmüştür."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Klinik çalışmalarda ve pazarlama sonrası gözlemlerde tenoksikamın bazı hastalarda furosemid ve tiyazidlerin natriüretik etkilerini azaltabileceği görülmüştür."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "TİLCOTİL, hidroklorotiyazidin kan basıncını düşürücü etkisini azaltır."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Diğer NSAİ ilaçlarda olduğu gibi, TİLCOTİL de alfa adrenerjik blokör ve ADE inhibitörlerinin ve ARB’nin antihipertansif etkisini azaltabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Diğer NSAİ ilaçlarda olduğu gibi, TİLCOTİL de alfa adrenerjik blokör ve ADE inhibitörlerinin ve ARB’nin antihipertansif etkisini azaltabilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Diğer NSAİ ilaçlarda olduğu gibi, TİLCOTİL de alfa adrenerjik blokör ve ADE inhibitörlerinin ve ARB’nin antihipertansif etkisini azaltabilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Probenesid ve tenoksikamın eş zamanlı tedavisi tenoksikamın plazma konsantrasyonunu artırabilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Bununla birlikte diğer NSAİ ilaçlarla olduğu gibi, eş zamanlı oral antidiyabetik ilaç kullanan hastalar dikkatli izlenmelidir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Alkol, tenoksikam ile beraber alındığında gastrik mukoza hasarı daha fazla olur."
+    }
+  }
+}

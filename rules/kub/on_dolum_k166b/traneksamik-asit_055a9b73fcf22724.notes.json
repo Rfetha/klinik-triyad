@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "§4.2 s.4 tablosu CrCl '75-30', '30-15', '<15' mL/dak (aynı satırlarda SCr mcmol/L ve mg/dL; tek measure CrCl seçildi). Doz mg/kg ve aralık uzatma ('12/24/48 saat arayla 10 mg/kg'); günlük mg yok → DOSE_LIMIT değil WARN. a-b → [a,b+1); ortak uç 30 eşit eylemde düşük işlev bandına: [15,31), [31,76) (K133, K140-7). Tabloda ≥75 'normal' satırı yok. §4.3 şiddetli böbrek yetmezliğinde kontrendike ile çelişki conflicts'ta; bkz. okuyucu-6.md UÇ."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok; 'günde 3-4 kez ... 5-10 mL (500-1000 mg)' hesap gerektirir (K140-2), infüzyon 25-50 mg/kg/gün, endikasyona göre farklı dozlar (travmatik hifema günde 3 kez 1000-1500 mg). null."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "§4.1 s.1-s.2'ye yayılıyor; alıntı s.1 kısmı (sayfa kuralı). s.2 öğeleri (cerrahi, iç hastalıkları, göz, diş, antidot, DİK) aynı bölümün devamı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'özellikle gebeliğin ilk dönemlerinde ... ancak açıkça gerekli ise kullanılmalıdır' ve 'Gebe kadınlara verilirken tedbirli olunmalıdır' → WARN (K131)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Hormonal doğum kontrolü §4.6 s.8 koşulsuz kontrendike → CONTRAINDICATED; §4.4 s.7 'oral kontraseptif' WARN ayrı ad (sınıf/üye, K141-12), çelişki conflicts'ta; bkz. okuyucu-6.md UÇ. §4.5 s.7 'Sigara içen, obez, 35 yaş üstü oral kontraseptif kullanan hastalarda ... dikkatle uygulanmalıdır' hasta grubu listesi (K156-2), ayrı kaynak sayılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 DİK'te 'HERAJİT uygulanmadan önce heparin ile intravazal pıhtılaşma durdurulmalı' ve 'heparin başlanmalıdır' tedavi talimatı (Heparin satırı §4.5'ten WARN); §4.5 'izotonik sodyum klorür ... heparin ile karıştırılabilir' uyumluluk; §6.2 'penisilin içeren solüsyonlar ve kan ile birlikte uygulanmaz' §4.3-4.5 dışında (geçimsizlik); §4.1 streptokinaz/ürokinaz/tPA antidot endikasyonu."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 13,
+    "note": "§4.2 s.3 'Böbrek / karaciğer yetmezliği' başlığı altında yalnız ciddi hepatik yetmezlik dozu var, böbrek hükmü yok; başka bölümde böbrek eşiği yok. Bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Belgede 'maksimum/aşmamalı' yok; erişkin günlük doz endikasyona göre farklı: amebiyazis 1,5 g, trikomoniyazis 0,50 g (istisnai 0,750 g veya 1 g), giardiyazis 750 mg-1 g, spesifik olmayan vajinit 500 mg x2 (hesap), anaerob 1-1,5 g/gün -> null (P18 kural 9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Trimestere göre değişiyor (X 1. trimester, B 2.-3. trimester); en ağır trimester CONTRAINDICATED (K133). Ayrıntı conflicts'ta."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 yalnız sınıf adı 'İmidazol türevlerine' veriyor; etken adı geçmiyor, sınıf yazıldı (sınıf açılmadı, K35)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol: §4.4 s.4 'eş zamanlı kullanımı önerilmemektedir' ve §4.5 'Önerilmeyen kombinasyonlar' başlığı WARN; maddenin kendi cümlesi 'Hastalar alkollü içecek veya alkol içeren tıbbi ürünler tüketmemelidir' koşulsuz yasak ve 'vücuttan tamamen atılana kadar tekrar alınmamalıdır' zaman penceresi -> CONTRAINDICATED (K155-2 madde fiili, K131, K157-1; K156-1 alkol partner). 'alkol içeren tıbbi ürünler' ilaç sınıfı olarak ayrı partner, aynı eylem."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Busulfan ve disülfiram: §4.4 'önerilmemektedir' + §4.5 'Önerilmeyen kombinasyonlar' -> WARN; §4.5 maddeleri yalnız PK (busulfan 2 kat) / risk bildirimi, eylem fiili yok."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "'QT aralığı uzamasına neden olan tıbbi ürünler' maddesinde fiil yok ('vakaları bildirilmiştir'); 'Önerilmeyen kombinasyonlar' başlığının WARN'ı (K155-2)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "Enzim indükleyen antikonvülsanlar, rifampisin: 'metronidazol dozunun ayarlanması gerekebilir' -> DOSE_LIMIT (K155-1). Lityum: 'Kan lityum düzeylerinin sıkı takibi yapılmalı ve gerekirse lityum dozu ayarlanmalıdır' bağımsız ana cümle doz ayarı -> DOSE_LIMIT (K155-1; azaltılan partnerin dozu)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Floroürasil (ve ekstrapolasyonla tegafur ve kapesitabin) 'Dikkate alınması gereken kombinasyonlar' başlığı altında, 'toksisitesinde artış meydana gelebilir' -> WARN; parantez içi adlar ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "INR alt başlığı: 'Antibiyotik alan hastalarda artmış oral antikoagülan aktiviteye ilişkin pek çok vaka bildirilmiştir' eylemsiz etki -> WARN. Aynı paragraftaki florokinolonlar, makrolidler, tetrasiklinler, kotrimoksazol, sefalosporinler metronidazolün partneri değil (başka antibiyotik sınıfları), yazılmadı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Cockayne sendromunda 'karaciğer fonksiyon test değerleri ... önemli derecede yükselirse ... kesilmelidir' sayısal eşik yok; ALT/AST/LDH/TG/glikoz test girişimi lab kuralı değil."
+  }
+]

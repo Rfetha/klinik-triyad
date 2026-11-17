@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Şiddetli böbrek ... yetmezliği' sözel derece -> [null,30) CONTRAINDICATED (K143). Ölçü adı §4.2/§4.3'te yok -> GFR (K146 D20)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 1,
+    "note": "§4.2 'Hafif ve orta şiddetli böbrek yetmezliği ... normal böbrek işlevi olan hastalarda kullanılan tedavi rejimi dikkatli takip ile uygulanmalıdır' -> [30,90). Aynı cümlede doz ayarı yok (NO_ISSUE okuması) + 'dikkatli takip' (WARN); K37 ile WARN (K164 rivastigmin 'yakından takip' emsali)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Önerilen en yüksek günlük doz 120 mg’dır' (K156-8)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kaçınılmalıdır' -> WARN (K133); §4.6 s.6 'oral hipoglisemik ilaçlar uygun olmadığından, insülin tedavisi tercih edilmelidir' de WARN gücünde. §4.3'te gebelik maddesi yok (yalnız laktasyon kontrendike, kapsam dışı)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Mikonazol §4.3 s.3 'Mikonazol ile tedavi' ve §4.5 'Kontrendike kombinasyonlar' -> CONTRAINDICATED; '(sistemik kullanım, oromukozal jel)' yol/form partneri tanımlar (K157-1)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "Fenilbutazon 'Tavsiye edilmeyen kombinasyonlar' başlığı (WARN) + maddede 'Gerekli görülürse ... doz ayarlaması yapılır' bağımsız ana cümle -> DOSE_LIMIT (K155-1, ağır eylem). '(sistemik kullanım)' partneri tanımlar. Maddedeki 'antiinflamatuvarlarla' genel adı fenilbutazona işaret eder, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Alkol 'kaçınılmalıdır' -> WARN (K156-1). 'alkol içeren ilaç' aynı maddede eş partner sayıldı (K156-6), ayrı yazılmadı."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 6,
+    "note": "Danazol, Klorpromazin, Glukokortikoidler/tetrakosaktrin, Antikoagülanlar/varfarin: madde cümlesi 'dozunun ayarlanması gerekebilir/gerekli olabilir' -> DOSE_LIMIT (K155-1); başlık (önerilmeyen / önlem / dikkat) daha hafif. Klorpromazinde 'yüksek dozlarda (> 100 mg/gün klorpromazin)' doz niteleyicisi; '(nöroleptik)'/'Nöroleptik ajan' klorpromazine işaret eder, ayrı sınıf partneri yazılmadı. Antikoagülan maddesinde ayarlanan doz partnerin dozudur."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "'Ritodrin, salbutamol, terbutalin: (I.V kullanım)' başlık 'önlem alınması gereken' -> WARN; 'Beta-2 agonistlerine bağlı olarak' sınıf adı aynı maddede, ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: St John’s Wort (bitkisel, K35); §4.4 hipoglisemi risk etkenleri ('alkol alımı', 'hipoglisemik ajanların bir arada uygulanması', 'yüksek doz kortikosteroid tedavisinin sonlandırılması', 'Diğer bazı ilaçlarla birlikte kullanımı') hasta durumu listesi (K141-10, K156-2); §4.2 'biguanidler, alfa glikozidaz inhibitörleri veya insülin ile birlikte verilebilir' izin. Florokinolonlar §4.4 s.4 'kan şekerinin dikkatle takibi önerilir' ile §4.5 aynı WARN, tek satır. 'diğer antidiyabetikler' -> 'antidiyabetikler'; 'sülfonamidler' hem aşırı duyarlılıkta hem etkileşimde."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal Özarda lab koşulu yok (HbA1c, açlık kan şekeri yalnız izlem)."
+  }
+]

@@ -1,0 +1,270 @@
+{
+  "active_ingredient": "lamotrijin",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "parsiyel nöbetler",
+    "tonik-klonik nöbetleri ve Lennox-Gastaut Sendromu ile ilişkili nöbetleri de içeren generalize nöbetler",
+    "tipik absans nöbetleri",
+    "bipolar bozukluğu olan hastalarda duygudurum ataklarının önlenmesi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "lamotrijin"
+  ],
+  "interactions": [
+    {
+      "partner": "glukuronidasyonu indükleyen veya inhibe eden ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "sitokrom P450 3A4 (CYP3A4) enziminin güçlü veya orta indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "valproat",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "Sitokrom P450 enzimlerini indükleyen bazı AEİ'ler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "fenobarbiton",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "primidon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "okskarbazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "topiramat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "risperidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.18"
+    },
+    {
+      "partner": "hormonal kontraseptifler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "Etinil östradiol/levonorgestrel",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.14"
+    },
+    {
+      "partner": "hormon replasman tedavileri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.15"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.19"
+    },
+    {
+      "partner": "lopinavir/ritonavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "atazanavir/ritonavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "OCT2 substratı olan, renal yolla atılan ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "metformin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "gabapentin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "vareniklin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.20"
+    },
+    {
+      "partner": "sodyum kanalı blokerleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.15"
+    },
+    {
+      "partner": "lamotrijin içeren bir başka preparat",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.15"
+    }
+  ],
+  "source": "KÜB §4.5, s.17",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "PİNRAL epilepsi tedavisinde, parsiyel nöbetlerde ve tonik-klonik nöbetleri ve Lennox- Gastaut Sendromu ile ilişkili nöbetleri de içeren generalize nöbetlerde, ek tedavi veya monoterapi olarak endikedir. Çocuklar (2 - 12 yaş arası) PİNRAL epilepsi tedavisinde, parsiyel nöbetlerde ve tonik-klonik nöbetleri ve Lennox- Gastaut Sendromu ile ilişkili nöbetleri de içeren generalize nöbetlerde, ek-tedavi olarak endikedir. Ek tedavi sırasında epileptik kontrol sağlandıktan sonra beraberinde kullanılan antiepileptik ilaçlar (AEİ’lar) bırakılabilir ve hastalar PİNRAL monoterapisine devam edebilir. PİNRAL tipik absans nöbetlerinin tedavisinde monoterapi olarak endikedir. Çocuklarda hesaplanan günlük doz 2,5 mg’dan az ise lamotrijin kullanılmamalıdır. Bipolar Bozukluk Yetişkinler (18 yaş ve üzeri) PİNRAL, bipolar bozukluğu olan hastalarda, özellikle depresif atakları önleyerek, duygudurum ataklarının önlenmesinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 20,
+      "quote": "PİNRAL gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 12,
+      "quote": "PİNRAL, lamotrijine veya ilacın bileşimindeki diğer maddelerden herhangi birine karşı aşırı duyarlı olduğu bilinen kişilerde kontrendikedir (bkz. Bölüm 6.1)."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Bu nedenle, glukuronidasyonu indükleyen veya inhibe eden ilaçlar, lamotrijinin görünür klirensini etkileyebilir. UGT’leri indüklediği bilinen sitokrom P450 3A4 (CYP3A4) enziminin güçlü veya orta indükleyicileri de lamotrijin metabolizmasını arttırabilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Bu nedenle, glukuronidasyonu indükleyen veya inhibe eden ilaçlar, lamotrijinin görünür klirensini etkileyebilir. UGT’leri indüklediği bilinen sitokrom P450 3A4 (CYP3A4) enziminin güçlü veya orta indükleyicileri de lamotrijin metabolizmasını arttırabilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Lamotrijinin glukuronidasyonunu inhibe eden valproat, lamotrijin metabolizmasını azaltır ve lamotrijinin ortalama yarı ömrünü yaklaşık iki kat artırır. Valproat ile eş zamanlı tedavi gören hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Sitokrom P450 enzimlerini indükleyen bazı AEİ'ler (örneağin, fenitoin, karbamazepin, fenobarbiton ve primidon) ayrıca UGT’leri de indükler ve bu nedenle lamotrijinin metabolizmasını arttırırlar. Fenitoin, karbamazepin, feonbarbiton veya primidon ile eş zamanlı tedavi gören hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Sitokrom P450 enzimlerini indükleyen bazı AEİ'ler (örneağin, fenitoin, karbamazepin, fenobarbiton ve primidon) ayrıca UGT’leri de indükler ve bu nedenle lamotrijinin metabolizmasını arttırırlar. Fenitoin, karbamazepin, feonbarbiton veya primidon ile eş zamanlı tedavi gören hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Sitokrom P450 enzimlerini indükleyen bazı AEİ'ler (örneağin, fenitoin, karbamazepin, fenobarbiton ve primidon) ayrıca UGT’leri de indükler ve bu nedenle lamotrijinin metabolizmasını arttırırlar. Fenitoin, karbamazepin, feonbarbiton veya primidon ile eş zamanlı tedavi gören hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Sitokrom P450 enzimlerini indükleyen bazı AEİ'ler (örneağin, fenitoin, karbamazepin, fenobarbiton ve primidon) ayrıca UGT’leri de indükler ve bu nedenle lamotrijinin metabolizmasını arttırırlar. Fenitoin, karbamazepin, feonbarbiton veya primidon ile eş zamanlı tedavi gören hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Sitokrom P450 enzimlerini indükleyen bazı AEİ'ler (örneağin, fenitoin, karbamazepin, fenobarbiton ve primidon) ayrıca UGT’leri de indükler ve bu nedenle lamotrijinin metabolizmasını arttırırlar. Fenitoin, karbamazepin, feonbarbiton veya primidon ile eş zamanlı tedavi gören hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Karbamazepin almakta olan hastalarda lamotrijin tedavisinin başlangıcını takiben baş dönmesi, ataksi, diplopi, bulanık görme ve bulantı gibi merkezi sinir sistemine ait bulgular kaydedilmiştir. Bu bulgular genellikle, karbamazepin dozunun azaltılması ile ortadan kalkar. Benzer bir etki lamotrijin ve okskarbazepin alan sağlıklı yetişkin gönüllülerdeki bir çalışmada da görülmüştür, fakat doz azaltımı araştırılmamıştır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "Topiramat lamotrijinin plazma konsantrasyonlarında değişime yol açmamıştır. Lamotrijinin uygulanması topiramat konsantrasyonlarında %15 artış ile sonuçlanmıştır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 18,
+      "quote": "2 mg risperidonun lamotrijin ile birlikte uygulanmasını takiben 14 gönüllünün 12’sinde somnolans bildirilmiştir, buna karşın risperidon tek başına"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "Yalnızca hormonal kontraseptiflerin kullanımına dayalı olarak lamotrijin için önerilen doz yükseltme kılavuzlarında ayarlamalar gerekli değildir; fakat çoğu vakada hormonal kontraseptifler başlatılırken ya da kesilirken lamotrijinin idame dozunun arttırılması ya da azaltılması gerekecektir (bkz. Bölüm 4.2)."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 14,
+      "quote": "Etinil östradiol/levonorgestrel (30 mikrogram/150 mikrogram) kombinasyonunun lamotrijinin klerensini yaklaşık iki misli artırarak lamotrijin düzeylerinin azalmasına yol açtığı gösterilmiştir (bkz. Bölüm 4.5). Lamotrijin düzeylerinde azalma, nöbet kontrolündeki kayıpla ilişkilendirilmiştir. Titrasyonu takiben, en yüksek terapötik yanıt için çoğu durumda daha yüksek idame dozları (2 misli kadar) gerekecektir."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 15,
+      "quote": "Diğer oral kontraseptifler ve hormon replasman tedavileri (HRT) çalışılmamıştır, ancak bunlar da lamotrijinin farmakokinetiğini benzer şekilde etkileyebilirler."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 19,
+      "quote": "10 erkek gönüllüdeki bir çalışmada, rifampisin lamotrijinin klerensini artırmış ve glukuronidasyondan sorumlu hepatik enzimlerin indüksiyonuna bağlı olarak lamotrijin yarılanma ömrünü azaltmıştır. Birlikte rifampisin alan hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "yarıya indirmiştir. Lopinavir/ritonavir ile birlikte tedavi gören hastalara da uygun tedavi rejimi uygulanmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Atazanavir/ritonavir ile birlikte tedavi gören hastalarda, uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Lamotrijinin, OCT2 substratı olan, renal yolla atılan ürünlerle (metformin, gabapentin ve vareniklin gibi) birlikte kullanılması, bu tıbbi ürünlerin plazma seviyelerinde artışa neden olabilir. Bunun klinik önemi tam olarak tanımlanmamıştır, ancak bu tıbbi ürünleri birlikte kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Lamotrijinin, OCT2 substratı olan, renal yolla atılan ürünlerle (metformin, gabapentin ve vareniklin gibi) birlikte kullanılması, bu tıbbi ürünlerin plazma seviyelerinde artışa neden olabilir. Bunun klinik önemi tam olarak tanımlanmamıştır, ancak bu tıbbi ürünleri birlikte kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Lamotrijinin, OCT2 substratı olan, renal yolla atılan ürünlerle (metformin, gabapentin ve vareniklin gibi) birlikte kullanılması, bu tıbbi ürünlerin plazma seviyelerinde artışa neden olabilir. Bunun klinik önemi tam olarak tanımlanmamıştır, ancak bu tıbbi ürünleri birlikte kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 20,
+      "quote": "Lamotrijinin, OCT2 substratı olan, renal yolla atılan ürünlerle (metformin, gabapentin ve vareniklin gibi) birlikte kullanılması, bu tıbbi ürünlerin plazma seviyelerinde artışa neden olabilir. Bunun klinik önemi tam olarak tanımlanmamıştır, ancak bu tıbbi ürünleri birlikte kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 15,
+      "quote": "Başka sodyum kanalı blokerlerinin eş zamanlı kullanımı proaritmi riskini daha da artırabilir (bkz. Bölüm 5.1)."
+    },
+    "interactions[22]": {
+      "section": "4.4",
+      "page": 15,
+      "quote": "PİNRAL, lamotrijin içeren bir başka preparatla tedavi edilen hastalara doktora danışmadan verilmemelidir."
+    }
+  }
+}

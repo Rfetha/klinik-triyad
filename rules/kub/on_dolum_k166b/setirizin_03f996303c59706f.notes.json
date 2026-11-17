@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "Tablo '< 15 diyaliz tedavisi gerektiren → Kontrendike' koşullu görünse de §4.3 s.3 'eGFR’nin ... 15 mL/dak’nın altında olduğu son dönem böbrek yetmezliğindeki hastalarda' kontrendikasyonu diyaliz koşulsuz; alıntı §4.3."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'15 - < 30 diyaliz gerektirmeyen → İki günde bir, bir kez 5 mg' günlük mg değil (gün aşırı) → WARN (§4 bands kuralı)."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 0,
+    "note": "'30 – <60 → Günde bir kez 5 mg' → DOSE_LIMIT 5 mg/gün (erişkin tablosu). '60 - <90 → Günde bir kez 10 mg' normal dozla aynı, açık 'doz ayarı gerekmez' yok; bant yazılmadı (K155-3). Pediyatrik böbrek dozu 'bireyselleştirilmelidir' sayısız."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık 'maksimum' yok; erişkin 'Günde bir kez 10 mg' tek değer (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'ancak mutlak gerekli olduğunda uygulamalı ve verilirken tedbirli olunmalıdır' koşullu izin → WARN (K131/K133)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'etkin maddesine' → etken adı setirizin (K140-1); hidroksizin ve piperazin türevleri belgenin kendi adları."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol: 'klinik olarak anlamlı bir etkileşim göstermemiştir, ancak alkolle birlikte alındığında dikkatli olunması önerilir' açık eylem fiili → WARN (K156-1); §4.5 s.4 'alkolün etkilerini potansiyelize etmez, ancak duyarlı hastalarda ... yol açabilir' aynı WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: psödoefedrin, teofilin ('farmakodinamik veya önemli bir farmakokinetik etkileşim rapor edilmemiştir'); oral kontraseptifler (etkinlik azalması beklenmez); alerji deri testleri ilaç değil. Aynı paketteki levosetirizin belgesi (levosetirizin-dihidroklor-r_4f96dad19084c6e9) bu etkenin R-enantiyomeri; ayrı etken, bilgi amaçlı."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 CrCl '<30' (metinde 'dakikada 30 ml’den az az' yinelemeli yazım) → 'günde bir kez 30 mg’a azaltılmalıdır' DOSE_LIMIT 30 mg/gün; §4.4 s.3 'şiddetli böbrek yetmezliği olan hastalarda günde bir kez 30 mg’a düşürülmelidir' aynı. Titrasyonda yalnız SABAH dozları (K156-8: titrasyon sonrası sınır 30 mg)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'Hafif ve orta şiddette böbrek yetmezliği ... herhangi bir doz ayarlamasına gerek yoktur' sözel birleşik derece → KDIGO [30,90) NO_ISSUE (K143); ölçü aynı paragraftaki 'kreatinin klirensi' (D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde iki kez oral yoldan alınan 30 mg' hesap gerektirir (K140-2); açık maksimum yok, null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Sarı kantaron bitkisel (K35), yazılmadı. Ketokonazol ('klinik olarak anlamlı bir ilaç-ilaç etkileşimi olmamıştır ... birlikte uygulanabilir'), metotreksat ve etinil östradiol/norgestimat içeren oral kontraseptifler ('farmakokinetik ilaç-ilaç etkileşimi yoktur ... birlikte uygulanabilir') yazılmadı. Topikal tedavi/UVB yalnız eşzamanlı kullanım bildirimi. §4.4 s.3 'psikiyatrik olaylara neden olması olası diğer tıbbi ürünlerle eşzamanlı tedavi yapılması planlanıyorsa ... dikkatli bir şekilde değerlendirilmelidir' hasta koşulu ('psikiyatrik semptomlar bildirirlerse ya da ...') ile aynı listede (K156-2), yazılmadı. Rifampisin EAA/Cmaks azalması aynı WARN satırında (K141-12)."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.1 'Böbrek ve karaciğer yetmezliği olan hastalarda doz ayarlanması ile ilgili veri bulunmamaktadır' derecesiz; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Erişkin dozu yok; '3 yaşın üzerindeki çocuklar ve ergenler: Günde 2 defa 1 mg' hesap gerektirir, 6 ay-3 yaş mg/kg; null (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.3 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve 'açıkça gerekli olmadıkça ... verilmemelidir' ikisi de koşullu → WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Başlık 'Önerilmeyen eş zamanlı kullanım', maddenin kendi fiili 'trombosit sayıları ölçülmelidir' (izlem) → WARN; ikisi de WARN. §4.4 s.2'de aynı cümle tekrar ediyor (tek satır, K141-12). 'biguanid' yazımı 'biguanidler' ile eş ad (K156-6). Parantezdeki alt sınıf ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Alt başlık 'SSS depresyonuna neden olan tıbbi ürünler' ile cümledeki 'SSS depresanları' eş ad; eylem cümlesindeki ad yazıldı (K156-6, K157-2). Alkol eylemle geçiyor → partner (K156-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.2 'halen kullanılmakta olan semptomatik ve profilaktik antiastmatik ilaçlar birdenbire bırakılmamalıdır ... özellikle sistemik kortikosteroid kullanan hastalarda' (birlikte kullanım kısıtı değil, bırakmama uyarısı; hasta grubu maddesi, K156-2). UÇ olarak okuyucu-3.md'de. Epilepsi/nöbet öyküsü kontrendikasyonu hasta koşulu, alan yok."
+  }
+]

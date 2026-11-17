@@ -1,0 +1,157 @@
+{
+  "active_ingredient": "vildagliptin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 50,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 50
+    },
+    {
+      "lower": 50,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 100,
+  "indication": [
+    "Tip 2 diyabet"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "vildagliptin"
+  ],
+  "interactions": [
+    {
+      "partner": "sülfonilüre",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tiyazidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tiroid ilaçları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sempatomimetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi ≥ 50 ml/dakika) doz ayarlaması gerekli değildir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi ≥ 50 ml/dakika) doz ayarlaması gerekli değildir. Orta ya da ileri derecede böbrek yetmezliği ya da son dönem böbrek yetmezliği (SDBY) bulunan hemodiyaliz hastalarında önerilen doz, günde bir defa 50 mg’dır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi ≥ 50 ml/dakika) doz ayarlaması gerekli değildir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "100 miligramdan daha yüksek dozlar önerilmemektedir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "DİYATİX, Tip 2 diyabet tedavisinde glisemik kontrolü arttırmak üzere diyet ve egzersize ilave olarak endikedir."
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "AST ya da ALT düzeylerinde 3 x normalin üst sınırı (ULN) ya da daha yüksek bir artış devam ettiği takdirde, DİYATİX tedavisinin kesilmesi önerilmektedir."
+    },
+    "lab[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "AST ya da ALT düzeylerinde 3 x normalin üst sınırı (ULN) ya da daha yüksek bir artış devam ettiği takdirde, DİYATİX tedavisinin kesilmesi önerilmektedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "İnsanlar üzerindeki kullanımına ilişkin yeterli veri bulunmadığından, DİYATİX gebelik sırasında kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "DİYATİX, vildagliptine veya yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılığı olan hastalarda kontrendikedir (bkz. Bölüm 6.1)."
+    },
+    "interactions[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Bir sülfonilüre ile birlikte kullanıldığında, hipoglisemi riskini azaltmak için daha düşük bir sülfonilüre dozu düşünülebilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Vildagliptin ile birlikte ADE inhibitörleri kullanan hastalarda, anjiyoödem riskinde artış görülebilir (bkz. Bölüm 4.8)."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Vildagliptinin hipoglisemik etkisi, sülfonilüreler, meglitinidler ve biguanidler sınıfından oral antidiyabetik tıbbi ürünlerde olduğu gibi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ilaçlarının ve sempatomimetiklerin de bulunduğu belirli etkin maddeler tarafından azaltılabilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Vildagliptinin hipoglisemik etkisi, sülfonilüreler, meglitinidler ve biguanidler sınıfından oral antidiyabetik tıbbi ürünlerde olduğu gibi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ilaçlarının ve sempatomimetiklerin de bulunduğu belirli etkin maddeler tarafından azaltılabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Vildagliptinin hipoglisemik etkisi, sülfonilüreler, meglitinidler ve biguanidler sınıfından oral antidiyabetik tıbbi ürünlerde olduğu gibi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ilaçlarının ve sempatomimetiklerin de bulunduğu belirli etkin maddeler tarafından azaltılabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Vildagliptinin hipoglisemik etkisi, sülfonilüreler, meglitinidler ve biguanidler sınıfından oral antidiyabetik tıbbi ürünlerde olduğu gibi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ilaçlarının ve sempatomimetiklerin de bulunduğu belirli etkin maddeler tarafından azaltılabilir."
+    }
+  }
+}

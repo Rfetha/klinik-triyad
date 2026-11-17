@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'İleri derecede böbrek yetmezliği (kreatinin klerensi < 30 ml/dk): Doz ayarlamasına gerek yoktur' (NO_ISSUE) + aynı pasajda 'sadece potansiyel yarar teorik riskin üzerindeyse dikkatle kullanılmalıdır' (WARN); K37 ile WARN (P18 kural 1). §4.4 s.8 'ağır böbrek yetmezliği olan hastalarda dikkatli şekilde kullanılmalı' aynı yönde. Genel 'Böbrek yetmezliği: Doz ayarlamasına gerek yoktur' derecesiz, [30,null) için bant yazılmadı (K155-3). Diyaliz hastalarında 'diyaliz işleminden sonra kullanılmalıdır' zamanlama, bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkin '12 saatte bir 600 mg' (komplike olmayan deri enfeksiyonunda '12 saatte bir 400 mg'); günlük mg hesap gerektirir ve endikasyona göre farklı; 'maksimum' günlük doz yok ('önerilen maksimum 28 günlük tedavi' süredir) -> null (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'potansiyel fayda teorik riske göre açıkça daha fazla değilse hamilelik sırasında kullanılmamalıdır' koşullu -> WARN (K131/K133)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'halen ... tedavi gören veya iki hafta öncesine kadar kullanmış olan hastalarda kullanılmamalıdır' koşulsuz, zaman penceresi yasağı uzatıyor -> CONTRAINDICATED (K157-1); 'ör:' adları ayrı partner (K140-3). §4.4/§4.5 'MAO inhibisyonu açısından risk oluşturabilen ... eş zamanlı ilaç kullanımı ... önerilmemektedir' adsız, aynı sınıfa işaret eder."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "§4.3 'Hastanın kan basıncı takip edilmediği takdirde, ... belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır' izlem koşuluyla kaçış veriyor -> WARN (K156-4, K157-1). Eş adlar (K156-6): 'doğrudan ya da dolaylı sempatomimetik etkili ajanlar' (§4.3 serotonerjik paragraf), 'indirekt etkili sempatomimetik ajanlar' (§4.5 s.10); 'vazopressör ajanlar' = 'vasopressör ajanlar'. psödoefedrin/fenilpropanolamin §4.5 s.8-9 kan basıncı artışı da WARN."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 6,
+    "note": "§4.5 s.10 'Dopamin veya adrenalin gibi adrenerjik ajanların başlangıç dozları düşük tutulmalı ve ... titre edilmelidir' partner dozunun azaltımı ana yönerge -> DOSE_LIMIT (K155-1); s.9 'Dopaminerjik ajanlar dahil vazokonstrüktif etkisi olan ajanların başlangıç dozları düşük tutulmalı' aynı. §4.3'teki WARN satırlarından ağır; 'Dopaminerjik ajanlar', 'Dopamin', 'adrenalin' adları ağır eylemin cümlesinden (K157-2). 'epinefrin' (§4.3) = 'adrenalin' eş ad (K156-6), nota."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "§4.3 'gibi ilaçlar kullananlarda ... kullanımından kaçınılmalıdır' -> WARN (K133). Eş adlar (K156-6): 'Selektif serotonin geri alım inhibitörleri (SSRI)' (§4.4 s.7), 'seçici serotonin geri alım inhibitörleri (SSRI’lar)' (§4.5 s.9); ilk geçen ad yazıldı. 'petidin' (§4.3 aynı cümlede) = 'meperidin' eş ad, nota. dekstromethorfan: §4.5 çalışmada 'serotonin sendromu etkileri ... görülmemiştir' (K142-14) ve eylemsiz tek pazarlama sonrası rapor -> yazılmadı."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 10,
+    "note": "§4.4 s.7 'çok gerekli olmadıkça linezolid ve serotonerjik ajanların birlikte kullanımı kontrendikedir' kaçış veriyor -> WARN (K157-1); §4.5 s.9 'eş zamanlı uygulama kontrendike olduğunda (bkz. Bölüm 4.3)' §4.3'e atıf, orada 'kaçınılmalıdır'. 'opioidler gibi antidepresanlar dahil' ara sınıf ve örnek adlar ayrı partner (K140-3, K142-13)."
+  },
+  {
+    "field": "interactions[26]",
+    "rule_no": 0,
+    "note": "Eylemsiz PK (Cmaks %21, EAA %32 azalma), 'klinik önemi bilinmemektedir' 'klinik önem taşımaz' değil -> WARN (K140-6). 'Rifampisin' (§4.5 s.9 başlık) eş ad, ilk geçen 'rifampin' (§4.4 s.7) yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions[27]",
+    "rule_no": 0,
+    "note": "INR'de %10/%5 azalma, 'klinik anlamlılığını değerlendirmek için yetersizdir'; eylemsiz değişim -> WARN (K140-6)."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 6,
+    "note": "§4.4 s.7 'Hipoglisemi ortaya çıkarsa insülin veya oral hipoglisemik ajan dozunun düşürülmesi ya da ... tedavisinin durdurulması gerekebilir' koşullu doz azaltımı ana yönerge -> DOSE_LIMIT (K155-1). 'diabetes mellitusu olan hastalarda' koşulu partner kullanımının kendisidir, başka hasta koşulu sayılmadı (K156-2 dar okundu)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: aztreonam, gentamisin ('farmakokinetikleri değişmez'); CYP450 ile indüklenen ilaçlar ('etkileşimi beklenmemektedir'); tiramin (gıda, K35); §4.4 hasta grubu/risk listeleri ('birlikte miyelosüpresyon yapan başka ilaç alanlarda', 'trombosit sayısını ... etkilemesi olası ilaçları eş zamanlı kullanan', 'tüberküloz tedavisi için antimikrobiyal ilaçlar alan hastalarda ... nöropatilerin riski artabilir', 'kan sodyum düzeylerini düşürebilecek ilaçlar (örn. hidroklorotiyazid gibi tiyazid diüretikleri) alan hastalar') K141-10, K156-2; 'Bağırsak peristaltizmini inhibe eden ilaçlar bu durumda kontrendikedir' (kolit, K164)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal Özarda lab eşiği yok (kan sayımı, serum sodyum yalnız izlem)."
+  }
+]

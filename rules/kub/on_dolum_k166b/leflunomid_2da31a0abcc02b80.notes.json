@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.3 'yeterli klinik deneyim bulunmadığından, orta dereceli ve şiddetli böbrek yetmezliği olan hastalar' kontrendikasyon listesinde -> sözel orta+şiddetli [null,60) CONTRAINDICATED (K143; 'deneyim yok' gerekçe, eylem kontrendikasyon, K149-2). §4.2 s.2 'Hafif böbrek yetmezliği olan hastalarda önerilen bir doz ayarlaması yoktur' -> [60,90) NO_ISSUE. §4.2/§4.3'te ölçü adı yok -> GFR (D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Belgede 'maksimum/aşmamalı' yok (K156-8); RA idame 'günde bir kez 10 mg ila 20 mg' üst uç 20, PsA idame 'günde bir kez 20 mg' -> 20 (K140-2). 3 gün 100 mg yükleme dozu süre koşullu, yazılmadı."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 6,
+    "note": "ALT 2-3 × normal: 'dozun 20 mg’dan 10 mg’a indirilmesi düşünülebilir' -> [2,3) DOSE_LIMIT 10 (en açık okunan hal; koşullu azaltım, etkileşim dışı alanda K155-1 kapsamı açık değil; UÇ). ALT ≥3 × (ve 'normal sınırların 2 katının üzerinde yükselmeler devam ederse') 'leflunomid kesilmeli' -> [3,null) CONTRAINDICATED (D5); örtüşmesin diye [2,3)/[3,null) (K141-11). Süreklilik koşullu >2× kesme ayrıca yazılmadı. Aynı metin §4.3 s.3'te tekrarlanıyor. AST eşiği verilmemiş."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.9 'REUMİL gebelikte kontrendikedir' ve §4.3 s.3 'Gebe kadınlar ... kontrendikedir' -> CONTRAINDICATED; gebelik kategorisi X."
+  },
+  {
+    "field": "hypersensitivity[1]",
+    "rule_no": 0,
+    "note": "§4.3 'temel aktif metabolit teriflunomide ... aşırı duyarlılığı olan hastalar' -> teriflunomid ayrı öğe."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Hepatotoksik/hematotoksik DMARD: §4.3 s.3 'birlikte kullanımı önerilmez' WARN. §4.1 s.1 'Hepatotoksik ya da hematotoksik DMARD’larla (örn. metotreksat) ...' eş ad (K156-6), §4.1 etkileşim kaynağı değil."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Metotreksat: §4.3/§4.4 DMARD örneği (önerilmez, WARN), OAT3 substratı (dikkatli, WARN), BCRP ve OATP substratı örneği (s.8 'ilaç dozlarının düşürülmesi düşünülmelidir' DOSE_LIMIT, K155-1) -> ağır DOSE_LIMIT kalır (K141-12). §4.5 s.7 'farmakokinetik bir etkileşim gösterilememiştir' ama karaciğer enzimi artışı bildirildi."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Alkol 'kullanımından kaçınılmalıdır' -> WARN (K156-1, K133)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Diğer Tedavilerle Kombinasyon': antimalaryal ilaçlar (klorokin, hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin, TNF alfa-inhibitörleri, diğer immünosupresif ajanlar için önce 'yeterli çalışma yapılmamıştır' (D19 türü), ardından 'Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden ..., diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez'. Listeye geri gönderen 'Bu tip tedaviler' eylemi listeye taşındı -> WARN (güvenli taraf; K156-7 ileri yönlü fiilsiz listeyi kapsar, geri gönderme açık değil: UÇ)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "'hepatotoksik veya hematotoksik tıbbi ürünler' (§4.4 s.4) ile §4.5 s.6 'hepatotoksik veya hematotoksik ilaçlarla birlikte kullanıldığında ... yan etkiler artabilir ... sıkı takip edilmesi önerilmektedir' eş ad, tek partner (K156-6); her ikisi WARN."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "'Varfarin ve diğer kumarin antikoagülanlar' alt başlığı; başlık altındaki eylem cümleleri yalnız varfarini adlandırıyor ('yakından izlenmesi önerilir' WARN). Başlıktaki sınıf aynı WARN ile ayrı partner yazıldı (sınıf ile üyesi ayrı, K141-12). s.9 'Varfarin (CYP2C9 substratı)': S-varfarin PK etkilenmedi ama INR %25 azaldı, 'INR ve hastanın yakından izlenmesi önerilir' (aynı WARN)."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "Rifampisin: §4.5 s.7 'EAA ... belirgin olarak değişmezken, A771726’nın doruk düzeyleri yaklaşık %40 oranında artmıştır' (eylemsiz PK, WARN) ve s.8 OATP ailesi substrat örneği (DOSE_LIMIT) -> DOSE_LIMIT. Repaglinid: CYP2C8 (WARN) ve OATP örneği (DOSE_LIMIT) -> DOSE_LIMIT."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "Oral kontraseptifler: 'etkinliğini olumsuz etkilemesi beklenmemekle birlikte, oral kontraseptif tedavi tipine dikkat edilmelidir' açık dikkat fiili -> WARN (K156-5 klinik anlamlılık ifadesi 'beklenmemekle birlikte' eylemi düşürmez, eylem fiili var). §4.6 s.10 arınma sırasında kolestiramin/aktif kömür oral kontraseptif emilimini bozabilir."
+  },
+  {
+    "field": "interactions[41]",
+    "rule_no": 0,
+    "note": "Rosuvastatin: 'dozu günde bir kez 10 mg üzerine çıkmamalıdır' -> DOSE_LIMIT. Aynı paragrafta 'HMG-CoA redüktaz aktivitesi üzerinde bir etkisi gözlenmemiştir' PD bilgisi; açık doz sınırı esas."
+  },
+  {
+    "field": "interactions[42]",
+    "rule_no": 6,
+    "note": "BCRP ve OATP ailesi substratları: 'dikkatli olunmalıdır. ... yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir' bağımsız ana yönerge doz azaltımı -> DOSE_LIMIT (K155-1, K156-3); sınıflar ve örnekleri ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: NSAİİ/kortikosteroidler ('devam edilebilir', izin veren); simetidin etkisi leflunomid üzerine ('anlamlı bir etki olmadığını'; OAT3 substratı olarak ayrıca WARN); §4.4 s.4 'tedaviye eşlik eden herhangi bir miyelosüpresif ajan kullanımı kesilmeli' (pansitopeni hasta koşuluna bağlı, K156-2); §4.4 s.5 periferik nöropatide 'nörotoksik ilaçlar ile birlikte kullanımı' risk faktörü listesi (yaş, diyabet; K141-10); 'CYP 450 inhibitörleri ve indükleyicileri' alt başlığı yalnız in vitro (D19)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Lökosit/trombosit eşikleri (§4.8) ve A771726 0,02 mg/L Özarda kodu değil; yazılmadı."
+  }
+]

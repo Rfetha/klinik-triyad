@@ -1,0 +1,27 @@
+[
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Genelde önerilen doz, erişkinler için günde 3 kez 1-2 tablettir' hesap gerektirir (K140-2); açık maksimum yok, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "İlk trimester 'kullanılması önerilmez' → WARN; 2. ve 3. trimester 'sadece gerekli durumlarda kullanılmalıdır' → WARN. En ağır trimester WARN (K133)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'Böbrek /karaciğer yetmezliği: Özel kullanımı yoktur.' açık 'doz ayarı gerekmez' değil ve derecesiz; bant yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.2 'Herhangi bir etkileşim bildirilmemiştir.' Kural çıkmadı."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etken madde ... duyarlılık' etken adı vermiyor; belgenin etkeni yazıldı (K140-1). '2 yaşın altındaki çocuklarda kontrendikedir' yaş koşulu, alan yok."
+  }
+]

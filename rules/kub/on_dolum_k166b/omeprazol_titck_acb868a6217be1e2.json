@@ -1,0 +1,283 @@
+{
+  "active_ingredient": "omeprazol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Duodenum ülseri tedavisinde",
+    "Duodenum ülserinin nüksetmesinin önlenmesinde",
+    "Mide ülseri tedavisinde",
+    "Mide ülserinin nüksetmesinin önlenmesinde",
+    "Uygun antibiyotikler ve Helicobacter pylori (H. pylori) kombinasyonu ile peptik ülserin eradikasyonunda",
+    "NSAİÎ ile ilişkili mide ve duodenum ülserlerinin tedavisinde",
+    "Riskli hastalarda NSAİÎ ile ilişkili mide ve duodenum ülserlerinin önlenmesinde",
+    "Reflü özofajit tedavisinde",
+    "Reflü özofajiti iyileşmiş olan hastaların uzun dönem tedavisinde",
+    "Gastro-özofageal reflü hastalığının semptomatik tedavisinde",
+    "Zollinger-Ellison sendromu'nun tedavisinde"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "omeprazol",
+    "substitue benzimidazoller"
+  ],
+  "interactions": [
+    {
+      "partner": "nelfinavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "atazanavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.2"
+    },
+    {
+      "partner": "CYP2C19 üzerinden metabolize olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "klopidogrel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "absorbsiyonu mide pH’ına bağlı olan tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "posakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "erlotinib",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "diazepam",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "diğer K vitamini antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "silostazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "CYP2C19 ve/veya CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "CYP2C19 ve/veya CYP3A4 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.5, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Duodenum ülseri tedavisinde,"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "OMİZOL gebelikte ancak anneye sağlayacağı faydalar fetüs için potansiyel risklere üstünse kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "OMİZOL; omeprazol’e, substitue benzimidazollere ve ilacın içeriğinde yer alan diğer bileşenlere karşı aşırı duyarlılığı olanlarda kullanılmamalıdır."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "OMİZOL; omeprazol’e, substitue benzimidazollere ve ilacın içeriğinde yer alan diğer bileşenlere karşı aşırı duyarlılığı olanlarda kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Omeprazolün nelfinavir ile eş zamanlı kullanımı kontrendikedir"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 2,
+      "quote": "Atazanavirin proton pompası inhibitörleri ile kombinasyonu kaçınılmazsa, 100 mg ritonavirle 400 mg’a kadar olan dozdaki atazanavir kombinasyonunda yakın klinik gözlem (örn., virüs yüklemesi) önerilmekte olup omeprazol dozu 20 mg’ı geçmemelidir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Omeprazol ile tedaviye başlandığında veya sona erdirildiğinde, CYP2C19 üzerinden metabolize olan ilaçlarla olası etkileşimler dikkate alınmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Önlem olarak, omeprazol ve klopidogrelin eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Omeprazol ile tedavi esnasında azalan mide asiditesine bağlı olarak, absorbsiyonu mide pH’ına bağlı olan tıbbi ürünlerin emilimi azalabilir ya da artabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Omeprazol (günde 20 mg) ve digoksinin sağlıklı gönüllülerde eş zamanlı kullanımı digoksinin biyoyararlanımını %10 arttırmıştır. Digoksin toksisitesi nadiren bildirilmiştir. Bununla birlikte, yaşlı hastalarda yüksek dozlarda omeprazol verildiğinde dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Posakonazol, erlotinib, ketokonazol ve itrakonazolün emilimi anlamlı derecede azalmıştır ve bu yüzden klinik etkinlik bozulabilir. Posakonazol ve erlotinibin eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Posakonazol, erlotinib, ketokonazol ve itrakonazolün emilimi anlamlı derecede azalmıştır ve bu yüzden klinik etkinlik bozulabilir. Posakonazol ve erlotinibin eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Posakonazol, erlotinib, ketokonazol ve itrakonazolün emilimi anlamlı derecede azalmıştır ve bu yüzden klinik etkinlik bozulabilir. Posakonazol ve erlotinibin eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Posakonazol, erlotinib, ketokonazol ve itrakonazolün emilimi anlamlı derecede azalmıştır ve bu yüzden klinik etkinlik bozulabilir. Posakonazol ve erlotinibin eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Omeprazol, majör omeprazol metabolize edici enzim olan CYP2C19’u orta düzeyde inhibe eder. Bu sebeple, CYP2C19 enzimi aracılığıyla metabolize olan diazepam, fenitoin, varfarin (R-varfarin) ve diğer K vitamini antagonistleri ve silostazol gibi diğer ilaçların metabolizmasını yavaşlatabilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Omeprazol, majör omeprazol metabolize edici enzim olan CYP2C19’u orta düzeyde inhibe eder. Bu sebeple, CYP2C19 enzimi aracılığıyla metabolize olan diazepam, fenitoin, varfarin (R-varfarin) ve diğer K vitamini antagonistleri ve silostazol gibi diğer ilaçların metabolizmasını yavaşlatabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Omeprazol, majör omeprazol metabolize edici enzim olan CYP2C19’u orta düzeyde inhibe eder. Bu sebeple, CYP2C19 enzimi aracılığıyla metabolize olan diazepam, fenitoin, varfarin (R-varfarin) ve diğer K vitamini antagonistleri ve silostazol gibi diğer ilaçların metabolizmasını yavaşlatabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Omeprazol, majör omeprazol metabolize edici enzim olan CYP2C19’u orta düzeyde inhibe eder. Bu sebeple, CYP2C19 enzimi aracılığıyla metabolize olan diazepam, fenitoin, varfarin (R-varfarin) ve diğer K vitamini antagonistleri ve silostazol gibi diğer ilaçların metabolizmasını yavaşlatabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Omeprazol tedavisinin başlanmasından itibaren ilk iki hafta süresince fenitoin plazma konsantrasyonunun izlenmesi önerilmekte olup eğer fenitoin doz ayarlaması yapılmışsa, omeprazol tedavisi bitmek üzereyken izleme ve ileri doz ayarlaması yapılmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Omeprazolün sakinavir/ritonavir ile eş zamanlı kullanımı ile HIV-infekte olmuş hastalarda iyi tolere edilen sakinavirin plazma seviyelerinde yaklaşık %70'e varan artış bildirilmiştir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Renal fonksiyon (kreatinin klerens) dahil takrolimus konsantrasyonlarının desteklenmiş izlenimi yürütülmeli ve eğer gerekliyse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Yüksek doz metotreksat uygulanmasında, omeprazol uygulamasının geçici olarak bırakılması gerekebilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CYP2C19 ve/veya CYP3A4 inhibitörleri: Omeprazol CYP2C19 ve CYP3A4 ile metabolize olduğundan, CYP2C19 veya CYP3A4 veya her ikisini de inhibe ettiği bilinen klaritromisin ve vorikonazol gibi ilaçlar, omeprazolün metabolizma hızını azaltarak, omeprazolün serum düzeylerinin artmasına sebep olabilir. Omeprazol ile vorikonazolün birlikte kullanılması, omeprazole maruziyetin iki kattan fazla artması ile sonuçlanmıştır. Omeprazolün yüksek dozları iyi tolere edildiğinden, geçici olarak birlikte kullanıldığında omeprazol için doz ayarlaması gerekli değildir. Bununla birlikte, şiddetli karaciğer bozukluğu olan hastalarda ve uzun dönemli tedavi gerekiyorsa, doz ayarlaması düşünülmelidir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CYP2C19 ve/veya CYP3A4 inhibitörleri: Omeprazol CYP2C19 ve CYP3A4 ile metabolize olduğundan, CYP2C19 veya CYP3A4 veya her ikisini de inhibe ettiği bilinen klaritromisin ve vorikonazol gibi ilaçlar, omeprazolün metabolizma hızını azaltarak, omeprazolün serum düzeylerinin artmasına sebep olabilir. Omeprazol ile vorikonazolün birlikte kullanılması, omeprazole maruziyetin iki kattan fazla artması ile sonuçlanmıştır. Omeprazolün yüksek dozları iyi tolere edildiğinden, geçici olarak birlikte kullanıldığında omeprazol için doz ayarlaması gerekli değildir. Bununla birlikte, şiddetli karaciğer bozukluğu olan hastalarda ve uzun dönemli tedavi gerekiyorsa, doz ayarlaması düşünülmelidir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CYP2C19 ve/veya CYP3A4 inhibitörleri: Omeprazol CYP2C19 ve CYP3A4 ile metabolize olduğundan, CYP2C19 veya CYP3A4 veya her ikisini de inhibe ettiği bilinen klaritromisin ve vorikonazol gibi ilaçlar, omeprazolün metabolizma hızını azaltarak, omeprazolün serum düzeylerinin artmasına sebep olabilir. Omeprazol ile vorikonazolün birlikte kullanılması, omeprazole maruziyetin iki kattan fazla artması ile sonuçlanmıştır. Omeprazolün yüksek dozları iyi tolere edildiğinden, geçici olarak birlikte kullanıldığında omeprazol için doz ayarlaması gerekli değildir. Bununla birlikte, şiddetli karaciğer bozukluğu olan hastalarda ve uzun dönemli tedavi gerekiyorsa, doz ayarlaması düşünülmelidir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CYP2C19 ve/veya CYP3A4 indükleyicileri: CYP2C19 veya CYP3A4 veya her ikisini de indüklediği bilinen rifampisin gibi ilaçlar omeprazolün metabolizma hızını arttırarak, omeprazol serum düzeylerinin azalmasına neden olabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CYP2C19 ve/veya CYP3A4 indükleyicileri: CYP2C19 veya CYP3A4 veya her ikisini de indüklediği bilinen rifampisin gibi ilaçlar omeprazolün metabolizma hızını arttırarak, omeprazol serum düzeylerinin azalmasına neden olabilir."
+    }
+  }
+}

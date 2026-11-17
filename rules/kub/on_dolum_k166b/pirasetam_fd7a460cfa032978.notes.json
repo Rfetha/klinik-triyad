@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 CrCl tablosu dozu 'Genel günlük dozun 2/3’ü / 1/3’ü / 1/6’sı' olarak veriyor; günlük mg yok ve genel doz endikasyona göre değişiyor (2,4-24 g) → DOSE_LIMIT değil WARN (kılavuz §4, K164). '>80 Normal' satırı bant yazılmadı (K155-3). Tamsayı a-b → [a,b+1)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "Tabloda ayrı satır 'Son-dönem böbrek hastalığı - Kontrendike' ve §4.3 s.4 'Son-dönem böbrek hastalığı olanlarda ... kontrendikedir': sayısal eşik yok; SDBH [null,30) içinde ayrı koşul, sayısal '<30' satırı (1/6 doz, WARN) esas (kılavuz §5 kapsam dışı maddesi). SDBH kontrendikasyonu bant olarak yazılamadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre farklı: psiko-organik sendrom ve vertigo 2,4-4,8 g/gün, disleksi (çocuk) ~3,2 g/gün, kortikal miyoklonus '24 g’lık maksimum doz'. K156-8 'maksimum' ile verilen en yüksek erişkin değer → 24000 mg (miyoklonus koşulu)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Asenokumarol: INR için gerekli asenokumarol dozu değişmemiş, ama eklenen pirasetam trombosit agregasyonu, fibrinojen/vWF ve viskoziteyi 'anlamlı ölçüde düşürmüştür'; eylem fiili yok, PD etki bildirimi → WARN seçildi (UÇ, okuyucu-2.md)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'düşük doz aspirin dahil antikoagülan veya trombosit antiagreganı ilaçlar kullanan hastalarda dikkatle kullanılması önerilir' hasta grubu listesi içinde (kanamalı hasta, ülser, hemostaz bozukluğu, cerrahi) → çift yazılmadı (K156-2). §4.2 s.2 'diğer anti-miyoklonik ilaçlar ... dozu, mümkünse, azaltılmalıdır' §4.2'de, kılavuz bölüm kapsamı (§4.3-4.5) dışında; yazılmadı. Yazılmadı: antiepileptikler (karbamazepin, fenitoin, fenobarbiton, sodyum valproat: düzeyler değişmemiş), alkol (etki yok), CYP in vitro ('metabolik etkileşimi beklenmez')."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'çok gerekli olmadıkça kullanılmamalıdır' → WARN (K131/K133)."
+  }
+]

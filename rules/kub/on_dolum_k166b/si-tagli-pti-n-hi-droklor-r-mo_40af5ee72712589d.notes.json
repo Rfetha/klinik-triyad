@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'Ciddi böbrek bozukluğu olan (eGFR≥15 ila <30 mL/dak) veya ... son evre böbrek hastalığı (SEBH) (eGFR <15 mL/dak) ... dozu günde bir kez 25 mg’dır' iki aralık aynı doz -> tek bant [null,30) DOSE_LIMIT 25. Diyaliz hastaları da aynı cümlede."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 0,
+    "note": "'≥45 ila <60' ve '≥60 ila <90' açık 'dozunda ayarlama yapılması gerekmez' -> NO_ISSUE (K155-3); sınırlar belgede yarı açık verilmiş, olduğu gibi."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'önerilen doz günde bir kez 100 mg’dır' tek değer (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'İnsan verilerinin eksikliği nedeniyle ARLİPTİN® gebelik döneminde kullanılmamalıdır.' koşulsuz; veri eksikliği gerekçe (K149-2) -> CONTRAINDICATED (K131)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'bileşimindeki maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda' kalıbı; etken ya da sınıf adı yok -> boş."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.2 s.2 'sülfonilürenin ya da insülinin dozunu düşürmek düşünülebilir' ve §4.4 s.3 'sülfonilürenin veya insülinin daha düşük bir dozunun kullanımı düşünülebilir' -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-1): digoksin EAA %11/Cmaks %18 artış; 'Digoksin için hiçbir doz ayarlaması gerekmez' (K140-6 'yazılmaz' istisnası) ama hemen ardından 'digoksin toksisitesi açısından risk taşıyan hastalar ... takip edilmelidir' açık izlem fiili. İzlem fiili WARN'a eşlendi (güvenli seçenek); alternatif: yazılmaz."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: güçlü CYP3A4 inhibitörleri (örn. ketokonazol, itrakonazol, ritonavir, klaritromisin) yalnız ciddi böbrek yetmezliğinde 'değiştirme olasılığı', 'herhangi bir klinik çalışmada değerlendirilmemiştir' (K146 D19, K142-14); probenesid/OAT3 yalnız in vitro, 'in vivo olarak incelenmemiştir' (D19); siklosporin ve diğer p-glikoprotein inhibitörleri ('klinik yönden anlamlı olduğu düşünülmemektedir', K142-14); metformin, gliburid, simvastatin, rosiglitazon, varfarin, oral kontraseptifler ('anlamlı derecede değiştirmediği'); §4.2/§4.4 'başka bir antidiyabetik ürünle kombine kullanımı düşünülürken ... kullanım koşullarının gözden geçirilmesi gerekir' (adsız, öteki ürünün böbrek koşulu); pankreatitte 'diğer potansiyel şüpheli ürünler bırakılmalıdır' (adsız)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab koşulu yok."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "§4.1 tek hastalık (Tip II diyabet); alt başlıklar monoterapi ve kombinasyon (metformin, sülfonilüre, PPARγ agonisti, insülin) biçimleridir, ayrı endikasyon yazılmadı."
+  }
+]

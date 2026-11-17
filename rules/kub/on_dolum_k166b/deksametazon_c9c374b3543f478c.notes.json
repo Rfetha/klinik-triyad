@@ -1,0 +1,52 @@
+[
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Canlı aşı: §4.3 s.4 'Canlı aşı uygulaması kontrendikedir' koşulsuz → CONTRAINDICATED. Eş ad §4.4 s.5 'Canlı virüs aşıları kortikosteroidlerin immünosupresif dozlarındaki kullanımında kontrendikedir' (doz koşullu, K156-4) nota; ağır eylem kalır (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "İnaktif aşılar: immünosupresif dozlarda 'beklenen serum antikor cevabı oluşmayabilir' eylemsiz etki azalması → WARN. 'Addison ... replasman tedavisi gören hastalarda immünizasyon prosedürü uygulanabilir' izin cümlesi."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "'karbamzepin' yazım hatası; belgede doğru yazım ('karbamazepin') hiç geçmiyor → hatalı ad kaldı (K158)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Salisilatlar: §4.5 ana cümle s.7 sonunda 'Salisilatların' ile başlayıp s.8'de 'renal klerensi, kortikosteroidlerle artar ve steroidin kesilmesi, salisilat intoksikasyonuyla sonuçlanabilir' diye sürüyor (WARN); partner adı tek sayfada alıntılanabilen s.8 'Hipoprotrombinemi olan hastalarda salisilatlarla etkileşim olabilir' cümlesinden (aynı eylem). Ayrıca §4.4 s.6 'Hipoprotrombinemisi olan hastalarda kortikosteroid ile birlikte aspirin kullanılması konusunda ihtiyatlı olunmalıdır' (hasta koşullu WARN, eş ad 'aspirin') aynı eylem; nota (K156-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.7 liste cümleleri eylemsiz etki bildirimi ('terapötik etkileri azalabilir', 'antagonize olur', 'hipokalemik etkileri artar') → her ad WARN (K140-6). Sınıf + üye ayrı: hipoglisemik ajanlar/insülin, diüretikler/kıvrım/tiazid. Yazılmadı: §4.4 'uygun bir antitüberküloz ajanla birlikte kortikosteroid kullanılabilir' (izin), VZIG/IG/antiviral profilaksi (tedavi önerisi), antasit (koruma önerisi), 'potasyum suplementasyonu gerekli olabilir' (tedavi önerisi)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'günde 80 mg hiçbir zaman aşılmamalıdır' açık maksimum (K156-8); olağan 4-20 mg."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.4 'Böbrek veya karaciğer yetmezliği olan hastalar için özel bir doz ayarlaması bulunmamaktadır' derecesiz; NO_ISSUE bandı için derece/eşik yok, bant yazılmadı. §4.4 'böbrek yetmezligi olan hastalarda dikkatli kullanılmalıdır' da derecesiz."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.8 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (iki kez) → WARN (K131)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ÜN YENİLENME TARİHİ' boş; ruhsat yenileme tarihi 26.04.2005 kullanılmadı (K133) → null."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "§4.1 uzun hastalık listesi başlık düzeyinde (alerjik, romatizmal, endokrin, ...) yazıldı; alt hastalıklar belgede ilgili başlık altında."
+  }
+]

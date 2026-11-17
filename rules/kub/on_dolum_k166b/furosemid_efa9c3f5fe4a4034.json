@@ -1,0 +1,557 @@
+{
+  "active_ingredient": "furosemid",
+  "kub_date": null,
+  "measure": "SCr",
+  "bands": [
+    {
+      "lower": 5,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 1500,
+  "indication": [
+    "Kronik konjestif kalp yetmezliği ile bağıntılı sıvı retansiyonu (eğer diüretik tedavi gerekiyorsa)",
+    "Akut konjestif kalp yetmezliği ile bağıntılı sıvı retansiyonu",
+    "Kronik böbrek yetmezliği ile bağıntılı sıvı retansiyonu",
+    "Gebelik veya yanıklara bağlı olan dâhil, akut böbrek yetmezliğinde sıvı atılımının idame ettirilmesi",
+    "Nefrotik sendromla bağıntılı sıvı retansiyonu (eğer diüretik tedavisi gerekiyorsa)",
+    "Karaciğer hastalığıyla bağıntılı sıvı retansiyonu (eğer aldosteron antagonistleriyle tedavinin desteklenmesi gerekiyorsa)",
+    "Hipertansiyon",
+    "Hipertansif kriz (diğer terapötik önlemlere ilave olarak)",
+    "Zorlu diürez desteği"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "furosemid"
+  ],
+  "interactions": [
+    {
+      "partner": "kloral hidrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "aminoglikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kanamisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "gentamisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "tobramisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "diğer ototoksik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Sisplatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sukralfat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "lityum tuzları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "antihipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kan basıncını düşürme potansiyeli olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "ACE inhibitörü",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "anjiotensin II reseptör antagonisti",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Risperidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Levotiroksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "non-steroidal antiinflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Salisilatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "glukokortikoidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "karbenoksolon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "laksatifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "kardiyak glikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "QT aralığı uzama sendromuna yol açan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "terfenadin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "sınıf I ve sınıf III antiaritmik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "anlamlı renal tübüler sekresyona uğrayan diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antidiyabetik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "kan basıncını artıran sempatomimetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "epinefrin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "norepinefrin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Kürar-tipi kas gevşeticileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "teofilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "nefrotoksik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "sefalosporinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "polimiksinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Siklosporin A",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "radiokontrast",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "aminoglutetimid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tiyazidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Metformin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "fibrik asit türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "klofibrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "fenofibrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Sorbitol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Şiddetli böbrek fonksiyon bozukluğu olan hastalarda (serum kreatinin> 5 mg/dl), 2,5 mg/dakika infüzyon hızının aşılmaması önerilmektedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Şiddetli böbrek fonksiyon bozukluğu olan hastalarda (serum kreatinin> 5 mg/dl), 2,5 mg/dakika infüzyon hızının aşılmaması önerilmektedir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Erişkinlerde, hem intravenöz hem oral uygulama için önerilen maksimum günlük furosemid dozu 1500 mg’dır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Kronik konjestif kalp yetmezliği ile bağıntılı sıvı retansiyonu (eğer diüretik tedavi gerekiyorsa),"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "Furosemid plasentayı geçtiğinden, hamilelik esnasında beklenen yararın olası risklere karşı çok dikkatlice değerlendirmesinden sonra ve yalnızca kısa dönemler için kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Furosemide ya da URİNAT’ın herhangi bir yardımcı maddesine aşırı duyarlılığı olan hastalarda."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle, furosemidin kloral hidratla birlikte kullanılması önerilmemektedir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Furosemid ile aynı anda kullanılmaları durumunda, aminoglikozidler (örn. kanamisin, gentamisin, tobramisin) ve diğer ototoksik ilaçların ototoksisitesini arttırabilir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Furosemid ile aynı anda kullanılmaları durumunda, aminoglikozidler (örn. kanamisin, gentamisin, tobramisin) ve diğer ototoksik ilaçların ototoksisitesini arttırabilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Furosemid ile aynı anda kullanılmaları durumunda, aminoglikozidler (örn. kanamisin, gentamisin, tobramisin) ve diğer ototoksik ilaçların ototoksisitesini arttırabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Furosemid ile aynı anda kullanılmaları durumunda, aminoglikozidler (örn. kanamisin, gentamisin, tobramisin) ve diğer ototoksik ilaçların ototoksisitesini arttırabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Furosemid ile aynı anda kullanılmaları durumunda, aminoglikozidler (örn. kanamisin, gentamisin, tobramisin) ve diğer ototoksik ilaçların ototoksisitesini arttırabilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sisplatin ve furosemidin eşzamanlı verilmesi halinde ototoksik etki riski bulunmaktadır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Oral furosemid ve sukralfat en az 2 saat arayla kullanılmalıdır, zira sukralfat furosemidin bağırsaktan emilimini ve dolayısıyla etkisini azaltır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Furosemid lityum tuzlarının atılımını azaltır ve serum lityum düzeylerinde artışa neden olabilir ve bu da lityumun kardiyotoksik ve nörotoksik etkilerinde artış riski dahil olmak üzere lityum toksisitesi riskinde artışla sonuçlanabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Eğer diğer antihipertansif ajanlar, diüretikler veya kan basıncını düşürme potansiyeli olan ilaçlar furosemid ile aynı anda kullanılıyorsa, kan basıncında belirgin bir düşüş beklenmelidir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Eğer diğer antihipertansif ajanlar, diüretikler veya kan basıncını düşürme potansiyeli olan ilaçlar furosemid ile aynı anda kullanılıyorsa, kan basıncında belirgin bir düşüş beklenmelidir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Eğer diğer antihipertansif ajanlar, diüretikler veya kan basıncını düşürme potansiyeli olan ilaçlar furosemid ile aynı anda kullanılıyorsa, kan basıncında belirgin bir düşüş beklenmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bir ACE inhibitörü veya anjiotensin II reseptör antagonisti ile tedaviye başlamadan ya da dozunu arttırmadan önce furosemid uygulamasına geçici olarak ara verilmesi ya da en azından furosemid dozunun üç gün süreyle azaltılması düşünülmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bir ACE inhibitörü veya anjiotensin II reseptör antagonisti ile tedaviye başlamadan ya da dozunu arttırmadan önce furosemid uygulamasına geçici olarak ara verilmesi ya da en azından furosemid dozunun üç gün süreyle azaltılması düşünülmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Risperidon: Gerekli tedbirler alınmalı ve bu kombinasyonun veya diğer etkili diüretikler ile bir arada tedavinin risk ve yararı, kullanıma karar verileceği zaman öncelikli olarak göz önünde bulundurulmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Levotiroksin: Yüksek dozlardaki furosemid, tiroid hormonlarının taşıyıcı proteinlere bağlanmasını"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Asetilsalisilik asit dâhil olmak üzere, non-steroidal antiinflamatuvar ilaçların birlikte uygulanması furosemidin etkisini azaltabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Asetilsalisilik asit dâhil olmak üzere, non-steroidal antiinflamatuvar ilaçların birlikte uygulanması furosemidin etkisini azaltabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Salisilatlarla aynı zamanda furosemid kullanılırsa, salisilatların yüksek dozlarda toksisitesi artabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Fenitoinin birlikte uygulanmasını takiben furosemidin etkisinde zayıflama görülebilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemidin glukokortikoidler, karbenoksolon veya laksatifler ile eşzamanlı kullanılması hipokalemi gelişme riski ile beraber potasyum deplesyonunda artışa neden olabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemidin glukokortikoidler, karbenoksolon veya laksatifler ile eşzamanlı kullanılması hipokalemi gelişme riski ile beraber potasyum deplesyonunda artışa neden olabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemidin glukokortikoidler, karbenoksolon veya laksatifler ile eşzamanlı kullanılması hipokalemi gelişme riski ile beraber potasyum deplesyonunda artışa neden olabilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid kardiyak glikozidler ile aynı zamanda verildiğinde, furosemid tedavisi sırasında hipokalemi ve/veya hipomagnezemi gelişmesi durumunda, kardiyak glikozitlere karşı miyokard hassasiyetinin artacağı göz önünde bulundurulmalıdır."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Elektrolit bozukluklarının varlığında, furosemid ve QT aralığı uzama sendromuna yol açan ilaçlar (örn. terfenadin, bazı sınıf I ve sınıf III antiaritmik ajanlar) eş zamanlı kullanılırsa, ventriküler aritmi (torsades de pointes dahil) riski daha yüksek olacaktır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Elektrolit bozukluklarının varlığında, furosemid ve QT aralığı uzama sendromuna yol açan ilaçlar (örn. terfenadin, bazı sınıf I ve sınıf III antiaritmik ajanlar) eş zamanlı kullanılırsa, ventriküler aritmi (torsades de pointes dahil) riski daha yüksek olacaktır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Elektrolit bozukluklarının varlığında, furosemid ve QT aralığı uzama sendromuna yol açan ilaçlar (örn. terfenadin, bazı sınıf I ve sınıf III antiaritmik ajanlar) eş zamanlı kullanılırsa, ventriküler aritmi (torsades de pointes dahil) riski daha yüksek olacaktır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Probenesid ve metotreksat gibi, anlamlı renal tübüler sekresyona uğrayan diğer ilaçlar furosemidin etkisini azaltabilir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Probenesid ve metotreksat gibi, anlamlı renal tübüler sekresyona uğrayan diğer ilaçlar furosemidin etkisini azaltabilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Probenesid ve metotreksat gibi, anlamlı renal tübüler sekresyona uğrayan diğer ilaçlar furosemidin etkisini azaltabilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid ile aynı anda kullanılması durumunda, antidiyabetik ilaçların ve kan basıncını artıran sempatomimetiklerin (örn. epinefrin, norepinefrin) etkileri azalabilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid ile aynı anda kullanılması durumunda, antidiyabetik ilaçların ve kan basıncını artıran sempatomimetiklerin (örn. epinefrin, norepinefrin) etkileri azalabilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid ile aynı anda kullanılması durumunda, antidiyabetik ilaçların ve kan basıncını artıran sempatomimetiklerin (örn. epinefrin, norepinefrin) etkileri azalabilir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid ile aynı anda kullanılması durumunda, antidiyabetik ilaçların ve kan basıncını artıran sempatomimetiklerin (örn. epinefrin, norepinefrin) etkileri azalabilir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Kürar-tipi kas gevşeticilerinin veya teofilinin etkileri furosemid ile artabilir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Kürar-tipi kas gevşeticilerinin veya teofilinin etkileri furosemid ile artabilir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid nefrotoksik ilaçların (örn. aminoglikozidler, sefalosporinler, polimiksinler gibi antibiyotikler) böbrek üzerindeki zararlı etkilerini arttırabilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid nefrotoksik ilaçların (örn. aminoglikozidler, sefalosporinler, polimiksinler gibi antibiyotikler) böbrek üzerindeki zararlı etkilerini arttırabilir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Furosemid nefrotoksik ilaçların (örn. aminoglikozidler, sefalosporinler, polimiksinler gibi antibiyotikler) böbrek üzerindeki zararlı etkilerini arttırabilir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Siklosporin A ve furosemidin eşzamanlı kullanımı, furosemidin yol açtığı hiperürisemiye ve siklosporinin renal ürat atılımını bozmasına sekonder olarak gut artriti riskinde artışla bağıntılıdır."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Furosemid ile tedavi edilen, radiokontrast nefropatisi açısından yüksek risk altındakihastaların radiokontrast aldıktan sonra böbrek fonksiyonunda bozulma insidansı, radiokontrast almadan önce yalnızca intravenöz hidrasyon alan yüksek riskli hastalara kıyasla daha yüksek bulunmuştur."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Karbamazepin veya aminoglutetimidin furosemid ile eş zamanlı kullanılması hiponatremi riskini arttırabilir."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Karbamazepin veya aminoglutetimidin furosemid ile eş zamanlı kullanılması hiponatremi riskini arttırabilir."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Furosemid ve tiyazidlerin etkileşimi sonucu diürezde sinerjetik etki oluşur."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Metformin kan seviyeleri furosemid ile artış gösterebilir. Bunun karşılığında, metformin furosemid konsantrasyonunu düşürebilir."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Aynı zamanda kullanılmaları durumunda (özellikle hipoalbuminemide), furosemid ve fibrik asit türevlerinin (örn. klofibrat ve fenofibrat) kandaki seviyeleri yükselebilir. Bu durumun etkisinin/toksisitesinin artışı takip edilmelidir."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Aynı zamanda kullanılmaları durumunda (özellikle hipoalbuminemide), furosemid ve fibrik asit türevlerinin (örn. klofibrat ve fenofibrat) kandaki seviyeleri yükselebilir. Bu durumun etkisinin/toksisitesinin artışı takip edilmelidir."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Aynı zamanda kullanılmaları durumunda (özellikle hipoalbuminemide), furosemid ve fibrik asit türevlerinin (örn. klofibrat ve fenofibrat) kandaki seviyeleri yükselebilir. Bu durumun etkisinin/toksisitesinin artışı takip edilmelidir."
+    },
+    "interactions[48]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Sorbitol ve furosemidin eş zamanlı uygulanması dehidratasyonda artışa neden olabilir."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Sayısal böbrek eşiği yok. §4.2 s.2 'Böbrek yetmezliği olan diyabetik hastalarda insülin duyarlılığı arttığından, bu hastalarda doz ayarlaması dikkatli yapılmalıdır' derecesiz; §5.2 s.11 'Ciddi renal fonksiyon bozukluğu ... (kreatinin klerensi: 20-39 ml/dak)' yalnız PK (EAA ve t1/2 2 kat), eylem yok. Bant yazılmadı, measure null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.3 'Ağır karaciğer fonksiyon bozuklukları' sayısal eşik yok; lab yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Repaglinid metabolizmasını etkileyen (Bkz. Bölüm 4.5) ilaçlar kullanan hastalarda repaglinid kullanımından kaçınılmalı veya dikkatli kullanılmalıdır' partner adı parantezle bölünüyor, belgede aynen geçen bir sınıf adı yok (K142-16); yazılmadı, üyeleri §4.5'ten ayrı partner."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Gemfibrozil: §4.3 s.3 'Gemfibrozil ile birlikte kullanılması' ve §4.5 s.5 kontrendike; ayrıca 'artırabilir' listesinde (WARN) -> ağır CI kalır (K141-12)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Klaritromisin, itrakonazol, ketokonazol 'hipoglisemik etkisini artırabilir' listesinden WARN. §4.5 s.5 PK pasajında ketokonazol 'kan glukoz konsantrasyon profilleri %8’den daha az değişmiştir', itrakonazol 'glukoz seviyeleri üzerinde anlamlı etki görülmemiştir' diyor; çift PK pasajından değil listeden geldiği için yazıldı (K142-14 yalnız PK çiftini dışlar)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Trimetoprim, siklosporin, deferasiroks, klopidogrel: 'kaçınılmalıdır' + 'birlikte kullanımı gerekli ise ... takip' -> WARN (K131, kaçınılmalı = önerilmez gücü); her biri ayrıca 'artırabilir' listesinde."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "'selektif olmayan beta blokörler' adı s.4-s.5 sayfa sınırında bölünüyor ('selektif' s.4 sonunda); alıntı s.5'teki kısımla sınırlandı (§3), alıntıda 'olmayan beta blokörler' geçiyor. Liste başlığı ('Aşağıda belirtilen maddeler repaglinidin hipoglisemik etkisini artırabilir ve/veya uzatabilirler:') s.4'te; s.5 üyeleri fiilsiz liste, başlığın WARN'ını alır (K155-2, K156-7). 'steroid olmayan antiinflamatuvar ilaçlar (NSAİİ)' ve 'monoamin oksidaz inhibitörleri (MAOİ)' kısaltmasız yazıldı (eş ad tek partner, K156-6)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Alkol 'hipoglisemik etkisini artırabilir' listesinde, eylemle geçiyor -> WARN partner (K156-1)."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 6,
+    "note": "Rifampisin: 'repaglinid dozunun ... ayarlanması ... gereklidir' ana yönerge doz ayarı -> DOSE_LIMIT (K155-1). Ayrıca s.6 'azaltabilirler' listesinde (WARN); ağır kalır."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "'Diğer indüktörler olan fenitoin, karbamazepin, fenobarbital, St. John's Wort’un benzer etkileri olacağı göz ardı edilmemelidir': cümlenin kendi fiili var ('göz ardı edilmemelidir' = dikkat) -> WARN; rifampisinin doz ayarı fiili bu cümleye taşınmadı (K156-3/K156-7 fiilsiz liste değil). St. John's Wort bitkisel, yazılmadı (K35). Karbamazepin ayrıca 'azaltabilirler' listesinde (WARN)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: simetidin, nifedipin, östrojen, simvastatin ('anlamlı bir değişikliğe sebep olmaz'); digoksin, teofilin, varfarin ('doz ayarlaması gerekmemektedir'); SSRI, bosentan, LH analogları ('veri mevcut değildir'); 'Diğer insülin salgılattırıcı tıbbi ürünler' (§4.4, yalnız 'klinik çalışma yapılmamıştır', fiil yok)."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 0,
+    "note": "Metformin §4.4 s.4 'hipoglisemi riskinde artış söz konusudur' eylemsiz risk bildirimi, ilaç-ilaç çifti -> WARN (K140-4). Metformin §4.1'de onaylı kombinasyon; NPH insülin/tiyazolidindionlar 'risk yarar profilinin değerlendirilmesi gerekir' -> WARN."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "'Yukarıda belirtilen ilaçların uygulanması veya kesilmesi süreçlerinde ... yakın bir gözlem altında tutulmalıdır' (s.7) iki listeyi WARN'la doğruluyor."
+  }
+]

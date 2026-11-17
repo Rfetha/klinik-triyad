@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda araştırılmamıştır. Klinik farmakoloji araştırmalarına göre Fingolimod dozuna ilişkin herhangi bir ayarlama gerekli değildir' derecesiz; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık maksimum yok; 'günde bir kez ... bir adet 0,5 mg kapsül' tek değerli önerilen doz (K140-2). 40 kg altı çocukta 0,25 mg (doz metni dolaylı)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 2,
+    "note": "§4.4 s.9: transaminaz (ALT, AST) bilirubin artışı olmadan >3 ve <5 × NÜS → 'daha sık izleme' WARN [3,5); '≥5 × NÜS veya bilirubin artışıyla ≥3 × NÜS ... MYELİTU kesilmelidir' → [5,null) CONTRAINDICATED (D5). 3-5 bandındaki bilirubin koşullu kesme yasağı daraltıyor (K156-4/K157-1) → WARN bandında kaldı. 'Serum seviyeleri normale dönerse ... yeniden başlatılabilir' ifadesi geçici kesme okumasına da açık. 'NÜS' = ÜSN, uln_multiple."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'Mutlak lenfosit sayımı <0,2x109/l ... iyileşme görülene kadar tedavi kesilmelidir' lenfosit Özarda kodu değil ve geçici kesme; QTc ≥500 ms (§4.3), kalp hızı eşikleri (izlem uzatma) lab değil; 'Tedavi başlatılmadan önce güncel ... transaminaz ve bilirubin düzeyleri mevcut olmalıdır' eşiksiz."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik sırasında' ve §4.6 s.16 'fingolimod gebelikte kontrendikedir'; 'Eğer bir kadın tedavi sırasında gebe kalırsa, fingolimod sonlandırılmalıdır' aynı yönde (K156-11)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Sınıf adları belgenin ifadesiyle: 'Anti-neoplastik, immünosupresif (kortikosteroidler dahil) veya immün düzenleyici tedaviler' tek isim grubu; 'Anti-neoplastik' ve 'immünosupresif' (sıfat, ortak baş 'tedaviler') ayrı satır, metinde 'Anti-neoplastik tedaviler' bitişik geçmediği için kurulmadı. Kortikosteroidler: koşulsuz CI ile §4.4 'dikkatle değerlendirildikten sonra' WARN çelişkisi conflicts'ta; bkz. okuyucu-6.md UÇ. §4.3 'halihazırda immünosupresif tedavi görmekte olan ... hastalar' hasta koşulu olarak aynı yönde. §4.4 s.13 'MYELİTU’nun bırakılmasından hemen sonra immünosupresanların kullanımı ... dikkat gösterilmelidir' eş ad/ardışık kullanım, nota (K156-6)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Ardışık tedavi (geçiş) uyarıları WARN: natalizumab, teriflunomid (§4.4 s.11; §4.5 s.14 yazımı 'teriflunomide' nota, K156-6), mitoksantron (§4.5), alemtuzumab ('önerilmemektedir', faydalar ağır basmadıkça → WARN). Dimetil fumarat 'arınma dönemi ... yeterli olmalıdır' eylemsiz uygulama talimatı; interferon/glatiramer asetat 'doğrudan geçebilir'; yazılmadı."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "'Canlı attenüe aşıların kullanılması ... kaçınılmalıdır' → WARN (K133). 'aşılama daha az etkili olabilir' genel aşı ifadesi partner adı değil, yazılmadı; HPV/VZV aşılama önerileri başlangıç öncesi talimat."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Bradikardi yapan ilaçlar: §4.4 s.5 'bu ilaçları kullanmakta olan hastalarda MYELİTU tedavisine başlanmamalıdır' + 'ancak beklenen faydalar, potansiyel risklere ağır bastığında ... düşünülmelidir' kaçışlı yasak → WARN (K157-1); §4.5 s.14 aynı. İlk geçen adlar (§4.4): 'Beta blokörler', 'kalsiyum kanal blokörleri', 'antikolinesteratik ilaçlar'; §4.5 'beta blokörleri', 'kalsiyum kanalı blokörleri', 'antikolinesteratik ajanlar' eş adları nota (K156-6). 'sınıf Ia ve III antiaritmikler' yalnız §4.5'te. §4.3 'Sınıf Ia veya III anti-aritmik ilaçlarla tedavi gerektiren şiddetli kardiyak aritmisi olan hastalar' hasta koşulu (K156-2); §4.4 s.6 'sınıf Ia (örn., kinidin, disopiramid) veya sınıf III (örn., amiodaron, sotalol) ... araştırılmamıştır' eylemsiz; ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "'klaritsomisin' belgedeki yazım; doğru yazım 'klaritromisin' belgede hiç geçmiyor, ad olduğu gibi kaldı (K158)."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "Cümle s.14-s.15 arasında bölünüyor: üye adları (Rifampisin, fenobarbital, fenitoin, efavirenz) s.14 parçasında, eylem ('eşzamanlı olarak uygulanmasında dikkat gösterilmelidir') s.15 parçasında; üyeler sınıf satırının WARN'unu alır (K140-3, K156-7), alıntı sayfa kuralıyla s.14 parçasıyla sınırlı. St. John’s wort / sarı kantaron bitkisel (K35), yazılmadı. 'potent CYP450 indükleyicileri' (§4.4) ve 'güçlü CYP3A4 enzim indükleyicileri' (§4.5) farklı enzim adı taşıdığı için ayrı satır."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: siklosporin ve oral kontraseptifler (etinilöstradiol, levonorgestrel) maruziyette değişiklik yok; 'Taşıyıcı proteinlerin güçlü inhibitörleri' etkisi beklenmiyor; §4.4 s.6 'hipokalemi veya konjenital QT uzaması gibi önemli risk faktörleri olan hastalarda QTc aralığını uzatan tıbbi ürünlerden kaçınmak' hasta koşuluna bağlı (K156-2); UV-B/PUVA fototerapi ilaç çifti değil; atropin/izoprenalin tedavi önerisi."
+  }
+]

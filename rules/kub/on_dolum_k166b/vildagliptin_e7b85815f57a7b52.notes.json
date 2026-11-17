@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 sayısal 'kreatinin klerensi ≥ 50 ... doz ayarlaması gerekli değildir' -> [50,null) NO_ISSUE. 'Orta ya da ileri derecede ... ya da SDBY bulunan hemodiyaliz hastalarında önerilen doz, günde bir defa 50 mg' sözel; sayısal bant esas olduğundan (K143 öncelik) sözel bant yalnız sayının olmadığı [null,50) aralığını doldurur: DOSE_LIMIT 50 mg/gün (KDIGO orta [30,60) ile [50,60) örtüşmesi sayısal banda bırakıldı). §4.4 s.3 'SDBY bulunan hemodiyaliz hastalarında sınırlı deneyim ... dikkatle kullanılmalıdır' (WARN, diyaliz ayrı koşul) [null,30) içinde, DOSE_LIMIT daha ağır kaldı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'100 miligramdan daha yüksek dozlar önerilmemektedir' -> 100 (K156-8). Sülfonilüre ile ikili kombinasyonda önerilen doz günde bir kez 50 mg (endikasyon koşullu, yazılmadı)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 2,
+    "note": "§4.4 s.3 'AST ya da ALT ... 3 x ULN ya da daha yüksek bir artış devam ettiği takdirde ... kesilmesi önerilmektedir' kesme + sayısal eşik -> CONTRAINDICATED (D5, K140-5); ≥3 -> lower 3, uln_multiple (K141-9). §4.2 s.3 ve §4.4 s.3 'tedavi öncesinde ALT ya da AST ... ULN > 3 katı olanlar da dahil ... karaciğer yetmezliği olan hastalarda kullanılmamalıdır' aynı eşik ve yönde (tedavi öncesi; 'ertelenir' türü değil, K156-10)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yeterli veri bulunmadığından, DİYATİX gebelik sırasında kullanılmamalıdır' koşulsuz kullanılmamalıdır -> CONTRAINDICATED (K131); 'yeterli veri yok' gerekçe (K149-2)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Sülfonilüre: §4.2 s.2 ve §4.4 s.4 'daha düşük bir sülfonilüre dozu düşünülebilir' -> DOSE_LIMIT (K155-1; azaltılan partnerin dozu). §4.4 adı 'Sülfonilürelerin' eş ad (K156-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: pioglitazon, metformin, gliburid; digoksin, varfarin; amlodipin, ramipril, valsartan, simvastatin ('klinik olarak anlamlı hiçbir farmakokinetik etkileşim' yok). 'sülfonilüreler, meglitinidler ve biguanidler sınıfından oral antidiyabetik tıbbi ürünlerde olduğu gibi' karşılaştırma ifadesi, partner değil. §4.2 'Vildagliptin ve metforminin bir tiazolidindion ile üçlü oral kombinasyon tedavisi olarak güvenliliği ve etkililiği kanıtlanmamıştır' eylem fiili yok. CYP450 'etkileşmesi olası değildir'."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "§4.1 alt kullanımlar (monoterapi; metformin, sülfonilüre, tiazolidindion ile ikili; sülfonilüre+metformin üçlü; insülin ile; metformin ile başlangıç tedavisi) tek endikasyon 'Tip 2 diyabet' altında."
+  }
+]

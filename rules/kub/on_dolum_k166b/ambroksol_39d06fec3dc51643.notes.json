@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 ve §4.4 s.2 'Böbrek, karaciğer hastalığı ve peptik ülseri olanlarda çok dikkatli kullanılmalıdır' derecesiz ve sayısız; bant yazılmadı. §5.2 'Ağır böbrek fonksiyon bozukluklarında ... yarılanma ömrü uzar' eylemsiz PK."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Erişkin 'günde 3 defa 1 ölçek (5 ml)' (30 mg/5 ml), sonra günde 2 defa; günlük mg hesap gerektirir, 'maksimum' yok; 'Tedavinin başlangıcında dozlar bir misli artırılabilir' (K140-2) -> null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gebeliğin ilk üç ayında, ancak zorunlu hallerde, fayda-risk değerlendirmesi yapılarak kullanılabilir' koşullu izin -> WARN (K131/K133). Hüküm yalnız ilk trimestere ait; diğer trimesterler için hüküm yok. Kategori B."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "atropin hem §4.4 'birlikte kullanılmamalıdır' (CONTRAINDICATED) hem §4.5 'mukoza salgılarının birikimine yol açabilir' (eylemsiz, WARN) cümlesinde; ağır satır kaldı (K141-12). §4.4 'Mukusun dışarı atılmasını engelleyebilecek' niteleyicisi partner sınıfını tanımlar, yasağı daraltmaz (K157-1) -> CONTRAINDICATED."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 sınıf satırı 'antimuskarinik etki gösteren ... gibi diğer ilaçlar' belgede bitişik bir ad olarak geçmiyor (araya örnek listesi giriyor); KÜB'de aynen geçmeyen ad kurulmadı (K142-16), yalnız örnek adlar (K140-3) yazıldı. Yazılmadı: kalp glikozidleri, kortikosteroidler, bronkodilatörler, diüretik ve antibiyotikler ('karşılıklı etkileşimi yoktur')."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab koşulu yok."
+  }
+]

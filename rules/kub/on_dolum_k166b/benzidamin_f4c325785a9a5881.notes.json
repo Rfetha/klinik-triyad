@@ -1,0 +1,32 @@
+[
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 s.1 'Gebelerde ... kullanılmaz' koşulsuz → CONTRAINDICATED; §4.6 s.2 'gerekli olmadıkça kullanılmamalıdır' (WARN) nota ve conflicts'a (K156-11). Gebelik kategorisi B."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'ilaca daha önce hassasiyet göstermiş olanlarda kullanılmaz' etken adı vermiyor; K140-1 ('etkin madde') benzeriyle belgenin etkeni benzidamin yazıldı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 'günlük maksimum doz, 4 drajedir' draje sayısı (draje 50 mg benzidamin HCl); mg/gün için 4×50 hesap gerekir (K140-2, naproksen emsali) → null. Bir defalık doz 0,7-1 mg/kg."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.4 s.1 '7-15 günden uzun süreli kullananlarda ... böbrek fonksiyon testleri yapılmalı ve bozukluk saptanırsa tedavi derhal kesilmelidir' sayısal eşik ve derece yok; bant yazılmadı. §4.2 böbrek/karaciğer için §4.4'e gönderiyor."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol eylemle geçiyor, koşulsuz 'kullanılmamalıdır' → CONTRAINDICATED (K156-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 genel 'nonsteroid antiinflamatuvar ajanların ... diğer ilaçlarla etkileşmesi ... göz önünde tutulmalıdır' partner adı yok; yazılmadı. §4.3 'psikomotor ajitasyon durumlarında kullanılması önerilmemektedir' hasta durumu; yazılmadı (condition null)."
+  }
+]

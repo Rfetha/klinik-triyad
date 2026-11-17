@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.5 'Böbrek yetmezliği olan hastalarda dozun ayarlanması gerekli değildir. Böbrek yetmezliği olan hastalarda eltrombopag dikkatli kullanılmalı' derecesiz; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkin açık maksimumlar: HCV 'Günde bir kez 100 mg eltrombopag dozu aşılmamalıdır' (s.4), ITP 'Günlük doz 75 mg’ı aşmamalıdır' (s.2); en yüksek erişkin değer 100 yazıldı, ITP 75 nota (K156-8)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 2,
+    "note": "'ALT ... ≥3 katına çıkarsa ... ve aşağıdaki özellikler söz konusu ise eltrombopag kesilmelidir' (progresif, ≥4 hafta, direkt bilirubin artışı, klinik semptom): kes + eşik ama ek özellik koşuluna bağlı → WARN yazıldı (K156-4; UÇ). Önceden yükselmiş hastada 'başlangıç değerinin ≥3 katı ya da >5xULN' göreli eşik kodlanamaz. '≥3' → lower 3."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Albümin ≤35 g/l (ve MELD ≥10) HCV + interferon alt grubunda 'ancak beklenen yararlar ile riskler dikkatli bir şekilde değerlendirildikten sonra uygulanmalıdır' (s.8): endikasyona bağlı alt grup ve '≤' üst sınırı; lab yazılmadı (UÇ). Trombosit eşikleri Özarda kodu yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gebelik sırasında kullanımı önerilmemektedir' → WARN (K131)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "'daha düşük bir statin dozu düşünülmeli' → DOSE_LIMIT (K155-1); rosuvastatin ve 'Pravastatin, simvastatin, atorvastatin, fluvastatin ve lovastatin dahil' örnekleri ayrı partner (K140-3). 'statinler' sınıfın eş adı, ayrı yazılmadı (K156-6)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Başlık 'OATP1B1 ve BCRP substratları' tek sınıf satırı; örnekler metotreksat ve topotekan (K140-3)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "s.12 'Eltrombopag, telaprevir veya boseprevir ile birlikte uygulandığında doz ayarlaması gerekli değildir' ama boseprevir için Cmin %32 azalma + 'artan klinik ve laboratuvar izlemesi önerilmektedir' → WARN yazıldı (UÇ). Telaprevir 'plazma telaprevir maruziyetini değiştirmemiştir' yazılmadı."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 6,
+    "note": "'eltrombopag dozunun yükseltilmesi gerekebilir' doz artış fiili → DOSE_LIMIT (K155-1). 'siklosporin (BCRP inhibitörü)' sınıf adı tanımlayıcı, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "'en az 2 saat önce veya 4 saat sonra uygulanmalıdır' zaman aralığıyla nitelenmiş → WARN (K156-4). Örnek katyonlar ayrı partner (K140-3); antiasit çalışmasındaki 'alüminyum hidroksit', 'magnezyum karbonat' antiasit örneği, ayrı yazılmadı. 'süt ürünleri' gıda (K35). §4.2 s.5 aynı hüküm."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "'artırma (Örn. fluvoksamin) ya da azaltma (Örn. rifampisin) potansiyeli vardır' eylemsiz PK bildirimi → WARN (K140-6); 'Tek bir enzimi inhibe eden ya da indükleyen tıbbi ürünlerin ... önemli düzeyde etkileme olasılığı yoktur' yazılmadı."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "Örnek liste 'kortikosteroidler, danazol ve/veya azatiopirini, intravenöz immünoglobülin (IVIG) ve anti-D immünoglobülin' yalnız klinik çalışmada kullanılanlar olarak anılıyor; ayrı partner yazılmadı. §4.2 s.3 'eşzamanlı olarak kullanılan ITP ürünleri doz rejimini değiştiriniz' (doz fiili, §4.2) DOSE_LIMIT'e taşınmadı (UÇ)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: CYP450 substratları 'klinik açıdan anlamlı etkileşimler beklenmemektedir' (K142-14); HCV proteaz inhibitörlerinin eltrombopag üzerine etkisi 'klinik olarak önemli ölçüde değiştirmediğini'; §4.4 s.9 'antikoagülan veya antitrombosit maddeler kullanılırken kesilirse bu risk artmaktadır' kesilme sonrası risk, eylemsiz; §4.4 TEO risk faktörü listesi 'kontraseptif ve hormon replasman tedavisi' (K141-10); doğrudan etkili antiviraller 'güvenlilik ve etkililik belirlenmemiştir'; interferon/ribavirin endikasyon kombinasyonu; gıda etkileşimleri (K35)."
+  }
+]

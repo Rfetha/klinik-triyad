@@ -1,0 +1,169 @@
+{
+  "active_ingredient": "traneksamik asit",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 15,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 15,
+      "upper": 31,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 31,
+      "upper": 76,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "lokal veya jeneralize primer hiperfibrinolize bağlı hemorajiler",
+    "sekonder hemoraji riski olan durumlar",
+    "Primer menoraji",
+    "rahim-içi araç (RİA) uygulaması veya gebelikte görülen kanamalar",
+    "servikal konizasyon da dahil olmak üzere uterus veya vajina ameliyatlarından sonraki kanamalar",
+    "Epistaksis ve diğer lokal kanamalar",
+    "ameliyat sonrası (örn. tonsilektomi) kanamalar",
+    "Prostatektomi ve diğer ürogenital ameliyatlar sırasında veya sonrasındaki kanamalar",
+    "prostat hipertrofisine bağlı hematüri",
+    "prostat kanseri",
+    "hemorajik sistit (radyoterapiye sekonder)",
+    "Göğüs-kalp-damar cerrahisi, ortopedik cerrahi ve mide ameliyatlarındaki hiperfibrinolitik kanamalar",
+    "Mide ve duodenumdaki erozif kanamalar",
+    "karaciğer siroz ve kanserlerindeki kanamalar",
+    "destrüktif akciğer hastalıklarındaki hemoptizi",
+    "herediter anjiyonörotik ödemi olan hastalarda uzun dönemli profilaksi",
+    "hemofili hastalarında ve trombolitik tedavide görülen kanama komplikasyonları",
+    "Travmatik hifema",
+    "Diş çekimleri (özellikle hemofilili hastalarda)",
+    "streptokinaz, ürokinaz veya doku plazminojen aktivatörü (tPA) tedavisi sonucu ortaya çıkabilen tüm aşırı fibrinoliz durumlarında antidot",
+    "Fibrinolitik sistem aktivitesinin hakim olduğu dissemine intravasküler koagülasyon durumları"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "traneksamik asit"
+  ],
+  "interactions": [
+    {
+      "partner": "Hormonal doğum kontrolü",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.6, s.8"
+    },
+    {
+      "partner": "oral kontraseptif",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "fibrinolitik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Heparin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "kumarin türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "salisilatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "antiagreganlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    }
+  ],
+  "source": "KÜB §4.2, s.4",
+  "conflicts": [
+    "§4.3 s.5 'Birikme riski nedeniyle şiddetli böbrek yetmezliğinde kontrendikedir' (sözel, KDIGO [null,30) CONTRAINDICATED) ile §4.2 s.4 tablosu (CrCl 30-15 → 24 saat arayla 10 mg/kg; <15 → 48 saat arayla 10 mg/kg) ve §4.4 s.7 'Ağır böbrek yetmezliği durumunda ... doz azaltılmalıdır': sayısal tablo bantları esas alındı (§5 öncelik), mg/kg doz olduğu için WARN.",
+    "§4.6 s.8 'Hormonal doğum kontrolü kullanan kadınlarda ... kombine kullanım kontrendikedir' (CONTRAINDICATED) ile §4.4 s.7 'oral kontraseptif kullanan hastalarda traneksamik asit dikkatle uygulanmalıdır' (WARN): iki ayrı partner adı olarak ikisi de yazıldı."
+  ],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Böbrek fonksiyon bozukluğunda, intravenöz uygulama yapılacak ise, plazma kreatinin değerleri veya kreatinin klirensine göre doz aşağıdaki gibi değiştirilebilir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": ">500 mcmol/L (>5,66 mg/dL) <15 mL/dak 48 saat arayla 10 mg/kg veya 24 saat arayla 5 mg/kg"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "250-500 mcmol/L (2,83- 5,66 mg/dL) 30-15 mL/dak 24 saat arayla 10 mg/kg"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "120- 250 mcmol/L (1,36- 2,83 mg/dL) 75-30 mL/dak 12 saat arayla 10 mg/kg"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Traneksamik asit, özellikle plazminojen aktivatörlerinden zengin veya endokrin etkiler altındaki dokularda oluşan kanamalarda ya da travmaları takiben ortaya çıkan lokal veya jeneralize primer hiperfibrinolize bağlı hemorajiler ile sekonder hemoraji riski olan durumlarda endikedir. Jinekoloji alanında kullanım: Primer menoraji, rahim-içi araç (RİA) uygulaması veya gebelikte görülen kanamalar ile servikal konizasyon da dahil olmak üzere uterus veya vajina ameliyatlarından sonraki kanamalar. Kulak-burun-boğaz alanında kullanım: Epistaksis ve diğer lokal kanamalar, ameliyat sonrası (örn. tonsilektomi) kanamalar. Üroloji alanında kullanım: Prostatektomi ve diğer ürogenital ameliyatlar sırasında veya sonrasındaki kanamalar, prostat hipertrofisine bağlı hematüri, prostat kanseri ve hemorajik sistit (radyoterapiye sekonder)."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "Hamile kadınlarla yapılmış yeterli ve iyi kontrollü çalışmalar olmadığı için özellikle gebeliğin ilk dönemlerinde traneksamik asit ancak açıkça gerekli ise kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "İçeriğindeki etkin maddeye (traneksamik asit) veya diğer bileşenlerinden herhangi bir maddeye karşı aşırı duyarlılık durumlarında,"
+    },
+    "interactions[0]": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "Hormonal doğum kontrolü kullanan kadınlarda traneksamik asit kullanımı tromboemboli riskini arttırdığından kombine kullanım kontrendikedir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Tromboz artış riski nedeniyle oral kontraseptif kullanan hastalarda traneksamik asit dikkatle uygulanmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Traneksamik asidin fibrinolitik ilaçlarla kombinasyonu sonucunda farmakolojik etkileşimler olabilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Heparin, kumarin türevleri, salisilatlar veya antiagreganlarla eşzamanlı uygulandığında, diğer antifibrinolitikler gibi traneksamik asidin de etkisi azalabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Heparin, kumarin türevleri, salisilatlar veya antiagreganlarla eşzamanlı uygulandığında, diğer antifibrinolitikler gibi traneksamik asidin de etkisi azalabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Heparin, kumarin türevleri, salisilatlar veya antiagreganlarla eşzamanlı uygulandığında, diğer antifibrinolitikler gibi traneksamik asidin de etkisi azalabilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Heparin, kumarin türevleri, salisilatlar veya antiagreganlarla eşzamanlı uygulandığında, diğer antifibrinolitikler gibi traneksamik asidin de etkisi azalabilir."
+    }
+  }
+}

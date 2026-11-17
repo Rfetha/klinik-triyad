@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'kreatinin klerensi < 30 mL/dk ... tavsiye edilmemektedir' → CrCl [null,30) WARN; §4.4 s.7 'Diyalize gerek duyanlar da dahil olmak üzere ağır böbrek yetmezliği olan hastalarda ... tavsiye edilmemektedir' aynı. Diyaliz bu bandın içinde."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'Hafif ve orta şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi ≥ 30 ile < 80 mL/dk arasında) böbrek yetmezliği olmayan yetişkinler ile aynı doz tavsiyeleri izlenebilir' açık 'doz ayarı gerekmez' kalıbı değil (K155-3); [30,80) NO_ISSUE yazılmadı (UÇ, okuyucu-2.md). §4.4 s.6 hafif/orta böbrek yetmezliğinde roküronyum/veküronyum yeniden kullanımı için 24 saat bekleme önerisi sugammadeks dozu değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/kg (2, 4, 16 mg/kg; tek bolus); günlük mg yok → null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.12 'gebe kadınlara uygulanırken tedbirli olunmalıdır' → WARN ('dikkatli' gücünde; sefazolin emsali)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Fusidik asit (başlık 'Fusidik asidin intravenöz uygulanması'): 'geri kazanımında biraz gecikmeye neden olabilir' → WARN; aynı pasajdaki 'Operasyondan sonraki dönemde nöromüsküler blokajın tekrarlaması beklenmez' yalnız postoperatif tekrarlamayı dışlıyor, gecikme etkisi kalıyor."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Hormonal kontraseptifler: s.9 'Hormonal kontraseptifer için' yazım hatası; doğru yazım s.10'da (K158). Eş/alt adlar: 'oral kontraseptif steroidler', 'progestojen' ayrı partner (sınıf ile üye, K141-12); §4.6 s.11 'oral yolla alınan doğum kontrol ilaçları ile etkileşime geçmektedir ... alternatif ... doğum kontrol yöntemi uygulanmalıdır' aynı WARN, nota. 'Östrojenler için etkinin daha az olması beklenir' ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Antikoagülanlar: §4.4 s.5 ve §4.5 s.11 'İn vitro deneylerde K vitamini antagonistleri, fraksiyonlanmamış heparin, molekül ağırlığı düşük heparinoidler, rivaroksaban ve dabigatran ile farmakodinamik bir etkileşim (aPTT ve PT uzaması) kaydedilmiştir' fiilsiz in vitro → bu adlar yazılmadı (K164); 'Rutin postoperatif profilaktik antikoagülasyon alan hastalarda ... klinik yönden önemli değildir' (K142-14). 'terapötik antikoagülasyon alan hastalarda ... dikkatli olunmalıdır' tek eylemli cümle → WARN, partner belgenin ifadesi 'terapötik antikoagülasyon' (UÇ, okuyucu-2.md). 'Kumarin türevleri alan ve INR değeri 3,5’den yüksek olanlar', 'Antikoagülan kullanan ve 16 mg/kg sugammadeks dozunu alan hastalar' artmış kanama riski hasta listesi (K156-2)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 11,
+    "note": "Yazılmadı: §4.4 s.8 'Süksinilkolin ya da benzilizokuinolinyum bileşikleri gibi steroidal olmayan nöromüsküler bloker ajanların neden olduğu bloğun geriye döndürülmesi için sugammadeks kullanılmamalıdır' ve panküronyum: gerekçe etkililik, eşzamanlı kullanım tehlikesi değil (P18 kural 11). §4.4 s.6-7 sugammadeks sonrası roküronyum/veküronyum yeniden uygulama bekleme süreleri (5 dk-24 saat) endikasyon ilaçlarının dozlama protokolü; partner yazılmadı (UÇ, okuyucu-2.md). Anestezik/opioid ek dozu, atropin tedavisi, progesteron laboratuvar testi etkileşimi kapsam dışı. §4.5 'Toremifen ve fusidik asit için yer değiştirme etkileşimleri dışlanamaz' giriş cümlesi; ayrıntı satırları yazıldı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş; ilk ruhsat 03.09.2026 kullanılmadı → null."
+  }
+]

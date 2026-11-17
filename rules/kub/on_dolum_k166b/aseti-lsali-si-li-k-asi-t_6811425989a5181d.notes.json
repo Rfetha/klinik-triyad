@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'Şiddetli karaciğer veya böbrek yetmezliği olan hastalarda OPON 500 mg tablet kontrendikedir' ve §4.3 'Şiddetli böbrek yetmezliği' sözel → KDIGO [null,30) CONTRAINDICATED (K143); bölümde ölçü adı yok → GFR (D20). 'Karaciğer veya böbrek fonksiyon bozukluğu olan hastalarda dikkatli kullanılmalıdır' derecesiz, bant yazılmadı (§5)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günlük maksimum doz 4 g’ı aşmayacak şekilde' açık maksimum → 4000 mg (K156-8); 16 yaş ve üstü/erişkin."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "3. trimester 'kontrendikedir' (§4.3 ve §4.6 s.5) → CONTRAINDICATED; 1. ve 2. trimester 'açıkça zorunlu olmadığı müddetçe kullanılmamalıdır' WARN. En ağır trimester yazıldı (K133)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Salisilatların veya benzer etkiye sahip maddelerin, özellikle de non-steroidal antiinflamatuvar ilaçların kullanımıyla tetiklenen astım öyküsü' aşırı duyarlılık diye değil astım öyküsü diye yazılmış; NSAİİ hypersensitivity'ye eklenmedi (§4.4 'Analjeziklere/ antiinflamatuvar ajanlara/ antiromatizmal ilaçlara karşı aşırı duyarlılık' de dikkat maddesi, kontrendikasyon değil)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Metotreksat: §4.3 '15 mg/hafta veya daha yüksek dozda metotreksat ile kombine kullanım' kontrendike ve §4.5 'Kontrendike etkileşimler' başlığı; '15 mg/haftadan düşük dozda' 'Kullanım önlemleri gerektiren kombinasyonlar' altında. Yasak dozla nitelenmiş → WARN (K156-4, K157-1 doz koşulu); tek partner (K141-12)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.5 'Kullanım önlemleri gerektiren kombinasyonlar:' başlığı altındaki fiilsiz maddeler ('... riskinde artış olabilir', 'Etkinin azalması:' yön alt başlığı dahil) başlığın eylemini alır → WARN (K155-2, K164 eylemsiz yön alt başlıkları kapsamı bitirmez). §4.4 s.2 'Eş zamanlı antikoagülan (örneğin kumarin türevleri veya düşük dozda heparin tedavisi hariç heparin) kullanılması durumlarında' hasta durumu listesi maddesi (K156-2); kumarin türevleri/heparin ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Alkol §4.5'te eylemle ('kanama riskinde artış olabilir', başlık eylemi) → partner WARN (K156-1)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Partner adı belgenin yazımıyla 'Selektif Serotonin Geri Alım Inhibitörleri' (noktasız I); kısaltma 'SSRI' eş ad (K156-6)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "'Probenesid, benzbromaron gibi ürikozürikler:' satırı 'Etkinin azalması' yön alt başlığı altında, kendi fiili yok → başlık eylemi WARN; sınıf + örnekler (K140-3)."
+  }
+]

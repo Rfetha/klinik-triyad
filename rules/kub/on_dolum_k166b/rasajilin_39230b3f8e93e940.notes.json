@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.1 'Böbrek bozukluğu olan hastalar için dozajda değişiklik gerekli değildir' derecesiz; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde bir kez 1 mg' tek değerli önerilen doz (K140-2); ürün 0.5 mg tablet."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'Etkin madde' diyor; etken adı yazıldı (K140-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.3 'rasajilin diğer MAO inhibitörleri (...) ile birlikte kullanımı kontrendikedir' eş ad; belgede ilk geçen §4.3 adı yazıldı (K156-6). Alıntı §4.3 'AZİRAS, aşağıdaki durumlarda kontrendikedir;' listesinin maddesi. 'en az 14 gün geçmelidir' zaman penceresi yasağı uzatıyor, CI kalır (K157-1). St. John's Wort bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.5 s.3 'fluoksetin veya fluvoksaminin eş zamanlı kullanımından kaçınılmalıdır' aynı hüküm; 'kaçınmak gerekir' → WARN (K133). 'en az beş hafta' / 'en az 14 gün' pencereleri WARN hükmünü değiştirmez."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.5 s.3 'dekstrometorfanın eş zamanlı verilmesi tavsiye edilmez' aynı hüküm. Sempatomimetik örnekleri efedrin ve psödoefedrin ayrı partner (K140-3); 'nazal ve oral dekonjestanlar', 'soğuk algınlığı ilaçları' ürün türü tarifi, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 6,
+    "note": "§4.4 'Levodopanın dozunu azaltmak bu yan etkiyi düzeltebilir' doz azaltım fiili tek yönerge → DOSE_LIMIT (K155-1). §4.5 s.4 'levodopa tedavisinin rasajilin klerensi üzerinde klinik olarak anlamlı etkisine rastlanmamıştır' ters yön PK, ayrı pasaj."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Başlık 'SNRI’lar, SSRI’lar, trisiklik ve tetrasiklik antidepresanlar' (s.3); eylem s.4 'antidepresanlar dikkatle kullanılmalıdır'. Alt sınıflar ayrı partner (K142-13); 'SSRI'lar'/'SNRI'lar' kısaltmaları eş ad, nota (K156-6). 'trisiklik' belgedeki eksiltili ifade, tamamlanmadı (K142-16). 'seratonin' yazımı belgede doğru biçimiyle geçmiyor (K158)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "Siprofloksasin 'CYP1A2'nin bir inhibitörü' olarak sınıf örneği; EAA %83 artış + sınıf için 'dikkatle verilmeleri gerekir' → WARN. Teofilin 'farmakokinetiğini etkilememiştir' yazılmadı."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Eylemsiz PK (oral klerens %28 artış) → WARN (K140-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: CYP1A2 indükleyicileri yalnız sigara (ilaç değil); diğer CYP450 izoenzimleri in vitro + 'klinik olarak anlamlı bir etkileşime sebep olmasının beklenmediği' (K142-14, D19); tiramin gıda (K35); 'Dopamin agonistleri ve/veya dopaminerjik ilaçlar ile tedavi edilen hastalarda dürtü kontrolü bozuklukları' sınıf etkisi, çift değil; §4.8 s.9 serotonin sendromu olguları (antidepresanlar, meperidin, tramadol, metadon, propoksifen) §4.3-4.5 dışı; §4.7 s.5 sedatif ilaç, alkol, MSS depresanları (benzodiazepinler, antipsikotikler) 'olası aditif etkisi açısından uyarılmalıdır' §4.7'de, yazılmadı (UÇ)."
+  }
+]

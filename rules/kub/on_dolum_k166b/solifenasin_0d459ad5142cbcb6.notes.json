@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "'Ciddi böbrek yetmezliği olan hastalar (kreatinin klerensi ≤ 30 mL/dakika) dikkatle tedavi edilmeli ve ... günde bir kez 5mg'dan daha yüksek dozlar uygulanmamalıdır' -> '≤30' [null,31) DOSE_LIMIT 5 (§4.4 s.3 'doz 5 mg'ı aşmamalıdır' aynı). §4.3 'Hemodiyaliz uygulanmakta olan hastalar' kontrendike: diyaliz ayrı koşul, [null,31) içinde kalır, bant olarak yazılmadı. §4.3 'Ciddi böbrek yetmezliği ... ve ketokonazol gibi güçlü bir CYP3A4 inhibitörü ile tedavi edilmekte olan' koşullu kontrendikasyon (P18 kural 10), banda yazılmadı; etkileşim satırında."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 5,
+    "note": "'Hafif-orta dereceli böbrek yetmezliği (kreatinin klerensi > 30 mL/dakika) ... herhangi bir doz ayarlaması gerekli değildir' -> NO_ISSUE; '>30' tamsayı ölçüde lower 31 (K140-7), üst sınır sayısal verilmemiş, 'hafif-orta' KDIGO üst ucu 90 alındı (K143)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde bir kez 5 mg', 'Gerekli görüldüğünde ... günde bir kez 10 mg'a arttırılabilir' -> erişkin üst değer 10 (K140-2, K157-3 emsali); açık 'maksimum' yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gebe kadınlara reçete edildiğinde dikkatli davranılmalıdır' -> WARN (K131)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.2 'Bu nedenle bu tür ilaçlarla birlikte kullanılmamalıdır' koşulsuz -> CONTRAINDICATED; partner adı önceki cümledeki sınıf ifadesi."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4 inhibitörleri: §4.2 s.2 ve §4.5 s.4 'maksimum SOLİRON dozu 5 mg ile sınırlandırılmalıdır' -> DOSE_LIMIT; §4.3/§4.5 'Ciddi böbrek yetmezliği ya da orta dereceli karaciğer yetmezliği olan hastalarda ... eş zamanlı tedavi ... kontrendikedir' hasta koşuluyla nitelenmiş yasak -> WARN (K156-4); ağır olan DOSE_LIMIT kaldı. 'örneğin; ritonavir, nelfinavir, itrakonazol' ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: CYP3A4 substratları (verapamil, diltiazem) ve CYP3A4 indükleyicileri (rifampisin, fenitoin, karbamazepin) 'iyi incelenmemiştir', yalnız 'etkileşimlerin olması mümkündür', PK değişikliği bildirilmemiş (K142-14, K146 D19); §4.4 dikkat listesindeki 'özofajiti alevlendirebilen ilaçların (bifosfonatlar gibi) eş zamanlı kullanımı' hiatus hernisi/reflü hasta grubu maddesi (K156-2); oral kontraseptifler, varfarin, digoksin (etki yok); in vitro CYP inhibisyonu yok."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab koşulu yok."
+  }
+]

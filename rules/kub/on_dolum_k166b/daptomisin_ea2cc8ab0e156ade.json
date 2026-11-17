@@ -1,0 +1,161 @@
+{
+  "active_ingredient": "daptomisin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 80,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Komplike deri ve yumuşak doku enfeksiyonu bulunan yetişkinlerde ve pediyatrik (1-17 yaş arası) hastalarda",
+    "Staphylococcus aureus kaynaklı sağ kalp enfektif endokardit olan yetişkin hastalarda",
+    "Staphylococcus aureus bakteriyemisi olan yetişkin ve pediyatrik (1 ila 17 yaş arası) hastalarda"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 5,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "CK",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "daptomisin"
+  ],
+  "interactions": [
+    {
+      "partner": "miyopati ile ilişkili diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "potansiyel olarak nefrotoksik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "tobramisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "HMG-CoA redüktaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "renal filtrasyonu azaltan tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "NSAİİ’ler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "COX-2 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Sınırlı klinik deneyim nedeniyle DAPTOPOL, herhangi bir derecede böbrek yetmezliği olan (Kreatin klirensi <80 mL/dk) yetişkin hastalarda, beklenen klinik yararın potansiyel riske ağır bastığı durumlarda kullanılmalıdır"
+    },
+    "bands[0]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Kreatinin klirensi <30 mL/dk olan hastalar için DAPTOPOL doz aralığında bir düzenleme gerekmektedir (Bkz. Bölüm 4.2 ve 5.2). Doz sıklığında düzenlemenin güvenliliği ve etkililiği kontrollü klinik çalışmalarda değerlendirilmemiş olup, öneri başlıca farmakokinetik modelleme verilerini temel almaktadır. DAPTOPOL bu tip hastalarda sadece beklenen klinik faydanın potansiyel riske ağır bastığı düşünülüyorsa kullanılmalıdır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Sınırlı klinik deneyim nedeniyle DAPTOPOL, herhangi bir derecede böbrek yetmezliği olan (Kreatin klirensi <80 mL/dk) yetişkin hastalarda, beklenen klinik yararın potansiyel riske ağır bastığı durumlarda kullanılmalıdır"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "DAPTOPOL, aşağıdaki enfeksiyonların tedavisinde endikedir"
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "CPK düzeyi normalin üst sınırının 5 katından fazla olursa, açıklanamayan kas semptomları varlığında DAPTOPOL kesilmelidir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "Bu nedenle, DAPTOPOL gebelik sırasında yalnızca, anne adayında sağlanacak faydalar, fetal potansiyel riskten daha fazlaysa kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "DAPTOPOL, daptomisine ya da yardımcı maddelerden herhangi birine (Bkz. Bölüm 6.1) karşı aşırı duyarlılığı olan hastalarda kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "DAPTOPOL, miyopati ile ilişkili diğer tıbbi ürünleri kullanan hastalara, hastaya sağlanan yararın riskten daha ağır bastığı düşünülmediği sürece uygulanmamalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Ayrıca, potansiyel olarak nefrotoksik ajanlar eşzamanlı olarak uygulandığında, hastanın önceki renal fonksiyonuna bakılmaksızın düzenli renal fonksiyon takibi tavsiye edilmektedir"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "DAPTOPOL’ün tobramisin ile birlikte kullanıldığı durumlarda dikkatli olunmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Daptomisin ve varfarin kullanan hastalarda, DAPTOPOL tedavisine başlanmasını takiben ilk günlerde antikoagülan aktivite izlenmelidir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Daptomisinin miyopatiyi tetikleyebilecek diğer ilaçlarla (HMG-CoA redüktaz inhibitörleri) eş"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Daptomisin başlıca renal filtrasyon ile temizlenir ve böylece plazma düzeyleri renal filtrasyonu azaltan tıbbi ürünler ile eş zamanlı uygulama sırasında artabilir (örn., NSAİİ’ler ve COX-2 inhibitörleri). Ayrıca, ilave renal etkilerden dolayı eş zamanlı uygulama sırasında meydana gelebilecek bir farmakodinamik etkileşim potansiyeli söz konusudur. Bu nedenle, daptomisin renal filtrasyonu azalttığı bilinen diğer tıbbi ürünlerle eş zamanlı olarak uygulandığında dikkat gösterilmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Daptomisin başlıca renal filtrasyon ile temizlenir ve böylece plazma düzeyleri renal filtrasyonu azaltan tıbbi ürünler ile eş zamanlı uygulama sırasında artabilir (örn., NSAİİ’ler ve COX-2 inhibitörleri). Ayrıca, ilave renal etkilerden dolayı eş zamanlı uygulama sırasında meydana gelebilecek bir farmakodinamik etkileşim potansiyeli söz konusudur. Bu nedenle, daptomisin renal filtrasyonu azalttığı bilinen diğer tıbbi ürünlerle eş zamanlı olarak uygulandığında dikkat gösterilmelidir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Daptomisin başlıca renal filtrasyon ile temizlenir ve böylece plazma düzeyleri renal filtrasyonu azaltan tıbbi ürünler ile eş zamanlı uygulama sırasında artabilir (örn., NSAİİ’ler ve COX-2 inhibitörleri). Ayrıca, ilave renal etkilerden dolayı eş zamanlı uygulama sırasında meydana gelebilecek bir farmakodinamik etkileşim potansiyeli söz konusudur. Bu nedenle, daptomisin renal filtrasyonu azalttığı bilinen diğer tıbbi ürünlerle eş zamanlı olarak uygulandığında dikkat gösterilmelidir."
+    }
+  }
+}

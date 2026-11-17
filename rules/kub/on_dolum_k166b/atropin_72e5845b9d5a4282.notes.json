@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği: Veri bulunmamaktadır.' derecesiz; §4.4 s.4 'hepatik veya renal hastalığı olanlar ... dikkatli kullanılmalıdır' derecesiz ve sayısız; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkin dozlar endikasyona göre farklı ve tek doz/toplam doz olarak verilmiş (bradikardi 0,04 mg/kg 'yaklaşık 3 mg' total, antidot i.v. '4 mg'a kadar', organofosfatta 'Daha yüksek dozlar'); günlük maksimum yok, 'aşılmamalıdır' yalnız 12 yaş altı çocuk için (0,4 mg) -> null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kesin bir endikasyonu olmadığı sürece gebelik döneminde kullanılmamalıdır' koşullu -> WARN (K131/K133, 'kesin olarak gerekli olmadıkça verilmemelidir' eşi). Kategori C."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "Adlar belgedeki bölme ekleri ('-de', 'için') atılarak yazıldı; 'Kolinesteraz inhibitörlerinin (neostigmin, pridostigmin, pilokarpin gibi), muskarin (İnocybe ve Clitocybe ...)' parantezleri kısaltıldı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Antimuskarinik özellikleri olan amantadin, bazı antihistaminikler, butirofenon ve fenotiazinler gibi trisiklik antidepresan ilaçlar atropinin tesirini arttırabilirler' eylemsiz, etki artışı -> WARN; 'trisiklik antidepresan ilaçlar' sınıf satırı, 'gibi' ile geçen adlar ayrı partner (K140-3). 'Antimuskarinik özellikleri olan ... ilaçlar' bitişik ad değil, kurulmadı (K142-16). 'bazı antihistaminikler' -> 'antihistaminikler'."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "'Antiasitler ve antidiyareikler, oral atropinin absorpsiyonunu azaltır' oral atropin içindir; bu belge enjeksiyonluk üründür. Metin gereği WARN yazıldı (eylemsiz PK, K140-6); yol/form ayrımı karar ajanına."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "'İdrarın alkalinizasyonu (sitrat, bikarbonat, karbonik anhidraz inhibitörleri)' -> parantez içi adlar partner (K140-3); 'İdrarın alkalinizasyonu' ilaç adı değil, partner yazılmadı. Eylemsiz PK -> WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 'Mide hareketini azaltan bu grup ilaçlar (atropin) diğer ilaçların emilimini etkileyerek azaltabilir' (partner 'diğer ilaçlar' adsız genel ifade); §4.4 Parkinson tedavisi doz azaltımı (hasta durumu, K156-2); §4.3 'geniş açılı glokomda miyotiklerle birlikte kullanılabilir' (izin); §4.5 PSP ve mide testleri (laboratuvar testi, ilaç değil); §4.9 'yüksek dozlarda sedatif uygulanması kontrendikedir' (doz aşımı yönetimi, etkileşim değil)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab koşulu yok."
+  }
+]

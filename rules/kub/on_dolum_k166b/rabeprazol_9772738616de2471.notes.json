@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek ya da karaciğer bozukluğu olan hastalarda herhangi bir doz ayarlaması gerekmemektedir' derecesiz; bant yazılmadı (§5 kapsam dışı). §4.4 s.5 TIN şüphesinde kesilmeli: eşiksiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık 'maksimum' yok; en yüksek erişkin üst sınır Zollinger-Ellison '120 mg/gün’e kadar arttırılabilir' (K156-8, K157-3 seftriakson emsali '... çıkabilir'). Diğer endikasyonlar günde 10-20 mg; H. pylori 'Günde iki kez PATRİL 20 mg'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 s.3 'PATRİL, gebelik ve emzirme döneminde kontrendikedir' aynı hüküm."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'Sübstitüe benzimidazoller veya diğer proton pompası inhibitörleri ile çapraz hipersensitivite reaksiyonları riski göz önünde bulundurulmalıdır' §4.3 kontrendikasyonu değil; yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'PATRİL’in atazanavir ile birlikte kullanımı tavsiye edilmez' (WARN); §4.5 koşulsuz 'birlikte kullanılmamalıdır' (CI) ağır eylem kaldı (K141-12)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'PPI’ın geçici bir süre geri çekilmesi düşünülebilir' yüksek doz koşullu → WARN (K156-4); §4.5 s.5 PK artışı aynı partner."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "'doz ayarlaması gerekip gerekmediğinin kontrolü için hastanın izlenmesi gerekli olabilir': ana yönerge izleme, doz sözcüğü yan cümlede → WARN (K156-3). Ketokonazol ve itrakonazol pH'ya bağımlı emilim örnekleri."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'likid antasitler ile herhangi bir etkileşim görülmemiştir' (K142-14); omeprazol ve lansoprazol yalnız atazanavir çalışmasının kolu; §4.4 s.4 hipomagnezemi 'PPI’ları digoksin gibi ilaçlar ya da hipomagnezemiye neden olabilecek ilaçlarla (örn. diüretikler) birlikte alan hastalar' hasta grubu listesi (K156-2); B12 emilimi ilaç çifti değil."
+  }
+]

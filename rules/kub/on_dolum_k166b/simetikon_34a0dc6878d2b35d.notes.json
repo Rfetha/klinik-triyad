@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek/Karaciğer yetmezliği: Doz ayarlaması yapılmasına gerek yoktur. Böbrek ve karaciğer yetmezliğinde dozun hekim tarafından azaltılması gerekebilir.' derecesiz ve kendi içinde çelişik (ayar gerekmez + azaltılabilir); sayısal ya da sözel derece yok, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Doz damla/ml olarak veriliyor (yetişkin 30-45 damla her 4-6 saatte, 'ihtiyaç halinde arttırılabilir'); mg/gün belgede yok, hesap gerekir (K140-2) → null."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Levotiroksin: 'en az 4 saat olması önerilir' zaman aralığıyla nitelenmiş öneri → WARN (K156-4)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yarar/zarar oranı değerlendirildikten sonra kullanılmalıdır' koşulla izin veren gebelik ifadesi → WARN (K131/K133 tablosu; emsal sefazolin, essitalopram)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat tarihi 12.08.2025 kullanılmadı (K133) → null."
+  }
+]

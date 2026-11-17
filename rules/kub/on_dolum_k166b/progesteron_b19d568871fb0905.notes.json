@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'böbrek ve karaciğer yetmezliği olan hastalarda kullanımı ile ilgili deneyim bulunmamaktadır' derecesiz; bant yazılmadı (§5 kapsam dışı). §4.4 s.3 'kalp veya böbrek fonksiyon bozukluğu ... dikkatli gözlem' de derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık maksimum yok; 'Yumurta toplama gününden itibaren 25 mg enjeksiyon ... günde bir defa' tek değerli önerilen günlük doz (K140-2). Parenteral (s.c./i.m.) form."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6'da sınırlayıcı hüküm yok (yalnız 'sınırlı ve kesin olmayan veriler'); ürün erken gebelikte luteal destek için endike (12. haftaya kadar). §4.3 s.2 'Bilinen gecikmiş düşük veya ektopik gebelik' ve 'Gebelik döneminde idiyopatik sarılık, şiddetli kaşıntı veya Gestasyonel Pemfigoid öyküsü' gebeliğin kendisi değil belirli hasta koşulu; null bırakıldı. Bkz. okuyucu-6.md UÇ."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'Şiddetli karaciğer fonksiyon bozukluğu veya hastalığı' kontrendike, 'Hafif - orta şiddette karaciğer fonksiyon bozukluğu ... dikkat' sözel; sayısal lab eşiği yok, lab yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: St. John's Wort (bitkisel, K35); 'Eşzamanlı enjektabl ürünlerin progesteron maruziyeti üzerindeki etkisi değerlendirilmemiştir. Diğer ilaçlarla eşzamanlı kullanımı önerilmemektedir.' partner adı vermeyen genel cümle; §4.4 'Östrojen-progesteron kombinasyon ilaçlarını alan ... diyabet hastaları dikkatle gözlenmelidir' hasta koşulu (K156-2). antidiyabetik ajan: doz ayarı partnerin dozu için, 'gerekebilir' → DOSE_LIMIT (K155-1)."
+  }
+]

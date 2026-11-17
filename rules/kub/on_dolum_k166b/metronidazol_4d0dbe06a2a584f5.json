@@ -1,0 +1,164 @@
+{
+  "active_ingredient": "metronidazol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Amebiyazis",
+    "Ürogenital trikomoniyazis",
+    "Non-spesifik vajinit",
+    "Giardiyazis",
+    "Duyarlı anaerobik organizmalarla oluşan medikal ve cerrahi enfeksiyonların küratif tedavisi",
+    "Duyarlı anaerobik mikroorganizmaların neden olduğu enfeksiyonların enjeksiyon yoluyla verilen tedavilerden sonra idame tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "imidazol türevleri"
+  ],
+  "interactions": [
+    {
+      "partner": "Alkol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "alkol içeren tıbbi ürünler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "busulfan",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "disülfiram",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "QT aralığı uzamasına neden olan tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Enzim indükleyen antikonvülsanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Lityum",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Floroürasil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "tegafur",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "kapesitabin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "oral antikoagülan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.5, s.5",
+  "conflicts": [
+    "§4.6 s.7 'FLAGYL 1. trimesterde kontrendike' (gebelik kategorisi X 1. trimester / B 2.-3. trimester, s.6) ile aynı sayfada 'gerekli durumda gebelik sırasında metronidazol reçete edilebilir' (izin veren): en ağır hüküm CONTRAINDICATED esas alındı (K133, K156-11)."
+  ],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "- Amebiyazis - Ürogenital trikomoniyazis - Non-spesifik vajinit - Giardiyazis - Duyarlı anaerobik organizmalarla oluşan medikal ve cerrahi enfeksiyonların küratif tedavisi - Duyarlı anaerobik mikroorganizmaların neden olduğu enfeksiyonların enjeksiyon yoluyla verilen tedavilerden sonra idame tedavisi"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "FLAGYL 1. trimesterde kontrendike olduğu için çocuk doğurma potansiyeli olan kadınlar tedavi süresince etkili doğum kontrolü uygulamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "İmidazol türevlerine veya içeriğindeki yardımcı maddelere karşı aşırı hassasiyeti olanlarda kontrendikedir (bkz. Bölüm 6.1)."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "-Alkol (içecek veya yardımcı madde): Antabüz etki (sıcak basması, eritem, kusma, taşikardi) oluşabilir. Hastalar alkollü içecek veya alkol içeren tıbbi ürünler tüketmemelidir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "-Alkol (içecek veya yardımcı madde): Antabüz etki (sıcak basması, eritem, kusma, taşikardi) oluşabilir. Hastalar alkollü içecek veya alkol içeren tıbbi ürünler tüketmemelidir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Metronidazol ve busulfanın eş zamanlı kullanımı önerilmemektedir (bkz. Bölüm 4.5)."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Metronidazol ve disülfiramın eş zamanlı kullanımı önerilmemektedir (bkz. Bölüm 4.5)."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "-QT aralığı uzamasına neden olan tıbbi ürünler: Özellikle metronidazol, QT aralığını uzatabilecek tıbbi ürünlerle birlikte uygulandığında, QT aralığı uzaması vakaları bildirilmiştir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "- Enzim indükleyen antikonvülsanlar: İndükleyici tarafından artan karaciğer metabolizmasına bağlı olarak azalan metronidazol plazma konsantrasyonları oluşabilir. Klinik izleme gereklidir ve indükleyici ile tedavi sırasında ve sonrasında metronidazol dozunun ayarlanması gerekebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Rifampisin tedavisi sırasında ve sonrasında metronidazol dozunun ayarlanmasına gerek olabilir ve klinik izlem gereklidir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "-Lityum: Lityum doz aşımı belirtileri ile toksik seviyelere ulaşabilen kan lityum seviyelerinde artış meydana gelebilir. Kan lityum düzeylerinin sıkı takibi yapılmalı ve gerekirse lityum dozu ayarlanmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "-Floroürasil (ve ekstrapolasyonla tegafur ve kapesitabin): Azalan klirens nedeniyle floroürasil toksisitesinde artış meydana gelebilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "-Floroürasil (ve ekstrapolasyonla tegafur ve kapesitabin): Azalan klirens nedeniyle floroürasil toksisitesinde artış meydana gelebilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "-Floroürasil (ve ekstrapolasyonla tegafur ve kapesitabin): Azalan klirens nedeniyle floroürasil toksisitesinde artış meydana gelebilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antibiyotik alan hastalarda artmış oral antikoagülan aktiviteye ilişkin pek çok vaka bildirilmiştir."
+    }
+  }
+}

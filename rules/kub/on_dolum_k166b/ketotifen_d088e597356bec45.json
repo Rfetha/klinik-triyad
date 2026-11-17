@@ -1,0 +1,87 @@
+{
+  "active_ingredient": "ketotifen",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Alerjik rinit ve konjonktivit gibi alerjik durumların semptomatik tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "ketotifen"
+  ],
+  "interactions": [
+    {
+      "partner": "oral antidiyabetik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.2"
+    },
+    {
+      "partner": "biguanidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.2"
+    },
+    {
+      "partner": "SSS depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "source": "KÜB §4.5, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Alerjik rinit ve konjonktivit gibi alerjik durumların semptomatik tedavisinde kullanılır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 3,
+      "quote": "ZATİFEX, açıkça gerekli olmadıkça ve yararları potansiyel risklerini aşmadıkça gebe kadınlara verilmemelidir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Ketotifene veya ZATİFEX damla içerisindeki yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen kişilerde."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 2,
+      "quote": "Oral antidiyabetik ajanlarla (biguanidler) birlikte ZATİFEX kullanan hastalarda seyrek olarak trombosit sayımında geri dönüşümlü bir azalma görülmüştür. Bu nedenle, ZATİFEX ile birlikte biguanid alan hastalarda trombosit sayıları ölçülmelidir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 2,
+      "quote": "Oral antidiyabetik ajanlarla (biguanidler) birlikte ZATİFEX kullanan hastalarda seyrek olarak trombosit sayımında geri dönüşümlü bir azalma görülmüştür. Bu nedenle, ZATİFEX ile birlikte biguanid alan hastalarda trombosit sayıları ölçülmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "ZATİFEX, SSS depresanları, antihistaminikler ve alkolün etkisini güçlendirebilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "ZATİFEX, SSS depresanları, antihistaminikler ve alkolün etkisini güçlendirebilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "ZATİFEX, SSS depresanları, antihistaminikler ve alkolün etkisini güçlendirebilir."
+    }
+  }
+}

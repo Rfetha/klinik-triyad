@@ -1,0 +1,82 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda ve diyaliz hastalarında herhangi bir doz ayarlamasına gerek yoktur' derecesiz; bant yazılmadı (§5 kapsam dışı). §5.2 'İleri düzeyde böbrek yetmezliği ... (kreatinin klerensi 15-30 mL/dak)' §4.2-4.4 dışında, alınmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'günde iki kez 125 mg'lık idame dozu' hesap gerektirir (K140-2); 'doz günde iki kez 250 mg'a çıkarıldığında' gözlem, maksimum değil. Çocuk 2 mg/kg. null."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 ALT/AST tablosu (metinde satırlar kaymış: önce üç satırın tavsiye metni, sonra '> 8 x ULN', '>3 ve ≤ 5 x ULN', '> 5 ve ≤ 8 x ULN' etiketleri; alıntı tablonun tamamı). >3-≤5: 'azaltılmış dozda devam edilmesi veya ... durdurulmasına bireysel bazda karar verilmelidir' sayısız doz → WARN [3,5); >5-≤8: 'tedavi durdurulmalı' (değerler dönerse yeniden başlanması değerlendirilir) → CONTRAINDICATED [5,8) (D5); >8: 'Tedavi durdurulmalıdır ve yeniden ... başlanması düşünülmemelidir' → CONTRAINDICATED [8,null). Aralıklar örtüşmez (K141-11), ÜSN katı lower=a (K141-9). §4.3 s.3 'Normalin üst limitinden 3 kat daha fazla olan karaciğer aminotransferaz başlangıç değerleri' kontrendike: başlangıç eşiği (K142-15) olarak lab'e alınmadı; [3,5) WARN mı CONTRAINDICATED mı, bkz. okuyucu-6.md UÇ."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Hemoglobin düşüşü sayısal eşiksiz; 'sistemik sistolik kan basıncının sadece 85 mmHg'den yüksek olması halinde başlatılmalıdır' kan basıncı Özarda kodu değil ve başlangıç eşiği; yazılmadı. Karaciğer yetmezliği Child-Pugh B/C kontrendike, lab değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Hamilelik' ve §4.6 s.10 'DİAMOND gebelik döneminde kontrendikedir' → CONTRAINDICATED. §4.3 'güvenilir bir korunma yöntemi kullanmayan ve gebe olma olasılığı bulunan kadınlar' ayrı hasta koşulu."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Siklosporin A: §4.3, §4.4 s.6 ve §4.5 s.7 'siklosporin A'nın (kalsinörin inhibitörü) birlikte kullanımı kontrendikedir' aynı CI; ilk geçen ad (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Glibenklamid: §4.5 'Bu bağlamda, bu kombinasyon kullanılmamalıdır' koşulsuz → CONTRAINDICATED (§4.4 s.6 'tavsiye edilmez' WARN'dan ağır, K141-12). Cümle s.7-s.8 arasında bölünüyor; s.8 parçası partner adını taşımıyor, alıntı sayfa kuralı yüzünden s.8 kısmıyla sınırlı (bkz. okuyucu-6.md UÇ). 'Diğer sülfonilürelerle ilaç etkileşimine ait veri mevcut değildir' yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Karaciğer fonksiyon bozukluğu riski aynı zamanda bosentanın, rifampisin, glibenklamid ve siklosporin A gibi safra tuzu atım pompası inhibitörleri olan ilaçlarla birlikte alınması durumunda da artabilir' ilaç-ilaç risk cümlesi (hasta koşulu listesi değil) → sınıf WARN; üyeler kendi ağır satırlarıyla zaten yazılı (K141-12)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "'Bu ürünlerin dozajı, birlikte DİAMOND tedavisine başlanması, dozunun değişmesi veya kesilmesinden sonra ayarlanmalıdır' → DOSE_LIMIT (K155-1). Partner belgenin ifadesi 'bu izoenzimler ile metabolize olan ilaçlar' (izoenzimler: CYP2C9, CYP3A4 ve in vitro CYP2C19); sınıf tablosunda CYP2C9/CYP3A4 substratı olarak açılması gerekir."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Flukonazol başlığı s.7: 'güçlü bir CYP3A4 inhibitörünün (ketokonazol, itrakonazol ya da ritonavir gibi) ve CYP2C9 inhibitörünün (vorikonazol gibi) ... birlikte kullanımı tavsiye edilmemektedir' → sınıf + örnekler WARN (K140-3). §4.4 s.7 'Hem CYP3A4 inhibitörü hem de CYP2C9 inhibitörü ile birlikte DİAMOND alınmasından kaçınılmalıdır' aynı WARN. 'CYP2C9 inhibitörünün' eş adı interactions[6] 'CYP2C9 inhibitörleri' (ilk geçen, K156-6). Ketokonazol kendi başlığında 'DİAMOND doz ayarı yapılması gerekli görülmemektedir' (s.9); ağır WARN satırı kaldı (K141-12). Aynı başlıktaki 'diğer güçlü CYP3A4 inhibitörleri ile ... Her ne kadar in vivo çalışmalarda gösterilmiş olmasa da ... beklenir' D19 gereği ayrı kaynak sayılmadı. 'CYP2C9 ve CYP3A4’ün diğer inhibitörleri' yalnız başlık."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Ritonavir: §4.5 s.7 'tavsiye edilmemektedir' WARN; Lopinavir+ritonavir ayrı satır (s.8 'toleransı izlenmelidir'). §4.4 s.6 'Proteaz inhibitörleri desteği ile birlikte ritonavir tedavisine ihtiyaç duyan hastalarda ... yakından izlenmelidir' ve 'Bosentan antiretroviral ilaçlar ile birlikte kullanılırken ... göz ardı edilemez ... yakından izlenmelidir' HIV-PAH hasta grubu alt başlığı içinde (K156-2), ayrı satır yazılmadı. 's.8 'Diğer antiretroviral ajanlar: Veri yetersizliğinden dolayı ... bir tavsiye verilmemektedir' yazılmadı."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "'Diğer CYP3A4 indükleyicilere (karbamazepin, fenobarbital, fenitoin, St. John's Wort) ait veri yoktur ama ... azalmaya sebep olması beklenir. Klinik olarak anlamlı bir etki azalması göz ardı edilemez.' → WARN (rifampisinle gösterilen etkiden çıkarım + klinik uyarı); D19 ('test edilmemiştir') okuması da mümkün, bkz. okuyucu-6.md UÇ. St. John's Wort bitkisel (K35), yazılmadı."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "Yazım varyantları: 'ritonavir-destekleyici proteaz inhibitörleri' (başlık ve s.8 son cümle) / 'ritonavir+destekleyici proteaz inhibitörleri' (s.8 tolerans cümlesi); tek partner, eylem cümlesindeki tire yazımı alındı (K146 D18)."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Hormonal kontraseptifler: §4.4 s.5 'tek korunma yöntemi olamaz' ve §4.5 s.8 'hormon bazlı kontraseptifler tek başına ... güvenilir metod olarak düşünülmez' eylemsel uyarı → WARN; 'hormon bazlı kontraseptifler' eş adı nota (K156-6). Çalışma ilaçları noretisteron ve etinil estradiol EAA düşüşü (eylemsiz PK, K140-6) ayrı satır."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "Varfarin: 'herhangi bir doz ayarlamasına gerek yoktur ancak ... yoğunlaştırılmış INR kontrolü tavsiye edilmektedir' izleme eylemi var → WARN (doz ayarı gerekmez kısmı DOSE_LIMIT'i dışlar, izleme yönergesi kalır)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: epoprostenol (Cmaks/EAA benzer), digoksin ('klinik olarak anlamlı olması düşünülmez'), §4.4 epoprostenol (tedavi geçişi önerisi), 'Vazodilatör ilaçlar (özellikle prostasiklin)' pulmoner veno-okluzif hasta koşulu, diüretik (sıvı tutulması yönetimi). Simvastatin 'doz ayarlaması yapılması göz önünde tutulmalıdır' → DOSE_LIMIT (K155-1)."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Orta-ciddi böbrek yetmezliği ... veya hemodiyalize giren son dönem böbrek yetmezliği hastalarına ... başlangıç doz ayarlaması gerekli değildir' sözel derece: orta [30,60) + ciddi [null,30) birleşik [null,60) NO_ISSUE (K143, D21; diyaliz [null,30) içinde). Ardından gelen 'Takip eden dozlar güvenlilik ve tolerabiliteye göre ayarlanmalıdır' bütün hastalar için genel tolerabilite ayarı, böbreğe özgü eşik değil. §4.2'de ölçü adı yok -> GFR (D20). §5.2 'kreatinin klerensi <30' ile normal arasında maruziyet aynı (bilgi). Hafif böbrek yetmezliği için hüküm yok. 'başlangıç' kaydı nedeniyle UÇ (reports/kub-onay-k166b/okuyucu-5.md)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "GİST ve mRHK: 'Günlük dozlar ... 75 mg'ı geçmemelidir' -> 75 (K156-8). pNET önerilen doz 37,5 mg/gün, 'Faz III pNET çalışmasında uygulanan maksimum doz günde 50 mg'. Güçlü CYP3A4 indükleyiciyle 87,5 mg'a (pNET 62,5 mg) kadar artış etkileşim koşullu, yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "İndükleyici eş adları tek partner (K156-6): §4.2 'kuvvetli CYP3A4 indükleyici' (ilk geçen, DOSE_LIMIT cümlesi), §4.4 s.3 'Potent CYP3A4 indükleyicileri' (kaçınılmalıdır), §4.5 s.9 'potent CYP3A4 indükleyicileri' (doz artışı gerekebilir). 'sakınılmalıdır' + 'dozun ... artırılması gerekebilir' -> ağır olan DOSE_LIMIT (K155-1). Rifampisin, deksametazon, fenitoin, karbamazepin, fenobarbital örnek olarak ayrı partner (K140-3). Sarı kantaron (St. John’s Wort) bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 6,
+    "note": "İnhibitör eş adları tek partner (K156-6): §4.2 'Ketokonazol gibi CYP3A4 inhibitörü' (ilk geçen, DOSE_LIMIT cümlesi; §4.2 ve §4.5 aynı 37,5/25 mg azaltımını veriyor), §4.4 s.3 'Potent CYP3A4 inhibitörleri' (kaçınılmalıdır), §4.4 s.5 'Güçlü CYP3A4 inhibitörleri' (QT bölümü, dikkatli), §4.5 s.9 'potent CYP3A4 inhibitörü', 'potent CYP3A4 sınıfından diğer inhibitörler'. 'düşürülebilir' / 'indirilmesi gerekebilir' -> DOSE_LIMIT (K155-1). Örnekler itrakonazol, ritonavir, eritromisin, klaritromisin ayrı partner (K140-3); greyfurt suyu gıda, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 s.9 'sunitinib ile diğer BCRP inhibitörleri arasında etkileşim olasılığı göz ardı edilemez' (sınırlı veri, PK değişikliği ve eylem fiili yok; D19). §4.4 s.5 'antiaritmik ya da QT aralığını uzatabilen bir ilaç alan ... hastalarda dikkatle kullanılmalıdır' hasta grubu listesi içinde (QT öyküsü, kardiyak hastalık, bradikardi, elektrolit bozukluğu), çift yazılmadı (K156-2). §4.4 EM paragrafında kortikosteroid/antihistaminik yalnız tedavi bilgisi."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 antikoagülan (örn. varfarin, asenokumarol) alan hastalar 'periyodik olarak kontrol edilmelidir' -> WARN; tek başına ilaç-ilaç cümlesi, hasta grubu listesi değil. Örnekler ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Anti-diyabetik ilaçlar: ana fiil 'kan glukoz seviyesi düzenli olarak kontrol edilmelidir'; 'dozunun ayarlanması gerekliliğini değerlendirmek için' yan cümle ve partner ilacın dozu -> WARN (K156-3)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal Özarda lab eşiği yok: hepatotoksisitede ALT/AST/bilirubin takibi eşiksiz ('karaciğer yetmezliği semptomları ... mevcutsa durdurulmalı'); SVEF<%50 ve hipertansiyon değerleri Özarda kodu değil; lipaz/amilaz artışı eşiksiz."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'potansiyel yararı fetüse olan potansiyel riskinden fazla olmadığı sürece, gebelik döneminde kullanılmamalıdır' koşullu -> WARN (K131). Gebelik kategorisi D."
+  }
+]

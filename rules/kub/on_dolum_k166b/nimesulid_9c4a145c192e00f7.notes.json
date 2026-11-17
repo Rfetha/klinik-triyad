@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'İlerlemiş böbrek hastalığına sahip hastalarda COXULİD tedavisi önerilmez' (sözel, ileri → [null,30) WARN) ve §4.3 'Şiddetli böbrek fonksiyon bozukluğu olan hastalarda' kontrendike; aynı aralıkta §4.2 sayısal CrCl <30 kontrendike esas (K143, §5 öncelik)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 5,
+    "note": "'kreatinin klerensi 30-80 ml/dak.' tamsayı a-b → [30,81); 'dozu azaltmaya gerek yoktur' doz ayarı gerekmez sayıldı → NO_ISSUE."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'tavsiye edilen doz günde 2 defa 100 mg’dır': günlük toplam hesap gerektirir (K140-2), açık maksimum yok; null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) ve 'Gebeliğin 3.trimesterinde kontrendikedir' (§4.3 s.2 de aynı): en ağır trimester CONTRAINDICATED (K133, K156-11)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 maddesi CI; §4.5 s.7 'başka potansiyel hepatotoksik ilaçlarla kombine olarak uygulanacaksa dikkatli olunmalıdır' (WARN) aynı partner, ağır eylem kaldı (K141-12, K156-6). Alıntı §4.3 listesinin maddesi; liste sonu 'kontrendikedir' ile kapanıyor."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'ciddi koagülasyon bozuklukları görülen hastalarda kontrendikedir' hasta koşuluna bağlı yasak → WARN (K156-4); kombinasyon 'tavsiye edilmemektedir' WARN."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'Aspirin ve nimesulidin eşzamanlı kullanımı ciddi gastrointestinal olay riskini artırmaktadır' (WARN) eş ad 'aspirin' tek partnerde birleşti; belgede ilk geçen ad asetilsalisilik asit (K156-6)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "'diğer analjezikleri kullanmamaları yönünde uyarılmalıdır': ana fiil 'uyarılmalıdır' → WARN (K156-3); CONTRAINDICATED okuması UÇ dosyasında."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Partner adı belgenin 'NSAİİ’ler' yazımı; §4.4 s.4 'Yüksek risk grubundaki hastalarda, NSAİİ’ler içermeyen alternatif tedaviler dikkate alınmalıdır' partner değil."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Eylemsiz PD bildirimi (sodyum atılımı etkisini düşürür) → WARN (K140-6); diüretikler sınıfının örneği (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.3 Gİ kanama risk faktörü listesi (oral kortikosteroidler, antikoagülanlar; K141-10); §4.4 s.4 renal risk 'diüretik veya ADE inhibitörleri kullananlar' (risk listesi); §4.4 s.5 'antikoagülan kullanan ... hastalar ... dikkatle izlenmelidir' hasta grubu listesi (K156-2); §4.5 glibenklamid, teofilin, varfarin, digoksin, simetidin, antasit 'in vitro ... Klinik olarak önemli bir etkileşim gözlenmemiştir' (K142-14, D19); tolbutamid, salisilik asit, valproik asit in vitro 'klinik bir önem sergilememiştir'; §4.3 'Alkol ve ilaç bağımlılığı olanlarda' hasta koşulu."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.6 'Nimesulid CYP2C9’u inhibe eder. Bu enzimin substratları olan ilaçların plazma konsantrasyonları ... yükselebilir': belgede 'CYP2C9 substratları' adı aynen geçmiyor (K142-16), yazılmadı; UÇ dosyasında."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'ALT ve AST’de anlamlı yükselmeler (normalin üst limitinin yaklaşık üç veya daha fazla katında)' eylemsiz sıklık bildirimi; lab yazılmadı."
+  }
+]
