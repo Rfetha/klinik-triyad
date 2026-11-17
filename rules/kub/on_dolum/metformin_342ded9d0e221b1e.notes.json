@@ -22,7 +22,7 @@
   {
     "field": "interactions[12]",
     "rule_no": 0,
-    "note": "İyotlu kontrast maddeler §4.5 'Önerilmeyen kombinasyonlar' başlığında: 'Görüntüleme prosedürünün öncesinde veya uygulama sırasında metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır'. K156-4: zamanla nitelenmiş yasak (geçici kesme, 48 saat) -> WARN. Aynı içerik §4.4 s.4'te."
+    "note": "İyotlu kontrast maddeler §4.5 'Önerilmeyen kombinasyonlar' başlığında: 'Görüntüleme prosedürünün öncesinde veya uygulama sırasında metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır'. K157-1: zaman penceresi yasağı uzatıyor (işlem öncesi, sırası ve 48 saat sonrası), kaçış yok -> CONTRAINDICATED; maddenin kendi fiili başlığın WARN'ını geçersiz kılar (K155-2). Aynı içerik §4.4 s.4'te."
   },
   {
     "field": "interactions[13]",

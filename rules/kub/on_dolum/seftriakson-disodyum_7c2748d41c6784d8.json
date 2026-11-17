@@ -23,9 +23,9 @@
   "pregnancy": "WARN",
   "hypersensitivity": ["sefalosporin sınıfı antibiyotikler", "seftriakson"],
   "interactions": [
-    {"partner": "intravenöz kalsiyum içeren ürünler", "action": "CONTRAINDICATED", "source": "KÜB §4.4, s.4"},
-    {"partner": "Ringer çözeltisi", "action": "WARN", "source": "KÜB §4.5, s.6"},
-    {"partner": "Hartmann çözeltisi", "action": "WARN", "source": "KÜB §4.5, s.6"},
+    {"partner": "kalsiyum içeren çözeltiler", "action": "CONTRAINDICATED", "source": "KÜB §4.4, s.4"},
+    {"partner": "Ringer çözeltisi", "action": "CONTRAINDICATED", "source": "KÜB §4.5, s.6"},
+    {"partner": "Hartmann çözeltisi", "action": "CONTRAINDICATED", "source": "KÜB §4.5, s.6"},
     {"partner": "hormonal kontraseptifler", "action": "WARN", "source": "KÜB §4.5, s.7"}
   ],
   "source": "KÜB §4.2, s.3",

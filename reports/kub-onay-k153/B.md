@@ -217,3 +217,26 @@ Fusidik asit (atorvastatin, rosuvastatin) WARN kalır; yazara sorulacak.
 
 - Değişen kayıt (düzeltme sonrası): 35 (atorvastatin 4, rosuvastatin 13, amoksisilin 3, sefdinir 1, kolsisin 1, gabapentin 1, aripiprazol 3, pregabalin 2, parasetamol 2, spironolakton 5, siprofloksasin 0)
 - Kapanan UÇ: 20 · kalan UÇ: 0
+
+## K157 turu
+
+K157 (1)-(2) 11 belgeye uygulandı; (3) seftriakson bu kümede yok. Hepsinde `validate --document <id> --packets rules/kub/on_dolum/_packets.json` çıkış 0. Kalan UÇ: 0.
+
+| belge | madde | eski → yeni | K157 maddesi / gerekçe |
+|---|---|---|---|
+| atorvastatin | interactions[1] fusidik asit | WARN → CONTRAINDICATED | K157-1: "sistemik formülasyonları" partneri tanımlıyor; "7 gün boyunca" yasağı uzatıyor |
+| rosuvastatin | interactions[2] fusidik asit | WARN → CONTRAINDICATED | K157-1 (aynı gerekçe) |
+| atorvastatin | interactions[28] ad | "hepatit C (HCV) tedavisinde kullanılan antiviraller" → "HCV tedavisinde kullanılan bazı antiviraller" | K157-2: taşınan DOSE_LIMIT cümlesindeki yazım (§4.5 s.8); ilk yazım nota |
+| atorvastatin | interactions[40] ad | "taşıyıcı proteinlerin inhibitörleri" → "transport proteinlerinin inhibitörleri" | K157-2: DOSE_LIMIT pasajındaki yazım (§4.5 s.8) |
+| amoksisilin | interactions[7] ad + alıntı | "antikoagülanlar" → "oral antikoagülanlar"; alıntı "İstenen antikoagülasyon seviyesini korumak için oral antikoagülanların dozunda ayarlamalar gerekli olabilir" (§4.4 s.7) | K157-2: DOSE_LIMIT cümlesindeki yazım |
+| parasetamol | interactions[8] ad | "antikoagülanlar" → "antikoagülan" | K157-2: "antikoagülan doz ayarlaması gerekli olabilir" (§4.5 s.6) |
+| pregabalin | interactions[1] ad + alıntı | "opioid analjezikler" → "opioidler"; alıntı "MMS depresyonu riski nedeniyle opioidlerle birlikte pregabalin reçete edilirken dikkatli olunması önerilir" (§4.4 s.5) | K157-2: eylem cümlesindeki yazım (konstipasyon pasajı eylemsiz) |
+| kolsisin | interactions[11] ad | "ketokonazol" → "ketakonazol" | K157-2: DOSE_LIMIT cümlesindeki yazım (s.6); yazım düzeltilmez (K142-16) |
+| aripiprazol | interactions[3] ad | "güçlü CYP2D6 inhibitörleri" → "kuvvetli CYP2D6 (kinidin) inhibitörleri" | K157-2: "diğer kuvvetli CYP2D6 (kinidin) inhibitörlerinin ... benzer doz azaltması uygulanmalıdır" (s.8) |
+
+Yeniden taranıp değişmeyenler:
+- **K157-1, WARN kalanlar.** Rosuvastatin fibratlar, fenofibrat ve bands[1] ("40 mg dozu", doz koşulu). İki statinde CK 5× (semptom koşulu). Spironolakton ACE inhibitörleri ("özellikle ... düzenli olarak") ve lityum ("genellikle"). Gabapentin antasit ("2 saat geçmeden", ara). Siprofloksasin kortikosteroid tendinopati cümlesi (koşul).
+- **K157-2, ad aynı kalanlar.**
+  - Sefdinir "kıvrım diüretikleri": taşınan WARN eyleminin cümlesi (§4.4 "dikkatle takip edilmelidir") bu yazımı taşıyor.
+  - Kolsisin "P-gp inhibitörleri" ve "güçlü CYP3A4 inhibitörleri": DOSE_LIMIT cümlesindeki tekil "bir P gp inhibitörü" ve "güçlü bir CYP3A4 inhibitörü" farklı ad değil, aynı adın çekimi.
+- **Satır sayısı.** K157 turunda değişen kayıt 9.

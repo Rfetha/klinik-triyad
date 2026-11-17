@@ -198,3 +198,26 @@ Yazarın ortak kuralları (`docs/decisions.md` K156 (1)-(12)) 12 belgenin tamam�
 | K156 turu | ilk turun 19 UÇ'u kapandı (13'ünde değer değişti, 6'sında aynı kaldı) + belge geneli 10 ek değişiklik | | **0** |
 
 K156-12 ile verilen tekil kararlar: verapamil antiadrenerjik WARN eklendi; tamsulosin diklofenak/varfarin yazılmadı; seftriakson geçimsizlik (amsakrin vb.) yazılmadı; seftriakson Ringer/Hartmann WARN; seftriakson normal_max 4000.
+
+## K157 turu
+
+`docs/decisions.md` K157 (1)-(3) uygulandı. K156-4 ile WARN'a çekilen her yasağın cümlesini yeniden okudum ve koşulun yasağı daraltıp daraltmadığını, kaçış verip vermediğini ya da partneri tanımlayıp tanımlamadığını, zaman penceresini uzatıp uzatmadığını belirledim. K156-6 birleşmelerinin adı taşınan eylemin cümlesindeki yazıma çekildi. Doğrulama: 12 belgede `validate --document <id> --packets rules/kub/on_dolum/_packets.json` çıkış 0.
+
+| belge · madde | eski → yeni | K157 maddesi / gerekçe |
+|---|---|---|
+| verapamil · intravenöz beta-bloker | WARN → CONTRAINDICATED | K157-1: §4.3 "Eş zamanlı intravenöz beta-bloker kullanan hastalar (yoğun bakım servisleri hariç ...)": yol partneri tanımlıyor. Yoğun bakım istisnası poliklinik reçetesine uygulanmaz, nota. |
+| metoprolol · verapamil türü kalsiyum kanal blokörleri | WARN → CONTRAINDICATED | K157-1: §4.4 s.3 "... verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır": yolla tanımlanan partnere koşulsuz yasak. |
+| metoprolol · verapamil | WARN (alıntı §4.4 s.3) → WARN (alıntı §4.5 s.4 "Verapamil: Verapamilin beta reseptör bloke edici ilaçlarla ... düşmeye sebep olabilir.") | K157-1 + K141-12: §4.4 cümlesi verapamili sınıf adının parçası olarak anıyor, "ör./gibi" örneği olarak değil. Etken satırı kendi §4.5 maddesinden ("kaçınılmalıdır" başlığı, fiilsiz → WARN) eylem alır; i.v. CI'ı oral verapamile yayılmaz. |
+| seftriakson · Ringer çözeltisi, Hartmann çözeltisi | WARN → CONTRAINDICATED | K157-1: s.6 "... Ringer çözeltisi veya Hartmann çözeltisi gibi kalsiyum içeren çözücüler kullanmayınız": kullanım formu (çözücü) partneri tanımlıyor, kaçış yok. |
+| metformin · iyotlu kontrast maddeler | WARN → CONTRAINDICATED | K157-1: "öncesinde veya uygulama sırasında metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır": zaman penceresi yasağı işlem sonrasına uzatıyor, kaçış yok. Maddenin kendi fiili başlığın WARN'ını geçersiz kılar (K155-2). |
+| verapamil · antiadrenerjik etkin maddeler | WARN → WARN | K157-1 kapsamı dışı: cümle yasak değil, etki bildirimi ("aşırı düşme ... neden olabilir"). "İntravenöz" ürünün kendi yolunu niteliyor, partneri değil. |
+| metoprolol · Antiaritmikler sınıf I, disopiramid | WARN → WARN | K157-1: "hasta sinüs sendromunda ve AV ileti bozukluğunda kullanılmamalıdır": hasta koşulu yasağı daraltıyor. |
+| asetilsistein · 6 antibiyotik sınıfı | WARN → WARN | K157-1: "gerekli ise uygulama aralığı en az 2 saat" kaçış veriyor. |
+| metoprolol · dijital preparatları | ad → "dijital glikozidler" (DOSE_LIMIT) | K157-2: ağır eylemi taşıyan §4.5 s.5 cümlesinin yazımı; "dijital preparatları" (§4.4 s.3) nota. |
+| ketiapin · sodium valproate | ad → "Valproat" | K157-2: eylemi taşıyan s.10 cümlesinin yazımı; "sodium valproate", "sodyum valproat(a)" nota. |
+| metotreksat · Bağışıklık düzenleyici tıbbi ürünler | ad → "immün modüle edici tıbbi ürünler" | K157-2: eylem cümlesinin yazımı ("... immün modüle edici tıbbi ürünlerin kombinasyonu dikkatli kullanılmalıdır"); alt başlık nota. |
+| levofloksasin · nöbet eşiğini düşüren ilaçlar | ad → "konvülsiyon eşiğini düşüren ilaçlar" | K157-2: eylemi taşıyan §4.5 s.8 cümlesinin yazımı; §4.4 "nöbet eşiğini düşüren ilaçlar" nota. |
+| seftriakson · intravenöz kalsiyum içeren ürünler | ad → "kalsiyum içeren çözeltiler" (CI) | K157-2: CI'ı taşıyan §4.4 s.4 cümlesi ("hiçbir hastaya kalsiyum içeren çözeltilerle birlikte ... verilmemelidir"); "intravenöz kalsiyum içeren ürünler" (§4.2/§4.3) nota. |
+| seftriakson · normal_max_mg_per_day | 4000 → 4000 | K157-3: zaten uygulanmıştı; Lyme 2 g notta. |
+
+Değişmeyen: kalan WARN'lar ve diğer CI'lar K157-1'e göre zaten doğru sınıfta. Metformin, kortikosteroid, DOAK gibi birleşme dışı partnerlerdeki çekim ve kısaltma farkları K157-2 kapsamında değil, dokunulmadı. UÇ sayısı 0.

@@ -47,7 +47,7 @@
   {
     "field": "interactions[28]",
     "rule_no": 0,
-    "note": "HCV antiviraller sınıfı: §4.4 'miyopati riski de artar' (WARN) ile §4.5 s.8 güçlü CYP3A4 listesindeki varyant 'HCV tedavisinde kullanılan bazı antiviraller' + 'dozlarının düşürülmesinin düşünülmesi' (K155-1) → DOSE_LIMIT; ilk yazım 'hepatit C (HCV) tedavisinde kullanılan antiviraller' (K146 D18). Ledipasvir/sofosbuvir yalnız §4.4 listesinde, WARN."
+    "note": "K157-2: HCV antiviraller sınıfının adı DOSE_LIMIT cümlesindeki yazım 'HCV tedavisinde kullanılan bazı antiviraller' (§4.5 s.8, 'başlangıç ve maksimum dozlarının düşürülmesinin düşünülmesi', K155-1); ilk yazım 'hepatit C (HCV) tedavisinde kullanılan antiviraller' (§4.4 s.6, 'miyopati riski de artar', WARN) nota. Ledipasvir/sofosbuvir yalnız §4.4 listesinde, WARN."
   },
   {
     "field": "interactions[29]",
@@ -67,7 +67,7 @@
   {
     "field": "interactions[39]",
     "rule_no": 0,
-    "note": "'CYP3A4 inhibitörleri' genel sınıf WARN (s.7). 'taşıyıcı proteinlerin inhibitörleri' (ilk temiz yazım s.7; 'Transport proteinlerinin inhibitörleri', 'Taşıyıcı inhibitörleri' s.8 ve §4.4 'taşıyıcı proteinler' varyant, K146 D18): s.8 'Taşıyıcı inhibitörleri' başlığı altında 'dozun azaltılması ... önerilir' → DOSE_LIMIT (K155-1, K155-2)."
+    "note": "'CYP3A4 inhibitörleri' genel sınıf WARN (s.7). K157-2: taşıyıcı sınıfının adı DOSE_LIMIT pasajındaki yazım 'Transport proteinlerinin inhibitörleri' (s.8, 'Taşıyıcı inhibitörleri' başlığı altı, 'dozun azaltılması ... önerilir', K155-1); 'taşıyıcı proteinlerin inhibitörleri' (s.7, WARN), 'Taşıyıcı inhibitörleri' (s.8 başlık) ve §4.4 'taşıyıcı proteinler' nota."
   },
   {
     "field": "interactions",
@@ -92,7 +92,7 @@
   {
     "field": "interactions[1]",
     "rule_no": 10,
-    "note": "K156 turu: fusidik asit 'sistemik formülasyonları ile birlikte ya da ... 7 gün boyunca kullanılmamalıdır' uygulama yolu ve zamanla nitelenmiş yasak → WARN (K156-4); §4.5 s.9 'Eğer sistemik fusidik asit tedavisi gerekliyse ... kesilmelidir' de koşullu."
+    "note": "K157-1: fusidik asit 'sistemik formülasyonları' partneri tanımlıyor, '7 gün' penceresi yasağı uzatıyor → CONTRAINDICATED (K156-4 turundaki WARN geri alındı)."
   },
   {
     "field": "interactions",

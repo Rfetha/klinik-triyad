@@ -198,3 +198,25 @@ K156 taramasında ilk turda olmayan yeni satırlar:
 | **son toplam (62 satır)** | **40** | **22** | **0** |
 
 Belge başına K156 değer değişikliği (kayıt düzeyinde): risperidon 5 (3 silme, 1 ekleme, normal_max), varfarin 7 (6 silme, 1 ekleme), klaritromisin 1, ibuprofen 3, olanzapin 1, pemetrekset 1, diklofenak 3, levetirasetam 1, deksketoprofen 1, montelukast 0; toplam 23.
+
+## K157 turu
+
+Yazar K157 (1)-(3) ile K156-4 ve K156-6'nın sınırını çizdi. (3) seftriaksona özgüdür, bu gruba girmez. Doğrulama: 10 belgenin her birinde `validate` çıkış 0.
+
+| belge | madde | eski → yeni | K157 maddesi / gerekçe |
+|---|---|---|---|
+| diklofenak | interactions[28] mifepriston | WARN → CONTRAINDICATED | (1) "mifepriston kullanımından sonra 8-12 gün NSAİ ilaçlar kullanılmamalıdır": zaman penceresi yasağı uzatır, kaçış yok. K156 turundaki DÜZELT geri alındı (ilk tur ONAY'ı geçerli). |
+| deksketoprofen | interactions[33] mifepriston | WARN → CONTRAINDICATED | (1) "NSAİİ’ler mifepriston alımından sonraki 8-12 gün içinde kullanılmamalıdır": aynı gerekçe. |
+| klaritromisin | oral midazolam | CONTRAINDICATED kaldı | (1) form partneri tanımlıyor. |
+| diklofenak | sistemik NSAİ ilaçlar | CONTRAINDICATED kaldı | (1) yol partneri tanımlıyor. |
+| pemetrekset | uzun t½ NSAİİ, piroksikam, rofekoksib | WARN kaldı | (1) yeniden tarandı: koşul yasağı daraltıyor (hafif-orta böbrek yetmezliği) ve kaçış veriyor ("Eğer NSAİİ ile eş zamanlı kullanım gerekli ise ... izlenmelidir"). K156-4 ile WARN'a çekilmiş başka yasak yok. |
+| ibuprofen | interactions[1] | "tiazid ya da loop diüretikleri" → "tiazid ve loop-diüretikleri" | (2) taşınan DOSE_LIMIT s.13 "Tiazid ve loop-diüretikleri (Furosemid): ..." maddesinden (başlık kapsamı); §4.4 s.6 yazımı nota. |
+| ibuprofen | interactions[6] | "seçici serotonin geri alım inhibitörleri" → "selektif serotonin geri-alım inhibitörleri" | (2) taşınan DOSE_LIMIT s.13 "Selektif serotonin geri-alım inhibitörleri (SSRIler): ..." maddesinden; §4.4 s.8 yazımı nota. |
+| ibuprofen | interactions[8] | "antitrombosit ilaçlar" → "antitrombosit ajanlar" | (2) taşınan CONTRAINDICATED §4.5 s.11 "tiklopidin gibi antitrombosit ajanlarla birlikte kullanılmamalıdır"; §4.4 s.8 "aspirin gibi antitrombosit ilaçlar" nota. |
+| ibuprofen, diklofenak, deksketoprofen | aspirin / asetilsalisilik asit | değişmedi | (2) iki cümlede de WARN; tutulan alıntının cümlesindeki ad zaten partner adı (ibuprofen "aspirin" §4.4 s.8; diklofenak ve deksketoprofen "asetilsalisilik asit" §4.4). |
+| varfarin | 6 eş ad birleşmesi (kotrimoksazol, aspirin, valproik asit, benzilpenisilin, asetominofen, ubikinon) | değişmedi | (2) kotrimoksazol ve aspirin s.11'deki eylemli cümlelerden ("INR yakından takip edilmelidir", "yakından izlenmelidir"); öteki adlar s.12 eylemsiz listesinde. Valproik asit/valproat, benzilpenisilin/penisilin G, asetominofen/parasetamol ve ubikinon/ubidekarenon aynı liste satırında geçiyor; tutulan alıntı adı taşıyor. |
+| varfarin | "tradozon", "profiltiourasil" (hatalı ilk yazım) | değişmedi | (2) iki yazım da eylemsiz listelerde ve eylem aynı (WARN): s.12 INR artışı listesinde "tradozon", "profiltiourasil"; s.13 INR azalması listesinde "Trazodon", "propiltiourasil". Ağır eylem yok, tutulan s.12 alıntısının yazımı kalır. Öteki varyantlarda (rifampin, sertraline, essitalopram, oksandrolon) tutulan ad s.11'deki eylemli cümlenin yazımı; kural zaten sağlanıyor. |
+
+Taramada ayrıca görülen, K157 kapsamı dışında kalan madde (değiştirilmedi): diklofenak[11] diüretikler, deksketoprofen[15] lityum ve [25] zidovudin. Bu satırların alıntısı eylem cümlesi; partner adı önceki cümlede geçiyor. Birleşme olmadığı için K157-2'ye girmiyor.
+
+Son sayılar (K157 sonrası): diklofenak ve deksketoprofen mifepriston DÜZELT'ten ilk tur ONAY'ına döndü; ibuprofen üç ad düzeltmesi yeni DÜZELT. **ONAY 42 · DÜZELT 23 · UÇ 0** (65 satır).

@@ -17,7 +17,7 @@
   {
     "field": "interactions[0]",
     "rule_no": 0,
-    "note": "K156-4: §4.3 'Eş zamanlı intravenöz beta-bloker kullanan hastalar (yoğun bakım servisleri hariç ...)' uygulama yolu ve yer istisnasıyla nitelenmiş yasak -> WARN. Oral beta-reseptör blokerleri ayrı partner (§4.4, WARN); 'intravenöz beta-bloker' sınıfın yolla sınırlı alt kümesi, eş ad sayılmadı. §4.5 s.9 'intravenöz beta reseptör blokerleri ... uygulanmamalıdır' yazım varyantı."
+    "note": "K157-1: §4.3 'Eş zamanlı intravenöz beta-bloker kullanan hastalar (yoğun bakım servisleri hariç ...)' uygulama yolu partneri tanımlıyor ('intravenöz beta-bloker') -> CONTRAINDICATED; yoğun bakım istisnası poliklinik reçetesine uygulanmaz, nota. Oral beta-reseptör blokerleri ayrı partner (§4.4, WARN). §4.5 s.9 'intravenöz beta reseptör blokerleri ... uygulanmamalıdır' yazım varyantı."
   },
   {
     "field": "interactions[4]",
@@ -57,6 +57,6 @@
   {
     "field": "interactions[57]",
     "rule_no": 0,
-    "note": "K156-12 (onay turu): s.9 cümle i.v. verapamile ait, ürün oral SR. K156-4 yolla nitelenmiş hükmü düşürmez, WARN'a çevirir; aynı mantıkla cümle 'kan basıncında aşırı düşme ... neden olabilir' (etkisi artabilir) -> WARN yazıldı."
+    "note": "K157-1 / K156-12 (onay turu): s.9 'İntravenöz verapamil ile antiadrenerjik etkin maddelerin eşzamanlı uygulanması kan basıncında aşırı düşme meydana gelmesine neden olabilir' yasak değil, etki bildirimi (etkisi artabilir) -> WARN; i.v. niteleyici partneri değil ürünün kendi yolunu tanımlıyor (ürün oral SR)."
   }
 ]

@@ -12,7 +12,7 @@
   {
     "field": "interactions[1]",
     "rule_no": 0,
-    "note": "K156-4: §4.4 'verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır' uygulama yoluyla nitelenmiş yasak -> WARN (sınıf ve verapamil ayrı partner, K140-3). §4.5 s.4'te verapamil 'aşağıdaki kombinasyonlardan kaçınılmalıdır' altında (WARN)."
+    "note": "K157-1: §4.4 'Beta blokörler ile tedavi edilen hastalara verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır' yolla tanımlanan partnere koşulsuz yasak -> 'verapamil türü kalsiyum kanal blokörleri' CONTRAINDICATED (yol niteleyicisi bu satırın notunda; ad metindeki sınıf adı). 'verapamil' etken partneri kendi §4.5 s.4 maddesinden ('kaçınılmalıdır' başlığı altında, fiilsiz -> WARN; K141-12 her satır kendi cümlesi), çünkü §4.4 cümlesi verapamili sınıf adının parçası olarak anıyor, 'ör./gibi' örneği olarak değil; CI oral verapamile yayılmaz."
   },
   {
     "field": "interactions",
@@ -22,7 +22,7 @@
   {
     "field": "interactions[13]",
     "rule_no": 0,
-    "note": "§4.5 s.5 başlık 'Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir:' kapsamı §4.5 sonuna kadar (sonraki başlık yok, K155-2). Kendi eylem fiili olmayan maddeler başlıktan DOSE_LIMIT aldı: amiodaron, NSAİİ, indometasin, dijital glikozidler (partner adı 'dijital preparatları', K156-6), difenhidramin, diltiazem, epinefrin, epinefrin içeren lokal anestezikler, fenilpropanolamin, kinidin, rifampisin, inhalasyon anestezikleri, simetidin, hidralazin. Kendi fiili olanlar: sınıf I antiaritmikler/disopiramid koşullu 'kullanılmamalıdır' (K156-4 WARN), beta-blokör ilaçları ve MAO inhibitörü 'izlenmelidir' (WARN), oral antidiyabetikler 'ayarlanması gerekebilir' (DOSE_LIMIT). Klonidin maddesinin kendi eylem fiili var ('beta-blokör tedavisine klonidinden günler önce son verilmelidir'); K155-2 gereği başlığın eylemi geçmez, eylem maddenin kendi cümlesinden gelir: 'hipertansif reaksiyon ... şiddetlenebilir' (etkisi artabilir) → WARN (onay turu düzeltmesi). 'son verilmelidir' kesme sırası talimatı K131'de eşlenmiyor. 'kaçınılmalıdır' başlığı (s.4) barbiturik asit türevleri, pentobarbital, propafenon, verapamil maddelerini kapsar (fiilsiz → WARN; propafenon ve verapamil için daha ağır satır tutuldu)."
+    "note": "§4.5 s.5 başlık 'Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir:' kapsamı §4.5 sonuna kadar (sonraki başlık yok, K155-2). Kendi eylem fiili olmayan maddeler başlıktan DOSE_LIMIT aldı: amiodaron, NSAİİ, indometasin, dijital glikozidler, difenhidramin, diltiazem, epinefrin, epinefrin içeren lokal anestezikler, fenilpropanolamin, kinidin, rifampisin, inhalasyon anestezikleri, simetidin, hidralazin. Kendi fiili olanlar: sınıf I antiaritmikler/disopiramid koşullu 'kullanılmamalıdır' (K156-4 WARN), beta-blokör ilaçları ve MAO inhibitörü 'izlenmelidir' (WARN), oral antidiyabetikler 'ayarlanması gerekebilir' (DOSE_LIMIT). Klonidin maddesinin kendi eylem fiili var ('beta-blokör tedavisine klonidinden günler önce son verilmelidir'); K155-2 gereği başlığın eylemi geçmez, eylem maddenin kendi cümlesinden gelir: 'hipertansif reaksiyon ... şiddetlenebilir' (etkisi artabilir) → WARN (onay turu düzeltmesi). 'son verilmelidir' kesme sırası talimatı K131'de eşlenmiyor. 'kaçınılmalıdır' başlığı (s.4) barbiturik asit türevleri, pentobarbital, propafenon, verapamil maddelerini kapsar (fiilsiz → WARN; propafenon ve verapamil için daha ağır satır tutuldu)."
   },
   {
     "field": "interactions[14]",
@@ -42,7 +42,7 @@
   {
     "field": "interactions[18]",
     "rule_no": 0,
-    "note": "K156-6: §4.4 s.3 'dijital preparatları' (belgede ilk geçen ad) ile §4.5 s.5 'Dijital glikozidler' eş ad, tek partner 'dijital preparatları'; ağır eylem DOSE_LIMIT (§4.5 başlığı, K155-2), alıntı §4.5 s.5 maddesi. §4.4 s.3 cümlesi K156-2 ile çift sayılmadı."
+    "note": "K157-2: §4.5 s.5 'Dijital glikozidler: Beta blokörler ile birlikte dijital glikozidler, atrioventriküler iletim süresini artırabilir' ağır eylemi (DOSE_LIMIT, §4.5 başlığı, K155-2) taşıyan cümlenin yazımı 'dijital glikozidler' yazıldı; §4.4 s.3 'dijital preparatları' eş ad, nota (o cümle K156-2 ile çift değil)."
   },
   {
     "field": "interactions",
