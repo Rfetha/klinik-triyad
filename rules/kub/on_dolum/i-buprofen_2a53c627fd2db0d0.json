@@ -86,11 +86,6 @@
       "source": "KÜB §4.5, s.11"
     },
     {
-      "partner": "asetilsalisilik asit",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.11"
-    },
-    {
       "partner": "kardiyak glikozidler",
       "action": "WARN",
       "source": "KÜB §4.5, s.11"
@@ -127,7 +122,7 @@
     },
     {
       "partner": "lityum",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.12"
     },
     {
@@ -199,6 +194,11 @@
       "partner": "kinolon antibiyotikleri",
       "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
     }
   ],
   "source": "KÜB §4.3, s.3",
@@ -307,7 +307,7 @@
     "interactions[12]": {
       "section": "4.5",
       "page": 11,
-      "quote": "diğer NSAİİ’ler gibi, ibuprofen ile asetilsalisilik asitin (aspirinin) eşzamanlı kullanımı, yan etkilerde artışa yol açma potansiyeli nedeniyle, genellikle önerilmemektedir."
+      "quote": "Kardiyak glikozidler: NSAİİ’ler kardiyak yetmezliği alevlendirebilir, glomerüler filtrasyon hızını azaltabilir ve plazmada kardiyak glikozid (örn. digoksin) düzeylerini artırabilirler."
     },
     "interactions[13]": {
       "section": "4.5",
@@ -316,23 +316,23 @@
     },
     "interactions[14]": {
       "section": "4.5",
-      "page": 11,
-      "quote": "Kardiyak glikozidler: NSAİİ’ler kardiyak yetmezliği alevlendirebilir, glomerüler filtrasyon hızını azaltabilir ve plazmada kardiyak glikozid (örn. digoksin) düzeylerini artırabilirler."
+      "page": 12,
+      "quote": "Sülfonilüre: NSAİİ'ler, sülfonilüre ilaçlarının etkilerini güçlendirebilir."
     },
     "interactions[15]": {
       "section": "4.5",
       "page": 12,
-      "quote": "Sülfonilüre: NSAİİ'ler, sülfonilüre ilaçlarının etkilerini güçlendirebilir."
+      "quote": "Zidovudin: NSAİİ'ler zidovudin ile birlikte verildiğinde hematolojik toksisite riskinde artış."
     },
     "interactions[16]": {
       "section": "4.5",
       "page": 12,
-      "quote": "Zidovudin: NSAİİ'ler zidovudin ile birlikte verildiğinde hematolojik toksisite riskinde artış."
+      "quote": "NSAİİ’ler aminoglikozitlerin atılımını azaltabilir. Çocuklarda ibuprofen ve aminoglikozitlerin eşzamanlı kullanımında dikkatli olunmalıdır."
     },
     "interactions[17]": {
       "section": "4.5",
       "page": 12,
-      "quote": "NSAİİ’ler aminoglikozitlerin atılımını azaltabilir. Çocuklarda ibuprofen ve aminoglikozitlerin eşzamanlı kullanımında dikkatli olunmalıdır."
+      "quote": "NSAİİ’ler antihipertansif ajanların ektisini azaltabilir. Ayrıca diüretikler NSAİİ’lerin nefrotoksisite riskini arttırabilir."
     },
     "interactions[18]": {
       "section": "4.5",
@@ -342,12 +342,12 @@
     "interactions[19]": {
       "section": "4.5",
       "page": 12,
-      "quote": "NSAİİ’ler antihipertansif ajanların ektisini azaltabilir. Ayrıca diüretikler NSAİİ’lerin nefrotoksisite riskini arttırabilir."
+      "quote": "Uygun ise, lityum dozunu azaltmak adına serum lityum seviyesi sık sık kontrol edilmedikçe kombinasyondan kaçınılmalıdır."
     },
     "interactions[20]": {
       "section": "4.5",
       "page": 12,
-      "quote": "Uygun ise, lityum dozunu azaltmak adına serum lityum seviyesi sık sık kontrol edilmedikçe kombinasyondan kaçınılmalıdır."
+      "quote": "Selektif siklojenaz-2 inhibitörleri de dahil NSAİİ’ler ile birlikte ADE inhibitör veya anjiyotensin-II antagonistleri kullanıldığında renal bozukluğu olan hastalarda (örn. dehidrate ve/veya yaşlı hastalar) genellikle geri dönüşlü olmak üzere artmış akut böbrek yetmezliği riski bulunur."
     },
     "interactions[21]": {
       "section": "4.5",
@@ -356,28 +356,28 @@
     },
     "interactions[22]": {
       "section": "4.5",
-      "page": 12,
-      "quote": "Selektif siklojenaz-2 inhibitörleri de dahil NSAİİ’ler ile birlikte ADE inhibitör veya anjiyotensin-II antagonistleri kullanıldığında renal bozukluğu olan hastalarda (örn. dehidrate ve/veya yaşlı hastalar) genellikle geri dönüşlü olmak üzere artmış akut böbrek yetmezliği riski bulunur."
+      "page": 13,
+      "quote": "Beta-blokörler: NSAİİ’ler, beta-adrenoseptör bloke edici ilaçların antihipertansif etkilerini azaltır."
     },
     "interactions[23]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Beta-blokörler: NSAİİ’ler, beta-adrenoseptör bloke edici ilaçların antihipertansif etkilerini azaltır."
+      "quote": "Siklosporin: Siklosporinin NSAİİ’ler ile eşzamanlı kullanımında böbrekteki prostasiklin sentezinde azalmaya bağlı olarak nefrotoksisite riskinde artış görülebilir. Bu yüzden, kombinasyon tedavilerinde böbrek fonksiyonları yakından izlenmelidir."
     },
     "interactions[24]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Siklosporin: Siklosporinin NSAİİ’ler ile eşzamanlı kullanımında böbrekteki prostasiklin sentezinde azalmaya bağlı olarak nefrotoksisite riskinde artış görülebilir. Bu yüzden, kombinasyon tedavilerinde böbrek fonksiyonları yakından izlenmelidir."
+      "quote": "Kaptopril: Araştırmalar, ibuprofenin kaptoprilin sodyum atılımı üzerindeki etkisini yok ettiğini belirtmektedir."
     },
     "interactions[25]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Kaptopril: Araştırmalar, ibuprofenin kaptoprilin sodyum atılımı üzerindeki etkisini yok ettiğini belirtmektedir."
+      "quote": "Kolestiramin: İbuprofenin, kolestiramin ile eşzamanlı uygulanması, ibuprofenin absorbsiyonunu azaltabilir (% 25 oranında). Bu ilaçlar en az 2 saat ara ile verilmelidir."
     },
     "interactions[26]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Kolestiramin: İbuprofenin, kolestiramin ile eşzamanlı uygulanması, ibuprofenin absorbsiyonunu azaltabilir (% 25 oranında). Bu ilaçlar en az 2 saat ara ile verilmelidir."
+      "quote": "Tiazid ve loop-diüretikleri (Furosemid): NSAİİler, muhtemelen prostaglandin sentezi inhibisyonu aracılığıyla, furosemid ve bumetanidin diüretik etkisini yok eder."
     },
     "interactions[27]": {
       "section": "4.5",
@@ -387,17 +387,17 @@
     "interactions[28]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Tiazid ve loop-diüretikleri (Furosemid): NSAİİler, muhtemelen prostaglandin sentezi inhibisyonu aracılığıyla, furosemid ve bumetanidin diüretik etkisini yok eder."
+      "quote": "Takrolimus: NSAİİ’ler takrolimus ile beraber verildiğinde böbrekte prostasiklin sentezinin azalmasına bağlı olarak nefrotoksisite riskinde artış olabilir. Bu yüzden, kombinasyon tedavilerinde böbrek fonksiyonları yakından izlenmelidir."
     },
     "interactions[29]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Takrolimus: NSAİİ’ler takrolimus ile beraber verildiğinde böbrekte prostasiklin sentezinin azalmasına bağlı olarak nefrotoksisite riskinde artış olabilir. Bu yüzden, kombinasyon tedavilerinde böbrek fonksiyonları yakından izlenmelidir."
+      "quote": "Kortikosteroidler: Eşzamanlı tedavi sonucunda gastrointestinal ülserasyon veya kanama riskinde artış meydana gelir."
     },
     "interactions[30]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Kortikosteroidler: Eşzamanlı tedavi sonucunda gastrointestinal ülserasyon veya kanama riskinde artış meydana gelir."
+      "quote": "Özellikle yüksek dozdaki ibuprofenin vorikonazol veya flukonazol gibi potent CYP2C9 inhibitörleri ile birlikte uygulanması durumunda, ibuprofen dozunun düşürülmesi düşünülmelidir."
     },
     "interactions[31]": {
       "section": "4.5",
@@ -412,12 +412,12 @@
     "interactions[33]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Özellikle yüksek dozdaki ibuprofenin vorikonazol veya flukonazol gibi potent CYP2C9 inhibitörleri ile birlikte uygulanması durumunda, ibuprofen dozunun düşürülmesi düşünülmelidir."
+      "quote": "Kinolon antibiyotikleri: Hayvan verileri, NSAİİ'lerin kinolon antibiyotiklerle ilişkili konvülsiyon riskini artırabileceğini göstermektedir."
     },
     "interactions[34]": {
-      "section": "4.5",
-      "page": 13,
-      "quote": "Kinolon antibiyotikleri: Hayvan verileri, NSAİİ'lerin kinolon antibiyotiklerle ilişkili konvülsiyon riskini artırabileceğini göstermektedir."
+      "section": "4.4",
+      "page": 4,
+      "quote": "NSAİİ kullanımı ile birlikte aktif madde ile ilişkili ve özellikle gastrointestinal sistem veya merkezi sinir sitemine etki eden istenmeyen etkiler eş zamanlı alkol tüketimi ile artabilir."
     }
   }
 }

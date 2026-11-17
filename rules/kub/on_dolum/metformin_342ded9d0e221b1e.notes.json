@@ -22,7 +22,7 @@
   {
     "field": "interactions[12]",
     "rule_no": 0,
-    "note": "İyotlu kontrast maddeler §4.5 'Önerilmeyen kombinasyonlar' başlığında ve 'metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır' (geçici kesme). 'Önerilmez' -> WARN yazıldı; 'birlikte kullanılmamalı' okunursa CONTRAINDICATED. Aynı içerik §4.4 s.4'te. K155-2: maddenin kendi eylem fiili ('kesilmelidir') olduğu için başlığın eylemi doğrudan geçmez; ancak geçici kesme K131'de eşlenmiyor. WARN kaldı, eylem yazara uç durum olarak soruldu (seçenekler: CONTRAINDICATED / WARN / yazmama)."
+    "note": "İyotlu kontrast maddeler §4.5 'Önerilmeyen kombinasyonlar' başlığında: 'Görüntüleme prosedürünün öncesinde veya uygulama sırasında metformin kullanımı kesilmelidir ve ancak 48 saat sonra ... yeniden başlanmalıdır'. K156-4: zamanla nitelenmiş yasak (geçici kesme, 48 saat) -> WARN. Aynı içerik §4.4 s.4'te."
   },
   {
     "field": "interactions[13]",
@@ -37,6 +37,11 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: Alkol (§4.5 'Önerilmeyen kombinasyonlar'; ilaç değil, K35 gıda/madde sayıldı; yazar isterse WARN); §4.4 s.3 'laktik asidoza neden olabilecek diğer tıbbi ürünler ile birlikte kullanım' risk faktörü listesi (eylemsiz, K141-10). Yazım varyantları: §4.4 'non-steroidal anti-inflamatuvar ilaçlar (NSAİİ)' ilk geçen, §4.5 'NSAİİ'ler' nota düşüldü."
+    "note": "Yazılmayanlar: §4.4 s.3 'laktik asidoza neden olabilecek diğer tıbbi ürünler ile birlikte kullanım' risk faktörü listesi (eylemsiz, K141-10). Yazım varyantları: §4.4 'non-steroidal anti-inflamatuvar ilaçlar (NSAİİ)' ilk geçen, §4.5 'NSAİİ'ler' nota düşüldü."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "K156-1: §4.5 'Önerilmeyen kombinasyonlar' başlığı altındaki 'Alkol' maddesi kendi eylem fiili taşımıyor ('laktik asidoz riski artar') -> başlığın eylemi WARN (K155-2). §4.3 'akut alkol intoksikasyonu, alkolizm' hasta durumu kontrendikasyonu, çift değil."
   }
 ]

@@ -17,7 +17,7 @@
   {
     "field": "interactions[0]",
     "rule_no": 0,
-    "note": "§4.3 kontrendikasyon yalnız 'intravenöz beta-bloker' (yoğun bakım hariç); oral beta-reseptör blokerleri ayrı partner olarak WARN (§4.4). §4.5 s.9 'intravenöz beta reseptör blokerleri ... uygulanmamalıdır' yazım varyantı, nota düşüldü. Araç uygulama yolunu ayırmıyorsa iki satır çakışır."
+    "note": "K156-4: §4.3 'Eş zamanlı intravenöz beta-bloker kullanan hastalar (yoğun bakım servisleri hariç ...)' uygulama yolu ve yer istisnasıyla nitelenmiş yasak -> WARN. Oral beta-reseptör blokerleri ayrı partner (§4.4, WARN); 'intravenöz beta-bloker' sınıfın yolla sınırlı alt kümesi, eş ad sayılmadı. §4.5 s.9 'intravenöz beta reseptör blokerleri ... uygulanmamalıdır' yazım varyantı."
   },
   {
     "field": "interactions[4]",
@@ -47,6 +47,16 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: genel 'CYP3A4 yoluyla metabolize olan veya bir P-gp substratı' cümlesi (KÜB'de partner adı olarak geçmiyor); flekainid tablo satırı 'minimal etki' (partner §4.4'ten WARN); Timolol göz damlası tek olgu bildirimi (eylemsiz); s.9 'İntravenöz verapamil ile antiadrenerjik etkin maddelerin' cümlesi IV verapamile ait (ürün oral SR); 'kürar tip ve depolarize edici' alt tipleri ad değil; greyfurt suyu, St. John bitkisi (gıda/bitkisel, K35); Etanol (Alkol) ilaç değil sayıldı, yazara."
+    "note": "Yazılmayanlar: genel 'CYP3A4 yoluyla metabolize olan veya bir P-gp substratı' cümlesi (KÜB'de partner adı olarak geçmiyor); flekainid tablo satırı 'minimal etki' (partner §4.4'ten WARN); Timolol göz damlası tek olgu bildirimi (eylemsiz); 'kürar tip ve depolarize edici' alt tipleri ad değil; greyfurt suyu, St. John bitkisi (gıda/bitkisel, K35);"
+  },
+  {
+    "field": "interactions[56]",
+    "rule_no": 0,
+    "note": "K156-1: s.9 'Etanol (Alkol)' maddesi etki artışı bildiriyor, eylem fiili yok -> WARN. Ad belgede ilk geçen 'Etanol' (K156-6); 'Alkol' eş ad."
+  },
+  {
+    "field": "interactions[57]",
+    "rule_no": 0,
+    "note": "K156-12 (onay turu): s.9 cümle i.v. verapamile ait, ürün oral SR. K156-4 yolla nitelenmiş hükmü düşürmez, WARN'a çevirir; aynı mantıkla cümle 'kan basıncında aşırı düşme ... neden olabilir' (etkisi artabilir) -> WARN yazıldı."
   }
 ]

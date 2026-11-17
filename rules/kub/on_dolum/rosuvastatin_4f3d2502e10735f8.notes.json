@@ -2,7 +2,7 @@
   {
     "field": "bands[1]",
     "rule_no": 10,
-    "note": "CrCl <60 (orta): belge yalnız '40 mg’lık doz kontrendikedir' ve 'başlangıç dozu olarak 5 mg önerilir' diyor; günlük mg üst sınırı sayı olarak yok, DOSE_LIMIT yerine WARN yazıldı. Belge 40 mg tablet KÜB'üdür; ürün düzeyinde bu bant fiilen kontrendike. Alternatif: CONTRAINDICATED (40 mg ürün) ya da NO_ISSUE (sözel 'hafif ve orta ... doz ayarlamasına gerek yoktur')."
+    "note": "CrCl <60 (orta): '40 mg’lık doz kontrendikedir' doza nitelenmiş yasak → WARN (K156-4); 'başlangıç dozu olarak 5 mg önerilir' günlük üst sınır değil, DOSE_LIMIT yazılmadı. Belge 40 mg tablet KÜB'üdür."
   },
   {
     "field": "bands[2]",
@@ -22,17 +22,17 @@
   {
     "field": "lab[2]",
     "rule_no": 2,
-    "note": "CK >5xULN 'tedavi kesilmelidir' (§4.4 s.5) kas semptomlu hastada ölçülen değer bağlamında; [5,null) CONTRAINDICATED yazıldı. Başlangıçta 'CK>5xULN ise tedaviye başlanmamalıdır' başlangıç eşiği, yazılmadı (K142-15)."
+    "note": "CK >5xULN 'tedavi kesilmelidir' (§4.4 s.5) yalnız kas semptomlu, CK'sı ölçülen hastada; hasta koşuluyla nitelenmiş durdurma → [5,null) WARN (K156-4 yönü, K156-12; atorvastatin lab[3] ile tutarlı). Başlangıçta 'CK>5xULN ise tedaviye başlanmamalıdır' kür öncesi eşik, yazılmadı (K142-15)."
   },
   {
     "field": "pregnancy",
     "rule_no": 0,
-    "note": "§4.6 'gebelikte ... önerilmemektedir' ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN; aynı bölümde 'Gebelik fark edilir edilmez Crestor tedavisi derhal kesilmelidir' ve Gebelik kategorisi D. Alternatif: CONTRAINDICATED."
+    "note": "K156 turu: §4.6 'derhal kesilmelidir' K156-11 gereği CONTRAINDICATED; 'önerilmemektedir' ve 'gerekli olmadıkça ... kullanılmamalıdır' (WARN) conflicts'ta. Gebelik kategorisi D."
   },
   {
     "field": "interactions[3]",
     "rule_no": 10,
-    "note": "Fibratlar/gemfibrozil/fenofibrat: '40 mg dozunun bir fibratla ... kullanılması kontrendikedir' (§4.3, §4.4, §4.5; doza bağlı kontrendikasyon) + 'Bu tip hastalarda 5 mg dozla başlanmalıdır'; DOSE_LIMIT yazıldı. Alternatif: CONTRAINDICATED (ifade aynen 'kontrendikedir'; belge 40 mg ürün). Gemfibrozil ayrıca 'birlikte kullanılması önerilmez' (WARN) ve '20 mg’lık CRESTOR® dozu' (DOSE_LIMIT). Fenofibrat için s.8 'farmakokinetik yönden bir etkileşim beklenmez, ancak farmakodinamik etkileşim olabilir' ve s.11 'klinik olarak belirgin bir etkisi yoktur' listesi."
+    "note": "K156 turu: fibratlar/fenofibrat '40 mg dozunun bir fibratla ... birlikte kullanılması kontrendikedir' doza nitelenmiş yasak → WARN (K156-4); 'Bu tip hastalarda 5 mg dozla başlanmalıdır' başlangıç dozu, ayrı doz sınırı değil. Gemfibrozil §4.5 s.9 başlık altı açık doz ('gemfibrozil ile 20 mg’lık CRESTOR® dozu') ile DOSE_LIMIT kalır; ayrıca 'birlikte kullanılması önerilmez' (WARN). Fenofibrat için s.8 'farmakokinetik yönden bir etkileşim beklenmez, ancak farmakodinamik etkileşim olabilir' (K156-5 ikinci yarı: WARN)."
   },
   {
     "field": "interactions[9]",
@@ -47,16 +47,36 @@
   {
     "field": "interactions[14]",
     "rule_no": 0,
-    "note": "Tablo 1 satırları s.9 'Rosuvastatin dozunda ayarlama gerektiren etkileşimler (ayrıca Bkz. Tablo 1)' başlığı kapsamında; satırda eylem fiili yok, başlığın eylemi geçer (K155-2). '2 katı veya fazla' satırları: 'dozları ayarlanmalıdır ... 5 mg ile başlanmalıdır' → DOSE_LIMIT. '2 katından az' satırları (eltrombopag, darunavir, tipranavir, dronedaron, itrakonazol, ezetimib): 'başlangıç dozu azaltılmak zorunda değildir ancak Crestor dozu 20 mg’ı geçecek şekilde yükseltilirse dikkatli olunmalıdır' doz artış fiili → DOSE_LIMIT (K155-1). Febukstat (1,9) ve gemfibrozil (1,9) '2 katı veya fazla' başlığı altında. Fostamatnib ve febukstat belgedeki yazımla."
+    "note": "Tablo 1 satırları s.9 'Rosuvastatin dozunda ayarlama gerektiren etkileşimler (ayrıca Bkz. Tablo 1)' başlığı kapsamında; satırda eylem fiili yok. '2 katı veya fazla' satırları: 'dozları ayarlanmalıdır ... 5 mg ile başlanmalıdır' → DOSE_LIMIT (K155-2). K156 turu: '2 katından az' satırları (eltrombopag, darunavir, tipranavir, dronedaron, itrakonazol) kendi cümlesi 'başlangıç dozu azaltılmak zorunda değildir ancak Crestor dozu 20 mg’ı geçecek şekilde yükseltilirse dikkatli olunmalıdır' → ana fiil 'dikkatli' WARN (K156-3). Febukstat (1,9) ve gemfibrozil (1,9) '2 katı veya fazla' başlığı altında."
   },
   {
     "field": "interactions[45]",
     "rule_no": 0,
-    "note": "Oral kontraseptifler: 'Oral kontraseptif dozları belirlenirken, bu durum dikkate alınmalıdır' eş ilacın doz belirleme fiili → DOSE_LIMIT (K155-1); alternatif WARN (PK artışı). Vitamin K antagonistleri: 'dozun azaltılması INR düzeyini düşürür' öneri değil betimleme, 'INR’nin izlenmesi önerilir' → WARN."
+    "note": "K156 turu: oral kontraseptifler 'Oral kontraseptif dozları belirlenirken, bu durum dikkate alınmalıdır' ana fiil 'dikkate alınmalıdır', doz ayarı ana yönerge değil → WARN (K156-3; PK artışı K140-6). Vitamin K antagonistleri: 'dozun azaltılması INR düzeyini düşürür' öneri değil betimleme, 'INR’nin izlenmesi önerilir' → WARN."
   },
   {
     "field": "interactions",
     "rule_no": 0,
     "note": "Yazılmadı: §4.4 s.6 'diğer HMG-KoA redüktaz inhibitörlerini, gemfibrozil dahil fibrik asit türevlerini, siklosporin, nikotinik asit, azol grubu antifungaller, proteaz inhibitörleri ve makrolid antibiyotiklerle birlikte kullanan hastalarda miyozit ve miyopati insidansının arttığı gözlenmiştir' (diğer statinler için gözlem, eylemsiz; K140-4/K141-10). 'Klinik olarak belirgin bir etkisi yoktur' listesi (aleglitazar, fenofibrat, flukonazol, fosamprenavir/ritonavir, ketokonazol, rifampin, silimarin), klopidogrel (PBPK, anlamlı etkileşim yok), digoksin ('etkileşim beklenmez'), HRT (PK veri yok), baikalin (%47↓; bitkisel kökenli flavonoid, K35 sayıldı — yazar karar versin)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "K156 turu: ezetimib Tablo 1 '2 katından az' satırı (1,2 kat) ve §4.5 s.9 yalnız PK; eylem §4.4 s.5 'birlikte kullanımları sırasında dikkatli olunmalıdır' → WARN (K156-3), alıntı bu cümleye taşındı."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "K156 turu: proteaz inhibitörleri §4.4 s.7 'CRESTOR® dozu ayarlanmadığı sürece önerilmemektedir' ve §4.5 s.8 'dikkatli ayarlamalar yapıldıktan sonra değerlendirilebilir': doz sözcüğü koşulda, ana fiil 'önerilmemektedir' → WARN (K156-3). Üyeler atazanavir, lopinavir, ritonavir '10 mg ile sınırlandırılmalıdır' ile DOSE_LIMIT kalır."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 10,
+    "note": "K156 turu: fusidik asit 'sistemik formülasyonları ile birlikte veya ... sonraki 7 gün içinde birlikte uygulanmamalıdır' uygulama yolu ve zamanla nitelenmiş yasak → WARN (K156-4); atorvastatin ile tutarlı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156 turu: alkol yalnız §4.3/§4.4 risk listelerinde ve 'fazla miktarda alkol tüketen ... hastalarda' hasta koşulu olarak geçiyor; K156-2 gereği partner yazılmadı."
   }
 ]

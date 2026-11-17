@@ -12,16 +12,21 @@
   {
     "field": "interactions[3]",
     "rule_no": 0,
-    "note": "'yüksek doz kıvrım diüretikleri' (§4.4) ve 'güçlü etkili diüretikler' (§4.5) farklı ifade, ayrı partner bırakıldı; aynı sınıf sayılırsa ilk geçen 'kıvrım diüretikleri' kalır."
+    "note": "K156 turu: 'yüksek doz kıvrım diüretikleri (ör: furosemid)' (§4.4 s.3, ilk geçen) ve 'güçlü etkili diüretikler (etakrinik asit, furosemid gibi)' (§4.5 s.4) aynı sınıfın eş adı; tek partner 'kıvrım diüretikleri' WARN (K156-6). Üyeler furosemid, etakrinik asit ayrı kalır."
   },
   {
-    "field": "interactions[11]",
+    "field": "interactions[10]",
     "rule_no": 0,
     "note": "Demir: s.4 'Eğer probenesidin sefdinir kullanımı sırasında alınması gerekiyorsa probenesidin sefdinir alımından en az 2 saat önce veya sonra alınmalıdır' cümlesi demir paragrafında; metindeki 'probenesid' büyük olasılıkla 'demir' yerine yazım hatası. Probenesid satırı yalnız PK artışıyla (K140-6) WARN. Demir içeren yiyecekler (gıda) yazılmadı."
   },
   {
-    "field": "interactions[9]",
+    "field": "interactions[8]",
     "rule_no": 0,
     "note": "Antiasitler: 2 saat arayla alındığında belirgin etki yok; zamanlama önerisi, WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156 turu: 'güçlü etkili diüretikler' satırı 'kıvrım diüretikleri' ile birleştirildi (K156-6)."
   }
 ]

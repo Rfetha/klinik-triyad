@@ -138,3 +138,63 @@ Review A'nın "bulgu yok" dediği verapamil ve asetilsistein bölümleri ayrı s
 | **toplam** | **30** | **3** | **19** |
 
 Değişen dosyalar: `rules/kub/on_dolum/metoprolol_c29441e12167b1a4.json` + `.notes.json`, `kolekalsiferol_676c49327fedbc73.json` + `.notes.json`, `dapagliflozin_f0216f02c8367492.notes.json` (yalnız not), `metformin_342ded9d0e221b1e.notes.json` (yalnız not; değer UÇ'ta bekliyor).
+
+## K156 turu
+
+Yazarın ortak kuralları (`docs/decisions.md` K156 (1)-(12)) 12 belgenin tamamına uygulandı; ilk turun 19 UÇ'u kapatıldı. K156'nın doğrudan çözmediği tekil durumlar K156-12 ile gerekçeli karara bağlandı. Doğrulama: 12 belgede `validate --document <id> --packets rules/kub/on_dolum/_packets.json` çıkış 0, metinde bulunmayan alıntı 0.
+
+### İlk turun UÇ'larının kapanışı
+
+| belge · madde | eski → yeni | K156 maddesi / gerekçe |
+|---|---|---|
+| dapagliflozin · bands / measure | `[]` / null → `[null,25) WARN` / GFR; source "KÜB §4.2, s.2" | K156-10: "başlanması önerilmez" türü böbrek eşiği WARN banttır. Alıntı s.2 "... GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez." |
+| dapagliflozin · pregnancy | WARN → CONTRAINDICATED | K156-11: "Gebelik saptandığında dapagliflozin tedavisi durdurulmalıdır." (s.7) CI sayılır. Trimester WARN'ı daha hafif, çelişki değil; notta. |
+| levofloksasin · probenesid, simetidin, "renal tübüler sekresyonunu azaltan ilaçlar" | WARN ×3 → silindi | K156-5: PK değişikliği ile aynı pasajda "klinik açıdan anlamlılık taşıması ihtimali yoktur" (s.9). |
+| verapamil · Etanol | yok → WARN (§4.5 s.9) | K156-1: alkol eylemle geçiyorsa partner. "alkolün etkisinde de artış görülebilir", eylem fiilsiz → WARN. Ad belgede ilk geçen "Etanol" (K156-6). |
+| verapamil · antiadrenerjik etkin maddeler | yok → WARN (§4.5 s.9) | K156-12: cümle i.v. verapamile ait. K156-4 yolla nitelenmiş hükmü düşürmeyip WARN'a çeviriyor; aynı mantıkla etki cümlesi ("aşırı düşme ... neden olabilir") WARN. |
+| metformin · iyotlu kontrast maddeler | WARN (UÇ) → WARN | K156-4: zamanla nitelenmiş yasak (kesme, 48 saat sonra yeniden başlama) WARN. |
+| metformin · Alkol | yok → WARN (§4.5 s.5) | K156-1 + K155-2: "Önerilmeyen kombinasyonlar:" başlığı altındaki fiilsiz madde. §4.3 "akut alkol intoksikasyonu" hasta durumu. |
+| tamsulosin · diklofenak, varfarin | yazılmadı (UÇ) → yazılmadı | K156-12: "eliminasyon hızını arttırabilir" cümlesi "İn vitro olarak ..." ile başlayan serbest fraksiyon paragrafının devamı; yalnız in vitro PK (D19). |
+| ketiapin · Valproat adı | "Valproat" → "sodium valproate" | K156-6: belgede ilk geçen ad (s.6); "sodyum valproat", "Valproat" eş ad, nota. |
+| ketiapin · lityum, sodium valproate | WARN (UÇ) → WARN | K156-5: PK değişmeden advers olay artışı bildiriliyorsa WARN. |
+| metotreksat · "immün modüle edici tıbbi ürünler" | → "Bağışıklık düzenleyici tıbbi ürünler" | K156-6: belgede ilk geçen ad (s.9 alt başlığı). |
+| seftriakson · amsakrin, vankomisin, flukonazol, aminoglikozidler | yazılmadı (UÇ) → yazılmadı | K156-12: fiziksel/farmasötik geçimsizlik; eylem fiili ve PK bildirimi yok, eş tedavi hükmü değil. |
+| seftriakson · Ringer çözeltisi, Hartmann çözeltisi | CI → WARN | K156-4 / K156-12: "kalsiyum içeren çözücüler kullanmayınız" (s.6), "sulandırılmamalı veya karıştırılmamalıdır" (§4.4 s.5): kullanım biçimiyle nitelenmiş yasak. |
+| metoprolol · bands / measure | `[null,30) WARN` / GFR → `[]` / null; source "KÜB §4.5, s.5" | K156-2: "İleri derecede böbrek yetmezliğinde, metabolik asidoz ile birlikte ... dijital preparatları ile kombine tedavide dikkatli olunmalıdır" başka hasta koşullarına bağlı; çift ya da bant olmaz. |
+| metoprolol · verapamil türü kalsiyum kanal blokörleri, verapamil | CI → WARN | K156-4: "intravenöz uygulaması yapılmamalıdır" yolla nitelenmiş. |
+| metoprolol · dijital preparatları (WARN) + dijital glikozidler (DOSE_LIMIT) | 2 partner → tek "dijital preparatları" DOSE_LIMIT | K156-6: eş adlar tek partner, ilk geçen ad, ağır eylem; s.3 cümlesi ayrıca K156-2 ile çift değil. Alıntı §4.5 s.5 maddesi. |
+| metoprolol · Antiaritmikler sınıf I, disopiramid | CI → WARN | K156-4: "hasta sinüs sendromunda ve AV ileti bozukluğunda kullanılmamalıdır" hasta koşuluyla nitelenmiş. |
+| memantin · bands[1] [30,50) | 10 (UÇ) → 10 | K156-8: bantlarda titrasyon öncesi sınır alınır. |
+| asetilsistein · 6 antibiyotik sınıfı | WARN (UÇ) → WARN | K156-4: "gerekli ise uygulama aralığı en az 2 saat" zamanla nitelenmiş yasak. |
+
+### Belgenin tamamına uygulanan ek K156 değişiklikleri
+
+| belge · madde | eski → yeni | K156 maddesi / gerekçe |
+|---|---|---|
+| levofloksasin · nöbet eşiğini düşüren ilaçlar, teofilin | alıntı §4.4 s.5 → §4.5 s.8 (WARN kalır) | K156-2: §4.4 "epileptik nöbetlere yatkın olan veya teofilin gibi ... tedavi gören hastalarda" hasta grubu listesi. Çift §4.5 s.8 "konvülsiyon eşiğini düşüren ilaçlar, teofilin veya NSAİİ ... konvülsiyon eşiğinde belirgin bir düşme görülebilir" cümlesinden; ad ilk geçen (K156-6). |
+| verapamil · intravenöz beta-bloker | CI → WARN | K156-4: §4.3 "Eş zamanlı intravenöz beta-bloker kullanan hastalar (yoğun bakım servisleri hariç ...)" yolla ve istisnayla nitelenmiş. Oral sınıftan ayrı partner kaldı (yolla sınırlı alt küme, eş ad değil). |
+| kolekalsiferol · benzotiadiazin türevleri | WARN → silindi | K156-2: §4.4 s.3 "Renal kalsiyum ve fosfat atılımı bozuk olan hastalarda, benzotiadiazin türevleri ile tedavide ve immobilize hastalarda" hasta grubu listesi. Tiyazid diüretikleri s.4 bağımsız cümlesinden kalır. |
+| ketiapin · santral sinir sistemi depresanı | WARN → silindi | K156-2: §4.4 s.5 "Eş zamanlı olarak santral sinir sistemi depresanı kullanan hastalar ile uyku apnesi öyküsü olan ... hastalarda" hasta grubu listesi. §4.5 "merkezi sinir sistemini etkileyen diğer ilaçlar" kalır. |
+| ketiapin · alkol | yok → WARN (§4.5 s.9) | K156-1: "merkezi sinir sistemini etkileyen diğer ilaçlarla ve alkolle birlikte dikkatle kullanılmalıdır". |
+| metotreksat · non-steroid antiinflamatuvar ilaçlar | WARN → silindi | K156-2: §4.4 s.6 böbrek izlemi cümlesi "Böbrek fonksiyonu bozulmuş olabilecek hastalarda (örn. yaşlılarda) ... özellikle ... NSAİİ ... ile aynı anda verildiğinde uygulanmalıdır" başka bir hasta koşuluna bağlı. |
+| metotreksat · alkol | yok → WARN (§4.5 s.8) | K156-1: "Metotreksat tedavisi sırasında alkol tüketiminden kaçınılmalıdır." (§4.4 s.5 aynı). §4.3 "Alkol bağımlılığı" hasta durumu. |
+| seftriakson · intravenöz kalsiyum içeren ürünler | CI (alıntı §4.3 yenidoğan) → CI (alıntı §4.4 s.4) | K156-4: §4.3 hükmü yenidoğanla nitelenmiş; koşulsuz hüküm §4.4 "hiçbir hastaya kalsiyum içeren çözeltilerle birlikte veya bunlarla karıştırılarak verilmemelidir". CI bu cümleye dayanır. |
+| seftriakson · normal_max_mg_per_day | null → 4000 (alıntı s.1 "günde tek doz, 4 g’a çıkabilir") | K156-8 / K156-12: en yüksek erişkin üst sınır yazılır, endikasyon koşulu nota. Lyme "en fazla 2 g" endikasyona özgü ve daha düşük, menenjit "4 g aşılmamalıdır" çocuk. |
+| metoprolol · Beta 2 stimulanları | DOSE_LIMIT → silindi | K156-2: §4.4 s.3 bronşiyal astım / KOAH paragrafında hasta koşuluna bağlı doz cümlesi. |
+
+### Değişmeyen ama K156 ile denetlenen noktalar
+
+- K156-1: dapagliflozin s.3 (ketoasidoz risk faktörü), seftriakson ("disülfiram benzeri etkiler gözlenmemiştir", eylemsiz/etkisiz) ve metoprolol §4.9 (aşırı doz) alkol geçişleri çift değil. Levofloksasin, kolekalsiferol, tamsulosin, memantin ve asetilsisteinde §4.4/4.5'te alkol yok.
+- K156-2: metformin §4.4 NSAİİ/diüretik "tedaviye dikkatle başlanmalıdır", kolekalsiferol "kardiyak glikozitler veya tiyazid diüretikleri ile birlikte tedavi gören hastalarda dikkatli kullanılmalıdır", metotreksat "hematotoksik tıbbi ürünler ... kullanan hastalar ... izlenmelidir", levofloksasin kortikosteroid "Bu nedenle eş zamanlı kortikosteroid kullanımından kaçınılmalıdır": bağımsız eş tedavi yönergeleri, liste maddesi değil, kalır. Ketiapin QT/nöroleptik cümlesindeki "bilhassa ... yaşlı hastalara" bir niteleyici (K156-4 "özellikle"), koşul değil; WARN kalır.
+- K156-4: kalan CONTRAINDICATED çiftleri koşulsuz: verapamil ivabradin (§4.3), tamsulosin güçlü CYP3A4 inh./ketokonazol (§4.3), ketiapin CYP3A4 inhibitörleri (§4.3 "kontrendikedir"), kolekalsiferol magnezyum/antasitler ("tedavi sırasında kullanılmamalıdır"), metotreksat canlı aşılar ("aynı zamanda uygulanmamalıdır" eş zamanlılığın kendisi, nitelenme değil), seftriakson kalsiyum (§4.4 "hiçbir hastaya").
+- K156-8: verapamil 480 ("aşmamalıdır"), metformin 3000 ("maksimum"), memantin 20 ("maksimum") kalır. Dapagliflozin 10 ve tamsulosin 0.4 açık maksimum yok, K140-2. Levofloksasin, ketiapin ve metoprolol null: açık maksimum yok, K140-2'nin çok-endikasyon kuralı geçerli. Metotreksat (haftalık), kolekalsiferol (I.U.), asetilsistein (ampul/mg/kg) null.
+- K156-11: levofloksasin ve metotreksat §4.3 ve §4.6 CI kalır. Verapamil 1.-2. trimester "kullanılmamalıdır" CI kalır (K133 en ağır trimester). Metformin null kalır (§4.3/§4.6'da sınırlayıcı hüküm yok).
+
+### Sayılar (K156 turu sonrası)
+
+| | ONAY | DÜZELT | UÇ |
+|---|---|---|---|
+| ilk tur | 30 | 3 | 19 |
+| K156 turu | ilk turun 19 UÇ'u kapandı (13'ünde değer değişti, 6'sında aynı kaldı) + belge geneli 10 ek değişiklik | | **0** |
+
+K156-12 ile verilen tekil kararlar: verapamil antiadrenerjik WARN eklendi; tamsulosin diklofenak/varfarin yazılmadı; seftriakson geçimsizlik (amsakrin vb.) yazılmadı; seftriakson Ringer/Hartmann WARN; seftriakson normal_max 4000.

@@ -2,7 +2,7 @@
   {
     "field": "bands[1]",
     "rule_no": 9,
-    "note": "CrCl 10-50 → [10,51): profilakside 'Günde bir defa 1 film kaplı tablet' (tablet gücü 0,5 mg §1-2'de; 0,5 mg/gün), akut atakta 'Normal dozun yarısı (günde en fazla 3 mg)'. Açık günlük mg olan 3 yazıldı; profilaksi için 0,5 mg alternatif."
+    "note": "CrCl 10-50 → [10,51): profilakside 'Günde bir defa 1 film kaplı tablet' (tablet gücü 0,5 mg §1-2'de; 0,5 mg/gün), akut atakta 'Normal dozun yarısı (günde en fazla 3 mg)'. Açık günlük mg olan 3 yazıldı; profilaksi için 0,5 mg alternatif. K156 turu (K156-12): bant için açık günlük mg olan en yüksek erişkin değer 3 kaldı (K156-8 yönü); profilaksi 1 tablet (0,5 mg) notta."
   },
   {
     "field": "bands[0]",
@@ -12,12 +12,12 @@
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "Endikasyona göre farklı: akut gut atağı 'toplam 6 mg’lık maksimum doz' (atak başına), profilaksi günde 1-2 tablet, Ailevi Akdeniz Humması 'günde 2 mg’a kadar', Behçet 1-1,5 mg, perikardit/KV 0,5-1 mg; null."
+    "note": "Endikasyona göre farklı: akut gut atağı 'toplam 6 mg’lık maksimum doz' (atak başına), profilaksi günde 1-2 tablet, Ailevi Akdeniz Humması 'günde 2 mg’a kadar', Behçet 1-1,5 mg, perikardit/KV 0,5-1 mg; null. K156 turu (K156-12): akut atakta 'toplam 6 mg’lık maksimum doz' atak başına toplamdır, günlük birim değil (§4 normal_max), ve alıntı sayfa 1-2'ye bölünüyor; null kaldı."
   },
   {
     "field": "pregnancy",
     "rule_no": 0,
-    "note": "§4.3 'Gebelikte kullanımı kontrendikedir' esas alındı (kategori D); §4.6 Ailevi Akdeniz Humması için koşullu izin ve gut için 'kaçınılmalıdır' (WARN) ile çelişir (conflicts). §4.6 alıntısı tek field_sources kaydına sığmadığı için yalnız conflicts metninde."
+    "note": "§4.3 'Gebelikte kullanımı kontrendikedir' esas alındı (kategori D); §4.6 Ailevi Akdeniz Humması için koşullu izin ve gut için 'kaçınılmalıdır' (WARN) ile çelişir (conflicts). §4.6 alıntısı tek field_sources kaydına sığmadığı için yalnız conflicts metninde. K156-11: §4.3 ve §4.6'daki en ağır hüküm CONTRAINDICATED; çelişki conflicts'ta."
   },
   {
     "field": "interactions[0]",
@@ -37,6 +37,11 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmadı: §4.5 'kan sayımını etkileyebilecek veya karaciğer ve/veya böbrek fonksiyonu üzerinde olumsuz bir etkisi olabilecek ilaçların birlikte uygulanmasında dikkatli olunması önerilir' (eşlenemeyecek kadar genel tanım; alınırsa WARN); greyfurt suyu (gıda), alkol, radyasyon tedavisi."
+    "note": "Yazılmadı: §4.5 'kan sayımını etkileyebilecek veya karaciğer ve/veya böbrek fonksiyonu üzerinde olumsuz bir etkisi olabilecek ilaçların birlikte uygulanmasında dikkatli olunması önerilir' (eşlenemeyecek kadar genel tanım; alınırsa WARN); greyfurt suyu (gıda), radyasyon tedavisi."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "K156-1: alkol §4.5 s.6 'özellikle alkoliklerde gastrointestinal toksisite riskini artırır' eylemsiz → WARN."
   }
 ]

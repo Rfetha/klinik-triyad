@@ -82,11 +82,6 @@
       "source": "KÜB §4.4, s.6"
     },
     {
-      "partner": "böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler",
-      "action": "WARN",
-      "source": "KÜB §4.4, s.7"
-    },
-    {
       "partner": "lityum",
       "action": "WARN",
       "source": "KÜB §4.5, s.12"
@@ -148,7 +143,7 @@
     },
     {
       "partner": "antidiyabetik ilaçlar",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.14"
     },
     {
@@ -183,7 +178,7 @@
     },
     {
       "partner": "mifepriston",
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "source": "KÜB §4.5, s.15"
     },
     {
@@ -298,24 +293,24 @@
       "quote": "Beraberinde, sistemik kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri (SSRI’lar) veya asetilsalisilik asit gibi anti-trombosit ajanlar gibi ülserasyon ya da kanama riskini arttırabilecek ilaçlar alan hastalarda dikkatli olunması önerilir"
     },
     "interactions[9]": {
-      "section": "4.4",
-      "page": 7,
-      "quote": "diüretikler ya da böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler ile birlikte tedavi edilen hastalarda ve herhangi bir nedenle (örneğin majör cerrahi öncesi ve sonrası) gelişebilen önemli ekstraselüler hacim eksikliği olan hastalarda özel bir dikkat gereklidir"
-    },
-    "interactions[10]": {
       "section": "4.5",
       "page": 12,
       "quote": "Dolayısıyla, NSAİİ’ler ve lityum eş zamanlı olarak verildiğinde hasta lityum toksisitesi yönünden dikkatle izlenmelidir."
     },
-    "interactions[11]": {
+    "interactions[10]": {
       "section": "4.5",
       "page": 12,
       "quote": "Birlikte kullanıldığında diklofenak, digoksinin plazma konsantrasyonlarını yükseltebilir. Serum digoksin düzeyinin takibi önerilir."
     },
-    "interactions[12]": {
+    "interactions[11]": {
       "section": "4.5",
       "page": 12,
       "quote": "Bu nedenle, kombinasyon dikkatli uygulanmalıdır ve özellikle yaşlılarda olmak üzere hastaların kan basınçları periyodik olarak takip edilmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."
     },
     "interactions[13]": {
       "section": "4.5",
@@ -329,18 +324,18 @@
     },
     "interactions[15]": {
       "section": "4.5",
-      "page": 12,
-      "quote": "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla (örn. beta- blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri) birlikte kullanılması vazodilatör prostaglandin sentezinin inhibisyonu yoluyla antihipertansif etkilerinde bir azalmaya neden olabilir."
-    },
-    "interactions[16]": {
-      "section": "4.5",
       "page": 13,
       "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"
     },
-    "interactions[17]": {
+    "interactions[16]": {
       "section": "4.5",
       "page": 14,
       "quote": "Bu nedenle; siklosporin kullanan hastalarda verilecek doz, siklosporin kullanmayan hastalara verilen dozdan daha düşük olmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"
     },
     "interactions[18]": {
       "section": "4.5",
@@ -350,7 +345,7 @@
     "interactions[19]": {
       "section": "4.5",
       "page": 13,
-      "quote": "Potasyum tutucu diüretikler, siklosporin, takrolimus ve trimetoprim ile eş zamanlı tedavi serum potasyum düzeylerinin artması ile ilişkili olabilir. Bu nedenle, serum potasyum düzeyleri sıkça kontrol edilmelidir"
+      "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, diklofenak kullanımının bazı hastalarda furosemid ve tiyazidlerin natriüretik etkisini azaltabildiğini göstermektedir."
     },
     "interactions[20]": {
       "section": "4.5",
@@ -359,28 +354,28 @@
     },
     "interactions[21]": {
       "section": "4.5",
-      "page": 13,
-      "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, diklofenak kullanımının bazı hastalarda furosemid ve tiyazidlerin natriüretik etkisini azaltabildiğini göstermektedir."
+      "page": 14,
+      "quote": "Ancak, çok ender olarak diklofenak ile tedavi sırasında antidiyabetik ilaçların dozunu ayarlamayı gerektirecek hipoglisemik ve hiperglisemik etkiler bildirilmiştir. Bu nedenle birlikte uygulanmaları sırasında önlem olarak kan glukozu düzeyinin takibi önerilir."
     },
     "interactions[22]": {
       "section": "4.5",
       "page": 14,
-      "quote": "Ancak, çok ender olarak diklofenak ile tedavi sırasında antidiyabetik ilaçların dozunu ayarlamayı gerektirecek hipoglisemik ve hiperglisemik etkiler bildirilmiştir. Bu nedenle birlikte uygulanmaları sırasında önlem olarak kan glukozu düzeyinin takibi önerilir."
+      "quote": "NSAİİ’ler metotreksat ile eş zamanlı uygulanıyorsa dikkati olunmalıdır."
     },
     "interactions[23]": {
       "section": "4.5",
       "page": 14,
-      "quote": "NSAİİ’ler metotreksat ile eş zamanlı uygulanıyorsa dikkati olunmalıdır."
+      "quote": "Kinolon grubu antibiyotikler: Kinolonlar ve NSAİ ilaçlar arasındaki etkileşim nedeniyle konvülsiyonlar meydana gelebilir."
     },
     "interactions[24]": {
       "section": "4.5",
-      "page": 14,
-      "quote": "Kinolon grubu antibiyotikler: Kinolonlar ve NSAİ ilaçlar arasındaki etkileşim nedeniyle konvülsiyonlar meydana gelebilir."
+      "page": 15,
+      "quote": "Diklofenak ile eş zamanlı fenitoin kullanımında, fenitoine maruziyette artış beklendiğinden, fenitoin plazma konsantrasyonu takip edilmelidir."
     },
     "interactions[25]": {
       "section": "4.5",
       "page": 15,
-      "quote": "Diklofenak ile eş zamanlı fenitoin kullanımında, fenitoine maruziyette artış beklendiğinden, fenitoin plazma konsantrasyonu takip edilmelidir."
+      "quote": "Dolayısıyla, diklofenak uygulamasının kolestipol/kolestiramin uygulamasından en az bir saat önce veya 4 ila 6 saat sonra gerçekleştirilmesi önerilmektedir."
     },
     "interactions[26]": {
       "section": "4.5",
@@ -390,24 +385,19 @@
     "interactions[27]": {
       "section": "4.5",
       "page": 15,
-      "quote": "Dolayısıyla, diklofenak uygulamasının kolestipol/kolestiramin uygulamasından en az bir saat önce veya 4 ila 6 saat sonra gerçekleştirilmesi önerilmektedir."
+      "quote": "Hastalarda kardiyak glikozidler ve NSAİİ’lerin birlikte kullanımı kalp yetmezliğini şiddetlendirebilir, GFR’yi azaltabilir ve plazma glikozid düzeylerini artırabilir."
     },
     "interactions[28]": {
       "section": "4.5",
       "page": 15,
-      "quote": "Hastalarda kardiyak glikozidler ve NSAİİ’lerin birlikte kullanımı kalp yetmezliğini şiddetlendirebilir, GFR’yi azaltabilir ve plazma glikozid düzeylerini artırabilir."
+      "quote": "NSAİ ilaçlar mifepristonun etkisini azalttığından, mifepriston kullanımından sonra 8-12 gün NSAİ ilaçlar kullanılmamalıdır."
     },
     "interactions[29]": {
       "section": "4.5",
       "page": 15,
-      "quote": "NSAİ ilaçlar mifepristonun etkisini azalttığından, mifepriston kullanımından sonra 8-12 gün NSAİ ilaçlar kullanılmamalıdır."
-    },
-    "interactions[30]": {
-      "section": "4.5",
-      "page": 15,
       "quote": "diklofenak güçlü CYP2C9 inhibitörleri (vorikonazol gibi) ile birlikte reçete edildiğinde dikkat edilmesi önerilir."
     },
-    "interactions[31]": {
+    "interactions[30]": {
       "section": "4.5",
       "page": 15,
       "quote": "diklofenak güçlü CYP2C9 inhibitörleri (vorikonazol gibi) ile birlikte reçete edildiğinde dikkat edilmesi önerilir."

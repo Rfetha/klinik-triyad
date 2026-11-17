@@ -7,7 +7,7 @@
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 8,
-    "note": "Doz kiloya göre: ≤10 kg 30 mg/kg, >10-≤33 kg 60 mg/kg (en çok 2 g), >33-≤50 kg 60 mg/kg (en çok 3 g), >50 kg 'Maksimum günlük doz 4 g’ı aşmamalıdır'. >50 kg satırındaki 4 g = 4000 mg/gün yazıldı; yazar kiloya bağlı olduğu için null tercih edebilir. Ayrıca alkol alanlarda 2 g/gün, kronik/aktif karaciğer hastalığında 3 g/gün sınırı var (kapsam dışı alan)."
+    "note": "K156-8: 'maksimum' ile verilen en yüksek erişkin değer >50 kg 'Maksimum günlük doz 4 g’ı aşmamalıdır' = 4000 mg/gün. Kilo koşulu: ≤10 kg 30 mg/kg, >10-≤33 kg 60 mg/kg (en çok 2 g), >33-≤50 kg 60 mg/kg (en çok 3 g); alkol alanlarda 2 g/gün, kronik/aktif karaciğer hastalığında 3 g/gün."
   },
   {
     "field": "interactions[1]",
@@ -17,7 +17,7 @@
   {
     "field": "interactions[8]",
     "rule_no": 6,
-    "note": "Antikoagülanlar: s.6 enzim indükleyen listesinde 'dikkatli' (WARN) ve 'antikoagülan doz ayarlaması gerekli olabilir' → DOSE_LIMIT (K155-1); ağır olan yazıldı. Parantezdeki '(kumarin veya indandion türevi)' alt sınıfları metinde aynen geçen partner adı olarak kurulamadı ('kumarin', 'indandion türevi'), yazılmadı."
+    "note": "Antikoagülanlar: s.6 enzim indükleyen listesinde 'dikkatli' (WARN) ve 'antikoagülan doz ayarlaması gerekli olabilir' → DOSE_LIMIT (K155-1); ağır olan yazıldı. Parantezdeki '(kumarin veya indandion türevi)' alt sınıfları metinde aynen geçen partner adı olarak kurulamadı ('kumarin', 'indandion türevi'), yazılmadı. K156 turu: s.6 'oral antikoagülanlar' (INR izlem, WARN) aynı sınıfın eş adı; tek partner 'antikoagülanlar' (ilk geçen ad, s.6 enzim indükleyen listesi), ağır eylem DOSE_LIMIT (K156-6)."
   },
   {
     "field": "interactions[3]",
@@ -32,6 +32,16 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: genel cümle 'PİROFEN diğer ilaçlar ile birlikte uygulandığında istenmeyen etkilerin oluşma riskini arttırabilir', etanol/alkol (tıbbi ürün değil), §4.4 s.4 'uygulanan diğer ilaçların parasetamol içerip içermedikleri kontrol edilmelidir' (aynı etkenin mükerrer kullanımı, partner adı yok)."
+    "note": "Yazılmayanlar: genel cümle 'PİROFEN diğer ilaçlar ile birlikte uygulandığında istenmeyen etkilerin oluşma riskini arttırabilir', §4.4 s.4 'uygulanan diğer ilaçların parasetamol içerip içermedikleri kontrol edilmelidir' (aynı etkenin mükerrer kullanımı, partner adı yok)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156 turu: 'oral antikoagülanlar' satırı 'antikoagülanlar' ile birleştirildi (K156-6); alıntısı: 'Antikoagülanlar: Parasetamol enjeksiyonunun (günde 4 gr, en az 4 gün) oral antikoagülanlar ile birlikte kullanılması INR değerlerinde sapmalara neden olabilir ... INR değerleri yakından izlenmelidir.' (§4.5 s.6)."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "K156-1, K156-6: alkol §4.5 s.6 enzim indükleyen listesinde 'etanol' ('dikkatli olunmalıdır') ve 'kronik alkolikler ... sakınmaları konusunda uyarılmalıdırlar' → WARN; belgede ilk geçen ad 'Alkol' (§4.2), 'etanol' eş ad notta. §4.4 'Alkol alan kişilerde ... 2 gramı' ve 'Kronik alkolizm' hasta koşulu (K156-2), bant/çift değil."
   }
 ]

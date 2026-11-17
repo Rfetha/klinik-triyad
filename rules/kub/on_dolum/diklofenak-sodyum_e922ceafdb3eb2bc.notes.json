@@ -35,19 +35,19 @@
     "note": "§4.4 s.6 ve §4.5'te tekrar eden partnerler ilk geçen §4.4 ifadesiyle bir kez yazıldı (hepsi WARN): 'kortikosteroidler' (§4.5 s.13-14) → sistemik kortikosteroidler; 'Antikoagülanlar ve antitrombosit ajanlar' (§4.5 s.13 'dikkatli olunması önerilir') → antikoagülanlar / anti-trombosit ajanlar; 'SSRI’lar' (§4.5 s.14) → selektif serotonin geri alım inhibitörleri; varfarin (§4.5 s.13 eylemsiz GI kanama sinerjisi). 'Aspirin' (§4.4 s.9, §4.5 s.13 'genellikle önerilmemektedir', WARN) asetilsalisilik asit ile aynı etken; ayrı partner açılmadı, yazar ayrı ad isteyebilir."
   },
   {
-    "field": "interactions[9]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "§4.4 s.7 sıvı retansiyonu paragrafı hasta listesi içinde 'diüretikler ya da böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler ile birlikte tedavi edilen hastalarda ... özel bir dikkat gereklidir' der; 'birlikte' + eylem olduğu için çift sayıldı (WARN). Diüretikler §4.5 satırıyla tek partner. §4.4 s.7 'diüretik ve ACE inhibitörü kullananlar' ve s.5 'oral kortikosteroid veya antikoagülan kullanımı' eylemsiz risk listesi (K141-10), yazılmadı."
+    "note": "K156-2: §4.4 s.7 sıvı retansiyonu paragrafı 'kardiyak ya da böbrek fonksiyon bozukluğu, hipertansiyon öyküsü olan hastalarda, yaşlılarda, diüretikler ya da böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler ile birlikte tedavi edilen hastalarda ... özel bir dikkat gereklidir' hasta grubu listesi; 'böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler' satırı silindi. Diüretikler §4.5 s.12 satırıyla kalır. §4.4 s.7 'diüretik ve ACE inhibitörü kullananlar' ve s.5 'oral kortikosteroid veya antikoagülan kullanımı' eylemsiz risk listesi (K141-10), yazılmadı."
   },
   {
-    "field": "interactions[17]",
+    "field": "interactions[16]",
     "rule_no": 0,
     "note": "Siklosporin iki yerde: §4.5 s.13 hiperkalemi (potasyum izlemi, WARN) ve s.14 'verilecek doz ... daha düşük olmalıdır' (DOSE_LIMIT); ağır olan tutuldu. 'Hiperkalemiye neden olduğu bilinen ilaçlar' başlık sınıfı (s.12) eylem cümlesinden sayfa kırılmasıyla ayrı; sınıf partneri yazılmadı. Takrolimus s.13 hiperkalemi + s.14 nefrotoksisite, ikisi WARN."
   },
   {
-    "field": "interactions[29]",
+    "field": "interactions[28]",
     "rule_no": 0,
-    "note": "Mifepriston: 'mifepriston kullanımından sonra 8-12 gün NSAİ ilaçlar kullanılmamalıdır' zaman pencereli koşulsuz 'kullanılmamalıdır' → CONTRAINDICATED; alternatif WARN."
+    "note": "K156-4: mifepriston 'mifepriston kullanımından sonra 8-12 gün NSAİ ilaçlar kullanılmamalıdır' (s.15) zamanla nitelenmiş yasak → WARN (önceki CONTRAINDICATED)."
   },
   {
     "field": "interactions",
@@ -60,8 +60,13 @@
     "note": "§10 KÜB yenilenme tarihi boş; null. Ruhsat yenileme tarihi 25.02.2022 kullanılmadı."
   },
   {
-    "field": "interactions[22]",
+    "field": "interactions[21]",
     "rule_no": 0,
-    "note": "Antidiyabetik ilaçlar: 'antidiyabetik ilaçların dozunu ayarlamayı gerektirecek hipoglisemik ve hiperglisemik etkiler bildirilmiştir. Bu nedenle ... kan glukozu düzeyinin takibi önerilir' (s.14) → K155-1 gereği DOSE_LIMIT (doz ayarı fiili ortak ilacın dozu için ve bildirim biçiminde; önceki seçim WARN)."
+    "note": "K156-3: antidiyabetik ilaçlar 'antidiyabetik ilaçların dozunu ayarlamayı gerektirecek hipoglisemik ve hiperglisemik etkiler bildirilmiştir. Bu nedenle ... kan glukozu düzeyinin takibi önerilir' (s.14): doz sözcüğü bildirilen olayı niteleyen yan cümlede, ana yönerge glukoz takibi → WARN (önceki DOSE_LIMIT)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "K156-4 değerlendirmesi: 'sistemik NSAİ ilaçlarla eşzamanlı kullanılmamalıdır' (§4.4 s.5) 'sistemik' partner adının parçası (topikal NSAİİ kapsam dışı), yasak o partner için koşulsuz → CONTRAINDICATED kaldı."
   }
 ]

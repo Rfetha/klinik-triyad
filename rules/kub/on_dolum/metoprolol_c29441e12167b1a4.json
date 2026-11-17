@@ -1,15 +1,8 @@
 {
   "active_ingredient": "metoprolol",
   "kub_date": null,
-  "measure": "GFR",
-  "bands": [
-    {
-      "lower": null,
-      "upper": 30,
-      "action": "WARN",
-      "max_mg_per_day": null
-    }
-  ],
+  "measure": null,
+  "bands": [],
   "normal_max_mg_per_day": null,
   "indication": [
     "Hipertansiyon",
@@ -30,22 +23,12 @@
   "interactions": [
     {
       "partner": "verapamil türü kalsiyum kanal blokörleri",
-      "action": "CONTRAINDICATED",
-      "source": "KÜB §4.4, s.3"
-    },
-    {
-      "partner": "verapamil",
-      "action": "CONTRAINDICATED",
-      "source": "KÜB §4.4, s.3"
-    },
-    {
-      "partner": "dijital preparatları",
       "action": "WARN",
       "source": "KÜB §4.4, s.3"
     },
     {
-      "partner": "Beta 2 stimulanları",
-      "action": "DOSE_LIMIT",
+      "partner": "verapamil",
+      "action": "WARN",
       "source": "KÜB §4.4, s.3"
     },
     {
@@ -110,12 +93,12 @@
     },
     {
       "partner": "Antiaritmikler sınıf I",
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "source": "KÜB §4.5, s.5"
     },
     {
       "partner": "disopiramid",
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "source": "KÜB §4.5, s.5"
     },
     {
@@ -129,7 +112,7 @@
       "source": "KÜB §4.5, s.5"
     },
     {
-      "partner": "dijital glikozidler",
+      "partner": "dijital preparatları",
       "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.5"
     },
@@ -194,19 +177,9 @@
       "source": "KÜB §4.5, s.6"
     }
   ],
-  "source": "KÜB §4.4, s.3",
+  "source": "KÜB §4.5, s.5",
   "conflicts": [],
   "field_sources": {
-    "measure": {
-      "section": "4.4",
-      "page": 3,
-      "quote": "İleri derecede böbrek yetmezliğinde, metabolik asidoz ile birlikte görülen şiddetli akut ciddi tabloda, dijital preparatları ile kombine tedavide dikkatli olunmalıdır."
-    },
-    "bands[0]": {
-      "section": "4.4",
-      "page": 3,
-      "quote": "İleri derecede böbrek yetmezliğinde, metabolik asidoz ile birlikte görülen şiddetli akut ciddi tabloda, dijital preparatları ile kombine tedavide dikkatli olunmalıdır."
-    },
     "indication": {
       "section": "4.1",
       "page": 1,
@@ -238,14 +211,14 @@
       "quote": "Beta blokörler ile tedavi edilen hastalara verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır."
     },
     "interactions[2]": {
-      "section": "4.4",
-      "page": 3,
-      "quote": "İleri derecede böbrek yetmezliğinde, metabolik asidoz ile birlikte görülen şiddetli akut ciddi tabloda, dijital preparatları ile kombine tedavide dikkatli olunmalıdır."
+      "section": "4.5",
+      "page": 4,
+      "quote": "CYP2D6’yı inhibe eden ilaçlara örnekler kinidin terbinafin, paroksetin, fluoksetin, sertralin, selekoksib, propafenon ve difenhidramindir. Bu ilaçlarla tedaviye başlandığında, PROBLOK ile tedavi edilen hastalarda PROBLOK dozu azaltılmalıdır."
     },
     "interactions[3]": {
-      "section": "4.4",
-      "page": 3,
-      "quote": "Beta 2 stimulanlarının dozunun arttırılması gerekebilir."
+      "section": "4.5",
+      "page": 4,
+      "quote": "CYP2D6’yı inhibe eden ilaçlara örnekler kinidin terbinafin, paroksetin, fluoksetin, sertralin, selekoksib, propafenon ve difenhidramindir. Bu ilaçlarla tedaviye başlandığında, PROBLOK ile tedavi edilen hastalarda PROBLOK dozu azaltılmalıdır."
     },
     "interactions[4]": {
       "section": "4.5",
@@ -285,109 +258,99 @@
     "interactions[11]": {
       "section": "4.5",
       "page": 4,
-      "quote": "CYP2D6’yı inhibe eden ilaçlara örnekler kinidin terbinafin, paroksetin, fluoksetin, sertralin, selekoksib, propafenon ve difenhidramindir. Bu ilaçlarla tedaviye başlandığında, PROBLOK ile tedavi edilen hastalarda PROBLOK dozu azaltılmalıdır."
+      "quote": "PROBLOK ile tedavide aşağıdaki kombinasyonlardan kaçınılmalıdır: Barbiturik asit türevleri: Barbitüratlar (pentobarbital için araştırılmış) enzim indüksiyonu ile metoprolol metabolizmasını hızlandırır."
     },
     "interactions[12]": {
       "section": "4.5",
       "page": 4,
-      "quote": "CYP2D6’yı inhibe eden ilaçlara örnekler kinidin terbinafin, paroksetin, fluoksetin, sertralin, selekoksib, propafenon ve difenhidramindir. Bu ilaçlarla tedaviye başlandığında, PROBLOK ile tedavi edilen hastalarda PROBLOK dozu azaltılmalıdır."
+      "quote": "PROBLOK ile tedavide aşağıdaki kombinasyonlardan kaçınılmalıdır: Barbiturik asit türevleri: Barbitüratlar (pentobarbital için araştırılmış) enzim indüksiyonu ile metoprolol metabolizmasını hızlandırır."
     },
     "interactions[13]": {
-      "section": "4.5",
-      "page": 4,
-      "quote": "PROBLOK ile tedavide aşağıdaki kombinasyonlardan kaçınılmalıdır: Barbiturik asit türevleri: Barbitüratlar (pentobarbital için araştırılmış) enzim indüksiyonu ile metoprolol metabolizmasını hızlandırır."
-    },
-    "interactions[14]": {
-      "section": "4.5",
-      "page": 4,
-      "quote": "PROBLOK ile tedavide aşağıdaki kombinasyonlardan kaçınılmalıdır: Barbiturik asit türevleri: Barbitüratlar (pentobarbital için araştırılmış) enzim indüksiyonu ile metoprolol metabolizmasını hızlandırır."
-    },
-    "interactions[15]": {
       "section": "4.5",
       "page": 5,
       "quote": "Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir: Amiodaron: Bir vaka raporunda amiodaron ile tedavi edilen hastalara eş zamanlı metoprolol verildiğinde belirgin sinus bradikardisi gelişebileceği bildirilmiştir."
     },
-    "interactions[16]": {
+    "interactions[14]": {
       "section": "4.5",
       "page": 5,
       "quote": "Bu kombinasyon ayrıca “hasta sinüs sendromu”nda ve atriyoventriküler ileti bozukluğunda kullanılmamalıdır."
     },
-    "interactions[17]": {
+    "interactions[15]": {
       "section": "4.5",
       "page": 5,
       "quote": "Bu kombinasyon ayrıca “hasta sinüs sendromu”nda ve atriyoventriküler ileti bozukluğunda kullanılmamalıdır. Etkileşim disopiramid ile yapılan çalışma ile belgelenmiştir."
     },
-    "interactions[18]": {
+    "interactions[16]": {
       "section": "4.5",
       "page": 5,
       "quote": "Steroid olmayan antienflamatuvar/antiromatizmal ilaçlar: NSAID-antiflojistik ilaçların, beta blokörlerin antihipertansif etkilerini azalttığı gösterilmiştir."
     },
-    "interactions[19]": {
+    "interactions[17]": {
       "section": "4.5",
       "page": 5,
       "quote": "Çalışma temel olarak indometasin ile yapılmıştır."
     },
-    "interactions[20]": {
+    "interactions[18]": {
       "section": "4.5",
       "page": 5,
       "quote": "Dijital glikozidler: Beta blokörler ile birlikte dijital glikozidler, atrioventriküler iletim süresini artırabilir ve bradikardiyi tetikleyebilir."
     },
-    "interactions[21]": {
+    "interactions[19]": {
       "section": "4.5",
       "page": 5,
       "quote": "Diltiazem ile metoprolol birlikte kullanıldığında belirgin bradikardi görülmüştür (vaka raporları)."
     },
-    "interactions[22]": {
+    "interactions[20]": {
       "section": "4.5",
       "page": 5,
       "quote": "selektif olmayan beta blokör (pindolol ve propranolol dahil) kullanan hastalara epinefrin (adrenalin) verildiğinde ileri derecede hipertansiyon ve bradikardi oluştuğu bildirilmiştir."
     },
-    "interactions[23]": {
+    "interactions[21]": {
       "section": "4.5",
       "page": 5,
       "quote": "Ayrıca epinefrin içeren lokal anesteziklerin damar içine uygulanmasının da aynı etkileri gösterebileceği bildirilmiştir."
     },
-    "interactions[24]": {
+    "interactions[22]": {
       "section": "4.5",
       "page": 5,
       "quote": "Bununla birlikte, beta blokörler paradoksal olarak yüksek doz fenilpropanolamin alan hastalarda hipertansif reaksiyonları şiddetlendirebilir."
     },
-    "interactions[25]": {
+    "interactions[23]": {
       "section": "4.5",
       "page": 6,
       "quote": "Klonidinin ani kesilmesine bağlı hipertansif reaksiyon, beta blokörlerle birlikte kullanıldığında şiddetlenebilir."
     },
-    "interactions[26]": {
+    "interactions[24]": {
       "section": "4.5",
       "page": 6,
       "quote": "Rifampisin: Rifampisin metoprololün metabolizmasını hızlandırarak plazma düzeyini düşürür."
     },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Metoprolol ile birlikte, diğer beta-blokör ilaçları (göz damlaları gibi) ya da MAO inhibitörü kullanan hastalar yakından izlenmelidir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Metoprolol ile birlikte, diğer beta-blokör ilaçları (göz damlaları gibi) ya da MAO inhibitörü kullanan hastalar yakından izlenmelidir."
+    },
     "interactions[27]": {
-      "section": "4.5",
-      "page": 6,
-      "quote": "Metoprolol ile birlikte, diğer beta-blokör ilaçları (göz damlaları gibi) ya da MAO inhibitörü kullanan hastalar yakından izlenmelidir."
-    },
-    "interactions[28]": {
-      "section": "4.5",
-      "page": 6,
-      "quote": "Metoprolol ile birlikte, diğer beta-blokör ilaçları (göz damlaları gibi) ya da MAO inhibitörü kullanan hastalar yakından izlenmelidir."
-    },
-    "interactions[29]": {
       "section": "4.5",
       "page": 6,
       "quote": "İnhalasyon anestezikleri, beta-blokör tedavisi gören hastalarda kardiyodepresan etkiyi güçlendirebilir."
     },
-    "interactions[30]": {
+    "interactions[28]": {
       "section": "4.5",
       "page": 6,
       "quote": "Beta-blokör alan hastalarda, oral antidiyabetiklerin dozlarının ayarlanması gerekebilir."
     },
-    "interactions[31]": {
+    "interactions[29]": {
       "section": "4.5",
       "page": 6,
       "quote": "Eşzamanlı olarak simetidin veya hidralazin uygulandığında metaprololün plazma konsantrasyonu artabilir."
     },
-    "interactions[32]": {
+    "interactions[30]": {
       "section": "4.5",
       "page": 6,
       "quote": "Eşzamanlı olarak simetidin veya hidralazin uygulandığında metaprololün plazma konsantrasyonu artabilir."

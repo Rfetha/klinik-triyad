@@ -1,8 +1,8 @@
 [
   {
-    "field": "bands[0]",
+    "field": "bands",
     "rule_no": 0,
-    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda PROBLOK için doz ayarlaması gerekli değildir' derecesiz (bant olmaz). §4.4 s.3 'İleri derecede böbrek yetmezliğinde ... dikkatli olunmalıdır' sözel derece 'ileri' → KDIGO [null,30) WARN; ölçü adı geçmediği için measure GFR. İki ifade çelişki sayılmadı (derecesiz NO_ISSUE ile derecelendirilmiş WARN); yazar §4.4 cümlesinin böbrek dozu kuralı sayılıp sayılmayacağını onaylamalı."
+    "note": "K156-2: §4.4 s.3 'İleri derecede böbrek yetmezliğinde, metabolik asidoz ile birlikte görülen şiddetli akut ciddi tabloda, dijital preparatları ile kombine tedavide dikkatli olunmalıdır' başka hasta koşullarına (metabolik asidoz, akut tablo) ve ilaca bağlı birleşik madde; bant ve measure yazılmadı. §4.2 s.2 'Böbrek yetmezliği olan hastalarda PROBLOK için doz ayarlaması gerekli değildir' derecesiz."
   },
   {
     "field": "normal_max_mg_per_day",
@@ -12,37 +12,37 @@
   {
     "field": "interactions[1]",
     "rule_no": 0,
-    "note": "§4.4 'verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır' yola bağlı (i.v.) koşulsuz yasak → CONTRAINDICATED; sınıf ve verapamil ayrı partner (K140-3). §4.5 s.4'te verapamil 'aşağıdaki kombinasyonlardan kaçınılmalıdır' altında (WARN); ağır olan tutuldu. Oral birliktelik için alternatif WARN."
+    "note": "K156-4: §4.4 'verapamil türü kalsiyum kanal blokörlerinin intravenöz uygulaması yapılmamalıdır' uygulama yoluyla nitelenmiş yasak -> WARN (sınıf ve verapamil ayrı partner, K140-3). §4.5 s.4'te verapamil 'aşağıdaki kombinasyonlardan kaçınılmalıdır' altında (WARN)."
   },
   {
-    "field": "interactions[3]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "§4.4 astım/KOAH bağlamında 'Beta 2 stimulanlarının dozunun arttırılması gerekebilir' → DOSE_LIMIT (K155-1). Hasta durumu cümlesi sayılıp yazılmaması yazarın kararına kalır."
-  },
-  {
-    "field": "interactions[15]",
-    "rule_no": 0,
-    "note": "§4.5 s.5 başlık 'Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir:' kapsamı §4.5 sonuna kadar (sonraki başlık yok, K155-2). Kendi eylem fiili olmayan maddeler başlıktan DOSE_LIMIT aldı: amiodaron, NSAİİ, indometasin, dijital glikozidler, difenhidramin, diltiazem, epinefrin, epinefrin içeren lokal anestezikler, fenilpropanolamin, kinidin, rifampisin, inhalasyon anestezikleri, simetidin, hidralazin. Kendi fiili olanlar: sınıf I antiaritmikler/disopiramid 'kullanılmamalıdır' (CONTRAINDICATED), beta-blokör ilaçları ve MAO inhibitörü 'izlenmelidir' (WARN), oral antidiyabetikler 'ayarlanması gerekebilir' (DOSE_LIMIT). Klonidin maddesinin kendi eylem fiili var ('beta-blokör tedavisine klonidinden günler önce son verilmelidir'); K155-2 gereği başlığın eylemi geçmez, eylem maddenin kendi cümlesinden gelir: 'hipertansif reaksiyon ... şiddetlenebilir' (etkisi artabilir) → WARN (onay turu düzeltmesi). 'son verilmelidir' kesme sırası talimatı K131'de eşlenmiyor. 'kaçınılmalıdır' başlığı (s.4) barbiturik asit türevleri, pentobarbital, propafenon, verapamil maddelerini kapsar (fiilsiz → WARN; propafenon ve verapamil için daha ağır satır tutuldu)."
-  },
-  {
-    "field": "interactions[16]",
-    "rule_no": 10,
-    "note": "Sınıf I antiaritmikler: 'Bu kombinasyon ayrıca hasta sinüs sendromunda ve atriyoventriküler ileti bozukluğunda kullanılmamalıdır' hasta durumuna bağlı koşullu yasak; ağır eylem CONTRAINDICATED yazıldı (alternatif: başlıktan DOSE_LIMIT). Disopiramid etkileşimin belgelendiği çalışma ilacı olarak aynı eylemle eklendi."
-  },
-  {
-    "field": "interactions[11]",
-    "rule_no": 0,
-    "note": "Propafenon §4.5 s.4'te 'kaçınılmalıdır' (WARN) başlığı altında da var; CYP2D6 örneği olarak 'doz azaltılmalıdır' (DOSE_LIMIT) ağır olduğu için tutuldu. Kinidin (s.6) ve difenhidramin (s.5) kendi maddelerinde de geçiyor; CYP2D6 alıntısı tutuldu."
+    "note": "K156-2: §4.4 s.3 bronşiyal astım / KOAH paragrafındaki 'Beta 2 stimulanlarının dozunun arttırılması gerekebilir' hasta koşuluna bağlı; 'Beta 2 stimulanları' partneri silindi."
   },
   {
     "field": "interactions[13]",
     "rule_no": 0,
+    "note": "§4.5 s.5 başlık 'Aşağıda belirtilen kombinasyonlarda PROBLOK dozunun ayarlanması gerekebilir:' kapsamı §4.5 sonuna kadar (sonraki başlık yok, K155-2). Kendi eylem fiili olmayan maddeler başlıktan DOSE_LIMIT aldı: amiodaron, NSAİİ, indometasin, dijital glikozidler (partner adı 'dijital preparatları', K156-6), difenhidramin, diltiazem, epinefrin, epinefrin içeren lokal anestezikler, fenilpropanolamin, kinidin, rifampisin, inhalasyon anestezikleri, simetidin, hidralazin. Kendi fiili olanlar: sınıf I antiaritmikler/disopiramid koşullu 'kullanılmamalıdır' (K156-4 WARN), beta-blokör ilaçları ve MAO inhibitörü 'izlenmelidir' (WARN), oral antidiyabetikler 'ayarlanması gerekebilir' (DOSE_LIMIT). Klonidin maddesinin kendi eylem fiili var ('beta-blokör tedavisine klonidinden günler önce son verilmelidir'); K155-2 gereği başlığın eylemi geçmez, eylem maddenin kendi cümlesinden gelir: 'hipertansif reaksiyon ... şiddetlenebilir' (etkisi artabilir) → WARN (onay turu düzeltmesi). 'son verilmelidir' kesme sırası talimatı K131'de eşlenmiyor. 'kaçınılmalıdır' başlığı (s.4) barbiturik asit türevleri, pentobarbital, propafenon, verapamil maddelerini kapsar (fiilsiz → WARN; propafenon ve verapamil için daha ağır satır tutuldu)."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 10,
+    "note": "Sınıf I antiaritmikler / disopiramid: 'Bu kombinasyon ayrıca hasta sinüs sendromunda ve atriyoventriküler ileti bozukluğunda kullanılmamalıdır' hasta koşuluyla nitelenmiş yasak -> K156-4 WARN. Maddenin kendi fiili olduğu için başlık (DOSE_LIMIT) geçmez (K155-2). Disopiramid etkileşimin belgelendiği çalışma ilacı olarak aynı eylemle."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Propafenon §4.5 s.4'te 'kaçınılmalıdır' (WARN) başlığı altında da var; CYP2D6 örneği olarak 'doz azaltılmalıdır' (DOSE_LIMIT) ağır olduğu için tutuldu. Kinidin (s.6) ve difenhidramin (s.5) kendi maddelerinde de geçiyor; CYP2D6 alıntısı tutuldu."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
     "note": "'Barbiturik asit türevleri: Barbitüratlar' aynı sınıfın iki adı; ilk geçen yazıldı (K146 D18), 'Barbitüratlar' yazılmadı. NSAİİ sınıfında 'NSAID-antiflojistik ilaçlar' yazımı da aynı nedenle yazılmadı. Sulindak ('muhtemelen görülmez') ve diklofenak ('negatif etkileşim çalışması') yazılmadı."
   },
   {
-    "field": "interactions[20]",
+    "field": "interactions[18]",
     "rule_no": 0,
-    "note": "§4.4 s.3 'dijital preparatları ile kombine tedavide dikkatli olunmalıdır' (WARN) ile §4.5 s.5 'dijital glikozidler' (başlık nedeniyle DOSE_LIMIT) farklı sözcüklerle aynı sınıf olabilir; iki ayrı partner bırakıldı. Tek partnere indirilirse ağır olan dijital glikozidler/DOSE_LIMIT kalır."
+    "note": "K156-6: §4.4 s.3 'dijital preparatları' (belgede ilk geçen ad) ile §4.5 s.5 'Dijital glikozidler' eş ad, tek partner 'dijital preparatları'; ağır eylem DOSE_LIMIT (§4.5 başlığı, K155-2), alıntı §4.5 s.5 maddesi. §4.4 s.3 cümlesi K156-2 ile çift sayılmadı."
   },
   {
     "field": "interactions",

@@ -145,3 +145,75 @@ Doğrulama: 11 belgenin hepsinde `uv run python -m rxlab.parsers.kub_extract val
 - ONAY: 35
 - DÜZELT: 7 (siprofloksasin 4 alıntı, parasetamol 1 alıntı, pregabalin 1 satır silme + 1 partner adı)
 - UÇ: 20 (13 ortak soru grubunda)
+
+## K156 turu
+
+Yazarın K156 (1)-(12) kuralları 11 belgenin tamamına uygulandı; yalnız UÇ satırlarına değil, belgenin bütün alanlarına. 20 UÇ kapandı, kalan UÇ: **0**. Hepsinde `validate --document <id> --packets rules/kub/on_dolum/_packets.json` çıkış 0 (alıntısı eksik/yanlış alan 0, metinde bulunmayan alıntı 0).
+
+### Değişiklikler
+
+| belge | madde | eski → yeni | K156 maddesi / gerekçe |
+|---|---|---|---|
+| atorvastatin | interactions[1] fusidik asit | CONTRAINDICATED → WARN | K156-4: "fusidik asidin sistemik formülasyonları ile birlikte ya da ... 7 gün boyunca kullanılmamalıdır" uygulama yolu ve zamanla nitelenmiş yasak |
+| atorvastatin | lab[3] CK | yok → [5,10) WARN, ÜSN katı | K156-12 (G4): "Eğer bu semptomlar ... ortaya çıkarsa ... (>NÜS'ün 5 katı) tedavi kesilmelidir" semptom koşullu durdurma → WARN (K156-4 yönü); koşulsuz 10× [10,null) CI kalır |
+| atorvastatin | interactions[42] efavirenz | WARN → silindi | K156-12 (G5): Tablo 1 "Özel öneri yoktur"; başka pasajda yalnız eylemsiz PK. Çifte özgü "Özel öneri yok(tur)" + eylemsiz PK → yazılmaz (K142-14/K156-5 yönü); sınıf "CYP3A4 indükleyiciler" kalır |
+| atorvastatin | interactions[47] oral kontraseptifler | WARN → silindi | K156-12 (G5): §4.5 yalnız PK artışı, Tablo 2 "Özel öneri yok" |
+| atorvastatin | alkol | yazılmadı (değişmedi) | K156-2: yalnız §4.4'te hasta koşulu ("önemli miktarlarda alkol tüketen ... hastalarda"); K156-1'in istediği etkileşim cümlesi yok |
+| rosuvastatin | interactions[2] fusidik asit | CONTRAINDICATED → WARN | K156-4 (atorvastatinle aynı ifade ve karar) |
+| rosuvastatin | interactions[3] fibratlar, [5] fenofibrat | DOSE_LIMIT → WARN | K156-4: "40 mg dozunun bir fibratla ... kontrendikedir" doza nitelenmiş yasak; "5 mg dozla başlanmalıdır" başlangıç dozudur, doz sınırı değil |
+| rosuvastatin | interactions[4] gemfibrozil | DOSE_LIMIT (değişmedi) | Açık doz sınırı: "gemfibrozil ile 20 mg'lık CRESTOR® dozu" (K155-2 başlığı altı, ana yönerge "ayarlanmalıdır") |
+| rosuvastatin | interactions[7] ezetimib | DOSE_LIMIT → WARN; alıntı §4.4 s.5 | K156-3: "<2 kat" grubunun cümlesinde ana fiil "dikkatli olunmalıdır"; §4.4 "birlikte kullanımları sırasında dikkatli olunmalıdır" |
+| rosuvastatin | interactions[8] proteaz inhibitörleri | DOSE_LIMIT → WARN | K156-3: "CRESTOR® dozu ayarlanmadığı sürece önerilmemektedir"; doz sözcüğü koşulda, ana fiil "önerilmemektedir". Üyeler (atazanavir, lopinavir, ritonavir "10 mg ile sınırlandırılmalıdır") DOSE_LIMIT kalır |
+| rosuvastatin | interactions[35]-[39] eltrombopag, darunavir, tipranavir, dronedaron, itrakonazol | DOSE_LIMIT → WARN | K156-3: "başlangıç dozu azaltılmak zorunda değildir ancak ... yükseltilirse dikkatli olunmalıdır" |
+| rosuvastatin | interactions[45] oral kontraseptifler | DOSE_LIMIT → WARN | K156-3: ana fiil "dikkate alınmalıdır", doz ayarı ana yönerge değil |
+| rosuvastatin | pregnancy | WARN → CONTRAINDICATED (+conflicts) | K156-11: §4.6 "Gebelik fark edilir edilmez Crestor tedavisi derhal kesilmelidir" |
+| rosuvastatin | lab[2] CK [5,null) | CONTRAINDICATED → WARN | K156-12 (G4): yalnız kas semptomlu, CK'sı ölçülen hastada → nitelenmiş durdurma; atorvastatin lab[3] ile tutarlı |
+| rosuvastatin | bands[1] [30,60) | WARN (değişmedi) | K156-4: "40 mg'lık doz kontrendikedir" |
+| rosuvastatin | alkol | yazılmadı (değişmedi) | K156-2: yalnız risk listeleri ve hasta koşulu |
+| amoksisilin | interactions[8] antikoagülanlar | WARN → DOSE_LIMIT; alıntı §4.4 s.7 doz cümlesi | K156-6: "oral antikoagülanlar" ile eş ad; ilk geçen ad "antikoagülanlar" (§4.4), ağır eylem DOSE_LIMIT |
+| amoksisilin | interactions[5] oral antikoagülanlar | DOSE_LIMIT → silindi (birleşti) | K156-6 |
+| amoksisilin | normal_max_mg_per_day | null → 6000 | K156-8: Lyme geç evre "maksimum 6.000 mg/gün'e kadar" en yüksek erişkin maksimum; endikasyon koşulu nota |
+| sefdinir | interactions[7] güçlü etkili diüretikler | WARN → silindi (birleşti) | K156-6: "yüksek doz kıvrım diüretikleri (ör: furosemid)" (§4.4, ilk) ile eş ad; tek partner "kıvrım diüretikleri" |
+| kolsisin | interactions[39] alkol | yok → WARN | K156-1 (G6): §4.5 s.6 "gastrointestinal toksisite riskini artırır" eylemsiz |
+| kolsisin | pregnancy | CONTRAINDICATED (değişmedi) | K156-11 (G7): §4.3 "Gebelikte kullanımı kontrendikedir" en ağır hüküm; conflicts'ta zaten var |
+| kolsisin | bands[1] max 3 | 3 (değişmedi) | K156-12 (G8): bantta açık günlük mg olan en yüksek erişkin değer (K156-8 yönü); profilaksi 0,5 mg nota |
+| kolsisin | normal_max_mg_per_day | null (değişmedi) | K156-12: "toplam 6 mg'lık maksimum doz" atak başına toplam, günlük birim değil; alıntı da iki sayfaya bölünüyor |
+| gabapentin | interactions[5] alkol | yok → WARN | K156-1: §4.5 s.8 "Alkol ya da merkezi etkili ilaçlar ... şiddetlendirebilir" |
+| aripiprazol | interactions[26] stimulanlar | WARN → silindi | K156-2: §4.4 "ADHD komorbiditesi olan hastalar" başlığı altındaki madde |
+| aripiprazol | interactions[26] alkol | yok → WARN | K156-1: §4.5 s.7 "alkolle birlikte alındığı zaman dikkatli olunmalıdır"; s.9 "kaçınmaları bildirilmelidir" |
+| aripiprazol | normal_max_mg_per_day | null → 30 | K156-8: "Günlük maksimum doz 30 mg'ı aşmamalıdır" (alıntı s.2 kısmı); depresyon eklemesinde 15 mg nota |
+| pregabalin | interactions[5] hipoglisemik ilaçlar | DOSE_LIMIT → silindi | K156-2 (G10): "kilo artışı görülen diyabet hastalarında" hasta koşuluna bağlı madde |
+| pregabalin | interactions[5] etanol | yok → WARN | K156-1, K156-5: PK etkileşimi yok, "etanol ve lorazepamın etkilerini güçlendirebilir" |
+| pregabalin | bands[0..2] max_mg_per_day | 75/150/300 → 25/50/75 (koordinatör düzeltmesiyle geri alındı, aşağıya bakın) | K156-8: "bantlarda titrasyon öncesi sınır alınır" → Tablo 1 "Başlangıç Dozu" sütunu (15-<30'da 25-50'nin üst ucu); titre edilmiş maksimum nota |
+| parasetamol | interactions[13] oral antikoagülanlar | WARN → silindi (birleşti) | K156-6: "antikoagülanlar" (ilk geçen, DOSE_LIMIT) ile eş ad |
+| parasetamol | interactions[14] alkol | yok → WARN | K156-1, K156-6: §4.5 "etanol" ("dikkatli olunmalıdır") ve "kronik alkolikler ... uyarılmalıdırlar"; ilk geçen ad "Alkol" (§4.2) |
+| parasetamol | normal_max_mg_per_day | 4000 (değişmedi) | K156-8 (G9): >50 kg "Maksimum günlük doz 4 g'ı aşmamalıdır"; kilo koşulu nota |
+| spironolakton | measure SCr, bands[0] [4,null) CI | değişmedi | K156-9 (G12): K149-1 emsali aynen |
+| spironolakton | lab[0] K | yok → [5,null) CONTRAINDICATED, uln false | K156-9 (G13): 1 mEq/L = 1 mmol/L |
+| spironolakton | interactions[29] oral potasyum takviyeleri | yok → WARN | K156-9 (G14): §4.4 s.5 "Serum potasyumu > 3,5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır" |
+| spironolakton | interactions[16] digoksin | DOSE_LIMIT → WARN | K156-3 (G1): ana fiil "yakından takip edilmelidir" |
+| spironolakton | interactions[2] ACE inhibitörleri, [25] lityum | WARN (değişmedi) | K156-4 (G11): "özellikle ... düzenli olarak kullanılmamalıdır", "genellikle ... verilmemelidir" |
+| spironolakton | interactions[1] potasyum tutucu diüretikler | WARN; alıntı §4.4 s.5 → §4.3 s.4 | K156-2: §4.4 cümlesi şiddetli kalp yetmezliği hasta koşuluna bağlı; eylem aynı (WARN) |
+| spironolakton | interactions[30] alkol | yok → WARN | K156-1: §4.5 s.6 "ortostatik hipotansiyon potansiyelinde artış olabilir" |
+| siprofloksasin | — | değişiklik yok | Alkol, eş ad, nitelenmiş CI ve hasta grubu taraması: uygulanacak durum çıkmadı (kortikosteroidler "kaçınılmalıdır" ayrı eylem cümlesi; açık maksimum doz yok) |
+
+### K156-12 tekil kararları
+
+- **Statinlerde semptom koşullu CK 5×:** lab WARN olarak yazıldı (atorvastatin [5,10), rosuvastatin [5,null)). Koşulsuz eşik CI kalır (atorvastatin 10×).
+- **"Özel öneri yok(tur)" tablo satırı:** Çifte özgü bu hüküm varsa ve başka pasajda eylem fiili yoksa çift yazılmaz. Atorvastatinde efavirenz ve oral kontraseptifler silindi; nelfinavir ve fosamprenavir başka yerde açık doz sınırı taşıdığı için DOSE_LIMIT kaldı.
+- **Statin transaminaz 3×ÜSN (§4.3):** CI kaldı. "açıklanamayan / inatçı / devamlı" eşiğin tanımıdır, ayrı bir hasta koşulu değildir.
+- **Kolsisin bands[1]:** 3 mg/gün kaldı (açık en yüksek erişkin günlük değer).
+- **Kolsisin normal_max:** null kaldı (6 mg atak başına toplam, günlük birim değil).
+
+### Koordinatör düzeltmesi (K156-8)
+
+| belge | madde | eski → yeni | gerekçe |
+|---|---|---|---|
+| pregabalin | bands[0..2] max_mg_per_day | 25/50/75 → 75/150/300 (geri alındı) | K156-8'in ilk cümlesi önceliklidir: Tablo 1'de açık "Maksimum Doz (mg/gün)" sütunu var. "Titrasyon öncesi sınır" yalnız açık maksimumu olmayan bantlar içindir (memantin). Başlangıç dozları nota yazıldı. |
+
+Fusidik asit (atorvastatin, rosuvastatin) WARN kalır; yazara sorulacak.
+
+### K156 turu sayıları
+
+- Değişen kayıt (düzeltme sonrası): 35 (atorvastatin 4, rosuvastatin 13, amoksisilin 3, sefdinir 1, kolsisin 1, gabapentin 1, aripiprazol 3, pregabalin 2, parasetamol 2, spironolakton 5, siprofloksasin 0)
+- Kapanan UÇ: 20 · kalan UÇ: 0

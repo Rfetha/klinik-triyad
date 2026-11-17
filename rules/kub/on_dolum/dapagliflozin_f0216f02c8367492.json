@@ -1,15 +1,22 @@
 {
   "active_ingredient": "dapagliflozin",
   "kub_date": null,
-  "measure": null,
-  "bands": [],
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 25,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
   "normal_max_mg_per_day": 10,
   "indication": [
     "Tip 2 diabetes mellitus"
   ],
   "condition": null,
   "lab": [],
-  "pregnancy": "WARN",
+  "pregnancy": "CONTRAINDICATED",
   "hypersensitivity": [
     "dapagliflozin"
   ],
@@ -50,9 +57,19 @@
       "source": "KÜB §4.5, s.6"
     }
   ],
-  "source": "KÜB §4.5, s.5",
+  "source": "KÜB §4.2, s.2",
   "conflicts": [],
   "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Sınırlı deneyim nedeniyle, tüm endikasyonlarda GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Sınırlı deneyim nedeniyle, tüm endikasyonlarda GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez."
+    },
     "normal_max_mg_per_day": {
       "section": "4.2",
       "page": 1,
@@ -66,7 +83,7 @@
     "pregnancy": {
       "section": "4.6",
       "page": 7,
-      "quote": "Bu nedenle gebeliğin ikinci ve üçüncü trimesterlerinde dapagliflozinin kullanılması önerilmemektedir."
+      "quote": "Gebelik saptandığında dapagliflozin tedavisi durdurulmalıdır."
     },
     "hypersensitivity[0]": {
       "section": "4.3",

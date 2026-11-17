@@ -50,13 +50,13 @@
     {
       "lower": 5,
       "upper": null,
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "max_mg_per_day": null,
       "measure": "CK",
       "uln_multiple": true
     }
   ],
-  "pregnancy": "WARN",
+  "pregnancy": "CONTRAINDICATED",
   "hypersensitivity": [
     "rosuvastatin"
   ],
@@ -73,12 +73,12 @@
     },
     {
       "partner": "fusidik asit",
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "source": "KÜB §4.4, s.6"
     },
     {
       "partner": "fibratlar",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.4, s.6"
     },
     {
@@ -88,7 +88,7 @@
     },
     {
       "partner": "fenofibrat",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.4, s.6"
     },
     {
@@ -98,12 +98,12 @@
     },
     {
       "partner": "ezetimib",
-      "action": "DOSE_LIMIT",
-      "source": "KÜB §4.5, s.11"
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
     },
     {
       "partner": "proteaz inhibitörleri",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.4, s.7"
     },
     {
@@ -238,27 +238,27 @@
     },
     {
       "partner": "eltrombopag",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.11"
     },
     {
       "partner": "darunavir",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.11"
     },
     {
       "partner": "tipranavir",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.11"
     },
     {
       "partner": "dronedaron",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.11"
     },
     {
       "partner": "itrakonazol",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.11"
     },
     {
@@ -288,13 +288,14 @@
     },
     {
       "partner": "oral kontraseptifler",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.12"
     }
   ],
   "source": "KÜB §4.2, s.2",
   "conflicts": [
-    "§4.2 s.2 'Hafif ve orta derecede böbrek yetmezliği olanlarda doz ayarlamasına gerek yoktur' ile aynı sayfada 'Orta derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi <60 mL/dk) başlangıç dozu olarak 5 mg önerilir ... 40 mg’lık doz kontrendikedir': [30,60) için sayısal ifade (WARN) esas alındı, sözel 'doz ayarı gerekmez' yalnız hafif [60,90) bandına yazıldı."
+    "§4.2 s.2 'Hafif ve orta derecede böbrek yetmezliği olanlarda doz ayarlamasına gerek yoktur' ile aynı sayfada 'Orta derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi <60 mL/dk) başlangıç dozu olarak 5 mg önerilir ... 40 mg’lık doz kontrendikedir': [30,60) için sayısal ifade (WARN) esas alındı, sözel 'doz ayarı gerekmez' yalnız hafif [60,90) bandına yazıldı.",
+    "§4.6 s.12 'Crestor, gebelikte kadınlarda kullanım için önerilmemektedir' ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) ile aynı bölümde 'Gebelik fark edilir edilmez Crestor tedavisi derhal kesilmelidir' (CONTRAINDICATED, K156-11): en ağır hüküm CONTRAINDICATED esas alındı."
   ],
   "field_sources": {
     "measure": {
@@ -345,7 +346,7 @@
     "pregnancy": {
       "section": "4.6",
       "page": 12,
-      "quote": "Crestor, gebelikte kadınlarda kullanım için önerilmemektedir."
+      "quote": "Gebelik fark edilir edilmez Crestor tedavisi derhal kesilmelidir."
     },
     "hypersensitivity[0]": {
       "section": "4.3",
@@ -388,9 +389,9 @@
       "quote": "Gemfibrozil, fenofibrat, diğer fibratlar ve niasinin (nikotinik asit) lipid düşürücü dozları (1 g/gün veya daha yüksek dozlar), HMG-KoA redüktaz inhibitörleri ile birlikte kullanıldığında miyopati riskini artırırlar,"
     },
     "interactions[7]": {
-      "section": "4.5",
-      "page": 11,
-      "quote": "Ezetimib 10 mg OD, 14 gün 10 mg, OD, 14 gün 1,2 kat ↑**"
+      "section": "4.4",
+      "page": 5,
+      "quote": "HMG-KoA redüktaz inhibitörleri ile ezetimibin birlikte kullanımı sonucu çok nadir rabdomiyoliz vakası bildirilmiştir. Buna karşılık farmakodinamik bir etkileşim göz ardı edilemez (Bkz. Bölüm 4.5) ve birlikte kullanımları sırasında dikkatli olunmalıdır."
     },
     "interactions[8]": {
       "section": "4.4",

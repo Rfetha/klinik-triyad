@@ -3,7 +3,7 @@
   "kub_date": null,
   "measure": null,
   "bands": [],
-  "normal_max_mg_per_day": null,
+  "normal_max_mg_per_day": 30,
   "indication": [
     "şizofreni tedavisi (akut şizofreni epizodlarının tedavisi ve idame tedavisi sırasında klinik düzelmenin devamlılığı)",
     "Bipolar I Bozuklukla ilişkili akut manik epizodların tedavisi",
@@ -150,9 +150,9 @@
       "source": "KÜB §4.5, s.9"
     },
     {
-      "partner": "stimulanlar",
+      "partner": "alkol",
       "action": "WARN",
-      "source": "KÜB §4.4, s.7"
+      "source": "KÜB §4.5, s.7"
     }
   ],
   "source": "KÜB §4.5, s.8",
@@ -304,9 +304,14 @@
       "quote": "belirti ve bulgular özellikle SSRI/SNRI gibi diğer serotonerjik ilaçlar veya aripiprazol konsantrasyonunu yükselttiği bilinen ilaçlar ile birlikte kullanılan vakalarda gözlenmektedir"
     },
     "interactions[26]": {
-      "section": "4.4",
+      "section": "4.5",
       "page": 7,
-      "quote": "aripiprazol ile stimulanların birlikte kullanılmasına ilişkin az güvenlilik verisi bulunmaktadır. Bu sebeple, bu ilaçların birlikte uygulanması sırasında daha dikkatli olunmalıdır."
+      "quote": "MADEPZOL santral etki gösteren diğer ilaçlarla veya alkolle birlikte alındığı zaman dikkatli olunmalıdır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "maksimum doz 30 mg’ı aşmamalıdır."
     }
   }
 }

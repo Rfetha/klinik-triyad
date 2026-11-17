@@ -2,17 +2,17 @@
   {
     "field": "bands",
     "rule_no": 0,
-    "note": "s.2 §4.2 ve s.2 §4.4: 'GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez' / Tablo 1 'eGFR <25 Tedavi başlanması önerilmez'. Başlangıç eşiği olduğu için bant yazılmadı (K142-15); yazar isterse [null, 25) WARN bandı eklenebilir ('<a' → upper = a; a+1 yalnız '>a' için)."
+    "note": "K156-10: s.2 §4.2 'tüm endikasyonlarda GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez' (aynı cümle §4.4 s.2; Tablo 1 'eGFR <25 Tedavi başlanması önerilmez') 'başlanması önerilmez' türü böbrek eşiği -> [null, 25) WARN ('<a' → upper = a); 'sınırlı deneyim' gerekçe (K149-2)."
   },
   {
     "field": "bands",
     "rule_no": 5,
-    "note": "K155-3: Tablo 1 'eGFR ≥45' ve '25<eGFR <45' satırları olağan doz (günde bir kez 10 mg) veriyor; normal satır sayıldı, bant yazılmadı. s.2 'Böbrek fonksiyonuna göre herhangi bir doz ayarlaması yapılması gerekli değildir' derecesiz (bant olmaz). Bant kalmadığı için measure null. GFR<45'te glikoz düşürücü etkililiğin azalması etkililik gerekçesi."
+    "note": "K155-3: Tablo 1 'eGFR ≥45' ve '25<eGFR <45' satırları olağan doz (günde bir kez 10 mg) veriyor; normal satır sayıldı, bant yazılmadı. s.2 'Böbrek fonksiyonuna göre herhangi bir doz ayarlaması yapılması gerekli değildir' derecesiz (bant olmaz). measure GFR (s.2 'GFR < 25', Tablo 1 eGFR). GFR<45'te glikoz düşürücü etkililiğin azalması etkililik gerekçesi."
   },
   {
     "field": "pregnancy",
     "rule_no": 0,
-    "note": "Trimestere göre: s.7 '2. ve 3. trimesterlerde kullanılması önerilmemektedir' -> WARN yazıldı. Aynı bölümde s.7 'Gebelik saptandığında dapagliflozin tedavisi durdurulmalıdır' cümlesi K131 tablosunda yok; CONTRAINDICATED mı okunmalı yazar karar verir."
+    "note": "K156-11: s.7 'Gebelik saptandığında dapagliflozin tedavisi durdurulmalıdır' -> CONTRAINDICATED (en ağır hüküm). s.7 '2. ve 3. trimesterlerde kullanılması önerilmemektedir' (WARN) daha hafif; iki hüküm çelişmiyor (durdurma ile trimester önerisi birlikte geçerli), conflicts yazılmadı."
   },
   {
     "field": "interactions[3]",

@@ -21,7 +21,16 @@
     "Hirsutizm tedavisi"
   ],
   "condition": null,
-  "lab": [],
+  "lab": [
+    {
+      "lower": 5,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "K",
+      "uln_multiple": false
+    }
+  ],
   "pregnancy": "WARN",
   "hypersensitivity": [
     "spironolakton"
@@ -35,7 +44,7 @@
     {
       "partner": "potasyum tutucu diüretikler",
       "action": "WARN",
-      "source": "KÜB §4.4, s.5"
+      "source": "KÜB §4.3, s.4"
     },
     {
       "partner": "ACE inhibitörleri",
@@ -109,7 +118,7 @@
     },
     {
       "partner": "digoksin",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.6"
     },
     {
@@ -171,6 +180,16 @@
       "partner": "abirateron",
       "action": "WARN",
       "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "oral potasyum takviyeleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
     }
   ],
   "source": "KÜB §4.4, s.5",
@@ -207,9 +226,9 @@
       "quote": "Eplerenon ile birlikte kullanıldığında."
     },
     "interactions[1]": {
-      "section": "4.4",
-      "page": 5,
-      "quote": "Diğer potasyum tutucu diüretiklerin kullanımından kaçınılmalıdır."
+      "section": "4.3",
+      "page": 4,
+      "quote": "SPYLACTON, diğer potasyum tutucu diüretiklerle, ACE inhibitörleriyle, non steroidal anti- inflamatuar ilaçlar ile anjiyotansin II antagonistleriyle, aldosteron blokörleri ile, heparin, düşük moleküler ağırlıklı heparin ya da potasyum sağlayıcılarla, potasyum açısından zengin diyetlerle ya da potasyum içeren tuzlu maddelerle birlikte kullanımı şiddetli hiperkalemiye neden olabilir."
     },
     "interactions[2]": {
       "section": "4.5",
@@ -345,6 +364,21 @@
       "section": "4.5",
       "page": 7,
       "quote": "Abirateron ile kullanılması tavsiye edilmez."
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Serum potasyumu > 5 mEq/L ya da serum kreatinini > 4 mg/dL olan hastalarda tedavi durdurulmalı ya da bırakılmalıdır"
+    },
+    "interactions[29]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Serum potasyumu > 3,5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Alkol, barbitürat ya da narkotiklerle birlikte alındığında ortostatik hipotansiyon potansiyelinde artış olabilir."
     }
   }
 }

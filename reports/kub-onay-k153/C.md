@@ -110,6 +110,8 @@ Review "bulgu yok"; okuyucu uç durumu yok. Karar gerektiren madde yok; belge ol
 
 ## Ortak UÇ soruları
 
+(Tarihçe: bu sorular yazarın K156 kararıyla kapandı; bkz. "K156 turu".)
+
 - **G1 · §4.4'te eylemli hasta grubu listesindeki "X ilacı kullanan hastalar" maddesi.** a) çift, WARN (K140-4 "§4.4'teki ilaç-ilaç çifti alınır"; K141-10 yalnız eylemsiz risk listesini dışlar) / b) hasta durumu, yazılmaz (K140-4 "hasta durumu cümleleri girmez"). Kapsam: risperidon[5], klaritromisin[22], pemetrekset[6], diklofenak[9], levetirasetam[0] (yazılı); olanzapin nötropeni/hepatotoksik ilaçlar (yazılmamış).
 - **G2 · PK değişikliği + "ancak etkin kısım etkilenmez / düşük kalır".** a) WARN (K140-6) / b) yazılmaz (K142-14 geniş okuma). Kapsam: risperidon[38] fenotiyazinler, [41] beta blokörler (yazılı); levetirasetam probenesid (yazılmamış).
 - **G3 · Doz fiili yalnız yan cümlede, ana yönerge başka.** a) DOSE_LIMIT (K155-1 "fiil taşıyorsa") / b) WARN (ana fiil). Kapsam: ibuprofen[20] lityum ("dozunu azaltmak adına ... kaçınılmalıdır"), diklofenak[22] antidiyabetik ("dozunu ayarlamayı gerektirecek ... etkiler bildirilmiştir ... takibi önerilir").
@@ -137,3 +139,62 @@ Kılavuz önerisi (UÇ değil, değer değişmedi): varfarinde ilk geçen yazım
 | levetirasetam | 3 | 0 | 2 |
 | deksketoprofen | 4 | 1 | 2 |
 | **toplam** | **30** | **4** | **20** |
+
+## K156 turu
+
+Yazar UÇ'lar için ortak kuralları verdi (`docs/decisions.md` K156 (1)-(12)). Kurallar yalnız UÇ satırlarına değil, 10 belgenin tamamına uygulandı: alkol, §4.4 hasta grubu maddeleri, K155-1 sınırı, nitelenmiş yasaklar, klinik önemsizlik, eş adlar, fiilsiz liste, maksimum doz, gebelik ve "başlanması önerilmez" eşikleri her belgede yeniden tarandı. Montelukastta değişiklik yok. K156 (9) spironolakton içindir ve bu gruba girmez; (10) için 10 belgede "başlanması önerilmez" türü böbrek eşiği yok; (11) için gebelik değerleri §4.3 ve §4.6 ile yeniden karşılaştırıldı, değişiklik yok. Doğrulama: 10 belgenin her birinde `validate --document <id> --packets rules/kub/on_dolum/_packets.json` çıkış 0. Silme sonrası `field_sources` ve not dosyalarındaki `interactions[i]` indeksleri yeniden numaralandı.
+
+| belge | madde | eski → yeni | K156 maddesi / gerekçe |
+|---|---|---|---|
+| risperidon | interactions "santral sinir sistemi depresanı" (G1) | WARN → silindi | (2) §4.4 s.10 uyku apnesi hasta grubu listesi ("... kullanan hastalar ile uyku apnesi öyküsü olan ... hastalarda"). |
+| risperidon | interactions fenotiyazinler, beta blokörler (G2) | WARN → silindi | (5) §4.5 s.13 "... ancak aktif antipsikotik fraksiyonun konsantrasyonunu etkilemezler". |
+| risperidon | interactions alkol (G5) | yok → WARN, §4.5 s.11 | (1) "Risperidon, alkol, opiatlar, ... dikkatli olunmalıdır". |
+| risperidon | normal_max_mg_per_day | null → 16 | (8) §4.2 s.2 "Günde 16 mg’ın üzerindeki dozların güvenilirliği araştırılmadığı için bu dozun üzerinde kullanılmamalıdır." En yüksek açık erişkin üst sınır; endikasyon farkı nota. Önceki ONAY'ın (no 7) yerine geçer. |
+| varfarin | interactions eş adlar (G6) | 6 satır silindi: sulfametoksazol/trimetoprim, asetilsalisilik asit, valproat, penisilin G, parasetamol, ubidekarenon | (6) ilk geçen ad kalır: kotrimoksazol, aspirin, valproik asit, benzilpenisilin, asetominofen, ubikinon; hepsi WARN. Valproat/valproik asit ve penisilin G/benzilpenisilin review'da yoktu, (6) tüm belgeye uygulandı. |
+| varfarin | interactions alkol (G5) | yok → WARN, §4.5 s.12 | (1) s.12 "- Diğer: Alkol, ..." (INR artışı) ve s.13 (INR azalması) eylemsiz liste → WARN. |
+| varfarin | ilk geçen hatalı yazım ("tradozon", "profiltiourasil") | değişmedi | (6) "belgede ilk geçen ad yazılır" + K147-3; doğru yazımlar takma ad tablosuna (K138). Tekil karar (12). |
+| varfarin | pregnancy | CONTRAINDICATED kaldı | (11) §4.6 s.16 "... mekanik kalp kapağına sahip gebe kadınlar dışında gebelik döneminde kontrendikedir" en ağır hüküm. Bu bir dar istisna; yasak (4)'teki gibi koşula bağlı değil. Tekil karar (12). |
+| klaritromisin | interactions "QT uzaması ile ilişkili ilaçlar" (G1) | WARN → silindi | (2) §4.4 s.5 "aşağıdaki durumlarda dikkatli kullanılmalıdır: • Koroner arter hastalığı ... • QT uzaması ile ilişkili diğer ilaçları kullanan hastalar". |
+| klaritromisin | interactions CYP3A substrat listesi (G4) | DOSE_LIMIT kaldı | (7) fiilsiz liste, hemen önceki "... doz ayarlaması düşünülmelidir" cümlesinin eylemini alır. |
+| klaritromisin | interactions "oral midazolam" | CONTRAINDICATED kaldı | (4) değerlendirmesi: yol bilgisi partner adının içinde ("oral midazolam", ayrı partner), yasak bu partner için koşulsuz ("eş zamanlı kullanımı kontrendikedir"). İv midazolam ayrı DOSE_LIMIT satırı. Tekil karar (12). |
+| ibuprofen | interactions lityum (G3) | DOSE_LIMIT → WARN | (3) "lityum dozunu azaltmak adına" amaç yan cümlesi; ana fiil "kaçınılmalıdır". |
+| ibuprofen | interactions asetilsalisilik asit | satır silindi (aspirin kaldı) | (6) aspirin (§4.4 s.8, ilk geçen) = "Asetilsalisilik asit (Aspirin)" (§4.5 s.11); ikisi de WARN. |
+| ibuprofen | interactions alkol | yok → WARN, §4.4 s.4 | (1) "... istenmeyen etkiler eş zamanlı alkol tüketimi ile artabilir." s.8 risk listesindeki "alkol kullanımı" eylemsiz, partner değil. |
+| ibuprofen | normal_max_mg_per_day (G7) | 2400 kaldı | (8) "Günlük maksimum doz 2,400 mg’dır" tek açık erişkin maksimum; endikasyon koşulu nota. |
+| ibuprofen | interactions mifepriston (G9) | yazılmadı (kaldı) | (12) tekil, (5) ilkesiyle: "Sınırlı kanıt ... klinik etkililiğini düşürmediğini göstermektedir" klinik önemsizlik bildiriyor; başlık eylemi böyle bir maddeye geçmez. |
+| olanzapin | interactions alkol (G5) | yok → WARN, §4.4 s.6 | (1) "... diğer santral etkili ilaçlarla ve alkolle birlikte kullanımında dikkatli olunmalıdır" (ilk geçen); §4.5 s.8 aynı eylem. |
+| olanzapin | interactions nötropeni / hepatotoksik ilaçlar (G1) | yazılmadı (kaldı) | (2) §4.4 hasta grubu listeleri. |
+| olanzapin | interactions "santral etkili ilaçlar" + "SSS depresyonuna neden olan ilaçlar" | iki partner kaldı | (6) uygulanmaz: eş ad değil, farklı genişlikte iki sınıf. Tekil karar (12). |
+| pemetrekset | interactions radyosensitif ajanlar (G1) | WARN → silindi | (2) §4.4 s.6 radyasyon tedavisi gören hasta grubuna bağlı madde. |
+| pemetrekset | interactions uzun t½ NSAİİ, piroksikam, rofekoksib | WARN kaldı | (4) böbrek yetmezliği ve zaman penceresiyle nitelenmiş "kesilmelidir" → WARN (önceki ONAY'ı doğrular). |
+| diklofenak | interactions "böbrek fonksiyonunu anlamlı ölçüde etkileyen tıbbi ürünler" (G1) | WARN → silindi | (2) §4.4 s.7 sıvı retansiyonu hasta grubu listesi. Diüretikler §4.5 satırıyla kalır. |
+| diklofenak | interactions antidiyabetik ilaçlar (G3) | DOSE_LIMIT → WARN | (3) "dozunu ayarlamayı gerektirecek ... etkiler bildirilmiştir" yan cümle; ana yönerge "kan glukozu düzeyinin takibi önerilir". |
+| diklofenak | interactions mifepriston | CONTRAINDICATED → WARN | (4) "mifepriston kullanımından sonra 8-12 gün" zamanla nitelenmiş yasak. Önceki ONAY'ın (no 9) yerine geçer. |
+| diklofenak | interactions sistemik NSAİ ilaçlar / COX-2 selektif inhibitörleri | CONTRAINDICATED kaldı | (4) değerlendirmesi: "sistemik" partner adının parçası, yasak koşulsuz ("eşzamanlı kullanılmamalıdır"). Tekil karar (12). |
+| diklofenak | interactions asetilsalisilik asit (aspirin birleşik) (G6) | tek partner kaldı | (6) ilk geçen eylemli ad. |
+| levetirasetam | interactions "QTc aralığını etkileyen ilaçlar" (G1) | WARN → silindi | (2) §4.4 s.6 QTc uzaması / kardiyak hastalık / elektrolit bozukluğu hasta grubu listesi. |
+| levetirasetam | interactions probenesid (G2) | yazılmadı (kaldı) | (5) "Buna rağmen bu metabolitin konsantrasyonu düşük kalır". |
+| levetirasetam | interactions alkol | yazılmadı | (1) "Levetirasetamın alkol ile etkileşimi ile ilgili veri yoktur": eylem ve etki yok. |
+| deksketoprofen | interactions mifepriston | CONTRAINDICATED → WARN | (4) "mifepriston alımından sonraki 8-12 gün içinde kullanılmamalıdır" zamanla nitelenmiş. Önceki ONAY'ın (no 4) yerine geçer. |
+| deksketoprofen | hypersensitivity ketoprofen, fibratlar (G8) | kaldı | (12) tekil: §4.3 "Ketoprofen veya fibratlar ile tedavi sırasındaki bilinen fotoallerjik veya fototoksik reaksiyonlar" maddesinde fotoalerji aşırı duyarlılık tepkisi ve iki etkene de bağlı; fototoksik kısım nota. |
+| deksketoprofen | interactions asetilsalisilik asit (aspirin birleşik) (G6) | tek partner kaldı | (6). |
+| deksketoprofen | interactions alkol | yazılmadı | (1) s.4 risk listesi (eylemsiz) ve s.8 yardımcı madde etanol uyarısı; etkileşim cümlesi değil. |
+
+### K156 sonrası sayılar
+
+İlk turun 54 satırı üzerinden:
+- 20 UÇ kapandı: 8'i ONAY (değer kaldı: klaritromisin G4; ibuprofen G7, G9; olanzapin G1; diklofenak G6; levetirasetam G2; deksketoprofen G8, G6), 12'si DÜZELT (risperidon G1, G2, G5; varfarin G6, G5; klaritromisin G1; ibuprofen G3; olanzapin G5; pemetrekset G1; diklofenak G3, G1; levetirasetam G1).
+- İlk turdaki 3 ONAY, K156 ile DÜZELT oldu: risperidon normal_max (8), diklofenak mifepriston (4), deksketoprofen mifepriston (4).
+
+K156 taramasında ilk turda olmayan yeni satırlar:
+- 3 DÜZELT: ibuprofen alkol, ibuprofen aspirin/ASA birleşmesi, varfarin valproat ve penisilin G birleşmesi.
+- 5 ONAY: varfarin gebelik, klaritromisin oral midazolam, diklofenak sistemik NSAİ, levetirasetam alkol, deksketoprofen alkol.
+
+| | ONAY | DÜZELT | UÇ |
+|---|---|---|---|
+| ilk tur (54 satır) | 30 | 4 | 20 |
+| ilk turun 54 satırı, K156 sonrası | 35 | 19 | 0 |
+| K156 yeni satırlar | 5 | 3 | 0 |
+| **son toplam (62 satır)** | **40** | **22** | **0** |
+
+Belge başına K156 değer değişikliği (kayıt düzeyinde): risperidon 5 (3 silme, 1 ekleme, normal_max), varfarin 7 (6 silme, 1 ekleme), klaritromisin 1, ibuprofen 3, olanzapin 1, pemetrekset 1, diklofenak 3, levetirasetam 1, deksketoprofen 1, montelukast 0; toplam 23.

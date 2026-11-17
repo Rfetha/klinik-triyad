@@ -36,6 +36,14 @@
       "max_mg_per_day": null,
       "measure": "CK",
       "uln_multiple": true
+    },
+    {
+      "lower": 5,
+      "upper": 10,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "CK",
+      "uln_multiple": true
     }
   ],
   "pregnancy": "CONTRAINDICATED",
@@ -50,7 +58,7 @@
     },
     {
       "partner": "fusidik asit",
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "source": "KÜB §4.4, s.6"
     },
     {
@@ -254,11 +262,6 @@
       "source": "KÜB §4.5, s.8"
     },
     {
-      "partner": "efavirenz",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.8"
-    },
-    {
       "partner": "rifampin",
       "action": "WARN",
       "source": "KÜB §4.5, s.8"
@@ -275,11 +278,6 @@
     },
     {
       "partner": "digoksin",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.9"
-    },
-    {
-      "partner": "oral kontraseptifler",
       "action": "WARN",
       "source": "KÜB §4.5, s.9"
     },
@@ -549,38 +547,33 @@
     },
     "interactions[43]": {
       "section": "4.5",
-      "page": 8,
-      "quote": "CYP3A4 indükleyiciler Atorvastatinin CYP3A indükleyicileri (örneğin efavirenz, rifampin, sarı kantaron otu) ile eş zamanlı olarak verilmesi atorvastatinin plazma konsantrasyonlarında değişen oranlarda azalmaya yol açabilir."
-    },
-    "interactions[44]": {
-      "section": "4.5",
       "page": 9,
       "quote": "Her ne kadar atorvastatin ve kolşisin ile etkileşim çalışmaları yapılmamışsa da kolşisinle eş zamanlı verilen atorvastatin ile miyopati olguları bildirilmiştir ve atorvastatin kolşisin ile birlikte reçete edilirken dikkatli olunmalıdır."
     },
-    "interactions[45]": {
+    "interactions[44]": {
       "section": "4.4",
       "page": 6,
       "quote": "Miyopati ve/veya rabdomiyoliz riski, HMG-CoA redüktaz inhibitörleri (örn. atorvastatin) ve daptomisinin eş zamanlı uygulanmasıyla artabilir"
     },
-    "interactions[46]": {
+    "interactions[45]": {
       "section": "4.5",
       "page": 9,
       "quote": "Digoksin alan hastalar gerektiği şekilde takip edilmelidir."
     },
-    "interactions[47]": {
-      "section": "4.5",
-      "page": 9,
-      "quote": "Atorvastatinin bir oral kontraseptif ile eş zamanlı verilmesi noretindron ve etinil östradiolün plazma konsantrasyonlarında artışlar oluşturmuştur."
-    },
-    "interactions[48]": {
+    "interactions[46]": {
       "section": "4.5",
       "page": 10,
       "quote": "protrombin zamanında anlamlı bir değişiklik olmadığından emin olmak için kumarin antikoagülanlar kullanan hastalarda protrombin zamanı atorvastatin başlamadan önce ve tedavinin erken dönemlerinde yeterli sıklıkta ölçülmelidir."
     },
-    "interactions[49]": {
+    "interactions[47]": {
       "section": "4.5",
       "page": 9,
       "quote": "Varfarin tedavisi alan hastalarda yapılan bir klinik çalışmada günde 80 mg atorvastatin ile varfarinin eş zamanlı verilmesi dozların verildiği ilk 4 gün içinde protrombin zamanında yaklaşık 1,7 saniyelik küçük bir azalmaya neden olmuş"
+    },
+    "lab[3]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Eğer bu semptomlar hasta atorvastatin tedavisi alırken ortaya çıkarsa KK seviyeleri ölçülmelidir. Eğer bu seviyeler anlamlı olarak yüksek bulunursa (>NÜS’ün 5 katı) tedavi kesilmelidir."
     }
   }
 }

@@ -17,7 +17,7 @@
   {
     "field": "lab[2]",
     "rule_no": 2,
-    "note": "CK: §4.4 s.5 '>NÜS'ün 10 katı ... atorvastatin kesilmelidir' koşulsuz; [10,null) yazıldı. Aynı sayfada 'kas semptomu varken >NÜS'ün 5 katı ise tedavi kesilmelidir' (semptom koşullu) yazılmadı; '5 kat ve fazla ise tedavi başlatılmamalıdır' başlangıç eşiği (K142-15) ve '<5 kat bile olsa kesilmesi düşünülmelidir' yazılmadı."
+    "note": "CK: §4.4 s.5 '>NÜS'ün 10 katı ... atorvastatin kesilmelidir' koşulsuz; [10,null) yazıldı. Aynı sayfada 'kas semptomu varken >NÜS'ün 5 katı ise tedavi kesilmelidir' (semptom koşullu) yazılmadı; '5 kat ve fazla ise tedavi başlatılmamalıdır' başlangıç eşiği (K142-15) ve '<5 kat bile olsa kesilmesi düşünülmelidir' yazılmadı. K156 turu: semptom koşullu 5 kat eşiği hasta koşuluyla nitelenmiş durdurma olarak lab[3] [5,10) WARN yazıldı (K156-4 yönü, K156-12; rosuvastatin lab[2] ile tutarlı)."
   },
   {
     "field": "pregnancy",
@@ -70,9 +70,9 @@
     "note": "'CYP3A4 inhibitörleri' genel sınıf WARN (s.7). 'taşıyıcı proteinlerin inhibitörleri' (ilk temiz yazım s.7; 'Transport proteinlerinin inhibitörleri', 'Taşıyıcı inhibitörleri' s.8 ve §4.4 'taşıyıcı proteinler' varyant, K146 D18): s.8 'Taşıyıcı inhibitörleri' başlığı altında 'dozun azaltılması ... önerilir' → DOSE_LIMIT (K155-1, K155-2)."
   },
   {
-    "field": "interactions[42]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "Efavirenz: §4.5 CYP3A indükleyici örneği (PK azalma, WARN); Tablo 1 s.12 'Özel öneri yoktur'. Sınıf adı başlıktaki 'CYP3A4 indükleyiciler' alındı, cümledeki 'CYP3A indükleyicileri' varyant. Sarı kantaron otu bitkisel, yazılmadı."
+    "note": "K156 turu (K156-12, karar-B): 'efavirenz' satırı silindi. Tablo 1 s.12 efavirenz satırı 'Özel öneri yoktur'; §4.5 s.8 yalnız eylemsiz PK azalması (CYP3A indükleyici örneği). Çifte özgü 'Özel öneri yok(tur)' hükmü olan ve başka pasajda eylem fiili bulunmayan çift yazılmaz (K142-14/K156-5 yönü). Sınıf satırı 'CYP3A4 indükleyiciler' WARN kalır."
   },
   {
     "field": "interactions[12]",
@@ -83,5 +83,20 @@
     "field": "interactions",
     "rule_no": 0,
     "note": "Tablo 1/2'de yalnız 'Özel öneri yoktur/yok' olan satırlar (amlodipin, simetidin, kolestipol, magnezyum-alüminyum hidroksit antasid, fenazon; Tablo 2 tipranavir/ritonavir, fosamprenavir) yazılmadı; kolestipol §4.5 metninde PK azalma (0,74) + lipid etkisi daha büyük. Greyfurt suyu gıda (K35). Digoksin satırı §4.5 'takip edilmelidir'."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156 turu (K156-12, karar-B): 'oral kontraseptifler' satırı silindi. §4.5 s.9 yalnız PK artışı ('noretindron ve etinil östradiolün plazma konsantrasyonlarında artışlar oluşturmuştur'), Tablo 2 s.13 'Özel öneri yok'. Aynı kuralla kolestipol, antasid, amlodipin, simetidin, fenazon satırları da yazılmadı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 10,
+    "note": "K156 turu: fusidik asit 'sistemik formülasyonları ile birlikte ya da ... 7 gün boyunca kullanılmamalıdır' uygulama yolu ve zamanla nitelenmiş yasak → WARN (K156-4); §4.5 s.9 'Eğer sistemik fusidik asit tedavisi gerekliyse ... kesilmelidir' de koşullu."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156 turu: alkol yalnız §4.4'te hasta koşulu olarak geçiyor ('önemli miktarlarda alkol tüketen ve/veya karaciğer hastalığı öyküsü olan hastalarda', risk listesi); K156-2 gereği partner yazılmadı (K156-1 etkileşim cümlesi yok)."
   }
 ]

@@ -61,11 +61,6 @@
       "source": "KÜB §4.4, s.5"
     },
     {
-      "partner": "non-steroid antiinflamatuvar ilaçlar",
-      "action": "WARN",
-      "source": "KÜB §4.4, s.6"
-    },
-    {
       "partner": "Vitamin preparatları",
       "action": "WARN",
       "source": "KÜB §4.4, s.7"
@@ -286,9 +281,14 @@
       "source": "KÜB §4.5, s.9"
     },
     {
-      "partner": "immün modüle edici tıbbi ürünler",
+      "partner": "Bağışıklık düzenleyici tıbbi ürünler",
       "action": "WARN",
       "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
     }
   ],
   "source": "KÜB §4.2, s.3",
@@ -351,8 +351,8 @@
     },
     "interactions[4]": {
       "section": "4.4",
-      "page": 6,
-      "quote": "(örn. yaşlılarda), daha sık aralıklarla izleme yapılmalıdır. Bu durum özellikle, metotreksatın eliminasyonunu etkileyen ve böbrek hasarına neden olan (örn. non-steroid antiinflamatuvar ilaçlar) ya da potansiyel olarak kan oluşumunda bozukluğa neden olabilen tıbbi ürünler ile aynı anda verildiğinde uygulanmalıdır."
+      "page": 7,
+      "quote": "Vitamin preparatları veya folik asit, folinik asit veya türevlerini içeren diğer ürünler metotreksatın etkililiğini azaltabilir."
     },
     "interactions[5]": {
       "section": "4.4",
@@ -367,7 +367,7 @@
     "interactions[7]": {
       "section": "4.4",
       "page": 7,
-      "quote": "Vitamin preparatları veya folik asit, folinik asit veya türevlerini içeren diğer ürünler metotreksatın etkililiğini azaltabilir."
+      "quote": "Trimetoprim/sülfametoksazol gibi folat antagonistleri ile birlikte uygulanmasının nadir vakalarda akut megaloblastik pansitopeniye neden olduğu bildirilmiştir."
     },
     "interactions[8]": {
       "section": "4.4",
@@ -375,14 +375,14 @@
       "quote": "Trimetoprim/sülfametoksazol gibi folat antagonistleri ile birlikte uygulanmasının nadir vakalarda akut megaloblastik pansitopeniye neden olduğu bildirilmiştir."
     },
     "interactions[9]": {
-      "section": "4.4",
-      "page": 7,
-      "quote": "Trimetoprim/sülfametoksazol gibi folat antagonistleri ile birlikte uygulanmasının nadir vakalarda akut megaloblastik pansitopeniye neden olduğu bildirilmiştir."
-    },
-    "interactions[10]": {
       "section": "4.5",
       "page": 7,
       "quote": "Salisilik asit içeren steroid olmayan antienflamatuvar ilaçlar Hayvan deneylerinde salisilik asit içeren NSAİİ'lerin tübüler metotreksat salgısının azalmasına neden olduğu ve toksik etkilerini arttırdığı tespit edilmiştir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Metotreksat tedavisi sırasında potansiyel olarak hepatotoksik ve hematotoksik tıbbi ürünler (örn. leflunomid, azatioprin, sulfasalazin ve retinoidler) alan hastalar, muhtemelen artan hepatotoksisite açısından yakından izlenmelidir."
     },
     "interactions[11]": {
       "section": "4.5",
@@ -397,12 +397,12 @@
     "interactions[13]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Metotreksat tedavisi sırasında potansiyel olarak hepatotoksik ve hematotoksik tıbbi ürünler (örn. leflunomid, azatioprin, sulfasalazin ve retinoidler) alan hastalar, muhtemelen artan hepatotoksisite açısından yakından izlenmelidir."
+      "quote": "Eş zamanlı hematotoksik tıbbi ürünlerin (örn. metamizol) uygulanması metotreksatın ciddi hematoksik etkileri riskini artırır."
     },
     "interactions[14]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Eş zamanlı hematotoksik tıbbi ürünlerin (örn. metamizol) uygulanması metotreksatın ciddi hematoksik etkileri riskini artırır."
+      "quote": "Metotreksat ile antikonvülsan tıbbi ürünler (metotreksatın kan seviyelerinde azalma) ve 5- florourasil (5-florourasil'in t½'sinde artış) arasındaki farmakokinetik etkileşimlere dikkat edilmelidir."
     },
     "interactions[15]": {
       "section": "4.5",
@@ -412,7 +412,7 @@
     "interactions[16]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Metotreksat ile antikonvülsan tıbbi ürünler (metotreksatın kan seviyelerinde azalma) ve 5- florourasil (5-florourasil'in t½'sinde artış) arasındaki farmakokinetik etkileşimlere dikkat edilmelidir."
+      "quote": "Salisilatlar, fenilbutazon, fenitoin, barbitüratlar, sakinleştiriciler, oral kontraseptifler, tetrasiklinler, amidopirin türevleri, sülfonamidler ve p-aminobenzoik asit, metotreksatın serum albümin bağlanmasından uzaklaştırır ve böylece biyoyararlanımı arttırır (dolaylı doz artışı)."
     },
     "interactions[17]": {
       "section": "4.5",
@@ -462,7 +462,7 @@
     "interactions[26]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Salisilatlar, fenilbutazon, fenitoin, barbitüratlar, sakinleştiriciler, oral kontraseptifler, tetrasiklinler, amidopirin türevleri, sülfonamidler ve p-aminobenzoik asit, metotreksatın serum albümin bağlanmasından uzaklaştırır ve böylece biyoyararlanımı arttırır (dolaylı doz artışı)."
+      "quote": "Probenesid ve hafif organik asitler ayrıca tübüler metotreksat sekresyonunu azaltabilir ve dolayısıyla dolaylı doz artışlarına da neden olabilir."
     },
     "interactions[27]": {
       "section": "4.5",
@@ -472,7 +472,7 @@
     "interactions[28]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Probenesid ve hafif organik asitler ayrıca tübüler metotreksat sekresyonunu azaltabilir ve dolayısıyla dolaylı doz artışlarına da neden olabilir."
+      "quote": "Bazı vakalarda, penisilinler, glikopeptidler, sülfonamidler, siprofloksasin ve sefalotin gibi antibiyotikler metotreksatın renal klerensini azaltabilir, böylece serumda artan metotreksat konsantrasyonlarıyla eşzamanlı hematolojik ve gastrointestinal toksisite oluşabilir."
     },
     "interactions[29]": {
       "section": "4.5",
@@ -497,7 +497,7 @@
     "interactions[33]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Bazı vakalarda, penisilinler, glikopeptidler, sülfonamidler, siprofloksasin ve sefalotin gibi antibiyotikler metotreksatın renal klerensini azaltabilir, böylece serumda artan metotreksat konsantrasyonlarıyla eşzamanlı hematolojik ve gastrointestinal toksisite oluşabilir."
+      "quote": "Tetrasiklinler, kloramfenikol ve emilmeyen geniş spektrumlu antibiyotikler gibi oral antibiyotikler, bağırsak florası inhibisyonu veya bakteriyel metabolizmanın baskılanması yoluyla enterohepatik sirkülasyonu bozabilir."
     },
     "interactions[34]": {
       "section": "4.5",
@@ -512,17 +512,17 @@
     "interactions[36]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Tetrasiklinler, kloramfenikol ve emilmeyen geniş spektrumlu antibiyotikler gibi oral antibiyotikler, bağırsak florası inhibisyonu veya bakteriyel metabolizmanın baskılanması yoluyla enterohepatik sirkülasyonu bozabilir."
+      "quote": "Kolestiramin, enterohepatik dolaşımı kesintiye uğratarak metotreksatın böbrek dışı eliminasyonunu artırabilir."
     },
     "interactions[37]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Kolestiramin, enterohepatik dolaşımı kesintiye uğratarak metotreksatın böbrek dışı eliminasyonunu artırabilir."
+      "quote": "Gecikmiş metotreksat klirensi diğer sitostatik tıbbi ürünlerle kombinasyon halinde düşünülmelidir."
     },
     "interactions[38]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Gecikmiş metotreksat klirensi diğer sitostatik tıbbi ürünlerle kombinasyon halinde düşünülmelidir."
+      "quote": "Omeprazol veya pantoprazol gibi proton pompası inhibitörleriyle birlikte uygulanması etkileşimlere yol açabilir: Metotreksat ve omeprazolün birlikte uygulanması metotreksatın renal eliminasyonunun gecikmesine yol açar."
     },
     "interactions[39]": {
       "section": "4.5",
@@ -532,12 +532,12 @@
     "interactions[40]": {
       "section": "4.5",
       "page": 8,
-      "quote": "Omeprazol veya pantoprazol gibi proton pompası inhibitörleriyle birlikte uygulanması etkileşimlere yol açabilir: Metotreksat ve omeprazolün birlikte uygulanması metotreksatın renal eliminasyonunun gecikmesine yol açar."
+      "quote": "Pantoprazol ile kombinasyonu, miyalji ile 7- hidroksimetotreksat metabolitinin renal eliminasyonunu inhibe eder, bir vakada titreme bildirilmiştir."
     },
     "interactions[41]": {
       "section": "4.5",
-      "page": 8,
-      "quote": "Pantoprazol ile kombinasyonu, miyalji ile 7- hidroksimetotreksat metabolitinin renal eliminasyonunu inhibe eder, bir vakada titreme bildirilmiştir."
+      "page": 9,
+      "quote": "Kemik iliği üzerinde advers reaksiyonları olan tıbbi ürünlerle (örn: sülfanomidler, trimetroprim- sülfametoksazol, kloramfenikol, pirimetamin) birlikte kullanılması durumunda, kan oluşumunda ciddi azalma görülme ihtimaline dikkat edilmelidir."
     },
     "interactions[42]": {
       "section": "4.5",
@@ -547,37 +547,37 @@
     "interactions[43]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Kemik iliği üzerinde advers reaksiyonları olan tıbbi ürünlerle (örn: sülfanomidler, trimetroprim- sülfametoksazol, kloramfenikol, pirimetamin) birlikte kullanılması durumunda, kan oluşumunda ciddi azalma görülme ihtimaline dikkat edilmelidir."
+      "quote": "Folat eksikliğine yol açan tıbbi ürünlerin (örn: sülfanomidler, trimetroprim- sülfametoksazol) birlikte uygulanması metotreksat toksisitesinin artmasına yol açabilir."
     },
     "interactions[44]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Folat eksikliğine yol açan tıbbi ürünlerin (örn: sülfanomidler, trimetroprim- sülfametoksazol) birlikte uygulanması metotreksat toksisitesinin artmasına yol açabilir."
+      "quote": "Bu etki kalsiyumfolinat uygulanarak azaltılabilirken, nitröz oksit ve metotreksatın eş zamanlı kullanımından kaçınılmalıdır."
     },
     "interactions[45]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Bu etki kalsiyumfolinat uygulanarak azaltılabilirken, nitröz oksit ve metotreksatın eş zamanlı kullanımından kaçınılmalıdır."
+      "quote": "Siklosporin metotreksatın etkinliğini ve toksisitesini artırabilir."
     },
     "interactions[46]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Siklosporin metotreksatın etkinliğini ve toksisitesini artırabilir."
+      "quote": "Metotreksat teofilinin klerensini azaltabilir. Metotreksat ile beraber kullanıldığında teofilin seviyesi izlenmelidir."
     },
     "interactions[47]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Metotreksat teofilinin klerensini azaltabilir. Metotreksat ile beraber kullanıldığında teofilin seviyesi izlenmelidir."
+      "quote": "Metotreksat merkaptopurinlerin plazma düzeylerinde artışa yol açar. Bu nedenle bunların kombinasyonu doz ayarlaması gerektirebilir."
     },
     "interactions[48]": {
       "section": "4.5",
       "page": 9,
-      "quote": "Metotreksat merkaptopurinlerin plazma düzeylerinde artışa yol açar. Bu nedenle bunların kombinasyonu doz ayarlaması gerektirebilir."
+      "quote": "Bağışıklık düzenleyici tıbbi ürünler Özellikle enfeksiyona duyarlılığın yüksek olduğu ortopedik cerrahi durumunda, metotreksat ile immün modüle edici tıbbi ürünlerin kombinasyonu dikkatli kullanılmalıdır."
     },
     "interactions[49]": {
       "section": "4.5",
-      "page": 9,
-      "quote": "Bağışıklık düzenleyici tıbbi ürünler Özellikle enfeksiyona duyarlılığın yüksek olduğu ortopedik cerrahi durumunda, metotreksat ile immün modüle edici tıbbi ürünlerin kombinasyonu dikkatli kullanılmalıdır."
+      "page": 8,
+      "quote": "Metotreksat tedavisi sırasında alkol tüketiminden kaçınılmalıdır."
     }
   }
 }

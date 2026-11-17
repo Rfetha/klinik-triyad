@@ -7,7 +7,7 @@
   {
     "field": "bands",
     "rule_no": 7,
-    "note": "Tablo 1 her bant için 'Başlangıç Dozu (mg/gün)' ve 'Maksimum Doz (mg/gün)' veriyor; max_mg_per_day maksimum sütunundan alındı. Hemodiyaliz sonrası ek doz (25-100 mg, tek doz) bant yazılmadı."
+    "note": "K156-8 (ilk cümle öncelikli; koordinatör düzeltmesi): Tablo 1 açık 'Maksimum Doz (mg/gün)' sütunu alındı: <15 → 75, 15-<30 → 150, 30-<60 → 300. 'Başlangıç Dozu (mg/gün)' sütunu (25, 25-50, 75) notta; 'titrasyon öncesi sınır' yalnız açık maksimumu olmayan bantlar içindir. Hemodiyaliz sonrası ek doz (25-100 mg, tek doz) bant yazılmadı."
   },
   {
     "field": "interactions",
@@ -15,9 +15,9 @@
     "note": "§4.4 s.5 alt GİS pasajı eylem fiilsiz ('bildirilmiştir'); 'konstipasyon yapma potansiyel olan ilaçlar' WARN yazıldı. Onay (karar-B): örnek 'opioid analjezikler' belgede ilk geçen yazım olarak partner yazıldı (K140-3, K146 D18); aynı sınıfın sonraki yazımı 'opioidler' ('MMS depresyonu riski nedeniyle opioidlerle birlikte pregabalin reçete edilirken dikkatli olunması önerilir', §4.4 s.5, WARN; 'konstipasyonu önleyici tedbirler alınması düşünülmelidir') ve §4.5 'opioid' nota düştü; eylem iki yazımda da WARN."
   },
   {
-    "field": "interactions[5]",
+    "field": "interactions",
     "rule_no": 6,
-    "note": "§4.4 s.3 'kilo artışı görülen diyabet hastalarında, hipoglisemik ilaçların dozu tekrar gözden geçirilmelidir': doz fiili koşullu olsa da DOSE_LIMIT (K155-1); cümle hasta durumuna (kilo artışı) bağlı, yazar çift saymayabilir (K140-4)."
+    "note": "K156 turu: 'hipoglisemik ilaçlar' satırı silindi. §4.4 s.3 'pregabalin tedavisi nedeniyle kilo artışı görülen diyabet hastalarında, hipoglisemik ilaçların dozu tekrar gözden geçirilmelidir' hasta koşuluna (diyabet, kilo artışı) bağlı madde; fiil taşısa da çift olmaz (K156-2)."
   },
   {
     "field": "interactions",
@@ -32,6 +32,11 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: §4.5 klinik açıdan önemli PK etkileşimi gözlenmeyenler (fenitoin, karbamazepin, valproik asit, lamotrijin, gabapentin, oksikodon PK, lorazepam PK, etanol), klerense anlamlı etkisi olmayanlar (oral antidiyabetikler, diüretikler, insülin, fenobarbital, tiagabin, topiramat), oral kontraseptifler/noretisteron/etinil östradiol ('etkilemez'); etanol (tıbbi ürün değil). §4.4 s.5 solunum depresyonu risk listesindeki 'eş zamanlı santral sinir sistemi baskılayıcı kullananlar' hasta durumu cümlesi sayıldı (K140-4, K141-10)."
+    "note": "Yazılmayanlar: §4.5 klinik açıdan önemli PK etkileşimi gözlenmeyenler (fenitoin, karbamazepin, valproik asit, lamotrijin, gabapentin, oksikodon PK, lorazepam PK), klerense anlamlı etkisi olmayanlar (oral antidiyabetikler, diüretikler, insülin, fenobarbital, tiagabin, topiramat), oral kontraseptifler/noretisteron/etinil östradiol ('etkilemez'). §4.4 s.5 solunum depresyonu risk listesindeki 'eş zamanlı santral sinir sistemi baskılayıcı kullananlar' hasta durumu cümlesi sayıldı (K140-4, K141-10)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "K156-1, K156-5: etanol ile 'klinik açıdan önemli bir farmakokinetik etkileşim' yok, ama 'Pregabalin etanol ve lorazepamın etkilerini güçlendirebilir' (PK değişmeden etki artışı) → WARN; belgede alkol için tek ad 'etanol'."
   }
 ]

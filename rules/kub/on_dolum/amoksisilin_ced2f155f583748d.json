@@ -22,7 +22,7 @@
       "max_mg_per_day": null
     }
   ],
-  "normal_max_mg_per_day": null,
+  "normal_max_mg_per_day": 6000,
   "indication": [
     "Akut bakteriyel sinüzit",
     "Akut otitis media",
@@ -77,11 +77,6 @@
       "source": "KÜB §4.5, s.8"
     },
     {
-      "partner": "oral antikoagülanlar",
-      "action": "DOSE_LIMIT",
-      "source": "KÜB §4.5, s.8"
-    },
-    {
       "partner": "asenokumarol",
       "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.8"
@@ -93,7 +88,7 @@
     },
     {
       "partner": "antikoagülanlar",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.4, s.7"
     }
   ],
@@ -196,14 +191,14 @@
       "quote": "Bununla beraber, literatürde, asenokumarol ya da varfarin almakta olan ve amoksisilin reçete edilen hastalarda uluslararası normalize edilmiş oranda yükselme vakaları bulunmaktadır. Eğer bu ilaçların birlikte uygulanması gerekli ise amoksisilinin tedaviye eklenmesi veya çıkarılması sırasında protrombin zamanı ya da uluslararası normalize edilmiş oran dikkatle izlenmelidir. Ayrıca, oral antikoagülan dozunun ayarlanması gerekebilir"
     },
     "interactions[7]": {
-      "section": "4.5",
-      "page": 8,
-      "quote": "Bununla beraber, literatürde, asenokumarol ya da varfarin almakta olan ve amoksisilin reçete edilen hastalarda uluslararası normalize edilmiş oranda yükselme vakaları bulunmaktadır. Eğer bu ilaçların birlikte uygulanması gerekli ise amoksisilinin tedaviye eklenmesi veya çıkarılması sırasında protrombin zamanı ya da uluslararası normalize edilmiş oran dikkatle izlenmelidir. Ayrıca, oral antikoagülan dozunun ayarlanması gerekebilir"
-    },
-    "interactions[8]": {
       "section": "4.4",
       "page": 7,
-      "quote": "Antikoagülanlar eş zamanlı olarak reçete edildiğinde uygun izleme yapılmalıdır."
+      "quote": "Antikoagülanlar eş zamanlı olarak reçete edildiğinde uygun izleme yapılmalıdır. İstenen antikoagülasyon seviyesini korumak için oral antikoagülanların dozunda ayarlamalar gerekli olabilir"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Geç evre (sistemik tutulum): 10 ila 30 gün boyunca, maksimum 6.000 mg/gün’e kadar"
     }
   }
 }

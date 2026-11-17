@@ -7,7 +7,7 @@
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "Endikasyona göre farklı maksimum: şizofreni 'Günlük maksimum doz 30 mg'ı aşmamalıdır' (s.1-2), majör depresyon ekleme 'Maksimum günlük doz 15 mg'ı aşmamalıdır' (s.2), otistik irritabilite 'maksimum doz günde bir kere 15 mg' (s.2), Tourette 5-20 mg/gün (s.2-3); null bırakıldı."
+    "note": "K156 turu (K156-8): 'maksimum' ile verilen en yüksek erişkin değer şizofreni 'Günlük maksimum doz 30 mg’ı aşmamalıdır' (s.1-2; alıntı s.2 kısmı) yazıldı. Majör depresyon ekleme 'Maksimum günlük doz 15 mg’ı aşmamalıdır', otistik irritabilite (pediyatrik) 15 mg, Tourette 5-20 mg/gün."
   },
   {
     "field": "interactions[3]",
@@ -32,7 +32,7 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: famotidin ('klinik bağlantılı olduğu kabul edilmemektedir'), valproat/lityum ('doz ayarlamasına gerek yoktur'), lamotirijin, dekstrometorfan, varfarin, omeprazol (önemli etki yok); alkol (§4.5 s.7 ve s.9, tıbbi ürün değil)."
+    "note": "Yazılmayanlar: famotidin ('klinik bağlantılı olduğu kabul edilmemektedir'), valproat/lityum ('doz ayarlamasına gerek yoktur'), lamotirijin, dekstrometorfan, varfarin, omeprazol (önemli etki yok)."
   },
   {
     "field": "interactions",
@@ -43,5 +43,15 @@
     "field": "interactions",
     "rule_no": 0,
     "note": "§4.2 s.3-4 CYP doz kuralları (çok sayıda CYP3A4+CYP2D6 inhibitöründe '%25'e kadar azaltılması göz önünde bulundurulmalıdır', CYP2D6 zayıf metabolizör + CYP3A4 inhibitörü '%25') §4.5 dışında; ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156 turu: 'stimulanlar' satırı silindi. §4.4 s.7 'Dikkat Eksikliği – Hiperaktivite Bozukluğu (ADHD) komorbiditesi olan hastalar' başlığı altındaki 'bu ilaçların birlikte uygulanması sırasında daha dikkatli olunmalıdır' hasta koşuluna bağlı madde; fiil taşısa da çift olmaz (K156-2)."
+  },
+  {
+    "field": "interactions[26]",
+    "rule_no": 0,
+    "note": "K156-1: alkol §4.5 s.7 'santral etki gösteren diğer ilaçlarla veya alkolle birlikte alındığı zaman dikkatli olunmalıdır' ve s.9 'alkol alımından kaçınmaları bildirilmelidir' → WARN."
   }
 ]

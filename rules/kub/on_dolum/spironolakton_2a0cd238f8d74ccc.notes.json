@@ -2,17 +2,12 @@
   {
     "field": "bands",
     "rule_no": 10,
-    "note": "Tek kayıtta tek ölçü: §4.4 s.5 'serum kreatinini > 4 mg/dL olan hastalarda tedavi durdurulmalı ya da bırakılmalıdır' sayısal eşik (D5/K140-5) SCr bandı [4,null) CONTRAINDICATED olarak yazıldı, measure=SCr. Eşik 'Şiddetli Kalp Yetmezliğinde Hiperkalemi' başlığı altında (popülasyon koşullu). §4.2 s.3 'Akut renal yetmezlik, böbrek fonksiyonlarının gerilemesi veya ciddi böbrek fonksiyon bozukluğu durumunda kullanılmamalıdır' ve §4.3 s.3 aynı liste (anüri dahil) sözel 'ciddi' derecesiyle KDIGO [null,30) CONTRAINDICATED verirdi, ama GFR ölçüsünde olduğundan SCr kaydına eklenemedi. Yazar ölçü seçimine karar versin (SCr>4 bandı mı, GFR [null,30) CI bandı mı)."
+    "note": "K156-9 (K149-1 emsali aynen): §4.4 s.5 'serum kreatinini > 4 mg/dL olan hastalarda tedavi durdurulmalı ya da bırakılmalıdır' → SCr [4,null) CONTRAINDICATED, measure=SCr. §4.2/§4.3 'ciddi böbrek fonksiyon bozukluğu' sözel kontrendikasyonu tek ölçü kuralı nedeniyle yazılmadı, notta."
   },
   {
     "field": "bands",
     "rule_no": 0,
     "note": "§4.2 s.2 'serum potasyumu ≤ 5 mEq/L ve serum kreatinini ≤ 2,5 mg/dL olan hastalarda günlük spironolakton başlangıç dozu günde bir kez 25 mg’dır' başlangıç eşiği (K142-15), bant yazılmadı. §4.3 s.4 'orta ila şiddetli böbrek yetersizliği olan pediyatrik hastalarda kontrendikedir' yalnız pediyatrik, bant yazılmadı."
-  },
-  {
-    "field": "lab",
-    "rule_no": 0,
-    "note": "§4.4 s.5 'Serum potasyumu > 5 mEq/L ... tedavi durdurulmalı ya da bırakılmalıdır' K için D5 eşiği; birim mEq/L, Özarda K birimi mmol/L olduğundan kılavuz gereği LabRule yazılmadı (K+ için 1 mEq/L = 1 mmol/L; yazar onaylarsa {measure: K, lower: 5, upper: null, CONTRAINDICATED, uln_multiple: false})."
   },
   {
     "field": "normal_max_mg_per_day",
@@ -32,12 +27,12 @@
   {
     "field": "interactions[2]",
     "rule_no": 11,
-    "note": "ACE inhibitörleri: 'özellikle böbrek yetersizliği tespit edilmiş olan hastalarda, SPYLACTON ile birlikte düzenli olarak kullanılmamalıdır' koşullu/derecelendirilmiş ('özellikle', 'düzenli olarak'), WARN yazıldı; CONTRAINDICATED da okunabilir. §4.5 s.6 'ADE inhibitörleri' aynı sınıfın yazım varyantı."
+    "note": "ACE inhibitörleri: 'özellikle böbrek yetersizliği tespit edilmiş olan hastalarda ... düzenli olarak kullanılmamalıdır' hasta koşuluyla nitelenmiş yasak → WARN (K156-4). §4.5 s.6 'ADE inhibitörleri' eş ad (K156-6)."
   },
   {
     "field": "interactions[8]",
     "rule_no": 10,
-    "note": "Potasyum sınıfı üç yazımla: 'potasyum sağlayıcılar' (§4.3 s.4, ilk, yazıldı), 'potasyum takviye ediciler' (§4.5 s.6), §4.4 s.5 'Serum potasyumu > 3,5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır' (lab koşullu kontrendikasyon). Koşullu olduğu için WARN bırakıldı; yazar 'oral potasyum takviyeleri' CONTRAINDICATED ayrı partner isteyebilir."
+    "note": "Potasyum sınıfı: 'potasyum sağlayıcılar' (§4.3 s.4, ilk, yazıldı), 'potasyum takviye ediciler' (§4.5 s.6) eş ad (K156-6). 'oral potasyum takviyeleri' K156-9 gereği ayrı WARN partner."
   },
   {
     "field": "interactions[3]",
@@ -57,16 +52,36 @@
   {
     "field": "interactions[16]",
     "rule_no": 6,
-    "note": "Digoksin: 'Eğer digoksin doz ayarlaması gerekiyorsa ... yakından takip edilmelidir' koşullu doz fiili → DOSE_LIMIT (K155-1); PK cümlesi (yarı ömrü uzatır, konsantrasyonu artırır) aynı partner."
+    "note": "K156-3: digoksin 'Eğer digoksin doz ayarlaması gerekiyorsa, hasta ... yakından takip edilmelidir' doz sözcüğü koşulda, ana fiil 'takip edilmelidir' → WARN; PK cümlesi (yarı ömrü uzatır, konsantrasyonu artırır) aynı partner."
   },
   {
     "field": "interactions[25]",
     "rule_no": 0,
-    "note": "Lityum: 'genellikle diüretiklerle birlikte verilmemelidir' (koşulsuz değil) WARN yazıldı; CONTRAINDICATED da okunabilir."
+    "note": "Lityum: 'genellikle diüretiklerle birlikte verilmemelidir' nitelenmiş yasak → WARN (K156-4)."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: alkol; 'lokal veya genel anestezi almak zorunda kalmaları durumunda dikkatli olunmalıdır' ve 'nöroadrenaline vasküler cevabı azaltır' (partner ilaç adı yok); florometrik miktar tayini ve plazma digoksin testi etkileşimi (laboratuvar testi)."
+    "note": "Yazılmayanlar: 'lokal veya genel anestezi almak zorunda kalmaları durumunda dikkatli olunmalıdır' ve 'nöroadrenaline vasküler cevabı azaltır' (partner ilaç adı yok); florometrik miktar tayini ve plazma digoksin testi etkileşimi (laboratuvar testi)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 2,
+    "note": "K156-9 (K149-1 emsali aynen): §4.4 s.5 'Serum potasyumu > 5 mEq/L ... tedavi durdurulmalı ya da bırakılmalıdır' → K [5,null) CONTRAINDICATED; K için 1 mEq/L = 1 mmol/L (genel birim dönüştürme yasağı değişmez)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 10,
+    "note": "K156-9: 'Serum potasyumu > 3,5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır' (§4.4 s.5, şiddetli kalp yetmezliği) ayrı WARN partner; 'potasyum sağlayıcılar' (§4.3) ayrı kalır."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "K156-1: alkol §4.5 s.6 'ortostatik hipotansiyon potansiyelinde artış olabilir' eylemsiz → WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "K156-2: §4.4 s.5 'Diğer potasyum tutucu diüretiklerin kullanımından kaçınılmalıdır' şiddetli kalp yetmezliği hasta koşuluna bağlı; partnerin kaynağı §4.3 s.4 hiperkalemi cümlesi (WARN) yapıldı."
   }
 ]

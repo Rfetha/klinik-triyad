@@ -22,7 +22,7 @@
   {
     "field": "interactions[9]",
     "rule_no": 0,
-    "note": "§4.4 'diğer santral etkili ilaçlar' ile §4.5 'santral sinir sistemi depresyonuna neden olan ilaçlar' farklı ifadeli iki sınıf olarak ayrı yazıldı; D18 yazım varyantı sayılırsa ilk geçen (§4.4 'santral etkili ilaçlar') kalır. Alkol ilaç değil, yazılmadı."
+    "note": "§4.4 'diğer santral etkili ilaçlar' ile §4.5 'santral sinir sistemi depresyonuna neden olan ilaçlar' farklı ifadeli iki sınıf olarak ayrı yazıldı; D18 yazım varyantı sayılırsa ilk geçen (§4.4 'santral etkili ilaçlar') kalır."
   },
   {
     "field": "interactions",
@@ -33,5 +33,15 @@
     "field": "kub_date",
     "rule_no": 0,
     "note": "§10 KÜB yenilenme tarihi '-'; null. İlk ruhsat tarihi 05.04.2010 kullanılmadı."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "K156-1: alkol §4.4 s.6 '... diğer santral etkili ilaçlarla ve alkolle birlikte kullanımında dikkatli olunmalıdır' (ilk geçen) ve §4.5 s.8 'Alkol ve santral sinir sistemi depresyonuna neden olan ilaçları kullanan hastalarda dikkatli olunmalıdır' → WARN."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "K156-12 (tekil): 'santral etkili ilaçlar' (§4.4) ile 'santral sinir sistemi depresyonuna neden olan ilaçlar' (§4.5) eş ad değil, farklı genişlikte iki sınıf (santral etkili ⊃ SSS depresanı); K156-6 uygulanmaz, ayrı partner kaldı. §4.4 s.5-6 nötropeni/hepatotoksik ilaç maddeleri K156-2 gereği yazılmadı."
   }
 ]

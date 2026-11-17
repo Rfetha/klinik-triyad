@@ -22,7 +22,7 @@
   "interactions": [
     {
       "partner": "intravenöz beta-bloker",
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "source": "KÜB §4.3, s.3"
     },
     {
@@ -299,6 +299,16 @@
       "partner": "metformin",
       "action": "WARN",
       "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Etanol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antiadrenerjik etkin maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
     }
   ],
   "source": "KÜB §4.5, s.6",
@@ -603,6 +613,16 @@
       "section": "4.5",
       "page": 10,
       "quote": "Verapamil ve metforminin birlikte uygulanması, metforminin etkinliğini azaltabilir."
+    },
+    "interactions[56]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Etanol yıkımında gecikme ve etanol plazma seviyesinde artışla birlikte alkolün etkisinde de artış görülebilir."
+    },
+    "interactions[57]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "İntravenöz verapamil ile antiadrenerjik etkin maddelerin eşzamanlı uygulanması kan basıncında aşırı düşme meydana gelmesine neden olabilir."
     }
   }
 }

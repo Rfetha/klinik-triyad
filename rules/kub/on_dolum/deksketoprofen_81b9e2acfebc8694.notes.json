@@ -47,7 +47,7 @@
   {
     "field": "interactions[33]",
     "rule_no": 0,
-    "note": "Mifepriston 'Göz önünde bulundurulması gereken kombinasyonlar' başlığı altında; maddenin kendi cümlesi 'mifepriston alımından sonraki 8-12 gün içinde kullanılmamalıdır' → K155-2 gereği maddenin eylemi geçer: CONTRAINDICATED."
+    "note": "K156-4: mifepriston 'NSAİİ’ler mifepriston alımından sonraki 8-12 gün içinde kullanılmamalıdır' (s.11) zamanla nitelenmiş yasak → WARN (önceki CONTRAINDICATED)."
   },
   {
     "field": "interactions[34]",
@@ -63,5 +63,15 @@
     "field": "kub_date",
     "rule_no": 0,
     "note": "§10 'KÜB’ÜN YENİLENME TARİHİ' altında yalnız '19' var (sayfa numarası olabilir), tarih değil; null."
+  },
+  {
+    "field": "hypersensitivity[3]",
+    "rule_no": 0,
+    "note": "K156-12 (tekil): §4.3 s.3 'Ketoprofen veya fibratlar ile tedavi sırasındaki bilinen fotoallerjik veya fototoksik reaksiyonlar' kontrendikasyonunda fotoalerji aşırı duyarlılık tepkisidir ve madde iki etkene de bağlanır; ketoprofen ve fibratlar kalır. Fototoksik kısım aşırı duyarlılık değildir, ayrım notta."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "K156-1: alkol §4.4 s.4 risk faktörü listesinde ('alkol kullanımı', eylemsiz) ve s.8 yardımcı madde uyarısında ('200 mg etanol içermektedir. Alkolizm şikayeti bulunanlar için zararlıdır') geçer; etkileşim cümlesi değil, yazılmadı. K156-6: aspirin = asetilsalisilik asit tek partner (ilk geçen eylemli ad)."
   }
 ]

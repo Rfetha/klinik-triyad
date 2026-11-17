@@ -30,38 +30,43 @@
     "note": "Yazılmayan lab ifadeleri: lökosit/trombosit 'belirgin düşüş' (sayı yok, Özarda kodu yok); 'Karaciğer enzimlerinde kalıcı bir artış ... dozun azaltılması veya tedavinin kesilmesi düşünülmelidir' (sayı yok); 'Transaminazlarda normalin iki ya da üç katı geçici yükselmeler ... bildirilmiştir' (sıklık bildirimi, eylem yok)."
   },
   {
-    "field": "interactions[5]",
+    "field": "interactions[4]",
     "rule_no": 0,
     "note": "Vitamin preparatları/folik asit/folinik asit 'etkililiğini azaltabilir' (§4.4 s.7, §4.5 s.9) → WARN. Ancak §4.2 s.2 'Mevcut tedavi kılavuzlarına göre folik asit ilavesi düşünülebilir' diyor; folik asit için WARN klinik olarak yazara bırakılır."
   },
   {
-    "field": "interactions[10]",
+    "field": "interactions[9]",
     "rule_no": 0,
     "note": "Salisilik asit içeren NSAİİ: hayvan deneyinde toksisite artışı, klinik çalışmada advers artışı yok, 'ancak yakın tıbbi gözetim altında devam edilebilir' → WARN. Ad, bölüm başlığındaki tam ifade."
   },
   {
-    "field": "interactions[4]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "§4.4 s.6 böbrek izlemi cümlesindeki sınıflar ('metotreksatın eliminasyonunu etkileyen ve böbrek hasarına neden olan ... tıbbi ürünler', 'potansiyel olarak kan oluşumunda bozukluğa neden olabilen tıbbi ürünler') belgede tek parça ad olarak geçmediği için partner yazılmadı; yalnız örnek 'non-steroid antiinflamatuvar ilaçlar' yazıldı (WARN, izleme)."
+    "note": "K156-2: §4.4 s.6 böbrek izlemi cümlesi ('Böbrek fonksiyonu bozulmuş olabilecek hastalarda (örn. yaşlılarda), daha sık aralıklarla izleme ... özellikle ... (örn. non-steroid antiinflamatuvar ilaçlar) ... ile aynı anda verildiğinde uygulanmalıdır') başka bir hasta koşuluna bağlı; 'non-steroid antiinflamatuvar ilaçlar' partneri silindi. Aynı cümledeki sınıflar da yazılmadı."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazım varyantları tek partnere bağlandı (K146 D18): 'sülfanomidler' (s.9) → 'sülfonamidler' (s.8); 'trimetroprim-sülfametoksazol' / 'trimetroprim- sülfametoksazol' (s.9) → 'Trimetoprim/sülfametoksazol' (s.7); 'hepatotoksik ve hematotoksik tıbbi ürünler' (s.8) → 'hepatotoksik tıbbi ürünler' ve 'hematotoksik tıbbi ürünler' (s.5); bölüm başlığı 'Bağışıklık düzenleyici tıbbi ürünler' → eylem cümlesindeki 'immün modüle edici tıbbi ürünler'. Tekrarlar (leflunomid s.8-9, kloramfenikol s.9, tetrasiklinler s.8, sulfasalazin s.9, canlı aşılar §4.3 s.3 ve §4.5 s.10) bir kez yazıldı."
+    "note": "Yazım varyantları tek partnere bağlandı (K146 D18): 'sülfanomidler' (s.9) → 'sülfonamidler' (s.8); 'trimetroprim-sülfametoksazol' / 'trimetroprim- sülfametoksazol' (s.9) → 'Trimetoprim/sülfametoksazol' (s.7); 'hepatotoksik ve hematotoksik tıbbi ürünler' (s.8) → 'hepatotoksik tıbbi ürünler' ve 'hematotoksik tıbbi ürünler' (s.5); K156-6: belgede ilk geçen bölüm başlığı 'Bağışıklık düzenleyici tıbbi ürünler' yazıldı; eylem cümlesindeki 'immün modüle edici tıbbi ürünler' eş ad. Tekrarlar (leflunomid s.8-9, kloramfenikol s.9, tetrasiklinler s.8, sulfasalazin s.9, canlı aşılar §4.3 s.3 ve §4.5 s.10) bir kez yazıldı."
   },
   {
-    "field": "interactions[48]",
+    "field": "interactions[47]",
     "rule_no": 0,
     "note": "Merkaptopurinler: 'Bu nedenle bunların kombinasyonu doz ayarlaması gerektirebilir' → DOSE_LIMIT (K155-1). 'bunların' leflunomid paragrafında geçiyor; yalnız merkaptopurine bağlandı, leflunomid WARN kaldı."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: alkol ve kafein/teofilin içeren içecekler (gıda, K35); 'diğer antiromatizmal tıbbi ürünler' (altın bileşikleri, penisilamin, hidroksiklorokuin vb.) 'genellikle ... artış beklenmez'; sülfasalazin kombinasyonu ayrıca 'nadir vakalarda' (zaten WARN); PML için 'diğer immünosüpresif ilaçlarla kombinasyon' (eylemsiz risk bildirimi, K141-10); kalsiyumfolinat (nitröz oksit etkisini azaltan antidot); radyoterapi ve UV (ilaç değil)."
+    "note": "Yazılmayanlar: kafein/teofilin içeren içecekler (gıda, K35); 'diğer antiromatizmal tıbbi ürünler' (altın bileşikleri, penisilamin, hidroksiklorokuin vb.) 'genellikle ... artış beklenmez'; sülfasalazin kombinasyonu ayrıca 'nadir vakalarda' (zaten WARN); PML için 'diğer immünosüpresif ilaçlarla kombinasyon' (eylemsiz risk bildirimi, K141-10); kalsiyumfolinat (nitröz oksit etkisini azaltan antidot); radyoterapi ve UV (ilaç değil)."
   },
   {
     "field": "bands",
     "rule_no": 0,
     "note": "Tablodaki '≥60 %100' normal satırı K155-3 gereği bant yazılmadı."
+  },
+  {
+    "field": "interactions[49]",
+    "rule_no": 0,
+    "note": "K156-1: §4.5 s.8 'Metotreksat tedavisi sırasında alkol tüketiminden kaçınılmalıdır' (§4.4 s.5 aynı) -> WARN. §4.3 'Alkol bağımlılığı' hasta durumu kontrendikasyonu, çift değil."
   }
 ]

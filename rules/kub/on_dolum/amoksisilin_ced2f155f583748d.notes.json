@@ -17,7 +17,7 @@
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "Endikasyona göre farklı dozlar (her 8 saatte 250-2.000 mg; akut sistitte günde 2 kez 3.000 mg; Lyme erken evre 'maksimum 4.000 mg/gün', geç evre 'maksimum 6.000 mg/gün'); tek günlük maksimum yok, null."
+    "note": "K156 turu (K156-8): belgede 'maksimum' ile verilen en yüksek erişkin değer Lyme hastalığı geç evre 'maksimum 6.000 mg/gün' yazıldı. Koşullar: yalnız Lyme geç evre (sistemik tutulum, 10-30 gün); erken evre 'maksimum 4.000 mg/gün'; diğer endikasyonlarda her 8 saatte 250-2.000 mg, akut sistitte günde 2 kez 3.000 mg (açık maksimum değil)."
   },
   {
     "field": "pregnancy",
@@ -30,9 +30,9 @@
     "note": "§4.3 ikinci cümle 'Herhangi bir beta-laktam ajana karşı (ör. sefalosporin, karbapenem veya monobaktam) şiddetli ani aşırı duyarlılık reaksiyonu (ör. anafilaksi) hikayesi' — koşul 'şiddetli ani' reaksiyon öyküsü; sınıf ve örnekleri ayrı öğe yazıldı. Alternatif: yalnız 'beta-laktam ajan' ya da hiçbiri."
   },
   {
-    "field": "interactions[5]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "Oral antikoagülanlar/asenokumarol/varfarin: 'oral antikoagülan dozunun ayarlanması gerekebilir' (eş ilacın dozu, koşullu) → DOSE_LIMIT (K155-1). §4.4 'Antikoagülanlar' genel sınıfı 'uygun izleme yapılmalıdır' → WARN; aynı paragraftaki doz cümlesi yalnız oral antikoagülanlar için."
+    "note": "K156 turu: 'oral antikoagülanlar' (§4.5 s.8, DOSE_LIMIT 'oral antikoagülan dozunun ayarlanması gerekebilir') ile 'antikoagülanlar' (§4.4 s.7, ilk geçen) aynı sınıfın eş adı; tek partner 'antikoagülanlar', ağır eylem DOSE_LIMIT (K156-6). Üyeler asenokumarol, varfarin DOSE_LIMIT kalır."
   },
   {
     "field": "interactions",
