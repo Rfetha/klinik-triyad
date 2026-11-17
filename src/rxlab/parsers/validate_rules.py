@@ -67,7 +67,15 @@ def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     directory = Path(args[0]) if args else RULES_DIR
     files = (
-        sorted([*directory.glob("*.json"), *directory.glob("archive/*.json")])
+        sorted(
+            [
+                *directory.glob("*.json"),
+                *directory.glob("archive/*.json"),
+                *directory.glob(
+                    "kub/kub.json"
+                ),  # onaylı taban; taslak/ön-dolum taranmaz
+            ]
+        )
         if directory.is_dir()
         else []
     )

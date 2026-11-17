@@ -90,3 +90,12 @@ def test_build_real_data_fifty_files_17_gold_33_on_dolum(tmp_path):
     index, _ = build(tmp_path / "out")
     kinds = [v["source"] for v in index.values()]
     assert (len(index), kinds.count("gold"), kinds.count("on_dolum")) == (50, 17, 33)
+
+
+def test_merge_committed_kub_json_matches_approved_dir():
+    from rxlab.contracts.kub import KubTable
+    from rxlab.parsers.kub_approved import KUB_FILE, merge
+
+    committed = KubTable.model_validate_json(KUB_FILE.read_bytes())
+    assert committed == merge()
+    assert len(committed.rules) == 50

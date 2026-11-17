@@ -20,6 +20,50 @@ K = DecisionLabel
 T = CheckType
 
 
+@pytest.fixture(params=["fixture", "real"])
+def rule_base(request, rule_base, real_rule_base):
+    """Her tez satırı hem KÜB fikstürüyle hem onaylı gerçek tabanla koşar (9.10).
+
+    Gerçek tabanda geçmeyen satırlar FIXTURE_SPECIFIC'te gerekçesiyle işaretlidir (strict xfail):
+    beklenti tezin örnek eşiğine/varsayımına özgüdür, gevşetilmez (CLAUDE.md kural 3).
+    """
+    if request.param == "real":
+        if reason := FIXTURE_SPECIFIC.get(request.node.originalname):
+            request.applymarker(pytest.mark.xfail(strict=True, reason=reason))
+        return real_rule_base
+    return rule_base
+
+
+FIXTURE_SPECIFIC: dict[str, str] = {
+    "test_t1_heart_failure_dapagliflozin_approve": (
+        "Tez: APPROVE; gerçek: ASK (eksik creatinine). Gerçek KÜB böbrek bandı (dapagliflozin GFR<25 WARN, KÜB §4.2 s.2: 'GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez') hasta kreatinini/kilosu ister; tez satırı böbrek verisi vermez, karar ASK. Beklenti fikstürün bandsız kuralına özgü."
+    ),
+    "test_t2_alt_3_uln_above_diclofenac_contraindication": (
+        "Tez: CONTRAINDICATED (ALT > 3 x ÜSN); gerçek diklofenak KÜB'ünde lab kuralı yok (lab=[]; ALT eşiği tezin örnek eşiği, CLAUDE.md kural 3) ve GFR bandı (KÜB §4.2 s.3 'Hafif ila orta şiddette böbrek yetmezliği ... dikkat') kreatinin ister: gerçek karar ASK."
+    ),
+    "test_t2_antibiogram_cipro_r_contraindication": (
+        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
+    ),
+    "test_t2_antibiogram_cipro_i_adjust_dose": (
+        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
+    ),
+    "test_t2_antibiogram_cipro_s_nitrofurantoin_s_warn": (
+        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
+    ),
+    "test_t2_antibiogram_cipro_not_tested_ask_culture_missing": (
+        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
+    ),
+    "test_t3_verapamil_colchicine_adjust_dose": (
+        "Tez: ADJUST_DOSE; gerçek: ASK (creatinine, diagnosis_icd10). Verapamil-kolşisin DOSE_LIMIT etkileşimi gerçek KÜB'de de var (kolşisin KÜB §4.5 s.6). Gerçek KÜB böbrek bandı (kolşisin CrCl<10 CONTRAINDICATED, 10-51 DOSE_LIMIT 3 mg; KÜB §4.2 s.2 'kreatin klerensi 10-50 mL/dak') hasta kreatinini/kilosu ister; tez satırı böbrek verisi vermez, karar ASK. Beklenti fikstürün bandsız kuralına özgü."
+    ),
+    "test_t3_arveles_voltaren_warn": (
+        "Tez: WARN; gerçek: ASK (eksik creatinine). Gerçek KÜB böbrek bandı (deksketoprofen CrCl<60 CONTRAINDICATED, 60-90 DOSE_LIMIT 50 mg; KÜB §4.2 s.2 'kreatinin klerensi ≤59 ml/dak kullanılmamalıdır') hasta kreatinini/kilosu ister; tez satırı böbrek verisi vermez, karar ASK. Beklenti fikstürün bandsız kuralına özgü."
+    ),
+    "test_multi_finding_k42_adjust_dose_determining_renal": (
+        "Tez: ADJUST_DOSE; gerçek: ASK (eksik weight_kg, CrCl için kilo). Gerçek KÜB böbrek bandı (deksketoprofen CrCl bandı, KÜB §4.2 s.2) hasta kreatinini/kilosu ister; tez satırı böbrek verisi vermez, karar ASK. Beklenti fikstürün bandsız kuralına özgü."
+    ),
+}
+
 # Plandan sapma: T1 notları yaş/cinsiyet/kreatinin vermez; metformin böbrek kuralı olduğundan
 # araç kreatinin de ister (eksik) ve karar ASK'a döner. T1 satırları böbreği normal bir
 # erişkinle kurulur (kullanıcıya soru: tez T1 notlarına böbrek bilgisi eklensin mi?).

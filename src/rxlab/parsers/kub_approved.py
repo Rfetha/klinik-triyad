@@ -10,7 +10,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from rxlab.contracts.kub import KubRule
+from rxlab.contracts.kub import KubRule, KubTable
+from rxlab.contracts.table_meta import TableMeta
 from rxlab.text import normalize_name
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -19,6 +20,7 @@ PRIMARY = ROOT / "rules/kub/primary.json"
 ON_DOLUM = ROOT / "rules/kub/on_dolum"
 GOLD = ROOT / "data/gold/human_gold_25.json"
 OUT_DIR = ROOT / "rules/kub/onayli"
+KUB_FILE = ROOT / "rules/kub/kub.json"
 
 
 def _load(path: Path):
@@ -91,11 +93,39 @@ def build(
     return index, diffs
 
 
+def merge(approved_dir: Path = OUT_DIR, gold_path: Path = GOLD) -> KubTable:
+    """Onaylı dizini tek KubTable'a birleştirir (RuleBase.load kub_file biçimi).
+
+    Meta (K52): sürüm tarihi onaylı altının tarihidir (kural onayı K153 aynı gün); KÜB'lerin
+    kendi tarihi kural alanında null'dır, uydurulmaz. valid_until güncel tabloda boş.
+    """
+    meta = _load(gold_path)["meta"]
+    rules = [
+        KubRule.model_validate(_load(f))
+        for f in sorted(approved_dir.glob("*.json"))
+        if not f.name.startswith("_")
+    ]
+    return KubTable(
+        meta=TableMeta(
+            table="KÜB",
+            source=f"rules/kub/onayli/ ({len(rules)} etken; K153, K159); sürüm tarihi altın meta'sından",
+            rule_version_date=meta["rule_version_date"],
+            valid_until=None,
+        ),
+        rules=rules,
+    )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="kub_approved")
-    parser.add_argument("command", choices=["build"])
+    parser.add_argument("command", choices=["build", "merge"])
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     args = parser.parse_args(argv)
+    if args.command == "merge":
+        table = merge(args.out_dir)
+        KUB_FILE.write_text(table.model_dump_json(indent=1) + "\n", encoding="utf-8")
+        print(f"{len(table.rules)} kural -> {KUB_FILE}")
+        return 0
     index, diffs = build(args.out_dir)
     counts = Counter(v["source"] for v in index.values())
     print(

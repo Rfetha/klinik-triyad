@@ -47,6 +47,17 @@ def rule_base() -> RuleBase:
     )
 
 
+@pytest.fixture(scope="session")
+def real_rule_base() -> RuleBase:
+    """Onaylı KÜB tabanı (rules/kub/kub.json, 50 etken) ve onaylı sınıf tablosu (K153, K159, 9.10)."""
+    return RuleBase.load(
+        ROOT / "rules",
+        ROOT / "rules" / "kub" / "kub.json",
+        ROOT / "rules" / "drug_class_ingredient.json",
+        DRUG_FILE,
+    )
+
+
 @pytest.fixture
 def make_reading():
     """make_reading(ilaclar=[("Glifor", 1000, 2)], yas=68, ...) → Okuma; verilmeyen alan None."""
