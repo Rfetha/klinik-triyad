@@ -19,7 +19,11 @@ def test_scope_k162_has_fifty_unique_items():
 
 def test_scope_k162_disjoint_from_k153_and_approved_base():
     taken = {i["etken"] for i in _load("scope_k153.json")["items"]}
-    taken |= set(_load("onayli/_sources.json"))
+    taken |= {
+        e
+        for e, v in _load("onayli/_sources.json").items()
+        if v["source"] != "on_dolum_k162"
+    }
     assert not taken & {i["etken"] for i in ITEMS}
 
 

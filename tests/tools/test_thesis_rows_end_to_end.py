@@ -35,6 +35,9 @@ def rule_base(request, rule_base, real_rule_base):
 
 
 FIXTURE_SPECIFIC: dict[str, str] = {
+    "test_t3_no_rule_defer": (
+        "Tez: kural yok -> DEFER; gerçek: esomeprazol K162 ile tabana girdi (böbrek NO_ISSUE), bu etkende 'kural yok' artık gözlenmez. Beklenti değişmez; gerçek tabanda RULE_MISSING -> DEFER tabanda olmayan etkenle test_real_base_scenarios.py'de (dabigatran) sınanır."
+    ),
     "test_t1_heart_failure_dapagliflozin_approve": (
         "Tez: APPROVE; gerçek: ASK (eksik creatinine). Gerçek KÜB böbrek bandı (dapagliflozin GFR<25 WARN, KÜB §4.2 s.2: 'GFR < 25 mL/dak olan hastalarda dapagliflozin tedavisine başlanması önerilmez') hasta kreatinini/kilosu ister; tez satırı böbrek verisi vermez, karar ASK. Beklenti fikstürün bandsız kuralına özgü."
     ),

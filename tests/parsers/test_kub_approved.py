@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from rxlab.parsers.kub_approved import build, select_sources
+from rxlab.parsers.kub_approved import build, build_all, select_sources
 
 RULE = {
     "active_ingredient": "x", "kub_date": None, "measure": None, "bands": [],
@@ -98,4 +98,16 @@ def test_merge_committed_kub_json_matches_approved_dir():
 
     committed = KubTable.model_validate_json(KUB_FILE.read_bytes())
     assert committed == merge()
-    assert len(committed.rules) == 50
+    assert len(committed.rules) == 100
+
+
+def test_build_all_real_data_hundred_distinct_etken_k162_source(tmp_path):
+    index, _ = build_all(tmp_path / "out")
+    kinds = [v["source"] for v in index.values()]
+    assert len(index) == 100
+    assert (
+        kinds.count("gold"),
+        kinds.count("on_dolum"),
+        kinds.count("on_dolum_k162"),
+    ) == (17, 33, 50)
+    assert len(list((tmp_path / "out").glob("[!_]*.json"))) == 100  # kopya etken yok

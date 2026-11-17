@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[3]
 SCOPE = ROOT / "rules/kub/scope_k153.json"
 PRIMARY = ROOT / "rules/kub/primary.json"
 ON_DOLUM = ROOT / "rules/kub/on_dolum"
+SCOPE_K162 = ROOT / "rules/kub/scope_k162.json"
+ON_DOLUM_K162 = ROOT / "rules/kub/on_dolum_k162"
 GOLD = ROOT / "data/gold/human_gold_25.json"
 OUT_DIR = ROOT / "rules/kub/onayli"
 KUB_FILE = ROOT / "rules/kub/kub.json"
@@ -32,9 +34,9 @@ def _hash(document_id: str) -> str:
 
 
 def select_sources(
-    scope, primary, on_dolum_dir: Path, gold
+    scope, primary, on_dolum_dir: Path, gold, label="on_dolum"
 ) -> dict[str, tuple[str, str]]:
-    """etken → (kaynak, document_id); kaynak 'on_dolum' ya da 'gold'. Bulunamayan etkende ValueError."""
+    """etken → (kaynak, document_id); kaynak `label` (ön-dolum) ya da 'gold'. Bulunamayan etkende ValueError."""
     root_doc = {r["root"]: r["doc_id"] for r in primary["roots"]}
     packets = {
         _hash(p["document_id"]): p["document_id"]
@@ -45,10 +47,11 @@ def select_sources(
     for item in scope["items"]:
         etken = item["etken"]
         doc_id = root_doc.get(etken)
-        if doc_id in packets:
-            chosen[etken] = ("on_dolum", packets[doc_id])
-        elif doc_id in golds:
-            chosen[etken] = ("gold", golds[doc_id])
+        key = _hash(doc_id) if doc_id else None  # K162 doc_id'leri "titck_" önekli
+        if key in packets:
+            chosen[etken] = (label, packets[key])
+        elif key in golds:
+            chosen[etken] = ("gold", golds[key])
         else:
             missing.append(f"{etken} (doc_id={doc_id})")
     if missing:
@@ -56,16 +59,11 @@ def select_sources(
     return chosen
 
 
-def build(
-    out_dir: Path,
-    scope_path=SCOPE,
-    primary_path=PRIMARY,
-    on_dolum_dir=ON_DOLUM,
-    gold_path=GOLD,
-):
-    """out_dir'i yeniden üretir; her kural KubRule'dan geçer. Döner: (etken → kaynak, kaynakta active_ingredient'ı farklı olanlar: etken → kaynak adı)."""
-    gold = _load(gold_path)
-    sources = select_sources(_load(scope_path), _load(primary_path), on_dolum_dir, gold)
+def _collect(scope_path, primary_path, on_dolum_dir, gold, label):
+    """Bir kapsamın (etken → ham kural, etken → (kaynak, doc_id), farklar) üçlüsü."""
+    sources = select_sources(
+        _load(scope_path), _load(primary_path), on_dolum_dir, gold, label
+    )
     rules, diffs = {}, {}
     for etken, (kind, doc_id) in sources.items():
         raw = (
@@ -78,6 +76,10 @@ def build(
             raw = {**raw, "active_ingredient": etken}  # K159 (2): kapsam etkeni yazılır
         KubRule.model_validate(raw)
         rules[etken] = raw
+    return rules, sources, diffs
+
+
+def _write(out_dir: Path, rules, sources):
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("*.json"):
         old.unlink()
@@ -90,7 +92,39 @@ def build(
     (out_dir / "_sources.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
-    return index, diffs
+    return index
+
+
+def build(
+    out_dir: Path,
+    scope_path=SCOPE,
+    primary_path=PRIMARY,
+    on_dolum_dir=ON_DOLUM,
+    gold_path=GOLD,
+    label="on_dolum",
+):
+    """out_dir'i yeniden üretir; her kural KubRule'dan geçer. Döner: (etken → kaynak, kaynakta active_ingredient'ı farklı olanlar: etken → kaynak adı)."""
+    rules, sources, diffs = _collect(
+        scope_path, primary_path, on_dolum_dir, _load(gold_path), label
+    )
+    return _write(out_dir, rules, sources), diffs
+
+
+def build_all(out_dir: Path, primary_path=PRIMARY, gold_path=GOLD):
+    """K153 ve K162 kapsamlarını tek dizine yazar; etken iki kapsamda geçerse ValueError."""
+    gold = _load(gold_path)
+    rules, sources, diffs = {}, {}, {}
+    for scope, on_dolum, label in (
+        (SCOPE, ON_DOLUM, "on_dolum"),
+        (SCOPE_K162, ON_DOLUM_K162, "on_dolum_k162"),
+    ):
+        r, s, d = _collect(scope, primary_path, on_dolum, gold, label)
+        if dup := rules.keys() & r.keys():
+            raise ValueError(f"etken iki kapsamda: {sorted(dup)}")
+        rules |= r
+        sources |= s
+        diffs |= d
+    return _write(out_dir, rules, sources), diffs
 
 
 def merge(approved_dir: Path = OUT_DIR, gold_path: Path = GOLD) -> KubTable:
@@ -108,7 +142,7 @@ def merge(approved_dir: Path = OUT_DIR, gold_path: Path = GOLD) -> KubTable:
     return KubTable(
         meta=TableMeta(
             table="KÜB",
-            source=f"rules/kub/onayli/ ({len(rules)} etken; K153, K159); sürüm tarihi altın meta'sından",
+            source=f"rules/kub/onayli/ ({len(rules)} etken; K153, K159, K162); sürüm tarihi altın meta'sından",
             rule_version_date=meta["rule_version_date"],
             valid_until=None,
         ),
@@ -126,7 +160,7 @@ def main(argv=None):
         KUB_FILE.write_text(table.model_dump_json(indent=1) + "\n", encoding="utf-8")
         print(f"{len(table.rules)} kural -> {KUB_FILE}")
         return 0
-    index, diffs = build(args.out_dir)
+    index, diffs = build_all(args.out_dir)
     counts = Counter(v["source"] for v in index.values())
     print(
         f"kaynak: {dict(counts)}; dosya: {len(index)} (+ _sources.json) -> {args.out_dir}"

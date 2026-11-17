@@ -69,7 +69,7 @@ def rule_coverage(table: KubTable, drug: DrugIdentityTable):
 
 
 def verbal_band_docs() -> dict:
-    """Onaylı 50 etkenin kaynak notlarında böbrek bandı sözel dereceden (KDIGO/K143 eşlemesi) gelenler."""
+    """Onaylı tabanın kaynak notlarında böbrek bandı sözel dereceden (KDIGO/K143 eşlemesi) gelenler."""
     gold = json.loads((ROOT / "data/gold/human_gold_25.notes.json").read_text("utf-8"))
     sources = json.loads((KUB / "onayli/_sources.json").read_text("utf-8"))
     verbal = {}
@@ -78,7 +78,9 @@ def verbal_band_docs() -> dict:
             notes = gold.get(s["document_id"], [])
         else:
             notes = json.loads(
-                (KUB / f"on_dolum/{s['document_id']}.notes.json").read_text("utf-8")
+                (KUB / f"{s['source']}/{s['document_id']}.notes.json").read_text(
+                    "utf-8"
+                )
             )
         if any(
             n["field"].startswith(("bands", "measure"))
