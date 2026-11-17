@@ -1,0 +1,654 @@
+{
+ "active_ingredient": "essitalopram",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 20,
+ "indication": [
+  "Majör depresif durumlar",
+  "Agorafobili veya agorafobisiz panik bozukluğu",
+  "Sosyal anksiyete bozukluğu (sosyal fobi)",
+  "Yaygın anksiyete bozukluğu",
+  "Obsesif-Kompülsif Bozukluk (OKB)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "essitalopram"
+ ],
+ "interactions": [
+  {
+   "partner": "non-selektif irreversibl monoamin oksidaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "reversibl MAO-A inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "moklobemid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "linezolid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "QT aralığını uzattığı bilinen diğer tıbbi ürünler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Sınıf IA ve III antiaritmikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenotiyazinler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bazı antimikrobiyal ajanlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sparfloksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "moksifloksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "eritromisin IV",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "pentamidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "anti sıtma ilaçları",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "halofantrin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bazı antihistaminikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "astemizol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "mizolastin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "serotonerjik etkili ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "sumatriptan",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "triptofan",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "selejilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "nöbet eşiğini düşüren ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antidepresanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "SSRI’lar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tiyoksantenler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "butirofenonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "meflokin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bupropiyon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "NSAID",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "hipokalemi/hipomagnezemiye sebep olan tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "CYP2C19 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "omeprazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "esomeprazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "lansoprazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tiklopidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "simetidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "flekainid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "propafenon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "metoprolol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "desipramin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "klomipramin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "nortriptilin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "risperidon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "tiyoridazin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "CYP2C19 ile metabolize edilen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek işlevi ciddi olarak azalmış (CLCR < 30 ml / dakika) hastalarda dikkatli olunmalıdır"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek işlevi ciddi olarak azalmış (CLCR < 30 ml / dakika) hastalarda dikkatli olunmalıdır"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Hafif veya orta dereceli böbrek işlev bozukluğu olanlarda doz ayarlaması gerekmez."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "65 yaş altındaki erişkinlerde maksimum doz 20 mg/gün olarak aynı şekilde kalmaktadır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Majör depresif durumlar, Agorafobili veya agorafobisiz panik bozukluğu, Sosyal anksiyete bozukluğu (sosyal fobi), Yaygın anksiyete bozukluğu, Obsesif-Kompülsif Bozukluk (OKB) tedavilerinde kullanılır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 13,
+   "quote": "MEDOLAPRAM kesinlikle gerekli değilse ve risk/yarar oranı dikkatle değerlendirilmeden hamilelerde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin madde veya yardımcı maddelerinden herhangi birine (bkz. Bölüm 6.1) karşı aşırı duyarlılığı olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Non-selektif irreversibl monoamin oksidaz inhibitörleriyle (MAO-inhibitörleri) birlikte kullanılması ajitasyon, tremor, hipertermi vb. belirtilerin görüldüğü serotonin sendromu riski nedeniyle kontrendikedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Essitalopramın reversibl MAO-A inhibitörleriyle (örn. moklobemid) veya reversibl non- selektif MAO-inhibitörü linezolid ile birlikte kombine kullanılması serotonin sendromuna neden olma riski nedeniyle kontrendikedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Essitalopramın reversibl MAO-A inhibitörleriyle (örn. moklobemid) veya reversibl non- selektif MAO-inhibitörü linezolid ile birlikte kombine kullanılması serotonin sendromuna neden olma riski nedeniyle kontrendikedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Essitalopramın reversibl MAO-A inhibitörleriyle (örn. moklobemid) veya reversibl non- selektif MAO-inhibitörü linezolid ile birlikte kombine kullanılması serotonin sendromuna neden olma riski nedeniyle kontrendikedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Essitalopramın QT aralığını uzattığı bilinen diğer tıbbi ürünlerle kullanımı kontrendikedir."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Pimozid ile birlikte kullanımı kontrendikedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, essitalopramın Sınıf IA ve III antiaritmikler, antipsikotikler (ör: fentiyazin türevleri, pimozid, haloperidol), trisiklik antidepresanlar, bazı antimikrobiyal ajanlar (ör: sparfloksasin, moksifloksasin, eritromisin IV, pentamidin, anti sıtma ilaçları özellikle halofantrin), bazı antihistaminikler (astemizol, mizolastin) gibi QT aralığını uzatan tıbbi ürünler ile eş zamanlı uygulanması kontrendikedir."
+  },
+  "interactions[21]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla birlikte essitalopram kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[22]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla birlikte essitalopram kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[23]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla birlikte essitalopram kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[24]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla birlikte essitalopram kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla birlikte essitalopram kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[26]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla birlikte essitalopram kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Serotonin sendromu gelişmesi riskinden ötürü, selejilin (irreversibl MAO-B inhibitörü) ile birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nöbet eşiğini düşüren ilaçlar SSRI’lar nöbet eşiğini düşürebilir. Nöbet eşiğini düşürebilen diğer ilaçlarla [antidepresanlar (trisiklikler, SSRI’lar), nöroleptikler (fenotiyazinler, tiyoksantenler, butirofenonlar), meflokin, bupropiyon ve tramadol] birlikte kullanırken dikkatli olunmalıdır."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nöbet eşiğini düşüren ilaçlar SSRI’lar nöbet eşiğini düşürebilir. Nöbet eşiğini düşürebilen diğer ilaçlarla [antidepresanlar (trisiklikler, SSRI’lar), nöroleptikler (fenotiyazinler, tiyoksantenler, butirofenonlar), meflokin, bupropiyon ve tramadol] birlikte kullanırken dikkatli olunmalıdır."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nöbet eşiğini düşüren ilaçlar SSRI’lar nöbet eşiğini düşürebilir. Nöbet eşiğini düşürebilen diğer ilaçlarla [antidepresanlar (trisiklikler, SSRI’lar), nöroleptikler (fenotiyazinler, tiyoksantenler, butirofenonlar), meflokin, bupropiyon ve tramadol] birlikte kullanırken dikkatli olunmalıdır."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nöbet eşiğini düşüren ilaçlar SSRI’lar nöbet eşiğini düşürebilir. Nöbet eşiğini düşürebilen diğer ilaçlarla [antidepresanlar (trisiklikler, SSRI’lar), nöroleptikler (fenotiyazinler, tiyoksantenler, butirofenonlar), meflokin, bupropiyon ve tramadol] birlikte kullanırken dikkatli olunmalıdır."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nöbet eşiğini düşüren ilaçlar SSRI’lar nöbet eşiğini düşürebilir. Nöbet eşiğini düşürebilen diğer ilaçlarla [antidepresanlar (trisiklikler, SSRI’lar), nöroleptikler (fenotiyazinler, tiyoksantenler, butirofenonlar), meflokin, bupropiyon ve tramadol] birlikte kullanırken dikkatli olunmalıdır."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nöbet eşiğini düşüren ilaçlar SSRI’lar nöbet eşiğini düşürebilir. Nöbet eşiğini düşürebilen diğer ilaçlarla [antidepresanlar (trisiklikler, SSRI’lar), nöroleptikler (fenotiyazinler, tiyoksantenler, butirofenonlar), meflokin, bupropiyon ve tramadol] birlikte kullanırken dikkatli olunmalıdır."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "SSRI’ların lityum veya triptofan ile birlikte kullanıldığında, etkilerinin arttığı yönünde raporlar mevcuttur. Bu nedenle, SSRI’ların bu ilaçlarla birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Essitalopram ile oral antikoagülanlar birlikte verildiğinde antikoagülan etkide değişiklik görülebilir. Oral antikoagülan tedavisi alan hastalarda essitalopram tedavisi başlandığında veya kesildiğinde dikkatli koagülasyon izlemi yapılması gerekir (bkz. Bölüm 4.4)."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "steroidal antiinflamatuvar ilaçlarla (NSAID) birlikte kullanılması kanama eğilimini arttırabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Ancak diğer psikotropik ilaçlarla olduğu gibi, alkol ile birlikte kullanımı önerilmez."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Malign aritmi riskini arttırdığından dolayı hipokalemi/hipomagnezemiye sebep olan tıbbi ürünlerle birlikte kullanılırken dikkatli olunmalıdır (bkz. Bolüm 4.4)."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu sebeple, CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile beraber kullanıldığında dikkatli olunmalıdır. Beraber kullanım sırasında istenmeyen etkilerin izlenmesine bağlı olarak essitalopram dozunda azaltma yapmak gerekebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu sebeple, CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile beraber kullanıldığında dikkatli olunmalıdır. Beraber kullanım sırasında istenmeyen etkilerin izlenmesine bağlı olarak essitalopram dozunda azaltma yapmak gerekebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu sebeple, CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile beraber kullanıldığında dikkatli olunmalıdır. Beraber kullanım sırasında istenmeyen etkilerin izlenmesine bağlı olarak essitalopram dozunda azaltma yapmak gerekebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu sebeple, CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile beraber kullanıldığında dikkatli olunmalıdır. Beraber kullanım sırasında istenmeyen etkilerin izlenmesine bağlı olarak essitalopram dozunda azaltma yapmak gerekebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu sebeple, CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile beraber kullanıldığında dikkatli olunmalıdır. Beraber kullanım sırasında istenmeyen etkilerin izlenmesine bağlı olarak essitalopram dozunda azaltma yapmak gerekebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu sebeple, CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile beraber kullanıldığında dikkatli olunmalıdır. Beraber kullanım sırasında istenmeyen etkilerin izlenmesine bağlı olarak essitalopram dozunda azaltma yapmak gerekebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Essitalopram, simetidin ile birlikte uygulandığında dikkatli olunması tavsiye edilir. Doz ayarlaması gerekebilir."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Başlıca bu enzim tarafından metabolize edilen ve dar terapötik indekse sahip diğer ilaçlarla (flekainid, propafenon ve kardiyak yetmezlikte kullanıldığında metoprolol) veya başlıca CYP2D6 tarafından metabolize edilen merkezi sinir sistemine etkin ilaçlarla (desipramin, klomipramin ve nortriptilin gibi antidepresanlar veya risperidon, tiyoridazin ve haloperidol gibi antipsikotikler) birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Yapılan in vitro çalışmalar, essitalopramın CYP2C19’un zayıf inhibisyonuna neden olduğunu da göstermiştir. CYP2C19 ile metabolize edilen ilaçlarla birlikte kullanılırken dikkatli olunmalıdır."
+  }
+ }
+}

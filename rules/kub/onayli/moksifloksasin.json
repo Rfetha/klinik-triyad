@@ -1,0 +1,568 @@
+{
+ "active_ingredient": "moksifloksasin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 31,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 400,
+ "indication": [
+  "kronik bronşitin akut alevlenmesi",
+  "toplumdan edinilmiş pnömoni",
+  "akut sinüzit",
+  "komplike olmayan deri ve yumuşak doku enfeksiyonları",
+  "komplike olmayan pelvik inflamatuvar hastalık",
+  "komplike deri ve yumuşak doku enfeksiyonları (diyabetik ayak dahil)",
+  "komplike intraabdominal enfeksiyonlar"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "moksifloksasin",
+  "kinolonlar"
+ ],
+ "interactions": [
+  {
+   "partner": "QT aralığını uzatan diğer ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Sınıf IA antiaritmikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kinidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "hidrokinidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "disopiramid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Sınıf III antiaritmikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sotalol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dofetilid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ibutilid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Antipsikotikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenotiyazinler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sertindol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sultoprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Trisiklik antidepresan ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Bazı antimikrobiyaller",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sparfloksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "eritromisin IV",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "pentamidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antimalaryaller",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "halofantrin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Bazı antihistaminikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "terfenadin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "astemizol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "mizolastin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "vinkamin IV",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bepridil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "difemanil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Potasyum düzeylerini azaltabilen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "loop ve tiyazid tipi diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "laksatifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "lavmanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "amfoterisin B",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "klinik olarak anlamlı bradikardi ile ilişkili ilaç",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Bivalan ve Trivalan katyonlar içeren ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "magnezyum veya alüminyum içeren antasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "didanozin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sukralfat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "demir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "çinko",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "oral antikoagülan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "Aktif kömür",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  }
+ ],
+ "source": "KÜB §4.2, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Böbrek bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 mL/dakika/1,73m2 dahil) ve hemodiyaliz ve sürekli ayaktan periton diyalizi gibi kronik diyaliz hastalarında doz ayarlaması gerekmemektedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Böbrek bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 mL/dakika/1,73m2 dahil) ve hemodiyaliz ve sürekli ayaktan periton diyalizi gibi kronik diyaliz hastalarında doz ayarlaması gerekmemektedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "AVELOX için önerilen doz, tüm endikasyonlar için günde bir kez 400 mg’dır (1 film kaplı tablet) ve bu doz aşılmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 2,
+   "quote": "AVELOX, duyarlı suşların neden olduğu aşağıdaki bakteriyel enfeksiyonların tedavisinde endikedir."
+  },
+  "lab[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Klinik verilerin sınırlı olması nedeniyle, moksifloksasin aynı zamanda ciddi karaciğer fonksiyon bozukluğu olan (Child Pugh C) hastalarda ve transaminaz düzeyleri normal üst sınırın 5 katından fazla artmış hastalarda kontrendikedir."
+  },
+  "lab[1]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Klinik verilerin sınırlı olması nedeniyle, moksifloksasin aynı zamanda ciddi karaciğer fonksiyon bozukluğu olan (Child Pugh C) hastalarda ve transaminaz düzeyleri normal üst sınırın 5 katından fazla artmış hastalarda kontrendikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 13,
+   "quote": "AVELOX hamile kadınlarda kullanılmamalıdır (Bkz. Bölüm 4.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Moksifloksasine, diğer kinolonlara ya da yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılık durumunda (Bkz. Bölüm 6.1)"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Moksifloksasine, diğer kinolonlara ya da yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılık durumunda (Bkz. Bölüm 6.1)"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Moksifloksasin QT aralığını uzatan diğer ilaçlarla eşzamanlı olarak kullanılmamalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf IA antiaritmikler (örn; kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf IA antiaritmikler (örn; kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf IA antiaritmikler (örn; kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf IA antiaritmikler (örn; kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf III antiaritmikler (örn; amiodaron, sotalol, dofetilid, ibutilid),"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf III antiaritmikler (örn; amiodaron, sotalol, dofetilid, ibutilid),"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf III antiaritmikler (örn; amiodaron, sotalol, dofetilid, ibutilid),"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf III antiaritmikler (örn; amiodaron, sotalol, dofetilid, ibutilid),"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sınıf III antiaritmikler (örn; amiodaron, sotalol, dofetilid, ibutilid),"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antipsikotikler (örn; fenotiyazinler, pimozid, sertindol, haloperidol, sultoprid),"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antipsikotikler (örn; fenotiyazinler, pimozid, sertindol, haloperidol, sultoprid),"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antipsikotikler (örn; fenotiyazinler, pimozid, sertindol, haloperidol, sultoprid),"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antipsikotikler (örn; fenotiyazinler, pimozid, sertindol, haloperidol, sultoprid),"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antipsikotikler (örn; fenotiyazinler, pimozid, sertindol, haloperidol, sultoprid),"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antipsikotikler (örn; fenotiyazinler, pimozid, sertindol, haloperidol, sultoprid),"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trisiklik antidepresan ilaçlar,"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antimikrobiyaller (sakinavir, sparfloksasin, eritromisin IV, pentamidin, antimalaryaller özellikle halofantrin),"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antimikrobiyaller (sakinavir, sparfloksasin, eritromisin IV, pentamidin, antimalaryaller özellikle halofantrin),"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antimikrobiyaller (sakinavir, sparfloksasin, eritromisin IV, pentamidin, antimalaryaller özellikle halofantrin),"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antimikrobiyaller (sakinavir, sparfloksasin, eritromisin IV, pentamidin, antimalaryaller özellikle halofantrin),"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antimikrobiyaller (sakinavir, sparfloksasin, eritromisin IV, pentamidin, antimalaryaller özellikle halofantrin),"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antimikrobiyaller (sakinavir, sparfloksasin, eritromisin IV, pentamidin, antimalaryaller özellikle halofantrin),"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antimikrobiyaller (sakinavir, sparfloksasin, eritromisin IV, pentamidin, antimalaryaller özellikle halofantrin),"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antihistaminikler (terfenadin, astemizol, mizolastin)"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antihistaminikler (terfenadin, astemizol, mizolastin)"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antihistaminikler (terfenadin, astemizol, mizolastin)"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bazı antihistaminikler (terfenadin, astemizol, mizolastin)"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğerleri (sisaprid, vinkamin IV, bepridil, difemanil)."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğerleri (sisaprid, vinkamin IV, bepridil, difemanil)."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğerleri (sisaprid, vinkamin IV, bepridil, difemanil)."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğerleri (sisaprid, vinkamin IV, bepridil, difemanil)."
+  },
+  "interactions[32]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Potasyum düzeylerini azaltabilen ilaçlar, AVELOX alan hastalarda dikkatlice kullanılmalıdır (Bkz. Bölüm 4.3 ve 4.5)."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "AVELOX, potasyum seviyelerini düşürmek için ilaç kullanan hastalarda (örn. loop ve tiyazid tipi diüretikler, laksatifler ve lavmanlar (yüksek dozlarda), kortikosteroidler, amfoterisin B) veya klinik olarak anlamlı bradikardi ile ilişkili ilaç kullanan hastalarda dikkatli kullanılmalıdır."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "AVELOX, potasyum seviyelerini düşürmek için ilaç kullanan hastalarda (örn. loop ve tiyazid tipi diüretikler, laksatifler ve lavmanlar (yüksek dozlarda), kortikosteroidler, amfoterisin B) veya klinik olarak anlamlı bradikardi ile ilişkili ilaç kullanan hastalarda dikkatli kullanılmalıdır."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "AVELOX, potasyum seviyelerini düşürmek için ilaç kullanan hastalarda (örn. loop ve tiyazid tipi diüretikler, laksatifler ve lavmanlar (yüksek dozlarda), kortikosteroidler, amfoterisin B) veya klinik olarak anlamlı bradikardi ile ilişkili ilaç kullanan hastalarda dikkatli kullanılmalıdır."
+  },
+  "interactions[36]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Tendinit ve tendon yırtığı riski yaşlı hastalarda, böbrek yetmezliği olan hastalarda, solid organ nakli yapılmış hastalarda ve eş zamanlı olarak kortikosteroidlerle tedavi görenlerde artar. Bu nedenle, eş zamanlı kortikosteroid kullanımından kaçınılmalıdır."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "AVELOX, potasyum seviyelerini düşürmek için ilaç kullanan hastalarda (örn. loop ve tiyazid tipi diüretikler, laksatifler ve lavmanlar (yüksek dozlarda), kortikosteroidler, amfoterisin B) veya klinik olarak anlamlı bradikardi ile ilişkili ilaç kullanan hastalarda dikkatli kullanılmalıdır."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "AVELOX, potasyum seviyelerini düşürmek için ilaç kullanan hastalarda (örn. loop ve tiyazid tipi diüretikler, laksatifler ve lavmanlar (yüksek dozlarda), kortikosteroidler, amfoterisin B) veya klinik olarak anlamlı bradikardi ile ilişkili ilaç kullanan hastalarda dikkatli kullanılmalıdır."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bivalan ve Trivalan katyonlar içeren ajanlarla (magnezyum veya alüminyum içeren antasitler, didanozin tabletler, sukralfat ve demir ve çinko içeren ajanlar), oral moksifloksasin alımı arasında yaklaşık 6 saatlik bir zaman aralığı uygulanmalıdır."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bivalan ve Trivalan katyonlar içeren ajanlarla (magnezyum veya alüminyum içeren antasitler, didanozin tabletler, sukralfat ve demir ve çinko içeren ajanlar), oral moksifloksasin alımı arasında yaklaşık 6 saatlik bir zaman aralığı uygulanmalıdır."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bivalan ve Trivalan katyonlar içeren ajanlarla (magnezyum veya alüminyum içeren antasitler, didanozin tabletler, sukralfat ve demir ve çinko içeren ajanlar), oral moksifloksasin alımı arasında yaklaşık 6 saatlik bir zaman aralığı uygulanmalıdır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bivalan ve Trivalan katyonlar içeren ajanlarla (magnezyum veya alüminyum içeren antasitler, didanozin tabletler, sukralfat ve demir ve çinko içeren ajanlar), oral moksifloksasin alımı arasında yaklaşık 6 saatlik bir zaman aralığı uygulanmalıdır."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bivalan ve Trivalan katyonlar içeren ajanlarla (magnezyum veya alüminyum içeren antasitler, didanozin tabletler, sukralfat ve demir ve çinko içeren ajanlar), oral moksifloksasin alımı arasında yaklaşık 6 saatlik bir zaman aralığı uygulanmalıdır."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bivalan ve Trivalan katyonlar içeren ajanlarla (magnezyum veya alüminyum içeren antasitler, didanozin tabletler, sukralfat ve demir ve çinko içeren ajanlar), oral moksifloksasin alımı arasında yaklaşık 6 saatlik bir zaman aralığı uygulanmalıdır."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Önleyici tedbir INR’nin daha sık izlenmesi olacaktır. Gerekirse oral antikoagülan dozu uygun şekilde ayarlanmalıdır."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Aktif kömürün 400 mg oral AVELOX ile aynı anda uygulanması, ilacın sistemik yararlanımını, in-vivo absorpsiyonu önleyerek %80'den daha fazla azaltmıştır. Bu sebeple bu iki ilacın eşzamanlı kullanımı önerilmemektedir"
+  }
+ }
+}

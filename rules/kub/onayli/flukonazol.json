@@ -1,0 +1,777 @@
+{
+ "active_ingredient": "flukonazol",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 51,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 800,
+ "indication": [
+  "Kriptokokal menenjit",
+  "Koksidioidomikoz",
+  "İnvaziv kandidiyaz",
+  "Orofarengeal, özofageal kandidiyazis, kandidüri ve kronik mukokutan kandidiyazis dahil olmak üzere mukozal kandidiyaz",
+  "kronik oral atrofik kandidiyaz (takma diş ağzı)",
+  "akut veya tekrarlayan vajinal kandidiyaz",
+  "Candidal balanitis",
+  "tinea pedis, tinea corporis, tinea cruris, tinea versicolor ve dermal candida enfeksiyonlarını içeren dermatomikoz",
+  "Tinea unguinium (onikomikoz)",
+  "Kriptokok menejiti tekrarlama riski yüksek olan hastalarda (profilaksi)",
+  "Relaps riski yüksek olan HIV ile enfekte olan hastalarda orofaringeal veya özofageal kandidiyazis nüksü (profilaksi)",
+  "Tekrarlayan (yılda 4 veya daha fazla atak) vajinal kandidiyaz insidansını azaltmak",
+  "Uzamış nötropenisi olan hastalarda kandidal enfeksiyonların profilaksisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "flukonazol",
+  "azol bileşikleri"
+ ],
+ "interactions": [
+  {
+   "partner": "QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 ile metabolize olan ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.7"
+  },
+  {
+   "partner": "astemizol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.7"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.7"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.7"
+  },
+  {
+   "partner": "kinidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.7"
+  },
+  {
+   "partner": "terfenadin",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.7"
+  },
+  {
+   "partner": "halofantrin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "CYP2C9, CYP3A4, CYP2C19 aracılığıyla metabolize edilen dar terapötik penceresi olan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "abrositinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "alfentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "amitriptilin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nortriptilin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antikoagülan ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "varfarin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "benzodiazepinler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "midazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "triazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kalsiyum kanal blokerleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "nifepidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "isradipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "amlodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "felodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "selekoksib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "siklofosfamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "HMG-CoA redüktaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "atorvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fluvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ibrutinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ivakaftor",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "olaparib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "immünosüpresörler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "everolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "sirolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "losartan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "lurasidon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "metadon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "NSAİİ",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "flurbiprofen",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "ibuprofen",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "naproksen",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "lornoksikam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "meloksikam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "diklofenak",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "prednizon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "rifabutin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "sülfonilüreler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "klorpropamid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "glibenklamid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "glipizid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "tolbutamid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "teofilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "tofasitinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "tolvaptan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "vinka alkaloidleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "vinkristin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "vinblastin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "retinoik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  }
+ ],
+ "source": "KÜB §4.2, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Kreatinin Klirensi (mL/dak) Önerilen Doz (%)"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "≤50 (hemodiyalize girmeyen) %50"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hayatı tehdit eden enfeksiyonlarda günlük doz 800 mg'a çıkarılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Flukonazol, yetişkinlerde aşağıdaki hastalıkların tedavisinde endikedir. • Kriptokokal menenjit (bkz. Bölüm 4.4) • Koksidioidomikoz (bkz. Bölüm 4.4) • İnvaziv kandidiyaz"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 17,
+   "quote": "Flukonazol standart dozu ve kısa dönem tedavisi gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "KANDİZOL, etkin maddeye, ilacın bileşenlerinden herhangi birisine (bkz. Bölüm 6.1) veya benzer azol bileşiklerine hassas olduğu bilinen hastalarda kullanılmamalıdır."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "KANDİZOL, etkin maddeye, ilacın bileşenlerinden herhangi birisine (bkz. Bölüm 6.1) veya benzer azol bileşiklerine hassas olduğu bilinen hastalarda kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 ile metabolize olan ilaçlarla birlikte kullanımı kontrendikedir (bkz. Bölüm 4.3 ve 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 enzimi aracılığıyla metabolize edilen sisaprid, astemizol, eritromisin, pimozid ve kinidin gibi diğer ilaçların birlikte uygulanması, flukonazol alan hastalarda kontrendikedir."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 enzimi aracılığıyla metabolize edilen sisaprid, astemizol, eritromisin, pimozid ve kinidin gibi diğer ilaçların birlikte uygulanması, flukonazol alan hastalarda kontrendikedir."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 enzimi aracılığıyla metabolize edilen sisaprid, astemizol, eritromisin, pimozid ve kinidin gibi diğer ilaçların birlikte uygulanması, flukonazol alan hastalarda kontrendikedir."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 enzimi aracılığıyla metabolize edilen sisaprid, astemizol, eritromisin, pimozid ve kinidin gibi diğer ilaçların birlikte uygulanması, flukonazol alan hastalarda kontrendikedir."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "QT aralığını uzattığı bilinen ve sitokrom P450 (CYP) 3A4 enzimi aracılığıyla metabolize edilen sisaprid, astemizol, eritromisin, pimozid ve kinidin gibi diğer ilaçların birlikte uygulanması, flukonazol alan hastalarda kontrendikedir."
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "Multipl doz etkileşim çalışmaları sonuçlarına göre günde 400 mg veya daha yüksek miktarlarda multipl doz flukonazol alan hastalarda flukonazol ile beraber kullanılan terfenadin kontrendikedir."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Bu yüzden flukonazol ile halofantrinin birlikte kullanılması tavsiye edilmemektedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Flukonazolle ve CYP2C9, CYP3A4, CYP2C19 aracılığıyla metabolize edilen dar terapötik penceresi olan ilaçlarla eş zamanlı olarak tedavi edilen hastalar takip edilmelidir (bkz. Bölüm 4.5)."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Flukonazol ile amiodaronun birlikte kullanılması gereken durumlarda, flukonazolün yüksek dozu (800 mg) dikkatli kullanılmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Birlikte rifampisin verilen hastalarda flukonazol dozunun artırılması düşünülmelidir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Flukonazol ile birlikte abrositinib uygulanan hastalarda, abrositinib dozunun önerilen şekilde ayarlanması gerekmektedir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Flukonazolün CYP3A4’ü inhibe etmesinden dolayı, birlikte kullanımda alfentanil dozunun ayarlanması gerekebilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "değerlendirilmeli ve gerekirse amitriptilin/nortriptilin doz ayarlaması yapılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "değerlendirilmeli ve gerekirse amitriptilin/nortriptilin doz ayarlaması yapılmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Flukonazol ile birlikte antikoagülan ilaç kullanan hastalarda, antikoagülan dozunun ayarlanması gerekli olabilmektedir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Flukonazol ile birlikte varfarin kullanılan hastalarda muhtemelen varfarin metabolizmasının CYP2C9 ile inhibisyonundan dolayı, protrombin zamanında 2 kat kadar uzama gözlenmiştir. Kumarin tipi veya indandion antikoagülanları alan hastalarda protrombin zamanı dikkatlice takip edilmelidir. Flukonazol ile birlikte antikoagülan ilaç kullanan hastalarda, antikoagülan dozunun ayarlanması gerekli olabilmektedir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol ile tedavi edilen hastalarda, beraberinde benzodiazepin tedavisi gerekliyse, benzodiazepin dozunun azaltılması düşünülmeli ve hastalar uygun şekilde izlenmelidir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Benzodiazepinler (kısa etkili) (midazolam, triazolam gibi):"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Benzodiazepinler (kısa etkili) (midazolam, triazolam gibi):"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Karbamazepin toksik etkisinin artma riskinden dolayı, karbamazepin dozunun ayarlaması gerekmektedir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kalsiyum kanal blokerleri (örn. nifepidin, isradipin, amlodipin, verapamil ve felodipin) CYP3A4 enzimi tarafından metabolize edililer. Flukonazol ile birlikte kalsiyum kanal blokeri (KKB) kullanılan hastaların, (KKB’nin sistemik etkilerinin artış riskinden dolayı) advers olaylar açısından takibi önerilmektedir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kalsiyum kanal blokerleri (örn. nifepidin, isradipin, amlodipin, verapamil ve felodipin) CYP3A4 enzimi tarafından metabolize edililer. Flukonazol ile birlikte kalsiyum kanal blokeri (KKB) kullanılan hastaların, (KKB’nin sistemik etkilerinin artış riskinden dolayı) advers olaylar açısından takibi önerilmektedir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kalsiyum kanal blokerleri (örn. nifepidin, isradipin, amlodipin, verapamil ve felodipin) CYP3A4 enzimi tarafından metabolize edililer. Flukonazol ile birlikte kalsiyum kanal blokeri (KKB) kullanılan hastaların, (KKB’nin sistemik etkilerinin artış riskinden dolayı) advers olaylar açısından takibi önerilmektedir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kalsiyum kanal blokerleri (örn. nifepidin, isradipin, amlodipin, verapamil ve felodipin) CYP3A4 enzimi tarafından metabolize edililer. Flukonazol ile birlikte kalsiyum kanal blokeri (KKB) kullanılan hastaların, (KKB’nin sistemik etkilerinin artış riskinden dolayı) advers olaylar açısından takibi önerilmektedir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kalsiyum kanal blokerleri (örn. nifepidin, isradipin, amlodipin, verapamil ve felodipin) CYP3A4 enzimi tarafından metabolize edililer. Flukonazol ile birlikte kalsiyum kanal blokeri (KKB) kullanılan hastaların, (KKB’nin sistemik etkilerinin artış riskinden dolayı) advers olaylar açısından takibi önerilmektedir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kalsiyum kanal blokerleri (örn. nifepidin, isradipin, amlodipin, verapamil ve felodipin) CYP3A4 enzimi tarafından metabolize edililer. Flukonazol ile birlikte kalsiyum kanal blokeri (KKB) kullanılan hastaların, (KKB’nin sistemik etkilerinin artış riskinden dolayı) advers olaylar açısından takibi önerilmektedir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol ile birlikte selekoksib kullanılan hastalarda, selokoksib dozunun yarıya düşürülmesi gerekmektedir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol ile birlikte siklofosfamid kullanan hastalarda, bilurubin ve kreatinin serumdaki artış riskine karşı dikkatli olunmalıdır."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Fentanil konsantrasyonunda artış, solunum depresyonuna neden olabileceğinden, flukonazol ile birlikte kullanılan hastalarda fentanil dozunun ayarlanması gerekmektedir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol, atorvastatin ve simvastatin gibi CYP3A4 ile veya fluvastatin gibi CYP2C9 ile metabolize edilen HMG-CoA redüktaz inhibitörleriyle birlikte uygulandığında (statinin hepatik metabolizmasında azalmaya bağlı olarak) miyopati ve (doza bağlı olarak) rabdomiyoliz riskinde artışa yol açabilir. Eş zamanlı tedavi gerekmesi durumunda, hasta, miyopati ve rabdomiyoliz semptomları açısından gözlenmeli ve kreatinin kinaz izlenmelidir. Kreatinin kinazda belirgin bir artış gözlenmesi veya miyopati/rabdomiyoliz tanısı konması ya da bunlardan şüphelenilmesi durumunda, HMG-CoA redüktaz inhibitörleri kesilmelidir. Bu durumdaki hastalarda, statin tedavisine daha düşük dozlarda devam etmek gerekebilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol, atorvastatin ve simvastatin gibi CYP3A4 ile veya fluvastatin gibi CYP2C9 ile metabolize edilen HMG-CoA redüktaz inhibitörleriyle birlikte uygulandığında (statinin hepatik metabolizmasında azalmaya bağlı olarak) miyopati ve (doza bağlı olarak) rabdomiyoliz riskinde artışa yol açabilir. Eş zamanlı tedavi gerekmesi durumunda, hasta, miyopati ve rabdomiyoliz semptomları açısından gözlenmeli ve kreatinin kinaz izlenmelidir. Kreatinin kinazda belirgin bir artış gözlenmesi veya miyopati/rabdomiyoliz tanısı konması ya da bunlardan şüphelenilmesi durumunda, HMG-CoA redüktaz inhibitörleri kesilmelidir. Bu durumdaki hastalarda, statin tedavisine daha düşük dozlarda devam etmek gerekebilir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol, atorvastatin ve simvastatin gibi CYP3A4 ile veya fluvastatin gibi CYP2C9 ile metabolize edilen HMG-CoA redüktaz inhibitörleriyle birlikte uygulandığında (statinin hepatik metabolizmasında azalmaya bağlı olarak) miyopati ve (doza bağlı olarak) rabdomiyoliz riskinde artışa yol açabilir. Eş zamanlı tedavi gerekmesi durumunda, hasta, miyopati ve rabdomiyoliz semptomları açısından gözlenmeli ve kreatinin kinaz izlenmelidir. Kreatinin kinazda belirgin bir artış gözlenmesi veya miyopati/rabdomiyoliz tanısı konması ya da bunlardan şüphelenilmesi durumunda, HMG-CoA redüktaz inhibitörleri kesilmelidir. Bu durumdaki hastalarda, statin tedavisine daha düşük dozlarda devam etmek gerekebilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol, atorvastatin ve simvastatin gibi CYP3A4 ile veya fluvastatin gibi CYP2C9 ile metabolize edilen HMG-CoA redüktaz inhibitörleriyle birlikte uygulandığında (statinin hepatik metabolizmasında azalmaya bağlı olarak) miyopati ve (doza bağlı olarak) rabdomiyoliz riskinde artışa yol açabilir. Eş zamanlı tedavi gerekmesi durumunda, hasta, miyopati ve rabdomiyoliz semptomları açısından gözlenmeli ve kreatinin kinaz izlenmelidir. Kreatinin kinazda belirgin bir artış gözlenmesi veya miyopati/rabdomiyoliz tanısı konması ya da bunlardan şüphelenilmesi durumunda, HMG-CoA redüktaz inhibitörleri kesilmelidir. Bu durumdaki hastalarda, statin tedavisine daha düşük dozlarda devam etmek gerekebilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Flukonazol ile ibrutinib kombinasyon tedavisi gerekli olan hastalarda, ibrutinib dozu 280 mg/gün (2 kapsül)’e düşürülmeli ve yakın takibe alınmalıdır."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kistik fibroz transmembran kondüktör regülatör potansiyatörü olan ivakraftor ile birlikte flukonazol kullanılan hastalarda, ivakraftor konsantrasyonu 3 kat, hidroksimetil-ivakaftor (M1) konsantrasyonu ise 1,9 kat artmıştır. İvakraftorun monoterapi ya da flukonazol ile kombine kullanımında, ivakraftor kullanım kılavuzunda belirtildiği şekilde doz azaltılması gerekmektedir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Flukonazol ile kombine kullanımı gerekli olan hastalarda, olaparib dozu günde iki kez 200 mg ile sınırlandırılmalıdır."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "İmmünosüpresörler (siklosporin, everolimus, sirolimus, takrolimus gibi):"
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu kombinasyon, siklosporin konsantrasyonuna bağlı olarak, siklosporin dozajı azaltılarak kullanılabilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "İmmünosüpresörler (siklosporin, everolimus, sirolimus, takrolimus gibi):"
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu kombinasyon, etki/konsantrasyon ölçümlerine bağlı olarak, sirolimusun dozunun ayarlanmasıyla kullanılabilir."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Oral olarak uygulanan takrolimus dozajı, takrolimus konsantrasyonuna bağlı olarak azaltılmalıdır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Flukonazol ile birlikte losartan kullanılan hastalarda, sık aralıklarla tansiyon takibi yapılması önerilmektedir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Lurasidon ile birlikte flukonazol kullanımı zorunlu olan hastalarda, lurasidon kullanım kılavuzunda belirtildiği ölçüde doz azaltılması gerekmektedir."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Metadon ile birlikte flukonazol kullanılan hastalarda, metadon dozunun ayarlanması gerekmektedir."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte NSAİİ kullanan hastalarda advers olay ve toksisite açısından sık izlenmesi, NSAİİ dozunun ayarlaması önerilmektedir."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte flurbiprofen kullanılan hastalarda, flurbiprofenin Cmaks (%23) ve EAA düzeyinde (%81) oranında artış gözlenmiştir. Benzer şekilde, flukonazol ile birlikte ibuprofen (400 mg rasemik form) kullanılan hastalarda, ibuprofenin aktif izomeri [S-(+)-ibuprofen]’de Cmaks (%15) ve EAA (%82) düzeyinde artış gözlenmiştir. Özel olarak araştırılmadığı halde, flukonazol, CYP2C9 ile metabolize edilen diğer NSAİİ’lerin (Örn. naproksen, lornoksikam, meloksikam, diklofenak) sistemik maruziyetini artırma potansiyeline sahiptir. Flukonazol ile birlikte NSAİİ kullanan hastalarda advers olay ve toksisite açısından sık izlenmesi, NSAİİ dozunun ayarlaması önerilmektedir."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte flurbiprofen kullanılan hastalarda, flurbiprofenin Cmaks (%23) ve EAA düzeyinde (%81) oranında artış gözlenmiştir. Benzer şekilde, flukonazol ile birlikte ibuprofen (400 mg rasemik form) kullanılan hastalarda, ibuprofenin aktif izomeri [S-(+)-ibuprofen]’de Cmaks (%15) ve EAA (%82) düzeyinde artış gözlenmiştir. Özel olarak araştırılmadığı halde, flukonazol, CYP2C9 ile metabolize edilen diğer NSAİİ’lerin (Örn. naproksen, lornoksikam, meloksikam, diklofenak) sistemik maruziyetini artırma potansiyeline sahiptir. Flukonazol ile birlikte NSAİİ kullanan hastalarda advers olay ve toksisite açısından sık izlenmesi, NSAİİ dozunun ayarlaması önerilmektedir."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Özel olarak araştırılmadığı halde, flukonazol, CYP2C9 ile metabolize edilen diğer NSAİİ’lerin (Örn. naproksen, lornoksikam, meloksikam, diklofenak) sistemik maruziyetini artırma potansiyeline sahiptir. Flukonazol ile birlikte NSAİİ kullanan hastalarda advers olay ve toksisite açısından sık izlenmesi, NSAİİ dozunun ayarlaması önerilmektedir."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Özel olarak araştırılmadığı halde, flukonazol, CYP2C9 ile metabolize edilen diğer NSAİİ’lerin (Örn. naproksen, lornoksikam, meloksikam, diklofenak) sistemik maruziyetini artırma potansiyeline sahiptir. Flukonazol ile birlikte NSAİİ kullanan hastalarda advers olay ve toksisite açısından sık izlenmesi, NSAİİ dozunun ayarlaması önerilmektedir."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Özel olarak araştırılmadığı halde, flukonazol, CYP2C9 ile metabolize edilen diğer NSAİİ’lerin (Örn. naproksen, lornoksikam, meloksikam, diklofenak) sistemik maruziyetini artırma potansiyeline sahiptir. Flukonazol ile birlikte NSAİİ kullanan hastalarda advers olay ve toksisite açısından sık izlenmesi, NSAİİ dozunun ayarlaması önerilmektedir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Özel olarak araştırılmadığı halde, flukonazol, CYP2C9 ile metabolize edilen diğer NSAİİ’lerin (Örn. naproksen, lornoksikam, meloksikam, diklofenak) sistemik maruziyetini artırma potansiyeline sahiptir. Flukonazol ile birlikte NSAİİ kullanan hastalarda advers olay ve toksisite açısından sık izlenmesi, NSAİİ dozunun ayarlaması önerilmektedir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte fenitoin kullanılması gereken hastalarda fenitoin toksisitesini önlemek için, fenitoinin serum düzeyleri takip edilmelidir."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile uzun süre prednizon tedavisi kullanılacak hastalar, flukonazol kesildiğinde adrenal korteks yetmezliği açısından dikkatlice izlenmelidir."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte rifabutin kullanılan hastalarda, ribafutin toksisitesi açısından dikkatli olunmalıdır."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Sakinavir ile daha belirgin etkileşim olabileceğinden, sakinavir dozunun ayarlanması gerekebilir."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte oral sülfonilüreler (örn. klorpropamid, glibenklamid, glipizid, tolbutamid) kullanıldığında, bu ilaçların yarı ömürlerini uzattığı, sağlıklı gönüllülerde yapılan çalışmalarda gözlenmiştir. Flukonazol ile birlikte sülfanilüre kullanımı sırasında kan glukoz seviyelerinin sık takibi ve sulfonilüre dozunda azaltma önerilmektedir."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte oral sülfonilüreler (örn. klorpropamid, glibenklamid, glipizid, tolbutamid) kullanıldığında, bu ilaçların yarı ömürlerini uzattığı, sağlıklı gönüllülerde yapılan çalışmalarda gözlenmiştir. Flukonazol ile birlikte sülfanilüre kullanımı sırasında kan glukoz seviyelerinin sık takibi ve sulfonilüre dozunda azaltma önerilmektedir."
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte oral sülfonilüreler (örn. klorpropamid, glibenklamid, glipizid, tolbutamid) kullanıldığında, bu ilaçların yarı ömürlerini uzattığı, sağlıklı gönüllülerde yapılan çalışmalarda gözlenmiştir. Flukonazol ile birlikte sülfanilüre kullanımı sırasında kan glukoz seviyelerinin sık takibi ve sulfonilüre dozunda azaltma önerilmektedir."
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte oral sülfonilüreler (örn. klorpropamid, glibenklamid, glipizid, tolbutamid) kullanıldığında, bu ilaçların yarı ömürlerini uzattığı, sağlıklı gönüllülerde yapılan çalışmalarda gözlenmiştir. Flukonazol ile birlikte sülfanilüre kullanımı sırasında kan glukoz seviyelerinin sık takibi ve sulfonilüre dozunda azaltma önerilmektedir."
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flukonazol ile birlikte oral sülfonilüreler (örn. klorpropamid, glibenklamid, glipizid, tolbutamid) kullanıldığında, bu ilaçların yarı ömürlerini uzattığı, sağlıklı gönüllülerde yapılan çalışmalarda gözlenmiştir. Flukonazol ile birlikte sülfanilüre kullanımı sırasında kan glukoz seviyelerinin sık takibi ve sulfonilüre dozunda azaltma önerilmektedir."
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Yüksek doz teofilin kullanan veya artmış teofilin toksisite riski olan hastalarda flukonazol kullanımı sırasında, teofilin toksisitesi belirtileri izlenmelidir ve toksisite belirtileri gelişirse tedavi gerektiği gibi değiştirilmelidir."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Bu nedenle, tofasitinib ile flukonazolün birlikte kullanılması gereken hastalarda, tofasitinib dozunun 5 mg/gün’e düşürülmesi gerekmektedir."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tolvaptan ile birlikte flukonazol kullanılması gereken hastalarda, tolvaptan kullanım kılavuzunda belirtildiği şekilde doz azaltılmalı ve advers etkiler açısından takip edilmelidir."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Vinka alkaloidleri (örn. vinkristin, vinblastin) ile birlikte flukonazol kullanımı, (CYP3A4 üzerindeki inhibe edici etkisi nedeniyle) vinka alkoloidlerinin plazma düzeylerini artırabilir ve muhtemel nörotoksisite riskinde artışa yol açabilir."
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Vinka alkaloidleri (örn. vinkristin, vinblastin) ile birlikte flukonazol kullanımı, (CYP3A4 üzerindeki inhibe edici etkisi nedeniyle) vinka alkoloidlerinin plazma düzeylerini artırabilir ve muhtemel nörotoksisite riskinde artışa yol açabilir."
+  },
+  "interactions[66]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Vinka alkaloidleri (örn. vinkristin, vinblastin) ile birlikte flukonazol kullanımı, (CYP3A4 üzerindeki inhibe edici etkisi nedeniyle) vinka alkoloidlerinin plazma düzeylerini artırabilir ve muhtemel nörotoksisite riskinde artışa yol açabilir."
+  },
+  "interactions[67]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "All-trans retinoik asit (A vitamini asit formu) ile birlikte flukonazol alan bir hastada, MSS ile ilgili istenmeyen etki (psödotumor serebri) bildirilmiştir. Flukonazol tedavisi sonlandırıldıktan sonra yan etki ortadan kalkmıştır. Flukonazol ile retinoik asidin birlikte kullanımında sakınca bulunmamaktadır, fakat yan etkiler konusunda dikkatli olunmalıdır."
+  },
+  "interactions[68]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Flukonazol tedavisinden sonra vorikonazol uygulanacak hastalarda, vorikonazol yan etkilerinin takip edilmesi tavsiye edilmektedir."
+  },
+  "interactions[69]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Zidovidin ile birlikte flukonazol kullanan hastalarda, zidovudine bağlı advers reaksiyon oluşma riskinden dolayı takip edilmeli ve zidovudin dozunun azaltılması düşünülmelidir."
+  }
+ }
+}

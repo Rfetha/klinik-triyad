@@ -1,0 +1,101 @@
+{
+ "active_ingredient": "mesalazin",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Ülseratif kolitin akut ataklarının tedavisi ve tekrarının önlenmesi",
+  "Crohn hastalığının akut ataklarının tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "mesalazin",
+  "salisilatlar"
+ ],
+ "interactions": [
+  {
+   "partner": "azatiyoprin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "6-merkaptopürin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tioguanin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek ve karaciğer yetmezliği olan hastalarda kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek ve karaciğer yetmezliği olan hastalarda kontrendikedir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Ülseratif kolitin akut ataklarının tedavisinde ve tekrarının önlenmesinde • Crohn hastalığının akut ataklarının tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "SALOFALK®, gebelik sırasında ancak beklenen faydanın potansiyel riskten fazla olması halinde uygulanmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin maddeye, salisilatlara ya da 6.1 bölümünde listelenen diğer bileşenlere karşı bilinen duyarlılığı olanlarda"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin maddeye, salisilatlara ya da 6.1 bölümünde listelenen diğer bileşenlere karşı bilinen duyarlılığı olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Mesalazin beraberinde azatiyoprin, 6-merkaptopürin ya da tioguanin ile tedavi görmekte olan hastalarda, azatiyoprinin, 6-merkaptopürinin ya da tioguaninin miyelosüpresif etkilerinde olası artış dikkate alınmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Mesalazin beraberinde azatiyoprin, 6-merkaptopürin ya da tioguanin ile tedavi görmekte olan hastalarda, azatiyoprinin, 6-merkaptopürinin ya da tioguaninin miyelosüpresif etkilerinde olası artış dikkate alınmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Mesalazin beraberinde azatiyoprin, 6-merkaptopürin ya da tioguanin ile tedavi görmekte olan hastalarda, azatiyoprinin, 6-merkaptopürinin ya da tioguaninin miyelosüpresif etkilerinde olası artış dikkate alınmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Mesalazinin, varfarinin antikoagülan etkinliğini azalttığına ilişkin zayıf kanıtlar vardır."
+  }
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "active_ingredient": "kandesartan",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 15,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 32,
+ "indication": [
+  "Primer hipertansiyon",
+  "kalp yetmezliği ve sol ventrikül sistolik fonksiyonu bozukluğu (sol ventrikül ejeksiyon fraksiyonu≤%40) bulunan erişkin hastaların tedavisi (ADE inhibitörleri tolere edilmediğinde)",
+  "optimal tedaviye rağmen semptomatik kalp yetmezliği olan hastalarda ADE-inhibitörlerine ek tedavi (mineralokortikoid reseptör antagonistleri tolere edilmediğinde)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "aliskiren",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "ADE-inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "anjiyotensin II reseptör blokörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "mineralokortikoid reseptör antagonisti",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "potasyum preparatları",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "potasyum içeren yapay tuzlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "potasyum düzeylerini artırıcı diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "trimetoprim/sulfametoksazol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "spironolakton",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "kan basıncını düşürücü özelliği olan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "NSAİ ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "selektif COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "asetilsalisilikasit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "selektif olmayan NSAİ ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.4, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Çok ağır ya da son evrede böbrek yetmezliği olan hastalarda (kreatinin klerensi < 15 mL/dak.) kullanımına ilişkin deneyim sınırlıdır. Bu hastalarda, kan basıncı yakından izlenerek AYRA dozu dikkatle titre edilmelidir."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Çok ağır ya da son evrede böbrek yetmezliği olan hastalarda (kreatinin klerensi < 15 mL/dak.) kullanımına ilişkin deneyim sınırlıdır. Bu hastalarda, kan basıncı yakından izlenerek AYRA dozu dikkatle titre edilmelidir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Kan basıncı yeterli derecede kontrol altına alınamayan bazı hastalarda doz günde 1 defa 16 mg’a ve maksimum günde bir defa 32 mg’a yükseltilebilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Primer hipertansiyon. (bkz. Bölüm 4.3, 4.4, 4.5 ve 5.1) Anjiyotensin dönüştürücü enzim (ADE) inhibitörleri tolere edilmediğinde kalp yetmezliği ve sol ventrikül sistolik fonksiyonu bozukluğu (sol ventrikül ejeksiyon fraksiyonu≤%40) bulunan erişkin hastaların tedavisi ya da mineralokortikoid reseptör antagonistleri tolere edilmediğinde optimal tedaviye rağmen semptomatik kalp yetmezliği olan hastalara ADE-inhibitörlerine ek tedavi olarak"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "AYRA’nın gebelikte kullanımı kontrendikedir"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "AYRA ile aliskiren içeren ilaçların birlikte kullanımı, diyabetes mellitus veya böbrek yetmezliği (GFR<60 ml/dak/1.73m2) olan hastalarda kontrendikedir"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "RAAS’ın dual blokajına yol açtığından, ADE-inhibitörleri, anjiyotensin II reseptör blokörleri ya da aliskirenin birlikte kullanılması önerilmez"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "RAAS’ın dual blokajına yol açtığından, ADE-inhibitörleri, anjiyotensin II reseptör blokörleri ya da aliskirenin birlikte kullanılması önerilmez"
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Bir ADE-inhibitörü, bir mineralokortikoid reseptör antagonisti ve kandesartandan oluşan üçlü kombinasyon önerilmez."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen diğer ilaçlarla olan deneyimlere göre AYRA’nın potasyum tutucu diüretiklerle, potasyum preparatları ile, potasyum içeren yapay tuzlarla ya da potasyum düzeylerini artırıcı diğer ilaçlarla (örn. heparin ve trimetoprim/sulfametoksazol kombinasyonu) birlikte kullanımı, hipertansif hastalarda serum potasyum düzeylerini artırabilir."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen diğer ilaçlarla olan deneyimlere göre AYRA’nın potasyum tutucu diüretiklerle, potasyum preparatları ile, potasyum içeren yapay tuzlarla ya da potasyum düzeylerini artırıcı diğer ilaçlarla (örn. heparin ve trimetoprim/sulfametoksazol kombinasyonu) birlikte kullanımı, hipertansif hastalarda serum potasyum düzeylerini artırabilir."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen diğer ilaçlarla olan deneyimlere göre AYRA’nın potasyum tutucu diüretiklerle, potasyum preparatları ile, potasyum içeren yapay tuzlarla ya da potasyum düzeylerini artırıcı diğer ilaçlarla (örn. heparin ve trimetoprim/sulfametoksazol kombinasyonu) birlikte kullanımı, hipertansif hastalarda serum potasyum düzeylerini artırabilir."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen diğer ilaçlarla olan deneyimlere göre AYRA’nın potasyum tutucu diüretiklerle, potasyum preparatları ile, potasyum içeren yapay tuzlarla ya da potasyum düzeylerini artırıcı diğer ilaçlarla (örn. heparin ve trimetoprim/sulfametoksazol kombinasyonu) birlikte kullanımı, hipertansif hastalarda serum potasyum düzeylerini artırabilir."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen diğer ilaçlarla olan deneyimlere göre AYRA’nın potasyum tutucu diüretiklerle, potasyum preparatları ile, potasyum içeren yapay tuzlarla ya da potasyum düzeylerini artırıcı diğer ilaçlarla (örn. heparin ve trimetoprim/sulfametoksazol kombinasyonu) birlikte kullanımı, hipertansif hastalarda serum potasyum düzeylerini artırabilir."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen diğer ilaçlarla olan deneyimlere göre AYRA’nın potasyum tutucu diüretiklerle, potasyum preparatları ile, potasyum içeren yapay tuzlarla ya da potasyum düzeylerini artırıcı diğer ilaçlarla (örn. heparin ve trimetoprim/sulfametoksazol kombinasyonu) birlikte kullanımı, hipertansif hastalarda serum potasyum düzeylerini artırabilir."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bir ADE inhibitörü, bir potasyum tutucu diüretik (örn. spironolakton) ve AYRA’nın kombinasyonu önerilmemektedir ve sadece dikkatli bir potansiyel fayda ve risk değerlendirmesi yapıldıktan sonra düşünülmelidir."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Kandesartanın antihipertansif etkisi, antihipertansif olarak veya diğer bir endikasyon için reçete edilmiş, kan basıncını düşürücü özelliği olan diğer ilaçlar ile birlikte kullanıldığında artabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kandesartanın lityum ile birlikte kullanılması önerilmemektedir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "AIIRA’nın aynı anda NSAİ (non-steroidal antiinflamatuar) ilaçlar (örn. selektif COX-2 inhibitörleri, asetilsalisilikasit (>3 g/gün) ve selektif olmayan NSAİ ilaçlar) ile birlikte kullanılması antihipertansif etkide azalmaya neden olabilir, bu nedenle dikkatli kullanılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "AIIRA’nın aynı anda NSAİ (non-steroidal antiinflamatuar) ilaçlar (örn. selektif COX-2 inhibitörleri, asetilsalisilikasit (>3 g/gün) ve selektif olmayan NSAİ ilaçlar) ile birlikte kullanılması antihipertansif etkide azalmaya neden olabilir, bu nedenle dikkatli kullanılmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "AIIRA’nın aynı anda NSAİ (non-steroidal antiinflamatuar) ilaçlar (örn. selektif COX-2 inhibitörleri, asetilsalisilikasit (>3 g/gün) ve selektif olmayan NSAİ ilaçlar) ile birlikte kullanılması antihipertansif etkide azalmaya neden olabilir, bu nedenle dikkatli kullanılmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "AIIRA’nın aynı anda NSAİ (non-steroidal antiinflamatuar) ilaçlar (örn. selektif COX-2 inhibitörleri, asetilsalisilikasit (>3 g/gün) ve selektif olmayan NSAİ ilaçlar) ile birlikte kullanılması antihipertansif etkide azalmaya neden olabilir, bu nedenle dikkatli kullanılmalıdır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "AYRA kullanımı sırasında alkol kullanan bazı kişilerde baygınlık veya baş dönmesi görülebilir. Bu nedenle AYRA kullanılırken alkol kullanılması önerilmez."
+  }
+ }
+}

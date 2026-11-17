@@ -1,0 +1,183 @@
+{
+ "active_ingredient": "sefuroksim",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 750
+  },
+  {
+   "lower": 10,
+   "upper": 21,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 21,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 6000,
+ "indication": [
+  "Alt solunum yolu enfeksiyonları",
+  "Üst solunum yolu enfeksiyonları",
+  "İdrar yolu enfeksiyonları",
+  "Deri ve yumuşak doku enfeksiyonları",
+  "Septisemi",
+  "Menenjit",
+  "Gonore",
+  "Kemik ve eklem enfeksiyonları",
+  "Profilaksi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefalosporin antibiyotikleri",
+  "beta-laktam antibakteriyel ajanlar",
+  "penisilin",
+  "monobaktamlar",
+  "karbapenemler"
+ ],
+ "interactions": [
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "aminoglikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "güçlü diüretik",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "potansiyel nefrotoksik preparasyonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kombine oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "oral antikoagülan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Belirgin yetersizliği olan erişkinlerde (kreatinin klerens 10 ila 20 mL/dak.) günde 2 kez 750 mg tavsiye edilir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Şiddetli yetmezlikte (kreatinin klerensi <10 mL /dak.) günde bir kez 750 mg yeterlidir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Belirgin yetersizliği olan erişkinlerde (kreatinin klerens 10 ila 20 mL/dak.) günde 2 kez 750 mg tavsiye edilir."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Fakat kreatinin klerensi 20 mL/dak. veya altına düşünceye kadar, standart dozu (750 mg-1,5 g 3x1) düşürmek gerekli değildir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "IM ya da IV enjeksiyonlar eğer gerekirse günlük 3 ila 6 g total doz verilerek 6 saatlik aralarda yapılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "TUGENS belirli mikroorganizmaların duyarlı suşlarının sebep olduğu aşağıdaki enfeksiyonların tedavisinde endikedir; 1. Alt solunum yolu enfeksiyonları:"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Sefalosporin antibiyotiklerine veya ürünün herhangi bir bileşenine karşı aşırı duyarlılığı bilinen hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Herhangi bir çeşit beta-laktam antibakteriyel ajanlara (penisilin, monobaktamlar ve karbapenemler) karşı şiddetli hipersensitivite (örn. anaflaktik şok) geçmişi olan durumlarda kontrendikedir."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Herhangi bir çeşit beta-laktam antibakteriyel ajanlara (penisilin, monobaktamlar ve karbapenemler) karşı şiddetli hipersensitivite (örn. anaflaktik şok) geçmişi olan durumlarda kontrendikedir."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Herhangi bir çeşit beta-laktam antibakteriyel ajanlara (penisilin, monobaktamlar ve karbapenemler) karşı şiddetli hipersensitivite (örn. anaflaktik şok) geçmişi olan durumlarda kontrendikedir."
+  },
+  "hypersensitivity[4]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Herhangi bir çeşit beta-laktam antibakteriyel ajanlara (penisilin, monobaktamlar ve karbapenemler) karşı şiddetli hipersensitivite (örn. anaflaktik şok) geçmişi olan durumlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Yüksek dozda sefalosporinlerle eş zamanlı olarak furosemid veya aminoglikozitler gibi güçlü diüretik tedavisi gören hastalarda böbrek yetmezliği bildirildiğinden dolayı, bu kombinasyonun kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Yüksek dozda sefalosporinlerle eş zamanlı olarak furosemid veya aminoglikozitler gibi güçlü diüretik tedavisi gören hastalarda böbrek yetmezliği bildirildiğinden dolayı, bu kombinasyonun kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Yüksek dozda sefalosporinlerle eş zamanlı olarak furosemid veya aminoglikozitler gibi güçlü diüretik tedavisi gören hastalarda böbrek yetmezliği bildirildiğinden dolayı, bu kombinasyonun kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Yüksek dozda sefalosporinlerle eş zamanlı olarak furosemid gibi güçlü diüretiklerin veya aminoglikositler gibi potansiyel nefrotoksik preparasyonlarla tedavi gören hastalarda böbrek yetmezliği bildirildiğinden dolayı, bu kombinasyonun kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer antibiyotikler ile de olduğu gibi, sefuroksim bağırsak florasını etkileyerek östrojen emiliminin ve kombine oral kontraseptiflerin etkilerinin azalmasına neden olabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Eşzamanlı probenesid kullanımı önerilmemektedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Eşzamanlı oral antikoagülan kullanımı artmış Uluslararası Normalleştirilmiş Oran (INR)’ye yol açabilir."
+  }
+ }
+}

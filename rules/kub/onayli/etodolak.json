@@ -1,0 +1,307 @@
+{
+ "active_ingredient": "etodolak",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 1200,
+ "indication": [
+  "Osteoartrit",
+  "romatoid artrit",
+  "ankilozan spondilit",
+  "akut gut artriti",
+  "akut kas iskelet sistemi ağrıları",
+  "postoperatif ağrı",
+  "dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "etodolak",
+  "aspirin",
+  "non steroidal antiinflamatuvar ilaçlar"
+ ],
+ "interactions": [
+  {
+   "partner": "anjiyotensin dönüştürücü enzim (ADE)-inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "NSAİ ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "siklooksijenaz-2 seçici inhibitörü",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tiazidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kıvrım diretiği",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kardiyak glikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fenilbutazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "anti-koagülan ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "seçici serotonin gerialım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "mifepriston",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kinolon antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  }
+ ],
+ "source": "KÜB §4.4, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Bu sebeple, ilerlemiş böbrek hastalığı bulunan hastalarda LODİNE ile tedavi önerilmez."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Bu sebeple, ilerlemiş böbrek hastalığı bulunan hastalarda LODİNE ile tedavi önerilmez."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Erişkin dozu günde 300 mg-1200 mg arasındadır. Maksimum günlük doz 1200 mg’ı aşmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulguların tedavisi ile akut gut artriti, akut kas iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Gebeliğin son trimestrinde kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "LODİNE, etodolak'a veya tabletin içerdiği bir maddeye karşı aşırı duyarlı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "LODİNE, olası çapraz reaksiyonlarından dolayı aspirin, ya da diğer non steroidal antiinflamatuvar ilaçlar ile tedavi sırasında alerjik reaksiyonlar gelişen hastalarda ya da akut astım, rinit, ürtiker geçmişi olan hastalarda kullanılmamalıdır."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "LODİNE, olası çapraz reaksiyonlarından dolayı aspirin, ya da diğer non steroidal antiinflamatuvar ilaçlar ile tedavi sırasında alerjik reaksiyonlar gelişen hastalarda ya da akut astım, rinit, ürtiker geçmişi olan hastalarda kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Anjiyotensin Dönüştürücü Enzim (ADE)-inhibitörleri: Çalışmalarda NSAİ ilaçların ADE- inhibitörlerinin antihipertansif etkilerini azaltabileceği gösterilmiştir. NSAİ ilaçlar ile ADE- inhibitörlerinin eşzamanlı verildiği hastalarda bu etkileşim göz önünde tutulmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Yine de, diğer NSAİ ilaçlar ile olduğu gibi, etodolak ile aspirinin eşzamanlı uygulanması, yan etkilerdeki artış potansiyeli nedeniyle, genelde önerilmemektedir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Siklooksijenaz-2 seçici inhibitörü dahil diğer analjezikler: İki veya daha fazla NSAİ ilacın (aspirin dahil) eş zamanlı kullanımından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Siklooksijenaz-2 seçici inhibitörü dahil diğer analjezikler: İki veya daha fazla NSAİ ilacın (aspirin dahil) eş zamanlı kullanımından kaçınılmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Furosemid: Klinik çalışmalarda ve pazarlama sonrası gözlemlerde etodolak'ın bazı hastalarda furosemid ve tiazidlerin natriüretik etkilerini azaltabileceği görülmüştür."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Furosemid: Klinik çalışmalarda ve pazarlama sonrası gözlemlerde etodolak'ın bazı hastalarda furosemid ve tiazidlerin natriüretik etkilerini azaltabileceği görülmüştür."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Tiyazid ya da kıvrım diretiği kullanan hastalar NSAİ ilaçlar aldığı"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, NSAİ ilaçlar ile lityum eşzamanlı uygulanınca bireyler lityum toksisitesi belirtileri için dikkatle izlenmelidir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "NSAİ ilaçların metotreksat ile eşzamanlı kullanımında dikkatli olmak gerekir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Varfarin: Varfarin ile NSAİ ilaçların gastrointestinal kanama üzerindeki etkileri sinerjiktir; şöyle ki, bu her iki ilacı birlikte kullananlarda ciddi gastrointestinal kanama riski, her iki ilacı ayrı ayrı kullananlara oranla daha yüksektir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Kardiyak glikozitler: NSAİ ilaçlar kalp yetmezliğini şiddetlendirebilir, GFR 'yi azaltabilir ve plazma glikozid seviyelerini yükseltebilirler."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklosporinler: Siklosporin ile ilişkili nefrotoksisite artabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Fenilbutazon ve probenesid: Fenilbutazon ve probenesid etodolak’ın yan etki riskini arttırabilirler."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Fenilbutazon ve probenesid: Fenilbutazon ve probenesid etodolak’ın yan etki riskini arttırabilirler."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anti-koagülan ajanlar (örn., varfarin, heparin) ve seçici serotonin gerialım inhibitörleri (SSRI'ler) (örn. fluoksetin): Gastrointestinal kanama riskini artırabilirler."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anti-koagülan ajanlar (örn., varfarin, heparin) ve seçici serotonin gerialım inhibitörleri (SSRI'ler) (örn. fluoksetin): Gastrointestinal kanama riskini artırabilirler."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anti-koagülan ajanlar (örn., varfarin, heparin) ve seçici serotonin gerialım inhibitörleri (SSRI'ler) (örn. fluoksetin): Gastrointestinal kanama riskini artırabilirler."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anti-koagülan ajanlar (örn., varfarin, heparin) ve seçici serotonin gerialım inhibitörleri (SSRI'ler) (örn. fluoksetin): Gastrointestinal kanama riskini artırabilirler."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kortikosteroidler: Gastrointestinal kanama riskini artırabilirler."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Takrolimus: NSAİ ilaçlar takrolimusla kullanıldığında muhtemelen nefrotoksisite riskini artırır."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Zidovudin: NSAİ ilaçlar zidovudinle birlikte kullanıldığında hematolojik toksisite riskini artırır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Mifepriston: NSAİ ilaçlar, mifepriston kullanıldıktan 8-12 gün sonrasına kadar etkinliği azalabileceğinden kullanılmamalıdır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu nedenle NSAİ ilaçlar ve kinolon antibiyotikleri birlikte kullananlarda konvülsiyon riski artmıştır."
+  }
+ }
+}

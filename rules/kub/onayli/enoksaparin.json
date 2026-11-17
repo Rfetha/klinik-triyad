@@ -1,0 +1,300 @@
+{
+ "active_ingredient": "enoksaparin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 15,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 15,
+   "upper": 31,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 31,
+   "upper": 51,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 51,
+   "upper": 81,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "orta ve yüksek riskli cerrahi uygulanan hastalarda venöz tromboemboli profilaksisi",
+  "akut medikal hastalıkları olan ve mobilitesi azalmış hastalarda venöz tromboemboli profilaksisi",
+  "Hemodiyaliz sırasında ekstrakorporeal dolaşımda tromboz oluşumunun önlenmesi",
+  "Derin ven trombozu ve trombolitik tedavi veya cerrahi gerektirme ihtimali olan pulmoner emboli hariç, pulmoner emboli tedavisi",
+  "kararsız angina ve non ST-segment yükselmeli miyokard infarktüsü (NSTEMI)",
+  "akut ST-segment yükselmeli miyokard infarktüsü (STEMI)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "enoksaparin sodyum",
+  "heparin",
+  "düşük molekül ağırlıklı heparinler",
+  "heparin türevleri"
+ ],
+ "interactions": [
+  {
+   "partner": "Hemostazı etkileyen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "Sistemik salisilatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ketorolak",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "NSAİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "trombolitikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "alteplaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "reteplaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "strepotkinaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "tenekteplaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ürokinaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "trombosit agregasyon inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "klopidogrel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "tiklopidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "glikoprotein IIb/IIIa inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "Dekstran 40",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "Sistemik glukokortikoidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "Potasyum düzeylerini arttıran ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  }
+ ],
+ "source": "KÜB §4.2, s.7",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 7,
+   "quote": "Hemodiyaliz sırasında ekstrakorporeal dolaşımda trombüs oluşumunu önlemek dışında bu popülasyonda kullanıma dair veri bulunmadığından son evre renal hastalığı (kreatinin klirensi <15 mL/dk.) olan kişilerde enoksaparin sodyum önerilmez."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 14,
+   "quote": "Enoksaparin sodyum gebelikte yalnızca hekimin açıkça gerekli gördüğü durumlarda kullanılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "VENAPERTA yetişkinlerde aşağıdaki durumların tedavisinde endikedir: • Özellikle ortopedik cerrahi veya kanser cerrahisi dahil genel cerrahi geçirenler olmak üzere, orta ve yüksek riskli cerrahi uygulanan hastalarda venöz tromboemboli profilaksisinde (venlerde pıhtı oluşumunun önlenmesi) • Venöz tromboemboli riski yüksek akut kalp yetmezliği, solunum yetmezliği, ciddi enfeksiyonlar ve romatizmal hastalıkları içeren akut medikal hastalıkları olan ve mobilitesi azalmış hastalarda venöz tromboemboli profilaksisinde • Hemodiyaliz sırasında ekstrakorporeal dolaşımda tromboz oluşumunun önlenmesinde • Derin ven trombozu ve trombolitik tedavi veya cerrahi gerektirme ihtimali olan pulmoner emboli hariç, pulmoner emboli tedavisinde • Akut koroner sendrom: − Oral asetilsalisilik asit ile kombinasyon halinde, kararsız angina ve non ST-segment yükselmeli miyokard infarktüsü (NSTEMI) tedavisinde. − Medikal olarak tedavi edilen ya da daha sonra Perkütan Koroner Girişim uygulanan hastalar da dahil olmak üzere, akut ST-segment yükselmeli miyokard infarktüsünün (STEMI) tedavisi."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 7,
+   "quote": "Hemodiyaliz sırasında ekstrakorporeal dolaşımda trombüs oluşumunu önlemek dışında bu popülasyonda kullanıma dair veri bulunmadığından son evre renal hastalığı (kreatinin klirensi <15 mL/dk.) olan kişilerde enoksaparin sodyum önerilmez."
+  },
+  "bands[1]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Ağır böbrek yetmezliği (kreatinin klirensi 15- 30 mL/dk) olan hastalarda enoksaparin sodyuma maruz kalma anlamlı ölçüde arttığından, terapötik ve profilaktik dozaj sınırları için bir dozaj ayarlanması önerilmektedir."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 8,
+   "quote": "Orta dereceli böbrek yetmezliği (kreatinin klirensi 30-50 mL/dk) ve hafif böbrek yetmezliği (kreatinin klirensi 50-80 mL/dk) olan hastalarda herhangi bir doz ayarlaması önerilmemekle birlikte, dikkatli klinik izlemenin yapılması tavsiye edilmektedir."
+  },
+  "bands[3]": {
+   "section": "4.2",
+   "page": 8,
+   "quote": "Orta dereceli böbrek yetmezliği (kreatinin klirensi 30-50 mL/dk) ve hafif böbrek yetmezliği (kreatinin klirensi 50-80 mL/dk) olan hastalarda herhangi bir doz ayarlaması önerilmemekle birlikte, dikkatli klinik izlemenin yapılması tavsiye edilmektedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 8,
+   "quote": "Enoksaparin sodyum, heparin ya da diğer düşük molekül ağırlıklı heparinler (DMAH) dahil olmak üzere heparin türevlerine ya da Bölüm 6.1’de belirtilen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 8,
+   "quote": "Enoksaparin sodyum, heparin ya da diğer düşük molekül ağırlıklı heparinler (DMAH) dahil olmak üzere heparin türevlerine ya da Bölüm 6.1’de belirtilen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 8,
+   "quote": "Enoksaparin sodyum, heparin ya da diğer düşük molekül ağırlıklı heparinler (DMAH) dahil olmak üzere heparin türevlerine ya da Bölüm 6.1’de belirtilen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 8,
+   "quote": "Enoksaparin sodyum, heparin ya da diğer düşük molekül ağırlıklı heparinler (DMAH) dahil olmak üzere heparin türevlerine ya da Bölüm 6.1’de belirtilen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Eşzamanlı kullanım önerilmez: - Hemostazı etkileyen ilaçlar (bkz. Bölüm 4.4)"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Sistemik salisilatlar, asetilsalisilik asit (anti-inflamatuvar dozlarda) ve ketorolak dahil NSAİ’ler"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Sistemik salisilatlar, asetilsalisilik asit (anti-inflamatuvar dozlarda) ve ketorolak dahil NSAİ’ler"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Sistemik salisilatlar, asetilsalisilik asit (anti-inflamatuvar dozlarda) ve ketorolak dahil NSAİ’ler"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Sistemik salisilatlar, asetilsalisilik asit (anti-inflamatuvar dozlarda) ve ketorolak dahil NSAİ’ler"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Diğer trombolitikler (örn. alteplaz, reteplaz, strepotkinaz, tenekteplaz, ürokinaz) ve antikoagulanlar (bkz. Bölüm 4.2)"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Diğer trombolitikler (örn. alteplaz, reteplaz, strepotkinaz, tenekteplaz, ürokinaz) ve antikoagulanlar (bkz. Bölüm 4.2)"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Diğer trombolitikler (örn. alteplaz, reteplaz, strepotkinaz, tenekteplaz, ürokinaz) ve antikoagulanlar (bkz. Bölüm 4.2)"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Diğer trombolitikler (örn. alteplaz, reteplaz, strepotkinaz, tenekteplaz, ürokinaz) ve antikoagulanlar (bkz. Bölüm 4.2)"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Diğer trombolitikler (örn. alteplaz, reteplaz, strepotkinaz, tenekteplaz, ürokinaz) ve antikoagulanlar (bkz. Bölüm 4.2)"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Diğer trombolitikler (örn. alteplaz, reteplaz, strepotkinaz, tenekteplaz, ürokinaz) ve antikoagulanlar (bkz. Bölüm 4.2)"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Diğer trombolitikler (örn. alteplaz, reteplaz, strepotkinaz, tenekteplaz, ürokinaz) ve antikoagulanlar (bkz. Bölüm 4.2)"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Anti-agregan dozlarda (kardiyak koruma) kullanılan asetilsalik asit dahil trombosit agregasyon inhibitörleri, klopidogrel, tiklopidin ve akut koroner sendromda endike olan glikoprotein IIb/IIIa inhibitörleri ile birlikte kullanım sırasında kanama riskinden ötürü dikkatli olunmalıdır"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Anti-agregan dozlarda (kardiyak koruma) kullanılan asetilsalik asit dahil trombosit agregasyon inhibitörleri, klopidogrel, tiklopidin ve akut koroner sendromda endike olan glikoprotein IIb/IIIa inhibitörleri ile birlikte kullanım sırasında kanama riskinden ötürü dikkatli olunmalıdır"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Anti-agregan dozlarda (kardiyak koruma) kullanılan asetilsalik asit dahil trombosit agregasyon inhibitörleri, klopidogrel, tiklopidin ve akut koroner sendromda endike olan glikoprotein IIb/IIIa inhibitörleri ile birlikte kullanım sırasında kanama riskinden ötürü dikkatli olunmalıdır"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Anti-agregan dozlarda (kardiyak koruma) kullanılan asetilsalik asit dahil trombosit agregasyon inhibitörleri, klopidogrel, tiklopidin ve akut koroner sendromda endike olan glikoprotein IIb/IIIa inhibitörleri ile birlikte kullanım sırasında kanama riskinden ötürü dikkatli olunmalıdır"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Aşağıdaki ilaçlarla enoksaparin sodyum kullanımı sırasında dikkatli olunmalıdır: - Hemostazı etkileyen diğer ilaçlar: - Anti-agregan dozlarda (kardiyak koruma) kullanılan asetilsalik asit dahil trombosit agregasyon inhibitörleri, klopidogrel, tiklopidin ve akut koroner sendromda endike olan glikoprotein IIb/IIIa inhibitörleri ile birlikte kullanım sırasında kanama riskinden ötürü dikkatli olunmalıdır - Dekstran 40"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Dekstran 40 - Sistemik glukokortikoidler"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Potasyum düzeylerini arttıran ilaçlar: Serum potasyum düzeylerini arttıran tıbbi ürünlerle birlikte enoksaparin sodyum kullanımı sırasında hastaların dikkatli klinik ve laboratuvar takibi altında olması gerekir."
+  }
+ }
+}

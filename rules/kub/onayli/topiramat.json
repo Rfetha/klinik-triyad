@@ -1,0 +1,317 @@
+{
+ "active_ingredient": "topiramat",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 71,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 1000,
+ "indication": [
+  "ikincil jeneralize nöbetlerin eşlik ettiği veya etmediği parsiyel nöbetler ve primer jeneralize tonik-klonik nöbetler (monoterapi)",
+  "parsiyel başlangıçlı nöbetler ya da primer jeneralize tonik-klonik nöbetler (adjuvan tedavi)",
+  "Lennox Gastaut sendromuna bağlı nöbetler (adjuvan tedavi)",
+  "migren profilaksisi (yetişkinlerde)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "valproik asit",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "diazepam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "imipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "moklobemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "proguanil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "omeprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "MSS'yi deprese eden başka ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "sistemik hormonal kontraseptif ürünleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "EE",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "risperidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "hidroklorotiazid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "metformin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "pioglitazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "glibenklamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "nefrolitiyazise predispoze edici diğer ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "amitriptilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "flunarizin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [
+  "§4.6 s.14 'TOPİMOL gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) ve §4.3 s.5 / §4.6 s.16 epilepside 'uygun bir alternatif tedavi olmadığı sürece gebelikte kontrendikedir' (koşullu) ile §4.6 s.16 migren profilaksisinde 'Topiramat hamilelerde kontrendikedir' (koşulsuz): en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek bozukluğu olan hastalarda (kreatinin klirensi ≤ 70 mL/dak) topiramatın plazma ve renal klirensi azaldığından ilaç verilirken dikkatli olunmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek bozukluğu olan hastalarda (kreatinin klirensi ≤ 70 mL/dak) topiramatın plazma ve renal klirensi azaldığından ilaç verilirken dikkatli olunmalıdır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Günlük maksimum doz 1.000 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "TOPİMOL, yetişkin, adolesan ve 6 yaş üzeri çocuklarda ikincil jeneralize nöbetlerin eşlik ettiği veya etmediği parsiyel nöbetlerin ve primer jeneralize tonik-klonik nöbetlerin tedavisinde monoterapi olarak endikedir. TOPİMOL, ikincil jeneralize nöbetlerle birlikte veya bu nöbetler olmadan parsiyel başlangıçlı nöbetleri ya da primer jeneralize tonik-klonik nöbetleri olan erişkinler, adolesan ve çocuklarda (2 yaş ve üzeri) adjuvan tedavi olarak endikedir. TOPİMOL, Lennox Gastaut sendromuna bağlı nöbetlerin tedavisinde de adjuvan tedavi olarak endikedir. TOPİMOL, olası alternatif tedavi seçeneklerinin dikkatli bir şekilde değerlendirilmesinden sonra, migren profilaksisinde yetişkinlerde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 16,
+   "quote": "Migren profilaksi endikasyonu Topiramat hamilelerde kontrendikedir"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Birlikte fenitoin ve karbamazepin kullanılması, plazma TOPİMOL konsantrasyonlarını azaltır. TOPİMOL tedavisine fenitoin ya da karbamazepin eklenmesi ya da çıkarılması, TOPİMOL dozajında ayarlama yapılmasını gerektirebilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Birlikte fenitoin ve karbamazepin kullanılması, plazma TOPİMOL konsantrasyonlarını azaltır. TOPİMOL tedavisine fenitoin ya da karbamazepin eklenmesi ya da çıkarılması, TOPİMOL dozajında ayarlama yapılmasını gerektirebilir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Topiramat, valproik asit ile birlikte kullanıldığında hiperamonyemi daha sık bildirilmiştir"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Topiramat CYP2C19 enzimini inhibe eder ve bu enzim yolu ile metabolize olan diğer maddeler ile (örneğin; diazepam, imipramin, moklobemid, proguanil, omeprazol) etkileşime geçebilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Topiramat CYP2C19 enzimini inhibe eder ve bu enzim yolu ile metabolize olan diğer maddeler ile (örneğin; diazepam, imipramin, moklobemid, proguanil, omeprazol) etkileşime geçebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Topiramat CYP2C19 enzimini inhibe eder ve bu enzim yolu ile metabolize olan diğer maddeler ile (örneğin; diazepam, imipramin, moklobemid, proguanil, omeprazol) etkileşime geçebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Topiramat CYP2C19 enzimini inhibe eder ve bu enzim yolu ile metabolize olan diğer maddeler ile (örneğin; diazepam, imipramin, moklobemid, proguanil, omeprazol) etkileşime geçebilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Topiramat CYP2C19 enzimini inhibe eder ve bu enzim yolu ile metabolize olan diğer maddeler ile (örneğin; diazepam, imipramin, moklobemid, proguanil, omeprazol) etkileşime geçebilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Digoksin alan hastaların tedavisine TOPİMOL eklendiği ya da çıkarıldığı zaman, serum digoksin düzeyleri rutin ve dikkatli bir şekilde izlenmelidir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "TOPİMOL'ün alkol ve MSS'yi deprese eden başka ilaçlarla kullanılmaması önerilmektedir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "TOPİMOL'ün alkol ve MSS'yi deprese eden başka ilaçlarla kullanılmaması önerilmektedir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "TOPİMOL ile birlikte sistemik hormonal kontraseptif ürünleri kullanan hastalarda kontraseptif ilacın etkililiğinin azalması ve ara kanamaların artması ihtimali göz önünde bulundurulmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "tedavi olarak kullanıldığı bir başka çalışmada 200, 400, 800 mg/gün dozlarında topiramat, EE’nin EAA değerlerini belirgin olarak düşürmüştür (sırasıyla %18, %21 ve %30)."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Lityum, topiramat ile birlikte kullanıldığında lityum düzeyi takibi yapılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Mevcut risperidon tedavisine (1-6 mg/gün) topiramat eklendiğinde, advers olaylar topiramat (250-400 mg/gün) başlangıcı öncesine kıyasla daha sık bildirilmiştir (sırasıyla %90 ve %54)."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Hidroklorotiazid (HCTZ): Sağlıklı gönüllülerde yapılan bir ilaç-ilaç etkileşim çalışmasında, tek başına ya da birlikte uygulanan HCTZ (25 mg, 24 saatte 1 kez) ve topiramatın (96 mg, 12 saatte 1 kez) kararlı durum farmakokinetikleri değerlendirilmiştir. Bu çalışma, topiramata HCTZ eklenmesinin, topiramatın Cmaks değerinde %27 ve EAA değerinde %29 oranında artışa neden olduğunu göstermiştir. Bu değişikliğin klinik anlamı bilinmemektedir. Topiramat tedavisine HCTZ eklenmesi, topiramat dozunun ayarlanmasını gerektirebilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "TOPİMOL metformin tedavisi gören hastalara verildiğinde veya bu hastalardan kesildiğinde, hastaların diyabetik durumunun izlenmesi ve kontrol altında tutulması gerekmektedir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "TOPİMOL pioglitazon tedavisine eklendiğinde ya da pioglitazon TOPİMOL tedavisine eklendiğinde, hastaların diyabetik hastalık yönünden yeterli kontrolü için rutin takip konusunda dikkatli olunmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Topiramatın glibenklamid tedavisine eklenmesi veya glibenklamidin topiramat tedavisine eklenmesi durumunda, rutin kontrollerle takipte diyabetik durumun yeterli kontrolü için dikkatli olunmalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "TOPİMOL, nefrolitiyazise predispoze edici diğer ajanlar ile birlikte kullanıldığında, nefrolitiyazis riskini arttırabilir. TOPİMOL kullanımında, bu türlü ajanlardan kaçınılmalıdır;"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu nedenle, eş zamanlı olarak topiramat ve varfarin tedavisi alan hastalarda INR dikkatle izlenmelidir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Amitriptilin ↔ Nortriptilin metabolitinde %20 Cmaks ve EAA artışı"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Haloperidol ↔ İndirgenmiş metabolitinin EAA değerinde %31 artma"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Propranolol ↔ 4-OH propranolol (TPM 50 mg 12 saatte bir) Cmaks değerinde % 17 artış Cmaks’ta % 9 ve % 16 artış EAA’da % 9 ve % 17 artış"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Diltiazem Diltiazemin EAA’sında %25 azalma ve DEA düzeyinde %18 azalma ve DEM ↔ * EAA’da %20 artma"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Flunarizin EAA düzeyinde %16 artış (TPM 50 mg 12 saat ara ile)b"
+  }
+ }
+}

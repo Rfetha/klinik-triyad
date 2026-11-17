@@ -1,0 +1,385 @@
+{
+ "active_ingredient": "sildenafil",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "fonksiyonel sınıfı WHO II-III olan pulmoner arteriyel hipertansiyon",
+  "1 ila 17 yaş arası pediyatrik hastalarda pulmoner arteriyel hipertansiyon"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sildenafil"
+ ],
+ "interactions": [
+  {
+   "partner": "nitrik oksit donörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "amil nitrit",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "nitratlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "guanilat siklaz uyarıcıları",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "riosiguat",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "En güçlü CYP3A4 inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "orta kuvvetli CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "potent CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "bosentan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP3A4 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "pulmoner arteriyel hipertansiyon için kullanılan diğer tedaviler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ambrisentan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "iloprost",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "diğer PDE5 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "alfa adrenerjik reseptör blokörü",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "doksazosin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sakubitril/valsartan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "nikorandil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "K vitamini antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Tedaviye başlarken, ağır böbrek yetmezliği (kreatinin klerensi <30 ml/dak) dahil, böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Tedaviye başlarken, ağır böbrek yetmezliği (kreatinin klerensi <30 ml/dak) dahil, böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "RETOMİN, fonksiyonel sınıfı WHO II-III olan pulmoner arteriyel hipertansiyonun tedavisinde egzersiz kapasitesini iyileştirmede endikedir. Primer pulmoner hipertansiyonda ve bağ dokusu hastalıkları ile ilişkili pulmoner hipertansiyonda etkililiği gösterilmiştir. Pediyatrik popülasyon 1 ila 17 yaş arası pediyatrik hastalarda, pulmoner arteriyel hipertansiyonun tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 9,
+   "quote": "Gebe kadınlarda kullanımı konusunda yeterli veri olmadığından, kesinlikle gerekli olmadıkça"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin maddeye ya da Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Nitratların hipotansif etkileri nedeni ile, nitrik oksit donörleriyle (örn. amil nitrit gibi) ya da başka herhangi bir nitrat formuyla birlikte kullanımı (bk. Bölüm 5.1)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Nitratların hipotansif etkileri nedeni ile, nitrik oksit donörleriyle (örn. amil nitrit gibi) ya da başka herhangi bir nitrat formuyla birlikte kullanımı (bk. Bölüm 5.1)."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Nitratların hipotansif etkileri nedeni ile, nitrik oksit donörleriyle (örn. amil nitrit gibi) ya da başka herhangi bir nitrat formuyla birlikte kullanımı (bk. Bölüm 5.1)."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sildenafil de dahil olmak üzere PDE5 inhibitörlerinin riosiguat gibi guanilat siklaz uyarıcıları ile birlikte kullanılması, semptomatik hipotansiyona yol açma potansiyelinden dolayı kontrendikedir"
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sildenafil de dahil olmak üzere PDE5 inhibitörlerinin riosiguat gibi guanilat siklaz uyarıcıları ile birlikte kullanılması, semptomatik hipotansiyona yol açma potansiyelinden dolayı kontrendikedir"
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "En güçlü CYP3A4 inhibitörleri ile (ketokonazol, itrakonazol, ritonavir gibi) birlikte kullanımı kontrendikedir"
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "En güçlü CYP3A4 inhibitörleri ile (ketokonazol, itrakonazol, ritonavir gibi) birlikte kullanımı kontrendikedir"
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "En güçlü CYP3A4 inhibitörleri ile (ketokonazol, itrakonazol, ritonavir gibi) birlikte kullanımı kontrendikedir"
+  },
+  "interactions[8]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "En güçlü CYP3A4 inhibitörleri ile (ketokonazol, itrakonazol, ritonavir gibi) birlikte kullanımı kontrendikedir"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klaritromisin, telitromisin ve nefazodon gibi CYP3A4 inhibitörlerinin, ritonavir ile orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin) arasında bir etki göstermesi beklenmektedir, maruziyette 7 kat artış varsayılmaktadır. Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klaritromisin, telitromisin ve nefazodon gibi CYP3A4 inhibitörlerinin, ritonavir ile orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin) arasında bir etki göstermesi beklenmektedir, maruziyette 7 kat artış varsayılmaktadır. Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klaritromisin, telitromisin ve nefazodon gibi CYP3A4 inhibitörlerinin, ritonavir ile orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin) arasında bir etki göstermesi beklenmektedir, maruziyette 7 kat artış varsayılmaktadır. Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klaritromisin, telitromisin ve nefazodon gibi CYP3A4 inhibitörlerinin, ritonavir ile orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin) arasında bir etki göstermesi beklenmektedir, maruziyette 7 kat artış varsayılmaktadır. Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klaritromisin, telitromisin ve nefazodon gibi CYP3A4 inhibitörlerinin, ritonavir ile orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin) arasında bir etki göstermesi beklenmektedir, maruziyette 7 kat artış varsayılmaktadır. Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klaritromisin, telitromisin ve nefazodon gibi CYP3A4 inhibitörlerinin, ritonavir ile orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin) arasında bir etki göstermesi beklenmektedir, maruziyette 7 kat artış varsayılmaktadır. Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klaritromisin, telitromisin ve nefazodon gibi CYP3A4 inhibitörlerinin, ritonavir ile orta kuvvetli CYP3A4 inhibitörleri (örn. Sakinavir/eritromisin) arasında bir etki göstermesi beklenmektedir, maruziyette 7 kat artış varsayılmaktadır. Bu nedenle CYP3A4 inhibitörlerinin kullanımında doz ayarlaması tavsiye edilir"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, fenitoin, fenobarbital, St. John’s Wort (sarı kantaron), rifampisin gibi potent CYP3A4 indükleyicileri ile sildenafili eş zamanlı olarak kullanan hastalarda sildenafilin etkililiği yakından takip edilmelidir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, fenitoin, fenobarbital, St. John’s Wort (sarı kantaron), rifampisin gibi potent CYP3A4 indükleyicileri ile sildenafili eş zamanlı olarak kullanan hastalarda sildenafilin etkililiği yakından takip edilmelidir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, fenitoin, fenobarbital, St. John’s Wort (sarı kantaron), rifampisin gibi potent CYP3A4 indükleyicileri ile sildenafili eş zamanlı olarak kullanan hastalarda sildenafilin etkililiği yakından takip edilmelidir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, fenitoin, fenobarbital, St. John’s Wort (sarı kantaron), rifampisin gibi potent CYP3A4 indükleyicileri ile sildenafili eş zamanlı olarak kullanan hastalarda sildenafilin etkililiği yakından takip edilmelidir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, fenitoin, fenobarbital, St. John’s Wort (sarı kantaron), rifampisin gibi potent CYP3A4 indükleyicileri ile sildenafili eş zamanlı olarak kullanan hastalarda sildenafilin etkililiği yakından takip edilmelidir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Pulmoner arteriyel hipertansiyon hastalarında, CYP3A4 indükleyicilerinin sildenafilin farmakokinetiğine önemli ölçüde etkisi olduğu görülmüş ve bu durum CYP3A4 indükleyicisi olan bosentan ile yapılan in vivo etkileşim çalışmasında doğrulanmıştır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Sağlıklı gönüllülerde 6 gün boyunca günde 2 kez 125 mg bosentan (orta kuvvette CYP3A4, CYP2C9 ve muhtemel CYP2C19 indükleyici) ile günde 3 kez 80 mg sildenafilin (kararlı durumda) eş zamanlı kullanımı sildenafil eğri altı alan (EAA) değerinde %63 azalmaya sebep olmuştur."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "sildenafil, CYP3A4 substratlarıyla ve CYP3A4 substratları ile beta blokörlerin kombinasyonuyla birlikte kullanıldığında sildenafilin klerensinde azalma ve/veya oral biyoyararlanımında artış görülmüştür."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Pulmoner arteriyel hipertansiyon için kullanılan diğer tedavilerle (örn. ambrisentan, iloprost) birlikte sildenafil uygulanmasının etkililik ve güvenliliği kontrollü klinik çalışmalarda değerlendirilmemiştir. Bu nedenle, birlikte uygulama durumunda dikkat edilmesi gerekir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Pulmoner arteriyel hipertansiyon için kullanılan diğer tedavilerle (örn. ambrisentan, iloprost) birlikte sildenafil uygulanmasının etkililik ve güvenliliği kontrollü klinik çalışmalarda değerlendirilmemiştir. Bu nedenle, birlikte uygulama durumunda dikkat edilmesi gerekir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Pulmoner arteriyel hipertansiyon için kullanılan diğer tedavilerle (örn. ambrisentan, iloprost) birlikte sildenafil uygulanmasının etkililik ve güvenliliği kontrollü klinik çalışmalarda değerlendirilmemiştir. Bu nedenle, birlikte uygulama durumunda dikkat edilmesi gerekir."
+  },
+  "interactions[27]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "PAH hastalarında sildenafilin, diğer PDE5 inhibitörleri ile birlikte kullanımında etkililiği ve güvenliliği çalışılmamıştır ve birlikte kullanım önerilmemektedir"
+  },
+  "interactions[28]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Alfa adrenerjik reseptör blokörü tedavisi uygulanan hastalarda eşzamanlı sildenafil kullanımı, duyarlı kişilerde semptomatik hipotansiyona neden olabileceğinden dikkatli olunması önerilir"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Doksazosin tedavisi ile stabilize edilen hastalara eşzamanlı olarak sildenafil ve doksazosin uygulandığında, nadir de olsa, semptomatik"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bu nedenle sakubitril/valsartan ile tedavi edilen hastalarda sildenafil başlanırken dikkatli olunmalıdır."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nikorandil, bir potasyum kanal aktivatörü ve nitratın hibrididir. Nitrat bileşeninden ötürü, sildenafil ile ciddi etkileşime girme potansiyeline sahiptir"
+  },
+  "interactions[32]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "K vitamini antagonistleri Özellikle bağ dokusu hastalığına bağlı olarak gelişen arteriyel hipertansiyonu olan ve K vitamini antagonisti kullanmakta olan hastalarda sildenafile başlandığında, kanama riskinin artması söz konusu olabilir."
+  }
+ }
+}

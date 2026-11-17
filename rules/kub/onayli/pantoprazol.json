@@ -1,0 +1,221 @@
+{
+ "active_ingredient": "pantoprazol",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 40,
+ "indication": [
+  "gastroözofajial reflü birlikteliği ile oluşan erozif özofajitin kısa süreli tedavisi",
+  "reflü özofajitin idame tedavisi ve nüksünün önlenmesi",
+  "hafif reflü hastalığı ve hastalığa bağlı semptomlar",
+  "sürekli NSAİİ tedavisi gören ve duodenal ülser varlığı endoskopik olarak kanıtlanan hastalar"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "pantoprazol",
+  "dallanmış benzimidazoller"
+ ],
+ "interactions": [
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "pH’ya bağımlı emilim farmakokinetiğine sahip tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "bazı anti-fungaller",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "erlotinib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Kumarin antikoagülanları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenprokumon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP2C19 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "enzim indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "5 yaşın üzerindeki çocuklarda ve erişkinlerde: • Gastroözofajial reflü birlikteliği ile oluşan erozif özofajitin kısa süreli (en fazla 8 haftaya kadar) tedavisinde ve semptomlarının iyileştirilmesinde, • Reflü özofajitin idame tedavisinde ve nüksünün önlenmesinde endikedir. Erişkinlerde: • Hafif reflü hastalığı ve hastalığa bağlı semptomların tedavisinde, • Sürekli nonsteroidal antiinflamatuvar ilaç (NSAİİ) tedavisi gören ve duodenal ülser varlığı endoskopik olarak kanıtlanan hastalarda endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "Bir önlem olarak gebelik sırasında PROTİNUM® kullanımından kaçınılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "PROTİNUM®, bileşimindeki etkin maddeye, dallanmış benzimidazollere veya Bölüm 6.1’de listelenmiş olan yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı bilinen hastalarda kullanılmamalıdır."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "PROTİNUM®, bileşimindeki etkin maddeye, dallanmış benzimidazollere veya Bölüm 6.1’de listelenmiş olan yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı bilinen hastalarda kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pantoprazolün, atazanavir gibi emilimi asidik intragastrik pH’ya bağımlı olan HIV proteaz inhibitörleri ile birlikte kullanımı, biyoyararlanımlarındaki anlamlı azalmadan ötürü tavsiye edilmemektedir (bkz Bölüm 4.4). HIV proteaz inhibitörlerinin bir proton pompası inhibitörü ile kombinasyonundan kaçınılamazsa, yakın klinik takip (örn., virüs yükü) önerilir. Günde 20 mg’lık pantoprazol dozu aşılmamalıdır. HIV proteaz inhibitörlerinin dozajının ayarlanması gerekebilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pantoprazolün, atazanavir gibi emilimi asidik intragastrik pH’ya bağımlı olan HIV proteaz inhibitörleri ile birlikte kullanımı, biyoyararlanımlarındaki anlamlı azalmadan ötürü tavsiye edilmemektedir (bkz Bölüm 4.4). HIV proteaz inhibitörlerinin bir proton pompası inhibitörü ile kombinasyonundan kaçınılamazsa, yakın klinik takip (örn., virüs yükü) önerilir. Günde 20 mg’lık pantoprazol dozu aşılmamalıdır. HIV proteaz inhibitörlerinin dozajının ayarlanması gerekebilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "pH’ya bağımlı emilim farmakokinetiğine sahip tıbbi ürünler Şiddetli ve uzun süren gastrik asit sekresyonu inhibisyonu nedeniyle pantoprazol, gastrik pH’nın oral yararlanımında önemli bir belirleyici olduğunda, örneğin ketokonazol, itrakonazol, posakonazol gibi bazı anti-fungaller ve erlotinib gibi diğer ilaçların emilimini etkileyebilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "pH’ya bağımlı emilim farmakokinetiğine sahip tıbbi ürünler Şiddetli ve uzun süren gastrik asit sekresyonu inhibisyonu nedeniyle pantoprazol, gastrik pH’nın oral yararlanımında önemli bir belirleyici olduğunda, örneğin ketokonazol, itrakonazol, posakonazol gibi bazı anti-fungaller ve erlotinib gibi diğer ilaçların emilimini etkileyebilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "pH’ya bağımlı emilim farmakokinetiğine sahip tıbbi ürünler Şiddetli ve uzun süren gastrik asit sekresyonu inhibisyonu nedeniyle pantoprazol, gastrik pH’nın oral yararlanımında önemli bir belirleyici olduğunda, örneğin ketokonazol, itrakonazol, posakonazol gibi bazı anti-fungaller ve erlotinib gibi diğer ilaçların emilimini etkileyebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "pH’ya bağımlı emilim farmakokinetiğine sahip tıbbi ürünler Şiddetli ve uzun süren gastrik asit sekresyonu inhibisyonu nedeniyle pantoprazol, gastrik pH’nın oral yararlanımında önemli bir belirleyici olduğunda, örneğin ketokonazol, itrakonazol, posakonazol gibi bazı anti-fungaller ve erlotinib gibi diğer ilaçların emilimini etkileyebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "pH’ya bağımlı emilim farmakokinetiğine sahip tıbbi ürünler Şiddetli ve uzun süren gastrik asit sekresyonu inhibisyonu nedeniyle pantoprazol, gastrik pH’nın oral yararlanımında önemli bir belirleyici olduğunda, örneğin ketokonazol, itrakonazol, posakonazol gibi bazı anti-fungaller ve erlotinib gibi diğer ilaçların emilimini etkileyebilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "pH’ya bağımlı emilim farmakokinetiğine sahip tıbbi ürünler Şiddetli ve uzun süren gastrik asit sekresyonu inhibisyonu nedeniyle pantoprazol, gastrik pH’nın oral yararlanımında önemli bir belirleyici olduğunda, örneğin ketokonazol, itrakonazol, posakonazol gibi bazı anti-fungaller ve erlotinib gibi diğer ilaçların emilimini etkileyebilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kumarin antikoagülanları (fenprokumon veya varfarin): Klinik farmakokinetik çalışmalarda pantoprazolün fenprokumon veya varfarin ile eşzamanlı olarak uygulanması sırasında etkileşim görülmemiştir. Ancak pazarlama sonrası dönemde PPİ’leri fenprokumon veya varfarin ile eş zamanlı alan hastalar arasında çok az sayıda izole vakalarda Uluslararası Normalizasyon Oranı (INR) değişiklikleri rapor edilmiştir. INR ve protrombin zamanındaki artışlar anormal kanamaya ve hatta ölüme yol açabilir. Pantoprazol ve varfarin veya fenprokumon ile tedavi edilen hastaların INR ve protrombin zamanında artış açısından izlenmeleri gerekmektedir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kumarin antikoagülanları (fenprokumon veya varfarin): Klinik farmakokinetik çalışmalarda pantoprazolün fenprokumon veya varfarin ile eşzamanlı olarak uygulanması sırasında etkileşim görülmemiştir. Ancak pazarlama sonrası dönemde PPİ’leri fenprokumon veya varfarin ile eş zamanlı alan hastalar arasında çok az sayıda izole vakalarda Uluslararası Normalizasyon Oranı (INR) değişiklikleri rapor edilmiştir. INR ve protrombin zamanındaki artışlar anormal kanamaya ve hatta ölüme yol açabilir. Pantoprazol ve varfarin veya fenprokumon ile tedavi edilen hastaların INR ve protrombin zamanında artış açısından izlenmeleri gerekmektedir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kumarin antikoagülanları (fenprokumon veya varfarin): Klinik farmakokinetik çalışmalarda pantoprazolün fenprokumon veya varfarin ile eşzamanlı olarak uygulanması sırasında etkileşim görülmemiştir. Ancak pazarlama sonrası dönemde PPİ’leri fenprokumon veya varfarin ile eş zamanlı alan hastalar arasında çok az sayıda izole vakalarda Uluslararası Normalizasyon Oranı (INR) değişiklikleri rapor edilmiştir. INR ve protrombin zamanındaki artışlar anormal kanamaya ve hatta ölüme yol açabilir. Pantoprazol ve varfarin veya fenprokumon ile tedavi edilen hastaların INR ve protrombin zamanında artış açısından izlenmeleri gerekmektedir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, örneğin kanser ve psöriazis hastalığı için yüksek doz metotreksat kullanılırken, pantoprazol kullanımının geçici olarak durdurulmasının değerlendirilmesi gerekebilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Fluvoksamin gibi CYP2C19 inhibitörleri ile tedavi edilen hastalarda ya da hepatik bozukluğu olanlarda uzun süre yüksek dozlarda pantoprazol kullanımında pantoprazol dozunun azaltılması düşünülebilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Fluvoksamin gibi CYP2C19 inhibitörleri ile tedavi edilen hastalarda ya da hepatik bozukluğu olanlarda uzun süre yüksek dozlarda pantoprazol kullanımında pantoprazol dozunun azaltılması düşünülebilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin ve sarı kantaron (Hypericum perforatum) gibi CYP2C19 ve CYP3A4’ü etkileyen enzim indükleyicileri bu enzim sistemleri ile metabolize edilen proton pompası inhibitörlerin plazma konsantrasyonlarını azaltabilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin ve sarı kantaron (Hypericum perforatum) gibi CYP2C19 ve CYP3A4’ü etkileyen enzim indükleyicileri bu enzim sistemleri ile metabolize edilen proton pompası inhibitörlerin plazma konsantrasyonlarını azaltabilir."
+  },
+  "interactions[16]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Alkol, gastrik mukozada irritasyona neden olabileceğinden tedavi sırasında alkol kullanımından kaçınılmalıdır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Uzun süreli tedavi için, günde bir kez PROTİNUM® 20 mg idame dozu tavsiye edilir; nüks meydana gelirse doz günde 40 mg pantoprazole çıkartılır."
+  }
+ }
+}

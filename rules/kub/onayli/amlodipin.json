@@ -1,0 +1,360 @@
+{
+ "active_ingredient": "amlodipin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 10,
+ "indication": [
+  "esansiyel hipertansiyon",
+  "kronik stabil anjina",
+  "vazospastik ya da Prinzmetal anjina"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "dihidropiridin türevleri",
+  "amlodipin"
+ ],
+ "interactions": [
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "indinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "nelfinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "nevirapine",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "proteaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "azol grubu antifungaller",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "rifabutin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "makrolidler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "verapamil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "güçlü CYP3A4 indükleyicileri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "deksametazon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "dantrolen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "antihipertansif özellikleri olan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "mTOR inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sirolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "temsirolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "everolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Hipertansiyon ve anjina için mutad başlangıç dozu günde bir defa 5 mg AMLODİS'tir ve hastanın kişisel cevabına bağlı olarak, doz maksimum 10 mg'a artırılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "1. Esansiyel Hipertansiyon: Kan basıncını kontrol altına almada tek başına ya da diğer antihipertansiflerle kombine olarak kullanılabilir. 2. Koroner Arter Hastalığı: Kronik stabil anjina: Kronik stabil anjinanın semptomatik tedavisinde endikedir. Tek başına ya da diğer antianjinal ilaçlarla beraber kullanılabilir. Vazospastik ya da Prinzmetal Anjina: Koroner damarlarda vazospazma bağlı gelişen anjina ataklarının tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "Buna göre gebelerde kullanımı ancak daha güvenli bir tedavi alternatifi bulunmadığı ve hastalığın kendisinin anne ve fetüs için daha büyük risk taşıdığı hallerde tavsiye edilebilir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "AMLODİS aşağıdaki hastalıkları olanlarda kontrendikedir: • Dihidropiridin türevleri (amlodipin, bir dihidropiridin kalsiyum kanal blokörüdür), amlodipin ve ilacın bileşiminde bulunan herhangi bir maddeye hassasiyet"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "AMLODİS aşağıdaki hastalıkları olanlarda kontrendikedir: • Dihidropiridin türevleri (amlodipin, bir dihidropiridin kalsiyum kanal blokörüdür), amlodipin ve ilacın bileşiminde bulunan herhangi bir maddeye hassasiyet"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 inhibitörleri: Güçlü veya orta CYP3A4 inhibitörleri (ritonavir, indinavir, nelfinavir, nevirapine, nefazodon gibi proteaz inhibitörleri, azol grubu antifungaller, eritromisin veya klaritromisin, rifampisin, telitromisin, rifabutin gibi makrolidler, verapamil veya diltiazem) ile birlikte kullanımı amlodipinin plazma konsantrasyonlarını anlamlı derecede yükselterek hipotansiyon riskini arttırabilir. Bu farmakokinetik değişikliklerin klinik anlamlılığı yaşlılarda daha belirgin olabilir. Bu nedenle klinik takip ve doz ayarlaması gerekebilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 indükleyicileri: CYP3A4’ün bilinen indükleyicilerinin birlikte uygulanması halinde, amlodipinin plazma konsantrasyonu değişebilir. Bu sebeple, özellikle güçlü CYP3A4 indükleyicileri (örn. rifampisin, sarı kantaron, deksametazon, fenobarbital, fenitoin ve karbamazepin) ile birlikte ilaç kullanımı sırasında ve sonrasında kan basıncının izlenmesi ve doz ayarlaması yapılması düşünülmelidir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 indükleyicileri: CYP3A4’ün bilinen indükleyicilerinin birlikte uygulanması halinde, amlodipinin plazma konsantrasyonu değişebilir. Bu sebeple, özellikle güçlü CYP3A4 indükleyicileri (örn. rifampisin, sarı kantaron, deksametazon, fenobarbital, fenitoin ve karbamazepin) ile birlikte ilaç kullanımı sırasında ve sonrasında kan basıncının izlenmesi ve doz ayarlaması yapılması düşünülmelidir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 indükleyicileri: CYP3A4’ün bilinen indükleyicilerinin birlikte uygulanması halinde, amlodipinin plazma konsantrasyonu değişebilir. Bu sebeple, özellikle güçlü CYP3A4 indükleyicileri (örn. rifampisin, sarı kantaron, deksametazon, fenobarbital, fenitoin ve karbamazepin) ile birlikte ilaç kullanımı sırasında ve sonrasında kan basıncının izlenmesi ve doz ayarlaması yapılması düşünülmelidir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 indükleyicileri: CYP3A4’ün bilinen indükleyicilerinin birlikte uygulanması halinde, amlodipinin plazma konsantrasyonu değişebilir. Bu sebeple, özellikle güçlü CYP3A4 indükleyicileri (örn. rifampisin, sarı kantaron, deksametazon, fenobarbital, fenitoin ve karbamazepin) ile birlikte ilaç kullanımı sırasında ve sonrasında kan basıncının izlenmesi ve doz ayarlaması yapılması düşünülmelidir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 indükleyicileri: CYP3A4’ün bilinen indükleyicilerinin birlikte uygulanması halinde, amlodipinin plazma konsantrasyonu değişebilir. Bu sebeple, özellikle güçlü CYP3A4 indükleyicileri (örn. rifampisin, sarı kantaron, deksametazon, fenobarbital, fenitoin ve karbamazepin) ile birlikte ilaç kullanımı sırasında ve sonrasında kan basıncının izlenmesi ve doz ayarlaması yapılması düşünülmelidir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "CYP3A4 indükleyicileri: CYP3A4’ün bilinen indükleyicilerinin birlikte uygulanması halinde, amlodipinin plazma konsantrasyonu değişebilir. Bu sebeple, özellikle güçlü CYP3A4 indükleyicileri (örn. rifampisin, sarı kantaron, deksametazon, fenobarbital, fenitoin ve karbamazepin) ile birlikte ilaç kullanımı sırasında ve sonrasında kan basıncının izlenmesi ve doz ayarlaması yapılması düşünülmelidir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Dantrolen (infüzyon): Hayvanlarda, verapamil ve intravenöz dantrolen uygulaması sonrası hiperkalemi ile birlikte ölümcül ventriküler fibrilasyon ve kardiyovasküler kollaps gözlenmiştir. Hiperkalemi riski nedeni ile malign hipertermi yatkınlığı olan hastalarda ve malign hiperterminin tedavisinde amlodipin gibi kalsiyum kanal blokörlerinin birlikte uygulanmasından kaçınılması önerilmektedir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Amlodipinin kan basıncı düşürücü etkisi, antihipertansif özellikleri olan diğer ilaçların kan basıncı düşürücü etkisine ek katkı sağlar."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Takrolimusun toksisitesinden korunmak için, takrolimus ile tedavi gören hastalarda amlodipin kullanılması durumunda, takrolimusun kandaki seviyesi izlenmeli ve gerekli olduğu durumlarda takrolimus için doz ayarlaması yapılmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sirolimus, temsirolimus ve everolimus gibi mTOR inhibitörleri CYP3A substratlarıdır. Amlodipin zayıf bir CYP3A inhibitörüdür. mTOR inhibitörlerinin birlikte kullanımı ile, amlodipin mTOR inhibitörlerinin maruziyetini artırabilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sirolimus, temsirolimus ve everolimus gibi mTOR inhibitörleri CYP3A substratlarıdır. Amlodipin zayıf bir CYP3A inhibitörüdür. mTOR inhibitörlerinin birlikte kullanımı ile, amlodipin mTOR inhibitörlerinin maruziyetini artırabilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sirolimus, temsirolimus ve everolimus gibi mTOR inhibitörleri CYP3A substratlarıdır. Amlodipin zayıf bir CYP3A inhibitörüdür. mTOR inhibitörlerinin birlikte kullanımı ile, amlodipin mTOR inhibitörlerinin maruziyetini artırabilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sirolimus, temsirolimus ve everolimus gibi mTOR inhibitörleri CYP3A substratlarıdır. Amlodipin zayıf bir CYP3A inhibitörüdür. mTOR inhibitörlerinin birlikte kullanımı ile, amlodipin mTOR inhibitörlerinin maruziyetini artırabilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Amlodipin kullanan renal transplant hastalarında siklosporin seviyesinin izlenmesine dikkat edilmeli ve eğer gerekli ise siklosporinin dozu düşürülmelidir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Amlodipin tedavisi alan hastalarda simvastatin dozu günlük 20 mg’a sınırlandırılmalıdır."
+  }
+ }
+}

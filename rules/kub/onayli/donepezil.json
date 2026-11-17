@@ -1,0 +1,408 @@
+{
+ "active_ingredient": "donepezil",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 10,
+ "indication": [
+  "hafif ve orta şiddette Alzheimer tipi demansın semptomatik tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "donepezil hidroklorür",
+  "piperidin türevleri"
+ ],
+ "interactions": [
+  {
+   "partner": "süksinilkolin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "diğer asetilkolinesteraz (AChE) inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "kolinerjik sistem agonist veya antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP2D6 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "enzim indükleyiciler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "antikolinerjik aktiviteye sahip ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "diğer nöromusküler kavşağı bloke edici ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kardiyak iletim üzerine etkileri olan beta-bloker ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "QTc aralığını uzattığı bilinen diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Sınıf IA antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Sınıf III antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sotalol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Bazı antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sitalopram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "essitalopram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amitriptilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Diğer antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenotiyazin türevleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sertindol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "pimozid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ziprasidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Bazı antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "levofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "moksifloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen en yüksek günlük doz 10 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "REWİND hafif ve orta şiddette Alzheimer tipi demansın semptomatik tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "REWIND kesinlikle gerekmedikçe gebelik sırasında kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "REWİND donepezil hidroklorür, piperidin türevleri veya preparatın bileşiminde bulunan herhangi bir maddeye karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "REWİND donepezil hidroklorür, piperidin türevleri veya preparatın bileşiminde bulunan herhangi bir maddeye karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Anestezi: Bir kolinesteraz inhibitörü olan donepezil hidroklorürün, anestezi sırasında süksinilkolin tipi kas gevşemesini artırabilir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Donepezil hidroklorürün, diğer asetilkolinesteraz (AChE) inhibitörleri ile, kolinerjik sistem agonist veya antagonistleri ile eş zamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Donepezil hidroklorürün, diğer asetilkolinesteraz (AChE) inhibitörleri ile, kolinerjik sistem agonist veya antagonistleri ile eş zamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 inhibitörü olan ketokonazol ve CYP2D6 inhibitörü olan kinidinin, donepezil metabolizmasını inhibe ettiğini gösterir. Bu sebeple, bu ve diğer CYP3A4 inhibitörleri (itrakonazol ve eritromisin gibi) ve CYP2D6 inhibitörleri (fluoksetin gibi) donepezil metabolizmasını inhibe edebilir. Sağlıklı gönüllülerde yapılan bir çalışmada, ketokonazol ortalama donepezil konsantrasyonlarını %30 oranında arttırmıştır. Rifampisin, fenitoin, karbamazepin ve alkol gibi enzim indükleyiciler, donepezil seviyelerini düşürebilir. İnhibe etme veya indükleme etkisinin önemi bilinmediğinden, bu tür ilaç kombinasyonları dikkatle kullanılmalıdır. Donepezil"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Donepezil hidroklorür antikolinerjik aktiviteye sahip ilaçlarla etkileşme potansiyeline sahiptir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Aynı zamanda, süksinilkolin, diğer nöromusküler kavşağı bloke edici ajanlar ya da kolinerjik agonistler veya kardiyak iletim üzerine etkileri olan beta-bloker ajanlar gibi ilaçlarla eşzamanlı tedavilerle sinerjistik aktivite potansiyeli de bulunmaktadır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Aynı zamanda, süksinilkolin, diğer nöromusküler kavşağı bloke edici ajanlar ya da kolinerjik agonistler veya kardiyak iletim üzerine etkileri olan beta-bloker ajanlar gibi ilaçlarla eşzamanlı tedavilerle sinerjistik aktivite potansiyeli de bulunmaktadır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Pointes vakaları bildirilmiştir. Donepezil, QTc aralığını uzattığı bilinen diğer ilaçlarla birlikte kullanıldığında dikkâtli olunması önerilir ve klinik takip (EKG) gerekebilir. Örnekler şunları içerir: • Sınıf IA antiaritmikler (örn; kinidin) • Sınıf III antiaritmikler (örn; amiodaron, sotalol) • Bazı antidepresanlar (örn; sitalopram, essitalopram, amitriptilin • Diğer antipsikotikler (örn; fenotiyazin türevleri, sertindol, pimozid, ziprasidon) • Bazı antibiyotikler (örn; klaritromisin, eritromisin, levofloksasin, moksifloksasin)"
+  }
+ }
+}

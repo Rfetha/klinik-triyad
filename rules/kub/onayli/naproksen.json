@@ -1,0 +1,386 @@
+{
+ "active_ingredient": "naproksen",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Osteoartrit, romatoid artrit, ankilozan spondilit belirti ve bulguların tedavisi",
+  "akut gut artriti",
+  "akut kas iskelet sistemi ağrıları",
+  "post operatif ağrı",
+  "dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "naproksen",
+  "ibuprofen",
+  "asetilsalisilik asit",
+  "non-steroidal antiinflamatuvar/analjezik ilaçlar"
+ ],
+ "interactions": [
+  {
+   "partner": "NSAİİ'ler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "Siklooksijenaz 2 spesifik inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "loop diüretiği",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "salisilatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "lityum",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ACE inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "anjiyotensin II reseptör antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tiazidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "anti-hipertansifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "antikoagülan ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kardiyak glikozitler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "digoksin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "dijitoksin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "trombosit agregasyonunu inhibe eden ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kinolonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "selektif serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "triamteren",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "oral antidiyabetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensinin 30 mL/dk.'nin altına düşmesi durumunda naproksen verilmemelidir"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensinin 30 mL/dk.'nin altına düşmesi durumunda naproksen verilmemelidir"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Osteoartrit, romatoid artrit, ankilozan spondilit belirti ve bulguların tedavisi ile akut gut artriti, akut kas iskelet sistemi ağrıları, post operatif ağrı ve dismenore tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 15,
+   "quote": "Naproksen, bu nedenle gebeliğin son üç ayında kontrendikedir (bkz. Bölüm 4.3 ve Bölüm 5.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Naproksene veya ürünün yardımcı maddelerinden herhangi birine (bkz. Bölüm 6.1) karşı aşırı duyarlılık durumunda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Çapraz duyarlılık reaksiyonları olasılığı bulunduğundan, daha önce ibuprofen, asetilsalisilik asit veya diğer non-steroidal antiinflamatuvar/analjezik ilaçlara karşı hipersensitivite reaksiyonları (örneğin, burun polipleri, astım, rinit, anjiyoödem veya ürtiker) gösteren hastalarda kontrendikedir."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Çapraz duyarlılık reaksiyonları olasılığı bulunduğundan, daha önce ibuprofen, asetilsalisilik asit veya diğer non-steroidal antiinflamatuvar/analjezik ilaçlara karşı hipersensitivite reaksiyonları (örneğin, burun polipleri, astım, rinit, anjiyoödem veya ürtiker) gösteren hastalarda kontrendikedir."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Çapraz duyarlılık reaksiyonları olasılığı bulunduğundan, daha önce ibuprofen, asetilsalisilik asit veya diğer non-steroidal antiinflamatuvar/analjezik ilaçlara karşı hipersensitivite reaksiyonları (örneğin, burun polipleri, astım, rinit, anjiyoödem veya ürtiker) gösteren hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Siklooksijenaz 2 spesifik inhibitörleri içeren NSAİİ'lerle eş zamanlı kullanımda (bkz. bölüm"
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Siklooksijenaz 2 spesifik inhibitörleri içeren NSAİİ'lerle eş zamanlı kullanımda (bkz. bölüm"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu etkileşimin klinik önemi bilinmemektedir ancak diğer NSAİİ’lerde olduğu gibi, artan yan etki potansiyeli nedeniyle naproksen ve asetilsalisilik asidin eş zamanlı uygulanması genellikle önerilmez."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Tiyazid ya da loop diüretiği kullanan hastalarda NSAİİ kullanımı sırasında bu tedavilere verilen yanıt bozulabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Salisilatlar ve COX 2 inhibitörleri dahil diğer NSAİİ’ler: Birlikte etki göstermesi nedeniyle, bir kısım NSAİİ’lerin eş zamanlı verilmesi gastrointestinal ülser ve kanama riskini yükseltebilir. Bu nedenle de Naproksen ve diğer NSAİİ’lerin eş zamanlı kullanılmasından kaçınılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Fenitoin kan seviyelerinde artış olasıdır; uygun izleme ve gerekirse doz ayarlaması önerilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Lityum kan seviyelerinde artışa (muhtemelen bulantı, polidipsi, poliüri, tremor, konfüzyon ile birlikte) neden olabileceğinden; naproksen ile tedavi esnasında izleme ve gerekirse doz ayarlaması önerilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "NSAİİ’lerin ACE inhibitörlerinin antihipertansif etkilerini azaltabileceğini düşündüren raporlar mevcuttur. Bu etkileşim, NSAİİ’lerle eş zamanlı ACE inhibitörü alan hastalarda göz önünde bulundurulmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diüretikler (Furosemid), ACE (Anjiotensin Dönüştürücü Enzim) inhibitörleri ve anjiyotensin II reseptör antagonistleri:"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemlerde, ALEVE’nin bazı hastalarda furosemid ve tiazidlerin natriüretik etkilerini azaltabildiği gözlenmiştir. Bu etkiler, renal prostaglandin sentezinin inhibisyonuna bağlanmaktadır. NSAİİ'lerin ve potasyum tutucu diüretiklerin eş zamanlı uygulanmasıyla hiperkalemi riski artabilir. NSAİİ'ler diüretikler ile eş zamanlı olarak verilirse nefrotoksisite riski artabilir. NSAİİ’ler ile eş zamanlı tedavilerde; hasta, renal bozukluk belirtileri açısından ve diüretiklerin etkililiği açısından yakından gözlenmelidir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemlerde, ALEVE’nin bazı hastalarda furosemid ve tiazidlerin natriüretik etkilerini azaltabildiği gözlenmiştir. Bu etkiler, renal prostaglandin sentezinin inhibisyonuna bağlanmaktadır. NSAİİ'lerin ve potasyum tutucu diüretiklerin eş zamanlı uygulanmasıyla hiperkalemi riski artabilir. NSAİİ'ler diüretikler ile eş zamanlı olarak verilirse nefrotoksisite riski artabilir. NSAİİ’ler ile eş zamanlı tedavilerde; hasta, renal bozukluk belirtileri açısından ve diüretiklerin etkililiği açısından yakından gözlenmelidir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemlerde, ALEVE’nin bazı hastalarda furosemid ve tiazidlerin natriüretik etkilerini azaltabildiği gözlenmiştir. Bu etkiler, renal prostaglandin sentezinin inhibisyonuna bağlanmaktadır. NSAİİ'lerin ve potasyum tutucu diüretiklerin eş zamanlı uygulanmasıyla hiperkalemi riski artabilir. NSAİİ'ler diüretikler ile eş zamanlı olarak verilirse nefrotoksisite riski artabilir. NSAİİ’ler ile eş zamanlı tedavilerde; hasta, renal bozukluk belirtileri açısından ve diüretiklerin etkililiği açısından yakından gözlenmelidir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Potasyum tutucu diüretikler: Etkide olası artış - potasyum seviyesi kontrolü önerilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anti-hipertansifler: Antihipertansif etkilerinin zayıflamasına neden olabileceğinden naproksen ile tedavi sırasında kan basıncı kontrolleri önerilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Eş zamanlı kullanılan probenesid, naproksenin plazma seviyelerini arttırır ve yarılanma ömrünü oldukça uzatır ve naproksen atılımında gecikmeye yol açar."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "NSAİİ’ler metotreksat ile beraber kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklosporin: Gastrointestinal tahribata ve nefrotoksisite riskinde artışa yol açar. NSAİİ ilaçlar ile eş zamanlı kullanımından kaçınılmalı veya naproksen dozu düşürülmelidir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Takrolimus: NSAİİ’ler takrolimus ile birlikte verildiğinde, muhtemel nefrotoksisite riski mevcuttur."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "NSAİİ’ler, varfarin gibi antikoagülan ajanların etkilerini artırabilirler. Kanama riskinde artış olabileceğinden koagülasyon durumunun kontrolü önerilmektedir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "NSAİİ’ler, varfarin gibi antikoagülan ajanların etkilerini artırabilirler. Kanama riskinde artış olabileceğinden koagülasyon durumunun kontrolü önerilmektedir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Alkol: Gastrointestinal kanamanın ortaya çıkma ve şiddetlenme riskinde artış olabileceğinden eş zamanlı kullanımdan kaçınılmalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "ALEVE, digoksin, dijitoksin gibi kardiyak glikozitler ile birlikte alındığında kan seviyelerinde artışa neden olabilir. Uzun süreli kullanım için uygun izleme ve gerekirse doz ayarlaması önerilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "ALEVE, digoksin, dijitoksin gibi kardiyak glikozitler ile birlikte alındığında kan seviyelerinde artışa neden olabilir. Uzun süreli kullanım için uygun izleme ve gerekirse doz ayarlaması önerilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "ALEVE, digoksin, dijitoksin gibi kardiyak glikozitler ile birlikte alındığında kan seviyelerinde artışa neden olabilir. Uzun süreli kullanım için uygun izleme ve gerekirse doz ayarlaması önerilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kortikosteroidler: Gastrointestinal ülsere veya kanama riskinde artışa yol açabilir (bkz. Bölüm 4.4)"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Trombosit agregasyonunu inhibe eden ilaçlar: Gastrointestinal kanama riskinde artışa yol açabilir (bkz. Bölüm 4.4)"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kinolonlar: Çok seyrek de olsa kramplar rapor edilmiştir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Zidovudin: Artan zidovudin plazma seviyelerine bağlı olarak hematotoksisite riskinde artışa yol açabilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Selektif serotonin geri alım inhibitörleri: Gastrointestinal kanama riskinde artışa yol açabilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Triamteren: Böbrek yetmezliğine yol açabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Oral antidiyabetikler: Uzun süreli kullanımda kan şekeri seviyelerinde dalgalanmalar olabilir. Kan şekeri kontrollerinin sıklaştırılması önerilir."
+  }
+ }
+}

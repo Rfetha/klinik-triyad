@@ -1,0 +1,201 @@
+{
+ "active_ingredient": "sultamisilin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 31,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "beta-laktamaz üretimi yoluyla ampisiline karşı dirençli hale gelmiş olan patojenlerin neden olduğu enfeksiyonlar",
+  "sorumlu olan patojenin beta-laktamaz üretimi yoluyla ampisiline karşı dirençli hale gelmiş olduğundan şüphelenilen şiddetli enfeksiyonlar"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sultamisilin",
+  "penisilinler"
+ ],
+ "interactions": [
+  {
+   "partner": "Allopurinol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Bakteriostatik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kloramfenikol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sulfonamidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tetrasiklinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Östrojen içeren Oral Kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Non steroidal antiinflamatuvar İlaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "indometazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenilbutazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "DUOCID oral süspansiyon kullanımı aşağıdakiler ile sınırlandırılmalıdır: - beta-laktamaz üretimi yoluyla ampisiline karşı dirençli hale gelmiş olan patojenlerin neden olduğu enfeksiyonlar,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Gebelikte sulbaktam maruziyetine dair klinik veriler sınırlı olduğundan, önlem olarak gebelik esnasında DUOCID kullanımından kaçınılması tercih edilmelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Sultimisiline, diğer penisilinlere veya formülasyonda yer alan herhangi bir maddeye karşı aşırı duyarlılığı olanlarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Sultimisiline, diğer penisilinlere veya formülasyonda yer alan herhangi bir maddeye karşı aşırı duyarlılığı olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Allopurinol: Ampisilin ve allopurinolün birlikte kullanımı, hastalarda deri döküntüsü görülme sıklığını, yalnız ampisilin alan hastalara göre, önemli derecede artırır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Antikoagülanlar: Penisilinler, pıhtılaşma testleri ve trombosit agregasyonu üzerine etki edebilirler. Bu etkiler antikoagülanlar ile artabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bakteriostatik ilaçlar (kloramfenikol, eritromisin, sulfonamidler, tetrasiklinler): Bakteriostatik ilaçlar penisilinlerin bakterisid etkisi ile etkileşebilirler; birlikte tedaviden kaçınmak en iyisidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bakteriostatik ilaçlar (kloramfenikol, eritromisin, sulfonamidler, tetrasiklinler): Bakteriostatik ilaçlar penisilinlerin bakterisid etkisi ile etkileşebilirler; birlikte tedaviden kaçınmak en iyisidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bakteriostatik ilaçlar (kloramfenikol, eritromisin, sulfonamidler, tetrasiklinler): Bakteriostatik ilaçlar penisilinlerin bakterisid etkisi ile etkileşebilirler; birlikte tedaviden kaçınmak en iyisidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bakteriostatik ilaçlar (kloramfenikol, eritromisin, sulfonamidler, tetrasiklinler): Bakteriostatik ilaçlar penisilinlerin bakterisid etkisi ile etkileşebilirler; birlikte tedaviden kaçınmak en iyisidir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bakteriostatik ilaçlar (kloramfenikol, eritromisin, sulfonamidler, tetrasiklinler): Bakteriostatik ilaçlar penisilinlerin bakterisid etkisi ile etkileşebilirler; birlikte tedaviden kaçınmak en iyisidir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Östrojen içeren Oral Kontraseptifler: Ampisilin kullanan kadınlarda, oral kontraseptiflerin etkinliğinin azalmasına dair vakalar bildirilmiştir. Bunlar beklenmeyen gebelikle sonuçlanmıştır. Aradaki ilişki zayıf olmasına rağmen, ampisilin kullanımı sırasında hastalara alternatif veya ilave bir kontraseptif yöntem seçeneği sağlanmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Metotreksat: Penisilinlerle birlikte kullanım, metotreksat klirensinde azalma ve buna karşılık olarak metotreksat toksisitesinde artış ile sonuçlanmıştır. Hastalar yakından izlenmelidir. Kalsiyum folinat dozunun artırılması veya daha uzun dönem boyunca uygulanması gerekebilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non steroidal antiinflamatuvar İlaçlar (asetilsalisilik asit, indometazin ve fenilbutazon): Penisilinin yarılanma ömründeki artış ile gösterildiği gibi asetilsalisilik asit, indometazin ve fenilbutazon penisilinlerin eliminasyonunu uzatabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non steroidal antiinflamatuvar İlaçlar (asetilsalisilik asit, indometazin ve fenilbutazon): Penisilinin yarılanma ömründeki artış ile gösterildiği gibi asetilsalisilik asit, indometazin ve fenilbutazon penisilinlerin eliminasyonunu uzatabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non steroidal antiinflamatuvar İlaçlar (asetilsalisilik asit, indometazin ve fenilbutazon): Penisilinin yarılanma ömründeki artış ile gösterildiği gibi asetilsalisilik asit, indometazin ve fenilbutazon penisilinlerin eliminasyonunu uzatabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non steroidal antiinflamatuvar İlaçlar (asetilsalisilik asit, indometazin ve fenilbutazon): Penisilinin yarılanma ömründeki artış ile gösterildiği gibi asetilsalisilik asit, indometazin ve fenilbutazon penisilinlerin eliminasyonunu uzatabilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanıldığında, probenesid, ampisilin ve sulbaktamın renal tübüler sekresyonunu azaltır; bu etki serum konsantrasyonlarının artması ve uzaması, eliminasyon yarı ömrünün uzaması ve toksisite riskinde artış ile sonuçlanır."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ciddi renal fonksiyon bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 ml/ dak.)"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ciddi renal fonksiyon bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 ml/ dak.) sulbaktam ve ampisilinin eliminasyon kinetiği birbirine benzer şekilde etkilenmekte ve birinin diğerine plazma oranları değişmeden kalmaktadır. Böbrek yetmezliğinde doz aralığı, genel ampisilin uygulamasında olduğu gibi, uzatılır."
+  }
+ }
+}

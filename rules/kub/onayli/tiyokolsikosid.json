@@ -1,0 +1,62 @@
+{
+ "active_ingredient": "tiyokolsikosid",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 16,
+ "indication": [
+  "akut spinal patolojideki ağrılı kas spazmlarının ek tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "tiyokolşikosid"
+ ],
+ "interactions": [
+  {
+   "partner": "kas-iskelet sistemi üzerinde kas gevşetici etki gösteren diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "düz kaslar üzerine etkili olan bir diğer ilaç",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.3, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "MUSCOFLEX, yetişkinlerde günde maksimum 16 mg dozunda kullanılmaktadır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Yetişkinlerde ve 16 yaştan itibaren adolesanlarda, akut spinal patolojideki ağrılı kas spazmlarının ek tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "Sonuç olarak, tiyokolşikosid gebelik döneminde kontrendikedir (bk. Bölüm 4.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Tiyokolşikoside ya da yardımcı maddelerden (bk. Bölüm 6.1) herhangi birine aşırı duyarlılığı olanlarda,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Tiyokolşikosidin kas-iskelet sistemi üzerinde kas gevşetici etki gösteren diğer ilaçlarla birlikte alınması, birbirlerinin etkisini artırabileceklerinden dolayı önerilmemektedir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Aynı sebepten ötürü, düz kaslar üzerine etkili olan bir diğer ilaçla birlikte kullanılması durumunda, istenmeyen etkilerin görülme sıklığının artması ihtimaline karşı, daha dikkatli olunmalı ve hastanın gözlemlenmesi gerekmektedir."
+  }
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "active_ingredient": "sefpodoksim proksetil",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": 40,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 10,
+   "upper": 40,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 200
+  },
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "tonsillit, farenjit",
+  "akut sinüzit",
+  "akut otitis media (sadece çocuklarda)",
+  "akut bronşit",
+  "pnömoni",
+  "kronik obstrüktif akciğer hastalığının süperinfeksiyonları",
+  "komplike olmayan alt ve üst idrar yolları enfeksiyonları",
+  "komplike olmayan gonokokal üretrit",
+  "cilt ve yumuşak doku enfeksiyonları"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefpodoksim",
+  "sefalosporinler",
+  "penisilin",
+  "beta-laktam antibiyotikleri"
+ ],
+ "interactions": [
+  {
+   "partner": "Histamin-H2 antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "antasidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ranitidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kumarinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "östrojenler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "potansiyel nefrotoksik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "aminoglikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "potent diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [
+  "§4.2 s.2 metin 'Kreatinin klirensi 40 ml./dak. üstündeyse doz ayarlamasına gerek yoktur' (>40, K140-7 ile [41,null)) ile aynı sayfadaki tablo satırı 'Kreatinin klirensi ≥ 40 ml/dak.': tablo (≥40, [40,null), 10-39 satırıyla bitişik) esas alındı."
+ ],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 40 ml./dak. üstündeyse doz ayarlamasına gerek yoktur. Bu değerden düşük olduğunda aşağıdaki tabloya uygun doz ayarlaması gerekir. Kreatinin klirensi ≥ 40 ml/dak."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "10-39 ml/dak. 24 saatte bir 100*** veya 200** mg"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "< 10 ml/dak. Hemodiyaliz hastaları 48 saatte bir 100*** veya 200** mg"
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 40 ml./dak. üstündeyse doz ayarlamasına gerek yoktur. Bu değerden düşük olduğunda aşağıdaki tabloya uygun doz ayarlaması gerekir. Kreatinin klirensi ≥ 40 ml/dak."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "İNFEX MR duyarlı mikroorganizmaların neden olduğu özellikle aşağıdaki enfeksiyonların tedavisinde yetişkinlerde, 13 yaş ve üzerindeki çocuklarda kullanılır.  Üst solunum yolu enfeksiyonları: -Tonsillit, farenjit -Akut sinüzit -Akut otitis media (sadece çocuklarda)  Alt solunum yolu enfeksiyonları: -Akut bronşit -Pnömoni -Kronik obstrüktif akciğer hastalığının süperinfeksiyonları  İdrar yolu enfeksiyonları -Komplike olmayan alt ve üst idrar yolları enfeksiyonları -Komplike olmayan gonokokal üretrit  Cilt ve yumuşak doku enfeksiyonları"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "Gebe kadınlara verilirken dikkatli olunmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sefpodoksime ya da diğer sefalosporinlere veya ilacın içerdiği diğer yardımcı maddelere karşı aşırı duyarlılık."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sefpodoksime ya da diğer sefalosporinlere veya ilacın içerdiği diğer yardımcı maddelere karşı aşırı duyarlılık."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Penisiline veya diğer beta-laktam antibiyotiklerine karşı ani ve/veya şiddetli hipersensitivite reaksiyonu (anafilaksi) geçmişi olan hastalar."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Penisiline veya diğer beta-laktam antibiyotiklerine karşı ani ve/veya şiddetli hipersensitivite reaksiyonu (anafilaksi) geçmişi olan hastalar."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Histamin-H2 antagonistleri ve antasidler biyoyararlanımını azaltır. Probenesid sefalosporinlerin atılımını azaltır. Sefalosporinler, kumarinlerin antikoagülan etkisini artırabilir ve östrojenlerin kontraseptif etkisini azaltabilirler."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Histamin-H2 antagonistleri ve antasidler biyoyararlanımını azaltır. Probenesid sefalosporinlerin atılımını azaltır. Sefalosporinler, kumarinlerin antikoagülan etkisini artırabilir ve östrojenlerin kontraseptif etkisini azaltabilirler."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu sebeple gastrik pH’ın yükselmesine sebep olan mineral tipi antiasitler ve ranitidin gibi H2 blokörleri İNFEX MR’nin alınmasından 2 veya 3 saat sonra alınmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Histamin-H2 antagonistleri ve antasidler biyoyararlanımını azaltır. Probenesid sefalosporinlerin atılımını azaltır. Sefalosporinler, kumarinlerin antikoagülan etkisini artırabilir ve östrojenlerin kontraseptif etkisini azaltabilirler."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Histamin-H2 antagonistleri ve antasidler biyoyararlanımını azaltır. Probenesid sefalosporinlerin atılımını azaltır. Sefalosporinler, kumarinlerin antikoagülan etkisini artırabilir ve östrojenlerin kontraseptif etkisini azaltabilirler."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Histamin-H2 antagonistleri ve antasidler biyoyararlanımını azaltır. Probenesid sefalosporinlerin atılımını azaltır. Sefalosporinler, kumarinlerin antikoagülan etkisini artırabilir ve östrojenlerin kontraseptif etkisini azaltabilirler."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral antikoagülanlar: Sefpodoksim ile varfarinin eş zamanlı verilmesi, varfarinin antikoagülan etkisini arttırabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral antikoagülanlar: Sefpodoksim ile varfarinin eş zamanlı verilmesi, varfarinin antikoagülan etkisini arttırabilir."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Sefalosporin grubu antibiyotikler özellikle aminoglikozitler ve/veya potent diüretikler gibi potansiyel nefrotoksik ilaçlarla eş zamanlı olarak verildiğinde böbrek fonksiyonlarında değişiklikler gözlenmiştir. Bu gibi durumlarda, böbrek fonksiyonları izlenmelidir."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Sefalosporin grubu antibiyotikler özellikle aminoglikozitler ve/veya potent diüretikler gibi potansiyel nefrotoksik ilaçlarla eş zamanlı olarak verildiğinde böbrek fonksiyonlarında değişiklikler gözlenmiştir. Bu gibi durumlarda, böbrek fonksiyonları izlenmelidir."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Sefalosporin grubu antibiyotikler özellikle aminoglikozitler ve/veya potent diüretikler gibi potansiyel nefrotoksik ilaçlarla eş zamanlı olarak verildiğinde böbrek fonksiyonlarında değişiklikler gözlenmiştir. Bu gibi durumlarda, böbrek fonksiyonları izlenmelidir."
+  }
+ }
+}

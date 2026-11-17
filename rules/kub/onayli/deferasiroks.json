@@ -1,0 +1,305 @@
+{
+ "active_ingredient": "deferasiroks",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 60,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "kan transfüzyonlarına bağlı kronik demir yüklenmesinin (transfüzyonel hemosideroz) tedavisi",
+  "transfüzyona bağlı olmayan talasemi semptomları olan 10 yaş ve üzerindeki hastalarda kronik demir yüklenmesinin tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "deferasiroks"
+ ],
+ "interactions": [
+  {
+   "partner": "demir şelatörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "alüminyum içeren antiasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "midazolam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "CYP3A4 tarafından metabolize edilen maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "hormonal kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "repaglinid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "CYP2C8 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "paklitaksel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "teofilin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "CYP1A2 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "güçlü UGT indükleyicileri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "galyum-67",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ülserojenik potansiyeli bilinen tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "NSAİİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "oral bifosfonatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "antikoagülan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "busulfan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  }
+ ],
+ "source": "KÜB §4.2, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Deferasiroks böbrek yetmezliği olan hastalarda araştırılmamıştır ve kreatinin klerensi <60 mL/ dakika’nın altında olan hastalarda kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Deferasiroks böbrek yetmezliği olan hastalarda araştırılmamıştır ve kreatinin klerensi <60 mL/ dakika’nın altında olan hastalarda kontrendikedir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "DEFECEO 2 yaş ve üzeri çocuklarda ve erişkinlerde, kan transfüzyonlarına bağlı kronik demir yüklenmesinin (transfüzyonel hemosideroz) tedavisinde kullanılır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 14,
+   "quote": "Bu nedenle DEFECEO’nun kesinlikle gerekli olmadıkça gebelik sırasında kullanılmaması önerilir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Etkin maddeye veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda, kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "DEFECEO, doktor dikkatli bir risk-yarar değerlendirmesinin ardından bunun gerekli olduğunu düşünmediği sürece diğer demir şelatörleri ile birlikte kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deferasiroks alüminyuma demirden daha düşük bir afiniteye sahip olmasına rağmen, DEFECEO tabletlerin alımı ile alüminyum içeren antiasitlerin alımı arasında 2 saatlik bir aralık olmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Sağlıklı gönüllülerde yapılan bir çalışmada DEFECEO ve midazolamın (bir CYP3A4 substratı) birlikte uygulanması, midazolam maruziyetinde %17 azalma ile sonuçlanmıştır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu nedenle deferasiroks ile CYP3A4 tarafından metabolize edilen maddeler (örn. siklosporin, simvastatin, hormonal kontraseptifler) kombine edilirken etkililikte olası bir azalma nedeniyle dikkatli olunmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu nedenle deferasiroks ile CYP3A4 tarafından metabolize edilen maddeler (örn. siklosporin, simvastatin, hormonal kontraseptifler) kombine edilirken etkililikte olası bir azalma nedeniyle dikkatli olunmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu nedenle deferasiroks ile CYP3A4 tarafından metabolize edilen maddeler (örn. siklosporin, simvastatin, hormonal kontraseptifler) kombine edilirken etkililikte olası bir azalma nedeniyle dikkatli olunmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu nedenle deferasiroks ile CYP3A4 tarafından metabolize edilen maddeler (örn. siklosporin, simvastatin, hormonal kontraseptifler) kombine edilirken etkililikte olası bir azalma nedeniyle dikkatli olunmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kolestiramin ile reabsorpsiyon inhibe edildiğinde deferasiroks maruziyeti %45 oranında azalır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "DEFECEO ve repaglinid birlikte uygulandığında, glukoz düzeyleri yakından izlenmelidir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "DEFECEO, paklitaksel gibi diğer CYP2C8 substratları ile birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "DEFECEO, paklitaksel gibi diğer CYP2C8 substratları ile birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO ve teofilin birlikte uygulandığında, teofilin düzeyleri izlenmeli ve teofilin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO ve diğer CYP1A2 substratları arasında etkileşimler mümkündür."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu nedenle, DEFECEO’nun güçlü UGT indükleyicileri (örn. rifampisin, fenitoin, fenobarbital, ritonavir) ile birlikte uygulanması DEFECEO’nun etkililiğini azaltabilir ve terapötik yanıta bağlı olarak DEFECEO dozunda bir artış düşünülmelidir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu nedenle, DEFECEO’nun güçlü UGT indükleyicileri (örn. rifampisin, fenitoin, fenobarbital, ritonavir) ile birlikte uygulanması DEFECEO’nun etkililiğini azaltabilir ve terapötik yanıta bağlı olarak DEFECEO dozunda bir artış düşünülmelidir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu nedenle, DEFECEO’nun güçlü UGT indükleyicileri (örn. rifampisin, fenitoin, fenobarbital, ritonavir) ile birlikte uygulanması DEFECEO’nun etkililiğini azaltabilir ve terapötik yanıta bağlı olarak DEFECEO dozunda bir artış düşünülmelidir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu nedenle, DEFECEO’nun güçlü UGT indükleyicileri (örn. rifampisin, fenitoin, fenobarbital, ritonavir) ile birlikte uygulanması DEFECEO’nun etkililiğini azaltabilir ve terapötik yanıta bağlı olarak DEFECEO dozunda bir artış düşünülmelidir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Bu nedenle, DEFECEO’nun güçlü UGT indükleyicileri (örn. rifampisin, fenitoin, fenobarbital, ritonavir) ile birlikte uygulanması DEFECEO’nun etkililiğini azaltabilir ve terapötik yanıta bağlı olarak DEFECEO dozunda bir artış düşünülmelidir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO tedavisine galyum-67 sintigrafisinden en az 5 gün önce ara verilmesi önerilir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO’nun NSAİİ’ler, kortikosteroidler veya oral bifosfonatlar gibi ülserojenik potansiyeli bilinen tıbbi ürünlerle birlikte uygulanması ve antikoagülan alan hastalarda uygulanması gastrointestinal irritasyon riskini artırabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO’nun NSAİİ’ler, kortikosteroidler veya oral bifosfonatlar gibi ülserojenik potansiyeli bilinen tıbbi ürünlerle birlikte uygulanması ve antikoagülan alan hastalarda uygulanması gastrointestinal irritasyon riskini artırabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO’nun NSAİİ’ler, kortikosteroidler veya oral bifosfonatlar gibi ülserojenik potansiyeli bilinen tıbbi ürünlerle birlikte uygulanması ve antikoagülan alan hastalarda uygulanması gastrointestinal irritasyon riskini artırabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO’nun NSAİİ’ler, kortikosteroidler veya oral bifosfonatlar gibi ülserojenik potansiyeli bilinen tıbbi ürünlerle birlikte uygulanması ve antikoagülan alan hastalarda uygulanması gastrointestinal irritasyon riskini artırabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "DEFECEO’nun NSAİİ’ler, kortikosteroidler veya oral bifosfonatlar gibi ülserojenik potansiyeli bilinen tıbbi ürünlerle birlikte uygulanması ve antikoagülan alan hastalarda uygulanması gastrointestinal irritasyon riskini artırabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Deferasiroks ile busulfan birlikte uygulandığında dikkatli olunmalı ve busulfan kan konsantrasyonları izlenmelidir."
+  }
+ }
+}

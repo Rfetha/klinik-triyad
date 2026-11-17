@@ -1,0 +1,221 @@
+{
+ "active_ingredient": "olmesartan",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 20,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 20,
+   "upper": 61,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 20
+  }
+ ],
+ "normal_max_mg_per_day": 40,
+ "indication": [
+  "Yetişkinlerde esansiyel hipertansiyon tedavisi",
+  "6 ila 18 yaş arası çocuk ve adolesanlarda hipertansiyon tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "olmesartan medoksomil"
+ ],
+ "interactions": [
+  {
+   "partner": "aliskiren",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "ADE-inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "anjiyotensin II reseptör blokerleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Renin-anjiyotensin-aldosteron sistemini etkileyen tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "Lityum",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Diğer antihipertansif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyum takviyeleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyum içeren tuz ikame ürünleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "serum potasyum seviyelerini artırabilen diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Non-steroidal antiinflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kolesevelam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif-orta böbrek yetmezliği olan hastalarda (kreatinin klirensi 20-60 mL/dak), daha yüksek dozajlara ilişkin sınırlı deneyim olması nedeniyle maksimum doz, her gün 20 mg olmesartan medoksomildir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda (kreatinin klirensi < 20 mL/dak), sadece sınırlı deneyim olduğu için olmesartan medoksomil kullanımı önerilmemektedir (bkz. Bölüm 4.4 ve 5.2)."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif-orta böbrek yetmezliği olan hastalarda (kreatinin klirensi 20-60 mL/dak), daha yüksek dozajlara ilişkin sınırlı deneyim olması nedeniyle maksimum doz, her gün 20 mg olmesartan medoksomildir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Kan basıncında ek bir azaltma gerekiyorsa OLMETEC® dozu günde maksimum 40 mg’a artırılabilir veya hidroklorotiazid tedavisi eklenebilir"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Yetişkinlerde esansiyel hipertansiyon tedavisi (bkz. Bölüm 4.3, 4.4, 4.5 ve 5.1). 6 ila 18 yaş arası çocuk ve adolesanlarda hipertansiyon tedavisi (bkz. Bölüm 4.2)."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Anjiyotensin II reseptör antagonistleri gebelikte kontrendikedir (bkz. Bölüm 4.3 ve 4.4)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye veya ilacın diğer bileşenlerinden birine aşırı duyarlılık (bkz. Bölüm 6.1)."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen tıbbi ürünlerin eşzamanlı kullanımına karar vermeden önce, fayda-risk oranı değerlendirilmeli ve diğer alternatifler göz"
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Diğer anjiyotensin-II reseptör antagonistleriyle olduğu gibi lityum ve olmesartan medoksomil kombinasyonu önerilmez (bkz. Bölüm 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer antihipertansif ilaçlar: Olmesartan medoksomilin kan basıncını azaltıcı etkisi diğer antihipertansif ilaçların kullanımıyla artırılabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Renin-anjiyotensin sistemini etkileyen diğer ilaçların kullanımıyla elde edilen deneyim bazında potasyum tutucu diüretikler, potasyum takviyeleri, potasyum içeren tuz ikame ürünleri veya serum potasyum seviyelerini artırabilen diğer ilaçlarla (örn. heparin) birlikte kullanım, serum potasyumunda artışlara yol açabilir (bkz. Bölüm 4.4). Bu nedenle bu gibi ilaçların birlikte kullanımı önerilmez."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Renin-anjiyotensin sistemini etkileyen diğer ilaçların kullanımıyla elde edilen deneyim bazında potasyum tutucu diüretikler, potasyum takviyeleri, potasyum içeren tuz ikame ürünleri veya serum potasyum seviyelerini artırabilen diğer ilaçlarla (örn. heparin) birlikte kullanım, serum potasyumunda artışlara yol açabilir (bkz. Bölüm 4.4). Bu nedenle bu gibi ilaçların birlikte kullanımı önerilmez."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Renin-anjiyotensin sistemini etkileyen diğer ilaçların kullanımıyla elde edilen deneyim bazında potasyum tutucu diüretikler, potasyum takviyeleri, potasyum içeren tuz ikame ürünleri veya serum potasyum seviyelerini artırabilen diğer ilaçlarla (örn. heparin) birlikte kullanım, serum potasyumunda artışlara yol açabilir (bkz. Bölüm 4.4). Bu nedenle bu gibi ilaçların birlikte kullanımı önerilmez."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Renin-anjiyotensin sistemini etkileyen diğer ilaçların kullanımıyla elde edilen deneyim bazında potasyum tutucu diüretikler, potasyum takviyeleri, potasyum içeren tuz ikame ürünleri veya serum potasyum seviyelerini artırabilen diğer ilaçlarla (örn. heparin) birlikte kullanım, serum potasyumunda artışlara yol açabilir (bkz. Bölüm 4.4). Bu nedenle bu gibi ilaçların birlikte kullanımı önerilmez."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Renin-anjiyotensin sistemini etkileyen diğer ilaçların kullanımıyla elde edilen deneyim bazında potasyum tutucu diüretikler, potasyum takviyeleri, potasyum içeren tuz ikame ürünleri veya serum potasyum seviyelerini artırabilen diğer ilaçlarla (örn. heparin) birlikte kullanım, serum potasyumunda artışlara yol açabilir (bkz. Bölüm 4.4). Bu nedenle bu gibi ilaçların birlikte kullanımı önerilmez."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Non-steroidal antiinflamatuvar ilaçlar (NSAİİ’lar) (>3 g/gün dozlarında asetilsalisilik asit ve COX-2 inhibitörleri dahil) ve anjiyotensin-II reseptör antagonistleri, glomerüler filtrasyonu azaltarak sinerjik olarak hareket edebilirler. NSAİİ’lar ve anjiyotensin II antagonistlerinin birlikte kullanımıyla, akut böbrek yetmezliği riski meydana gelir. Tedavinin başlangıcında hastanın böbrek fonksiyonunun izlenmesi kadar hastanın düzenli hidrasyonu da önerilmelidir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Non-steroidal antiinflamatuvar ilaçlar (NSAİİ’lar) (>3 g/gün dozlarında asetilsalisilik asit ve COX-2 inhibitörleri dahil) ve anjiyotensin-II reseptör antagonistleri, glomerüler filtrasyonu azaltarak sinerjik olarak hareket edebilirler. NSAİİ’lar ve anjiyotensin II antagonistlerinin birlikte kullanımıyla, akut böbrek yetmezliği riski meydana gelir. Tedavinin başlangıcında hastanın böbrek fonksiyonunun izlenmesi kadar hastanın düzenli hidrasyonu da önerilmelidir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Non-steroidal antiinflamatuvar ilaçlar (NSAİİ’lar) (>3 g/gün dozlarında asetilsalisilik asit ve COX-2 inhibitörleri dahil) ve anjiyotensin-II reseptör antagonistleri, glomerüler filtrasyonu azaltarak sinerjik olarak hareket edebilirler. NSAİİ’lar ve anjiyotensin II antagonistlerinin birlikte kullanımıyla, akut böbrek yetmezliği riski meydana gelir. Tedavinin başlangıcında hastanın böbrek fonksiyonunun izlenmesi kadar hastanın düzenli hidrasyonu da önerilmelidir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Olmesartan medoksomilin kolesevelam hidroklorür dozundan en az 4 saat önce uygulanması düşünülmelidir (bkz. Bölüm 5.2)"
+  }
+ }
+}

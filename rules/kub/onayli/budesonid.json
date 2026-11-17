@@ -1,0 +1,234 @@
+{
+ "active_ingredient": "budesonid",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 9,
+ "indication": [
+  "ileumu ve/veya asendan kolonu etkileyen hafif ve orta şiddette akut Crohn hastalığı",
+  "mikroskopik kolit",
+  "otoimmün hepatit"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "budesonid"
+ ],
+ "interactions": [
+  {
+   "partner": "Kardiyak glikozidleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "salüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "kobisistat içeren ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kuvvetli CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP3A4 substratları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "östrojen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "oral kontraseptif",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "steroid bağlayıcı sentetik reçineler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antiasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "canlı aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  }
+ ],
+ "source": "KÜB §4.5, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen günlük doz, sabahları günde bir kez üç BUDENOFALK veya eğer hastaya daha uygun geliyorsa BUDENOFALK’ın (3 mg budesonid içeren kapsül) günde üç kez (sabah, öğle ve akşam; toplam günlük doz 9 mg budesonid olacak şekilde) birer kapsül alınmasıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "• İleumu (kıvrık bağırsak) ve/veya asendan kolonu (kalın bağırsağın bir kısmı) etkileyen hafif ve orta şiddette akut Crohn hastalığı, • Mikroskopik kolit • Otoimmün hepatit."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "BUDENOFALK gerekli olmadıkça (fetüs üzerindeki potansiyel yararları potansiyel risklerinden üstün gelmedikçe) gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "BUDENOFALK, – Budesonid veya preparatın diğer bileşenlerinden (bkz. Bölüm 6.1) herhangi birine karşı aşırı duyarlılığı,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kardiyak glikozidleri: Potasyum eksikliğine bağlı olarak glikozidlerin etkileri artabilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Salüretikler: Potasyum atılımı artabilir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "BUDENOFALK’ın ketokonazol veya diğer CYP3A4 inhibitörleri ile birlikte tedavisinden kaçınılmalıdır"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kobisistat içeren ürünler dahil CYP3A inhibitörleri ile birlikte uygulanması, sistemik yan etki riskini artırması beklenir. Fayda, sistemik kortikosteroid yan etkilerin riskinde artıştan daha ağır basmadıkça, kombinasyondan kaçınılmalıdır; bu durumda, hastalar sistemik kortikosteroid yan etkileri açısından izlenmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "tavsiyeleri için yeterli veri olmadığı için kombinasyon yapılmamalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ritonavir, itrakonazol, klaritromisin ve greyfurt suyu gibi diğer kuvvetli CYP3A4 inhibitörlerinin de budesonidin plazma konsantrasyonunu belirgin şekilde yükseltmesi olasıdır. Bu nedenle budesonidin birlikte kullanımından kaçınılmalıdır. Ayrıca greyfurt suyuyla beraber"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ritonavir, itrakonazol, klaritromisin ve greyfurt suyu gibi diğer kuvvetli CYP3A4 inhibitörlerinin de budesonidin plazma konsantrasyonunu belirgin şekilde yükseltmesi olasıdır. Bu nedenle budesonidin birlikte kullanımından kaçınılmalıdır. Ayrıca greyfurt suyuyla beraber"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ritonavir, itrakonazol, klaritromisin ve greyfurt suyu gibi diğer kuvvetli CYP3A4 inhibitörlerinin de budesonidin plazma konsantrasyonunu belirgin şekilde yükseltmesi olasıdır. Bu nedenle budesonidin birlikte kullanımından kaçınılmalıdır. Ayrıca greyfurt suyuyla beraber"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ritonavir, itrakonazol, klaritromisin ve greyfurt suyu gibi diğer kuvvetli CYP3A4 inhibitörlerinin de budesonidin plazma konsantrasyonunu belirgin şekilde yükseltmesi olasıdır. Bu nedenle budesonidin birlikte kullanımından kaçınılmalıdır. Ayrıca greyfurt suyuyla beraber"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "-CYP3A4 indükleyicileri: Karbamazepin ve rifampisin gibi CYP3A4’ü indükleyen ilaçlar, gastrointestinal bölge mukozasında budesonidin sistemik ve lokal etkilerini azaltabilir. Budesonidin dozunda ayarlama yapmak gerekebilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "-CYP3A4 indükleyicileri: Karbamazepin ve rifampisin gibi CYP3A4’ü indükleyen ilaçlar, gastrointestinal bölge mukozasında budesonidin sistemik ve lokal etkilerini azaltabilir. Budesonidin dozunda ayarlama yapmak gerekebilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "-CYP3A4 indükleyicileri: Karbamazepin ve rifampisin gibi CYP3A4’ü indükleyen ilaçlar, gastrointestinal bölge mukozasında budesonidin sistemik ve lokal etkilerini azaltabilir. Budesonidin dozunda ayarlama yapmak gerekebilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "-CYP3A4 substratları: CYP3A4 ile metabolize olan ilaçlar, budesonid ile yarışma halindedir. Yarışma halinde olduğu ilacın CYP3A4’e afinitesi daha fazla ise, bu durum budesonidin plazma konsantrasyonunun yükselmesine yol açabilir. Eğer, budesonid CYP3A4’e daha güçlü bağlanırsa, rekabet halinde olduğu ilacın konsantrasyonu plazmada yükselebilir ve bu ilacın doz ayarlaması/ azaltılması gerekebilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Östrojen veya oral kontraseptif alan kadınlarda budesonidin plazma konsantrasyonlarında artış ve glukokortikosteroidlerin etkilerinde artış raporlanmıştır ancak bu durum düşük doz oral kontraseptif kombinasyonları ile gözlenmemiştir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Östrojen veya oral kontraseptif alan kadınlarda budesonidin plazma konsantrasyonlarında artış ve glukokortikosteroidlerin etkilerinde artış raporlanmıştır ancak bu durum düşük doz oral kontraseptif kombinasyonları ile gözlenmemiştir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kolestiramin gibi steroid bağlayıcı sentetik reçinelerle ve antiasitlerle potansiyel etkileşimler göz ardı edilemez. Kolestiramin ve antiasitler BUDENOFALK ile aynı anda verildiğinde bu tür etkileşimler budesonidin etkisini azaltacaktır. Bu nedenle bu preparatlar birbirinden en az 2 saat arayla alınmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kolestiramin gibi steroid bağlayıcı sentetik reçinelerle ve antiasitlerle potansiyel etkileşimler göz ardı edilemez. Kolestiramin ve antiasitler BUDENOFALK ile aynı anda verildiğinde bu tür etkileşimler budesonidin etkisini azaltacaktır. Bu nedenle bu preparatlar birbirinden en az 2 saat arayla alınmalıdır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kolestiramin gibi steroid bağlayıcı sentetik reçinelerle ve antiasitlerle potansiyel etkileşimler göz ardı edilemez. Kolestiramin ve antiasitler BUDENOFALK ile aynı anda verildiğinde bu tür etkileşimler budesonidin etkisini azaltacaktır. Bu nedenle bu preparatlar birbirinden en az 2 saat arayla alınmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Kronik glukokortikosteroid kullanan bireylere canlı aşılar yapılmamalıdır."
+  }
+ }
+}

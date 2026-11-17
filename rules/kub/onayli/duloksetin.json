@@ -1,0 +1,476 @@
+{
+ "active_ingredient": "duloksetin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 81,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "kadınlarda orta dereceli ve şiddetli Stres Üriner İnkontinans (SÜİ)",
+  "SÜİ’ın baskın olduğu mikst üriner inkontinans (sıkışma ve stres üriner inkontinansın birlikteliği) (MÜİ)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "duloksetin"
+ ],
+ "interactions": [
+  {
+   "partner": "nonselektif irreversibl monoamin oksidaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "CYP1A2 inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "enoksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "SSRI’lar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "SNRI",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "dopamin antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "serotonerjik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "duloksetin metabolizmasını bozan tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Duloksetin içeren ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "karaciğer hasarı ile ilgili diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "moklobemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "seçici geri dönüşümlü MAOİ’leri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Linezolid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Santral sinir sistemi ilaçları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "sedatif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "benzodiazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "morfinomimetik",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "sedatif antihistaminikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "serotonerjik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klomipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "amitriptilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "venlafaksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "triptofan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "risperidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "nortriptilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "imipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "dar terapötik indekse sahip ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "flekainid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "metoprolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "desipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "antiplatelet ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "KOMOX® ağır böbrek yetmezliği (kreatinin klerensi < 30 mL/dakika) bulunan hastalarda kullanılmamalıdır"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "KOMOX®, gebelik sırasında yalnızca potansiyel yararın fetüs üzerindeki potansiyel riskten fazla olduğu durumlarda kullanılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "KOMOX®, kadınlarda orta dereceli ve şiddetli Stres Üriner İnkontinans (SÜİ)’ın tedavisi ve SÜİ’ın baskın olduğu mikst üriner inkontinans (sıkışma ve stres üriner inkontinansın birlikteliği) (MÜİ) tedavisinde endikedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "KOMOX® ağır böbrek yetmezliği (kreatinin klerensi < 30 mL/dakika) bulunan hastalarda kullanılmamalıdır"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif veya orta dereceli böbrek fonksiyon bozukluğu (kreatinin klerensi 30 ila 80 mL/dakika arasında) bulunan hastalarda doz ayarlanması gerekmemektedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Duloksetine veya formülündeki diğer maddelerden herhangi birine karşı bilinen aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "KOMOX®, nonselektif irreversibl monoamin oksidaz inhibitörleri (MAOI) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "KOMOX®, plazma duloksetin konsantrasyonunun artmasına neden olan fluvoksamin, siprofloksasin veya enoksasin gibi CYP1A2 inhibitörleri ile birlikte kullanılmamalıdır"
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "KOMOX®, plazma duloksetin konsantrasyonunun artmasına neden olan fluvoksamin, siprofloksasin veya enoksasin gibi CYP1A2 inhibitörleri ile birlikte kullanılmamalıdır"
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "KOMOX®, plazma duloksetin konsantrasyonunun artmasına neden olan fluvoksamin, siprofloksasin veya enoksasin gibi CYP1A2 inhibitörleri ile birlikte kullanılmamalıdır"
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "KOMOX®, plazma duloksetin konsantrasyonunun artmasına neden olan fluvoksamin, siprofloksasin veya enoksasin gibi CYP1A2 inhibitörleri ile birlikte kullanılmamalıdır"
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "özellikle diğer serotonerjik ajanlarla (SSRI’lar, SNRI trisiklik antidepresanlar ya da triptanlar dahil), MAOİ’leri gibi serotonin metabolizmasını bozan ajanlarla ya da antipsikotikler veya serotonerjik nörotransmitter sistemlere etki edebilen diğer dopamin antagonistleri ile birlikte duloksetin tedavisiyle hayatı tehdit edici potansiyeli olabilen serotonin sendromu meydana gelebilir"
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "özellikle diğer serotonerjik ajanlarla (SSRI’lar, SNRI trisiklik antidepresanlar ya da triptanlar dahil), MAOİ’leri gibi serotonin metabolizmasını bozan ajanlarla ya da antipsikotikler veya serotonerjik nörotransmitter sistemlere etki edebilen diğer dopamin antagonistleri ile birlikte duloksetin tedavisiyle hayatı tehdit edici potansiyeli olabilen serotonin sendromu meydana gelebilir"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un SSRI gibi serotonerjik antidepresanlar ve klomipramin veya amitriptilin gibi trisiklikler, venlafaksin veya triptanlar, tramadol ve triptofan ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "özellikle diğer serotonerjik ajanlarla (SSRI’lar, SNRI trisiklik antidepresanlar ya da triptanlar dahil), MAOİ’leri gibi serotonin metabolizmasını bozan ajanlarla ya da antipsikotikler veya serotonerjik nörotransmitter sistemlere etki edebilen diğer dopamin antagonistleri ile birlikte duloksetin tedavisiyle hayatı tehdit edici potansiyeli olabilen serotonin sendromu meydana gelebilir"
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Eğer serotonerjik ve/veya dopaminerjik nörotransmitter sisteme klinik etkisi kanıtlanmış diğer serotonerjik ajanlar ile birlikte eş zamanlı duloksetin tedavisi yapılıyorsa, özellikle tedavi başlangıcı ve doz artışları süresince hastanın dikkatli takibi önerilir."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "KOMOX®, duloksetin metabolizmasını bozan tıbbi ürünler ile birlikte kullanıldığında dikkatli olunmalıdır"
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Duloksetin içeren ilaçlar Duloksetin çeşitli endikasyonlarda (stres inkontinans tedavisinin yanı sıra diyabetik nöropatik ağrı, majör depresif bozukluk, yaygın anksiyete bozukluğu) farklı ticari isimler altında kullanılmaktadır. Bu ürünlerin birden fazlasının eş zamanlı kullanımından kaçınılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Duloksetin, karaciğer hasarı ile ilgili diğer ilaçlar ile tedavi edilen hastalarda dikkatle kullanılmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un moklobemid gibi seçici geri dönüşümlü MAOİ’leri ile birlikte kullanımı önerilmemektedir"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un moklobemid gibi seçici geri dönüşümlü MAOİ’leri ile birlikte kullanımı önerilmemektedir"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Linezolid antibiyotiği geri dönüşümlü bir seçici olmayan MAOİ’dir ve KOMOX® ile tedavi edilen hastaya verilmemelidir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Santral sinir sistemi ilaçları: KOMOX®, alkol ve sedatif ilaçlar (benzodiazepin, morfinomimetik, antipsikotikler, fenobarbital, sedatif antihistaminikler) gibi santral sinir sitemine etki eden diğer ilaçlar veya maddeler ile dikkatle kullanılmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un SSRI gibi serotonerjik antidepresanlar ve klomipramin veya amitriptilin gibi trisiklikler, venlafaksin veya triptanlar, tramadol ve triptofan ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un SSRI gibi serotonerjik antidepresanlar ve klomipramin veya amitriptilin gibi trisiklikler, venlafaksin veya triptanlar, tramadol ve triptofan ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un SSRI gibi serotonerjik antidepresanlar ve klomipramin veya amitriptilin gibi trisiklikler, venlafaksin veya triptanlar, tramadol ve triptofan ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un SSRI gibi serotonerjik antidepresanlar ve klomipramin veya amitriptilin gibi trisiklikler, venlafaksin veya triptanlar, tramadol ve triptofan ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un SSRI gibi serotonerjik antidepresanlar ve klomipramin veya amitriptilin gibi trisiklikler, venlafaksin veya triptanlar, tramadol ve triptofan ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KOMOX®’un SSRI gibi serotonerjik antidepresanlar ve klomipramin veya amitriptilin gibi trisiklikler, venlafaksin veya triptanlar, tramadol ve triptofan ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ağırlıklı olarak CYP2D6 ile metabolize olan (risperidon ve nortriptilin, amitriptilin, imipramin gibi trisiklik antidepresanlar), özellikle dar terapötik indekse sahip ilaçlar (flekainid, propafenon ve metoprolol gibi) ile KOMOX®’un eş zamanlı kullanımı sırasında dikkatli olunmalıdır."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Günde iki kez 60 mg duloksetin, CYP2D6 substratı olan tek doz desipramin ile birlikte alındığında, desipraminin EAA’sı 3 kat artmıştır."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Farmakodinamik etkileşime dayandırılan kanama riskindeki artış nedeniyle duloksetin ile oral antikoagülanlar veya antiplatelet ajanlar dikkatle kullanılmalıdır."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Farmakodinamik etkileşime dayandırılan kanama riskindeki artış nedeniyle duloksetin ile oral antikoagülanlar veya antiplatelet ajanlar dikkatle kullanılmalıdır."
+  }
+ }
+}

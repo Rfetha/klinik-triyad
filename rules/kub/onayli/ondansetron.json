@@ -1,0 +1,281 @@
+{
+ "active_ingredient": "ondansetron",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "sitotoksik kemoterapi ve radyoterapinin neden olduğu bulantı ve kusmaların tedavisi",
+  "post-operatif bulantı ve kusmanın önlenmesi ve tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "apomorfin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "serotonerjik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "selektif serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "serotonin noradrenalin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "QT uzamasına yol açan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "elektrolit anomalilerine sebep olan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kardiyotoksik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antrasiklinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "doksorubisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "daunorubisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "trastuzumab",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antifungaller",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ketakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "beta blokörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "atenolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "timolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP3A4’ün potent indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.5, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "KEMOTRON, sitotoksik kemoterapi ve radyoterapinin neden olduğu bulantı ve kusmaların tedavisinde, ayrıca post-operatif bulantı ve kusmanın önlenmesi ve tedavisinde de endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Ondansetron gebeliğin birinci trimesterinde kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Ondansetronun apomorfin hidroklorür ile eş zamanlı kullanımı şiddetli hipotansiyon ve bilinç kaybı bildirimleri nedeniyle kontrendikedir"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ondansetron hidroklorür dihidrat ve diğer serotonerjik ilaçların (selektif serotonin geri alım inhibitörleri (SSRI) ve serotonin noradrenalin geri alım inhibitörleri (SNRI’lar) dahil) eşzamanlı kullanımını takiben serotonin sendromu (mental durumda değişiklik, otonomik instabilite ve nöromusküler anormallikler dahil) tarif edilmiştir (bkz. Etkileşimler). Ondansetron hidroklorür dihidrat ve diğer serotonerjik ilaçlarla eşzamanlı tedavi klinik olarak gerekli olduğunda, hastaları yakın izlem altına almak tavsiye edilmektedir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ondansetron hidroklorür dihidrat ve diğer serotonerjik ilaçların (selektif serotonin geri alım inhibitörleri (SSRI) ve serotonin noradrenalin geri alım inhibitörleri (SNRI’lar) dahil) eşzamanlı kullanımını takiben serotonin sendromu (mental durumda değişiklik, otonomik instabilite ve nöromusküler anormallikler dahil) tarif edilmiştir (bkz. Etkileşimler). Ondansetron hidroklorür dihidrat ve diğer serotonerjik ilaçlarla eşzamanlı tedavi klinik olarak gerekli olduğunda, hastaları yakın izlem altına almak tavsiye edilmektedir."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ondansetron hidroklorür dihidrat ve diğer serotonerjik ilaçların (selektif serotonin geri alım inhibitörleri (SSRI) ve serotonin noradrenalin geri alım inhibitörleri (SNRI’lar) dahil) eşzamanlı kullanımını takiben serotonin sendromu (mental durumda değişiklik, otonomik instabilite ve nöromusküler anormallikler dahil) tarif edilmiştir (bkz. Etkileşimler). Ondansetron hidroklorür dihidrat ve diğer serotonerjik ilaçlarla eşzamanlı tedavi klinik olarak gerekli olduğunda, hastaları yakın izlem altına almak tavsiye edilmektedir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ondansetronun, QT aralığını uzatan ve/veya elektrolit anomalilerine sebep olan ilaçlarla eş zamanlı olarak uygulanması sırasında dikkatli olunmalıdır (bkz. Bölüm 4.4). KEMOTRON ile QT uzamasına yol açan ilaçların birlikte kullanılması QT uzamasına katkıda"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ondansetronun, QT aralığını uzatan ve/veya elektrolit anomalilerine sebep olan ilaçlarla eş zamanlı olarak uygulanması sırasında dikkatli olunmalıdır (bkz. Bölüm 4.4). KEMOTRON ile QT uzamasına yol açan ilaçların birlikte kullanılması QT uzamasına katkıda"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "KEMOTRON ile birlikte kardiyotoksik ilaçların (örn. doksurubisin ve daunorubisin gibi antrasiklinler ya da trastuzumab), antibiyotiklerin (örn. eritromisin), antifungallerin (örn. ketakonazol), antiaritmikler (örn. amiodaron) ve beta blokörler (örn. atenolol veya timolol) kullanılması aritmi riskini artırabilir"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP3A4’ün potent indükleyicileri (örn. fenitoin, karbamazepin ve rifampisin) ile tedavi edilen hastalarda, ondansetronun klirensi artmıştır ve ondansetronun kan konsantrasyon düzeyleri azalmıştır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP3A4’ün potent indükleyicileri (örn. fenitoin, karbamazepin ve rifampisin) ile tedavi edilen hastalarda, ondansetronun klirensi artmıştır ve ondansetronun kan konsantrasyon düzeyleri azalmıştır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP3A4’ün potent indükleyicileri (örn. fenitoin, karbamazepin ve rifampisin) ile tedavi edilen hastalarda, ondansetronun klirensi artmıştır ve ondansetronun kan konsantrasyon düzeyleri azalmıştır."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP3A4’ün potent indükleyicileri (örn. fenitoin, karbamazepin ve rifampisin) ile tedavi edilen hastalarda, ondansetronun klirensi artmıştır ve ondansetronun kan konsantrasyon düzeyleri azalmıştır."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Küçük ölçekli çalışmalardan elde edilen veriler ondansetronun tramadolün analjezik etkisini azalttığını belirtmektedir."
+  }
+ }
+}

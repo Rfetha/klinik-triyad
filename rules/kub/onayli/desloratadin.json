@@ -1,0 +1,76 @@
+{
+ "active_ingredient": "desloratadin",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 5,
+ "indication": [
+  "alerjik rinit ile ilişkili hapşırık, burunda akıntı ve kaşınma, konjesyon/burun tıkanıklığı, aynı zamanda gözlerde kaşınma, yaşarma ve kızarıklık, damakta kaşınma ve öksürük gibi semptomların giderilmesi",
+  "ürtiker ile birlikte görülen kaşıntının giderilmesi, derideki kabartı ve kızarıklık gibi semptomların ortadan kaldırılması"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "desloratadin",
+  "loratadin"
+ ],
+ "interactions": [
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda dikkatli kullanılmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda dikkatli kullanılmalıdır. Doz ayarlaması düşünülmelidir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Erişkinler, 12 yaş ve üzerindeki çocuklar: DORANİT, intermitan ve persistan alerjik riniti içeren alerjik rinit, ürtikerle birlikte gelişen semptomların giderilmesinde günde bir kere 10 mL (5 mg), tek başına veya besinlerle."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "DORANİT, alerjik rinit ile ilişkili hapşırık, burunda akıntı ve kaşınma, konjesyon/burun tıkanıklığı, aynı zamanda gözlerde kaşınma, yaşarma ve kızarıklık, damakta kaşınma ve öksürük gibi semptomların giderilmesinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "DORANİT gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin madde, bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine veya loratadine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin madde, bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine veya loratadine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu nedenle, eş zamanlı olarak alkol alındığında dikkatli olunması önerilmektedir."
+  }
+ }
+}

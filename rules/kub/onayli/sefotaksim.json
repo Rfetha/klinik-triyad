@@ -1,0 +1,121 @@
+{
+ "active_ingredient": "sefotaksim",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 11,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Solunum yolları enfeksiyonları",
+  "Üriner sistem enfeksiyonları",
+  "Genital enfeksiyonlar",
+  "Septisemi, bakteriyemi",
+  "Endokardit",
+  "Peritonit dahil karın içi enfeksiyonlar",
+  "Menenjit (Listeria nedenli olan hariç) ve diğer merkezi sinir sistemi enfeksiyonları",
+  "Deri ve yumuşak doku enfeksiyonları",
+  "Kemik ve eklem enfeksiyonları",
+  "Gastrointestinal cerrahi",
+  "Genitoüriner cerrahi",
+  "Obstetrik ve jinekolojik cerrahi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "sefalosporinler",
+  "sefotaksim"
+ ],
+ "interactions": [
+  {
+   "partner": "aminoglikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "potent diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "nefrotoksik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Kreatinin klirensi Birim doz Doz aralığı Günlük doz ≤10 mL/dk Yarım doz (bk. Tablo 1)"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Kreatinin klirensi Birim doz Doz aralığı Günlük doz ≤10 mL/dk Yarım doz (bk. Tablo 1)"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Solunum yolları enfeksiyonları − Üriner sistem enfeksiyonları − Genital enfeksiyonlar − Septisemi, bakteriyemi − Endokardit − Peritonit dahil karın içi enfeksiyonlar"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Buna karşın, insanlarda hamilelik sırasında sefotaksimin güvenilirliği henüz kanıtlanmamıştır ve bu nedenle hamilelik sırasında kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sefalosporinlere karşı aşırı duyarlılık durumunda"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sefotaksime veya ilacın içeriğindeki maddelerden birine aşırı duyarlılık durumunda"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Eğer sefotaksim aminoglikozidler ile birlikte verilecekse dikkatli olunmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aminoglikozid antibiyotikler veya furosemid gibi potent diüretiklerle tedavi edilen hastalara yüksek dozda sefalosporin uygulanırken, bu kombinasyonların böbrek fonksiyonu üzerindeki olası yan etkilerine karşı dikkatli olunmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aminoglikozid antibiyotikler veya furosemid gibi potent diüretiklerle tedavi edilen hastalara yüksek dozda sefalosporin uygulanırken, bu kombinasyonların böbrek fonksiyonu üzerindeki olası yan etkilerine karşı dikkatli olunmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Probenesid, sefalosporinlerin renal tübüllerden atılımını geciktirir ve plazma konsantrasyonlarında artışa neden olur."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Diğer sefalosporinlerle olduğu gibi, sefotaksim nefrotoksik ilaçların nefrotoksik etkilerini artırabilir."
+  }
+ }
+}

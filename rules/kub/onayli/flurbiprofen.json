@@ -1,0 +1,386 @@
+{
+ "active_ingredient": "flurbiprofen",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 300,
+ "indication": [
+  "Romatoid artrit",
+  "osteoartrit",
+  "ankilozan spondilit",
+  "akut kas iskelet sistemi ağrıları",
+  "akut gut artriti",
+  "dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "flurbiprofen",
+  "aspirin",
+  "NSAİİ"
+ ],
+ "interactions": [
+  {
+   "partner": "sistemik NSAİİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "apiksaban",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "dabigatran",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "rivaroksaban",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ADE inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ARB",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antihipertansif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "beta-blokör",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "tiazidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "loop diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "mifepriston",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "antiplatelet ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "selektif serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "glikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "kinolon grubu antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "tiklopidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "antiasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "İleri derecede böbrek yetmezliği olanlarda kullanılmamalıdır"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "İleri derecede böbrek yetmezliği olanlarda kullanılmamalıdır"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Tavsiye edilen günlük doz, bölünmüş dozlar halinde 150-200 mg’dır. Semptomların şiddetine göre günlük doz toplam 300 mg’a çıkarılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Romatoid artrit, osteoartrit ve ankilozan spondilit belirti ve bulgularının tedavisi ile akut kas iskelet sistemi ağrıları, akut gut artriti ve dismenore tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 11,
+   "quote": "Sonuç olarak flurbiprofen gebeliğin üçüncü trimesterinde kontrendikedir"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "FLURFLEX, flurbiprofene hipersensitivitesi olduğu bilinen hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "FLURFLEX astım, ürtiker veya aspirin veya başka bir NSAİİ kullanımı sonrasında alerjik tipte reaksiyonlar geçirmiş hastalarda kullanılmamalıdır."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "FLURFLEX astım, ürtiker veya aspirin veya başka bir NSAİİ kullanımı sonrasında alerjik tipte reaksiyonlar geçirmiş hastalarda kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "FLURFLEX’in COX-2 inhibitörleri dahil, aspirin dışındaki diğer sistemik NSAİİ’lerle birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "FLURFLEX’in COX-2 inhibitörleri dahil, aspirin dışındaki diğer sistemik NSAİİ’lerle birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Flurbiprofen dahil NSAİİ’ler ile oral antikoagülanların birlikte kullanımı Gİ veya Gİ olmayan kanama riskini arttırdığından dolayı dikkat edilerek verilmelidir. Oral antikoagülanlar, varfarin/kumarin tipi ve yeni geliştirilen oral antikoagülanları (ör: apiksaban, dabigatran, rivaroksaban) içerir."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Flurbiprofen dahil NSAİİ’ler ile oral antikoagülanların birlikte kullanımı Gİ veya Gİ olmayan kanama riskini arttırdığından dolayı dikkat edilerek verilmelidir. Oral antikoagülanlar, varfarin/kumarin tipi ve yeni geliştirilen oral antikoagülanları (ör: apiksaban, dabigatran, rivaroksaban) içerir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Flurbiprofen dahil NSAİİ’ler ile oral antikoagülanların birlikte kullanımı Gİ veya Gİ olmayan kanama riskini arttırdığından dolayı dikkat edilerek verilmelidir. Oral antikoagülanlar, varfarin/kumarin tipi ve yeni geliştirilen oral antikoagülanları (ör: apiksaban, dabigatran, rivaroksaban) içerir."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Flurbiprofen dahil NSAİİ’ler ile oral antikoagülanların birlikte kullanımı Gİ veya Gİ olmayan kanama riskini arttırdığından dolayı dikkat edilerek verilmelidir. Oral antikoagülanlar, varfarin/kumarin tipi ve yeni geliştirilen oral antikoagülanları (ör: apiksaban, dabigatran, rivaroksaban) içerir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Doktorlar, varfarin veya diğer antikoagülanları kullanan hastalara FLURFLEX verirken dikkatli olmalıdırlar."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Doktorlar, varfarin veya diğer antikoagülanları kullanan hastalara FLURFLEX verirken dikkatli olmalıdırlar."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Mevcut raporlarda, NSAİİ’lerin; diüretiklerin ve ADE inhibitörleri, ARB ve beta blokerleri içeren diğer antihipertansif ilaçların etkililiğini azaltabileceği belirtilmektedir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Mevcut raporlarda, NSAİİ’lerin; diüretiklerin ve ADE inhibitörleri, ARB ve beta blokerleri içeren diğer antihipertansif ilaçların etkililiğini azaltabileceği belirtilmektedir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Mevcut raporlarda, NSAİİ’lerin; diüretiklerin ve ADE inhibitörleri, ARB ve beta blokerleri içeren diğer antihipertansif ilaçların etkililiğini azaltabileceği belirtilmektedir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Mevcut raporlarda, NSAİİ’lerin; diüretiklerin ve ADE inhibitörleri, ARB ve beta blokerleri içeren diğer antihipertansif ilaçların etkililiğini azaltabileceği belirtilmektedir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Hem flurbiprofen hem de bir beta-blokör alan hastalar, yeterli seviyede bir hipotansif etkinin elde edilmesi açısından takip edilmelidir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Flurbiprofen propranololün hipotansif etkisini azaltmasına karşın atenololde böyle bir etki görülmemiştir."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Tiazidler ya da loop diüretikler alan hastalarda NSAİİ kullanımı, bu tedavilere yanıtın bozulmasına neden olabilir."
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Tiazidler ya da loop diüretikler alan hastalarda NSAİİ kullanımı, bu tedavilere yanıtın bozulmasına neden olabilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "NSAİİ’ler bazı hastalarda furosemid ve tiyazidlerin natriüretik etkisini azaltabilmektedir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "FLURFLEX ve aspirinin birlikte uygulanması önerilmemektedir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bu nedenle, NSAİİ’lerle lityum birlikte uygulandığında, hastalar lityum toksisitesine karşı yakından izlenmelidir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Özellikle yüksek doz metotreksat alan hastalarda, NSAİİ kullanımı metotreksatın plazma düzeyinde artışa yol açabileceğinden NSAİİ’ler metotreksatla birlikte uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "NSAİİ'ler mifepristonun etkilerini azaltabileceğinden, mifepriston alındıktan sonra 8-12 gün boyunca NSAİİ'ler kullanılmamalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Kortikosteroidler: Gastrointestinal ülserasyon veya kanama riskinde artma görülür."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antiplatelet ajanlar ve selektif serotonin geri alım inhibitörleri (SSRI’ler): Gastrointestinal kanama riskinde artış"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antiplatelet ajanlar ve selektif serotonin geri alım inhibitörleri (SSRI’ler): Gastrointestinal kanama riskinde artış"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "GFR (glomerüler filtrasyon hızı)’i azaltabilir ve glikozidlerin plazma düzeyini artırabilirler."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Kinolon grubu antibiyotikler: Birlikte alındığında konvülsiyon riskini artırırlar."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİİ’ler zidovudin, tiklopidin, takrolimus ve siklosporin ile birlikte uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİİ’ler zidovudin, tiklopidin, takrolimus ve siklosporin ile birlikte uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİİ’ler zidovudin, tiklopidin, takrolimus ve siklosporin ile birlikte uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİİ’ler zidovudin, tiklopidin, takrolimus ve siklosporin ile birlikte uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Antiasitler: Antiasit süspansiyonlar, geriyatrik deneklerde kullanıldığında flurbiprofen absorpsiyonunun miktarında değil ancak absorpsiyon hızında azalmaya neden olmuştur."
+  }
+ }
+}

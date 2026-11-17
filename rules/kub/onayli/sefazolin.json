@@ -1,0 +1,367 @@
+{
+ "active_ingredient": "sefazolin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 11,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 11,
+   "upper": 35,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 35,
+   "upper": 55,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 6000,
+ "indication": [
+  "Deri ve yumuşak doku enfeksiyonları",
+  "Kemik ve eklem enfeksiyonları",
+  "Perioperatif profilaksi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefazolin sodyum",
+  "beta-laktam antibakteriyel madde",
+  "penisilinler",
+  "monobaktamlar",
+  "karbapenemler"
+ ],
+ "interactions": [
+  {
+   "partner": "bakteriyostatik etkili antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "tetrasiklin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sülfonamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kloramfenikol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "nefrotoksik maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "aminoglikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kolistin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "polimiksin B",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "iyot içeren kontrast maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "organoplatin bileşikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antiviraller",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "asiklovir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "foskarnet",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "pentamidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "lidokain",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Kreatinin klerens (mL/dk) Serum kreatinin (mg/dL) Doz"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "≤ 10 ≥ 4,6 Normal dozun yarısı, her 18-24 saatte bir"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "11-34 3,1-4,5 Normal dozun yarısı, her 12 saatte bir"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "35-54 1,6-3 Normal doz, her 8 saatte bir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Şiddetli enfeksiyonlarda, günde 6 g'a kadar olan dozlar, üç veya dört eşit dozda (her 6 veya 8 saatte bir tek doz) uygulanabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "CEFAMEZİN, sefazoline-duyarlı mikroorganizmaların yol açtığı aşağıdaki enfeksiyonların tedavisinde endikedir: • Deri ve yumuşak doku enfeksiyonları • Kemik ve eklem enfeksiyonları Perioperatif profilaksi."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "CEFAMEZİN, özellikle gebeliğin ilk trimesterinde, yeterli deneyim bulunmaması ve sefazolinin plasenta bariyerini geçmesi nedeniyle, ancak dikkatli bir yarar-risk değerlendirmesi yapıldıktan sonra uygulanmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Sefazolin sodyuma karşı aşırı duyarlılık."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Diğer herhangi bir beta-laktam antibakteriyel maddeye (penisilinler, monobaktamlar ve karbapenemler) karşı şiddetli aşırı duyarlılık (örn. anafilaktik reaksiyon) öyküsü."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Diğer herhangi bir beta-laktam antibakteriyel maddeye (penisilinler, monobaktamlar ve karbapenemler) karşı şiddetli aşırı duyarlılık (örn. anafilaktik reaksiyon) öyküsü."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Diğer herhangi bir beta-laktam antibakteriyel maddeye (penisilinler, monobaktamlar ve karbapenemler) karşı şiddetli aşırı duyarlılık (örn. anafilaktik reaksiyon) öyküsü."
+  },
+  "hypersensitivity[4]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Diğer herhangi bir beta-laktam antibakteriyel maddeye (penisilinler, monobaktamlar ve karbapenemler) karşı şiddetli aşırı duyarlılık (örn. anafilaktik reaksiyon) öyküsü."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bakteriyostatik etkili antibiyotiklerle (örn. tetrasiklin, sülfonamid, eritromisin, kloramfenikol) in vitro ortamda gözlenen antagonistik etki potansiyeli, bu antibiyotiklerin sefazolin ile birlikte uygulanması durumunda göz önünde bulundurulmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bakteriyostatik etkili antibiyotiklerle (örn. tetrasiklin, sülfonamid, eritromisin, kloramfenikol) in vitro ortamda gözlenen antagonistik etki potansiyeli, bu antibiyotiklerin sefazolin ile birlikte uygulanması durumunda göz önünde bulundurulmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bakteriyostatik etkili antibiyotiklerle (örn. tetrasiklin, sülfonamid, eritromisin, kloramfenikol) in vitro ortamda gözlenen antagonistik etki potansiyeli, bu antibiyotiklerin sefazolin ile birlikte uygulanması durumunda göz önünde bulundurulmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bakteriyostatik etkili antibiyotiklerle (örn. tetrasiklin, sülfonamid, eritromisin, kloramfenikol) in vitro ortamda gözlenen antagonistik etki potansiyeli, bu antibiyotiklerin sefazolin ile birlikte uygulanması durumunda göz önünde bulundurulmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bakteriyostatik etkili antibiyotiklerle (örn. tetrasiklin, sülfonamid, eritromisin, kloramfenikol) in vitro ortamda gözlenen antagonistik etki potansiyeli, bu antibiyotiklerin sefazolin ile birlikte uygulanması durumunda göz önünde bulundurulmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Probenesid ile eş zamanlı kullanımda sefazolinin böbrek klerensi azalır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Oral antikoagülanlarla (örneğin varfarin veya heparin) yüksek dozlarda eş zamanlı kullanım sırasında, pıhtılaşma parametreleri izlenmelidir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Oral antikoagülanlarla (örneğin varfarin veya heparin) yüksek dozlarda eş zamanlı kullanım sırasında, pıhtılaşma parametreleri izlenmelidir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Oral antikoagülanlarla (örneğin varfarin veya heparin) yüksek dozlarda eş zamanlı kullanım sırasında, pıhtılaşma parametreleri izlenmelidir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Nefrotoksik maddeler Antibiyotiklerin (örn. aminoglikozidler, kolistin, polimiksin B), iyot içeren kontrast maddelerin,"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Antibiyotiklerin (örn. aminoglikozidler, kolistin, polimiksin B), iyot içeren kontrast maddelerin,"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Antibiyotiklerin (örn. aminoglikozidler, kolistin, polimiksin B), iyot içeren kontrast maddelerin,"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Antibiyotiklerin (örn. aminoglikozidler, kolistin, polimiksin B), iyot içeren kontrast maddelerin,"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Antibiyotiklerin (örn. aminoglikozidler, kolistin, polimiksin B), iyot içeren kontrast maddelerin,"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Antibiyotiklerin (örn. aminoglikozidler, kolistin, polimiksin B), iyot içeren kontrast maddelerin,"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "organoplatin bileşikleri, yüksek doz metotreksat, bazı antiviraller (örn. asiklovir, foskarnet), pentamidin, siklosporin, takrolimus ve diüretiklerin (örn. furosemid) nefrotoksik etkisinin arttığı göz ardı edilemez."
+  },
+  "interactions[25]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Lidokain içeren sefazolin solüsyonları asla intravenöz olarak uygulanmamalıdır."
+  }
+ }
+}

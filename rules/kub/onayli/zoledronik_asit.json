@@ -1,0 +1,176 @@
+{
+ "active_ingredient": "zoledronik asit",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 40,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 40,
+   "upper": 50,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 50,
+   "upper": 61,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Radyolojik yöntemlerle litik lezyon gösterilmiş olan multiple myelomalı hastalarda ve kemik metastazı olan ileri evre kanserli hastalarda iskeletle ilişkili komplikasyonların (patolojik kırık, omurilik sıkışması, radyasyon tedavisi, kemiğe yönelik cerrahi müdahale veya hiperkalsemi) önlenmesi",
+  "maligniteye bağlı hiperkalsemi (albümine göre-düzeltilmiş serum kalsiyumu olarak tanımlanır (cCa) >12 mg/dL [3 mmol/L]) tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "zoledronik asit",
+  "bifosfonatlar"
+ ],
+ "interactions": [
+  {
+   "partner": "bifosfonat türevlerini içeren ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "hipokalsemiye yol açan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "aminoglikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kalsitonin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "loop diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "nefrotoksik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "talidomid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Anti-anjiyojenik tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [
+  "§4.3 s.3 'Gebelik ve emzirme durumlarında ... kontrendikedir' ve §4.6 s.8 'OSSİ gebelik sırasında kullanılmamalıdır' (CONTRAINDICATED) ile §4.6 s.8 'OSSİ, gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) çelişiyor: en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Başlangıçtaki kreatinin klerensi (mL/dakika) Önerilen OSSİ dozu"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Tedaviye başlamadan önce, kreatinin klerensi <30 mL/dk olarak saptanan, ciddi böbrek bozukluğu olan hastalara zoledronik asit verilmesi önerilmemektedir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "30 – 39 3 mg*"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "40 – 49 3,3 mg*"
+  },
+  "bands[3]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "50 – 60 3,5 mg*"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Radyolojik yöntemlerle litik lezyon gösterilmiş olan multiple myelomalı hastalarda ve kemik metastazı olan ileri evre kanserli hastalarda iskeletle ilişkili komplikasyonların (patolojik kırık, omurilik sıkışması, radyasyon tedavisi, kemiğe yönelik cerrahi müdahale veya hiperkalsemi) önlenmesi ve maligniteye bağlı hiperkalsemi"
+  },
+  "pregnancy": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Gebelik ve emzirme durumlarında (bkz. Bölüm 4.6) kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "OSSİ; zoledronik asite veya diğer bifosfonatlara ya da yardımcı maddelerden herhangi birine karşı klinik olarak anlamlı aşırı duyarlılığı olan hastalarda."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "OSSİ; zoledronik asite veya diğer bifosfonatlara ya da yardımcı maddelerden herhangi birine karşı klinik olarak anlamlı aşırı duyarlılığı olan hastalarda."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "OSSİ ile tedavi görmekte olan bir hasta bu tür ilaçlarla veya diğer bifosfonat türevlerini içeren ilaçlarla eşzamanlı tedavi görmemelidir, çünkü bu ajanların kombine etkileri bilinmemektedir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "OSSİ, hipokalsemiye yol açan diğer ilaçlarla birlikte uygulanırken dikkatli olunmalıdır; çünkü bu ilaçlar sinerjistik bir etkiyle şiddetli"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "OSSİ gibi bisfosfonatlar aminoglikozidler, kalsitonin veya loop diüretikleri ile birlikte uygulandıklarında, her iki ilacın da additif etkisinin olabileceği ve bunun sonucunda gerekenden daha uzun süre daha düşük serum kalsiyum düzeyi oluşabileceği göz önüne alınarak dikkatli olunması önerilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "OSSİ gibi bisfosfonatlar aminoglikozidler, kalsitonin veya loop diüretikleri ile birlikte uygulandıklarında, her iki ilacın da additif etkisinin olabileceği ve bunun sonucunda gerekenden daha uzun süre daha düşük serum kalsiyum düzeyi oluşabileceği göz önüne alınarak dikkatli olunması önerilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "OSSİ gibi bisfosfonatlar aminoglikozidler, kalsitonin veya loop diüretikleri ile birlikte uygulandıklarında, her iki ilacın da additif etkisinin olabileceği ve bunun sonucunda gerekenden daha uzun süre daha düşük serum kalsiyum düzeyi oluşabileceği göz önüne alınarak dikkatli olunması önerilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer nefrotoksik ilaçlarla birlikte kullanıldığında da dikkatli olunmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Multipl miyelom hastalarında OSSİ, talidomid ile kombinasyon halinde kullanıldığında böbrek fonksiyon bozukluğu riski artabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Anti-anjiyojenik tıbbi ürünlerle eşzamanlı tedavi gören hastalarda ONJ insidansında bir artış gözlenmiş olduğundan, OSSİ bu tıbbi ürünler ile birlikte uygulanırken dikkatli olunması önerilmektedir."
+  }
+ }
+}

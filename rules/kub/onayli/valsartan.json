@@ -1,0 +1,221 @@
+{
+ "active_ingredient": "valsartan",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 11,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 11,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 320,
+ "indication": [
+  "6-18 yaş arasındaki çocuklar ve adölesanların hipertansiyonu",
+  "yetişkinlerde esansiyel hipertansiyon"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "valsartan"
+ ],
+ "interactions": [
+  {
+   "partner": "aliskiren",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "ADE inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "kaptopril",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "potasyum takviyeleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "potasyum düzeylerini artıran diğer ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "spironolakton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "triamteren",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amilorid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "non-steroidal antiinflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "seçici COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "asetil salisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "seçici olmayan NSAİİ'ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.4, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Kreatinin klerensi <10 ml/dak olan hastalarda güvenli kullanımına ilişkin halihazırda deneyim bulunmamaktadır, bu nedenle bu hastalarda valsartan dikkatli kullanılmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Kreatinin klerensi <10 ml/dak olan hastalarda güvenli kullanımına ilişkin halihazırda deneyim bulunmamaktadır, bu nedenle bu hastalarda valsartan dikkatli kullanılmalıdır."
+  },
+  "bands[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Kreatinin klerensi >10 ml/dak olan hastalarda doz ayarlamasına gerek bulunmamaktadır"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Kan basıncı yeterince kontrol altına alınamayan hastalarda günlük VALCOR dozu 320 mg'a yükseltilebilir veya bir diüretik ilave edilebilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "6-18 yaş arasındaki çocuklar ve adölesanların hipertansiyonu ile yetişkinlerde esansiyel hipertansiyon tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Gebelikte (Bkz. Bölüm 4.6. Gebelik ve laktasyon), kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Valsartana veya VALCOR’un yardımcı maddelerinden herhangi birine karşı aşırı duyarlılık,"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "RAAS'ın dual blokajına yol açtığından ADE inhibitörleri / anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "RAAS'ın dual blokajına yol açtığından ADE inhibitörleri / anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Kaptopril ve valsartan kombinasyonu ilave bir fayda sağlamamıştır, aksine tek başına kullanımlarına kıyasla advers olay riski artmıştır"
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Potasyum takviyelerinin, potasyum tutucu diüretiklerin, potasyum içeren yapay tuzların veya potasyum düzeylerini artıran diğer ajanların (heparin vs.) VALCOR ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Potasyum takviyelerinin, potasyum tutucu diüretiklerin, potasyum içeren yapay tuzların veya potasyum düzeylerini artıran diğer ajanların (heparin vs.) VALCOR ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Potasyum takviyelerinin, potasyum tutucu diüretiklerin, potasyum içeren yapay tuzların veya potasyum düzeylerini artıran diğer ajanların (heparin vs.) VALCOR ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Potasyum takviyelerinin, potasyum tutucu diüretiklerin, potasyum içeren yapay tuzların veya potasyum düzeylerini artıran diğer ajanların (heparin vs.) VALCOR ile birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potasyum: Spironolakton, triamteren, amilorid gibi potasyum tutucu diüretiklerin, potasyum takviyelerinin veya potasyum içeren yapay sofra tuzlarının birlikte kullanılması, serum potasyumunda artışlara ve kalp yetersizliği olan hastalarda serum kreatininde yükselmeye neden olabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potasyum: Spironolakton, triamteren, amilorid gibi potasyum tutucu diüretiklerin, potasyum takviyelerinin veya potasyum içeren yapay sofra tuzlarının birlikte kullanılması, serum potasyumunda artışlara ve kalp yetersizliği olan hastalarda serum kreatininde yükselmeye neden olabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potasyum: Spironolakton, triamteren, amilorid gibi potasyum tutucu diüretiklerin, potasyum takviyelerinin veya potasyum içeren yapay sofra tuzlarının birlikte kullanılması, serum potasyumunda artışlara ve kalp yetersizliği olan hastalarda serum kreatininde yükselmeye neden olabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, eşzamanlı kullanım sırasında serum lityum düzeylerinin dikkatlice takip edilmesi önerilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non-steroidal antiinflamatuvar ilaçlar (NSAİİ'ler) (seçici COX-2 inhibitörlerini, asetil salisilik asit > 3 g/gün'ü içeren) ve seçici olmayan NSAİİ'lerin valsartan ile birarada kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non-steroidal antiinflamatuvar ilaçlar (NSAİİ'ler) (seçici COX-2 inhibitörlerini, asetil salisilik asit > 3 g/gün'ü içeren) ve seçici olmayan NSAİİ'lerin valsartan ile birarada kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non-steroidal antiinflamatuvar ilaçlar (NSAİİ'ler) (seçici COX-2 inhibitörlerini, asetil salisilik asit > 3 g/gün'ü içeren) ve seçici olmayan NSAİİ'lerin valsartan ile birarada kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Non-steroidal antiinflamatuvar ilaçlar (NSAİİ'ler) (seçici COX-2 inhibitörlerini, asetil salisilik asit > 3 g/gün'ü içeren) ve seçici olmayan NSAİİ'lerin valsartan ile birarada kullanımında dikkatli olunmalıdır."
+  }
+ }
+}
