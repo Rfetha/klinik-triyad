@@ -1,5 +1,6 @@
 """ÇK.4 duman testi: ML yığını kurulu ve GPU görünür (model eğitmez, indirmez)."""
 
+import os
 from pathlib import Path
 
 import pytest
@@ -27,7 +28,11 @@ def test_ml_environment_cuda_tensor_op_runs_on_gpu():
     import torch
 
     if not torch.cuda.is_available():
+        # RXLAB_GPU=1 GPU beklendiğini söyler; görünmüyorsa atlama, başarısız ol
+        assert os.environ.get("RXLAB_GPU") != "1", "RXLAB_GPU=1 ama CUDA GPU görünmüyor"
         pytest.skip("CUDA GPU görünmüyor")
+    assert torch.__version__ == "2.14.0+cu130"
+    assert torch.version.cuda == "13.0"
     x = torch.ones(8, 8, device="cuda")
     assert (x @ x).sum().item() == 8 * 8 * 8
 
