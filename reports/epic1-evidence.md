@@ -193,7 +193,7 @@ Faz 5 (goal `faz5-c`, 2026-11-16). Her adım TDD uygulayıcı + bağımsız ince
 - Gerekçeli null (K144): `normal_max`/`pregnancy` null ya da `bands` boşsa ilgili alanda not var; eksik 0.
 - 1.6.b (K143, D17): `kub_extract.md` §5 KDIGO eşlemesi; bant eklenen 5 belge (emicizumab, pembrolizumab, vilazodon, filgrastim, venlafaksin). Tür sınırı: emicizumab ve pembrolizumab LIMITED_DATA + NO_ISSUE bantlı, risdiplam ve etanersept bantsız → 4 belge tek sınıfa düşmüyor (P18 kural 1 iki belgede açık).
 - 1.6.f: `parsers/gold_compare.py` (`1fe8cfc`, 16 test, bağımsız inceleme bulguları uygulandı) → `data/gold/p18_comparison.md`. Uyum (bilgi, doğruluk değil, R9): kontr eşit 2 / karşılaştırılamaz 2; normal eşit 8 / farklı 6; birim eşit 14 / farklı 4.
-- DoD K139 (R9 sapması): opus ön-dolum, üç sonnet incelemesi, yazar onayı: 4 kural + 17 seçim + 3 netleştirme sorusu (K146, K147, K149); kalan 90 madde opus ajan kararı (73 ONAY, 15 DÜZELT, 2 UÇ → yazar, K148). Kayıt `.is-gunlugu/altin/onay_noktalari.md`, `onay_kararlari.md` (git dışı).
+- DoD K139 (R9 sapması): opus ön-dolum, üç sonnet incelemesi, yazar onayı: 4 kural + 17 seçim + 3 netleştirme sorusu (K146, K147, K149); kalan 90 madde opus ajan kararı (73 ONAY, 15 DÜZELT, 2 UÇ → yazar, K148). Kayıt `reports/gold-1.6/` (onay noktaları, ajan kararları, incelemeler, D1-D21).
 - Körlük (K24): `rules/kub/taslak/` hiçbir turda açılmadı.
 - Testler: `uv run pytest tests/parsers` 760 geçti; ruff temiz.
 
