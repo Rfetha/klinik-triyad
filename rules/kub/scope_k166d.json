@@ -1,0 +1,526 @@
+{
+ "meta": {
+  "karar": "K166",
+  "parti": "k166d",
+  "tarih": "2026-11-17",
+  "kurallar": [
+   "onaylı tabandaki (rules/kub/onayli/_sources.json) ve önceki partilerdeki etkenler hariç",
+   "scope.json in_frequent_list kökleri rank sırasıyla; tükenince kalan kökler (rank_fill) rank sırasıyla",
+   "biyolojik, NO_RULE_ROOTS, kombinasyon, metinsiz ve esas KÜB'ü olmayan kökler atlanır; skipped'a yazılır"
+  ],
+  "skipped": [
+   {
+    "etken": "SODYUM KLORUR",
+    "neden": "no_rule_expected",
+    "rank": 34
+   },
+   {
+    "etken": "DEKSTROZ",
+    "neden": "no_rule_expected",
+    "rank": 49
+   },
+   {
+    "etken": "CINKO",
+    "neden": "no_rule_expected",
+    "rank": 54
+   },
+   {
+    "etken": "DEMIR III HIDROKSIT POLIMALTOZ KOMPLEKSI",
+    "neden": "no_rule_expected",
+    "rank": 104
+   },
+   {
+    "etken": "GADOBUTROL",
+    "neden": "no_rule_expected",
+    "rank": 165
+   },
+   {
+    "etken": "POTASYUM KLORUR",
+    "neden": "no_rule_expected",
+    "rank": 171
+   },
+   {
+    "etken": "SODYUM BIKARBONAT",
+    "neden": "no_rule_expected",
+    "rank": 216
+   },
+   {
+    "etken": "FOLIK ASIT",
+    "neden": "no_rule_expected",
+    "rank": 242
+   },
+   {
+    "etken": "GADOTERAT",
+    "neden": "no_rule_expected",
+    "rank": 244
+   },
+   {
+    "etken": "IYOHEKSOL",
+    "neden": "no_rule_expected",
+    "rank": 245
+   },
+   {
+    "etken": "INSAN NORMAL IMMUNOGLOBULINI",
+    "neden": "biologic",
+    "rank": 92
+   },
+   {
+    "etken": "INSAN ALBUMINI",
+    "neden": "biologic",
+    "rank": 107
+   },
+   {
+    "etken": "SOMATROPIN",
+    "neden": "biologic",
+    "rank": 125
+   },
+   {
+    "etken": "INSULIN LISPRO",
+    "neden": "biologic",
+    "rank": 166
+   },
+   {
+    "etken": "PEGINTERFERON ALFA-2B",
+    "neden": "biologic",
+    "rank": 194
+   },
+   {
+    "etken": "FILGRASTIM",
+    "neden": "biologic",
+    "rank": 223
+   },
+   {
+    "etken": "RITUXIMAB",
+    "neden": "biologic",
+    "rank": 230
+   },
+   {
+    "etken": "ADALIMUMAB",
+    "neden": "biologic",
+    "rank": 235
+   },
+   {
+    "etken": "EFMOROKTOKOG ALFA",
+    "neden": "biologic",
+    "rank": 240
+   },
+   {
+    "etken": "ASKORBIK ASIT",
+    "neden": "no_rule_expected",
+    "rank": 268
+   },
+   {
+    "etken": "MANNITOL",
+    "neden": "no_rule_expected",
+    "rank": 277
+   },
+   {
+    "etken": "METOKSI POLIETILEN GLIKOL-EPOETIN BETA",
+    "neden": "no_rule_expected",
+    "rank": 278
+   },
+   {
+    "etken": "INSAN KOAGULASYON FAKTORU IX",
+    "neden": "biologic",
+    "rank": 293
+   },
+   {
+    "etken": "INSAN NORMAL IMMUNGLOBULINI",
+    "neden": "no_rule_expected",
+    "rank": 294
+   },
+   {
+    "etken": "INSULIN ASPART",
+    "neden": "biologic",
+    "rank": 295
+   },
+   {
+    "etken": "IOVERSOL",
+    "neden": "no_rule_expected",
+    "rank": 296
+   },
+   {
+    "etken": "KALSIYUM ASETAT",
+    "neden": "no_rule_expected",
+    "rank": 297
+   },
+   {
+    "etken": "AMPISILIN- SULBAKTAM",
+    "neden": "combination",
+    "rank": 303
+   },
+   {
+    "etken": "DARBEPOETIN ALFA",
+    "neden": "no_rule_expected",
+    "rank": 306
+   },
+   {
+    "etken": "DEKSTROZ ANHIDRAT",
+    "neden": "no_rule_expected",
+    "rank": 307
+   },
+   {
+    "etken": "INSULIN GLARJIN",
+    "neden": "biologic",
+    "rank": 310
+   },
+   {
+    "etken": "IOHEKSOL",
+    "neden": "no_rule_expected",
+    "rank": 311
+   }
+  ]
+ },
+ "items": [
+  {
+   "etken": "MEROPENEM",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "1f1177d4ecd29262",
+   "text_path": "sources/kub/txt/meropenem_1f1177d4ecd29262.txt"
+  },
+  {
+   "etken": "MODAFINIL",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "213229623c9b4eab",
+   "text_path": "sources/kub/txt/modafinil_213229623c9b4eab.txt"
+  },
+  {
+   "etken": "NIFUROKSAZID",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "32411083d1acc410",
+   "text_path": "sources/kub/txt/nifuroksazid_32411083d1acc410.txt"
+  },
+  {
+   "etken": "OKSOLAMIN",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "7970e327010c4f6a",
+   "text_path": "sources/kub/txt/oksolamin_7970e327010c4f6a.txt"
+  },
+  {
+   "etken": "PENTOKSIFILIN",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "02cf36c11bbfaedf",
+   "text_path": "sources/kub/txt/pentoksifilin_02cf36c11bbfaedf.txt"
+  },
+  {
+   "etken": "PIRFENIDON",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "0338a504d849ccf4",
+   "text_path": "sources/kub/txt/pi-rfeni-don_0338a504d849ccf4.txt"
+  },
+  {
+   "etken": "PITAVASTATIN",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "b5de5fa4d50e02e8",
+   "text_path": "sources/kub/txt/pitavastatin_b5de5fa4d50e02e8.txt"
+  },
+  {
+   "etken": "POMALIDOMID",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "48ce3ce5a4bf684e",
+   "text_path": "sources/kub/txt/pomalidomid_48ce3ce5a4bf684e.txt"
+  },
+  {
+   "etken": "REMIFENTANIL",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "titck_118e9abf2a281771",
+   "text_path": "sources/kub/txt/remifentanil_titck_118e9abf2a281771.txt"
+  },
+  {
+   "etken": "ROKURONYUM",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "53d8ab8238a65afd",
+   "text_path": "sources/kub/txt/rokuronyum_53d8ab8238a65afd.txt"
+  },
+  {
+   "etken": "SEFTIBUTEN",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "307cd99ef047a3c6",
+   "text_path": "sources/kub/txt/seftibuten_307cd99ef047a3c6.txt"
+  },
+  {
+   "etken": "TERIFLUNOMID",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "731ec2087b26af0c",
+   "text_path": "sources/kub/txt/teriflunomid_731ec2087b26af0c.txt"
+  },
+  {
+   "etken": "TIGESIKLIN",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "0f01ab1e348d9685",
+   "text_path": "sources/kub/txt/tigesiklin_0f01ab1e348d9685.txt"
+  },
+  {
+   "etken": "TIRZEPATID",
+   "neden": "frequent",
+   "product_count": 12,
+   "document_id": "4c7eef3d73bf5ca2",
+   "text_path": "sources/kub/txt/tirzepatid_4c7eef3d73bf5ca2.txt"
+  },
+  {
+   "etken": "ADENOZIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "141a62dfea9b6682",
+   "text_path": "sources/kub/txt/adenozin_141a62dfea9b6682.txt"
+  },
+  {
+   "etken": "ADRENALIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "57ceaf7058757e04",
+   "text_path": "sources/kub/txt/adrenalin_57ceaf7058757e04.txt"
+  },
+  {
+   "etken": "ALFA LIPOIK ASIT",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "c103b4ed3d3e2114",
+   "text_path": "sources/kub/txt/alfa-lipoik-asit_c103b4ed3d3e2114.txt"
+  },
+  {
+   "etken": "BAKLOFEN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "94c17686ab974557",
+   "text_path": "sources/kub/txt/baklofen_94c17686ab974557.txt"
+  },
+  {
+   "etken": "BIKALUTAMID",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "8554d516736c5d55",
+   "text_path": "sources/kub/txt/bikalutamid_8554d516736c5d55.txt"
+  },
+  {
+   "etken": "BISOPROLOL",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "c59706ad90b7fa7a",
+   "text_path": "sources/kub/txt/bisoprolol-fumarat_c59706ad90b7fa7a.txt"
+  },
+  {
+   "etken": "BUPIVAKAIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "4de1d827b90c8c6e",
+   "text_path": "sources/kub/txt/bupivakain_4de1d827b90c8c6e.txt"
+  },
+  {
+   "etken": "DESMOPRESSIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "248adbb7bcdaf50c",
+   "text_path": "sources/kub/txt/desmopressin-asetat_248adbb7bcdaf50c.txt"
+  },
+  {
+   "etken": "ERDOSTEIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "2b683539ef909c5f",
+   "text_path": "sources/kub/txt/erdostein_2b683539ef909c5f.txt"
+  },
+  {
+   "etken": "ESSITALOPRAM OKZALAT",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "09b0acede860127c",
+   "text_path": "sources/kub/txt/essitalopram-okzalat_09b0acede860127c.txt"
+  },
+  {
+   "etken": "HIDROKORTIZON",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "18520a84743b1a50",
+   "text_path": "sources/kub/txt/hidrokortizon_18520a84743b1a50.txt"
+  },
+  {
+   "etken": "PROPIVERIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "2f3fdaf26882ddbd",
+   "text_path": "sources/kub/txt/propiverin_2f3fdaf26882ddbd.txt"
+  },
+  {
+   "etken": "ROPINIROL",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "cda78423b9de81c3",
+   "text_path": "sources/kub/txt/ropinirol_cda78423b9de81c3.txt"
+  },
+  {
+   "etken": "SEMAGLUTID",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "50728fe60cca626c",
+   "text_path": "sources/kub/txt/semaglutid_50728fe60cca626c.txt"
+  },
+  {
+   "etken": "SITARABIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "ad587126bdc3daea",
+   "text_path": "sources/kub/txt/sitarabin_ad587126bdc3daea.txt"
+  },
+  {
+   "etken": "TEOFILIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "9654df804bc3f365",
+   "text_path": "sources/kub/txt/teofilin_9654df804bc3f365.txt"
+  },
+  {
+   "etken": "TOFASITINIB",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "97cb1ed7ff2d4a8b",
+   "text_path": "sources/kub/txt/tofasitinib-sitrat_97cb1ed7ff2d4a8b.txt"
+  },
+  {
+   "etken": "VALPROAT",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "26592047243729c2",
+   "text_path": "sources/kub/txt/sodyum-valproat_26592047243729c2.txt"
+  },
+  {
+   "etken": "VORTIOKSETIN",
+   "neden": "rank_fill",
+   "product_count": 11,
+   "document_id": "f84fab60879b40bf",
+   "text_path": "sources/kub/txt/vortioksetin_f84fab60879b40bf.txt"
+  },
+  {
+   "etken": "BREKSPIPRAZOL",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "2249b305283e7090",
+   "text_path": "sources/kub/txt/brekspiprazol_2249b305283e7090.txt"
+  },
+  {
+   "etken": "DOKSAZOSIN",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "25c88c649098d2f2",
+   "text_path": "sources/kub/txt/doksazosin_25c88c649098d2f2.txt"
+  },
+  {
+   "etken": "DOKSORUBISIN",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "300d540f8897b2e7",
+   "text_path": "sources/kub/txt/doksorubisin_300d540f8897b2e7.txt"
+  },
+  {
+   "etken": "ESMOLOL",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "02f6283a65123c77",
+   "text_path": "sources/kub/txt/esmolol_02f6283a65123c77.txt"
+  },
+  {
+   "etken": "HIYOSIN-N-BUTILBROMUR",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "ac544b1b8f20b284",
+   "text_path": "sources/kub/txt/hiyosin-n-butilbromur_ac544b1b8f20b284.txt"
+  },
+  {
+   "etken": "INDAPAMID",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "bd8f18bec7c37c5d",
+   "text_path": "sources/kub/txt/indapamid_bd8f18bec7c37c5d.txt"
+  },
+  {
+   "etken": "OTILONYUM",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "2d83635c1a211fe2",
+   "text_path": "sources/kub/txt/otilonyum_2d83635c1a211fe2.txt"
+  },
+  {
+   "etken": "ROKSADUSTAT",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "4535405067d45c4f",
+   "text_path": "sources/kub/txt/roksadustat_4535405067d45c4f.txt"
+  },
+  {
+   "etken": "SIMVASTATIN",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "f1c26b8a4c0a55ef",
+   "text_path": "sources/kub/txt/simvastatin_f1c26b8a4c0a55ef.txt"
+  },
+  {
+   "etken": "SUNITINIB",
+   "neden": "rank_fill",
+   "product_count": 10,
+   "document_id": "ed85b9916fb73240",
+   "text_path": "sources/kub/txt/sunitinib_ed85b9916fb73240.txt"
+  },
+  {
+   "etken": "ANIDULAFUNGIN",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "ff32d30608b6e3ee",
+   "text_path": "sources/kub/txt/anidulafungin_ff32d30608b6e3ee.txt"
+  },
+  {
+   "etken": "DALTEPARIN",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "0bf6a2f000f37cc3",
+   "text_path": "sources/kub/txt/dalteparin_0bf6a2f000f37cc3.txt"
+  },
+  {
+   "etken": "DOMPERIDON",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "8108adf788d381fe",
+   "text_path": "sources/kub/txt/domperidon_8108adf788d381fe.txt"
+  },
+  {
+   "etken": "IBANDRONAT",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "f251e3c294d57f5f",
+   "text_path": "sources/kub/txt/ibandronat_f251e3c294d57f5f.txt"
+  },
+  {
+   "etken": "KLOPIDOGREL BISULFAT",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "91050fc2caa80581",
+   "text_path": "sources/kub/txt/klopidogrel-bisulfat_91050fc2caa80581.txt"
+  },
+  {
+   "etken": "LAUROMACROGOL 400",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "15e96bfa25edc098",
+   "text_path": "sources/kub/txt/lauromacrogol-400_15e96bfa25edc098.txt"
+  },
+  {
+   "etken": "LORNOKSIKAM",
+   "neden": "rank_fill",
+   "product_count": 9,
+   "document_id": "e576ff1d16b8f1f7",
+   "text_path": "sources/kub/txt/lornoksikam_e576ff1d16b8f1f7.txt"
+  }
+ ]
+}

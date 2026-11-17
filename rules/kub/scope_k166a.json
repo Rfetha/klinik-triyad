@@ -1,0 +1,386 @@
+{
+ "meta": {
+  "karar": "K166",
+  "parti": "k166a",
+  "tarih": "2026-11-17",
+  "kurallar": [
+   "onaylı tabandaki (rules/kub/onayli/_sources.json) ve önceki partilerdeki etkenler hariç",
+   "scope.json in_frequent_list kökleri rank sırasıyla; tükenince kalan kökler (rank_fill) rank sırasıyla",
+   "biyolojik, NO_RULE_ROOTS, kombinasyon, metinsiz ve esas KÜB'ü olmayan kökler atlanır; skipped'a yazılır"
+  ],
+  "skipped": [
+   {
+    "etken": "SODYUM KLORUR",
+    "neden": "no_rule_expected",
+    "rank": 34
+   },
+   {
+    "etken": "DEKSTROZ",
+    "neden": "no_rule_expected",
+    "rank": 49
+   },
+   {
+    "etken": "CINKO",
+    "neden": "no_rule_expected",
+    "rank": 54
+   },
+   {
+    "etken": "DEMIR III HIDROKSIT POLIMALTOZ KOMPLEKSI",
+    "neden": "no_rule_expected",
+    "rank": 104
+   }
+  ]
+ },
+ "items": [
+  {
+   "etken": "DASATINIB",
+   "neden": "frequent",
+   "product_count": 31,
+   "document_id": "8e277d1142e3edff",
+   "text_path": "sources/kub/txt/dasatinib_8e277d1142e3edff.txt"
+  },
+  {
+   "etken": "TAKROLIMUS",
+   "neden": "frequent",
+   "product_count": 31,
+   "document_id": "3c9ef3b23537fa49",
+   "text_path": "sources/kub/txt/takrolimus_3c9ef3b23537fa49.txt"
+  },
+  {
+   "etken": "ATOMOKSETIN",
+   "neden": "frequent",
+   "product_count": 30,
+   "document_id": "2e088168305c1a7a",
+   "text_path": "sources/kub/txt/atomoksetin_2e088168305c1a7a.txt"
+  },
+  {
+   "etken": "BETAHISTIN",
+   "neden": "frequent",
+   "product_count": 30,
+   "document_id": "171e2b9c7ac9ff24",
+   "text_path": "sources/kub/txt/betahistin_171e2b9c7ac9ff24.txt"
+  },
+  {
+   "etken": "ENTEKAVIR",
+   "neden": "frequent",
+   "product_count": 30,
+   "document_id": "c8ca69e7e7eebc9d",
+   "text_path": "sources/kub/txt/entekavir_c8ca69e7e7eebc9d.txt"
+  },
+  {
+   "etken": "LENALIDOMID",
+   "neden": "frequent",
+   "product_count": 30,
+   "document_id": "1633f750e6c4a1ce",
+   "text_path": "sources/kub/txt/lenalidomid_1633f750e6c4a1ce.txt"
+  },
+  {
+   "etken": "MELOKSIKAM",
+   "neden": "frequent",
+   "product_count": 30,
+   "document_id": "87e512ba37789748",
+   "text_path": "sources/kub/txt/meloksi-kam_87e512ba37789748.txt"
+  },
+  {
+   "etken": "PIOGLITAZON",
+   "neden": "frequent",
+   "product_count": 30,
+   "document_id": "089b91ad8cd99fcf",
+   "text_path": "sources/kub/txt/pioglitazon_089b91ad8cd99fcf.txt"
+  },
+  {
+   "etken": "VENLAFAKSIN",
+   "neden": "frequent",
+   "product_count": 30,
+   "document_id": "36e6a4d2673d44df",
+   "text_path": "sources/kub/txt/venlafaksin_36e6a4d2673d44df.txt"
+  },
+  {
+   "etken": "AZITROMISIN",
+   "neden": "frequent",
+   "product_count": 29,
+   "document_id": "f70d5232c08cc113",
+   "text_path": "sources/kub/txt/azitromisin-dihidrat_f70d5232c08cc113.txt"
+  },
+  {
+   "etken": "BUTAMIRAT",
+   "neden": "frequent",
+   "product_count": 29,
+   "document_id": "d626a44e24b1937d",
+   "text_path": "sources/kub/txt/butamirat_d626a44e24b1937d.txt"
+  },
+  {
+   "etken": "LEVODROPROPIZIN",
+   "neden": "frequent",
+   "product_count": 29,
+   "document_id": "9cdb1cf581485b6e",
+   "text_path": "sources/kub/txt/levodropropizin_9cdb1cf581485b6e.txt"
+  },
+  {
+   "etken": "GEMSITABIN",
+   "neden": "frequent",
+   "product_count": 28,
+   "document_id": "2341ef772ddbf7bf",
+   "text_path": "sources/kub/txt/gemsitabin_2341ef772ddbf7bf.txt"
+  },
+  {
+   "etken": "MIRTAZAPIN",
+   "neden": "frequent",
+   "product_count": 28,
+   "document_id": "b5495d44c24e45a9",
+   "text_path": "sources/kub/txt/mirtazapin_b5495d44c24e45a9.txt"
+  },
+  {
+   "etken": "OKZALIPLATIN",
+   "neden": "frequent",
+   "product_count": 28,
+   "document_id": "10ab5a7fabaa6ff4",
+   "text_path": "sources/kub/txt/okzaliplatin_10ab5a7fabaa6ff4.txt"
+  },
+  {
+   "etken": "OSELTAMIVIR",
+   "neden": "frequent",
+   "product_count": 28,
+   "document_id": "bd98437bfab050d5",
+   "text_path": "sources/kub/txt/oseltamivir-fosfat_bd98437bfab050d5.txt"
+  },
+  {
+   "etken": "APIKSABAN",
+   "neden": "frequent",
+   "product_count": 27,
+   "document_id": "57c77b60660e6033",
+   "text_path": "sources/kub/txt/apiksaban_57c77b60660e6033.txt"
+  },
+  {
+   "etken": "FAMOTIDIN",
+   "neden": "frequent",
+   "product_count": 27,
+   "document_id": "92ebd091be89b525",
+   "text_path": "sources/kub/txt/famotidin_92ebd091be89b525.txt"
+  },
+  {
+   "etken": "LIDOKAIN",
+   "neden": "frequent",
+   "product_count": 27,
+   "document_id": "e1cbec4b815b4f6e",
+   "text_path": "sources/kub/txt/lidokain_e1cbec4b815b4f6e.txt"
+  },
+  {
+   "etken": "SEFUROKSIM AKSETIL",
+   "neden": "frequent",
+   "product_count": 27,
+   "document_id": "8f29688bf07a209b",
+   "text_path": "sources/kub/txt/sefuroksim-aksetil_8f29688bf07a209b.txt"
+  },
+  {
+   "etken": "SITALOPRAM",
+   "neden": "frequent",
+   "product_count": 27,
+   "document_id": "6d04a9322c9a90b0",
+   "text_path": "sources/kub/txt/sitalopram_6d04a9322c9a90b0.txt"
+  },
+  {
+   "etken": "URSODEOKSIKOLIK ASIT",
+   "neden": "frequent",
+   "product_count": 27,
+   "document_id": "2783a5a59706376f",
+   "text_path": "sources/kub/txt/ursodeoksikolik-asit_2783a5a59706376f.txt"
+  },
+  {
+   "etken": "EMPAGLIFLOZIN",
+   "neden": "frequent",
+   "product_count": 26,
+   "document_id": "c206545b42c0eeb8",
+   "text_path": "sources/kub/txt/empagli-flozi-n_c206545b42c0eeb8.txt"
+  },
+  {
+   "etken": "FENTANIL",
+   "neden": "frequent",
+   "product_count": 26,
+   "document_id": "1eac2f856311bd8e",
+   "text_path": "sources/kub/txt/fentanil_1eac2f856311bd8e.txt"
+  },
+  {
+   "etken": "KARVEDILOL",
+   "neden": "frequent",
+   "product_count": 26,
+   "document_id": "a9def1acc5e4874c",
+   "text_path": "sources/kub/txt/karvedilol_a9def1acc5e4874c.txt"
+  },
+  {
+   "etken": "LURASIDON",
+   "neden": "frequent",
+   "product_count": 26,
+   "document_id": "216c41fbd30f35d7",
+   "text_path": "sources/kub/txt/lurasidon_216c41fbd30f35d7.txt"
+  },
+  {
+   "etken": "NATEGLINID",
+   "neden": "frequent",
+   "product_count": 26,
+   "document_id": "8e3c072791454c74",
+   "text_path": "sources/kub/txt/nateglinid_8e3c072791454c74.txt"
+  },
+  {
+   "etken": "TEIKOPLANIN",
+   "neden": "frequent",
+   "product_count": 26,
+   "document_id": "32133eade93314ad",
+   "text_path": "sources/kub/txt/teikoplanin_32133eade93314ad.txt"
+  },
+  {
+   "etken": "VORIKONAZOL",
+   "neden": "frequent",
+   "product_count": 26,
+   "document_id": "70b1e13b16eebc80",
+   "text_path": "sources/kub/txt/vorikonazol_70b1e13b16eebc80.txt"
+  },
+  {
+   "etken": "ETOFENAMAT",
+   "neden": "frequent",
+   "product_count": 25,
+   "document_id": "096415b14d6771fb",
+   "text_path": "sources/kub/txt/etofenamat_096415b14d6771fb.txt"
+  },
+  {
+   "etken": "ORNIDAZOL",
+   "neden": "frequent",
+   "product_count": 25,
+   "document_id": "2be69512ed4f6a14",
+   "text_path": "sources/kub/txt/ornidazol_2be69512ed4f6a14.txt"
+  },
+  {
+   "etken": "PERINDOPRIL",
+   "neden": "frequent",
+   "product_count": 25,
+   "document_id": "2606d2dc403cfb1b",
+   "text_path": "sources/kub/txt/perindopril_2606d2dc403cfb1b.txt"
+  },
+  {
+   "etken": "SALBUTAMOL",
+   "neden": "frequent",
+   "product_count": 25,
+   "document_id": "8079d0d6f3b2782c",
+   "text_path": "sources/kub/txt/salbutamol_8079d0d6f3b2782c.txt"
+  },
+  {
+   "etken": "ERLOTINIB",
+   "neden": "frequent",
+   "product_count": 24,
+   "document_id": "01b6de8be238c23c",
+   "text_path": "sources/kub/txt/erlotinib_01b6de8be238c23c.txt"
+  },
+  {
+   "etken": "GRANISETRON",
+   "neden": "frequent",
+   "product_count": 24,
+   "document_id": "3c404bb1d92b18c1",
+   "text_path": "sources/kub/txt/granisetron_3c404bb1d92b18c1.txt"
+  },
+  {
+   "etken": "NEBIVOLOL",
+   "neden": "frequent",
+   "product_count": 24,
+   "document_id": "6d52f1ad25bed777",
+   "text_path": "sources/kub/txt/nebivolol_6d52f1ad25bed777.txt"
+  },
+  {
+   "etken": "SELEKSIPAG",
+   "neden": "frequent",
+   "product_count": 24,
+   "document_id": "6b5cc78aa0608e38",
+   "text_path": "sources/kub/txt/seleksipag_6b5cc78aa0608e38.txt"
+  },
+  {
+   "etken": "VANKOMISIN",
+   "neden": "frequent",
+   "product_count": 24,
+   "document_id": "274e90282aa7c8eb",
+   "text_path": "sources/kub/txt/vankomisin_274e90282aa7c8eb.txt"
+  },
+  {
+   "etken": "DILTIAZEM",
+   "neden": "frequent",
+   "product_count": 23,
+   "document_id": "5ceef70172c0ed6f",
+   "text_path": "sources/kub/txt/di-lti-azem-hi-droklor-r_5ceef70172c0ed6f.txt"
+  },
+  {
+   "etken": "TELMISARTAN",
+   "neden": "frequent",
+   "product_count": 23,
+   "document_id": "c2ee08f979b5809a",
+   "text_path": "sources/kub/txt/telmisartan_c2ee08f979b5809a.txt"
+  },
+  {
+   "etken": "TEMOZOLOMID",
+   "neden": "frequent",
+   "product_count": 23,
+   "document_id": "011d9588e8cf8df0",
+   "text_path": "sources/kub/txt/temozolomid_011d9588e8cf8df0.txt"
+  },
+  {
+   "etken": "AMIKASIN",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "dae0e9440aefba80",
+   "text_path": "sources/kub/txt/amikasin_dae0e9440aefba80.txt"
+  },
+  {
+   "etken": "IRINOTEKAN",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "7c0a91517a8f1ff3",
+   "text_path": "sources/kub/txt/irinotekan_7c0a91517a8f1ff3.txt"
+  },
+  {
+   "etken": "KLINDAMISIN",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "6993b8bb263f7321",
+   "text_path": "sources/kub/txt/klindamisin_6993b8bb263f7321.txt"
+  },
+  {
+   "etken": "LAKOZAMID",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "0edd659b058f8825",
+   "text_path": "sources/kub/txt/lakozamid_0edd659b058f8825.txt"
+  },
+  {
+   "etken": "PROPOFOL",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "0ce2c1843571a691",
+   "text_path": "sources/kub/txt/propofol_0ce2c1843571a691.txt"
+  },
+  {
+   "etken": "RISEDRONAT",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "b7f9de478a64eefe",
+   "text_path": "sources/kub/txt/risedronat_b7f9de478a64eefe.txt"
+  },
+  {
+   "etken": "SEFPROZIL",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "ad0d189570d5cbee",
+   "text_path": "sources/kub/txt/sefprozil_ad0d189570d5cbee.txt"
+  },
+  {
+   "etken": "SERTRALIN",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "4c36e5b917d1b1dc",
+   "text_path": "sources/kub/txt/sertralin_4c36e5b917d1b1dc.txt"
+  },
+  {
+   "etken": "TENOFOVIR DISOPROKSIL",
+   "neden": "frequent",
+   "product_count": 22,
+   "document_id": "9eb3bd35dcd33873",
+   "text_path": "sources/kub/txt/tenofovir-disoproksil_9eb3bd35dcd33873.txt"
+  }
+ ]
+}
