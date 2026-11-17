@@ -38,8 +38,8 @@ Açık olanlar gerçek dosya adlarıyla yazılıdır; henüz açılmamış paket
 | `parsers/` | kaynak ayrıştırıcıları `parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`; ilaç kimliği ve tutarlılık `atc_who.py`, `atc_complete.py`, `icd.py`, `match_ek4d.py`, `titck_match.py`, `drug_identity.py`, `drug_consistency.py`; KÜB hattı `kub_targets.py`, `kub_download.py`, `kub_text.py`, `kub_evidence.py`, `kub_sampling.py`, `kub_extract.py`, `kub_accuracy.py`, `kub_approved.py`, `kub_base_measure.py`, `kub_scope_k153.py`; `validate_rules.py` | 1.1, 1.7 |
 | `tools/` | `lab_engine.py`, `invariance.py`, `rule_checks.py` (T1-T3, alerji, EK-4/D-E), `score_engine.py`, `antibiogram_engine.py`, `tool_output.py` (`run_checks` giriş noktası), `identity.py` (ilaç adı → etken/ATC, çalışma anı elle düzeltme), `rule_base.py` (kural tabanı yükleme), `resolution.py`, `scope.py`, `sweep.py` | 1.2 |
 | `verifier/` | `verifier.py`: bulgular → karar etiketi: eylem eşlemesi, K42 sırası, ASK/DEFER koşulları, tek HHR tanımı (araçtan ayrı, K26) | 1.2, 1.8, İP2 |
-| `orchestrator/` | `orchestrator.py`, `parse_decision.py`, `spell_check.py`, `prompts/` (henüz açılmadı; adlar planlanan) | 1.3 |
-| `generator/` | `note_generator.py`, pertürbasyon, değişmezlik etiketleyicisi (henüz açılmadı) | 1.8 |
+| `orchestrator/` | `orchestrator.py`, `client.py`, `reading_input.py`, `decision_input.py`, `decision_check.py`, `variant_check.py`, `prompts/` (`reading.txt`, `decision.txt`); `parse_decision.py`, `spell_check.py` henüz açılmadı | 1.3 |
+| `generator/` | `note_generator.py`, `perturbation.py`, `labeler.py` (değişmezlik etiketleyicisi), `hard_case.py` | 1.8 |
 | `training/` | `train_sft.py`, `train_grpo.py`, `dynamic_sampling.py`, `train_*` (henüz açılmadı) | 1.4, 2.7, 2.8, 3.3-3.5 |
 | `reward/` | `reward_core.py`, `reward_reading.py`, `reward_t1..t3.py`, `normalize.py`, `labels.py`, `reward_config.yaml` (henüz açılmadı) | 2.1-2.6 |
 | `hard_cases/` | `llm_generator.py`, `text_field_check.py` (henüz açılmadı) | 2.9 |
