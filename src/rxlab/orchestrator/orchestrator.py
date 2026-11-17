@@ -8,12 +8,13 @@ from rxlab.contracts.enums import DecisionLabel
 from rxlab.contracts.reading import Reading, lists_at_limit
 from rxlab.contracts.reading_schema import reading_schema
 from rxlab.contracts.tool_output import ToolOutput
-from rxlab.orchestrator.client import ModelClient, Thinking, TruncatedOutput
+from rxlab.orchestrator.client import ModelClient, TruncatedOutput
 from rxlab.orchestrator.decision_check import check_decision
 from rxlab.orchestrator.decision_input import decision_messages
 from rxlab.orchestrator.reading_input import READING_PROMPT, reading_messages
 from rxlab.orchestrator.variant_check import VariantCheck, combine
 from rxlab.orchestrator.variant_check import rewrites as variant_rewrites
+from rxlab.selected_config import DECISION_THINKING, READING_THINKING
 from rxlab.tools.rule_base import RuleBase
 from rxlab.tools.tool_output import run_checks
 
@@ -33,7 +34,7 @@ def read_note(client: ModelClient, note: str) -> Reading:
     answer = client.complete(
         reading_messages(note),
         json_schema=reading_schema(note),
-        thinking=Thinking.OFF,  # K53: okumada düşünme kapalı
+        thinking=READING_THINKING,
         max_tokens=READING_MAX_TOKENS,
     )
     reading = Reading.model_validate_json(answer)
@@ -83,7 +84,7 @@ class Orchestrator:
         answer = self._client.complete(
             decision_messages(reading, tool_output, self._rule_base),
             json_schema=None,
-            thinking=Thinking.ON,  # K53: kararda düşünme açık
+            thinking=DECISION_THINKING,
             max_tokens=DECISION_MAX_TOKENS,
         )
         return reading, tool_output, check_decision(answer, self._client)

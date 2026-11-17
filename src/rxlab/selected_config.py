@@ -9,7 +9,9 @@ class Thinking(StrEnum):
 
 
 MODEL_ID = "Qwen/Qwen3.5-2B"  # K45, §3.7
-MODEL_CLASS = "Qwen3_5ForConditionalGeneration"  # §3.7 ayar 2: bütün aşamalar bu sınıfla yükler
+MODEL_CLASS = (
+    "Qwen3_5ForConditionalGeneration"  # §3.7 ayar 2: bütün aşamalar bu sınıfla yükler
+)
 
 READING_THINKING = Thinking.OFF  # K53: 1. çağrı (okuma) kapalı
 DECISION_THINKING = Thinking.ON  # K53 + §3.7 ayar 1: 2. çağrı (karar) açık

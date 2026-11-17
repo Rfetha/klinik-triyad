@@ -1,16 +1,10 @@
 """llama-server istemcisi: modelle konuşulan tek yer (K53, K114)."""
 
-from enum import StrEnum
 from typing import Any, Protocol
 
 import httpx
 
-
-class Thinking(StrEnum):
-    """Okuma çağrısı OFF, karar çağrısı ON (K53); eşlemeyi çağıran seçer."""
-
-    ON = "on"
-    OFF = "off"
+from rxlab.selected_config import Thinking
 
 
 class TruncatedOutput(Exception):

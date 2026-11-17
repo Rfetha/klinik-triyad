@@ -2,9 +2,7 @@
 
 from rxlab.contracts.decision import DecisionOutput, FormatError, parse_decision
 from rxlab.orchestrator.client import ModelClient
-
-# Why: <think> ≤ 250 token, tez §3.4 (satır 268, 629) ve R_uzunluk (satır 583)
-THINK_LIMIT_TOKENS = 250
+from rxlab.selected_config import THINK_LIMIT_TOKENS
 
 
 def check_decision(
