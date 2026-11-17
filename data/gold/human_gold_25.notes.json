@@ -2,8 +2,8 @@
   "emicizumab_830aed8ccb5963e4": [
     {
       "field": "bands",
-      "rule_no": 1,
-      "note": "§4.2: hafif böbrek yetmezliğinde doz ayarı önerilmez, orta şiddette veri sınırlı, şiddetlide çalışılmamış; sayısal eşik yok, bant yazılmadı (sözel; 'ayar gerekmez' + 'veri sınırlı' birleşimi)."
+      "rule_no": 0,
+      "note": "Sözel dereceler K143 ile bant yazıldı. Kalan: §4.2'deki orta derece cümlesi s.3-4 arasında bölünüyor, alıntı §5.2 s.30'daki eşdeğer cümleden alındı. §4.2'de ölçü adı yok; D20 gereği measure GFR (§5.2'deki KrKl sayılmaz), alıntı §4.2 s.4 derece cümlesi. Hafif için §5.2 'hafif ve orta derecenin farmakokinetiğe etkisi belirlenememektedir' de diyor; §4.2 'doz ayarlamaları önerilmemektedir' NO_ISSUE alındı. ≥90 için hüküm yok, bant yazılmadı."
     },
     {
       "field": "normal_max_mg_per_day",
@@ -18,7 +18,7 @@
     {
       "field": "interactions[0]",
       "rule_no": 0,
-      "note": "§4.5 yalnız 'etkileşim olduğuna işaret etmektedir' diyor; §4.4'te >100 U/kg/24 saat kümülatif aPCC ile TMA ve tromboembolizm, 'başka seçenek olduğu sürece aPCC kullanımından kaçınılmalıdır', başlangıç dozu 50 U/kg'ı, ilk 24 saatte toplam 100 U/kg'ı geçmemeli. Sınır ünite/kg, mg/gün değil; DOSE_LIMIT yapılmadı, WARN yazıldı. Yazar CONTRAINDICATED/WARN kararını onaylamalı."
+      "note": "§4.5 yalnız 'etkileşim olduğuna işaret etmektedir' diyor; alıntı §4.4 s.6 'aPCC kullanımından kaçınılmalıdır' (WARN). §4.4 ayrıca aPCC başlangıç dozu 50 U/kg'ı, ilk 24 saatte toplam 100 U/kg'ı geçmemeli diyor; sınır U/kg, mg/gün değil, DOSE_LIMIT yapılmadı."
     },
     {
       "field": "interactions[1]",
@@ -28,7 +28,7 @@
     {
       "field": "interactions[3]",
       "rule_no": 0,
-      "note": "Anti-fibrinolitik uyarısı yalnız aPCC veya rFVIIa ile üçlü kullanımda; emicizumab + anti-fibrinolitik tek başına için hüküm yok. Koşullu, yazar onaylamalı."
+      "note": "Anti-fibrinolitik uyarısı yalnız aPCC veya rFVIIa ile üçlü kullanımda; emicizumab + anti-fibrinolitik tek başına için hüküm yok (koşullu; yazar tutulmasını onayladı). Aynı cümlede 'anti-fibrinolitiklerin' ve 'sistemik anti- fibrinolitiklerin' yazımları geçiyor; D18 ile belgede ilk geçen 'anti-fibrinolitikler' yazıldı."
     },
     {
       "field": "lab",
@@ -41,9 +41,14 @@
       "note": "'KÜB'ün yenilenme tarihi' başlığı boş; ruhsat yenileme tarihi (13.09.2024) kullanılmadı."
     },
     {
-      "field": "interactions[8]",
+      "field": "interactions[4]",
       "rule_no": 0,
-      "note": "Bypass edici ajanlar (örn. aPCC, rFVIIa; §4.2) HEMLIBRA başlamadan önceki gün kesilmeli; bu bir başlangıç zamanlaması, sonrasında doz kılavuzuyla kullanım izinli. WARN yazıldı, yazar onaylamalı."
+      "note": "Bypass edici ajanlar (örn. aPCC, rFVIIa; §4.2): yalnız başlama zamanlaması ('HEMLIBRA başlamadan önceki gün kesilmeli'), sonrasında doz kılavuzuyla kullanım izinli; aPCC ve rFVIIa satırları kapsıyor olabilir. Yazar tutulmasını onayladı (WARN)."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "§4.4 s.5 'TMA gelişimi açısından risk faktörü bulunduğu bilinen eşzamanlı ilaç (örneğin, siklosporin, kinin, takrolimus) kullanan hastaların tedavisinde dikkatli olunmalıdır' risk faktörü listesi / hasta durumu (D10, D4) sayılıp sınıf satırı ve siklosporin, kinin, takrolimus çıkarıldı. Cümlede 'dikkatli olunmalıdır' eylemi var; yazar silinmesini onayladı."
     }
   ],
   "risdiplam_98cba75cdc1f03a6": [
@@ -61,11 +66,6 @@
       "field": "interactions[0]",
       "rule_no": 6,
       "note": "MATE1/MATE2-K substratları (örn. metformin): toksisite izlenmeli + 'gerekli durumda' partnerin doz azaltımı 'dikkate alınmalıdır'; koşullu azaltım DOSE_LIMIT yazıldı. Dayanak in vitro."
-    },
-    {
-      "field": "interactions",
-      "rule_no": 0,
-      "note": "Nusinersen ile birlikte kullanımı destekleyen veri yok (eylem ve PK bilgisi yok), yazılmadı."
     }
   ],
   "etanersept_f0b73df9eea482ff": [
@@ -82,17 +82,12 @@
     {
       "field": "interactions[3]",
       "rule_no": 0,
-      "note": "§4.4 'Canlı aşılar, ENBREL ile birlikte verilmemelidir' koşulsuz 'verilmemelidir' → CONTRAINDICATED okundu ('kullanılmamalıdır' ile eş tutuldu); §4.3'te sayılmıyor, yazar WARN'a çekebilir."
-    },
-    {
-      "field": "interactions[4]",
-      "rule_no": 0,
-      "note": "Anti-diyabetik ilaçlar: §4.4'te hipoglisemi nedeniyle anti-diyabetik tedavide azaltma gerektiği bildirilmiş (talimat değil bildirim); WARN yazıldı. Azaltım eş ilaç için."
+      "note": "§4.4 'Canlı aşılar, ENBREL ile birlikte verilmemelidir': yazar kararı K147, WARN yazıldı (K131'in koşulsuz 'kullanılmamalıdır' → CONTRAINDICATED okuması bu belgede uygulanmadı)."
     },
     {
       "field": "interactions",
       "rule_no": 0,
-      "note": "Yazılmayanlar: glukokortikoidler, salisilatlar, NSAİİ, analjezikler, metotreksat, digoksin, varfarin (belge etkileşim gözlenmediğini söylüyor); DMARD/fototerapi kombinasyonu (güvenlilik belirlenmemiş, eylem yok)."
+      "note": "Yazılmayanlar: glukokortikoidler, salisilatlar, NSAİİ, analjezikler, metotreksat, digoksin, varfarin (belge etkileşim gözlenmediğini söylüyor); DMARD/fototerapi kombinasyonu (güvenlilik belirlenmemiş, eylem yok). §4.4 'Diyabet nedeniyle ilaç tedavisi gören hastalarda ... anti-diyabetik ilaç tedavisinde bir azaltma gerektiren hipoglisemi bildirimleri' yazılmadı: eylemsiz bildirim, 'X tedavisi alan hastada' türü hasta durumu (D4, D10); yazar çift sayarsa partner belgenin ifadesiyle 'anti-diyabetik ilaç', WARN."
     },
     {
       "field": "kub_date",
@@ -101,11 +96,6 @@
     }
   ],
   "pembrolizumab_5575e1b5a8d1c258": [
-    {
-      "field": "bands",
-      "rule_no": 1,
-      "note": "§4.2 s.7 ve §5.2 s.118: hafif/orta böbrek yetmezliğinde doz ayarı gerekmez (sayısız); şiddetli böbrek yetmezliğinde çalışılmamıştır; §4.4 s.13 şiddetli böbrek yetmezliğinde bilgi sınırlı. Sayısal eşik yok, bant yazılmadı (sözel eşik)."
-    },
     {
       "field": "normal_max_mg_per_day",
       "rule_no": 8,
@@ -154,12 +144,17 @@
     {
       "field": "lab",
       "rule_no": 0,
-      "note": "'>3 × ÜNL', '>5 × ÜNL' sınırları kılavuz §4 ÜSN kuralıyla lower=katsayı yazıldı (lower 3, 5); D7 '>a → a+1' tamsayı emsali ÜSN katlarına uygulanmadı. Lab kayıtları 'Derece ≥3 ve' koşuluyla birlikte geçiyor; derece koşulu kodlanmadı."
+      "note": "'>3 × ÜNL', '>5 × ÜNL' kesin büyüktür; ÜSN katı ondalık ölçü olduğundan D9 gereği lower=katsayı (3, 5) yazıldı, '>' ile '≥' ayrımı kodlanmadı. Lab kayıtları 'Derece ≥3 ve' koşuluyla birlikte geçiyor; derece koşulu kodlanmadı."
     },
     {
       "field": "interactions",
       "rule_no": 0,
       "note": "§4.4 s.11 'kemoterapi ile kombinasyon halinde ... ≥75 yaşındaki hastalarda dikkatle kullanılmalıdır': çift + yaş koşulu, hasta durumu cümlesi sayılıp alınmadı. §4.4 s.10 'önceden diğer immün-stimulatör antikanser ajanlarla ciddi deri reaksiyonu geçiren hastada dikkat': geçmiş maruziyet/hasta durumu, alınmadı."
+    },
+    {
+      "field": "bands",
+      "rule_no": 0,
+      "note": "Belgede ölçü adı yok (§4.2 yalnız sözel derece), measure K143 gereği GFR. §4.4 s.13 'şiddetli böbrek yetmezliği ... bilgiler sınırlıdır' ve §5.2 s.118 aynı hükmü yineliyor; bands[0] ile aynı eylem (LIMITED_DATA). Normal böbrek işlevi (≥90) için ayrı hüküm yok, bant yazılmadı."
     }
   ],
   "tamsulosin_d71eacfe08e5078b": [
@@ -171,7 +166,7 @@
     {
       "field": "bands",
       "rule_no": 1,
-      "note": "4.2 'Böbrek yetmezliğinde doz ayarlamasına gerek yoktur' sayısız; CrCl ≥10 için NO_ISSUE bandı yazılmadı (yazar [10, ∞) NO_ISSUE eklemeyi değerlendirebilir)."
+      "note": "4.2 'Böbrek yetmezliğinde doz ayarlamasına gerek yoktur' derecesiz; CrCl ≥10 için NO_ISSUE bandı yazılmadı (yazar [10, ∞) NO_ISSUE eklemeyi değerlendirebilir). 4.4 'Şiddetli böbrek bozukluğu' metinde 'kreatinin klerensi 10 mL/dk'nın altında' diye tanımlı; sayısal bant esas, KDIGO şiddetli [null,30) sözel bandı ayrıca yazılmadı ([10,30) boş kalır)."
     },
     {
       "field": "pregnancy",
@@ -187,13 +182,23 @@
       "field": "normal_max_mg_per_day",
       "rule_no": 0,
       "note": "Doz cümlesi 'günde bir kapsül' (§4.2); kapsül gücü §2'de: 'Her kapsül, 0,4 mg tamsulosin hidroklorür içerir' (tuz olarak 0,4 mg)."
+    },
+    {
+      "field": "interactions[2]",
+      "rule_no": 0,
+      "note": "D18: belgede ilk geçen ifade §4.4 s.2 'orta dereceli CYP3A4 inhibitörleri'; §4.5 s.3 'orta derecede CYP3A4 inhibitörleriyle (eritromisin) ... dikkatli olunmalıdır' aynı sınıfın yazım varyantı, aynı eylem (WARN)."
     }
   ],
   "filgrastim-rekombinant-insan-g_3ef0fa219ff6019a": [
     {
-      "field": "bands",
-      "rule_no": 1,
-      "note": "4.2: böbrek fonksiyonu ağır bozulmuş hastalarda farmakokinetik benzer, doz ayarlaması gerekli değil denir; sayısal eşik yok, bant yazılmadı."
+      "field": "measure",
+      "rule_no": 0,
+      "note": "§4.2'de ölçü adı yok; D20 gereği GFR. §5.2 s.19'daki 'kreatin klerensi 30-60 mL/dak' kıyas grubu (eşik değil) ve başka bölümde olduğu için ölçü sayılmadı."
+    },
+    {
+      "field": "bands[0]",
+      "rule_no": 0,
+      "note": "Yalnız ağır derece sözel olarak verilmiş; hafif/orta (30 ve üzeri) için ifade yok, bant yazılmadı. §5.2 s.19: son dönem böbrek yetmezliğinde 'yüksek sistemik maruziyete doğru bir eğilim' (eylemsiz); eylem değil, [null,30) NO_ISSUE içinde kaldı (§5 diyaliz/son dönem [null,30) içinde)."
     },
     {
       "field": "normal_max_mg_per_day",
@@ -231,9 +236,9 @@
       "note": "'KÜB'ün yenilenme tarihi' başlığı boş; ruhsat tarihi kullanılmadı, null."
     },
     {
-      "field": "interactions[3]",
+      "field": "interactions",
       "rule_no": 0,
-      "note": "Melfalan/karmustin/karboplatin (§4.4): mobilizasyondan önce uzun süreli kullanım verimi düşürebilir; aynı paragraf filgrastimle birlikte uygulamanın mobilizasyonda etkili olduğunu da söyler. Eşzamanlı değil önceki kullanım; WARN."
+      "note": "Melfalan/karmustin/karboplatin (§4.4 s.8) satırları silindi: metin mobilizasyondan önceki uzun süreli kullanımın verimi düşürebileceğini söylüyor (eylemsiz risk/öykü, D10 mantığı), sonraki cümle filgrastimle birlikte uygulamanın mobilizasyonda etkili olduğunu belirtiyor."
     },
     {
       "field": "interactions",
@@ -243,49 +248,39 @@
   ],
   "vilazodon_61f3bbdc40277c3b": [
     {
-      "field": "bands",
-      "rule_no": 1,
-      "note": "§4.2 ve §4.5: hafif, orta ve şiddetli böbrek yetmezliğinde doz ayarı önerilmez/gerekmez; sayısal eşik yok, bant yazılmadı."
-    },
-    {
-      "field": "interactions[3]",
-      "rule_no": 0,
-      "note": "Örnek listelerindeki alt sınıflar (SSRI'lar, SNRI'ler, trisiklik antidepresanlar, opioidler, amfetaminler) etken olmadığı için ayrı partner yapılmadı; St. John's Wort bitkisel, yazılmadı."
-    },
-    {
       "field": "interactions[2]",
       "rule_no": 0,
       "note": "Kontrendikasyon 'intravenöz metilen mavisi' için; uygulama yolu partner adına konmadı."
     },
     {
-      "field": "interactions[19]",
-      "rule_no": 0,
-      "note": "Tablo 2 satırı s.8-9'a bölünmüş; 'aşmamalıdır' fiili s.9'da, alıntı s.8 parçasıyla sınırlı (20 mg sınırı alıntıda)."
-    },
-    {
-      "field": "interactions[23]",
+      "field": "interactions[20]",
       "rule_no": 6,
       "note": "20 mg'a azaltım yalnız tolere edilemeyen yan etki gelişirse (eritromisin dahil); koşullu azaltım DOSE_LIMIT yazıldı."
     },
     {
-      "field": "interactions[25]",
+      "field": "interactions[22]",
       "rule_no": 6,
       "note": "Güçlü CYP3A4 indükleyicilerinde doz ARTIRIMI 'düşünülebilir'; azaltım değil, WARN yazıldı (örnekleri karbamazepin, fenitoin, rifampin de WARN)."
     },
     {
-      "field": "interactions[30]",
+      "field": "interactions[26]",
       "rule_no": 6,
       "note": "Azaltılan doz partnerin (digoksin) dozu ve 'gerekirse' koşullu; DOSE_LIMIT yazıldı."
-    },
-    {
-      "field": "interactions[34]",
-      "rule_no": 0,
-      "note": "Etkileşim 'değerlendirilmemiştir'; yalnız olası serbest konsantrasyon artışı. Sınıf belirsiz, sınıf → etken tablosuyla açılamayabilir."
     },
     {
       "field": "lab",
       "rule_no": 0,
       "note": "§4.4 hiponatremi: 'serum sodyumu 110 mmol/L'den düşük vakalar bildirildi' olgu bilgisi, eşik kuralı değil; semptomatik hiponatremide kesilmeli (sayısız). Lab kuralı yazılmadı."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "§4.5 s.11 'CYP2C8 substratı ... diğer ilacın konsantrasyonunda bir artışa yol açabilir' yalnız in vitro dayanaklı, 'in vivo olarak test edilmemiştir'; D19 ile partner yazılmadı."
+    },
+    {
+      "field": "interactions[18]",
+      "rule_no": 0,
+      "note": "Tablo 2 (s.8) 'Güçlü CYP3A4 İnhibitörleri (örneğin, itrakonazol, klaritromisin, vorikonazol)' örnekleri ayrı satır açılmadı (K147-4): eylem satırı sayfa bölünmesinde, aynı eylemli sınıf satırı s.11 eylem cümlesiyle duruyor."
     }
   ],
   "spironolakton_46b323315df23e19": [
@@ -297,7 +292,7 @@
     {
       "field": "bands",
       "rule_no": 1,
-      "note": "4.2/4.3 'akut renal yetmezlik, anüri, böbrek fonksiyonlarının gerilemesi veya ciddi böbrek fonksiyon bozukluğunda kontrendikedir/kullanılmamalıdır' sözel; pediyatrik 'orta ila şiddetli böbrek yetersizliğinde kontrendike' de sözel; bant yazılmadı."
+      "note": "Kayıtta measure SCr olduğu için K143 KDIGO bandı yazılamaz (birim farklı). Sözel ifadeler: 4.2/4.3 'akut renal yetmezlik, anüri, böbrek fonksiyonlarının gerilemesi veya ciddi böbrek fonksiyon bozukluğunda kontrendikedir/kullanılmamalıdır' ('ciddi' = şiddetli [null,30), D21; yetişkin, CONTRAINDICATED olurdu); 4.3 s.4 'Orta ila şiddetli böbrek yetersizliği olan pediyatrik hastalarda kontrendikedir.' (KDIGO [null,60) CONTRAINDICATED olurdu; yalnız pediyatrik); 4.4 s.5 'hafif böbrek yetersizliği olan hipertansif pediyatrik hastalarda, potasyum tutucu diüretikler dikkatli bir şekilde kullanılmalıdır' ([60,90) WARN olurdu; pediyatrik). Bant yazılmadı; SCr bandının (şiddetli KY bağlamı) tutulması ile ölçü seçimi yazara UÇ olarak soruldu (onay_kararlari.md)."
     },
     {
       "field": "bands",
@@ -325,9 +320,9 @@
       "note": "Antihipertansifler ve diüretikler: doz azaltımı partner ilacın dozu için ('dozda azaltma gerekebilir'; 'bu tip ilaçların dozları düşürülmelidir'); T3 kuralıyla DOSE_LIMIT yazıldı."
     },
     {
-      "field": "interactions[10]",
+      "field": "interactions[8]",
       "rule_no": 0,
-      "note": "Liste cümlesi s.5-6 arasında bölünüyor; potasyum-tutucu diüretikler s.5 alıntısıyla, ARB/aldosteron blokörleri/potasyum takviye ediciler s.6 alıntısıyla bağlandı. 4.4'te 'Diğer potasyum tutucu diüretiklerin kullanımından kaçınılmalıdır' de var."
+      "note": "D18: belgede ilk geçen ifade §4.3 s.4 'diğer potasyum tutucu diüretikler' (alıntı o liste cümlesi). Varyantlar: §4.4 s.5 'Diğer potasyum tutucu diüretiklerin kullanımından kaçınılmalıdır' (WARN, şiddetli KY bağlamı), §4.5 s.5 'potasyum-tutucu diüretikler' (hiperkalemi listesi); eylemler aynı (WARN)."
     },
     {
       "field": "kub_date",
@@ -340,14 +335,19 @@
       "note": "K > 5 mEq/L → durdur: potasyumda mEq/L = mmol/L kabulüyle Özarda K (mmol/L) olarak yazıldı. Bağlam şiddetli kalp yetmezliği; metin '>' der, lower=5 (ondalıklı ölçü, +1 uygulanmadı)."
     },
     {
-      "field": "interactions[33]",
-      "rule_no": 10,
-      "note": "§4.4 'Serum potasyumu >3.5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır' lab koşullu kontrendikasyon (şiddetli KY bağlamı); koşullu olduğu için WARN. §4.5 'potasyum takviye ediciler' satırı da var."
+      "field": "interactions[9]",
+      "rule_no": 0,
+      "note": "'aldosteron blokörleri' §4.3 s.4 hiperkalemi listesinde ('RİDAKTON, diğer potasyum tutucu diüretikler ile, ... aldosteron blokörleri ile, ... birlikte kullanımı şiddetli hiperkalemiye neden olabilir') ve §4.5 s.6'da aynı adla geçer; tek satır (D12), eylem ikisinde de WARN."
     },
     {
-      "field": "interactions[27]",
+      "field": "interactions[22]",
       "rule_no": 0,
-      "note": "§4.3 hiperkalemi listesinden anjiyotensin II antagonistleri, aldosteron blokörleri ve NSAİİ §4.5 satırlarıyla aynı çift (WARN); yazar budayabilir. Listedeki 'diğer potasyum tutucu diüretikler' ve 'ACE inhibitörleri' §4.5'te zaten var, tekrar açılmadı."
+      "note": "Eplerenon: §4.3 'RİDAKTON aşağıdaki durumlarda kontrendikedir:' başlığı s.3'te, '• Eplerenon ile birlikte kullanıldığında' maddesi s.4'te; alıntı sayfa aşamadığından eylem sözcüğü alıntıda yok (CONTRAINDICATED başlıktan okundu)."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "D18 (aynı sınıfın yazımları tek satır, belgede ilk geçen ifade, eylem en ağırı; hepsi WARN): 'non steroidal anti-inflamatuar ilaçlar' (§4.3 s.4) = §4.5 s.5 'non-steroid antienflamatuar ilaçlar', s.6 'Non steroidal antienflamatuar ilaçlar'; 'anjiyotensin II antagonistleri' (§4.3 s.4) = §4.5 s.5-6 'anjiyotensin II reseptör antagonistleri'; 'ACE inhibitörleri' = §4.5 s.5 'ADE inhibitörleri'; 'potasyum sağlayıcılar' (§4.3 s.4) = §4.5 s.6 'potasyum takviye ediciler' ve §4.4 s.5 'Serum potasyumu >3.5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır' (lab koşullu, şiddetli KY bağlamı; koşulsuz olmadığı için WARN); 'aspirin' (§4.5 s.5) = s.6 'Asetil salisilik asit'; 'mefenamik asit' = s.6 'mefanamik asid'; 'antihipertansif ilaç' (§4.5 s.5, DOSE_LIMIT) = 'antihipertansif ajanlar' (aynı sayfa, 'bu tip ilaçların dozları düşürülmelidir'); 'diüretikler' = §4.4 s.4 'diğer diüretiklerle birlikte uygulandığında hiponatremiye neden olabilmektedir'."
     }
   ],
   "levokloperastin-fendizoat_16b3fe37fd077a93": [
@@ -369,7 +369,12 @@
     {
       "field": "indication",
       "rule_no": 0,
-      "note": "Metin bozuk kodlamalı (ú/Õ/÷); endikasyon değeri okunur Türkçeye düzeltildi, alıntı bozuk haliyle bırakıldı. Etkileşim partner adları da aynı şekilde düzeltildi."
+      "note": "Metin bozuk kodlamalı (ú/Õ/÷); endikasyon değeri okunur Türkçeye düzeltildi, alıntı bozuk haliyle bırakıldı. Etkileşim partner adları K147-3 gereği belgedeki (bozuk/eksiltili) biçimle yazıldı."
+    },
+    {
+      "field": "interactions[1]",
+      "rule_no": 0,
+      "note": "Partner belgedeki eksiltili biçim 'deprese eden maddeler' ('merkezi sinir sistemini uyaran maddelerle ya da deprese eden maddelerle'; K147-3). [0]-[1] eylemi 'etkileşime girebilir' (eylem sözcüğü yok, WARN okundu)."
     }
   ],
   "ibuprofen_a8468ca7d015bf59": [
@@ -382,6 +387,11 @@
       "field": "bands[0]",
       "rule_no": 5,
       "note": "GFR<30 bandının üstü (30 ve üzeri) için sayısal doz kademesi yok; 30+ bant yazılmadı."
+    },
+    {
+      "field": "bands",
+      "rule_no": 0,
+      "note": "Sözel dereceler bant olmadı: §5.2 'Hafif böbrek yetmezliğinde' yalnız PK artışı bildirir, eylem yok (K131'e oturmaz); [60,90) yazılmadı (yazar onayı, K147). §5.2 'şiddetli bozulma' (metabolit birikimi, eylemsiz) ve §4.4 'ileri böbrek hastalığı ... önerilmez' ('ileri' = şiddetli, D21) sayısal [null,30) CONTRAINDICATED bandıyla örtülür."
     },
     {
       "field": "normal_max_mg_per_day",
@@ -437,13 +447,18 @@
       "field": "kub_date",
       "rule_no": 0,
       "note": "'KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ruhsat tarihi (19.11.2012) kullanılmadı, null."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "D18 (tek satır, belgede ilk geçen ifade, eylemler aynı WARN): 'NSAİİ’ler' ve 'siklooksijenaz-2 enziminin seçici inhibitörleri' §4.4 s.4'ten; varyantlar §4.4 s.7 'selektif siklooksigenaz-2 (COX-2) inhibitörleri dahil diğer NSAİ ilaçlar', §4.5 s.11 'Diğer analjezikler ve siklooksijenaz-2 seçici inhibitörleri', 'COX-2 inhibitörleri', 'iki veya daha fazla NSAİİ', 'Selektif siklojenaz-2 inhibitörleri'. 'anjiyotensin-II antagonistleri' = §4.5 'anjiyotensin-II reseptör antagonistleri'; 'selektif serotonin geri-alım inhibitörleri (SSRIler)' = 'SSRI'; 'tiazid' (§4.5 s.12 başlık) = 'tiyazidler', 'tiazidler'. §4.4 'Tiazid ya da loop diüretikleri alan hastalar ... cevap verme oranları düşebilir' (D10 eylemsiz hasta durumu) ve s.7 'Oral kortikosteroidler, varfarin gibi antikoagülanlar, seçici serotonin geri alım inhibitörleri ya da aspirin gibi antitrombosit ilaçlar ... eşzamanlı kullanan hastalarda dikkatli olunmalıdır' (D4 'X kullanan hastada dikkat' kalıbı) ilk geçen ad sayılmadı; satırları §4.5'teki kortikosteroidler, antikoagülanlar, SSRI, antitrombosit ajanlar."
     }
   ],
   "pemetrekset-hemipentahidrat_032c4b5e1b1079c3": [
     {
       "field": "bands[0]",
       "rule_no": 4,
-      "note": "CrCl < 45: 'yeterli veri mevcut değildir; bu nedenle ... önerilmemektedir' — sınırlı veri ile önerilmez aynı cümlede; K131 gereği WARN yazıldı (LIMITED_DATA de okunabilir). §4.2 monitorizasyondaki '≥45 olmalıdır' koşulu CONTRAINDICATED okumasını da destekler (bkz. conflicts)."
+      "note": "CrCl < 45: 'yeterli veri mevcut değildir; bu nedenle ... önerilmemektedir' — sınırlı veri ile önerilmez aynı cümlede; K131 gereği WARN yazıldı (LIMITED_DATA de okunabilir)."
     },
     {
       "field": "bands[1]",
@@ -452,8 +467,8 @@
     },
     {
       "field": "lab",
-      "rule_no": 2,
-      "note": "§4.2 Monitorizasyon: kür başlamadan önce TBil ≤ 1,5×ÜSN, ALP/AST/ALT ≤ 3×ÜSN 'olmalıdır'; böbrekteki aynı kalıpla ('CrCl ≥ 45 olmalıdır' → WARN) tutarlı olarak WARN yazıldı. Karşılanmazsa tedavi ertelenir (geçici); D5 'ara ver' okunuşuyla bu satırlar tümden düşürülebilir. Karaciğer metastazı varsa ALP/AST/ALT ≤ 5×ÜSN kabul edilebilir (koşullu istisna, yazılmadı, rule 10)."
+      "rule_no": 0,
+      "note": "§4.2 Monitorizasyon kür öncesi koşulları (TBil ≤ 1,5×ÜSN; ALP/AST/ALT ≤ 3×ÜSN, karaciğer metastazında ≤ 5×ÜSN; CrCl ≥ 45 ml/dak 'olmalıdır'): başlangıç/kür öncesi eşik, lab ve bant yazılmadı (D15)."
     },
     {
       "field": "lab",
@@ -474,13 +489,33 @@
       "field": "interactions[14]",
       "rule_no": 10,
       "note": "Uzun yarılanma ömürlü NSAİİ (piroksikam, rofekoksib) yalnız hafif-orta böbrek yetmezliğinde 'kesilmelidir' (koşullu); WARN. NSAİİ/ibuprofen/ASA için eylem böbrek işlevine göre değişiyor: CrCl ≥80'de yüksek dozda 'dikkatli olunmalıdır', 45-79'da 'kaçınılmalıdır'."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "Yazılmayanlar (§4.4): 'sisplatin ile kombine ... şiddetli dehidrasyon' — eylem antiemetik/hidrasyon desteği, kombinasyonu kısıtlamıyor; sisplatin endikasyondaki eş ilaç (§4.1/§4.2). 'diğer kemoterapötik ajanlarla ... ciddi böbrek bozuklukları bildirilmiştir' ve 'diğer bir sitotoksik ajan ile ... kardiyovasküler olaylar' — eylemsiz bildirim (izlem bütün hastalar için). Yazar çift sayarsa sisplatin WARN, §4.4 s.5-6."
+    },
+    {
+      "field": "interactions[10]",
+      "rule_no": 0,
+      "note": "D18: belgede ilk geçen ifade §4.4 s.5 'nonsteroidal antiinflamatuar ilaçlar (NSAİİ)'; §4.5 s.6-7 'NSAİİ' yazımları aynı sınıf, tek satır. Eylem her yerde WARN (§4.5 s.6 CrCl ≥80'de yüksek dozda 'dikkatli', s.7 45-79'da 'kaçınılmalıdır')."
+    },
+    {
+      "field": "interactions[13]",
+      "rule_no": 0,
+      "note": "D18: belgede ilk geçen ifade §4.4 s.5 'eliminasyon yarılanma ömrü uzun olan NSAİİ’ler'; §4.5 s.7 'piroksikam veya rofekoksib gibi uzun yarılanma ömürlü NSAİİ' aynı sınıf (D3 üyeleri ayrı satır). 'kesilmelidir' yalnız hafif-orta böbrek yetmezliğinde ve uygulama çevresindeki zaman aralığında; §4.5 'eş zamanlı kullanım gerekli ise ... yakından izlenmelidir' birlikte kullanıma izin verdiğinden koşulsuz değil → WARN (K131)."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "§4.4 s.6 'Bu hastalarda ve diğer radyosensitif (radyasyona duyarlaştırıcı) ajanların kullanıldığı hastalarda özellikle dikkat edilmesi gerekir' (radyasyon pnömonisi): 'X kullanılan hastalarda dikkat' kalıbında hasta durumu cümlesi, D4 örneği ('antikolinerjik tedavi alan hastada dikkat') gibi çift sayılmadı, satır silindi (K148 ajan kararı)."
     }
   ],
   "ibuprofen_466a1c985270dc16": [
     {
       "field": "bands",
       "rule_no": 1,
-      "note": "4.2 ve 4.4: böbrek yetmezliğinde 'dikkatli olunmalı, doz en düşük düzeyde, böbrek fonksiyonu izlenmeli' sözel; sayısal eşik yalnız 4.3 GFR<30 kontrendikasyonu."
+      "note": "4.2 ve 4.4: böbrek yetmezliğinde 'dikkatli olunmalı, doz en düşük düzeyde, böbrek fonksiyonu izlenmeli' derecesiz, bant yok. 4.3 'şiddetli böbrek yetmezliğinde (glomerular filtrasyon <30 mL/dak.)' sayısal bant olarak yazıldı (KDIGO şiddetli ile aynı aralık). 4.4 s.6 'İleri böbrek yetmezliği olan hastalarda DOLVEN kullanımı önerilmez' (veri yok): 'ileri' = şiddetli (D21); [null,30) zaten CONTRAINDICATED (K37 ağır), bant değişmez. 5.2 s.17 'Hafif böbrek yetmezliğinde' yalnız PK artışı, eylem yok; [60,90) bandı yazılmadı (yazar onayı, K147)."
     },
     {
       "field": "bands[0]",
@@ -536,6 +571,11 @@
       "field": "kub_date",
       "rule_no": 0,
       "note": "'KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat tarihi kullanılmadı, null."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "D18 (tek satır, belgede ilk geçen ifade, eylemler aynı WARN): 'selektif siklooksigenaz-2 (COX-2) inhibitörleri' ve 'NSAİ ilaçlar' §4.4 s.5'ten; varyantlar §4.5 s.9 'Cox-2 inhibitörleri ve diğer NSAİİ’ler', 'selektif siklooksijenaz- 2 selektif inhibitörleri dâhil diğer NSAİİ’ler', 'İki veya daha fazla NSAİİ’nin beraber kullanımı önlenmelidir', s.10 'Selektif siklojenaz-2 inhibitörleri'. 'aspirin' (§4.5 s.9 başlık 'Aspirin (Asetil salisilik asit)') = 'Asetilsalisilik asit'; 'selektif serotonin geri-alım inhibitörleri (SSRI)' = 'SSRI'; 'tiazid' (§4.5 s.10 başlık) = 'tiazid preperasyonları', 'tiazidler'. §4.4 s.5 'Tiazid ya da loop diüretikleri alan hastalar ... cevap verme oranları düşebilir' (D10 eylemsiz hasta durumu) ve s.6 'Oral kortikosteroidler, varfarin gibi antikoagülanlar, seçici serotonin geri alım inhibitörleri ya da aspirin gibi antitrombosit ilaçlar ... eşzamanlı kullanan hastalarda dikkatli olunmalıdır' (D4 'X kullanan hastada dikkat' kalıbı) ilk geçen ad sayılmadı."
     }
   ],
   "siklobenzaprin_4de92979c9dc62da": [
@@ -550,14 +590,19 @@
       "note": "§4.3 yalnız 'ürünün herhangi bir bileşenine karşı aşırı duyarlılık' der; 'etkin madde' kalıbı da etken/sınıf adı da yok, boş."
     },
     {
-      "field": "interactions[1]",
+      "field": "interactions",
       "rule_no": 0,
-      "note": "Serotonin sendromu listesindeki alt sınıflar (SSRI'ler, SNRI'ler, TCA'lar) etken olmadığı için ayrı partner yapılmadı. Alkol ilaç değil, yazılmadı."
+      "note": "§4.5 guanetidin ve tramadol-nöbet cümlelerinin öznesi 'trisiklik antidepresanlar', siklobenzaprin değil; yazılmadı (tramadol yalnız serotonin sendromu listesinden). §4.2 naproksen kombinasyonu daha fazla yan etkiyle ilişkili, eylem cümlesi yok ve §4.3-4.5 dışında; yazılmadı."
     },
     {
       "field": "interactions",
       "rule_no": 0,
-      "note": "§4.5 guanetidin ve tramadol-nöbet cümlelerinin öznesi 'trisiklik antidepresanlar', siklobenzaprin değil; yazılmadı (tramadol yalnız serotonin sendromu listesinden). §4.2 naproksen kombinasyonu daha fazla yan etkiyle ilişkili, eylem cümlesi yok ve §4.3-4.5 dışında; yazılmadı. §4.4 'antikolinerjik tedavi alan hastalarda dikkatli' hasta durumu cümlesi (D4), yazılmadı."
+      "note": "§4.4-4.5 'alkol(ün) ... etkisini artırabilir': alkol ilaç değil, partner yazılmadı."
+    },
+    {
+      "field": "normal_max_mg_per_day",
+      "rule_no": 0,
+      "note": "§4.2: 'günde üç kez 5 mg', yanıta göre 'günde üç kez ya 7,5 mg ya da 10 mg'a yükseltilebilir'; günlük maksimum yazılmamış, günlük toplam hesap gerektirir (D2), null."
     }
   ],
   "alendronik-asit_761683161a003788": [
@@ -579,19 +624,19 @@
     {
       "field": "interactions[0]",
       "rule_no": 0,
-      "note": "Kalsiyum preparatları/antasitler: emilim etkileşimi, eylem 'en az yarım saat beklenmeli' (zamanlama); WARN. 'Bazı oral ilaçlar' belirsiz, yazılmadı; östrojenle ilişkili yan etki tanımlanmamış, yazılmadı."
+      "note": "Kalsiyum preparatları/antasitler: emilim etkileşimi, eylem 'en az yarım saat beklenmeli' (zamanlama); WARN. 'Bazı oral ilaçlar' belirsiz, yazılmadı."
     },
     {
-      "field": "interactions[4]",
+      "field": "interactions",
       "rule_no": 0,
-      "note": "Kortikosteroidler ve anjiyogenez inhibitörleri §4.4'te çene osteonekrozu risk faktörü listesinde geçer (eylem: 'göz önünde bulundurulmalıdır'); çift mi hasta durumu mu (D4) yazar kararı."
+      "note": "§4.4 s.3 çene osteonekrozu risk faktörü listesindeki kortikosteroidler ve anjiyogenez inhibitörleri D10 ile interactions'a alınmadı. §4.4 s.4 'kalsiyum emilimi azalabilen glukokortikoidler alan hastalarda ... serum kalsiyum ve fosfatında azalmalar ortaya çıkabilir' eylemsiz hasta durumu cümlesi (D4/D10), partner yazılmadı."
     }
   ],
   "spironolakton_7828cad9b8a8a870": [
     {
       "field": "bands[0]",
       "rule_no": 0,
-      "note": "SCr '> 4 mg/dL' ondalıklı ölçü; D7'nin a+1 kuralı tamsayı emsali olduğu için uygulanmadı, lower=4 (kılavuz örneği). Aynısı lab[0] K '> 5' için. Eşik yalnız şiddetli kalp yetmezliği alt başlığında verilmiş."
+      "note": "SCr '> 4 mg/dL' ve K '> 5' (lab[0]) ondalıklı ölçü: D9 gereği lower = a (4 ve 5). Eşik yalnız şiddetli kalp yetmezliği alt başlığında verilmiş."
     },
     {
       "field": "lab[0]",
@@ -606,7 +651,7 @@
     {
       "field": "bands",
       "rule_no": 1,
-      "note": "§4.2/§4.3: akut renal yetmezlik, anüri, böbrek fonksiyonlarının gerilemesi veya ciddi böbrek fonksiyon bozukluğunda kontrendike/kullanılmamalı; sayısal eşik yok. Pediyatride orta-şiddetli böbrek yetersizliğinde kontrendike (sözel)."
+      "note": "§4.2 s.3/§4.3 s.4: akut renal yetmezlik, anüri, böbrek fonksiyonlarının gerilemesi veya ciddi böbrek fonksiyon bozukluğunda kullanılmamalı/kontrendike (yetişkin, sözel derece: 'ciddi' = şiddetli [null,30) (D21), CONTRAINDICATED olurdu); §4.3 s.4 ve §4.4 s.5 pediyatride orta ila şiddetli böbrek yetersizliğinde kontrendike, hafif böbrek yetersizliğinde potasyum tutucu diüretikler dikkatli. Kayıtta measure SCr (bands[0]) olduğundan K143 KDIGO bandı yazılamadı (birim farklı); SCr bandının (şiddetli KY bağlamı) tutulması ile ölçü seçimi yazara UÇ olarak soruldu (onay_kararlari.md)."
     },
     {
       "field": "normal_max_mg_per_day",
@@ -616,7 +661,7 @@
     {
       "field": "interactions[0]",
       "rule_no": 10,
-      "note": "§4.3 madde dizgisi bozuk: 'Eplerenon ile birlikte kullanıldığında' ile 'orta ila şiddetli böbrek yetersizliği olan pediyatrik hastalarda kontrendikedir' iki ayrı madde gibi okunuyor; eplerenon CONTRAINDICATED alındı. Tek koşullu cümle (eplerenon VE pediyatrik böbrek yetersizliği) okuması da mümkün."
+      "note": "§4.3 madde dizgisi bozuk: alıntı 'SPYLACTON aşağıdaki durumlarda kontrendikedir:' başlığından eplerenon maddesine kadar alındı; ardından gelen 'orta ila şiddetli böbrek yetersizliği olan pediyatrik hastalarda kontrendikedir' ayrı madde okundu, eplerenon CONTRAINDICATED. Tek koşullu cümle (eplerenon VE pediyatrik böbrek yetersizliği) okuması da mümkün."
     },
     {
       "field": "interactions[2]",
@@ -624,17 +669,12 @@
       "note": "ACE inhibitörleri: §4.5 'özellikle böbrek yetersizliği tespit edilmiş hastalarda düzenli olarak kullanılmamalıdır' (koşullu) ve §4.3 'şiddetli hiperkalemiye sebep olabilir'; koşulsuz olmadığı için WARN."
     },
     {
-      "field": "interactions[9]",
+      "field": "interactions[11]",
       "rule_no": 0,
-      "note": "§4.4 'Serum potasyumu > 3,5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır' (şiddetli KY bağlamı, lab koşullu); koşullu olduğu için WARN. §4.3 'potasyum sağlayıcılar' ayrı öğe (interactions[8])."
+      "note": "Antihipertansif ilaç ve diğer diüretikler: §4.5 s.6 'dozda azaltma gerekebilir' ve 'bu tip ilaçların dozları düşürülmelidir' — doz azaltımı eş ilaç için; DOSE_LIMIT yazıldı (tez satır 413). 'antihipertansif ajanlar' (aynı sayfa) aynı sınıfın yazımı (D18), tek satır."
     },
     {
-      "field": "interactions[12]",
-      "rule_no": 0,
-      "note": "Antihipertansif ajanlar ve diğer diüretikler: 'bu tip ilaçların dozları düşürülmelidir' — doz azaltımı eş ilaç için; DOSE_LIMIT yazıldı (tez satır 413)."
-    },
-    {
-      "field": "interactions[26]",
+      "field": "interactions[25]",
       "rule_no": 0,
       "note": "Lityum: 'genellikle diüretiklerle birlikte verilmemelidir' — 'genellikle' nedeniyle koşulsuz değil, WARN."
     },
@@ -647,6 +687,16 @@
       "field": "kub_date",
       "rule_no": 0,
       "note": "§10 KÜB yenilenme tarihi boş; ruhsat yenileme tarihi 28.12.2021 kullanılmadı."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "D18 (aynı sınıfın yazımları tek satır, belgede ilk geçen ifade, eylem en ağırı; hepsi WARN, antihipertansif DOSE_LIMIT): §4.3 s.4 'diğer potasyum tutucu diüretikler' = §4.4 s.5 'Diğer potasyum tutucu diüretiklerin kullanımından kaçınılmalıdır', §4.5 s.6 'potasyum-tutucu diüretikler'; 'ACE inhibitörleri' = §4.5 'ADE inhibitörleri'; 'anjiyotansin II antagonistleri' = §4.5 'anjiyotensin II reseptör antagonistleri'; 'aldosteron blokörleri' §4.3 ve §4.5'te aynı adla; 'potasyum sağlayıcılar' (§4.3) = §4.5 'potasyum takviye ediciler' ve §4.4 s.5 'Serum potasyumu > 3,5 mEq/L olan hastalarda oral potasyum takviyeleri kullanılmamalıdır' (lab koşullu, şiddetli KY bağlamı; koşulsuz olmadığı için WARN); 'non steroidal anti- inflamatuar ilaçlar' (§4.3) = §4.5 'non-steroid antienflamatuar ilaçlar', 'Non steroidal antienflamatuar ilaçlar'; 'aspirin' (§4.5 s.6) = s.7 'Asetil salisilik asit'; 'mefenamik asit' = s.7 'mefanamik asid'; 'antihipertansif ilaç' = 'antihipertansif ajanlar'."
+    },
+    {
+      "field": "interactions[29]",
+      "rule_no": 0,
+      "note": "Review 3: §4.5 s.6 atlanmıştı. Belge 'nöroadrenaline' yazıyor (ikiz 46b3 'nöradrenalin'); partner adı belgenin yazımıyla (D16). Eylem anestezi bağlamındaki 'dikkatli olunmalıdır' → WARN."
     }
   ],
   "feksofenadin_befb6fbe8994b978": [
@@ -656,14 +706,19 @@
       "note": "§4.2/§4.4: böbrek yetmezliğinde çok sınırlı veri, dikkatle uygulanmalı; sayısal eşik yok, bant yazılmadı."
     },
     {
-      "field": "interactions[2]",
-      "rule_no": 0,
-      "note": "Eritromisin/ketokonazol (P-gp inhibitörü) plazma düzeyini 2-3 kat artırıyor; belge QT etkisi ve advers olay artışı gözlenmediğini söylüyor (D6'nın 'klinik önem taşımaz' istisnasına yakın ama aynı ifade değil); WARN bırakıldı. Aynısı interactions[0], [3] için."
-    },
-    {
       "field": "kub_date",
       "rule_no": 0,
       "note": "§10 KÜB yenilenme tarihi boş; ilk ruhsat tarihi 09.08.2000 kullanılmadı."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "Yazılmayanlar: P-gp inhibitörleri/indükleyicileri genel cümlesi ('maruziyetini etkileyebilir', D19); P-gp inhibitörleri, eritromisin, ketokonazol (plazma düzeyi 2-3 kat artış, aynı pasajda QT etkisi ve istenmeyen olay artışı yok, D14); omeprazol (etkileşim gözlenmemiş); adsorbanlar (yalnız başlıkta, eylem cümlesi yok)."
+    },
+    {
+      "field": "interactions[3]",
+      "rule_no": 0,
+      "note": "'antasitler' §4.5 s.3 eylem cümlesinde ('lokal etkili gastrointestinal ajanların antasitlerin uygulanması arasında 2 saatlik süre') ayrı sınıf olarak geçiyor; [1] Al/Mg hidroksitli antasitler bunun üyesi (D12: sınıf ile üyesi ayrı)."
     }
   ],
   "skopolamin-n-butil_757d6e4f74677c53": [
@@ -678,9 +733,9 @@
       "note": "Dopamin antagonistleri (metoklopramid dahil): iki ilacın GI motilite etkisi azalabilir (etkinlik azalması), eylem cümlesi yok; WARN yazıldı."
     },
     {
-      "field": "interactions[8]",
+      "field": "normal_max_mg_per_day",
       "rule_no": 0,
-      "note": "'atropin benzeri bileşikler' alt sınıfı etken olmadığı için ayrı partner yapılmadı."
+      "note": "§4.2: erişkinde 'Günde 3-4 kez 1-2 film tablet' (10 mg); günlük maksimum yazılmamış, günlük toplam hesap gerektirir (D2), null."
     }
   ],
   "pirazinamid_91152a81ece3cfa8": [
@@ -695,9 +750,9 @@
       "note": "Günlük rejim 15-30 mg/kg/gün, 'Günlük doz 3 g'ı geçmemelidir' açık üst sınır olarak 3000 alındı; aralıklı rejim (haftada 3 kez 35 mg/kg) için ayrı üst sınır yok."
     },
     {
-      "field": "lab[0]",
+      "field": "lab",
       "rule_no": 0,
-      "note": "'ALT > 3 x ULN olanlarda mümkünse kaçınılmalıdır' K133 ile WARN alındı; 'mümkünse' yumuşatıcısı var."
+      "note": "§4.4 s.2 'önceden karaciğer yetmezliği (ALT > 3 x ULN) olan hastalarda mümkünse pirazinamid kullanımından kaçınılmalıdır' tedavi öncesi eşik; yazar kararı K147 (D15) ile lab satırı yazılmadı, yalnız not."
     },
     {
       "field": "hypersensitivity",
@@ -707,7 +762,7 @@
     {
       "field": "interactions",
       "rule_no": 0,
-      "note": "§4.6'daki 'östrojenlerin kontraseptif etkilerini azaltabilir' cümlesi §4.5 dışında; yazılmadı. Sodyum nitroprussid idrar testi etkileşimi ilaç çifti değil."
+      "note": "§4.6'daki 'östrojenlerin kontraseptif etkilerini azaltabilir' cümlesi §4.5 dışında; yazılmadı. Sodyum nitroprussid idrar testi etkileşimi ilaç çifti değil. interactions[4] partner adı OCR'daki bozuk biçimle 'hepatotoksik daclar' (= hepatotoksik ilaçlar) yazıldı (K147-3)."
     },
     {
       "field": "kub_date",
@@ -720,9 +775,9 @@
       "note": "'Sadece çok gerekliyse fayda-zarar oranı dikkate alınarak' K131 ile WARN; gebelik kategorisi C."
     },
     {
-      "field": "lab[1]",
+      "field": "lab[0]",
       "rule_no": 2,
-      "note": "§4.4 'transaminaz' ALT/AST ayırmıyor, ikisine ayrı CONTRAINDICATED (≥5×ÜSN) yazıldı. Sarılık/hepatit semptomu varsa 3×ÜSN'de de kesilmeli; koşullu (semptom), lab olarak yazılmadı. ALT için lab[0] WARN [3,∞) ile lab[1] CONTRAINDICATED [5,∞) çakışıyor; ağır olanın geçerli olması beklenir."
+      "note": "§4.4 'transaminaz' ALT/AST ayırmıyor, ikisine ayrı CONTRAINDICATED (≥5×ÜSN) yazıldı (lab[0] ALT, lab[1] AST). Sarılık/hepatit semptomu varsa 3×ÜSN'de de kesilmeli; koşullu (semptom), lab olarak yazılmadı."
     },
     {
       "field": "lab",
@@ -759,7 +814,12 @@
     {
       "field": "interactions",
       "rule_no": 0,
-      "note": "Genel CYP3A4/ADH/UGT2B7/P-gp cümlesindeki sınıf adları belgenin 'bu enzim ve taşıyıcılarını inhibe eden/indükleyen maddeler' ifadesinden kuruldu; 'barbiruratlar' belgede yazım hatalı, 'barbitüratlar' yazıldı. Diltiazem (orta CYP3A4) ve digoksin için 'doz ayarlaması gerektirmez' denmiş, yazılmadı. PDE-5 satırında sildenafil/tadalafil çalışma ilacı olarak geçiyor (ör./gibi değil), ayrı partner yazılmadı."
+      "note": "interactions[7], [8]: partner adı belgenin eksiltili ifadesi aynen (K147-3): 'Bu enzim ve taşıyıcılarını inhibe eden (ör. ...) ya da indükleyen (ör. ...) maddeler' cümlesinden 'bu enzim ve taşıyıcılarını inhibe eden' ve 'indükleyen' (ortak baş ad 'maddeler'); 'bu enzim ve taşıyıcıları' önceki cümledeki CYP3A4, alkol dehidrojenaz, UGT2B7 ve P-glikoprotein, ad tek başına bunu söylemiyor. interactions[11] 'barbiruratlar' belgedeki yazım hatasıyla yazıldı (barbitüratlar). Diltiazem (orta CYP3A4) ve digoksin için 'doz ayarlaması gerektirmez' denmiş, yazılmadı. PDE-5 satırında sildenafil/tadalafil çalışma ilacı olarak geçiyor (ör./gibi değil), ayrı partner yazılmadı."
+    },
+    {
+      "field": "interactions[3]",
+      "rule_no": 0,
+      "note": "Antihipertansifler pasajındaki parantez '(pek çok ajan renin anjiyotensin sistemine, beta blokörlere, kalsiyum antagonistlerine ve diüretiklere etki eder)' klinik çalışmadaki eş zamanlı tedaviyi anlatıyor, örnek listesi değil; D3/D13 alt sınıf olarak beta blokörler, kalsiyum antagonistleri, diüretikler eklenmedi. Yazar parantezi D3 sayarsa bu üçü (ve renin anjiyotensin sistemine etki eden ajanlar) WARN olarak eklenir."
     }
   ],
   "konestat-alfa-rhc1inh_6d8672f518bbbc45": [
@@ -781,7 +841,7 @@
     {
       "field": "interactions[0]",
       "rule_no": 0,
-      "note": "'tPA ile aynı anda uygulanmamalıdır' koşulsuz kullanılmamalı → CONTRAINDICATED; belgede kısaltma tPA, ayrıca 'C1INH ürünleri' sınıfı geçiyor."
+      "note": "'tPA ile aynı anda uygulanmamalıdır' K131'e göre CONTRAINDICATED olurdu; yazar kararı K147 ile WARN (eşzamanlılık/zamanlama kısıtı). Belgede kısaltma tPA, ayrıca 'C1INH ürünleri' sınıfı geçiyor."
     },
     {
       "field": "pregnancy",
@@ -838,7 +898,7 @@
     {
       "field": "interactions[3]",
       "rule_no": 0,
-      "note": "Antasit: biyoyararlanım %24 azalır; 'antasitten en az 2 saat geçmeden kullanılmamalıdır' zamanlama kısıtı, koşulsuz yasak değil; WARN yazıldı."
+      "note": "Antasit: biyoyararlanım %24 azalır; 'antasitten en az 2 saat geçmeden kullanılmamalıdır' zamanlama kısıtı, koşulsuz yasak değil; WARN yazıldı. Partner §4.5'teki 'magnezyum ya da alüminyum içeren ilaçlarla (antasit)' ifadesinden aynen; parantezdeki 'antasit' ve §4.2 doz bölümündeki 'Magnezyum veya alüminyum içeren antasitler' aynı sınıfın yazımları (D18), ayrı satır açılmadı."
     },
     {
       "field": "interactions",
@@ -898,14 +958,14 @@
       "note": "Sodyum metabisülfit, metil paraben, propil paraben yardımcı madde olduğu için yazılmadı."
     },
     {
-      "field": "interactions",
-      "rule_no": 0,
-      "note": "4.4 'Peristaltizmi inhibe eden ilaçlar kullanılmamalıdır' (psödomembranöz kolit bağlamı) 4.5'te olmadığı için yazılmadı."
-    },
-    {
       "field": "kub_date",
       "rule_no": 0,
       "note": "'KÜB’ÜN YENİLENME TARİHİ' boş; ruhsat yenileme tarihi (03.10.1996) kullanılmadı, null."
+    },
+    {
+      "field": "interactions[15]",
+      "rule_no": 10,
+      "note": "§4.4 s.5 'Peristaltizmi inhibe eden ilaçlar kullanılmamalıdır' antibiyotikle ilişkili ishal/psödomembranöz kolit pasajında (şiddetli ya da kanlı ishal gelişirse gentamisin durdurulmalı); koşullu, koşulsuz 'kullanılmamalıdır' kalıbıyla CONTRAINDICATED tutuldu."
     }
   ],
   "gabapentin_f66466dec0bdbb93": [
@@ -942,7 +1002,7 @@
     {
       "field": "interactions[2]",
       "rule_no": 0,
-      "note": "Antasit: biyoyararlanım %24 azalır; 'antasitten en az 2 saat geçmeden kullanılmamalıdır' zamanlama kısıtı, koşulsuz yasak değil; WARN yazıldı."
+      "note": "Antasit: biyoyararlanım %24 azalır; 'antasitten en az 2 saat geçmeden kullanılmamalıdır' zamanlama kısıtı, koşulsuz yasak değil; WARN yazıldı. Partner §4.5'teki 'magnezyum ya da alüminyum içeren ilaçlarla (antasit)' ifadesinden aynen; parantezdeki 'antasit' ve §4.2 doz bölümündeki 'Magnezyum veya alüminyum içeren antasitler' aynı sınıfın yazımları (D18), ayrı satır açılmadı."
     },
     {
       "field": "interactions",
@@ -962,14 +1022,14 @@
   ],
   "venlafaksine_2af1ea7ca1e2472e": [
     {
-      "field": "bands[0]",
+      "field": "bands[1]",
       "rule_no": 0,
       "note": "§4.2: GFR 10-70 ml/dk'da toplam günlük doz %25-50 azaltılmalı; azaltım yüzde olarak verilmiş, günlük mg yok; kılavuz gereği DOSE_LIMIT değil WARN yazıldı. Tamsayı emsaliyle [10, 71)."
     },
     {
       "field": "bands",
       "rule_no": 0,
-      "note": "Hemodiyaliz hastalarında toplam günlük doz %50 azaltılmalı: sayısal GFR eşiği yok, bant yazılmadı. GFR < 10 (diyaliz dışı) için hüküm yok. §4.4'te 'orta şiddette veya ciddi renal yetmezlikte düşük doz gerekli olabilir' sözel ifadesi var."
+      "note": "§4.2 'Hemodiyaliz hastalarında venlafaksinin toplam günlük dozu % 50 oranında azaltılmalıdır': GFR eşiği verilmemiş, ayrı koşul (§5 diyaliz kuralı); bant yazılmadı. Yazılsaydı da %50 azaltım günlük mg olmadığından WARN olurdu."
     },
     {
       "field": "normal_max_mg_per_day",
@@ -1000,6 +1060,21 @@
       "field": "interactions[25]",
       "rule_no": 0,
       "note": "İndinavir: venlafaksin indinavir düzeyini düşürüyor, 'klinik önemi bilinmemektedir' (D6 istisnası 'klinik önem taşımaz' değil); WARN."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "D18: aynı sınıfın yazımları tek satır, belgede ilk geçen ifade (§4.4 s.4) yazıldı, eylem hepsinde WARN. 'serotonerjik ilaçlar' = §4.5 s.7 'serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanlar'; 'selektif noradrenalin geri alım inhibitörleri (SNRI)' = §4.5 'diğer SNRI’lar', 'SNRI'; '5-hidroksitriptamin reseptör antagonistleri (triptanlar)' = §4.5 'triptanlar', 'triptanın'; 'serotonin metabolizmasını etkileyen ilaçlar (MAOI’ler ör. metilen mavisi dahil)' = §4.5 'serotonin metabolizmasını zayıflatan ilaçlar (MAOI’lar, linezolid ve metilen mavisi gibi)'; §4.5 'methadon' = metadon; §4.5 'MAOI’lar', 'MAO inhibitörleri' = MAOI; §4.5 s.7 'santral sinir sistemi üzerinde etkisi olan ilaçlar' = 'merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar'. 'serotonerjik ve/veya dopaminerjik nörotransmiter sistemlerini etkileyebilen diğer ajanlar' (§4.4 s.5) dopaminerjik ajanları da kapsadığından ayrı sınıf, ayrı satır. §4.4 'MAOI ve venlafaksine benzer farmakolojik özellikleri olan diğer antidepresanlar' MAOI geçişi bağlamında, yazılmadı."
+    },
+    {
+      "field": "interactions[21]",
+      "rule_no": 0,
+      "note": "Simetidin: ilk geçiş metabolizması inhibisyonu, 'hastaların çoğunda sadece hafif derecede artış olması beklenir' (yaşlı/karaciğer bozukluğunda daha sık); D14'ün 'klinik olarak önemli değişiklik beklenmez' ifadesine yakın ama aynı değil; WARN bırakıldı."
+    },
+    {
+      "field": "bands[0]",
+      "rule_no": 6,
+      "note": "§4.4 s.5 'Orta şiddette veya ciddi renal yetmezlik ... düşük doz gerekli olabilir': birleşik derece [null,60); orta [30,60) ve şiddetlinin [10,30) kısmı sayısal bant bands[1] (GFR 10-70) içinde, sayısal bant esas; sözel bant yalnız kalan [null,10) aralığına yazıldı. 'ciddi' = şiddetli [null,30) (D21). 'gerekli olabilir' koşullu azaltım, günlük mg yok → WARN. §4.2 'Böbrek ve/veya karaciğer yetmezliği olan hastaların düşük dozda venlafaksin almaları gerekir' derecesiz."
     }
   ],
   "gefitinib_de8a1e834a802984": [
@@ -1009,19 +1084,9 @@
       "note": "CrCl eşiğinin önündeki karakter bozuk (U+F0A3, sembol fontu); bağlamdan '≤20' okundu (>20 ayar gerekmez ile tamamlayıcı). Aynı cümlede 'sınırlı veri' + 'dikkatli olunması tavsiye': K131'e göre WARN, LIMITED_DATA da savunulabilir."
     },
     {
-      "field": "interactions",
-      "rule_no": 0,
-      "note": "Örnek listelerindeki alt sınıflar (barbitüratlar, proteaz inhibitörleri) etken olmadığı için ayrı partner yapılmadı; St John's wort bitkisel, yazılmadı."
-    },
-    {
       "field": "interactions[18]",
       "rule_no": 6,
       "note": "CYP2D6 substratında (partnerde) doz modifikasyonu 'düşünülmelidir'; koşullu azaltım DOSE_LIMIT yazıldı. Metoprolol yalnız PK (%35 artış) ile geçtiği için WARN."
-    },
-    {
-      "field": "interactions[20]",
-      "rule_no": 0,
-      "note": "§4.4 GI perforasyon: steroid ve NSAİİ eşzamanlı kullanımı bilinen risk faktörü olarak geçer, eylem cümlesi yok; WARN yazıldı."
     },
     {
       "field": "interactions",
@@ -1032,6 +1097,11 @@
       "field": "lab",
       "rule_no": 0,
       "note": "§4.4 karaciğer fonksiyon değişikliklerinde (hafif-orta dikkat, şiddetli ise kesmeyi düşün) sayısal eşik yok; lab kuralı yazılmadı."
+    },
+    {
+      "field": "interactions",
+      "rule_no": 0,
+      "note": "§4.4 s.5 GI perforasyon: steroidler ve NSAİİ'ler eşzamanlı kullanımı 'bilinen risk faktörleri' listesinde, eylem cümlesi yok; D10 ile interactions'a alınmadı."
     }
   ]
 }
