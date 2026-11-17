@@ -38,6 +38,38 @@
       "max_mg_per_day": null,
       "measure": "TBil",
       "uln_multiple": true
+    },
+    {
+      "lower": 2,
+      "upper": 10,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 2,
+      "upper": 10,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    },
+    {
+      "lower": 1.26,
+      "upper": 2.01,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "TBil",
+      "uln_multiple": true
+    },
+    {
+      "lower": 2.01,
+      "upper": 5,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "TBil",
+      "uln_multiple": true
     }
   ],
   "pregnancy": "CONTRAINDICATED",
@@ -109,11 +141,6 @@
       "partner": "trastuzumab",
       "action": "WARN",
       "source": "KÜB §4.4, s.5"
-    },
-    {
-      "partner": "antihistaminler",
-      "action": "WARN",
-      "source": "KÜB §4.4, s.6"
     }
   ],
   "source": "KÜB §4.5, s.7",
@@ -216,10 +243,25 @@
       "page": 5,
       "quote": "TAXATU, metastatik meme kanserinin birinci basamak tedavisinde trastuzumab veya doksorubisin ile kombine kullanıldığında kardiyak fonksiyonların izlenmesi tavsiye edilir"
     },
-    "interactions[13]": {
-      "section": "4.4",
-      "page": 6,
-      "quote": "Antihistaminlerin eşzamanlı kullanımı bu etkiyi yoğunlaştırabilir."
+    "lab[3]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "2 - < 10 x NÜS ve ≤ 1.5 mg/dL 100 mg/m2"
+    },
+    "lab[4]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "2 - < 10 x NÜS ve ≤ 1.5 mg/dL 100 mg/m2"
+    },
+    "lab[5]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "< 10 x NÜS ve 1.26- 2 x NÜS 135 mg/m2"
+    },
+    "lab[6]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "< 10 x NÜS ve 2.01- 5 x NÜS 90 mg/ m2"
     }
   }
 }

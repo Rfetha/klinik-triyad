@@ -5,6 +5,12 @@
   "bands": [
     {
       "lower": 30,
+      "upper": 60,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 60,
       "upper": 90,
       "action": "NO_ISSUE",
       "max_mg_per_day": null
@@ -208,6 +214,11 @@
   "conflicts": [],
   "field_sources": {
     "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Diğer yandan, orta şiddette böbrek ve hafif ila orta şiddette karaciğer yetmezliklerinde artmış maruziyet nedeniyle bireysel tolerabiliteye göre yapılan doz titrasyonu önerileri yakından takip edilmelidir; çünkü klinik açıdan anlamlı böbrek ya da karaciğer yetmezliği olan hastalar daha fazla doza bağlı advers olay yaşayabilir."
+    },
+    "bands[1]": {
       "section": "4.2",
       "page": 2,
       "quote": "Hafiften ortaya değişen derecede böbrek/karaciğer yetmezliği olan hastalarda doz ayarlaması gerekli değildir."

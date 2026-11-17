@@ -12,7 +12,7 @@
   {
     "field": "lab",
     "rule_no": 0,
-    "note": "§4.2 karaciğer tablosu (s.3-4): 'Transaminaz Seviyeleri' sütunu ALT ve AST olarak açıldı (rosuvastatin emsali); 3 saatlik infüzyon satırı '≥ 10x NÜS veya >5 x NÜS Tavsiye edilmez' → ALT/AST [10,null), bilirubin [5,null) ÜSN katı WARN ('Tavsiye edilmez' = önerilmez; K156-10 benzeri, kür öncesi erteleme eşiği değil). 24 saatlik satırın bilirubin '>7.5 mg/dL' eşiği mg/dL (Özarda TBil µmol/L) → yazılmadı (birim dönüştürme yok). Ara satırlar mg/m2 doz azaltımı, günlük mg yok → DOSE_LIMIT yazılmadı; dipnot b 'Tavsiye edilen dozlar tedavinin ilk kürü içindir'."
+    "note": "§4.2 karaciğer tablosu (s.3-4): 'Transaminaz Seviyeleri' sütunu ALT ve AST olarak açıldı (rosuvastatin emsali); 3 saatlik infüzyon satırı '≥ 10x NÜS veya >5 x NÜS Tavsiye edilmez' → ALT/AST [10,null), bilirubin [5,null) ÜSN katı WARN ('Tavsiye edilmez' = önerilmez; K156-10 benzeri, kür öncesi erteleme eşiği değil). 24 saatlik satırın bilirubin '>7.5 mg/dL' eşiği mg/dL (Özarda TBil µmol/L) → yazılmadı (birim dönüştürme yok). Ara satırlar mg/m2 doz azaltımı, günlük mg yok → DOSE_LIMIT değil WARN (lab için max_mg_per_day kuralı aynı; onay turunda eklendi): 24 saatlik 'Transaminaz 2 - < 10 x NÜS' → ALT ve AST [2,10) WARN; 3 saatlik 'Bilirubin 1.26- 2 x NÜS' → TBil [1.26,2.01) ve '2.01- 5 x NÜS' → TBil [2.01,5) WARN (ondalık ölçü lower = a, K141-9; aralıklar örtüşmez, K141-11). '≤ 1.25 x NÜS 175 mg/m2' normal satır (K155-3); 24 saatlik '1.6- 7.5 mg/dL' mg/dL, yazılmadı. 've' ile birleşik koşul ölçü başına ayrı satır; dipnot b 'Tavsiye edilen dozlar tedavinin ilk kürü içindir'."
   },
   {
     "field": "lab",
@@ -27,7 +27,7 @@
   {
     "field": "interactions[1]",
     "rule_no": 0,
-    "note": "Cümledeki sınıf ifadesi bozuk ('CYP2C8 veya CYP3A4 substratları,nın inhibitörleri ... ya da indükleyicileri'); inhibitör ve indükleyici sınıf adları belgede düz bir ad olarak geçmiyor, sınıf satırı olarak yazılmadı, yalnız örnek etkenler yazıldı (UÇ). s.8 'Paklitakselin farmakokinetiği CYP2C8 ve/veya CYP3A4 substratları, indükleyiciler ya da inhibitörleri olan komponentlerle etkileşmeler sonucu in vivo olarak da değiştirilebilir' aynı sınıflar."
+    "note": "Cümledeki sınıf ifadesi bozuk ('CYP2C8 veya CYP3A4 substratları,nın inhibitörleri ... ya da indükleyicileri'); inhibitör ve indükleyici sınıf adları belgede düz bir ad olarak geçmiyor, sınıf satırı olarak yazılmadı, yalnız örnek etkenler yazıldı (onay turu: ONAY; belgede aynen geçmeyen sınıf adı kurulmaz, K147-3). s.8 'Paklitakselin farmakokinetiği CYP2C8 ve/veya CYP3A4 substratları, indükleyiciler ya da inhibitörleri olan komponentlerle etkileşmeler sonucu in vivo olarak da değiştirilebilir' aynı sınıflar."
   },
   {
     "field": "interactions[0]",
@@ -45,13 +45,13 @@
     "note": "PK artışı (epirubisinol), 'klinik önemi bilinmemektedir' klinik önemsizlik değil → WARN (K140-6)."
   },
   {
-    "field": "interactions[13]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "§4.4 Pediyatrik Kullanım: yüksek doz paklitaksel çalışmasında MSS toksisitesinin 'Antihistaminlerin eşzamanlı kullanımı bu etkiyi yoğunlaştırabilir' → etkisi artabilir WARN."
+    "note": "Yazılmayanlar: in vitro inhibitörler (ketokonazol, verapamil, diazepam, kinidin, deksametazon, siklosporin, teniposid, etoposid, vinkristin; testosteron, 17α-etinil estradiol, retinoik asit, montelukast, quercetin) yalnız in vitro (K146 D19); simetidin 'Paklitakselin klerensi ... simetidinden etkilenmez'; ön tedavi ilaçları (deksametazon, difenhidramin, simetidin, ranitidin, famotidin) etkileşim değil; antrasiklin kümülatif doz değerlendirmesi kardiyak izlem talimatı; ürünün kendi alkol içeriği partner değil; radyoterapi ilaç değil."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmayanlar: in vitro inhibitörler (ketokonazol, verapamil, diazepam, kinidin, deksametazon, siklosporin, teniposid, etoposid, vinkristin; testosteron, 17α-etinil estradiol, retinoik asit, montelukast, quercetin) yalnız in vitro (K146 D19); simetidin 'Paklitakselin klerensi ... simetidinden etkilenmez'; ön tedavi ilaçları (deksametazon, difenhidramin, simetidin, ranitidin, famotidin) etkileşim değil; antrasiklin kümülatif doz değerlendirmesi kardiyak izlem talimatı; ürünün kendi alkol içeriği partner değil; radyoterapi ilaç değil."
+    "note": "Onay turu: 'antihistaminler' çıkarıldı. §4.4 s.6 Pediyatrik Kullanım 'Antihistaminlerin eşzamanlı kullanımı bu etkiyi yoğunlaştırabilir' pediyatrik yüksek doz çalışmasının hasta grubuna bağlı madde; çift sayılmaz (K156-2). Antihistaminler ayrıca zorunlu ön tedavi ilacıdır."
   }
 ]

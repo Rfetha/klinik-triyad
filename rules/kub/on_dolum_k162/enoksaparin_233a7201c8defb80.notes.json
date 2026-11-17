@@ -12,7 +12,7 @@
   {
     "field": "bands[2]",
     "rule_no": 1,
-    "note": "30-50 ve 50-80: §4.2 s.8 'herhangi bir doz ayarlaması önerilmemekle birlikte, dikkatli klinik izlemenin yapılması tavsiye edilmektedir' (dikkatli → WARN) ile §4.4 s.12 'herhangi bir dozaj ayarlanması önerilmemektedir' (NO_ISSUE) aynı aralıkta; K37 ağır olan WARN yazıldı. Ortak uç 50 eşit eylemde düşük işlevli banda: [30,51), [51,81)."
+    "note": "30-50 ve 50-80: §4.2 s.8 'herhangi bir doz ayarlaması önerilmemekle birlikte, dikkatli klinik izlemenin yapılması tavsiye edilmektedir' (dikkatli → WARN) ile §4.4 s.12 'herhangi bir dozaj ayarlanması önerilmemektedir' (NO_ISSUE) aynı aralıkta; K37 ağır olan WARN yazıldı. Ortak uçlar eşit eylemde düşük işlevli banda (kılavuz §4 bands, K133, K140-7): 30 → [15,31), 50 → [31,51); bantlar [31,51), [51,81). Karar ajanı C: bands[2].lower 30 → 31 (örtüşme giderildi)."
   },
   {
     "field": "bands",

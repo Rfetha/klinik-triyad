@@ -7,12 +7,12 @@
   {
     "field": "bands[1]",
     "rule_no": 9,
-    "note": "15-29 ve 30-49 mL/dak için aynı doz listesi, endikasyona göre farklı: NVAF 'önerilen günlük doz, günde bir kez 15 mg'; DVT/PE 'ilk 3 hafta günde iki kez 15 mg' (30 mg/gün), sonra 20 mg, kanama riski yüksekse '15 mg’a ... doz azaltılması düşünülmelidir'; 10 mg uzatılmış tedavide doz ayarı yok. En açık okunan günlük değer 15 mg → DOSE_LIMIT 15 (iki endikasyonda da azaltılmış doz). DVT başlangıç fazındaki 30 mg/gün bu bandı aşar; yazar seçsin (bkz. UÇ). 15-29'da ayrıca 'dikkatli kullanılmalıdır' (WARN); K37 ağır olan DOSE_LIMIT."
+    "note": "15-29 ve 30-49 mL/dak için aynı doz listesi, endikasyona göre farklı: NVAF 'önerilen günlük doz, günde bir kez 15 mg'; DVT/PE 'ilk 3 hafta günde iki kez 15 mg' (30 mg/gün, hesap gerektirir), sonra 20 mg, kanama riski yüksekse 15 mg'a 'doz azaltılması düşünülmelidir'; 10 mg uzatılmış tedavide doz ayarı yok. Bantta tek günlük mg yok → DOSE_LIMIT yazılmadı, WARN (kılavuz §4 bands 'sayı belgede günlük mg olarak yoksa WARN'; K153 levofloksasin emsali: bant başına birden çok rejim → WARN; enoksaparin bands[1] aynı). Karar ajanı C: DOSE_LIMIT 15 → WARN; 15 yazılınca DVT/PE başlangıç dozu (30 mg/gün) yanlış ADJUST_DOSE alıyordu. 15-29'da ayrıca 'dikkatli kullanılmalıdır' (WARN); alıntı bu cümle."
   },
   {
     "field": "bands[2]",
     "rule_no": 9,
-    "note": "30-49 → [30,50) (a-b → [a,b+1)). Değer bands[1] ile aynı gerekçeyle 15. PKG/stent NVAF hastasında orta böbrek yetmezliği (30-49) için 'günde bir kez 10 mg ... sınırlı deneyim' P2Y12 kombinasyonuna özgü, bant değeri yapılmadı."
+    "note": "30-49 → [30,50) (a-b → [a,b+1)). bands[1] ile aynı gerekçeyle WARN (NVAF 15 mg/gün ve DVT/PE ilk 3 hafta 2×15 mg aynı bantta; tek günlük mg yok). Alıntı iki rejimi birlikte taşır. PKG/stent NVAF hastasında orta böbrek yetmezliği için 'günde bir kez 10 mg ... sınırlı deneyim' P2Y12 kombinasyonuna özgü, bant değeri yapılmadı."
   },
   {
     "field": "bands",

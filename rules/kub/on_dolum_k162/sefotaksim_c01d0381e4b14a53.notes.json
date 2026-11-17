@@ -2,7 +2,7 @@
   {
     "field": "bands[0]",
     "rule_no": 0,
-    "note": "Tablo 2 (s.3) 'Kreatinin klirensi ≤10 mL/dk → Yarım doz (bk. Tablo 1)': günlük mg yok (Tablo 1 endikasyona göre 0,5-8 g) → DOSE_LIMIT değil WARN; ≤10 → [null, 11). §4.4 s.5 'Ciddi renal yetmezliği olanlarda doz, kreatinin klirensine göre ayarlanmalıdır' sözel 'ciddi' ([null,30)) aynı tabloya işaret ediyor; sayısal bant esas alındı, [11,30) sözel artığı yazılmadı (UÇ). Hemodiyaliz günü 'günlük 1 ila 2 g ... diyalizden sonra' ayrı koşul, bant yazılmadı."
+    "note": "Tablo 2 (s.3) 'Kreatinin klirensi ≤10 mL/dk → Yarım doz (bk. Tablo 1)': günlük mg yok (Tablo 1 endikasyona göre 0,5-8 g) → DOSE_LIMIT değil WARN; ≤10 → [null, 11). §4.4 s.5 'Ciddi renal yetmezliği olanlarda doz, kreatinin klirensine göre ayarlanmalıdır' sözel 'ciddi' ([null,30)) aynı tabloya işaret ediyor; sayısal bant esas alındı, [11,30) sözel artığı yazılmadı (onay turu: ONAY; aynı aralıkta sayısal bant esastır, K143). Hemodiyaliz günü 'günlük 1 ila 2 g ... diyalizden sonra' ayrı koşul, bant yazılmadı."
   },
   {
     "field": "normal_max_mg_per_day",
@@ -27,7 +27,7 @@
   {
     "field": "interactions[1]",
     "rule_no": 0,
-    "note": "§4.5 pasajı 'Ancak önerilen dozlarda sefotaksim ile nefrotoksisitede artış beklenmez' ile bitiyor; eylem cümlesi ('dikkatli olunmalıdır', yüksek doz sefalosporin koşulu) açık olduğu için yazıldı, K142-14 'klinik olarak önemli değişiklik beklenmez' istisnası PK çiftine özgü sayıldı (UÇ). 'furosemid gibi' örneği ayrı partner (K140-3)."
+    "note": "§4.5 pasajı 'Ancak önerilen dozlarda sefotaksim ile nefrotoksisitede artış beklenmez' ile bitiyor; eylem cümlesi ('dikkatli olunmalıdır', yüksek doz sefalosporin koşulu) açık olduğu için yazıldı, K142-14 'klinik olarak önemli değişiklik beklenmez' istisnası PK çiftine özgü sayıldı (onay turu: ONAY; eylem cümlesi açık, istisna eylemsiz PK bildirimine uygulanır). 'furosemid gibi' örneği ayrı partner (K140-3)."
   },
   {
     "field": "interactions",

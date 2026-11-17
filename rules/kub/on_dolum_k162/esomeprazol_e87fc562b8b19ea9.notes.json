@@ -12,7 +12,7 @@
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "Açık erişkin 'maksimum' yok; endikasyona göre farklı: parenteral 'günde bir kez 20-40 mg' (reflü özofajiti 40 mg, semptomatik reflü / NSAİİ ülseri 20 mg), kanamalı ülserde 80 mg bolus + 72 saat 8 mg/saat (hesap gerektirir) → null (K140-2) (UÇ: 40 okunabilir). Şiddetli karaciğer yetmezliğinde GÖRH 'maksimum 20 mg doz aşılmamalıdır'."
+    "note": "Açık erişkin 'maksimum' yok; endikasyona göre farklı: parenteral 'günde bir kez 20-40 mg' (reflü özofajiti 40 mg, semptomatik reflü / NSAİİ ülseri 20 mg), kanamalı ülserde 80 mg bolus + 72 saat 8 mg/saat (hesap gerektirir) → null (K140-2) (onay turu: ONAY null; açık maksimum yok, endikasyonlar farklı, K140-2). Şiddetli karaciğer yetmezliğinde GÖRH 'maksimum 20 mg doz aşılmamalıdır'."
   },
   {
     "field": "pregnancy",
@@ -32,7 +32,7 @@
   {
     "field": "interactions[1]",
     "rule_no": 7,
-    "note": "'birlikte uygulanması önerilmez' (§4.4 s.6, §4.5 s.7) ana hüküm WARN. Ardından 'birlikte kullanılmasının zorunlu olduğu durumlarda ... atazanavir dozu 400 mg’a 100 mg ritonavir ile arttırılabilir ancak 20 mg esomeprazol dozu aşılmamalıdır' yasağın kaçış koşulundaki doz cümlesi; K156-3 ile eylemi değiştirmedi (UÇ: DOSE_LIMIT okunabilir)."
+    "note": "'birlikte uygulanması önerilmez' (§4.4 s.6, §4.5 s.7) ana hüküm WARN. Ardından 'birlikte kullanılmasının zorunlu olduğu durumlarda ... atazanavir dozu 400 mg’a 100 mg ritonavir ile arttırılabilir ancak 20 mg esomeprazol dozu aşılmamalıdır' yasağın kaçış koşulundaki doz cümlesi; K156-3 ile eylemi değiştirmedi (onay turu: ONAY WARN; doz cümlesi yasağın kaçış koşulunda, K156-3)."
   },
   {
     "field": "interactions[2]",

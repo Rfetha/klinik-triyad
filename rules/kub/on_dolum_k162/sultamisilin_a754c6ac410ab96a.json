@@ -1,8 +1,15 @@
 {
   "active_ingredient": "sultamisilin",
   "kub_date": null,
-  "measure": null,
-  "bands": [],
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 31,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
   "normal_max_mg_per_day": null,
   "indication": [
     "beta-laktamaz üretimi yoluyla ampisiline karşı dirençli hale gelmiş olan patojenlerin neden olduğu enfeksiyonlar",
@@ -58,7 +65,7 @@
     },
     {
       "partner": "Metotreksat",
-      "action": "DOSE_LIMIT",
+      "action": "WARN",
       "source": "KÜB §4.5, s.4"
     },
     {
@@ -179,6 +186,16 @@
       "section": "4.5",
       "page": 5,
       "quote": "Birlikte kullanıldığında, probenesid, ampisilin ve sulbaktamın renal tübüler sekresyonunu azaltır; bu etki serum konsantrasyonlarının artması ve uzaması, eliminasyon yarı ömrünün uzaması ve toksisite riskinde artış ile sonuçlanır."
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ciddi renal fonksiyon bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 ml/ dak.)"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ciddi renal fonksiyon bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 ml/ dak.) sulbaktam ve ampisilinin eliminasyon kinetiği birbirine benzer şekilde etkilenmekte ve birinin diğerine plazma oranları değişmeden kalmaktadır. Böbrek yetmezliğinde doz aralığı, genel ampisilin uygulamasında olduğu gibi, uzatılır."
     }
   }
 }

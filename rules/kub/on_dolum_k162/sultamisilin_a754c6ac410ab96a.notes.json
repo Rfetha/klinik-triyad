@@ -1,13 +1,13 @@
 [
   {
-    "field": "bands",
+    "field": "bands[0]",
     "rule_no": 1,
-    "note": "§4.2 s.2 'Ciddi renal fonksiyon bozukluğu olan hastalarda (kreatinin klerensi ≤ 30 ml/ dak.) ... eliminasyon kinetiği ... etkilenmekte' eylemsiz PK cümlesi; eylem 'Böbrek yetmezliğinde doz aralığı, genel ampisilin uygulamasında olduğu gibi, uzatılır.' derecesiz ve mg'sız. Bant yazılmadı, measure null."
+    "note": "Onay turunda eklendi: §4.2 s.2 'Böbrek yetmezliği:' paragrafı nüfusu 'Ciddi renal fonksiyon bozukluğu ... (kreatinin klerensi ≤ 30 ml/ dak.)' ile tanımlıyor, eylem 'doz aralığı ... uzatılır' aynı paragrafta. Yalnız doz aralığı, günlük mg yok -> DOSE_LIMIT değil WARN (parasetamol onaylı emsali: '≤30 ... en az 6 saatlik ara' [null,31) WARN). '≤30' tamsayı CrCl -> upper 31."
   },
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 8,
-    "note": "§4.2 s.1 'tavsiye edilen toplam günlük doz her 12 saatte bir alınan 375 - 750 mg'dır' çelişik: 'toplam günlük' 750 mg mı, doz başına 375-750 mg (günde 2 kez, 1500 mg) mı belirsiz; çocukta '(her 12 saatte 375-750 mg)'. Hesap gerektirebilir -> null (K140-2). UÇ."
+    "note": "§4.2 s.1 'tavsiye edilen toplam günlük doz her 12 saatte bir alınan 375 - 750 mg'dır' çelişik: 'toplam günlük' 750 mg mı, doz başına 375-750 mg (günde 2 kez, 1500 mg) mı belirsiz; çocukta '(her 12 saatte 375-750 mg)'. Onay turu: ONAY null. Doz başına okuma (çocuk cümlesi) günlük değeri hesapla verir (2 x 750), K140-2 hesap gerektireni null bırakır; 750 yazmak olağan 1500 mg/gün rejimini aşım sayardı."
   },
   {
     "field": "pregnancy",
@@ -37,7 +37,7 @@
   {
     "field": "interactions[8]",
     "rule_no": 6,
-    "note": "Metotreksat: 'Hastalar yakından izlenmelidir. Kalsiyum folinat dozunun artırılması ... gerekebilir.' Doz artışı fiili K155-1 gereği DOSE_LIMIT; ancak doz değişikliği çiftin iki ilacına değil, üçüncü ilaca (kalsiyum folinat kurtarma) ait. UÇ: WARN (izlem ana yönerge) de savunulabilir."
+    "note": "Metotreksat: 'Hastalar yakından izlenmelidir. Kalsiyum folinat dozunun artırılması ... gerekebilir.' Ana yönerge izlem -> WARN (onay turunda DOSE_LIMIT'ten düzeltildi). Doz artışı fiili çiftin iki ilacına değil üçüncü ilaca (kalsiyum folinat kurtarma) ait ve 'gerekebilir' ile ikincil; K155-1 yalnız doz ayarı ana yönerge olduğunda uygulanır (K156-3)."
   },
   {
     "field": "interactions[9]",

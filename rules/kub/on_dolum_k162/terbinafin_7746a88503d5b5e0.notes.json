@@ -17,7 +17,7 @@
   {
     "field": "interactions[0]",
     "rule_no": 6,
-    "note": "'Bu ilaçların birlikte kullanılması gerektiğinde, TERBİSİL dozajının uygun şekilde ayarlanması gerekebilir' iki genel sınıfa ait → DOSE_LIMIT (K155-1). Ardından gelen 'Aşağıdaki tıbbi ürünler terbinafinin etkisini ya da plazma konsantrasyonunu artırabilir/azaltabilir:' başlıkları yeni başlık (K155-2 kapsamı), simetidin, flukonazol, ketokonazol, amiodaron, rifampisin kendi PK cümleleriyle WARN (K140-6)."
+    "note": "'Bu ilaçların birlikte kullanılması gerektiğinde, TERBİSİL dozajının uygun şekilde ayarlanması gerekebilir' iki genel sınıfa ait -> DOSE_LIMIT (K155-1). Karar ajanı A (K162): ardından gelen 'Aşağıdaki tıbbi ürünler terbinafinin etkisini ya da plazma konsantrasyonunu artırabilir/azaltabilir:' eylemsiz yön alt başlıkları, bu iki sınıfın fiilsiz üye listesidir; simetidin, flukonazol, ketokonazol, amiodaron, 'hem CYP2C9 hem de CYP3A4’ü inhibe eden diğer ilaçlar' ve rifampisin önceki eylem cümlesinin DOSE_LIMIT'ini alır (K156-7; WARN -> DOSE_LIMIT). Alıntılar üyelerin kendi PK cümleleri."
   },
   {
     "field": "interactions[10]",

@@ -62,7 +62,7 @@
   {
     "field": "interactions[30]",
     "rule_no": 6,
-    "note": "HMG-CoA redüktaz inhibitörleri: ana yönerge izlem ('gözlenmeli ve kreatinin kinaz izlenmelidir', WARN); CK artışı/miyopatide 'kesilmelidir' (hasta koşuluna bağlı) ve 'Bu durumdaki hastalarda, statin tedavisine daha düşük dozlarda devam etmek gerekebilir' -> K155-1 doz fiili 'gerekebilir' ile DOSE_LIMIT yazıldı. K156-3 (doz yalnız koşullu cümlede) okunursa WARN. UÇ olarak işaretlendi."
+    "note": "HMG-CoA redüktaz inhibitörleri (+ atorvastatin, simvastatin, fluvastatin): ana yönerge izlem ('Eş zamanlı tedavi gerekmesi durumunda, hasta ... gözlenmeli ve kreatinin kinaz izlenmelidir') -> WARN. 'kesilmelidir' ve 'Bu durumdaki hastalarda, statin tedavisine daha düşük dozlarda devam etmek gerekebilir' CK artışı / miyopati koşuluna bağlı; K156-3: koşuldaki doz sözcüğü eylemi değiştirmez (karar ajanı A, K162; DOSE_LIMIT -> WARN)."
   },
   {
     "field": "interactions[35]",

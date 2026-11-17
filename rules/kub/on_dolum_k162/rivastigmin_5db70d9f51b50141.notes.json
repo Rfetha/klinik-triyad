@@ -1,6 +1,6 @@
 [
   {
-    "field": "bands[0]",
+    "field": "bands[1]",
     "rule_no": 1,
     "note": "Sözel 'Hafiften ortaya değişen derecede böbrek/karaciğer yetmezliği ... doz ayarlaması gerekli değildir' → birleşik [30,90) NO_ISSUE (§5); §4.2'de ölçü adı yok → GFR (K146 D20). Aynı paragraf: 'orta şiddette böbrek ... yetmezliklerinde artmış maruziyet nedeniyle ... doz titrasyonu önerileri yakından takip edilmelidir' (izlem ifadesi K131 tablosunda yok, bant eylemini değiştirmedi; WARN okunursa [30,60) ayrı bant). Şiddetli böbrek yetmezliği için hüküm yok."
   },
@@ -43,5 +43,10 @@
     "field": "interactions",
     "rule_no": 0,
     "note": "Yazılmadı: digoksin, varfarin, diazepam, fluoksetin ('farmakokinetik etkileşim görülmemiştir'), CYP450 ile metabolize edilen ilaçlar ('etkileşimler beklenmez'), 'diğer maddelerin butirilkolinesteraz aracılı metabolizmasını inhibe edebilir' (partner adı yok)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "UÇ (karar ajanı A, K162; yazara): a) [30,90) NO_ISSUE tek bant ('Hafiften ortaya ... doz ayarlaması gerekli değildir'; 'yakından takip edilmelidir' K131 tablosunda yok, §4.0 tabloya oturmayan ifade eylem vermez); b) [30,60) WARN + [60,90) NO_ISSUE (orta derece için ikinci cümle izlem/dikkat sayılır; §5 öncelik: aynı derecede ağır ifade). Taslakta güvenli yer tutucu b) bırakıldı."
   }
 ]

@@ -56,46 +56,41 @@
   },
   {
     "field": "interactions[21]",
-    "rule_no": 6,
-    "note": "§4.4 Diyabet: 'İnsülin ve/veya oral hipoglisemik ilacın dozunun yeniden ayarlanması gerekebilir' -> DOSE_LIMIT (K155-1). Paragraf diyabetli hasta başlığı altında; K156-2 (hasta koşuluna bağlı madde) okunursa yazılmaz. UÇ olarak işaretlendi."
-  },
-  {
-    "field": "interactions[23]",
     "rule_no": 0,
     "note": "§4.4 'Sumatriptan veya diğer triptanlar (sumatriptan dahil), opioidler (tramadol dahil) ve triptofan gibi serotonerjik etkili ilaçlarla ... dikkatli olunmalıdır' -> WARN; §4.5 'Kullanımı önlem gerektiren kombinasyonlar: Serotonerjik ilaçlar ... opioidler (tramadol dahil) ve triptanlar (sumatriptan dahil)' eş ad (K156-6). Triptofan §4.5 'Lityum, triptofan ... dikkatli olunmalıdır' ile aynı (WARN). Tramadol nöbet listesinde de (WARN)."
   },
   {
-    "field": "interactions[29]",
+    "field": "interactions[27]",
     "rule_no": 0,
     "note": "'dikkatli olunmalıdır' -> WARN; '10 mg/gün’e kadar olan selejilin dozu ile birlikte rasemik sitalopram güvenle kullanılmıştır' nota."
   },
   {
-    "field": "interactions[30]",
+    "field": "interactions[28]",
     "rule_no": 0,
     "note": "§4.5 alt başlık 'Nöbet eşiğini düşüren ilaçlar' + 'Nöbet eşiğini düşürebilen diğer ilaçlarla [...] birlikte kullanırken dikkatli olunmalıdır' -> WARN; köşeli parantezdeki sınıf ve adlar ayrı (K140-3, K142-13)."
   },
   {
-    "field": "interactions[40]",
+    "field": "interactions[38]",
     "rule_no": 0,
     "note": "K156-1: 'farmakodinamik veya farmakokinetik etkileşme beklenmemektedir. Ancak ... alkol ile birlikte kullanımı önerilmez' -> eylem fiili önerilmez, WARN."
   },
   {
-    "field": "interactions[39]",
+    "field": "interactions[37]",
     "rule_no": 0,
     "note": "§4.5 cümle sayfa kırılmasıyla bölünmüş ('Non-' s.11, 'steroidal antiinflamatuvar ilaçlarla (NSAID) ...' s.12); alıntı s.12 parçası, partner adı alıntıdaki 'NSAID'. 'Kullanımı önlem gerektiren kombinasyonlar' başlığı altında eylemsiz -> WARN (K155-2)."
   },
   {
-    "field": "interactions[42]",
+    "field": "interactions[40]",
     "rule_no": 6,
     "note": "Omeprazol (EAA ~%50) ve simetidin (~%70) PK artışı; 'CYP2C19 inhibitörleriyle (omeprazol, esomeprazol, fluvoksamin, lansoprazol, tiklopidin) veya simetidin ile ... essitalopram dozunda azaltma yapmak gerekebilir' -> DOSE_LIMIT (K155-1). Fluvoksamin ayrıca SSRI (SSRI’lar WARN ayrı partner). Tiklopidin §4.4 kanama listesinde de geçer (orada K156-2 nedeniyle yazılmadı)."
   },
   {
-    "field": "interactions[49]",
+    "field": "interactions[47]",
     "rule_no": 6,
     "note": "CYP2D6 paragrafı: 'birlikte kullanılırken dikkatli olunmalıdır. Doz ayarlaması gerekebilir.' -> DOSE_LIMIT (K155-1; ayrı ana cümle). 'bu enzim' = CYP2D6; sınıf adı belgedeki ifadeyle, 'CYP2D6' eklenmedi. Metoprolol 'kardiyak yetmezlikte kullanıldığında' nitelemeli; DOSE_LIMIT eylemi nitelemeyle değişmedi (nota). Desipramin ve metoprolol plazma düzeyi iki katına çıkmış."
   },
   {
-    "field": "interactions[59]",
+    "field": "interactions[57]",
     "rule_no": 0,
     "note": "'Yapılan in vitro çalışmalar, essitalopramın CYP2C19’un zayıf inhibisyonuna neden olduğunu da göstermiştir. CYP2C19 ile metabolize edilen ilaçlarla birlikte kullanılırken dikkatli olunmalıdır.' in vitro bulgu ama eylem fiili var -> WARN yazıldı; D19 (yalnız in vitro PK) okunursa yazılmaz. UÇ (sefazolin UÇ-1 ile aynı tür)."
   },
@@ -108,5 +103,15 @@
     "field": "kub_date",
     "rule_no": 0,
     "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ilk ruhsat 17.04.2019 kullanılmadı (K133) -> null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Karar ajanı A (K162): insülin ve oral hipoglisemik ilaç silindi. §4.4 s.5 'Diyabet' paragrafı 'Diyabetli hastalarda SSRI tedavisi glisemik kontrolü değiştirebilir ... İnsülin ve/veya oral hipoglisemik ilacın dozunun yeniden ayarlanması gerekebilir.' hasta koşuluna bağlı doz cümlesi; K156-2 (K153 emsali: metoprolol Beta 2 stimulanları, pregabalin hipoglisemik ilaçlar silindi)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Karar ajanı A (K162): QT listesindeki 'eritromisin IV' belgenin yazımıyla partner (K142-16); yol partneri tanımlıyor, CONTRAINDICATED kalır (K157-1). 'bazı antimikrobiyal ajanlar', 'bazı antihistaminikler' belgenin ifadesiyle kalır."
   }
 ]
