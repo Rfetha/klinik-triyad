@@ -1,0 +1,216 @@
+{
+ "active_ingredient": "parasetamol",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 31,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 4000,
+ "indication": [
+  "ağrının tedavisi",
+  "hiperterminin tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "parasetamol",
+  "proparasetamol hidroklorür"
+ ],
+ "interactions": [
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "probenesid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "salisilamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "salisilatlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "diflünizal",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "enzim indükleyen maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "barbitüratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "izoniazid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antikoagülan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "amoksisilin+klavulanik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antikonvülsanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "flukloksasilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi böbrek yetmezliği olan hastalarda (kreatinin klirensi ≤30 mL/dak) her uygulamanın en az 6 saatlik ara ile yapılması önerilir"
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi böbrek yetmezliği olan hastalarda (kreatinin klirensi ≤30 mL/dak) her uygulamanın en az 6 saatlik ara ile yapılması önerilir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "-Maksimum günlük doz 4 g’ı aşmamalıdır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "PİROFEN’in gebelik sırasında, sadece yararının muhtemel risklere karşı yüksek olduğu durumlarda kullanılması tavsiye edilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "PİROFEN, ağrının ya da hiperterminin tedavisi için intravenöz yolun klinik olarak gerekli görüldüğü acil durumlarda ve/veya diğer uygulama yollarının mümkün olmadığı durumlarda (özellikle cerrahi girişimden sonra, orta şiddette ağrının ve ateşin kısa süreli tedavisinde) endikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Parasetamol, proparasetamol hidroklorür (parasetamolün ön ilacı) veya diğer bileşenlerine karşı alerjisi olanlarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Parasetamol, proparasetamol hidroklorür (parasetamolün ön ilacı) veya diğer bileşenlerine karşı alerjisi olanlarda,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Fenitoin tedavisi alan hastalarda yüksek dozlarda ve/veya kronik parasetamol uygulamasından kaçınılmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Probenesid ile birlikte tedavide parasetamol dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Salisilamid, parasetamolün eliminasyon yarı ömrünü uzatabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kısa süreli kullanımda parasetamol ve salisilatların kombine dozunun tek başına önerilen parasetamol veya salisilat dozunu aşmaması önerilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diflünizal, parasetamolün plazma konsantrasyonunu %50 artırarak parasetamole bağlı hepatotoksisite riskini artırabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Enzim indükleyen maddelerin birlikte alımında dikkatli olunmalıdır. Bu maddeler arasında barbitüratlar, izoniazid, antikoagülanlar, zidovudin, amoksisilin+klavulanik asit ve etanol sayılabilir ancak bunlarla sınırlı değildir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Enzim indükleyen maddelerin birlikte alımında dikkatli olunmalıdır. Bu maddeler arasında barbitüratlar, izoniazid, antikoagülanlar, zidovudin, amoksisilin+klavulanik asit ve etanol sayılabilir ancak bunlarla sınırlı değildir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Enzim indükleyen maddelerin birlikte alımında dikkatli olunmalıdır. Bu maddeler arasında barbitüratlar, izoniazid, antikoagülanlar, zidovudin, amoksisilin+klavulanik asit ve etanol sayılabilir ancak bunlarla sınırlı değildir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Uzun süreli, yüksek dozda parasetamol tedavisi başlatıldığında veya sona erdirildiğinde protrombin zamanının artışı izlenirse antikoagülan doz ayarlaması gerekli olabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Enzim indükleyen maddelerin birlikte alımında dikkatli olunmalıdır. Bu maddeler arasında barbitüratlar, izoniazid, antikoagülanlar, zidovudin, amoksisilin+klavulanik asit ve etanol sayılabilir ancak bunlarla sınırlı değildir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Enzim indükleyen maddelerin birlikte alımında dikkatli olunmalıdır. Bu maddeler arasında barbitüratlar, izoniazid, antikoagülanlar, zidovudin, amoksisilin+klavulanik asit ve etanol sayılabilir ancak bunlarla sınırlı değildir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Fenitoin, barbitüratlar, karbamazepin gibi antikonvülsanlar, parasetamolün hepatotoksik metabolitlere dönüşümünün artması nedeniyle parasetamole bağlı karaciğer toksisitesini artırabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Fenitoin, barbitüratlar, karbamazepin gibi antikonvülsanlar, parasetamolün hepatotoksik metabolitlere dönüşümünün artması nedeniyle parasetamole bağlı karaciğer toksisitesini artırabilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Parasetamol, flukloksasilin ile eş zamanlı kullanıldığında dikkatli olunmalıdır"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşırı alkol tüketiminin parasetamole bağlı hepatotoksisite riskini arttırdığına dair birtakım veriler olduğundan, kronik alkolikler parasetamolün düzenli ve aşırı kullanımı veya kronik alkol tüketiminden sakınmaları konusunda uyarılmalıdırlar."
+  }
+ }
+}

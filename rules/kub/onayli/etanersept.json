@@ -1,0 +1,85 @@
+{
+ "active_ingredient": "etanersept",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Romatoid artrit",
+  "Juvenil idiyopatik artrit: 2 yaş ve üzeri çocuk ve adölesanlarda poliartrit (romatoid faktör pozitif veya negatif) ve yaygın oligoartrit",
+  "Juvenil idiyopatik artrit: 12 yaş ve üzeri adölesanlarda psöriatik artrit",
+  "Juvenil idiyopatik artrit: 12 yaşından büyük adölesanlarda entezit ilişkili artrit",
+  "Psöriatik artrit",
+  "Ankilozan spondilit (AS)",
+  "Non-radyografik aksiyel spondiloartrit",
+  "Plak psöriazis",
+  "Pediyatrik plak psöriazis"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "etanersept"
+ ],
+ "interactions": [
+  {
+   "partner": "anakinra",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "abatasept",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "sülfasalazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "canlı aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  }
+ ],
+ "source": "KÜB §4.5, s.9",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ENBREL önceden metotreksat ile tedavi edilmemiş yetişkinlerde ciddi, aktif ve ilerleyen romatoid artrit tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "ENBREL gebelik süresince sadece açıkça ihtiyaç olduğu durumlarda kullanılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "İlacın etkin maddesine veya içindeki diğer maddelere aşırı hassasiyet ile sepsis veya sepsis riskinin bulunduğu durumlarda kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "ENBREL ve anakinra kombinasyonu klinik olarak sağlanan faydayı artırmadığından, birlikte kullanımları tavsiye edilmemektedir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Klinik çalışmalarda ENBREL ve abataseptin birlikte uygulanması ciddi advers etkilerin görülme sıklığının artması ile sonuçlanmıştır. Bu kombinasyonun daha fazla bir klinik yararı olmadığı kanıtlanmış olduğundan birlikte kullanım önerilmez"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sülfasalazin ile kombinasyon tedavisinde dikkatli olunmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Canlı aşılar, ENBREL ile birlikte verilmemelidir."
+  }
+ }
+}

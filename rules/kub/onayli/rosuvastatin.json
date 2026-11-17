@@ -1,0 +1,587 @@
+{
+ "active_ingredient": "rosuvastatin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 60,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 40,
+ "indication": [
+  "primer hiperkolesterolemi (heterozigot ailesel hiperkolesterolemi dahil Tip IIa)",
+  "karma dislipidemi (Tip IIb)",
+  "homozigot ailesel hiperkolesterolemi",
+  "majör kardiyovasküler olaylardan korunma"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "CK",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "rosuvastatin"
+ ],
+ "interactions": [
+  {
+   "partner": "sofosbuvir/velpatasvir/voksilaprevir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fusidik asit",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "fibratlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "gemfibrozil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "fenofibrat",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "niasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ezetimib",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "proteaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "lopinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "taşıyıcı protein inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "tikagrelor",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "darolutamid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "belumosudil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "regorafenib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "enasidenib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "roksadustat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "momelotinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "velpatasvir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "ombitasvir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "paritaprevir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "dasabuvir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "teriflunomid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "grazoprevir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "elbasvir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "glecaprevir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "pibrentasvir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "simeprevir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "capmatinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "tafamidis",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "fostamatnib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "febukstat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "vadadustat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "eltrombopag",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "darunavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tipranavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dronedaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "antiasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "vitamin K antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kumarin antikoagülanı",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [
+  "§4.2 s.2 'Hafif ve orta derecede böbrek yetmezliği olanlarda doz ayarlamasına gerek yoktur' ile aynı sayfada 'Orta derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi <60 mL/dk) başlangıç dozu olarak 5 mg önerilir ... 40 mg’lık doz kontrendikedir': [30,60) için sayısal ifade (WARN) esas alındı, sözel 'doz ayarı gerekmez' yalnız hafif [60,90) bandına yazıldı.",
+  "§4.6 s.12 'Crestor, gebelikte kadınlarda kullanım için önerilmemektedir' ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN) ile aynı bölümde 'Gebelik fark edilir edilmez Crestor tedavisi derhal kesilmelidir' (CONTRAINDICATED, K156-11): en ağır hüküm CONTRAINDICATED esas alındı."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "CRESTOR®, aşağıdaki durumlarda kontrendikedir: • Rosuvastatin ya da ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olanlarda, • Serum transaminaz düzeylerinde açıklanamayan inatçı yükselmeler ve herhangi bir serum transaminaz düzeyinde normal düzeyin üst sınırının 3 katı oranında (3xULN) yükselme görülen aktif karaciğer hastalığı olanlarda, • Ağır böbrek yetmezliği olan hastalarda ( kreatinin klerensi <30 mL/dk),"
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "CRESTOR®, aşağıdaki durumlarda kontrendikedir: • Rosuvastatin ya da ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olanlarda, • Serum transaminaz düzeylerinde açıklanamayan inatçı yükselmeler ve herhangi bir serum transaminaz düzeyinde normal düzeyin üst sınırının 3 katı oranında (3xULN) yükselme görülen aktif karaciğer hastalığı olanlarda, • Ağır böbrek yetmezliği olan hastalarda ( kreatinin klerensi <30 mL/dk),"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif ve orta derecede böbrek yetmezliği olanlarda doz ayarlamasına gerek yoktur. Orta derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi <60 mL/dk) başlangıç dozu olarak 5 mg önerilir. Orta derecede böbrek yetmezliği olan hastalarda, 40 mg’lık doz kontrendikedir."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif ve orta derecede böbrek yetmezliği olanlarda doz ayarlamasına gerek yoktur."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "dozun, maksimum doz olan 40 mg’a çıkarılması sadece, 20 mg doz ile yeterli yanıt alınamayan"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "primer hiperkolesterolemili (heterozigot ailesel hiperkolesterolemi dahil Tip IIa) veya karma dislipidemili (Tip IIb) yetişkinlerde kullanılır."
+  },
+  "lab[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "CRESTOR®, aşağıdaki durumlarda kontrendikedir: • Rosuvastatin ya da ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olanlarda, • Serum transaminaz düzeylerinde açıklanamayan inatçı yükselmeler ve herhangi bir serum transaminaz düzeyinde normal düzeyin üst sınırının 3 katı oranında (3xULN) yükselme görülen aktif karaciğer hastalığı olanlarda,"
+  },
+  "lab[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "CRESTOR®, aşağıdaki durumlarda kontrendikedir: • Rosuvastatin ya da ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olanlarda, • Serum transaminaz düzeylerinde açıklanamayan inatçı yükselmeler ve herhangi bir serum transaminaz düzeyinde normal düzeyin üst sınırının 3 katı oranında (3xULN) yükselme görülen aktif karaciğer hastalığı olanlarda,"
+  },
+  "lab[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "CK düzeyleri önemli ölçüde yükselirse (>5xULN) veya musküler semptomlar ağır ise ve günlük hayatta rahatsızlığa neden oluyor ise (CK≤5xULN olsa bile) tedavi kesilmelidir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "Gebelik fark edilir edilmez Crestor tedavisi derhal kesilmelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "CRESTOR®, aşağıdaki durumlarda kontrendikedir: • Rosuvastatin ya da ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olanlarda,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "CRESTOR®, aşağıdaki durumlarda kontrendikedir: • Rosuvastatin ya da ilacın içerdiği herhangi bir maddeye karşı aşırı duyarlılığı olanlarda, • Serum transaminaz düzeylerinde açıklanamayan inatçı yükselmeler ve herhangi bir serum transaminaz düzeyinde normal düzeyin üst sınırının 3 katı oranında (3xULN) yükselme görülen aktif karaciğer hastalığı olanlarda, • Ağır böbrek yetmezliği olan hastalarda ( kreatinin klerensi <30 mL/dk), • Miyopatisi olan hastalarda, • Eş zamanlı olarak sofosbuvir/velpatasvir/voksilaprevir kombinasyonu kullanan hastalarda (Bkz. Bölüm 4.5),"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CRESTOR® eş zamanlı olarak siklosporin kullanan hastalarda kontrendikedir"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "CRESTOR®, fusidik asit sistemik formülasyonları ile birlikte veya fusidik asit tedavisini durdurduktan sonraki 7 gün içinde birlikte uygulanmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "CRESTOR®’un 40 mg dozunun bir fibratla (gemfibrozil, fenofibrat gibi) birlikte kullanılması kontrendikedir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "CRESTOR® için günlük maksimum doz, beklenen rosuvastatin maruziyeti, etkileşim görülen tıbbi ürünler kullanılmadığında günde 40 mg CRESTOR® dozu maruziyetini aşmayacak şekilde ayarlanmalıdır; örneğin gemfibrozil ile 20 mg’lık CRESTOR® dozu (1,9 kat artış)"
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "CRESTOR®’un 40 mg dozunun bir fibratla (gemfibrozil, fenofibrat gibi) birlikte kullanılması kontrendikedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Gemfibrozil, fenofibrat, diğer fibratlar ve niasinin (nikotinik asit) lipid düşürücü dozları (1 g/gün veya daha yüksek dozlar), HMG-KoA redüktaz inhibitörleri ile birlikte kullanıldığında miyopati riskini artırırlar,"
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "HMG-KoA redüktaz inhibitörleri ile ezetimibin birlikte kullanımı sonucu çok nadir rabdomiyoliz vakası bildirilmiştir. Buna karşılık farmakodinamik bir etkileşim göz ardı edilemez (Bkz. Bölüm 4.5) ve birlikte kullanımları sırasında dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "CRESTOR®’un belli proteaz inhibitörleri ile birlikte kullanılması, CRESTOR® dozu ayarlanmadığı sürece önerilmemektedir"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atazanavir/ritonavir veya lopinavir/ ritonavir kombinasyonu kullananlarda rosuvastatinin günlük kullanımı 10 mg ile sınırlandırılmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atazanavir/ritonavir veya lopinavir/ ritonavir kombinasyonu kullananlarda rosuvastatinin günlük kullanımı 10 mg ile sınırlandırılmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atazanavir/ritonavir veya lopinavir/ ritonavir kombinasyonu kullananlarda rosuvastatinin günlük kullanımı 10 mg ile sınırlandırılmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Taşıyıcı protein inhibitörleri: Rosuvastatin, hepatik alım taşıyıcısı OATP1B1 ve hepatik eflüks taşıyıcısı BCRP dahil belli taşıyıcı proteinlerin substratıdır. CRESTOR®’un bu taşıyıcı proteinlerin inhibitörleri olan tıbbi ürünlerle eş zamanlı olarak kullanılması rosuvastatin plazma konsantrasyonunda ve miyopati riskinde artışa neden olabilir"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Tikagrelor'un rosuvastatinin EAA değerini 2,3 kat arttırdığı gösterilmiştir, bu da miyopati riskinde artışa neden olabilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Darolutamid 600 mg BID, 5 gün 5 mg, tek doz 5,2 kat ↑"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Belumosudil 200 mg QD, 8 gün 10 mg, 2 ayrı günde tek doz 4,6 kat ↑"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Regorafenib 160 mg, OD, 14 gün 5 mg, tek doz 3,8 kat ↑"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Enasidenib 100 mg OD, 28 gün 10 mg, tek doz 3,4 kat ↑"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Roksadustat 200 mg QOD 10 mg, tek doz 2,9 kat ↑"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Momelotinib 200 mg OD, 5 gün 10 mg, tek doz 2,7 kat ↑"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Velpatasvir 100 mg OD 10 mg, tek doz 2,7 kat ↑"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Ombitasvir 25 mg/paritaprevir 150 mg/ Ritonavir 100 mg OD/ dasabuvir 400 mg BID, 14 gün 5 mg, tek doz 2,6 kat ↑"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Ombitasvir 25 mg/paritaprevir 150 mg/ Ritonavir 100 mg OD/ dasabuvir 400 mg BID, 14 gün 5 mg, tek doz 2,6 kat ↑"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Ombitasvir 25 mg/paritaprevir 150 mg/ Ritonavir 100 mg OD/ dasabuvir 400 mg BID, 14 gün 5 mg, tek doz 2,6 kat ↑"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Teriflunomid Mevcut değil 2,5 kat ↑"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Grazoprevir 200 mg/elbasvir 50 mg OD, 11 gün 10 mg, tek doz 2,3 kat ↑"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Grazoprevir 200 mg/elbasvir 50 mg OD, 11 gün 10 mg, tek doz 2,3 kat ↑"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Glecaprevir 400 mg/pibrentasvir 120 mg OD, 7 gün 5 mg OD, 7 gün 2,2 kat ↑"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Glecaprevir 400 mg/pibrentasvir 120 mg OD, 7 gün 5 mg OD, 7 gün 2,2 kat ↑"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Simeprevir 150 mg OD, 7 gün 10 mg, tek doz 2,8 kat ↑"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Capmatinib 400mg BID 10 mg, tek doz 2,1 kat ↑"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Tafamidis 61 mg 1. ve 2. Günlerde BID, ardından 3. günden 9. güne kadar OD 10 mg, tek doz 2,0 kat ↑"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Fostamatnib 100 mg, günde iki kez 20 mg, tek doz 2 kat ↑"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Febukstat 120 mf OD 10 mg, tek doz 1,9 kat ↑"
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Vadadustat 600 mg OD, 8 gün 20 mg, 2 ayrı günde tek doz 2,47 kat ↑"
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eltrombopag 75 mg OD, 5 gün 10 mg, tek doz 1,6 kat ↑"
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Darunavir 600 mg/ritonavir 100 mg BID, 7 gün 10 mg OD, 7 gün 1,5 kat ↑"
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Tipranavir 500 mg/ritonavir 200 mg BID, 11 gün 10 mg, tek doz 1,4 kat ↑"
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Dronedaron 400 mg BID Mevcut değildir 1,4 kat ↑"
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "İtrakonazol 200 mg OD, 5 gün 10 mg, tek doz 1,4 kat ↑**"
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "CRESTOR® ve eritromisinin birlikte kullanılması, rosuvastatinin EAA(0-t) değerinde %20, Cmaks değerinde ise %30 azalmasına neden olmuştur."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antiasitler: CRESTOR®’un, aluminyum ve magnezyum hidroksit içeren bir antiasit süspansiyon ile aynı anda kullanılması, rosuvastatinin plazma konsantrasyonunu yaklaşık %50 azaltmıştır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "vitamin K antagonistleri (örneğin varfarin veya bir diğer kumarin antikoagülanı) kullanan hastalarda CRESTOR® tedavisine başlandığında veya CRESTOR® dozu yükseltilirken INR (International Normalised Ratio) düzeyi yükselebilir. Tedavinin kesilmesi veya dozun azaltılması INR düzeyini düşürür. Bu durumlarda, INR’nin izlenmesi önerilir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "vitamin K antagonistleri (örneğin varfarin veya bir diğer kumarin antikoagülanı) kullanan hastalarda CRESTOR® tedavisine başlandığında veya CRESTOR® dozu yükseltilirken INR (International Normalised Ratio) düzeyi yükselebilir. Tedavinin kesilmesi veya dozun azaltılması INR düzeyini düşürür. Bu durumlarda, INR’nin izlenmesi önerilir."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "vitamin K antagonistleri (örneğin varfarin veya bir diğer kumarin antikoagülanı) kullanan hastalarda CRESTOR® tedavisine başlandığında veya CRESTOR® dozu yükseltilirken INR (International Normalised Ratio) düzeyi yükselebilir. Tedavinin kesilmesi veya dozun azaltılması INR düzeyini düşürür. Bu durumlarda, INR’nin izlenmesi önerilir."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "CRESTOR® ve oral kontraseptiflerin birlikte kullanılması, etinil östradiol ve norgestrelin eğri altında kalan alanında, sırasıyla %26 ve %34 oranında yükselmeye neden olmuştur. Oral kontraseptif dozları belirlenirken, bu durum dikkate alınmalıdır."
+  }
+ }
+}

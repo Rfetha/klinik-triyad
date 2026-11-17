@@ -1,0 +1,628 @@
+{
+ "active_ingredient": "verapamil",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 480,
+ "indication": [
+  "Kronik stabil (kararlı) anjina pektoris (efor anjinası)",
+  "Anstabil (kararsız) anjina pektoris (kreşendo anjina, dinlenme anjinası)",
+  "Vazospastik anjina pektoris (Prinzmetal anjina, varyant anjina)",
+  "Beta reseptör blokerlerinin endike olmadığı durumlarda, kalp yetmezliği bulunmayan hastalarda miyokard enfarktüsü sonrasında görülen anjina pektoris",
+  "Paroksismal supraventriküler taşikardi",
+  "Hızlı AV iletim durumunda (Wolff-Parkinson-White sendromu veya Lown-Ganong-Levine sendromu dışında) atriyal fibrilasyon/atriyal flutter",
+  "Hipertansiyon"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "verapamil"
+ ],
+ "interactions": [
+  {
+   "partner": "intravenöz beta-bloker",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ivabradin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "flekainid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "dizopiramid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "beta-reseptör blokerleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "metoprolol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "inhale anestezikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "digoksin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "prazosin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "terazosin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "teofilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "imipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "glibenklamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kolşisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "doksorubisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klotrimazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "buspiron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "midazolam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "digitoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "everolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sirolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "HMG-CoA redüktaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "atorvastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "lovastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "almotriptan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sulfinpirazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "HIV antiviral ajanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "kas gevşeticiler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "asetil salisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "dabigatran",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "direkt oral antikoagülanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "antihipertansifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "vazodilatörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "metformin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Etanol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "antiadrenerjik etkin maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.5, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Günlük doz, uzun dönemde 480 mg’ı aşmamalıdır ama kısa dönem için daha yüksek dozlar kullanılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Semptomatik koroner kalp hastalığı: • Kronik stabil (kararlı) anjina pektoris (efor anjinası)"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "Bu nedenle verapamil hidroklorür gebeliğin birinci ve ikinci trimesterinde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Verapamil veya ürünün bileşiminde yer alan yardımcı maddelere karşı bilinen aşırı duyarlılık,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Eş zamanlı intravenöz beta-bloker kullanan hastalar (yoğun bakım servisleri hariç; Bkz."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "İvabradin ile eş zamanlı kullanılması (Bkz. Bölüm 4.5)"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Antiaritmikler (örneğin flekainid, dizopiramid), beta-reseptör blokerleri (örneğin metoprolol, propranolol) ve inhale anestezikler verapamil hidroklorür ile birlikte kullanıldığında kardiyovasküler etkilerini karşılıklı olarak arttırabilirler"
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Antiaritmikler (örneğin flekainid, dizopiramid), beta-reseptör blokerleri (örneğin metoprolol, propranolol) ve inhale anestezikler verapamil hidroklorür ile birlikte kullanıldığında kardiyovasküler etkilerini karşılıklı olarak arttırabilirler"
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Antiaritmikler (örneğin flekainid, dizopiramid), beta-reseptör blokerleri (örneğin metoprolol, propranolol) ve inhale anestezikler verapamil hidroklorür ile birlikte kullanıldığında kardiyovasküler etkilerini karşılıklı olarak arttırabilirler"
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Antiaritmikler (örneğin flekainid, dizopiramid), beta-reseptör blokerleri (örneğin metoprolol, propranolol) ve inhale anestezikler verapamil hidroklorür ile birlikte kullanıldığında kardiyovasküler etkilerini karşılıklı olarak arttırabilirler"
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Antiaritmikler (örneğin flekainid, dizopiramid), beta-reseptör blokerleri (örneğin metoprolol, propranolol) ve inhale anestezikler verapamil hidroklorür ile birlikte kullanıldığında kardiyovasküler etkilerini karşılıklı olarak arttırabilirler"
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Antiaritmikler (örneğin flekainid, dizopiramid), beta-reseptör blokerleri (örneğin metoprolol, propranolol) ve inhale anestezikler verapamil hidroklorür ile birlikte kullanıldığında kardiyovasküler etkilerini karşılıklı olarak arttırabilirler"
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Antiaritmikler (örneğin flekainid, dizopiramid), beta-reseptör blokerleri (örneğin metoprolol, propranolol) ve inhale anestezikler verapamil hidroklorür ile birlikte kullanıldığında kardiyovasküler etkilerini karşılıklı olarak arttırabilirler"
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Eşzamanlı uygulama durumunda digoksinin dozu düşürülmelidir"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 indükleyicileri verapamilin plazma düzeyinde düşmeye sebep olurken, CYP3A4 inhibitörlerinin plazma verapamil düzeyinde yükselmeye sebep olduğu ve bu etkileşimlerin klinik açıdan anlamlı oldukları bildirilmiştir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4 indükleyicileri verapamilin plazma düzeyinde düşmeye sebep olurken, CYP3A4 inhibitörlerinin plazma verapamil düzeyinde yükselmeye sebep olduğu ve bu etkileşimlerin klinik açıdan anlamlı oldukları bildirilmiştir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Prazosin ↑ Prazosin Cmaks (~%40) yarılanma ömründe etki olmaksızın Hipotansif etkide artış"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Terazosin ↑ EAA (~%24) ve (~%25) terazosin"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kinidin ↓ Oral kinidin klerensi (~%35) Hipotansiyon"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Amiodaron ↑ Amiodaron plazma düzeyi"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Teofilin ↓ Oral ve sistemik klerens (~%20)"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "↑ karbamazepin EAA (~%46) Karbamazepin seviyesinde yükselme"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Fenitoin Verapamil plazma konsantrasyonunda ↓"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "İmipramin ↑ İmipramin EAA (~%15)"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Glibenklamid ↑ Glibenklamid Cmaks (~%28), EAA (~%26)"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kolşisin dozunda azalma (Kolşisinin verapamil hidroklorür ile eş zamanlı alınması tavsiye edilmez)"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Klaritromisin Verapamil düzeylerinde olası ↑"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Eritromisin Verapamil düzeylerinde olası ↑"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin Oral yolla alınan verapamil için ↓ EAA (~%97), Cmaks (~%94), oral biyoyararlanım (~%92)"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Telitromisin Verapamil düzeylerinde olası ↑"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Doksorubisin ↑ Oral verapamil uygulaması ile doksorubisin EAA (%104) ve Cmaks (%61)"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Klotrimazol ↑ Verapamil hidroklorür plazma seviyesinde yükselme"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ketokonazol ↑ Verapamil hidroklorür plazma seviyesinde yükselme"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "İtrakonazol ↑ Verapamil hidroklorür plazma seviyesinde yükselme"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Fenobarbital ↑ Oral verapamil klerensi (~ 5 kat)"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Buspiron ↑ Buspiron EAA, Cmaks (~ 3.4 kat)"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Midazolam ↑ Midazolam EAA (~3 kat) ve Cmaks (~ 2 kat)"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Digitoksin ↓ Digitoksin toplam vücut klerensi (~%27)"
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Simetidin ↑ Verapamil EAA, R: (~%25), S: (~%40)"
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Siklosporin ↑ Siklosporin EAA, Css, Cmaks (~%45)"
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Everolimus konsantrasyon tayini ve doz ayarlaması gerekebilir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Sirolimus konsantrasyon tayini ve doz ayarlaması gerekebilir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Takrolimus Takrolimus düzeylerinde olası ↑"
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Verapamil alan bir hastada HMG-CoA redüktaz inhibitörleriyle (simvastatin, atorvastatin veya lovastatin) tedaviye mümkün olan en düşük dozda başlanmalı ve yukarı doğru titre edilmelidir."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Simvastatin dozunun uygun şekilde ayarlanması gerekir."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Verapamil alan bir hastada HMG-CoA redüktaz inhibitörleriyle (simvastatin, atorvastatin veya lovastatin) tedaviye mümkün olan en düşük dozda başlanmalı ve yukarı doğru titre edilmelidir."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Verapamil alan bir hastada HMG-CoA redüktaz inhibitörleriyle (simvastatin, atorvastatin veya lovastatin) tedaviye mümkün olan en düşük dozda başlanmalı ve yukarı doğru titre edilmelidir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Almotriptan ↑ Almotriptan EAA (~%20)"
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sulfinpirazon ↑ Verapamil oral klerensi (~3 kat)"
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Ritonavir gibi bazı HIV antiviral ajanların potansiyel metabolik inhibisyonuna bağlı olarak, verapamilin plazma konsantrasyonları artabilir. Verapamil dikkatli kullanılmalı veya dozu azaltılmalıdır."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Ritonavir gibi bazı HIV antiviral ajanların potansiyel metabolik inhibisyonuna bağlı olarak, verapamilin plazma konsantrasyonları artabilir. Verapamil dikkatli kullanılmalı veya dozu azaltılmalıdır."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Ancak, verapamil verilmesi, sürekli olarak oral lityum kullanan hastaların serumunda lityum seviyesinin düşmesine neden olmuştur. Bu nedenle, her iki etkin maddeyi de alan hastaların sık aralıklarla izlenmeleri gerekir."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle, ikisi birlikte verildiğinde verapamil dozunun ve/veya kas gevşeticinin dozunun düşürülmesi gerekebilmektedir."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Asetil salisilik asit Kanama eğiliminde artış görülebilir."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Verapamil, özellikle hafif ila orta derecede böbrek yetmezliği olan hastalarda ve kanama halinde, dabigatran eteksilat ile kombine şekilde kullanılırsa yakınen klinik izleme önerilir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Gerekli olduğu durumlarda verapamilin eşzamanlı uygulanması esnasında DOAK dozu azaltılmalıdır"
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antihipertansifler, diüretikler, vazodilatörler: Kan basıncında aşırı düşme riski ile birlikte antihipertansif etkide artış görülebilir."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antihipertansifler, diüretikler, vazodilatörler: Kan basıncında aşırı düşme riski ile birlikte antihipertansif etkide artış görülebilir."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antihipertansifler, diüretikler, vazodilatörler: Kan basıncında aşırı düşme riski ile birlikte antihipertansif etkide artış görülebilir."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Verapamil ve metforminin birlikte uygulanması, metforminin etkinliğini azaltabilir."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Etanol yıkımında gecikme ve etanol plazma seviyesinde artışla birlikte alkolün etkisinde de artış görülebilir."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İntravenöz verapamil ile antiadrenerjik etkin maddelerin eşzamanlı uygulanması kan basıncında aşırı düşme meydana gelmesine neden olabilir."
+  }
+ }
+}

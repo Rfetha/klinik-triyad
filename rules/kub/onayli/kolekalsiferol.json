@@ -1,0 +1,321 @@
+{
+ "active_ingredient": "kolekalsiferol",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "D vitamini eksikliği"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "D vitamini",
+  "kalsiyum"
+ ],
+ "interactions": [
+  {
+   "partner": "kardiyak glikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "tiyazid diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "D vitamini içeren başka ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "kalsiyum",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "CYP450 metabolik enzimlerinin indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "barbitüratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "primidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "glukokortikoidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "izoniazid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "yağ malabsorbsiyonuna yol açan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "orlistat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "laksatifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "parafin yağı",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "aktinomisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "imidazol türevi antifungal ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "D vitamini metabolitleri veya analogları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kalsitriol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "magnezyum içeren ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "antasitler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "alüminyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif ve orta böbrek yetmezliği olan olgularda doz ayarlaması gerekmemektedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ağır böbrek yetmezliği olan hastalarda kontrendikedir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif ve orta böbrek yetmezliği olan olgularda doz ayarlaması gerekmemektedir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "D3 TOTAL; D vitamini eksikliği tedavisinde, idamesinde ve profilaksisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "D vitamini içeren ilaçların gebelikte rutin kullanımı önerilmemekle birlikte, gerektiğinde hekim kontrolünde kullanılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "D3 TOTAL, D vitaminine ya da bileşimindeki herhangi bir maddeye karşı aşırı duyarlılığı olan hastalarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "hastalarda ve kalsiyum hipersensivitesinde de kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "D3 TOTAL, kardiyak glikozitler veya tiyazid diüretikleri ile birlikte tedavi gören hastalarda dikkatli kullanılmalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "D3 TOTAL, kardiyak glikozitler veya tiyazid diüretikleri ile birlikte tedavi gören hastalarda dikkatli kullanılmalıdır"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "D vitamini içeren başka ilaçların reçete edilmiş olması durumunda, D3 TOTAL’deki D vitamini dikkate alınmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "İlave D vitamini veya kalsiyum verme işlemi sadece hekim gözetiminde gerçekleştirilmelidir. Bu tür durumlarda serumdaki ve idrardaki kalsiyum seviyesi izlenmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Rifampisin, karbamazepin, fenitoin, barbitüratlar (örneğin, fenobarbital, primidon) ve glukokortikoidler gibi CYP450 metabolik enzimlerinin indükleyicileri, artan inaktivasyon nedeniyle D vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "İzoniazid, D vitamininin metabolik aktivasyonunun inhibisyonu nedeniyle D3 vitamininin etkinliğini azaltabilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Kolestiramin ve orlistat gibi yağ malabsorbsiyonuna yol açan ilaçlarveya parafin yağı gibi laksatifler ile eş zamanlı tedavi, D vitamininin gastrointestinal emilimini azaltabilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Kolestiramin ve orlistat gibi yağ malabsorbsiyonuna yol açan ilaçlarveya parafin yağı gibi laksatifler ile eş zamanlı tedavi, D vitamininin gastrointestinal emilimini azaltabilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Kolestiramin ve orlistat gibi yağ malabsorbsiyonuna yol açan ilaçlarveya parafin yağı gibi laksatifler ile eş zamanlı tedavi, D vitamininin gastrointestinal emilimini azaltabilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Kolestiramin ve orlistat gibi yağ malabsorbsiyonuna yol açan ilaçlarveya parafin yağı gibi laksatifler ile eş zamanlı tedavi, D vitamininin gastrointestinal emilimini azaltabilir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Kolestiramin ve orlistat gibi yağ malabsorbsiyonuna yol açan ilaçlarveya parafin yağı gibi laksatifler ile eş zamanlı tedavi, D vitamininin gastrointestinal emilimini azaltabilir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sitotoksik ajan olan aktinomisin ve imidazol türevi antifungal ajanlar, 25- OH D’nin böbrek enzimi olan 25-hidroksivitamin D-1-hidroksilaz tarafından 1,25-dihidroksivitamin D’ye dönüşümünü engelleyerek D vitamini aktivitesini etkiler."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sitotoksik ajan olan aktinomisin ve imidazol türevi antifungal ajanlar, 25- OH D’nin böbrek enzimi olan 25-hidroksivitamin D-1-hidroksilaz tarafından 1,25-dihidroksivitamin D’ye dönüşümünü engelleyerek D vitamini aktivitesini etkiler."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "D vitamini metabolitleri veya analogları (örn. kalsitriol): D3 TOTAL ile kombinasyonu"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "D vitamini metabolitleri veya analogları (örn. kalsitriol): D3 TOTAL ile kombinasyonu"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Magnezyum içeren ilaçlar (örn. antasitler) tedavi sırasında kullanılmamalıdır, çünkü bu hipermagnezemiye yol açabilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Magnezyum içeren ilaçlar (örn. antasitler) tedavi sırasında kullanılmamalıdır, çünkü bu hipermagnezemiye yol açabilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "D3 vitamini alüminyumun bağırsak emilimini artırabilir."
+  }
+ }
+}

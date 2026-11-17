@@ -1,0 +1,204 @@
+{
+ "active_ingredient": "amoksisilin",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 500
+  },
+  {
+   "lower": 10,
+   "upper": 31,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 31,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 6000,
+ "indication": [
+  "Akut bakteriyel sinüzit",
+  "Akut otitis media",
+  "Akut streptokokal tonsillit ve farenjit",
+  "Kronik bronşitin akut alevlenmesi",
+  "Toplum kökenli pnömoni",
+  "Akut sistit",
+  "Gebelikte asemptomatik bakteriüri",
+  "Akut piyelonefrit",
+  "Tifoid ve paratifoid ateş",
+  "Selülite ilerleyen dental apseler",
+  "Protez eklem enfeksiyonları",
+  "Peptik ülserde Helicobacter pylori eradikasyonu",
+  "Lyme hastalığı",
+  "Endokardit profilaksisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "amoksisilin",
+  "penisilin",
+  "beta-laktam ajan",
+  "sefalosporin",
+  "karbapenem",
+  "monobaktam"
+ ],
+ "interactions": [
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "allopurinol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "tetrasiklinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "bakteriyostatik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "asenokumarol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "varfarin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "GFR (mL/dk) Yetişkinler ve çocuklar ≥40 kg Çocuklar <40 kg# 30’dan büyük Ayarlama gerekmemektedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "10’dan az Maksimum 500 mg/gün"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "10 ila 30 Günde iki kez maksimum 500 mg"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "GFR (mL/dk) Yetişkinler ve çocuklar ≥40 kg Çocuklar <40 kg# 30’dan büyük Ayarlama gerekmemektedir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "LARGOPEN 500 mg kapsül, yetişkinler ve çocuklardaki aşağıdaki enfeksiyonların tedavisinde endikedir: •Akut bakteriyel sinüzit •Akut otitis media •Akut streptokokal tonsillit ve farenjit •Kronik bronşitin akut alevlenmesi •Toplum kökenli pnömoni •Akut sistit •Gebelikte asemptomatik bakteriüri •Akut piyelonefrit •Tifoid ve paratifoid ateş •Selülite ilerleyen dental apseler •Protez eklem enfeksiyonları •Peptik ülserde Helicobacter pylori eradikasyonu •Lyme hastalığı •Endokardit profilaksisi"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "Amoksisilin, potansiyel yararların tedavi ile ilişkili potansiyel risklere üstün geldiği durumda gebelikte kullanılabilir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "LARGOPEN, amoksisiline, içerdiği yardımcı maddelerden herhangi birine ve penisiline aşırı duyarlılığı (hipersensitivite) olanlarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "LARGOPEN, amoksisiline, içerdiği yardımcı maddelerden herhangi birine ve penisiline aşırı duyarlılığı (hipersensitivite) olanlarda kontrendikedir."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "LARGOPEN, amoksisiline, içerdiği yardımcı maddelerden herhangi birine ve penisiline aşırı duyarlılığı (hipersensitivite) olanlarda kontrendikedir. Herhangi bir beta-laktam ajana karşı (ör. sefalosporin, karbapenem veya monobaktam) şiddetli ani aşırı duyarlılık reaksiyonu (ör. anafilaksi) hikayesi."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "LARGOPEN, amoksisiline, içerdiği yardımcı maddelerden herhangi birine ve penisiline aşırı duyarlılığı (hipersensitivite) olanlarda kontrendikedir. Herhangi bir beta-laktam ajana karşı (ör. sefalosporin, karbapenem veya monobaktam) şiddetli ani aşırı duyarlılık reaksiyonu (ör. anafilaksi) hikayesi."
+  },
+  "hypersensitivity[4]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "LARGOPEN, amoksisiline, içerdiği yardımcı maddelerden herhangi birine ve penisiline aşırı duyarlılığı (hipersensitivite) olanlarda kontrendikedir. Herhangi bir beta-laktam ajana karşı (ör. sefalosporin, karbapenem veya monobaktam) şiddetli ani aşırı duyarlılık reaksiyonu (ör. anafilaksi) hikayesi."
+  },
+  "hypersensitivity[5]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "LARGOPEN, amoksisiline, içerdiği yardımcı maddelerden herhangi birine ve penisiline aşırı duyarlılığı (hipersensitivite) olanlarda kontrendikedir. Herhangi bir beta-laktam ajana karşı (ör. sefalosporin, karbapenem veya monobaktam) şiddetli ani aşırı duyarlılık reaksiyonu (ör. anafilaksi) hikayesi."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Penisilinler metotreksatın atılımını azaltabilir, bu durum toksisite potansiyelinde bir artışa neden olabilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Probenesid ile birlikte kullanım önerilmemektedir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Amoksisilin tedavisi sırasında allopurinol kullanılması alerjik deri reaksiyonlarının görülme olasılığını arttırabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Tetrasiklinler ve diğer bakteriyostatik ilaçlar amoksisilinin bakterisidal etkileri ile etkileşebilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Tetrasiklinler ve diğer bakteriyostatik ilaçlar amoksisilinin bakterisidal etkileri ile etkileşebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bununla beraber, literatürde, asenokumarol ya da varfarin almakta olan ve amoksisilin reçete edilen hastalarda uluslararası normalize edilmiş oranda yükselme vakaları bulunmaktadır. Eğer bu ilaçların birlikte uygulanması gerekli ise amoksisilinin tedaviye eklenmesi veya çıkarılması sırasında protrombin zamanı ya da uluslararası normalize edilmiş oran dikkatle izlenmelidir. Ayrıca, oral antikoagülan dozunun ayarlanması gerekebilir"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bununla beraber, literatürde, asenokumarol ya da varfarin almakta olan ve amoksisilin reçete edilen hastalarda uluslararası normalize edilmiş oranda yükselme vakaları bulunmaktadır. Eğer bu ilaçların birlikte uygulanması gerekli ise amoksisilinin tedaviye eklenmesi veya çıkarılması sırasında protrombin zamanı ya da uluslararası normalize edilmiş oran dikkatle izlenmelidir. Ayrıca, oral antikoagülan dozunun ayarlanması gerekebilir"
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "İstenen antikoagülasyon seviyesini korumak için oral antikoagülanların dozunda ayarlamalar gerekli olabilir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Geç evre (sistemik tutulum): 10 ila 30 gün boyunca, maksimum 6.000 mg/gün’e kadar"
+  }
+ }
+}

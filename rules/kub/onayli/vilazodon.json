@@ -1,0 +1,389 @@
+{
+ "active_ingredient": "vilazodon",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 40,
+ "indication": [
+  "yetişkinlerde majör depresif atak belirtilerinin semptomatik olarak iyileştirilmesi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "vilazodon"
+ ],
+ "interactions": [
+  {
+   "partner": "monoamin oksidaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "linezolid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metilen mavisi",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "serotonerjik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "buspiron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "triptofan",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "fentanil",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "dopamin antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "serotonin öncülleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "antiplatelet ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "NSAİİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "orta derecede güçlü CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "güçlü CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "rifampin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "digoksin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Santral Sinir Sistemi (SSS) üzerine etkili ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "SSRI'lar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "SNRI'ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "amfetaminler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  }
+ ],
+ "source": "KÜB §4.5, s.8",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif, orta veya şiddetli böbrek yetmezliği olan hastalarda doz ayarlaması önerilmez"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif, orta veya şiddetli böbrek yetmezliği olan hastalarda doz ayarlaması önerilmez"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "ZİLADONE için önerilen doz günde bir kez öğün ile birlikte 20-40 mg'dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ZİLADONE yetişkinlerde majör depresif atak belirtilerinin semptomatik olarak iyileştirilmesi için endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 13,
+   "quote": "ZİLADONE gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Vilazodona ya da ilacın içeriğindeki yardımcı maddelere karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Vilazodon, linezolid veya intravenöz metilen mavisi gibi MAOI'ler de dahil olmak üzere MAOI'leri alan hastalarda kontrendikedir"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Vilazodon, linezolid veya intravenöz metilen mavisi gibi MAOI'ler de dahil olmak üzere MAOI'leri alan hastalarda kontrendikedir"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Vilazodon, linezolid veya intravenöz metilen mavisi gibi MAOI'ler de dahil olmak üzere MAOI'leri alan hastalarda kontrendikedir"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Vilazodon serotonerjik nörotransmitter sistemleri etkileyebilecek diğer ilaçlarla (örn. MAOI, SSRI'lar, SNRI'ler, triptan, buspirone, tramadol ve triptofan ürünleri vb.) birlikte kullanıldığında dikkatli olunması önerilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Vilazodon serotonerjik nörotransmitter sistemleri etkileyebilecek diğer ilaçlarla (örn. MAOI, SSRI'lar, SNRI'ler, triptan, buspirone, tramadol ve triptofan ürünleri vb.) birlikte kullanıldığında dikkatli olunması önerilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Vilazodon serotonerjik nörotransmitter sistemleri etkileyebilecek diğer ilaçlarla (örn. MAOI, SSRI'lar, SNRI'ler, triptan, buspirone, tramadol ve triptofan ürünleri vb.) birlikte kullanıldığında dikkatli olunması önerilir."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Vilazodonun serotonin öncülleriyle (triptofan gibi) birlikte kullanılması tavsiye edilmez"
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "özellikle serotonerjik ilaçlar (triptanlar, trisiklik antidepresanlar, fentanil, lityum, tramadol, triptofan, buspiron, amfetaminler ve St. John's Wort dahil) ile, serotonin metabolizmasını zayıflatan ilaçlar (MAO inhibitörleri dahil) ile veya antipsikotiklerle ya da diğer dopamin antagonistleriyle beraber kullanıldığında serotonin sendromu veya NMS riski artar."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "özellikle serotonerjik ilaçlar (triptanlar, trisiklik antidepresanlar, fentanil, lityum, tramadol, triptofan, buspiron, amfetaminler ve St. John's Wort dahil) ile, serotonin metabolizmasını zayıflatan ilaçlar (MAO inhibitörleri dahil) ile veya antipsikotiklerle ya da diğer dopamin antagonistleriyle beraber kullanıldığında serotonin sendromu veya NMS riski artar."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "özellikle serotonerjik ilaçlar (triptanlar, trisiklik antidepresanlar, fentanil, lityum, tramadol, triptofan, buspiron, amfetaminler ve St. John's Wort dahil) ile, serotonin metabolizmasını zayıflatan ilaçlar (MAO inhibitörleri dahil) ile veya antipsikotiklerle ya da diğer dopamin antagonistleriyle beraber kullanıldığında serotonin sendromu veya NMS riski artar."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "özellikle serotonerjik ilaçlar (triptanlar, trisiklik antidepresanlar, fentanil, lityum, tramadol, triptofan, buspiron, amfetaminler ve St. John's Wort dahil) ile, serotonin metabolizmasını zayıflatan ilaçlar (MAO inhibitörleri dahil) ile veya antipsikotiklerle ya da diğer dopamin antagonistleriyle beraber kullanıldığında serotonin sendromu veya NMS riski artar."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Vilazodon ile 5-hidroksitriptamin reseptör agonisti (triptan) birlikte kullanılacaksa, hastanın özellikle tedavinin başlangıcında ve doz artışları sırasında dikkatle takip edilmesi önerilir"
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Vilazodonun serotonin öncülleriyle (triptofan gibi) birlikte kullanılması tavsiye edilmez"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bir antiplatelet ajanının veya antikoagulanın Vilazodon ile birlikte kullanılması, kanama riskini artırabilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bir antiplatelet ajanının veya antikoagulanın Vilazodon ile birlikte kullanılması, kanama riskini artırabilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Varfarin kullanan hastalar, Vilazodon başlatıldığında veya kesildiğinde dikkatle izlenmelidir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Hemostazı Etkileyen İlaçlar (örneğin, NSAİİ’ler, Aspirin ve Varfarin) Trombositlerden serotonin salınımı hemostazda önemli rol oynar. Vaka kontrollü ve kohort tasarımlı epidemiyolojik çalışmalar, serotonin geri alımına müdahale eden psikotrop ilaçların kullanımı ile üst gastrointestinal kanama oluşumu arasında bir ilişki olduğunu göstermiştir. Bu çalışmalar aynı zamanda bir NSAİİ veya aspirin kullanımının bu kanama riskini artırabileceğini göstermiştir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bu çalışmalar aynı zamanda bir NSAİİ veya aspirin kullanımının bu kanama riskini artırabileceğini göstermiştir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü bir CYP3A4 inhibitörü ile birlikte uygulandığında, Vilazodon dozu 20 mg'a düşürülmelidir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Vilazodon ve güçlü CYP3A4 inhibitörlerinin (örneğin ketokonazol), birlikte kullanılması vilazodon plazma konsantrasyonlarını yaklaşık %50 arttırabilir (bkz. Şekil 1). Güçlü bir CYP3A4 inhibitörü ile birlikte uygulandığında, Vilazodon dozu 20 mg'a düşürülmelidir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Orta derecede güçlü CYP3A4 inhibitörleri (örn., Eritromisin) birlikte alındığında, Vilazodon dozu, tolere edilemeyen yan etkiler gelişen hastalarda 20 mg'a düşürülmelidir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Orta derecede güçlü CYP3A4 inhibitörleri (örn., Eritromisin) birlikte alındığında, Vilazodon dozu, tolere edilemeyen yan etkiler gelişen hastalarda 20 mg'a düşürülmelidir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Klinik cevaba dayanarak, 14 günden uzun süredir güçlü CYP3A4 indükleyicileri alan hastalarda 1 ila 2 hafta boyunca Vilazodon dozajının arttırılması düşünülebilir"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Güçlü CYP3A4 İndüktörler (örneğin, karbamazepin, fenitoin, rifampin) Vilazodon ve güçlü CYP3A4 indükleyicilerin birlikte kullanımı, sadece Vilazodon kullanımına kıyasla vilazodon maruziyetini azaltmıştır."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Güçlü CYP3A4 İndüktörler (örneğin, karbamazepin, fenitoin, rifampin) Vilazodon ve güçlü CYP3A4 indükleyicilerin birlikte kullanımı, sadece Vilazodon kullanımına kıyasla vilazodon maruziyetini azaltmıştır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Güçlü CYP3A4 İndüktörler (örneğin, karbamazepin, fenitoin, rifampin) Vilazodon ve güçlü CYP3A4 indükleyicilerin birlikte kullanımı, sadece Vilazodon kullanımına kıyasla vilazodon maruziyetini azaltmıştır."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İzlemeye devam edin ve gerekirse digoksin dozunu azaltın."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Santral Sinir Sistemi (SSS) üzerine etkili ilaçlar Vilazodonun diğer SSS’nde etkili ilaçlarla kombine kullanımının oluşturacağı riskler sistematik olarak değerlendirilmemiştir. Sonuç olarak, Vilazodon diğer SSS’nde etkili ilaçlarla birlikte kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Vilazodon serotonerjik nörotransmitter sistemleri etkileyebilecek diğer ilaçlarla (örn. MAOI, SSRI'lar, SNRI'ler, triptan, buspirone, tramadol ve triptofan ürünleri vb.) birlikte kullanıldığında dikkatli olunması önerilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Vilazodon serotonerjik nörotransmitter sistemleri etkileyebilecek diğer ilaçlarla (örn. MAOI, SSRI'lar, SNRI'ler, triptan, buspirone, tramadol ve triptofan ürünleri vb.) birlikte kullanıldığında dikkatli olunması önerilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Vilazodon ve diğer serotonerjik ilaçlar (diğer SSRI'lar, SNRI'ler, triptanlar, trisiklik antidepresanlar, opioidler, lityum, buspiron, amfetaminler, triptofan ve St. John's Wort) dahil olmak üzere serotonerjik ilaçların birlikte kullanılması serotonin sendromu riskini artırır. Hastaları, özellikle Vilazodon başlangıcında, serotonin sendromunun belirti ve semptomları açısından izleyin."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Vilazodon ve diğer serotonerjik ilaçlar (diğer SSRI'lar, SNRI'ler, triptanlar, trisiklik antidepresanlar, opioidler, lityum, buspiron, amfetaminler, triptofan ve St. John's Wort) dahil olmak üzere serotonerjik ilaçların birlikte kullanılması serotonin sendromu riskini artırır. Hastaları, özellikle Vilazodon başlangıcında, serotonin sendromunun belirti ve semptomları açısından izleyin."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Vilazodon ve diğer serotonerjik ilaçlar (diğer SSRI'lar, SNRI'ler, triptanlar, trisiklik antidepresanlar, opioidler, lityum, buspiron, amfetaminler, triptofan ve St. John's Wort) dahil olmak üzere serotonerjik ilaçların birlikte kullanılması serotonin sendromu riskini artırır. Hastaları, özellikle Vilazodon başlangıcında, serotonin sendromunun belirti ve semptomları açısından izleyin."
+  }
+ }
+}

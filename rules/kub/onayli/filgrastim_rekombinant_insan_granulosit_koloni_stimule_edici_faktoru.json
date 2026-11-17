@@ -1,0 +1,109 @@
+{
+ "active_ingredient": "FILGRASTIM REKOMBINANT INSAN GRANULOSIT KOLONI STIMULE EDICI FAKTORU",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "kronik miyeloid lösemi ve miyelodisplastik sendromlar dışındaki malign hastalık nedeniyle sitotoksik kemoterapi gören hastalarda febril nötropeni oluşma sıklığının ve nötropeni süresinin azaltılması",
+  "miyeloablatif tedaviden sonra kemik iliği nakli uygulanan uzun süreli ciddi nötropeni riskinin artmış olduğu düşünülen hastalarda nötropeni süresinin ve klinik komplikasyonlarının azaltılması",
+  "Periferik kan progenitör hücre (PKPH) mobilizasyonu",
+  "Ciddi kronik nötropeni",
+  "İlerlemiş HIV enfeksiyonu olan hastalarda kalıcı nötropeninin tedavisi",
+  "Akut miyeloid lösemi (AML): indüksiyon veya konsolidasyon kemoterapisi gören hastalarda nötropeni süresinin ve ilgili klinik sekelin azaltılması"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "filgrastim"
+ ],
+ "interactions": [
+  {
+   "partner": "sitotoksik kemoterapi",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "5-floro-urasil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ciddi trombositopeniye neden oldukları bilinen ve tek başına veya kombine edilerek kullanılan kemoterapötik maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "miyelosupresif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  }
+ ],
+ "source": "KÜB §4.5, s.12",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "LEUKOPLUS®, kronik miyeloid lösemi ve miyelodisplastik sendromlar dışındaki malign hastalık nedeniyle sitotoksik kemoterapi gören hastalarda febril nötropeni oluşma sıklığının ve nötropeni süresinin azaltılmasında"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "Gebelikte ancak LEUKOPLUS® ile beklenen terapötik yarar fetusun karşılaşabileceği riski mazur gösterebildiği takdirde kullanılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "E. coli kaynaklı proteinlere, filgrastim veya ilacın içerdiği diğer yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda LEUKOPLUS® kullanımı kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "LEUKOPLUS®'ın, sitotoksik kemoterapiden 24 saat öncesi ile 24 saat sonrası arasındaki sürede kullanılmaması tavsiye edilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Filgrastim ile 5-floro-urasilin birlikte uygulandığı az sayıdaki hastanın ön bulgularına göre nötropeninin ağırlığı artabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Lityumun nötrofil salınımını artırması nedeniyle, LEUKOPLUS®'ın etkisini potansiyalize etme olasılığı vardır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Ciddi trombositopeniye neden oldukları bilinen ve tek başına veya kombine edilerek kullanılan kemoterapötik maddeler verilirken çok dikkatli olunmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Tek başına LEUKOPLUS® ile tedavi, miyelosupresif ilaçlara bağlı trombositopeni ve anemiyi düzeltmez. LEUKOPLUS® tedavisi ile birlikte, bu ilaçların daha yüksek dozlarda veya daha çok sayıda alınması olasılığı sonucunda, hastada trombositopeni ve anemi gelişme riski daha yüksek olabilir."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Böbrek ya da karaciğer fonksiyonları ağır derecede bozulmuş hastalarda yürütülen filgrastim çalışmalarında, bu ajanın normal bireylerdekine benzer bir farmakokinetik ve farmakodinamik profil gösterdiği ortaya konulmuştur. Bu durumlarda doz ayarlaması gerekli değildir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Böbrek ya da karaciğer fonksiyonları ağır derecede bozulmuş hastalarda yürütülen filgrastim çalışmalarında, bu ajanın normal bireylerdekine benzer bir farmakokinetik ve farmakodinamik profil gösterdiği ortaya konulmuştur. Bu durumlarda doz ayarlaması gerekli değildir."
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "active_ingredient": "feksofenadin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 180,
+ "indication": [
+  "Erişkinler ile 12 yaş ve üzerindeki adolesanlarda, kronik idiyopatik ürtikerin ciltte kaşıntı ve kızarıklık gibi semptomların giderilmesi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "apalutamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  },
+  {
+   "partner": "alüminyum ve magnezyum hidroksit içeren antasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "lokal etkili gastrointestinal ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "antasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.5, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Erişkinler ile 12 yaş ve üzerindeki adolesanlarda, kronik idiyopatik ürtikerin ciltte kaşıntı ve kızarıklık gibi semptomların giderilmesinde endikedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Erişkinler ile 12 yaş ve üzerindeki adolesanlar için önerilen feksofenadin hidroklorür dozu günde tek doz 180 mg’dır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 3,
+   "quote": "Bu nedenle, FEXOFEN kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "apalutamid (zayıf bir P-gp indükleyicisi) ile tek bir oral doz 30 mg feksofenadin birlikte uygulanmasının, feksofenadin EAA'sında %30'luk bir düşüşe yol açtığını göstermiştir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Alüminyum ve magnezyum hidroksit tuzları içeren bir antasidin, feksofenadin hidroklorürden 15 dakika önce uygulanması, büyük olasılıkla gastrointestinal sistemde bağlanmaya bağlı olarak, biyoyararlanımda bir azalmaya ve dolayısıyla feksofenadinin gastrointestinal emilimini azaltmaya neden olur. Bu nedenle, feksofenadin hidroklorür uygulanması ile lokal etkili gastrointestinal ajanların antasitlerin uygulanması arasında 2 saatlik süre bırakılması önerilmektedir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu nedenle, feksofenadin hidroklorür uygulanması ile lokal etkili gastrointestinal ajanların antasitlerin uygulanması arasında 2 saatlik süre bırakılması önerilmektedir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu nedenle, feksofenadin hidroklorür uygulanması ile lokal etkili gastrointestinal ajanların antasitlerin uygulanması arasında 2 saatlik süre bırakılması önerilmektedir."
+  }
+ }
+}

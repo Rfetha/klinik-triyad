@@ -1,0 +1,859 @@
+{
+ "active_ingredient": "klaritromisin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 60,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "üst solunum yolu enfeksiyonları",
+  "alt solunum yolu enfeksiyonları",
+  "hafif ve orta şiddette cilt ve yumuşak doku enfeksiyonları",
+  "yaygın Mycobacterium avium kompleksi enfeksiyonu profilaksisi",
+  "H. pylori eradikasyonu"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "makrolid antibiyotikler"
+ ],
+ "interactions": [
+  {
+   "partner": "astemizol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "domperidon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ivabradin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "terfenadin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ergot alkaloidleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ergotamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "dihidroergotamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "oral midazolam",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "lomitapid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "tikagrelor",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ranolazin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "CYP3A4 ile büyük ölçüde metabolize olan HMG-CoA redüktaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "lovastatin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "kolşisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "triazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "midazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "triazolobenzodiazepinler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "hidroksiklorokin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "klorokin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "sitokrom CYP3A4 enzimini indükleyen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "statinler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "oral hipoglisemik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "sülfonilüreler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "insülin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "doğrudan etkili oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "dabigatran",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "rivaroksaban",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "edoksaban",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "apiksaban",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "efavirenz",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "nevirapin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "rifabutin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "rifapentin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "etravirin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "CYP3A tarafından öncelikli olarak metabolize edilen ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "alprazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "silostazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "disopiramid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "ibrutinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "metadon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "metilprednizolon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "omeprazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "varfarin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "atipik antipsikotikler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "ketiapin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "kinidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "sildenafil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "sirolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "vinblastin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "teofilin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "valproat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "nateglinid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "repaglinid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "tadalafil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "vardenafil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tolterodin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kalsiyum kanal blokörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "amlodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "sitokrom P450 metabolizma sisteminin kuvvetli uyaranları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek yetmezliği: Kreatinin klirensi 30 mL/dk'nın altında olan böbrek yetmezliği hastalarında, klaritromisin dozu yarı yarıya azaltılmalıdır; yani günde bir kez 250 mg veya daha şiddetli enfeksiyonlarda günde iki kez 250 mg şeklinde uygulanmalıdır."
+  },
+  "bands[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Ayrıca orta ve şiddetli böbrek yetmezliği olan hastalarda da dikkatli olunmalıdır (Bkz. Bölüm 4.2)."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek yetmezliği: Kreatinin klirensi 30 mL/dk'nın altında olan böbrek yetmezliği hastalarında, klaritromisin dozu yarı yarıya azaltılmalıdır;"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "KLAMER Film Kaplı Tablet, yetişkinlerde ve 12 yaşından büyük çocuklarda, duyarlı mikroorganizmaların yol açtığı enfeksiyonların tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 14,
+   "quote": "Bu nedenle, KLAMER film kaplı tabletin dikkatli biçimde yarar risk değerlendirmesi yapılmadan kullanılması önerilmez (Bkz. Bölüm 5.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "KLAMER Film Kaplı Tablet, makrolid antibiyotiklere ya da içindeki herhangi bir maddeye karşı bilinen aşırı duyarlığı olan hastalarda kontrendikedir (Bkz. Bölüm 6.1)."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin astemizol, sisaprid, domperidon, pimozid, ivabradin ve terfenadin ile beraber kullanılması torsades de pointes, ventriküler taşikardi, ventriküler fibrilasyon dahil kardiyak aritmiler ve QT uzamasına yol açabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin astemizol, sisaprid, domperidon, pimozid, ivabradin ve terfenadin ile beraber kullanılması torsades de pointes, ventriküler taşikardi, ventriküler fibrilasyon dahil kardiyak aritmiler ve QT uzamasına yol açabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin astemizol, sisaprid, domperidon, pimozid, ivabradin ve terfenadin ile beraber kullanılması torsades de pointes, ventriküler taşikardi, ventriküler fibrilasyon dahil kardiyak aritmiler ve QT uzamasına yol açabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin astemizol, sisaprid, domperidon, pimozid, ivabradin ve terfenadin ile beraber kullanılması torsades de pointes, ventriküler taşikardi, ventriküler fibrilasyon dahil kardiyak aritmiler ve QT uzamasına yol açabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin astemizol, sisaprid, domperidon, pimozid, ivabradin ve terfenadin ile beraber kullanılması torsades de pointes, ventriküler taşikardi, ventriküler fibrilasyon dahil kardiyak aritmiler ve QT uzamasına yol açabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin astemizol, sisaprid, domperidon, pimozid, ivabradin ve terfenadin ile beraber kullanılması torsades de pointes, ventriküler taşikardi, ventriküler fibrilasyon dahil kardiyak aritmiler ve QT uzamasına yol açabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin ergot alkaloidleri (örn. ergotamin ve dihidroergotamin) ile beraber kullanılması ergot toksisitesine neden olabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin ergot alkaloidleri (örn. ergotamin ve dihidroergotamin) ile beraber kullanılması ergot toksisitesine neden olabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[8]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin ergot alkaloidleri (örn. ergotamin ve dihidroergotamin) ile beraber kullanılması ergot toksisitesine neden olabileceğinden kontrendikedir (Bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[9]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin oral midazolam ile eş zamanlı kullanımı kontrendikedir (Bkz. Bölüm 4.5)."
+  },
+  "interactions[10]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin lomitapid ile eşzamanlı kullanımı kontrendikedir (Bkz. Bölüm 4.5)."
+  },
+  "interactions[11]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin tikagrelor ivabradin ya da ranolazin ile birlikte kullanılması kontrendikedir."
+  },
+  "interactions[12]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Klaritromisinin tikagrelor ivabradin ya da ranolazin ile birlikte kullanılması kontrendikedir."
+  },
+  "interactions[13]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Klaritromisin, rabdomiyolizi de içeren miyopati artışı riski sebebiyle, CYP3A4 ile büyük ölçüde metabolize olan HMG-CoA redüktaz inhibitörleri (statinler; lovastatin veya simvastatin) ile eş zamanlı olarak kullanılmamalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[14]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Klaritromisin, rabdomiyolizi de içeren miyopati artışı riski sebebiyle, CYP3A4 ile büyük ölçüde metabolize olan HMG-CoA redüktaz inhibitörleri (statinler; lovastatin veya simvastatin) ile eş zamanlı olarak kullanılmamalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[15]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Klaritromisin, rabdomiyolizi de içeren miyopati artışı riski sebebiyle, CYP3A4 ile büyük ölçüde metabolize olan HMG-CoA redüktaz inhibitörleri (statinler; lovastatin veya simvastatin) ile eş zamanlı olarak kullanılmamalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[16]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Diğer güçlü CYP3A4 inhibitörleri ile olduğu gibi, kolşisin kullanan hastalarda kullanılmamalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[19]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Klaritromisin ile triazolam ve intravenöz ya da oromukozal midazolam gibi triazolobenzodiazepinlerin, birlikte kullanımında dikkatli olunması önerilir (Bkz. Bölüm 4.5)."
+  },
+  "interactions[20]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Kardiyovasküler olay ve kardiyovasküler mortalite riskinde artış potansiyeli nedeniyle hidroksiklorokin veya klorokin alan bir hastaya klaritromisin reçetelemeden önce faydalar ve riskler dengesi dikkatle değerlendirilmelidir (Bkz. Bölüm 4.5)."
+  },
+  "interactions[21]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Kardiyovasküler olay ve kardiyovasküler mortalite riskinde artış potansiyeli nedeniyle hidroksiklorokin veya klorokin alan bir hastaya klaritromisin reçetelemeden önce faydalar ve riskler dengesi dikkatle değerlendirilmelidir (Bkz. Bölüm 4.5)."
+  },
+  "interactions[22]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisin, sitokrom CYP3A4 enzimini indükleyen ilaçlarla birlikte kullanıldığında dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[23]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisin diğer statinlerle birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[24]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisinin ve oral hipoglisemik ajanların (sülfonilüreler gibi) ve/veya insülinin eşzamanlı kullanımı belirgin hipoglisemiye neden olabilir."
+  },
+  "interactions[25]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisinin ve oral hipoglisemik ajanların (sülfonilüreler gibi) ve/veya insülinin eşzamanlı kullanımı belirgin hipoglisemiye neden olabilir."
+  },
+  "interactions[26]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisinin ve oral hipoglisemik ajanların (sülfonilüreler gibi) ve/veya insülinin eşzamanlı kullanımı belirgin hipoglisemiye neden olabilir."
+  },
+  "interactions[27]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisin, dabigatran, rivaroksaban, edoksaban ve apiksaban gibi doğrudan etkili oral"
+  },
+  "interactions[28]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisin, dabigatran, rivaroksaban, edoksaban ve apiksaban gibi doğrudan etkili oral"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[30]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Klaritromisin, dabigatran, rivaroksaban, edoksaban ve apiksaban gibi doğrudan etkili oral"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "klaritromisin doz ayarlaması veya alternatif tedaviye geçiş gerekli olabilir. Efavirenz, nevirapin, rifampisin, rifabutin ve rifapentin:"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP3A (örn. rifampisin, fenitoin, karbamazepin, fenobarbital, St. John's Wort Bitkisi [Hypericum perforatum (sarı kantaron)]) indükleyicisi ilaçlar klaritromisin metabolizmasını artırabilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP3A (örn. rifampisin, fenitoin, karbamazepin, fenobarbital, St. John's Wort Bitkisi [Hypericum perforatum (sarı kantaron)]) indükleyicisi ilaçlar klaritromisin metabolizmasını artırabilir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "klaritromisin doz ayarlaması veya alternatif tedaviye geçiş gerekli olabilir. Efavirenz, nevirapin, rifampisin, rifabutin ve rifapentin:"
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "klaritromisin doz ayarlaması veya alternatif tedaviye geçiş gerekli olabilir. Efavirenz, nevirapin, rifampisin, rifabutin ve rifapentin:"
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "klaritromisin doz ayarlaması veya alternatif tedaviye geçiş gerekli olabilir. Efavirenz, nevirapin, rifampisin, rifabutin ve rifapentin:"
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "klaritromisin doz ayarlaması veya alternatif tedaviye geçiş gerekli olabilir. Efavirenz, nevirapin, rifampisin, rifabutin ve rifapentin:"
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Klaritromisin maruziyeti etravirin ile azalmıştır; bununla birlikte aktif metabolit 14-OH klaritromisin konsantrasyonu artmıştır."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bununla birlikte, böbrek bozukluğu olan hastalarda şu doz ayarı yapılmalıdır: CLCR 30 - 60 mL/dak. olan hastalarda klaritromisin dozu %50 azaltılmalıdır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Renal işlevleri azalmış hastalarda farmakolojik bir artırıcı olarak ritonavir, atazanavir ve sakinavir gibi diğer HIV proteaz inhibitörleri ile birlikte kullanıldığında benzer doz ayarlamaları düşünülmelidir (Bkz. Bölüm Çift-yönlü İlaç Etkileşimleri)."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Renal işlevleri azalmış hastalarda farmakolojik bir artırıcı olarak ritonavir, atazanavir ve sakinavir gibi diğer HIV proteaz inhibitörleri ile birlikte kullanıldığında benzer doz ayarlamaları düşünülmelidir (Bkz. Bölüm Çift-yönlü İlaç Etkileşimleri)."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Renal işlevleri azalmış hastalarda farmakolojik bir artırıcı olarak ritonavir, atazanavir ve sakinavir gibi diğer HIV proteaz inhibitörleri ile birlikte kullanıldığında benzer doz ayarlamaları düşünülmelidir (Bkz. Bölüm Çift-yönlü İlaç Etkileşimleri)."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Eğer mümkünse, CYP3A tarafından öncelikli olarak metabolize edilen ilaçların serum konsantrasyonları klaritromisin alan hastalarda yakından izlenmeli ve doz ayarlaması düşünülmelidir."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Alprazolam, karbamazepin, silostazol, siklosporin, disopiramid, ibrutinib, metadon, metilprednizolon, midazolam (intravenöz), oral omeprazol, oral antikoagülanlar (örn. varfarin, rivaroksaban, apiksaban), atipik antipsikotikler (örn. ketiapin), kinidin, rifabutin, sildenafıl, sirolimus, takrolimus, triazolam ve vinblastin."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Klinik çalışmalar, teofilin ve karbamazepinin klaritromisinle birlikte uygulanması sonucunda, kanda bu ilaçların seviyelerinde orta derecede ama istatistiki olarak anlamlı (p ≤ 0.05) bir artış olduğunu göstermiştir. Dozun azaltılması gerekebilir."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Sitokrom P450 sistemi içindeki diğer izoenzimler yoluyla benzer mekanizmalarla etkileşen ilaçlar arasında fenitoin, teofilin ve valproat bulunur."
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Kortikosteroidlerde sistemik maruziyetin artması potansiyeli nedeniyle, klaritromisinin esas olarak CYP3A tarafından metabolize edilen sistemik ve inhale kortikosteroidlerle birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[66]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Nateglinid ve repaglinid gibi bazı hipoglisemik ajanlar ile eşzamanlı kullanımda CYP3A enziminin klaritromisin tarafından inhibisyonu hipoglisemiye neden olabilir."
+  },
+  "interactions[67]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Nateglinid ve repaglinid gibi bazı hipoglisemik ajanlar ile eşzamanlı kullanımda CYP3A enziminin klaritromisin tarafından inhibisyonu hipoglisemiye neden olabilir."
+  },
+  "interactions[68]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sildenafil, tadalafil ve vardenafil ile birlikte klaritromisin verildiği zaman bu ilaçların dozlarının azaltılması düşünülmelidir."
+  },
+  "interactions[69]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sildenafil, tadalafil ve vardenafil ile birlikte klaritromisin verildiği zaman bu ilaçların dozlarının azaltılması düşünülmelidir."
+  },
+  "interactions[70]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Tolterodin dozajındaki bir düşüş CYP3A inhibitörleri, örneğin CYP2D6’yı zayıf metabolize eden toplulukta klaritromisin kullanımı, varlığında gerekli olabilir."
+  },
+  "interactions[71]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Hastalar digoksin ve klaritromisini birlikte kullanırlarken serum digoksin konsantrasyonları dikkatli izlenmelidir."
+  },
+  "interactions[72]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "HIV- enfeksiyonlu yetişkinlere sürekli olarak oral klaritromisin ve zidovudin uygulanması, zidovudinin kararlı durum seviyelerinde düşüşe sebep olabilir."
+  },
+  "interactions[73]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Hipotansiyon riskinden dolayı, klaritromisin ve CYP3A4 ile metabolize olan kalsiyum kanal blokörlerinin (örn. verapamil, amlodipin, diltiazem) birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[74]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Hipotansiyon riskinden dolayı, klaritromisin ve CYP3A4 ile metabolize olan kalsiyum kanal blokörlerinin (örn. verapamil, amlodipin, diltiazem) birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[75]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Hipotansiyon riskinden dolayı, klaritromisin ve CYP3A4 ile metabolize olan kalsiyum kanal blokörlerinin (örn. verapamil, amlodipin, diltiazem) birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[76]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Hipotansiyon riskinden dolayı, klaritromisin ve CYP3A4 ile metabolize olan kalsiyum kanal blokörlerinin (örn. verapamil, amlodipin, diltiazem) birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[77]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "İtrakonazol ve klaritromisini eş zamanlı olarak alan hastalar artmış veya uzamış farmakolojik etki belirtileri açısından yakından izlenmelidir."
+  },
+  "interactions[78]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "klaritromisin doz ayarlaması veya alternatif tedaviye geçiş gerekli olabilir. Efavirenz, nevirapin, rifampisin, rifabutin ve rifapentin: Sitokrom P450 metabolizma sisteminin kuvvetli uyaranları, örneğin efavirenz, nevirapin, rifampisin, rifabutin ve rifapentin klaritromisinin metabolizmasını hızlandırabilir"
+  }
+ }
+}

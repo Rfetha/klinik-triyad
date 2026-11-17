@@ -1,0 +1,471 @@
+{
+ "active_ingredient": "kolsisin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 10,
+   "upper": 51,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 3
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "akut ve kronik gut (damla) hastalığı",
+  "ailevi Akdeniz Humması",
+  "Behçet Hastalığı sendromu",
+  "Akut veya reküren perikardit",
+  "Kardiyovasküler hastalıkların sekonder koruması"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "kolşisin"
+ ],
+ "interactions": [
+  {
+   "partner": "P-gp inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "verapamil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kinidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "indinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "makrolidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "kalsiyum kanal blokerleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "statinler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "azitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "tolbutamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fibratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenilbutazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "non-steroidal antiinflamatuar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antineoplastik",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "sitolitik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "bumetanid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "diazoksit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tiazid grubu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "etakrinik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "mekamilamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "pirazinamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "triamteren",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kemik iliği depresanları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "siyanokobalamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [
+  "§4.3 s.3 'Gebelikte kullanımı kontrendikedir'; §4.6 s.7 Ailevi Akdeniz Hummasında 'hamilelik sırasında kolşisin kullanımı potansiyel risklere karşı dikkatle değerlendirilmeli ve klinik olarak gerekliyse ilacın uygulanması düşünülmelidir', gutta 'kolşisin kullanımından kaçınılmalıdır': §4.3 (CONTRAINDICATED) esas alındı."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Ciddi renal rahatsızlıkta (kreatinin klerensi 10 mL/dak altında olanlar),"
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Ciddi renal rahatsızlıkta (kreatinin klerensi 10 mL/dak altında olanlar),"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek fonksiyon yetmezliği (kreatin klerensi 10-50 mL/dak arasında olanlarda) olan erişkinlerde doz: Profilaktik kullanım için: Günde bir defa 1 film kaplı tablet. Akut atak tedavisinde: Normal dozun yarısı (günde en fazla 3 mg)."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "COLXERİS, akut ve kronik gut (damla) hastalığı ve ailevi Akdeniz Hummasının profilaksi ve tedavisinde ve keza Behçet Hastalığı sendromunun tedavisinde kullanılır."
+  },
+  "pregnancy": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Gebelikte kullanımı kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Kolşisine ve COLXERİS’in içeriğindeki yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda,"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Normal böbrek ve/veya karaciğer fonksiyonuna sahip hastalarda bir P gp inhibitörü veya güçlü bir CYP3A4 inhibitörü ile tedavi gerekiyorsa, kolşisin dozunun azaltılması önerilir"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Normal böbrek ve/veya karaciğer fonksiyonuna sahip hastalarda bir P gp inhibitörü veya güçlü bir CYP3A4 inhibitörü ile tedavi gerekiyorsa, kolşisin dozunun azaltılması önerilir"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Normal böbrek veya karaciğer fonksiyonu olan hastalarda bir P-gp inhibitörü (örn. siklosporin, verapamil veya kinidin) veya güçlü CYP3A4 inhibitörü (örn. ritonavir, atazanavir, indinavir, klaritromisin, telitromisin, itrakonazol veya ketakonazol) ile tedavide, kolşisin dozunun ayarlanması gerekli olabilir."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Makrolidler, CYP3A4 inhibitörleri, siklosporin, HIV proteaz inhibitörleri, kalsiyum kanal blokerleri ve statinler, kolşisin ile klinik olarak anlamlı etkileşimlere neden olabilir ve bu da kolşisin kaynaklı toksisiteye yol açabilir"
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Makrolidler, CYP3A4 inhibitörleri, siklosporin, HIV proteaz inhibitörleri, kalsiyum kanal blokerleri ve statinler, kolşisin ile klinik olarak anlamlı etkileşimlere neden olabilir ve bu da kolşisin kaynaklı toksisiteye yol açabilir"
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Makrolidler, CYP3A4 inhibitörleri, siklosporin, HIV proteaz inhibitörleri, kalsiyum kanal blokerleri ve statinler, kolşisin ile klinik olarak anlamlı etkileşimlere neden olabilir ve bu da kolşisin kaynaklı toksisiteye yol açabilir"
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Makrolidler, CYP3A4 inhibitörleri, siklosporin, HIV proteaz inhibitörleri, kalsiyum kanal blokerleri ve statinler, kolşisin ile klinik olarak anlamlı etkileşimlere neden olabilir ve bu da kolşisin kaynaklı toksisiteye yol açabilir"
+  },
+  "interactions[16]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Makrolidler, CYP3A4 inhibitörleri, siklosporin, HIV proteaz inhibitörleri, kalsiyum kanal blokerleri ve statinler, kolşisin ile klinik olarak anlamlı etkileşimlere neden olabilir ve bu da kolşisin kaynaklı toksisiteye yol açabilir"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Makrolidler (klaritromisin ve eritromisin), siklosporin, ketokonazol, itrakonazol, vorikonazol, HIV proteaz inhibitörleri, verapamil ve diltiazem gibi kalsiyum kanalı antagonistlerinin eşzamanlı kullanımı sırasında, ölümcül vakalar dahil, toksisite bildirilmiştir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Makrolidler (klaritromisin ve eritromisin), siklosporin, ketokonazol, itrakonazol, vorikonazol, HIV proteaz inhibitörleri, verapamil ve diltiazem gibi kalsiyum kanalı antagonistlerinin eşzamanlı kullanımı sırasında, ölümcül vakalar dahil, toksisite bildirilmiştir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Makrolidler (klaritromisin ve eritromisin), siklosporin, ketokonazol, itrakonazol, vorikonazol, HIV proteaz inhibitörleri, verapamil ve diltiazem gibi kalsiyum kanalı antagonistlerinin eşzamanlı kullanımı sırasında, ölümcül vakalar dahil, toksisite bildirilmiştir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Azitromisinin kolşisin ile birlikte uygulanmasının, serum kolşisin düzeylerinin artmasına neden olduğu bildirilmiştir. Azitromisin ile tedavi sırasında ve tedavinin kesilmesinden sonra, klinik takip ve potansiyel olarak kolşisin serum düzeylerinin takibi gereklidir"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bununla birlikte simetidin ve tolbutamid gibi etkin maddeler, kolşisin metabolizmasını azaltabilir ve böylece kolşisin plazma seviyelerinin yükselmesine neden olabilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bununla birlikte simetidin ve tolbutamid gibi etkin maddeler, kolşisin metabolizmasını azaltabilir ve böylece kolşisin plazma seviyelerinin yükselmesine neden olabilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kolşisin ile statinler, fibratlar, siklosporin veya digoksin kombinasyonu ile miyopati ve rabdomiyoliz riski artar."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kolşisin ile statinler, fibratlar, siklosporin veya digoksin kombinasyonu ile miyopati ve rabdomiyoliz riski artar."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Fenilbutazonun kolşisin ile eşzamanlı kullanımı lökopeni, trombositopeni veya kemik iliği depresyonu riskini artırabilirken, diğer non-steroidal antiinflamatuar ilaçların kolşisin ile eşzamanlı kullanımı gastrointestinal ülserasyon veya kanama riskini artırabilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Fenilbutazonun kolşisin ile eşzamanlı kullanımı lökopeni, trombositopeni veya kemik iliği depresyonu riskini artırabilirken, diğer non-steroidal antiinflamatuar ilaçların kolşisin ile eşzamanlı kullanımı gastrointestinal ülserasyon veya kanama riskini artırabilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antineoplastik, sitolitik ilaçlar veya bumetanid, diazoksit, tiazid grubu diüretikler, etakrinik asit, furosemid, mekamilamin, pirazinamid veya triamteren serum ürik asit konsantrasyonlarını artırabilir ve profilaktik gut tedavisinin etkinliğini azaltabilir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kolşisin, ilaçların neden olduğu kan diskrazilerinin, kemik iliği depresanlarının ve radyasyon tedavisinin neden olduğu kemik iliğini deprese edici etkilerini artırabilir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Siyanokobalaminin (Vitamin B12) geri dönüşümlü malabsorpsiyonu, bağırsak mukozasının değişen bir işlevi tarafından indüklenebilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Alkol ve kolşisinin bir arada kullanımı, özellikle alkoliklerde gastrointestinal toksisite riskini artırır."
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "active_ingredient": "gabapentin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": 50,
+   "upper": 80,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 1800
+  },
+  {
+   "lower": 30,
+   "upper": 50,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 900
+  },
+  {
+   "lower": 15,
+   "upper": 30,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 600
+  },
+  {
+   "lower": null,
+   "upper": 15,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 300
+  }
+ ],
+ "normal_max_mg_per_day": 3600,
+ "indication": [
+  "basit ya da kompleks parsiyel konvülsiyonlar (sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği)",
+  "ağrılı diyabetik nöropati",
+  "postherpetik nevralji",
+  "spinal kord hasarı sonrası gelişen nöropatik ağrı",
+  "lomber disk hernisi veya lomber spinal stenoza bağlı radikülopati",
+  "kanserle ilişkili nöropatik ağrılar"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": null,
+ "hypersensitivity": [
+  "gabapentin"
+ ],
+ "interactions": [
+  {
+   "partner": "opioidler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "santral sinir sistemi depresanları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "morfin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "antasit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "merkezi etkili ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [
+  "Tablo 2 (s.3) '≥80' 900-3.600 ve '50-79' 600-1.800 mg/gün; dipnot a '(kreatinin klirensi < 79 mL/dak) doz azaltılmalıdır' (s.4): tablo esas alındı, 50-79 bandı [50,80) yazıldı."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "(kreatinin klirensi < 79 mL/dak) doz azaltılmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "kreatinin klirensi (mL/dakika) Gabapentin toplam günlük doz sınırları a (mg/gün) ≥80 900-3.600 50-79 600-1.800"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "kreatinin klirensi (mL/dakika) Gabapentin toplam günlük doz sınırları a (mg/gün) ≥80 900-3.600 50-79 600-1.800 30-49 300-900"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "kreatinin klirensi (mL/dakika) Gabapentin toplam günlük doz sınırları a (mg/gün) ≥80 900-3.600 50-79 600-1.800 30-49 300-900 15-29 150b-600"
+  },
+  "bands[3]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "kreatinin klirensi (mL/dakika) Gabapentin toplam günlük doz sınırları a (mg/gün) ≥80 900-3.600 50-79 600-1.800 30-49 300-900 15-29 150b-600 <15c 150b-300"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Gerekli olduğu durumlarda doz maksimum 3.600 mg/gün’e kadar yükseltilebilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Ağrılı diyabetik nöropati, postherpetik nevralji, spinal kord hasarı sonrası gelişen nöropatik ağrıda endikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin madde gabapentin ile GABATEVA®, bileşimindeki herhangi bir maddeye karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Opioid ve santral sinir sistemi depresanları ile eş zamanlı tedavi alan hastalar, somnolans, sedasyon ve solunum baskılanması gibi santral sinir sistemi depresyonu belirtileri açısından dikkatle izlenmelidir. Gabapentin ve morfini eş zamanlı kullanan hastalarda gabapentin konsantrasyonlarında artışlar görülebilir. Gabapentin dozu veya opioidler dahil olmak üzere MSS depresanlarıyla eş zamanlı tedavi uygun şekilde azaltılmalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Opioid ve santral sinir sistemi depresanları ile eş zamanlı tedavi alan hastalar, somnolans, sedasyon ve solunum baskılanması gibi santral sinir sistemi depresyonu belirtileri açısından dikkatle izlenmelidir. Gabapentin ve morfini eş zamanlı kullanan hastalarda gabapentin konsantrasyonlarında artışlar görülebilir. Gabapentin dozu veya opioidler dahil olmak üzere MSS depresanlarıyla eş zamanlı tedavi uygun şekilde azaltılmalıdır"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu nedenle morfin ile eş zamanlı gabapentin kullanması gereken hastalar somnolans, sedasyon ve solunum depresyonu gibi merkezi sinir sistemi (MSS) depresyon belirtileri için dikkatlice gözlemlenmelidir ve gabapentin veya morfin dozu uygun olarak azaltılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Gabapentinin mide asidini nötralize eden magnezyum ya da alüminyum içeren ilaçlarla (antasit) birlikte kullanılması, gabapentinin biyoyararlanımını %24 oranında azaltabilir. Gabapentin, antasit kulllanılmasının ardından en az 2 saat geçmeden önce kullanılmamalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Alkol ya da merkezi etkili ilaçlar, gabapentinin merkezi sinir sistemiyle ilgili bazı yan etkilerini (somnolans ve ataksi gibi) şiddetlendirebilir."
+  }
+ }
+}

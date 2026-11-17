@@ -1,0 +1,62 @@
+{
+ "active_ingredient": "risdiplam",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 5,
+ "indication": [
+  "5q spinal müsküler atrofi (SMA)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "risdiplam"
+ ],
+ "interactions": [
+  {
+   "partner": "MATE1 veya MATE2-K aracılığıyla elimine edilen tıbbi ürünler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "metformin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.5, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "EVRYSDI, klinik olarak SMA Tip 1, Tip 2 veya Tip 3 veya 1-4 arası SMN2 kopya sayısı olan, hastalarda 5q spinal müsküler atrofi (SMA) tedavisi için endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "EVRYSDI’nin gebe kadınlarda ve doğum kontrol yöntemi kullanmayan gebelik potansiyeli olan kadınlarda kullanımı önerilmez"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "EVRYSDI, risdiplam veya Bölüm 6.1’de belirtilen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "risdiplam MATE1 veya MATE2-K aracılığıyla elimine edilen metformin gibi tıbbi ürünlerin plazma konsantrasyonlarını arttırabilir. Başka bir ilaçla birlikte uygulanması mecbursa, ilaca bağlı toksisiteler izlenmeli ve gerekli durumda birlikte uygulanan tıbbi ürünün dozunun azaltılması dikkate alınmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "risdiplam MATE1 veya MATE2-K aracılığıyla elimine edilen metformin gibi tıbbi ürünlerin plazma konsantrasyonlarını arttırabilir. Başka bir ilaçla birlikte uygulanması mecbursa, ilaca bağlı toksisiteler izlenmeli ve gerekli durumda birlikte uygulanan tıbbi ürünün dozunun azaltılması dikkate alınmalıdır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "≥ 2 yaş (≥ 20 kg) 5 mg * erken doğan bebekler için düzeltilmiş yaşa göre Günlük 5 mg üzeri doz ile tedavi çalışılmamıştır."
+  }
+ }
+}

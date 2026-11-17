@@ -1,0 +1,143 @@
+{
+ "active_ingredient": "pregabalin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 15,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 75
+  },
+  {
+   "lower": 15,
+   "upper": 30,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 150
+  },
+  {
+   "lower": 30,
+   "upper": 60,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 300
+  }
+ ],
+ "normal_max_mg_per_day": 600,
+ "indication": [
+  "periferik nöropatik ağrı",
+  "sekonder jeneralize konvülsiyonların eşlik ettiği ya da etmediği parsiyel konvülsiyonlu yetişkin hastalarda ek tedavi",
+  "yaygın anksiyete bozukluğu"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "pregabalin"
+ ],
+ "interactions": [
+  {
+   "partner": "konstipasyon yapma potansiyel olan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "lorazepam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "merkezi sinir sistemini baskılayan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "oksikodon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "etanol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "< 15 25 75 QD"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "15-<30 25-50 150 QD veya BID"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "30-<60 75 300 BID veya TID"
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Kreatinin Klerensi (CLcr) (ml/dak)"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "gerekirse, ek bir haftadan sonra günde 600 mg’lık maksimum doza"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "Anneye sağlayacağı yarar fetüse gelebilecek risk potansiyelinden fazla olmadıkça, gebelik sırasında pregabalin kullanılmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ALYSE yetişkinlerde periferik nöropatik ağrının tedavisinde endikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etken maddeye veya içeriğindeki herhangi bir maddeye karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Pazarlama sonrası deneyimlerde, pregabalinin opioid analjezikler gibi konstipasyon yapma potansiyel olan ilaçlar ile birlikte kullanımı sonucunda alt gastrointestinal kanal fonksiyonlarında azalma (intestinal tıkanma, paralitik ileus, konstipasyon gibi) bildirilmiştir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "MMS depresyonu riski nedeniyle opioidlerle birlikte pregabalin reçete edilirken dikkatli olunması önerilir"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Pregabalin etanol ve lorazepamın etkilerini güçlendirebilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "pregabalin ve opioid ve/veya diğer merkezi sinir sistemini baskılayan ilaçları alan hastalarda solunum yetmezliği, koma ve ölüm rapor edilmiştir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Pregabalin, kognitif ve gros motor fonksiyonlarda oksikodonun yol açtığı bozukluğa katkı sağlar gibi görünmektedir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Pregabalin etanol ve lorazepamın etkilerini güçlendirebilir."
+  }
+ }
+}

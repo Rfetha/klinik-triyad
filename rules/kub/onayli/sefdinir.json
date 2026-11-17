@@ -1,0 +1,184 @@
+{
+ "active_ingredient": "sefdinir",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 300
+  },
+  {
+   "lower": 30,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 600,
+ "indication": [
+  "Toplum kökenli pnömoni",
+  "Kronik bronşitin akut alevlenmeleri",
+  "Akut maksiller sinüzit",
+  "Farenjit/ Tonsillit",
+  "Komplike olmayan cilt ve yumuşak doku enfeksiyonları"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefdinir"
+ ],
+ "interactions": [
+  {
+   "partner": "aminoglikozit antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "polimiksin B",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "kolistin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "kıvrım diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "potansiyel nefrotoksik maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "viomisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "etakrinik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "antiasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "demir içeren ilaç",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Yetişkinlerde; kreatinin klirensi<30 mL /dakika ise günde bir kez 300 mg,"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Yetişkinlerde; kreatinin klirensi<30 mL /dakika ise günde bir kez 300 mg,"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 30 mL/dakika olan kişilerde doz ayarlamasına gerek yoktur."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Toplum kaynaklı pnömonide; günlük toplam doz 600 mg olacak şekilde iki doz ile"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Toplum kökenli pnömoni; Haemophilus influenzae (beta-laktamaz üreten suşları da dahil)"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır. Hekim tarafından reçetelenmedikçe gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "DİNOX, sefdinir veya ilacın içerisinde yer alan maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Sefalosporinler ve aminoglikozit antibiyotikler, polimiksin B, kolistin veya yüksek doz kıvrım diüretikleri (ör: furosemid) ile kombine tedavi böbrek bozukluğuna sebep olabileceğinden dolayı, bu tip tedavilerde böbrek fonksiyonları dikkatle takip edilmelidir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Sefalosporinler ve aminoglikozit antibiyotikler, polimiksin B, kolistin veya yüksek doz kıvrım diüretikleri (ör: furosemid) ile kombine tedavi böbrek bozukluğuna sebep olabileceğinden dolayı, bu tip tedavilerde böbrek fonksiyonları dikkatle takip edilmelidir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Sefalosporinler ve aminoglikozit antibiyotikler, polimiksin B, kolistin veya yüksek doz kıvrım diüretikleri (ör: furosemid) ile kombine tedavi böbrek bozukluğuna sebep olabileceğinden dolayı, bu tip tedavilerde böbrek fonksiyonları dikkatle takip edilmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Sefalosporinler ve aminoglikozit antibiyotikler, polimiksin B, kolistin veya yüksek doz kıvrım diüretikleri (ör: furosemid) ile kombine tedavi böbrek bozukluğuna sebep olabileceğinden dolayı, bu tip tedavilerde böbrek fonksiyonları dikkatle takip edilmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Sefalosporinler ve aminoglikozit antibiyotikler, polimiksin B, kolistin veya yüksek doz kıvrım diüretikleri (ör: furosemid) ile kombine tedavi böbrek bozukluğuna sebep olabileceğinden dolayı, bu tip tedavilerde böbrek fonksiyonları dikkatle takip edilmelidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Potansiyel nefrotoksik maddeler (aminoglikozit antibiyotikler, kolistin, polimiksin B, viomisin gibi) ve güçlü etkili diüretikler (etakrinik asit, furosemid gibi) böbrek fonksiyon bozukluklarında artışa yol açar."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Potansiyel nefrotoksik maddeler (aminoglikozit antibiyotikler, kolistin, polimiksin B, viomisin gibi) ve güçlü etkili diüretikler (etakrinik asit, furosemid gibi) böbrek fonksiyon bozukluklarında artışa yol açar."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Potansiyel nefrotoksik maddeler (aminoglikozit antibiyotikler, kolistin, polimiksin B, viomisin gibi) ve güçlü etkili diüretikler (etakrinik asit, furosemid gibi) böbrek fonksiyon bozukluklarında artışa yol açar."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Antiasitler :300 mg sefdinirin alüminyum veya magnezyum içeren antiasitlerle birlikte kullanımı ile Cmaks ve absorpsiyon oranı yaklaşık %40 oranında azalır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Probenesid diğer beta-laktam antibiyotiklere etki ettiği gibi sefdinirin de renal atılımını inhibe ederek EAA’sını iki katına çıkartır,"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sefdinirin 60 mg esansiyel demir içeren bir terapötik demir takviyesi veya esansiyel 10 mg demir içeren vitaminler ile birlikte alındığında sefdinirin absorpsiyonu sırasıyla %80 ve %31 oranında azalır."
+  }
+ }
+}

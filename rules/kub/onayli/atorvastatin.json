@@ -1,0 +1,579 @@
+{
+ "active_ingredient": "atorvastatin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 80,
+ "indication": [
+  "primer hiperkolesterolemi",
+  "heterozigot hiperkolesterolemi",
+  "kombine (karma) hiperlipidemi",
+  "homozigot ailesel hiperkolesterolemi",
+  "majör kardiyovasküler olaylardan korunma"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  },
+  {
+   "lower": 10,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "CK",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": 10,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "CK",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "atorvastatin"
+ ],
+ "interactions": [
+  {
+   "partner": "glecaprevir/pibrentasvir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "fusidik asit",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "delavirdin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "stiripentol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "letermovir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "lopinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "indinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "darunavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "tipranavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "fosamprenavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "nelfinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "hepatit C proteaz inhibitörü",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "boseprevir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "elbasvir/grazoprevir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "telaprevir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ledipasvir/sofosbuvir",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "HCV tedavisinde kullanılan bazı antiviraller",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "orta güçte CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "verapamil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fibrik asit türevleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "gemfibrozil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fenofibrat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "niyasin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "ezetimib",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "transport proteinlerinin inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "CYP3A4 indükleyiciler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "rifampin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "kolşisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "daptomisin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "kumarin antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.5, s.7",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "günde bir defa 10 ila 80 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "primer hiperkolesterolemi, heterozigot hiperkolesterolemi veya kombine (karma) hiperlipidemili yetişkinlerde, adolesanlarda ve 10 yaş ve üstü çocuklarda yükselmiş total kolesterol (TK), LDL kolesterol, apolipoprotein B (Apo B) ve trigliseridin düşürülmesinde endikedir."
+  },
+  "lab[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "COLASTİN-L, aşağıdaki hastalarda kontrendikedir: − Atorvastatin ya da Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlı olduğu bilinenlerde, − Aktif karaciğer hastalığı olan veya devamlı olarak normal üst limiti (NÜS) 3 kat aşan açıklanamayan serum transaminaz yükselmesi olanlarda,"
+  },
+  "lab[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "COLASTİN-L, aşağıdaki hastalarda kontrendikedir: − Atorvastatin ya da Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlı olduğu bilinenlerde, − Aktif karaciğer hastalığı olan veya devamlı olarak normal üst limiti (NÜS) 3 kat aşan açıklanamayan serum transaminaz yükselmesi olanlarda,"
+  },
+  "lab[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "KK seviyelerinde klinik olarak anlamlı artış (>NÜS’ün 10 katı) olursa ya da rabdomiyoliz şüphesi olursa ya da tanısı konulursa atorvastatin kesilmelidir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 14,
+   "quote": "COLASTİN-L gebelik döneminde kontrendikedir"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "COLASTİN-L, aşağıdaki hastalarda kontrendikedir: − Atorvastatin ya da Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlı olduğu bilinenlerde,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Glecaprevir veya pibrentasvir içeren ürünlerle birlikte uygulama kontrendikedir"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Atorvastatin fusidik asidin sistemik formülasyonları ile birlikte ya da fusidik asit tedavisinden sonra 7 gün boyunca kullanılmamalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir. Ek olarak güçlü CYP3A4 inhibitörlerinin kullanılması durumunda bu hastalarda atorvastatinin daha düşük bir dozla başlanması ve uygun klinik takip önerilir"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Siklosporin ve letermovirin her ikisi de atorvastatinin dispozisyonunda rol oynayan taşıyıcıların (örneğin OATP1B1/1B3, P-gp ve BCRP) inhibitörleri olup, sistemik atorvastatin maruziyetinin artmasına neden olur (bkz. Tablo 1). Karaciğer hücresine alım taşıyıcılarının inhibisyonunun karaciğer hücrelerinde atorvastatin konsantrasyonlarına maruz kalma üzerindeki etkisi bilinmemektedir. Eğer eş zamanlı verilmeleri kaçınılmazsa dozun azaltılması ve etkililik açısında hastaların dikkatle takibi önerilir"
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Atrovastatin, güçlü CYP3A4 inhibitörleri ya da taşıyıcı proteinler gibi atorvastatinin plazma konsantrasyonunu arttırabilecek bazı ilaçlarla (örneğin siklosporin, telitromisin, klaritromisin,"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Klaritromisin, itrakonazol, HIV proteaz inhibitörleri (sakinavir ile ritonavir*, darunavir ile ritonavir, fosamprenavir, fosamprenavir ile ritonavir) Günlük 20 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "delavirdin, stiripentol, ketokonazol, vorikonazol, itrakonazol, posakonazol, letermovir ve ritonavir, lopinavir, atazanavir, indinavir, darunavir, tipranavir/ritonavir dahil HIV proteaz inhibitörleri vs.) eş zamanlı verildiğinde rabdomiyoliz riski artar. Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar. Eğer mümkünse bu ilaçlar yerine alternatif tedaviler (etkileşime girmeyen) düşünülmelidir. Bu ilaçların atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda eş zamanlı tedavinin yararı ve riski dikkate alınmalıdır. Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "delavirdin, stiripentol, ketokonazol, vorikonazol, itrakonazol, posakonazol, letermovir ve ritonavir, lopinavir, atazanavir, indinavir, darunavir, tipranavir/ritonavir dahil HIV proteaz inhibitörleri vs.) eş zamanlı verildiğinde rabdomiyoliz riski artar. Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar. Eğer mümkünse bu ilaçlar yerine alternatif tedaviler (etkileşime girmeyen) düşünülmelidir. Bu ilaçların atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda eş zamanlı tedavinin yararı ve riski dikkate alınmalıdır. Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "delavirdin, stiripentol, ketokonazol, vorikonazol, itrakonazol, posakonazol, letermovir ve ritonavir, lopinavir, atazanavir, indinavir, darunavir, tipranavir/ritonavir dahil HIV proteaz inhibitörleri vs.) eş zamanlı verildiğinde rabdomiyoliz riski artar. Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar. Eğer mümkünse bu ilaçlar yerine alternatif tedaviler (etkileşime girmeyen) düşünülmelidir. Bu ilaçların atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda eş zamanlı tedavinin yararı ve riski dikkate alınmalıdır. Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "delavirdin, stiripentol, ketokonazol, vorikonazol, itrakonazol, posakonazol, letermovir ve ritonavir, lopinavir, atazanavir, indinavir, darunavir, tipranavir/ritonavir dahil HIV proteaz inhibitörleri vs.) eş zamanlı verildiğinde rabdomiyoliz riski artar. Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar. Eğer mümkünse bu ilaçlar yerine alternatif tedaviler (etkileşime girmeyen) düşünülmelidir. Bu ilaçların atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda eş zamanlı tedavinin yararı ve riski dikkate alınmalıdır. Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Klaritromisin, itrakonazol, HIV proteaz inhibitörleri (sakinavir ile ritonavir*, darunavir ile ritonavir, fosamprenavir, fosamprenavir ile ritonavir) Günlük 20 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "delavirdin, stiripentol, ketokonazol, vorikonazol, itrakonazol, posakonazol, letermovir ve ritonavir, lopinavir, atazanavir, indinavir, darunavir, tipranavir/ritonavir dahil HIV proteaz inhibitörleri vs.) eş zamanlı verildiğinde rabdomiyoliz riski artar. Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar. Eğer mümkünse bu ilaçlar yerine alternatif tedaviler (etkileşime girmeyen) düşünülmelidir. Bu ilaçların atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda eş zamanlı tedavinin yararı ve riski dikkate alınmalıdır. Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Atorvastatin dozu, letermovir içeren ürünlerle birlikte uygulama sırasında günlük 20 mg’lık dozu geçmemelidir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Klaritromisin, itrakonazol, HIV proteaz inhibitörleri (sakinavir ile ritonavir*, darunavir ile ritonavir, fosamprenavir, fosamprenavir ile ritonavir) Günlük 20 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Lopinavir 400 mg günde iki kere / Ritonavir 100 mg günde iki kere, 14 gün 20 mg günde bir kere 4 gün boyunca 5,9 Atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda, daha düşük atorvastatin idame dozları önerilir."
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "delavirdin, stiripentol, ketokonazol, vorikonazol, itrakonazol, posakonazol, letermovir ve ritonavir, lopinavir, atazanavir, indinavir, darunavir, tipranavir/ritonavir dahil HIV proteaz inhibitörleri vs.) eş zamanlı verildiğinde rabdomiyoliz riski artar. Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar. Eğer mümkünse bu ilaçlar yerine alternatif tedaviler (etkileşime girmeyen) düşünülmelidir. Bu ilaçların atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda eş zamanlı tedavinin yararı ve riski dikkate alınmalıdır. Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir."
+  },
+  "interactions[16]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "delavirdin, stiripentol, ketokonazol, vorikonazol, itrakonazol, posakonazol, letermovir ve ritonavir, lopinavir, atazanavir, indinavir, darunavir, tipranavir/ritonavir dahil HIV proteaz inhibitörleri vs.) eş zamanlı verildiğinde rabdomiyoliz riski artar. Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar. Eğer mümkünse bu ilaçlar yerine alternatif tedaviler (etkileşime girmeyen) düşünülmelidir. Bu ilaçların atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda eş zamanlı tedavinin yararı ve riski dikkate alınmalıdır. Eğer hastalar atorvastatinin plazma konsantrasyonunun arttırabilecek ilaçlar alıyorlarsa atorvastatinin maksimum dozunun düşürülmesi önerilir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Klaritromisin, itrakonazol, HIV proteaz inhibitörleri (sakinavir ile ritonavir*, darunavir ile ritonavir, fosamprenavir, fosamprenavir ile ritonavir) Günlük 20 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Tipranavir günde iki kere 500 mg / Ritonavir günde iki kere 200 mg, 8 gün (14. günden 21. güne) 1. günde 40 mg 20. günde 10 mg 9,4 Atorvastatin ile eş zamanlı verilmesinin gerekmesi durumunda atorvastatinin günlük dozu 10 mg’ı aşmamalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Klaritromisin, itrakonazol, HIV proteaz inhibitörleri (sakinavir ile ritonavir*, darunavir ile ritonavir, fosamprenavir, fosamprenavir ile ritonavir) Günlük 20 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Klaritromisin, itrakonazol, HIV proteaz inhibitörleri (sakinavir ile ritonavir*, darunavir ile ritonavir, fosamprenavir, fosamprenavir ile ritonavir) Günlük 20 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Klaritromisin, itrakonazol, HIV proteaz inhibitörleri (sakinavir ile ritonavir*, darunavir ile ritonavir, fosamprenavir, fosamprenavir ile ritonavir) Günlük 20 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "HIV proteaz inhibitörleri (nelfinavir) Hepatit C proteaz inhibitörü (boceprevir) Günlük 40 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "HIV proteaz inhibitörleri (nelfinavir) Hepatit C proteaz inhibitörü (boceprevir) Günlük 40 mg atorvastatin aşılmamalıdır"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Boseprevir günde üç kez 800 mg, 7 gün 40 mg, tek doz 2,3 Daha düşük başlama dozu ve bu hastaların klinik takibi önerilir. Boseprevir ile eş zamanlı olarak verildiği sürece günlük doz 20 mg’ı geçmemelidir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Atorvastatin dozu, elbasvir veya grazoprevir içeren ürünlerle birlikte uygulama sırasında günlük 20 mg’lık dozu geçmemelidir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Siklosporin, HIV proteaz inhibitörleri (tipranavir ile ritonavir), hepatit C proteaz inhibitörü (telaprevir) Atorvastatin kullanımından kaçınılmalıdır"
+  },
+  "interactions[27]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "vorikonazol, itrakonazol, posakonazol, HCV tedavisinde kullanılan bazı antiviraller (örn., elbasvir/grazoprevir) ve ritonavir, lopinavir, atazanavir, indinavir, darunavir dahil HIV proteaz inhibitörleri vs.) ile eş zamanlı verilmesinden olabildiğince kaçınılmalıdır. Bu ilaçların atorvastatin ile eş zamanlı kullanılmasından kaçınılamayacağı durumlarda atorvastatinin başlangıç ve maksimum dozlarının düşürülmesinin düşünülmesi"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta güçte CYP3A4 inhibitörleri (örneğin eritromisin, diltiazem, verapamil ve flukonazol) atorvastatinin plazma konsantrasyonunu arttırabilir (bkz. Tablo 1). Eritromisin statinlerle birlikte kullanıldığında miyopati riskinde artış gözlenmiştir. Amiodaron ya da verapamilin atorvastatin üzerindeki etkilerinin değerlendirecek etkileşim çalışmaları yapılmamıştır. Bu nedenle orta güçte CYP3A4 inhibitörleri ile eş zamanlı kullanıldığında atorvastatinin daha düşük bir maksimum dozunun düşünülmesi ve hastanın gerektiği şekilde klinik takibi önerilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eritromisin günde dört kere 500 mg, 7 gün 10 mg, tek doz 1,33 Daha düşük maksimum doz ve bu hastaların klinik takibi önerilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta güçte CYP3A4 inhibitörleri (örneğin eritromisin, diltiazem, verapamil ve flukonazol) atorvastatinin plazma konsantrasyonunu arttırabilir (bkz. Tablo 1). Eritromisin statinlerle birlikte kullanıldığında miyopati riskinde artış gözlenmiştir. Amiodaron ya da verapamilin atorvastatin üzerindeki etkilerinin değerlendirecek etkileşim çalışmaları yapılmamıştır. Bu nedenle orta güçte CYP3A4 inhibitörleri ile eş zamanlı kullanıldığında atorvastatinin daha düşük bir maksimum dozunun düşünülmesi ve hastanın gerektiği şekilde klinik takibi önerilir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta güçte CYP3A4 inhibitörleri (örneğin eritromisin, diltiazem, verapamil ve flukonazol) atorvastatinin plazma konsantrasyonunu arttırabilir (bkz. Tablo 1). Eritromisin statinlerle birlikte kullanıldığında miyopati riskinde artış gözlenmiştir. Amiodaron ya da verapamilin atorvastatin üzerindeki etkilerinin değerlendirecek etkileşim çalışmaları yapılmamıştır. Bu nedenle orta güçte CYP3A4 inhibitörleri ile eş zamanlı kullanıldığında atorvastatinin daha düşük bir maksimum dozunun düşünülmesi ve hastanın gerektiği şekilde klinik takibi önerilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta güçte CYP3A4 inhibitörleri (örneğin eritromisin, diltiazem, verapamil ve flukonazol) atorvastatinin plazma konsantrasyonunu arttırabilir (bkz. Tablo 1). Eritromisin statinlerle birlikte kullanıldığında miyopati riskinde artış gözlenmiştir. Amiodaron ya da verapamilin atorvastatin üzerindeki etkilerinin değerlendirecek etkileşim çalışmaları yapılmamıştır. Bu nedenle orta güçte CYP3A4 inhibitörleri ile eş zamanlı kullanıldığında atorvastatinin daha düşük bir maksimum dozunun düşünülmesi ve hastanın gerektiği şekilde klinik takibi önerilir."
+  },
+  "interactions[34]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Gemfibrozil günde iki kere 600 mg, 7 gün 40 mg, tek doz 1,35 Daha düşük başlama dozu ve bu hastaların klinik takibi önerilir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Fenofibrat günde bir kere 160 mg, 7 gün 40 mg, tek doz 1,03 Daha düşük başlama dozu ve bu hastaların klinik takibi önerilir."
+  },
+  "interactions[37]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar."
+  },
+  "interactions[38]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Gemfibrozil ve diğer fibrik asit türevleri, hepatit C (HCV) tedavisinde kullanılan antiviraller (örneğin boseprevir, telaprevir, elbasvir/grazoprevir, ledipasvir/sofosbuvir), eritromisin, niyasin, ezetimib ile eş zamanlı kullanımda miyopati riski de artar."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP3A4 ya da taşıyıcı proteinlerin inhibitörleri olan ilaçlarla eş zamanlı kullanılması atrovastatinin plazma konsantrasyonlarında ve miyopati riskinde artışa neden olabilir."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Transport proteinlerinin inhibitörleri, atorvastatinin sistemik maruziyetini artırabilir. Siklosporin ve letermovirin her ikisi de atorvastatinin dispozisyonunda rol oynayan taşıyıcıların (örneğin OATP1B1/1B3, P-gp ve BCRP) inhibitörleri olup, sistemik atorvastatin maruziyetinin artmasına neden olur (bkz. Tablo 1). Karaciğer hücresine alım taşıyıcılarının inhibisyonunun karaciğer hücrelerinde atorvastatin konsantrasyonlarına maruz kalma üzerindeki etkisi bilinmemektedir. Eğer eş zamanlı verilmeleri kaçınılmazsa dozun azaltılması ve etkililik açısında hastaların dikkatle takibi önerilir"
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP3A4 indükleyiciler Atorvastatinin CYP3A indükleyicileri (örneğin efavirenz, rifampin, sarı kantaron otu) ile eş zamanlı olarak verilmesi atorvastatinin plazma konsantrasyonlarında değişen oranlarda azalmaya yol açabilir."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP3A4 indükleyiciler Atorvastatinin CYP3A indükleyicileri (örneğin efavirenz, rifampin, sarı kantaron otu) ile eş zamanlı olarak verilmesi atorvastatinin plazma konsantrasyonlarında değişen oranlarda azalmaya yol açabilir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Her ne kadar atorvastatin ve kolşisin ile etkileşim çalışmaları yapılmamışsa da kolşisinle eş zamanlı verilen atorvastatin ile miyopati olguları bildirilmiştir ve atorvastatin kolşisin ile birlikte reçete edilirken dikkatli olunmalıdır."
+  },
+  "interactions[44]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Miyopati ve/veya rabdomiyoliz riski, HMG-CoA redüktaz inhibitörleri (örn. atorvastatin) ve daptomisinin eş zamanlı uygulanmasıyla artabilir"
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Digoksin alan hastalar gerektiği şekilde takip edilmelidir."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "protrombin zamanında anlamlı bir değişiklik olmadığından emin olmak için kumarin antikoagülanlar kullanan hastalarda protrombin zamanı atorvastatin başlamadan önce ve tedavinin erken dönemlerinde yeterli sıklıkta ölçülmelidir."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Varfarin tedavisi alan hastalarda yapılan bir klinik çalışmada günde 80 mg atorvastatin ile varfarinin eş zamanlı verilmesi dozların verildiği ilk 4 gün içinde protrombin zamanında yaklaşık 1,7 saniyelik küçük bir azalmaya neden olmuş"
+  },
+  "lab[3]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Eğer bu semptomlar hasta atorvastatin tedavisi alırken ortaya çıkarsa KK seviyeleri ölçülmelidir. Eğer bu seviyeler anlamlı olarak yüksek bulunursa (>NÜS’ün 5 katı) tedavi kesilmelidir."
+  }
+ }
+}

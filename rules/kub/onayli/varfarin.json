@@ -1,0 +1,2874 @@
+{
+ "active_ingredient": "varfarin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 10,
+ "indication": [
+  "venöz tromboz ve ardından gelişen pulmoner embolinin (PE) profilaksi ve tedavisi",
+  "atrial fibrilasyon (AF) ve/veya kalp kapağı replasmanı ile ilişkili tromboembolik komplikasyonların profilaksi ve tedavisi",
+  "miyokard enfarktüsü (MI) ardından gelişen ölüm, rekürrent MI ve inme ya da sistemik emboli gibi tromboembolik olay riskinin azaltılması"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "varfarin"
+ ],
+ "interactions": [
+  {
+   "partner": "CYP2C9, 1A2 ve/veya 3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "CYP2C9, 1A2 ve/veya 3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kapesitabin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kotrimoksazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "etravirin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fluvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "metronidazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "mikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "oksandrolon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sulfinpirazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tigesiklin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "zafirlukast",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "aprepitant",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bosentan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "rifampin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "asiklovir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "allopurinol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kafein",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "disulfiram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "enoksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "famotidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "metoksalen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "meksiletin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "norfloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenilpropanolamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "terbinafin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tiyabendazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tiklopidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "zileuton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "montelukast",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "morisizin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "omeprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "alprazolam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "amlodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "amprenavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "atorvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bikalutamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "silostazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "konivaptan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "darunavir/ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fosamprenavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "imatinib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "indinavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "isoniazid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "lopinavir/ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nelfinavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nilotinib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ranitidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ranolazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sakuinavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tipranavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "armodafinil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "efavirenz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "modafinil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nafsilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "pioglitazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "prednison",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "rufinamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "argatroban",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dabigatran",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bivalirudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "desirudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "lepirudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "trombosit antiagreganları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "klopidogrel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dipiridamol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "prasugrel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nonsteroidal antiinflamatuar ilaçlar (NSAİİ)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "selekoksib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "diklofenak",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "diflunisal",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenoprofen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ibuprofen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "indometasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ketoprofen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ketorolak",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "mefenamik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "naproksen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "oksaprozin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "piroksikam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sulindak",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sitalopram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "desvenlafaksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "duloksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "essitalopram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "milnasipran",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "paroksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sertralin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "venlafaksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "vilazodon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antifungaller",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "absiksimab",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tirofiban",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "streptokinaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "alteplaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "etakrinik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tienilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "pentoksifilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "benziodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "bezafibrat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "klofibrat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "siprofibrat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fenofibrat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "gemfibrozil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "lovastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "pravastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "rosuvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ezetimib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "esomeprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "lansoprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "pantoprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "rabeprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kenodiol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "olsalazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "benzbromaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "viloksazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "Trazodon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "valproik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "fosfenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "entakapon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tolkapon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ropinirol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "memantin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "metilfenidat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kloral hidrat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "glutetimid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "noskapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "oksolamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "deksametazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "metilprednizolon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tibolon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tamoksifen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "toremifen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "medroksiprogesteron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "megestrol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "testosteron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "flutamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "nilutamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "danazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "metandienon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "oksimetolon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "stanozolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "eksenatid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "glukagon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "levotroksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "liotironin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tiroid hormonu",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "metimazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "propiltiourasil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tolterodin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tamsulosin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "leflunomid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "amoksisilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "benzilpenisilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "piperasilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tikarsilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefaklor",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefamandol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefazolin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefiksim",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefotetan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefonisid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefotiam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefoksitin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "seftriakson",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sefuroksim",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "doksisiklin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tetrasiklin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "azitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "roksitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "neomisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "levofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "nalidiksik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "moksifloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "pefloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sulfadoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sulfafurazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sulfametizol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sulfisoksazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "aminosalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kloramfenikol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "vankomisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ekonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "proguanil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "nimorazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tinidazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "delavirdin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "nevirapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "asetominofen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "proproksifen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "etorikoksib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "lumirakaksib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "rofekoksib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "meklofenamik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "lornoksikam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "glukozamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "siklofosfamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ifodfamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "karboplatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "florourasil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tegafur",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "paklitaksel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "transtuzumab",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "etoposid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "erlotinib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "gefitinib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "sorafenib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "romidepsin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "voriostat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "influenza aşısı",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "E vitamini",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "benzotonyum klorür",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "metilsalisilat merhemi",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "trolamin salisilat merhemi",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "orlistat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "disopiramid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "spironolakton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "klortalidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kolesevelam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ubikinon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "sukralfat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "fosaprepitant",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "primidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "klordiazepoksid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "butobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "pentobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "sekobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kortizon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "lasofoksifen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "raloksifen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kortikotropin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "aminoglutetimid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "peginterferon alfa-2b",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "azatiyoprin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "dikloksasilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "rifapentin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "griseofulvin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ribavirin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "darunavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "merkaptopürin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "mitotan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "C vitamini",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "K vitamini",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "etretinat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "izotretinoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  }
+ ],
+ "source": "KÜB §4.5, s.11",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Tipik idame dozları günde bir kez 2 ila 10 mg'dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Venöz tromboz ve ardından gelişen pulmoner embolinin (PE) profilaksi ve tedavisinde,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 16,
+   "quote": "WARFMADİN, tromboemboli riski yüksek olan mekanik kalp kapağına sahip gebe kadınlar dışında gebelik döneminde kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Varfarin veya bu ilacın diğer bileşenlerine karşı bilinen aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "CYP2C9, 1A2 ve/veya 3A4 inhibitörleri varfarin maruziyetini artırarak varfarin etkisini artırma (INR artışı) potansiyeline sahiptir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "CYP2C9, 1A2 ve/veya 3A4 indükleyicileri varfarin maruziyetini azaltarak varfarin etkisini azaltma (INR azalması) potansiyeline sahiptir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "amiodaron, kapesitabin, kotrimoksazol, etravirin, flukonazol, fluvastatin, fluvoksamin, metronidazol, mikonazol, oksandrolon, sulfinpirazon, tigesiklin, vorikonazol, zafirlukast"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "aprepitant, bosentan, karbamazepin, fenobarbital, rifampin"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "aprepitant, bosentan, karbamazepin, fenobarbital, rifampin"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "aprepitant, bosentan, karbamazepin, fenobarbital, rifampin"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "aprepitant, bosentan, karbamazepin, fenobarbital, rifampin"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "aprepitant, bosentan, karbamazepin, fenobarbital, rifampin"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "asiklovir, allopurinol, kafein, simetidin, siprofloksasin, disulfiram, enoksasin, famotidin, fluvoksamin, metoksalen, meksiletin, norfloksasin, oral kontraseptifler, fenilpropanolamin, propafenon, propranolol, terbinafin, tiyabendazol, tiklopidin, verapamil, zileuton"
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "montelukast, morisizin, omeprazol, fenobarbital, fenitoin, sigara içmek"
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "montelukast, morisizin, omeprazol, fenobarbital, fenitoin, sigara içmek"
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "montelukast, morisizin, omeprazol, fenobarbital, fenitoin, sigara içmek"
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "montelukast, morisizin, omeprazol, fenobarbital, fenitoin, sigara içmek"
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[66]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[67]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[68]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[69]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[70]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[71]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[72]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[73]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[74]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[75]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "alprazolam, amiodaron, amlodipin, amprenavir, aprepitant, atorvastatin, atazanavir, bikalutamid, silostazol, simetidin, siprofloksasin, klaritromisin, konivaptan, siklosporin, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fluoksetin, fluvoksamin, fosamprenavir, imatinib, indinavir, isoniazid, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, nilotinib, oral kontraseptifler, posakonazol, ranitidin, ranolazin, ritonavir, sakuinavir, telitromisin, tipranavir, vorikonazol, zileuton"
+  },
+  "interactions[76]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "armodafinil, amprenavir, aprepitant, bosentan, k arbamazepin, efavirenz, etravirin, modafinil, nafsilin, fenitoin, pioglitazon, prednison, rifampin, rufinamid"
+  },
+  "interactions[77]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "armodafinil, amprenavir, aprepitant, bosentan, k arbamazepin, efavirenz, etravirin, modafinil, nafsilin, fenitoin, pioglitazon, prednison, rifampin, rufinamid"
+  },
+  "interactions[78]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "armodafinil, amprenavir, aprepitant, bosentan, k arbamazepin, efavirenz, etravirin, modafinil, nafsilin, fenitoin, pioglitazon, prednison, rifampin, rufinamid"
+  },
+  "interactions[79]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "armodafinil, amprenavir, aprepitant, bosentan, k arbamazepin, efavirenz, etravirin, modafinil, nafsilin, fenitoin, pioglitazon, prednison, rifampin, rufinamid"
+  },
+  "interactions[80]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "armodafinil, amprenavir, aprepitant, bosentan, k arbamazepin, efavirenz, etravirin, modafinil, nafsilin, fenitoin, pioglitazon, prednison, rifampin, rufinamid"
+  },
+  "interactions[81]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "armodafinil, amprenavir, aprepitant, bosentan, k arbamazepin, efavirenz, etravirin, modafinil, nafsilin, fenitoin, pioglitazon, prednison, rifampin, rufinamid"
+  },
+  "interactions[82]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "armodafinil, amprenavir, aprepitant, bosentan, k arbamazepin, efavirenz, etravirin, modafinil, nafsilin, fenitoin, pioglitazon, prednison, rifampin, rufinamid"
+  },
+  "interactions[83]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antikoagülanlar (örn. argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin)"
+  },
+  "interactions[84]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antikoagülanlar (örn. argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin)"
+  },
+  "interactions[85]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antikoagülanlar (örn. argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin)"
+  },
+  "interactions[86]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antikoagülanlar (örn. argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin)"
+  },
+  "interactions[87]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antikoagülanlar (örn. argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin)"
+  },
+  "interactions[88]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antikoagülanlar (örn. argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin)"
+  },
+  "interactions[89]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Antikoagülanlar (örn. argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin)"
+  },
+  "interactions[90]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trombosit antiagreganları (örn. aspirin, silostazol, klopidogrel, dipiridamol, prasugrel, tiklopidin)"
+  },
+  "interactions[91]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trombosit antiagreganları (örn. aspirin, silostazol, klopidogrel, dipiridamol, prasugrel, tiklopidin)"
+  },
+  "interactions[92]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trombosit antiagreganları (örn. aspirin, silostazol, klopidogrel, dipiridamol, prasugrel, tiklopidin)"
+  },
+  "interactions[93]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trombosit antiagreganları (örn. aspirin, silostazol, klopidogrel, dipiridamol, prasugrel, tiklopidin)"
+  },
+  "interactions[94]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trombosit antiagreganları (örn. aspirin, silostazol, klopidogrel, dipiridamol, prasugrel, tiklopidin)"
+  },
+  "interactions[95]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[96]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[97]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[98]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[99]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[100]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[101]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[102]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[103]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[104]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[105]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[106]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[107]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[108]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Nonsteroidal antiinflamatuar ilaçlar (NSAİİ) (örn. selekoksib, diklofenak, diflunisal, fenoprofen, ibuprofen, indometasin, ketoprofen, ketorolak, mefenamik asit, naproksen, oksaprozin, piroksikam, sulindak)"
+  },
+  "interactions[109]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[110]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[111]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[112]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[113]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[114]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[115]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[116]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[117]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[118]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Serotonin geri alım inhibitörleri (örn. sitalopram, desvenlafaksin, duloksetin, essitalopram, fluoksetin, fluvoksamin, milnasipran, paroksetin, sertraline, venlafaksin, vilazodon)"
+  },
+  "interactions[119]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "WARFMADİN kullanan hastalarda herhangi bir antibiyotik ya da antifungal başlanırken ya da kesilirken INR yakından izlenmelidir."
+  },
+  "interactions[120]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "WARFMADİN kullanan hastalarda herhangi bir antibiyotik ya da antifungal başlanırken ya da kesilirken INR yakından izlenmelidir."
+  },
+  "interactions[121]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[122]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[123]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[124]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[125]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[126]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[127]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[128]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[129]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[130]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[131]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[132]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[133]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[134]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[135]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[136]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[137]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[138]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[139]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kinidin, propafenon, amiodaron, propronolol, prasugrel, tiklopidin, absiksimab, tirofiban, heparin, argotroban, bivaluridin, desirudin, lepirudin, streptokinaz, alteplaz, etakrinik asit, tienilik asit, pentoksifilin, benziodaron, bezafibrat, klofibrat, siprofibrat, fenofibrat, gemfibrozil, atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin, ezetimib"
+  },
+  "interactions[140]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Simetidin, ranitidin, esomeprazol, lansoprazol, omeprazol, pantoprazol, rabeprazol, kenodiol, sisaprid, olsalazin"
+  },
+  "interactions[141]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Simetidin, ranitidin, esomeprazol, lansoprazol, omeprazol, pantoprazol, rabeprazol, kenodiol, sisaprid, olsalazin"
+  },
+  "interactions[142]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Simetidin, ranitidin, esomeprazol, lansoprazol, omeprazol, pantoprazol, rabeprazol, kenodiol, sisaprid, olsalazin"
+  },
+  "interactions[143]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Simetidin, ranitidin, esomeprazol, lansoprazol, omeprazol, pantoprazol, rabeprazol, kenodiol, sisaprid, olsalazin"
+  },
+  "interactions[144]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Simetidin, ranitidin, esomeprazol, lansoprazol, omeprazol, pantoprazol, rabeprazol, kenodiol, sisaprid, olsalazin"
+  },
+  "interactions[145]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Simetidin, ranitidin, esomeprazol, lansoprazol, omeprazol, pantoprazol, rabeprazol, kenodiol, sisaprid, olsalazin"
+  },
+  "interactions[146]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Simetidin, ranitidin, esomeprazol, lansoprazol, omeprazol, pantoprazol, rabeprazol, kenodiol, sisaprid, olsalazin"
+  },
+  "interactions[147]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Allopürinol, benzbromaron, sülfinpirazon"
+  },
+  "interactions[148]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[149]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[150]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[151]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[152]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[153]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[154]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[155]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[156]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[157]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[158]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Desvenlafaksin, duloksetin, venlafaksin, sitalopram, essitolopram, fluoksetin, fluvoksamin, paroksetin, sertralin, viloksazin, tradozon, valproik asit, valproat, fosfenitoin, fenitoin, entakapon, tolkapon, ropinirol, ginkgo biloba, memantin, metilfenidat, kloral hidrat, glutetimid"
+  },
+  "interactions[159]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Zafirlukast, noskapin, oksolamin"
+  },
+  "interactions[160]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Zafirlukast, noskapin, oksolamin"
+  },
+  "interactions[161]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[162]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[163]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[164]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[165]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[166]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[167]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[168]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[169]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[170]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[171]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[172]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[173]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[174]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[175]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[176]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[177]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[178]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[179]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[180]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[181]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Deksametazon, metilprednizolon, prednizon, tibolon, tamoksifen, toremifen, medroksiprogesteron, megestrol, testosteron, bikalutamid, flutamid, nilutamid, danazol, metandienon, oksandrolen, oksimetolon, stanozolol, eksenatid, glukagon, levotroksin, liotironin, tiroid hormonu, metimazol, profiltiourasil"
+  },
+  "interactions[182]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Tolterodin, tamsulosin"
+  },
+  "interactions[183]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Tolterodin, tamsulosin"
+  },
+  "interactions[184]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bağışıklık sistemi ilaçları: Leflunomid"
+  },
+  "interactions[185]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[186]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[187]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[188]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[189]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[190]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[191]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[192]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[193]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[194]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[195]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[196]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[197]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[198]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[199]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[200]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[201]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[202]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[203]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[204]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[205]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[206]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[207]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[208]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[209]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[210]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[211]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[212]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[213]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[214]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[215]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amoksisilin, benzilpenisilin, penisilin G, piperasilin, tikarsilin, sefaklor, sefamandol, sefazolin, sefiksim, sefotetan, sefonisid, sefotiam, sefoksitin, seftriakson, sefuroksim, doksisiklin, tetrasiklin, tigesiklin, azitromisin, klaritromisin, eritromisin, roksitromisin, telitromisin, neomisin, siprofloksasin, levofloksasin, nalidiksik asit, moksifloksasin, norfloksasin, pefloksasin, ofloksasin, sulfadoksin, sulfafurazol, sulfametizol, sulfametoksazol/trimetoprim, sulfisoksazol, aminosalisilik asit, izoniazid, kloramfenikol, vankomisin"
+  },
+  "interactions[216]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Mikonazol, ekonazol, flukonazol, ketokonazol, itrakonazol, vorikonazol"
+  },
+  "interactions[217]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Proguanil, metronidazol, nimorazol, tinidazol, kinidin"
+  },
+  "interactions[218]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Proguanil, metronidazol, nimorazol, tinidazol, kinidin"
+  },
+  "interactions[219]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Proguanil, metronidazol, nimorazol, tinidazol, kinidin"
+  },
+  "interactions[220]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Delavirdin, efavirenz, etravirin, nevirapin, atazanavir, ritonavir"
+  },
+  "interactions[221]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Delavirdin, efavirenz, etravirin, nevirapin, atazanavir, ritonavir"
+  },
+  "interactions[222]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[223]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[224]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[225]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[226]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[227]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[228]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[229]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[230]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Asetominofen (parasetamol), aspirin (asetilsalisilik asit), diflunizal, proproksifen, tramadol, diklofenak, indometazin, ketorolak, sulindak, fenoprofen, ibuprofen, ketoprofen, naproksen, oksaprozin, selekoksib, etorikoksib, lumirakaksib, rofekoksib, mefenamik asit, meklofenamik asit, lornoksikam, piroksikam, glukozamin"
+  },
+  "interactions[231]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[232]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[233]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[234]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[235]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[236]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[237]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[238]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[239]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[240]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[241]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[242]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[243]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Siklofosfamid, ifodfamid, karboplatin, kapesitabin, florourasil, tegafur, paklitaksel, transtuzumab, etoposid, erlotinib, gefitinib, sorafenib, romidepsin, voriostat"
+  },
+  "interactions[244]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Aşılar: İnfluenza aşısı"
+  },
+  "interactions[245]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Vitaminler: E vitamini"
+  },
+  "interactions[246]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Alkol, benzotonyum klorür, disülfiram, metilsalisilat merhemi, trolamin salisilat merhemi, orlistat"
+  },
+  "interactions[247]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Alkol, benzotonyum klorür, disülfiram, metilsalisilat merhemi, trolamin salisilat merhemi, orlistat"
+  },
+  "interactions[248]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Alkol, benzotonyum klorür, disülfiram, metilsalisilat merhemi, trolamin salisilat merhemi, orlistat"
+  },
+  "interactions[249]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Alkol, benzotonyum klorür, disülfiram, metilsalisilat merhemi, trolamin salisilat merhemi, orlistat"
+  },
+  "interactions[250]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Disopiramid, spironolakton, klortalidon, kolesevelam, kolestiramin, bosentan, ubikinon (ubidekarenon)"
+  },
+  "interactions[251]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Disopiramid, spironolakton, klortalidon, kolesevelam, kolestiramin, bosentan, ubikinon (ubidekarenon)"
+  },
+  "interactions[252]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Disopiramid, spironolakton, klortalidon, kolesevelam, kolestiramin, bosentan, ubikinon (ubidekarenon)"
+  },
+  "interactions[253]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Disopiramid, spironolakton, klortalidon, kolesevelam, kolestiramin, bosentan, ubikinon (ubidekarenon)"
+  },
+  "interactions[254]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Disopiramid, spironolakton, klortalidon, kolesevelam, kolestiramin, bosentan, ubikinon (ubidekarenon)"
+  },
+  "interactions[255]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Disopiramid, spironolakton, klortalidon, kolesevelam, kolestiramin, bosentan, ubikinon (ubidekarenon)"
+  },
+  "interactions[256]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Ranitidin, sukralfat, aprepitant, fosaprepitant"
+  },
+  "interactions[257]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Ranitidin, sukralfat, aprepitant, fosaprepitant"
+  },
+  "interactions[258]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Trazodon, fenobarbital, primidon, karbamazepin, fenitoin, haloperidol, klordiazepoksid, butobarbital, pentobarbital, sekobarbital"
+  },
+  "interactions[259]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Trazodon, fenobarbital, primidon, karbamazepin, fenitoin, haloperidol, klordiazepoksid, butobarbital, pentobarbital, sekobarbital"
+  },
+  "interactions[260]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Trazodon, fenobarbital, primidon, karbamazepin, fenitoin, haloperidol, klordiazepoksid, butobarbital, pentobarbital, sekobarbital"
+  },
+  "interactions[261]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Trazodon, fenobarbital, primidon, karbamazepin, fenitoin, haloperidol, klordiazepoksid, butobarbital, pentobarbital, sekobarbital"
+  },
+  "interactions[262]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Trazodon, fenobarbital, primidon, karbamazepin, fenitoin, haloperidol, klordiazepoksid, butobarbital, pentobarbital, sekobarbital"
+  },
+  "interactions[263]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Trazodon, fenobarbital, primidon, karbamazepin, fenitoin, haloperidol, klordiazepoksid, butobarbital, pentobarbital, sekobarbital"
+  },
+  "interactions[264]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kortizon, prednizon, östrojen içeren lasofoksifen, raloksifen, metimazol, propiltiourasil, kortikotropin, aminoglutetimid"
+  },
+  "interactions[265]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kortizon, prednizon, östrojen içeren lasofoksifen, raloksifen, metimazol, propiltiourasil, kortikotropin, aminoglutetimid"
+  },
+  "interactions[266]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kortizon, prednizon, östrojen içeren lasofoksifen, raloksifen, metimazol, propiltiourasil, kortikotropin, aminoglutetimid"
+  },
+  "interactions[267]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kortizon, prednizon, östrojen içeren lasofoksifen, raloksifen, metimazol, propiltiourasil, kortikotropin, aminoglutetimid"
+  },
+  "interactions[268]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kortizon, prednizon, östrojen içeren lasofoksifen, raloksifen, metimazol, propiltiourasil, kortikotropin, aminoglutetimid"
+  },
+  "interactions[269]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Peginterferon alfa-2b, siklosporin, azatiyoprin"
+  },
+  "interactions[270]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Peginterferon alfa-2b, siklosporin, azatiyoprin"
+  },
+  "interactions[271]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Dikloksasilin, nafsilin, rifampisin, rifapentin"
+  },
+  "interactions[272]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Dikloksasilin, nafsilin, rifampisin, rifapentin"
+  },
+  "interactions[273]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Antimikotikler: Griseofulvin"
+  },
+  "interactions[274]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Ribavirin, efavirenz, nevirapin, darunavir, ritonavir"
+  },
+  "interactions[275]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Ribavirin, efavirenz, nevirapin, darunavir, ritonavir"
+  },
+  "interactions[276]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Siklofosfamid, merkaptopürin, mitotan"
+  },
+  "interactions[277]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Siklofosfamid, merkaptopürin, mitotan"
+  },
+  "interactions[278]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "C vitamini, K vitamini"
+  },
+  "interactions[279]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "C vitamini, K vitamini"
+  },
+  "interactions[280]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Alkol, etretinat, izotretinoin"
+  },
+  "interactions[281]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Alkol, etretinat, izotretinoin"
+  },
+  "interactions[282]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Alkol, benzotonyum klorür, disülfiram, metilsalisilat merhemi, trolamin salisilat merhemi, orlistat"
+  }
+ }
+}

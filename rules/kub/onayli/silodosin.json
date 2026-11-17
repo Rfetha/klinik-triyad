@@ -1,0 +1,216 @@
+{
+ "active_ingredient": "silodosin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 51,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 51,
+   "upper": 81,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 8,
+ "indication": [
+  "Benign prostat hiperplazisinin (BPH) belirti ve semptomlarının tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": null,
+ "hypersensitivity": [
+  "silodosin"
+ ],
+ "interactions": [
+  {
+   "partner": "α-adrenoseptor antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "PDE - 5 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "antihipertansifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "bu enzim ve taşıyıcılarını inhibe eden",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "indükleyen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "barbiruratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Hafif böbrek yetmezligi olan hastalarda (CLCR 50 - 80 ml/dak) doz ayarlaması gerekli değildir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Ciddi bobrek yetmezliği (CLCR <30 ml/dak) olan hastalarda kullanımı önerilmez"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Orta derecede böbrek yetmezliği (CLCR 30 - 50 ml/dak) olan hastalar için başlangıç dozu günlük 4 mg olarak önerilmektedir, hastaların bireysel cevabına bağlı olarak bir haftalık tedaviden sonra doz günde bir defa 8 mg' a yükseltilebilir."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Hafif böbrek yetmezligi olan hastalarda (CLCR 50 - 80 ml/dak) doz ayarlaması gerekli değildir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen doz günde 1 kapsül SİLODOPİN 8 mg' dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Benign prostat hiperplazisinin (BPH) belirti ve semptomlarının tedavisinde kullanılır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Sonuç olarak diger α-adrenoseptor antagonistleriyle birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Güçlü CYP3A4 inhibitörleriyle (ketokonazol, itrakonazol ya da ritonavir gibi) birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bununla beraber PDE - 5 inhibitorleri ile birlikte silodosin kullanan hastalar muhtemel advers reaksiyonlar için izlenmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Buna rağmen antihipertansiflerle kullanılmaya başlarken dikkat edilmeli ve muhtemel advers etkiler için hastalar gözlenmelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin madde ya da yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda kullanımı kontrendikedir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Güçlü CYP3A4 inhibitörleriyle (ketokonazol, itrakonazol ya da ritonavir gibi) birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Güçlü CYP3A4 inhibitörleriyle (ketokonazol, itrakonazol ya da ritonavir gibi) birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Güçlü CYP3A4 inhibitörleriyle (ketokonazol, itrakonazol ya da ritonavir gibi) birlikte kullanımı önerilmemektedir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu enzim ve taşıyıcılarını inhibe eden (ör.ketokonazol, itrakonazol, ritonavir veya siklosporin) ya da indükleyen (ör. rifampisin, barbiruratlar, karbamazepin, fenitoin) maddeler silodosin ve aktif metabolitlerinin plazma konsantrasyonlarını etkileyebilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu enzim ve taşıyıcılarını inhibe eden (ör.ketokonazol, itrakonazol, ritonavir veya siklosporin) ya da indükleyen (ör. rifampisin, barbiruratlar, karbamazepin, fenitoin) maddeler silodosin ve aktif metabolitlerinin plazma konsantrasyonlarını etkileyebilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu enzim ve taşıyıcılarını inhibe eden (ör.ketokonazol, itrakonazol, ritonavir veya siklosporin) ya da indükleyen (ör. rifampisin, barbiruratlar, karbamazepin, fenitoin) maddeler silodosin ve aktif metabolitlerinin plazma konsantrasyonlarını etkileyebilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu enzim ve taşıyıcılarını inhibe eden (ör.ketokonazol, itrakonazol, ritonavir veya siklosporin) ya da indükleyen (ör. rifampisin, barbiruratlar, karbamazepin, fenitoin) maddeler silodosin ve aktif metabolitlerinin plazma konsantrasyonlarını etkileyebilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu enzim ve taşıyıcılarını inhibe eden (ör.ketokonazol, itrakonazol, ritonavir veya siklosporin) ya da indükleyen (ör. rifampisin, barbiruratlar, karbamazepin, fenitoin) maddeler silodosin ve aktif metabolitlerinin plazma konsantrasyonlarını etkileyebilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu enzim ve taşıyıcılarını inhibe eden (ör.ketokonazol, itrakonazol, ritonavir veya siklosporin) ya da indükleyen (ör. rifampisin, barbiruratlar, karbamazepin, fenitoin) maddeler silodosin ve aktif metabolitlerinin plazma konsantrasyonlarını etkileyebilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu enzim ve taşıyıcılarını inhibe eden (ör.ketokonazol, itrakonazol, ritonavir veya siklosporin) ya da indükleyen (ör. rifampisin, barbiruratlar, karbamazepin, fenitoin) maddeler silodosin ve aktif metabolitlerinin plazma konsantrasyonlarını etkileyebilir."
+  }
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "active_ingredient": "gefitinib",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 21,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 21,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 250,
+ "indication": [
+  "Epidermal büyüme faktörü reseptörü (EGFR) gen exon 19 delesyonu ve/veya exon 21 mutasyonu gösterilmiş metastatik non-skuamöz küçük hücreli dışı akciğer kanseri"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "gefitinib"
+ ],
+ "interactions": [
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "potent CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kuvvetli bir CYP2D6 inhibitörü",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "proton pompası inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "H2 reseptör-antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "ranitidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antasitler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "vinorelbin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "dar terapötik indeksi olan CYP2D6 substratları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "metoprolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "barbitüratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "proteaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek fonksiyonu bozulmuş olan hastalarda kreatinin klirensi >20 ml/dak olduğunda doz ayarlaması gerekli değildir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi  20 ml/dak olan hastalarda sadece sınırlı veri mevcuttur ve bu hastalarda dikkatli olunması tavsiye edilmektedir"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek fonksiyonu bozulmuş olan hastalarda kreatinin klirensi >20 ml/dak olduğunda doz ayarlaması gerekli değildir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen günlük doz 250 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Epidermal büyüme faktörü reseptörü (EGFR) gen exon 19 delesyonu ve/veya exon 21 mutasyonu, akredite bir laboratuvarda gösterilmiş metastatik non-skuamöz küçük hücreli dışı akciğer kanseri hastalarında progresyona kadar kullanımı endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "IRESSA açıkça gerekli olmadığı durumlarda gebelik sırasında kesinlikle kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin madde veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4’ü indükleyen tıbbi ürünlerle eşzamanlı tedaviden (örn. fenitoin, karbamazepin, rifampisin, barbitüratlar veya St John’s wort, Hypericum perforatum) kaçınılmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4’ü indükleyen tıbbi ürünlerle eşzamanlı tedaviden (örn. fenitoin, karbamazepin, rifampisin, barbitüratlar veya St John’s wort, Hypericum perforatum) kaçınılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4’ü indükleyen tıbbi ürünlerle eşzamanlı tedaviden (örn. fenitoin, karbamazepin, rifampisin, barbitüratlar veya St John’s wort, Hypericum perforatum) kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4’ü indükleyen tıbbi ürünlerle eşzamanlı tedaviden (örn. fenitoin, karbamazepin, rifampisin, barbitüratlar veya St John’s wort, Hypericum perforatum) kaçınılmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 inhibitörleriyle eşzamanlı tedavi uygulanması durumlarında hasta gefitinibin istenmeyen reaksiyonları için yakından izlenmelidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 aktivitesi inhibitörleriyle (örn. ketokonazol, posakonazol, vorikonazol, proteaz inhibitörleri, klaritromisin, telitromisin) ile eşzamanlı kullanılması gefitinib plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 aktivitesi inhibitörleriyle (örn. ketokonazol, posakonazol, vorikonazol, proteaz inhibitörleri, klaritromisin, telitromisin) ile eşzamanlı kullanılması gefitinib plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 aktivitesi inhibitörleriyle (örn. ketokonazol, posakonazol, vorikonazol, proteaz inhibitörleri, klaritromisin, telitromisin) ile eşzamanlı kullanılması gefitinib plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 aktivitesi inhibitörleriyle (örn. ketokonazol, posakonazol, vorikonazol, proteaz inhibitörleri, klaritromisin, telitromisin) ile eşzamanlı kullanılması gefitinib plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 aktivitesi inhibitörleriyle (örn. ketokonazol, posakonazol, vorikonazol, proteaz inhibitörleri, klaritromisin, telitromisin) ile eşzamanlı kullanılması gefitinib plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "İtrakonazol ile ön tedavi (potent bir CYP3A inhibitörü) sağlıklı gönüllülerde gefitinibin ortalama EAA’sında %80’lik artışa neden olmuştur."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Eğer kuvvetli bir CYP2D6 inhibitörü ile eşzamanlı tedavi başlatılmışsa, hasta istenmeyen reaksiyonlar için yakından izlenmelidir."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Eşzamanlı olarak varfarin ve gefitinib alan hastalar protrombin zamanı (PT) veya INR’deki değişiklikler için düzenli olarak izlenmelidir."
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Proton pompası inhibitörleri ve H2 reseptör-antagonistleri gibi gastrik pH’da anlamlı şekilde sürekli artışa neden olan tıbbi ürünler gefitinibin biyoyararlanımını ve plazma konsantrasyonlarını ve bu nedenle etkililiğini düşürebilir."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Proton pompası inhibitörleri ve H2 reseptör-antagonistleri gibi gastrik pH’da anlamlı şekilde sürekli artışa neden olan tıbbi ürünler gefitinibin biyoyararlanımını ve plazma konsantrasyonlarını ve bu nedenle etkililiğini düşürebilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Gefitinibin ranitidin ile eşzamanlı olarak gastrik pH’da ≥5 şeklinde sürekli artışa neden olan dozu sağlıklı gönüllülerde ortalama gefitinib EAA’sında %47 düşüşe neden olmuştur"
+  },
+  "interactions[16]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Gefitinibin alınma zamanına yakın zamanlarda düzenli olarak alınan antasitler de benzer bir etkiye sahip olabilir"
+  },
+  "interactions[17]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Gefitinib ve vinorelbin’in eşzamanlı olarak kullanılmış olduğu faz II klinik çalışmalardan elde edilen veriler, gefitinibin vinorelbin’in nötropenik etkisini kötüleştirebileceğini göstermiştir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Gefitinib ile kombinasyon halinde CYP2D6 substratlarının kullanımı dikkate alındığında, özellikle dar terapötik indeksi olan ürünler için CYP2D6 substratında doz modifikasyonu yapılması düşünülmelidir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Bu metoprolol’e maruziyette %35’lik artışla sonuçlanmıştır."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP3A4’ü indükleyen tıbbi ürünlerle eşzamanlı tedaviden (örn. fenitoin, karbamazepin, rifampisin, barbitüratlar veya St John’s wort, Hypericum perforatum) kaçınılmalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potent CYP3A4 aktivitesi inhibitörleriyle (örn. ketokonazol, posakonazol, vorikonazol, proteaz inhibitörleri, klaritromisin, telitromisin) ile eşzamanlı kullanılması gefitinib plazma konsantrasyonlarını artırabilir."
+  }
+ }
+}

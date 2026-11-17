@@ -1,0 +1,159 @@
+{
+ "active_ingredient": "pembrolizumab",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "LIMITED_DATA",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Melanom",
+  "Küçük Hücreli Dışı Akciğer Kanseri (KHDAK)",
+  "Ürotelyal Karsinom",
+  "Skuamöz Hücreli Baş Boyun Karsinomu (SHBBK)",
+  "Renal Hücreli Karsinom (RCC)",
+  "Klasik Hodgkin Lenfoma (cHL)",
+  "Özofagus Karsinomu",
+  "Kolorektal Kanser (mCRC)",
+  "Üçlü Negatif Meme Kanseri (TNBC)",
+  "Mikrosatellit İnstabilitesi Yüksek (MSI-H) Veya Uyumsuzluk Onarım Eksikliği (dMMR) İzlenen Solid Tümörlü Kanser",
+  "Rahim Ağzı Kanseri",
+  "Gastrik veya Gastroözofageal Bileşke (GEJ) Adenokarsinomu"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "CRE",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "TBil",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "pembrolizumab"
+ ],
+ "interactions": [
+  {
+   "partner": "sistemik kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "immünosupresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "aksitinib",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  }
+ ],
+ "source": "KÜB §4.2, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "4.1 Terapötik endikasyonlar Melanom KEYTRUDA’nın, rezeke edilemeyen veya metastatik malign melanoma tedavisinde"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 14,
+   "quote": "Kadının klinik durumu pembrolizumab tedavisini mutlaka gerektirmedikçe KEYTRUDA gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 8,
+   "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Pembrolizumaba başlamadan önce sistemik kortikosteroidlerin veya immünosupresanların kullanımından kaçınılmalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Pembrolizumaba başlamadan önce sistemik kortikosteroidlerin veya immünosupresanların kullanımından kaçınılmalıdır"
+  },
+  "lab[0]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Derece ≥3 ve kreatininde ÜNL’nin > 3 katı yükselme Tedaviyi kalıcı olarak bırakınız."
+  },
+  "lab[1]": {
+   "section": "4.2",
+   "page": 6,
+   "quote": "Derece ≥3 ve AST veya ALT ÜNL’den >5 kat daha yüksek ya da total bilirubin ÜNL’den >3 kat daha yüksek Tedaviyi kalıcı olarak bırakınız."
+  },
+  "lab[2]": {
+   "section": "4.2",
+   "page": 6,
+   "quote": "Derece ≥3 ve AST veya ALT ÜNL’den >5 kat daha yüksek ya da total bilirubin ÜNL’den >3 kat daha yüksek Tedaviyi kalıcı olarak bırakınız."
+  },
+  "lab[3]": {
+   "section": "4.2",
+   "page": 6,
+   "quote": "Derece ≥3 ve AST veya ALT ÜNL’den >5 kat daha yüksek ya da total bilirubin ÜNL’den >3 kat daha yüksek Tedaviyi kalıcı olarak bırakınız."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Pembrolizumab, aksitinib ile birlikte verildiğinde, ilerlemiş RCC’li hastalarda beklenenden daha fazla sıklıkta 3. ve 4. derece ALT ve AST yükselmeleri bildirilmiştir"
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 7,
+   "quote": "Hafif veya orta derecede böbrek yetmezliği olan hastalarda doz ayarlaması gerekmemektedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 7,
+   "quote": "KEYTRUDA şiddetli böbrek yetmezliği olan hastalarda çalışılmamıştır"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 7,
+   "quote": "Hafif veya orta derecede böbrek yetmezliği olan hastalarda doz ayarlaması gerekmemektedir."
+  }
+ }
+}

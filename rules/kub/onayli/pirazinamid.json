@@ -1,0 +1,166 @@
+{
+ "active_ingredient": "pirazinamid",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 3000,
+ "indication": [
+  "tuberkulozun turn formlari"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "pirazinamid"
+ ],
+ "interactions": [
+  {
+   "partner": "probenesid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "allopurinol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "ofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "levofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "hepatotoksik daclar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "izoniyazid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "etiyonamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Kreatinin klirensi 30 mL/dk'nm altindaki hastalarda doz ayarlamasi gerekir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Kreatinin klirensi 30 mL/dk'nm altindaki hastalarda doz ayarlamasi gerekir. Haftada 3 defa ye her seferinde 20-30 mg/kg dozunda uygulama taysiye edilir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Gunluk doz 3 g'i geymemelidir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Pirazinamid, tuberkulozun turn formlarmin tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "Fetuse etkileri tam olarak bilinmediginden sadece cok gerekliyse fayda-zarar orani dikkate alinarak kullanimina karar verilmelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Pirazinamid'e ye ilacin icerisindeki yardimci maddelerden herhangi birine karsi asin duyarhhgi olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Es zamanli tedavi icin uygun probenesid dozu tespit edilmemistir. Bu nedenle pirazinamid He es zamanh kullandmamalidir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Allopurinol: Allopurinol ile es zamanli kullammi pirazinamidin aktif metaboliti olan pirazinoik asitin EAA'm yaklasik %70 oraninda artier."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Ofloksasin veya levofloksasinin pirazinamid ile es zamanh kullammi tedavinin kesilmesini gerektiren ytiksek oranda advers etkiye olusumu ile iliskilidir (am. hepatik, gastrointestinal, muskilloskeletal). Es zamanli tedavi mutlak suretle gerekli ise, hastalann dikkatle izlenmesi gerekir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Ofloksasin veya levofloksasinin pirazinamid ile es zamanh kullammi tedavinin kesilmesini gerektiren ytiksek oranda advers etkiye olusumu ile iliskilidir (am. hepatik, gastrointestinal, muskilloskeletal). Es zamanli tedavi mutlak suretle gerekli ise, hastalann dikkatle izlenmesi gerekir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Hepatotoksik daclarla birlikte kullammi (orn. rifampisin, izoniyazid, etiyonamid) hepatotoksisiteyi artirabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Hepatotoksik daclarla birlikte kullammi (orn. rifampisin, izoniyazid, etiyonamid) hepatotoksisiteyi artirabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Hepatotoksik daclarla birlikte kullammi (orn. rifampisin, izoniyazid, etiyonamid) hepatotoksisiteyi artirabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Hepatotoksik daclarla birlikte kullammi (orn. rifampisin, izoniyazid, etiyonamid) hepatotoksisiteyi artirabilir."
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Eger transaminaz duzeyleri, semptomlu ya da semptomsuz ULN (normal fist limit)'nin bes kati ya da sarilik ve/veya hepatit semptomu ile beraber ULN (normal list limit)'nin tic kati ise PIRAZINID kesilmeli ye yeniden baslanmamalidir."
+  },
+  "lab[1]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Eger transaminaz duzeyleri, semptomlu ya da semptomsuz ULN (normal fist limit)'nin bes kati ya da sarilik ve/veya hepatit semptomu ile beraber ULN (normal list limit)'nin tic kati ise PIRAZINID kesilmeli ye yeniden baslanmamalidir."
+  }
+ }
+}
