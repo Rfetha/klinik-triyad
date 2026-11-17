@@ -12,6 +12,8 @@ from rxlab.tools.resolution import Resolution
 from rxlab.tools.rule_base import RuleBase
 
 _COMPONENT_SEPARATOR = re.compile(r"\s+ve\s+|\+|/", re.IGNORECASE)
+# K163: aynı etken adı hem sistemik hem topikal ATC'ye düşerse topikaller elenir (göz/kulak, deri, topikal kas-iskelet).
+_TOPICAL_ATC_PREFIXES = ("S", "D", "M02")
 _SOURCE = "rules/archive/drug_ilaclardb_raw.json (ilaclardb)"
 
 
@@ -61,10 +63,16 @@ class IdentityResolver:
         if prefix:
             return prefix
         # Etken adı: düzeltilmiş etkene bakılır (K60); ham etiket tutarsız ürünlerde yanlış olabilir.
-        return [
+        by_ingredient = [
             u for u in self._products
             if len(ingredients := self._atc_ingredients(u)[1]) == 1 and ingredients[0] == name
         ]  # fmt: skip
+        # Why: hepsi topikalse eleme yapılmaz; sessiz geçiş yok (K67/K72).
+        systemic = [
+            u for u in by_ingredient
+            if not self._atc_ingredients(u)[0].startswith(_TOPICAL_ATC_PREFIXES)
+        ]  # fmt: skip
+        return systemic or by_ingredient
 
     def atc_set(self, ingredient: str) -> frozenset[str]:
         """Etkeni ("etken tuz" kökü dahil) tek etken taşıyan geçerli ürünlerin ATC kodları; ad bilinmiyorsa boş."""

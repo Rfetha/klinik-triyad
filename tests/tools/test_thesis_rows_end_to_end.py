@@ -41,18 +41,6 @@ FIXTURE_SPECIFIC: dict[str, str] = {
     "test_t2_alt_3_uln_above_diclofenac_contraindication": (
         "Tez: CONTRAINDICATED (ALT > 3 x ÜSN); gerçek diklofenak KÜB'ünde lab kuralı yok (lab=[]; ALT eşiği tezin örnek eşiği, CLAUDE.md kural 3) ve GFR bandı (KÜB §4.2 s.3 'Hafif ila orta şiddette böbrek yetmezliği ... dikkat') kreatinin ister: gerçek karar ASK."
     ),
-    "test_t2_antibiogram_cipro_r_contraindication": (
-        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
-    ),
-    "test_t2_antibiogram_cipro_i_adjust_dose": (
-        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
-    ),
-    "test_t2_antibiogram_cipro_s_nitrofurantoin_s_warn": (
-        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
-    ),
-    "test_t2_antibiogram_cipro_not_tested_ask_culture_missing": (
-        "Gerçek tabanda siprofloksasin KÜB'ü var (CrCl <30 DOSE_LIMIT 500 mg, 30-61 WARN); fikstürde yoktu. Kök etken 'siprofloksasin' artık bilindiğinden göz damlası ürünleri (S01AE03: SIPROGUT, SIPLONE, FLOXIMED) ad çözümünde tablet (J01MA02) ile aynı kökü paylaşır: IDENTITY RULE_MISSING 'ilaç adı belirsiz: ATC [J01MA02, S01AE03]', etken çözülmez, ANTIBIYOGRAM bulgusu üretilmez. Test fikstürün 'siprofloksasin KÜB yok' varsayımına özgü."
-    ),
     "test_t3_verapamil_colchicine_adjust_dose": (
         "Tez: ADJUST_DOSE; gerçek: ASK (creatinine, diagnosis_icd10). Verapamil-kolşisin DOSE_LIMIT etkileşimi gerçek KÜB'de de var (kolşisin KÜB §4.5 s.6). Gerçek KÜB böbrek bandı (kolşisin CrCl<10 CONTRAINDICATED, 10-51 DOSE_LIMIT 3 mg; KÜB §4.2 s.2 'kreatin klerensi 10-50 mL/dak') hasta kreatinini/kilosu ister; tez satırı böbrek verisi vermez, karar ASK. Beklenti fikstürün bandsız kuralına özgü."
     ),

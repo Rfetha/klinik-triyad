@@ -350,3 +350,60 @@ def test_resolve_k85_v06_nutrition_product_out_of_audit_k64_identity_finding(res
     c = _resolve(resolver, "Aptamil AR 400 G")
     assert c.ingredients == () and c.atc is None
     assert "K64 denetim dışı" in c.findings[0].rule
+
+
+def _stub_resolver(*atcs, ingredient="x"):
+    products = [
+        SimpleNamespace(
+            name=f"P{i}", name_normalized=f"p{i}", ingredients=[ingredient],
+            atc=atc, barcode=i, strength_mg=None,
+        )
+        for i, atc in enumerate(atcs)
+    ]  # fmt: skip
+    return IdentityResolver(
+        SimpleNamespace(
+            drug_identity_raw=SimpleNamespace(products=products),
+            kub_ingredients=lambda: frozenset({ingredient}),
+            correction=lambda _: None,
+            is_unapproved_inconsistent=lambda _: False,
+            is_out_of_audit=lambda _: False,
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("atcs", "atc"),
+    [
+        (("J01MA02", "S01AE03"), "J01MA02"),
+        (("M01AB05", "M02AA15", "D11AX18", "S01BC03"), "M01AB05"),
+        (
+            ("S01AE03", "D06AX"),
+            None,
+        ),  # yalnız topikal: eleme yok, mevcut davranış (belirsiz)
+        (("L04AX03", "L01BA01"), None),
+        (("C08DA01", "C09BB10"), None),
+        (("M01AB05", "M01AE01", "S01BC03"), None),  # elemeden sonra hâlâ iki sistemik
+    ],
+)
+def test_resolve_k163_topical_atc_prefixes_dropped_only_when_systemic_remains(
+    atcs, atc
+):
+    c = _resolve(_stub_resolver(*atcs), "x")
+    assert c.atc == atc
+    if atc is None:
+        assert c.findings[0].action_set == [FindingAction.RULE_MISSING]
+    else:
+        assert not c.findings
+
+
+@pytest.mark.parametrize(
+    ("name", "atc"),
+    [
+        ("Siprofloksasin", "J01MA02"),
+        ("Levofloksasin", "J01MA12"),
+        ("Gentamisin", "J01GB03"),
+    ],
+)
+def test_resolve_k163_real_base_systemic_atc(real_rule_base, name, atc):
+    c = _resolve(IdentityResolver(real_rule_base), name)
+    assert c.atc == atc and not c.findings
