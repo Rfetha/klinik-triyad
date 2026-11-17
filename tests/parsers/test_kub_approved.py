@@ -60,8 +60,10 @@ def test_build_picks_on_dolum_then_gold_and_validates(tmp_path):
 
 def test_build_reports_active_ingredient_diff(tmp_path):
     scope, primary, od, gold = _fixture(tmp_path, {"AAA": "h1"}, ["zzz_h1"], [])
-    _, diffs = build(tmp_path / "out", scope, primary, od, gold)
+    out = tmp_path / "out"
+    _, diffs = build(out, scope, primary, od, gold)
     assert diffs == {"AAA": "zzz"}
+    assert json.loads((out / "aaa.json").read_text())["active_ingredient"] == "AAA"
 
 
 def test_select_sources_missing_raises(tmp_path):

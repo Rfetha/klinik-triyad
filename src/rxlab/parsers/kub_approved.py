@@ -61,16 +61,19 @@ def build(
     on_dolum_dir=ON_DOLUM,
     gold_path=GOLD,
 ):
-    """out_dir'i yeniden üretir; her kural KubRule'dan geçer. Döner: (etken → kaynak, active_ingredient farkları)."""
+    """out_dir'i yeniden üretir; her kural KubRule'dan geçer. Döner: (etken → kaynak, kaynakta active_ingredient'ı farklı olanlar: etken → kaynak adı)."""
     gold = _load(gold_path)
     sources = select_sources(_load(scope_path), _load(primary_path), on_dolum_dir, gold)
-    rules = {}
+    rules, diffs = {}, {}
     for etken, (kind, doc_id) in sources.items():
         raw = (
             gold["documents"][doc_id]
             if kind == "gold"
             else _load(on_dolum_dir / f"{doc_id}.json")
         )
+        if normalize_name(raw["active_ingredient"]) != normalize_name(etken):
+            diffs[etken] = raw["active_ingredient"]
+            raw = {**raw, "active_ingredient": etken}  # K159 (2): kapsam etkeni yazılır
         KubRule.model_validate(raw)
         rules[etken] = raw
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -85,11 +88,6 @@ def build(
     (out_dir / "_sources.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
-    diffs = {
-        e: raw["active_ingredient"]
-        for e, raw in rules.items()
-        if normalize_name(raw["active_ingredient"]) != normalize_name(e)
-    }
     return index, diffs
 
 
