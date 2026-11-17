@@ -13,24 +13,7 @@
 
 ### [~] 📝 KART 1.1: Veri Ayrıştırıcılar (Parsers) — 🔄 DEVAM EDİYOR
 - **Durum:** `[IN PROGRESS]` — 1.1.a-n bitti (1.1.n Faz 9.9 ile kapandı, kalan tek ürün POLIVIT DEVRET); Faz 9 durağı bekliyor: 1.7 kapanınca `[DONE]` olur (K111, K136). İlaç kimliği `data/drug_identity.json` (7.987 ürün, K89/K96); 1.7'ye devredilen KÜB işleri 1.7.b notunda. Ayrıntı: `reports/epic1-evidence.md` §Pano metinleri (2026-11-16), §Kart 1.1 geçmiş ve git geçmişi.
-- **Tez referansı:** §3.2 (T1, T3, T2), §4.1 (Kaynaklar, K10), §5.2 (SUT ayrıştırıcıları 5-10 saat), P4-P7; K28, K39, K40.
-- **Hedef:** SUT EK-4/D, EK-4/E, EK-4/A, TABİP ilaclardb, Özarda 2014 ve EUCAST kaynaklarını sürüm tarihli, şemaya uyan JSON kural tabanlarına dönüştürmek.
-- **Bağlam / Neden:** T1 doğrulayıcısı EK-4/D ağacına, T3'ün EK-4/E kontrolü EK-4/E tablosuna, T2'nin lab ve antibiyogram bacakları Özarda ve EUCAST tablolarına dayanır. EK-4/A'da etken madde sütunu yok; marka→etken madde ve ATC çözümü için ilaclardb şart (P5, P6). Kural sürüm tarihi (K31) RS3 alt test 2 için her tabloda tutulmalıdır.
-- **Girdiler:**
-  - SUT güncel işlenmiş metin (pilotta 02.10.2026 sürümü; `.doc → LibreOffice → docx → regex`), `pilots/ek4d/ek4d.docx`
-  - TABİP ilaclardb (CC0; `ilac.json`, yeniden indirilir — tezde kopyalanmadı notu)
-  - Özarda 2014 (CCLM) 25 testlik Türk referans aralıkları
-  - EUCAST klinik sınır değer tabloları (tek sürüm)
-  - ESC kılavuzu (skor bileşenleri; Kart 1.2'de kullanılır)
-- **Çıktılar** (önerilen yollar):
-  - `rules/ek4d.json` (ağaç + ICD tablosu + ilaç yaprakları + `rule_version_date`)
-  - `rules/ek4e.json`, `rules/ek4a.json`
-  - `rules/archive/drug_ilaclardb_raw.json` (marka → etken madde → ATC)
-  - `rules/ozarda.json`, `rules/eucast.json`
-  - `rules/drug_class_mapping_ek4d.json` (78 sınıf maddesinin elle eşlemesi)
-  - `rules/spectrum_table.json` (de-eskalasyon için elle kurulan küçük tablo)
-  - Betikler: `src/rxlab/parsers/parse_sut.py`, `parse_ilaclardb.py`, `parse_ozarda.py`, `parse_eucast.py`
-- **Görevler:**
+- **Tez referansı / Hedef:** §3.2, §4.1, §5.2, P4-P7, K28, K39, K40: SUT EK-4/D, EK-4/E, EK-4/A, ilaclardb, Özarda 2014 ve EUCAST kaynaklarını sürüm tarihli, şemaya uyan JSON kural tabanlarına dönüştürmek (`rules/`, `src/rxlab/parsers/`).
   - [x] **1.1.a** EK-4/D → `rules/ek4d.json` · kanıt: `epic1-evidence.md` §1.1.a
   - [x] **1.1.b** EK-4/E → `rules/ek4e.json`, `ek4e_manual.json` · kanıt: `epic1-evidence.md` §1.1.b
   - [x] **1.1.c** EK-4/A → `rules/ek4a.json` · kanıt: `epic1-evidence.md` §1.1.c
@@ -46,29 +29,17 @@
   - [x] **1.1.m** Birleşik ilaç kimlik veri seti `data/drug_identity.json` (K89, K96) · kanıt: `epic1-evidence.md` §1.1.m
   - [x] **1.1.n** 'Denetlenmedi' etken zenginleştirme (K86, K100, K102): 815 + 60 etken yazıldı, 624 ürün `rules/archive/drug_unsourced_approved.json`'a işaretlendi; review-k86 kritik 0 · kanıt: `4c83a13`, `30269ba`, `32833ee`, `9ba6c5f`, `37c1989`, `baf70c1`, `135d18b`
     - Faz 9.9 (2026-11-16; K124 (2), K128, K132): etkeni boş 2.072 ürünün 2.071'i ele alındı (onaylı etken düzeltmesi 1.351 → 1.521, 405 ek işaret, POLIVIT DEVRET) · kanıt: `f85c9ac`, `fe39c1f`, `bdfa9e4`, `task-9.9-review.md` APPROVED; no_ingredient 1.448 → 1.043, `tests/parsers` 715 geçti, `validate_rules` 16 OK / 0 HATA.
-- **Bağımlılıklar:** KART 1.5 (şemalar). İnternet erişimi (ilaclardb, EUCAST). SUT için LibreOffice (pilot hattı).
 - **Kabul Kriteri (DoD):**
-  - Tüm çıktılar Kart 1.5 şemalarıyla %100 uyumlu (örn. `{"etken": "metformin", "bantlar": [...]}` KÜB için; bkz. Kart 1.7).
-  - Pilot sayımları (1.1.a-c) üretim betiğiyle yeniden üretilir (sapma varsa gerekçesi yazılı: yeni SUT sürümü).
+  - Tüm çıktılar Kart 1.5 şemalarıyla %100 uyumlu.
+  - Pilot sayımları (1.1.a-c) üretim betiğiyle yeniden üretilir (sapma gerekçeli).
   - 78 sınıf maddesi elle eşlenmiş; her JSON'da `rule_version_date` dolu (K31).
   - EUCAST tek sürüm, skor kılavuzu tek sürüm olarak sabit.
-- **Riskler / Notlar:**
-  - SUT sürümü değişirse sayılar kayar; RS3 (kural kayması) için eski sürüm tablosu da saklanmalı (tez §6.4; eski tablo olarak 2025-12 sürümü örneği §3.2 T1'de geçer).
-  - EK-4/A'da etken madde sütunu yok; ilaclardb eşleşmesi %79,6 (P5/P6) — eşleşmeyen barkodlar DEVRET yoluna düşer (K7 mantığı).
-  - ilaclardb dosyası repoya kopyalanmaz (tez notu); indirme betiği tekrarlanabilir olmalı.
-  - Pilotta Windows için `curl --ssl-no-revoke` gerekti (P9, CRL hatası).
-- **Tahmini efor:** SUT ayrıştırıcıları 5-10 saat (§5.2). Özarda ayrıştırma lab bacağı kaleminde (8-15 saat); EUCAST ayrıştırıcısı antibiyogram kaleminde (50-80 saat; kural ve üretici dahil). İlaclardb ayrıştırıcısı için ayrı kalem tezde belirtilmemiş.
 
 ---
 
 ### [~] 📝 KART 1.2: Python Araç Katmanı (Tool Layer) — 🔄 DEVAM EDİYOR
 - **Durum:** `[IN PROGRESS]` — 1.2.a-l hepsi `[x]`; kart `[DONE]` olmaz: bağımlılık 1.1 ve 1.7 açık (kural 1, K111); Faz 9 durağı bekliyor. 9.6/K138 aracın sınıf eşleşmesini değiştirdi; tez satırları ve HHR testleri 9.10'da gerçek tabanla koşuldu (`a75fdd8`, `reports/kub-real-base.md`; 9 tez satırı fikstüre özgü, strict xfail, K160). Ayrıntı (8.4 antibiyogram, K95, K97 adları): `reports/epic1-evidence.md` §Pano metinleri (2026-11-16), §Kart 1.2 geçmiş ve git geçmişi.
-- **Tez referansı:** §3.1 (çıkarım akışı, K25, K26), §3.2 (T1-T3 "Araç ne yapar"), §3.3 (değişmezlik b), §3.5 (araç çıktısı), §5.2 (saat kalemleri).
-- **Hedef:** Modelin yerine hesapları ve kural taramalarını yapan, kararı değil değerleri ve kuralı döndüren (K26) deterministik Python motorunu yazmak.
-- **Bağlam / Neden:** P13'te model eGFR'yi kendisi hesapladığında doğru sonuç çıkmadı: hesap gereken 9 vakada 0/9. Araç yolunda (okuma + araç) doğru eGFR 12/12. Aracın çıktısı aynı zamanda GRPO ödülünün ve RS3'teki "aracın verdiği yeni kural" testinin zemini.
-- **Girdiler:** Kart 1.1 kural tabanları; Kart 1.7 KÜB kural tabanı; Kart 1.5 şemaları (1. çağrı JSON'u).
-- **Çıktılar** (önerilen yollar): `src/rxlab/tools/` altında `lab_engine.py`, `invariance.py`, `rule_checks.py` (EK-4/D, EK-4/E, KÜB bandı, lab, gebelik, alerji, mükerrer, etkileşim), `antibiogram_engine.py`, `score_engine.py`, `tool_output.py` (tek giriş noktası: `run_checks(reading_json) -> tool_output_json`) ve `tests/tools/`.
-- **Görevler:**
+- **Tez referansı / Hedef:** §3.1, §3.2, §3.3 (b), §3.5, §5.2, K25, K26: kararı değil değerleri ve kuralı döndüren deterministik Python araç motoru (`src/rxlab/tools/`, `tests/tools/`; tek giriş `run_checks`).
   - [x] **1.2.a** `lab_engine.py` birim çevirici · kanıt: `epic1-evidence.md` §1.2.a
   - [x] **1.2.b** `lab_engine.py` CKD-EPI 2021 · kanıt: `epic1-evidence.md` §1.2.b
   - [x] **1.2.c** `lab_engine.py` Cockcroft-Gault · kanıt: `epic1-evidence.md` §1.2.c
@@ -81,18 +52,12 @@
   - [x] **1.2.j** `score_engine.py` · kanıt: `epic1-evidence.md` §1.2.j
   - [x] **1.2.k** `tool_output.py` (`run_checks`), §3.5'in 13 öğesi · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
   - [x] **1.2.l** Tez T1-T3 örnek satırları 31/31 testli · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
-- **Bağımlılıklar:** KART 1.1 (JSON kural tabanları), KART 1.5 (şemalar), KART 1.7 (KÜB kural tabanı; bant/lab/etkileşim alanları için; geliştirme sırasında P9/P10 altın dosyalarıyla başlanabilir).
+- **Bağımlılıklar:** KART 1.1, 1.5, 1.7 (1.7 açık: kural 1, K111).
 - **Kabul Kriteri (DoD):**
-  - Tez §3.1-3.2'deki 31 örnek vaka satırının tamamında araç çıktısı tablodaki "Araç verir" sütunuyla uyumlu (eGFR değerleri CKD-EPI 2021 ile).
-  - P13'ün 12 vakalık okuma+araç testinde doğru eGFR 12/12 (tez P13 araç yolu sonucu).
-  - Araç yolu hiçbir vakada kesilme/zaman aşımı üretmez (deterministik; P13'te modelin kendi hesabı, hesap gereken vakalarda doğru eGFR 0/9).
-  - Eksik alanda aralık dönen her vakada araç çıktısı aralık sınırlarını ve "karar kümesi tek mi" bilgisini içerir (K26).
-- **Riskler / Notlar:**
-  - R14: etkileşim çiftleri KÜB §4.5'ten eksik/hatalı çıkabilir; sınıfla verilen etkileşimler elle sınıf → etken madde tablosuyla açılır (K35).
-  - Kapsam dışı: listede olmayan ilaç, Child-Pugh'a dayalı karaciğer dozu, emzirme, gıda ve bitkisel ürün etkileşimi (K35, K41) — araç bunları "kural yok" döndürür, kartta sabit notla yazılır (§3.6).
-  - Araç **kararı vermez** (K26); karar etiketi üretimi yalnız etiketleyicide (Kart 1.8) ve eğitim ödülünde (İP2).
-  - Pano orijinalinde "kilo veya yaş eksikse 40-120 kg taraması" yazıyordu: tezde kilo 40-120 kg, yaş 5-120 aralığı (uç değerler yeter) — kodda ayrı ayrı uygulanır.
-- **Tahmini efor** (§5.2): lab aracı 8-15; lab bacağı alanları + Özarda işaretleri 8-15; lab → ilaç kuralları 20-40; gebelik + aşırı duyarlılık 10-20; mükerrer 3-5; etkileşim 20-40; antibiyogram 50-80 (EUCAST ayrıştırıcı + kültür üreticisi dahil); risk skorları 15-25. Bu kalemler KÜB kural çıkarımını da kapsar (Kart 1.7 ile örtüşür; çift sayılmamalı).
+  - Tez §3.1-3.2'deki 31 örnek satırın tamamında araç çıktısı "Araç verir" sütunuyla uyumlu (eGFR CKD-EPI 2021).
+  - P13'ün 12 vakalık okuma+araç testinde doğru eGFR 12/12.
+  - Araç yolu hiçbir vakada kesilme/zaman aşımı üretmez (deterministik).
+  - Eksik alanda aralık dönen her vakada çıktı aralık sınırlarını ve "karar kümesi tek mi" bilgisini içerir (K26).
 
 ---
 
@@ -170,30 +135,14 @@
 ---
 
 ### [x] 📝 KART 1.6: İnsan Altın Standardı Tablosu (K24) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-17, goal `gold-1.6`; DoD K139 + K148 ile karşılandı). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.6 ve git geçmişi.
-- **Kapanış kanıtı:** `data/gold/human_gold_25.json` (25 belge; `gold_selection validate` çıkış 0), `human_gold_25.notes.json` (211 not), kaynak %100 (498 dolu alan, `kub_evidence_check` hata 0), `data/gold/p18_comparison.md`; commit `ab0bc7f`, kod `1fe8cfc`. Süreç: opus ön-dolum (K139) → üç sonnet incelemesi → yazar onayı (K146-K149; okuma kuralları D1-D21, K140-K143); 90 madde opus ajan kararı (73 ONAY, 15 DÜZELT, 2 UÇ yazarda). 39 böbrek bandı, 8 lab, 347 etkileşim, 28 aşırı duyarlılık. 1.6.b: 4 belge tek sınıfa düşmüyor (emicizumab, pembrolizumab LIMITED_DATA + NO_ISSUE; risdiplam, etanersept bantsız; P18 kural 1 açık). K150: kılavuz güncellendi, 25 taslak yeniden çıkarıldı, K14 bu taslaklarla ölçüldü.
-- **Tez referansı:** §3.2 "KÜB kural tabanı" (İnsan Altın Standardı Tablosu, K24), §5.1, §5.2 (2-4 saat), K14, K24, K38, P18.
-- **Hedef:** İP1 başında yazarın 25 KÜB'ü doğrudan metinden okuyup alanları elle doldurması; büyük model taslağının doğruluğunu ölçecek altın.
-- **Bağlam / Neden:** P18 iki okumanın uyumunu (alan 149/150) gösterdi ama bu yalnız tekrarlanabilirliktir, doğruluk değil (R9). Doğruluk yazarın insan altınıyla ölçülür (K24). 2027-01 kontrol noktası bu tabloya dayanır (§8).
-- **Girdiler:** 25 KÜB: P18'de iki okumanın ayrıştığı 5 belge (4 tür sınırı: emicizumab, risdiplam, etanersept, pembrolizumab; ve tamsulosin) + P9/P10'un metinli 52 KÜB'ünün kalanından rastgele 20 belge; metinler `pilots/kub/txt`, `pilots/kub_genis/txt`; P18 notları `pilots/ikinci_okuyucu/notlar.md` (belirsiz 9 kılavuz kuralı).
-- **Çıktılar** (gerçek yollar, K101): `data/gold/human_gold_25.json`, `human_gold_25.notes.json`, `selection.json`, `p18_comparison.md`; kılavuz `src/rxlab/parsers/prompts/kub_extract.md`. Önerilen eski yollar: `data/altin/insan_altin_25.json` (Kart 1.5 `kub.schema.json` biçiminde), `data/altin/secim.json` (20 rastgele belgenin tohumu ve listesi), `data/altin/kilavuz.md` (iii/ii-U sınır kuralı dahil güncel kılavuz).
-- **Görevler:**
+- **Durum:** `[DONE]` (2026-11-17, goal `gold-1.6`; DoD K139 + K148). Kanıt: `data/gold/human_gold_25.json` (25 belge, `gold_selection validate` çıkış 0), `human_gold_25.notes.json` (211 not), kaynak %100 (498 alan, `kub_evidence_check` hata 0), `data/gold/p18_comparison.md`; `ab0bc7f`, kod `1fe8cfc`. 1.6.b: 4 belge tek sınıfa düşmüyor (emicizumab, pembrolizumab; risdiplam, etanersept bantsız; P18 kural 1 açık). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.6 ve git geçmişi.
+- **Tez referansı / Hedef:** §3.2, §5.1, §5.2, K14, K24, K38, P18: yazarın 25 KÜB'ü elle doldurduğu insan altını (K139: opus ön-dolum + üç sonnet incelemesi + yazar onayı, K146-K149); büyük model taslağının doğruluğunu ölçer (K150: K14 bu altınla ölçüldü).
   - [x] **1.6.a** 25 belge seçimi (5 P18 + tohumlu 20) ve boş şablon `data/gold/` (K115, K116) · kanıt: `epic1-evidence.md` §1.6.a
   - [x] **1.6.b** (K143, D17) Kılavuza iii/ii-U sınır kuralı (`kub_extract.md` §5; sözel derece → KDIGO) · kanıt: kural kılavuzda; 4 tür-sınırı belgesi için Kapanış kanıtı
   - [x] **1.6.c** Böbrek alanları 25/25 dolu ya da notlu null (K139, K144) · kanıt: `data/gold/human_gold_25.json`, `.notes.json`
   - [x] **1.6.d** K38 alanları (lab, gebelik, aşırı duyarlılık, etkileşim) dolu ya da notlu boş; K144 denetimi temiz · kanıt: `data/gold/human_gold_25.json`
   - [x] **1.6.e** Her alan için kaynak (`field_sources`, K122) · kanıt: kaynak %100, 498 alan, hata 0
   - [x] **1.6.f** Şema doğrulaması + P18 karşılaştırması (K145) · kanıt: `gold_selection validate data/gold/human_gold_25.json` çıkış 0; `parsers/gold_compare.py` → `data/gold/p18_comparison.md`
-- **Bağımlılıklar:** KART 1.5 (şema), KÜB metinleri (pilot `txt` klasörleri). Kart 1.7'nin ölçüm adımı bu karta bağlı.
-- **Kabul Kriteri (DoD):**
-  - 25 KÜB için eksiksiz altın tablo (böbrek alanları + K38 alanları), şemadan geçer.
-  - Tablo, büyük model taslağının alan bazında doğruluğunu ölçmeye hazır (Kart 1.7.f).
-  - Altın tablonun yazar tarafından elle doldurulduğu kayıt altında (tez R9 gereği: LLM okuması altın sayılmaz). *K139 (2026-11-17) ile: ajan ön-dolumu + bağımsız inceleme + yazarın satır satır onayı; onay kayıt altında.*
-- **Riskler / Notlar:**
-  - R9: P18'in iki okuyucusu da aynı model ailesinden; yalnız yazarın elle okuması insan altınıdır.
-  - Kart 1.7 için yeniden kullanılabilir olan pilot altın dosyaları (`altin*.json`) LLM okumasıdır; sınıflandırma/regex geliştirme setinde kullanılabilir, nihai doğruluk iddiasında kullanılmaz.
-  - İş yazar emeği (2-4 saat yalnız böbrek alanları tahmini; yeni alanların payı Kart 1.7'nin kendi kalemlerinde, §5.2).
-- **Tahmini efor:** 2-4 saat (§5.2; yalnız böbrek alanları; K38 yeni alanlarının payı KÜB kural tabanı kalemlerinde).
 
 ---
 
