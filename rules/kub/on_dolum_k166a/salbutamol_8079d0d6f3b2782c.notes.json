@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek/Karaciğer yetmezliği: Veri yoktur.' derecesiz ve sayısız → bant yazılmadı (kılavuz §5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Erişkin 'günde üç veya dört kez 10 ml salbutamoldur (4 mg salbutamol)' ve 'her bir tek doz ... en çok 20 ml şuruba (8 mg salbutamol)' doz başına; günlük toplam hesap gerektirir → null (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN. §4.3 'İntravenöz olmayan salbutamol formülasyonları komplike olmayan erken doğum tehdidini veya düşük tehdini gidermek için kullanılmamalıdır' ve §4.4 'oral kısa etkili beta2 agonistler hiçbir obstetrik endikasyonda kullanılmamalıdır' obstetrik endikasyon yasağı; gebelik hükmü sayılmadı (UÇ dosyasına yazıldı)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'bileşimindeki maddelerden herhangi birine aşırı duyarlılık' kalıbı; etken adı ya da 'etkin madde' yok → boş."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Seçici olmayan beta-blokerler 'genellikle beraber reçete edilmemelidir' koşulla daraltılmış → WARN (K157-1); propranolol örnek adı ayrı partner (K140-3). MAOİ 'kontrendike değildir' → yazılmadı. §4.4 'Akut şiddetli astımda' hipokalemi: 'ksantin türevleri, steroidler, diüretik kullanımı ve hipoksi nedeniyle şiddetlenebileceğinden özel dikkat gösterilmelidir' başka hasta koşuluna bağlı risk faktörü listesi (K156-2, K141-10) → çift yazılmadı; diyabetik hastalarda 'Beraberinde kortikosteroid uygulanması bu etkiyi alevlendirebilir' hasta koşuluna bağlı (K156-2) → yazılmadı; kortikosteroid ve kısa etkili inhale bronkodilatör önerileri tedavi önerisi, etkileşim değil."
+  }
+]

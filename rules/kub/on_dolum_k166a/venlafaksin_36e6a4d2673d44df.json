@@ -1,0 +1,694 @@
+{
+  "active_ingredient": "venlafaksin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 71,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 375,
+  "indication": [
+    "Majör depresyonun tedavisi",
+    "Majör depresyonun nüksünün ve yeni episodların engellenmesi",
+    "Yaygın anksiyete bozukluğu (YAB) tedavisi",
+    "Sosyal fobi tedavisi",
+    "Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "venlafaksin"
+  ],
+  "interactions": [
+    {
+      "partner": "Monoamin oksidaz inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "geri dönüşümsüz seçici olmayan MAOI’ler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "moklobemid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "geri dönüşümlü ve seçici MAO inhibitörü",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "linezolid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "serotonerjik nörotransmitter sistemi etkileyen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "triptanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "selektif serotonin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "serotonin noradrenalin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "amfetaminler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "sibutramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "opioidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "buprenorfin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "fentanil ve analogları",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "tramadol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "dekstrometorfan",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "tapentadol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "pethidin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "metadon",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "pentazosin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "serotonin metabolizmasını azaltan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "metilen mavisi",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "serotonin öncülleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "triptofan ürünleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "dopamin antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "serotonerjik ve/veya dopaminerjik nörotransmiter sistemlerini etkileyebilen diğer ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "zayıflatıcı ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "fentermin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "QT aralığını uzatan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sınıf IA ve III antiaritmik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "kinidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sotalol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "dofetilid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tiyoridazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "makrolidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "antihistaminik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "terfenadin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "kinolon grubu antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "moksifloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "CYP3A4 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Atazanavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "indinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "posakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "nelfinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "telitromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "imipramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "haloperidol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "metoprolol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Glomerüler filtrasyon hızı 30-70 ml/dakika olan hastalarda doz ayarlamasına gerek olmamakla birlikte dikkatli olunmalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Hemodiyaliz gereken, glomerüler filtrasyon hızı <30 ml/dakika olan şiddetli böbrek yetmezliği olan hastalarda doz %50 oranında azaltılmalıdır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Glomerüler filtrasyon hızı 30-70 ml/dakika olan hastalarda doz ayarlamasına gerek olmamakla birlikte dikkatli olunmalıdır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "75 mg’lık günlük başlangıç dozuna cevap vermeyen hastalar, günde en fazla 375 mg’lık dozdan yarar görebilirler."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "SULİNEX XR, - Majör depresyonun tedavisinde, - Majör depresyonun nüksünün ve yeni episodların engellenmesinde, - Yaygın anksiyete bozukluğu (YAB) tedavisinde, - Sosyal fobi tedavisinde, - Agorafobi ile birlikte veya agorafobi olmaksızın görülen panik bozukluğu tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 12,
+      "quote": "SULİNEX XR gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "SULİNEX XR, venlafaksine veya formülasyondaki maddelerin herhangi birine aşırı hassasiyeti olduğu bilinen hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Monoamin oksidaz inhibitörleri (MAOI) ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Venlafaksin geri dönüşümsüz seçici olmayan MAOI’lerle birlikte kullanılmamalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Serotonin sendromu riski sebebiyle, venlafaksinin moklobemid gibi bir geri dönüşümlü ve seçici MAO inhibitörüyle birlikte kullanılması önerilmez."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Serotonin sendromu riski sebebiyle, venlafaksinin moklobemid gibi bir geri dönüşümlü ve seçici MAO inhibitörüyle birlikte kullanılması önerilmez."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Antibiyotik linezolid, zayıf bir geri dönüşümlü ve seçici olmayan MAOI’dir ve venlafaksinle tedavi edilen hastalara verilmemelidir (bkz. Bölüm 4.4)."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Merkezi Sinir Sistemi etkileri ve psikiyatrik durumların klinik olarak kötüleşme potansiyeli ve Merkezi Sinir Sistemi depresan etkileri de dahil olmak üzere venlafaksin ile advers etkileşim potansiyeli göz önünde bulundurularak hastalara alkol kullanmamaları tavsiye edilmelidir"
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksin ile birlikte özellikle serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanların (triptanlar, SSRI’lar, diğer SNRI’lar, trisiklik antidepresanlar, amfetaminler, lityum, sibutramin, opioidler [ör. buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, petidin, meperidin, metadon, pentazosin] veya St. John’s Wort [Hypericum perforatum] dahil), serotonin metabolizmasını zayıflatan ilaçların (MAOI’lar, linezolid ve metilen mavisi gibi) veya serotonin öncüllerinin (triptofan ürünleri gibi) uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.4)."
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[15]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[17]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[18]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[20]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[22]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[23]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[24]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[25]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Venlafaksinin serotonin öncülleri (triptofan ürünleri gibi) ile birlikte kullanılması önerilmemektedir."
+    },
+    "interactions[26]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Venlafaksinin serotonin öncülleri (triptofan ürünleri gibi) ile birlikte kullanılması önerilmemektedir."
+    },
+    "interactions[27]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[28]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer serotonerjik ajanlarla olduğu gibi, venlafaksinin özellikle serotonerjik nörotransmitter sistemi etkileyen ilaçlar (triptanlar, selektif serotonin geri alım inhibitörleri (SSRI), serotonin noradrenalin geri alım inhibitörleri (SNRI), trisiklik antidepresanlar, amfetaminler, lityum, sibütramin, St. John’s Wort [Hypericum perforatum], opioidler [örneğin, buprenorfin, fentanil ve analogları, tramadol, dekstrometorfan, tapentadol, pethidin, metadon ve pentazosin] dahil olmak üzere), serotonin metabolizmasını azaltan ilaçlar (MAOI’ler ör. metilen mavisi dahil), serotonin öncüleri (triptofan gibi) veya antipsikotikler ya da diğer dopamin antagonistleri ile birlikte uygulanması durumunda potansiyel olarak yaşamı tehdit edici serotonin sendromu meydana gelebilir (bkz. Bölüm 4.3 ve 4.5)."
+    },
+    "interactions[29]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Venlafaksinin serotonerjik ve/veya dopaminerjik nörotransmiter sistemlerini etkileyebilen diğer ajanlarla birlikte kullanılmasının klinik olarak gerekli olması halinde hastanın, özellikle tedavinin başlatılması ve doz artırımları sırasında dikkatle izlenmesi önerilir."
+    },
+    "interactions[30]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Venlafaksin tedavisinin fentermin dahil, zayıflatıcı ajanlarla kombine kullanımında güvenliliği ve etkililiği kanıtlanmamıştır. Venlafaksinin zayıflatıcı ajanlar ile beraber kullanımı önerilmemektedir."
+    },
+    "interactions[31]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Venlafaksin tedavisinin fentermin dahil, zayıflatıcı ajanlarla kombine kullanımında güvenliliği ve etkililiği kanıtlanmamıştır. Venlafaksinin zayıflatıcı ajanlar ile beraber kullanımı önerilmemektedir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Bu nedenle, venlafaksin merkezi sinir sistemi üzerinde etkili olan diğer ilaçlar ile birlikte kullanıldığında dikkatli olunması tavsiye edilmektedir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "QT aralığını uzatan ilaçlarla kullanımı QTc aralığını uzatan diğer ilaçlar ile eş zamanlı kullanımı, QTc uzaması ve/veya ventriküler aritmiler (TdP gibi) için riski arttırmaktadır. Bu ilaçlar ile birlikte kullanımından kaçınılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "İlgili ilaç sınıfları şunları içerir: • sınıf IA ve III antiaritmik ilaçlar (kinidin, amiodaron, sotalol ve dofetilid gibi) • bazı antipsikotik ilaçlar (tiyoridazin gibi) • bazı makrolidler (eritromisin gibi) • bazı antihistaminik ilaçlar (terfenadin gibi) • bazı kinolon grubu antibiyotikler (moksifloksasin gibi)"
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[50]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[51]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[52]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[53]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[54]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[55]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[56]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[57]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A4 inhibitörlerinin (ör., Atazanavir, klaritromisin, indinavir, itrakonazol, vorikonazol, posakonazol, ketokonazol, nelfinavir, ritonavir, sakinavir, telitromisin), venlafaksin birlikte kullanılması venlafaksin ve O-desmetilvenlafaksin seviyelerini arttırabilir. Bu nedenle, hastanın tedavisi eş zamanlı olarak bir CYP3A4 inhibitörü ve venlafaksin içeriyorsa dikkatli olunmalıdır."
+    },
+    "interactions[58]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Kararlı plazma konsantrasyonunda, simetidinin venlafaksinin ilk geçiş metabolizmasını inhibe ettiği gösterilmiştir; ancak, simetidinin O-desmetilvenlafaksinin farmakokinetiği üzerinde etkisi bulunmamıştır. Venlafaksin ve O-desmetilvenlafaksinin genel farmakolojik aktivitesinde hastaların çoğunda sadece hafif derecede artış olması beklenir. Yaşlılarda ve karaciğer fonksiyon bozukluğu olan hastalarda bu etkileşim daha sıktır."
+    },
+    "interactions[59]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Venlafaksin ve imipraminin eş zamanlı kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[60]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Haloperidol ile bir farmakokinetik çalışması, toplam oral klirenste %42 azalma, EAA’da %70 artış, Cmaks’ta %88 artış görülmüş, ancak haloperidolün yarılanma ömründe değişiklik ortaya çıkmamıştır. Bu durum, eş zamanlı olarak haloperidol ve venlafaksin tedavisi uygulanan hastalarda göz önünde bulundurulmalıdır."
+    },
+    "interactions[61]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Venlafaksin ve metoprololün sağlıklı gönüllüler üzerinde uygulanan, her iki tıbbi ürüne yönelik bir farmakokinetik etkileşim çalışmasında eş zamanlı kullanım, plazma metoprolol konsantrasyonlarında, aktif metabolit α-hidroksimetoprololün plazma konsantrasyonlarını değiştirmeksizin yaklaşık %30 ila 40 oranında artışla sonuçlanmıştır. Bu bulgunun hipertansif hastalara ilişkin klinik önemi bilinmemektedir. Metoprolol, venlafaksinin veya aktif metaboliti O-desmetilvenlafaksinin farmakokinetik profilini değiştirmemiştir. Venlafaksin ve metoprololün eş zamanlı kullanımında dikkatli olunmalıdır."
+    }
+  }
+}

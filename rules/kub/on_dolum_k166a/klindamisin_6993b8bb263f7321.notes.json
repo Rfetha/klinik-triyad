@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 ve §4.4 s.3/s.5 'karaciğer veya böbrek yetmezliği olan kişilerde ... yüksek hacimler dikkatli ve sadece gerekli ise kullanılmalıdır' derecesiz ve sayısız (benzil alkol birikimi); bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok. Ciddi enfeksiyon 'günde 600 mg-1,2 g', daha ciddi 'günde 1,2-2,7 g' (en yüksek önerilen aralığın üst ucu 2700, K140-2); 'Hayatı tehdit eden durumlarda yetişkinlerde günde 4,8 g’a kadar varan dozlar intravenöz olarak uygulanmıştır' öneri değil bildirilen uygulama. UÇ: okuyucu-6.md."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Gebelik kategorisi ilk trimesterde C, 2.-3. trimesterde B; §4.6 'sadece kesinlikle gerekli ise kullanılmalıdır' ve 'tedbirli olunmalıdır' → WARN. Benzil alkol 'yarar/risk durumu değerlendirilmelidir'."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Vitamin K antagonistleri başlığı; partner adı eylem cümlesindeki tekil yazım 'vitamin K antagonisti' (K157-2); örnekler varfarin, asenokumarol, fluindion ayrı partner (K140-3). 'koagülasyon belirteçleri sık izlenmelidir' → WARN."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "'CYP3A4 ve CYP3A5 inhibitörleri klindamisin klerensini azaltabilir' eylemsiz PK → WARN (K140-6). Aynı cümlenin 'bu izoenzimlerin indükleyicileri' kısmı adı belirsiz; 'güçlü CYP3A4 indükleyicileri' (Rifampisin gibi, 'etkinlik kaybını izleyiniz') satırıyla temsil edildi, ayrı satır yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: in vitro CYP1A2/2C9/2C19/2E1/2D6 substratları ('klinik olarak önemli etkileşimlerin olması muhtemel değildir'); §4.4 'peristaltizmi inhibe eden ilaçlar kontrendikedir' (kolit/CDİD durumunda, K164); §4.4 'eşzamanlı nefrotoksik ilaçlar alan hastalarda böbrek fonksiyonunun izlenmesi düşünülmelidir' (böbrek bozukluğuyla birlikte hasta grubu listesi, K156-2); vankomisin (CDİD tedavisi); eritromisin (CDİD bağlamı, eylemsiz); benzil alkol (yardımcı madde)."
+  }
+]

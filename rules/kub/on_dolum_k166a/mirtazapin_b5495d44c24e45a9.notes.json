@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'kreatinin klerensi <40 ml/dak ... göz önünde bulundurulmalıdır' + §4.4 s.3 'düzenli ve yakın izlemle birlikte doz ayarlamasının dikkatle yapılması gereken durumlar: ... Böbrek yetmezliği' → günlük mg yok, CrCl [null,40) WARN. §4.4 ≤10 (şiddetli) PK artışı aynı bant içinde. §4.4 s.4 'Orta derecede böbrek yetmezliği (kreatinin klerensi <80 ml/dak) ... anlamlı farklılıklar bulunmamıştır' PK ifadesi, açık 'doz ayarı gerekmez' değil; NO_ISSUE bandı yazılmadı (K155-3)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık sayısal maksimum yok ('doz en yüksek doza kadar artırılabilir', sayı yok); 'Etkili günlük doz genelde 15 ve 45 mg arasındadır' aralığın üst ucu 45 (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Gebe kadınlara reçete edilirken dikkatli olmak gerekmektedir' ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 'MAO inhibitörleri ile eş zamanlı olarak ya da MAO inhibitör tedavisi kesilmesinden sonraki iki hafta içinde verilmemelidir' (zaman penceresi, CI, K157-1) eş ad; §4.3'teki ilk yazım tutuldu (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 risk faktörü parantezi '(QTc’yi uzatan ilaçların eş zamanlı kullanımı dahil)' eylemsiz (K141-10); eylem cümlesindeki ad yazıldı. §4.5 s.6 'QTc aralığını uzatan ilaçların (örn. bazı antipsikotikler ve antibiyotikler)' eş ad (K156-6); örnek 'antipsikotikler' zaten sedatif satırında WARN partner, 'antibiyotikler' ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "'SSRI’lar' (§4.4, §4.5) 'selektif serotonin geri-alım inhibitörleri' ile eş ad (K156-6). §4.5 'serotonerjik etkin maddelerin' 'serotonerjik aktif maddeler' ile eş ad; §4.4 ilk yazım tutuldu. St. John’s Wort (sarı kantaron) bitkisel, yazılmadı (K35). Lityum ve paroksetin için 'ilişkili herhangi bir farmakokinetik etki göstermemiştir' PK cümlesi; lityum serotonerjik PD listesinde olduğu için WARN kaldı, paroksetin ayrıca yazılmadı (SSRI sınıfında). Amitriptilin ve risperidon: PK etkisi yok, yazılmadı."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "Fenitoin ve ketokonazol: kendi cümleleri yalnız PK (WARN, K140-6). Doz cümleleri 'Karbamazepin ya da diğer hepatik metabolizma indükleyicileri (rifampisin gibi) ... dozunun artırılması gerekebilir' ve 'güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ... doz azaltılmalıdır' bu iki etkeni adıyla saymıyor; sınıf etkene açılmadı (K35). UÇ olarak okuyucu-2.md'de. Karbamazepin PK + doz cümlesi: ağır eylem DOSE_LIMIT (K141-12). Simetidin PK + doz cümlesi: DOSE_LIMIT."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.4 diyabet maddesi 'İnsülin ve/veya oral hipoglisemiklerin doz ayarlamasına ihtiyaç duyulabilir' diyabet hasta koşuluna bağlı (K156-2); §4.4 s.5 'hiponatremiye yol açtığı bilinen ilaçlar kullanan hastalar' risk grubu listesi (K141-10, K156-2); §4.4 kardiyak hastalık maddesi 'birlikte kullanılan ilaçlar dikkatle uygulanmalıdır' partner adı yok."
+  }
+]

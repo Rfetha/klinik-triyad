@@ -1,0 +1,802 @@
+{
+  "active_ingredient": "lurasidon",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 50,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 80
+    },
+    {
+      "lower": 60,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 160,
+  "indication": [
+    "Yetişkin ve adolesan hastalarda (13 - 17 yaş) şizofreni tedavisinde",
+    "Bipolar I bozukluk (bipolar depresyon) ile ilişkili majör depresif epizodlu yetişkin ve pediyatrik hastaların (10 - 17 yaş) tedavisinde monoterapi olarak",
+    "Bipolar I bozukluk (bipolar depresyon) ile ilişkili majör depresif epizodlu yetişkin hastalarda lityum veya valproat ile ek tedavide"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "lurasidon"
+  ],
+  "interactions": [
+    {
+      "partner": "Güçlü CYP3A4 inhibitörler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "boseprevir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "kobisistat",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "indinavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "nefazodon",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "nelfinavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "posakonazol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "telaprevir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "telitromisin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "mibefradil",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "güçlü CYP3A4 indükleyiciler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "avasimib",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "orta dereceli CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "Hafif ve orta şiddette CYP3A4 indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.2"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "atazanavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "verapamil",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "armodafinil",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "amprenavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "aprepitant",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "prednizon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "rufinamid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "bosentan",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "etravirin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "modafinil",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "nafsillin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "QT aralığını uzattığı düşünülen diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "sınıf I A antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "kinidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "disopramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "sınıf III antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "sotalol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "bazı antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "antimalaryaller",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "meflokin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "diğer serotonerjik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "buprenorfin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "opioidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "MAO inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "seçici serotonin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "SSRI'lar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "serotonin norepinefrin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "SNRI'ler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.18"
+    },
+    {
+      "partner": "santral sinir sistemini etkileyen diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.21"
+    },
+    {
+      "partner": "midazolam",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "astemizol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "terfenadin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "sisaprid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "pimozid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "bepridil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "ergo alkaloidleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "ergotamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "dihidroergotamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.22"
+    },
+    {
+      "partner": "dabigatran eteksilat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.23"
+    },
+    {
+      "partner": "BCRP substratları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.23"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Orta (Kreatinin Klerensi (CrCl) ≥30 ve <50 mL/dak.), şiddetli (CrCL >15 ve <30 mL/dak) ve son evre böbrek yetmezliği (CrCl <15 mL/dak) olan hastalarda önerilen başlangıç dozu 20 mg’dır ve maksimum doz günde bir kez 80 mg’ı geçmemelidir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Orta (Kreatinin Klerensi (CrCl) ≥30 ve <50 mL/dak.), şiddetli (CrCL >15 ve <30 mL/dak) ve son evre böbrek yetmezliği (CrCl <15 mL/dak) olan hastalarda önerilen başlangıç dozu 20 mg’dır ve maksimum doz günde bir kez 80 mg’ı geçmemelidir."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif böbrek yetmezliği olan hastalarda, lurasidon doz ayarlanması gerekmez."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Maksimum günlük doz 160 mg’ı geçmemelidir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "• Yetişkin ve adolesan hastalarda (13 - 17 yaş) şizofreni tedavisinde, • Bipolar I bozukluk (bipolar depresyon) ile ilişkili majör depresif epizodlu yetişkin ve pediyatrik hastaların (10 - 17 yaş) tedavisinde monoterapi olarak, • Bipolar I bozukluk (bipolar depresyon) ile ilişkili majör depresif epizodlu yetişkin hastalarda lityum veya valproat ile ek tedavide endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 23,
+      "quote": "Lurasidon, gebelik dönemi süresince gerekmedikçe kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin maddeye veya bileşimindeki yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[3]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[4]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[5]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[6]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[7]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[8]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[9]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[10]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[11]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[12]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[13]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[14]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[15]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[16]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[17]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[18]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[19]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[20]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[21]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Güçlü CYP3A4 inhibitörler (örneğin; boseprevir, klaritromisin, kobisistat, indinavir, itrakonazol, ketokonazol, nefazodon, nelfinavir, posakonazol, ritonavir, sakinavir, telaprevir, telitromisin, vorikonazol, mibefradil) ve güçlü CYP3A4 indükleyiciler (örneğin; karbamazepin, fenobarbital, fenitoin, rifampisin, avasimib, sarı kantaron (Hypericum perforatum) ile birlikte uygulanması kontrendikedir."
+    },
+    "interactions[22]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "20 mg’lık bir başlangıç dozu önerilir ve maksimum lurasidon dozu, orta dereceli CYP3A4 inhibitörleri ile kombinasyon halinde günde bir defa 80 mg'ı geçmemelidir. Hafif ve orta şiddette CYP3A4 indükleyicileri ile kombinasyon halinde lurasidon dozunun ayarlanması gerekebilir"
+    },
+    "interactions[23]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "20 mg’lık bir başlangıç dozu önerilir ve maksimum lurasidon dozu, orta dereceli CYP3A4 inhibitörleri ile kombinasyon halinde günde bir defa 80 mg'ı geçmemelidir. Hafif ve orta şiddette CYP3A4 indükleyicileri ile kombinasyon halinde lurasidon dozunun ayarlanması gerekebilir"
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile birlikte CYP3A4’ü orta derecede inhibe eden tıbbi ürünlerin birlikte alınması (örneğin; diltiazem, atazanavir, eritromisin, flukonazol, verapamil), lurasidon maruziyetini artırabilir. Orta şiddetteki CYP3A4 inhibitörlerinin CYP3A4 substrat maruziyetini 2 - 5 kat artırdığı tahmin edilmektedir. Lurasidon ile diltiazemin (yavaş salınım formülasyonu) birlikte uygulanması, lurasidona maruziyeti 2,2 kat, ID 14283 maruziyetini 2,4 kat artırmasıyla sonuçlanmıştır. Diltiazemin hemen salınım formülasyonun kullanımı, lurasidon maruziyetini büyük ölçüde artırabilmektedir. Lurasidon dozu, orta CYP3A4 inhibitörleri ile birlikte kullanıldığında başlangıç seviyesinin yarısına düşürülmelidir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile birlikte CYP3A4’ü orta derecede inhibe eden tıbbi ürünlerin birlikte alınması (örneğin; diltiazem, atazanavir, eritromisin, flukonazol, verapamil), lurasidon maruziyetini artırabilir. Orta şiddetteki CYP3A4 inhibitörlerinin CYP3A4 substrat maruziyetini 2 - 5 kat artırdığı tahmin edilmektedir. Lurasidon ile diltiazemin (yavaş salınım formülasyonu) birlikte uygulanması, lurasidona maruziyeti 2,2 kat, ID 14283 maruziyetini 2,4 kat artırmasıyla sonuçlanmıştır. Diltiazemin hemen salınım formülasyonun kullanımı, lurasidon maruziyetini büyük ölçüde artırabilmektedir. Lurasidon dozu, orta CYP3A4 inhibitörleri ile birlikte kullanıldığında başlangıç seviyesinin yarısına düşürülmelidir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile birlikte CYP3A4’ü orta derecede inhibe eden tıbbi ürünlerin birlikte alınması (örneğin; diltiazem, atazanavir, eritromisin, flukonazol, verapamil), lurasidon maruziyetini artırabilir. Orta şiddetteki CYP3A4 inhibitörlerinin CYP3A4 substrat maruziyetini 2 - 5 kat artırdığı tahmin edilmektedir. Lurasidon ile diltiazemin (yavaş salınım formülasyonu) birlikte uygulanması, lurasidona maruziyeti 2,2 kat, ID 14283 maruziyetini 2,4 kat artırmasıyla sonuçlanmıştır. Diltiazemin hemen salınım formülasyonun kullanımı, lurasidon maruziyetini büyük ölçüde artırabilmektedir. Lurasidon dozu, orta CYP3A4 inhibitörleri ile birlikte kullanıldığında başlangıç seviyesinin yarısına düşürülmelidir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile birlikte CYP3A4’ü orta derecede inhibe eden tıbbi ürünlerin birlikte alınması (örneğin; diltiazem, atazanavir, eritromisin, flukonazol, verapamil), lurasidon maruziyetini artırabilir. Orta şiddetteki CYP3A4 inhibitörlerinin CYP3A4 substrat maruziyetini 2 - 5 kat artırdığı tahmin edilmektedir. Lurasidon ile diltiazemin (yavaş salınım formülasyonu) birlikte uygulanması, lurasidona maruziyeti 2,2 kat, ID 14283 maruziyetini 2,4 kat artırmasıyla sonuçlanmıştır. Diltiazemin hemen salınım formülasyonun kullanımı, lurasidon maruziyetini büyük ölçüde artırabilmektedir. Lurasidon dozu, orta CYP3A4 inhibitörleri ile birlikte kullanıldığında başlangıç seviyesinin yarısına düşürülmelidir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile birlikte CYP3A4’ü orta derecede inhibe eden tıbbi ürünlerin birlikte alınması (örneğin; diltiazem, atazanavir, eritromisin, flukonazol, verapamil), lurasidon maruziyetini artırabilir. Orta şiddetteki CYP3A4 inhibitörlerinin CYP3A4 substrat maruziyetini 2 - 5 kat artırdığı tahmin edilmektedir. Lurasidon ile diltiazemin (yavaş salınım formülasyonu) birlikte uygulanması, lurasidona maruziyeti 2,2 kat, ID 14283 maruziyetini 2,4 kat artırmasıyla sonuçlanmıştır. Diltiazemin hemen salınım formülasyonun kullanımı, lurasidon maruziyetini büyük ölçüde artırabilmektedir. Lurasidon dozu, orta CYP3A4 inhibitörleri ile birlikte kullanıldığında başlangıç seviyesinin yarısına düşürülmelidir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ile hafif şiddetli (örneğin armodafinil, amprenavir, aprepitant, prednizon, rufinamid) veya orta şiddetli (örneğin bosentan, efavirenz, etravirin, modafinil, nafsillin) CYP3A4 indükleyicilerin birlikte kullanımı ile hafif veya orta şiddetli CYP3A4 indükleyiciler kesildikten sonra 2 haftaya kadar lurasidon maruziyetinin <2 kat azaltılması beklenmektedir. Lurasidonun hafif veya orta CYP3A4 indükleyicilerle ile birlikte uygulanmasında, lurasidon etkinliğinin dikkatle izlenmesi gerekmektedir ve doz ayarlaması gerekebilir."
+    },
+    "interactions[39]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bilinen kardiyovasküler hastalığı veya QT uzamasının aile öyküsü, hipokalemi olan hastalarda ve QT aralığını uzattığı düşünülen diğer tıbbi ürünlerle birlikte kullanımında lurasidon reçete edilirken dikkat edilmelidir."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "QT aralığını uzattığı bilinen tıbbi ilaçlar; örneğin, sınıf I A antiaritmikler (örnek: kinidin, disopramid) ve sınıf III antiaritmikler (örneğin, amiodaron, sotalol), antihistaminikler, bazı antipsikotikler ve antimalaryaller (örneğin, meflokin) lurasidon ile birlikte reçete edildiğinde dikkat edilmesi tavsiye edilir."
+    },
+    "interactions[50]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[51]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[52]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[53]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[54]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[55]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[56]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[57]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[58]": {
+      "section": "4.4",
+      "page": 18,
+      "quote": "Lurasidon ve buprenorfin/opioidler, MAO inhibitörleri, seçici serotonin geri alım inhibitörleri (SSRI'lar), serotonin norepinefrin geri alım inhibitörleri (SNRI'ler) veya trisiklik antidepresanlar gibi diğer serotonerjik ajanların birlikte uygulanması, potansiyel olarak yaşamı tehdit eden bir durum olan serotonin sendromuna neden olabilir."
+    },
+    "interactions[59]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Lurasidonun başlıca santral sinir sistemi etkileri göz önüne alındığında, lurasidonun santral sinir sistemini etkileyen diğer tıbbi ürünlerle kombinasyonu ve alkol ile birlikte kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[60]": {
+      "section": "4.5",
+      "page": 21,
+      "quote": "Lurasidonun başlıca santral sinir sistemi etkileri göz önüne alındığında, lurasidonun santral sinir sistemini etkileyen diğer tıbbi ürünlerle kombinasyonu ve alkol ile birlikte kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[61]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidonun hassas CYP3A4 substratı olan midazolam ile birlikte uygulanması, midazolam maruziyetinde <1,5 kat artış ile sonuçlanmıştır."
+    },
+    "interactions[62]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[63]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[64]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[65]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[66]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[67]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[68]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[69]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[70]": {
+      "section": "4.5",
+      "page": 22,
+      "quote": "Lurasidon ve dar terapötik indekse sahip olduğu bilinen CYP3A4 substratları (örneğin, astemizol, terfenadin, sisaprid, pimozid, kinidin, bepridil veya ergo alkaloidleri [ergotamin, dihidroergotamin]) birlikte uygulandığında izleme önerilmektedir."
+    },
+    "interactions[71]": {
+      "section": "4.5",
+      "page": 23,
+      "quote": "Lurasidon, akış taşıyıcısı P-gp’nin bir in vitro inhibitörüdür ve klinik açıdan intestinal P-gp inhibisyonu ile ilişkisi göz ardı edilmemelidir. P-gp substratı dabigatran eteksilat ile eş zamanlı uygulanması, dabigatran plazma konsantrasyonun artmasına neden olabilir."
+    },
+    "interactions[72]": {
+      "section": "4.5",
+      "page": 23,
+      "quote": "Lurasidon, akış taşıyıcısı BCRP’nin bir in vitro inhibitörüdür ve klinik açıdan intestinal BCRP inhibisyonu ile ilişkisi göz ardı edilmemelidir. BCRP substratlarının eş zamanlı uygulanması, bu substratların plazma konsantrasyonlarının artmasına neden olabilir."
+    }
+  }
+}

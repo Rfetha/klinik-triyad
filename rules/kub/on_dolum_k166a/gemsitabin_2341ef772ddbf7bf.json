@@ -1,0 +1,71 @@
+{
+  "active_ingredient": "gemsitabin",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "ileri evre (lokal ileri veya metastatik) mesane kanseri",
+    "lokal ileri evre veya metastatik küçük hücreli dışı akciğer kanseri",
+    "lokal ileri evre veya metastatik meme kanseri",
+    "lokal olarak ilerlemiş veya metastatik pankreas adenokarsinomu",
+    "platin ya da taksana dirençli nüks over kanseri"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "gemsitabin"
+  ],
+  "interactions": [
+    {
+      "partner": "kemoterapötikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "Sarıhumma aşısı",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "atenüe aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    }
+  ],
+  "source": "KÜB §4.4, s.6",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Mesane kanseri: Gemsitabin, tek başına veya platin türevi ilaçlarla birlikte ileri evre (lokal ileri veya metastatik) mesane kanserinin tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "GEMCİTABİNE KABİ açık bir şekilde gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "Etkin madde veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Diğer sitotoksik tedavilerle olduğu gibi, gemsitabin tedavisi diğer kemoterapötiklerle birlikte uygulandığında kümülatif kemik iliği supresyonu riski göz önünde bulundurulmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Sarıhumma aşısı ve diğer atenüe aşılar gemsitabinle tedavi olan hastalara önerilmez (Bkz. Bölüm 4.5.)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Sarıhumma aşısı ve diğer atenüe aşılar gemsitabinle tedavi olan hastalara önerilmez (Bkz. Bölüm 4.5.)."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "field": "active_ingredient",
+    "rule_no": 0,
+    "note": "Paket etkeni 'oseltamivir' aynen yazıldı; belge etkeni oseltamivir fosfat."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.5-6 iki tablo (tedavi ve profilaksi), CrCl; '>a' tamsayı ölçüde lower=a+1 (K140-7), '≤10' → [null,11). Bantlar: >60 tedavi ve profilaksi ikisi de 'doz ayarlaması gerekli değildir' → [61,null) NO_ISSUE; >30-60 tedavi 'Günde iki kez 30 mg' (hesap) / profilaksi 'Günde bir kez 30 mg' → iki endikasyon iki günlük doz, WARN (K164; alıntı tedavi satırı); >10-30 tedavi 'Günde bir kez 30 mg' / profilaksi 'İki günde bir kez 30 mg' → iki endikasyon, WARN (K164; alıntı profilaksi satırı); ≤10 'Tavsiye edilmemektedir (veri bulunamamaktadır)' önerilmez + veri yok → WARN (K149-2). Hemodiyaliz 'Her hemodiyaliz seansı sonrasında 30 mg' ve periton diyalizi '30 mg tek doz' / 'Haftada bir kez 30 mg' ayrı koşul, [null,11) içinde; yazılmadı. 12 yaş ve altı böbrek yetmezliğinde 'klinik veriler yetersizdir' pediyatrik."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok. Tedavi 'günde iki kez 75 mg' (hesap), profilaksi 'günde bir kez 75 mg', immün yetmezlikte 'günde iki kez 12 mg' (s.7, belge yazımı); endikasyona göre farklı ve hesap gerektiriyor (K140-2, P18 kural 9), null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K133)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Canlı influenza aşısı: 'aşı uygulamasından 48 saat önce başlayıp 2 hafta sonra biten bir süre boyunca anti-influenza antivirallerinden kaçının' fiil 'kaçının' WARN gücünde (K133); zaman penceresi CI'ya çevirmez (K157-1 yalnız yasak fiilini uzatır). Partner adı bölüm başlığındaki yazım ('Influenza')."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: probenesid ('renal fonksiyonları normal olan hastalarda doz ayarlaması gerekli değildir'; aktif metabolit ~2 kat artışı aynı pasajda, K140-6), amoksisilin ('kinetik etkileşimi yoktur'), parasetamol, asetik salisilik asit, simetidin, antiasitler, varfarin, rimantadin ('hiçbir farmakokinetik etkileşim görülmemektedir')."
+  }
+]

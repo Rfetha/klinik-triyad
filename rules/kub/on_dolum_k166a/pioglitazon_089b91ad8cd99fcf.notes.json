@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'kreatinin klerensi >4 mL/dak ... doz ayarlaması gerekli değildir' açık ifade → NO_ISSUE (K155-3); '>4' tamsayı CrCl → lower 5 (K140-7). Aynı paragraf 'Diyalizdeki hastalara ilişkin yeterli bilgi bulunmadığından pioglitazon bu hastalarda kullanılmamalıdır' sayısız ayrı koşul (diyaliz), bant yazılmadı (§5, K10 türü)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık 'maksimum' sözcüğü yok; '15 mg ya da 30 mg başlanabilir ... günde bir kez 45 mg’a kadar artırılabilir' üst değer 45 (K140-2, K156-8)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 2,
+    "note": "'ALT düzeyleri normalin üst sınırının 3 katında kalırsa tedavi kesilmelidir' durdurma + sayısal eşik → ALT [3,null) ÜSN katı CONTRAINDICATED (D5, K140-5). 'Başlangıçta ... (ALT > normalin üst sınırının 2,5 katı) ... pioglitazon tedavisine başlanmamalıdır' başlangıç eşiği, yazılmadı (K142-15; atorvastatin/rosuvastatin CK emsali). '3 katına kadar yükselirse ... yeniden değerlendirilmelidir' eylemsiz. Karaciğer yetmezliği §4.3 sözel, lab değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.7 koşulsuz 'gebelik döneminde kullanılmamalıdır' ve 'gebelik oluşursa tedaviye son verilmelidir' → CONTRAINDICATED (K156-11)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Hipoglisemi: 'sülfonilüre ya da insülin dozunun azaltılmasına gerek duyulabilir' → DOSE_LIMIT (K155-1). İnsülinin öbür kayıtları: §4.2 s.2 'insülin dozu azaltılmalıdır' (DOSE_LIMIT), §4.4 s.3 'insülin ile birlikte kullanıldığında ... gözlenmelidir' (WARN); yaşlılarda insülin cümlesi hasta grubuna bağlı (K156-2). §4.5 s.6 'sülfonilürenin farmakokinetik özelliklerinin etkilenmediği' PK yok; sülfonilüre satırı §4.4 PD doz cümlesinden."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "NSAİİ: eylemsiz, PK yok, pazarlama sonrası advers olay (ödem, kalp yetmezliği) bildirimi → WARN (K156-5). Selektif COX-2 inhibitörleri alt sınıf, ayrı partner (K141-12)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 6,
+    "note": "§4.4 s.6 'dozunun ayarlanması ... düşünülmelidir' ana yönerge → DOSE_LIMIT (K155-1); gemfibrozil ve rifampisin §4.5 'gerekebilir' ile de DOSE_LIMIT. İndükleyici sınıfı metinde yalnız eksiltili 'indükleyicilerinin (örn. rifampisin)' biçiminde geçiyor; 'sitokrom P4502C8 indükleyicileri' aynen geçmediği için ad kurulmadı (K142-16), yalnız rifampisin yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: digoksin, varfarin, fenprokumon, metformin ('herhangi bir önemli etkisi olmadığını'), oral kontraseptifler, siklosporin, kalsiyum kanal blokörleri, HMGCoA redüktaz inhibitörleri ('etkileşim beklenmemektedir'); siklofosfamid mesane kanseri risk faktörü listesinde (K141-10)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş ('-'); ruhsat yenileme tarihi kullanılmadı (K133). Metin 8. sayfadan sonra 17. sayfaya atlıyor (4.8 sonrası eksik); 4.1-4.7 tam."
+  }
+]

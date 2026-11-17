@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'böbrek yetersizliği olan hastalarda herhangi bir doz değişikliği gerekmemektedir' ve s.4 'Renal yetmezliği olan hastalarda dozaj ayarlaması gerekli değildir ancak dikkatli olunmalıdır' derecesiz; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Günlük maksimum yok: '1 saat içinde 200-300 mg’dan fazla uygulanmamalıdır' (saatlik, aritmi), tek doz '4,5 mg/kg (200 mg) geçmemelidir', spinal 'en fazla 100 mg', paraservikal 'en fazla 200 mg', infüzyon mikrogram/kg/dk; günlük değil ve endikasyona göre farklı (kural 8-9). null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.11 'Gebe kadınlara verilirken tedbirli olunmalıdır' 'dikkatli' gücünde okundu → WARN; fertilite paragrafında 'gebeliğin ilk devrelerinde ... dikkatli davranılmalıdır' aynı yönde."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.3 s.5 'Ventriküler aritmi için kullanılıyorsa; ... Sulpirid kullananlarda ... kontrendikedir' endikasyon (hasta koşulu) ile nitelenmiş yasak → WARN (K156-4); alıntı §4.5 s.10 sulpirid cümlesi (eylemsiz risk → WARN)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6, K158): 'nefazadon' (s.8, P8b listesi) yazım hatası, belgede 'nefazodon' geçiyor → nefazodon; 'propronalol' (s.10) → propranolol (DOSE_LIMIT, s.9 cümlesi); 'tiyoridazin' (s.8 'Lidokainin tiyoridazin ile birlikte kullanımından kaçınılmalıdır', WARN) = 'tioridazin' ilk geçen ad; 'anti-aritmikler' (s.9 'meksiletin gibi anti-aritmikler') = 'antiaritmatik ajanlar'; 'süksinilkolin' (s.8, '...klinik dozunun üstünde kullanılması durumunda önemli boyutlara ulaşır') = 'suksametonyum' (s.9 kas gevşetici cümlesi, WARN). Tekrar eden adlar (amfetaminler, fluoksetin, paroksetin, ritonavir, ropinirol, fenitoin, kinidin, amiodaron, verapamil, meksiletin, Beta blokörler) ilk alıntıda tek satır."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "Simetidin ve propranolol: 'serum konsantrasyonu dikkatle izlenmelidir. İlacın dozunun azaltılması gerekli olabilir' ana yönerge cümlesi → DOSE_LIMIT (K155-1). Beta blokör s.10 'Lidokain dozunun ayarlanmasında beta blokör tedavisi sırasında ve sonrasında klinik takip yapılmalı' yan cümlede doz; ana fiil izlem → WARN (K156-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'antipsikotikler' sınıf satırı s.9 'QT aralığını uzatan veya uzatabilen (örn. ...) antipsikotikler' cümlesinden; QT niteleyicisi parantezle bölündüğü için belgede bitişik geçmiyor, ad 'antipsikotikler' alındı. 'adrenalin' koşul '(yanlışlıkla intravenöz olarak injekte edilmişse)' ile; s.10'da aynı uyarı. 'timolol' bupivakain olgusundan (lidokain bupivakaine yakın), WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.6 'lidokainin yararlanımını ya da etkisini artırdığı bilinen ilaçlarla ... çok dikkatle kullanılmalıdır' hasta grubu listesi içinde (epilepsi, myastenia gravis...) (K156-2); 'Dopamin ve 5-hidroksitriptamin nöbet eşiğini düşürmektedir' lidokainle ilişki kurmuyor; 'Fenitoin ... hepatik metabolizmasını stimüle edebilir ancak ... klinik önemi bilinmemektedir' (fenitoin zaten başka cümlelerden WARN); St John’s Wort bitkisel (K35); kreatin kinaz cümlesi lab yorumu."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab eşiği yok; karaciğer hastalığında doz azaltımı sözel."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'böbrek fonksiyonları bozuk hastalarda HERATEC’in kullanımı önerilmemektedir' derecesiz ve sayısız; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/m2 ve haftalık/3 haftalık şemalar (350, 300, 180, 80, 60 mg/m2), endikasyona göre farklı; günlük mg yok, null."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 bilirubin 1,5-3×ÜSN → 200 mg/m2 (monoterapi): mg/m2 günlük mg değil, DOSE_LIMIT yerine WARN. 1,5×ÜSN'ye kadar 350 mg/m2 olağan doz, yazılmadı. Ortak uç 3 ağır eylemli CI bandına (K141-11). §4.2 s.2 'Total bilirubin düzeyi >2 mg/dL ... önerilmemektedir' mg/dL birimi Özarda TBil (µmol/L) değil; dönüştürülmedi, yazılmadı. 'başlangıç dozunun 1-seviye düşürülmesi düşünülmelidir: ... bilirubin düzeylerinin yükselmesi' sayısız."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Nötrofil/trombosit eşikleri (nötrofil <500, ≤1.000 hücre/mm3) Özarda kodu yok, yazılmadı. 'Ağır kemik iliği yetmezliği', 'ECOG performans durumu 2’den büyük' §4.3 kontrendikasyonları lab/bant dışı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve laktasyonda ... kontrendikedir' ve §4.6 'gebelikte kullanılmamalıdır' aynı hüküm: CONTRAINDICATED."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: kantaron/St. John’s Wort (§4.3 ve §4.5 kontrendike, bitkisel, K35); 5-florourasil/folinik asit ('farmakokinetiğini değiştirmez'); setuksimab (kanıt yok); setuksimab/bevasizumab §4.3 'ürün bilgilerine başvurunuz' (eylem yok); §4.4 interstisyel akciğer risk faktörleri 'pnömotoksik ilaçlar', 'koloni stimule-edici faktörler' (risk faktörü listesi, K141-10); atropin, antiemetikler, geniş spektrumlu antibiyotik (önerilen eş tedavi, eylem yönü kısıt değil); ölü/inaktif aşılar ('uygulanabilir')."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.5 s.8 sınıf cümlesi 'Sitokrom P450 3A4 yoluyla ilaç metabolizmasını inhibe ettiği (örn. ketokonazol) ya da indüklediği (...) bilinen ilaçlar ... dikkatli olunmalıdır ... kaçınılmalıdır' → WARN; sınıfın belgede tek parça adı yok (parantezle bölünmüş), sınıf satırı kurulmadı, örnek etkenler ayrı partner (K140-3). Ketokonazol ayrıca s.8 SN-38 EAA %109 artış; karbamazepin/fenobarbital/fenitoin 'CYP3A-indükleyici antikonvülsan ilaçlar' cümlesinde de geçiyor (tek partner, K141-12)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Nöromusküler blokerler: 'etkileşim varlığı gözardı edilemez' + 'etkisini uzatabilir / antagonize edebilirler' → WARN (etkisi değişebilir). 'non- depolarizan ilaçlar' metindeki satır sonu tirelemesiyle aynen."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 6,
+    "note": "Bevasizumab: SN-38 %33 artış (bevasizumaba bağlı olup olmadığı bilinmiyor) + 'en ciddi yan etkinin derecesine göre irinotekan dozu modifiye edilmelidir' ana yönerge doz ayarı → DOSE_LIMIT (K155-1); koşul (ağır diyare/lökopeni/nötropeni gelişen hastalar) eylemi değiştirmez (K156-3)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Deksametazon: PK değil, advers olay artışı (lenfositopeni, hiperglisemi) → WARN (K156-5). 'ciddi fırsatçı infeksiyonlar görülmemiştir' advers olay artışını kaldırmıyor."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Diüretikler: 'kesmek isteyebilir' aktif kusma/diyare hasta koşuluna bağlı → WARN."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Loperamid §4.4: geç diyarede önerilen tedavi; yalnız profilaktik kullanım yasak → koşullu yasak WARN (K156-4). UÇ: okuyucu-6.md."
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.5 ve §4.4 s.5 'böbrek veya karaciğer yetmezliği olan hastalarda dikkatle kullanılmalıdır' derecesiz ve sayısız; bant yazılmadı. §5.2 s.17 'Hafif ila orta derecede böbrek yetmezliğinin (GFR 30 ml/dak’dan 80 ml/dak’a kadar) ... farmakokinetiği üzerinde sürekli ve anlamlı bir etkisi bulunmamaktadır' PK ifadesi, §4.2-4.4 dışı ve açık 'doz ayarı gerekmez' değil; NO_ISSUE yazılmadı. HÜS'te 'serum kreatinin ... yükselmesi' durumunda kesme eşiği sayısız ve toksisite yönetimi (P18 kural 3)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar mg/m2 ve kür günlerine bağlı (800-1250 mg/m2); günlük mg yok, null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Kür başlangıç eşiği (mutlak granülosit ≥1.500, trombosit 100.000 x106/l) ve kür içi doz tabloları (granülosit/trombosit) Özarda kodu olmayan testler ve kür öncesi/ara ver eşikleri (K142-15); lab yazılmadı. HÜS kesme ölçütleri (bilirubin, kreatinin, BUN, LDH yükselmesi) sayısız."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'açık bir şekilde gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K133). §4.3 kontrendikasyonu laktasyon; emzirme kapsam dışı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Sarıhumma/atenüe aşılar §4.5 s.8 'Sarıhumma ve diğer canlı atenüe aşılar ... önerilmemektedir' eş adlar, §4.4 ilk yazımlar tutuldu (K156-6). Radyoterapi ilaç değil, yazılmadı. §4.7 s.8 alkolle uyuklama bildirimi §4.3-4.5 dışı ve eylemsiz; yazılmadı. §4.2'deki sisplatin, karboplatin, paklitaksel kombinasyon rejimleri endikasyon dozlamasıdır, etkileşim cümlesi değil; 'Bir klinik çalışma sisplatin 100 mg/m2 dozunda kullanıldığında daha fazla kemik iliği baskılanması' §4.2, yazılmadı. 'kemoterapötikler' adı 'diğer kemoterapötiklerle' ifadesinden."
+  }
+]

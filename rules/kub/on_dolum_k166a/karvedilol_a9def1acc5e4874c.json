@@ -1,0 +1,301 @@
+{
+  "active_ingredient": "karvedilol",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 60,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 100,
+  "indication": [
+    "esansiyel hipertansiyon",
+    "Stabil anjinanın profilaktik tedavisi",
+    "stabil, hafif, orta ve ağır kronik kalp yetmezliği"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "karvedilol"
+  ],
+  "interactions": [
+    {
+      "partner": "dijital glikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "Digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "anestezik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "Verapamil ya da diltiazem türü kalsiyum kanal blokörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "Verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "diğer antiaritmik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "P-glikoprotein ile taşınan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "P-glikoproteinin indükleyicileri veya inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "CYP2D6 ve CYP2C9 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "İnsülin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "oral hipoglisemik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "karma fonksiyonlu oksidaz indükleyici",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "karma fonksiyonlu inhibitörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Katekolamin-deplesyonuna neden olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "rezerpin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "monoamin oksidaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Klonidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "antihipertansif etkili",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "1 reseptör antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "advers etki profilinin bir parçası da hipotansiyon olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "NSAİ ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    }
+  ],
+  "source": "KÜB §4.5, s.6",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Değişik derecelerde böbrek disfonksiyonu (böbrek yetmezliği dahil) olan hastalarla ilgili mevcut farmakokinetik verilere göre, orta ve ağır şiddette böbrek yetmezliği olan hastalarda karvedilol doz şemasında değişiklik önerilmez."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Değişik derecelerde böbrek disfonksiyonu (böbrek yetmezliği dahil) olan hastalarla ilgili mevcut farmakokinetik verilere göre, orta ve ağır şiddette böbrek yetmezliği olan hastalarda karvedilol doz şemasında değişiklik önerilmez."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Gerekirse doz, en az 2 haftalık aralıklarla artırılarak günlük maksimum doz olan 100 mg’a çıkarılabilir (günde iki kez)."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Hipertansiyon Karvedilol, esansiyel hipertansiyon tedavisinde endikedir. Tek başına ya da diğer antihipertansif ajanlarla (kalsiyum kanal blokörleri ve diüretikler; özellikle tiyazid diüretiklerle) birlikte kullanılabilir. Koroner kalp hastalığı Stabil anjinanın profilaktik tedavisi için kullanılır. Kronik kalp yetmezliği Karvedilol, stabil, hafif, orta ve ağır kronik kalp yetmezliği tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "CALBİCOR® gerekli olmadıkça gebelikte kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Karvedilol veya ilacın içerdiği diğer yardımcı bileşenlere aşırı duyarlılık"
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Her iki ilacın da AV iletiyi yavaşlatması nedeniyle, karvedilol dijital glikozidleri ile kombine olarak kullanıldığında dikkat edilmelidir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Digoksin: Digoksin ve karvedilolün birlikte uygulanmasında digoksinin konsantrasyonları %15 kadar artar. Hem karvedilol hem de kalp glikozidleri AV iletimini yavaşlatır. Karvedilole başlandığında, doz ayarlandığında ya da tedavi kesildiğinde digoksin düzeylerinin daha dikkatle izlenmesi önerilir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Anestezi ve genel cerrahi: Genel cerrahi uygulanan hastalarda, karvedilol ve anestezik ilaçların sinerjistik negatif inotropik etkileri nedeniyle dikkatli olunmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Kalsiyum kanal blokörleriyle birlikte kullanım: Verapamil ya da diltiazem türü kalsiyum kanal blokörleriyle veya diğer antiaritmik ilaçlarla birlikte karvedilol tedavisi uygulanan hastalarda, EKG ve kan basıncının dikkatle izlenmesi gerekir."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Kalsiyum kanal blokörleriyle birlikte kullanım: Verapamil ya da diltiazem türü kalsiyum kanal blokörleriyle veya diğer antiaritmik ilaçlarla birlikte karvedilol tedavisi uygulanan hastalarda, EKG ve kan basıncının dikkatle izlenmesi gerekir."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Kalsiyum kanal blokörleriyle birlikte kullanım: Verapamil ya da diltiazem türü kalsiyum kanal blokörleriyle veya diğer antiaritmik ilaçlarla birlikte karvedilol tedavisi uygulanan hastalarda, EKG ve kan basıncının dikkatle izlenmesi gerekir."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Kalsiyum kanal blokörleriyle birlikte kullanım: Verapamil ya da diltiazem türü kalsiyum kanal blokörleriyle veya diğer antiaritmik ilaçlarla birlikte karvedilol tedavisi uygulanan hastalarda, EKG ve kan basıncının dikkatle izlenmesi gerekir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Karvedilol, P-glikoproteinin substratı olmanın yanı sıra aynı zamanda inhibitörüdür. Bu nedenle, P-glikoprotein ile taşınan ilaçların biyoyararlanımı, birlikte alınan karvedilol ile artabilir. Buna ek olarak, karvedilolün biyoyararlanımı, P-glikoproteinin indükleyicileri veya inhibitörleri ile değiştirilebilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Karvedilol, P-glikoproteinin substratı olmanın yanı sıra aynı zamanda inhibitörüdür. Bu nedenle, P-glikoprotein ile taşınan ilaçların biyoyararlanımı, birlikte alınan karvedilol ile artabilir. Buna ek olarak, karvedilolün biyoyararlanımı, P-glikoproteinin indükleyicileri veya inhibitörleri ile değiştirilebilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2D6 ve CYP2C9 inhibitörlerinin yanı sıra indükleyicileri de sistemik ve/veya presistemik karvedilol metabolizmasını stereoseçici olarak değiştirebilir ve bu da R ve S-karvedilolün artmış veya azalmış plazma konsantrasyonlarına yol açar."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İnsülin ve oral hipoglisemik ilaçlar: Beta-blokör etkili ilaçlar insülin ve oral hipoglisemiklerin kan şekerini düşürücü etkisini artırabilirler. Hipoglisemi belirtileri maskelenebilir veya azalabilir (özellikle taşikardi). Bu nedenle insülin ya da oral hipoglisemik kullanan hastaların kan glukozunun düzenli olarak izlenmesi önerilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İnsülin ve oral hipoglisemik ilaçlar: Beta-blokör etkili ilaçlar insülin ve oral hipoglisemiklerin kan şekerini düşürücü etkisini artırabilirler. Hipoglisemi belirtileri maskelenebilir veya azalabilir (özellikle taşikardi). Bu nedenle insülin ya da oral hipoglisemik kullanan hastaların kan glukozunun düzenli olarak izlenmesi önerilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Rifampisin gibi karma fonksiyonlu oksidaz indükleyici alan hastalarda karvedilolün serum düzeyleri azalabileceğinden ve simetidin gibi karma fonksiyonlu inhibitörleri alanların serum düzeyleri artabileceğinden bu hastalar dikkatle izlenmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Rifampisin gibi karma fonksiyonlu oksidaz indükleyici alan hastalarda karvedilolün serum düzeyleri azalabileceğinden ve simetidin gibi karma fonksiyonlu inhibitörleri alanların serum düzeyleri artabileceğinden bu hastalar dikkatle izlenmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Rifampisin gibi karma fonksiyonlu oksidaz indükleyici alan hastalarda karvedilolün serum düzeyleri azalabileceğinden ve simetidin gibi karma fonksiyonlu inhibitörleri alanların serum düzeyleri artabileceğinden bu hastalar dikkatle izlenmelidir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Katekolamin-deplesyonuna neden olan ilaçlar: Beta-blokör özellikleri olan ilaçlarla birlikte katekolamin deplesyonuna neden olan bir ilaç (ör. rezerpin ve/veya monoamin oksidaz inhibitörleri) alan hastalar hipotansiyon ve/veya şiddetli bradikardi belirtileri açısından yakından izlenmelidir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Katekolamin-deplesyonuna neden olan ilaçlar: Beta-blokör özellikleri olan ilaçlarla birlikte katekolamin deplesyonuna neden olan bir ilaç (ör. rezerpin ve/veya monoamin oksidaz inhibitörleri) alan hastalar hipotansiyon ve/veya şiddetli bradikardi belirtileri açısından yakından izlenmelidir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Katekolamin-deplesyonuna neden olan ilaçlar: Beta-blokör özellikleri olan ilaçlarla birlikte katekolamin deplesyonuna neden olan bir ilaç (ör. rezerpin ve/veya monoamin oksidaz inhibitörleri) alan hastalar hipotansiyon ve/veya şiddetli bradikardi belirtileri açısından yakından izlenmelidir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Gereken doz ayarlamasının kişiden kişiye geniş ölçüde değişkenlik göstermesi nedeniyle, siklosporin konsantrasyonlarının karvedilol tedavisine başlanmasından sonra yakından izlenmesi ve siklosporin dozunun uygun şekilde ayarlanması önerilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Klonidin: Klonidinin beta-blokör ilaçlarla birlikte uygulanması kan basıncını ve kalp atım hızını düşürücü etkilerini potansiyalize edebilir. Klonidinin beta-blokör ilaçlarla birlikte uygulandığı tedavi sonlandırılmak istendiğinde, beta-blokör ajan önce kesilmelidir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta-blokör aktivitesi olan diğer ajanlarda olduğu gibi karvedilol, birlikte uygulanan antihipertansif etkili (örn. 1 reseptör antagonistleri), ya da advers etki profilinin bir parçası da hipotansiyon olan ilaçların etkisini güçlendirebilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta-blokör aktivitesi olan diğer ajanlarda olduğu gibi karvedilol, birlikte uygulanan antihipertansif etkili (örn. 1 reseptör antagonistleri), ya da advers etki profilinin bir parçası da hipotansiyon olan ilaçların etkisini güçlendirebilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta-blokör aktivitesi olan diğer ajanlarda olduğu gibi karvedilol, birlikte uygulanan antihipertansif etkili (örn. 1 reseptör antagonistleri), ya da advers etki profilinin bir parçası da hipotansiyon olan ilaçların etkisini güçlendirebilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "NSAİ ilaçlar: Steroid yapıda olmayan antiinflamatuvar ilaçlar ile eş zamanlı kullanımı, kan basıncında artışa neden olabilir ve kan basıncı kontrolünü azaltabilir."
+    }
+  }
+}

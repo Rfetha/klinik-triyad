@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 8,
+    "note": "Erişkin böbrek dozu mg/kg ve aralık ile veriliyor: 'CrCl 20 ila 49 mL/dk ... 24 saatte bir ... 15 ila 20 mg/kg' -> [20,50) WARN (günlük mg yok, DOSE_LIMIT yapılmadı); 'kreatinin klerensi 20 mL/dk altında ... serum vankomisin dip düzeylerine ... dayandırılmalıdır' -> [null,20) WARN. Ölçü erişkin cümlesindeki 'kreatinin klerensi' (CrCl). Pediyatrik tablo (GFR 50-30 12 saatte bir, 29-10 24 saatte bir, <10 seviyeye göre; hepsi mg/kg) ayrı ölçü ve popülasyon, yazılmadı. 'Hafif veya orta dereceli böbrek yetmezliği olan hastalarda başlangıç dozu azaltılmamalıdır' yalnız başlangıç dozu (idame düzeye göre), NO_ISSUE yazılmadı. 'Şiddetli böbrek yetmezliği ... uygulama aralığını uzatmak tercih edilir' sözel; sayısal <20 bandı esas. §4.4 'böbrek yetmezliği olan hastalarda dikkatle kullanılmalıdır' derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "IV 12 yaş ve üstü 'Günlük doz 2 g’ı aşmamalıdır' (s.2); oral CDI 'Maksimum günlük doz, 2 g’ı geçmemelidir' (s.5) aynı değer -> 2000. İntraperitoneal doz mg/kg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'ancak açıkça ihtiyaç duyulduğunda ve dikkatli bir risk/fayda değerlendirmesi sonrasında verilmelidir' ve 'yalnızca gerekli durumlarda verilmeli' -> WARN (K133)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Serum vankomisin çukur düzeyi (10-20 mg/L) Özarda kodu değil; lab yazılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 'teikoplanine alerjisi olan hastalarda ... dikkatle kullanılmalıdır' §4.3 kontrendikasyonu değil; hypersensitivity'ye ve etkileşime yazılmadı (hasta alerji durumu)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'anestezik ajanlar' §4.4 s.8, s.9 ('Anestezik ajanlarla indüklenmiş miyokardiyal depresyon vankomisin tarafından artırılabilir ... yakın kardiyak monitorizasyonla') ve §4.5 s.11 tek partner, hepsi WARN. Ototoksik/nefrotoksik sınıf varyantları: §4.4 s.7 'aminoglikozidler gibi başka bir ototoksik etkin madde' (eylemsiz), s.8 'diğer ototoksik maddelerin kullanımından kaçınılmalıdır' (WARN, 'ototoksik maddeler'), s.9 'nefrotoksik ya da ototoksik maddeler' (izlenmeli), s.10 'bir aminoglikozid veya diğer nefrotoksik ilaç', 'aminoglikozidler gibi başka bir ototoksik ajan', §4.5 'diğer potansiyel ototoksik veya nefrotoksik ilaçlar' -> iki partner tutuldu ('ototoksik maddeler', 'nefrotoksik ya da ototoksik maddeler'), öteki yazımlar burada. §4.5 listesi üyeleri (K140-3) 'dikkatli ve uygun bir izlem ile kullanılmalıdır' -> WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.9 pediyatrik paragrafta 'aminoglikozid antibiyotikler, NSAİİ’ler (örn. ... ibuprofen gibi) veya amfoterisin B gibi nefrotoksik ajanlar' prematüre/genç infant hasta grubuna bağlı (K156-2), üyeler zaten §4.5 listesinden WARN; ibuprofen yalnız burada geçiyor. §4.4 s.10 'Anti-diyareik ilaçlar verilmemelidir' ve 'Antimotilite ajanlarından kaçınılmalı' / §4.5 CDI'da anti-motilite ajanlarının durdurulması: kolitte peristaltik ilaç yasağı (K164). Aynı cümledeki 'proton pompa inhibitörlerinin kullanımı tekrar değerlendirilmelidir' CDI hastalık yönetimi: yazılmadı (UÇ, reports/kub-onay-k166a/okuyucu-5.md). §4.2 s.3 'Vankomisin klerensini azaltabilecek ve / veya istenmeyen etkilerini artırabilecek tıbbi ürünler' §4.2'de (etkileşim bölümleri §4.3-4.5 değil), sınıf §4.4/§4.5 satırlarıyla örtüşüyor."
+  }
+]

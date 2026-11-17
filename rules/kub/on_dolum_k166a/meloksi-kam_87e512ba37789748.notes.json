@@ -1,0 +1,82 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "§4.2 s.2 'diyalize girmeyen şiddetli böbrek yetmezliği olan hastalarda kontrendikedir' (§4.3 s.2 'Diyaliz tedavisi görmeyen ağır böbrek yetmezliği') sözel şiddetli → KDIGO [null,30); aynı bölümde sayısal '>25 dozun azaltılmasına gerek yoktur' bandı esas olduğu için üst uç 26 (§5 öncelik). Koşullu kontrendikasyon: diyaliz hastalarında 'günlük doz 7,5 mg’ı geçmemelidir' (§4.2 s.2, §4.4 s.7). Ağır eylem CONTRAINDICATED yazıldı. UÇ (okuyucu-1.md)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'kreatinin klerensi 25 mL/dk’dan büyük ... dozun azaltılmasına gerek yoktur' açık ifade → NO_ISSUE (K155-3); '>25' tamsayı CrCl → lower 26 (K140-7). §4.4 s.7 aynı hüküm ('>25 mL/dk ... dozun azaltılması gerekmez')."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'GÜNLÜK DOZ 15 mg’ı GEÇMEMELİDİR' (K156-8)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "3. trimester kontrendike (§4.3 s.2, §4.6 s.13); 1. ve 2. trimester 'kesinlikle gerekli olmadıkça ... verilmemelidir' (WARN). En ağır CONTRAINDICATED (K133, K156-11)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'ALT veya AST ... normal düzeyin üst sınırının yaklaşık üç katı' yalnız sıklık bildirimi; 'önemli veya kalıcı olursa ... durdurulmalı' sayısız. Şiddetli karaciğer bozukluğu 'serum albümini <25 g/L veya Child-Pugh skoru ≥10' renal risk listesinde tanım; lab yazılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'benzer etkili diğer maddelere (örn. asetilsalisilik asit ve diğer NSAİ ilaçlar)' → asetilsalisilik asit ve NSAİ ilaçlar ayrı öğe. §4.4 s.6 'Diğer oksikam grubu ilaçlarla çapraz duyarlılık' §4.3 dışında, yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol: 'alkol ile birlikte kullanılmamalıdır' koşulsuz, gerekçe ('iritasyon artabileceğinden') koşul değil → CONTRAINDICATED (K156-1, K131). §4.4 s.4 risk faktörü listesindeki 'alkol kullanımı' eylemsiz."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "NSAİ ilaçlar eş adları (K156-6): §4.4 s.3 'tedaviye farklı NSAİ ilaçlar ilave edilmemelidir' (terapötik etki yetersizliği koşulu, K156-4 → WARN), §4.4 s.4 'diğer NSAİ ilaçlar', §4.5 s.9 'diğer NSAİ ilaçlar ... önerilmemektedir', hiperkalemi listesindeki 'steroid olmayan anti-enflamatuar ilaçlar'; hepsi WARN."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 kanama riski cümlesi başka bir hasta koşuluna bağlı değil, doğrudan eş zamanlı tedavi → çift (diklofenak emsali). Eş adlar: 'anti-platelet ajanlar' = §4.5 'antiplatelet ilaçlar'; 'selektif serotonin geri alım inhibitörleri' = §4.5 'SSRI’lar'; 'aspirin' = 'asetilsalisilik asit' (§4.4 s.4-5, §4.5 s.9; aynı etken, belgede ilk geçen etkileşim adı aspirin); 'heparin' = hiperkalemi listesindeki 'heparinler'; antikoagülanlar §4.5 'birlikte kullanımı önerilmemektedir'. Hepsi WARN."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "'Tiyazid ya da kıvrım diüretikleri ... cevapları bozulabilir' eylemsiz → WARN (naproksen emsali). 'Tiyazid' belgedeki yazım; 'diüretikler' (§4.4 s.8, §4.5 s.9 başlık) sınıf satırı ayrı."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 10,
+    "note": "Pemetreksed: §4.5 s.11 CrCl 45-79'da 'meloksikam tedavisi pemetreksed uygulamasından en az beş gün önce, aynı gün ve en az iki gün sonra kesilmelidir' hasta koşuluyla (böbrek işlevi) nitelenmiş → WARN (K156-4; pemetrekset emsali); <45 'önerilmez', ≥80 'dikkatli olunmalıdır'; §4.4 s.8 'ara verilmelidir'. Hepsi WARN."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Hiperkalemi listesi fiilsiz; eylem izleyen 'Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar' (K156-5, K156-7) → WARN. 'ADE inhibitörleri' ve 'Anjiyotensin-II reseptör antagonistleri' (§4.5 s.9 başlık; 'kombinasyon özellikle yaşlılarda dikkatle uygulanmalıdır') eş ad; belgede ilk geçen yazım kaldı. Siklosporin/takrolimus §4.5 s.10 kalsinörin başlığında da WARN."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 0,
+    "note": "Başlık 'Kolestiramin', cümlede 'Kolestramin' yazım hatası; doğrusu belgede geçtiği için partner 'kolestiramin' (K158). PK değişikliği + 'klinik olarak önemlidir' → WARN."
+  },
+  {
+    "field": "interactions[36]",
+    "rule_no": 0,
+    "note": "'klinik olarak ilişkili herhangi bir farmakokinetik ilaç etkileşmesi tayin edilmemiştir, ancak serum digoksin seviyelerinde artış görülebilir': digoksin için açık PK artışı istisnası → WARN; simetidin ve antasitler yazılmadı (K142-14). UÇ (okuyucu-1.md)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.4 Gİ risk faktörü listesi (oral kortikosteroid, antikoagülan, alkol; K141-10); §4.4 s.7 renal risk faktörü listesi 'ADE inhibitörleri (örn. ramipril, kaptopril), anjiyotensin-II antagonistleri - sartanlar (örn. losartan, irbesartan, valsartan) ve diüretikler (örn. bendroflumetiyazid, furosemid) gibi eş zamanlı ilaçlar' (hasta grubu listesi, K141-10, K156-2); s.4 misoprostol/proton pompa inhibitörleri koruyucu kombinasyon önerisi; s.8 aspirin duyarlı astım hasta durumu; s.10 metotreksat 15 mg/hafta PK 'etkilenmemekle birlikte' hematolojik toksisite cümlesi aynı partnerde (WARN)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş. Metin 4.8'den sonra eksik (ruhsat sahibine atlıyor); 4.1-4.7 tam."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'kreatinin klerensi 30 ml/dak.’dan düşük ... kontrendikedir' ve §4.3 s.2 'Şiddetli böbrek yetmezliği (kreatinin klerensi <30 ml/dak.)' aynı: [null,30) CONTRAINDICATED."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'Hafif ya da orta derecede böbrek yetmezliği ... doz ayarlamasına gerek yoktur' sayısız sözel birleşik derece → KDIGO [30,90) NO_ISSUE (K143); ölçü aynı bölümdeki CrCl."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve laktasyon' kontrendikasyon ve §4.6 'gebelik döneminde kullanılmamalıdır' → CONTRAINDICATED; alıntı §4.6 cümlesi."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.3 'Hipokalsemi' kontrendikasyonu ve §4.4 'tedavisine başlanmadan önce hipokalsemi tedavi edilmelidir' sayısal eşik yok; lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'polivalan katyon (kalsiyum, magnezyum, demir ve alüminyum gibi) içeren tıbbi ürünler ... BONEPLUS 5 mg ile aynı zamanda alınmamalıdır' zamanlamayla nitelenmiş yasak → WARN (K156-4); §4.5 eylemsiz emilim cümlesi de WARN. Ad §4.5'in bitişik yazımı; §4.4 yazımı eş ad (K156-6). Örnekler ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: asetil salisilik asit ve NSAİİ ('klinik olarak önemli etkileşim saptanmamıştır'); östrojen destek tedavisi ('kullanılabilir'); §4.4 çene/dış kulak osteonekrozu risk faktörleri kemoterapi, kortikosteroidler, steroid kullanımı (risk faktörü listesi, K141-10); §4.2 'diğer tıbbi ürünlerden ... 30 dakika önce' (genel uygulama talimatı); kalsiyum ve D vitamini takviyesi önerisi (§4.2, eylem kısıt değil); maden suları/yiyecekler (gıda, K35)."
+  }
+]

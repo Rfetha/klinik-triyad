@@ -1,0 +1,326 @@
+{
+ "active_ingredient": "nateglinid",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Tip 2 diyabetik hastalarda tek başına metforminin maksimum tolere edilebilen dozları ile regüle edilemeyen hastalarda, metformin ile kombinasyon tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "nateglinid"
+ ],
+ "interactions": [
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "metformin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "oral antidiyabetikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "sulfinpirazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "güçlü CYP2C9 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Gemfibrozil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Anjiyotensin dönüştürücü enzim inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Glukoz metabolizmasını etkileyen çok sayıda ilaç",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "NSAİİ",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "salisilatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "monoamin oksidaz (MAO) inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "nonselektif beta-adrenerjik blokörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "anabolik hormonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "metandrostenolon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "guanetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tioktik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tiyazidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tiroid ürünleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sempatomimetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "somatropin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "somatostatin analogları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "lanreotid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "oktreotid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "rifampin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [
+  "§4.3 s.2 'Gebeler ve bebeğini emziren anneler' kontrendikasyonu (CONTRAINDICATED) ile §4.6 s.4 'TEGLİX® gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (koşullu, WARN) ve s.5 'gebelik sırasında kullanılması önerilmeyen' (WARN): en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+ ],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Böbrek fonksiyonları hafif-orta şiddette bozuk olan hastalarda doz ayarlanmasına ihtiyaç yoktur."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "TEGLİX®’in orta-ileri derecede şiddetli böbrek yetmezliği (kreatinin klerensi 15-50"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "TEGLİX® (nateglinid) Tip 2 diyabetik hastalarda tek başına metforminin maksimum tolere edilebilen dozları ile regüle edilemeyen hastalarda, metformin ile kombinasyon tedavisi şeklinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Gebeler ve bebeğini emziren anneler (bkz: 4.6 Gebelik ve laktasyon bölümü)"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin madde ya da yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "fiziksel egzersiz veya alkol alınması, tip 2 diyabetlilerdeki hipoglisemi riskini artıran faktörlerdir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Metforminle kombinasyon, monoterapi ile karşılaştırıldığında artmış hipoglisemi riski ile ilişkilendirilmiştir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Diğer oral antidiyabetiklerle birlikte kullanılması, hipoglisemi riskini artırabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Güçlü ve selektif bir CYP2C9 inhibitörü olan sulfinpirazonla sağlıklı gönüllüler üzerinde yapılan bir etkileşim çalışmasında, nateglinid AUC değerinin % 28 arttığı"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Nateglinid güçlü CYP2C9 inhibitörleriyle (örn., Flukonazol, Gemfibrozil, Sülfinpirazon) birlikte kullanıldığında, daha uzun süreli bir etki görülmesi ve olası bir hipoglisemi riski göz ardı edilemez."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Nateglinid güçlü CYP2C9 inhibitörleriyle (örn., Flukonazol, Gemfibrozil, Sülfinpirazon) birlikte kullanıldığında, daha uzun süreli bir etki görülmesi ve olası bir hipoglisemi riski göz ardı edilemez."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Nateglinid güçlü CYP2C9 inhibitörleriyle (örn., Flukonazol, Gemfibrozil, Sülfinpirazon) birlikte kullanıldığında, daha uzun süreli bir etki görülmesi ve olası bir hipoglisemi riski göz ardı edilemez."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Anjiyotensin dönüştürücü enzim inhibitörleri (ADEİ), nateglinidin hipoglisemik etkisini arttırabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Glukoz metabolizmasını etkileyen çok sayıda ilaçla etkileşim olasılığı, doktor tarafından göz önünde bulundurulmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında NSAİİ grubunun, salisilatların, monoamin oksidaz (MAO) inhibitörlerinin ve nonselektif beta-adrenerjik blokörlerin anabolik hormonların (örn. metandrostenolon), guanetidin, jimnema silvestre, glukomannan ve tioktik asit gibi ilaçların etkisiyle artabilir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Oral antidiyabetik ilaçların hipoglisemik etkisi, aralarında tiyazidlerin, kortikosteroidlerin, tiroid ürünlerinin, sempatomimetiklerin, somatropin, somatostatin analoglarının (örn. lanreotid, oktreotid), rifampin, fenitoin ve Sarı Kantaronun etkisiyle azalabilir."
+  }
+ }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Belge IV form (VFEND 200 mg IV, SBECD). §4.2 s.3 'kreatinin klerensi < 50 mL/dak' hastalarda 'İntravenöz vorikonazol kullanımı, hastaya olan risk/fayda değerlendirmesini haklı çıkarmadıkça, bu hastalara oral vorikonazol verilmelidir' → koşullu kaçınma ('gerekmedikçe kullanılmamalıdır' gücü) [null,50) WARN. Serum kreatinin izlemi eşiksiz. Hemodiyaliz doz ayarı gerektirmez (sayısız, yazılmadı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "IV doz mg/kg (6 mg/kg yükleme, 3-4 mg/kg idame, 12 saatte bir); oral dozlar 'günde iki kez' (hesap gerektirir, K140-2) → null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.2 AST/ALT/ALP/total bilirubin 'normalin en üst limitinin 5 katı' olan hastalarda yalnız 'sınırlı veri mevcuttur' (eylem fiili yok, lab LIMITED_DATA eylemi yok) → yazılmadı. 'Karaciğer fonksiyon testleri belirgin bir şekilde yükselmiş ise ... durdurulmalıdır' sayısız. Pankreatit için amilaz/lipaz izlemi eşiksiz."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 'Diğer azollere aşırı duyarlılığı olan hastalar için ... dikkatli olunmalıdır' §4.3 kontrendikasyonu değil, yazılmadı."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Venetoklaks: §4.3/§4.5 'Başlangıçta ve venetoklaks doz titrasyon fazı sırasında' kontrendike → zamanla daraltılmış yasak WARN (K156-4, K157-1); 'Sabit günlük dozlama sırasında ... venetoklaks dozunun azaltılması gereklidir' DOSE_LIMIT daha ağır, o yazıldı."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Efavirenz: §4.3 'Standart doz vorikonazol ile 400 mg/gün veya daha yüksek efavirenz dozunun birlikte kullanımı kontrendikedir' doz ile nitelenmiş → WARN (K156-4); §4.2/§4.4 'vorikonazol dozu ... yükseltilmeli ve efavirenz dozu ... düşürülmelidir' ana yönerge DOSE_LIMIT (K155-1) daha ağır."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "Ritonavir: §4.3 'Yüksek doz ritonavir (günde iki kez 400 mg ve üzeri) ile birlikte uygulanması kontrendikedir' doz ile nitelenmiş → WARN (K156-4); düşük doz 'kaçınılmalıdır' WARN."
+  },
+  {
+    "field": "interactions[24]",
+    "rule_no": 0,
+    "note": "Fenitoin: §4.2/§4.5 'Vorikonazolün idame dozu ... 5 mg/kg’a çıkartıldığı takdirde, vorikonazol ile beraber fenitoin verilebilir' doz sözcüğü koşul cümlesinde, ana fiil izin veriyor (K156-3) → DOSE_LIMIT değil; '... birlikte kullanılmamalıdır' (yarar-risk koşullu) ve 'kaçınılmalıdır' → WARN."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "Rifabutin: 'kaçınılmalıdır' (WARN) ve ana cümle 'Vorikonazolün idame dozu ... çıkarılabilir' (doz artışı, K155-1) → DOSE_LIMIT ağır olan."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 'bazı antihistaminikler, kinidin, sisaprid, pimozid ve ivabradin ... kontrendikedir' içindeki 'bazı antihistaminikler' (belirsiz alt küme; adı geçen terfenadin/astemizol CI yazıldı) — UÇ dosyasına; simetidin, ranitidin, digoksin, azitromisin, eritromisin, indinavir, mikofenolik asit, prednizolon ('Doz ayarlaması yok'); 'CYP2C19 substratları olan diğer proton pompası inhibitörleri' (PK artışı olabilir ama 'Tavsiye edilen bir doz ayarlaması bulunmamaktadır', K140-6 istisnası); St John’s Wort (bitkisel, K35); §4.4 'nefrotoksik ilaçlar' (eylemsiz hasta durumu). In vitro HIV proteaz inhibitörleri ve NNRTI'ler: açık fiil 'doz ayarlaması gerekebilir' var → DOSE_LIMIT (K164, K155-1). §4.4 'oksidon' yazım hatası; belgede doğrusu 'Oksikodon' geçiyor (K158). Eş adlar: 'Ergot alkaloidleri'/'Ergot türevleri', 'NSAİİ'ler'/'NSAİİ’ler' → 'Steroid olmayan antiinflamatuar ilaçlar', 'Kısa etkili opiyatlar'/'Kısa etkili Opiyatlar', 'intranazal'/'intranasal' (K156-6). Kortikosteroidler: §4.4/§4.5 uzun süreli birlikte tedavide 'dikkatle izlenmelidir' WARN; prednizolon satırı 'Doz ayarlaması yok', ayrı yazılmadı. Varfarin ve kumarinler tek öneri hücresi 'Antikoagülan dozu uygun şekilde ayarlanmalıdır' → DOSE_LIMIT; benzodiazepin satırları tek öneri hücresi 'Benzodiazepinlerin dozunun azaltılması düşünülmelidir' → DOSE_LIMIT."
+  }
+]

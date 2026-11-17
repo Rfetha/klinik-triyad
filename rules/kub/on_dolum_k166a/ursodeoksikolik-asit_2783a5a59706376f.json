@@ -1,0 +1,187 @@
+{
+  "active_ingredient": "ursodeoksikolik asit",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Dekompanse karaciğer sirozunun olmadığı durumlarda primer biliyer sirozun (primer biliyer kolanjit) tedavisinde",
+    "Safra taşı bulunmasına rağmen, safra kesesi fonksiyonlarının devam ettiği hastalarda, çapı 15 mm’den küçük ve X-ışını görüntülerinde gölgeli olmayan (radiolucent) Kolesterol safra taşlarının eritilmesinde",
+    "Karaciğer nakli yapılmış hastalarda safra taşı/kolestaz proflaksisinde",
+    "Gebeliğin intrahepatik kolestazında",
+    "Kistik Fibrozis ile ilişkili hepatobiliyer hastalıkların tedavisinde"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "ursodeoksikolik asit",
+    "safra asitleri"
+  ],
+  "interactions": [
+    {
+      "partner": "kolestiramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "kolestipol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "alüminyum hidroksit ve/veya simektit (alüminyum oksit) içeren antiasitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "alüminyum hidroksit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "simektit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "siprofloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "rosuvastatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "nitrendipin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Dapson",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Östrojen hormonlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "klofibrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kolesterol düşürücü ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "hormonal doğum kontrol ilaçları",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    }
+  ],
+  "source": "KÜB §4.5, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "• Dekompanse karaciğer sirozunun olmadığı durumlarda primer biliyer sirozun (primer biliyer kolanjit) tedavisinde, • Safra taşı bulunmasına rağmen, safra kesesi fonksiyonlarının devam ettiği hastalarda, çapı 15 mm’den küçük ve X-ışını görüntülerinde gölgeli olmayan (radiolucent) • Kolesterol safra taşlarının eritilmesinde, • Karaciğer nakli yapılmış hastalarda safra taşı/kolestaz proflaksisinde, • Gebeliğin intrahepatik kolestazında, • Kistik Fibrozis ile ilişkili hepatobiliyer hastalıkların tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "Açıkça gerekli olmadıkça gebelik döneminde ursodeoksikolik asit kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Ursodeoksikolik asit gibi safra asitlerine veya URSACTİVE’in yardımcı maddelerinden herhangi birine karşı aşırı duyarlılığı olan hastalarda."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Ursodeoksikolik asit gibi safra asitlerine veya URSACTİVE’in yardımcı maddelerinden herhangi birine karşı aşırı duyarlılığı olan hastalarda."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "URSACTİVE, kolestiramin ve kolestipol veya alüminyum hidroksit ve/veya simektit (alüminyum oksit) içeren antiasitler ile eş zamanlı kullanılmamalıdır. Çünkü bu ürünler barsakta ursodeoksikolik asidi bağlar ve bu nedenle emilimini ve etkisini engeller. Eğer bu ilaçlardan birinin kullanılması gerekliyse, URSACTİVE’den en az 2 saat önce veya 2 saat sonra kullanılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "URSACTİVE, kolestiramin ve kolestipol veya alüminyum hidroksit ve/veya simektit (alüminyum oksit) içeren antiasitler ile eş zamanlı kullanılmamalıdır. Çünkü bu ürünler barsakta ursodeoksikolik asidi bağlar ve bu nedenle emilimini ve etkisini engeller. Eğer bu ilaçlardan birinin kullanılması gerekliyse, URSACTİVE’den en az 2 saat önce veya 2 saat sonra kullanılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "URSACTİVE, kolestiramin ve kolestipol veya alüminyum hidroksit ve/veya simektit (alüminyum oksit) içeren antiasitler ile eş zamanlı kullanılmamalıdır. Çünkü bu ürünler barsakta ursodeoksikolik asidi bağlar ve bu nedenle emilimini ve etkisini engeller. Eğer bu ilaçlardan birinin kullanılması gerekliyse, URSACTİVE’den en az 2 saat önce veya 2 saat sonra kullanılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "URSACTİVE, kolestiramin ve kolestipol veya alüminyum hidroksit ve/veya simektit (alüminyum oksit) içeren antiasitler ile eş zamanlı kullanılmamalıdır. Çünkü bu ürünler barsakta ursodeoksikolik asidi bağlar ve bu nedenle emilimini ve etkisini engeller. Eğer bu ilaçlardan birinin kullanılması gerekliyse, URSACTİVE’den en az 2 saat önce veya 2 saat sonra kullanılmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "URSACTİVE, kolestiramin ve kolestipol veya alüminyum hidroksit ve/veya simektit (alüminyum oksit) içeren antiasitler ile eş zamanlı kullanılmamalıdır. Çünkü bu ürünler barsakta ursodeoksikolik asidi bağlar ve bu nedenle emilimini ve etkisini engeller. Eğer bu ilaçlardan birinin kullanılması gerekliyse, URSACTİVE’den en az 2 saat önce veya 2 saat sonra kullanılmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "URSACTİVE, siklosporinin barsaktan emilimini etkileyebilir. Bu yüzden siklosporin tedavisi gören hastaların, siklosporin kan seviyeleri doktorları tarafından kontrol edilmeli ve gerek görülürse siklosporin dozu ayarlanmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "URSACTİVE nadir vakalarda da olsa siprofloksasinin emilimini azaltabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Sağlıklı gönüllüler üzerinde yapılan bir klinik çalışmada, ursodeoksikolik asit (500 mg/gün) ile rosuvastatinin (20 mg/gün) birlikte kullanımı, rosuvastatinin plazma seviyelerinde hafifçe yükselmeye neden olmuştur."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Nitrendipin ve ursodeoksikolik asidin birlikte kullanımına ait sonuçların yakın takibi önerilmektedir. Nitrendipin dozunda artış gerekebilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Dapsonun terapötik etkisinin de azaldığı ile ilgili bir etkileşim bildirilmiştir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Östrojen hormonlar ve klofibrat gibi kolesterol düşürücü ilaçlar, hepatik kolesterol salımını artırabilir ve böylece safra taşının eritilmesinde kullanılan ursodeoksikolik asidin karşıt etkisi olan safra taşı oluşumunu tetikleyebilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Östrojen hormonlar ve klofibrat gibi kolesterol düşürücü ilaçlar, hepatik kolesterol salımını artırabilir ve böylece safra taşının eritilmesinde kullanılan ursodeoksikolik asidin karşıt etkisi olan safra taşı oluşumunu tetikleyebilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Östrojen hormonlar ve klofibrat gibi kolesterol düşürücü ilaçlar, hepatik kolesterol salımını artırabilir ve böylece safra taşının eritilmesinde kullanılan ursodeoksikolik asidin karşıt etkisi olan safra taşı oluşumunu tetikleyebilir."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Safra taşlarının eritilmesi için URSACTİVE alan kadın hastalar, hormonal doğum kontrol ilaçları, safra taşı oluşumunu artırabileceğinden, hormonal olmayan doğum kontrol yöntemi kullanmalıdır"
+    }
+  }
+}

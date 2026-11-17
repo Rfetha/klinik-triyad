@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "UÇ: §4.2 s.4 'böbrek fonksiyon bozukluğu olan hastalarda MİDİZOL uygulanmasına ilişkin veriler mevcut değildir. ... herhangi derece böbrek fonksiyon bozukluğu olan hastalarda doz azaltımına gerek duyulmamaktadır. Ancak, MİDİZOL bu hastalara verilirken dikkatli olunmalıdır.' 'herhangi derece' belirli bir KDIGO derecesi vermiyor; derecesiz sayıldı, bant yazılmadı, measure null (reports/kub-onay-k166a/okuyucu-5.md). Alternatif: [null,90) WARN (veri yok + ayar gerekmez + dikkatli, K37 en ağırı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz yalnız mg/m2 (75 mg/m2/gün, 150-200 mg/m2/gün); günlük mg yok, null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Mutlak nötrofil sayısı ve trombosit eşikleri (≥1,5 x 109/l, ≥100 x 109/l; <1 / <50 x 109/l doz azaltımı; <0,5 / <10 x 109/l kesilir) Özarda kodu değil ve çoğu kür öncesi / ara verme eşiği (K142-15); karaciğer fonksiyon testleri için sayısal eşik yok. Lab yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'MİDİZOL, gebe kadınlara verilmemelidir.' koşulsuz -> CONTRAINDICATED (K131); ardından gelen 'Gebelikte kullanılması düşünülüyorsa, hasta fetusa yönelik potansiyel risk konusunda bilgilendirilmelidir' kaçış gibi okunabilir (WARN), K156-11 en ağır hüküm esas alındı. Gebelik kategorisi D."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin maddeye' -> temozolomid (K140-1); 'Dakarbazine (DTIC) karşı aşırı duyarlılığı' -> dakarbazin."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Valproik asit: eylemsiz PK ('küçük fakat istatistiksel olarak anlamlı' klerens azalması), klinik önemsizlik denmedi -> WARN (K140-6). Yazılmadı: ranitidin ('değişikliklere yol açmamıştır'); deksametazon, proklorperazin, fenitoin, karbamazepin, ondansetron, H2 reseptör antagonistleri, fenobarbital ('klerensini değiştirmemektedir'); yemek (K35); §4.4 s.5 'temozolomid alan tüm hastalar, özellikle de steroid kullanan hastalar, ... PCP açısından yakından izlenmelidir' ve 'deksametazon veya diğer steroidlerle birlikte temozolomid kullanan hastalarda ölümcül solunum yetmezliği vakaları rapor edilmiştir' hasta grubu / eylemsiz risk cümlesi (K141-10, K156-2; alternatif: K156-5 advers olay -> WARN); §4.4 s.6 'karbamazepin, fenitoin ve sülfametoksazol/trimetoprim gibi aplastik anemiyle ilişkili tıbbi ürünlere eş zamanlı maruz kalım değerlendirmeyi karmaşıklaştırır' (eylemsiz, nedensellik değerlendirmesi); antiemetikler (önerilen eş tedavi)."
+  }
+]

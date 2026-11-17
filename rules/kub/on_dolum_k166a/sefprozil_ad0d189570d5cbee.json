@@ -1,0 +1,111 @@
+{
+  "active_ingredient": "sefprozil",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 31,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 31,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 1000,
+  "indication": [
+    "üst solunum yolu enfeksiyonları: farenjit, tonsillit, sinüzit",
+    "alt solunum yolu enfeksiyonları: bronşit, pnömoni",
+    "deri ve yumuşak doku enfeksiyonları",
+    "akut sistit dahil komplike olmayan idrar yolu enfeksiyonları",
+    "çocuklarda üst solunum yolu enfeksiyonları: farenjit, tonsillit, otitis media ve sinüzit",
+    "çocuklarda komplike olmayan deri ve yumuşak doku enfeksiyonları"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "sefprozil",
+    "sefalosporin grubu antibiyotikler"
+  ],
+  "interactions": [
+    {
+      "partner": "Aminoglikozitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "güçlü diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi > 30 ml/dak. olan hastalarda doz ayarı gerekmez."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi ≤ 30 ml/dak. olan hastalarda, verilen ilk standart dozdan sonraki dozlar bu dozun %50'si oranında ve normal doz aralarıyla uygulanır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi > 30 ml/dak. olan hastalarda doz ayarı gerekmez."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "en yüksek günlük insan dozunun (1000 mg)"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "ERASEF duyarlı bakteri suşlarının neden olduğu aşağıdaki enfeksiyonların tedavisinde endikedir: Yetişkinler • Üst Solunum Yolu Enfeksiyonları: farenjit, tonsillit, sinüzit • Alt Solunum Yolu Enfeksiyonları: bronşit, pnömoni • Deri ve Yumuşak Doku Enfeksiyonları (Not: Apselerde cerrahi drenaj gerekir) • Akut sistit dahil komplike olmayan idrar yolu enfeksiyonları Çocuklar • Üst Solunum Yolu Enfeksiyonları: farenjit, tonsillit, otitis media ve sinüzit • Komplike olmayan deri ve yumuşak doku enfeksiyonları"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "ERASEF gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Sefprozile, sefalosporin grubu antibiyotiklere veya diğer bileşenlerine karşı alerjisi olanlarda kontrendikedir."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Sefprozile, sefalosporin grubu antibiyotiklere veya diğer bileşenlerine karşı alerjisi olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Aminoglikozitler sefprozil ile birlikte, özellikle yüksek dozlarda veya uzun süreli kullanılırsa, aminoglikozit antibiyotiklerin nefrotoksisite ve ototoksisite potansiyeli nedeniyle böbrek fonksiyonları yakından takip edilmelidir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Probenesid ile eşzamanlı uygulanması sefprozilin EAA değerini iki katına çıkarmıştır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Güçlü diüretiklerle tedavi gören hastalarda sefalosporinler (ERASEF dahil) dikkatli uygulanmalıdır, çünkü bu ilaçların böbrek fonksiyonlarını olumsuz etkiledikleri düşünülmektedir."
+    }
+  }
+}

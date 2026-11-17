@@ -1,0 +1,138 @@
+{
+  "active_ingredient": "oseltamivir",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 11,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 11,
+      "upper": 31,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 31,
+      "upper": 61,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 61,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "influenza ve avian influenza tedavisi",
+    "1 yaşından büyük çocukların influenza profilaksisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "oseltamivir fosfat"
+  ],
+  "interactions": [
+    {
+      "partner": "aynı yolla atılan ve dar terapötik aralığı olan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "klorpropamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "fenilbutazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Influenza Virüsü Aşısı (Canlı/Zayıflatılmış)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "source": "KÜB §4.2, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Kreatinin klirensi Tedavi için tavsiye edilen doz"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "≤10 (mL/dk) Tavsiye edilmemektedir (veri bulunamamaktadır)"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 6,
+      "quote": "> 10 - 30 (mL/dk) İki günde bir kez 30 mg (süspansiyon veya kapsül)"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": ">30 - 60 (mL/dk) Günde iki kez 30 mg (süspansiyon veya kapsül)"
+    },
+    "bands[3]": {
+      "section": "4.2",
+      "page": 5,
+      "quote": "Kreatinin klirensi 60 mL/dk’nın üzerinde olan hastalar için doz ayarlaması gerekli değildir; günde iki kez 75 mg kullanmaya devam edilebilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "NOVAVİR, 2 haftadan daha büyük bebekler, çocuklar ve yetişkinlerde influenza ve avian influenza tedavisinde endikedir (bkz. Bölüm 4.4 ve Bölüm 5.3)."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "NOVAVİR gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "Oseltamivir fosfat veya ilacın içerdiği maddelerin (Bölüm 6.1’de listelenmiştir) herhangi birine karşı aşırı duyarlılığı olduğu bilinen kişilerde kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ancak, aynı yolla atılan ve dar terapötik aralığı olan ilaçlar (örneğin, klorpropamid, metotreksat, fenilbutazon) kullanan hastalara oseltamivir reçetelenirken dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ancak, aynı yolla atılan ve dar terapötik aralığı olan ilaçlar (örneğin, klorpropamid, metotreksat, fenilbutazon) kullanan hastalara oseltamivir reçetelenirken dikkatli olunmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ancak, aynı yolla atılan ve dar terapötik aralığı olan ilaçlar (örneğin, klorpropamid, metotreksat, fenilbutazon) kullanan hastalara oseltamivir reçetelenirken dikkatli olunmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ancak, aynı yolla atılan ve dar terapötik aralığı olan ilaçlar (örneğin, klorpropamid, metotreksat, fenilbutazon) kullanan hastalara oseltamivir reçetelenirken dikkatli olunmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Influenza Virüsü Aşısı (Canlı/Zayıflatılmış): Antiviral Ajanlar (İnfluenza A ve B), İnfluenza Virüsü Aşısı’nın (Canlı/Zayıflatılmış) terapötik etkisini azaltabilir. Canlı influenza virüs aşısı uygulamasından 48 saat önce başlayıp 2 hafta sonra biten bir süre boyunca anti-influenza antivirallerinden kaçının."
+    }
+  }
+}

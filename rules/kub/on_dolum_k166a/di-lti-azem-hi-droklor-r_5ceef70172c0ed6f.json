@@ -1,0 +1,221 @@
+{
+  "active_ingredient": "diltiazem",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Supraventriküler taşiaritmiler",
+    "Vazospastik anjina pektoris ve stabil olmayan anjina pektoris",
+    "Anjiyoplastik postoperatif iskemi ve vazospazm"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "diltiazem"
+  ],
+  "interactions": [
+    {
+      "partner": "intravenöz beta-blokörler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.2"
+    },
+    {
+      "partner": "kardiyak iletimi etkilediği bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.2"
+    },
+    {
+      "partner": "periferik direnç, intravasküler hacim, miyokardiyal kontraktilite veya iletimi azaltan diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "CYP450 3A4 substratı olan diğer ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Anestezikler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "midazolam",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "triazolam",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "digitalis",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Beta-blokörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "buspiron",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "CYP3A4 indükleyicisi",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "simetidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kinidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "lovastatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.5, s.4",
+  "conflicts": [
+    "§4.3 s.2 'DİLTİZEM-L aşağıdaki durumlarda kontrendikedir: ... Gebelikte' (CONTRAINDICATED) ile §4.6 s.5 'DİLTİZEM-L’nin gebelik döneminde kullanımı önerilmemektedir' ve 'Anneye sağlayacağı yarar fetüse gelebilecek risk potansiyelinden fazla olmadıkça, gebelik sırasında kullanılmamalıdır' (WARN): en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+  ],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "DİLTİZEM-L aşağıda belirtilen endikasyonlarda kullanılır: - Supraventriküler taşiaritmiler, - Vazospastik anjina pektoris ve stabil olmayan anjina pektoris, - Anjiyoplastik postoperatif iskemi ve vazospazm."
+    },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "DİLTİZEM-L aşağıdaki durumlarda kontrendikedir: • Diltiazeme ve DİLTİZEM’in içerdiği yardımcı maddelerden birine karşı aşırı duyarlı hastalarda, • Ventriküler pacemaker kullanılmayan hasta sinüs sendromu vakalarında, • Ventriküler pacemaker kullanılmayan ikinci ya da üçüncü derece AV blok bulunan hastalarda, • Şiddetli hipotansiyon veya kardiyojenik şok gelişmiş hastalarda, • Gebelikte, çocuk doğurma potansiyeli olanlarda,"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "• Diltiazeme ve DİLTİZEM’in içerdiği yardımcı maddelerden birine karşı aşırı duyarlı hastalarda,"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "İntravenöz diltiazem, intravenöz beta- blokörler ile birlikte veya yakın aralıklarla (birkaç saat içersinde) uygulanmamalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 2,
+      "quote": "Diltiazemin kardiyak iletimi etkilediği bilinen ilaçlar ile eş zamanlı uygulaması, aditif etkiler ile sonuçlanabilir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Ayrıca eş zamanlı olarak; periferik direnç, intravasküler hacim, miyokardiyal kontraktilite veya iletimi azaltan diğer ilaçları alan hastalarda da dikkatli olmak gerekir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "CYP450 3A4 substratı olan diğer ilaçları kullanan hastalar, özellikle böbrek ve/veya karaciğer yetmezliği olan hastalar, optimum terapötik kan seviyelerini korumak için eş zamanlı olarak uygulanan diltiazem tedavisine başlarken veya tedaviyi bırakırken doz ayarlaması gerektirebilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Anestezikler ve kalsiyum blokerleri birlikte kullanıldığında dozları dikkatlice ayarlanmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Benzodiazepinler: Çalışmalar, diltiazemin, midazolam ve triazolamın EAA değerini plaseboya kıyasla 3-4 kat, Cmaks değerini ise 2 kat artırdığını göstermiştir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Benzodiazepinler: Çalışmalar, diltiazemin, midazolam ve triazolamın EAA değerini plaseboya kıyasla 3-4 kat, Cmaks değerini ise 2 kat artırdığını göstermiştir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Benzodiazepinler: Çalışmalar, diltiazemin, midazolam ve triazolamın EAA değerini plaseboya kıyasla 3-4 kat, Cmaks değerini ise 2 kat artırdığını göstermiştir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "İntravenöz veya oral digitalis tedavisi alan hastalara intravenöz diltiazem uygulanmış olup bu iki ilacın kombinasyonunun, ciddi advers olaylar olmadan iyi tolere edildiği görülmüştür. Bununla birlikte, her iki ilaç da AV nodal iletimi etkilediğinden, hastalar kalp atış hızı ve/veya AV bloğunun aşırı yavaşlaması açısından izlenmelidir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Beta-blokörler: Kronik oral beta-bloker tedavisi alan hastalara intravenöz diltiazem uygulanırsa, bradikardi, AV blok ve/veya kasılma baskılanması olasılığı göz önünde bulundurulmalıdır"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Buspiron: Diltiazem ile birlikte uygulama sırasında buspironun etkisi ve toksisitesinde artış olabilir. Birlikte uygulamayı takiben klinik değerlendirmeye dayandırılan doz ayarlaması gerekebilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Oral diltiazemin karbamazepin ile birlikte uygulanmasının, karbamazepinin plazma düzeylerinde artışa ve bazı durumlarda toksisiteye yol açtığı bildirilmiştir. Bu ilaçları eş zamanlı olarak alan hastalar, olası ilaç etkileşimi açısından izlenmelidir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Diltiazemin rifampisin veya bilinen herhangi bir CYP3A4 indükleyicisi ile birlikte uygulanmasından mümkün olduğunca kaçınılmalı ve alternatif tedavi düşünülmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Diltiazemin rifampisin veya bilinen herhangi bir CYP3A4 indükleyicisi ile birlikte uygulanmasından mümkün olduğunca kaçınılmalı ve alternatif tedavi düşünülmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Halihazırda diltiazem almakta olan hastalar simetidin ile tedaviye başladığında veya sonlandırıldığında dikkatle izlenmelidir. Diltiazem dozunun ayarlanması gerekebilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bu ajanlar eş zamanlı olarak uygulanacaksa, özellikle diltiazem tedavisine başlandığında, ayarlandığında veya kesildiğinde siklosporin konsantrasyonları izlenmelidir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Diltiazem, kinidin EAA(0-∞) değerini ve Tmaks değerini anlamlı şekilde arttırır ve CL’sini azaltır. Bu kinidinin yan etkilerinin izlenmesini gerektirebilir ve doz buna göre ayarlanabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Diltiazem ile lovastatinin eş zamanlı uygulanması, lovastatinin tek başına uygulanmasına kıyasla ortalama lovastatin EAA ve Cmaks değerlerinde artışa neden olmuştur;"
+    }
+  }
+}

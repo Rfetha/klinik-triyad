@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'< 30 mL/dak ... kullanımı önerilmez' → WARN; 'Alternatif tedavi bulunmuyorsa' 72-96 saatte bir 245 mg (haftada iki kez) ve hemodiyalizde 7 günde bir 245 mg: günlük mg değil (hesap gerekir), DOSE_LIMIT yazılmadı. §4.4 s.6 'Şiddetli böbrek yetmezliği (kreatinin klerensi < 30 mL/dak) bulunan ve hemodiyalize ihtiyaç duyan hastalarda ... kullanımı önerilmemektedir' aynı. CrCl <10 hemodiyalize girmeyen: 'doz önerisi verilemez'."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'30-49' → [30,50); '48 saatte bir 245 mg' doz aralığı uzatma, günlük mg yazılı değil → DOSE_LIMIT yerine WARN (kub_extract §4 bands; hesap yasağı). 'yakından izlenmelidir' ve §4.4 s.6 '<50 ... yalnızca tedavinin olası faydalarının olası risklerden daha ağır bastığı düşünülüyorsa kullanılmalıdır' → WARN."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 0,
+    "note": "'50-80' → [50,81). §4.2 genel cümle 'böbrek yetmezliği olan yetişkin hastalarda ... yalnızca ... faydalarının ... ağır bastığı düşünülüyorsa kullanılmalıdır' hafif böbrek yetmezliği sınırlı veri cümlesinden sonra geliyor → WARN (K149-2: sınırlı veri gerekçe). Aynı alt başlıkta 'sınırlı veriler ... 245 mg ... günde bir kez verilmesini desteklemektedir' (olağan doz). UÇ: okuyucu-6.md."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'Kreatinin klerensi 50 mL/dak’nın veya serum fosfat düzeyi 1 mg/dl’nin (0,32 mmol/L) altına düşen yetişkin hastalarda ... tedaviye ara verilmesi de düşünülmelidir' 'ara ver' eşiği → bant/lab yazılmadı (K142-15). Pediyatrik serum fosfat <3 mg/dl ve 'böbrek yetmezliği olan pediyatrik hastalarda ... başlatılmamalıdır' (pediyatrik, sayısız) yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'önerilen dozu, günde bir kez ... 245 mg’dır (bir tablet)' tek değerli önerilen doz (K140-2); 245 mg tenofovir disoproksil = 300 mg tenofovir disoproksil fumarat (§2'de 'tenofovir dipivoksil fumarat' yazılmış)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'Gebelik sırasında, gerekli görülmesi halinde, tenofovir disoproksil fumarat kullanımı göz önünde bulundurulabilir' yalnız izin veren cümle, sınırlayıcı hüküm yok → null (K140-8)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'Etkin maddeye' diyor → paket etken adı 'tenofovir disoproksil' (K140-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 ve §4.5 s.9 'tenofovir disoproksil fumarat veya tenofovir alafenamid içeren başka (herhangi) bir ilaç/tıbbi ürünle ... uygulanmamalıdır' → CI. 'tenofovir disoproksil fumarat içeren başka ilaç' belgenin kendi etkeni (mükerrer tedavi), partner olarak yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Didanozin §4.4, §4.5 s.10 ve Tablo 1 'birlikte uygulanması önerilmemektedir' → WARN; Tablo 1 didanozin maruziyeti %40-60 artış, pankreatit/laktik asidoz, CD4 azalması."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Nefrotoksik ilaçlar 'kaçınılmalıdır' → WARN (K133). Eş adlar: 'nefrotoksik ajanlar' (§4.4), 'Nefrotoksik bir tıbbi ürün' (§4.5 s.10), 'interlökin-2' (§4.5) (K156-6, ilk geçen ad)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "§4.4 'Bir ritonavirle veya kobisistat takviyeli proteaz inhibitörüyle' böbrek yetmezliği riski + 'yakından izlenmesi gereklidir' → WARN; ritonavir ve kobisistat §4.4 s.8 'farmakokinetik güçlendirici (ritonavir veya kobisistat)' olarak da geçiyor. Takviyeli PI eş adları: 'takviyeli HIV proteaz inhibitörü', 'kobisistat takviyeli proteaz inhibitörü' (K156-6; ad eylem cümlesinden)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "hOAT1/hOAT3/MRP4 ile salgılanan ürünler: §4.4 s.5-6 'klinik olarak değerlendirilmemiştir' ama s.6 'Mutlaka gerekli olmadıkça ... eş zamanlı kullanımı önerilmez' açık fiil → WARN. §4.5 s.10 'Renal yoldan elimine edilen tıbbi ürünler' / 'böbrek fonksiyonunu azaltan veya taşıyıcı proteinleri ... aracılığıyla etkin tübüler sekresyon için yarışan tıbbi ürünler' eş ad sayıldı (K156-6)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "HCV antivirallerinin satırı §4.4 s.8 'izlenmelidir' → WARN; Tablo 1 (s.12-20) her kombinasyonda tenofovir artışı, 'sık renal izleme yapılması uyarısıyla birlikte kullanılabilir/kullanılmalıdır' ya da 'Böbrek fonksiyonu yakından izlenmelidir'. Atazanavir ve darunavir 'takviyeli HIV proteaz inhibitörü (örn. ...)' örnekleri (K140-3); Tablo 1 atazanavir/ritonavir ve darunavir/ritonavir satırlarında da 'Böbrek fonksiyonu yakından izlenmelidir'. Lopinavir alıntısı Tablo 1 s.11 satırı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: entekavir ('klinik olarak anlamlı farmakokinetik etkileşimler bulunmamaktadır'); emtrisitabin, lamivudin, indinavir, efavirenz, nelfinavir, sakinavir, metadon, ribavirin, rifampisin, norgestimat/etinil estradiol ('klinik olarak anlamlı farmakokinetik etkileşimler gözlenmemiştir'); Tablo 1 kombinasyonlarındaki efavirenz, emtirisitabin, rilpivirin, dolutegravir, raltegravir (PK değişmiyor; tenofovir artışı HCV ajanına bağlı); 'Sofosbuvir/velpatasvirin efavirenz ile birlikte uygulanacağı tedaviler önerilmemektedir' (velpatasvir-efavirenz etkileşimi, belgenin etkeniyle değil); stavudin/didanozin/zidovudin mitokondriyal etki (sınıf bilgisi, eylemsiz); osteonekroz risk faktörü kortikosteroid ve alkol tüketimi (K141-10); hepatit B immün globulin ve aşısı (gebelikte ek tedavi). Lamivudin + abakavir / lamivudin + didanozin üçlü rejimi: UÇ okuyucu-6.md."
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "CrCl. <15 veya diyaliz 'klinik deneyim olmadığından ... tavsiye edilmemektedir' → [null,15) WARN (K149-2). 15-29: VTE 'dikkatli kullanılmalıdır', NVAF 'günde iki kez 2,5 mg’lık düşük dozunu almalıdır' (hesap; iki endikasyon) → [15,30) WARN (K164). 'Hafif veya orta böbrek yetmezliği' sözel → [30,90) (K143): VTE 'doz ayarlaması gerekli değildir', NVAF 'Eğer doz azaltımı için diğer kriterler (yaş, vücut ağırlığı) yok ise, doz ayarlaması gerekli değildir' → NO_ISSUE. §5.2 s.20 CrCl aralıkları PK tanımı, sınır olarak kullanılmadı (K146 D20)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 10,
+    "note": "NVAF'de '≥80 yaş, ≤60 kg vücut ağırlığı veya ≥1,5 mg/dL serum kreatinin (133 mikromol/L) kriterlerinden en az ikisi bulunanlar için ... günde iki kez 2,5 mg' koşullu (yaş/kilo ile birleşik) SCr eşiği; tek measure CrCl, SCr bandı yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Tablo 1 'Maksimum günlük doz' sütunundaki en yüksek erişkin değer 20 mg (DVT/PE tedavisinin ilk 7 günü) (K156-8). Takiben 10 mg; tekrarın önlenmesinde 5 mg; NVAF günde iki kez 5 mg (açık maksimum değil)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.8 (ve §4.2 s.3) 'ALT/AST >2xNÜS veya total bilirubin ≥1,5xNÜS olan hastalar, klinik çalışmalara dahil edilmemiştir. Bu nedenle ... dikkatli kullanılmalıdır' → ÜSN katı, '>a' → lower=a (K141-9), WARN (dikkatli + sınırlı veri, K149-2). 'Sağlanmazsa ertelenir' türü kür öncesi eşik değil (K142-15, K156-10). 'ZAVİONYX başlanmadan önce, karaciğer fonksiyon testleri yapılmalıdır' ayrı cümle."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gebelik sırasında kullanımından kaçınılması tercih edilir' → kaçınılmalı WARN (K133)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin bileşen' etken adı vermiyor; K140-1 ile apiksaban yazıldı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 antikoagülan kontrendikasyonu istisnalarla (geçiş, kateter idamesi UFH, ablasyonda UFH) birlikte; istisna geçiş/işlem durumlarıdır, rivaroksaban onaylı emsaliyle CONTRAINDICATED. §4.4 s.6 ve §4.5 s.10 'başka herhangi bir antikoagülan ile birlikte tedavi kontrendikedir' ve §4.2 s.4 'Bu ajanlar eş zamanlı uygulanmamalıdır' aynı hüküm. Sınıf örnekleri ayrı partner (K140-3). Enoksaparin §4.5 'aditif bir etki' aynı partner, CI kalır. K vitamini antagonisti (VKA) geçiş tarifleri §4.2 geçiş yönergesi; ayrı partner yazılmadı (varfarin §4.3 örneği CI)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "'antitrombosit ajanlar' (§4.4 s.6 ilk) ile §4.4 s.6 'diğer trombosit agregasyon inhibitörlerinin ... tavsiye edilmez' ve §4.5 'trombosit agregasyon inhibitörleri' / 'trombosit agregasyon inhibitör ajanları' eş ad, tek partner WARN (K156-6). §4.4 'mono veya dual antitrombosit tedavisi gereken' AF hastası koşulu ve 'yaşlı hastalarda ... ASA eş zamanlı uygulanırken dikkatli' hasta grubu (K156-2); ASA zaten WARN."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Klopidogrel: §4.5 s.11 Faz I'de 'kanama zamanında önemli bir artış ... görülmemiştir', §4.4 s.6 ASA/klopidogrel alan post-AKS hastalarda majör kanama artışı → PK/PD değişmeden advers olay, WARN (K156-5). Prasugrel yalnız §4.5 'önemli bir artış ... görülmemiştir'; ayrı partner yazılmadı (P2Y12 inhibitörleri sınıfı WARN)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4+P-gp inhibitörleri: §4.4 ve §4.5 'sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir' WARN; 'Azol-antimikotikleri' yazımı 'Azol-antimikotikler' kökle (rivaroksaban emsali). Ketokonazol §4.5 PK artışı aynı partner."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4+P-gp indükleyicileri: NVAF/tekrar önleme 'dikkatli kullanılmalıdır', DVT/PE tedavisi için 'kullanılmamalıdır' (§4.4) / 'önerilmemektedir' (§4.5): yasak endikasyonla daraltılmış → WARN (K156-4, K157-1). St. John’s Wort bitkisel, yazılmadı (K35). Rifampisin §4.5 PK azalması aynı partner."
+  },
+  {
+    "field": "interactions[36]",
+    "rule_no": 0,
+    "note": "Aktif kömür: 'ZAVİONYX maruziyetini azaltır' eylemsiz PK → WARN (K140-6); doz aşımı tedavisinde kullanılan ajan."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: amiodaron, klaritromisin, diltiazem, flukonazol, naproksen (PK için), kinidin, verapamil ('Hem CYP3A4 hem de P-gp'nin güçlü inhibitörleri olmayan ajanlar ile birlikte uygulandığında ZAVİONYX için doz ayarlaması gerekli değildir'; klaritromisin ve naproksenin PK artış cümleleri aynı alt başlıkta, K140-6 dışlaması); atenolol, famotidin ('klinik önem taşıyan ... etkileşimler görülmemiştir'); digoksin, naproksen, atenolol PK'sı değişmedi; prasugrel. 'Hemostazı etkileyen diğer tıbbi ürünler' yalnız alt başlık. Trombolitik ajanlar §4.4 'deneyim oldukça sınırlıdır' + §4.5 'önerilmemektedir' → WARN."
+  }
+]

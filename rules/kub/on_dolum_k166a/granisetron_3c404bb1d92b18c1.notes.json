@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda özel bir önlem alınması gerekmez' derecesiz ve sayısız; bant yazılmadı (K143 §5 kapsam dışı), measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Kemoterapi/radyoterapi bulantısında '24 saatlik süre içinde ... maksimum ... 9 mg'ı aşmamalıdır' (s.2); postoperatif bulantıda maksimum 3 mg (s.3). K156-8: en yüksek erişkin maksimum 9 mg yazıldı, postoperatif 3 mg nota."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'sadece anneye sağlayacağı faydalar fetusun maruz kalacağı potansiyel riski karşıladığı takdirde kullanılmalıdır' koşulla izin veren gebelik ifadesi -> WARN (K131/K133). Gebelik kategorisi B."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer yetmezliğinde 'dikkatli olarak kullanılmalıdır' sözel; sayısal eşik yok, lab yazılmadı."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 s.4 '5HT3 antagonistleri (örneğin dolasetron, ondansetron) arasında çapraz duyarlılık bildirilmiştir' §4.3 kontrendikasyonu değil; hypersensitivity'ye yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Fenobarbital: eylemsiz PK (klerens ~1/4 artış) -> WARN (K140-6). QT: §4.4 'kardiyotoksik kemoterapi alan ve/veya eş zamanlı elektrolit anormallikleri olan kardiyak komorbiditeli hastalarda dikkatli olunmalıdır' hasta koşuluna bağlı (K156-2), çift yazılmadı; §4.5 'QT aralığını uzattığı ve/veya aritmojenik olduğu bilinen ilaçlar' WARN. Serotonerjik: §4.4 ve §4.5 eş adlar tek partner (K156-6): §4.5 'Serotonerjik ilaçlar', 'SSRI', 'SNRI’ler' §4.4'te ilk geçen 'serotonerjik ilaçlar' / 'seçici serotonin geri alım inhibitörleri' / 'serotonin noradrenalin geri alım inhibitörleri' ile birleşti; eylemsiz advers olay bildirimi -> WARN (K156-5). Yazılmadı: lorazepam, haloperidol, simetidin, emetojenik kemoterapiler ('etkileşim olduğuna dair herhangi bir kanıt bulunmamaktadır'); narkoz ('çalışmaları yapılmamıştır'); §4.2 deksametazon / metil prednizolon (etkinliği artıran önerilen kombinasyon, kısıt değil)."
+  }
+]

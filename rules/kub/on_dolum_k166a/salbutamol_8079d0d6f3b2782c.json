@@ -1,0 +1,51 @@
+{
+ "active_ingredient": "salbutamol",
+ "kub_date": "2022-03-20",
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Astımda bronkokonstriksiyonu azaltarak semptom giderici",
+  "KOAH’ta semptomları azaltmak için ve kurtarıcı ilaç olarak"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "selektif olmayan beta-bloker ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.5, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Astımda bronkokonstriksiyonu azaltarak semptom giderici olarak kullanılan rahatlatıcı ilaçlardır. Kontrol edici ilaç olarak kullanılmamalıdırlar. KOAH’ta semptomları azaltmak için ve kurtarıcı ilaç olarak kullanılırlar."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "VENTOLIN, gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "VENTOLIN ve propranolol gibi selektif olmayan beta-bloker ilaçlar genellikle beraber reçete edilmemelidir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "VENTOLIN ve propranolol gibi selektif olmayan beta-bloker ilaçlar genellikle beraber reçete edilmemelidir."
+  }
+ }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2, §4.4 s.3 ve §4.5 s.5 'böbrek ve karaciğer yetmezliği bulunan hastalarda dikkatli kullanılmalıdır' derecesiz; bant yazılmadı, measure null (K143 §5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "İ.V. dozlar yalnız mg/kg (0,25-0,30 mg/kg; 0,15 mg/kg; 0,05-0,20 mg/kg) ve maksimum günlük doz yok; null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelikte, çocuk doğurma potansiyeli olanlarda' kontrendike; §4.6 'önerilmemektedir' ve 'yarar ... fazla olmadıkça ... kullanılmamalıdır' WARN. K156-11 en ağır hüküm CONTRAINDICATED; conflicts'a yazıldı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 akut karaciğer hasarında 'alkalen fosfataz, LDH, SGOT ve SGPT gibi enzimlerde anlamlı yükselmeler' sayısal eşik vermiyor; lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'İntravenöz diltiazem, intravenöz beta- blokörler ile birlikte veya yakın aralıklarla (birkaç saat içersinde) uygulanmamalıdır': yol partneri tanımlıyor ve zaman penceresi yasağı uzatıyor -> CONTRAINDICATED (K157-1). Metinde satır sonu tirelemesi 'beta- blokörler'; partner adı 'beta-blokörler' yazıldı, alıntı metindeki haliyle. §4.5 'Beta-blokörler' (kronik oral beta-bloker + i.v. diltiazem, 'göz önünde bulundurulmalıdır') ayrı satır WARN; §4.4 'Ventriküler fonksiyon bozukluğu bulunan hastalarda diltiazem tek başına veya diğer beta-blokörlerle birlikte kullanımı ... dikkatli olunmalıdır' hasta koşuluna bağlı (K156-2), ayrı çift yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 'Bu enzim sisteminin spesifik substratları, inhibitörleri veya indükleyicileri olan diğer ilaçlar' (s.3-s.4'e taşıyor, CYP3A4 göndermeli; eylemsiz 'önemli bir etkiye sahip olabilir'): ayrı CYP3A4 inhibitörü satırı yazılmadı, belgede aynen geçen inhibitör sınıf adı yok (K142-16); substratlar 'CYP450 3A4 substratı olan diğer ilaçlar' DOSE_LIMIT, indükleyici 'CYP3A4 indükleyicisi' rifampisin cümlesinden WARN ('mümkün olduğunca kaçınılmalı'). DOSE_LIMIT (K155-1): anestezikler ('dozları dikkatlice ayarlanmalıdır'), buspiron, simetidin ('doz ayarlaması gerekebilir'), kinidin ('doz buna göre ayarlanabilir'). Eylemsiz PK -> WARN (K140-6): benzodiazepinler / midazolam / triazolam, lovastatin."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: pravastatin ('herhangi bir değişiklik gözlenmemiştir'), lovastatin/pravastatinin diltiazem üzerine etkisi ('önemli ölçüde etkilenmemiştir'), siklosporinin diltiazem üzerine etkisi ('değerlendirilmemiştir'; siklosporin satırı izlem cümlesinden WARN), §4.3 'diğer ilaçlarla (verapamil, digoksin gibi) olduğu gibi' (karşılaştırma, birlikte kullanım değil), §4.5 genel 'birden fazla ilaç kullanan hastaların tedavisinde dikkatli olunmalıdır', §4.2 geriyatrik 'eş zamanlı başka bir ilaç tedavisi durumunda' (§4.2, partner yok). §4.4 'oral diltiazem uygulaması kontrendikedir' (akut Mİ + pulmoner konjesyon) hasta koşulu."
+  }
+]

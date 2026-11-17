@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'ATOMİNEX son dönem böbrek hastalığı veya daha hafif düzeyde böbrek yetmezliği bulunan DEHB hastalarında normal doz rejimi kullanılarak uygulanabilir': birleşik sözel derece + izin cümlesi; 'doz ayarı gerekmez' kalıbı değil. Bant yazılmadı (güvenli taraf). UÇ (okuyucu-1.md): [null,90) NO_ISSUE GFR mı, bant yok mu. 'son dönem böbrek hastalığı bulunan kişilerde hipertansiyonun şiddetini artırabilir' eylemsiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'Günlük önerilen maksimum toplam doz 100 mg’dır' yetişkin ve 70 kg üstü çocuk/ergende aynı (K156-8). 70 kg'a kadar çocukta mg/kg doz (1,2-1,8 mg/kg) yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'potansiyel yararı ... risklerden fazla değil ise gebelik döneminde kullanılmamalıdır' koşullu → WARN (K131, K133)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer: Child-Pugh B/C doz %50/%25 sözel; 'laboratuvar bulgularında karaciğer hasarı tespit edilmiş hastalarda ... kesilmeli' sayısal eşik yok. Lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAOİ: §4.3 s.3-4 'monoamin oksidaz inhibitörleri (MAOİ) ile birlikte veya MAOİ ile tedavi kesildikten sonra en az 2 hafta süresince kullanılmamalıdır' (cümle sayfa sınırında bölünüyor); zaman penceresi yasağı uzatıyor → CONTRAINDICATED (K157-1). Ad ve alıntı tek sayfadaki §4.5 s.7 eylem cümlesinden (K157-2); 'monoamin oksidaz inhibitörleri' eş ad nota (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "CYP2D6 inhibitörleri: 'daha yavaş titrasyonu ve daha düşük nihai dozu gerekli olabilir' → DOSE_LIMIT (K155-1); başlık parantezindeki SSRI’lar, fluoksetin, paroksetin, kinidin, terbinafin aynı eylem (K140-3, K142-13). QT cümlesindeki 'CYP2D6’yı inhibe eden ilaçlar' eş ad (WARN), tek partner (K156-6). SSRI’ların öbür kayıtları (QT/nöbet/serotonin WARN; 'seçici serotonin geri alım inhibitörleri [SSRI'ler]' §4.4 s.7) nota."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "'CYP2D6’yı yavaş metabolize eden hastalarda dikkatli olunması tavsiye edilir' hasta genotipine bağlı dikkat → WARN."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 6,
+    "note": "Salbutamol ve beta2 adrenoseptör agonistleri: s.7-8 'dikkatle uygulanmalıdır' (WARN) + s.8 'anlamlı yükselmeler olması durumunda ... doz ayarlaması yapılabilir' bağlaçla ana yönerge → DOSE_LIMIT (K155-1; K156-3 doz sözcüğü yan cümlede değil). Presör ajanlar cümlesindeki 'salbutamol gibi' (WARN) nota."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Nöbet listesi WARN; trisiklik antidepresanlar, SSRI’lar, nöroleptikler, meflokin QT/CYP satırlarında tek partner. 'buproprion' yazımı belgede tek biçim (doğrusu geçmiyor), aynen kaldı (K158). Tramadol serotonerjik cümlede de WARN."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "Başlık 'Presör ajanlar ya da kan basıncını yükselten ilaçlar' ve eylem cümlesindeki 'kan basıncını artıran tedaviler' eş ad, tek partner 'presör ajanlar' (K156-6). §4.4 s.5 'birlikte kullanılan kan basıncını artıran ilaçlar' risk faktörü listesi (K141-10)."
+  },
+  {
+    "field": "interactions[32]",
+    "rule_no": 0,
+    "note": "'İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir' fiilsiz örnek listesi önceki 'dikkatli olunmalıdır' cümlesinin eylemini alır (K156-7); alt sınıflar 'antidepresanlar', 'dekonjestanlar' ayrı partner (K142-13)."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "Serotonerjik: §4.5 s.9 'dikkatli kullanılmalıdır' → WARN; §4.4 s.7 'Serotonin sendromundan şüpheleniliyorsa ... doz azaltımı veya tedavinin kesilmesi düşünülmelidir' sendrom yönetimi, partner adı yok; DOSE_LIMIT'e çevrilmedi. UÇ (okuyucu-1.md). Eş adlar: 'diğer serotonerjik tıbbi ürünler', 'serotonin-norepinefrin geri alım inhibitörleri [SNRI'ler]', 'diğer SNRI'ler' (§4.4). 'tetrasiklik' antidepresanlar yalnız eksiltili ('tetrasiklik veya trisiklik antidepresanlar', 'trisiklik ve tetrasiklik antidepresanlar') geçtiği için ayrı ad kurulmadı (K142-16)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: magnezyum hidroksit/alüminyum hidroksit, omeprazol ('biyoyararlanımını etkilememiştir'); varfarin, asetilsalisilik asit, fenitoin, diazepam (in vitro, bağlanmayı etkilemedi)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş. Metin 10. sayfadan 22. sayfaya atlıyor (4.8 ve sonrası eksik); 4.1-4.7 tam."
+  }
+]

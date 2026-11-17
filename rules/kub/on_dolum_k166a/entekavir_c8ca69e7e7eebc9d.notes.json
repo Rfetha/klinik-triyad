@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 8,
+    "note": "Böbrek tablosu (§4.2 s.4) dozları günlük değil (48/72 saatte bir, 5-7 günde bir 0,5 mg) ve aynı bantta iki hasta grubu iki ayrı doz alıyor (nükleosid-naif / lamivudine yanıt vermeyen-dekompanse); günlük mg hesaplanmadı → DOSE_LIMIT yerine WARN (§4 bands, K164). '30-49'→[30,50), '10- 29'→[10,30), '< 10 Hemodiyaliz veya CAPD'→[null,10). '≥50' normal satır, bant yazılmadı (K155-3). 'sınırlı sayıda verinin değerlendirilmesine dayanmaktadır' gerekçe (K149-2)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok; nükleosid-naif 0,5 mg/gün, lamivudine yanıt vermeyen ve dekompanse karaciğer hastalığında 1 mg/gün: endikasyona göre farklı, yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K131)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'etkileri değerlendirilmemiştir' cümlesi tek başına yazılmazdı (D19); ardından gelen 'bu tür tıbbi ürünlerle birlikte uygulandığında hastalar yan etkiler açısından yakından izlenmelidir' açık eylem → WARN. interactions[0] ile anlamca yakın ama belgede ayrı ifade, ayrı satır bırakıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: lamivudin, adefovir, tenofovir ('farmakokinetik etkileşim gözlenmemiştir'); CYP450 ('olası değildir'). §4.4 s.6 'Siklosporin veya takrolimus alan karaciğer transplantı alıcılarında ... böbrek fonksiyonu dikkatle değerlendirilmelidir' hasta grubuna (transplant alıcıları) bağlı madde, çift yazılmadı (K156-2). HAART görmeyen HIV/HBV hastasında 'kullanılmamalıdır' hasta durumu."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab eşiği yok (ALT yalnız endikasyon/izlem bağlamında; CD4 ve HBV DNA Özarda kodu yok)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş. Metin 8. sayfadan 25. sayfaya atlıyor; 4.1-4.7 tam."
+  }
+]

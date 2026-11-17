@@ -1,0 +1,95 @@
+{
+  "active_ingredient": "granisetron",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 9,
+  "indication": [
+    "Kemoterapi ve radyoterapiye bağlı olarak ortaya çıkan akut bulantı ve kusmanın önlenmesi ve tedavisi",
+    "Postoperatif bulantı ve kusmanın önlenmesi ve tedavisi",
+    "kemoterapi ve radyoterapiye bağlı olarak ortaya çıkan gecikmiş bulantı ve kusmanın önlenmesi",
+    "2 yaş ve üzeri çocuklarda kemoterapiye bağlı olarak ortaya çıkan akut bulantı ve kusmanın önlenmesi ve tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "granisetron"
+  ],
+  "interactions": [
+    {
+      "partner": "Fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "QT aralığını uzattığı ve/veya aritmojenik olduğu bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "serotonerjik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "seçici serotonin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "serotonin noradrenalin geri alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    }
+  ],
+  "source": "KÜB §4.4, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "24 saatlik süre içinde uygulanan maksimum GRANİDUR dozu, 9 mg'ı aşmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "GRANİDUR yetişkinlerde; − Kemoterapi ve radyoterapiye bağlı olarak ortaya çıkan akut bulantı ve kusmanın önlenmesi ve tedavisinde − Postoperatif bulantı ve kusmanın önlenmesi ve tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "GRANİDUR gebelik sırasında, sadece anneye sağlayacağı faydalar fetusun maruz kalacağı potansiyel riski karşıladığı takdirde kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Granisetron veya diğer yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda kullanımı kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Fenobarbital ile hepatik enzim indüksiyonu, GRANİDUR'un total plazma klerensinde yaklaşık dörtte birlik bir artışa neden olur."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bu değişiklikler QT aralığını uzattığı ve/veya aritmojenik olduğu bilinen ilaçlarla aynı zamanda tedavi edilen hastalarda klinik sonuçlara sebep olabilir (bkz. bölüm 4.4)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "5HT3 antagonistlerinin tek başına, veya çoğunlukla diğer serotonerjik ilaçlarla (seçici serotonin geri alım inhibitörleri – selective serotonin reuptake inhibitors: SSRI - serotonin noradrenalin geri alım inhibitörleri – serotonin noradrenaline reuptake inhibitors: SNRI – dahil) kombinasyon halinde kullanımında serotonin sendromu raporlanmıştır."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "5HT3 antagonistlerinin tek başına, veya çoğunlukla diğer serotonerjik ilaçlarla (seçici serotonin geri alım inhibitörleri – selective serotonin reuptake inhibitors: SSRI - serotonin noradrenalin geri alım inhibitörleri – serotonin noradrenaline reuptake inhibitors: SNRI – dahil) kombinasyon halinde kullanımında serotonin sendromu raporlanmıştır."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "5HT3 antagonistlerinin tek başına, veya çoğunlukla diğer serotonerjik ilaçlarla (seçici serotonin geri alım inhibitörleri – selective serotonin reuptake inhibitors: SSRI - serotonin noradrenalin geri alım inhibitörleri – serotonin noradrenaline reuptake inhibitors: SNRI – dahil) kombinasyon halinde kullanımında serotonin sendromu raporlanmıştır."
+    }
+  }
+}

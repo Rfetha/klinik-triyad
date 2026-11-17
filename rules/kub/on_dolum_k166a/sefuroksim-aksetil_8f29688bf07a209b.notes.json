@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Aynı etkenin başka tuzu/formu zaten onaylı: rules/kub/onayli/sefuroksim.json (sefuroksim sodyum, on_dolum_k162 sefuroksim-sodyum_5df025e9690a0657; IV, farklı bantlar). Bu belge oral sefuroksim aksetil."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "CrCl <10 '48 saatte bir verilen standart bireysel doz' ve 10-29 '24 saatte bir verilen standart bireysel doz': azaltılmış doz var ama günlük mg yazmıyor (standart doz 125-500 mg; hesap gerekir, §2) → DOSE_LIMIT yerine WARN. '10-29' → [10,30). Hemodiyaliz satırı ('Her diyaliz sonunda ilave olarak bir standart bireysel doz verilmelidir') bant yazılmadı, [null,30) içinde."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 0,
+    "note": "'≥30 ... Doz ayarlaması gerekli değildir' açık ifade → NO_ISSUE [30,null) (K155-3). Birim mL/dakika/1,73 m2 (CrCl)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkin dozu endikasyona göre 'Günde iki kez 250 mg' ya da 'Günde iki kez 500 mg'; günlük mg değil (hesap) ve endikasyonlar arasında farklı; 'maksimum' yalnız çocuk (<40 kg) satırlarında (günde iki kez 125/250 mg). null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yalnızca olası yararı riskten fazla olduğu durumda reçete edilmelidir' koşullu izin → WARN (K131/K133). 'sınırlı veri' gerekçe."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.4 'Peristaltik hareketleri engelleyen ilaçlar kullanılmamalıdır' kolitte peristaltik ilaç yasağı (K164). 'östrojen' ayrı partner yazılmadı (onaylı sefuroksim emsali)."
+  }
+]

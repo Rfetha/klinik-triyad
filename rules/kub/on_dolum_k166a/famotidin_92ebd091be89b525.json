@@ -1,0 +1,180 @@
+{
+  "active_ingredient": "famotidin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 60,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Aktif duodenal ülserin kısa süreli tedavisi",
+    "Aktif duodenal ülserin iyileşmesini takiben, tekrarının (relaps) önlenmesi için düşük dozlarda tedavi amacıyla",
+    "Aktif benign gastrik ülserin kısa süreli tedavisi",
+    "Gastroözofageal reflünün kısa süreli tedavisi",
+    "Gastroözofageal reflü ile ilişkili belirtilerin ve erozyon/ülserasyonların tekrar etmesini önlemek amacıyla",
+    "Patolojik hipersekresyon hallerinin tedavisi (Zollinger-Ellison sendromu, multipl endokrin adenomalar)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "H2 reseptör antagonistleri"
+  ],
+  "interactions": [
+    {
+      "partner": "atazanavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Rilpivirin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Siyanokobalamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Tirozin kinaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ulipristal",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Antasitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Sukralfat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kalsiyum karbonat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensinin 30 mL/dakikadan az olduğu böbrek fonksiyonlarında bozulma olan hastalar için, günlük GASTROFAM dozu %50 azaltılmalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensinin 30 mL/dakikadan az olduğu böbrek fonksiyonlarında bozulma olan hastalar için, günlük GASTROFAM dozu %50 azaltılmalıdır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Orta - ağır böbrek yetmezliğinde, ilacın vücutta birikimini önlemek için GASTROFAM'ın dozu yarıya düşürülebilir ya da dozlar arası süre hastanın klinik yanıtına göre 36 ila 48 saate çıkarılabilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "• Aktif duodenal ülserin kısa süreli tedavisi • Aktif duodenal ülserin iyileşmesini takiben, tekrarının (relaps) önlenmesi için düşük dozlarda tedavi amacıyla • Aktif benign gastrik ülserin kısa süreli tedavisi • Gastroözofageal reflünün kısa süreli tedavisi"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "Gebelikte famotidin kullanımı önerilmez ve bu nedenle, yalnızca açık şekilde gerektiği durumlarda reçete edilmelidir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bu grup ilaçlarla çapraz duyarlılık gösterildiğinden, diğer H2 reseptör antagonistlerine bilinen aşırı duyarlılığı olan hastalarda kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Gastrik pH'da oluşabilecek yükselmeler çeşitli ilaçların (ör. atazanavir) biyoyararlanımını emilimin azalması şeklinde etkileyebilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Ketokonazol famotidinden 2 saat önce alınmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Hastalar, bu tıbbi ürünü itrakonazol ile birlikte kullanmadan önce bir hekime danışmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Famotidin, H2-antagonist etkisine bağlı olarak aşağıdaki bileşiklerin emilimini de azaltabilir: - Rilpivirin,"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Famotidin, H2-antagonist etkisine bağlı olarak aşağıdaki bileşiklerin emilimini de azaltabilir: - Rilpivirin, - Siyanokobalamin,"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Famotidin, H2-antagonist etkisine bağlı olarak aşağıdaki bileşiklerin emilimini de azaltabilir: - Rilpivirin, - Siyanokobalamin, - Tirozin kinaz inhibitörlerinin çoğu (vandetanib, imatinib dışında)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Famotidin, ulipristalin emilimini azaltabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Antasitler famotidinin emilimini azaltabilirler ve daha düşük plazma famotidin konsantrasyonlarına neden olabilirler. Famotidin antasitlerden 1 -2 saat önce alınmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Probenesid ile famotidinin eş zamanlı uygulanmasından kaçınılmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bu nedenle, sukralfat ile famotidin dozları arasında en az 2 saatlik süre olmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Hemodiyaliz hastalarında, fosfat bağlayıcı kalsiyum karbonatın famotidin ile birlikte kullanılması, kalsiyum karbonat etkinliğinde azalmaya neden olabilir."
+    }
+  }
+}

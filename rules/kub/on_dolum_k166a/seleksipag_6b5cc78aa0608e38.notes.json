@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "eGFR < 30: 'başlangıç dozunda herhangi bir değişikliğe gerek yoktur ... doz titrasyonu dikkatle yapılmalıdır' -> WARN (dikkatle). §4.4 s.4 'Diyaliz uygulanan hastalarda seleksipag ile ilgili klinik deneyim yoktur ..., dolayısıyla SELEGRİ bu hastalarda kullanılmamalıdır' diyalize bağlı ayrı koşul; [null,30) içinde kaldı, CI bant yazılmadı (kılavuz §5)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'Hafif veya orta şiddette böbrek yetmezliği ... doz ayarlamasına gerek yoktur' sözel birleşik derece -> [30,90) NO_ISSUE (K143); sayısal alt sınır yok, 30 eGFR<30 bandının üst ucundan."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Günde iki defa maksimum 1600 mcg doz aşılmamalıdır' doz başına mcg; günlük mg hesap gerektiriyor (2×1600 mcg), null bırakıldı (K140-2, kılavuz §2)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer: Child-Pugh C 'uygulanmamalıdır', Child-Pugh B doz azaltımı; Özarda lab eşiği değil, lab yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Güçlü CYP2C8 inhibitörleri / gemfibrozil §4.3 ve §4.5 'kontrendikedir' -> CI; ilk geçen §4.3 alıntısı. Orta derecede CYP2C8 inhibitörleri §4.2 ve §4.5'te 'doz ... azaltılmalıdır' -> DOSE_LIMIT (§4.5 alıntısı). UGT1A3/UGT2B7 inhibitörleri: 'çalışılmamıştır' + açık 'dikkatli olunmalıdır' fiili -> WARN (D19 dışlaması eylemsiz cümle içindir). ERA + PDE-5 inhibitörü: eylemsiz PK (aktif metabolit %30 düşük) -> WARN (K140-6); bu ikili §4.1'de endike kombinasyon tedavisidir, onayda düşürülebilir."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: lopinavir/ritonavir (CYP3A4 ve OATP/P-gp; 'klinik olarak anlamlı değildir' / 'klinik olarak önemli değildir'), CYP3A4 indükleyicileri ('etkili olmaması beklenmektedir'), varfarin, antikoagülanlar / trombosit agregasyon inhibitörleri ('kanama riskinde hiçbir artış gözlenmemiştir'), midazolam / CYP3A4 substratları ('doz ayarlamaya gerek yoktur'), hormonal kontraseptifler ('azalması beklenmemektedir'). §4.4 hipotansiyon paragrafındaki 'antihipertansif tedavisi alan ... hastalar' hasta grubu listesi (K156-2)."
+  }
+]

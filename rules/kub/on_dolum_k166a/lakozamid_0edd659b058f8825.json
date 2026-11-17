@@ -1,0 +1,240 @@
+{
+  "active_ingredient": "lakozamid",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 31,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 250
+    },
+    {
+      "lower": 31,
+      "upper": null,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 600,
+  "indication": [
+    "epilepsili adölesan (16-18 yaş) ve erişkin hastalarda, ikincil jeneralize olan veya olmayan parsiyel başlangıçlı nöbetlerin tedavisinde monoterapi ve ek tedavi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "lakozamid"
+  ],
+  "interactions": [
+    {
+      "partner": "PR uzaması ile ilişkili olduğu bilinen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sodyum kanal blokörü antiepileptik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "antiaritmik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "CYP2C9’ un güçlü inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "CYP3A4’ ün güçlü inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kuvvetli enzim indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "enzim indükleyicileri olarak bilinen diğer antiepileptik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif ve orta şiddette böbrek yetmezliği olan hastalarda (kreatinin klirensi> 30 ml/dak) herhangi bir doz ayarlamasına gerek yoktur."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ağır böbrek yetmezliği olan (kreatinin klirensi ≤ 30 ml/dak) ve son dönem böbrek yetmezliği olan hastalarda 250 mg/gün’ lük bir maksimum idame dozu önerilir."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif ve orta şiddette böbrek yetmezliği olan hastalarda (kreatinin klirensi> 30 ml/dak) herhangi bir doz ayarlamasına gerek yoktur."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "idame dozu her hafta günde iki defa 50 mg’lık artışlarla (100 mg/gün) önerilen maksimum günlük doz olan günde iki kez 300 mg’a kadar artırılabilir (600 mg/gün)."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "ELEPSİ® epilepsili adölesan (16-18 yaş) ve erişkin hastalarda, ikincil jeneralize olan veya olmayan parsiyel başlangıçlı nöbetlerin tedavisinde monoterapi ve ek tedavi olarak endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "Lakozamid gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin madde veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda (Bkz. bölüm 6.1),"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Lakozamid, PR uzaması ile ilişkili olduğu bilinen tıbbi ürünler (sodyum kanal blokörü antiepileptik ilaçlar dahil) ile ve antiaritmik ilaçlar ile tedavi edilen hastalarda dikkatle kullanılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Lakozamid, PR uzaması ile ilişkili olduğu bilinen tıbbi ürünler (sodyum kanal blokörü antiepileptik ilaçlar dahil) ile ve antiaritmik ilaçlar ile tedavi edilen hastalarda dikkatle kullanılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Lakozamid, PR uzaması ile ilişkili olduğu bilinen tıbbi ürünler (sodyum kanal blokörü antiepileptik ilaçlar dahil) ile ve antiaritmik ilaçlar ile tedavi edilen hastalarda dikkatle kullanılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2C9’ un güçlü inhibitörleri (örn: flukonazol) ve CYP3A4’ ün güçlü inhibitörleri (örn: itrakonazol, ketokonazol, ritonavir, klaritromisin) ile eş zamanlı tedavi, lakozamid sistemik maruziyetinde artışa neden olabileceğinden dikkat edilmesi önerilmektedir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2C9’ un güçlü inhibitörleri (örn: flukonazol) ve CYP3A4’ ün güçlü inhibitörleri (örn: itrakonazol, ketokonazol, ritonavir, klaritromisin) ile eş zamanlı tedavi, lakozamid sistemik maruziyetinde artışa neden olabileceğinden dikkat edilmesi önerilmektedir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2C9’ un güçlü inhibitörleri (örn: flukonazol) ve CYP3A4’ ün güçlü inhibitörleri (örn: itrakonazol, ketokonazol, ritonavir, klaritromisin) ile eş zamanlı tedavi, lakozamid sistemik maruziyetinde artışa neden olabileceğinden dikkat edilmesi önerilmektedir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2C9’ un güçlü inhibitörleri (örn: flukonazol) ve CYP3A4’ ün güçlü inhibitörleri (örn: itrakonazol, ketokonazol, ritonavir, klaritromisin) ile eş zamanlı tedavi, lakozamid sistemik maruziyetinde artışa neden olabileceğinden dikkat edilmesi önerilmektedir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2C9’ un güçlü inhibitörleri (örn: flukonazol) ve CYP3A4’ ün güçlü inhibitörleri (örn: itrakonazol, ketokonazol, ritonavir, klaritromisin) ile eş zamanlı tedavi, lakozamid sistemik maruziyetinde artışa neden olabileceğinden dikkat edilmesi önerilmektedir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2C9’ un güçlü inhibitörleri (örn: flukonazol) ve CYP3A4’ ün güçlü inhibitörleri (örn: itrakonazol, ketokonazol, ritonavir, klaritromisin) ile eş zamanlı tedavi, lakozamid sistemik maruziyetinde artışa neden olabileceğinden dikkat edilmesi önerilmektedir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "CYP2C9’ un güçlü inhibitörleri (örn: flukonazol) ve CYP3A4’ ün güçlü inhibitörleri (örn: itrakonazol, ketokonazol, ritonavir, klaritromisin) ile eş zamanlı tedavi, lakozamid sistemik maruziyetinde artışa neden olabileceğinden dikkat edilmesi önerilmektedir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Rifampisin veya St John’s wort (Hypericum perforatum) gibi kuvvetli enzim indükleyicileri, lakozamidin sistemik maruziyetini orta derecede azaltabilir. Bu nedenle, bu enzim indükleyicileri ile tedavinin başlatılması veya sonlandırılması dikkatle yapılmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Rifampisin veya St John’s wort (Hypericum perforatum) gibi kuvvetli enzim indükleyicileri, lakozamidin sistemik maruziyetini orta derecede azaltabilir. Bu nedenle, bu enzim indükleyicileri ile tedavinin başlatılması veya sonlandırılması dikkatle yapılmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Yetişkinlerde yapılan farmakokinetik analizinde, enzim indükleyicileri olarak bilinen diğer antiepileptik ilaçlar (değişik dozlarda karbamazepin, fenitoin, fenobarbital) ile eş zamanlı tedavinin lakozamidin genel sistemik maruziyetini %25 azalttığı hesaplanmıştır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Yetişkinlerde yapılan farmakokinetik analizinde, enzim indükleyicileri olarak bilinen diğer antiepileptik ilaçlar (değişik dozlarda karbamazepin, fenitoin, fenobarbital) ile eş zamanlı tedavinin lakozamidin genel sistemik maruziyetini %25 azalttığı hesaplanmıştır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Yetişkinlerde yapılan farmakokinetik analizinde, enzim indükleyicileri olarak bilinen diğer antiepileptik ilaçlar (değişik dozlarda karbamazepin, fenitoin, fenobarbital) ile eş zamanlı tedavinin lakozamidin genel sistemik maruziyetini %25 azalttığı hesaplanmıştır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Yetişkinlerde yapılan farmakokinetik analizinde, enzim indükleyicileri olarak bilinen diğer antiepileptik ilaçlar (değişik dozlarda karbamazepin, fenitoin, fenobarbital) ile eş zamanlı tedavinin lakozamidin genel sistemik maruziyetini %25 azalttığı hesaplanmıştır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Lakozamidin alkol ile etkileşimine ait farmakokinetik veri bulunmamasına rağmen, farmakodinamik etki dışlanamaz."
+    }
+  }
+}

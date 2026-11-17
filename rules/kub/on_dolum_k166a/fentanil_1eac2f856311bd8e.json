@@ -1,0 +1,290 @@
+{
+  "active_ingredient": "fentanil",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Genel ya da rejyonal anestezide narkotik analjezik katkısı olarak",
+    "Kısa cerrahi prosedürler sırasında analjezi sağlamak için düşük dozlarda",
+    "Nöroleptanaljezi tekniğinde bir nöroleptik ile kombinasyon halinde",
+    "Majör cerrahi geçiren yüksek riskli hastalarda \"opioid bazlı anestezi\" için oksijen ile birlikte anestetik ajan olarak"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "fentanil"
+  ],
+  "interactions": [
+    {
+      "partner": "Monoamin oksidaz inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "serotonerjik nörotransmitter sistemini etkileyen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "Selektif Serotonin Geri-Alım İnhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "SSRI",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Serotonin Norepinefrin Geri-Alım İnhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "SNRI",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "diğer merkezi sinir sistemi depresanı ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "Opioid premedikasyon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "nöroleptikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "genel anestetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "gabapentinoidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "gabapentin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "pregabalin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "güçlü CYP3A4 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "vagolitik olmayan kas gevşeticiler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "droperidol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "etomidat",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "midazolam",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    }
+  ],
+  "source": "KÜB §4.5, s.8",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "TALİNAT aşağıdaki durumlarda endikedir: - Genel ya da rejyonal anestezide narkotik analjezik katkısı olarak, - Kısa cerrahi prosedürler sırasında analjezi sağlamak için düşük dozlarda - Nöroleptanaljezi tekniğinde bir nöroleptik ile kombinasyon halinde. - Majör cerrahi geçiren yüksek riskli hastalarda \"opioid bazlı anestezi\" için oksijen ile birlikte anestetik ajan olarak."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "baskılayabileceğinden doğum sırasında (sezaryan da dahil olmak üzere) uygulanması önerilmez (intramüsküler ya da intravenöz)."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "İlacın etkin maddesine ya da yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Monoamin oksidaz inhibitörleriyle birlikte kullanımı veya bu ilaçların kesilmesinden sonraki iki hafta içinde kullanımı kontrendikedir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "TALİNAT, serotonerjik nörotransmitter sistemini etkileyen ilaçlarla birlikte kullanılırken dikkat gerekir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Selektif Serotonin Geri-Alım İnhibitörleri (SSRI) ve Serotonin Norepinefrin Geri-Alım İnhibitörleri (SNRI) gibi serotonerjik ilaçlarla ve serotonin metabolizmasını azaltan (Monoamin Oksidaz İnhibitörleri [MAOİ] dahil) ilaçlar ile birlikte kullanıldıklarında yaşamı tehdit etme riski bulunan serotonin sendromu gelişebilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Selektif Serotonin Geri-Alım İnhibitörleri (SSRI) ve Serotonin Norepinefrin Geri-Alım İnhibitörleri (SNRI) gibi serotonerjik ilaçlarla ve serotonin metabolizmasını azaltan (Monoamin Oksidaz İnhibitörleri [MAOİ] dahil) ilaçlar ile birlikte kullanıldıklarında yaşamı tehdit etme riski bulunan serotonin sendromu gelişebilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Selektif Serotonin Geri-Alım İnhibitörleri (SSRI) ve Serotonin Norepinefrin Geri-Alım İnhibitörleri (SNRI) gibi serotonerjik ilaçlarla ve serotonin metabolizmasını azaltan (Monoamin Oksidaz İnhibitörleri [MAOİ] dahil) ilaçlar ile birlikte kullanıldıklarında yaşamı tehdit etme riski bulunan serotonin sendromu gelişebilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Selektif Serotonin Geri-Alım İnhibitörleri (SSRI) ve Serotonin Norepinefrin Geri-Alım İnhibitörleri (SNRI) gibi serotonerjik ilaçlarla ve serotonin metabolizmasını azaltan (Monoamin Oksidaz İnhibitörleri [MAOİ] dahil) ilaçlar ile birlikte kullanıldıklarında yaşamı tehdit etme riski bulunan serotonin sendromu gelişebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "TALİNAT uygulanmasını takiben uygulanacak diğer merkezi sinir sistemi depresanı ilaçların dozu azaltılmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Fentanil ve MSS depresanlarının, özellikle benzodiazepinlerin veya ilgili ilaçların spontan solunum hastalarında eş zamanlı kullanımı, derin sedasyon, solunum depresyonu, koma ve ölüm riskini artırabilir. Fentanilin bir MSS depresanı, özellikle bir benzodiazepin veya ilgili bir ilaçla eş zamanlı olarak uygulanmasına karar verilirse, her iki ilacın da en düşük etkili dozu, en kısa eş zamanlı kullanım süresi boyunca uygulanmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler (gabapentin ve pregabalin) ve diğer non-selektif merkezi sinir sistemi (MSS) depresanlarının (örn. alkol) kullanımı TALİNAT’ın neden olduğu solunum depresyonunu güçlendirebilir veya uzatabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "TALİNAT ile CYP3A4 inhibitörlerinin bir arada kullanıldığı sürekli tedavilerde, uzun süreli ya da gecikmiş solunum depresyonuna neden olabilecek TALİNAT birikiminden kaçınmak üzere doz azaltımı gerekebilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Flukonazol veya vorikonazolün (orta güçte CYP3A4 inhibitörleri) TALİNAT ile birlikte uygulanması, TALİNAT’a maruziyette artışla sonuçlanabilir. TALİNAT tek doz olarak kullanıldığında, ritonavir gibi güçlü CYP3A4 inhibitörlerinin birlikte kullanımı özel hasta bakımı ve izlenmesini gerektirir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Flukonazol veya vorikonazolün (orta güçte CYP3A4 inhibitörleri) TALİNAT ile birlikte uygulanması, TALİNAT’a maruziyette artışla sonuçlanabilir. TALİNAT tek doz olarak kullanıldığında, ritonavir gibi güçlü CYP3A4 inhibitörlerinin birlikte kullanımı özel hasta bakımı ve izlenmesini gerektirir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Flukonazol veya vorikonazolün (orta güçte CYP3A4 inhibitörleri) TALİNAT ile birlikte uygulanması, TALİNAT’a maruziyette artışla sonuçlanabilir. TALİNAT tek doz olarak kullanıldığında, ritonavir gibi güçlü CYP3A4 inhibitörlerinin birlikte kullanımı özel hasta bakımı ve izlenmesini gerektirir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Flukonazol veya vorikonazolün (orta güçte CYP3A4 inhibitörleri) TALİNAT ile birlikte uygulanması, TALİNAT’a maruziyette artışla sonuçlanabilir. TALİNAT tek doz olarak kullanıldığında, ritonavir gibi güçlü CYP3A4 inhibitörlerinin birlikte kullanımı özel hasta bakımı ve izlenmesini gerektirir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Fentanilin vagolitik olmayan kas gevşeticilerle kombine kullanımında, bradikardi ve muhtemelen kardiyak arrest meydana gelebilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "TALİNAT’ın droperidol ile eş zamanlı kullanımı daha yüksek hipotansiyon insidansına neden olabilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "TALİNAT ile birlikte kullanıldığında etomidatın plazma konsantrasyonu önemli ölçüde (2-3 kat) artmıştır. TALİNAT ile birlikte alındığında etomidatın yarılanma ömründe bir değişiklik olmaksızın, total plazma klerensi ve dağılım hacmi belirgin olarak (2 ila 3 kat kadar) azalmaktadır. TALİNAT ile birlikte uygulanan intravenöz midazolamın terminal yarılanma ömrü uzamakta ve plazma klerensi azalmaktadır. Bu ilaçların TALİNAT ile birlikte kullanılmaları durumunda, dozlarının azaltılması gerekebilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "TALİNAT ile birlikte kullanıldığında etomidatın plazma konsantrasyonu önemli ölçüde (2-3 kat) artmıştır. TALİNAT ile birlikte alındığında etomidatın yarılanma ömründe bir değişiklik olmaksızın, total plazma klerensi ve dağılım hacmi belirgin olarak (2 ila 3 kat kadar) azalmaktadır. TALİNAT ile birlikte uygulanan intravenöz midazolamın terminal yarılanma ömrü uzamakta ve plazma klerensi azalmaktadır. Bu ilaçların TALİNAT ile birlikte kullanılmaları durumunda, dozlarının azaltılması gerekebilir."
+    }
+  }
+}

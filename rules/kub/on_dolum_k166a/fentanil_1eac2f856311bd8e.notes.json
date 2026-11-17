@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda TALİNAT’ın düşük dozlarının kullanımı değerlendirilmelidir' ve 'opioidler dikkatle titre edilmelidir' derecesiz; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar mikrogram/kg (2, 2-20, 20-50, 50-150 mikrogram/kg), anestezi sırasında tek/ek doz; günlük mg değil. null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.10 'doğum sırasında (sezaryan da dahil olmak üzere) uygulanması önerilmez' → WARN. §4.3 s.4 listesinde 'kontrendikedir' cümlesinden sonra 'Normal ya da sezeryanla doğum sırasında göbek kordonu klemple kapatılmadan önce; TALİNAT bebeğin soluk alıp vermesini etkileyebilir' maddesi zamanla nitelenmiş (doğum, kordon klemplenmeden önce) → CONTRAINDICATED değil WARN (K156-4, K156-11). Gebeliğin geri kalanı için sınırlayıcı hüküm yok (kategori C, 'yeterli veri mevcut değildir')."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAOI: koşulsuz + 'kesilmesinden sonraki iki hafta içinde' zaman penceresi → CONTRAINDICATED (K157-1). §4.4/§4.5 serotonin sendromu cümlelerindeki 'Monoamin Oksidaz İnhibitörleri [MAOİ’leri]/[MAOİ]' eş ad (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Serotonerjik: §4.4 s.7 'serotonerjik nörotransmitter sistemini etkileyen ilaçlarla ... dikkat gerekir' ilk ad; §4.5 'serotonerjik ilaçlar' eş ad. SSRI/SNRI adları §4.5 s.9 cümlesinden (§4.4 s.7'de 'SSRİ’leri', 'Geri- Alım' yazımıyla aynı cümle var; eş ad, K156-6)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "MSS depresanları: §4.5 s.9 'diğer merkezi sinir sistemi depresanı ilaçların dozu azaltılmalıdır' → DOSE_LIMIT; eş adlar §4.4 'MSS depresanları', §4.5 'diğer MSS depresanları' (K156-6, K157-2). benzodiazepinler: §4.4 s.8 'her iki ilacın da en düşük etkili dozu ... uygulanmalıdır' (kural 12 'en düşük doz') ve §4.5 s.9 'benzodiazepin veya ilgili ilaçlar gibi bir MSS depresanının' (doz azaltılması gereken sınıfın örneği, K140-3) → DOSE_LIMIT."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "UÇ: §4.5 s.8 liste (Opioid premedikasyon, barbitüratlar, benzodiazepinler, nöroleptikler, genel anestetikler, gabapentinoidler, gabapentin, pregabalin, 'diğer non-selektif MSS depresanları (örn. alkol)') kendi cümlesinde eylemsiz ('solunum depresyonunu güçlendirebilir') → WARN yazıldı; hemen ardından s.9 'Hastalar diğer MSS depresanlarını aldıklarında ihtiyaç duyulan TALİNAT dozu normalden az olacaktır' doz azaltımı bildiriyor (DOSE_LIMIT okunabilir). 'diğer non-selektif merkezi sinir sistemi (MSS) depresanları' DOSE_LIMIT sınıfının eş adı sayıldı. Alkol eylemle geçiyor (K156-1). nöroleptikler §4.4 'Nöroleptiklerle etkileşim ... hipotansiyon görülme sıklığı daha yüksektir' de WARN."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 6,
+    "note": "CYP3A4: 'CYP3A4 inhibitörlerinin bir arada kullanıldığı sürekli tedavilerde ... doz azaltımı gerekebilir' → DOSE_LIMIT (K155-1). 'güçlü CYP3A4 inhibitörleri' ve 'ritonavir' tek doz kullanımda 'özel hasta bakımı ve izlenmesini gerektirir' → WARN (alt sınıf ayrı partner, K141-12); ritonavir PK cümlesi ('klerensini üçte iki oranında azaltmıştır') aynı. flukonazol, vorikonazol PK → WARN (K140-6). itrakonazol 'belirgin bir etkisi olmamıştır' yazılmadı."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 6,
+    "note": "etomidat, midazolam: 'Bu ilaçların TALİNAT ile birlikte kullanılmaları durumunda, dozlarının azaltılması gerekebilir' → DOSE_LIMIT (K155-1). Midazolam belgede 'intravenöz midazolam'; partner 'midazolam'."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 Myastenia gravis 'belirli antikolinerjik ajanlar ve nöromüsküler bloke edici farmasötik ajanların kullanımı ile ilgili dikkatli değerlendirme' (hasta koşulu, K156-2); 'birlikte kullanılan opioidler ve psikoaktif ilaçları' ilaç arama davranışı izlemi; §4.2 premedikasyonda antikolinerjik önerisi; kas rijiditesine karşı benzodiazepin/kas gevşetici önlemleri (tedavi önerisi). Vagolitik olmayan kas gevşetici §4.4 s.6'da da var (aynı partner)."
+  }
+]

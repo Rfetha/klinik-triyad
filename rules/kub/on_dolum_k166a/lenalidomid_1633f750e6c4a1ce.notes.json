@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 10,
+    "note": "Böbrek tabloları (§4.2 s.13-15) endikasyona göre ayrı: MM ve MHL orta (30 ≤ KlKR <50) günde 10 mg, ağır (<30, diyalizsiz) 7,5 mg/gün veya gün aşırı 15 mg, ESRD 5 mg; MDS orta 5 mg/gün, ağır gün aşırı 5 mg; FL orta (30 ≤ KlKR <60) 10 mg, ağır/ESRD 5 mg. Aynı bantta farklı popülasyonlara farklı doz → DOSE_LIMIT yerine WARN (K164). FL'nin orta bandı 60'a uzandığı ve diğer endikasyonlarda 'hafif'te ayar gerekmediği için [50,60) ayrı WARN bandı. Ağır ve ESRD aynı KlKR < 30 aralığında (diyaliz koşulu) → tek [null,30) bandı."
+  },
+  {
+    "field": "bands[3]",
+    "rule_no": 0,
+    "note": "'Hafif böbrek yetmezlikli ... doz ayarlaması gerekli değildir' sayısız sözel hafif → KDIGO [60,90) NO_ISSUE (K155-3). Belgenin sayısal bantları hafifin alt sınırını MM/MDS/MHL için 50 gösteriyor ama FL'de orta 60'a uzandığı için 50-60 WARN bandında kaldı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık maksimum yok; önerilen doz endikasyona göre farklı (MM 25 mg, MM idame/MPR 10 mg, MDS 10 mg, MHL 25 mg, FL 20 mg) → null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'MNS < 1,0 x 109 /L, ve/veya trombosit sayısı < 50 x 109 /L ise LENATU tedavisine başlanmamalıdır' başlangıç eşiği (K142-15, yazılmadı); tedavi sırasındaki trombosit/MNS tabloları ara verme/doz düzeyi yönetimi."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebe kadınlar' ve §4.6 s.33 'gebelik döneminde kontrendikedir' → CONTRAINDICATED. Gebelik Önleme Programı koşulları §4.3 'çocuk doğurma potansiyeli olan kadınlar' maddesinde (hasta koşulu)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız etkin madde. §4.4 s.26 'Talidomid tedavisi ile ilişkili şiddetli döküntü öyküsü olan hastalar lenalidomid kullanmamalıdır' ve talidomid çapraz reaksiyon izlemi §4.3 dışında, yazılmadı (meloksikam emsali)."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "Alıntı yalnız s.1 MM cümlelerini kapsıyor; MDS cümlesi s.1-2 sınırında bölünüyor, MHL ve FL s.2'de ('nüks veya dirençli mantle hücreli lenfomalı', 'daha önce tedavi almış foliküler lenfomalı (Derece 1 - 3a)')."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "'deksametazon ile birlikte lenalidomid almakta olan multipl miyelom hastalarında dikkatle kullanılmalıdır' alt grup koşuluyla → WARN (K156-4); §4.4 s.21 aynı cümle, 'Eşzamanlı eritropoetik ilaç kullanımı ... trombotik riski artırabilir' ve '12 g/dL üzerindeki hemoglobin konsantrasyonu eritropoetik ilaçların bırakılmasına neden olmalıdır'."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 s.19 VTE riski nedeniyle 'kombine oral kontraseptif haplar önerilmemektedir' → WARN. §4.5 s.31 'oral kontraseptiflerin etkililiği azalabilir' deksametazonun indüksiyonuna bağlı, sınıf adı farklı → ayrı WARN satırı. 'Deksametazon ile birlikte kullanılması kontraseptif steroidlerin etkililiğini azaltabilir' deksametazon çifti, yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: deksametazon ('klinik açıdan anlamlı bir etkisi olmamıştır', K142-14; endikasyondaki kombinasyon ortağı), kinidin ve temsirolimus ('klinik açıdan anlamlı bir etkiye neden olmamaktadır'), CYP indüksiyonu yok (in vitro); 'diğer tıbbi ürünlerle kombinasyon halinde ... ilgili ürünlerin KÜB’ne bakılmalıdır' genel; profilaktik antitrombotik ve antikoagülasyon önerileri tedavi yönetimi; §4.4 s.25 TFR'de kortikosteroid/NSAİİ/narkotik analjezik tedavisi yönetim önerisi."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' satırı boş (metnin son satırı)."
+  }
+]

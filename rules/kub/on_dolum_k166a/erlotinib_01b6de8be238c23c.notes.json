@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'hafif veya orta derece ... doz ayarlaması gerekmemektedir' → [30,90) NO_ISSUE; 'İleri derece böbrek yetmezliği ... önerilmemektedir' → [null,30) WARN (K143, D21 'ileri'). Aynı paragrafta 'serum kreatinin konsantrasyonu> 1.5 x normal üst sınır' olan hastalarda yalnız 'araştırılmamıştır' (eylemsiz, ÜSN katı böbrek bandı yazılamaz) → bant yazılmadı. measure: bölümde geçen tek ölçü 'serum kreatinin' (ÜSN katı, sözel derece için değil); KDIGO bandı için GFR alındı (UÇ dosyasına)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Önerilen günlük ETİNİB dozu ... 150 mg’dır'; 'Halihazırda sigara içen ... tolere edilebilen maksimum ETİNİB dozu 300 mg’dır' → K156-8 'maksimum' ile verilen en yüksek erişkin değer 300 (koşul: sigara içen KHDAK hastası; 300 mg etkililikte artış göstermedi). Rifampisinle birlikte '450 mg'a kadar bir artış daha yapılması dikkate alınabilir' maksimum değil. Seçim UÇ dosyasında."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "'Total bilirubini normal üst limitten 3 kat yüksek olan hastalarda ETİNİB kullanılmamalıdır' koşulsuz → TBil ÜSN [3,null) CONTRAINDICATED (ÜSN katı lower = a, K141-9). 'AST/SGOT ve ALT/SGPT değerleri> 5 x normal üst sınır' olanlarda yalnız 'güvenliliği ve etkililiği çalışılmamıştır' (eylem yok) → lab yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K131/K133)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4 inhibitörleri: §4.4 'kaçınılmalıdır' (WARN) ve §4.5 'Gerekli ise, özellikle toksisite görülüyorsa, erlotinib dozu azaltılmalıdır' → DOSE_LIMIT; eş adlar 'CYP3A4’ün potent inhibitörleri', 'CYP3A4 aktivitesinin potent inhibitörleri' (K156-6). 'ketakonazol' yazım hatası; belgede 'ketokonazol' geçiyor → partner ketokonazol, alıntı değişmedi (K158). CYP3A4 indükleyicileri: §4.4/§4.5 'kaçınılmalıdır' ve 'dozda 300 mg'a kadar artış yapılması değerlendirilmelidir' → DOSE_LIMIT (K155-1); eş adlar 'CYP3A4’ün potent indükleyicileri', 'CYP3A4 aktivitesinin güçlü indükleyicileri', 'güçlü bir CYP3A4 indükleyicisi'. Siprofloksasin/CYP1A2: 'dikkatli olunmalıdır' + 'erlotinibin dozu azaltılabilir' → DOSE_LIMIT (K155-1). pH değiştiriciler: 'üst gastro-intestinal sistemin pH’sını değiştiren tıbbi ürünler' / 'Üst sindirim kanalının pH’sını değiştiren ilaçlar' eş ad; 'antasidler'/'Antasitler', 'H2 antagonistleri'/'H2-reseptör antagonisti' eş ad; antasit/ranitidin zaman ayırma önerisi WARN (K156-4). Proteazom inhibitörleri: mekanizma + 'sınırlı klinik veriler ve preklinik çalışmalar', eylemsiz → WARN (K140-6 benzeri; yalnız in vitro değil)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.2 'CYP3A4 substratları ve düzenleyicileri ile eş zamanlı kullanımında doz ayarlaması gerekebilir' (UÇ dosyasına: §4.5 'diğer CYP3A4 substratlarının klerensi ile anlamlı etkileşimlerin olması pek mümkün değildir' ile çelişiyor; inhibitör/indükleyiciler ayrı yazıldı); midazolam (oral biyoyararlanım %24 azalma, ama 'anlamlı etkileşimlerin olması pek mümkün değildir', K142-14), paklitaksel, gemsitabin (etki yok), karboplatin/paklitaksel ('klinik açıdan önemli olduğu düşünülmemektedir'); UGT1A1 substratları (yalnız in vitro inhibisyon, eylemsiz 'etkileşimlere neden olabilir', K164/D19; 'dikkatle tedavi edilmelidir' Gilbert hastalarına ait); St. John's Wort (bitkisel, K35); §4.4 Gİ perforasyon risk listesi (antianjiyogenik ilaçlar, kortikosteroid, NSAİİ, taksan bazlı kemoterapi; K141-10), 'eşlik eden hepatotoksik ilaç kullanımı' (risk faktörü), diyare paragrafındaki 'beraber kullanılan kemoterapi ve diğer ilaçlar' (hasta grubu, K156-2); 'daha önce herhangi bir EGFR yolağı inhibitörü kullanmış hastalarda kullanılmaz' (önceki tedavi öyküsü, eşzamanlı kullanım değil); sigara (ilaç değil)."
+  }
+]

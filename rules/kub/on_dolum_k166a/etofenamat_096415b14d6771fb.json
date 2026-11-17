@@ -1,0 +1,342 @@
+{
+ "active_ingredient": "etofenamat",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Osteoartrit",
+  "romatoid artrit",
+  "ankilozan spondilit",
+  "akut gut artriti",
+  "akut kas iskelet sistemi ağrıları",
+  "postoperatif ağrı",
+  "dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "etofenamat",
+  "asetilsalisilik asit",
+  "non-steroid antiinflamatuvar ilaçlar"
+ ],
+ "interactions": [
+  {
+   "partner": "Antikoagülanlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "trombosit agregasyon inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "NSAİ ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "siklooksijenaz-2 selektif inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "loop diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "ülserasyon veya kanama riskini arttıran ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "Oral kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "selektif serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "anti-trombotik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "Anjiotensin dönüştürücü enzim (ADE) inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "tiazidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Kortikoidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sülfinpirazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "antihipertansif ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Antidiyabetik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.5, s.8",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "FLEXO®’nun ilerlemiş böbrek hastalığı olan hastalarda kullanımına dair herhangi bir kontrollü klinik çalışma verisi yoktur. Bu nedenle FLEXO® ilerlemiş böbrek hastalığı olan hastalarda önerilmez."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "FLEXO®’nun ilerlemiş böbrek hastalığı olan hastalarda kullanımına dair herhangi bir kontrollü klinik çalışma verisi yoktur. Bu nedenle FLEXO® ilerlemiş böbrek hastalığı olan hastalarda önerilmez."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulgularının tedavisi ile akut gut artriti, akut kas iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "Dolayısıyla, etofenamat hamileliğin üçüncü trimesterinde kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin madde etofenamata veya FLEXO®’nun içerdiği yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Asetilsalisilik asit veya diğer non-steroid antiinflamatuvar ilaçların alımı ile o luşan aşırı duyarlılık reaksiyonları (örneğin astım, bronkospazm, rinit, anjioödem veya ürtiker) geçmişi olanlarda."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Asetilsalisilik asit veya diğer non-steroid antiinflamatuvar ilaçların alımı ile o luşan aşırı duyarlılık reaksiyonları (örneğin astım, bronkospazm, rinit, anjioödem veya ürtiker) geçmişi olanlarda."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Antikoagülanlarla ya da trombosit agregasyon inhibitörleri ile tedavi edilenlerde."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Antikoagülanlarla ya da trombosit agregasyon inhibitörleri ile tedavi edilenlerde."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Gastrointestinal güvenlik için FLEXO®`nun siklooksijenaz-2 selektif inhibitörleri (COX-2 inhibitörleri) dahil NSAİ ilaçlarla birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Gastrointestinal güvenlik için FLEXO®`nun siklooksijenaz-2 selektif inhibitörleri (COX-2 inhibitörleri) dahil NSAİ ilaçlarla birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer NSAİ ilaçlar gibi etofenamatın asetilsalisilik asit ile beraber kullanımı yan etkilerde artma oluşturabileceğinden genel olarak tavsiye edilmez."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Tiazid veya loop diüretikleri kullanan hastalarda, NSAİ ilaç alımına bağlı olarak bu ilaçlara yetersiz yanıt gelişebilir."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri veya asetilsalisilik asit gibi anti-trombotik ajanlar dahil ülserasyon veya kanama riskini arttıran ilaçlarla birlikte kullanmak durumunda olan hastalarda dikkatli olunmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri veya asetilsalisilik asit gibi anti-trombotik ajanlar dahil ülserasyon veya kanama riskini arttıran ilaçlarla birlikte kullanmak durumunda olan hastalarda dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri veya asetilsalisilik asit gibi anti-trombotik ajanlar dahil ülserasyon veya kanama riskini arttıran ilaçlarla birlikte kullanmak durumunda olan hastalarda dikkatli olunmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri veya asetilsalisilik asit gibi anti-trombotik ajanlar dahil ülserasyon veya kanama riskini arttıran ilaçlarla birlikte kullanmak durumunda olan hastalarda dikkatli olunmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri veya asetilsalisilik asit gibi anti-trombotik ajanlar dahil ülserasyon veya kanama riskini arttıran ilaçlarla birlikte kullanmak durumunda olan hastalarda dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Anjiotensin dönüştürücü enzim (ADE) inhibitörleri: Bildirimler, NSAİ ilaçların ADE-İnhibitörlerinin antihipertansif etkililiğini azaltabileceğini ileri sürmektedir. NSAİ ile birlikte ADE-İnhibitörleri alan hastalarda bu etkileşime dikkat edilmelidir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, FLEXO® bazı hastalarda furosemid ve tiazidlerin natriüretik etkisini azalttığını göstermiştir. Bu etki renal prostaglandin sentezinin inhibisyonuna atfedilmiştir. NSAİ ilaçlar ile beraber kullanım sırasında, diüretik etkinin sağlandığından emin olmak için ve böbrek yetmezliği bulgularına karşı hastalar yakından takip edilmelidir"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Klinik çalışmalar ve pazarlama sonrası gözlemler, FLEXO® bazı hastalarda furosemid ve tiazidlerin natriüretik etkisini azalttığını göstermiştir. Bu etki renal prostaglandin sentezinin inhibisyonuna atfedilmiştir. NSAİ ilaçlar ile beraber kullanım sırasında, diüretik etkinin sağlandığından emin olmak için ve böbrek yetmezliği bulgularına karşı hastalar yakından takip edilmelidir"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle NSAİ ilaçlar ve lityum beraber kullanıldığında, hastalar lityum toksisitesi belirtileri için dikkatlice takip edilmelidir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "NSAİ ilaçlar metotreksat ile birlikte kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Kortikoidler veya diğer non-steroid anti-inflamatuvar ajanlar: Artmış gastrointestinal kanama riski."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Probenesid veya sülfinpirazon: Etofenamat eliminasyonunda yavaşlama"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Probenesid veya sülfinpirazon: Etofenamat eliminasyonunda yavaşlama"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Alkol: Gastrointestinal kanama riskinde artma."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Digoksin: Digoksin serum değerlerinde yükselme olasıdır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Fenitoin: Fenitoin serum değerlerinde yükselme olasıdır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Diüretikler ve diğer antihipertansif ajanlar: Diüretik veya antihipertansif olası etkide azalma."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Diüretikler ve diğer antihipertansif ajanlar: Diüretik veya antihipertansif olası etkide azalma."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Potasyum tutucu diüretikler: Hiperkalemi gelişimi olasıdır. Dolayısıyla, potasyum değerleri kontrol edilmelidir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Siklosporin: Siklosporinin böbrek toksisitesinde artış olasıdır."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antidiyabetik ajanlar: İzole vakalarda non-steroid anti-filojistik ajanların uygulanması ile kan şekeri seviyelerinde, anti- diyabetik tedavinin dozunda düzenlenme yapılmasını gerektiren etkileşme tanımlanmıştır. Dolayısıyla bu ajanlarla birlikte tedavide kan şeker seviyelerinin kontrolü için önlem alınması önerilmektedir"
+  }
+ }
+}

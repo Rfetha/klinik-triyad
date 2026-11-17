@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'Kreatinin klerensi ≤ 30' → [null,31). Sonraki dozlar '%50'si oranında' ve §4.4 s.4 'Ciddi böbrek yetmezliği olan hastalarda (kreatinin klerensi ≤ 30 mL/dak.) ERASEF’in total günlük dozu azaltılmalıdır': günlük mg yazılı değil → DOSE_LIMIT yerine WARN (kub_extract §4 bands). Hemodiyalizde doz hemodiyaliz sonrası."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'> 30 ml/dak. ... doz ayarı gerekmez' → [31,null) NO_ISSUE (K140-7)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "§4.2'de açık sayısal maksimum yok (endikasyona göre günde 1×500 mg, 12 saatte bir 250-500 mg; 'yetişkinler için önerilen günlük en yüksek doz' sayı vermiyor). §4.6 s.5 hayvan çalışması cümlesindeki 'en yüksek günlük insan dozunun (1000 mg)' belgede açık en yüksek erişkin günlük doz olarak alındı (K156-8)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'kesinlikle gerekmedikçe gebelik döneminde kullanılmamalıdır' ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K133)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 penisiline duyarlı kişilere 'DİKKATLE UYGULANMALIDIR' §4.3 kontrendikasyonu değil, yazılmadı. §4.4 'SEFALOSPORİN İLE İLİŞKİLİ HEMOLİTİK ANEMİ ÖYKÜSÜ OLAN HASTALARDA ULTRACEF KULLANILMAMALIDIR' hasta öyküsü (ürün adı belgeden farklı: ULTRACEF), aşırı duyarlılık maddesi değil."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Eş ad: §4.5 ilk cümle 'Aminoglikozidlerin sefalosporinlerle birlikte uygulanmasından sonra nefrotoksisite bildirilmiştir' (eylemsiz, WARN); partner adı eylem cümlesindeki 'Aminoglikozitler' (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Probenesid EAA iki katı, eylemsiz PK → WARN (K140-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ilaç/laboratuvar test etkileşimleri (bakır redüksiyon testleri, ferrisiyanid; ilaç değil); §4.4 aşırı duyarlılık acil tedavisi (epinefrin, antihistamin, kortikosteroid, presör aminler; önerilen tedavi); CDAD'de diğer antibakteriyel ajanların kesilmesi (hastalık yönetimi)."
+  }
+]

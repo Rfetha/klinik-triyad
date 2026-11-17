@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.6-7 böbrek yetmezliğinde çalışma yok; 'renal klerensi < %4 olduğu için ... total vücut klerensinde bir azalma beklenmez' açık 'doz ayarı gerekmez' değil, derecesiz → bant yazılmadı. Çalışmaya alınmama ölçütleri (serum kreatinin ULN'nin >3 / >1,5 katı) hüküm değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkin için açık 'maksimum/aşmamalı' yok; önerilen doz endikasyona göre farklı (kronik faz 100 mg/gün, ileri faz/Ph+ ALL 2x70 mg), yanıtsızlıkta 140 / 180 mg'a artırıma izin; pediyatrik tablo vücut ağırlığına göre. Endikasyona göre farklı → null (entekavir emsali)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Kadının klinik durumu dasatinib ile tedavisini gerektirmedikçe ... kullanılmamalıdır' koşullu → WARN (K131). Gebelik kategorisi D."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "MNS ve trombosit eşikleri (§4.2 Tablo 2-3) tedaviye ara verme/yeniden başlama yönetimi; Özarda kodu karşılığı ve başlangıç öncesi eşik dışı bir 'kontrendike' hükmü yok, doz yönetimi tablosu (K142-15 kapsamında yazılmadı). Hipokalemi/hipomagnezemi 'düzeltilmelidir' sayısız."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.2 s.6 'Güçlü CYP3A4 inhibitörlerinin ... eşzamanlı kullanımından kaçınılmalıdır ... kullanılması gerekiyorsa, dozun aşağıdaki şekilde azaltılması düşünülmelidir: günlük 140 mg → 40 mg ...' → DOSE_LIMIT (K155-1). Eş adlar §4.4 s.7 'güçlü bir CYP3A4 inhibitörü' ve §4.5 s.11 'kuvvetli bir CYP3A4 inhibitörü' ('önerilmez'). Örnekler (ketokonazol ... telitromisin) yalnız 'önerilmez' cümlesinde adla geçtiği için WARN bırakıldı. UÇ (okuyucu-1.md). Greyfurt suyu gıda, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "§4.5 s.12 'güçlü CYP3A4 indükleyicileri ile SPRYTİNİB’in eşzamanlı kullanımı tavsiye edilmez' → WARN; §4.4 s.7-8 'alternatif tıbbi ürünlerin eşzamanlı uygulaması seçilmelidir' aynı. Örnekler ayrı partner (K140-3). Deksametazon: §4.4 örnek listesinde geçse de §4.5 s.12 'Zayıf bir CYP3A4 indükleyicisi olan Deksametazonun dasatinib ile birlikte kullanımına izin verilir ... klinik olarak anlamlı olması olası değildir' açık hüküm → yazılmadı (K142-14). St. John’s Wort bitkisel (K35)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "Dar terapötik indeksli CYP3A4 substratları: 'dikkat gerektirir' / 'dikkatli uygulanmalıdır' → WARN; örnekler ayrı partner (K140-3). Simvastatin PK artışı (EAA %20, Cmaks %37) eylemsiz → WARN (K140-6)."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "§4.4 s.8 'H2 blokörleri ile proton pompası inhibitörleri önerilmez' → WARN; §4.5 s.12 eş adlar 'H2 antagonistleri' ('antasit kullanımı düşünülmelidir'). Alüminyum/magnezyum hidroksit ve antasitler '2 saat önce veya 2 saat sonra' zaman ayrımı talimatı → WARN (yasak değil)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: greyfurt / greyfurt suyu (gıda, K35); glitazonlar / CYP2C8 substratları (yalnız in vitro, eylemsiz, K164); plazma proteinine bağlanan ilaçlar ('klinik önemi bilinmemektedir', D19); §4.4 s.10 QT cümlesi 'anti-aritmik ilaçlar alan veya QT uzamasına yol açan başka tıbbi ürünler alan ya da kümülatif yüksek doz antrasiklin tedavisi gören hastalar' QTc uzaması gelişebilecek hasta grubu tanımı (K141-10, K156-2; takrolimus QT kararıyla tutarlı); §4.2 plevral efüzyonda diüretik/kortikosteroid tedavi önerisi (etkileşim değil)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' satırı boş (metnin son satırı)."
+  }
+]

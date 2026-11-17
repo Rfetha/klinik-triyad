@@ -1,0 +1,67 @@
+[
+  {
+    "field": "active_ingredient",
+    "rule_no": 0,
+    "note": "Aynı etken onaylı tabanda 'venlafaksine' adıyla kodlu (rules/kub/onayli/venlafaksine.json, altın belge venlafaksine_2af1ea7ca1e2472e). Bu belge SULİNEX XR 225 mg uzatılmış salımlı tablet (venlafaksin HCl)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 1,
+    "note": "'Glomerüler filtrasyon hızı 30-70 ml/dakika olan hastalarda doz ayarlamasına gerek olmamakla birlikte dikkatli olunmalıdır': 'ayar gerekmez' + 'dikkatli' aynı cümlede, ağır olan WARN (K37); '30-70' → [30,71)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "'Hemodiyaliz gereken, glomerüler filtrasyon hızı <30 ml/dakika olan şiddetli böbrek yetmezliği olan hastalarda doz %50 oranında azaltılmalıdır': yüzde azaltım, günlük mg yok → WARN (DOSE_LIMIT değil). Koşul 'hemodiyaliz gereken'; diyalizsiz <30 için ayrı hüküm yok. 'Böbrek ve/veya karaciğer yetmezliği olan hastaların düşük dozda venlafaksin almaları gerekir' derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'günde en fazla 375 mg’lık dozdan yarar görebilirler' majör depresyon; YAB, sosyal fobi ve panik bozukluğunda 'günde en fazla 225 mg'. En yüksek erişkin değer 375 yazıldı (K156-8); endikasyon farkı burada. Onaylı venlafaksine kaydında bu alan null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (s.12 iki kez) ve 'yalnızca, beklenen yarar olası risklerden daha yüksek ise kullanılmalıdır' → WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAOI §4.3 koşulsuz 'kontrendikedir' → CONTRAINDICATED; eş adlar 'MAOI’ler', 'MAOI’lar' (K156-6). Alt sınıf 'geri dönüşümsüz seçici olmayan MAOI’ler' §4.5 'birlikte kullanılmamalıdır' + 14/7 gün penceresi → CONTRAINDICATED (K157-1). Linezolid 'verilmemelidir' koşulsuz → CONTRAINDICATED. Moklobemid ve 'geri dönüşümlü ve seçici MAO inhibitörü' §4.5 'önerilmez' → WARN; sınıf ile üyesi ayrı partner (K141-12), §4.3 MAOI sınıf hükmü ayrı satırda CI kalıyor. Metilen mavisi serotonin sendromu listesinde ('MAOI’ler ör. metilen mavisi'), eylemsiz → WARN."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Alkol: §4.4 s.4 ve §4.5 s.10 'Etanol' başlığı 'hastalara alkol kullanmamaları tavsiye edilmelidir' → WARN (K156-1; tavsiye gücü). 'Etanol' eş ad."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Serotonin sendromu listeleri (§4.4 s.5, §4.5 s.9) eylemsiz 'meydana gelebilir' → WARN; §4.5 'bir SSRI, SNRI veya triptanın birlikte uygulanması ... dikkatle gözlenmesi önerilmektedir' WARN. Eş adlar (K156-6): 'SSRI’lar', 'SNRI’lar'/'diğer SNRI’lar', 'serotonerjik nörotransmitter sistemi etkileyebilen diğer ajanlar', 'serotonin metabolizmasını zayıflatan ilaçlar', 'petidin' ve 'meperidin' (pethidin ile aynı etken), 'serotonin öncüleri'/'triptofan' (§4.4 s.5). 'sibütramin' (§4.4) yazımı yerine belgede geçen 'sibutramin' (K158). 'serotonin öncülleri' ve 'triptofan ürünleri' adı açık 'önerilmemektedir' cümlesinden (K157-2). St. John’s Wort bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 0,
+    "note": "QT: 'Bu ilaçlar ile birlikte kullanımından kaçınılmalıdır' → WARN; 'İlgili ilaç sınıfları şunları içerir' fiilsiz listesi önceki eylemi alır (K156-7). 'bazı antipsikotik ilaçlar' = 'antipsikotikler' (§4.4 s.5) tek partner (K156-6). 'QT aralığında anlamlı uzamaya neden olduğu bilinen diğer ilaçlar' eş ad."
+  },
+  {
+    "field": "interactions[46]",
+    "rule_no": 0,
+    "note": "CYP3A4 inhibitörleri 'dikkatli olunmalıdır' → WARN; örnekler ayrı partner (K140-3). Ketokonazol PK cümlesi ve indinavir PK (EAA %28 azalma, 'klinik önemi bilinmemektedir') aynı WARN."
+  },
+  {
+    "field": "interactions[58]",
+    "rule_no": 0,
+    "note": "Simetidin: ilk geçiş metabolizması inhibisyonu (PK değişikliği), 'hastaların çoğunda sadece hafif derecede artış olması beklenir' açık 'önemsiz' ifadesi değil → WARN (K140-6; onaylı venlafaksine kaydıyla tutarlı)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: diazepam ('etkilemez'), diğer benzodiazepinler ('bilinmemektedir', D19), risperidon ('toplam aktif maddenin ... önemli oranda değiştirmemiştir', K156-5), CYP450 in vitro (alprazolam, karbamazepin, kafein, tolbutamid), oral/hormonal kontraseptifler ('net bir kanıt yoktur', etkileşim çalışması yok), §4.4 s.7 'antikoagülan ve trombosit inhibitörü alanlar da dahil ... kanamaya eğilimi olan hastalarda' (hasta durumu, K140-4), §4.4 s.6 'diüretik kullanan hastalar' hiponatremi risk listesi (K141-10), §4.4 s.8 'Diyabeti olan hastalarda ... İnsülin ve/veya oral antidiyabetik ilaçların dozunun düzenlenmesi gerekebilir' hasta koşuluna (diyabet) bağlı (K156-2)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş. Metin 4.8'den sonra eksik; 4.1-4.7 tam."
+  }
+]

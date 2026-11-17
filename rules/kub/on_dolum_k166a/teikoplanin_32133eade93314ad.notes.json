@@ -1,0 +1,22 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'Tedavinin 4’üncü gününden sonra' CrCl 30-80 idame dozu yarıya, <30 ve hemodiyalizde üçte birine; doz mg/kg ve günlük mg yok → DOSE_LIMIT değil WARN (kılavuz §4 bands). '30 ila 80' kapalı → [30,81); '30 mL/dakika’nın altında' → [null,30). Hemodiyaliz [null,30) içinde. İlk 4 gün doz ayarı gerekmez (zaman koşulu) bant yazılmadı. Çukur konsantrasyon hedefleri (mg/L) lab değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/kg (6 veya 12 mg/kg, endikasyona göre); günlük mg yok → null."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Vankomisine çapraz duyarlılık §4.4'te 'önlem alınarak uygulanmalıdır' (§4.3 kontrendikasyonu değil), yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 nefrotoksik/ototoksik ilaç listesi 'dikkatli olunmalıdır' → WARN (K156-7). Aynı pasajdaki 'sinerjistik toksisitenin bir kanıtı bulunmamaktadır' PK-çifti istisnası (K142-14) değil; açık eylem fiili var, satırlar tutuldu. §4.4 nefrotoksisite paragrafındaki 'X kullanan hastalar dikkatle izlenmeli' hasta grubu listesi içinde (K156-2) ve ototoksisite paragrafı aynı partnerleri tekrarlıyor; §4.4 'Eşzamanlı olarak ototoksik ve/veya nefrotoksik tıbbi ürünler' sınıfın eş adı (K156-6). Aminoglikozid çözeltileriyle geçimsizlik ('karıştırılmamalıdır', in vitro + açık fiil, K164) WARN; 'aminoglikozidler' ile tek partner. Klinik çalışmalarda advers etkileşim gözlenmeyen sınıflar (antibiyotikler, antihipertansifler, anestetikler, kardiyak, antidiyabetik) yazılmadı."
+  }
+]

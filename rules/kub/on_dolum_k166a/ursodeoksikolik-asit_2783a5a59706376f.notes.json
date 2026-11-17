@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda doz ayarlamasına ilişkin herhangi bir öneri bilinmemektedir' derecesiz, sayısız; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Bütün endikasyonlarda doz mg/kg/gün (14±2, 10, 10-15, 10-20, 20-30 mg/kg/gün); günlük mg değil ve endikasyona göre farklı (kural 8-9). null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Açıkça gerekli olmadıkça ... kullanılmamalıdır' koşullu → WARN (K131/K133). Kategori C. Not: 'Gebeliğin intrahepatik kolestazında' §4.1'de endikasyon."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "kolestiramin, kolestipol, alüminyum hidroksit/simektit içeren antiasitler: 'eş zamanlı kullanılmamalıdır' + 'Eğer bu ilaçlardan birinin kullanılması gerekliyse ... en az 2 saat önce veya 2 saat sonra kullanılmalıdır' kaçış → WARN (K156-4, K157-1). Antiasit sınıfı belge ifadesiyle; içerik maddeleri alüminyum hidroksit ve simektit ayrı partner (K140-3 parantez)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "siklosporin: 'kan seviyeleri ... kontrol edilmeli ve gerek görülürse siklosporin dozu ayarlanmalıdır' → DOSE_LIMIT (K155-1). nitrendipin: 'Nitrendipin dozunda artış gerekebilir' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "hormonal doğum kontrol ilaçları: §4.4 s.4 ve §4.6 s.5 yalnız safra taşı eritme endikasyonunda hormonal olmayan yöntem öneriliyor (endikasyon koşullu) → WARN (K156-4). §4.6 'düşük doz östrojen içeren doğum kontrol ilaçları önerilir' cümlesi izin veriyor."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'Diğer statinler ile ilgili bu etkileşimin klinik ilişkisi de bilinmemektedir' (PK değişikliği bildirmiyor, K142-14); budesonid ('indüksiyon ... gözlemlenmemiştir'); 'in-vitro bulgular ... sitokrom P450 3A enzimlerini indüklediğini' eylemsiz (D19). Diyetle kalori/kolesterol alımı gıda (K35)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 karaciğer fonksiyon testleri (AST, ALT, γ-GT) izlemi sayısal eşik vermiyor; lab yazılmadı."
+  }
+]

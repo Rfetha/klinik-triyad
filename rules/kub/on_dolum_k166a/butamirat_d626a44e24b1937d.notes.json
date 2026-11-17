@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'böbrek veya karaciğer yetmezliği olan hastalarda araştırılmamıştır' ve §4.5 s.3 'Karaciğer ve böbrek yetmezliği olan hastalarda dikkatli kullanılmalıdır' derecesiz ve sayısız; bant yazılmadı (kub_extract §5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık maksimum yok; erişkin 'Günde 4 defa 15 mL' (7,5 mg/5 mL) hesap gerektirir (K140-2), null. 'maksimum tedavi süresi 1 haftadır' süre sınırıdır, doz değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "İlk trimester 'kaçınılmalıdır' (WARN, K133); ilk 3 aydan sonra 'ancak doktor tarafından kesin gereklilik görülürse kullanılmalıdır' (koşullu, WARN). En ağır hüküm WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.3 'Eşzamanlı olarak ekspektoran uygulanmasından kaçınılmalıdır (bkz. Bölüm 4.4).' aynı partner, aynı eylem; belgede ilk geçen §4.4 yazımı tutuldu (K141-12, K156-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Pediyatrik 3 yaş altı kontrendikasyon ve 6 yaş altı 'önerilmez' yaş kısıtıdır, alana girmez. Kalıtsal fruktoz intoleransı yardımcı madde (sorbitol) uyarısıdır, yazılmadı."
+  }
+]

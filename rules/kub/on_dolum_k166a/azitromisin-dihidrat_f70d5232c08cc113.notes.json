@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 GFR: '10 - 80 ... doz ayarlaması gerekli değildir' → [10,81) NO_ISSUE (a-b → [a,b+1)); '< 10 ... dikkatli olunmalıdır' → [null,10) WARN. §4.4 s.4 '<10 mL/dakika ... sistemik maruziyette %33'lük bir artış' aynı bant, PK."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık erişkin günlük maksimum yok. Endikasyona göre farklı: CYBH 1000 mg tek doz, S.pyogenes 1. gün 500 mg sonra 250 mg, diğerleri 3 gün günde 500 mg. 'Herhangi bir pediyatrik tedavi için önerilen toplam maksimum doz 1.500 mg' pediyatrik ve kür toplamı. null (K140-2, P18 kural 9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yalnızca klinik olarak ihtiyaç duyulduğunda ... kullanılmalıdır' ve 'Gebe kadınlara verilirken tedbirli olunmalıdır' → WARN."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "'makrolid veya ketolid antibiyotiklerinin' iki sınıf ayrı öğe yazıldı (belge ifadesinin kökü)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Antasit: aynı pasajda 'toplam biyoyararlanım üzerine bir etki görülmemiştir' ama ardından koşulsuz 'Hem azitromisin hem de antasit alan hastalarda, ilaçlar beraber kullanılmamalıdır' → K131 koşulsuz 'kullanılmamalıdır' CONTRAINDICATED. Zaman nitelemesi (ör. 'aynı anda', 'saat ara') metinde yok. Partner adı eylem cümlesindeki yazım ('antasit'); başlık 'Antasitler' (s.4) eş ad (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Digoksin: 'göz önünde bulundurulmalıdır' ve 'serum digoksin düzeylerinin takibi yapılmalıdır' → WARN. Kolşisin aynı P-gp örnek listesinde (K140-3), PK artışı → WARN."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Zidovudin: zidovudin PK'sında 'çok az etki', fosforlanmış zidovudin artışı; 'Bu sonucun klinik önemi açık olmamakla beraber, hastalar için faydalı olabilir.' Dışlama ifadesi ('klinik önem yok') birebir yok, K140-6 ile WARN yazıldı. UÇ olarak okuyucu-2.md'de."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Statinler: atorvastatin PK değişmedi, pazarlama sonrası 'statin alan hastalarda rabdomiyoliz' → PK değişmeden advers olay, WARN (K156-5). 'HMG-CoA redüktaz inhibitörü' başlıktaki eş ad (K156-6). Atorvastatin tek başına PK değişikliği yok, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Siklosporin: 'temkinli olunmalıdır' + 'siklosporin düzeyleri izlenmeli ve doz gerekli şekilde ayarlanmalıdır' ana yönerge doz ayarı → DOSE_LIMIT (K155-1, K156-3)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Rifabutin: serum konsantrasyonları etkilenmedi, birlikte alanlarda nötropeni → PK değişmeden advers olay, WARN (K156-5); 'kesin bir ilişki ortaya konmamıştır' gerekçe."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "QT: §4.4 s.4 'Aşağıda yer alan hasta gruplarına ... yarar-risk analizi yapılmalıdır' hasta grubu listesi ('QT aralığını uzattığı bilinen ilaçları kullanan hastalar'; sınıf IA kinidin, prokainamid, sınıf III dofetilid, aminodaron, sotalol, sisaprid, terfenadin, pimozid, sitalopram, moksifloksasin, levofloksasin, antipsikotik, antidepresan, florokinolonlar) K156-2 gereği çift yazılmadı. §4.5 s.7 eylemli satır yazıldı; örnek hidroksiklorokin zaten §4.4 satırında WARN. Terfenadin §4.5 kendi eylem cümlesiyle yazıldı."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Varfarin: tek doz çalışmada 'antikoagülan etkisini değiştirmemiştir'; ayrı partner yazılmadı, sınıf 'kumarin benzeri oral antikoagülanlar' izlem cümlesiyle WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı (etkileşim yok / klinik önemi yok / doz ayarı gerekmez): setirizin, didanozin, karbamazepin, simetidin, efavirenz, flukonazol ('klinik olarak anlamlı olmayan'), indinavir, metilprednizolon, midazolam, nelfinavir ('doz ayarlanmasına ihtiyaç duyulmamıştır'), sildenafil, teofilin, triazolam, trimetoprim/sulfametoksazol. §4.4 'diğer hepatotoksik ilaçları kullanmış olabilirler' eylemsiz risk faktörü."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'şiddetli karaciğer yetmezliği olan hastalarda kullanılmamalıdır' sözel; lab yazılmadı."
+  }
+]

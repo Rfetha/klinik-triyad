@@ -1,0 +1,215 @@
+{
+  "active_ingredient": "irinotekan",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "ilerlemiş kolorektal kanser",
+    "küçük hücreli akciğer kanserinin yineleme gösteren veya tedaviye dirençli hastalarda 2. basamak tedavisi"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 1.5,
+      "upper": 3,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "TBil",
+      "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "TBil",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "irinotekan hidroklorür trihidrat"
+  ],
+  "interactions": [
+    {
+      "partner": "nöromusküler bloke edici ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "suksametonyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "non- depolarizan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "CYP3A-indükleyici antikonvülsan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "bevasizumab",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "deksametazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "laksatif",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "canlı aşı",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "loperamid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    }
+  ],
+  "source": "KÜB §4.3, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "HERATEC, ilerlemiş kolorektal kanser tedavisinde: − İlerlemiş hastalık için daha önceden kemoterapi almamış hastalarda 5-FU ve folinik asit ile beraber, − 5-FU içeren tedavi rejimleri ile cevap alınamayan hastalarda tek ajan olarak kullanılır. Küçük hücreli akciğer kanserinin yineleme gösteren veya tedaviye dirençli hastalarda 2. basamak tedavisinde:"
+    },
+    "lab[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Bilirubin seviyesi üst normal sınırın (ULN) 1,5 ila 3 katı arasında olan hastalarda HERATEC’in tavsiye edilen dozu 200 mg/m2’dir."
+    },
+    "lab[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Bilirubin seviyesi normal üst sınırın 3 katından yüksek olan hastalarda"
+    },
+    "pregnancy": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Gebelik ve laktasyonda (bkz. Bölüm 4.6. Gebelik ve laktasyon ve 4.4. Özel kullanım uyarıları ve önlemleri),"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "İrinotekan hidroklorür trihidrat veya HERATEC’in bileşenlerinden herhangi birine şiddetli aşırı duyarlılık reaksiyonu göstermiş olanlarda,"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "İrinotekanın antikolinesteraz aktivitesi olduğu bilindiğinden, HERATEC ve nöromusküler bloke edici ajanlar arasında etkileşim varlığı gözardı edilemez."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Antikolinesteraz aktivitesi olan ilaçlar suksametonyumun nöromusküler bloke edici etkisini uzatabilir ve non- depolarizan ilaçların nöromusküler bloğunu antagonize edebilirler."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Antikolinesteraz aktivitesi olan ilaçlar suksametonyumun nöromusküler bloke edici etkisini uzatabilir ve non- depolarizan ilaçların nöromusküler bloğunu antagonize edebilirler."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bazı çalışmalar, CYP3A-indükleyici antikonvülsan ilaçlarla (örn. karbamazepin, fenobarbital veya fenitoin) birlikte uygulamanın; irinotekan, SN-38 ve SN-38 glukuronid maruziyetini azaltabildiğini ve farmakodinamik etkilerin de azalmasına neden olduğunu göstermiştir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sitokrom P450 3A4 yoluyla ilaç metabolizmasını inhibe ettiği (örn. ketokonazol) ya da indüklediği (örn. rifampisin, karbamazepin, fenobarbital veya fenitoin) bilinen ilaçları eş zamanlı kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sitokrom P450 3A4 yoluyla ilaç metabolizmasını inhibe ettiği (örn. ketokonazol) ya da indüklediği (örn. rifampisin, karbamazepin, fenobarbital veya fenitoin) bilinen ilaçları eş zamanlı kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sitokrom P450 3A4 yoluyla ilaç metabolizmasını inhibe ettiği (örn. ketokonazol) ya da indüklediği (örn. rifampisin, karbamazepin, fenobarbital veya fenitoin) bilinen ilaçları eş zamanlı kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sitokrom P450 3A4 yoluyla ilaç metabolizmasını inhibe ettiği (örn. ketokonazol) ya da indüklediği (örn. rifampisin, karbamazepin, fenobarbital veya fenitoin) bilinen ilaçları eş zamanlı kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sitokrom P450 3A4 yoluyla ilaç metabolizmasını inhibe ettiği (örn. ketokonazol) ya da indüklediği (örn. rifampisin, karbamazepin, fenobarbital veya fenitoin) bilinen ilaçları eş zamanlı kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Bevasizumab ile HERATEC kombinasyonunda ağır diyare, lökopeni ya da nötropeni gelişen hastalarda, en ciddi yan etkinin derecesine göre irinotekan dozu modifiye edilmelidir"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Deksametazonun antiemetik profilakside kullanımı, HERATEC kullanan hastalarda görülebilen lenfositopeni ihtimalini artırır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "HERATEC tedavisi süresince laksatif kullanımının diyare şiddetini artırması beklenir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diüretikler: HERATEC’in kullanımıyla gelişen kusma ve/veya ishale sekonder dehidratasyon gözlenebilir. Hekim, HERATEC kullanımı sırasında aktif kusması ve/veya diyaresi olan hastalarda diüretik tedavisini kesmek isteyebilir."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "HERATEC alan hastalara canlı aşı yapmaktan kaçınılmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Hasta daha önceki kürlerde geç diyare geçirmiş olsa dahi, loperamid profilaktik olarak verilmemelidir."
+    }
+  }
+}

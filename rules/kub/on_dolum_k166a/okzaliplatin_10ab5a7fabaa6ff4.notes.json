@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.3 'Şiddetli böbrek yetmezliği olan hastalar (kreatinin klirensi <30 mL/dk )' kontrendike → CrCl [null,30) CONTRAINDICATED; §4.2 s.2 'Şiddetli böbrek yetmezliği olan hastalara okzaliplatin uygulanmamalıdır' aynı hüküm."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 sözel 'Hafif ila orta şiddette böbrek hasarı ... özel takip altında tutulmalı ve doz toksisiteye göre ayarlanmalıdır' → birleşik derece [30,90) (K143), günlük mg yok → WARN. §4.2 s.2 'Hafif ila orta şiddette böbrek yetmezliği olan hastalarda önerilen PLOXAL-S dozu 85 mg/m2' mg/m2, günlük mg değil. §5.2 s.21 kreatinin klirensi aralıkları (hafif 50-80, orta 30-49) farmakokinetik çalışma tanımı; sözel bant sınırı K143 tablosundan (K146 D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/m2 (85 mg/m2 iki haftada bir; 100-130 mg/m2 üç haftada bir); günlük mg yok, null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.3 'İlk küre başlanmadan önce, (nötrofil sayısı <2x109/L ve/veya trombosit sayısı <100x109/L olan) kemik iliği baskılanması' ve §4.4 kür erteleme/doz azaltma eşikleri (nötrofil, trombosit) Özarda kodu olmayan testler ve kür öncesi/erteleme eşikleri (K142-15); lab yazılmadı. HUS kesme ölçütleri (bilirubin, kreatinin, BUN, LDH 'yükselme') sayısız."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Koşulsuz 'gebelik sırasında ... kullanılmamalıdır' CONTRAINDICATED; aynı paragraftaki rıza ile 'düşünülmelidir' cümlesi conflicts'a yazıldı (K156-11, terbinafin emsali)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 'Platin bileşiklerine karşı alerjik reaksiyon öyküsü olan hastalar ... takip edilmelidir' §4.3 kontrendikasyonu değil; yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Nefrotoksik ilaçlar: 'klirensini azaltabilir. Bununla birlikte, bu konuda yapılmış bir çalışma yoktur.' kuramsal PK + çalışma yok; K146 D19 ('değerlendirilmemiştir' / 'in vivo test edilmemiştir') ile K140-6 (eylemsiz PK → WARN) arasında kaldı, WARN yazıldı. UÇ olarak okuyucu-2.md'de."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "5-FU: endikasyonun zorunlu kombinasyon eşi (§4.1). §4.5 85 mg/m2'de değişim yok, 130 mg/m2'de 5-FU plazma konsantrasyonu ~%20 artış → eylemsiz PK, WARN (K140-6). §4.4 s.5 5-FU kombinasyonunda diyare/dehidratasyon ve toksisiteye bağlı doz azaltımları toksisite yönetimi (K156-3), DOSE_LIMIT yapılmadı. UÇ olarak okuyucu-2.md'de (endike kombinasyon eşinin WARN partner olması)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.4 s.6 'QT aralığını uzattığı bilinen ilaçlar kullanmakta olan ... hastaların özel olarak izlenmesi gerekir' hasta grubu listesi (K156-2); §4.5 eylemli cümle yazıldı. Rabdomiyoliz: §4.5 s.7 'rabdomiyoliz ile ilişkili olabilecek diğer ilaçlar ... dikkatli olunması tavsiye edilir' eş ad, §4.4 ilk yazım (K156-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: eritromisin, salisilatlar, granisetron, paklitaksel, sodyum valproat (in vitro protein bağlanmasında 'hiçbir önemli değişiklik'; 'sitokrom P-450 ... etkileşimleri beklenmez'). Folinik asit, bevasizumab, kapesitabin endikasyondaki kombinasyon eşleri, etkileşim cümlesi yok. §4.4 serin/soğuk yiyecek-içecek uyarısı gıda (K35)."
+  }
+]

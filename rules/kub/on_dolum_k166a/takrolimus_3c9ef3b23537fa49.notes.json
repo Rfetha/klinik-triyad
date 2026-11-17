@@ -1,0 +1,102 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.5 'Böbrek yetmezliği: ... doz ayarlaması gerekmemektedir' derecesiz ve sayısız; bant yazılmadı (K143 kapsam dışı). §4.4 s.8 'Böbrek fonksiyon bozukluğu olan hastalar, takrolimus dozunun azaltılması gerekebileceğinden yakından izlenmelidir' derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar mg/kg/gün ve kan düzeyine göre (endikasyon/nakil türüne göre farklı); kalp naklinde 'günde 2-4 mg’lık ... başlangıç dozu' alternatif strateji. Günlük maksimum yok, yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Daha güvenli bir alternatif olmadığında ve beklenen fayda fetüs üzerindeki potansiyel riski haklı çıkardığında ... düşünülebilir' koşulla izin → WARN (K131 'yarar riski mazur gösterirse')."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Hedef tam kan çukur konsantrasyonları (ng/ml) Özarda kodu değil; potasyum için sayısal eşik yok. Lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Siklosporin: §4.2 s.5 'dikkatli olunmalıdır ... Siklosporin kan seviyeleri yüksek olan hastalarda tedavi ertelenmelidir', §4.4 s.7 'kombine kullanımından kaçınılmalı', §4.5 s.11 tablo 'kaçınılmalıdır', §4.5 s.16 'kombine kullanımı önerilmez' → hepsi WARN, tek partner."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "Nefrotoksik/nörotoksik tablo satırı: 'kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman ... gerekirse takrolimus dozu ayarlanmalıdır' → DOSE_LIMIT (K155-1); örnekler aynı eylem (K140-3). Eş adlar: §4.4 s.7 'Nörotoksik etkileri olduğu bilinen tıbbi ürünler' (WARN), §4.4 s.8 'nefrotoksisite ile ilişkili ilaçlar' / 'nefrotoksik etkileri olduğu bilinen ilaçlar' ('dozun azaltılması düşünülmelidir', DOSE_LIMIT). Trimetoprim §4.5 s.16 potasyum cümlesinde de (WARN); NSAİİ'ler protein bağlanma satırında da (DOSE_LIMIT)."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 6,
+    "note": "CYP3A4 inhibitörleri: tablo s.12 '... CYP3A4 inhibitörleri verilirken ve tamamlandıktan sonra ... gerektiği şekilde ayarlanmalıdır' → DOSE_LIMIT; §4.4 s.6-7 'kaçınılması önerilir ... takrolimus dozunu ayarlamak için ... Tedavi başlangıcında dozun hemen azaltılması gerekebilir' (cümleler sayfa sınırında bölünüyor). Güçlü satırı: 'takrolimus dozunun azaltılması gerekebilir' DOSE_LIMIT; alt sınıflar (antifungal ajanlar, makrolid antibiyotikler, HIV/HCV proteaz inhibitörleri, kinaz inhibitörleri) ve örnekler ayrı partner (K140-3, K142-13). 'antifungal ajanlar' ve 'makrolid antibiyotikler' orta/zayıf satırında da DOSE_LIMIT. 'ombitasvir ve paritaprevirin ritonavir ile kombinasyonu' iki ad olarak yazıldı. Eritromisin 'güçlü etkileşimler gözlemlenmiştir' güçlü satırı içinde."
+  },
+  {
+    "field": "interactions[42]",
+    "rule_no": 6,
+    "note": "Orta/zayıf CYP3A4 inhibitörleri: 'Gerekirse takrolimus dozu azaltılmalıdır' → DOSE_LIMIT. 'omeprazole' belgedeki tek yazım (K158; doğrusu geçmiyor). 'elbasvir/grazoprevir', 'glecaprevir/pibrentasvir' belgedeki kombinasyon yazımı. 'CMV antiviral letermovir': sınıf adı tekil/eksiltili, yalnız letermovir. Schisandra sphenanthera ekstraktı bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[66]",
+    "rule_no": 0,
+    "note": "Yalnız in vitro potansiyel inhibitör listesi ama açık eylem ('izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır') var → yazıldı, DOSE_LIMIT (K164, K155-1)."
+  },
+  {
+    "field": "interactions[78]",
+    "rule_no": 6,
+    "note": "CYP3A4 indükleyicileri: §4.4 s.7 'kaçınılması önerilir. Eğer kaçınılması mümkün değilse ... takrolimus dozunu ayarlamak için ...' → DOSE_LIMIT; tablo s.14 güçlü indükleyiciler 'takrolimus dozunun artırılması gerekebilir', orta/zayıf 'gerekirse takrolimus dozu artırılmalıdır' DOSE_LIMIT. Fenitoin s.16 'Takrolimusun fenitoinin kan seviyelerini artırdığı gösterilmiştir' (WARN) nota. St. John’s Wort bitkisel (K35)."
+  },
+  {
+    "field": "interactions[97]",
+    "rule_no": 6,
+    "note": "§4.4 s.7 'P-glikoproteini inhibe eden ilaçlar ... dikkatli olunmalıdır ... Takrolimus dozunun ayarlanması gerekebilir' → DOSE_LIMIT. Kannabidiol (P-gp inhibitörü) tablo satırı 'gerekirse takrolimus dozunu ayarlayınız' DOSE_LIMIT."
+  },
+  {
+    "field": "interactions[105]",
+    "rule_no": 0,
+    "note": "Metinde satır sonu tirelemesiyle 'magnezyum-alüminyum- hidroksit'; ad satır kırılması birleştirilerek yazıldı, alıntı metindeki haliyle."
+  },
+  {
+    "field": "interactions[106]",
+    "rule_no": 6,
+    "note": "Tablo satırı 'Kortikosteroidlerin idame dozları' (doz nitelemeli); partner 'kortikosteroidler' olarak yazıldı, eylem 'gerekirse takrolimus dozu artırılmalıdır' DOSE_LIMIT. Kortikosteroid kullanımı §4.4 s.8 kardiyomiyopati risk faktörü listesinde (K141-10)."
+  },
+  {
+    "field": "interactions[110]",
+    "rule_no": 6,
+    "note": "§4.5 s.10 'CYP3A metabolizmasını değiştirme potansiyeli bulunan maddeler ile birlikte alındığında ... takrolimus dozunun uygun şekilde ayarlanması ya da kesilmesi şiddetle önerilmektedir' → DOSE_LIMIT. Eş ad 'CYP3A4’ü inhibe ettiği veya indüklediği bilinen tıbbi ürünler veya bitkisel ilaçlar' (eylemsiz). §4.4 s.6 'CYP3A4 inhibitörleri veya indükleyicileri ... yalnızca bir organ nakli uzmanına danışıldıktan sonra ... uygulanmalıdır' WARN, sınıf satırlarında kaldı."
+  },
+  {
+    "field": "interactions[111]",
+    "rule_no": 0,
+    "note": "mTOR inhibitörü: eylemsiz, PK yok, TMA riski artışı → WARN (K156-5); §4.4 s.10 ve §4.5 s.16 aynı."
+  },
+  {
+    "field": "interactions[114]",
+    "rule_no": 0,
+    "note": "Potasyum tutucu diüretikler: §4.4 s.7 ve §4.5 s.16 'kaçınılmalıdır' → WARN; örnekler amilorid, triamteren, spironolakton. 'fazla miktarda potasyum alımı' gıda/diyet, yazılmadı."
+  },
+  {
+    "field": "interactions[123]",
+    "rule_no": 0,
+    "note": "Canlı aşılar: §4.4 s.7 'Canlı atenüe aşıların kullanımından kaçınılmalıdır' → WARN; §4.5 s.17 'Canlı attenüe aşıların' yazım varyantı, belgede ilk geçen yazım alındı (K158, D18)."
+  },
+  {
+    "field": "interactions[124]",
+    "rule_no": 0,
+    "note": "§4.4 s.8 'PROGRAF tedavisine geçilen hastalarda beraberinde anti-lenfosit tedavi uygulanmamalıdır' tedaviye geçiş koşuluyla nitelenmiş → WARN (K156-4)."
+  },
+  {
+    "field": "interactions[125]",
+    "rule_no": 0,
+    "note": "Alkol yalnız §4.7 s.18 'PROGRAF alkol ile birlikte alındığında bu etkiler güçlenebilir' eylemsiz → WARN (K156-1 'belgede eylemle geçiyorsa'; eylemsizse WARN). Bölüm §4.5 dışında; kaynak gerçek bölüm."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: greyfurt (gıda, K35); St. John’s wort ve diğer bitkisel preparatlar (K35); statinler ('statin farmakokinetiklerinin büyük oranda değişmediğini', K142-14); pentobarbital ve fenazon (yalnız hayvan verisi, eylemsiz, K164); 'CYP3A4'ü etkileyen birden fazla madde' (genel izlem); §4.4 s.8 QT cümlesi 'uzun QT sendromu ... olan hastalarda, QT aralığını uzattığı/elektrolit anormalliğine yol açtığı/takrolimus maruziyetini artırdığı bilinen ilaç kullanan hastalarda da dikkatli davranılmalıdır' hasta grubuna bağlı (K156-2); 'Mikofenolik asidin enterohepatik siklusuna müdahale eden ilaçlar' takrolimus çifti değil."
+  }
+]

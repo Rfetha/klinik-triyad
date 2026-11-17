@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 7,
+    "note": "Şiddetli böbrek yetmezliği / hemodiyaliz: 'deneyim sınırlıdır. Bu hastalarda başlangıç dozu olarak daha düşük bir doz (20 mg) önerilir' -> [null,30) DOSE_LIMIT 20 (K143 sözel derece; K156-8 bantta titrasyon öncesi sınır). Ölçü adı §4.2'de yok -> GFR (K146 D20). Alternatif okuma: başlangıç dozu üst sınır değil -> WARN."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'Hafif- orta derecede renal bozukluğu olan hastalarda pozolojide ayarlama yapılması gerekmez' (metinde satır sonu 'Hafif-' / 'orta') -> [30,90) NO_ISSUE (K143)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Hipertansiyon 'maksimum günde bir kez 80 mg’a artırılabilir' (cümle s.1-s.2'ye taşıyor, alıntı s.2 kısmı); kardiyovasküler önleme 'Önerilen doz günde bir kez 80 mg’dır' -> 80. Hafif-orta karaciğer yetmezliğinde 40 mg'ı geçmemeli (nota)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik' ve §4.6 'gebelikte kontrendikedir', 'gebelik döneminde kullanılmamalıdır', 'Gebelik tanısı konmuş ise ... derhal durdurulmalı' -> CONTRAINDICATED."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 böbrek fonksiyonu bozulmuşlarda serum potasyum ve kreatinin periyodik izlemi; sayısal eşik yok, lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 10,
+    "note": "Aliskiren §4.3 'diabetes mellitus veya böbrek yetmezliği olan hastalarda (GFR<60 ...) kontrendikedir' hasta koşullu -> WARN (K156-4, kandesartan emsali); §4.4 'aliskirenin birlikte kullanılması önerilmez' WARN; §4.5 s.9 aliskiren advers olay cümlesi aynı partner. 'aliskiren içeren ilaçlar' ifadesi 'aliskiren' partnerine birleşti."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'Anjiyotensin dönüştürücü enzim (ADE) inhibitörleri' / 'ADE-inhibitörleri' / 'anjiyotensin dönüştürücü enzim inhibitörleri' -> 'ADE inhibitörleri'; 'anjiyotensin II reseptör antagonistleri' -> 'anjiyotensin II reseptör blokörleri'; §4.4 s.5 diyabetik nefropatide 'ADE-inhibitörleri ve anjiyotensin II reseptör blokörleri birlikte kullanılmamalıdır' hasta koşullu -> WARN (K156-4). NSAİİ sınıfı: 'nonsteroid antienflammatuvar ilaçlar' (§4.5 s.7, ilk çift) ile 'Non-steroid antiinflamatuar ilaçlar (NSAİİ)', 'NSAİİ’ler', 'siklo-oksijenazı inhibe eden ajanlar' eş ad; 'COX-2 inhibitörleri' 'selektif COX-2 inhibitörleri'ne birleşti. NSAİİ 'dikkatli olunmalıdır' (özellikle yaşlılarda) WARN; asetilsalisilik asit 'antienflamatuar dozlarda' doz koşullu. 'Spirinolakton' belgedeki yazım, doğrusu belgede geçmiyor (K158), aynen bırakıldı. Potasyum takviyeleri / potasyum içeren tuz takviyeleri K156-9 emsaliyle ilaç partneri sayıldı. §4.4 s.6 hiperkalemi risk faktörü listesi (potasyum tutucu diüretikler, ADE inhibitörleri, NSAİİ, heparin, immünsupresif ilaçlar, trimetoprim; 'potasyum düzeylerini yükseltebilen diğer ilaçları birlikte kullanan kişilerde') çift sayılmadı (K141-10), aynı partnerler §4.5'ten."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Ramipril: eylemsiz PK (EAA/Cmaks 2,5 kat), 'Bu gözlemin klinik önemi bilinmemektedir' 'önemli değil' demediği için K140-6 -> WARN; ramipril ADE inhibitörleri sınıfında da WARN. İnsülin/antidiyabetikler §4.4 'dozunda ayarlama yapılması gerekli olabilir' ana yönerge -> DOSE_LIMIT (K155-1). Diüretikler 'yüksek dozlarıyla ön tedavi' doz koşullu, WARN. Alkol eylem cümlesinde (K156-1) WARN. Yazılmadı: §4.2 'kan basıncı düşürücü ilaç dozlarının ayarlanması gerekli olabilir' (§4.2; 'Diğer antihipertansif ajanlar' WARN satırıyla örtüşüyor) ve hidroklorotiyazid ile önerilen kombinasyon; §4.4 'Yoğun diüretik tedavi' hacim kaybı hasta koşulu (K156-2); §4.4 renovasküler hipertansiyon 'renin-anjiyotensin-aldosteron sistemini etkileyen ilaçlarla' hasta koşulu."
+  }
+]

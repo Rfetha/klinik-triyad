@@ -1,0 +1,249 @@
+{
+  "active_ingredient": "propofol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "yetişkinlerde ve 3 yaşından büyük çocuklarda genel anestezinin indüksiyonu ve idamesi",
+    "yoğun bakım ünitelerinde ventilasyondaki 16 yaşından büyük hastaların sedasyonu",
+    "yetişkinlerde ve 3 yaşından büyük çocuklarda tek başına veya lokal veya rejyonal anestezi ile kombine olarak diagnostik ve cerrahi prosedürlerde sedasyon"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "propofol"
+  ],
+  "interactions": [
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "parasempatolitik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "inhalasyon anestezikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "opioidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "premedikasyon ilaçları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "analjezik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "santral sinir sistemi depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "genel anestezikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "narkotik analjezikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "fentanil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "valproat",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "suksametonyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "neostigmin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "midazolam",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "deksmedetomidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "kardiyak debiyi düşürücü ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "bradikardi yapıcı diğer ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "intravenöz lipid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.4"
+    }
+  ],
+  "source": "KÜB §4.5, s.13",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "PROPOFOL VEM; • Yetişkinlerde ve 3 yaşından büyük çocuklarda genel anestezinin indüksiyonu ve idamesi • Yoğun bakım ünitelerinde ventilasyondaki 16 yaşından büyük hastaların sedasyonu • Yetişkinlerde ve 3 yaşından büyük çocuklarda tek başına veya lokal veya rejyonal anestezi ile kombine olarak diagnostik ve cerrahi prosedürlerde sedasyon için kısa etkili bir intravenöz genel anesteziktir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 14,
+      "quote": "PROPOFOL VEM gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "PROPOFOL VEM, propofol veya yardımcı maddelerden herhangi birine aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir (Bkz. Bölüm 6.1)."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Rifampisin ile tedavi edilen hastalarda propofol ile anestezi indüksiyonunu takiben şiddetli hipotansiyon bildirilmiştir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Benzodiazepinler, parasempatolitik ajanlar, inhalasyon anestezikleri ile beraber kullanımı sırasında anestezi süresinin uzaması ve solunum hızının azalması rapor edilmiştir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Benzodiazepinler, parasempatolitik ajanlar, inhalasyon anestezikleri ile beraber kullanımı sırasında anestezi süresinin uzaması ve solunum hızının azalması rapor edilmiştir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Benzodiazepinler, parasempatolitik ajanlar, inhalasyon anestezikleri ile beraber kullanımı sırasında anestezi süresinin uzaması ve solunum hızının azalması rapor edilmiştir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Opioidlerle premedikasyondan sonra propofolün sedatif etkisinde yoğunlaşma ve uzama ile uzun süreli ve artan frekanslı apne oluşabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Premedikasyon ilaçları, inhalasyon ajanları, analjezik ajanla gibi diğer MSS depresanlarının birlikte uygulanması PROPOFOL VEM’in sedatif, anestezik ve kardiyorespiratuar deprese edici etkilerini artırabilir (Bkz. Bölüm 4.4)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Premedikasyon ilaçları, inhalasyon ajanları, analjezik ajanla gibi diğer MSS depresanlarının birlikte uygulanması PROPOFOL VEM’in sedatif, anestezik ve kardiyorespiratuar deprese edici etkilerini artırabilir (Bkz. Bölüm 4.4)."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Santral sinir sistemi depresanlarının (ör. alkol, genel anestezikler, narkotik analjezikler) eş zamanlı kullanımı sedatif etkilerinde şiddetlenme ile sonuçlanır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Santral sinir sistemi depresanlarının (ör. alkol, genel anestezikler, narkotik analjezikler) eş zamanlı kullanımı sedatif etkilerinde şiddetlenme ile sonuçlanır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Santral sinir sistemi depresanlarının (ör. alkol, genel anestezikler, narkotik analjezikler) eş zamanlı kullanımı sedatif etkilerinde şiddetlenme ile sonuçlanır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Santral sinir sistemi depresanlarının (ör. alkol, genel anestezikler, narkotik analjezikler) eş zamanlı kullanımı sedatif etkilerinde şiddetlenme ile sonuçlanır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Fentanil verildikten sonra, apne oranındaki artış ile PROPOFOL VEM’in kandaki düzeyi, geçici olarak artabilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Valproat alan hastalarda daha düşük propofol dozlarına ihtiyaç duyulduğu gözlenmiştir. Eş zamanlı kullanıldığında propofol dozunda azaltma düşünülebilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Siklosporin alan hastalarda PROPOFOL VEM gibi lipid emülsiyonları uygulandığında lökoensefalopati bildirilmiştir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Suksametonyum veya neostigmin tedavisinden sonra bradikardi ve kardiyak arrest gelişebilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Suksametonyum veya neostigmin tedavisinden sonra bradikardi ve kardiyak arrest gelişebilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Midazolam kullanan hastalarda daha düşük propofol dozlarına ihtiyaç duyulduğu gözlemlenmiştir. Propofolün midazolam ile birlikte uygulanmasının sedasyon ve solunum depresyonunu artırması muhtemeldir. Eş zamanlı kullanımda, propofol dozunun azaltılması düşünülmelidir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Sedasyon için gereken propofol dozunun, deksmedetomidin varlığında azaltılması gerekebilir."
+    },
+    "interactions[18]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Propofol klirensi kan akışına bağlı olduğundan dolayı, eş zamanlı verilen, kardiyak debiyi düşürücü ilaçlar, aynı zamanda propofol klirensini de azaltır."
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Özellikle vagal etkinin baskın durduğu veya propofolün bradikardi yapıcı diğer ajanlar ile birlikte kullanıldığı durumlarda, indüksiyon öncesinde veya anestezi idamesi sırasında intravenöz bir antikolinerjik ajan uygulanması düşünülmelidir."
+    },
+    "interactions[20]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Eğer hasta aynı zamanda başka bir intravenöz lipid alıyorsa, PROPOFOL VEM formülündeki infüze edilen lipid miktarı hesaba alınarak hastanın aldığı diğer lipidin miktarı azaltılmalıdır."
+    }
+  }
+}

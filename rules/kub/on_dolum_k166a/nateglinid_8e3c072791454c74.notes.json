@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'hafif-orta şiddette bozuk ... doz ayarlanmasına ihtiyaç yoktur' sözel → [30,90) NO_ISSUE (K143). Aynı paragrafta 'orta-ileri derecede şiddetli böbrek yetmezliği (kreatinin klerensi 15-50 ml/1.73 m2) ve diyalize ihtiyaç gösteren vakalar' için yalnız biyoyararlanım/yarı ömür farklı değil denmiş, eylem ya da 'doz ayarı gerekmez' yok: bant yazılmadı. measure aynı bölümdeki 'kreatinin klerensi' (D20). §4.4 'ciddi böbrek yetmezliği olanlar ... hipoglisemik etkilerine karşı daha duyarlıdır' eylemsiz, bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Nateglinid maksimum dozu günde üç kez ana yemeklerden önce alınan 180 mg’dır' doz başına; günlük toplam (540) hesap gerektirir → null (K140-2, kılavuz §2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 gebelerde kontrendike; §4.6 koşullu 'gerekli olmadıkça ... kullanılmamalıdır' ve 'önerilmeyen' → en ağır CONTRAINDICATED (K156-11), conflicts'e yazıldı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol §4.4 hipoglisemi risk faktörü cümlesinde eylemsiz geçiyor → WARN (K156-1: alkol partner, eylemsizse WARN). Aynı cümledeki 'Zorlu fiziksel egzersiz' ilaç değil."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Metformin: §4.5 'metformin ya da glibenklamid gibi diğer oral antidiyabetik ilaçlarla klinik önemi olan herhangi bir ilaç-ilaç etkileşimine girmez' (PK), §4.4 metforminle kombinasyon artmış hipoglisemi riski → PK değişmeden advers olay artışı WARN (K156-5). Glibenklamid yalnız 'etkileşime girmez' cümlesinde, ayrı yazılmadı (sınıf 'oral antidiyabetikler' §4.4 WARN)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Eş ad: 'sulfinpirazon' (s.3 AUC %28 artış, K140-6 WARN) ve 'Sülfinpirazon' (güçlü CYP2C9 örnek listesi, WARN); eylem eşit, ilk geçen yazım alındı (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 'Beta-blokör kullanan hastalarda hipoglisemi geliştiğinin fark edilmesi, zor olabilir' (eylemsiz 'X kullanan hastalarda' hasta durumu cümlesi, K140-4/K141-10; 'nonselektif beta-adrenerjik blokörler' §4.5'ten WARN); tolbutamid (yalnız in vitro), varfarin, diklofenak, troglitazon, digoksin ('klinik önemi olan hiçbir etkiye sahip değildir'), glibenklamid; protein bağlanma deplasman listesi (furosemid, propranolol, kaptopril, nikardipin, pravastatin, fenitoin, asetilsalisilik asit; 'etkili olmadığını'); jimnema silvestre, glukomannan, Sarı Kantaron (bitkisel/gıda, K35). 'ADEİ' kısaltması 'Anjiyotensin dönüştürücü enzim inhibitörleri' ile tek partner (K156-6). Azaltan liste (tiyazidler ... fenitoin) 'yakın gözlem altında bulundurulmalıdır' cümlesinin eylemini alır, WARN (K156-7)."
+  }
+]

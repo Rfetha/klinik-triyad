@@ -1,0 +1,1304 @@
+{
+  "active_ingredient": "takrolimus",
+  "kub_date": "2023-09-21",
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "allojenik karaciğer, böbrek ve kalp nakli",
+    "konvansiyonel immünosüpresif tedavilere dirençli olan karaciğer, böbrek ve kalp nakli"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "takrolimus",
+    "makrolid immünosüpresifler"
+  ],
+  "interactions": [
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "aminoglikozitler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "giraz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "vankomisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "sülfametoksazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "trimetoprim",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "NSAİİ'ler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "gansiklovir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "asiklovir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "amfoterisin B",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "ibuprofen",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "sidofovir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "foskarnet",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Güçlü CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antifungal ajanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "posakonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "makrolid antibiyotikler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "telitromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "troleandomisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "josamisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "HIV proteaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "nelfinavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "HCV proteaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "dasabuvir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "telaprevir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "boceprevir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "ombitasvir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "paritaprevir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "nefazodon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "kobisistat",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "kinaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "idelalisib",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "seritinib",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Orta veya zayıf CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "isavukonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "klotrimazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "mikonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "azitromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "kalsiyum kanal blokerleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "nifedipin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "nikardipin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "verapamil",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "danazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "etinilestradiol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "lansoprazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "omeprazole",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "HCV antiviraller",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "elbasvir/grazoprevir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "glecaprevir/pibrentasvir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "letermovir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "tirozin kinaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "nilotinib",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "krizotinib",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "imatinib",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "bromokriptin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "kortizon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "dapson",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "ergotamin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "gestoden",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "lidokain",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "mefenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "midazolam",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "nilvadipin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "noretisteron",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "kinidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "tamoksifen",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "CYP3A4 indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "Güçlü CYP3A4 indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "apalutamid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "enzalutamid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "mitotan",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Orta CYP3A4 indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "metamizol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "izoniazid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "rifabutin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "etravirin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "nevirapin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "zayıf CYP3A4 indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "flukloksasilin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "kaspofungin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "P-glikoproteini inhibe eden ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "kannabidiol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Plazma proteinleri için yüksek afiniteye sahip olduğu bilinen ürünler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "oral antikoagülanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "oral antidiyabetikler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Prokinetik ajanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "metoklopramid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "simetidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "magnezyum-alüminyum-hidroksit",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "kortikosteroidler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "prednizolon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "metilprednizolon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Direkt etkili antiviral (DEA) tedavisi",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "CYP3A metabolizmasını değiştirme potansiyeli bulunan maddeler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "rapamisin memeli hedefi (mTOR) inhibitörü",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "everolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "amilorid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "triamteren",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "spironolakton",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "kotrimoksazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "serum potasyumunu artıran diğer ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "CYP3A4 tarafından metabolize olduğu bilinen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "steroid bazlı kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "mikofenolik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.17"
+    },
+    {
+      "partner": "canlı atenüe aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "anti-lenfosit tedavi",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.7, s.18"
+    }
+  ],
+  "source": "KÜB §4.5, s.12",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "PROGRAF, allojenik karaciğer, böbrek ve kalp nakli uygulanan hastalar ile konvansiyonel immünosüpresif tedavilere dirençli olan karaciğer, böbrek ve kalp nakli uygulanmış hastalarda kullanılır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 17,
+      "quote": "Daha güvenli bir alternatif olmadığında ve beklenen fayda fetüs üzerindeki potansiyel riski haklı çıkardığında takrolimus kullanımı gebe kadınlarda düşünülebilir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "PROGRAF, takrolimusa, diğer makrolid immünosüpresiflere ya da bileşiminde bulunan diğer maddelere aşırı duyarlı olduğu bilinen hastalarda kullanılmamalıdır (Bkz. Bölüm 6.1)."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "PROGRAF, takrolimusa, diğer makrolid immünosüpresiflere ya da bileşiminde bulunan diğer maddelere aşırı duyarlı olduğu bilinen hastalarda kullanılmamalıdır (Bkz. Bölüm 6.1)."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Siklosporin Takrolimus tam kan çukur konsantrasyonlarını artırabilir. Ek olarak, sinerjistik/aditif nefrotoksik etkiler meydana gelebilir. Siklosporin ve takrolimusun eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Nefrotoksik veya nörotoksik etkileri olduğu bilinen ürünler: aminoglikozitler, giraz inhibitörleri, vankomisin, sülfametoksazol ve trimetoprim, NSAİİ'ler, gansiklovir, asiklovir, amfoterisin B, ibuprofen, sidofovir, foskarnet Takrolimusun nefrotoksik veya nörotoksik etkilerini artırabilir. Takrolimusun nefrotoksik etkileri olduğu bilinen ilaçlarla eş zamanlı kullanımından kaçınılmalıdır. Birlikte uygulamadan kaçınılamadığı zaman, böbrek fonksiyonunu ve diğer yan etkiler izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Hem takrolimus dozundaki hem/veya dozlama sıklığındaki değişikliklerin kişiye özgü olması gerekir ve başlangıçta değerlendirilmesi, (ilk birkaç gün içinde başlayarak) sık sık izlenmesi ve CYP3A4 inhibitörleri verilirken ve tamamlandıktan sonra yeniden değerlendirilmesi gereken takrolimus çukur konsantrasyonlarına göre gerektiği şekilde ayarlanmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Güçlü CYP3A4 inhibitörleri: antifungal ajanlar (örn. ketokonazol, itrakonazol, posakonazol, vorikonazol), makrolid antibiyotikler (örn. telitromisin, troleandomisin, klaritromisin, josamisin), HIV proteaz inhibitörleri (örn., ritonavir, nelfinavir, sakinavir, HCV proteaz inhibitörleri (örn., dasabuvir ile birlikte veya dasabuvir olmadan kullanıldığında telaprevir, boceprevir ve ombitasvir ve paritaprevirin ritonavir ile kombinasyonu), nefazodon, farmakokinetik arttırıcı kobisistat ve kinaz inhibitörleri idelalisib, seritinib. Makrolid antibiyotik eritromisin ile de güçlü etkileşimler gözlemlenmiştir. Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve yakın izlem gerektiren ciddi advers reaksiyon (örn., nefrotoksisite, nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus dozunun hemen azaltılmasına rağmen, birlikte uygulamadan sonraki 1-3 gün içinde takrolimus seviyelerinde hızlı ve keskin artışlar meydana gelebilir. Genel takrolimus maruziyeti >5 kat artabilir. Ritonavir kombinasyonları birlikte uygulandığında takrolimus maruziyeti >50 kat artabilir. Neredeyse tüm hastalarda takrolimus dozunun azaltılması gerekebilir ve takrolimusun geçici olarak kesilmesi de gerekli olabilir."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[50]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[51]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[52]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[53]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[54]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[55]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[56]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[57]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[58]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[59]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[60]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[61]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[62]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[63]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[64]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[65]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Orta veya zayıf CYP3A4 inhibitörleri: antifungal ajanlar (örn., flukonazol, isavukonazol, klotrimazol, mikonazol), makrolid antibiyotikler (örn., azitromisin), kalsiyum kanal blokerleri (örn., nifedipin, nikardipin, diltiazem, verapamil), amiodaron, danazol, etinilestradiol, lansoprazol, omeprazole, HCV antiviraller elbasvir/grazoprevir ve glecaprevir/pibrentasvir, CMV antiviral letermovir ve tirozin kinaz inhibitörleri nilotinib, krizotinib, imatinib ve Schisandra sphenanthera ekstraktı içeren (Çin) bitkisel ilaçları Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus seviyesinde hızlı bir artış meydana gelebilir. Birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus tam kan çukur konsantrasyonları sık sık izlenmelidir. Gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[66]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[67]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[68]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[69]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[70]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[71]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[72]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[73]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[74]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[75]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[76]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[77]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İn vitro olarak aşağıdaki maddelerin takrolimus metabolizmasının potansiyel inhibitörleri olduğu gösterilmiştir: bromokriptin, kortizon, dapson, ergotamin, gestoden, lidokain, mefenitoin, midazolam, nilvadipin, noretisteron, kinidin, tamoksifen Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[78]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "CYP3A4 indükleyicileri ile birlikte kullanım, takrolimus kan düzeylerini düşürebilir ve potansiyel olarak nakil reddi riskini artırabilir. Güçlü CYP3A4 indükleyicilerinin (rifampisin, fenitoin, karbamazepin gibi) takrolimus ile birlikte kullanılmasından kaçınılması önerilir. Eğer kaçınılması mümkün değilse, uygun şekilde benzer takrolimus maruziyetini sürdürmek amacıyla takrolimus dozunu ayarlamak için bir organ nakli uzmanının gözetimi altında birlikte uygulamanın ilk birkaç gününden başlayarak takrolimus kan seviyeleri sık sık izlenmelidir."
+    },
+    "interactions[79]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü CYP3A4 indükleyicileri: rifampisin, fenitoin, karbamazepin, apalutamid, enzalutamid, mitotan veya St. John’s Wort (Hypericum perforatum- Sarı kantaron) Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus kan konsantrasyonlarına maksimum etki, birlikte uygulamadan 1-2 hafta sonra elde edilebilir. Etki, tedavinin tamamlanmasından 1-2 hafta sonra sürebilir. Birlikte kullanımından kaçınılması önerilir. Kaçınılması mümkün değilse, hastaların takrolimus dozunun artırılması gerekebilir."
+    },
+    "interactions[80]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü CYP3A4 indükleyicileri: rifampisin, fenitoin, karbamazepin, apalutamid, enzalutamid, mitotan veya St. John’s Wort (Hypericum perforatum- Sarı kantaron) Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus kan konsantrasyonlarına maksimum etki, birlikte uygulamadan 1-2 hafta sonra elde edilebilir. Etki, tedavinin tamamlanmasından 1-2 hafta sonra sürebilir. Birlikte kullanımından kaçınılması önerilir. Kaçınılması mümkün değilse, hastaların takrolimus dozunun artırılması gerekebilir."
+    },
+    "interactions[81]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü CYP3A4 indükleyicileri: rifampisin, fenitoin, karbamazepin, apalutamid, enzalutamid, mitotan veya St. John’s Wort (Hypericum perforatum- Sarı kantaron) Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus kan konsantrasyonlarına maksimum etki, birlikte uygulamadan 1-2 hafta sonra elde edilebilir. Etki, tedavinin tamamlanmasından 1-2 hafta sonra sürebilir. Birlikte kullanımından kaçınılması önerilir. Kaçınılması mümkün değilse, hastaların takrolimus dozunun artırılması gerekebilir."
+    },
+    "interactions[82]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü CYP3A4 indükleyicileri: rifampisin, fenitoin, karbamazepin, apalutamid, enzalutamid, mitotan veya St. John’s Wort (Hypericum perforatum- Sarı kantaron) Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus kan konsantrasyonlarına maksimum etki, birlikte uygulamadan 1-2 hafta sonra elde edilebilir. Etki, tedavinin tamamlanmasından 1-2 hafta sonra sürebilir. Birlikte kullanımından kaçınılması önerilir. Kaçınılması mümkün değilse, hastaların takrolimus dozunun artırılması gerekebilir."
+    },
+    "interactions[83]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü CYP3A4 indükleyicileri: rifampisin, fenitoin, karbamazepin, apalutamid, enzalutamid, mitotan veya St. John’s Wort (Hypericum perforatum- Sarı kantaron) Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus kan konsantrasyonlarına maksimum etki, birlikte uygulamadan 1-2 hafta sonra elde edilebilir. Etki, tedavinin tamamlanmasından 1-2 hafta sonra sürebilir. Birlikte kullanımından kaçınılması önerilir. Kaçınılması mümkün değilse, hastaların takrolimus dozunun artırılması gerekebilir."
+    },
+    "interactions[84]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü CYP3A4 indükleyicileri: rifampisin, fenitoin, karbamazepin, apalutamid, enzalutamid, mitotan veya St. John’s Wort (Hypericum perforatum- Sarı kantaron) Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus kan konsantrasyonlarına maksimum etki, birlikte uygulamadan 1-2 hafta sonra elde edilebilir. Etki, tedavinin tamamlanmasından 1-2 hafta sonra sürebilir. Birlikte kullanımından kaçınılması önerilir. Kaçınılması mümkün değilse, hastaların takrolimus dozunun artırılması gerekebilir."
+    },
+    "interactions[85]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Güçlü CYP3A4 indükleyicileri: rifampisin, fenitoin, karbamazepin, apalutamid, enzalutamid, mitotan veya St. John’s Wort (Hypericum perforatum- Sarı kantaron) Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus kan konsantrasyonlarına maksimum etki, birlikte uygulamadan 1-2 hafta sonra elde edilebilir. Etki, tedavinin tamamlanmasından 1-2 hafta sonra sürebilir. Birlikte kullanımından kaçınılması önerilir. Kaçınılması mümkün değilse, hastaların takrolimus dozunun artırılması gerekebilir."
+    },
+    "interactions[86]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[87]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[88]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[89]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[90]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[91]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[92]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[93]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[94]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[95]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Orta CYP3A4 indükleyicileri: metamizol, fenobarbital, izoniazid, rifabutin, efavirenz, etravirin, nevirapin; zayıf CYP3A4 indükleyicileri: flukloksasilin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[96]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Kaspofungin Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir. Etkileşim mekanizması doğrulanmamıştır. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu arttırılmalıdır"
+    },
+    "interactions[97]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Takrolimus seviyelerinde bir artış meydana gelebileceğinden, takrolimusun P-glikoproteini inhibe eden ilaçlarla birlikte uygulanması sırasında dikkatli olunmalıdır. Takrolimus tam kan seviyeleri ve hastanın klinik durumu yakından izlenmelidir. Takrolimus dozunun ayarlanması gerekebilir"
+    },
+    "interactions[98]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Kannabidiol (P-gp inhibitörü) Takrolimusun kannabidiol ile birlikte kullanımı sırasında takrolimus kan düzeylerinde artış rapor edilmiştir. Bunun nedeni, takrolimusun artan biyoyararlanımına yol açan intestinal P-glikoproteinin inhibisyonu olabilir. Takrolimus ve kannabidiol, yan etkiler açısından yakından izlenerek dikkatli bir şekilde uygulanmalıdır. Takrolimus tam kan çukur konsantrasyonlarını izleyiniz ve gerekirse takrolimus dozunu ayarlayınız"
+    },
+    "interactions[99]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Plazma proteinleri için yüksek afiniteye sahip olduğu bilinen ürünler, örneğin: NSAİİ'ler, oral antikoagülanlar, oral antidiyabetikler Takrolimus yüksek oranda plazma proteinlerine bağlanır. Plazma proteinlerine yüksek afiniteye sahip olduğu bilinen diğer aktif maddelerle olası etkileşimler göz önünde bulundurulmalıdır. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır"
+    },
+    "interactions[100]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Plazma proteinleri için yüksek afiniteye sahip olduğu bilinen ürünler, örneğin: NSAİİ'ler, oral antikoagülanlar, oral antidiyabetikler Takrolimus yüksek oranda plazma proteinlerine bağlanır. Plazma proteinlerine yüksek afiniteye sahip olduğu bilinen diğer aktif maddelerle olası etkileşimler göz önünde bulundurulmalıdır. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır"
+    },
+    "interactions[101]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Plazma proteinleri için yüksek afiniteye sahip olduğu bilinen ürünler, örneğin: NSAİİ'ler, oral antikoagülanlar, oral antidiyabetikler Takrolimus yüksek oranda plazma proteinlerine bağlanır. Plazma proteinlerine yüksek afiniteye sahip olduğu bilinen diğer aktif maddelerle olası etkileşimler göz önünde bulundurulmalıdır. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır"
+    },
+    "interactions[102]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Prokinetik ajanlar: metoklopramid, simetidin ve magnezyum-alüminyum- hidroksit Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[103]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Prokinetik ajanlar: metoklopramid, simetidin ve magnezyum-alüminyum- hidroksit Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[104]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Prokinetik ajanlar: metoklopramid, simetidin ve magnezyum-alüminyum- hidroksit Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[105]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Prokinetik ajanlar: metoklopramid, simetidin ve magnezyum-alüminyum- hidroksit Takrolimus tam kan çukur konsantrasyonlarını artırabilir ve ciddi advers reaksiyon (örn., nörotoksisite, QT uzaması) riskini artırabilir. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu azaltılmalıdır"
+    },
+    "interactions[106]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Kortikosteroidlerin idame dozları Takrolimus tam kan çukur konsantrasyonlarını azaltabilir ve organ reddi riskini artırabilir [Bkz. Bölüm 4.4]. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu artırılmalıdır"
+    },
+    "interactions[107]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Yüksek doz prednizolon veya metilprednizolon Akut rejeksiyon tedavisi için uygulandığında takrolimus kan seviyelerine etkisi (artış veya azalma) olabilir. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[108]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Yüksek doz prednizolon veya metilprednizolon Akut rejeksiyon tedavisi için uygulandığında takrolimus kan seviyelerine etkisi (artış veya azalma) olabilir. Takrolimus tam kan çukur konsantrasyonları izlenmelidir ve gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[109]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Direkt etkili antiviral (DEA) tedavisi DEA tedavisi sırasında hepatit virüsünün temizlenmesiyle ilgili olarak karaciğer fonksiyonundaki değişikliklerle takrolimusun farmakokinetiği üzerinde etkisi olabilir. Takrolimus kan seviyelerinde bir azalma meydana gelebilir. Bununla birlikte, bazı DEA'ların CYP3A4 inhibe etme potansiyeli, bu etkiye karşı koyabilir veya takrolimus kan düzeylerinin artmasına neden olabilir. Takrolimus tam kan çukur konsantrasyonlarını izlenmelidir ve sürekli etkililik ve güvenliliği sağlamak için gerekirse takrolimus dozu ayarlanmalıdır."
+    },
+    "interactions[110]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "CYP3A metabolizmasını değiştirme potansiyeli bulunan maddeler ile birlikte alındığında bir organ nakli uzmanının gözetimi altında takrolimus kan seviyeleri ile, graft fonksiyonun, QT uzamasının (EKG ile), nörotoksisite dahil renal fonksiyon ve diğer yan etkilerin yakından izlenmesi ve istenen takrolimus maruziyetini sağlamak amacıyla takrolimus dozunun uygun şekilde ayarlanması ya da kesilmesi şiddetle önerilmektedir (Bkz. Bölüm 4.2 ve 4.4)."
+    },
+    "interactions[111]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimusun bir rapamisin memeli hedefi (mTOR) inhibitörü (örn., sirolimus, everolimus) ile birlikte uygulanması trombotik mikroanjiyopati (hemolitik üremik sendrom ve trombotik trombositopenik purpura dahil) riskini artırabilir (Bkz. Bölüm 4.4)."
+    },
+    "interactions[112]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimusun bir rapamisin memeli hedefi (mTOR) inhibitörü (örn., sirolimus, everolimus) ile birlikte uygulanması trombotik mikroanjiyopati (hemolitik üremik sendrom ve trombotik trombositopenik purpura dahil) riskini artırabilir (Bkz. Bölüm 4.4)."
+    },
+    "interactions[113]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimusun bir rapamisin memeli hedefi (mTOR) inhibitörü (örn., sirolimus, everolimus) ile birlikte uygulanması trombotik mikroanjiyopati (hemolitik üremik sendrom ve trombotik trombositopenik purpura dahil) riskini artırabilir (Bkz. Bölüm 4.4)."
+    },
+    "interactions[114]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus tedavisi hiperkalemi ile ilişkili olabileceğinden veya daha önceden var olan hiperkalemiyi şiddetlendirebileceğinden, fazla miktarda potasyum alımından veya potasyum tutucu diüretiklerden (örn. amilorid, triamteren veya spironolakton) kaçınılmalıdır (Bkz. Bölüm 4.4)."
+    },
+    "interactions[115]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus tedavisi hiperkalemi ile ilişkili olabileceğinden veya daha önceden var olan hiperkalemiyi şiddetlendirebileceğinden, fazla miktarda potasyum alımından veya potasyum tutucu diüretiklerden (örn. amilorid, triamteren veya spironolakton) kaçınılmalıdır (Bkz. Bölüm 4.4)."
+    },
+    "interactions[116]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus tedavisi hiperkalemi ile ilişkili olabileceğinden veya daha önceden var olan hiperkalemiyi şiddetlendirebileceğinden, fazla miktarda potasyum alımından veya potasyum tutucu diüretiklerden (örn. amilorid, triamteren veya spironolakton) kaçınılmalıdır (Bkz. Bölüm 4.4)."
+    },
+    "interactions[117]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus tedavisi hiperkalemi ile ilişkili olabileceğinden veya daha önceden var olan hiperkalemiyi şiddetlendirebileceğinden, fazla miktarda potasyum alımından veya potasyum tutucu diüretiklerden (örn. amilorid, triamteren veya spironolakton) kaçınılmalıdır (Bkz. Bölüm 4.4)."
+    },
+    "interactions[118]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus, trimetoprim ve kotrimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumunu artıran diğer ajanlarla birlikte uygulandığında, trimetoprimin amilorid gibi potasyum tutucu bir diüretik olarak etki gösterdiği bilindiğinden dikkatli olunmalıdır."
+    },
+    "interactions[119]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus, trimetoprim ve kotrimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumunu artıran diğer ajanlarla birlikte uygulandığında, trimetoprimin amilorid gibi potasyum tutucu bir diüretik olarak etki gösterdiği bilindiğinden dikkatli olunmalıdır."
+    },
+    "interactions[120]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus bilinen bir CYP3A4 inhibitörüdür; bu nedenle CYP3A4 tarafından metabolize olduğu bilinen tıbbi ürünler ile birlikte takrolimusun kullanımı, bu gibi ürünlerin metabolizmasını etkileyebilmektedir."
+    },
+    "interactions[121]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Takrolimus, steroid bazlı kontraseptiflerin klirensini azaltabileceğinden hormon maruziyetinin artmasına neden olur. Kontraseptif önlemler üzerinde karar verirken özel dikkat gösterilmelidir."
+    },
+    "interactions[122]": {
+      "section": "4.5",
+      "page": 17,
+      "quote": "Mikofenolik asidin enterohepatik resirkülasyonunu engelleyen siklosporinden, bu etkinin olmadığı takrolimus kombinasyon tedavisine geçiş yapılırken, mikofenolik asit maruziyeti değişebileceğinden dikkatli olunmalıdır."
+    },
+    "interactions[123]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "İmmünosüpresanlar aşılanma cevabını etkileyebilir ve takrolimus tedavisi sırasında yapılan aşılama daha az etkili olabilir. Canlı atenüe aşıların kullanımından kaçınılmalıdır."
+    },
+    "interactions[124]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "PROGRAF tedavisine geçilen hastalarda beraberinde anti-lenfosit tedavi uygulanmamalıdır."
+    },
+    "interactions[125]": {
+      "section": "4.7",
+      "page": 18,
+      "quote": "Takrolimus, görsel ve nörolojik bozukluklara neden olabilir. PROGRAF alkol ile birlikte alındığında bu etkiler güçlenebilir."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'böbrek yetmezliğinin derecesine bağlı olarak ayarlanmak zorunda değildir' derecesiz; §4.4 s.8 aynı hüküm sayısal gruplarla (CrCl 30-60 ve 10-29): [30,61) ve [10,30) NO_ISSUE (a-b → [a,b+1)). <10 mL/dk için ifade yok, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "K156-8: 'Maksimum doz 200 mg/gün' (panik bozukluğu/TSSB/sosyal fobi titrasyonu); pediyatrik OKB de 200 mg/gün'e kadar; PMDB 150 mg (menstrüel siklus) / 100 mg (luteal faz)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve 'beklenen yararın öngörülen risklerden fazla olduğuna karar verilmediği sürece sertralin kullanımı önerilmez' → WARN."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Hiponatremi 'Serum sodyum düzeylerinin 110 mmol/L’nin altında bulunduğu vakalar bildirilmiştir' eylem eşiği değil; lab yazılmadı. Karaciğer: 'ciddi karaciğer hastalığı olan hastalarda kullanılmamalıdır' sayısal değil."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Monoamin oksidaz (MAO) inhibitörleri alan hastalarda ... birlikte kullanım kontrendikedir' + '14 gün içinde kullanılmamalıdır' (zaman penceresi, K157-1) → CI; eş ad 'Monoamin oksidaz (MAO) inhibitörleri' / 'Monoamin Oksidaz İnhibitörleri' (K156-6). §4.5 geri dönüşlü selektif MAO-İ için 'kullanılmamalıdır' koşulsuz → CI (bekleme süresi '14 günden daha kısa bir süre beklenebilir' esnetmesi yasağı değil geçişi niteliyor). §4.4 'serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar' adı parantezle bölünmüş, ayrı satır kurulmadı."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "§4.5 başlık 'Aşağıdakilerin sertralinle birlikte uygulanması önerilmemektedir' altında 'Merkezi Sinir Sistemi (MSS) depresanları ve alkol' → WARN (K155-2). Alkol, karbamazepin, haloperidol, fenitoin için 'kognitif ve psikomotor performans üzerindeki etkisini artırmamıştır' (bu cümleden karbamazepin/haloperidol/fenitoin yazılmadı); alkol 'tavsiye edilmemektedir' → WARN (K156-1)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 0,
+    "note": "Eş ad: §4.4 s.4 'diğer opiatlar' ve §4.5 'Opioidlerle' tek partner 'opioidler' (K156-6); fentanil hem §4.4 'fentanil ve analogları' hem §4.5'te. 'diğer serotonerjik ilaçlar' §4.4 s.4 iki kez ve §4.5; §4.4 'serotonerjik nörotransmisyonun etkilerini artıran ilaçlar' eş ad sayıldı. Amfetaminler üç cümlede (tek partner). Triptanlar §4.5 'Serotonerjik sendrom semptomları triptanlar grubuna dahil diğer ilaçlar ile de görülebilir' ve '5-Hidroksitriptamin reseptör agonisti ... serotonerjik sendroma neden olabilir' (eş ad '5-HT agonistleri', ayrı satır §4.4'ten). St. John’s Wort bitkisel (K35)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "§4.4 SS/NMS cümlesi 'riski artar' + 'Hastalar SS veya NMS sendromu bulguları açısından takip edilmelidir' → WARN; örnekler ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[27]",
+    "rule_no": 0,
+    "note": "§4.5 'Özel Önlemler' QT cümlesi eylemsiz risk artışı → WARN. §4.4 s.4 'QTc aralığını uzatan ilaç tedavilerinin birlikte kullanımı gibi ... ek risk faktörü taşıyan hastalarda ... dikkatli olunmalıdır' risk faktörü listesi (K141-10), §4.5 cümlesi esas. 'bazı antipsikotikler' → 'antipsikotikler' (tek partner, §4.4 SS cümlesiyle). 'antibiyotikler' örneği: UÇ okuyucu-6.md."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "Fenitoin: 'uygun fenitoin doz ayarlamaları ile plazma fenitoin konsantrasyonlarının izlenmesi tavsiye edilir' ana fiil izleme, doz sözcüğü yan öğe (K156-3) → WARN; ayrıca 'fenitoinin birlikte uygulanması, sertralin plazma düzeylerinde azalmaya neden olabilir'."
+  },
+  {
+    "field": "interactions[34]",
+    "rule_no": 0,
+    "note": "Simetidin: klerens düşüşü, 'klinik önemi bilinmemektedir' (klinik önem yok denmiyor) → eylemsiz PK WARN (K140-6)."
+  },
+  {
+    "field": "interactions[35]",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6, ilk geçen ad): §4.4 'trombosit fonksiyonunu bozduğu bilinen ilaçlar' = §4.5 'Trombosit fonksiyonu üzerinde etkili ilaçlar'; 'aspirin' = 'asetilsalisilik asit'; 'nonsteroidal antienflamatuvar ilaçlar' = 'NSAI ilaçlar' = 'non-steroidal antienflamatuvar ilaçlar'. Trisiklik antidepresanlar §4.4 ('TSA çoğu') ve §4.5 CYP2D6 cümlesinde (tek partner)."
+  },
+  {
+    "field": "interactions[52]",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4 inhibitörleri 'alınması önlenmelidir' → WARN (K133); örnekler PK tahmin cümlesinden. Orta CYP3A4 inhibitörleri için 'geçerli olacaktır' (plazma artışı tahmini, eylemsiz) → WARN."
+  },
+  {
+    "field": "interactions[67]",
+    "rule_no": 0,
+    "note": "CYP3A4 indükleyicileri ve güçlü CYP2C19 inhibitörleri 'göz ardı edilemez' eylemsiz PK olasılığı → WARN (in vivo bildirim; in vitro değil)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: CYP3A4/2C9/2C19/1A2 substratları (kortizol, terfenadin, alprazolam, diazepam, tolbutamid, glibenklamid; 'klinik olarak anlamlı sonuç ortaya çıkarmaz'); atenolol ve digoksin (etkileşim yok); haloperidol (performans etkisi artmamış); §4.4 SSRI/antidepresandan sertraline geçiş (fluoksetin 'dikkatli ve titiz bir tıbbi değerlendirme', geçiş talimatı; fluoksetin CYP2C19 satırında); §4.4 diyabetli hastada 'insülin ve/veya birlikte kullanılan oral hipoglisemik ilaçların dozunun ayarlanması gerekebileceğinden, iyi izlenmelidir' (hasta koşuluna bağlı, K156-2); §4.4 hiponatremi 'diüretik kullanan ... hastalarda da risk artabilir' (risk faktörü, K141-10); EKT (ilaç değil); greyfurt suyu (gıda, K35); benzodiazepin idrar testi (laboratuvar)."
+  }
+]

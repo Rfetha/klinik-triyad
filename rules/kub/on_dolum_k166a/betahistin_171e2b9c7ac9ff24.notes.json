@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek/Karaciğer yetmezliği: ... doz ayarlaması gerekli görünmemektedir' derecesiz ve sayısız; bant yazılmadı (K143 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Maksimum' yok; 'Günlük doz 24 ila 48 mg arasında değişir' aralığının üst ucu 48 (K140-2). Belge 16 mg tablet; 'Günde 3 defa yarım veya 1 tablet' ile tutarlı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kaçınılması önerilir' → WARN (K133); 'Gebe kadınlara verilirken tedbirli olunmalıdır' da WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Yalnız in vitro bulgu ama açık eylem fiili ('dikkatli olunması önerilir') var → WARN (K164). 'monoamin oksidaz (MAO) inhibitörü ilaçlar' (s.2) eş ad, tek partner; ad eylem cümlesinden (K156-6, K157-2). Eylem cümlesi s.2-s.3'e taşıyor; alıntı s.3 kısmı. 'MAO-B selektif' (eylem cümlesi) ve 'MAO alt tip B' (s.2) eş ad alt sınıf; selejilin örnek (K140-3, K142-13)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Antihistaminikler: 'teorik olarak ... etkililiğini değiştirebilir' eylemsiz etki bildirimi → WARN (K140-6); ardından 'bu tür bir etkileşim bildirilmemiştir'. UÇ (okuyucu-1.md)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'etanol ve dapson ile beraber pirimetamin içeren bir bileşik ile etkileşimine ilişkin bir olgu raporu' eylemsiz, etki yönü yok; yazılmadı. UÇ (okuyucu-1.md). Salbutamol 'etkisinin artışına ilişkin olgu raporu' → WARN. 'Sitokrom P 450 enzimlerinin in vivo inhibisyonu beklenmez' çift değil."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ruhsat yenileme tarihi (25.11.2015) kullanılmadı (K133)."
+  }
+]

@@ -1,0 +1,369 @@
+{
+  "active_ingredient": "mirtazapin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 40,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 45,
+  "indication": [
+    "Majör depresif bozukluk ataklarının tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "mirtazapin"
+  ],
+  "interactions": [
+    {
+      "partner": "Monoamin oksidaz (MAO) inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.2"
+    },
+    {
+      "partner": "QTc aralığını uzattığı düşünülen diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "selektif serotonin geri-alım inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "serotonerjik aktif maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "L-triptofan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "triptanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tramadol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "linezolid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "metilen mavisi",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "venlafaksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sedatifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "histamin H1 antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "opioidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "CYP3A4 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "hepatik metabolizma indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "güçlü CYP3A4 inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "HIV proteaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "azol antifungaller",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "simetidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "nefazodon",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.5, s.6",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Mirtazapinin klerensi orta ila şiddetli renal yetmezliği olan hastalarda azalabilir (kreatinin klerensi <40 ml/dak). Bu hasta grubuna MİRES reçete edilirken bu durum göz önünde bulundurulmalıdır (bkz. Bölüm 4.4)."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Mirtazapinin klerensi orta ila şiddetli renal yetmezliği olan hastalarda azalabilir (kreatinin klerensi <40 ml/dak). Bu hasta grubuna MİRES reçete edilirken bu durum göz önünde bulundurulmalıdır (bkz. Bölüm 4.4)."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Etkili günlük doz genelde 15 ve 45 mg arasındadır; başlangıç dozu 15 ya da 30 mg’dır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Majör depresif bozukluk ataklarının tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "MİRES gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Etkin madde veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Monoamin oksidaz (MAO) inhibitörleriyle mirtazapinin birlikte kullanımı (bkz. Bölüm 4.5)."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "MİRES, bilinen kardiyovasküler hastalığı ya da ailesinde QT uzama öyküsü bulunan hastalara ve QTc aralığını uzattığı düşünülen diğer tıbbi ürünlerle eş zamanlı kullanım için reçetelenirken dikkatli olunmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Serotonin sendromu, selektif serotonin geri-alım inhibitörleri (SSRI’lar), diğer serotonerjik aktif maddelerle birlikte kullanıldığı zaman görülebilir (bkz. Bölüm 4.5)."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Serotonin sendromu, selektif serotonin geri-alım inhibitörleri (SSRI’lar), diğer serotonerjik aktif maddelerle birlikte kullanıldığı zaman görülebilir (bkz. Bölüm 4.5)."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca, selektif serotonin geri-alım inhibitörlerinde (SSRI’lar) olduğu gibi diğer serotonerjik etkin maddelerin (L-triptofan, triptanlar, tramadol, linezolid, metilen mavisi, SSRI’lar, venlafaksin, lityum ve St. John’s Wort – Hypericum perforatum (sarı kantaron) – preparatları) birlikte kullanılması, serotonin ile ilişkili etkilerin insidansını yükseltebilir (serotonin sendromu: bkz. Bölüm 4.4)."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca, selektif serotonin geri-alım inhibitörlerinde (SSRI’lar) olduğu gibi diğer serotonerjik etkin maddelerin (L-triptofan, triptanlar, tramadol, linezolid, metilen mavisi, SSRI’lar, venlafaksin, lityum ve St. John’s Wort – Hypericum perforatum (sarı kantaron) – preparatları) birlikte kullanılması, serotonin ile ilişkili etkilerin insidansını yükseltebilir (serotonin sendromu: bkz. Bölüm 4.4)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca, selektif serotonin geri-alım inhibitörlerinde (SSRI’lar) olduğu gibi diğer serotonerjik etkin maddelerin (L-triptofan, triptanlar, tramadol, linezolid, metilen mavisi, SSRI’lar, venlafaksin, lityum ve St. John’s Wort – Hypericum perforatum (sarı kantaron) – preparatları) birlikte kullanılması, serotonin ile ilişkili etkilerin insidansını yükseltebilir (serotonin sendromu: bkz. Bölüm 4.4)."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca, selektif serotonin geri-alım inhibitörlerinde (SSRI’lar) olduğu gibi diğer serotonerjik etkin maddelerin (L-triptofan, triptanlar, tramadol, linezolid, metilen mavisi, SSRI’lar, venlafaksin, lityum ve St. John’s Wort – Hypericum perforatum (sarı kantaron) – preparatları) birlikte kullanılması, serotonin ile ilişkili etkilerin insidansını yükseltebilir (serotonin sendromu: bkz. Bölüm 4.4)."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca, selektif serotonin geri-alım inhibitörlerinde (SSRI’lar) olduğu gibi diğer serotonerjik etkin maddelerin (L-triptofan, triptanlar, tramadol, linezolid, metilen mavisi, SSRI’lar, venlafaksin, lityum ve St. John’s Wort – Hypericum perforatum (sarı kantaron) – preparatları) birlikte kullanılması, serotonin ile ilişkili etkilerin insidansını yükseltebilir (serotonin sendromu: bkz. Bölüm 4.4)."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca, selektif serotonin geri-alım inhibitörlerinde (SSRI’lar) olduğu gibi diğer serotonerjik etkin maddelerin (L-triptofan, triptanlar, tramadol, linezolid, metilen mavisi, SSRI’lar, venlafaksin, lityum ve St. John’s Wort – Hypericum perforatum (sarı kantaron) – preparatları) birlikte kullanılması, serotonin ile ilişkili etkilerin insidansını yükseltebilir (serotonin sendromu: bkz. Bölüm 4.4)."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Ayrıca, selektif serotonin geri-alım inhibitörlerinde (SSRI’lar) olduğu gibi diğer serotonerjik etkin maddelerin (L-triptofan, triptanlar, tramadol, linezolid, metilen mavisi, SSRI’lar, venlafaksin, lityum ve St. John’s Wort – Hypericum perforatum (sarı kantaron) – preparatları) birlikte kullanılması, serotonin ile ilişkili etkilerin insidansını yükseltebilir (serotonin sendromu: bkz. Bölüm 4.4)."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mirtazapin benzodiazepinlerin ve diğer sedatiflerin (özellikle antipsikotiklerin çoğu, histamin H1 antagonistleri, opioidler) etkisini artırabilir. Bu ilaçlar mirtazapin ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mirtazapin benzodiazepinlerin ve diğer sedatiflerin (özellikle antipsikotiklerin çoğu, histamin H1 antagonistleri, opioidler) etkisini artırabilir. Bu ilaçlar mirtazapin ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mirtazapin benzodiazepinlerin ve diğer sedatiflerin (özellikle antipsikotiklerin çoğu, histamin H1 antagonistleri, opioidler) etkisini artırabilir. Bu ilaçlar mirtazapin ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mirtazapin benzodiazepinlerin ve diğer sedatiflerin (özellikle antipsikotiklerin çoğu, histamin H1 antagonistleri, opioidler) etkisini artırabilir. Bu ilaçlar mirtazapin ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mirtazapin benzodiazepinlerin ve diğer sedatiflerin (özellikle antipsikotiklerin çoğu, histamin H1 antagonistleri, opioidler) etkisini artırabilir. Bu ilaçlar mirtazapin ile birlikte verilirken dikkatli olunmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mirtazapin, alkolün merkezi sinir sistemini (MSS) deprese edici etkisini artırabilir. Bu nedenle mirtazapin kullanırken hastalara alkollü içeceklerden kaçınmaları önerilmelidir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Varfarin ile mirtazapinin birlikte kullanımında INR izlenmesi önerilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "QT uzaması ve/veya ventriküler aritmi (örn. Torsades de Pointes) riski, QTc aralığını uzatan ilaçların (örn. bazı antipsikotikler ve antibiyotikler) eş zamanlı kullanımı ile artabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CYP3A4 indükleyicileri olan karbamazepin ve fenitoin ile mirtazapin klerensi yaklaşık iki kat artar, bu da ortalama plazma mirtazapin konsantrasyonunda sırasıyla % 60 ve % 45 oranında azalmaya yol açar."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "CYP3A4 indükleyicileri olan karbamazepin ve fenitoin ile mirtazapin klerensi yaklaşık iki kat artar, bu da ortalama plazma mirtazapin konsantrasyonunda sırasıyla % 60 ve % 45 oranında azalmaya yol açar."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Karbamazepin ya da diğer hepatik metabolizma indükleyicileri (rifampisin gibi) mirtazapin tedavisine eklendiğinde, mirtazapin dozunun artırılması gerekebilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Karbamazepin ya da diğer hepatik metabolizma indükleyicileri (rifampisin gibi) mirtazapin tedavisine eklendiğinde, mirtazapin dozunun artırılması gerekebilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Karbamazepin ya da diğer hepatik metabolizma indükleyicileri (rifampisin gibi) mirtazapin tedavisine eklendiğinde, mirtazapin dozunun artırılması gerekebilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Güçlü bir CYP3A4 inhibitörü olan ketokonazol ile eş zamanlı kullanımda mirtazapinin plazma doruk düzeyleri ve Eğri Altındaki Alan (EAA) değeri sırasıyla yaklaşık % 40 ve % 50 artırmıştır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Dikkatli olunmalı ve güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ile mirtazapin eş zamanlı kullanıldığında doz azaltılmalıdır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Dikkatli olunmalı ve güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ile mirtazapin eş zamanlı kullanıldığında doz azaltılmalıdır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Dikkatli olunmalı ve güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ile mirtazapin eş zamanlı kullanıldığında doz azaltılmalıdır."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Dikkatli olunmalı ve güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ile mirtazapin eş zamanlı kullanıldığında doz azaltılmalıdır."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Dikkatli olunmalı ve güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ile mirtazapin eş zamanlı kullanıldığında doz azaltılmalıdır."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Dikkatli olunmalı ve güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ile mirtazapin eş zamanlı kullanıldığında doz azaltılmalıdır."
+    }
+  }
+}

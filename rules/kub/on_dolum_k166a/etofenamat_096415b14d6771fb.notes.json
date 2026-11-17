@@ -1,0 +1,22 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 ve §4.3 s.3 'Karaciğer veya böbrek fonksiyonu bozukluğu olanlarda' kullanılmamalıdır/kontrendike: derecesiz, bant yazılmadı (kılavuz §4 bands, §5 kapsam dışı). §4.4 s.5 'ilerlemiş böbrek hastalığı ... önerilmez' → 'ileri' şiddetli [null,30) WARN (K143, D21); 'kontrollü klinik çalışma verisi yoktur' + 'önerilmez' aynı pasajda → WARN (K149-2). Ölçü adı geçmiyor → GFR (D20). Derecesiz kontrendikasyon bantla temsil edilemiyor; yazar görmeli."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "IM tek enjeksiyon 1 g; 'gerekirse 16 saatlik aralıklarla tekrarlanabilir', '48 saatlik bir tedavi döngüsünde en fazla 3 ampul' → günlük değil, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "1. ve 2. trimester 'açık bir şekilde gerekmedikçe verilmemelidir' (WARN); 3. trimester kontrendike (§4.3 'Gebeliğin son trimesterinde', §4.6) → en ağır CONTRAINDICATED (K133)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Antikoagülanlar: §4.3 koşulsuz kontrendike (CI); §4.4 'varfarin gibi antikoagülanlar' dikkat (WARN) ve §4.5 varfarin-antikoagülan Gİ kanama sinerjisi nota (ağır CI kalır, K141-12). NSAİ ilaçlar: §4.4 'kaçınılmalıdır' WARN; §4.5 'diğer non-steroid anti-inflamatuvar ajanlar' eş ad (K156-6). Asetilsalisilik asit §4.4 Gİ risk artışı ve §4.5 'genel olarak tavsiye edilmez' WARN. Yazılmadı: §4.4 Gİ kanama risk faktörü listesi ('oral kortikosteroid veya anti-koagülan kullanımı ... alkol kullanımı', K141-10), 'düşük doz asetilsalisilik asit veya gastrointestinal riskleri arttıran diğer ilaçları kullanması gereken hastalarda' koruyucu ajan önerisi (hasta grubu, K156-2), böbrek riski listesindeki 'diüretik ve ADE inhibitörü alanlarda' (K141-10), 'Uzun süredir kortikosteroid kullanan hastalarda' kesilme önerisi (etkileşim değil). Loop diüretikleri §4.4 'yetersiz yanıt gelişebilir' eylemsiz PD etkisi → WARN (K140-6 benzeri); tiazid §4.5 'tiazidler' ile tek partner. Metotreksat: yalnız tavşan böbrek kesiti verisi ama açık fiil 'dikkatli olunmalıdır' → WARN (K164). Antidiyabetik ajanlar: doz sözcüğü yan cümlede (K156-3), ana fiil 'önlem alınması önerilmektedir' → WARN. Probenesid/sülfinpirazon eylemsiz PK (eliminasyon yavaşlama) → WARN (K140-6). Alkol §4.5 Gİ kanama riski → WARN (K156-1)."
+  }
+]

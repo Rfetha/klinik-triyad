@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'orta ve ağır şiddette böbrek yetmezliği olan hastalarda karvedilol doz şemasında değişiklik önerilmez' = doz ayarı gerekmez (değişiklik önerilmiyor) → sözel orta+ağır [null,60) NO_ISSUE (K143). Bölümde ölçü adı yok → GFR (K146 D20). 'önerilmez' fiili değişikliği niteler, ilacı değil; WARN okunmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "K156-8: 'maksimum' ile verilen en yüksek erişkin değer koroner kalp hastalığında 'günlük maksimum doz olan 100 mg’a çıkarılabilir'. Esansiyel hipertansiyon 'günlük maksimum doz olan 50 mg'; geriyatrik anjina 'Önerilen en yüksek günlük doz ... 50 mg'; kalp yetmezliği <85 kg 'maksimum doz günde iki kez 25 mg', >85 kg 'günde iki kez 50 mg' (hesap)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelikte kullanılmamalıdır' koşullu → WARN (K131/K133). Kategori C, 2. ve 3. trimestirde D (hüküm değil, kategori)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'dijital glikozidleri' (§4.4) / 'kalp glikozidleri' (§4.5); 'Verapamil, diltiazem ve diğer antiaritmikler' (§4.5 s.6, 'AV iletim bozuklukları riskini artırabilirler') ve §4.5 s.7 'Kalsiyum kanal blokörleri: ... verapamil ya da diltiazem türü kalsiyum kanal blokörleri oral yoldan karvedilolle birlikte uygulandığında, EKG ve kan basıncı dikkatle izlenmelidir' §4.4 adlarıyla aynı partner; 'anestezik ilaçlar' §4.5 s.7'de de; 'NSAİ ilaçlar' = 'Steroid yapıda olmayan antiinflamatuvar ilaçlar'; 'monoamin oksidaz inhibitörleri' katekolamin deplesyonu örneği."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "Simetidin yazılmadı: 'EAA’ı yaklaşık % 30 artırır' ama 'Simetidinin karvedilol düzeyleri üzerindeki etkisi düşük olduğundan herhangi bir klinik etkileşme olasılığı minimumdur' (K156-5); sınıf 'karma fonksiyonlu inhibitörler' (belgede 'karma fonksiyonlu inhibitörleri') izlem cümlesinden WARN. 'CYP2D6 ve CYP2C9 ... indükleyicileri' bitişik sınıf adı yok; rifampisin ve 'karma fonksiyonlu oksidaz indükleyici' ile temsil ediliyor."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 6,
+    "note": "siklosporin: 'siklosporin dozunun uygun şekilde ayarlanması önerilir' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "s.7 'antihipertansif etkili (örn. 1 reseptör antagonistleri), ya da advers etki profilinin bir parçası da hipotansiyon olan ilaçların': 'antihipertansif etkili ... ilaçlar' bitişik geçmiyor, ad belgenin bitişik parçasıyla 'antihipertansif etkili' yazıldı. '1 reseptör antagonistleri' metinde α karakteri kayıp (muhtemelen α1); düzeltilmedi (K142-16, K158: belgede doğru yazım yok)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: fluoksetin ('R(+) enantiomer AUC’sinde %77 artış' ama 'advers etkiler, kan basıncı veya kalp atım hızı açısından hiçbir fark gözlenmemiştir', K142-14). Klonidin: 'beta-blokör ajan önce kesilmelidir' kesme sırası, WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UÇ: §4.2 s.2 kalp yetmezliği titrasyonu 'Dijital, diüretik ve ADE inhibitörleri kullanan hastalarda karvedilol tedavisine başlamadan önce bu ilaçların dozları stabilize edilmelidir' ve 'Vazodilatasyon semptomlarının tedavisinde başlangıç olarak diüretiklerin dozu azaltılmalıdır. Semptomlar devam ederse, ADE inhibitörü (eğer kullanılıyorsa) dozu düşürülebilir'; §4.4 s.3 'diüretikler artırılmalı'. Kalp yetmezliği hasta koşuluna ve semptom yönetimine bağlı; yazılmadı (K156-2 benzeri). Okuma b: diüretikler/ADE inhibitörleri DOSE_LIMIT (K155-1)."
+  }
+]

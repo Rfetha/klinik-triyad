@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.7 'böbrek ve karaciğer yetmezliği olan hastalarda dikkatli kullanılmalıdır' ve §4.4 s.8 'böbrek veya karaciğer bozukluğu olan hastalarda ... dikkatli olunmalıdır' derecesiz; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/kg ve mg/kg/saat (indüksiyon 1,5-2,5 mg/kg, idame 4-12 mg/kg/saat, yoğun bakım 0,3-4 mg/kg/saat; 'eğer mümkünse 4 mg/kg/saat dozajını aşmamaları'); günlük mg yok, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN; 'Açıkça gerekli olmadıkça obstetrik anestezi için kullanılmamalıdır' aynı güç; indüksiyon >2,5 mg/kg ve idame >6 mg/kg 'kaçınılmalıdır' (doz koşullu)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Eş ad: 'inhalasyon ajanları' (MSS depresanları örneği, s.13; §4.2 s.5) 'inhalasyon anestezikleri' ile tek partner (K156-6). §4.2 s.5 ve §4.5 s.12 'yaygın kullanılan premedikasyon, nöromüsküler bloke edici ilaçlar, inhalasyon ajanları ve analjezik ajanlar ... hiçbir farmakolojik uyumsuzluk' farmasötik geçimlilik cümlesi; etkileşim ayrı cümlelerden alındı."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.4 s.8 'Sedatif etkili olabilen diğer ajanların kullanımı (ör. benzodiazepinler, opiatlar, alkol)' hasta bilgilendirme maddesi; 'opiatlar' 'opioidler' ile eş ad (K156-6)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "MSS cümlesinde metin 'analjezik ajanla' (OCR/yazım eksik); aynı belgede doğru yazım 'analjezik ajanlar' geçtiği için partner adı o (K158), alıntı değişmedi."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Eş adlar tek partner (K156-6): 'santral sinir sistemi depresanları' (§4.4 s.9 ilk geçiş ve §4.5 s.13), 'diğer MSS depresanları' (s.13), 'parenteral uygulanan santral deprese edici ilaçlar' / 'Parenteral yolla uygulanan merkezi depresan etkili ilaçlar' (şiddetli solunum ve kardiyovasküler depresyon gelişebilir; eylem fiili yok, WARN)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Alkol: §4.5 SSS depresanı örneği → WARN. §4.4 s.9 'PROPOFOL VEM’in uygulanmasından önce ve uygulandıktan sonra en az 8 saat boyunca hastalar alkol alınmaması konusunda bilgilendirilmelidir' ve §4.7 'alkol tüketmemeleri konusunda uyarılmalıdır'. UÇ: okuyucu-6.md."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 6,
+    "note": "Valproat 'propofol dozunda azaltma düşünülebilir' → DOSE_LIMIT (K155-1); midazolam 'azaltılması düşünülmelidir', deksmedetomidin 'azaltılması gerekebilir' aynı kural."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "§4.2 s.4 (ve §4.4 s.11) 'başka bir intravenöz lipid alıyorsa ... diğer lipidin miktarı azaltılmalıdır' → doz azaltımı DOSE_LIMIT; azaltılan diğer ilaç."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 PİS risk faktörleri 'vazokonstriktörler, steroidler, inotroplar' yüksek dozları (risk faktörü listesi, K141-10); lidokain (enjeksiyon ağrısı için önerilen; 'kalıtsal akut porfirisi olan hastalarda kullanılmamalıdır' lidokainin kendi hasta kısıtı); intravenöz antikolinerjik ajan ve analjezik ilaç eklenmesi (önerilen); bölgesel anestezi ile daha düşük doz (teknik, ilaç adı yok); elektrokonvülsif tedavi (ilaç değil); glukoz/sodyum klorür infüzyonları (Y-set uyumu)."
+  }
+]

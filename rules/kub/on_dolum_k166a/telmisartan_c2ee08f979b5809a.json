@@ -1,0 +1,462 @@
+{
+  "active_ingredient": "telmisartan",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 20
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 80,
+  "indication": [
+    "Erişkinlerde esansiyel hipertansiyon tedavisi",
+    "Belirgin aterotrombotik kardiyovasküler hastalık (koroner kalp hastalığı, inme ya da periferik arter hastalığı öyküsü) olan hastalarda kardiyovasküler morbiditenin azaltılması",
+    "Belgelenmiş hedef organ hasarı olan tip 2 diabetes mellitus hastalarında kardiyovasküler morbiditenin azaltılması"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "telmisartan"
+  ],
+  "interactions": [
+    {
+      "partner": "aliskiren",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "anjiyotensin II reseptör blokörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "insülin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "antidiyabetikler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "Renin-anjiyotensin-aldosteron sistemini etkileyen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "Digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "hiperkalemiyi arttıran diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "nonsteroid antienflammatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "selektif COX-2 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "heparin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "immünsupresif ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "trimetoprim",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Spirinolakton",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "eplerenon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "triamteren",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "amilorid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "potasyum takviyeleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "potasyum içeren tuz takviyeleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "selektif olmayan NSAİİ’ler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "ramipril",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "lup diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Furosemid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "tiyazid diüretik",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "hidroklorotiyazid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Diğer antihipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "baklofen",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "amifostin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "narkotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Şiddetli böbrek yetmezliği olan veya hemodiyalize giren hastalarda deneyim sınırlıdır. Bu hastalarda başlangıç dozu olarak daha düşük bir doz (20 mg) önerilir (Bkz. Bölüm 4.4)."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Şiddetli böbrek yetmezliği olan veya hemodiyalize giren hastalarda deneyim sınırlıdır. Bu hastalarda başlangıç dozu olarak daha düşük bir doz (20 mg) önerilir (Bkz. Bölüm 4.4)."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif- orta derecede renal bozukluğu olan hastalarda pozolojide ayarlama yapılması gerekmez."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "maksimum günde bir kez 80 mg’a artırılabilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Hipertansiyon Erişkinlerde esansiyel hipertansiyon tedavisi. Kardiyovasküler olayların önlenmesi Aşağıdaki hastalarda kardiyovasküler morbiditenin azaltılması: i) Belirgin aterotrombotik kardiyovasküler hastalık (koroner kalp hastalığı, inme ya da periferik arter hastalığı öyküsü) ya da, ii) Belgelenmiş hedef organ hasarı olan tip 2 diabetes mellitus."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 9,
+      "quote": "Anjiyotensin II reseptör blokörlerinin kullanımı, gebelikte kontrendikedir (bkz. Bölüm 4.3 ve 4.4)."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Etkin maddeye veya ilacın bileşimindeki maddelerden herhangi birine karşı aşırı duyarlılık (Bkz. Bölüm 6.1),"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "ULOXETİC ile aliskiren içeren ilaçların birlikte kullanımı, diabetes mellitus veya böbrek yetmezliği olan hastalarda (GFR<60 mL/dak/1,73 m2) kontrendikedir (Bkz. Bölüm 4.5 ve"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "RAAS’ın dual blokajına yol açtığından, ADE inhibitörleri, anjiyotensin II reseptör blokörleri veya aliskirenin birlikte kullanılması önerilmez (Bkz. Bölüm 4.5 ve 5.1)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "RAAS’ın dual blokajına yol açtığından, ADE inhibitörleri, anjiyotensin II reseptör blokörleri veya aliskirenin birlikte kullanılması önerilmez (Bkz. Bölüm 4.5 ve 5.1)."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Gerektiğinde, insülinin veya antidiyabetiklerin dozunda ayarlama yapılması gerekli olabilir."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Gerektiğinde, insülinin veya antidiyabetiklerin dozunda ayarlama yapılması gerekli olabilir."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Renin-anjiyotensin-aldosteron sistemini etkileyen ilaçlarla birlikte kullanımı düşünmeden önce yarar-zarar oranı değerlendirilmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Digoksin düzeylerinin terapötik sınırlar içinde kalmasını sağlamak üzere, telmisartan tedavisine başlarken, doz ayarlaması yaparken ve tedaviyi keserken digoksin düzeyleri izlenmelidir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Risk, hiperkalemiyi arttıran diğer ilaçlarla (potasyum içeren tuz takviyeleri, potasyum tutucu diüretikler, ADE inhibitörleri, anjiyotensin II reseptör antagonistleri, nonsteroid antienflammatuvar ilaçlar (selektif COX-2 inhibitörleri dahil NSAİİ’ler), heparin, immünsupresif ilaçlar (siklosporin veya takrolimus) ve trimetoprim) birlikte kullanım durumunda artar."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Şu ilaçlarla eş zamanlı kullanım önerilmez Potasyum tutucu diüretikler ve potasyum takviyeleri Telmisartan gibi anjiyotensin II reseptör blokörleri, diüretiklerle indüklenen potasyum kaybını azaltır. Spirinolakton, eplerenon, triamteren veya amilorid gibi potasyum tutucu diüretikler, potasyum takviyeleri veya potasyum içeren tuz takviyeleri, serum potasyum düzeylerinde"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Şu ilaçlarla eş zamanlı kullanım önerilmez Potasyum tutucu diüretikler ve potasyum takviyeleri Telmisartan gibi anjiyotensin II reseptör blokörleri, diüretiklerle indüklenen potasyum kaybını azaltır. Spirinolakton, eplerenon, triamteren veya amilorid gibi potasyum tutucu diüretikler, potasyum takviyeleri veya potasyum içeren tuz takviyeleri, serum potasyum düzeylerinde"
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Şu ilaçlarla eş zamanlı kullanım önerilmez Potasyum tutucu diüretikler ve potasyum takviyeleri Telmisartan gibi anjiyotensin II reseptör blokörleri, diüretiklerle indüklenen potasyum kaybını azaltır. Spirinolakton, eplerenon, triamteren veya amilorid gibi potasyum tutucu diüretikler, potasyum takviyeleri veya potasyum içeren tuz takviyeleri, serum potasyum düzeylerinde"
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Şu ilaçlarla eş zamanlı kullanım önerilmez Potasyum tutucu diüretikler ve potasyum takviyeleri Telmisartan gibi anjiyotensin II reseptör blokörleri, diüretiklerle indüklenen potasyum kaybını azaltır. Spirinolakton, eplerenon, triamteren veya amilorid gibi potasyum tutucu diüretikler, potasyum takviyeleri veya potasyum içeren tuz takviyeleri, serum potasyum düzeylerinde"
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Şu ilaçlarla eş zamanlı kullanım önerilmez Potasyum tutucu diüretikler ve potasyum takviyeleri Telmisartan gibi anjiyotensin II reseptör blokörleri, diüretiklerle indüklenen potasyum kaybını azaltır. Spirinolakton, eplerenon, triamteren veya amilorid gibi potasyum tutucu diüretikler, potasyum takviyeleri veya potasyum içeren tuz takviyeleri, serum potasyum düzeylerinde"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Şu ilaçlarla eş zamanlı kullanım önerilmez Potasyum tutucu diüretikler ve potasyum takviyeleri Telmisartan gibi anjiyotensin II reseptör blokörleri, diüretiklerle indüklenen potasyum kaybını azaltır. Spirinolakton, eplerenon, triamteren veya amilorid gibi potasyum tutucu diüretikler, potasyum takviyeleri veya potasyum içeren tuz takviyeleri, serum potasyum düzeylerinde"
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Şu ilaçlarla eş zamanlı kullanım önerilmez Potasyum tutucu diüretikler ve potasyum takviyeleri Telmisartan gibi anjiyotensin II reseptör blokörleri, diüretiklerle indüklenen potasyum kaybını azaltır. Spirinolakton, eplerenon, triamteren veya amilorid gibi potasyum tutucu diüretikler, potasyum takviyeleri veya potasyum içeren tuz takviyeleri, serum potasyum düzeylerinde"
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lityum ile anjiyotensin dönüştürücü enzim inhibitörlerinin ve telmisartan dahil anjiyotensin II reseptör blokörlerinin birlikte uygulanması sırasında, serum lityum konsantrasyonlarında geri dönüşümlü artışlar ve toksisite bildirilmiştir. Bu ilaçların birlikte kullanımları gerekli görülüyorsa, serum lityum düzeylerinin dikkatle izlenmesi önerilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Non-steroid antiinflamatuar ilaçlar (yani, antienflamatuar dozlarda asetilsalisilik asit, COX-2 inhibitörleri ve selektif olmayan NSAİİ’ler) ile tedavi, anjiyotensin II reseptör blokörlerinin antihipertansif etkilerini azaltabilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Non-steroid antiinflamatuar ilaçlar (yani, antienflamatuar dozlarda asetilsalisilik asit, COX-2 inhibitörleri ve selektif olmayan NSAİİ’ler) ile tedavi, anjiyotensin II reseptör blokörlerinin antihipertansif etkilerini azaltabilir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Yapılan bir çalışmada telmisartan ve ramiprilin eş zamanlı kullanılması, ramipril ve ramiprilatın eğri altında kalan alan (EAA0-24) ve maksimum plazma konsantrasyonu (Cmaks) değerlerinde 2,5 kata kadar varan artışlara yol açmıştır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diüretikler (tiyazid ya da lup diüretikleri) Furosemid (lup diüretik) ve hidroklorotiyazid (tiyazid diüretik) gibi diüretiklerin yüksek dozlarıyla ön tedavi, telmisartan tedavisine başlandığında, hacim kaybı ve hipotansiyon riski ile sonuçlanabilir."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diüretikler (tiyazid ya da lup diüretikleri) Furosemid (lup diüretik) ve hidroklorotiyazid (tiyazid diüretik) gibi diüretiklerin yüksek dozlarıyla ön tedavi, telmisartan tedavisine başlandığında, hacim kaybı ve hipotansiyon riski ile sonuçlanabilir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diüretikler (tiyazid ya da lup diüretikleri) Furosemid (lup diüretik) ve hidroklorotiyazid (tiyazid diüretik) gibi diüretiklerin yüksek dozlarıyla ön tedavi, telmisartan tedavisine başlandığında, hacim kaybı ve hipotansiyon riski ile sonuçlanabilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diüretikler (tiyazid ya da lup diüretikleri) Furosemid (lup diüretik) ve hidroklorotiyazid (tiyazid diüretik) gibi diüretiklerin yüksek dozlarıyla ön tedavi, telmisartan tedavisine başlandığında, hacim kaybı ve hipotansiyon riski ile sonuçlanabilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diüretikler (tiyazid ya da lup diüretikleri) Furosemid (lup diüretik) ve hidroklorotiyazid (tiyazid diüretik) gibi diüretiklerin yüksek dozlarıyla ön tedavi, telmisartan tedavisine başlandığında, hacim kaybı ve hipotansiyon riski ile sonuçlanabilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Eş zamanlı kullanımları sırasında şu bilgiler dikkate alınmalıdır Diğer antihipertansif ajanlar Telmisartanın kan basıncını düşürücü etkisi, diğer antipertansif ilaçların eş zamanlı kullanılması ile artabilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Farmakolojik özelliklerine bağlı olarak, şu ilaçların, telmisartan dahil bütün antihipertansiflerin hipotansif etkilerini güçlendirmesi beklenebilir; baklofen, amifostin."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Farmakolojik özelliklerine bağlı olarak, şu ilaçların, telmisartan dahil bütün antihipertansiflerin hipotansif etkilerini güçlendirmesi beklenebilir; baklofen, amifostin."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ayrıca alkol, barbitüratlar, narkotikler ya da antidepresanlar da ortostatik hipotansiyonu arttırabilir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ayrıca alkol, barbitüratlar, narkotikler ya da antidepresanlar da ortostatik hipotansiyonu arttırabilir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ayrıca alkol, barbitüratlar, narkotikler ya da antidepresanlar da ortostatik hipotansiyonu arttırabilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Ayrıca alkol, barbitüratlar, narkotikler ya da antidepresanlar da ortostatik hipotansiyonu arttırabilir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Kortikosteroidler (sistemik uygulama) Antihipertansif etkide azalma beklenmelidir."
+    }
+  }
+}

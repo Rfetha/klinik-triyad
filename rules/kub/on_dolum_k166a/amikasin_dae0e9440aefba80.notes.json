@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Böbrek dozu mg/kg, aralık ve çukur düzeyine göre; hiçbir bantta günlük mg yok, DOSE_LIMIT yazılmadı. [null,20) WARN: 'Kreatinin klirensi 20 mL/dakikadan az olan hastalarda günde bir kez veya uzun aralıklı dozlamadan kaçınılmalıdır' (kaçınma ilacın değil dozlama rejiminin; 'kaçınılmalıdır' -> WARN, K133), ölçü CrCl. [20,30) WARN: sözel 'Şiddetli böbrek yetmezliğinde, başlangıç dozunun azaltılması gerekebilir' (K143; sayısal <20 bandı esas, sözel bant yalnız boş kalan dereceyi doldurur); aynı pasajda 'Ciddi böbrek yetmezliği olan hastalarda, yani 48 saat içinde yeterli bir çukur değerine ulaşılmadığında, tekrarlanan doz önerileri için veri yoktur' (LIMITED_DATA) daha hafif, K37 ile WARN kaldı. [30,90) WARN: 'Hafif ila orta derecede böbrek yetmezliği olan hastalarda, dozlama aralığı çukur değerine dayanır' doz ayarı, günlük mg yok. Yazılmadı: derecesiz 'Böbrek yetmezliği olan hastalara belirli zaman aralıklarında amikasin verilirse, doz azaltılmalıdır', CrCl'ye orantılı idame formülü (hesap), hemodiyaliz / periton diyalizi 5 mg/kg ve 2,5 mg/kg (diyaliz, [null,30) içinde), pediyatrik '<20 mL/dakika/1,73 m2' aynı kaçınma. §4.4 'Azotemi artarsa ... tedavi durdurulmalıdır' sayısız."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Toplam günlük doz 1,5 gramı geçmemelidir' (s.2) ve 'Maksimum toplam günlük doz olan 1,5 g yetişkin dozu aşılmamalıdır' (s.4) -> 1500. Çocuklarda 15-20 mg/kg/gün."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yalnızca kesin olarak endike olduğu durumlarda ve tıbbi gözetim altında kullanılmalıdır' koşulla izin -> WARN (K133). Gebelik kategorisi D; 'Aminoglikozitler fetusa zarar verebilir' eylemsiz."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'herhangi bir aminoglikozit ile ... önceki aşırı duyarlılık reaksiyonları ... diğer aminoglikozitlerin kullanımı için bir kontrendikasyon olabilir' sınıf adı -> 'aminoglikozit' ('olabilir' çekinceli). 'Ürünün bileşenlerinden herhangi birine' kalıbı ve sülfit (sodyum metabisülfit, yardımcı madde) yazılmadı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Serum amikasin tepe/çukur eşikleri (35 μg/mL, 10 μg/mL, 5 mcg/mL) Özarda kodu değil; lab yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): §4.4 s.10 'nörotoksik veya nefrotoksik ürünler' ile §4.5 s.11 'nörotoksik, ototoksik veya nefrotoksik ajanlar' tek sınıf, ilk geçen §4.4 yazımı; ortak üyeler §4.4 alıntısıyla, yalnız §4.5'te geçen siklosporin, takrolimus, kolistimetat §4.5 alıntısıyla. 'diğer aminoglikozitler' -> 'aminoglikozitler'. 'Anestezik' / 'nöromüsküler bloker' (§4.4 s.9, 'göz önünde bulundurulmalıdır') ile §4.5 'Anestezik veya kas gevşetici ilaçlar' aynı uyarı; 'kas gevşetici ilaçlar' üyeleriyle ayrı satır tutuldu ('nöromüsküler bloker' ile eş ad sayılırsa birleştirilebilir). 'Diüretikler ... aminoglikozit toksisitesini artırabilir' genel sınıf 'hızlı etkili diüretik ilaçlar' ile eş ad sayıldı, ayrı satır yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Penisilin tipi ilaçlar: 'aminoglikozitlerin aktivitesinde bir azalma meydana gelebilir' eylemsiz etki -> WARN; oysa §4.2 endokardit/nötropenide ampisilin, benzil penisilin, izoksazolil penisilin, piperasilin ve tazobaktam ile kombinasyon önerilir (onayda değerlendirilebilir). Tiamin (B1 vitamini) yardımcı madde (sodyum metabisülfit) ile yıkım, eylemsiz -> WARN (vitamin, gıda/bitkisel değil). İndometazin 'yenidoğanlarda' nitelemeli -> WARN. Yazılmadı: masif sitrat-antikoagüle kan transfüzyonu (ilaç değil), oral kontraseptifler ('Bu etkileşim amikasin için bildirilmemiştir'), §4.2 'diğer ilaçlarla karıştırılmamalı' (fiziksel geçimsizlik, §4.2), §4.2 önerilen kombinasyonlar ve 'üriner alkalileştirici bir ajan eş zamanlı olarak uygulanabilir' (izin)."
+  }
+]

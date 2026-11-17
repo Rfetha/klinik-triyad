@@ -1,0 +1,249 @@
+{
+  "active_ingredient": "vankomisin",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 20,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 20,
+      "upper": 50,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 2000,
+  "indication": [
+    "Komplike deri ve yumuşak doku enfeksiyonları",
+    "Kemik ve eklem enfeksiyonları",
+    "Toplum kaynaklı pnömoni",
+    "Ventilatörle ilişkili pnömoniler de dahil hastane kaynaklı pnömoniler",
+    "İnfektif endokardit",
+    "Akut bakteriyel menenjit",
+    "Yukarıdakilerden herhangi biriyle ilişkili olarak ortaya çıkan veya bunlarla ilişkili olabileceği şüphelenilen bakteriyemi",
+    "ciddi cerrahi operasyonlarda bakteriyel endokardit gelişme riskinin yüksek olduğu hastalarda, perioperatif antibakteriyel profilaksi",
+    "Clostridium difficile enfeksiyonlarında (CDI)",
+    "periton diyalizi ile ilişkili peritonitin tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "vankomisin"
+  ],
+  "interactions": [
+    {
+      "partner": "nötropeni veya agranülositoza neden olabilen diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "ototoksik maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "anestezik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "nefrotoksik ya da ototoksik maddeler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "amfoterisin B",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "aminoglikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "basitrasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "polimiksin B",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "kolistin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "viomisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "sisplatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "kıvrım diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "furosemid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "etakrinik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "NSAİİ",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "kas gevşeticiler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "süksinilkolin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    }
+  ],
+  "source": "KÜB §4.2, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Yetişkin hastalar için olağan başlangıç dozu, 20 ila 49 mL/dk arasında kreatinin klerensi olan hastalarda 24 saatte bir uygulanabilen 15 ila 20 mg/kg'dır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Ağır böbrek yetmezliği olan (kreatinin klerensi 20 mL/dk altında) veya renal replasman tedavisi altındaki hastalarda, uygun zamanlama ve birbirini takip eden dozların miktarı büyük ölçüde RRT'nin modalitesine bağlıdır ve serum vankomisin dip düzeylerine ve rezidüel renal fonksiyonuna dayandırılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 4,
+      "quote": "Yetişkin hastalar için olağan başlangıç dozu, 20 ila 49 mL/dk arasında kreatinin klerensi olan hastalarda 24 saatte bir uygulanabilen 15 ila 20 mg/kg'dır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Önerilen doz vücut ağırlığına göre her 8 – 12 saatte bir 15 – 20 mg/kg şeklindedir. Günlük doz 2 g’ı aşmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "VANKOPOL tüm yaş gruplarında aşağıdaki enfeksiyonlarının tedavisinde endikedir (bkz. Bölüm 4.2, 4.4 ve 5.1): - Komplike deri ve yumuşak doku enfeksiyonları - Kemik ve eklem enfeksiyonları - Toplum kaynaklı pnömoni - Ventilatörle ilişkili pnömoniler de dahil hastane kaynaklı pnömoniler - İnfektif endokardit - Akut bakteriyel menenjit - Yukarıdakilerden herhangi biriyle ilişkili olarak ortaya çıkan veya bunlarla ilişkili olabileceği şüphelenilen bakteriyemi"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 12,
+      "quote": "Bu nedenle vankomisin gebelikte, ancak açıkça ihtiyaç duyulduğunda ve dikkatli bir risk/fayda değerlendirmesi sonrasında verilmelidir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "VANKOPOL, vankomisine duyarlılığı olduğu bilinen hastalarda kontrendikedir (bkz. Bölüm 4.4)."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Uzun süreli periyotlarda veya eş zamanlı olarak nötropeni veya agranülositoza neden olabilen diğer ilaçlarla birlikte vankomisin alan hastalarda lökosit sayısı düzenli aralıklarla izlenmelidir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Eş zamanlı olarak veya art arda diğer ototoksik maddelerin kullanımından kaçınılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "İnfüzyon ile ilişkili reaksiyonların sıklığı (hipotansiyon, flushing, eritem, ürtiker ve pruritus) eş zamanlı anestezik ajanların uygulanması ile artar (bkz. Bölüm 4.5)."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Yüksek doz tedavide ve uzun süreli kullanımda, özellikle böbrek disfonksiyonu olan hastalarda veya işitme yetisi bozulmuş olan hastalarda ve ayrıca nefrotoksik ya da ototoksik maddelerin eş zamanlı kullanımında, vankomisinin kan seviyelerinin düzenli olarak izlenmesi gerekmektedir (bkz. Bölüm 4.2 ve 4.5)."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Eş zamanlı ya da ardışık olarak amfoterisin B, aminoglikozidler, basitrasin, polimiksin B, kolistin, viomisin, sisplatin, kıvrım diüretikleri (furosemid, etakrinik asit vb), ve NSAİİ gibi sistemik ya da topikal diğer potansiyel ototoksik veya nefrotoksik ilaçların kullanımı vankomisin toksisitesini artırabilir ve eğer bu ilaçların verilmesi gerekli ise, dikkatli ve uygun bir izlem ile kullanılmalıdır (bkz. Bölüm 4.4)."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Vankomisin ameliyat sırasında veya ameliyattan hemen sonra uygulanırsa, eş zamanlı kullanılan kas gevşeticilerin (süksinilkolin gibi) etkisi (nöromüsküler blokaj) artabilir ve uzayabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Vankomisin ameliyat sırasında veya ameliyattan hemen sonra uygulanırsa, eş zamanlı kullanılan kas gevşeticilerin (süksinilkolin gibi) etkisi (nöromüsküler blokaj) artabilir ve uzayabilir."
+    }
+  }
+}

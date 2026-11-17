@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 ve §4.4 'Hemodiyaliz hastalarında doz ayarlaması tavsiye edilir' (aynı doz diyalizden sonra ya da 250/500 mg ek doz): sayısal ya da sözel böbrek derecesi yok, diyaliz ayrı koşul → bant yazılmadı (kılavuz §5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Endikasyona göre farklı erişkin dozlar: amebiasis 'Günde 1 ila 1,5 g', trikomoniasis 'günde 1 g' ya da tek doz 1,5 g, giardiasis 'Günde 1 g', anaerobik '1 g/gün ila 1,5 g/gün'; 'maksimum/aşmamalı' ifadesi yok → null (K140-2, P18 kural 9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'tedbirli olunmalı' ve ilk trimesterde 'gerekli olmadıkça verilmemelidir' → WARN."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol: 'Tavsiye edilmeyen kombinasyonlar' başlığı altında, maddenin kendi cümlesi 'Ornidazol kullanırken ve ilaç kesildikten sonra en az 3 gün boyunca alkol alınmamalıdır' koşulsuz ve zaman penceresi yasağı uzatıyor → CONTRAINDICATED (K155-2, K157-1, K156-1). Aynı pasajda ve §4.4'te 'kaçınılmalıdır' (WARN) nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Florourasil/tegafur/kapesitabin: eylemsiz toksisite artışı, 'Dikkate alınması gereken kombinasyonlar' başlığı → WARN (K155-2). 'INR dengesizliğinin spesifik sorunları' paragrafındaki antibiyotik sınıfları (florokinolonlar, makrolidler, siklinler, kotrimoksazol, sefalosporinler) ornidazolün partneri değil; 'Antibiyotik alan hastalarda oral antikoagülanların aktivitesinin arttığı' genel cümle eylemsiz, partner ornidazole özgü 'kumarin-tipi oral antikoagülanlar' cümlesinden DOSE_LIMIT. Vekuronyum bromür eylemsiz PD etkisi ('kas gevşetici etkisini uzatır') → WARN."
+  }
+]

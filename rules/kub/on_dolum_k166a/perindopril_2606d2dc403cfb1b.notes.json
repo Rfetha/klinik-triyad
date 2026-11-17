@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Tablo 1 (CrCl): 'ClCR ≥ 60 → 4 mg/gün' tablonun normal satırı, bant yazılmadı (K155-3; 4 mg aynı zamanda hipertansiyon başlangıç dozu). '30 < ClCR < 60 → 2 mg/gün' → [31,60) DOSE_LIMIT 2 (K140-7, kesin '>30'). '15 < ClCR < 30 → iki günde bir 2 mg' günlük mg değil → [16,31) WARN (komşu kesin üst uç a+1, K140-7). 'Hemodiyalizli hastalar ClCR < 15 → Diyaliz gününde 2 mg' günlük değil → [null,16) WARN. 15 ve 30 değerleri tabloda iki banda da girmiyor; K140-7 a+1 kuralıyla bitişik yapıldı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'maksimum/aşmamalı' yok; endikasyona göre farklı: hipertansiyon 4 mg → 'günde tek seferde 8 mg’a yükseltilebilir', semptomatik kalp yetmezliği 2 → 4 mg, stabil koroner arter hastalığı 8 mg → null (K140-2, K156-8, P18 kural 9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelikte kontrendikedir', §4.6 'tüm trimesterlerinde kontrendikedir' → CONTRAINDICATED. §4.6'daki 'gerekli olmadıkça ... kullanılmamalıdır' (WARN) iç çelişki; en ağır alındı (K156-11)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Aliskiren: §4.3/§4.5 kontrendikasyon 'diyabetes mellitus veya böbrek yetmezliği (GFR<60 ml/dak/1.73 m2) olan hastalarda' hasta koşuluyla daraltılmış → WARN (K156-4, K157-1); §4.4 'önerilmez' ve §4.5 'ÖNERİLMEYEN kombinasyonlar' WARN. ARB: 'Diyabetik nefropatisi bulunan hastalarda ... birlikte kullanılmamalıdır' koşullu → WARN; eş adlar 'anjiyotensin II reseptör blokörleri', 'anjiyotensin-II reseptörü antagonistleri', 'anjiyotensin reseptörü blokörü', 'anjiyotensin-reseptör blokörleri' tek partner (K156-6); ad ilk açık eylem cümlesindeki yazım. Sakubitril/valsartan koşulsuz CI, 36 saat penceresi yasağı uzatıyor (K157-1). NSAİİ eş adları 'NSAİİ’ler'/'NSAID’ler'/'Steroid yapıda olmayan antiinflamatuvar ilaçlar' tek partner; asetilsalisilik asit '≥3 g/gün'/'antiinflamatuvar dozlarda' doz nitelemeli, 'dikkatli olunmalıdır' WARN. 'Potasyum tutucu ilaçlar' (§4.4) 'potasyum tutucu diüretikler' ile eş ad sayıldı; 'trimetoprim/sülfametoksazol' kotrimoksazol eş adı. Baklofen 'gerektiğinde antihipertansif dozajı ayarlayın' ana yönerge → DOSE_LIMIT (K155-1). Potasyum tutucu özelliği olmayan diüretikler: 'diüretiğin dozu azaltıldıktan sonra, çok düşük bir dozda başlatılmalıdır' ve §4.2 'Diüretik tedavisi kesilemeyen hipertansif hastalarda, perindopril tedavisi 2 mg ile başlatılmalıdır' → DOSE_LIMIT; genel 'diüretikler' ayrı partner yazılmadı (§4.2/§4.4 cümleleri hasta durumu/kesme önerisi)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 hiperkalemi risk faktörü listesindeki 'aldosteron antagonistleri', 'serum potasyumu artırma özelliği olan diğer ilaçlar' (K141-10; 'NEP (nötral endopeptidaz) inhibitörleri' sınıf adı s.5-s.6'ya bölünüyor, tek sayfada alıntılanamadı, yalnız örnek rasekadotril yazıldı; heparin, kotrimoksazol, ARB §4.5'ten yazıldı); §4.4 nötropeni paragrafında 'kollajen vasküler hastalığı olan, immünosüpresan, allopürinol veya prokainamid ile tedavi olan ... hastalarda' (hasta grubu listesi, K156-2); §4.4 hipotansiyon risk faktörü 'yüksek dozda kıvrım diüretikleri' (K141-10); eplerenon/spironolakton paragrafındaki 'loop diüretikler' (hasta grubu tanımı); ekstrakorporeal tedaviler, yüksek akış diyaliz membranı, dekstran sülfat ile LDL aferezi, himenoptera zehiri desensitizasyonu (ilaç partneri değil; §4.3 ekstrakorporeal tedaviler kontrendikasyonu not); §4.2 'potasyum tutucu özelliği olmayan diüretik ve/veya digoksin ve/veya beta- blokörler ile birlikte' (kalp yetmezliğinde önerilen kombinasyon, eylem değil)."
+  }
+]

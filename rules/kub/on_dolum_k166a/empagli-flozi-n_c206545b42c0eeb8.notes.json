@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'eGFR'si <60 ... günlük empagliflozin dozu 10 mg'dır' → [null,60) DOSE_LIMIT 10. İç içe eşik: 'Sınırlı deneyim nedeniyle, eGFR <20 mL/dk/1,73 m2 olan hastalarda empagliflozin tedavisine başlanması önerilmez' (WARN bant, K156-10; 'sınırlı deneyim' gerekçe, K149-2) <60 bandının içinde; örtüşen aralıkta K37 sırasıyla ağır olan DOSE_LIMIT tutuldu, ayrı [null,20) WARN bandı yazılmadı. UÇ: okuma b [null,20) WARN + [20,60) DOSE_LIMIT 10."
+  },
+  {
+    "field": "bands",
+    "rule_no": 11,
+    "note": "'eğer eGFR 45 mL/dk/1,73 m2'nin altına düşerse, gerekliyse ilave glikoz düşürücü tedavi düşünülmelidir' etkililik gerekçeli, doz kuralı değil; bant yazılmadı. '≥60' 25 mg'a çıkış koşulu (normal satır)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Maksimum günlük doz 25 mg’dır' (K156-8). Belge 10 mg tablet; başlangıç 10 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gebelik döneminde EPİCLO kullanımından kaçınılmalıdır' ve 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K131/K133). Kategori C."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "sülfonilüre/insülin: §4.2 'dozunun düşürülmesi gerekebilir', §4.5 'daha düşük dozda kullanılması gerekebilir' → DOSE_LIMIT (K155-1). Eş ad: §4.5 'sülfonilüreler', 'İnsülin' (K156-6)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "rifampisin, fenitoin: 'UGT enzimlerinin bilinen indükleyicileri' sınıfının 'örneğin' adları → WARN (K140-3); 'çalışılmamıştır' cümlesi ama eylem fiili 'önerilmez' var. Rifampisinin OATP1B1/1B3 PK cümlesi 'klinik olarak anlamlı kabul edilmemiştir' (yazılmazdı); ağır olan WARN kaldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı (K156-2, hasta grubu): §4.4 s.4 'sıvı deplesyonuna yol açabilecek ilaçlarla (örneğin, diüretikler, ADE inhibitörleri) birlikte kullanılması halinde, bu hastaların sıvı alımlarına özel bir dikkat' (75 yaş üstü 'Yaşlı hastalar'); 'hipotansiyon öyküsü olup antihipertansif tedavi alan hastalar' risk listesi. Yazılmadı (klinik olarak anlamlı değil / etki yok, K142-14, K156-5): probenesid, gemfibrozil, verapamil, metformin, glimepirid, pioglitazon, sitagliptin, linagliptin, varfarin, ramipril, simvastatin, torasemid, hidroklorotiyazid, digoksin, oral kontraseptifler, CYP450/UGT/P-gp substratları (in vitro, 'beklenmez')."
+  }
+]

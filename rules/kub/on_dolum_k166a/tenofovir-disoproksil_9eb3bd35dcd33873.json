@@ -1,0 +1,319 @@
+{
+  "active_ingredient": "tenofovir disoproksil",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 50,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 50,
+      "upper": 81,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 245,
+  "indication": [
+    "yetişkinlerde kronik hepatit B enfeksiyonu (kompanse karaciğer hastalığı, lamivudine dirençli hepatit B virüsü, dekompanse karaciğer hastalığı)",
+    "12 ila < 18 yaşlarındaki adolesanlarda kronik hepatit B enfeksiyonu",
+    "HIV–1 ile enfekte olmuş 18 yaşın üzerindeki yetişkinlerde diğer antiretroviral ilaçlarla kombinasyon halinde",
+    "birinci basamak ajanların kullanımını engelleyen NRTI direnci veya toksisite görülen 12 ila < 18 yaşındaki HIV-1 ile enfekte adolesanlar"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": null,
+  "hypersensitivity": [
+    "tenofovir disoproksil"
+  ],
+  "interactions": [
+    {
+      "partner": "tenofovir alafenamid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "adefovir dipivoksil",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "didanozin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "nefrotoksik ilaç",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "aminoglikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "amfoterisin B",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "foskarnet",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "gansiklovir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "pentamidin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "vankomisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "sidofovir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "interlökin 2",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "NSAİİ",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "kobisistat",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "takviyeli bir proteaz inhibitörü",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "aynı renal yolla salgılanan tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "ledipasvir/sofosbuvir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "sofosbuvir/velpatasvir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "sofosbuvir/velpatasvir/voksilaprevir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "atazanavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "darunavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "lopinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Kreatinin klerensi < 50 mL/dak olan yetişkin hastalarda doz aralığı ayarlamalarının yapılması önerilmektedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Şiddetli böbrek yetmezliği (kreatinin klerensi < 30 mL/dak) ve hemodiyaliz hastaları Alternatif tablet dozlarının bulunmaması nedeniyle yeterli doz ayarlamaları uygulanamamaktadır; dolayısıyla bu hasta grubunda kullanımı önerilmez."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Orta düzeyde böbrek yetmezliği (kreatinin klerensi 30-49 mL/dak) Hemodiyaliz gerektiren son evre böbrek hastalığı dahil, değişen derecelerde böbrek yetmezliği bulunan, HIV negatif ve HBV ile enfekte olmamış hastalardaki tek doz farmakokinetik verilerinin modellemesine dayanılarak 48 saatte bir 245 mg tenofovir disoproksil (fumarat olarak) uygulanabilir; ancak bu öneri, klinik çalışmalarda doğrulanmamıştır. Bu nedenle, bu hastalarda tedaviye verilen klinik cevap ve böbrek fonksiyonu yakından izlenmelidir"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Orta ve şiddetli böbrek yetmezliği (kreatinin klerensi < 50 mL/dak) olan yetişkin hastalarda tenofovir disoproksil fumaratın güvenliliği ve etkililiğiyle ilgili veriler sınırlıdır ve hafif böbrekyetmezliği (kreatinin klerensi 50-80 mL/dak) için uzun süreli güvenlilik verisi değerlendirilmemiştir. Bu nedenle, böbrek yetmezliği olan yetişkin hastalarda, tenofovir disoproksil fumarat yalnızca tedavinin olası faydalarının olası risklerden daha ağır bastığı düşünülüyorsa kullanılmalıdır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "VIREAD’ın, kronik hepatit B tedavisi veya HIV tedavisi için önerilen dozu, günde bir kez yiyeceklerle beraber alınan 245 mg’dır (bir tablet)."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Hepatit B enfeksiyonu: VIREAD, yetişkinler • Aktif viral replikasyon kanıtı ve serum alanin aminotransferaz (ALT) düzeylerinde yükselme veya histolojik olarak aktif hastalıkla birlikte kompanse karaciğer hastalığı olan, (bkz. Bölüm 5.1). • Lamivudine dirençli hepatit B virüsü bulgusu (bkz. Bölüm 4.8 ve 5.1). • Dekompanse karaciğer hastalığı olan (bkz. Bölüm 4.4, 4.8 ve 5.1). kronik hepatit B enfeksiyonunun tedavisinde endikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "VIREAD, tenofovir disoproksil fumarat veya tenofovir alafenamid içeren başka bir ilaçla birlikte eş zamanlı olarak uygulanmamalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "VIREAD, adefovir dipivoksil ile beraber uygulanmamalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Tenofovir disoproksil fumarat ve didanozinin birlikte uygulanması önerilmemektedir"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Yakın zamanda veya eş zamanlı olarak nefrotoksik ilaç (örn. aminoglikozidler, amfoterisin B, foskarnet, gansiklovir, pentamidin, vankomisin, sidofovir veya interlökin 2) kullanan hastalarda tenofovir disoproksil fumarat kullanımından kaçınılmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Tenofovir disoproksil fumarat bir NSAİİ ile birlikte uygulanacaksa böbrek fonksiyonu yakından izlenmelidir."
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Bir ritonavirle veya kobisistat takviyeli proteaz inhibitörüyle kombinasyon halinde tenofovir disoproksil fumarat alan hastalarda böbrek yetmezliği riskinin arttığı bildirilmiştir. Bu hastalarda böbrek fonksiyonunun yakından izlenmesi gereklidir (bkz. Bölüm 4.5)."
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Bir ritonavirle veya kobisistat takviyeli proteaz inhibitörüyle kombinasyon halinde tenofovir disoproksil fumarat alan hastalarda böbrek yetmezliği riskinin arttığı bildirilmiştir. Bu hastalarda böbrek fonksiyonunun yakından izlenmesi gereklidir (bkz. Bölüm 4.5)."
+    },
+    "interactions[15]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Böbrek risk faktörleri bulunan hastalarda tenofovir disoproksil fumaratın takviyeli bir proteaz inhibitörüyle birlikte uygulanması dikkatle değerlendirilmelidir."
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Sonuç olarak, taşıyıcı proteinler hOAT 1 ve 3 veya MRP 4 dahil olmak üzere, aynı renal yolla salgılanan tıbbi ürünlerin farmakokinetiği, birlikte uygulandıklarında değişebilir. Mutlaka gerekli olmadıkça, böbrekte aynı yolak tarafından salgılanan bu ilaçların eş zamanlı kullanımı önerilmez"
+    },
+    "interactions[17]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Ledipasvir/sofosbuvir, sofosbuvir/velpatasvir veya sofosbuvir/velpatasvir/voksilaprevir ile eş zamanlı tenofovir disoproksil fumarat ve takviyeli HIV proteaz inhibitörü alan hastalar, tenofovir disoproksil fumarat ile ilişkili advers reaksiyonlar açısından izlenmelidir."
+    },
+    "interactions[18]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Ledipasvir/sofosbuvir, sofosbuvir/velpatasvir veya sofosbuvir/velpatasvir/voksilaprevir ile eş zamanlı tenofovir disoproksil fumarat ve takviyeli HIV proteaz inhibitörü alan hastalar, tenofovir disoproksil fumarat ile ilişkili advers reaksiyonlar açısından izlenmelidir."
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Ledipasvir/sofosbuvir, sofosbuvir/velpatasvir veya sofosbuvir/velpatasvir/voksilaprevir ile eş zamanlı tenofovir disoproksil fumarat ve takviyeli HIV proteaz inhibitörü alan hastalar, tenofovir disoproksil fumarat ile ilişkili advers reaksiyonlar açısından izlenmelidir."
+    },
+    "interactions[20]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Ledipasvir/sofosbuvir, sofosbuvir/velpatasvir veya sofosbuvir/velpatasvir/voksilaprevirin tenofovir disoproksil fumarat ve takviyeli HIV proteaz inhibitörü (örn. atazanavir veya darunavir) ile birlikte uygulanmasıyla ilişkili potansiyel riskler ve faydalar, özellikle böbrek fonksiyon bozukluğu riski yüksek hastalarda göz önünde bulundurulmalıdır."
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Ledipasvir/sofosbuvir, sofosbuvir/velpatasvir veya sofosbuvir/velpatasvir/voksilaprevirin tenofovir disoproksil fumarat ve takviyeli HIV proteaz inhibitörü (örn. atazanavir veya darunavir) ile birlikte uygulanmasıyla ilişkili potansiyel riskler ve faydalar, özellikle böbrek fonksiyon bozukluğu riski yüksek hastalarda göz önünde bulundurulmalıdır."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Lopinavir/Ritonavir (400 b.i.d./100 b.i.d.) Lopinavir/ritonavir: Lopinavir/ritonavir PK parametreleri üzerinde anlamlı bir etki bulunmamaktadır. Tenofovir: EAA: ↑ % 32 Cmaks: ↔ Cmin: ↑ % 51 Doz ayarlaması önerilmemektedir. Tenofovir maruziyetindeki artış, böbrek yetmezliği dahil, tenofovirle ilişkili advers olayları güçlendirebilir. Böbrek fonksiyonu yakından izlenmelidir"
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Takrolimus böbrek fonksiyonunu etkileyebildiği için tenofovir disoproksil fumarat ile birlikte uygulandığında yakından izlenmesi önerilir."
+    }
+  }
+}

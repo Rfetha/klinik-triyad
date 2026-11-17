@@ -1,0 +1,67 @@
+{
+  "active_ingredient": "butamirat",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Çeşitli nedenlerden kaynaklı öksürüğün semptomatik tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "butamirat sitrat"
+  ],
+  "interactions": [
+    {
+      "partner": "ekspektoranlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.2"
+    },
+    {
+      "partner": "güçlü enzim inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "terapötik indeksi dar olan tıbbi ürünler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "source": "KÜB §4.5, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Çeşitli nedenlerden kaynaklı öksürüğün semptomatik tedavisi"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 3,
+      "quote": "Gebeliğin ilk 3 ayı süresince CODACTİV kullanımından kaçınılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "CODACTİV, butamirat sitrata veya ürünün bileşenlerinden herhangi birine karşı aşırı duyarlılığı olduğu bilinen kişilerde kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 2,
+      "quote": "Bu nedenle CODACTİV'in ekspektoranlarla eşzamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Butamirat maruziyetinin artması riski nedeniyle butamirat güçlü enzim inhibitörleriyle birlikte kullanılmamalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Bu nedenle, terapötik indeksi dar olan tıbbi ürünler, bu ilaçlara maruziyette olası değişiklik riski nedeniyle butamirat ile birlikte kullanılmamalıdır."
+    }
+  }
+}

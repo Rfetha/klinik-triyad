@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Şiddetli böbrek yetmezliği cümlesi s.2-s.3'e taşıyor: s.2 'Şiddetli böbrek yetmezliği olan hastalarda, bu ilacın kullanımına dair herhangi bir deneyim' + s.3 'mevcut değildir (serum kreatinin ≥ 250 µmol/L). Bu nedenle, bu hastalarda nebivolol kullanımı önerilmemektedir.' Alıntı s.2 kısmıyla sınırlı. 'deneyim yok' + 'önerilmemektedir' -> WARN (K149-2), sözel şiddetli -> [null,30) (K143). SCr ≥ 250 µmol/L mg/dL değil; dönüştürülmedi, sayısal bant yazılmadı. 'VALENDE diyaliz hastalarında ... dikkatli bir şekilde uygulanmalıdır' [null,30) içinde kaldı."
+  },
+  {
+    "field": "measure",
+    "rule_no": 0,
+    "note": "UÇ: sözel derecenin geçtiği bölümde tek ölçü adı 'serum kreatinin ≥ 250 µmol/L' (µmol/L, mg/dL değil). SCr seçilirse KDIGO [null,30) sınırları SCr mg/dL olarak anlamsızlaşır; KDIGO kategorisi GFR üzerinden tanımlı olduğundan GFR yazıldı (reports/kub-onay-k166a/okuyucu-5.md)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 9,
+    "note": "UÇ: hafif-orta böbrek yetmezliğinde iki endikasyon farklı hüküm veriyor: kronik kalp yetmezliğinde 'doz ayarlamasına gerek yoktur' (NO_ISSUE), hipertansiyonda derecesiz 'Böbrek yetmezliği olan hipertansif hastalarda önerilen başlangıç dozu günde 2.5 mg ... günlük doz 5 mg'a artırılabilir' (normal 40 mg'a karşı sınır). K164 'aynı bantta iki endikasyon/iki günlük doz -> WARN' benzeriyle [30,90) WARN yazıldı; alternatif NO_ISSUE ya da bant yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Hipertansiyon: 'doz 40 mg’a kadar çıkartılabilir' (erişkin üst sınır, K157-3 seftriakson emsali); kronik kalp yetmezliği: 'Tavsiye edilen en yüksek doz günde bir kez 10 mg nebivololdür' (s.2). En yüksek erişkin değer 40 yazıldı (K156-8); KKY 10 mg ve 65 yaş üstü/böbrek yetmezliğinde 5 mg nota."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'Hamile kalmayı planlayan kadınlarda kullanılması önerilmemektedir. Eğer tedavi sırasında hamile kalınırsa, VALENDE kullanımı sonlandırılmalıdır.' (CONTRAINDICATED, K156-11) ve s.7 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN): en ağır hüküm; conflicts'a yazıldı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer yetmezliği / fonksiyon bozukluğunda kontrendike (§4.2, §4.3) sözel; sayısal eşik yok, lab yazılmadı. §4.3 bradikardi (<60 atım/dk) ve hipotansiyon (sistolik <90 mmHg) Özarda kodu değil."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UÇ: CYP2D6 sınıfı belgede yalnız göndermeyle geçiyor ('CYP2D6 izoenzimi ... bu enzimi inhibe edici maddelerle'); belgede aynen geçen sınıf adı yok (K142-16), sınıf satırı yazılmadı; üyeler paroksetin, fluoksetin, tioridazin WARN (eylemsiz PK + advers olay, K140-6), kinidin Sınıf I satırında zaten WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6, K157-2; hepsi WARN, §4.5 başlık yazımı alındı): §4.4 s.4 'Nebivololün genellikle, verapamil ve diltiazem tipi kalsiyum kanal antagonistleri, sınıf I anti-aritmik ilaçlar ve merkezi etkili antihipertansif ilaçlarla kombine olarak kullanılması önerilmemektedir' ('genellikle' -> WARN, K156-4) ve §4.5 'verapamil ve diltiazem tipi kalsiyum kanal blokerleri kullanan hastalarda dikkatli olunmalıdır' aynı partnerler. Başlık eylemi (K155-2): 'Birlikte kullanılması önerilmeyen' -> WARN (Sınıf I, verapamil/diltiazem tipi, merkezi etkili); 'dikkat gerektiren' -> WARN; baklofen/amifostin 'antihipertansif ilacın dozu buna göre ayarlanmalıdır' -> DOSE_LIMIT (K155-1). 'i.v. verapamil' uygulaması WARN (CI fiili yok). 'Anestezikler - uçucu halojenler' başlık yazımıyla tek partner; §4.4 'Miyokard depresyonuna neden olan bazı anestetikler ... dikkatli olunmalıdır' ayrı satır (eş ad sayılırsa birleştirilebilir)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: dijitalis glikozitleri / digoksin ('etkileşime dair herhangi klinik bir kanıt ortaya koymamıştır', 'digoksinin kinetiğini etkilemez', K142-14); NSAİİ ('herhangi bir etkisi yoktur'); simetidin ve nikardipin PK'sı ('klinik etkilerini değiştirmeksizin/değiştirmeden', K156-5; nikardipin dihidropiridin listesinden WARN kalır); ranitidin, antasitler, alkol, furosemid, hidroklorotiyazid, varfarin (etkilemedi); §4.4 i.v. atropin (vagal reaksiyondan korunma, kısıt değil); §4.2 diüretik/digoksin/ADE inhibitörleri dozlarının başlamadan önce stabilize edilmesi (§4.2, hasta hazırlığı) ve hidroklorotiyazid 12.5-25 mg aditif etki (önerilen kombinasyon)."
+  }
+]

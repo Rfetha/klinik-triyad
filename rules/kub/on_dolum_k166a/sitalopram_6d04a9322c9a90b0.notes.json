@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2: 'Hafif veya orta böbrek bozukluğu ... doz ayarlaması gerekmez' sözel → [30,90) NO_ISSUE (K143); 'Şiddetli ... (kreatinin klirensi <20 ml/dakika ...) dikkatli olunması tavsiye edilir' sayısal → [null,20) WARN, measure CrCl. Şiddetli derecesi sayıyla <20 verildiği için KDIGO [null,30) yazılmadı; [20,30) aralığı belgede kapsanmıyor, boş kaldı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde en fazla 40 mg’a yükseltilebilir' üç endikasyonda aynı (K156-8). Yaşlılarda 'günde en fazla 20 mg', hafif/orta karaciğer ve CYP2C19 zayıf metabolizörde 20 mg'a kadar."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'çok açıkça gerekli olmadıkça ... kullanılmamalıdır' koşullu → WARN (K131/K133). Kategori C."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAOI: §4.3 s.3 koşulsuz 'bir MAOI ile beraber kullanılmamalıdır' + zaman penceresi ('Geri dönüşümsüz bir MAOI ile tedaviye son verildikten 14 gün sonrasına kadar ... sitalopram verilmemelidir') → CONTRAINDICATED (K157-1). Eş ad: 'Monoamin oksidaz inhibitörleri (MAOI)' başlığı, §4.5 'MAO inhibitörleri' (Kontrendike kombinasyonlar) (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "selejilin: §4.3 'günde 10 mg üzeri selejilin' ve §4.5 s.7 'günde 10 mg’dan yüksek dozlarda selejilinin eş zamanlı kullanımı kontrendikedir' doz koşullu yasak → WARN (K156-4, K157-1); §4.5 'günde 10 mg' ile 'klinik olarak belirgin etkileşimler gözlenmemiştir'. UÇ: §4.5 MAOI paragrafında MAOI örneği olarak da geçiyor (Kontrendike kombinasyonlar başlığı)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "linezolid: §4.3 'Kan basıncının yakından gözlenmesi ve izlenmesi için yeterli imkânın olmadığı durumlarda ... kontrendikedir' koşullu (kaçış: izlem imkânı varsa) → WARN (K156-4). UÇ: §4.5 s.7 Kontrendike kombinasyonlar başlığı altında 'geri dönüşümlü MAOI olan linezolid' (eylemsiz rapor; başlık eylemi CONTRAINDICATED)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 2,
+    "note": "moklobemid: §4.5 s.7 'Kontrendike kombinasyonlar' başlığı altındaki MAOI paragrafında eylemsiz örnek → başlığın eylemi CONTRAINDICATED (K155-2, K140-3); s.6 serotonin sendromu vakası cümlesi aynı partner."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "QT: §4.3 'QT aralığını uzattığı bilinen diğer tıbbi ürünler' ilk ad; §4.5 'QT aralığını uzatan tıbbi ürünler', 'Uzun QT sendromuna neden olan diğer ilaçlar', 'QT aralığını uzatan diğer tıbbi ürünler' eş ad (K156-6). Listedeki sınıflar ve 'ör:' adları ayrı CONTRAINDICATED partner (K140-3, K142-13); 'eritromisin IV' yol partneri tanımlıyor (K157-1). Essitalopram (K162) emsaliyle aynı yapı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar ve ağır eylem (K141-12, K156-6): 'antipsikotikler' QT CI; 'nöroleptikler' (nöbet, WARN) ve 'risperidon, tioridazin ve haloperidol gibi antipsikotikler' (DOSE_LIMIT) nota. 'fenotiyazin türevleri' QT CI; 'fenotiyazinler' (kanama, nöbet; WARN) eş ad. 'trisiklik antidepresanlar' QT CI; kanama listesi ve nöbet 'trisiklikler' (WARN) nota. 'haloperidol' QT CI (CYP2D6 DOSE_LIMIT nota). 'tramadol' §4.4 CI (nöbet WARN nota). 'triptofan' §4.4 CI (lityum cümlesi WARN nota). 'tiklopidin' CYP2C19 DOSE_LIMIT (kanama WARN nota). 'metoprolol', 'desipramin' kendi paragraflarında DOSE_LIMIT (CYP2D6 listesinde de). 'antidepresanlar' CYP2D6 DOSE_LIMIT (nöbet WARN nota). 'simetidin' kendi cümlesi; CYP2C19 cümlesinde de. 'serotonerjik etkileri olan ilaçlar' §4.4; §4.5 'Serotonerjik ilaçlar (örn. opioidler (tramadol dahil) ve triptanlar ...)' eş ad. §4.5 kanama listesinin 'platelet fonksiyonunu etkileyen tıbbi ürünler' / 'kanama riskini artırabilen diğer ilaçlar' §4.4'teki adların eş adı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Triptanlar ve sumatriptan: §4.4 s.5 koşulsuz 'birlikte kullanılmamalıdır' (CONTRAINDICATED) ile §4.5 s.7 'sumatriptan ve diğer triptanlar gibi 5-HT agonistlerinin eş zamanlı kullanımı önerilmez' (WARN) aynı belgede iki güç; ağır olan yazıldı (K141-12). '5-HT agonistleri' ayrı sınıf WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ketokonazol ('farmakokinetiğini değiştirmemiştir'), lityum PK ('farmakokinetik etkileşime rastlanmamıştır'; PD dikkat cümlesi yazıldı), klozapin, teofilin, varfarin, imipramin, mefenitoin, spartein, amitriptilin, karbamazepin ('bir değişim gözlemlenmemiş veya klinik olarak önemli olmayan çok küçük değişiklikler'; risperidon bu cümlede de geçiyor ama CYP2D6 DOSE_LIMIT cümlesinden yazıldı), levomepromazin, digoksin (etkileşim gözlenmemiş), imipramin ayrıca (kendi seviyesi etkilenmemiş; TCA sınıfı CI), EKT (ilaç değil), St. John's Wort (bitkisel, K35), §4.4 diyabet 'İnsülin ve/veya oral hipoglisemik dozunun ayarlanması gerekebilir' (diyabet hasta koşuluna bağlı, K156-2), 'Geri dönüşümsüz/geri dönüşümlü bir MAOI' MAOI'nin niteliği (ayrı partner yazılmadı)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Aynı molekülün aktif enantiyomeri essitalopram ayrı etken olarak kodlu (rules/kub/on_dolum_k162/essitalopram_9ac99c61b38902fa.json); bu belge rasemik sitalopram."
+  }
+]

@@ -1,0 +1,169 @@
+{
+  "active_ingredient": "empagliflozin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 60,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 10
+    }
+  ],
+  "normal_max_mg_per_day": 25,
+  "indication": [
+    "Tip-2 diyabetes mellitus"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "empagliflozin"
+  ],
+  "interactions": [
+    {
+      "partner": "sülfonilüre",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.1"
+    },
+    {
+      "partner": "insülin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.2, s.1"
+    },
+    {
+      "partner": "insülin salgılatıcılar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tiyazid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "loop diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Renal fonksiyonlar üzerinde negatif etkisi olabilecek ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "UGT enzimlerinin bilinen indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "eGFR'si <60 mL/dk/1,73m2 olan hastalarda günlük empagliflozin dozu 10 mg'dır"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "eGFR'si <60 mL/dk/1,73m2 olan hastalarda günlük empagliflozin dozu 10 mg'dır"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Maksimum günlük doz 25 mg’dır"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "EPİCLO, erişkinlerde ve 10 yaş ve üzeri çocuklarda yeterli kontrol sağlanamayan Tip-2 diyabetes mellitus tedavisinde, diyet ve egzersizle birlikte;"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "Bir önlem olarak, gebelik döneminde EPİCLO kullanımından kaçınılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık (hipersensitivite) durumlarında kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Empagliflozin, bir sülfonilüre veya insülinle kombine şekilde kullanıldığında, hipoglisemi gelişebilir. Bu durumda sülfonilüre veya insülin dozunun düşürülmesi gerekebilir"
+    },
+    "interactions[1]": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Empagliflozin, bir sülfonilüre veya insülinle kombine şekilde kullanıldığında, hipoglisemi gelişebilir. Bu durumda sülfonilüre veya insülin dozunun düşürülmesi gerekebilir"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "İnsülin ve sülfonilüreler gibi insülin salgılatıcılar hipoglisemi riskini arttırabilir. Bu nedenle, hipoglisemi riskini azaltmak için, empagliflozin ile kombine olarak kullanıldığında insülin veya insülin salgılatıcıların daha düşük dozda kullanılması gerekebilir"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Diüretikler: Empagliflozin, tiyazid ve loop diüretiklerin diüretik etkisine ek etki yapabilir ve dehidratasyon ve hipotansiyon riskini arttırabilir"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Diüretikler: Empagliflozin, tiyazid ve loop diüretiklerin diüretik etkisine ek etki yapabilir ve dehidratasyon ve hipotansiyon riskini arttırabilir"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Diüretikler: Empagliflozin, tiyazid ve loop diüretiklerin diüretik etkisine ek etki yapabilir ve dehidratasyon ve hipotansiyon riskini arttırabilir"
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Renal fonksiyonların aşağıdaki şekilde değerlendirilmesi önerilir: - Empagliflozin tedavisine başlamadan önce ve tedavi sırasında periyodik olarak, yani en az yılda bir kez (Bkz. Bölüm 4.2, 4.8, 5.1 ve 5.2). - Renal fonksiyonlar üzerinde negatif etkisi olabilecek ilaçlarla eş zamanlı herhangi bir tedaviye başlamadan önce."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "UGT indüksiyonunun (örneğin rifampisin veya fenitoin ile indüksiyon) empagliflozin üzerindeki etkisi çalışılmamıştır. Etkililikte muhtemel bir azalma riski nedeniyle, UGT enzimlerinin bilinen indükleyicileriyle eş zamanlı uygulanması önerilmez."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "UGT indüksiyonunun (örneğin rifampisin veya fenitoin ile indüksiyon) empagliflozin üzerindeki etkisi çalışılmamıştır. Etkililikte muhtemel bir azalma riski nedeniyle, UGT enzimlerinin bilinen indükleyicileriyle eş zamanlı uygulanması önerilmez."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "UGT indüksiyonunun (örneğin rifampisin veya fenitoin ile indüksiyon) empagliflozin üzerindeki etkisi çalışılmamıştır. Etkililikte muhtemel bir azalma riski nedeniyle, UGT enzimlerinin bilinen indükleyicileriyle eş zamanlı uygulanması önerilmez."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Empagliflozin renal lityum atılımını artırabilir ve kan lityum seviyeleri düşebilir. Serum lityum konsantrasyonu, empagliflozin başlangıcından ve doz değişikliklerinden sonra daha sık izlenmelidir."
+    }
+  }
+}

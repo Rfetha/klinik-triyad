@@ -1,0 +1,129 @@
+{
+  "active_ingredient": "klindamisin",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 2700,
+  "indication": [
+    "duyarlı gram-pozitif organizmalar, stafilokoklar (penisilinaz üreten veya üretmeyen), streptokoklar (Streptococcus faecalis hariç) ve pnömokokların neden olduğu ciddi enfeksiyonlar",
+    "Bacteroides türleri, Fusobacterium türleri, Propionibacterium türleri, Peptostreptococcus türleri ve mikroaerofilik streptokoklar gibi duyarlı anaerobik patojenlerin neden olduğu ciddi enfeksiyonlar"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "klindamisin",
+    "linkomisin"
+  ],
+  "interactions": [
+    {
+      "partner": "nöromusküler blok yapan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "vitamin K antagonisti",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "asenokumarol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fluindion",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "CYP3A4 ve CYP3A5 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "güçlü CYP3A4 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.5, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Daha ciddi enfeksiyonlar: 2, 3 ya da 4 eşit doz halinde verilmek üzere günde 1,2-2,7 g"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Antibakteriyel. Duyarlı gram-pozitif organizmalar, stafilokoklar (penisilinaz üreten veya üretmeyen), streptokoklar (Streptococcus faecalis hariç) ve pnömokokların neden olduğu ciddi enfeksiyonlar. Bacteroides türleri, Fusobacterium türleri, Propionibacterium türleri, Peptostreptococcus türleri ve mikroaerofilik streptokoklar gibi duyarlı anaerobik patojenlerin neden olduğu ciddi enfeksiyonlarda da endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "Dolayısıyla, CLEOCİN FOSFAT gebelik durumunda sadece kesinlikle gerekli ise kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "CLEOCİN FOSFAT, klindamisin ya da linkomisine, formülasyondaki herhangi bir bileşene veya Bölüm 6.1’de listelenen yardımcı maddelerin herhangi birine duyarlı olduğu bilinenlerde kontrendikedir."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "CLEOCİN FOSFAT, klindamisin ya da linkomisine, formülasyondaki herhangi bir bileşene veya Bölüm 6.1’de listelenen yardımcı maddelerin herhangi birine duyarlı olduğu bilinenlerde kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Klindamisin, diğer nöromusküler blok yapan ilaçların etkisini güçlendirebilecek nöromusküler blok yapıcı etkiye sahiptir. Bu nedenle, bu tür ilaçları kullanan hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bir vitamin K antagonisti (örneğin varfarin, asenokumarol, fluindion) ile birlikte klindamisin tedavisi alan hastalarda koagülasyon test (PT/INR) değerlerinde artış ve/veya kanama artışı rapor edilmiştir. Bu yüzden, vitamin K antagonisti ile tedavi edilen hastalarda koagülasyon belirteçleri sık izlenmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bir vitamin K antagonisti (örneğin varfarin, asenokumarol, fluindion) ile birlikte klindamisin tedavisi alan hastalarda koagülasyon test (PT/INR) değerlerinde artış ve/veya kanama artışı rapor edilmiştir. Bu yüzden, vitamin K antagonisti ile tedavi edilen hastalarda koagülasyon belirteçleri sık izlenmelidir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bir vitamin K antagonisti (örneğin varfarin, asenokumarol, fluindion) ile birlikte klindamisin tedavisi alan hastalarda koagülasyon test (PT/INR) değerlerinde artış ve/veya kanama artışı rapor edilmiştir. Bu yüzden, vitamin K antagonisti ile tedavi edilen hastalarda koagülasyon belirteçleri sık izlenmelidir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bir vitamin K antagonisti (örneğin varfarin, asenokumarol, fluindion) ile birlikte klindamisin tedavisi alan hastalarda koagülasyon test (PT/INR) değerlerinde artış ve/veya kanama artışı rapor edilmiştir. Bu yüzden, vitamin K antagonisti ile tedavi edilen hastalarda koagülasyon belirteçleri sık izlenmelidir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Bu nedenle CYP3A4 ve CYP3A5 inhibitörleri klindamisin klerensini azaltabilir"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Rifampisin gibi güçlü CYP3A4 indükleyicilerinin varlığında etkinlik kaybını izleyiniz."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Rifampisin gibi güçlü CYP3A4 indükleyicilerinin varlığında etkinlik kaybını izleyiniz."
+    }
+  }
+}

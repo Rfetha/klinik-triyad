@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Kreatinin klerensinin 30 mL/dakikadan az ... günlük ... dozu %50 azaltılmalıdır': yüzde azaltım, günlük mg belgede yok → DOSE_LIMIT değil WARN (kub_extract §4 bands). §4.4 s.4 'Kreatinin klirensinin 10 ml/dak’ın altında ... günlük dozun azaltılması dikkate alınabilir' ve §5.2 s.9 'Klerensin 10 ml altına düştüğü ... doz ayarı gerekli olabilir' <10 eşiği <30 bandının içinde ve aynı eylem (WARN); ayrı bant yazılmadı. Diyaliz 'yarı dozunu almalıdır' [null,30) içinde."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 sözel 'Orta - ağır böbrek yetmezliğinde ... dozu yarıya düşürülebilir ya da dozlar arası süre ... 36 ila 48 saate çıkarılabilir': birleşik derece [null,60) (K143); ağır kısım sayısal <30 bandıyla dolu (sayısal öncelikli), orta [30,60) WARN (günlük mg yok). Ölçü sayısal bandın ölçüsü CrCl. §4.4 s.4 'böbrek yetmezliği olan hastalarda kullanılırken dikkatli olunmalıdır' derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık 'maksimum/aşmamalı' yok (K156-8). Endikasyona göre farklı: DÜ 40 mg, idame 20 mg, gastrik ülser 40 mg, GÖRH 2×20 ya da 2×40 mg (hesap), ZES 6 saatte bir 20 mg (hesap). §4.2 s.2 'famotidinin günlük 800 mg’dan yüksek dozlarının uzun süre kullanımına yönelik bilgi mevcut değildir' maksimum ifadesi değil; null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Gebelikte famotidin kullanımı önerilmez ... yalnızca açık şekilde gerektiği durumlarda reçete edilmelidir' → WARN."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 ilk cümle 'bileşimindeki maddelerden herhangi birine' kalıbı, etken adı yok; yazılmadı. Sınıf 'diğer H2 reseptör antagonistleri' yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 açılış 'Klinik önemi olan bir ilaç etkileşimi saptanmamıştır.' bölüm geneli; aşağıdaki somut emilim/PK cümleleri ve eylemli cümleler (kaçınılmalı, 2 saat önce) yazıldı (K140-6 WARN). UÇ olarak okuyucu-2.md'de. Yazılmadı (etkileşim yok/önemli etki yok): varfarin, teofilin, fenitoin, diazepam, propranolol, aminopirin, antipirin (CYP450), indosiyanin yeşili, fenprokumon, alkol. Vandetanib ve imatinib TKİ listesinden açıkça hariç ('vandetanib, imatinib dışında'), partner değil."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'Ketokonazol famotidinden 2 saat önce alınmalıdır' zaman aralığı yönergesi → WARN (K156-4)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "s.4 'ıtrakonazolun' yazımı hatalı (noktasız ı); belgede doğrusu 'itrakonazol' geçtiği için o yazıldı (K158). s.5 'itrakonazolün pik ve çukur plazma konsantrasyonlarında anlamlı azalma' aynı partner, WARN."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Antasitler, sukralfat: zaman aralığı yönergesi → WARN (K156-4). Kalsiyum karbonat: hemodiyaliz hastasıyla nitelenmiş §4.5 cümlesi, eylemsiz etkililik azalması → WARN (K140-6, K156-4)."
+  }
+]

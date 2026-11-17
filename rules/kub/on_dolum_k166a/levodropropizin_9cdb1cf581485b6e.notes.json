@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.2 sayısal eşik 'kreatinin klerensi <35 mL/dak' + 'dikkatli kullanılmalıdır' → CrCl [null,35) WARN. §4.2 s.2 aynı cümle sayısız ('Ciddi böbrek yetmezliği vakalarında'); sayısal bant esas (kub_extract §5 öncelik)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık maksimum yok; erişkin 'Günde 3 kez ... 10 mL (60 mg)' hesap gerektirir (K140-2), null. '7 günlük tedavi dönemini aşmamak' süre sınırıdır."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'gebelik ve emzirme dönemlerinde ... kontrendikedir' ve §4.6 s.3 'gebelerde ... kontrendikedir'; ikisi de CONTRAINDICATED."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 etken adı vermiyor, 'İlaca karşı ... aşırı duyarlılık' diyor; K140-1 ('etkin madde') benzeşimiyle belgenin etkeni yazıldı. UÇ olarak okuyucu-2.md'de."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: benzodiazepinler ('klinik çalışmalar süresince benzodiazepinler ile bir etkileşim gözlenmemişse de'; EEG paternini değiştirmemiş), hayvan verisiyle 'potansiyelize etmediği' MSS ilaçları (benzodiazepinler, alkol, fenitoin, imipramin), varfarin/oral antikoagülanlar ve insülin (etki yok), beta-2 agonistler, metilksantinler, kortikosteroidler, antibiyotikler, mukoregülatörler, antihistaminikler ('herhangi bir etkileşim göstermemiştir'). §4.8 s.4 oral hipoglisemik ilaçla hipoglisemik koma tek olgu bildirimi; §4.5 dışı, eylemsiz, yazılmadı. 'sedatif ilaç' (ilk geçiş, s.3) ile 'sedatif ilaçlarla' eş ad, tek partner (K156-6)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'ağır karaciğer yetmezliği olan kişilerde ... kontrendikedir' sözel; lab yazılmadı."
+  }
+]
