@@ -55,9 +55,14 @@ def build():
     root_of_doc = {
         d: r["root"] for r in primary_rows for d in (r["doc_id"], r["target_doc_id"])
     }
-    counts = {r["root"]: r["product_count"] for r in _load(KUB / "scope.json")["roots"]}
+    scope_roots = sorted(_load(KUB / "scope.json")["roots"], key=lambda r: r["rank"])
+    counts = {r["root"]: r["product_count"] for r in scope_roots}
+    frequent = [
+        r["root"]
+        for r in scope_roots
+        if r["in_frequent_list"] and not r["invalid_root"]
+    ]
     textless = {r["root"] for r in _load(KUB / "textless.json")["roots"]}
-    sample = _load(KUB / "frequency_sample.json")
     gold = {}  # etken kökü -> altın belge kimlikleri
     for key in _load(GOLD)["documents"]:
         slug, doc_id = key.rsplit("_", 1)
@@ -72,22 +77,19 @@ def build():
         if r not in seen:
             items.append(_item(r, "thesis_row", [primary[r]], counts, textless))
             seen.add(r)
-    ranked = sorted(sample, key=lambda s: -(counts.get(s["root"]) or 0))
-    for s in ranked:
+    for r in frequent:
         if len(items) >= TARGET:
             break
-        if s["root"] not in seen:
-            items.append(
-                _item(s["root"], "frequency", [primary[s["root"]]], counts, textless)
-            )
-            seen.add(s["root"])
+        if r not in seen and r in primary:
+            items.append(_item(r, "frequency", [primary[r]], counts, textless))
+            seen.add(r)
     meta = {
         "karar": "K153",
         "tarih": DATE,
         "kurallar": [
             "1 onaylı altın 25 belgenin etkenleri",
             "2 tez satırları ve HHR testlerinin gerektirdiği etkenler",
-            "3 kalan yer frequency_sample.json product_count azalan sırasıyla 50'ye",
+            "3 kalan yer scope.json in_frequent_list kökleri rank (product_count azalan) sırasıyla 50'ye",
         ],
     }
     return {"meta": meta, "items": items}
