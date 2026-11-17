@@ -240,3 +240,7 @@ Yeniden taranıp değişmeyenler:
   - Sefdinir "kıvrım diüretikleri": taşınan WARN eyleminin cümlesi (§4.4 "dikkatle takip edilmelidir") bu yazımı taşıyor.
   - Kolsisin "P-gp inhibitörleri" ve "güçlü CYP3A4 inhibitörleri": DOSE_LIMIT cümlesindeki tekil "bir P gp inhibitörü" ve "güçlü bir CYP3A4 inhibitörü" farklı ad değil, aynı adın çekimi.
 - **Satır sayısı.** K157 turunda değişen kayıt 9.
+
+## K158
+
+- Kolsisin interactions[11] adı "ketakonazol" → "ketokonazol" (belgede s.5'te doğru yazım geçiyor); hatalı biçim nota, alıntı aynen; validate çıkış 0. Diğer 10 belgede yazım hatalı adlar (rosuvastatin "fostamatnib", "febukstat"; aripiprazol "nevirafin"; parasetamol "diflünizal"; spironolakton "kolostiramin") belgede doğru yazımla geçmiyor, K158 gereği kalır.

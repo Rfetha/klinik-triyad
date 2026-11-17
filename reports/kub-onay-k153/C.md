@@ -220,3 +220,23 @@ Yazar K157 (1)-(3) ile K156-4 ve K156-6'nın sınırını çizdi. (3) seftriakso
 Taramada ayrıca görülen, K157 kapsamı dışında kalan madde (değiştirilmedi): diklofenak[11] diüretikler, deksketoprofen[15] lityum ve [25] zidovudin. Bu satırların alıntısı eylem cümlesi; partner adı önceki cümlede geçiyor. Birleşme olmadığı için K157-2'ye girmiyor.
 
 Son sayılar (K157 sonrası): diklofenak ve deksketoprofen mifepriston DÜZELT'ten ilk tur ONAY'ına döndü; ibuprofen üç ad düzeltmesi yeni DÜZELT. **ONAY 42 · DÜZELT 23 · UÇ 0** (65 satır).
+
+## K158 turu
+
+K158: belgede doğru yazımı geçen bir yazım hatası partner adı olmaz. Hatalı biçim nota yazılır, alıntı aynen kalır. Kılavuz §3: alıntı alanı tek başına desteklemeli; alıntı partner adını taşıyan cümleyle genişletilir, aynı sayfada kalmak şartıyla.
+
+| Belge | Alan | Değişiklik | Gerekçe |
+|---|---|---|---|
+| varfarin | partner "tradozon" | → "Trazodon" | K158: s.13'te "Trazodon" geçiyor; s.12 alıntısı aynen; hatalı biçim nota. K157 turundaki "değişmedi" satırının yerine geçer. |
+| varfarin | partner "profiltiourasil" | → "propiltiourasil" | K158: s.13'te "propiltiourasil" geçiyor; alıntı aynen; nota. |
+| varfarin | partner "sertraline" | → "sertralin" | K158 (bu turda verilen karar): "sertraline" s.11'de İngilizce biçim; Türkçe "sertralin" s.12'de geçiyor. Alıntı aynen; nota. "rifampin" geçerli eş ad, yazım hatası değil; değişmedi. |
+| klaritromisin | partner "sildenafıl" | → "sildenafil" | K158: OCR hatası; s.11'de "Sildenafil" geçiyor. Alıntı aynen; nota. |
+| diklofenak | interactions[11] diüretikler alıntısı | önüne "Diğer NSAİ ilaçlar gibi, diklofenakın diüretikler ve antihipertansif ajanlarla ..." cümlesi eklendi | §3: partner adı önceki cümlede; iki cümle de s.12'de, sayfa sınırı yok. |
+| deksketoprofen | interactions[15] lityum alıntısı | önüne "-Lityum (birçok NSAİİ’lerle tanımlanmıştır): ..." cümlesi eklendi | §3: iki cümle de s.10'da. |
+| deksketoprofen | interactions[25] zidovudin alıntısı | önüne "-Zidovudin: ..." cümlesi eklendi | §3: iki cümle de s.11'de. |
+
+Belgede doğru yazımı bulunmayan hatalı adlar değişmedi: varfarinde ifodfamid, voriostat, transtuzumab, levotroksin, lumirakaksib, proproksifen, benzotonyum, asetominofen; deksketoprofende silikatlar.
+
+Validate, çıkış 0: varfarin, klaritromisin, diklofenak ve deksketoprofen (her biri 1/1 şemadan geçti; alıntısı eksik veya yanlış alan yok; metinde bulunmayan alıntı yok).
+
+Son sayılar (K158 sonrası): 7 yeni DÜZELT. **ONAY 42 · DÜZELT 30 · UÇ 0** (72 satır).

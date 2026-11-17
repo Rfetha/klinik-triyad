@@ -221,3 +221,15 @@ K156-12 ile verilen tekil kararlar: verapamil antiadrenerjik WARN eklendi; tamsu
 | seftriakson · normal_max_mg_per_day | 4000 → 4000 | K157-3: zaten uygulanmıştı; Lyme 2 g notta. |
 
 Değişmeyen: kalan WARN'lar ve diğer CI'lar K157-1'e göre zaten doğru sınıfta. Metformin, kortikosteroid, DOAK gibi birleşme dışı partnerlerdeki çekim ve kısaltma farkları K157-2 kapsamında değil, dokunulmadı. UÇ sayısı 0.
+
+## Alıntı desteği (kılavuz §3) ve K158 turu
+
+| belge · madde | eski → yeni | gerekçe |
+|---|---|---|
+| metformin · iyotlu kontrast maddeler | alıntı yalnız eylem cümlesi → "İyotlu kontrast maddeler: Görüntüleme prosedürünün öncesinde ... yeniden başlanmalıdır" (s.5) | §3: alıntıda partner adı yoktu; aynı sayfadaki madde başlığıyla genişletildi. |
+| metformin · intrensek hiperglisemik aktiviteye sahip tıbbi ürünler | alıntı yalnız eylem cümlesi → başlık "İntrensek hiperglisemik aktiviteye sahip tıbbi ürünler [örn: ...]:"dan "... metformin dozu ayarlanmalıdır."a kadar (s.6) | §3: aynı sayfada ad + eylem tek alıntıda. |
+| metoprolol · Antiaritmikler sınıf I | alıntı "Bu kombinasyon ayrıca ... kullanılmamalıdır." → "Antiaritmikler sınıf I: Sınıf I antiaritmiklerin ... kullanılmamalıdır." (s.5) | §3: partner adını taşıyan madde başı eklendi (aynı sayfa). |
+
+Dokunulmayanlar (aynı adın çekim ya da kısaltma farkı): levofloksasin "kortikosteroidler" ("kortikosteroid kullanımından"), verapamil "kas gevşeticiler" ("kas gevşeticinin"), verapamil "direkt oral antikoagülanlar" ("DOAK"), ketiapin/metotreksat başlık-madde yazımları (alıntıda geçiyor).
+K158: 12 belgede doğru yazımı belgede geçen hatalı partner adı bulunmadı. Metformin "krizonitib" (doğrusu krizotinib) belgede doğru yazımıyla hiç geçmiyor, K158 gereği hatalı ad kaldı (9.10 eşleşmeyen partner ölçümünde görünür).
+Doğrulama: 12 belgede `validate --document <id> --packets rules/kub/on_dolum/_packets.json` çıkış 0.
