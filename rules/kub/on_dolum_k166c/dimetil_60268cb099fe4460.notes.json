@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'böbrek ve karaciğer yetmezliği olan hastalarda çalışılmamıştır ... hiçbir doz ayarlaması gerekmemektedir' derecesiz (bant yok); aynı paragrafta 'Şiddetli böbrek ... dikkatli olunmalıdır' -> [null,30) WARN (K143). §4.4 s.6 'şiddetli böbrek ... çalışılmamıştır. Dolayısıyla, bu hastalarda dikkatli kullanılmalıdır' aynı bant (K149-2). Bölümde ölçü adı yok -> GFR (K146 D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde iki kez 240 mg’lık önerilen idame doz'; 'maksimum' yok, günlük toplam hesap gerektirir (K140-2) -> null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 karaciğer enzimi (≥3 ULN) ve bilirubin (≥2 ULN) yalnız ilaç kaynaklı hasar tanımı, eylem yok; lenfosit eşikleri (<0.5 x 10^9/L kesilmeli, başlatılmamalı) Özarda kodu değil -> lab yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Canlı aşılar: '... ağır basmadıkça ... verilmemelidir' kaçışlı yasak -> WARN (K157-1). Ad eylem cümlesinden ('Canlı aşılar'); önceki cümledeki 'canlı atenüe aşılar' eş ad, nota (K156-6, K157-2). İnaktif aşılar 'düşünülebilir' izin, yazılmadı."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "§4.4 Fanconi sendromu 'Diğer fumarik asit esterleri ile kombinasyon halinde ...' eylemsiz; aynı sınıf §4.5 'fumarik asit türevleri' satırında."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "UÇ: asetilsalisilik asit 'dimetil fumaratın farmakokinetik profilini değiştirmemiştir' + 'potansiyel riskler ... eşzamanlı uygulama yapılmadan önce düşünülmelidir'. PK değişmedi ama açık 'düşünülmelidir' fiili var -> WARN. §4.4 s.6-7 '75 mg ... asetilsalisilik asit ile kısa süreli tedavi ... yararlı olabilir' izin."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: kısa süreli i.v. kortikosteroidler ('klinik açıdan anlamlı bir enfeksiyon artışı ile ilişkilendirilmemiştir'); interferon beta-1a ve glatiramer asetat (PK değişmedi); oral kontraseptifler, norgestimate, etinil estradiol (değişiklik yok); orta miktarda alkol (artış yok; yüksek miktar alkol satırı WARN). §4.4 natalizumab ve önceki immünomodülatör tedavi: önceki tedavi/hasta durumu (K141-10)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ÜN YENİLENME TARİHİ' boş."
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek ve karaciğer yetmezliğinde kullanımı ile ilgili yeterli güvenilirlik verisi bulunmamaktadır. Bu nedenle kullanılması önerilmemektedir.' derecesiz; bant yazılmadı (measure null). Bölümde sayısal eşik ya da derece yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'önerilen doz günde 800 mg (1 ampul)' tek değerli önerilen günlük doz (K140-2); 'maksimum' ifadesi yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 13,
+    "note": "§4.6 'Gebelikte kullanımı ile ilgili veri yoktur' hüküm yok → null."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Antikoagülanlar: §4.5 s.2 'Kumarin türevleri (...) gibi antikoagülanlar ... SELAMİDOL bu ilaçlarla eş zamanlı kullanılmamalıdır' koşulsuz → CONTRAINDICATED; sınıf ve örnekler (K140-3). §4.4 s.2 'antikoagülan ... dikkatli olunmalıdır' (WARN) eş ad, ağır eylem kaldı (K156-6). Metindeki 'antikaogülanların' yazım hatası partner adına geçmedi."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "Antikonvülzan: §4.5 'kaçınılmalıdır' → WARN; §4.4 'antikonvülzan ilaçların ... dikkatli' ve §4.5 'Antikonvülsanlar' eş ad (K156-6)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "§4.4 'bazı oral antidiyabetik ... ilaçların etkilerini güçlendirir ... dikkatli olunmalıdır' → WARN; ad belgedeki eksiltili biçimiyle 'oral antidiyabetik' (K142-16)."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "'Karaciğer bozukluğunda ya da karaciğere zararlı olduğu bilinen ilaçlarla birlikte kullanırken dikkatli olunmalıdır': ilaç kolu hasta koşuluna bağlı değil ('ya da') → WARN."
+  }
+]

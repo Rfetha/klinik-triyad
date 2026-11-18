@@ -1,0 +1,327 @@
+{
+  "active_ingredient": "heparin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Derin ven trombozu, pulmoner emboli ve arteriyel tromboembolik olayların profilaksisi",
+    "Derin ven trombozu, pulmoner emboli, stabil olmayan angina pektoris, akut miyokard enfarktüsü ve akut periferik arter oklüzyonunun tedavisi",
+    "Miyokard enfarktüsünü takiben mural trombozun profilaksisi",
+    "Ekstrakorporeal dolaşım ve hemodiyaliz"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "heparin"
+  ],
+  "interactions": [
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "Trombosit fonksiyonunu veya koagülasyon sistemini etkileyen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "Trombosit agregasyonunu etkileyen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "NSAID’ler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Ketorolak",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "trombosit inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Oral antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "epoprostenol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "klopidogrel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "tiklopidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "streptokinaz",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "dipridamol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "dekstran solüsyonları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "koagülasyonu etkileyebilen diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Sefalosporinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "sefaklor",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "sefiksim",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "seftriakson",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "ACE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "anjiyotensin II antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "aliskiren",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Nitratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "intravenöz gliseril trinitrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Trombolitik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.5, s.6",
+  "conflicts": [],
+  "field_sources": {
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "NEVPARİN aşağıdaki durumlarda kullanılmamalıdır: • Heparin’e veya ilacın içeriğindeki yardımcı maddelere karşı aşırı duyarlılığı olanlarda, • Prematüre bebekler veya yeni doğanlarda (benzil alkol içerdiği için), • Heparin intramüsküler enjeksiyonla veya majör travmalardan sonra uygulanmamalıdır. • Yüksek miktarda alkol tüketenler"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Trombosit fonksiyonunu veya koagülasyon sistemini etkileyen ilaçlar genel olarak heparin ile birlikte verilmemelidir (bkz. Bölüm 4.5)."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Trombosit agregasyonunu etkileyen ilaçlarla, örneğin Asetilsalisilik asit (analjezik ve antipiretik dozda), Asetilsalisilik asit (trombositleri inhibe eden dozda) ve diğer NSAID’ler ile dikkatli kullanılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Trombosit agregasyonunu etkileyen ilaçlarla, örneğin Asetilsalisilik asit (analjezik ve antipiretik dozda), Asetilsalisilik asit (trombositleri inhibe eden dozda) ve diğer NSAID’ler ile dikkatli kullanılmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Trombosit agregasyonunu etkileyen ilaçlarla, örneğin Asetilsalisilik asit (analjezik ve antipiretik dozda), Asetilsalisilik asit (trombositleri inhibe eden dozda) ve diğer NSAID’ler ile dikkatli kullanılmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Ketorolak ile kanama riski artar (düşük – doz heparinle birlikte bile kullanılmasından kaçınılmalıdır)."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antikoagülanlar, trombosit inhibitörleri ve benzerleri: Oral antikoagülanlar, epoprostenol, klopidogrel, tiklopidin, streptokinaz, dipridamol, dekstran solüsyonları ile veya koagülasyonu etkileyebilen diğer ilaçlarla kanama riski artar."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sefalosporinler: Heparin ile birlikte aynı zamanda kullanıldığında bazı sefalosporinler, örneğin sefaklor, sefiksim ve seftriakson koagülasyon prosesini etkilerler ve bu nedenle kanama riskini artırabilirler."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sefalosporinler: Heparin ile birlikte aynı zamanda kullanıldığında bazı sefalosporinler, örneğin sefaklor, sefiksim ve seftriakson koagülasyon prosesini etkilerler ve bu nedenle kanama riskini artırabilirler."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sefalosporinler: Heparin ile birlikte aynı zamanda kullanıldığında bazı sefalosporinler, örneğin sefaklor, sefiksim ve seftriakson koagülasyon prosesini etkilerler ve bu nedenle kanama riskini artırabilirler."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sefalosporinler: Heparin ile birlikte aynı zamanda kullanıldığında bazı sefalosporinler, örneğin sefaklor, sefiksim ve seftriakson koagülasyon prosesini etkilerler ve bu nedenle kanama riskini artırabilirler."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "ACE inhibitörleri, anjiyotensin II antagonistleri veya renin inhibitörü aliskiren: Birlikte kullanılmaları hiperkalemi riskini artırabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "ACE inhibitörleri, anjiyotensin II antagonistleri veya renin inhibitörü aliskiren: Birlikte kullanılmaları hiperkalemi riskini artırabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "ACE inhibitörleri, anjiyotensin II antagonistleri veya renin inhibitörü aliskiren: Birlikte kullanılmaları hiperkalemi riskini artırabilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Nitratlar: Eşzamanlı olarak heparinle, intravenöz gliseril trinitrat infüzyonu uygulandığında heparin aktivitesinin azaldığı rapor edilmiştir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Nitratlar: Eşzamanlı olarak heparinle, intravenöz gliseril trinitrat infüzyonu uygulandığında heparin aktivitesinin azaldığı rapor edilmiştir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Trombolitik ilaçlar: Hemorajik risk artabilir. Hasta düzenli olarak izlenmelidir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Probenesid: Heparinin antikoagülan etkisi artabilir."
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Dikkatli uygulanmalıdır. İlerlemiş renal ve hepatik hastalığı bulunan hastalarda, doz miktarında azaltma gerekebilir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Dikkatli uygulanmalıdır. İlerlemiş renal ve hepatik hastalığı bulunan hastalarda, doz miktarında azaltma gerekebilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Aşağıdaki durumlarda endikedir: • Derin ven trombozu, pulmoner emboli ve arteriyel tromboembolik olayların profilaksisi, • Derin ven trombozu, pulmoner emboli, stabil olmayan angina pektoris, akut miyokard enfarktüsü ve akut periferik arter oklüzyonunun tedavisi, • Miyokard enfarktüsünü takiben mural trombozun profilaksisi, • Ekstrakorporeal dolaşım ve hemodiyalizde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "İçeriğindeki benzil alkol plasentadan geçebildiği için, bu formülasyonun gebelik sırasında kullanımından kaçınılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Heparin’e veya ilacın içeriğindeki yardımcı maddelere karşı aşırı duyarlılığı olanlarda,"
+    }
+  }
+}

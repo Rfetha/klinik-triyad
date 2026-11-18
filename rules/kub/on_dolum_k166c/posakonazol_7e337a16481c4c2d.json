@@ -1,0 +1,594 @@
+{
+  "active_ingredient": "posakonazol",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 50,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 300,
+  "indication": [
+    "invazif asperjiloz",
+    "fusariozis",
+    "kromoblastomikoz",
+    "miçetoma",
+    "koksidioidomikoz",
+    "invazif mantar enfeksiyonlarının profilaksisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "posakonazol"
+  ],
+  "interactions": [
+    {
+      "partner": "ergot alkaloidleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "ergotamin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "dihidroergotamin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "terfenadin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "astemizol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sisaprid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "pimozid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "halofantrin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "kinidin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "CYP3A4 yoluyla metabolize olan HMG-CoA redüktaz inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "simvastatin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "lovastatin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "atorvastatin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "CYP3A4’nın substratı olan ve QTc aralığını uzattığı bilinen tıbbi ürünler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "venetoklaks",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "CYP3A4 substratları",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "CYP3A4 tarafından metabolize edilen benzodiazepinler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "midazolam",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "triazolam",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "alprazolam",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "vinka alkaloidleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "vinkristin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "vinblastin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Rifamisin içeren antibakteriyel ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "bazı antikonvülzanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "rifabutin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "indükleyici ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "inhibitör ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "flukloksasilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fosamprenavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "primidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "HIV proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "atazanavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "CYP3A4'ün sübstratları olan antiretroviral ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "CYP3A4 yoluyla metabolize olan kalsiyum kanal blokörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "verapamil",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "nifedipin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "nizoldipin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Sulfonilüre",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "glipizid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tretinoin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Orta veya ağır şiddetli böbrek yetmezlik hastalarında (kreatinin klirensi <50 mL/dak), intravenöz aracısı olan Betadex Sülfobutil Eter Sodyum’un (SBECD) birikmesi beklenir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "İlk gün yükleme dozu olarak günde iki defa 300 mg POSAGİL, bunu takiben günde bir defa 300 mg doz."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "POSAGİL infüzyonluk konsantre çözelti erişkinlerde aşağıda belirtilen mantar enfeksiyonlarının tedavisinde endikedir (bkz. Bölüm 4.2 ve 5.1): • İnvazif asperjiloz"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "POSAGİL gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Orta veya ağır şiddetli böbrek yetmezlik hastalarında (kreatinin klirensi <50 mL/dak), intravenöz aracısı olan Betadex Sülfobutil Eter Sodyum’un (SBECD) birikmesi beklenir. Bu hastalarda, yarar/risk değerlendirmesi POSAGİL infüzyonluk konsantre çözelti kullanımını desteklemediği sürece, oral POSAGİL formülasyonları kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Etkin maddeye, Bölüm 6.1’de belirtilen herhangi bir yardımcı maddeye karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Posakonazol ergot alkaloidlerinin (ergotamin ve dihidroergotamin) plazma konsantrasyonlarını artırabilir, bu da ergotizme yol açabilir. Ergot alkaloidlerinin posakonazol ile eş zamanlı olarak uygulanması kontrendikedir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Posakonazol ergot alkaloidlerinin (ergotamin ve dihidroergotamin) plazma konsantrasyonlarını artırabilir, bu da ergotizme yol açabilir. Ergot alkaloidlerinin posakonazol ile eş zamanlı olarak uygulanması kontrendikedir"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Posakonazol ergot alkaloidlerinin (ergotamin ve dihidroergotamin) plazma konsantrasyonlarını artırabilir, bu da ergotizme yol açabilir. Ergot alkaloidlerinin posakonazol ile eş zamanlı olarak uygulanması kontrendikedir"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "posakonazolün, terfenadin, astemizol, sisaprid, pimozid, halofantrin ve kinidin ile eş zamanlı olarak uygulanması kontrendikedir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "posakonazolün, terfenadin, astemizol, sisaprid, pimozid, halofantrin ve kinidin ile eş zamanlı olarak uygulanması kontrendikedir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "posakonazolün, terfenadin, astemizol, sisaprid, pimozid, halofantrin ve kinidin ile eş zamanlı olarak uygulanması kontrendikedir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "posakonazolün, terfenadin, astemizol, sisaprid, pimozid, halofantrin ve kinidin ile eş zamanlı olarak uygulanması kontrendikedir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "posakonazolün, terfenadin, astemizol, sisaprid, pimozid, halofantrin ve kinidin ile eş zamanlı olarak uygulanması kontrendikedir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "posakonazolün, terfenadin, astemizol, sisaprid, pimozid, halofantrin ve kinidin ile eş zamanlı olarak uygulanması kontrendikedir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "CYP3A4 yoluyla metabolize olan HMG-CoA redüktaz inhibitörleri (örneğin simvastatin, lovastatin ve atorvastatin)"
+    },
+    "interactions[10]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "HMG-CoA redüktaz inhibitörleri olan simvastatin, lovastatin ve atorvastatin ile birlikte eş zamanlı uygulama (bkz. Bölüm 4.5)"
+    },
+    "interactions[11]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "HMG-CoA redüktaz inhibitörleri olan simvastatin, lovastatin ve atorvastatin ile birlikte eş zamanlı uygulama (bkz. Bölüm 4.5)"
+    },
+    "interactions[12]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "HMG-CoA redüktaz inhibitörleri olan simvastatin, lovastatin ve atorvastatin ile birlikte eş zamanlı uygulama (bkz. Bölüm 4.5)"
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "POSAGİL CYP3A4’nın substratı olan ve QTc aralığını uzattığı bilinen tıbbi ürünlerle birlikte uygulanmamalıdır"
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Posakonazol dahil olmak üzere güçlü CYP3A inhibitörlerinin CYP3A4 substratı venetoklaks ile birlikte uygulanması, tümör lizis sendromu (TLS) ve nötropeni riski dahil venetoklaks toksisitelerini artırabilir"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Posakonazol, intravenöz yoldan CYP3A4 substratlarıyla eş zamanlı olarak dikkatle verilmelidir; CYP3A4 substratının dozunun azaltılması gerekebilir."
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Sedasyon süresinin uzaması ve olası respiratuvar depresyon riski nedeniyle, posakonazolün CYP3A4 tarafından metabolize edilen herhangi bir benzodiazepinle (örn. midazolam, triazolam, alprazolam) birlikte kullanılması, eğer sadece net olarak gerekliyse düşünülmelidir. CYP3A4 tarafından metabolize edilen benzodiazepinlerin dozunun ayarlanması düşünülmelidir"
+    },
+    "interactions[17]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Sedasyon süresinin uzaması ve olası respiratuvar depresyon riski nedeniyle, posakonazolün CYP3A4 tarafından metabolize edilen herhangi bir benzodiazepinle (örn. midazolam, triazolam, alprazolam) birlikte kullanılması, eğer sadece net olarak gerekliyse düşünülmelidir. CYP3A4 tarafından metabolize edilen benzodiazepinlerin dozunun ayarlanması düşünülmelidir"
+    },
+    "interactions[18]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Sedasyon süresinin uzaması ve olası respiratuvar depresyon riski nedeniyle, posakonazolün CYP3A4 tarafından metabolize edilen herhangi bir benzodiazepinle (örn. midazolam, triazolam, alprazolam) birlikte kullanılması, eğer sadece net olarak gerekliyse düşünülmelidir. CYP3A4 tarafından metabolize edilen benzodiazepinlerin dozunun ayarlanması düşünülmelidir"
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Sedasyon süresinin uzaması ve olası respiratuvar depresyon riski nedeniyle, posakonazolün CYP3A4 tarafından metabolize edilen herhangi bir benzodiazepinle (örn. midazolam, triazolam, alprazolam) birlikte kullanılması, eğer sadece net olarak gerekliyse düşünülmelidir. CYP3A4 tarafından metabolize edilen benzodiazepinlerin dozunun ayarlanması düşünülmelidir"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vinka alkaloidlerinin çoğu (örn. Vinkristin ve vinblastin) CYP3A4 substratlarıdır. Posakonazol de dahil olmak üzere, azol antifungallerinin vinkristine eş zamanlı uygulanması, ciddi advers etkilere neden olmuştur (bkz. Bölüm 4.4). Posakonazol, vinka alkaloidlerinin plazma konsantrasyonlarını arttırarak nörotoksisite ve diğer ciddi advers reaksiyonlara neden olabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vinka alkaloidlerinin çoğu (örn. Vinkristin ve vinblastin) CYP3A4 substratlarıdır. Posakonazol de dahil olmak üzere, azol antifungallerinin vinkristine eş zamanlı uygulanması, ciddi advers etkilere neden olmuştur (bkz. Bölüm 4.4). Posakonazol, vinka alkaloidlerinin plazma konsantrasyonlarını arttırarak nörotoksisite ve diğer ciddi advers reaksiyonlara neden olabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Vinka alkaloidlerinin çoğu (örn. Vinkristin ve vinblastin) CYP3A4 substratlarıdır. Posakonazol de dahil olmak üzere, azol antifungallerinin vinkristine eş zamanlı uygulanması, ciddi advers etkilere neden olmuştur (bkz. Bölüm 4.4). Posakonazol, vinka alkaloidlerinin plazma konsantrasyonlarını arttırarak nörotoksisite ve diğer ciddi advers reaksiyonlara neden olabilir."
+    },
+    "interactions[23]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Rifamisin içeren antibakteriyel ilaçlar (rifampisin, rifabutin), flukloksasilin, bazı antikonvülzanlar (fenitoin, karbamazepin, fenobarbital, primidon) ve efavirenz Bu ilaçlarla birlikte kombine kullanımda posakonazol konsantrasyonları anlamlı ölçüde azalabilir; bu nedenle, hastaya olan fayda riskten daha ağır basmadıkça bu ilaçların posakonazol ile"
+    },
+    "interactions[24]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Rifamisin içeren antibakteriyel ilaçlar (rifampisin, rifabutin), flukloksasilin, bazı antikonvülzanlar (fenitoin, karbamazepin, fenobarbital, primidon) ve efavirenz Bu ilaçlarla birlikte kombine kullanımda posakonazol konsantrasyonları anlamlı ölçüde azalabilir; bu nedenle, hastaya olan fayda riskten daha ağır basmadıkça bu ilaçların posakonazol ile"
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Hastaya sağlayacağı fayda riskten daha ağır basmadıkça posakonazolü rifabutin ve benzer indükleyici ajanlar (örn. rifampisin) ile birlikte kullanmaktan kaçınılmalıdır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Hastaya sağlayacağı fayda riskten daha ağır basmadıkça posakonazolü rifabutin ve benzer indükleyici ajanlar (örn. rifampisin) ile birlikte kullanmaktan kaçınılmalıdır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Bu nedenle, inhibitör ajanlar (örn. verapamil, siklosporin, kinidin, klaritromisin, eritromisin vs.) veya indükleyici ajanlar (örn. rifampisin, rifabutin, bazı antikonvülsanlar vb.) sırasıyla posakonazolün plazma konsantrasyonlarını artırabilir veya azaltabilirler."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Bu nedenle, inhibitör ajanlar (örn. verapamil, siklosporin, kinidin, klaritromisin, eritromisin vs.) veya indükleyici ajanlar (örn. rifampisin, rifabutin, bazı antikonvülsanlar vb.) sırasıyla posakonazolün plazma konsantrasyonlarını artırabilir veya azaltabilirler."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Bu nedenle, inhibitör ajanlar (örn. verapamil, siklosporin, kinidin, klaritromisin, eritromisin vs.) veya indükleyici ajanlar (örn. rifampisin, rifabutin, bazı antikonvülsanlar vb.) sırasıyla posakonazolün plazma konsantrasyonlarını artırabilir veya azaltabilirler."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Bu nedenle, inhibitör ajanlar (örn. verapamil, siklosporin, kinidin, klaritromisin, eritromisin vs.) veya indükleyici ajanlar (örn. rifampisin, rifabutin, bazı antikonvülsanlar vb.) sırasıyla posakonazolün plazma konsantrasyonlarını artırabilir veya azaltabilirler."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Posakonazol ve flukloksasilin'in eş zamanlı kullanımı, hastaya sağlayacağı faydanın riskten daha fazla olmadığı sürece önlenmelidir"
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hastaya sağlayacağı fayda riskten daha ağır basmadıkça, posakonazolü efavirenz ile birlikte kullanmaktan kaçınılmalıdır."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Fosamprenavir ile posakonazolün birlikte kullanılması, posakonazol plazma konsantrasyonlarında azalmaya yol açabilir. Eş zamanlı uygulama gerekirse, tedavi sırasında gelişen fungal enfeksiyonların doz açısından yakından izlenmesi önerilmektedir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hastaya sağlayacağı fayda riskten daha ağır basmadıkça, posakonazol fenitoin ve benzer indükleyici ilaçlar (örn. karbamazepin, fenobarbital, primidon) ile birlikte kullanmaktan kaçınılmalıdır."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hastaya sağlayacağı fayda riskten daha ağır basmadıkça, posakonazol fenitoin ve benzer indükleyici ilaçlar (örn. karbamazepin, fenobarbital, primidon) ile birlikte kullanmaktan kaçınılmalıdır."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hastaya sağlayacağı fayda riskten daha ağır basmadıkça, posakonazol fenitoin ve benzer indükleyici ilaçlar (örn. karbamazepin, fenobarbital, primidon) ile birlikte kullanmaktan kaçınılmalıdır."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Hastaya sağlayacağı fayda riskten daha ağır basmadıkça, posakonazol fenitoin ve benzer indükleyici ilaçlar (örn. karbamazepin, fenobarbital, primidon) ile birlikte kullanmaktan kaçınılmalıdır."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Posakonazolün sirolimus ile birlikte uygulanması önerilmemektedir ve mümkün olduğunca bundan kaçınılmalıdır. Eğer mümkün değilse, sirulimus dozunun, posakonazol tedavisine başlandığında büyük ölçüde azaltılması ve tam kan örneğindeki doz-öncesi sirolimus konsantrasyonlarının çok sık izlenmesi önerilir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Halihazırda siklosporin almakta olan hastalarda posakonazol ile tedaviye başlarken, siklosporinin dozu (örneğin hastanın kullanmakta olduğu dozun 3/4’ü kadar) azaltılmalıdır."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Halihazırda takrolimus almakta olan hastalarda posakonazol ile tedaviye başlarken, takrolimus dozu azaltılmalıdır (örneğin hastanın kullanmakta olduğu dozun yaklaşık üçte birine kadar)."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "HIV proteaz inhibitörleri CYP3A4’ün substratları olduğu için, posakonazolün bu antiretroviral ajanların plazma seviyelerini artırması beklenmektedir."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Sağlıklı deneklere 7 gün boyunca günde iki defa 400 mg posakonazol oral süspansiyonun, günde bir defa 300 mg atazanavirle eş zamanlı olarak verilmesini takiben atazanavirin Cmaks ve EAA değerleri, sırasıyla ortalama 2,6 kat ve 3,7 kat (1,2-26 kat arasında) artmıştır."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Hastalar posakonazol ve CYP3A4'ün sübstratları olan antiretroviral ajanların eş zamanlı olarak uygulanması sırasında oluşabilecek herhangi bir toksisite ve istenmeyen olaylar yönünden sık aralıklarla dikkatle izlenmelidir."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "CYP3A4 yoluyla metabolize olan kalsiyum kanal blokörleri (örneğin diltiazem, verapamil, nifedipin, nizoldipin) Posakonazol ile birlikte eş zamanlı kullanımı sırasında kalsiyum kanal blokörlerine bağlı toksisite ve istenmeyen etkilerin sık aralıklarla izlenmesi önerilmektedir. Kalsiyum kanal blokörleri için doz ayarlaması gerekebilir."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "CYP3A4 yoluyla metabolize olan kalsiyum kanal blokörleri (örneğin diltiazem, verapamil, nifedipin, nizoldipin) Posakonazol ile birlikte eş zamanlı kullanımı sırasında kalsiyum kanal blokörlerine bağlı toksisite ve istenmeyen etkilerin sık aralıklarla izlenmesi önerilmektedir. Kalsiyum kanal blokörleri için doz ayarlaması gerekebilir."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "CYP3A4 yoluyla metabolize olan kalsiyum kanal blokörleri (örneğin diltiazem, verapamil, nifedipin, nizoldipin) Posakonazol ile birlikte eş zamanlı kullanımı sırasında kalsiyum kanal blokörlerine bağlı toksisite ve istenmeyen etkilerin sık aralıklarla izlenmesi önerilmektedir. Kalsiyum kanal blokörleri için doz ayarlaması gerekebilir."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "CYP3A4 yoluyla metabolize olan kalsiyum kanal blokörleri (örneğin diltiazem, verapamil, nifedipin, nizoldipin) Posakonazol ile birlikte eş zamanlı kullanımı sırasında kalsiyum kanal blokörlerine bağlı toksisite ve istenmeyen etkilerin sık aralıklarla izlenmesi önerilmektedir. Kalsiyum kanal blokörleri için doz ayarlaması gerekebilir."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "CYP3A4 yoluyla metabolize olan kalsiyum kanal blokörleri (örneğin diltiazem, verapamil, nifedipin, nizoldipin) Posakonazol ile birlikte eş zamanlı kullanımı sırasında kalsiyum kanal blokörlerine bağlı toksisite ve istenmeyen etkilerin sık aralıklarla izlenmesi önerilmektedir. Kalsiyum kanal blokörleri için doz ayarlaması gerekebilir."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Bu nedenle, posakonazol digoksinin plazma konsantrasyonunu artırabilir ve"
+    },
+    "interactions[50]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sulfonilüre Posakonazol ile glipizid eş zamanlı olarak verildiği zaman, bazı sağlıklı gönüllülerde glukoz konsantrasyonları düşmüştür. Diyabetik hastalarda glukoz konsantrasyonlarının izlenmesi önerilmektedir."
+    },
+    "interactions[51]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sulfonilüre Posakonazol ile glipizid eş zamanlı olarak verildiği zaman, bazı sağlıklı gönüllülerde glukoz konsantrasyonları düşmüştür. Diyabetik hastalarda glukoz konsantrasyonlarının izlenmesi önerilmektedir."
+    },
+    "interactions[52]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Posakonazol ile tedavi sırasında ve tedaviyi takip eden günlerde serum kalsiyum seviyeleri izlenmeli ve gerekirse tretinoinin uygun doz ayarlamaları düşünülmelidir."
+    }
+  }
+}

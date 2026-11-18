@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Böbrek yetmezliği §4.2 s.2 'özel dikkat gerekmekte ve hastanın sık bir şekilde kontrol edilmesi önerilmektedir', §4.4 s.5 'Özel dikkat ve sık izlem gereklidir': derecesiz ve sayısız, bant yazılmadı; measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Belgede 'maksimum/aşmamalı' yok (K156-8). §4.2 s.2 endikasyona göre farklı aralıklar: kısa süreli 'İlk birkaç gün günde 2-3 mg', romatoid artrit 'Günde 500 mcg (0.5 mg) ila 2 mg', diğer durumlar 'günde 1.5 ila 5 mg'; 'Miks bağ dokusu hastalıkları ve ülseratif kolit için daha yüksek dozlar gerekebilir'. Tek değerli genel doz yok (P18 kural 9): null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.7 'kesinlikle gerekli olmadıkça gebelere verilmemelidir' -> WARN (K131 koşullu gebelik ifadesi). 'sadece ilacın anneye faydası çocuk üzerindeki risklerine ağır basarsa reçetelenmelidir' de WARN."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin madde ...' -> etken adı (K140-1)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab eşiği yok. §4.3 'Sistemik enfeksiyonlarda spesifik antienfektif tedavi uygulanmadığı sürece kontrendikedir' hasta durumu; alan karşılığı yok."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "§4.1 'Temel endikasyonlardan bazıları şunlardır' listesi; 'Transplantasyonda immünosüpresyon' s.2'de (alıntı tek sayfaya sığdırıldı, s.1 kısmı alındı)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'canlı aşılar' §4.4 s.3 'İmmün duyarlılığı zayıf olan kişilere canlı aşılar verilmemelidir': hasta koşuluyla nitelenmiş yasak -> WARN (K156-4); 'diğer aşılar' eylemsiz etki -> WARN (K140-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'steroid olmayan antienflamatuvar ilaçlar' (ilk geçen, s.6) = 'NSAİİ’ler' ('NSAİİ’ler ile steroidler birlikte kullanıldığında gastrointestinal kanama insidansı artabilir', WARN); 'karbenoksolon' = 'karbeoksolon' (yazım hatası, K158; doğrusu aynı sayfada geçiyor); 'ketiapin' = 'ketiyapin' (K158; aynı cümlede 'ketiapinin' doğru yazımı); 'tretinoin' = 'tretionin'."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "'ketiapin': 'bu ilacın dozunun artırılması gerekebilir' doz artışı fiili -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'CYP3A inhibitörleri' / 'Kobisistat içeren ilaçlar': 'fayda sağlayacağı beklenmedikçe bu kombinasyondan kaçınılmalı' -> WARN (K133, K157-1 kaçış)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'kolesistografik röntgen cihazları' belgenin ifadesiyle (muhtemelen kolesistografik kontrast madde çevirisi); K142-16 gereği aynen yazıldı. 'Hipoglisemik ajanlar ... kortikosteoridleri antagonize eder' cümlesi belgede olduğu gibi okundu; tüm üyeler WARN."
+  }
+]

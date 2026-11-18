@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.3 ve §4.4 s.11 böbrek yetmezliğinde 'genellikle doz ayarlaması gerektirmez' ve propilen glikol eşiğinde 'tıbbi izleme'; sayısal eşik ve derece yok, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar endikasyona göre ve IV/IM tek doz; günlük maksimum yalnız mg/kg ('24 saat boyunca maksimum doz ... kilogram başına 3 mg', tetanozda 'önerilen maksimum 10 mg / kg vücut ağırlığı / 24 saat'). mg/gün değer yok, null (K140-2, P18 kural 8-9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 s.6 'Hamilelik (zorlayıcı nedenler olmadıkça' koşullu ve §4.6 s.17 'zorunlu bir neden olmadıkça ... kullanılmamalıdır' koşullu -> WARN. §4.3 aynı listede 'Hamilelik planlıyorsanız' koşulsuz kontrendikasyon maddesi var; gebelik planı gebelik hükmü sayılmadı (UÇ, okuyucu-1.md). §4.6 'çocuk doğurma potansiyeli bulunan kadınlarda kullanımı önerilmez'; ilk trimester malformasyon riski."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Benzodiazepinlere' sınıf adı yazıldı; etkin madde adı ayrıca geçmiyor."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Alkol: §4.5 'Birlikte kullanılması önerilmeyenler' başlığı altında maddenin kendi koşulsuz fiili 'kullanılmamalıdır' -> CONTRAINDICATED (K155-2, K156-1). §4.4 s.8 'alkol ve / veya MSS ... depresanları ile birlikte kullanılmasından kaçınılmalıdır' (WARN) nota."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 12,
+    "note": "Opioidler: §4.5 'Eşzamanlı kullanımın dozu ve süresi sınırlı olmalıdır' -> DOSE_LIMIT (midazolam onaylı emsali). §4.4 s.8 'alternatif tedavi seçenekleri mümkün olmayan hastalara ayrılmalıdır ... en düşük etkili doz' nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Disülfiram: §4.4 s.10 'Diazepam, etil alkol içeriğinden dolayı disülfiram ile birlikte kullanılmamalıdır' 'Alkol ve madde bağımlılığı öyküsü olan hastalar ve disülfiram kullanan hastalar' hasta grubu alt başlığında; K156-2 lafzı gereği çift sayılmadı, §4.5 WARN (sedatif etki listesi, s.16 'Sedasyon gibi MSS inhibisyonu riski artar') yazıldı. UÇ (okuyucu-1.md)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 'Dikkatli olunması gereken durumlar' başlığı (WARN) belge sonuna kadar sürer; 'Farmakodinamik/Farmakokinetik etkileşimler' eylemsiz alt başlıklar kapsamı bitirmez (K164). Fiilsiz maddeler WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'Narkotik analjezikler' (s.13 alt başlık) = narkotik analjezikler; 'bazı antiepileptikler' (s.14) = antiepileptik ilaçlar; 'Alfa-blokerler' (s.13 'artmış yatıştırıcı etki') = alfa blokerler; 'Antipsikotik' alt başlığı = antipsikotikler; 'kombine oral kontraseptifler' (s.14 ara kanama) = Oral kontraseptifler; 'Sisaprid' (s.16 'yatıştırıcı etkilerini geçici olarak arttırır'), 'Disülfiram' (s.16), 'Levodopa' (s.16) ve 'lzoniazid' (s.16) ayrı paragrafları WARN tekrarı; 'Itrakonazol' (s.16) paragrafı 'klinik olarak anlamlı bir etkileşim yoktur' diyor ama itrakonazol s.12 ve Azoller (s.15 'Diazepam dozu azaltılmalı veya birlikte kullanımdan kaçınılmalıdır') DOSE_LIMIT ile kaldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazım (K158): 'ltrakonazol' (s.12) ve 'lzoniazid' (s.16) OCR hatası; belgede doğru yazım 'itrakonazol' ve 'izoniazid' geçtiği için bunlar yazıldı. 'saguinavir' doğrusu belgede yok, aynen kaldı. Simetidin satırının DOSE_LIMIT kaynağı s.15 'Diazepam dozunun azaltılması gerekebilir' (alıntı simetidin adını taşıyan paragraf başı); omeprazol alıntısı s.15 'Diazepamın etkisi arttığından diazepam dozunun azaltılması gerekebilir' Omeprazol paragrafının son cümlesi."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Azoller ve ketokonazol/flukonazol/vorikonazol: s.12 'Benzodiazepinin dozunun azaltılması gerekebilir' ve s.15 'Diazepam dozu azaltılmalı' -> DOSE_LIMIT (K155-1). 'CYP3A4’ün güçlü inhibitörleri' bu adların yüklemi, ayrı sınıf satırı yazılmadı. 'Diazepam’in sedatif etkisini artıran diğer ilaçlar' başlığı ayrı grup satırı yazılmadı; üyeleri yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: Greyfurt suyu ve hypericum perforatum (gıda/bitkisel, K35); 'diyet alımı/diyet etanol alımı' (gıda); §4.4 yenidoğan/çocuk propilen glikol eşikleri (hasta grubu); §4.2 'diğer ilaçlarla veya I.V. sıvılarıyla karıştırılmamalı' (§4.2 satır üretmez, K168). 'Etil alkol, propilen glikol veya etanol (etil alkol) içeren ilaçlarla' (s.7) cümlesi küçük çocuklara özgü; aynı içerik diğer iki excipient grup satırında."
+  }
+]

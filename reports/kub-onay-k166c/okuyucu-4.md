@@ -1,0 +1,27 @@
+# K166 c partisi · okuyucu 4 · UÇ listesi
+
+Dilim: paket dizini 26-33 (8 belge): dekspantenol, dimetil fumarat, feniramin, fenofibrat, haloperidol, iloprost, ketokonazol, palbosiklib. Sekiz belgenin sekizi de validate'ten geçti (çıkış 0). MÜKERRER yok: sekiz etkenin hiçbiri `rules/kub/onayli/` içinde yok.
+
+Biçim: belge · alan · seçenek a / b (yazılan seçenek [*] ile işaretli) · alıntı · neden çözülmüyor.
+
+1. **dekspantenol_2becdbed3baad9ce** · `interactions[3]-[5]` (antibiyotikler, narkotikler, barbitüratlar) · a [*] WARN / b yazılmaz · "REXTENOL, nedeni bilinmemekle beraber nadir de olsa yalnız başına veya antibiyotikler, narkotikler ve barbitüratlarla birlikte alındığı zaman alerjik reaksiyonlar gösterebilir." (§4.5 s.3) · K156-5, PK'sı değişmeyen advers olay artışını WARN yapar. Ancak cümle olayı "yalnız başına" da veriyor, yani artış bildirmiyor.
+
+2. **dekspantenol_2becdbed3baad9ce** · `interactions` (streptomisin, salisilatlar) · a [*] yazılmaz / b WARN · "REXTENOL streptomisin ve salisilatların yan etkilerini azaltmaktadır." (§4.5 s.3) · Etki yararlı yönde ve cümlede eylem fiili yok. Kılavuz yalnız artış/PK değişikliği için WARN veriyor; yararlı yöndeki etki için kural yok.
+
+3. **dekspantenol_2becdbed3baad9ce** · `interactions` ("enfeksiyon tedavisi") · a [*] yazılmaz / b WARN · "Hasta eğer enfeksiyon tedavisi alıyorsa dikkatli kullanılmalıdır." (§4.4 s.3) · Cümle fiil taşıyor ve başka bir hasta koşuluna bağlı değil (K156-2 bunu dışlamıyor). Ama partner ilaç ya da sınıf adı değil, bir tedavi türü.
+
+4. **dimetil_60268cb099fe4460** · `interactions[4]` (asetilsalisilik asit) · a [*] WARN / b yazılmaz · "Asetilsalisilik asit tedavisi ile ilişkili potansiyel riskler, RRMS hastalarında dimetil fumarat ile eşzamanlı uygulama yapılmadan önce düşünülmelidir." (§4.5 s.10) · Aynı pasaj "farmakokinetik profilini değiştirmemiştir" diyor ve §4.4 kısa süreli kullanımı yararlı sayıyor. Öte yandan "düşünülmelidir" açık bir eylem fiili. K142-14 ve K156-5 bu birleşimi kapsamıyor.
+
+5. **fenofibrat_1da3c76bab9a7d73** · `bands` · a [*] dereceli bantlar: [null,30) CI, [30,60) WARN, [60,90) WARN / b bütün böbrek yetmezliği CI · "Böbrek yetmezliği olan hastalarda dozun kreatinin klerensine göre azaltılması gerekebilir. Bu nedenle LİPHONİS’i böbrek yetmezliği olan hastalarda kullanılmamalıdır." (§4.2 s.1) · §4.2 derecesiz ve koşulsuz yasak koyuyor; derecesiz ifade bant olmaz (§5). §4.4 ise hafif-orta için "dikkatli" ve "30-59 doz ayarlanmalıdır" diyor. Bölümler belge içinde çelişiyor.
+
+6. **fenofibrat_1da3c76bab9a7d73** · `hypersensitivity` · a [*] yazılmaz / b "fibratlar", "ketoprofen" · "Fibratlar veya ketoprofen ile tedavi sırasında fototoksik reaksiyon veya bilinen fotosensitivite," (§4.3 s.2) · Bu ilaca bağlı fotosensitivite öyküsü kontrendikasyonu. Ancak "aşırı duyarlılık" ifadesi geçmiyor, kılavuz yalnız aşırı duyarlılık maddelerini alıyor.
+
+7. **haloperidol_cbb822e52aab5f6e** · `interactions[1]-[35]` (QT örnek listesi: Sınıf 1A/III antiaritmikler, kinidin ... metadon) · a [*] WARN / b CONTRAINDICATED · "Bu sebeple bu ürünlerle kullanımı önerilmez (bkz. Bölüm 4.3. Kontrendikasyonlar)." ardından "Sınıf 1A antiaritmikler (kinidin, dizopramid gibi) ... örnek olarak verilebilir." (§4.5 s.9) · K156-7'ye göre fiilsiz liste hemen önceki cümlenin eylemini (WARN) alır. K168'e göre ise sınıf üyesi sınıfın eylemini alır; sınıf "QT aralığını uzatan tıbbi ürünler" §4.3'te CI.
+
+8. **iloprost_d4f50a192bb6f4d7** · `bands` · a [*] yazılmaz / b [null,30) WARN · "Karaciğer siroz olan hastalarda ve diyaliz gerektiren böbrek yetmezliği bulunan hastalarda iloprost eliminasyonunun azaldığı akılda tutulmalıdır. Bu hastalarda doz azaltılması gerekmektedir (ör: önerilen dozun yarısı)." (§4.2 s.4) · Tek koşul diyaliz; sayı, sözel derece ve mg/gün yok. §5'e göre diyaliz "[null,30) içinde kalır; ayrı koşulsa not". Bunun bant mı yoksa not mu olacağı açık değil.
+
+9. **iloprost_d4f50a192bb6f4d7** · `interactions[4]-[12]` (antikoagülanlar, heparin, kumarin tipi antikoagülanlar, trombosit agregasyon inhibitörleri, ASA, NSAİİ, fosfodiesteraz inhibitörleri, nitro vazodilatörler, molsidomin) · a [*] WARN / b CONTRAINDICATED · "... birlikte kullanımı kanama riskini artırabilir. Bu durumlarda, iloprost uygulaması durdurulmalıdır." (§4.5 s.5) · "Bu durumlarda" kanama olduğunda mı (koşullu, WARN) yoksa birlikte kullanım olduğunda mı (koşulsuz, CI) demek, belirsiz.
+
+10. **palbosiklib_4e061f88d5a3abe6** · `bands` (CrCl) · a [*] [null,60) WARN + [60,90) NO_ISSUE / b [null,15) WARN + [15,90) NO_ISSUE · "Hafif, orta veya ciddi böbrek yetmezliği olan hastalar (CrCl ≥15 mL/dak) için PALBOPOL doz ayarlaması gerekli değildir." (§4.2 s.4) ve "PALBOPOL orta şiddette veya ciddi böbrek yetmezliği olan hastalarda toksisite belirtilerini yakından takip ederek dikkatli kullanılmalıdır" (§4.4 s.6) · İki kural çakışıyor. K143'e göre sayısal bant önce gelir, bu b'yi verir. K37 ağır eylem kuralı ve K164 rivastigmin emsali ("ayar gerekmez" + "yakından takip" → WARN) ise a'yı verir.
+
+11. **palbosiklib_4e061f88d5a3abe6** · `interactions[0]-[12]` (güçlü CYP3A inhibitörleri ve üyeleri) · a [*] CONTRAINDICATED / b DOSE_LIMIT · "... güçlü CYP3A inhibitörleri (...) ile birlikte kullanılmamalıdır" (§4.5 s.7) ve "Eğer hasta güçlü bir CYP3A inhibitörü ile tedavi almak zorunda ise PALBOPOL dozu günde 75 mg’a düşürülmelidir." (§4.4 s.6) · §4.5'teki cümle tek başına koşulsuz. §4.4 aynı çift için kaçış ve 75 mg doz veriyor (K157-1: kaçış varsa WARN). Ağır eylem kuralıyla (K141-12) CI yazıldı ve çelişki `conflicts`'a kondu.

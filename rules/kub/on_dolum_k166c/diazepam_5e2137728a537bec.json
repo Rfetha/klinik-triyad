@@ -1,0 +1,885 @@
+{
+  "active_ingredient": "diazepam",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "şiddetli akut anksiyete veya ajitasyon",
+    "deliryum tremenslere bağlı ajitasyon",
+    "akut kas spazmı",
+    "tetanoz",
+    "status epileptikus dahil akut konvülsiyonlar",
+    "zehirlenmeye bağlı konvülsiyonlar",
+    "febril konvülsiyonlar",
+    "endoskopi, diş hekimliği, cerrahi, radyolojide yardımcı olarak",
+    "kardiyak kateterizasyon, kardiyoversiyon, ameliyat öncesi kaygı, sedasyon, hafif anestezi ve anterograd amnezi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "benzodiazepinler"
+  ],
+  "interactions": [
+    {
+      "partner": "opioidler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "alkol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "MSS (merkezi sinir sistemi) depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "Propilen glikol ve/veya alkol dehidrojenaz için herhangi bir substrat içeren diğer ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "diğer etil alkol içeren ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "Sodyum oksibat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "HIV-proteaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "diğer merkezi etkili ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "genel anestezikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "narkotik analjezikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "nöroleptikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "anksiyolitikler/yatıştırıcılar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "hipnotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antikonvülzanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "sedatif antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antiepileptik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "hidantoinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "sodyum valproat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Sisaprid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "lofeksidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "nabilone",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "disülfiram",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "kas gevşeticiler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "baklofen",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "tizanidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "suksametonyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "tubokurarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Hepatik enzimi etkileyen bileşikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "simetidin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "izoniazid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "omeprazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "esomeprazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Azoller",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Rifamisinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "rifamisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "CYP3A4 ve/veya CYP2C19 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "enzim indükleyici ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Antihipertansifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "vazodilatörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "ACE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "alfa blokerler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "anjiyotensin-II reseptör antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "kalsiyum kanal blokerleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "adrenerjik nöron blokerleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "beta blokerler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "moksonidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "nitratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "hidralazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "minoksidil",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "sodyum nitroprussid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Dopaminerjikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Levodopa",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Antiviral ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "atazanavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "delavirdin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "efavirenz",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "indinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "nelfinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "saguinavir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Zidovudin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Oral kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Teofilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Kafein",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Zotepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "klozapin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "İntramüsküler olanzapin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.14"
+    },
+    {
+      "partner": "Fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Fluvoksamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.15"
+    },
+    {
+      "partner": "Fluoksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    },
+    {
+      "partner": "Ketamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.16"
+    }
+  ],
+  "source": "KÜB §4.5, s.12",
+  "conflicts": [],
+  "field_sources": {
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Benzodiazepinler gibi yatıştırıcı ilaçların veya diazepam gibi ilişkili ilaçların opioidlerle birlikte kullanılması, ilave MSS depresan etkisi nedeniyle sedasyon, solunum depresyonu, koma ve ölüm riskini arttırır. Eşzamanlı kullanımın dozu ve süresi sınırlı olmalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam alkolle birlikte kullanılmamalıdır"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Diazepamın alkol ve / veya MSS (merkezi sinir sistemi) depresanları ile birlikte kullanılmasından kaçınılmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Propilen glikol ve/veya alkol dehidrojenaz için herhangi bir substrat içeren diğer ürünler ve/veya bu yardımcı maddelerin herhangi bir diyet alımı ile DİAZEPAM-KOÇAK tedavisinin ilave etkisi dikkate alınmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "DİAZEPAM-KOÇAK ile diğer etil alkol içeren ürünler ve/veya herhangi bir diyet etanol alımında tedavinin ilave etkisi dikkate alınmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Sodyum oksibat: Eşzamanlı kullanımdan kaçının (sodyum oksibatın gelişmiş etkileri)"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "HIV-proteaz inhibitörleri: Eşzamanlı kullanımdan kaçının (uzun süren sedasyon riskinde artış)"
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam diğer merkezi etkili ajanlarla (genel anestezikler ve narkotik analjezikler) özellikle nöroleptikler, anksiyolitikler/yatıştırıcılar, hipnotikler, antidepresanlar, antikonvülzanlar, sedatif antihistaminikler, antipsikotikler gibi diazepamın etkisini artırabilen veya güçlendirebilen bileşiklerle kullanılırsa, bu ajanların farmakolojisi konusunda dikkatli olunmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Diazepam ve antiepileptik ilaçlar arasındaki potansiyel etkileşimler üzerine yapılan farmakokinetik çalışmalar çelişkili sonuçlar doğurmuştur. İlaç seviyelerinin artması da azalması da ve ayrıca herhangi bir değişiklik olmadığı da bildirilmiştir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Eşzamanlı olarak alınan fenobarbital, ilave bir MSS etkisine neden olabilir. Sedasyon ve solunum depresyonu riskinde artış olabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Yan etkiler, hidantoinler veya barbitüratlarla daha belirgin olabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Yan etkiler, hidantoinler veya barbitüratlarla daha belirgin olabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepamın, sodyum valproat tarafından protein bağlanma yerlerinden uzaklaştırıldığı bildirilmiştir (serum seviyelerinde artış: uyuşukluk riskinde artış)."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam’in sedatif etkisini artıran diğer ilaçlar Sisaprid, lofeksidin, nabilone, disülfiram ve kas gevşeticiler-baklofen, tizanidin, suksametonyum ve tubokurarin."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Hepatik enzimi etkileyen bileşikler (özellikle sitokrom P450) İnhibitörler (örn. simetidin: izoniazid: eritromisin: omeprazol: esomeprazol klirensi azaltır ve benzodiazepinlerin etkisini artırabilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "2 hafta boyunca günde 4 kez 300 mg simetidin uygulandığı bir çalışmada, diazepamın kombine plazma seviyesi ve aktif metaboliti desmetildiazepamın % 57 oranında arttığı, ancak reaksiyon sürelerinin ve diğer motor ve entelektüel testlerin etkilenmediği bulunmuştur. Diazepamın etkisi ve uyuşukluk riski artar. Diazepam dozunun azaltılması gerekebilir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İnhibitörler (örn. simetidin: izoniazid: eritromisin: omeprazol: esomeprazol klirensi azaltır ve benzodiazepinlerin etkisini artırabilir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "İnhibitörler (örn. simetidin: izoniazid: eritromisin: omeprazol: esomeprazol klirensi azaltır ve benzodiazepinlerin etkisini artırabilir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Omeprazol, diazepamın eliminasyon yarı ömrünü uzatır ve diazepamın plazma konsantrasyonlarını (EAA) yaklaşık % 30- 120 arasında arttırır. Etki CYP2C19 enzimini ileri derecede metabolize edenlerde görülür, ancak düşük diazepam klirensine sahip yavaş metabolize edenlerde görülmez. Diazepamın etkisi arttığından diazepam dozunun azaltılması gerekebilir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Esomeprazol, diazepamın CYP2C19 metabolik yolunu inhibe eder. Esomeprazol ile birlikte uygulama, yarılanma ömrünün uzamasına ve diazepamın plazma konsantrasyonlarında (EAA) yaklaşık %80 artışa neden olur. Diazepam’ın etkisi arttığından diazepam dozunun azaltılması gerekebilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Azoller (flukonazol, itrakonazol, ketokonazol, vorikonazol) CYP3A4 ve/veya CYP2C19 yoluyla metabolik yolunun inhibisyonu nedeniyle benzodiazepinlerin plazma konsantrasyonunun artması. Flukonazol: İlk gün 400 mg flukonazol ve ikinci gün 200 mg flukonazolün diazepam ile birlikte uygulanması, 5 mg'lık tek bir diazepam oral dozunun EAA’sını 2,5 kat arttırır ve yarı ömrünü 31 saatten 73 saate uzatır. Vorikonazol: Sağlıklı kişilerle yapılan bir çalışma, ilk gün günde iki kez 400 mg ve ikinci gün günde iki kez 200 mg vorikonazolün, 5 mg’lık tek bir oral diazepam dozunun EAA’sını 2,2 kat artırdığını ve yarı ömrünü 31 saatten 61 saate çıkardığını kanıtladı. Benzodiazepinin istenmeyen etkileri ve toksisite riski artmıştır. Diazepam dozu azaltılmalı veya birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ltrakonazol, ketokonazol ve daha az ölçüde flukonazol ve vorikonazol, sitokrom P450 izoenzim CYP3A4’ün güçlü inhibitörleridir ve benzodiazepinlerin plazma seviyelerini artırabilir. Benzodiazepinlerin etkileri eşzamanlı kullanımla arttırılabilir ve uzatılabilir. Benzodiazepinin dozunun azaltılması gerekebilir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ltrakonazol, ketokonazol ve daha az ölçüde flukonazol ve vorikonazol, sitokrom P450 izoenzim CYP3A4’ün güçlü inhibitörleridir ve benzodiazepinlerin plazma seviyelerini artırabilir. Benzodiazepinlerin etkileri eşzamanlı kullanımla arttırılabilir ve uzatılabilir. Benzodiazepinin dozunun azaltılması gerekebilir."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ltrakonazol, ketokonazol ve daha az ölçüde flukonazol ve vorikonazol, sitokrom P450 izoenzim CYP3A4’ün güçlü inhibitörleridir ve benzodiazepinlerin plazma seviyelerini artırabilir. Benzodiazepinlerin etkileri eşzamanlı kullanımla arttırılabilir ve uzatılabilir. Benzodiazepinin dozunun azaltılması gerekebilir."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Azoller (flukonazol, itrakonazol, ketokonazol, vorikonazol) CYP3A4 ve/veya CYP2C19 yoluyla metabolik yolunun inhibisyonu nedeniyle benzodiazepinlerin plazma konsantrasyonunun artması. Flukonazol: İlk gün 400 mg flukonazol ve ikinci gün 200 mg flukonazolün diazepam ile birlikte uygulanması, 5 mg'lık tek bir diazepam oral dozunun EAA’sını 2,5 kat arttırır ve yarı ömrünü 31 saatten 73 saate uzatır. Vorikonazol: Sağlıklı kişilerle yapılan bir çalışma, ilk gün günde iki kez 400 mg ve ikinci gün günde iki kez 200 mg vorikonazolün, 5 mg’lık tek bir oral diazepam dozunun EAA’sını 2,2 kat artırdığını ve yarı ömrünü 31 saatten 61 saate çıkardığını kanıtladı. Benzodiazepinin istenmeyen etkileri ve toksisite riski artmıştır. Diazepam dozu azaltılmalı veya birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Rifamisinler (rifamisin) Rifampisin, CYP3A4’ün potansiyel bir indükleyicisidir"
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Rifamisinler (rifamisin) Rifampisin, CYP3A4’ün potansiyel bir indükleyicisidir"
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Rifampisin ve diazepamın birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4 ve/veya CYP2C19 inhibitörleri diazepam konsantrasyonlarında artışa yol açabilirken; rifampisin, hypericum perforatum ve bazı antiepileptikler gibi enzim indükleyici ilaçlar, diazepamın plazma konsantrasyonlarında önemli ölçüde azalmaya neden olabilir."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "CYP3A4 ve/veya CYP2C19 inhibitörleri diazepam konsantrasyonlarında artışa yol açabilirken; rifampisin, hypericum perforatum ve bazı antiepileptikler gibi enzim indükleyici ilaçlar, diazepamın plazma konsantrasyonlarında önemli ölçüde azalmaya neden olabilir."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antihipertansifler, vazodilatörler ve diüretikler ACE inhibitörleri"
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antihipertansifler, vazodilatörler ve diüretikler ACE inhibitörleri"
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[50]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[51]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[52]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[53]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[54]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[55]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[56]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[57]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[58]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[59]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[60]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "ACE inhibitörleri, alfa blokerler, anjiyotensin-II reseptör antagonistleri, kalsiyum kanal blokerleri adrenerjik nöron blokerleri, beta blokerler, moksonidin, nitratlar, hidralazin, minoksidil, sodyum nitroprussid ve diüretikler ile artmış hipotansif etki."
+    },
+    "interactions[61]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Dopaminerjikler Levodopa etkisinin olası antagonizması"
+    },
+    "interactions[62]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Dopaminerjikler Levodopa etkisinin olası antagonizması"
+    },
+    "interactions[63]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[64]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[65]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[66]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[67]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[68]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[69]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[70]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Antiviral ajanlar (atazanavir, ritonavir, delavirdin, efavirenz, indinavir, nelfinavir, saguinavir) Antiviral ajanlar diazepamın CYP3A4 metabolik yolağını inhibe edebilir. Sedasyon ve solunum depresyonu riski artar. Bu nedenle, birlikte kullanımdan kaçınılmalıdır."
+    },
+    "interactions[71]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Diazepam ile zidovudin klirensi artar."
+    },
+    "interactions[72]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Oral kontraseptifler Diazepamın oksidatif metabolizmasını inhibe eder. Diazepamın etkisi artar."
+    },
+    "interactions[73]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Teofilin Teofilinin beyindeki adenosin reseptörlerine rekabetçi bağlanması önerilen bir mekanizmadır. Diazepam’ın farmakodinamik etkilerine karşı örneğin sedasyon ve psikomotor etkilerin azalmasına neden olabilir."
+    },
+    "interactions[74]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Kafein Eşzamanlı kullanım, diazepamın yatıştırıcı ve anksiyolitik etkilerinin azalmasına neden olabilir."
+    },
+    "interactions[75]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Zotepinin plazma konsantrasyonları arttırılabilir."
+    },
+    "interactions[76]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Diazepam alan hastalarda klozapin tedavisine başlarken dikkatli olunması önerilir."
+    },
+    "interactions[77]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "İntramüsküler olanzapin ile parenteral benzodiazepinler verildiğinde hipotansiyon, bradikardi ve solunum depresyonu riski artar."
+    },
+    "interactions[78]": {
+      "section": "4.5",
+      "page": 14,
+      "quote": "Karbamazepin, CYP3A4’ün bilinen bir indükleyicisidir ve diazepamın hepatik metabolizmasını arttırır."
+    },
+    "interactions[79]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Diazepam eklendiğinde ya da kesildiğinde fenitoin konsantrasyonları daha yakından izlenmelidir."
+    },
+    "interactions[80]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Fluvoksamin ile birlikte uygulama, diazepamın yarılanma ömrünün artmasına ve plazma konsantrasyonlarının (EAA) yaklaşık %190 artmasına neden olur. Uyuşukluk, azalmış psikomotor performans ve hafıza bozukluğu ortaya çıkabilir. Bunun yerine tercihen oksidatif olmayan bir yolla metabolize olan benzodiazepinler kullanılmalıdır."
+    },
+    "interactions[81]": {
+      "section": "4.5",
+      "page": 15,
+      "quote": "Kortikosteroidlerin kronik kullanımı, sitokrom P450 izoenzim CYP3A4'ün veya glukuronidasyondan sorumlu enzimlerin indüksiyonu nedeniyle diazepam metabolizmasının artmasına neden olabilir. Diazepam'ın etkileri azalır."
+    },
+    "interactions[82]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Fluoksetin, CYP2C19 yoluyla ve diğer yollarla diazepam metabolizmasını inhibe ederek yüksek plazma konsantrasyonları ve diazepam klirensinin azalması ile sonuçlanır. Diazepamın etkisi artar. Birlikte kullanımda yakından izlenmelidir."
+    },
+    "interactions[83]": {
+      "section": "4.5",
+      "page": 16,
+      "quote": "Benzer oksidatif süreçler nedeniyle diazepam, ketamin metabolizmasını rekabetçi bir şekilde inhibe eder."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Diazepam, şiddetli akut anksiyete veya ajitasyonda anksiyeteyi gidermek, sedasyon sağlamak ve deliryum tremenslere bağlı ajitasyonu yatıştırmak için kullanılır. Diazepam, akut kas spazmı ve tetanoz tedavisi için kullanılır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 17,
+      "quote": "DİAZEPAM-KOÇAK, zorunlu bir neden olmadıkça, hamilelik sırasında özellikle ilk ve son trimesterlerde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 5,
+      "quote": "Benzodiazepinlere ve preparatın bileşiminde yer alan maddelerin herhangi birine aşırı duyarlılığı olan kişilerde"
+    }
+  }
+}

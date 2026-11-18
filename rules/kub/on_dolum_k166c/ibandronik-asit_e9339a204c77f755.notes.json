@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 4,
+    "note": "§4.2 s.2 'Kreatinin klirensi 30 mL/dk’nın altındaki ... klinik deneyimin sınırlı olması nedeniyle ... önerilmemektedir' → [null,30) WARN (K149-2; §4.4 s.5 aynı). '30 mL/dk’ya eşit ya da üzerinde olan hafif ya da orta derecede ... doz ayarlaması gerekli değildir' → alt uç sayısal 30, üst uç sözel 'hafif ya da orta' → [30,90) NO_ISSUE (K143; risedronat emsali)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz 'ayda bir defa bir 150 mg film kaplı tablet'; günlük değil, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.6 'SEMPRİBAN gebelik döneminde kullanılmamalıdır' ve 'gebelerde kullanılmamalıdır' koşulsuz → CONTRAINDICATED (alendronik asit/risedronat emsali)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "NSAİİ: §4.4 s.3 ve §4.5 s.5 'dikkatli olunmalıdır' → WARN; 'bifosfonatlar' cümlede NSAİİ ile birlikte GI irritasyon gerekçesidir, ayrı eş ilaç olarak yazılmadı. §4.5 başlığındaki 'Asetik salisilikasit' ile cümledeki 'Asetil salisilik asid' eş ad; cümledeki yazım alındı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Kalsiyum/antiasit/multivalent katyonlar: 'en az 6 saat önce ve aldıktan sonra 1 saat süreyle başka oral bir ilaç almamalıdırlar' zaman aralığıyla nitelenmiş → WARN (K156-4). Örnekler ayrı partner (K140-3; risedronat emsali). §4.5 'İlaç-Gıda Etkileşmeleri' (süt, gıda) kapsam dışı (K35)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ranitidin, H2-antagonistleri, gastrik pH artıran etkin maddeler ('doz ayarlanmasına gerek görülmemiştir'); H2 blokerleri / proton pompa inhibitörleri (üst GI olay sıklığı benzer); §4.4 çene osteonekrozu ve dış kulak yolu risk faktörleri (kortikosteroidler, kemoterapi, anjiyojenez inhibitörleri, steroid; K141-10); 'metabolik etkileşimler olası görünmemektedir' genel cümle."
+  }
+]

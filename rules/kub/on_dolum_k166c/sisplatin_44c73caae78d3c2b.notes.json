@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Aşağıdaki durumlarda kullanılmamalıdır: ... böbrek fonksiyon bozukluğu olanlarda (kreatinin klirensi<60 mL/dakika)' koşulsuz -> CrCl [null,60) CI. §4.2 'Böbrek fonksiyon bozukluğu olan hastalarda ... doz azaltılmalıdır' derecesiz/sayısız, mg yok."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.4 tekrar uygulama eşikleri ('geciktirilmelidir': SCr ≤130 µmol/L; 1.5 mg/dl, Üre <25 mg/dl, lökosit, trombosit) kür öncesi eşik -> lab/bant yazılmadı (K142-15). Elektrolit, karaciğer izlemi eşiksiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mg/m2 (50-120 mg/m2 her 3-4 haftada; 15-20 mg/m2/gün 5 gün) -> null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve laktasyon' kullanılmamalıdır; §4.6 'gebelik döneminde kontrendikedir' -> CI."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'tamamlanmasını takiben üç ay içerisinde canlı virüs aşısı yapılmamalıdır' yasağı tedavi sonrasına uzatan zaman penceresi -> CI (K157-1). 'inaktif aşı kullanılması tavsiye edilir' satır değil."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "fenitoin: §4.3 'Profilaktik kullanımda fenitoin ... ile kombine halde' ve §4.5 'fenitoinle yeni bir antikonvülsan tedaviye başlanması kesinlikle kontrendikedir' yasağı profilaktik/yeni başlanan kullanımla daraltıyor -> WARN (K156-4, K157-1); mevcut fenitoinde emilim azalması WARN. Sarı humma aşısı §4.3 ve §4.5'te koşulsuz -> CI."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "'Nefrotoksik (...) veya ototoksik (...) ilaçlarla' eksiltili; belgede bitişik 'nefrotoksik ilaçlar' adı geçmediği için sınıf satırı kurulmadı (K142-16), parantez içi üyeler yazıldı. 'aminoglikozidler' (s.7) ve 'aminoglikozitler' (s.8) eş ad, ilk geçen (K156-6). Ototoksik sınıf s.8 'Ototoksik ilaçlar' adıyla yazıldı. §4.4 'Bu organlara ya da sistemlere toksik etki gösteren ilaçlarla ... güçlendirebilir' işaret zamirli, ayrı satır yazılmadı."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "'bleomisin ve metotreksat benzeri sitotoksik ajanlar gibi başlıca böbreklerle elimine edilen maddeler' -> sınıf + bleomisin + metotreksat WARN; 'metotreksat benzeri sitotoksik ajanlar' ara sınıfı belgede bağımsız ad olarak geçmediği için yazılmadı."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 6,
+    "note": "allopurinol, kolşisin, probenesid, sülfinpirazon: 'bu ilaçların dozlarının ayarlanması gerekebilir' -> DOSE_LIMIT (K155-1; partnerin dozu)."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "kıvrım diüretikleri: ototoksik örnek + 's.8 ... kıvrım diüretikleriyle zorlu diürez yapılmamalıdır' istisnalı (24 saatlik idrar <1000 ml, >60 mg/m2 dışında) koşullu yasak -> WARN (K156-4). furosemid ayrıca antihipertansif üye olarak WARN."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Ototoksisite semptomlarını maskeleme: eylem fiilsiz advers etki bildirimi -> WARN (K156-5). Adlar belgedeki çoğul kökle ('antihistaminiklerle' -> 'antihistaminikler')."
+  },
+  {
+    "field": "interactions[32]",
+    "rule_no": 0,
+    "note": "'altretamin (hekzametilmelamin)' eş ad, ilk geçen yazıldı (K156-6). Yanıtı olumsuz etkileme eylemsiz -> WARN."
+  },
+  {
+    "field": "interactions[42]",
+    "rule_no": 0,
+    "note": "'Başka sitostatiklerle ... miyokard iskemisi belirtileri gözlenmiştir' eylemsiz advers olay -> WARN; ad 'sitostatikler'. 'antikanser ilaçlar' (oral antikoagülan cümlesi) sisplatini de içeren genel ifade, partner yazılmadı. Etoposid yalnız lityum cümlesinde rejim bileşeni, yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: radyasyon, kafatası ışın tedavisi (ilaç değil); §4.2/§4.4 alüminyum içeren malzeme (cihaz); §4.4 'İnfüzyon çözeltisi diğer ilaçlarla ... karıştırılmamalıdır' adsız genel karışım yasağı; mannitol/diüretik hidratasyon önerisi (tedavi protokolü); allopürinol §4.4 hiperürisemi önerisi (§4.5 satırı DOSE_LIMIT)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş -> null."
+  }
+]

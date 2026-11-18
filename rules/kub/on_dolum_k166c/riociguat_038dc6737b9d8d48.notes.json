@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 4,
+    "note": "§4.2 s.3 '<30 mL/dak veriler kısıtlıdır ... önerilmemektedir' -> WARN (K149-2); §4.4 s.5 aynı hüküm. Diyaliz ayrıca 'veri yoktur'."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'kreatinin klirensi <80 - 30 mL/dak' -> [30,80) ('<80' üst uç dahil değil); 'bireysel doz titrasyonu sırasında özellikle dikkatli olunmalıdır' -> WARN."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 7,
+    "note": "Başlangıç 3x1 mg, titrasyonla 3x2,5 mg; 'maksimum toplam günlük dozu 7,5 mg' (K156-8)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'Tedavinin başlangıcından önce ... aminotransferaz (>3 x ULN) veya direkt bilirubin (>2 x ULN) ... riociguat önerilmez' başlangıç öncesi 'önerilmez' eşiği; K156-10 K142-15'i yalnız 'ertelenir' türüne daraltığı için WARN lab yazıldı (aminotransferaz -> ALT ve AST; direkt bilirubin -> DBil). K156-10 lafzen böbrek eşiğinden söz ettiği için yazar kontrolü."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "Güçlü, çok yolaklı CYP/P-gp/BCRP inhibitörleri: §4.4 'doz azaltımı ... düşünülmelidir' ve §4.5 'başlangıç dozu düşünülmelidir ... doz azaltımı düşünülmelidir' -> DOSE_LIMIT (K155-1); 'stabil dozlarda DUOPHEAL alan hastalarda ... başlanması tavsiye edilmez' (WARN) nota. Eş ad (K156-6): §4.4 'güçlü, çok yolaklı sitokrom P450 (CYP) inhibitörleri ve P-gp ... inhibitörleri' ve 'Güçlü, çok yolaklı CYP inhibitörleri ve P-gp/BCRP inhibitörleri'; ad §4.5 eylem cümlesinden (K157-2). §4.2'deki aynı hüküm satır üretmez (K168)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 s.5-6 'erlotinib gibi güçlü CYP1A1 inhibitörleri ve ... siklosporin A gibi güçlü P-gp/BCRP inhibitörleri ... Bu ilaçlar dikkatli kullanılmalıdır. Kan basıncı takip edilmeli ve riociguat dozunun azaltılması düşünülmelidir' cümlesi iki sayfaya taşıyor; erlotinib ve güçlü CYP1A1 inhibitörleri alıntısı s.5 kısmı, eylem (DOSE_LIMIT) s.6'da. §4.5 'güçlü CYP1A1 inhibitörleri dikkatli kullanılmalıdır' ve 'P-gp/BCRP’yi güçlü bir şekilde inhibe eden ilaçlar dikkatli kullanılmalıdır' (WARN, eş ad) nota. 'Tirozin kinaz inhibitörleri sınıfı' (s.6) ve gefitinib (s.7, in vitro + açık fiil 'dikkatli kullanılmalıdır', K164) WARN; sınıf alıntısı s.6 parçası."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "HAART: s.9 'azaltılmış bir başlangıç dozu düşünülmelidir' -> DOSE_LIMIT. Üyeler: in vitro CYP1A1/CYP3A inhibitörü olarak adlandırılan abakavir, rilpivirin, efavirenz, ritonavir, kobikistat, elvitegravir, atazanavir, darunavir aynı eylemi aldı (K168 sınıf üyesi, K164 in vitro + açık fiil); HAART kombinasyon listesindeki dolutegravir, emtrikitabin, lamivudin, tenofovir inhibitör diye adlandırılmadığı için yazılmadı (UÇ)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UGT1A1/1A9 inhibitörleri ve bosentan: 'doz titrasyonu ile ilgili tavsiyeye uyunuz' ana fiil 'uyunuz', açık azaltım fiili yok -> WARN (K156-3; UÇ: DOSE_LIMIT da okunabilir)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: klaritromisin ve omeprazol ('klinik olarak ilgili olduğu düşünülmemektedir', K140-6); varfarin/fenprokumon, asetilsalisilik asit, kombine oral kontraseptifler (etki yok); 'erlotinib veya granisetron gibi ... CYP1A1 aracılı ... temizlenen ilaçlar' (in vitro, eylem fiili yok, D19/K164); sarı kantaron (bitkisel); sigara kullanımı (§4.4 'riociguat dozunun ayarlanması gerekebilir'; yaşam tarzı, UÇ); §4.4 'Antikoagülan kullanan hastaların ... dikkatli takip' ve 'antihipertansif tedavi alan hastalar' hasta koşulu/grubu (K156-2); §4.1 endotelin reseptör antagonistleri/prostanoidler (etkililik bilgisi)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin madde' -> riociguat (K140-1)."
+  }
+]

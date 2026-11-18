@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.3 s.3 'Ciddi böbrek yetmezliğinde' kontrendike ve §4.2 s.2 'İleri derecede yetmezlik durumunda kullanılmaz' → [null,30) CONTRAINDICATED (K143, D21). Bölümlerde ölçü adı yok → GFR (D20). §4.2 'başlangıç dozunun düşürülmesi ve etkin olan minimum dozun verilmesi önerilir' derecesiz ve sayısız; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'24 saatte bir adet 150 mg tabletten fazla kullanılmamalıdır' → 150 (K156-8); genel doz 'Günde bir kez bir tablet (150 mg)'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebeliğin son üç ayında' ve §4.6 'gebeliğin son trimesterinde ... kontrendikedir' → CONTRAINDICATED; 1. ve 2. trimester 'Açıkça gerekli olmadıkça ... verilmemelidir' (WARN) nota (K133, K156-11)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 'ALT ve AST düzeylerinde önemli artışlar (normalin üst sınırının yaklaşık üç katı veya üstünde)' sıklık bildirimi, eylem eşiği değil; lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Diğer NSAİİ: §4.4 s.4 'kaçınılmalıdır' → WARN; §4.5 'Diğer NSAİİ'ler (siklooksijenaz-2 selektifi inhibitörleri dahil)' eş ad."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 6,
+    "note": "Aspirin: §4.4 s.5 risk artışı, s.6 'düşük dozda aspirin ... koruyucu ajanlar ile kombinasyon düşünülmelidir', s.7 anti-platelet örneği; tek partner, WARN."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 6,
+    "note": "SSRI: §4.4 s.7 'selektif serotonin-re-uptake inhibitörleri (SSRI)' ilk geçen ad; §4.5 s.12 'Selektif serotonin geri alım inhibitörleri (SSRI'lar)' eş ad (K156-6)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 6,
+    "note": "Lityum: 'lityum doz düzeyleri ayarlanmalıdır' ana yönerge → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Metotreksat: '>15 mg/hafta' başlığı eylemsiz toksisite artışı, '<15 mg/hafta' başlığı 'dikkatli olunmalıdır' → tek partner WARN; doz eşikleri nota (K156-4)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 6,
+    "note": "'anjiyotensin dönüştürücü enzim inhibitörleri' (Anti-hipertansif ajanlar örneği) 'ADE inhibitörleri' ile eş ad; 'diüretikler' örneği 'Diüretikler' satırıyla aynı (K156-6)."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "Mifepriston: 'mifepriston alımını takip eden 8 – 12 gün boyunca NSAİİ kullanılmamalıdır' zaman penceresi → CONTRAINDICATED (K157-1)."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "Kinolon: hayvan verisi + 'eş zamanlı kullanan hastalarda konvülziyon gelişme riskinde artış gözlenebilir' klinik cümle, eylemsiz advers olay → WARN (deksketoprofen emsali)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.7 GI kanama risk faktörleri 'alkol kullanımı', 'sigara' (K141-10); §4.4 s.8 'kanama bozukluğu olan ya da antikoagülan alan hastalar gibi' karşılaştırma (antikoagülanlar satırı var); misoprostol ve proton pompası inhibitörleri (koruyucu ajan önerisi, etkileşim değil); §4.5 zidovudin cümlesindeki ibuprofen (başka NSAİİ); §4.2'deki 'NSAİİ veya aspirin olmayan başka bir tedavi' (K168, §4.2 satır üretmez); kortikosteroidlerin kesilmesi (§4.4 genel). Aynı etken deksketoprofen tabanda ayrı etkendir (farklı ATC), mükerrer değil."
+  }
+]

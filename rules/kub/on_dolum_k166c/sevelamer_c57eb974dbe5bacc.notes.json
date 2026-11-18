@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Sayısal ya da sözel böbrek eşiği yok; böbrek yetmezliği ifadeleri serum fosfor düzeyine bağlı (lab IP'ye yazıldı). Bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 7,
+    "note": "'maksimum/aşmamalı' yok. Başlangıç 'günlük 2,4 g ile 4,8 g' titrasyon öncesi, ardından 2-4 haftada 0,8 g titrasyon; 'beklenen günlük ortalama doz yaklaşık 6 g' ortalama, üst sınır değil -> null (K140-2, K156-8)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'serum fosfor düzeyi < 1,78 mmol/l olan ve diyaliz almayan erişkin hastalarda ... henüz önerilmemektedir' -> IP [null,1.78) WARN (mmol/L, Özarda birimi; K156-4 koşullu). §4.4 s.3 aynı eşik '< 5,5 mg/dl (1,78 mmol/l)'. Koşul 'diyaliz almayan KBH' kayıtta taşınamıyor (diyalizdeki hastaya da uyarı düşer). §4.3 'Hipofosfatemi' kontrendikasyonu sayısal eşiksiz."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Başlık 'Siprofloksasin' (s.4), eylem cümlesinde 'siproflaksasin' yazım hatası; partner belgedeki doğru yazım (K158). 'eşzamanlı kullanılmamalıdır' koşulsuz -> CI."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Antiaritmikler: 'en az bir saat önce veya üç saat sonra alınmalıdır' zaman aralığı koşulu -> WARN (K156-4). Eş adlar 'anti aritmik ilaçlar', 'Antiaritmik tıbbi ürün' tek partner (K156-6); alıntı başlık + eylem cümlesi (aynı sayfa). Antikonvülzan ilaçlar: yalnız 'klinik çalışmalara dahil edilmemiştir ... emilimde olası düşüş göz ardı edilemez', eylem fiili yok -> yazılmadı (K168, D19)."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "PPI: 'dikkatli olunmalıdır' + 'LAMERİS dozu bu doğrultuda ayarlanmalıdır' ana yönerge -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: digoksin, varfarin, enalapril ('enapril' başlıkta), metoprolol ('biyoyararlanımı üzerinde etkisi olmadığı görülmüştür'); 'Diyaliz: Etkileşim çalışmaları ... yürütülmemiştir'; §4.4 kalsiyum/vitamin takviyesi önerileri (eksiklik yönetimi). Siklosporin/MMF/takrolimus 'herhangi bir klinik komplikasyon olmaksızın' düşüş ama açık fiil 'takip edilmesi düşünülmelidir' -> WARN."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ÜN YENİLENME TARİHİ' boş -> null."
+  }
+]

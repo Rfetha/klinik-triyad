@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'böbrek yetmezliği bulunan ve hemodiyalize giren hastalarda doz ayarlamasına gerek yoktur': derecesiz, sayısız; bant yazılmadı; measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-6): 'maksimum/aşmamalı' yok; tek değerli önerilen günlük doz 'toplam 1,5 g/gün' -> 1500 (K140-2). Aynı paragrafta 'Doz enfeksiyonun şiddetine göre 2 katına kadar yükseltilebilir' üst sınır veriyor ama mg değeri yazmıyor (3000 hesap gerektirir, K24): 1500 mü, null mu (K157-3 seftriakson emsali sayı yazılıydı)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'sodyum fusidat' belgenin ifadesi; paket etkeni 'fusidat'."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer: 'Şiddetli hepatik bozukluğu olan, hiperbilirübinemili, sarılıklı olan hastalarda STAFİNE kullanımından kaçınılmalıdır' sayısal eşik yok; lab yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' -> WARN (K131)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'statinler' §4.4 s.2 koşulsuz 'birlikte kullanılmamalıdır' + 'Statin tedavisine, son STAFİNE tablet alımından 7 gün sonra başlanabilir' (zaman penceresi yasağı uzatır) -> CONTRAINDICATED (K157-1 fusidik asit emsali); §4.5 s.4 'STAFİNE kullanımı sırasında statin tedavisi sonlandırılmalıdır' aynı yönde. Parantezdeki 'HMG-CoA redüktaz inhibitörleri' eş ad, tek partner (K156-6). §4.4 s.3 'uzamış STAFİNE tablet tedavisi gerektiren bazı durumlarda ... tıbbi gözetim altında' istisna cümlesi hastalık şiddeti koşulu; koşulsuz ana hüküm esas."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "'kumarin türevleri', 'benzer etkili antikoagülanlar': 'gerekli olursa antikoagülanın dozu ayarlanmalıdır' -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'HIV proteaz inhibitörleri': §4.5 s.4-5 'dikkatli olunmalıdır. Birlikte kullanımı önerilmez' -> WARN; alıntı s.4 kısmı (partner adı s.4'te). §4.4 s.3 eş ad 'HIV-proteaz inhibitörleri ile tedavi edilen hastalarda dikkatli kullanılması gerekir' (K156-6, ad eylem cümlesinden K157-2). Parantez üyeleri ritonavir, sakuinavir ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı (K156-2 hasta grubu listesi): §4.4 s.3 'muhtemel hepatotoksik ilaç kullanan hastalarda' (karaciğer fonksiyon izlemi cümlesindeki hasta grubu), 'Aşağıdaki durumlarda periyodik karaciğer fonksiyon testleri yapılmalıdır' listesindeki 'karaciğer toksisite potansiyeli olan ilaç kullanılıyor ise', 'aynı yolla atılan ilacın birlikte kullanımı söz konusu ise'. §4.1'deki metronidazol/vankomisin etkililik karşılaştırması."
+  }
+]

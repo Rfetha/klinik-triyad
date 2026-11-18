@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek/Karaciğer yetmezliği: Başlangıç dozunda bir değişiklik gerekmez.' derecesiz ve sayısız; bant yazılmadı (ilaç diyaliz hastasında endike)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Sekonder HPT 'maksimum günde tek doz 180 mg' yazıldı (K156-8). Paratiroid karsinomu/primer HPT 'Klinik çalışmalarda kullanılan maksimum doz günde 4 kez 90 mg' günlük toplam hesap ister (360 mg, K140-2), nota."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.3 serum kalsiyum tablosu: '<8,4 ve >7,5 mg/dl ... girişimlere rağmen devam eden hipokalsemi semptomları -> CİNESET dozu azaltılmalı veya kesilmelidir' (semptom koşullu, mg yok) ve '≤7,5 mg/dl ... 8,0 mg/dl’ye ulaşıncaya kadar ... kesilmelidir' (geçici kes, K142-15); 'serum kalsiyumu normal sınırların altındaki hastalarda başlatılmamalıdır' sayısız başlangıç koşulu. Lab yazılmadı. PTH Özarda kodu yok."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "CYP3A4 güçlü inhibitörleri/indükleyicisi ve CYP1A2 inhibitörü: 'CİNESET dozunun ayarlanması gerekebilir', 'doz ayarlaması gerekebilir' -> DOSE_LIMIT (K155-1). İndükleyici için belgede ayrı sınıf adı yok ('bu enzimin ... indükleyicisi'), yalnız rifampisin yazıldı. CYP1A2: s.4 'CYP1A2 inhibitörlerinin (ör. fluvoksamin, siprofloksasin) ... etkisi çalışılmamıştır' + s.5 eylem cümlesi; eş ad 'CYP1A2 inhibitörleri' / 'güçlü bir CYP1A2 inhibitörü' tek partner, ad eylem cümlesinden (K156-6, K157-2); fluvoksamin ve siprofloksasin örnek adı (K140-3), alıntı adların geçtiği s.4 cümlesi."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: kalsiyum karbonat, sevelamer, pantoprazol, varfarin, midazolam ('değiştirmemiştir/etkilememiştir'); siklosporin ve takrolimus ('etkilemeyebileceğini önermektedir'); sigara (yaşam tarzı; 'doz ayarlaması gerekebilir', UÇ); §4.4 'QT uzamasına neden olduğu bilinen tıbbi ürünleri kullanan hastalar' risk faktörü listesi (K141-10); §4.4 vitamin D sterolleri doz azaltımı PTH yönetimi; §4.1 fosfat bağlayıcılar/vitamin D birlikte kullanım izni. Desipramin ayrıca s.5 'maruziyetini 3,6 kat ... artırmıştır' (DOSE_LIMIT satırında)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin madde' -> sinakalset (K140-1)."
+  }
+]

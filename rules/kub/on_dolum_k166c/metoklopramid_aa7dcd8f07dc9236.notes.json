@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'≤15 mL/dak günlük doz %75 oranında azaltılmalıdır' -> [null,16); günlük mg belgede yok (30 mg'ın %25'i hesap ister, K24) -> DOSE_LIMIT değil WARN."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 5,
+    "note": "'kreatinin klerensi 15/60 mL/dak' 15-60 aralığı okundu; ortak uç 15 eşit eylemde düşük işlevli banda ([null,16)), üst uç 60 dahil -> [16,61). '%50 oranında azaltılmalıdır' günlük mg yok (hesap 15 mg) -> WARN."
+  },
+  {
+    "field": "bands[2]",
+    "rule_no": 0,
+    "note": "'Hafif böbrek yetmezliğinde doz ayarlaması gerekmez' sözel hafif [60,90) NO_ISSUE (K143); 60 sayısal banda ait olduğu için [61,90). Ölçü sayısal bandın CrCl'si."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Önerilen maksimum günlük doz 30 mg veya 0,5 mg/kg' erişkin; mg/kg alternatifi ve 5 gün süre sınırı nota (K156-8)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.5 'gebeliğin son döneminde kullanılmamalıdır' en ağır trimester -> CONTRAINDICATED (K133); diğer dönem 'ancak klinik olarak gerekli ise kullanılabilir', 'tedbirli olunmalıdır' WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Etkileşim bölümü belgede '4.4. Diğer tıbbi ürünlerle etkileşimler' diye numaralanmış (yazım hatası; 4.5 olmalı); section '4.5' yazıldı. Levodopa/dopaminerjik agonistler §4.3 s.3'te de kontrendike. 'Dikkate alınacak kombinasyon' başlığı (WARN) altındaki fiilsiz maddeler WARN (K155-2). 'morfin türevleri' iki maddede geçiyor, bir kez yazıldı (K141-12)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'bazı ilaçların emilimi değişebilir' (adsız); §4.4 s.3 'diğer merkezi etkili ilaçlarla tedavi edilen hastalara özel dikkat' ve s.4 QT listesi ('sınıf IA ve III antiaritmik ilaçlar, trisiklik antidepresanlar, makrolid antibiyotikler, antipsikotikler ... kullanan hastalara') hasta grubu listesi içinde (K156-2); §4.4 s.3 nöroleptiklerle NMS bildirimi (Nöroleptikler §4.5'ten yazıldı); §4.3 'Nöroleptik ... ile indüklenmiş tardif diskinezi öyküsü' hasta öyküsü."
+  }
+]

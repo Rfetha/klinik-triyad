@@ -1,0 +1,243 @@
+{
+  "active_ingredient": "kolistimetat",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 70,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 475,
+  "indication": [
+    "duyarlı gram negatif basillerden kaynaklanan akut ya da kronik enfeksiyonlar",
+    "Pseudomonas aeruginosa’nın duyarlı türlerinin neden olduğu enfeksiyonlar",
+    "kistik fibrozisli hastalarda Pseudomonas aeruginosa’nın sebep olduğu akciğer enfeksiyonları (inhalasyon)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "kolistimetat sodyum",
+    "kolistin",
+    "Polimiksin B"
+  ],
+  "interactions": [
+    {
+      "partner": "potansiyel olarak nefrotoksik veya nörotoksik olan başka ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "aminoglikozid antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "gentamisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "amikasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "netilmisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "tobramisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Sefalosporin antibiyotikleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "diğer kolistimetat sodyum formülasyonları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "renal taşıyıcı mekanizmalar için substratlar olarak bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "ilaç metabolize edici enzimleri indüklediği ya da inhibe ettiği bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "depolarizan olmayan kas gevşeticiler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "makrolidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "azitromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "florokinolonlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "norfloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "siprofloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "İdame dozu: Normal böbrek fonksiyonu olan hastalar için (kreatinin klirensi ≥ 70 mL/dk) günlük toplam doz 150.000 IU/kg/gün (5 mg/kg/gün) olacak şekilde hesaplanır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Böbrek yetmezliğinde doz ayarlaması gereklidir. Böbrek fonksiyon yetmezliği bulunan hastalar için mevcut farmakokinetik veriler çok kısıtlıdır. Böbrek yetmezliği olan hastalarda günlük dozun azaltılması gerekir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Önerilen maksimum günlük doz 14.250.000 IU (475 mg)’dır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "KOLİSTİPOL, duyarlı gram negatif basillerden kaynaklanan akut ya da kronik enfeksiyonların tedavisinde kullanılır. Özellikle Pseudomonas aeruginosa’nın duyarlı türlerinin neden olduğu enfeksiyonlarda endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "KOLİSTİPOL gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Kolistimetat sodyum, kolistin veya formülasyonda bulunan herhangi bir bileşene karşı aşırı duyarlı olan hastalarda kullanımı kontrendikedir. Polimiksin B’ye karşı aşırı duyarlı olan hastalarda kontrendikedir."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Kolistimetat sodyum, kolistin veya formülasyonda bulunan herhangi bir bileşene karşı aşırı duyarlı olan hastalarda kullanımı kontrendikedir. Polimiksin B’ye karşı aşırı duyarlı olan hastalarda kontrendikedir."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Kolistimetat sodyum, kolistin veya formülasyonda bulunan herhangi bir bileşene karşı aşırı duyarlı olan hastalarda kullanımı kontrendikedir. Polimiksin B’ye karşı aşırı duyarlı olan hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "İntravenöz kolistimetat sodyumun potansiyel olarak nefrotoksik veya nörotoksik olan başka ilaçlarla eş zamanlı kullanımında çok dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Potansiyel olarak nörotoksik ve/veya nefrotoksik başka ilaçlarla ile kolistimetat sodyumun aynı zamanda kullanımından kaçınılmalıdır. Bunlara gentamisin, amikasin, netilmisin ve tobramisin gibi aminoglikozid antibiyotikler dahildir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Potansiyel olarak nörotoksik ve/veya nefrotoksik başka ilaçlarla ile kolistimetat sodyumun aynı zamanda kullanımından kaçınılmalıdır. Bunlara gentamisin, amikasin, netilmisin ve tobramisin gibi aminoglikozid antibiyotikler dahildir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Potansiyel olarak nörotoksik ve/veya nefrotoksik başka ilaçlarla ile kolistimetat sodyumun aynı zamanda kullanımından kaçınılmalıdır. Bunlara gentamisin, amikasin, netilmisin ve tobramisin gibi aminoglikozid antibiyotikler dahildir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Potansiyel olarak nörotoksik ve/veya nefrotoksik başka ilaçlarla ile kolistimetat sodyumun aynı zamanda kullanımından kaçınılmalıdır. Bunlara gentamisin, amikasin, netilmisin ve tobramisin gibi aminoglikozid antibiyotikler dahildir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Potansiyel olarak nörotoksik ve/veya nefrotoksik başka ilaçlarla ile kolistimetat sodyumun aynı zamanda kullanımından kaçınılmalıdır. Bunlara gentamisin, amikasin, netilmisin ve tobramisin gibi aminoglikozid antibiyotikler dahildir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sefalosporin antibiyotikleri ile birlikte verilirse nefrotoksisite riski artabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Az deneyim olduğundan ve genel toksisite olasılığından dolayı diğer kolistimetat sodyum formülasyonları ile eş zamanlı kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "KOLİSTİPOL, renal taşıyıcı mekanizmalar için substratlar olarak bilinen ilaçlar ya da ilaç metabolize edici enzimleri indüklediği ya da inhibe ettiği bilinen ilaçlarla birlikte uygulandığında, potansiyel ilaç-ilaç etkileşimleri dikkate alınmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "KOLİSTİPOL, renal taşıyıcı mekanizmalar için substratlar olarak bilinen ilaçlar ya da ilaç metabolize edici enzimleri indüklediği ya da inhibe ettiği bilinen ilaçlarla birlikte uygulandığında, potansiyel ilaç-ilaç etkileşimleri dikkate alınmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kolistinin asetilkolin salınımı üzerindeki etkileri nedeniyle depolarizan olmayan kas gevşeticiler, etkileri uzatabileceğinden kolistimetat sodyum alan hastalarda dikkatli kullanılmalıdır"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kolistimetat sodyum ile azitromisin ve klaritromisin gibi makrolidlerin veya norfloksasin ve siprofloksasin gibi florokinolonların birlikte uygulanması miyastenia gravisli hastalarda dikkatli yapılmalıdır"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kolistimetat sodyum ile azitromisin ve klaritromisin gibi makrolidlerin veya norfloksasin ve siprofloksasin gibi florokinolonların birlikte uygulanması miyastenia gravisli hastalarda dikkatli yapılmalıdır"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kolistimetat sodyum ile azitromisin ve klaritromisin gibi makrolidlerin veya norfloksasin ve siprofloksasin gibi florokinolonların birlikte uygulanması miyastenia gravisli hastalarda dikkatli yapılmalıdır"
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kolistimetat sodyum ile azitromisin ve klaritromisin gibi makrolidlerin veya norfloksasin ve siprofloksasin gibi florokinolonların birlikte uygulanması miyastenia gravisli hastalarda dikkatli yapılmalıdır"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kolistimetat sodyum ile azitromisin ve klaritromisin gibi makrolidlerin veya norfloksasin ve siprofloksasin gibi florokinolonların birlikte uygulanması miyastenia gravisli hastalarda dikkatli yapılmalıdır"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Kolistimetat sodyum ile azitromisin ve klaritromisin gibi makrolidlerin veya norfloksasin ve siprofloksasin gibi florokinolonların birlikte uygulanması miyastenia gravisli hastalarda dikkatli yapılmalıdır"
+    }
+  }
+}

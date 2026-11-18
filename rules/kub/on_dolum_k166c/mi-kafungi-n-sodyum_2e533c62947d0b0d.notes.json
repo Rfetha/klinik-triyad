@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda doz ayarlaması yapılması gerekli değildir' derecesiz ve sayısız; bant yazılmadı, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık 'maksimum' yok. Erişkin (>40 kg) en yüksek günlük değer invaziv aspergillozda 'Ağır vakalarda ... 300 mg/gün’e çıkartılabilir' (K157-3 seftriakson 'çıkabilir' emsali, K168 en yüksek erişkin değer). Endikasyona göre: invazif kandidiyazis 100 mg/gün (yanıt yetersizse 200), özofageal 150, profilaksi 50; ≤40 kg mg/kg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.8 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K131)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.6 'ALT/AST’de anlamlı ve kalıcı bir yükselme halinde ilacın erken kesilmesi önerilmektedir' sayısal eşik yok; '>3 katı' cümlesi ilişki bildirimi, eylem eşiği değil; lab yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Amfoterisin B deoksikolat: §4.4 s.7 ve §4.5 s.8 aynı hüküm (yarar riske ağır basarsa, yakın izlem) → WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "'gerekirse ... dozu azaltılmalıdır' doz azaltımı ana yönerge → DOSE_LIMIT (K155-1). §4.4 s.7 aynı cümlede 'itrakonozol' yazım hatası var; doğru yazım 'itrakonazol' belgede geçiyor (K158)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: mikofenolat mofetil, siklosporin, takrolimus, prednizolon, flukonazol, ritonavir, rifampisin, vorikonazol ('mikafungin dozunun ayarlanmasına gerek yoktur', PK değişimi yok). §4.4 'hepatotoksik ve/veya genotoksik özellikler içeren eşzamanlı bir tedavi' hasta koşulu listesinde (K156-2), yazılmadı."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "UÇ: §4.2 s.1 'dozun kreatinin klerensine göre azaltılması gerekebilir. Bu nedenle LİPHONİS’i böbrek yetmezliği olan hastalarda kullanılmamalıdır' derecesiz yasak (bant olmaz, §5 kapsam dışı); §4.4 s.3 ise 'hafif ila orta dereceli böbrek yetmezliği ... dikkatli kullanılmalıdır' ve 'GFR 30 ila 59 ... doz ayarlanmalıdır' diyor. §4.3/§4.4 dereceli hükümler yazıldı: [null,30) CI, [30,60) WARN (doz ayarı var ama mg yok -> DOSE_LIMIT değil), [60,90) WARN (hafif, sözel K143)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'30 ila 59' -> [30,60); aynı aralık için 'hafif ila orta ... dikkatli' sözel bandı sayısal banda bırakıldı (K143 öncelik). §4.2'deki 'kreatinin klerensi' ölçü adı, sayısal bantlar GFR verdiği için kullanılmadı (tek measure)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 7,
+    "note": "'maksimum' yok; 'Önerilen doz, günde bir defa 200 mg ... Doz 267 mg ... titrasyon yapılabilir' -> aralık üst ucu 267 (K140-2). 200 mg da olası okuma."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "CK: 'kas ağrısı ... ve/veya CPK’da ... 5 katını geçen' -> 've/veya' ile CK tek başına yeterli, 'tedaviye son verilmelidir' -> [5,null) CI (D5). Kreatinin 'ULN %50’sinden fazla bir yükselme ... tedavi kesilmelidir' (s.4) böbrek ölçüsü ÜSN katı; böbrek ölçüsü lab'e yazılmaz, mg/dL SCr değeri yok -> yazılmadı. Hepatit belirtisi + lab doğrulaması sayısız."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "UÇ: §4.3 'Fibratlar veya ketoprofen ile tedavi sırasında fototoksik reaksiyon veya bilinen fotosensitivite' kontrendikasyon; 'aşırı duyarlılık' ifadesi değil, yazılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'fenofibratın bir HMG CoA-redüktaz inhibitörü veya başka bir fibrat ile birlikte reçetelenmesi ... hastalarına uygulanmalıdır' hasta grubuyla sınırlı (WARN, K157-1); eş adlar 'HMG CoA-redüktaz inhibitörü', 'bir diğer fibrat', 'başka bir fibrat' -> §4.5 adları (K156-6)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Simvastatin: §4.5 'simvastatin farmakokinetiği etkilediğine ilişkin kanıt bulunmamaktadır' ama §4.4 eşzamanlı kullanımda kreatinin artışı (advers olay, K156-5) ve belgenin adlandırdığı HMG-CoA redüktaz inhibitörü üyesi (K168) -> WARN."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Glitazonlar eylemi s.5 'HDL – kolesterol çok düşükse tedavilerden herhangi birinin kesilmesi önerilmektedir'; alıntı tek sayfaya sığsın diye s.4 cümlesi."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "'dikkatle izlenmeli ve gerekirse bu ilaçlar için doz ayarlaması yapılması önerilmektedir' -> DOSE_LIMIT (K155-1; doz ayarı ana yüklemlerden biri)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: fenilbutazon (yalnız in vitro, 'kanıtlanmış klinik etkileşimi bildirilmemiştir'); kemirgen mikrozomal oksidaz cümlesi (eylemsiz); CYP3A4/2D6/2E1/1A2 inhibitörü olmadığı; §4.4 ikincil hiperlipidemi ilaç listesi (diüretikler, östrojenler, kontraseptifler, immünosüpresifler, proteaz inhibitörleri) ve östrojen 'belirlenmelidir' hasta değerlendirmesi (K141-10); §4.3 ketoprofen fotosensitivite öyküsü."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş."
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 'eGFR <20 ... karaciğer toksisitesi açısından dikkatli bir şekilde izlenmelidir' → [null,20) WARN (K131 'dikkatli'; K164 rivastigmin 'yakından takip' emsali). 'Glomerüler filtrasyon hızı indeksi <10 mL/dk ... veya diyalize giren hastalarla hiçbir klinik deney yapılmamıştır' bu bandın içinde kalıyor; ağır eylem WARN (§5 öncelik)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 ve §4.4 s.8 'Geç 4. evre KBY (eGFR <25 mL/dk/1,73 m2) hastaları için kısıtlı veri' eylem fiilsiz → LIMITED_DATA; <20 WARN bandıyla örtüşmesin diye [20,25) (K141-11). 'Böbrek yetmezliği olan hastalar için doz ayarlaması yapılmasına gerek yoktur' derecesiz, bant değil."
+  },
+  {
+    "field": "bands",
+    "rule_no": 2,
+    "note": "UÇ (okuyucu-3): §4.2 s.2-3 ve §4.4 s.8 'Böbrek yetmezliği 5. evre KBY’ye ilerlemesi durumunda tolvaptan tedavisi durdurulmalıdır' durdurma hükmü (D5) ama belge 5. evre için sayısal eşik vermiyor ve '5. evre' §5 sözel derece tablosunda yok → bant yazılmadı. Seçenek b: KDIGO 'şiddetli/ileri' sayılıp [null,30) CI (bu durumda 4. evre de CI olur; belge 1-4. evreyi endikasyonda sayıyor); seçenek c: G5 için belgede olmayan 15 eşiği (uydurma, yazılmamalı). §4.3 'Anüri' kontrendikasyonu sayısal değil, nota."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günlük toplam dozlar 60, 90 veya 120 mg’dır' ve 'günlük 120 mg tolvaptan (90 mg + 30 mg) hedef bölünmüş doz' → 120 (K140-2 üst uç; açık 'maksimum' yok). Güçlü/orta CYP3A inhibitörlerinde azaltılmış doz tablosu §4.2'de (etkileşim satırı §4.5'ten)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 10,
+    "note": "§4.4 s.6 'tedavinin tamamen kesilmesi' kılavuzları: 'ALT veya AST > ULN’nin 8 katı' koşulsuz → ALT ve AST [8,null) CONTRAINDICATED, uln (D5, K140-5; '>a' → lower a, K141-9). UÇ (okuyucu-3): öteki ölçütler koşullu ve yazılmadı: 'ALT veya AST > ULN’nin 5 katı, 2 haftadan daha uzun bir süre boyunca' (süre koşulu), 'ALT veya AST > ULN’nin 3 katı ve (BT>ULN’nin 2 katı ya da ... [NR]>1,5)' (birleşik koşul; INR Özarda kodu yok), 'ALT veya AST ULN’nin 3 katı ... kalıcı semptomlar ile birlikte' (semptom koşulu). Seçenek b: [5,8) CI (süre koşulu yok sayılarak)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.3 ve §4.4 s.5 'tedavi öncesinde karaciğer enzimlerinin yükselmesi' / kesme kriterlerini karşılayan başlangıç değerleri kontrendike: başlangıç eşiği, ayrıca lab yazılmadı (K142-15). 'ALT ve AST seviyelerinin ... ULN 3 kat altında ... tekrar başlanabilir' yeniden başlama koşulu."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Hamilelik' ve §4.6 s.11 'JİDREN’in gebelerde kullanımı kontrendikedir' → CONTRAINDICATED."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.4 s.7 benzazepin türevi örnekleri (benazepril, konivaptan, fenoldopam mesilat, mirtazapin) §4.3'te değil, aşırı duyarlılık listesine eklenmedi."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.5 s.9 'Orta dereceli veya güçlü derecede CYP3A inhibitörleri aldıkları süre boyunca ... doz seviyesinin düşürülmesi tavsiye edilir' → DOSE_LIMIT (K155-1); ad aynı pasajdaki 'Orta dereceli veya güçlü CYP3A inhibitörleri' yazımı. s.8 örnek listesi (orta: amprenavir ... verapamil; güçlü: itrakonazol, ketokonazol, ritonavir, klaritromisin) eylem fiilsiz maruziyet artışı; sınıf üyeleri sınıfın eylemini alır (K168, K156-7) → DOSE_LIMIT; alıntı adların geçtiği s.8 cümlesi. Ketokonazol (EAA %440) ve flukonazol (%200) PK cümleleri s.9. 'darunavir/ritonavir' belgedeki yazımla, 'ritonavir' güçlü listede ayrıca geçtiği için ayrı partner. Greyfurt suyu gıda (K35)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A indükleyicileri 'kaçınılmalıdır' → WARN (K133); örnekler ayrı partner (K140-3); sarı kantaron bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "Serum sodyumu artıran ürünler: sınıf cümlesi 'tavsiye edilmez' → WARN; hipertonik salin ve oral sodyum formülasyonları ('hiçbir deneyim ve bilgi yoktur' cümlesi) ile yüksek sodyum içerikli ürünler/efervesan analjezikler/dispepsi tedavileri ('de serum sodyum konsantrasyonunu arttırabilir') belgenin adlandırdığı sınıf üyeleri, sınıfın eylemini alır (K168)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 0,
+    "note": "Diüretikler: ana fiil 'uygun tedbirler alınmalıdır' (WARN); tedbirlerin 'diüretik doz seviyelerinin düşürülmesini ... içerebilir' kısmı yan cümle (K156-3) → DOSE_LIMIT değil."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 0,
+    "note": "Belgede 'P-pg' yazım hatası; doğru yazım 'P-gp' aynı belgede geçiyor → partner adı 'P-gp' ile, alıntı değişmedi (K158)."
+  },
+  {
+    "field": "interactions[34]",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-3): rosuvastatin BCRP substratı olarak Cmaks %54/EAA %69 artış + BCRP sınıf cümlesi 'dikkatlice takip edilmeli' → WARN yazıldı. Sonraki paragraf (OATP1B1): metabolit yüksekliğinde 'rosuvastatin veya furosemid farmakokinetiğini anlamlı olarak değiştirmemiştir' ve statinlerle 'advers etki profilinde hiçbir değişiklik gözlemlenmemiştir'. Seçenek b: K142-14 (istenmeyen olay artışı yok) ile rosuvastatin yazılmaz."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: varfarin, amiodaron ('hiçbir etki göstermemiştir'), lovastatin (1,3-1,5 kat artış, 'klinik açıdan ilgili olmasa da', K142-14), furosemid ('anlamlı olarak değiştirmemiştir'), pitavastatin (advers etki değişikliği yok), OATP1B1/OAT3 in vitro (D19), sigara ve alkol ('oldukça kısıtlıdır', eylem yok; K156-1)."
+  }
+]

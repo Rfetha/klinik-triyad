@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 tablo (standart dozun yüzdesi): '>50 → 100' normal satır, bant yazılmadı (K155-3). '15-50 → 75' yüzde, günlük mg değil (doz mg/m2) → [15,51) WARN (DOSE_LIMIT yazılmadı). '<15 → Kontrendikedir' ve §4.3 'kreatinin klerensi<15 mL/dak' → [null,15) CONTRAINDICATED; 15 '15-50' bandında. §4.4 s.4 'Hemodiyaliz uygulanan orta ... veya şiddetli ... böbrek yetmezliği olan hastalara düşük dozda' aynı bantlar, sayı yok. §4.4 s.3 'renal klerensin 50 mL/dak.’dan az olması' sonraki doz koşulları listesinde (metin bozuk, kür öncesi koşul), bant yazılmadı (K142-15)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz '60-120 mg/m2' / '100 mg/m2' vücut yüzey alanına göre; mg/gün yazılmadı (null)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Nötrofil <1.500 hücre/mm3 ve trombosit <100.000 hücre/mm3 'uygulanmamalıdır' Özarda kodu olmayan testler, kür öncesi eşik (K142-15); lab yazılmadı. Düşük serum albümin sayısal eşik vermiyor."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.6 'mutlak bir endikasyon olmadıkça gebelik döneminde kullanılmamalıdır' ve 'gerekli olmadıkça ... gebelik döneminde kullanılmamalıdır' koşullu → WARN (K131/K133). §4.3'te gebelik yok (laktasyon kontrendike; emzirme kapsam dışı)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Aktif bileşen' → etken adı 'etoposid' (K140-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Aşılar: §4.3 s.3 'Bağışıklık sistemi baskılanmış hastalarda sarı humma ya da canlı aşılar ile eş zamanlı kullanımı' ve §4.5 s.5 'Canlı aşılar, immünsüprese hastalarda kontrendikedir' hasta koşuluyla nitelenmiş yasak → WARN (K156-4; karboplatin/irinotekan 'canlı aşı' WARN emsali). §4.3 'sarı humma' ile §4.5 'Sarı humma aşısı' eş ad; eylemsiz §4.5 cümlesindeki tam ad yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 tümör lizis sendromu 'diğer kemoterapötik ilaçlarla birlikte kullanılmasının ardından ... bildirilmiştir' eylemsiz advers olay → WARN (K156-5; gemsitabin 'kemoterapötikler' WARN emsali). §4.4 s.3 'Etoposid tedavisine başlamadan önce radyoterapi veya kemoterapi verildiyse ... yeterli bir zaman aralığı' önceki tedavi; ayrı satır yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: fenilbutazon, sodyum salisilat, aspirin ('İn vitro plazma protein bağlanması ... etoposidi plazma proteininden ayırabilir', in vitro bağlamda fiilsiz, K164/D19); antrasiklinler (preklinik çapraz direnç, fiilsiz); presör ajanlar, kortikosteroidler, antihistaminikler (anafilaksi tedavisi, etkileşim değil). Siklosporin 'yüksek doz' nitelemesi nota (eylemsiz PK → WARN)."
+  }
+]

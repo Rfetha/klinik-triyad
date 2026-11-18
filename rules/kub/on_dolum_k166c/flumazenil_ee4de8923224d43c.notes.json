@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda doz ayarlamasına gerek yoktur': derecesiz, sayısız; KDIGO bandına çevrilemez (§5 kapsam dışı), bant yazılmadı; measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Günlük doz yok: anestezide 'toplam doz 1 mg’ı aşmamak kaydıyla' (uygulama başına toplam), yoğun bakımda 'toplam doz 2 mg’a ulaşıncaya kadar' ve 'Saatte 0,1-0,4 mg İ.V. infüzyon' (s.2). Birim mg/gün değil; null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yalnızca hasta için yarar fetüs için potansiyel risklerden ağır bastığı durumlarda kullanılmalıdır' koşullu izin -> WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Flumazenil veya ...' -> etken adı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı (hasta koşulu/grubu, K140-4, K156-2): §4.3 s.3 'Kafa içi basıncı kontrolü veya status epileptikus gibi hayatı tehdit edici potansiyel durumların kontrolü için benzodiazepin verilmiş olan hastalarda LAUZENİL kontrendikedir' (benzodiazepin endikasyonun hedefi; koşul hasta durumu); §4.4 s.4 'Uzun süre benzodiazepin ile tedavi edilen epilepsili hastalarda antagonistin kullanılması önerilmez'; 'daha önce midazolam ile yatıştırılmış çocuklar ... en az 2 saat boyunca izlenmelidir'; §4.4 'benzodiazepinler ve siklik antidepresanlar ile zehirlenme durumunda' (zehirlenme hasta durumu; §4.5 trisiklik antidepresanlar satırı karşılıyor); 'alkolizm ve diğer ilaç bağımlılığı olan hastalarda ... dikkatli kullanılmalıdır' (alkolizm hastalık, alkol kullanımı değil; K156-1 dışı). Yoksunlukta diazepam/midazolam verilmesi tedavi önerisi."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'Diğer merkezi sinir sistemi depresanları ile etkileşim gözlenmemiştir'; midazolam, flunitrazepam, lormetazepam 'farmakokinetiğinde herhangi bir değişiklik gözlenmemiştir'; 'Etanol ile flumazenil arasında herhangi bir farmakokinetik etkileşim yoktur' (K142-14). Benzodiazepinlerin kendisi (§4.5 'benzodiazepinlerin merkezi etkilerini tersine çevirir') endikasyon/etki mekanizması, satır yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-6): 'zopiklon', 'triazolopiridazin' §4.5 s.5 'flumazenil ile antagonize edilir' eylemsiz PD etki -> WARN yazıldı (K140-6 benzeri); etki mekanizması/endikasyon tanımı sayılırsa yazılmaz."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-6): 'periferik kas gevşeticiler' §4.4 s.3 'etkileri tamamen geçinceye kadar LAUZENİL verilmemelidir' (bağlam 'Ameliyat sonunda anesteziyolojide kullanıldığında'): zamanla nitelenmiş yasak -> WARN (K156-4, güvenli seçenek); yasak eşzamanlı etki süresini kapsadığı için koşulsuz sayılırsa CONTRAINDICATED."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'diğer psikotropik tıbbi ürünler (özellikle trisiklik antidepresanlar)': 'kazara aşırı doz durumunda ... özellikle dikkat edilmelidir' -> WARN; sınıf ve parantez üyesi ayrı partner (K140-3)."
+  }
+]

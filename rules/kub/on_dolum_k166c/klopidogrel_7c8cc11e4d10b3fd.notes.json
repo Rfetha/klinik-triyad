@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 ve §4.4 s.6 'Böbrek yetmezliği olan hastalarda klopidogrel ile elde edinilen terapötik deneyim sınırlıdır ... dikkatle kullanılmalıdır' derecesiz ve sayısız; bant yazılmadı (measure null)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "İdame 'Klopidogrel 75 mg’lık tek doz halinde verilmelidir' / 'günde bir kez 75 mg' tek değer (K140-2); 'maksimum' yok. 300 mg / 600 mg tek yükleme dozları nota."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'yararın risklere baskın olduğu durumlar haricinde ... kullanımından kaçınılması önerilir' koşullu → WARN (K131/K133)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'etkin madde' → 'klopidogrel' (K140-1). §4.4 s.6 tiyenopiridin çapraz reaksiyonu (tiklopidin, prasugrel) §4.3 kontrendikasyonu değil, yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.4 s.4 cümlesi 'travma, cerrahi ... hastalarda ve ASA, heparin ... birlikte alan hastalarda dikkatle kullanılmalıdır' iki ayrı kol (ve), ilaç kolu hasta koşuluna bağlı değil → WARN. Eş adlar (K156-6): ASA = 'asetilsalisilik asit' (§4.5); NSAİİ = 'NSAİİ’ler (COX-2 inhibitörleri dahil)' (§4.5); 'selektif serotonin gerialım inhibitörleri' = 'SSRI’ler' (§4.5); 'CYP2C19 güçlü indükleyicileri' = 'güçlü CYP2C19 indükleyicileri' (§4.4 s.6, §4.5 s.8 'kaçınılmalıdır'); 'kanama riski ile ilişkilendirilebilecek diğer ilaçlar' = §4.5 'kanama riski ile ilişkilendirilebilecek ürünler'; 'glikoprotein IIb/IIIa inhibitörleri' §4.5 s.7 aynı. §4.4 s.4 ASA + klopidogrel 'tedbirli olunmalıdır' aynı partner. Hepsi WARN."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Dipiridamol: üçlü antiplatelet tedavi 'akut kardiyoembolik olmayan iskemik inme veya TIA hastalarında' 'önerilmemektedir' → WARN (K156-4 hasta koşulu da WARN verir)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "CYP2C19 inhibitörleri: §4.4 s.5 ve §4.5 s.8 'kaçınılmalıdır' → WARN; §4.5 s.8 fiilsiz üye listesi önceki eylem cümlesinin eylemini alır (K156-7). Omeprazol/esomeprazol §4.5 'kullanımından kaçınılmalıdır' ile de WARN."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 6,
+    "note": "CYP2C8: §4.4 'CYP2C8 substratlarını içeren ilaçlar' ve §4.5 'CYP2C8 ile metabolizması ile öncelikli temizlenen ilaçlar' eş ad (K156-6); §4.5 alıntısında OCR 'i1e' aynen bırakıldı. Repaglinid ayrıca PK artışı (sağlıklı gönüllü)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 0,
+    "note": "Ritonavir/kobisistat destekli ART: 'ART ile desteklenmiş tedavilerle birlikte kullanılması önerilmemelidir' → WARN; ad eylem cümlesinden (K157-2), 'Desteklenmiş anti-retroviral tedaviler (ART)' eş ad."
+  },
+  {
+    "field": "interactions[32]",
+    "rule_no": 0,
+    "note": "Opioid agonistleri: 'Klinik ilgisi bilinmemektedir' ama ardından açık eylem 'parenteral bir antitrombosit ajan kullanılması düşünülmelidir' (akut koroner sendromlu hastalarda) → WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: lansoprazol ve pantoprazol (daha az etki; 'klopidogrel ve pantoprazolün birlikte kullanılabileceğini göstermektedir'; lansoprazol için UÇ dosyasına bakın); H2 blokörleri, antasidler ('kanıt yoktur'); atenolol, nifedipin, fenobarbital, östrojen, digoksin, teofilin, antiasitler, fenitoin, tolbutamid (anlamlı etki yok / güvenle uygulanabilir); diüretikler, beta blokerler, ADE inhibitörü, kalsiyum antagonistleri, kolesterol düşürücü ajanlar, koroner vazodilatörler, antidiyabetik ajanlar, antiepileptik ajanlar, GPIIb/IIIa antagonistleri ('klinik olarak anlamlı advers etkileşim kanıtı bulunmayan'); trombolitik/fibrinolitik ve ikili antiplatelet bağlamındaki §4.2 kullanım talimatları (K168). Heparin §4.5 'dikkatli olunmalıdır' aynı partner."
+  }
+]

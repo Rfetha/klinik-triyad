@@ -1,0 +1,145 @@
+{
+  "active_ingredient": "ibandronik asit",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "kırık riski yüksek postmenopozal kadınlarda osteoporoz"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "ibandronik asit"
+  ],
+  "interactions": [
+    {
+      "partner": "NSAİİ",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "Asetil salisilik asid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Kalsiyum destekleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "antiasitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "multivalent katyonlar (alüminyum, magnezyum, demir gibi) içeren bazı oral tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "alüminyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "magnezyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "demir",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klirensi 30 mL/dk’nın altındaki hastalarda, klinik deneyimin sınırlı olması nedeniyle, SEMPRİBAN uygulaması önerilmemektedir"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klirensi 30 mL/dk’nın altındaki hastalarda, klinik deneyimin sınırlı olması nedeniyle, SEMPRİBAN uygulaması önerilmemektedir"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klirensi 30 mL/dk’ya eşit ya da üzerinde olan hafif ya da orta derecede böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "SEMPRİBAN kırık riski yüksek postmenopozal kadınlarda osteoporoz tedavisinde endikedir"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "SEMPRİBAN gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "İbandronik asit veya 6.1 bölümünde listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık gösteren hastalarda,"
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "NSAİİ (Non-steroid Antiinflamatuvar İlaçlar) ve bifosfonatlar gastrointestinal rahatsızlıkla ilişkilendirildiğinden bunların SEMPRİBAN ile birlikte uygulanması sırasında dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Asetil salisilik asid, NSAİİ ve bifosfonatlar gastrointestinal irritasyonla ilişkilendirildiğinden, birlikte uygulanmaları sırasında dikkatli olunmalıdır"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum destekleyicileri, antiasitler ve multivalent katyonlar (alüminyum, magnezyum, demir gibi) içeren bazı oral tıbbi ürünler SEMPRİBAN’ın absorpsiyonuyla etkileşebilirler. Bu nedenle, hastalar SEMPRİBAN almadan en az 6 saat önce ve aldıktan sonra 1 saat süreyle başka oral bir ilaç almamalıdırlar."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum destekleyicileri, antiasitler ve multivalent katyonlar (alüminyum, magnezyum, demir gibi) içeren bazı oral tıbbi ürünler SEMPRİBAN’ın absorpsiyonuyla etkileşebilirler. Bu nedenle, hastalar SEMPRİBAN almadan en az 6 saat önce ve aldıktan sonra 1 saat süreyle başka oral bir ilaç almamalıdırlar."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum destekleyicileri, antiasitler ve multivalent katyonlar (alüminyum, magnezyum, demir gibi) içeren bazı oral tıbbi ürünler SEMPRİBAN’ın absorpsiyonuyla etkileşebilirler. Bu nedenle, hastalar SEMPRİBAN almadan en az 6 saat önce ve aldıktan sonra 1 saat süreyle başka oral bir ilaç almamalıdırlar."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum destekleyicileri, antiasitler ve multivalent katyonlar (alüminyum, magnezyum, demir gibi) içeren bazı oral tıbbi ürünler SEMPRİBAN’ın absorpsiyonuyla etkileşebilirler. Bu nedenle, hastalar SEMPRİBAN almadan en az 6 saat önce ve aldıktan sonra 1 saat süreyle başka oral bir ilaç almamalıdırlar."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum destekleyicileri, antiasitler ve multivalent katyonlar (alüminyum, magnezyum, demir gibi) içeren bazı oral tıbbi ürünler SEMPRİBAN’ın absorpsiyonuyla etkileşebilirler. Bu nedenle, hastalar SEMPRİBAN almadan en az 6 saat önce ve aldıktan sonra 1 saat süreyle başka oral bir ilaç almamalıdırlar."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Kalsiyum destekleyicileri, antiasitler ve multivalent katyonlar (alüminyum, magnezyum, demir gibi) içeren bazı oral tıbbi ürünler SEMPRİBAN’ın absorpsiyonuyla etkileşebilirler. Bu nedenle, hastalar SEMPRİBAN almadan en az 6 saat önce ve aldıktan sonra 1 saat süreyle başka oral bir ilaç almamalıdırlar."
+    }
+  }
+}

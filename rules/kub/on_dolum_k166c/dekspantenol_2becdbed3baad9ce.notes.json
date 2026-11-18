@@ -1,0 +1,32 @@
+[
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'Maksimum' yok. Genel 'Günde bir defa veya haftada birkaç defa bir ampul' (500 mg); paralitik ileus tedavisi 'Gerektiğinde 6 saatte bir ... 2 ampul (1000 mg)' (günlük toplam hesap gerektirir); burning feet 'Günde ½ veya 1 ampul (250 mg-500 mg)'. Birden çok endikasyon ve hesap: null (K140-2)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 'Böbrek/karaciğer yetmezliğine ilişkin bir bilgi bulunmamaktadır.' Bant yok."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "'süksinilkolin uygulaması sonrası bir saat içinde uygulanmamalıdır': yasak zamanla nitelenmiş, bir saat ara kaçış veriyor (K156-4, K157-1 'gerekirse 2 saat ara' emsali) -> WARN. Aynı partner için 'Süksinilkolinin etkilerinin dekspantenol uygulanan kadınlarda daha uzun sürdüğü görülmüştür' (s.3) nota."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "UÇ: antibiyotikler, narkotikler, barbitüratlar 'yalnız başına veya ... birlikte alındığı zaman alerjik reaksiyonlar gösterebilir' eylemsiz advers olay bildirimi; K156-5 (PK değişmeden advers olay artışı -> WARN) ile WARN yazıldı, ancak cümle olayı 'yalnız başına' da veriyor (artış bildirmiyor)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'REXTENOL streptomisin ve salisilatların yan etkilerini azaltmaktadır' (yararlı yön, eylemsiz; UÇ). §4.4 'Hasta eğer enfeksiyon tedavisi alıyorsa dikkatli kullanılmalıdır' (partner ilaç/sınıf adı değil; UÇ). §4.4 adinamik ileus yönetimindeki 'gastrointestinal motiliteyi azalttığı bilinen ilaçlardan kaçınılmasını' hastalık yönetimi tarifi (K164 kolit/peristaltik emsali) yazılmadı. Hemofili 'çok dikkatli' hasta durumu."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş; ilk ruhsat 05.01.2023 kullanılmadı."
+  }
+]

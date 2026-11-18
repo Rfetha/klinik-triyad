@@ -1,0 +1,67 @@
+[
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "Hafif böbrek yetmezliği (CrCl ≥50-≤80) için sınır 700 mg/6 ay ('1000 mg BYANNLI dozu önerilmemektedir'); doz günlük mg değil → DOSE_LIMIT yazılamaz, WARN (kılavuz §4 bands). ≤80 → upper 81. §4.4 s.8 aynı bantlar tekrar. 'Bkz. genel doz' türü normal satır yok."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'Orta veya şiddetli böbrek yetmezliği (kreatinin klirensi < 50 mL/dk) ... önerilmemektedir' → [null,50) WARN; ortak uç 50 belgede '≥50' ile hafif bandına ait."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz 6 ayda bir 700 mg ya da 1000 mg (günlük değil) → null (P18 kural 8)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.12 'kesin olarak gerekmedikçe gebelik sırasında kullanılmamalıdır' ve s.12 'gebe kalmayı planlayan kadınlarda yalnızca açıkça gerekli olduğu takdirde' → WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin maddeye' → paket etken adı 'paliperidon palmitat' (K140-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "QT sınıfı eş adları tek partner (K156-6): §4.4 s.6 'QT aralığını uzattığı düşünülen diğer tıbbi ürünler' (ilk geçen) ile §4.5 s.10 'QT aralığını uzattığı bilinen tıbbi ürünler', ikisi WARN. Örnek sınıf ve etkenler ayrı partner (K140-3, K142-13); 'bazı ...' nitelemesi belgedeki ifadeyle korundu (K142-16)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'Psikostimulanlar' (§4.4) ile §4.5 s.11 'psikostimülanlar' yazım varyantı tek partner, ilk geçen yazım (K146 D18). §4.4 'Stimulan tedavisinin tedricen bırakılması önerilir' aynı partner."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "'diğer antipsikotikler' eş adları tek partner (K156-6): QT cümlesi 'bazı diğer antipsikotikler', MSS cümlesi 'çoğu antipsikotik', ortostatik cümle 'diğer antipsikotikler'; hepsi WARN. Aynı biçimde 'trisiklikler' (ortostatik ve nöbet cümleleri) ve 'meflokin' (QT ve nöbet cümleleri) birer kez yazıldı."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 12,
+    "note": "UÇ (okuyucu-3): levodopa/diğer dopamin agonistleri 'etkisini antagonize edebilir ... gerekli görülürse, her tedavinin etkili en düşük dozu reçete edilmelidir' → WARN yazıldı (P18 kural 12 'en düşük doz' çözülmemiş; koşullu cümle). Seçenek b: DOSE_LIMIT (K155-1 doz yönergesi)."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 6,
+    "note": "Karbamazepin: 'BYANNLI dozu yeniden değerlendirilmeli ve gerekirse artırılmalıdır' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 0,
+    "note": "Risperidon: aşırı duyarlılıkta da (§4.3) geçer; etkileşim satırı §4.5 'dikkatli olunmalıdır' → WARN. 'oral paliperidon' formu partneri tanımlıyor (K157-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: divalproeks sodyum/valproat ('farmakokinetiğini etkilememiştir', 'klinik olarak anlamlı bir etkileşim beklenmemektedir'), lityum ('çalışması gerçekleştirilmemiştir; ... beklenmemektedir'), paroksetin ('klinik olarak anlamlı bir etki göstermemiştir'), sitokrom P450 substratları ('beklenmemektedir'), CYP2D6/CYP3A4 (in vitro). §4.4 'antikolinerjik aktiviteye sahip eş zamanlı ilaç kullanımı' (vücut ısısı risk durumları listesi) ve 'Eş zamanlı olarak santral sinir sistemi depresanı kullanan hastalar' (uyku apnesi hasta grubu listesi) K156-2 gereği yazılmadı. 'alfa 1a-adrenerjik antagonist etkiye sahip tıbbi ürünler' (IFIS) kullanım öyküsünün cerraha bildirilmesi, partner değil."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Aynı etkenin başka belgeleri (paliperidon, diğer paliperidon palmitat KÜB'leri) onaylı tabanda yok; MÜKERRER değil (risperidon N05AX08 ayrı etken)."
+  }
+]

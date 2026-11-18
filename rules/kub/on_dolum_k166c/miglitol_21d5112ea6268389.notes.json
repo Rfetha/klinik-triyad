@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'serum kreatinin>2 mg/dL' ondalık SCr ölçüsü → lower 2 (K141-9). 'uzun süreli klinik araştırmalar yürütülmemiştir. Bu yüzden ... önerilmez' → WARN (K149-2). Aynı cümle §4.4 s.4'te tekrar. Ölçü mg/dL, dönüştürme yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "UÇ (okuyucu-3): §4.2 s.1-2 'Tavsiye edilen maksimum dozun günde 3 defa 100 mg'ı aşmaması gerekir', 'günde üç defa 100 mg'a (önerilen maksimum günlük doz)', 'önerilen maksimum dozu günde üç defa 100 mg'dır'. Günlük toplam (300 mg) belgede yazmıyor, hesap gerektirir → null (K140-2, kılavuz §2). Seçenek b: 300 (K156-8 açık maksimum)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.6 'Gebe kadınlara verilirken tedbirli olunmalıdır' ve 'gerçekten gerekli ise kullanılmalıdır' → WARN (K131)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Eğer hipoglisemi oluşursa, bu ilaçlar ile ilgili uygun doz ayarlanması yapılması gerekir' (sülfonilüre ajanları) DOSE_LIMIT olurdu ama §4.2 etkileşim satırı üretmez (K168); §4.4 s.4 cümlesi eylem fiilsiz etki artışı → WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-3): digoksin sağlıklı gönüllüde %19/%28 düşüş (K140-6 → WARN) ama 'digoksin tedavisi gören diyabet hastalarında ... digoksinin plazma konsantrasyonu değişmemiştir'. K142-14 istisna ifadelerinden biri yok; WARN yazıldı. Seçenek b: yazılmaz (hasta grubunda değişiklik yok)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "§4.5 cümlesi s.5-s.6'ya taşıyor: enzim preparatları (amilaz, pankreatin) s.5 parçasında, eylem 'Bu ilaçlar ile birlikte kullanımından kaçınılmalıdır' s.6'da → WARN (K133). Alıntı tek sayfa kuralı nedeniyle s.5 parçası. 'amilaz', 'pankreatin', 'kömür' parantez örnekleri ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: gliburid ('potansiyel olarak anlamlı bir etkileşim yoktur'), metformin (%12/%13 düşüş, 'istatistiksel olarak anlamlı değildir', K142-14), varfarin ve nifedipin ('herhangi bir etkisi görülmemiştir'), antasitler (PK etkilenmedi). §4.2 sülfonilüre ve §4.4 glukoz/glukagon/insülin tedavi önerileri partner değil."
+  }
+]

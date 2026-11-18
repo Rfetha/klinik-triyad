@@ -1,0 +1,183 @@
+{
+  "active_ingredient": "etoposid",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 15,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 15,
+      "upper": 51,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "küçük hücreli akciğer kanseri",
+    "seminomatöz olmayan testis karsinomu",
+    "küçük hücreli olmayan akciğer kanseri (palyatif)",
+    "Hodgkin hastalığı (yeniden indüksiyon)",
+    "Hodgkin dışı lenfoma (non-Hodgkin lenfoma)",
+    "akut myelositik lösemi",
+    "koriyon karsinoma"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "etoposid",
+    "podofilotoksinler",
+    "podofilotoksin türevleri"
+  ],
+  "interactions": [
+    {
+      "partner": "Sarı humma aşısı",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "canlı aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "diğer kemoterapötik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sisplatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "diğer enzim indükleyici antiepileptikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Antiepileptik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "benzer miyelosupresan etkiye sahip diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin klerensi (mL/dak) Önerilen günlük doz (standart dozun yüzdesi)"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "<15 Kontrendikedir (Kontrendikasyonlar bölümüne bakınız)."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "15-50 75"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Etoposid küçük hücreli akciğer kanserinde etkinliği kanıtlanmış diğer kemoterapötik ajanlarla kombine şekilde ve seminomatöz olmayan testis karsinomu tedavisinde uygun cerrahi, kemoterapi veya radyoterapi tedavisi almış hastalarda, etkinliği kanıtlanmış diğer kemoterapötik ajanlarla kombine şekilde kullanılabilir. Ayrıca, küçük hücreli olmayan akciğer kanserinin palyatif tedavisinde, Hodgkin hastalığının yeniden indüksiyon tedavisinde, Hodgkin dışı lenfoma (non-Hodgkin lenfoma) ve akut myelositik löseminin indüksiyon tedavisinde ve koriyon karsinomanın indüksiyon ve yeniden indüksiyon tedavisinde objektif yanıt alınabileceği gösterilmiştir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "ETOPOSİD EBEWE mutlak bir endikasyon olmadıkça gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Aktif bileşen, podofilotoksinler veya podofilotoksin türevleri veya Bölüm 6.1’de listelenen yardımcı maddelerinden herhangi birine karşı aşırı duyarlılığı olan hastalar"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Aktif bileşen, podofilotoksinler veya podofilotoksin türevleri veya Bölüm 6.1’de listelenen yardımcı maddelerinden herhangi birine karşı aşırı duyarlılığı olan hastalar"
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Aktif bileşen, podofilotoksinler veya podofilotoksin türevleri veya Bölüm 6.1’de listelenen yardımcı maddelerinden herhangi birine karşı aşırı duyarlılığı olan hastalar"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Sarı humma aşısı ile ölümcül sistemik vaksinal hastalık riski artmıştır."
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bağışıklık sistemi baskılanmış hastalarda sarı humma ya da canlı aşılar ile eş zamanlı kullanımı (bkz. Bölüm 4.5)"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Etoposidin diğer kemoterapötik ilaçlarla birlikte kullanılmasının ardından tümör lizis sendromunun (bazen ölümcül olabilir) görüldüğü bildirilmiştir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Oral etoposid ile uygulanan, 2000 ng/mL’nin üzerinde plazma konsantrasyonuna sebep olan yüksek doz siklosporin, tek başına etoposid ile kıyaslandığında etoposidin toplam vücut klerensinde %38’lik bir azalmaya ve etoposid maruziyetinde (EAA) %80’lik bir artışa yol açmıştır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Beraberinde alınan sisplatin tedavisi ise, azalan etoposid toplam vücut klerensi ile ilişkilendirilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Beraberinde alınan fenitoin tedavisi, artan etoposid klerensi ve etkililikte azalma ile ilişkilendirilir; diğer enzim indükleyici antiepileptiklerle tedavide ise artan ETOPOSİD EBEWE klerensi ve etkililikte azalmaya yol açabilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Beraberinde alınan fenitoin tedavisi, artan etoposid klerensi ve etkililikte azalma ile ilişkilendirilir; diğer enzim indükleyici antiepileptiklerle tedavide ise artan ETOPOSİD EBEWE klerensi ve etkililikte azalmaya yol açabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Antiepileptik ilaçların ve ETOPOSİD EBEWE’nin birlikte uygulanması, ilaçlar arasındaki farmakokinetik etkileşimler nedeniyle azalan nöbet kontrolüne yol açabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Varfarin ve etoposidin birlikte uygulanması, uluslararası normalleştirilmiş oranın (INR) artmasına neden olabilir. INR’nin yakından izlenmesi önerilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Etoposid gibi benzer miyelosupresan etkiye sahip diğer ilaçların önceden veya eşzamanlı kullanımının, aditif veya sinerjik etkilere yol açabilir"
+    }
+  }
+}

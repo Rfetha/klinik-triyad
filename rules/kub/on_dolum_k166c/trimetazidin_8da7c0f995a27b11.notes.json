@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Metin ağır OCR kaybıyla çıkarılmış (satırların çoğu yarım; §4.1, §4.3, §4.4, §4.5, §4.6 içeriği büyük ölçüde yok). Yalnız okunabilen parçalar kullanıldı."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "§4.2 s.1-2 'eatinin klirensi 30-60 mL/dak)' ve 'hastalarda (kreatinin klerensi 30-60 mL/dak ... tablettir (1 x 35 mg).' azaltılmış doz görünüyor ama günlük ifade ('günde') metinde kayıp -> DOSE_LIMIT yazılmadı, WARN [30,61) (kılavuz §4 bands: günlük mg okunamıyorsa WARN)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "UÇ: §4.3 Kontrendikasyonlar altında yalnız '30 mL/dak).' parçası okunuyor (ölçü adı, '<' ve fiil kayıp). Ağır böbrek yetmezliği kontrendikasyonu olduğu düşünülüyor ama metinde tam yazmıyor; güvenli seçenek [null,30) WARN yazıldı. Seçenekler: a) CI, b) WARN (yazılan), c) yazma."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Sabah ve ak am yemeklerle birlikte 1 tablet.' (35 mg MR) günde iki kez -> hesap gerekir (2×35), 'maksimum' yok -> null (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 yalnız 'Gebelik kategorisi: C' ve 'risk' parçası okunuyor; hüküm cümlesi kayıp -> null."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 maddeleri OCR'da kayıp; aşırı duyarlılık maddesi okunamadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 içeriği OCR'da tamamen kayıp ('4.5. Di er etkile imler ve di er etkile im ekilleri' başlığından sonra doğrudan §4.6); etkileşim yazılmadı. §4.4 Parkinson/hareket bozukluğu uyarıları parçalı, ilaç adı yok."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "§4.1 içeriği kayıp -> null."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Yalnız 'Ruhsat yenileme tarihi: 30.04.2019' (ruhsat tarihi, KÜB tarihi değil); KÜB yenilenme tarihi kayıp -> null (K133)."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 'Böbrek yetmezliği olan hastalarda kullanımına ilişkin veri mevcut değildir.' derecesiz -> bant yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.4 'Günlük önerilen doz olan 200 mg-400 mg aşılmamalıdır' -> 400 (K156-8); §4.2 'doz günde bir kez alınan 400 mg’a ... çıkarılabilir' ile tutarlı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'Eğer ALT seviyesi normal değerin üzerine çıkarsa veya normalin %30’u kadar yükselirse ... ketokonazol tedavisine ara verilmelidir' 'ara ver' eşiği -> lab yazılmadı (K142-15). 'Karaciğer enzimleri yükselmiş olan hastalarda ... tedaviye başlanmamalıdır' sayısız başlangıç koşulu."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 ve §4.5 (s.6 'kontrendike olan ilaçlar' örnek listesi) aynı CI ilaçları tekrarlıyor; §4.3 satırları yazıldı, §4.5 tekrarları nota (K141-12). 'CYP3A4 substratları olan ...' niteleme, bütün CYP3A4 substratları CI değil (s.7 'dikkatli' listesi de CYP3A4 substratı) -> sınıf satırı yazılmadı. 'levasetilmetadol (levometadil)' eş ad; ilk geçen ad yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "'oral midazolam' yol partneri tanımlıyor -> CI (K157-1); 'IV midazolam' s.7 'dikkatli ... gerekirse dozları azaltılmalıdır' listesinde ayrı partner (DOSE_LIMIT)."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 0,
+    "note": "§4.4 'Hastalar tedavi esnasında alkol tüketilmemesi konusunda uyarılmalıdır' koşulsuz yasak -> CONTRAINDICATED (K156-1; onaylı tabanda 'alkol alınmamalıdır' emsalleri CI: ornidazol, melatonin, benzidamin)."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 0,
+    "note": "§4.4 asit nötralize edici ilaçlar 'en az 2 saat sonra kullanılmalıdır' zaman aralığı kaçış -> WARN (K156-4). §4.5 'antiasitler' eş ad, nota (K156-6). §4.4 'asit salınımı baskılanan (H2 antagonistleri, proton pompa inhibitörleri kullananlar) hastalarda ... asit arttırıcı içecekler ile alınması önerilir' hasta grubu içinde (K156-2); bu sınıflar §4.5 PK cümlesinden WARN."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 0,
+    "note": "§4.5 'Gastrik asiditeyi azaltan ilaçlar ketokonazol emilimini bozar' ile 'gastrik asit süpresanları (...)' eş ad; ilk geçen ad yazıldı (K156-6). Üyeler (antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) eylemsiz PK -> WARN (K140-6). s.6 cümlesi bozuk birleşik ('enzim indükleyici ilaçlar gastrik asit süpresanları ... azaltır')."
+  },
+  {
+    "field": "interactions[38]",
+    "rule_no": 0,
+    "note": "Enzim indükleyiciler: ad eylem cümlesinden 'güçlü enzim indükleyici ilaçlar' (K157-2); ilk geçen 'enzim indükleyici ilaçlar' nota. Üyeler sınıfın WARN eylemini alır (K168). Karbamazepin ve rifabutin s.7 DOSE_LIMIT listesinde de geçiyor; ağır eylem DOSE_LIMIT kaldı (K141-12), WARN alıntısı nota."
+  },
+  {
+    "field": "interactions[44]",
+    "rule_no": 6,
+    "note": "s.6-7 'Aşağıdaki ilaçlar ... dikkatli olunmalı ve ... izlenmelidir. Ketokonazol ile birlikte kullanıldığında, gerekirse dozları azaltılmalıdır.' başlık cümlesi -> DOSE_LIMIT (K155-1, K155-2); fiilsiz maddeler başlığın eylemini alır. Alıntılar adların geçtiği s.7 liste satırları."
+  },
+  {
+    "field": "interactions[71]",
+    "rule_no": 0,
+    "note": "Rapamisin: maddenin kendi ifadesi '(sirolimus-birlikte kullanımı önerilmez)' -> WARN (K155-2: eylem maddenin kendi cümlesinden); başlığın DOSE_LIMIT'i uygulanmadı. 'sirolimus' eş ad, nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.1 / s.2 'fungal menenjit tedavisinde ... kullanılmamalıdır' endikasyon sınırı. §4.4 'diğer ilaçlarla karaciğer toksisitesi gelişmiş olan hastalarda ... başlanmamalıdır' hasta öyküsü (K141-10)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'olası yararlar ... zarar riskinin üzerinde olmadıkça gebelikte kullanılmamalıdır' koşullu -> WARN (K133)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş."
+  }
+]

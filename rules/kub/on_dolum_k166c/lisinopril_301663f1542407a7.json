@@ -1,0 +1,510 @@
+{
+  "active_ingredient": "lisinopril",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 10,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 2.5
+    },
+    {
+      "lower": 10,
+      "upper": 31,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 5
+    },
+    {
+      "lower": 31,
+      "upper": 81,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 10
+    }
+  ],
+  "normal_max_mg_per_day": 80,
+  "indication": [
+    "Hipertansiyon tedavisi",
+    "Semptomatik kalp yetmezliği tedavisi",
+    "Bir akut miyokard infarktüsünü takiben 24 saat içerisinde hemodinamik olarak stabil hastaların kısa süreli (6 hafta) tedavisi",
+    "Tip 2 diyabetli ve yeni başlamış nefropatisi olan hipertansif hastalarda renal hastalık tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "lisinopril",
+    "anjiyotensin dönüştürücü enzim (ADE) inhibitörleri"
+  ],
+  "interactions": [
+    {
+      "partner": "sakubitril/valsartan",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "aliskiren",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "anjiyotensin II reseptör blokerleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "rasekadotril",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "mTOR inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "sirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "everolimus",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "temsirolimus",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "vildagliptin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "nötral endopeptidaz (NEP) inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "doku plazminojen aktivatörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Lityum",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "antihipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "gliseril trinitrat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "nitratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "vazodilatörler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Potasyum tutucu diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "spironolakton",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "triamteren",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "amilorid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "potasyum takviyeleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "potasyum içeren tuz ikameleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "trimetoprim",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "ko-trimoksazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "serum potasyum düzeyini artıran diğer ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "Heparin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "NSAİİ’ler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "asetilsalisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "COX-2 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "seçici olmayan NSAİİ",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "enjektabl altın",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sodyum arotiyomalat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "anestezik tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Sempatomimetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "antidiyabetik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "insülin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "oral hipoglisemik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Renal yetmezliği olan kişilerde dozaj aşağıda Tablo 1’de açıklandığı gibi, kreatinin klerensine göre ayarlanmalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "< 10 mL/dak.(diyaliz hastaları dahil) 2,5 mg*"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "10 - 30 mL/dak. 2,5 - 5 mg"
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "31 - 80 mL/dak. 5 - 10 mg"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Uzun süreli, kontrollü klinik çalışmalarda kullanılan maksimum doz günde 80 mg’dır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Hipertansiyon Hipertansiyon tedavisi (bkz. Bölüm 4.3, 4.4, 4.5 ve 5.1). Kalp yetmezliği Semptomatik kalp yetmezliği tedavisi. Akut miyokard infarktüsü Bir akut miyokard infarktüsünü takiben 24 saat içerisinde hemodinamik olarak stabil hastaların kısa süreli (6 hafta) tedavisi. Diyabetin renal komplikasyonları Tip 2 diyabetli ve yeni başlamış nefropatisi olan hipertansif hastalarda renal hastalık tedavisi (bkz. Bölüm 5.1)."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "Gebelikte ADE inhibitörlerinin kullanımı kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Lisinopril, Bölüm 6.1’de listelenen yardımcı maddeler ya da diğer anjiyotensin dönüştürücü enzim (ADE) inhibitörlerine karşı aşırı hassasiyet."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Lisinopril, Bölüm 6.1’de listelenen yardımcı maddeler ya da diğer anjiyotensin dönüştürücü enzim (ADE) inhibitörlerine karşı aşırı hassasiyet."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Lisinoprilin sakubitril/valsartan tedavisi ile eş zamanlı kullanımı anjiyoödem riskini artırdığından kontrendikedir."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "RAAS’ın doğal blokajına yol açtığından ADE inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "RAAS’ın doğal blokajına yol açtığından ADE inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "RAAS’ın doğal blokajına yol açtığından ADE inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bir ADE inhibitörü kullanmakta olan hastaya rasekadotril, mTOR inhibitörleri (örn. sirolimus, everolimus, temsirolimus) ve vildagliptin başlanacağı zaman dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bir ADE inhibitörü kullanmakta olan hastaya rasekadotril, mTOR inhibitörleri (örn. sirolimus, everolimus, temsirolimus) ve vildagliptin başlanacağı zaman dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bir ADE inhibitörü kullanmakta olan hastaya rasekadotril, mTOR inhibitörleri (örn. sirolimus, everolimus, temsirolimus) ve vildagliptin başlanacağı zaman dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bir ADE inhibitörü kullanmakta olan hastaya rasekadotril, mTOR inhibitörleri (örn. sirolimus, everolimus, temsirolimus) ve vildagliptin başlanacağı zaman dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bir ADE inhibitörü kullanmakta olan hastaya rasekadotril, mTOR inhibitörleri (örn. sirolimus, everolimus, temsirolimus) ve vildagliptin başlanacağı zaman dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bir ADE inhibitörü kullanmakta olan hastaya rasekadotril, mTOR inhibitörleri (örn. sirolimus, everolimus, temsirolimus) ve vildagliptin başlanacağı zaman dikkatli olunmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "ADE inhibitörlerinin rapamisin memeli hedefi (mTOR) inhibitörleri (örn. temsirolimus, sirolimus, everolimus,) veya nötral endopeptidaz (NEP) inhibitörleri (örn. rasekadotril), vildagliptin veya doku plazminojen aktivatörleri ile eş zamanlı kullanımı anjiyoödem riskini artırır (bkz. Bölüm 4.4)."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "ADE inhibitörlerinin rapamisin memeli hedefi (mTOR) inhibitörleri (örn. temsirolimus, sirolimus, everolimus,) veya nötral endopeptidaz (NEP) inhibitörleri (örn. rasekadotril), vildagliptin veya doku plazminojen aktivatörleri ile eş zamanlı kullanımı anjiyoödem riskini artırır (bkz. Bölüm 4.4)."
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Lityum ve lisinopril kombinasyonu genellikle önerilmez (bkz. Bölüm 4.5.)."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lisinoprilin diğer antihipertansif ajanlar ile birlikte kullanımı (örn. gliseril trinitrat ve diğer nitratlarla ya da diğer vazodilatörlerle) kan basıncını daha da düşürebilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lisinoprilin diğer antihipertansif ajanlar ile birlikte kullanımı (örn. gliseril trinitrat ve diğer nitratlarla ya da diğer vazodilatörlerle) kan basıncını daha da düşürebilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lisinoprilin diğer antihipertansif ajanlar ile birlikte kullanımı (örn. gliseril trinitrat ve diğer nitratlarla ya da diğer vazodilatörlerle) kan basıncını daha da düşürebilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Lisinoprilin diğer antihipertansif ajanlar ile birlikte kullanımı (örn. gliseril trinitrat ve diğer nitratlarla ya da diğer vazodilatörlerle) kan basıncını daha da düşürebilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Özellikle diüretik tedavisine yakın bir zamanda başlayanlar olmak üzere, diüretik kullanmakta olan hastalarda lisinopril tedaviye eklendiğinde, bazen kan basıncı aşırı düşebilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Potasyum tutucu diüretikler (örn. spironolakton, triamteren veya amilorid), potasyum takviyeleri ya da potasyum içeren tuz ikamelerinin kullanımı, özellikle renal disfonksiyonu olan hastalarda serum potasyum düzeyinde anlamlı bir artışa neden olabilir. Lisinopril, trimetoprimin amilorid gibi potasyum tutucu diüretiklere benzer şekilde hareket ettiği bilindiğinden, trimetoprim ve ko-trimoksazol (trimetoprim/sulfametoksazol) gibi serum potasyum düzeyini artıran diğer ajanlar ile birlikte kullanıldığında da dikkatli olunmalıdır. Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Siklosporin ile birlikte ADE inhibitörlerinin eş zamanlı kullanımı sırasında hiperkalemi gelişebilir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Heparin ile birlikte ADE inhibitörlerinin eş zamanlı kullanımı sırasında hiperkalemi gelişebilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "ADE inhibitörlerinin NSAİİ’ler (örn. Antiinflamatuvar doz rejimlerinde asetilsalisilik asit, COX-2 inhibitörleri ve seçici olmayan NSAİİ) ile eş zamanlı kullanımında, antihipertansif etki azalabilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "ADE inhibitörlerinin NSAİİ’ler (örn. Antiinflamatuvar doz rejimlerinde asetilsalisilik asit, COX-2 inhibitörleri ve seçici olmayan NSAİİ) ile eş zamanlı kullanımında, antihipertansif etki azalabilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "ADE inhibitörlerinin NSAİİ’ler (örn. Antiinflamatuvar doz rejimlerinde asetilsalisilik asit, COX-2 inhibitörleri ve seçici olmayan NSAİİ) ile eş zamanlı kullanımında, antihipertansif etki azalabilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "ADE inhibitörlerinin NSAİİ’ler (örn. Antiinflamatuvar doz rejimlerinde asetilsalisilik asit, COX-2 inhibitörleri ve seçici olmayan NSAİİ) ile eş zamanlı kullanımında, antihipertansif etki azalabilir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "ADE inhibitörü kullanan hastalarda, enjektabl altın uygulamasını takiben (örneğin; sodyum arotiyomalat) nitritoid reaksiyonlar (ciltte kızarma, bulantı, baş dönmesi ve hipotansiyon dahil, çok şiddetli olabilecek vazodilatasyon semptomları) daha sık bildirilmiştir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "ADE inhibitörü kullanan hastalarda, enjektabl altın uygulamasını takiben (örneğin; sodyum arotiyomalat) nitritoid reaksiyonlar (ciltte kızarma, bulantı, baş dönmesi ve hipotansiyon dahil, çok şiddetli olabilecek vazodilatasyon semptomları) daha sık bildirilmiştir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Bazı anestezik tıbbi ürünlerin, trisiklik antidepresanların ve antipsikotiklerin ADE inhibitörleri ile eş zamanlı kullanımı kan basıncında ilave bir düşüşe neden olabilir (bkz. Bölüm 4.4.)."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Bazı anestezik tıbbi ürünlerin, trisiklik antidepresanların ve antipsikotiklerin ADE inhibitörleri ile eş zamanlı kullanımı kan basıncında ilave bir düşüşe neden olabilir (bkz. Bölüm 4.4.)."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Bazı anestezik tıbbi ürünlerin, trisiklik antidepresanların ve antipsikotiklerin ADE inhibitörleri ile eş zamanlı kullanımı kan basıncında ilave bir düşüşe neden olabilir (bkz. Bölüm 4.4.)."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Sempatomimetikler ADE inhibitörlerinin antihipertansif etkilerini azaltabilir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Epidemiyolojik çalışmalar ADE inhibitörleri ile antidiyabetik ilaçların (insülin, oral hipoglisemik ilaçlar) eş zamanlı uygulamasının hipoglisemi riski ile birlikte kan glukozu düşürücü etkide artışa neden olabileceğini düşündürmüştür."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Epidemiyolojik çalışmalar ADE inhibitörleri ile antidiyabetik ilaçların (insülin, oral hipoglisemik ilaçlar) eş zamanlı uygulamasının hipoglisemi riski ile birlikte kan glukozu düşürücü etkide artışa neden olabileceğini düşündürmüştür."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Epidemiyolojik çalışmalar ADE inhibitörleri ile antidiyabetik ilaçların (insülin, oral hipoglisemik ilaçlar) eş zamanlı uygulamasının hipoglisemi riski ile birlikte kan glukozu düşürücü etkide artışa neden olabileceğini düşündürmüştür."
+    }
+  }
+}

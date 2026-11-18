@@ -1,0 +1,192 @@
+{
+  "active_ingredient": "fenofibrat",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 60,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 60,
+      "upper": 90,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 267,
+  "indication": [
+    "düşük HDL kolesterolü olan veya olmayan ciddi hipertrigliseridemi",
+    "statin intoleransı veya kontrendikasyonu bulunan kombine hiperlipidemi"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 5,
+      "upper": null,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null,
+      "measure": "CK",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "fenofibrat"
+  ],
+  "interactions": [
+    {
+      "partner": "oral antikoagülanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "HMG-CoA redüktaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "diğer fibratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "simvastatin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "glitazonlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "dar bir terapötik indeksi olan, CYP2C19, CYP2A6 ve özellikle CYP2C9 ile metabolize olan ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.3, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Şiddetli böbrek yetmezliği (hesaplanan glomerüler filtrasyon hızı <30 mL/dk/1,73 m2),"
+    },
+    "bands[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Şiddetli böbrek yetmezliği (hesaplanan glomerüler filtrasyon hızı <30 mL/dk/1,73 m2),"
+    },
+    "bands[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Glomerüler filtrasyon hızı 30 ila 59 mL/dak/1,73 m2 olarak öngörülen hastalarda doz ayarlanmalıdır"
+    },
+    "bands[2]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "LİPHONİS, hafif ila orta dereceli böbrek yetmezliği bulunan hastalarda dikkatli kullanılmalıdır."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Erişkinler: Önerilen doz, günde bir defa 200 mg fenofibrat sert kapsüldür. Doz 267 mg LİPHONİS sert kapsül olacak şekilde titrasyon yapılabilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Düşük HDL kolesterolü olan veya olmayan ciddi hipertrigliseridemi tedavisi - Statin intoleransı veya kontrendikasyonu bulunan kombine hiperlipidemi"
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 2,
+      "quote": "AST (SGOT) ve ALT (SGPT) düzeyleri normal değerlerin üst sınırının üç katından fazlasına yükselirse ilaç kesilmelidir."
+    },
+    "lab[1]": {
+      "section": "4.4",
+      "page": 2,
+      "quote": "AST (SGOT) ve ALT (SGPT) düzeyleri normal değerlerin üst sınırının üç katından fazlasına yükselirse ilaç kesilmelidir."
+    },
+    "lab[2]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Yaygın (diffuz) kas ağrısı, miyozit, kas krampları ve güçsüzlüğü ve/veya CPK’ da (kreatin fosfokinaz) belirgin artış (normal değerin 5 katını geçen değerler) olan hastalarda kas toksisitesinden kuşkulanılmalıdır. Böyle durumlarda fenofibrat ile tedaviye son verilmelidir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "LİPHONİS gerekli olmadıkça, dikkatli bir fayda/risk değerlendirmesi yapılmadan gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Fenofibrata veya ilacın bileşiminde bulunan herhangi bir maddeye aşırı duyarlılık"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Oral antikoagülanlar Fenofibrat oral antikoagülan etkiyi güçlendirir ve kanama riskini arttırabilir. Tedavinin başlangıcında oral antikoagülan ilaç dozunun 1/3 oranında azaltılması ve daha sonra gerekirse INR (International Normalised Ratio) takibine göre kademeli olarak ayarlanması önerilir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Fenofibrat ve siklosporinin birlikte kullanımı sırasında, bazı şiddetli geri dönüşümlü böbrek fonksiyon bozukluğu vakaları bildirilmiştir. Bu nedenle, bu hastalarda böbrek fonksiyonu yakından izlenmeli ve laboratuvar parametrelerinde ciddi değişiklik olması durumunda, fenofibrat ile tedaviye son verilmelidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Fibratlar HMG-CoA redüktaz inhibitörleri veya diğer fibratlarla birlikte kullanıldığı takdirde, ciddi kas toksisitesi riski artar. Bu kombinasyon ile tedavi sırasında dikkatli olunmalı ve hastalar kas toksisitesi belirtileri yönünden yakından izlenmelidir"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Fibratlar HMG-CoA redüktaz inhibitörleri veya diğer fibratlarla birlikte kullanıldığı takdirde, ciddi kas toksisitesi riski artar. Bu kombinasyon ile tedavi sırasında dikkatli olunmalı ve hastalar kas toksisitesi belirtileri yönünden yakından izlenmelidir"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Klinik çalışmalarda, eşzamanlı fenofibrat ve simvastatin kullanan hastaların %10’ unda serum kreatinin değeri başlangıca göre 30 mikromol/L’ den fazla artmış, statin monoterapisi alanlarda bu oranın %4,4 olduğu kaydedilmiştir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Fenofibrat ve glitazonların eşzamanlı kullanımı sırasında, HDL kolesterolüne yönelik bazı geri dönüştürülebilir paradoksik düşüşler bildirilmiştir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Fenofibratlar ile dar bir terapötik indeksi olan, CYP2C19, CYP2A6 ve özellikle CYP2C9 ile metabolize olan ilaçların birlikte uygulandığı hastalar dikkatle izlenmeli ve gerekirse bu ilaçlar için doz ayarlaması yapılması önerilmektedir."
+    }
+  }
+}

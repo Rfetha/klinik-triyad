@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.6 'ALPROS böbrek/karaciğer yetmezliği olan hastalarda dikkatli kullanılmalıdır' ve §4.4 s.10 'Böbrek yetmezliği olan hastalarda ... dikkatli kullanılmalıdır' derecesiz ve sayısız -> bant yazılmadı (K143 kapsam dışı); measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mikrogram/kg/dk (duktus: 0.05-0.1, en fazla 0.4 mcg/kg/dk) ve nanogram/kg/dk (kalp yetmezliği: 2.5; tolere edilen maksimum 5-40 ng/kg/dk) -> günlük mg değil, null."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Alprostadil veya etanole' -> etanol yardımcı madde (Etanol anhidrus), yazılmadı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.3 'Akut karaciğer hasarı belirtileri (transaminaz ya da ɣ -GT aktivite yükselmesi)' sayısal eşiksiz; lab yazılmadı. §4.4 pO2/pH değerleri Özarda kodu değil."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "'diğer vazodilatörler yalnızca kardiyovasküler fonksiyonların yoğun gözetimi altında uygulanmalıdır' -> WARN; ad 'vazodilatörler' ('diğer' niteleyicisi dışarıda)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: yardımcı madde etanol içeriği ve 'Alkol bağımlılığı olanlar için zararlı olabilir' (hasta durumu, ilaç-ilaç çifti değil); §4.4 profilaktik antibiyotik önerisi (tedavi önerisi)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş -> null."
+  }
+]

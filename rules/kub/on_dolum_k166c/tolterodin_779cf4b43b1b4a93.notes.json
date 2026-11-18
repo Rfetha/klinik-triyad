@@ -1,0 +1,22 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "'GFR≤30 ml/min ... tavsiye edilen günlük toplam doz 2 mg' -> [null,31) DOSE_LIMIT 2 (≤30 dahil). '... ve/veya karaciğer fonksiyon bozukluğu' karaciğer kısmı bant dışı. §4.4 'Böbrek fonksiyon hastalığı' dikkat maddesi derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Toplam günlük doz 4 mg’dır' (tek değerli günlük doz, K140-2); yan etkide 2x1 mg."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4 inhibitörleri: §4.4 s.3 ve §4.5 s.3 'önerilmez' -> WARN; §4.5 'zayıf CYP2D6 metabolizatörlerinde' ve 'sistemik uygulaması sırasında' nitelemesi (K156-4) WARN'ı değiştirmez. Sınıf ve örnek adları ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.2 'Uzamış QT sendromu için risk faktörü olan hastalarda TOREDA® dikkatli kullanılmalıdır' listesindeki 'QT aralığını uzattığı bilinen Sınıf IA (kinidin, prokainamid gibi) ve Sınıf III (amiodaron, sotalol gibi) antiaritmik ilaçlarla birlikte kullanım' risk faktörü listesi maddesi (K141-10, K156-2); fluoksetin ('klinik olarak anlamlı bir etkileşmeye neden olmaz'); varfarin ve kombine oral kontraseptifler ('herhangi bir etkileşimin olmadığını'); CYP izoenzim substratları ('artış beklenmez')."
+  }
+]

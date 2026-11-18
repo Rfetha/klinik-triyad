@@ -1,0 +1,381 @@
+{
+  "active_ingredient": "paliperidon palmitat",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 50,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 50,
+      "upper": 81,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "yetişkin şizofreni hastalarının idame tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "paliperidon palmitat",
+    "risperidon"
+  ],
+  "interactions": [
+    {
+      "partner": "QT aralığını uzattığı düşünülen diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "Psikostimulanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "metilfenidat",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "sınıf IA antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "kinidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "dizopiramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sınıf III antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sotalol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "bazı antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "bazı antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "florokinolonlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "diğer antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "bazı antimalaryaller",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "meflokin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "merkezi olarak etki gösteren tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "anksiyolitikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "hipnotik",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "opiatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "levodopa",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "dopamin agonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "trisiklikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "nöbet eşiğini azalttığı bilinen diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "fenotiyazinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "bütirofenonlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "SSRI’ler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tramadol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "risperidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "oral paliperidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    }
+  ],
+  "source": "KÜB §4.2, s.6",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 6,
+      "quote": "Orta veya şiddetli böbrek yetmezliği (kreatinin klirensi < 50 mL/dk) olan hastalarda BYANNLI önerilmemektedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 6,
+      "quote": "Orta veya şiddetli böbrek yetmezliği (kreatinin klirensi < 50 mL/dk) olan hastalarda BYANNLI önerilmemektedir."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 6,
+      "quote": "Hafif böbrek yetmezliği (kreatinin klirensi ≥50 ila ≤ 80 mL/dk) olan ve 100 mg 1 aylık paliperidon palmitat enjeksiyonu veya 350 mg 3 aylık paliperidon palmitat enjeksiyonu ile stabilize olan hastalar, yalnızca 700 mg BYANNLI dozuna geçiş yapabilirler. Hafif böbrek yetmezliği olan hastalar için 1000 mg BYANNLI dozu önerilmemektedir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Altı aylık bir enjeksiyon olan BYANNLI, 1 aylık veya 3 aylık paliperidon palmitat enjeksiyonu ile klinik olarak stabil olan yetişkin şizofreni hastalarının idame tedavisinde endikedir"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 12,
+      "quote": "BYANNLI, kesin olarak gerekmedikçe gebelik sırasında kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "Etkin maddeye, risperidona veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine aşırı duyarlılık."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "Etkin maddeye, risperidona veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Paliperidon, bilinen kardiyovasküler hastalığı veya ailesinde QT uzaması öyküsü olan hastalarda ve QT aralığını uzattığı düşünülen diğer tıbbi ürünlerle eş zamanlı kullanımda reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Psikostimulanlar (metilfenidat gibi) ile paliperidonu eşzamanlı olarak alan hastalarda bir veya her iki tıbbi ürün ayarlanırken ekstrapiramidal belirtiler ortaya çıkabileceğinden bu hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Psikostimulanlar (metilfenidat gibi) ile paliperidonu eşzamanlı olarak alan hastalarda bir veya her iki tıbbi ürün ayarlanırken ekstrapiramidal belirtiler ortaya çıkabileceğinden bu hastalarda dikkatli olunmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI, QT aralığını uzattığı bilinen tıbbi ürünler [örn. sınıf IA antiaritmikler (örn. kinidin, dizopiramid) ve sınıf III antiaritmikler (örn. amiodaron, sotalol)], bazı antihistaminikler, bazı antibiyotikler (örn. florokinolonlar), bazı diğer antipsikotikler ve bazı antimalaryaller (e.g., meflokin) ile reçete edilirken dikkatli olunmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI’nin diğer merkezi olarak etki gösteren tıbbi ürünler (örn. anksiyolitikler, çoğu antipsikotik, hipnotik, opiatlar, vb. veya alkol) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI’nin diğer merkezi olarak etki gösteren tıbbi ürünler (örn. anksiyolitikler, çoğu antipsikotik, hipnotik, opiatlar, vb. veya alkol) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI’nin diğer merkezi olarak etki gösteren tıbbi ürünler (örn. anksiyolitikler, çoğu antipsikotik, hipnotik, opiatlar, vb. veya alkol) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI’nin diğer merkezi olarak etki gösteren tıbbi ürünler (örn. anksiyolitikler, çoğu antipsikotik, hipnotik, opiatlar, vb. veya alkol) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI’nin diğer merkezi olarak etki gösteren tıbbi ürünler (örn. anksiyolitikler, çoğu antipsikotik, hipnotik, opiatlar, vb. veya alkol) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Paliperidon, levodopa veya diğer dopamin agonistlerinin etkisini antagonize edebilir. Eğer bu kombinasyon, özellikle de son evre Parkinson hastalığında gerekli görülürse, her tedavinin etkili en düşük dozu reçete edilmelidir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Paliperidon, levodopa veya diğer dopamin agonistlerinin etkisini antagonize edebilir. Eğer bu kombinasyon, özellikle de son evre Parkinson hastalığında gerekli görülürse, her tedavinin etkili en düşük dozu reçete edilmelidir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "BYANNLI diğer antipsikotikler, trisiklikler gibi bu potansiyeline sahip başka tıbbi ürünler ile birlikte uygulandığında ilave bir etki görülebilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Paliperidonun nöbet eşiğini azalttığı bilinen diğer tıbbi ürünler (fenotiyazinler veya bütirofenonlar, trisiklikler ya da SSRI’ler, tramadol, meflokin, vs.) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Paliperidonun nöbet eşiğini azalttığı bilinen diğer tıbbi ürünler (fenotiyazinler veya bütirofenonlar, trisiklikler ya da SSRI’ler, tramadol, meflokin, vs.) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Paliperidonun nöbet eşiğini azalttığı bilinen diğer tıbbi ürünler (fenotiyazinler veya bütirofenonlar, trisiklikler ya da SSRI’ler, tramadol, meflokin, vs.) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Paliperidonun nöbet eşiğini azalttığı bilinen diğer tıbbi ürünler (fenotiyazinler veya bütirofenonlar, trisiklikler ya da SSRI’ler, tramadol, meflokin, vs.) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Paliperidonun nöbet eşiğini azalttığı bilinen diğer tıbbi ürünler (fenotiyazinler veya bütirofenonlar, trisiklikler ya da SSRI’ler, tramadol, meflokin, vs.) ile kombine kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Karbamazepine başlarken, BYANNLI dozu yeniden değerlendirilmeli ve gerekirse artırılmalıdır. Buna karşılık, karbamazepin sonlandırılırken, BYANNLI dozu yeniden değerlendirilmeli ve gerekirse azaltılmalıdır."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Paliperidon risperidonun majör aktif metaboliti olduğundan, BYANNLI’nin risperidon ya da oral paliperidon ile uzun süreli birlikte kullanımında dikkatli olunmalıdır."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Paliperidon risperidonun majör aktif metaboliti olduğundan, BYANNLI’nin risperidon ya da oral paliperidon ile uzun süreli birlikte kullanımında dikkatli olunmalıdır."
+    }
+  }
+}

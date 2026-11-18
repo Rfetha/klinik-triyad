@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 10,
+    "note": "UÇ: §4.2 s.4 'diyaliz gerektiren böbrek yetmezliği bulunan hastalarda ... doz azaltılması gerekmektedir (ör: önerilen dozun yarısı)' (§4.4 s.4 aynı). Sayısal eşik ve sözel derece yok, yalnız diyaliz koşulu; mg/gün yok. Diyaliz ayrı koşul olduğu için bant yazılmadı (§5 kapsam dışı). Seçenek: [null,30) WARN."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz '0.5-2.0 ng iloprost/kg vücut ağırlığı/dakika', günde 6 saat infüzyon; mg/gün değil -> null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 s.4 '▪ Gebelik,' kontrendikasyon listesinde; §4.6 'gebe kadınlara uygulanmamalıdır' ve 'gebelik döneminde kontrendikedir' -> CONTRAINDICATED."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "'antihipertansif aktivitesini arttırabilir. Belirgin hipotansiyon durumunda iloprost dozu azaltılabilir.' Doz azaltımı ana yüklem (koşullu) -> DOSE_LIMIT (K155-1); dört antihipertansif sınıf."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "UÇ: antikoagülan / trombosit agregasyon inhibitörleri 'kanama riskini artırabilir. Bu durumlarda, iloprost uygulaması durdurulmalıdır.' 'Bu durumlarda' kanama durumunu mu birlikte kullanımı mı gösteriyor belirsiz; koşullu okuma ile WARN (K156-4). Seçenek b: CONTRAINDICATED. 'non- steroid' satır sonu tirelemesi, ad 'non-steroid antiinflamatuvar ilaçlar' yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: asetilsalisilik asit premedikasyonu PK etkisiz (ASA kanama satırında); digoksin ve t-PA PK etkilenmedi; t-PA hayvan bulgusu ve glukokortikoid premedikasyonu hayvan deneyi, 'önemi bilinmemektedir', fiilsiz (K164, D19); CYP450 in vitro 'beklenmemektedir'. §4.2 'infüzyon solüsyonuna başka bir ilaç eklenmemelidir' §4.2 satır üretmez (K168)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş."
+  }
+]

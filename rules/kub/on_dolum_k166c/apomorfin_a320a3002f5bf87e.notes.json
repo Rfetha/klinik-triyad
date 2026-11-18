@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Yetişkinler ve yaşlılar için önerilen doza benzer olan doz şeması, böbrek yetmezliği olan hastalar için takip edilmelidir' ve §4.4 'böbrek ... hastalığı olan kişilere verilirken dikkatli olunmalıdır' derecesiz ve sayısız -> bant yazılmadı; measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günlük total dozunun 100 mg’ı aşmaması önerilir' -> 100 (K156-8); bolus başına 10 mg nota."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Hemolitik anemi/trombositopeni için hematoloji izlemi eşiksiz; lab yazılmadı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 'dar terapötik aralıklı diğer tıbbi ürünler' ve §4.5 'terapötik aralığı dar olan diğer tıbbi ürünler' ('olası etkileri çalışılmamıştır' ama açık fiil 'dikkatli olunması tavsiye edilir') eş ad, ilk geçen yazıldı (K156-6)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.5 giriş 'Parkinson hastalığının tedavisi için eş zamanlı ilaçlar ... gözlenmelidir' belgenin adlandırdığı adsız grup satırı, WARN (K168)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 6,
+    "note": "Nöroleptikler: s.4 'antagonistik etki gösterebilir' + s.5 'apomorfin dozunda dereceli azaltma düşünülebilir' (pompa uygulamasında, dopamin agonisti alan hastada) -> DOSE_LIMIT (K155-1, koşullu azaltım). Ad s.5 eylem cümlesindeki yazım (s.4 'Nöroleptik tıbbi ürünler'; K157-2)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "UÇ: klozapin 'potansiyel bir etkileşim bulunmaktadır; fakat ... azaltmak için de kullanılabilir' eylem fiilsiz; K168 'kuramsal etkileşim fiilsizse yazılmaz' mı, K140-6 eylemsiz bildirim WARN mı belirsiz. Güvenli seçenek WARN yazıldı; b) yazma."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "§4.5 başlık 'Antihipertansif ve Kardiyak Aktif Tıbbi Ürünler' + 'antihipertansif etkilerini arttırabilir' -> WARN. §4.4 'antihipertansifler gibi vazoaktif ilaç kullanan ve özellikle önceden postural hipotansiyonu olan hastalarda dikkatli kullanılmalıdır' hasta koşulu listesi içinde (kardiyak hastalık, postural hipotansiyon), ayrı çift yazılmadı (K156-2)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.2 domperidon ön tedavisi ve 'Diğer dopamin agonistlerinin dozajında azalma' (§4.2 satır üretmez, K168); §4.2 levodopa doz azaltımı (§4.2; levodopa §4.4'ten WARN); §4.4 sodyum metabisülfit (yardımcı madde)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş -> null."
+  }
+]

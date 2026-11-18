@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "§4.2 s.3 böbrek tablosu aralık değil nokta değerler veriyor (CrCl 60, 50, 40, 30, 20, ≤10 → günlük toplam doz minimum/maksimum, ör. 60 → 300-420 mg, ≤10 → 112,5-157,5 mg); 11-19 gibi aralıklar tanımsız, dozlar formülden (Hedeflenen kan konsantrasyonu × [(1,5 × CrCln) + 30]) hesaplanmış. Bant sınırı uydurmamak için yalnız açık okunan hüküm yazıldı: 'Normal böbrek fonksiyonu ... (kreatinin klirensi ≥ 70 mL/dk)' (s.2) altı + 'Böbrek yetmezliğinde doz ayarlaması gereklidir ... günlük dozun azaltılması gerekir' (s.3) → [null,70) WARN (tek günlük üst sınır yok). Tablonun bantlara açılması UÇ dosyasında. Hemodiyaliz/CAPD/CRRT dozları nota (diyaliz günü 150 mg, diyaliz dışı 105 mg; CAPD 160 mg; CRRT 672 mg)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'Önerilen maksimum günlük doz 14.250.000 IU (475 mg)’dır' → 475. Belgedeki mg değerleri kolistin baz aktivitesidir (2. bölüm: 150 mg kolistin bazı = 360 mg kolistimetat sodyum); etken kolistimetat sodyum mg'ı değil. Birim farkı UÇ dosyasında. Kistik fibroz IV doz mg/kg; menenjit intratekal 10 mg/gün."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.7 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve 'ancak anneye sağlanan fayda ... ağır basarsa kullanılmalıdır' koşullu → WARN (K131/K133)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Nefro/nörotoksik ilaçlar: §4.5 'çok dikkatli olunmalıdır' ve 'kaçınılmalıdır' (WARN) eş ad; ilk geçen ad yazıldı (K156-6). Aminoglikozid örnekleri sınıfın eylemini alır (K140-3). §4.4 s.4 'potansiyel olarak nefrotoksik başka ilaç alan hastalarda ... nefrotoksisite riski artar' aynı grup."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Renal taşıyıcı substratları ve enzim indükleyici/inhibitörleri: 'potansiyel ilaç-ilaç etkileşimleri dikkate alınmalıdır' kuramsal ama eylem fiilli → WARN (K168 yalnız fiilsiz kuramsal cümleyi dışlar). Aynı paragrafta 'İn vivo etkileşim çalışmaları yapılmamıştır' ve in vitro CYP indüksiyonu yok."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Makrolidler/florokinolonlar: 'miyastenia gravisli hastalarda dikkatli yapılmalıdır' hasta koşuluyla nitelenmiş → WARN (K156-4 kıyası); §4.5 cümlesi olduğu için K156-2 (§4.4) doğrudan uygulanmadı. Yazılıp yazılmayacağı UÇ dosyasında."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.5 'Peristalsisi inhibe eden tıbbi ürünler verilmemelidir' (kolit yönetimi, K164); §4.4 s.4 'başka bir antibakteriyel ajan ile beraber dikkatli uygulanmalıdır' (direnç için kombinasyon önerisi, etkileşim uyarısı değil); beta2-agonist (bronkospazm önleme); §4.2 'intratekal doz genellikle IV polimiksin ile birlikte verilir' (K168, §4.2 satır üretmez)."
+  }
+]

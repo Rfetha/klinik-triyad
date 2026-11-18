@@ -1,0 +1,647 @@
+{
+  "active_ingredient": "dapoksetin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 60,
+  "indication": [
+    "prematür ejakülasyon (PE)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": null,
+  "hypersensitivity": [
+    "dapoksetin hidroklorür"
+  ],
+  "interactions": [
+    {
+      "partner": "Monoamin oksidaz (MAO) inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "tioridazin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "Serotonin gerialım inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "SSRI’lar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "SNRI’lar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "antidepresanlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "serotonerjik etkileri olan tıbbi/bitkisel ürünler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "L-triptofan",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "triptanlar",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "tramadol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "linezolid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "lityum",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "potent CYP3A4 inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "sakuinavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "telitromisin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "nefazadon",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "nelfinavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "atazanavir",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.4"
+    },
+    {
+      "partner": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "amprenavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "fosamprenavir",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "aprepitant",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "verapamil",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Potent CYP2D6 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "fluoksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "vazodilatasyona neden olan tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "alfa adrenerjik reseptör antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "nitratlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "PDE5 inhibitörü",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "keyif verici (uyuşturucu/uyarıcı) ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "ketamin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "etilendioksimetamfetamin (MDMA)",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "lizerjik asit dietilamid (LSD)",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "sedatif özellikleri olan keyif verici ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "narkotikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "merkezi sinir sistemi üzerinde etkili tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antiepileptikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "anksiyolitikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "sedatif hipnotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "trombosit fonksiyonlarını etkileyen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "atipik antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "fenotiyazinler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "asetil salisilik asit",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "nonsteroidal antiinflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "anti-trombosit ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [
+    "§4.5 s.11 'PDE5 inhibitörü kullanan hastalarda kullanılmamalıdır' (koşulsuz, CONTRAINDICATED) ile aynı paragrafta 'Buna rağmen ... PDE5 inhibitörü kullanan hastalara dikkatle reçete edilmelidir' (WARN); §4.4 s.4 ise yasağı erektil disfonksiyonlu erkeklerle sınırlıyor: ağır eylem CONTRAINDICATED esas alındı (iki ifade aynı alıntıda)."
+  ],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ağır böbrek yetmezliği olan hastalarda ZAYON kullanımı önerilmez"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ağır böbrek yetmezliği olan hastalarda ZAYON kullanımı önerilmez"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif ya da orta derecede böbrek yetmezliği olan hastalarda dikkatli olunması önerilir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "doz, gerektiğinde ilişkiden yaklaşık 1 ila 3 saat öncesinde alınan maksimum önerilen doz olan 60 mg’a yükseltilebilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "ZAYON, 18 ile 64 yaş arası erkeklerdeki prematür ejakülasyonun (PE) tedavisinde endikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "ZAYON, dapoksetin hidroklorüre ya da ilacın bileşimindeki yardımcı maddelerden herhangi birine aşırı duyarlılığı olan hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Monoamin oksidaz (MAO) inhibitörleri ile birlikte ya da MAO inhibitörü bir ilaçla tedavinin kesilmesinden sonraki 14 gün içinde kullanımı kontrendikedir."
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Tioridazin ile birlikte ya da tioridazin ile tedavinin kesilmesinden sonraki 14 gün içinde kullanımı kontrendikedir."
+    },
+    "interactions[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Serotonin gerialım inhibitörleri [selektif serotonin gerialım inhibitörleri (SSRI’lar), serotonin- norepinefrin gerialım inhibitörleri (SNRI’lar), trisiklik antidepresanlar (TCA’lar)] veya serotonerjik"
+    },
+    "interactions[3]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Serotonin gerialım inhibitörleri [selektif serotonin gerialım inhibitörleri (SSRI’lar), serotonin- norepinefrin gerialım inhibitörleri (SNRI’lar), trisiklik antidepresanlar (TCA’lar)] veya serotonerjik"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "ZAYON’un SSRI’lar ve SNRI’lar dahil antidepresanlarla birlikte kullanımı kontrendikedir"
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "ZAYON’un SSRI’lar ve SNRI’lar dahil antidepresanlarla birlikte kullanımı kontrendikedir"
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "ZAYON’un SSRI’lar ve SNRI’lar dahil antidepresanlarla birlikte kullanımı kontrendikedir"
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer SSRI ilaçlar gibi ZAYON da, serotonerjik etkileri olan tıbbi/bitkisel ürünlerle [MAO inhibitörleri, L-triptofan, triptanlar, tramadol, linezolid, SSRI ilaçlar, SNRI ilaçlar, lityum ve sarı kantaron (St.John’s Wort, Hypericum perforatum)] ile birlikte kullanıldığında serotoninle ilişkili etkilere neden olabilir. ZAYON, diğer SSRI ilaçlar, MAO inhibitörleri ya da diğer serotonerjik etkileri olan tıbbi/bitkisel ürünlerle birlikte veya bu tıbbi/bitkisel ürünlerin kesilmesinden sonraki 14 gün içinde kullanılmamalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer SSRI ilaçlar gibi ZAYON da, serotonerjik etkileri olan tıbbi/bitkisel ürünlerle [MAO inhibitörleri, L-triptofan, triptanlar, tramadol, linezolid, SSRI ilaçlar, SNRI ilaçlar, lityum ve sarı kantaron (St.John’s Wort, Hypericum perforatum)] ile birlikte kullanıldığında serotoninle ilişkili etkilere neden olabilir. ZAYON, diğer SSRI ilaçlar, MAO inhibitörleri ya da diğer serotonerjik etkileri olan tıbbi/bitkisel ürünlerle birlikte veya bu tıbbi/bitkisel ürünlerin kesilmesinden sonraki 14 gün içinde kullanılmamalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer SSRI ilaçlar gibi ZAYON da, serotonerjik etkileri olan tıbbi/bitkisel ürünlerle [MAO inhibitörleri, L-triptofan, triptanlar, tramadol, linezolid, SSRI ilaçlar, SNRI ilaçlar, lityum ve sarı kantaron (St.John’s Wort, Hypericum perforatum)] ile birlikte kullanıldığında serotoninle ilişkili etkilere neden olabilir. ZAYON, diğer SSRI ilaçlar, MAO inhibitörleri ya da diğer serotonerjik etkileri olan tıbbi/bitkisel ürünlerle birlikte veya bu tıbbi/bitkisel ürünlerin kesilmesinden sonraki 14 gün içinde kullanılmamalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer SSRI ilaçlar gibi ZAYON da, serotonerjik etkileri olan tıbbi/bitkisel ürünlerle [MAO inhibitörleri, L-triptofan, triptanlar, tramadol, linezolid, SSRI ilaçlar, SNRI ilaçlar, lityum ve sarı kantaron (St.John’s Wort, Hypericum perforatum)] ile birlikte kullanıldığında serotoninle ilişkili etkilere neden olabilir. ZAYON, diğer SSRI ilaçlar, MAO inhibitörleri ya da diğer serotonerjik etkileri olan tıbbi/bitkisel ürünlerle birlikte veya bu tıbbi/bitkisel ürünlerin kesilmesinden sonraki 14 gün içinde kullanılmamalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer SSRI ilaçlar gibi ZAYON da, serotonerjik etkileri olan tıbbi/bitkisel ürünlerle [MAO inhibitörleri, L-triptofan, triptanlar, tramadol, linezolid, SSRI ilaçlar, SNRI ilaçlar, lityum ve sarı kantaron (St.John’s Wort, Hypericum perforatum)] ile birlikte kullanıldığında serotoninle ilişkili etkilere neden olabilir. ZAYON, diğer SSRI ilaçlar, MAO inhibitörleri ya da diğer serotonerjik etkileri olan tıbbi/bitkisel ürünlerle birlikte veya bu tıbbi/bitkisel ürünlerin kesilmesinden sonraki 14 gün içinde kullanılmamalıdır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer SSRI ilaçlar gibi ZAYON da, serotonerjik etkileri olan tıbbi/bitkisel ürünlerle [MAO inhibitörleri, L-triptofan, triptanlar, tramadol, linezolid, SSRI ilaçlar, SNRI ilaçlar, lityum ve sarı kantaron (St.John’s Wort, Hypericum perforatum)] ile birlikte kullanıldığında serotoninle ilişkili etkilere neden olabilir. ZAYON, diğer SSRI ilaçlar, MAO inhibitörleri ya da diğer serotonerjik etkileri olan tıbbi/bitkisel ürünlerle birlikte veya bu tıbbi/bitkisel ürünlerin kesilmesinden sonraki 14 gün içinde kullanılmamalıdır."
+    },
+    "interactions[13]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[14]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[15]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[16]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[17]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[18]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[19]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[20]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[21]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ketokonazol, itrakonazol, ritonavir, sakuinavir, telitromisin, nefazadon, nelfinavir, atazanavir, vb. potent CYP3A4 inhibitörleri ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Orta derecede CYP3A4 inhibisyonu yapan ilaçlarla (örn., eritromisin, klaritromisin, flukonazol, amprenavir, fosamprenavir, aprepitant, verapamil, diltiazem) birlikte kullanım, özellikle CYP2D6 enzimini yavaş metabolize edenlerde olmak üzere, dapoksetin ve desmetildapoksetin maruziyetinde önemli artışlara neden olabilir. Bu ilaçlardan herhangi biriyle birlikte kullanımda, maksimum dapoksetin dozları 30 mg olmalıdır"
+    },
+    "interactions[31]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Potent CYP2D6 inhibitörleriyle tedavi gören ya da CYP2D6 enzimini zayıf metabolize ettiği bilinen hastalarda dozun 60 mg'a arttırılması, dozla ilişkili advers olayların görülme sıklığını ve şiddetini arttırabilecek şekilde ilaca maruziyet düzeylerini arttırabileceğinden dikkatli olunması tavsiye edilir"
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Fluoksetinin (7 gün süreyle 60 mg/gün) kullanımı dapoksetinin (tek doz 60 mg) (Cmaks) değerini % 50 ve EAAinf değerini % 88 arttırmıştır."
+    },
+    "interactions[33]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "ZAYON, ortostatik toleransta olası bir azalmaya yol açabileceğinden, vazodilatasyona neden olan tıbbi ürünleri (alfa adrenerjik reseptör antagonistleri ve nitratlar gibi) kullanan hastalara dikkatle reçete edilmelidir"
+    },
+    "interactions[34]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "ZAYON, ortostatik toleransta olası bir azalmaya yol açabileceğinden, vazodilatasyona neden olan tıbbi ürünleri (alfa adrenerjik reseptör antagonistleri ve nitratlar gibi) kullanan hastalara dikkatle reçete edilmelidir"
+    },
+    "interactions[35]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "ZAYON, ortostatik toleransta olası bir azalmaya yol açabileceğinden, vazodilatasyona neden olan tıbbi ürünleri (alfa adrenerjik reseptör antagonistleri ve nitratlar gibi) kullanan hastalara dikkatle reçete edilmelidir"
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ZAYON, ortostatik toleransta olası bir azalmaya yol açabileceğinden, PDE5 inhibitörü kullanan hastalarda kullanılmamalıdır (bkz. Bölüm 4.4). Dapoksetinin (60 mg) farmakokinetiği, tadalafil (20 mg) ve sildenafil (100 mg) ile kombine kullanıldığı tek doz çapraz bir çalışmada değerlendirilmiştir. Tadalafil, dapoksetinin farmakokinetiğini etkilememiştir. Sildenafil ise dapoksetinin farmakokinetiğinde, klinik açıdan anlamlı etkileşimlere neden olması beklenmeyecek ölçüde hafif değişikliklere yol açmıştır (EAAinf değerlerinde % 22 ve (Cmaks) değerlerinde % 4 artış). Buna rağmen ZAYON ortostatik toleransta olası bir azalma nedeniyle, PDE5 inhibitörü kullanan hastalara dikkatle reçete edilmelidir"
+    },
+    "interactions[37]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Hastalara ZAYON’u, keyif verici (uyuşturucu/uyarıcı) ilaçlarla birlikte kullanmamaları öğütlenmelidir."
+    },
+    "interactions[38]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Seratonerjik etkisi olan ketamin, etilendioksimetamfetamin (MDMA) ve lizerjik asit dietilamid (LSD) gibi keyif verici ilaçlar, ZAYON ile birlikte alındıklarında ciddi advers olaylara yol açabilirler."
+    },
+    "interactions[39]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Seratonerjik etkisi olan ketamin, etilendioksimetamfetamin (MDMA) ve lizerjik asit dietilamid (LSD) gibi keyif verici ilaçlar, ZAYON ile birlikte alındıklarında ciddi advers olaylara yol açabilirler."
+    },
+    "interactions[40]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Seratonerjik etkisi olan ketamin, etilendioksimetamfetamin (MDMA) ve lizerjik asit dietilamid (LSD) gibi keyif verici ilaçlar, ZAYON ile birlikte alındıklarında ciddi advers olaylara yol açabilirler."
+    },
+    "interactions[41]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "ZAYON'un narkotikler ve benzodiazepinler gibi sedatif özellikleri olan keyif verici ilaçlarla birlikte kullanımı somnolans ve baş dönmesi/sersemlik hali gibi belirtileri arttırabilir."
+    },
+    "interactions[42]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "ZAYON'un narkotikler ve benzodiazepinler gibi sedatif özellikleri olan keyif verici ilaçlarla birlikte kullanımı somnolans ve baş dönmesi/sersemlik hali gibi belirtileri arttırabilir."
+    },
+    "interactions[43]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "ZAYON'un narkotikler ve benzodiazepinler gibi sedatif özellikleri olan keyif verici ilaçlarla birlikte kullanımı somnolans ve baş dönmesi/sersemlik hali gibi belirtileri arttırabilir."
+    },
+    "interactions[44]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "bu nedenle hastalara ZAYON kullanıyorken, alkol almaktan kaçınmaları tavsiye edilmelidir"
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "ZAYON’un prematür ejakülasyonu olan hastalarda merkezi sinir sistemi üzerinde etkili tıbbi ürünlerle (örn., antiepileptikler, antidepresanlar, antipsikotikler, anksiyolitikler, sedatif hipnotikler) birlikte kullanımı sistematik olarak değerlendirilmemiştir. Bu nedenle, ZAYON’un bu tür bir tıbbi ürünle kullanımı gerektiğinde dikkatli olunması önerilir."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "ZAYON’un prematür ejakülasyonu olan hastalarda merkezi sinir sistemi üzerinde etkili tıbbi ürünlerle (örn., antiepileptikler, antidepresanlar, antipsikotikler, anksiyolitikler, sedatif hipnotikler) birlikte kullanımı sistematik olarak değerlendirilmemiştir. Bu nedenle, ZAYON’un bu tür bir tıbbi ürünle kullanımı gerektiğinde dikkatli olunması önerilir."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "ZAYON’un prematür ejakülasyonu olan hastalarda merkezi sinir sistemi üzerinde etkili tıbbi ürünlerle (örn., antiepileptikler, antidepresanlar, antipsikotikler, anksiyolitikler, sedatif hipnotikler) birlikte kullanımı sistematik olarak değerlendirilmemiştir. Bu nedenle, ZAYON’un bu tür bir tıbbi ürünle kullanımı gerektiğinde dikkatli olunması önerilir."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "ZAYON’un prematür ejakülasyonu olan hastalarda merkezi sinir sistemi üzerinde etkili tıbbi ürünlerle (örn., antiepileptikler, antidepresanlar, antipsikotikler, anksiyolitikler, sedatif hipnotikler) birlikte kullanımı sistematik olarak değerlendirilmemiştir. Bu nedenle, ZAYON’un bu tür bir tıbbi ürünle kullanımı gerektiğinde dikkatli olunması önerilir."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "ZAYON’un prematür ejakülasyonu olan hastalarda merkezi sinir sistemi üzerinde etkili tıbbi ürünlerle (örn., antiepileptikler, antidepresanlar, antipsikotikler, anksiyolitikler, sedatif hipnotikler) birlikte kullanımı sistematik olarak değerlendirilmemiştir. Bu nedenle, ZAYON’un bu tür bir tıbbi ürünle kullanımı gerektiğinde dikkatli olunması önerilir."
+    },
+    "interactions[50]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    },
+    "interactions[51]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    },
+    "interactions[52]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    },
+    "interactions[53]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    },
+    "interactions[54]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    },
+    "interactions[55]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    },
+    "interactions[56]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    },
+    "interactions[57]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla (örn., atipik antipsikotikler ve fenotiyazinler, asetil salisilik asit, nonsteroidal antiinflamatuvar ilaçlar [NSAİ ilaçlar], anti-trombosit ajanlar) veya antikoagülanlar ile (örn.varfarin) ZAYON’un birlikte kullanımında dikkatli olunması tavsiye edilir"
+    }
+  }
+}

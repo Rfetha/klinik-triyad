@@ -1,0 +1,296 @@
+{
+  "active_ingredient": "morfin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "LIMITED_DATA",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "şiddetli ağrı durumları",
+    "miyokard enfarktüsü",
+    "akut pulmoner ödem"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "morfin"
+  ],
+  "interactions": [
+    {
+      "partner": "MAO inhibitörleri",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.3"
+    },
+    {
+      "partner": "Selegilin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "moklobemid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "linezolid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "sedatif ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Meksiletin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "siprofloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Hipnotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "anksiyolitikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sedasyon yapan antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Anti-diyare ve anti-peristaltik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "loperamid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "kaolin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Antimuskarinikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Atropin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Metoklopramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "domperidon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "oral P2Y12 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.5, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ağır böbrek yetmezliği olan hastalarda morfinin farmakokinetiği yeterli düzeyde araştıran çalışmalar bulunmamaktadır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Ağır böbrek yetmezliği olan hastalarda morfinin farmakokinetiği yeterli düzeyde araştıran çalışmalar bulunmamaktadır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Sadece opioid analjeziklerle yeterince yönetilebilen şiddetli ağrı durumları, miyokard enfarktüsü ve akut pulmoner ödemde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "Morfin plasentadan hızla geçebildiğinden gebelik ve doğum sırasında morfin kullanımı önerilmez."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Morfine karşı aşırı duyarlılık"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "MAO inhibitörleri kullanıyor olmak veya son 14 gün içinde kullanmış olmak"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Selegilin, moklobemid ve linezolid dahil monoamin oksidaz (MAO) inhibitörleri ile petidinin, birlikte kullanımında ciddi merkezi sinir sistemi eksitasyonu ya da depresyonu (hipertansiyon ya da hipotansiyon) bildirilmiştir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Selegilin, moklobemid ve linezolid dahil monoamin oksidaz (MAO) inhibitörleri ile petidinin, birlikte kullanımında ciddi merkezi sinir sistemi eksitasyonu ya da depresyonu (hipertansiyon ya da hipotansiyon) bildirilmiştir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Selegilin, moklobemid ve linezolid dahil monoamin oksidaz (MAO) inhibitörleri ile petidinin, birlikte kullanımında ciddi merkezi sinir sistemi eksitasyonu ya da depresyonu (hipertansiyon ya da hipotansiyon) bildirilmiştir."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Morfin plazma konsantrasyonları rifampisin tarafından azaltılabilir. Rifampisin tedavisi sırasında ve sonrasında morfinin analjezik etkisi izlenmeli ve morfin dozları ayarlanmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Benzodiazepinler ya da benzerleri gibi sedatif ilaçlar: Opioidlerin benzodiazepinler ya da benzerleri gibi sedatif ilaçlar ile birlikte kullanılması merkezi sinir sistemi üzerindeki ek depresan etkileri nedeniyle sedasyon, respiratuar depresyon, koma ve ölüm riskini arttırabilir. Birlikte kullanımda doz ve süre kısıtlanmalıdır"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Benzodiazepinler ya da benzerleri gibi sedatif ilaçlar: Opioidlerin benzodiazepinler ya da benzerleri gibi sedatif ilaçlar ile birlikte kullanılması merkezi sinir sistemi üzerindeki ek depresan etkileri nedeniyle sedasyon, respiratuar depresyon, koma ve ölüm riskini arttırabilir. Birlikte kullanımda doz ve süre kısıtlanmalıdır"
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Alkol: Morfinin sedasyon ve hipotansif etkisini artırır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Antiaritmikler: Meksiletinin absorbsiyonunda gecikmeye neden olabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Antibakteriyeller: Opioid analjezik papaveretumun plazma siprofloksasin konsantrasyonlarını azalttığı gösterilmiştir. Siprofloksasin üreticileri ürün kullanılırken opioid analjeziklerle premedikasyon yapmaktan kaçınılmasını önermektedir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Hipnotikler, anksiyolotikler, trisiklik antidepresanlar ve sedasyon yapan antihistaminiklerle birlikte kullanıldığında morfinin (opioid analjeziklerin) sedatif etkileri artar."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Hipnotikler, anksiyolotikler, trisiklik antidepresanlar ve sedasyon yapan antihistaminiklerle birlikte kullanıldığında morfinin (opioid analjeziklerin) sedatif etkileri artar."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Hipnotikler, anksiyolotikler, trisiklik antidepresanlar ve sedasyon yapan antihistaminiklerle birlikte kullanıldığında morfinin (opioid analjeziklerin) sedatif etkileri artar."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Hipnotikler, anksiyolotikler, trisiklik antidepresanlar ve sedasyon yapan antihistaminiklerle birlikte kullanıldığında morfinin (opioid analjeziklerin) sedatif etkileri artar."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antipsikotikler: Birlikte kullanımda morfinin sedatif ve hipotansif etkilerinde artışa yol açabilirler."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Anti-diyare ve anti-peristaltik ajanlar (loperamid ve kaolin gibi): Morfin ile birlikte kullanılmaları şiddetli konstipasyon riskini arttırır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Anti-diyare ve anti-peristaltik ajanlar (loperamid ve kaolin gibi): Morfin ile birlikte kullanılmaları şiddetli konstipasyon riskini arttırır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Anti-diyare ve anti-peristaltik ajanlar (loperamid ve kaolin gibi): Morfin ile birlikte kullanılmaları şiddetli konstipasyon riskini arttırır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antimuskarinikler: Atropin gibi ajanlar morfine bağlı respiratuar depresyonu antagonize edebilir ve biliyer spazmı kısmen geri döndürebilir ancak gastrointestinal ve üriner yol aditif etkide bulunur."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antimuskarinikler: Atropin gibi ajanlar morfine bağlı respiratuar depresyonu antagonize edebilir ve biliyer spazmı kısmen geri döndürebilir ancak gastrointestinal ve üriner yol aditif etkide bulunur."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Metoklopramid ve domperidon: Metoklopramid ve domperidonun gastrointestinal etkilerine antagonizm olabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Metoklopramid ve domperidon: Metoklopramid ve domperidonun gastrointestinal etkilerine antagonizm olabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Simetidin: Morfinin metabolizasyonunu inhibe eder."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Oral P2Y12 inhibitörleri: Akut koroner sendrom nedeniyle morfin tedavisi alan hastalarda oral P2Y12 inhibitörleri ile antiplatelet tedavi maruziyetinde bir gecikme ve azalma bildirilmiştir."
+    }
+  }
+}

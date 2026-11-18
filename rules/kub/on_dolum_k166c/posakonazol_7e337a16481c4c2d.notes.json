@@ -1,0 +1,87 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 CrCl <50: SBECD birikimi; 'yarar/risk ... desteklemediği sürece, oral POSAGİL formülasyonları kullanılmalıdır' = bu IV form için 'gerekmedikçe kullanılmamalı' gücünde -> [null,50) WARN (K131, K156-4). 'serum kreatinin düzeyleri yakından izlenmelidir' aynı bant. §4.4 'Şiddetli böbrek yetmezliği ... yakından takip edilmelidir' sözel derece [null,30) sayısal bandın içinde kaldı (sayısal bant esas, K143)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık erişkin 'maksimum' yok (pediyatrik 'maksimum 300 mg'a kadar'). Erişkin idame tek değer 'günde bir defa 300 mg' -> 300 (K140-2); ilk gün yükleme günde iki kez 300 mg (600 mg/gün) yazılmadı (leflunomid emsali)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer: 'karaciğer fonksiyon testlerinde anormallik' ve 'POSAGİL tedavisinin kesilmesi düşünülmelidir' sayısal eşiksiz; elektrolit (K, Mg, Ca) 'izlenmeli ve ... düzeltilmelidir' eşiksiz; lab yazılmadı. Karaciğer yetmezliğinde 'dikkatli kullanılmalıdır' sözel."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin maddeye' -> posakonazol (K140-1). §4.4 'Diğer azollere karşı aşırı duyarlılığı bulunan hastalara ... dikkat edilmelidir' §4.3 kontrendikasyonu değil, yazılmadı."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "HMG-CoA sınıf satırı: başlık s.7'de, eylem cümlesi s.8 'bu HMG-CoA redüktaz inhibitörleri ile yapılan tedavi ... kesilmelidir (bkz.Bölüm 4.3)' -> CI. Alıntı tek sayfaya sığmadığı için başlık alıntısı bağlandı. Sınıf adı belgedeki gibi 'CYP3A4 yoluyla metabolize olan' nitelemesiyle yazıldı; çıplak 'HMG-CoA redüktaz inhibitörleri' CI yazılmadı (belge yalnız CYP3A4 ile metabolize olanları yasaklıyor)."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "venetoklaks: §4.3 'Kronik Lenfositik Lösemi (KLL) hastalarında venetoklaksın başlangıç ve doz titrasyon fazı sırasında birlikte uygulama' hasta koşulu + yasağı daraltan zaman penceresi -> WARN (K156-4, K157-1); §4.4 'toksisitelerini artırabilir' WARN."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 6,
+    "note": "'CYP3A4 substratları': §4.5 s.7 'CYP3A4 substratının dozunun azaltılması gerekebilir' ve oral yol için 'gerektiğinde doz ayarlaması yapılmalıdır' -> DOSE_LIMIT (K155-1). §4.4 s.5 'CYP3A4 ile metabolize olan diğer tıbbi ürünlerle tedavi sırasında, yalnızca spesifik koşullarda kullanılmalıdır' eş ad, nota (K156-6)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 6,
+    "note": "Benzodiazepinler: 'dozunun ayarlanması düşünülmelidir' -> DOSE_LIMIT (K155-1). Eş adlar: §4.4 başlık 'Midazolam ve diğer benzodiazepinler', §4.5 'Midazolam ve CYP3A4 ile metabolize edilen diğer benzodiazepinler', 'CYP3A4 yoluyla metabolize olan tüm benzodiazepinler' (K156-6)."
+  },
+  {
+    "field": "interactions[20]",
+    "rule_no": 0,
+    "note": "Vinka alkaloidleri: 'azol antifungalleri, alternatif antifungal tedavi seçeneklerine sahip olmayan ... hastaların tedavisi için saklayınız' kaçış veren koşullu yasak -> WARN (K156-4, K157-1)."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "§4.4 s.5-6 başlık + 'birlikte kullanımından kaçınılmalıdır' (fiil s.6'da) -> WARN; alıntı s.5 kısmı (PK azalma). 'bazı antikonvülzanlar' (§4.4) ve 'bazı antikonvülsanlar' (§4.5) eş ad, ilk geçen yazıldı (K156-6). İndükleyici sınıf eş adları: 'indükleyici ajanlar' (§4.5 giriş), 'benzer indükleyici ajanlar' (rifabutin), 'benzer indükleyici ilaçlar' (fenitoin) tek partner 'indükleyici ajanlar' (hepsi WARN)."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 0,
+    "note": "'inhibitör ajanlar' (UGT/P-gp) ve örnekleri yalnız PK (artırabilir) -> WARN (K140-6). Örneklerden verapamil (DOSE_LIMIT, KKB), siklosporin (DOSE_LIMIT) ve kinidin (CI) ağır satırlarında kaldı (K141-12)."
+  },
+  {
+    "field": "interactions[38]",
+    "rule_no": 0,
+    "note": "sirolimus: 'önerilmemektedir ve mümkün olduğunca bundan kaçınılmalıdır' (WARN) + 'Eğer mümkün değilse, sirulimus dozunun ... büyük ölçüde azaltılması ... önerilir' (DOSE_LIMIT); ağır olan DOSE_LIMIT yazıldı (kılavuz §4 'iki ifade aynı çiftte'). 'sirulimus' yazım hatası, partner 'sirolimus' (K158)."
+  },
+  {
+    "field": "interactions[41]",
+    "rule_no": 0,
+    "note": "HIV proteaz inhibitörleri ile 'CYP3A4'ün sübstratları olan antiretroviral ajanlar' ayrı partner bırakıldı (ikincisi daha geniş sınıf; eylem cümlesi onu adlandırıyor). Ritonavir yalnız güçlendirilmiş rejim bileşeni ve 'fosamprenavir seviyelerine etkisi bilinmemektedir' -> yazılmadı. Atazanavir ile bilirubin artışı sayısal eşiksiz."
+  },
+  {
+    "field": "interactions[50]",
+    "rule_no": 0,
+    "note": "'Sulfonilüre' başlığı belgenin adlandırdığı sınıf, glipizid üyesi; 'izlenmesi önerilmektedir' -> WARN."
+  },
+  {
+    "field": "interactions[52]",
+    "rule_no": 6,
+    "note": "'All-trans retinoik asit (ATRA)' ve 'tretinoin' eş ad; ad eylem cümlesindeki 'tretinoin' (K156-6, K157-2). 'doz ayarlamaları düşünülmelidir' -> DOSE_LIMIT (K155-1). Hiperkalsemi izlemi sayısal eşiksiz."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 pro-aritmik durumlar listesindeki 'QTc aralığını uzattığı bilinen tıbbi ürünlerle ... birlikte kullanım' maddesi (hasta grubu listesi, K156-2); §4.6 oral doğum kontrol ilaçları (§4.6 satır üretmez, K168); ritonavir (etki bilinmiyor)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' başlığı boş -> null."
+  }
+]

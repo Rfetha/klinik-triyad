@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.4 'Bozulmuş hepatik veya renal fonksiyona sahip hastalarda karbamazepinin farmakokinetiğine ilişkin veri yoktur': derecesiz, sayısız; bant yazılmadı; measure null. §4.4 s.11 böbrek fonksiyonu yalnız izlem önerisi."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "UÇ (okuyucu-6): 'maksimum' ile verilen tek erişkin değer trigeminal nevralji 'Maksimum önerilen doz 1200 mg/gündür' (s.3, yaşlıda da 1200; çocukta '15 yaş üzeri: 1200 mg/gün') -> 1200 (K156-8, K168-2). Ancak epilepside 'Bazı durumlarda, günlük 1600 mg veya hatta 2000 mg gerekli olabilir' (s.2), manide 'toplam 1600 mg’a ulaşılana kadar' (s.3): 'maksimum' sözcüğü yok ama daha yüksek erişkin doz belgede açık."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.18 'faydanın risklere ağır bastığına karar verilmedikçe gebelik sırasında kullanılmamalıdır' -> WARN (K131 koşullu). Gebelik kategorisi D; koşulsuz yasak yok."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Karbamazepine veya yapısal olarak benzerlik gösteren ilaçlara (örneğin, trisiklik antideprasanlar)': etken + örnek sınıf belgenin yazımıyla ('antideprasanlar'; §4.5'te 'trisiklik antidepresanlar'). 'yapısal olarak benzerlik gösteren ilaçlar' ATC sınıf adı değil, yazılmadı. §4.4 s.9 okskarbazepin ve aromatik antiepileptiklerle çapraz aşırı duyarlılık uyarısı §4.3 maddesi değil."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal Özarda eşiği yok: hiponatremi, lökopeni/trombosit, karaciğer testleri sayısız; plazma karbamazepin 4-12 mikrogram/mL ve fenitoin 13 mikrogram/mL Özarda kodu değil."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'MAO (monoamin oksidaz) inhibitörleri' §4.3 kontrendike (+ son 14 gün penceresi) -> CONTRAINDICATED; §4.5 s.13 'monoamin-oksidaz inhibitörleriyle (MAOİ’ler) birlikte kullanılması uygun değildir' eş ad (K156-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 6,
+    "note": "§4.5 s.13-15 üç başlık listesi: 'aşağıdaki bileşiklerle beraber kullanılırken KARAZEPİN dozu duruma göre ayarlanmalı ve/veya plazma düzeyleri izlenmelidir' (yükselten ve azaltan), epoksit listesi 'KARAZEPİN dozu uygun şekilde ayarlanmalı', etkilenen ilaçlar 'Klinik gereksinimlere göre dozajları ayarlanması gerekebilen ilaçlar' -> maddeler başlığın DOSE_LIMIT'ini alır (K155-1, K155-2); alıntılar madde satırları. 'Muhtemelen simetidin, omeprazol', 'muhtemelen klonazepam', 'nikotinamid (sadece yüksek dozda)' başlık kapsamında DOSE_LIMIT. Tekrarlar ilk geçtiği satırda (aynı eylem): trazodon, olanzapin, ketiapin, primidon, valproik asit, okskarbazepin, klonazepam, teofilin, itrakonazol, vorikonazol, ritonavir, HIV proteaz inhibitörleri, izoniyazid (§4.5 s.15 hepatotoksisite cümlesi WARN), haloperidol (s.16 majör trankilizan örneği WARN), rivaroksaban/dabigatran/apiksaban/edoksaban (s.16 DOAC cümlesi WARN). 'Hormonal kontraseptifler' DOSE_LIMIT (§4.4 s.10, s.12 uyarıları WARN, nota). 'CYP3A4 inhibitörleri'/'epoksit hidrolaz inhibitörleri' §4.4 s.12 doz cümlesinden; §4.5 s.12-13 'İnsan mikrozomal epoksit hidrolaz inhibitörleri' eş ad."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-6): §4.5 listelerindeki 'Antibiyotikler:', 'Antidepresanlar:', 'Antiepileptikler:', 'Antipsikotikler:', 'Kardiyovasküler ilaçlar:' gibi satır başı grup etiketleri partner yazılmadı (yalnız gruplama etiketi; sınıfın tamamı için hüküm yok). Etiketin altındaki adlı alt sınıflar ('Makrolid antibiyotikler', 'Azoller', 'HIV tedavisinde kullanılan proteaz inhibitörleri', 'Oral antikoagülanlar', 'trisiklik antidepresanlar', 'Kalsiyum kanal blokörleri (dihidropiridin grubu)', 'Kortikosteroidler', 'Hormonal kontraseptifler') ve örnekleri yazıldı (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'nondepolarizan kas gevşeticileri', 'pankuronyum': 'Bu kas gevşeticilerin dozunun yükseltilmesi gerekebilir' -> DOSE_LIMIT (K155-1). 'alkol': 'alkolden sakınılması önerilir' -> WARN (K156-1). 'Dikkate alınması gereken kombinasyonlar' başlığı fiilsiz; levetirasetam, lityum, metoklopramid, majör trankilizanlar, tioridazin, bazı diüretikler (hidroklorotiyazid, furosemid), DOAC sınıfı WARN (etki/risk cümleleri, K140-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: Greyfurt suyu ve St John's Wort (gıda/bitkisel, K35); §4.4 s.11 'sodyum düşürücü tıbbi ürünler ile tedavi edilen hastalarda (örn., diüretikler, ...)' ve s.12 'Düşmeler ... ilaçlar kullanan' hasta grubu (K156-2); §4.4 s.11 hipotiroidi hastalarında tiroid replasman dozu (hasta koşulu; levotiroksin §4.5 satırı karşılıyor); §4.2 antiepileptik geçişi doz cümleleri (§4.2 satır üretmez, K168-2); serolojik test etkileşimleri (HPLC pefenazin, FPIA trisiklik antidepresan yanlış pozitifliği, ilaç-ilaç çifti değil)."
+  }
+]

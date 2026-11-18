@@ -1,0 +1,32 @@
+[
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "'Maksimum doz 3 mg/kg beden ağırlığıdır, günde iki doz halinde verilmelidir' mg/kg; önerilen 'günde 1-2 defa 1/2 - 1 ampul' (45,5 mg/ampul) hesap gerektirir -> null."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 'böbrek yetmezliği olan hastalarda kullanımına ilişkin bilgi yoktur' -> bant yok. 'Ağır karaciğer yetmezliği ... doz azaltılması gerekebilir' karaciğer, sayısız."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "MAO inhibitörleri §4.3 (kontrendike) ve §4.5 'MAO inhibitörlerinin ... birlikte kullanılmamalıdır' (koşulsuz, CI) eş ad; belgede ilk geçen §4.3 adı yazıldı, §4.5 alıntısı nota (K156-6)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'etkisini artırdığından birlikte kullanılmamalıdır' koşulsuz -> CONTRAINDICATED (K131); sınıf ve 'örn.' ile verilen alt sınıflar ayrı partner (K140-3, K142-13); alkol eylemli (K156-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.2 'kalsiyumlu ilaçlarla kombine edilmesi mümkündür' (§4.2 satır üretmez, K168; izin). §4.9 epinefrin, diazepam, fenitoin doz aşımı yönetimi, etkileşim değil."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ -'; ruhsat yenileme 25.08.2022 kullanılmadı (K133)."
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'İlerlemiş renal ... hastalığı bulunan hastalarda, doz miktarında azaltma gerekebilir': 'ileri' derece [null,30) (K143, K146 D21); günlük mg yok (doz IU) -> WARN. Bölümde ölçü adı yok -> GFR (K146 D20). 'Şiddetli renal bozukluğu olanlarda ... kanama riski artmaktadır' eylemsiz, aynı bant. 'Böbrek/karaciğer yetmezliği: Dikkatli uygulanmalıdır' derecesiz (rule 1 değil, §5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Dozlar ünite (IU) ve ünite/kg; mg/gün değer yok, null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Trombosit (HIT: <100.000, %30-50 düşüş -> tedavi durdurulmalı) Özarda kodu yok, lab yazılmadı. Potasyum izlemi sayısal eşiksiz. 'Plazma albümin konsantrasyonu 35 g/dl' heparin direnci faktörü, kısıt değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.7 'bu formülasyonun gebelik sırasında kullanımından kaçınılmalıdır' (benzil alkol) -> WARN (K133). 'Abortus imminensli kadınlarda heparin kullanımı kontrendikedir' hasta koşuluyla nitelenmiş (K156-4) gebeliğin tamamı değil; 'heparin tedavisi doğumun başlangıcında kesilmelidir' zaman koşullu; §4.3 'hamile kadınlarda doğum sırasında epidural anestezi kontrendikedir' anestezi yasağı. Hepsi nota."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Alkol: §4.3 'kullanılmamalıdır' listesinde 'Yüksek miktarda alkol tüketenler'; alkol eylemle geçtiği için partner (K156-1), miktarla nitelendiği için WARN (K156-4). Alıntı başlık cümlesinden maddeye kadar."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 s.5 'genel olarak heparin ile birlikte verilmemelidir' -> 'genel olarak' kaçış, WARN (K156-4, K157-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 'Analjezikler:' başlığı (eylem cümlesi 'Trombosit agregasyonunu etkileyen ilaçlarla ... dikkatli' sınıfını adlandırıyor; 'Analjezikler' konu etiketi olarak bırakıldı); 'Kortikostereoidler (gluko-): ... hidrokortizon haricinde' fiil ve etki yok (UÇ); 'Sigara kullanımı: Nikotin ... Heparin dozu sigara içenlerde artırılabilir' (yaşam tarzı; UÇ); tanı testi etkileşimleri ve 'immunoassay ile aminoglikozitlerin belirlenmesini etkileyebilir' (ölçüm girişimi, ilaç-ilaç değil); §4.4 hiperkalemi risk listesindeki 'ACE inhibitörleri ve NSAID gibi potasyum kan seviyesini artıran ilaçlar kullanan hastalar' (K141-10; ACE inhibitörleri §4.5'ten yazıldı); §4.4 heparin direnci faktörleri aprotinin, östrojen, nitrogliserin (risk faktörü listesi); §4.4 'Oral antikoagülan ilaçlarla yer değiştirilme' ve danaparoid/hirudin (HIT'te ilaç değişimi, eşzamanlı kullanım değil)."
+  }
+]

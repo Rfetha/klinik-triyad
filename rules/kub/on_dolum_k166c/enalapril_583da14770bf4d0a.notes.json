@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 7,
+    "note": "§4.2 s.3 tablo 'Başlangıç dozu mg/gün' (K156-8: bantta titrasyon öncesi sınır): '30 < CrCl < 80 → 5-10 mg' → [31,80) DOSE_LIMIT 10 (aralığın üst ucu; >30 → 31, K140-7); '10 < CrCl ≤ 30 → 2,5 mg' → [11,31) DOSE_LIMIT 2,5; 'CrCl ≤ 10 → Diyalize girilen günlerde 2,5 mg' günlük değil, diyaliz gününe bağlı → [null,11) WARN (perindopril K166a emsali). Diyalize girilmeyen günlerde doz kan basıncına göre. Tabloda ≥80 normal satırı yok. Pediyatrik 'GFR <30 ... önerilmez' çocuk/yenidoğan, erişkin bandı yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Hipertansiyon 'Maksimum idame dozu günde 40 mg’dır' ve kalp yetmezliği 'Maksimum doz bölünmüş iki doz şeklinde verilen günde 40 mg’dır' aynı değer → 40. Çocukta 50 kg ve üzeri 40 mg, 20-50 kg 20 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelikte' kontrendike, §4.6 'Gebelikte kontrendikedir', §4.4 'Gebelik teşhis edildiğinde ... hemen durdurulmalı' → CONTRAINDICATED (K156-11)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 10,
+    "note": "Aliskiren: §4.3 s.3 'aliskiren içeren ilaçların birlikte kullanımı, diyabetes mellitus veya böbrek yetmezliği (GFR<60 ...) olan hastalarda kontrendikedir' hasta koşulu ile nitelenmiş → WARN (K156-4); §4.4 'birlikte kullanılması önerilmez' → WARN. §4.4 s.4 'Diyabetik nefropatisi bulunan hastalarda ADE-inhibitörleri ve anjiyotensin II reseptör blokerleri birlikte kullanılmamalıdır' hasta koşullu → WARN, aynı partnerler. 'anjiyotensin II reseptör antagonistleri' (§4.5 NSAİİ cümlesi) eş ad."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 6,
+    "note": "Diüretik: §4.4 s.4 'Enalapril dozunda azaltım ve/veya diüretiğin kesilmesi gerekebilir' ana yönerge doz azaltımı → DOSE_LIMIT (K155-1). §4.5 s.8 'Diüretikler (tiyazid veya loop diüretikleri)' başlığı 'enalaprilin düşük bir dozuyla tedaviye başlanarak azaltılabilir' eş ad; §4.2'deki 'doz azaltılmalıdır' satır üretmez (K168). §4.5 lityum paragrafındaki 'tiyazid diüretiklerin' (lityum düzeyi) üçlü etkileşim, ayrı satır yazılmadı."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 6,
+    "note": "Antidiyabetikler: §4.4 'Oral antidiyabetik ajanlar veya insülin' (hipoglisemiyi izleme) ve §4.5 'antidiyabetik ilaçların (insülinler, oral hipoglisemik ajanlar)' (eylemsiz risk → WARN). 'insülinler' insülin ile, 'oral hipoglisemik ajanlar' 'Oral antidiyabetik ajanlar' ile eş ad sayıldı (K156-6)."
+  },
+  {
+    "field": "interactions[15]",
+    "rule_no": 0,
+    "note": "Potasyum: §4.5 s.8 'kombinasyonu önerilmez' → WARN. §4.4 s.6-7 hiperkalemi risk faktörü listesi (potasyum tutucu diüretikler, potasyum katkıları, potasyumlu tuzlar, heparin, ko-trimoksazol) K141-10 gereği çift sayılmadı; aynı partnerler §4.5'ten. 'trimetoprim/sülfametoksazol' ko-trimoksazol ile eş ad."
+  },
+  {
+    "field": "interactions[30]",
+    "rule_no": 0,
+    "note": "'trisklik antidepresanlar' cümlede yazım hatalı; başlıkta doğru yazım 'Trisiklik antidepresanlar' geçiyor → partner doğru yazımla (K158), alıntı başlık + cümle. Başlıktaki 'Narkotikler' cümlede geçmiyor, yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: allopurinol, prokainamid, immün supresif tedavi (§4.4 s.5 'Kolajen damar hastalığı olan ... hastalarda, eğer mevcut böbrek fonksiyon bozukluğu varsa' hasta koşulu, K156-2); hymenoptera desensitizasyonu, dekstran sülfat ile LDL aferezi ve high-flux membran (işlem, ilaç eşi değil); 'hipotansiyona yol açan ilaçlarla anestezi' (§4.4 cerrahi, eylemsiz mekanizma); asetil salisilik asit, trombolitikler, β-blokörler ('güvenle uygulanabilir'); 'yüksek dozlarda loop diüretikleri' (§4.4 risk faktörü). mTOR inhibitörleri ve ko-trimoksazol §4.5 s.9 tekrarları aynı partner."
+  }
+]

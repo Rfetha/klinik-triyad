@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 Tablo 1 (erişkin ve 12 yaş üstü; 'Kreatinin klerens mL/dak'): 'a - <b' yarı açık aralık olarak okundu ([a,b)); max_mg_per_day 'İdame dozu günde bir kez' sütunu (lakozamid emsali: idame). İlk doz sütunu (30-<50 ve 15-<30: 100 mg; 5-<15 ve <5: 35 mg) tek seferlik ilk doz, bant sınırına alınmadı. 100 mg altı dozlar oral solüsyonla. Tablo 2 (2-11 yaş) mg/kg, yazılmadı. Hemodiyalizde ek ayar gerekmez (s.2). ≥50 için ayrı satır yok."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Önerilen MİVUX dozu günde bir kez 100 mg’dır' tek değerli önerilen doz (K140-2); erişkinde 'maksimum' yok (çocukta 'günde maksimum 100 mg'). §4.4 s.4 HIV koenfeksiyonunda 'günde iki kez 150 mg' HIV dozu, bu ürünün endikasyonu değil; nota."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' -> WARN (K131); aynı bölümde 'klinik olarak gerektiği durumlarda, gebelik döneminde kullanılabilir' izin cümlesi."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab eylem eşiği yok (ALT 'başlangıç değerinin 3 katından fazla' yalnız çalışma tanımı)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'lamivudin içeren diğer tıbbi ürünler', 'emtrisitabin', 'diğer sitidin analogları' koşulsuz 'birlikte kullanılmamalıdır' -> CONTRAINDICATED (§4.4 s.5 ve §4.5 s.6). 'kladribin': in vitro + klinik bulgu, açık fiil 'önerilmemektedir' -> WARN (K164)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-6): 'Trimetoprim' ve organik katyonik sekresyon sınıfı §4.5 s.6 'ilaç etkileşimi olasılığı düşünülmelidir' -> WARN yazıldı; ancak §4.5 s.6-7 'TMP 160 mg/SMX 800 mg uygulaması lamivudin maruziyetini yaklaşık %40 oranında artırmıştır ... Buna karşın, hastada böbrek yetmezliği yoksa, lamivudin için doz ayarlaması gerekmemektedir' (K140-6 'doz ayarı gerekmez' yazılmaz istisnası, böbrek yetmezliği koşuluyla). Sülfametaksazol ayrı partner yazılmadı (lamivudin PK'sını etkileyen trimetoprim; 'Lamivudinin trimetoprim veya sülfametaksazol farmakokinetiği üzerinde bir etkisi olmamıştır')."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'sorbitol' ve ozmotik polialkol sınıfı + örnekler (ksilitol, mannitol, laktitol, maltitol): 'Mümkünse ... kronik birlikte kullanımından kaçınılmalıdır' -> WARN (K133, K157-1 kaçış; K140-3 örnekler)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ranitidin, simetidin ('lamivudin ile etkileşim göstermemiştir'); aktif organik anyonik yolakla atılan ilaçlar ('klinik olarak önemli bir etkileşimi olması beklenmez'); zidovudin (Cmaks %28 artış ama 'genel maruz kalma seviyesi (EAA) belirgin derecede değişmemiştir', K156-5); alfa-interferon ('farmakokinetik bir ilaç etkileşmesi görülmez'); siklosporin A/immunosupresan ilaçlar ('klinik olarak önemli bir advers etkileşim bildirilmemiştir'); §4.4 s.5 'eş zamanlı olarak immünosupresifler ile tedavi edilen hastalarda ... dikkatle kullanılmalıdır' (HBeAg negatif hastalarla birlikte hasta grubu, K156-2)."
+  }
+]

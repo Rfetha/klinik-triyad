@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 ve §4.4 s.8 aynı hüküm: ağır → [null,30) WARN ('önerilmez'); 'hafif ya da orta' → birleşik [30,90) WARN ('dikkatli'), K143. Bölümde ölçü adı yok → GFR (D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'maksimum önerilen doz olan 60 mg' ve '24 saatte bir defadan fazla alınmamalıdır' → 60 mg/gün; ilaç isteğe bağlı (ilişki öncesi) alınır, günlük sürekli tedavi değildir. Orta CYP3A4 inhibitörü ile 30 mg (etkileşim satırında)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 13,
+    "note": "§4.6'da gebelik için sınırlayıcı hüküm yok (kadınlarda endikasyon yok; kategori B, klinik veri yok) → null."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 6,
+    "note": "SSRI eş adları: §4.3 s.3 'selektif serotonin gerialım inhibitörleri (SSRI’lar)', §4.5 s.9 'SSRI ilaçlar'; SNRI: §4.3 'serotonin- norepinefrin gerialım inhibitörleri (SNRI’lar)', §4.5 'SNRI ilaçlar'. Hepsi CONTRAINDICATED; ad, eylemi aynı cümlede taşıyan §4.4 s.7 alıntısından (K156-6, K157-2). §4.3 sınıf cümlesi s.3-s.4'e taşıyor; 'Serotonin gerialım inhibitörleri' ve 'trisiklik antidepresanlar' alıntısı s.3 kısmı (eylem s.4'te 'kontrendikedir'). Sarı kantaron bitkisel, yazılmadı (K35). 'serotonerjik etkili diğer tıbbi/bitkisel ürünler' (§4.3) eş ad. 'MAO inhibitörleri' (§4.5) 'Monoamin oksidaz (MAO) inhibitörleri' ile eş ad. Zaman penceresi (14 gün/7 gün) yasağı uzatır → CONTRAINDICATED (K157-1)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Potent CYP3A4 inhibitörleri §4.3 s.4 ve §4.5 s.10 'kontrendikedir'; §4.2'deki aynı hüküm satır üretmez (K168). §4.5 s.10 CYP2D6 yoğun metabolize ettiği doğrulanan hastada potent CYP3A4 inhibitörü ile 'maksimum doz olarak 30 mg' (hasta koşulu, CONTRAINDICATED kaldı). 'nefazadon' yazımı belgede böyle, doğrusu geçmiyor (K158). Greyfurt suyu gıda, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 6,
+    "note": "Orta CYP3A4 inhibitörleri: §4.5 s.10 'maksimum dapoksetin dozları 30 mg olmalıdır' ve §4.4 s.7 '30 mg'lık dozlar aşılmadan dikkatli kullanılmalıdır' → DOSE_LIMIT (30 mg); örnekler sınıfın eylemini alır."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 0,
+    "note": "Potent CYP2D6 inhibitörleri: ana fiil 'dikkatli olunması tavsiye edilir'; doz sözcüğü (60 mg'a arttırma) yan cümlede → WARN (K156-3). Fluoksetin yalnız PK artışı (K140-6) → WARN; fluoksetin ayrıca SSRI'dır (SSRI satırı CONTRAINDICATED), belge onu burada CYP2D6 inhibitörü olarak adlandırıyor."
+  },
+  {
+    "field": "interactions[36]",
+    "rule_no": 0,
+    "note": "PDE5: bkz. conflicts. §4.4 s.4 'PDE5 inhibitörü kullanmakta olan erektil disfonksiyonu olan erkeklerde kullanılmamalıdır' hasta koşuluyla nitelenmiş (K156-4). Tadalafil (PK etkisi yok) ve sildenafil ('klinik açıdan anlamlı etkileşimlere neden olması beklenmeyecek') ayrı partner yazılmadı (K142-14); sınıf üyesi olarak CONTRAINDICATED alıp almayacakları UÇ dosyasında."
+  },
+  {
+    "field": "interactions[37]",
+    "rule_no": 0,
+    "note": "Keyif verici ilaçlar: 'kullanmamaları öğütlenmelidir' danışmanlık fiili → WARN (K156-3; nimesulid 'kullanmamaları yönünde uyarılmalıdır' emsali). Alkol: 'alkolle birlikte kullanmamaları tavsiye edilmelidir' / 'alkol almaktan kaçınmaları tavsiye edilmelidir' → WARN (K156-1); 'Etanol' eş ad, §4.5 s.13'te aynı hüküm."
+  },
+  {
+    "field": "interactions[45]",
+    "rule_no": 0,
+    "note": "MSS ilaçları: 'sistematik olarak değerlendirilmemiştir. Bu nedenle ... dikkatli olunması önerilir' açık eylem fiili → WARN (D19 yalnız fiilsiz cümleyi dışlar). 'antidepresanlar' örneği zaten CONTRAINDICATED satırında (K141-12)."
+  },
+  {
+    "field": "interactions[50]",
+    "rule_no": 0,
+    "note": "Hemoraji: 'Kanama ya da pıhtılaşma bozukluğu hikayesi olan hastalarda ve özellikle trombosit fonksiyonlarını etkileyen ilaçlarla ... veya antikoagülanlar ile ... birlikte kullanımında dikkatli olunması' iki ayrı bağlam (ve), ilaç kolu hasta koşuluna bağlı değil → WARN. Varfarin §4.5 s.12 'kronik varfarin kullanan hastalarda ZAYON kullanımında dikkat edilmesi gerekir' aynı partner. 'NSAİ ilaçlar' eş ad."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: tamsulosin (PK değişmez, ortostatik fark yok, K142-14; 'alfa adrenerjik reseptör antagonisti' satırı yazıldı); desipramin ve 'CYP2D6 tarafından metabolize edilen ilaçlar' ('klinikle ilişkisi düşük olasılıktadır', K156-5); midazolam ('klinikle ilişkisi olasılıkla çoğu hastada düşüktür') ve 'dar bir terapötik penceresi olan ve esas olarak CYP3A tarafından metabolize edilen tıbbi ürünler' ('klinikle ilişkisi olabilir', fiilsiz kuramsal, K168); omeprazol, CYP2C19 substratları, gliburid, CYP2C9 substratları (etki yok); 'bu enzimlerin inhibitörleri' (in vitro genel cümle, D19)."
+  }
+]

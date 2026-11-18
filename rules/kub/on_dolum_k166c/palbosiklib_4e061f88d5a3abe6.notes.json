@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "UÇ: §4.2 s.4 'Hafif, orta veya ciddi böbrek yetmezliği olan hastalar (CrCl ≥15 mL/dak) için ... doz ayarlaması gerekli değildir' ile §4.4 s.6 'orta şiddette veya ciddi böbrek yetmezliği olan hastalarda ... dikkatli kullanılmalıdır' aynı derecelere düşüyor. K37 ağır eylem ve rivastigmin emsali (K164: 'doz ayarı gerekmez' + 'yakından takip' -> orta WARN, hafif NO_ISSUE) ile [null,60) WARN, [60,90) NO_ISSUE yazıldı. Seçenek b (sayısal bant önceliği, K143): [15,90) NO_ISSUE + [null,15) WARN. 'Hemodiyaliz gereken hastalarda mevcut veriler ... yetersizdir' diyaliz ayrı koşul, nota."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'önerilen doz günde bir kez ... 125 mg' (21 gün al / 7 gün ara); 'maksimum' yok, tek değerli önerilen doz (K140-2). Ciddi karaciğer yetmezliğinde 75 mg nota."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'Bileşimindeki maddelerden herhangi birine karşı aşırı duyarlılığı' kalıbı; etken adı ya da 'etkin madde' yok -> boş."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Nötrofil (MNS ≥1000/mm3) ve trombosit (≥50 000/mm3) eşikleri başlangıç koşulu ve Özarda kodu değil; derece 3-4 'ara verilmelidir' -> lab yok (K142-15)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "UÇ: güçlü CYP3A inhibitörleri §4.5 'birlikte kullanılmamalıdır' koşulsuz (CI), §4.4 aynı çift için 'kaçınılmalıdır ... sadece ... değerlendirilmesi sonrası düşünülmelidir ... zorunda ise ... 75 mg’a düşürülmelidir' kaçış veriyor (K157-1 WARN; doz 75 mg DOSE_LIMIT). Ağır eylem CI yazıldı (K141-12), çelişki conflicts'ta. Seçenek b: DOSE_LIMIT. Ad eylem cümlesinden (K157-2); §4.4 'Güçlü CYP3A4 inhibitörleri' eş ad. Greyfurt gıda, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Güçlü indükleyiciler §4.4 ve §4.5 'kaçınılmalıdır' -> WARN; ilk geçen ad 'güçlü CYP3A4 indükleyicileri' (§4.4), §4.5 'güçlü CYP3A indükleyicileri' eş ad (K156-6). Üyeler §4.5 listesinden. Rifampin PK (EAA %85 azalma) aynı satırda. §4.3 'Sarı kantaron otu (St. John’s Wort) ile birlikte kullanımı kontrendikedir' bitkisel, yazılmadı (K35). Orta güçte indükleyici (modafinil) ve hafif/orta inhibitörler 'doz ayarlaması yapılması gerekmez' yazılmadı."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Rabeprazol / PPİ: Cmaks/EAA azalması (eylemsiz PK, K140-6) -> WARN; ardından gelen 'gıda ile birlikte ... alınmalıdır' yönergesi PK'yı nötralize etmeyi önerir ama 'doz ayarı gerekmez / klinik önem yok' denmiyor. H2-reseptör antagonistleri ve lokal antasitler 'klinik olarak anlamlı bir etkisinin olması beklenmez' yazılmadı (K142-14)."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 6,
+    "note": "'dozlarının azaltılması gerekebilir' -> DOSE_LIMIT (K155-1); sınıf ve 'örneğin' ile verilen üyeler ayrı partner (K140-3). Midazolam bu listede yok, kendi PK cümlesinden WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: P-gp (digoksin, dabigatran, kolşisin), BCRP (pravastatin, rosuvastatin, fluvastatin, sulfasalazin) ve OCT1 (metformin) satırları yalnız in vitro öngörü, açık eylem fiili yok (K164, D19). Letrozol, tamoksifen, fulvestrant etkileşim yok; oral kontraseptifler çalışılmamış (K168). §4.4 aromataz inhibitörü + LHRH agonisti zorunluluğu kombinasyon şartı, risk satırı değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve 'kullanımı önerilmemektedir' -> WARN."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB'ÜN YENİLENME TARİHİ' boş."
+  }
+]

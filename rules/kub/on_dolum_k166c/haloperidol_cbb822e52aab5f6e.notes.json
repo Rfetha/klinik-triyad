@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 7,
+    "note": "§4.2 s.4 'Doz ayarlaması önerilmez ama böbrek bozukluğu bulunan hastaları tedavi ederken dikkatli olunması önerilir' derecesiz (bant yok). 'şiddetli böbrek bozukluğu bulunan hastalar ... daha düşük başlangıç dozuna gereksinim duyabilir' mg yok -> [null,30) WARN (K143; DOSE_LIMIT değil). Bölümde ölçü adı yok -> GFR (D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkin maksimumları: şizofreni 20 mg/gün, akut deliryum 10, bipolar mani 15 (s.3), akut ajitasyon 'maksimum 20 mg/gün' (s.3); en yüksek 20 (K156-8). Yaşlıda maksimum 5 mg/gün, 13-17 yaş 5 mg/gün nota."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'QT aralığını uzatan tıbbi ürünler ile eş zamanlı tedavi' CI; §4.5 s.9 'Diğer QT aralığını arttıran ilaçlar ... kullanımı önerilmez (bkz. Bölüm 4.3)' eş ad, ağır eylem (CI) ve §4.3 adı kaldı (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "UÇ: §4.5 s.9 QT örnek listesi (interactions[1]-[35]) fiilsiz; hemen önceki 'Bu sebeple bu ürünlerle kullanımı önerilmez' cümlesinin eylemi WARN verildi (K156-7). Seçenek b: §4.3'teki CI sınıfın (QT aralığını uzatan tıbbi ürünler) üyeleri olarak CI (K168 'belgenin adlandırdığı sınıf üyesi sınıfın eylemini alır'). 'bazı antideprasanlar' yazım hatası; belgede 'antidepresanlar' geçiyor (s.9 §4.4) -> 'bazı antidepresanlar' (K158). 'bazı diğer tıbbi ürünler' sınıf değil, yazılmadı; üyeleri bepridil, metadon yazıldı."
+  },
+  {
+    "field": "interactions[37]",
+    "rule_no": 6,
+    "note": "CYP3A4/CYP2D6 inhibitörleri ve buspiron (interactions[37]-[59]): eylem s.10 'Haloperidolü bu tür tıbbi ürünlerle birlikte alan hastaların ... izlenmesi ve gerekli görüldüğünde NORODOL® dozunun azaltılması önerilir' -> DOSE_LIMIT (K155-1); liste fiilsiz, bu cümlenin eylemini alır (K156-7). Alıntı adların geçtiği liste cümlesi. Ketokonazol+paroksetin QTc artışı aynı satırlarda. §4.4 s.9 'CYP2D6’yı kötü metabolize eden ve aynı anda bir CYP3A4 inhibitörü alan hastalarda dikkatle kullanılmalıdır' hasta koşuluna bağlı (K156-2), CYP3A4 inhibitörleri satırına nota."
+  },
+  {
+    "field": "interactions[60]",
+    "rule_no": 6,
+    "note": "Enzim indükleyiciler 'kombinasyon tedavisi boyunca NORODOL® dozu gerekli olduğunda ayarlanmalıdır' -> DOSE_LIMIT (K155-1). Sarı kantaron (Hypericum perforatum) bitkisel, yazılmadı (K35). Sodyum valproat 'haloperidol konsantrasyonunu etkilemez' yazılmadı."
+  },
+  {
+    "field": "interactions[65]",
+    "rule_no": 0,
+    "note": "'Haloperidolün diğer ilaçlar üzerine etkileri' eylemsiz yön alt başlığı (K164); MSS depresanları, metildopa, sempatomimetikler, adrenerjik blokörler, dopamin agonistleri, TCA'lar, fenindiyon PD/PK etki bildirimi, eylemsiz -> WARN (K140-6). 'hipnotik', 'sedatif' belgedeki tekil yazımla. Alkol §4.5'te eylemli 'etkisini artırabilir' (K156-1); §4.7 'Alkolle birlikte bu etkiler artmaktadır' satır üretmez (K168)."
+  },
+  {
+    "field": "interactions[81]",
+    "rule_no": 0,
+    "note": "Lityum: 'Eğer bu tür semptomlar meydana gelirse, tedavi acilen durdurulmalıdır' koşullu -> WARN (K156-4)."
+  },
+  {
+    "field": "interactions[83]",
+    "rule_no": 0,
+    "note": "§4.4 s.8 antikolinerjik / Anti-Parkinson 'olası göz içi basınç artışı dikkate alınmalıdır' -> WARN. Aynı paragraftaki 'önlem olarak rutinde reçete edilmesi önerilmez' EPS profilaksisi (hastalık yönetimi, K167-3 emsali), eylemi değiştirmedi. Tiroksin §4.4 'NORODOL® toksisitesine neden olabilir' eylemsiz advers etki -> WARN (K140-4)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 'antidepresanlar ile kombine edilebilir' (izin); §4.4 'ciddi alkol maruziyeti öyküsü', 'alkolün bırakılması' hasta durumu; hipokalemi/hipomagnezemi elektrolit (lab: Özarda K/Mg sayısal eşik yok). QTc > 500 ms 'sonlandırılmalıdır' Özarda kodu değil (lab yok)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gebelik döneminde NORODOL® kullanmaktan kaçınılması önerilir' -> WARN (K133). Üçüncü trimester yenidoğan EPS/kesilme semptomu 'dikkatle takip' nota."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş; ruhsat yenileme 27.09.2004 kullanılmadı."
+  }
+]

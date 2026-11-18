@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Tablo 2'de her CrCl satırında enfeksiyon şiddetine göre dört farklı günlük doz var (ör. 30-50: 4 g, 2 g, 1 g, 500 mg) -> tek DOSE_LIMIT yazılmadı, WARN (K164). '>50' satırı normal doz, bant değil (K155-3). Hemodiyaliz satırı (500 mg/gün; ilk gün 1 g yükleme, febril nötropenide 1 g) ayrı koşul, [null,11) içinde kaldı. §4.4 '(kreatinin klerensi ≤ 50 ml/dakika) ... dozu ayarlanmalıdır' tabloyla tutarlı."
+  },
+  {
+    "field": "bands[3]",
+    "rule_no": 5,
+    "note": "UÇ: 51-59 bandı yalnız §4.4 'Yaşlılarda kullanımı' paragrafındaki '<60 ... mutlaka azaltılmalıdır' cümlesinden; tablo >50'yi normal sayıyor. Güvenli seçenek WARN eklendi; tablo esas alınırsa bu bant silinir."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "'yetişkinler için önerilen maksimum dozu geçmemelidir (her 8 saatte bir 2 g)' günlük değer hesap gerektirir (3×2 g) -> null (K140-2, kılavuz §2)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Sefalosporin grubu antibiyotikler, penisilinler ve diğer beta-laktam antibiyotikler ... kontrendikedir' üç sınıf ayrı öğe; 'diğer' niteleyicisi ad dışında bırakıldı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'Aminoglikozidler' (§4.4) ile §4.5 'Aminoglikozid antibiyotikler' / 'yüksek dozlarda aminoglikozidler ... böbrek fonksiyonları dikkatle izlenmelidir' eş ad, ilk geçen yazıldı (K156-6). 'potent diüretikler' (§4.4) ile §4.5 'güçlü diüretikler' eş ad; furosemid belgenin adlandırdığı üye, sınıfın eylemini (WARN) aldı (K168)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Metronidazol, vankomisin, gentamisin, tobramisin sülfat, netilmisin sülfat: yalnız fiziksel/kimyasal geçimsizlik ama açık fiil 'karıştırılmamalıdır' -> WARN (K164 ampisilin-aminoglikozit emsali). Adlar belgedeki gibi ('tobramisin sülfat', 'netilmisin sülfat')."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Probenesid: eylem fiilsiz PK/toksisite bildirimi -> WARN (K140-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.6 'doğum kontrol haplarının etkinliğini azaltabilir' (§4.6 satır üretmez, K168); §4.2 cerrahi profilakside metronidazol karıştırma yasağı (§4.2, K168; metronidazol §4.5'ten zaten var); hatalı pozitif glikozüri (lab testi etkileşimi, ilaç değil)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş -> null."
+  }
+]

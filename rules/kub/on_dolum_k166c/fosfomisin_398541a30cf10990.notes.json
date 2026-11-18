@@ -1,0 +1,22 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "§4.2 s.2 '<10 mL /dk ... kullanılmamalıdır' koşulsuz -> [null,10) CONTRAINDICATED. §4.3 s.2 'Kreatinin klerensi 10 mL /dk altında olan, ciddi böbrek yetmezliği bulunan ve hemodiyalize giren hastalarda' kontrendike; 've hemodiyalize giren' koşul değil sayım olarak okundu, aynı bant."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Tek doz 3 g (sistit); profilakside girişimden 3 saat önce 3 g ve 24 saat sonra 3 g. 'Maksimum' ifadesi yok; tek değerli önerilen doz 3000 mg yazıldı (K140-2). Günlük rejim değil tek doz olduğu için yazar kontrolü."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.4 'URODAY yalnızca, gerekli görülürse, gebelik döneminde kullanılabilir' (koşullu izin) ve 'Gebe kadınlara verilirken tedbirli olunmalıdır' (dikkat) -> WARN (K131)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.2 'Peristaltizmi inhibe eden tıbbi ürünler verilmemelidir' (C. difficile kolitinde; K164 kolit peristaltik yasağı yazılmaz); yiyecek (K35); INR paragrafındaki 'florokinolonlar, makrolidler, siklinler, kotrimoksazol ve bazı sefalosporinler' fosfomisinin partneri değil, INR etkisini gösteren başka antibiyotik sınıfları. 'oral antikoagülan' metronidazol onaylı emsaliyle WARN."
+  }
+]

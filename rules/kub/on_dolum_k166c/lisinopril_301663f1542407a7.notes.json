@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 7,
+    "note": "§4.2 s.2 Tablo 1 'Başlangıç dozu (mg/gün)': '< 10 mL/dak.(diyaliz hastaları dahil)' -> [null,10) 2,5 mg; '10 - 30' -> [10,31) üst uç 5; '31 - 80' -> [31,81) üst uç 10 (a-b -> [a,b+1)). Titrasyon öncesi sınır alındı (K156-8); tablonun altında 'Dozaj kan basıncı kontrol edilene ya da günde maksimum 40 mg olana dek kademeli olarak arttırılabilir' (titre edilmiş üst sınır 40 mg, nota). <10 satırındaki '*' : 'Uygulama dozajı ve/veya sıklığı kan basıncı yanıtına göre ayarlanmalıdır'."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.6 akut MI'da 'serum kreatinin konsantrasyonunun 177 mikromol/L üzerinde olması ... başlatılmamalıdır' ve '265 mikromol/l ... kesmeyi düşünmelidir' (SCr µmol/L, mg/dL değil, dönüştürülmez; tek measure CrCl; böbrek ölçüsü lab'e yazılmaz); §4.2 s.4 pediyatrik 'şiddetli böbrek bozukluğu olan çocuklarda önerilmez (GFR < 30 mL/dak/1,73m2)' (yalnız çocuk); böbrek nakli 'tedavi önerilmez' (sayısız)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "'maksimum' ile verilen en yüksek erişkin değer: hipertansiyon 'kullanılan maksimum doz günde 80 mg’dır' (K156-8). Diğerleri nota: renal yetmezlikte 'günde maksimum 40 mg', kalp yetmezliğinde 'Günde maksimum 35 mg’a kadar', çocukta 20/40 mg."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.10 'Gebelikte ADE inhibitörlerinin kullanımı kontrendikedir' ve §4.3 s.4 'İkinci ve üçüncü trimester gebelikte' -> CONTRAINDICATED (K156-11; ilk trimester 'riskte küçük bir artış', en ağır trimester esas, K133)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal Özarda eşiği yok (hiperkalemi, nötropeni, hepatik enzim sayısız)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'sakubitril/valsartan' §4.3 s.4 + §4.4 s.6 'kontrendikedir' (+36 saat penceresi) -> CONTRAINDICATED. 'aliskiren': §4.3 s.4 'diabetes mellitus veya böbrek yetmezliği (GFR< 60 mL/dak/1,73m2) olan hastalarda kontrendikedir' hasta koşullu yasak -> WARN (K156-4; perindopril emsali), §4.4 s.7 RAAS 'önerilmez' WARN. 'anjiyotensin II reseptör blokerleri' eş adları §4.4 s.8 'anjiyotensin reseptör blokerleri dikkatle kullanılmalıdır', 'anjiyotensin-reseptör blokerleri'; §4.4 s.7 'Diyabetik nefropatisi bulunan hastalarda ... birlikte kullanılmamalıdır' hasta koşullu -> WARN (K156-4). 'ADE inhibitörleri' (RAAS cümlesi, perindopril emsali)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'mTOR inhibitörleri' (§4.4 ilk) = §4.5 'rapamisin memeli hedefi (mTOR) inhibitörleri'; 'potasyum takviyeleri' = §4.4 s.8 'potasyum takviyeleri (tuz ikameleri dahil)'; 'spironolakton' (§4.5) = §4.4 'spirinolakton' (yazım hatası, K158), 'amilorid' = §4.4 'amlorid' (K158); 'serum potasyum düzeyini artıran diğer ajanlar' = §4.5 başlığı 'serum potasyum düzeyini yükseltebilecek diğer ilaçlar' ve §4.4 'serum potasyum değerinde artış ile ilişkili diğer ilaçları'; 'ko-trimoksazol' (trimetoprim/sulfametoksazol); 'NSAİİ’ler' = başlık 'non-steroidal antiinflamatuvar ilaçlar (NSAİİ’ler)'. Potasyum grubu: 'Bu nedenle, lisinoprilin yukarıda belirtilen ilaçlarla kombinasyonu önerilmez' fiilsiz listenin eylemi -> WARN (K156-7)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'nitratlar' ve 'asetilsalisilik asit': §4.5 s.10 son paragraf 'Lisinopril asetilsalisilik asit (kardiyolojik dozlarda), trombolitikler, beta blokerler ve/veya nitratlar ile eş zamanlı kullanılabilir' izin cümlesi; WARN satırları (antihipertansif cümlesi, antiinflamatuvar dozda ASA) kaldı, trombolitikler/beta blokerler yazılmadı. NSAİİ: 'Kombinasyon özellikle yaşlı hastalarda dikkatli kullanılmalıdır' WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.7 nötropeni cümlesi 'kollajen vasküler hastalığı olan kişilerde, immünosupresan tedavi, allopurinol ya da prokainamid tedavisi gören kişilerde ... çok dikkatli kullanılmalıdır' hasta grubu listesi (K156-2); §4.4 s.8 hiperkalemi risk listesi 'böbrek yetmezliği ve diyabeti olan hastalarda, eş zamanlı olarak ... kullanan' (K156-2; potasyum grubu, heparin, trimetoprim §4.5'ten yazıldı); §4.4 s.8 'Oral antidiyabetik ilaçlar ya da insülin ile tedavi edilen diyabetik hastalarda' (hasta koşulu; §4.5 antidiyabetik satırı karşılıyor); AN 69 diyaliz membranı, dekstran sülfat ile LDL aferezi, himenoptera venomu desensitizasyonu (prosedür, perindopril/ramipril emsali); 'Tiyazid diüretiklerinin eş zamanlı kullanımı lityum toksisitesi riskini artırabilir' (lityum-tiyazid çifti); §4.2 diüretik, dijital glikozit, beta bloker, trombolitik, aspirin, gliseril trinitrat cümleleri (§4.2 satır üretmez, K168-2)."
+  }
+]

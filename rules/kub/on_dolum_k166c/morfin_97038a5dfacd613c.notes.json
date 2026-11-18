@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Ağır böbrek yetmezliği ... farmakokinetiği yeterli düzeyde araştıran çalışmalar bulunmamaktadır' eylem fiilsiz çalışma yokluğu → LIMITED_DATA [null,30) (K143, §5; emicizumab emsali). Bölümde ölçü adı yok → GFR (K146 D20). §4.4 'bozulmuş böbrek ... fonksiyonu olan hastalara dikkatle veya azaltılmış dozlarda' ve 'böbrek yetmezliği olan hastalarda şiddetli ve uzun süreli solunum depresyonu' derecesiz, bant olmaz (§5)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Açık erişkin günlük maksimum yok: SC/IM tek doz 10 mg (sınırlar 5-20 mg) 4 saatte bir, IV 2,5-5 mg, kronik ağrı 0,3 mg/kg/gün; 'Maksimum pediyatrik doz 15 mg' pediyatrik ve tek doz. Hesap gerektirir → null (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.7 'gebelik ve doğum sırasında morfin kullanımı önerilmez', 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K131)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.3 'MAO inhibitörleri kullanıyor olmak veya son 14 gün içinde kullanmış olmak' zaman penceresi yasağı uzatıyor → CONTRAINDICATED (K157-1). §4.5 s.5 'MAO inhibitörü almakta olan hastalarda morfin dikkatle kullanılmalı ve gerekirse dozun azaltılması düşünülmelidir' (DOSE_LIMIT) aynı partner, ağır CI kalır (K141-12)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Selegilin, moklobemid, linezolid belgenin MAO inhibitörü örnekleri (K140-3); sınıf üyesi sınıfın eylemini alır (K168) → CONTRAINDICATED. Alıntı adların geçtiği §4.5 cümlesi (petidin ile bildirilen etkileşim); sınıf eylemi §4.3'ten."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "§4.5 s.6 'Birlikte kullanımda doz ve süre kısıtlanmalıdır' doz sınırlaması ana yönerge → DOSE_LIMIT (K155-1). §4.4 s.4 eş adlar 'Benzodiazepinler veya ilgili ilaçlar gibi sakinleştirici ilaçlar', 'yatıştırıcı ilaçlar', 'sedatif ilaçlar' ('alternatif tedavi seçeneklerinin mümkün olmadığı hastalar için saklanmalıdır', 'etkili olan en düşük doz') tek partner (K156-6). §4.2 s.1 'sinir sistemi depresanı ilaçları alanlarda doz azaltılmalıdır' §4.2 olduğu için satır üretmez (K168)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Belgede 'anksiyolotikler' yazım hatası (§4.5 s.5 cümlesi); doğru yazım 'anksiyolitikler' aynı bölüm başlığında geçiyor → partner doğru yazımla, alıntı değişmedi (K158)."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "'Antiaritmikler:' başlık yalnız meksiletin etkisini anlatıyor; sınıf satırı yazılmadı, meksiletin WARN (eylemsiz etki). Aynı yaklaşım 'Antidepresanlar, anksiyolitikler, hipnotikler:' başlığında: partnerler içerik cümlelerinden."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 0,
+    "note": "Siprofloksasin: 'premedikasyon yapmaktan kaçınılmasını önermektedir' → WARN (K133). Papaveretum opioid analjezik, partner değil."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "Oral P2Y12 inhibitörleri: maruziyette gecikme/azalma bildirimi, eylem fiili yok ('parenteral bir P2Y12 inhibitörünün kullanılması düşünülmelidir' alternatif önerisi) → WARN. 'oral' formu partneri tanımlıyor (K157-1). §4.4 s.4-5 aynı hüküm."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ritonavir ('farmakokinetik veri mevcut olmamasına rağmen ... indükleyebilir ve ... azaltabilir' kuramsal, eylem fiilsiz, K168/D19); papaveretum; §4.4 'alkol veya uyuşturucu kullanımı öyküsü olan hastalarda' (hasta öyküsü, K156-2) ve §4.3 'Akut alkolizm' (hasta durumu); §4.4 biliyer bozuklukta 'bir antispazmodik ile birlikte verilmelidir' (birlikte kullanım önerisi, kısıt değil); nalokson (§4.2 hazırlık)."
+  }
+]

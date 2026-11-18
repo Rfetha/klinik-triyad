@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'Böbrek yetmezliği olan hastalarda doz ayarlamasına gerek yoktur' derecesiz, NO_ISSUE bandı yazılmadı. 'ağır böbrek yetmezliği ... klinik deneyim bulunmamaktadır. Bu tür hastalarda dikkatli olunması' → [null,30) WARN (K143, K149-2). Bölümde ölçü adı yok → GFR (D20)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 2,
+    "note": "ALT/AST >5×ÜSN: §4.2 s.3 'tedavi hemen durdurulmalıdır' ama değerler düzelince 500 mg ile yeniden başlanabilir; §4.4 s.4 aynı eşik 'hemen ara verilmeli' → geçici kesme, lab yazılmadı (K142-15). Yalnız 20×ÜSN 'tedaviye hemen son verilmeli ve ... yeniden tedavi uygulanmamalıdır' → ALT/AST [20,null) CONTRAINDICATED (D5). '20 katı kadar' alt sınır 20 okundu. Potasyum '4,0 mM ve üzerinde tutulması' hedef değerdir, lab yazılmadı; 'Derece 3 ve üzerinde toksisite' sayısal lab değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebe olan ya da gebe olma olasılığı bulunan kadınlarda' ve §4.6 'gebelik döneminde kontrendikedir' tutarlı CONTRAINDICATED; ilaç kadınlarda kullanılmaz."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Kemik dansitesi: 'bir glukokortikoid ile birlikte kullanımı bu etkiyi arttırabilir' advers etki artışı → WARN (K156-5). Prednizon/prednizolon zorunlu eş ilaçtır, ayrı satır yazılmadı. §4.4 'Diyabetik hastalarda ... kortikosteroidler ... dikkatli kullanılmalıdır' diyabet hasta koşuluna bağlı, yazılmadı (K156-2)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4 indükleyicileri §4.4 s.6 ve §4.5 s.6'da 'kaçınılmalıdır' (koşul: başka seçenek yoksa) → WARN; örnek liste §4.5'ten (K140-3). Rifampisin PK çalışması (EAA %55 azalma) aynı partner, tek satır. St. John's wort bitkisel, yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 6,
+    "note": "'CYP2D6 tarafından metabolize edilen dar terapötik indekse sahip ilaçların dozunun azaltılması değerlendirilmelidir' → DOSE_LIMIT (K155-1; azaltılan doz partnerinki). Örnek listesi (metoprolol ... tramadol) 'CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak' diye geniş sınıfa bağlı, bu yüzden geniş sınıfın WARN eylemini aldı (K168). 'CYP2D6 tarafından metabolize edilen ilaçlar' ile 'CYP2D6 tarafından aktive veya metabolize edilen ilaçlar' eş ad, ilk geçen yazıldı (K156-6). 'flekanid' yazımı belgede böyle; doğru yazım geçmiyor, ad kaldı (K158)."
+  },
+  {
+    "field": "interactions[28]",
+    "rule_no": 0,
+    "note": "QT cümlesinde 'sınıf IA' ve 'sınıf III' 'antiaritmatik ürünler'in alt grubu olarak geçiyor; çıplak alt sınıf adı ayrı partner yazılmadı, üst sınıf ve örnekler yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ketokonazol (klinik olarak anlamlı etki yok); OATP1B1 substratları (yalnız in vitro, fiilsiz, D19); kardiyak glikozidler (§4.4 hasta grubu listesi, K156-2); pioglitazon/repaglinid §4.4 hipoglisemi cümlesi (diyabet hasta koşulu; §4.5 CYP2C8 satırları yazıldı); 'Daha önceden ketokonazol kullanımı' (geçmiş kullanım, eşzamanlı değil, fiilsiz); sitotoksik kemoterapi ('güvenliliği ve etkililiği gösterilmemiştir', fiilsiz); Ra-223 'son dozunu takiben en az 5 gün ... başlanması önerilmemektedir' (WARN; aynı partnerin §4.3 CONTRAINDICATED satırı kaldı, K141-12)."
+  }
+]

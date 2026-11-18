@@ -1,0 +1,147 @@
+{
+  "active_ingredient": "akarboz",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 25,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Diabetes Mellitus hastalarının tedavisinde diyete ilave olarak",
+    "Bozulmuş glukoz toleransı tespit edilen hastalarda, tip 2 diyabet başlangıcının önlenmesinde"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "akarboz"
+  ],
+  "interactions": [
+    {
+      "partner": "sülfonilüre",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "metformin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "insülin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "antasitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "kolestiramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "intestinal adsorbanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "sindirim enzim preparatları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "neomisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "source": "KÜB §4.3, s.2",
+  "conflicts": [
+    "§4.6 s.3 'Gebe kadınlara verilirken tedbirli olunmalıdır' (WARN) ile aynı sayfada 'gebelik sırasında kullanılmamalıdır' (koşulsuz, CI): en ağır hüküm CI esas alındı (K156-11)."
+  ],
+  "field_sources": {
+    "measure": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Ciddi böbrek yetmezliği olan (kreatinin klerensi < 25 ml/dakika) hastalarda AROKAN kullanımı kontrendikedir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Diabetes Mellitus hastalarının tedavisinde diyete ilave olarak kullanılır.  Bozulmuş glukoz toleransı tespit edilen hastalarda, tip 2 diyabet başlangıcının önlenmesinde, diyet ve egzersiz ile birlikte kullanılır."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 3,
+      "quote": "Hamilelerde kullanımına dair kontrollü klinik çalışmalardan elde edilen bir bilgi olmadığından, gebelik sırasında kullanılmamalıdır."
+    },
+    "bands[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Ciddi böbrek yetmezliği olan (kreatinin klerensi < 25 ml/dakika) hastalarda AROKAN kullanımı kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Akarboz ve/veya tablet içindeki herhangi bir maddeye karşı aşırı hassasiyet durumunda kullanılmaz."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Eğer AROKAN, süfonilure veya metformin içeren ilaçlara ve insüline ek olarak tavsiye edilirse, kan glukoz düzeylerinin hipoglisemik aralığa kadar düşmesini önlemek için sülfonilüre, metformin veya insülin dozunun uygun şekilde azaltılması gereklidir."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Eğer AROKAN, süfonilure veya metformin içeren ilaçlara ve insüline ek olarak tavsiye edilirse, kan glukoz düzeylerinin hipoglisemik aralığa kadar düşmesini önlemek için sülfonilüre, metformin veya insülin dozunun uygun şekilde azaltılması gereklidir."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Eğer AROKAN, süfonilure veya metformin içeren ilaçlara ve insüline ek olarak tavsiye edilirse, kan glukoz düzeylerinin hipoglisemik aralığa kadar düşmesini önlemek için sülfonilüre, metformin veya insülin dozunun uygun şekilde azaltılması gereklidir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Bazı vakalarda akarboz, digoksin için doz ayarlaması gerektirecek şekilde, digoksin biyoyararlanımını etkiler."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Akarboz’un etkisini zayıflatabileceği için, antasitler, kolestiramin, intestinal adsorbanlar ve sindirim enzim preparatlarının akarboz ile birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Akarboz’un etkisini zayıflatabileceği için, antasitler, kolestiramin, intestinal adsorbanlar ve sindirim enzim preparatlarının akarboz ile birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Akarboz’un etkisini zayıflatabileceği için, antasitler, kolestiramin, intestinal adsorbanlar ve sindirim enzim preparatlarının akarboz ile birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Akarboz’un etkisini zayıflatabileceği için, antasitler, kolestiramin, intestinal adsorbanlar ve sindirim enzim preparatlarının akarboz ile birlikte kullanımından kaçınılmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Eşzamanlı akarboz ve neomisin uygulaması postprandiyal kan glukoz düzeyinde daha fazla düşüşler ile gastrointestinal yan etkilerin sıklık ve şiddetinde artışa yol açabilir. Semptomlar şiddetli ise, akarboz dozunun geçici olarak azaltılması gerekebilir."
+    }
+  }
+}

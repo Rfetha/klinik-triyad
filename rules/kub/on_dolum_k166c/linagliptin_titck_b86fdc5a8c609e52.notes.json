@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda linagliptin için doz ayarlaması gerekli değildir.' derecesiz ve sayısız; bant yazılmadı (§5 kapsam dışı). measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Linagliptin dozu, günde bir kez 5 mg’dır.' tek değerli önerilen günlük doz (K140-2); açık 'maksimum' yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.5 'tedbirli olunmalıdır' + 'kaçınılması tercih edilmelidir' → WARN (K131, K133)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.4 s.2 'dikkatli olunması önerilir. Sülfonilüre veya insülin dozunun azaltılması düşünülebilir' → DOSE_LIMIT (K155-1; sitagliptin onaylı emsali). §4.2 s.1-2'deki aynı öneri satır üretmez (K168). Sülfonilüre adı eylem cümlesindeki yazımla (K157-2); §4.4 'Sülfonilüre grubu ilaçlar', 'bir sülfonilüre' eş ad (K156-6)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Rifampisin EAA/Cmaks azalması ve 'güçlü P-glikoprotein indükleyicileri ile ... tam etkililiği sağlanamayabilir' eylem fiilsiz → WARN (K140-6); rifampisin sınıfın örneği, ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'Karbamazepin, fenobarbital ve fenitoin gibi diğer güçlü P-glikoprotein ve CYP3A4 indükleyicileri ile birlikte kullanım çalışılmamıştır.' çalışılmamış ve eylem fiilsiz → K168 (çalışılmamış + eylem fiilsiz yazılmaz) ve D19; sınıf satırının WARN'ı da eylem fiilinden değil PK'dan geliyor."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ritonavir ve 'diğer P-glikoprotein/CYP3A4 inhibitörleri' ('klinik olarak anlamlı bulunmamıştır ... beklenmez'), metformin, glibenklamid/gliburid ve diğer sülfonilüreler (glipizid, tolbutamid, glimepirid: 'klinik olarak anlamlı bir etkileşim beklenmez'), digoksin, varfarin, oral kontraseptifler (PK değişmedi), simvastatin (EAA %34 artış, ama 'klinik açıdan anlamlı bir etkisi görülmemiştir' ve 'minimal etki', K142-14), diğer P-gp substratları ('etkileşimi beklenmez')."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 'Tip 1 diyabetli hastalarda veya diyabetik ketoasidoz tedavisinde kullanılmamalıdır' hasta durumu, çift değil. 'DPP-4 inhibitörleri' artralji/pankreatit cümleleri sınıf etkisi, partner değil."
+  }
+]

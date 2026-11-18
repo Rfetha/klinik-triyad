@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.3 'kreatinin klerensi < 25 ml/dakika ... kontrendikedir' -> CrCl [null,25) CI. §4.2 'Ciddi böbrek yetmezliğinde kullanılmamalıdır' sözel, sayısal bant esas (K143)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'maksimum' yok; 'Nadiren günlük akarboz dozunun 3x200 mg’a kadar yükseltilmesi gerekebilir' ve 'Önerilen doz: 3x100 mg' hesap gerektirir; 'Ortalama günlük doz 300 mg' ortalama -> null (K140-2, K156-8)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'tedbirli olunmalıdır' (WARN) + 'gebelik sırasında kullanılmamalıdır' (CI) -> CI (K156-11); conflicts'a yazıldı."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'tedavinin ilk 6 - 12 ayında karaciğer enzimleri izlenmelidir' sayısal eşiksiz; §4.3 'Karaciğer sirozu' sözel."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "'sülfonilüre, metformin veya insülin dozunun uygun şekilde azaltılması gereklidir' -> DOSE_LIMIT (K155-1; partnerin dozu). Aynı cümlede 'süfonilure' yazım hatası; partner belgede geçen doğru yazım 'sülfonilüre' (K158)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "digoksin: ana fiil 'biyoyararlanımını etkiler' (PK); 'doz ayarlaması gerektirecek şekilde' zarf yan cümlesi -> WARN (K156-3). Ana yönerge sayılırsa DOSE_LIMIT olur."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 6,
+    "note": "neomisin: 'Semptomlar şiddetli ise, akarboz dozunun geçici olarak azaltılması gerekebilir' ana yönerge, koşullu azaltım -> DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: sukroz/sukroz içeren yiyecekler ve glukoz (gıda, K35); dimetikon/simetikon ('etkileşimi yoktur'); nifedipin ('önemli ... değişim gözlenmemiştir')."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'KÜB’ÜN YENİLENME TARİHİ' boş -> null."
+  }
+]

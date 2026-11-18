@@ -1,0 +1,415 @@
+{
+  "active_ingredient": "ketoprofen",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 150,
+  "indication": [
+    "romatoid artrit",
+    "dejeneratif eklem hastalıkları",
+    "tendinit, burkulma gibi kas-iskelet ve eklem hastalıkları",
+    "baş ağrısı (auralı veya aurasız migren atakları)",
+    "primer dismenore"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "ketoprofen",
+    "asetilsalisilik asit",
+    "non-steroidal anti-inflamatuvar ajanlar"
+  ],
+  "interactions": [
+    {
+      "partner": "NSAİİ’ler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "siklooksijenaz-2 selektif inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "aspirin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "Tiazid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "loop diüretikleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "gastrointestinal kanama riskini arttırabilecek diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "ülser ve kanama riskini arttırabilecek ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "Oral kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "antikoagülanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "selektif serotonin-re-uptake inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "anti-platelet ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "yüksek doz salisilatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "heparin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "trombosit agregasyonu inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tiklopidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "klopidogrel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "lityum",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "zidovudin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Kortikosteroidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Diüretikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "ADE inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Anjiyotensin II Antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Pentoksifilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "mifepriston",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Anti-hipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "beta blokerler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Kardiyak glikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "kinolon antibiyotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Trombolitikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "takrolimus",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    }
+  ],
+  "source": "KÜB §4.3, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Ciddi böbrek yetmezliğinde"
+    },
+    "bands[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Ciddi böbrek yetmezliğinde"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "24 saatte bir adet 150 mg tabletten fazla kullanılmamalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Ketoprofen, aşağıdaki durumların semptomatik tedavisinde endikedir: • Romatoid artrit • Dejeneratif eklem hastalıkları • Tendinit, burkulma gibi kas-iskelet ve eklem hastalıkları • Baş ağrısı (Auralı veya aurasız migren atakları) • Primer dismenore"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 14,
+      "quote": "Bu nedenle, gebeliğin son trimesterinde ketoprofen kullanımı kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bİ-PROFENİD, Ketoprofen, asetilsalisilik asit (ASA) ve non-steroidal anti-inflamatuvar ajanlara (NSAİİ) aşırı duyarlılık reaksiyonu (örn. bronkospazm, astım atakları, rinit, anjiyoödem, ürtiker) ve diğer alerjik tipte reaksiyon geliştirdiği bilinen hastalarda kontrendikedir."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bİ-PROFENİD, Ketoprofen, asetilsalisilik asit (ASA) ve non-steroidal anti-inflamatuvar ajanlara (NSAİİ) aşırı duyarlılık reaksiyonu (örn. bronkospazm, astım atakları, rinit, anjiyoödem, ürtiker) ve diğer alerjik tipte reaksiyon geliştirdiği bilinen hastalarda kontrendikedir."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bİ-PROFENİD, Ketoprofen, asetilsalisilik asit (ASA) ve non-steroidal anti-inflamatuvar ajanlara (NSAİİ) aşırı duyarlılık reaksiyonu (örn. bronkospazm, astım atakları, rinit, anjiyoödem, ürtiker) ve diğer alerjik tipte reaksiyon geliştirdiği bilinen hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Ketoprofenin, siklooksijenaz-2 selektif inhibitörleri dahil diğer NSAİİ’ler ile eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Ketoprofenin, siklooksijenaz-2 selektif inhibitörleri dahil diğer NSAİİ’ler ile eş zamanlı kullanımından kaçınılmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Aspirin ve bir NSAİİ’nin eş zamanlı kullanımı ciddi gastrointestinal olay riskini kesinlikle arttırmaktadır."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Tiazid veya loop diüretikleri kullanan hastaların NSAİİ alırken bu tedavilere verdiği yanıt bozulabilir."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Tiazid veya loop diüretikleri kullanan hastaların NSAİİ alırken bu tedavilere verdiği yanıt bozulabilir."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bu hastalarda ve ayrıca eş zamanlı olarak düşük dozda aspirin ve gastrointestinal kanama riskini arttırabilecek diğer ilaçları kullanan hastalarda koruyucu ajanlar (örn. Misoprostol veya proton pompası inhibitörleri) ile kombinasyon düşünülmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Oral kortikosteroidler, antikoagülanlar (örn. varfarin), selektif serotonin-re-uptake inhibitörleri (SSRI) veya anti-platelet ajanları (örn. aspirin) gibi ülser ve kanama riskini arttırabilecek ilaçlarla eş zamanlı kullanan hastalarda dikkatli olunması önerilmektedir."
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Oral kortikosteroidler, antikoagülanlar (örn. varfarin), selektif serotonin-re-uptake inhibitörleri (SSRI) veya anti-platelet ajanları (örn. aspirin) gibi ülser ve kanama riskini arttırabilecek ilaçlarla eş zamanlı kullanan hastalarda dikkatli olunması önerilmektedir."
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Oral kortikosteroidler, antikoagülanlar (örn. varfarin), selektif serotonin-re-uptake inhibitörleri (SSRI) veya anti-platelet ajanları (örn. aspirin) gibi ülser ve kanama riskini arttırabilecek ilaçlarla eş zamanlı kullanan hastalarda dikkatli olunması önerilmektedir."
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Oral kortikosteroidler, antikoagülanlar (örn. varfarin), selektif serotonin-re-uptake inhibitörleri (SSRI) veya anti-platelet ajanları (örn. aspirin) gibi ülser ve kanama riskini arttırabilecek ilaçlarla eş zamanlı kullanan hastalarda dikkatli olunması önerilmektedir."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Oral kortikosteroidler, antikoagülanlar (örn. varfarin), selektif serotonin-re-uptake inhibitörleri (SSRI) veya anti-platelet ajanları (örn. aspirin) gibi ülser ve kanama riskini arttırabilecek ilaçlarla eş zamanlı kullanan hastalarda dikkatli olunması önerilmektedir."
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Oral kortikosteroidler, antikoagülanlar (örn. varfarin), selektif serotonin-re-uptake inhibitörleri (SSRI) veya anti-platelet ajanları (örn. aspirin) gibi ülser ve kanama riskini arttırabilecek ilaçlarla eş zamanlı kullanan hastalarda dikkatli olunması önerilmektedir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Diğer NSAİİ'ler (siklooksijenaz-2 selektifi inhibitörleri dahil) ve yüksek doz salisilatlar: Gastrointestinal ülserasyon ve kanama riskinde artış"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antikoagülanlar (heparin ve varfarin) ve trombosit agregasyonu inhibitörleri (örn. tiklopidin, klopidogrel): Kanama riskinde artış. Eş zamanlı uygulama kaçınılmaz olduğunda, hasta yakından izlenmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antikoagülanlar (heparin ve varfarin) ve trombosit agregasyonu inhibitörleri (örn. tiklopidin, klopidogrel): Kanama riskinde artış. Eş zamanlı uygulama kaçınılmaz olduğunda, hasta yakından izlenmelidir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antikoagülanlar (heparin ve varfarin) ve trombosit agregasyonu inhibitörleri (örn. tiklopidin, klopidogrel): Kanama riskinde artış. Eş zamanlı uygulama kaçınılmaz olduğunda, hasta yakından izlenmelidir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antikoagülanlar (heparin ve varfarin) ve trombosit agregasyonu inhibitörleri (örn. tiklopidin, klopidogrel): Kanama riskinde artış. Eş zamanlı uygulama kaçınılmaz olduğunda, hasta yakından izlenmelidir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Gerekli görülen durumlarda plazma lityum düzeyleri yakından izlenmeli ve NSAİİ tedavisi sırasında ve sonrasında lityum doz düzeyleri ayarlanmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "NSAİİ’lerin metotreksat ile birlikte uygulanması sırasından dikkatli olunmalıdır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Hematolojik toksisite NSAİİ’lerin zidovudin ile eş zamanlı kullanımıyla artmaktadır."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Kortikosteroidler: Gastrointestinal ülserasyon veya kanama riskinde artış"
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Diüretikler: Diüretik etkide azalma. Diüretik alan ve özellikle dehidratasyon olmuş hastalarda, prostaglandin inhibisyonunun neden olduğu renal kan akışındaki azalmaya bağlı sekonder olarak böbrek yetmezliği gelişme riski daha yüksektir. Bu hastalarda, eş zamanlı tedaviye başlamadan rehidratasyon sağlanmalı ve tedaviye başladığında böbrek fonksiyonu izlenmelidir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ADE inhibitörleri ve Anjiyotensin II Antagonistleri: Antihipertansif etkide azalma."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ADE inhibitörleri ve Anjiyotensin II Antagonistleri: Antihipertansif etkide azalma."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Pentoksifilin: Kanama riskinde artış söz konusudur. Daha sık klinik takip ve kanama süresinin izlenmesi gereklidir."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "NSAİİ’ler mifepristonun etkisini azaltabileceği için, mifepriston alımını takip eden 8 – 12 gün boyunca NSAİİ kullanılmamalıdır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Anti-hipertansif ajanlar (beta blokerler, anjiyotensin dönüştürücü enzim inhibitörleri, diüretikler): Anti-hipertansif potens azalması riski"
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Anti-hipertansif ajanlar (beta blokerler, anjiyotensin dönüştürücü enzim inhibitörleri, diüretikler): Anti-hipertansif potens azalması riski"
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Eş zamanlı probenesid uygulanması ketoprofenin plazma klerensini belirgin ölçüde azaltabilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Kardiyak glikozidler: NSAİİ’ler kalp yetmezliğini şiddetlendirebilir, GFR’yi düşürebilir ve plazma glikozid seviyelerinde artışa neden olabilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "NSAİİ ile kinolon antibiyotikleri eş zamanlı kullanan hastalarda konvülziyon gelişme riskinde artış gözlenebilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trombolitikler: Kanama riskinde artış"
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "NSAİİ’lerin takrolimus ile eş zamanlı olarak, özellikle yaşlı hastalarda kullanımında olası nefrotoksisite riskinde artış"
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Siklosporin Nefrotoksisite riskinde artış, özellikle yaşlı hastalarda"
+    }
+  }
+}

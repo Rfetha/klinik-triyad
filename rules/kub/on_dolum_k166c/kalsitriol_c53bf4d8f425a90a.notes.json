@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Endikasyon diyaliz hastası; §4.2 s.3 'Böbrek yetmezliği olan hastalarda doz, PTH, kalsiyum ve fosfor düzeylerine göre bireysel olarak düzenlenmelidir': sayısal böbrek eşiği ya da derece yok; bant yazılmadı; measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz haftalık ve µg: 'haftada üç kere ... 1.0 µg (0.02 µg /kg) ile 2 µg', 'haftada üç kez 8 µg'a kadar olan maksimal dozlar bildirilmiştir' (s.2). Günlük mg değil; null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Lab yazılmadı: 'hiperkalsemi veya serum kalsiyum-fosfat çarpımı 70'ten yüksek bulunursa, bu parametreler normale dönünceye kadar ilaç derhal kesilmelidir' (s.2; Ca×P Özarda kodu değil, ayrıca 'normale dönünceye kadar' ara verme, K142-15); 'Serum kalsiyum fosfat çarpımının (Ca x P) 70 mg2/dL2’yi aşmasına izin verilmemelidir' (s.4, Ca×P kodsuz); 'Hiperkalsemi gelişirse, ilaç derhal kesilmelidir' ve §4.3 'hiperkalsemili hastalara ... verilmemelidir' sayısız; PTH hedef aralığı (normal üst limitin 1.5-3 katı) kodsuz; plazma fosfat 'normal düzeyde (2-5 mg/100ml ...)' tutulması hedef, eylem eşiği değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve 'sadece, potansiyel yararları fetus üzerindeki potansiyel risklerinden fazlaysa kullanılmalıdır' -> WARN (K131)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'vitamin D ve türevleri' (§4.4 s.3, ilk geçen; CONTRAINDICATED) = §4.5 s.4 'başka vitamin D preparatları reçetelenmemelidir' (CONTRAINDICATED); 'Magnezyum içeren antiasitler' = §4.5 s.5 'Magnezyum içerikli antiasitler ile birlikte kullanıldığında hipermagnezemi riski artar' (WARN; ağır CI kaldı) ve §4.4 s.4 hasta bilgisi cümlesi. 'Dijital' (§4.4) ile 'kardiyak glikozitler' (§4.5) ayrı tutuldu (dijital glikozitleri sınıfın alt kümesi sayıldı, K141-12); birleştirilirse ikisi de WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'alüminyum içeren fosfat bağlayıcıları' §4.4 s.4 'İstisnai durumlar dışında ... kullanılmamalıdır': kaçış veren yasak -> WARN (K157-1). Önceki cümle diyaliz/yüksek fosfor hasta koşuluna bağlı ('uygun serum fosfat bağlayıcıları kullanılmalıdır'), çift sayılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'Vitamin D analogları' (§4.5 s.5 kardiyak glikozit cümlesi, §4.5 kortikosteroid cümlesi, §4.4 s.4 kalsiyum kaynaklı fosfat bağlayıcı cümlesi) kalsitriolün kendi sınıfını anıyor, ayrı partner yazılmadı (vitamin D ve türevleri satırı karşılıyor). 'Barbitürat'/'antikonvülsan': §4.2 s.2 'daha yüksek dozlarda CALCİTRON gerekli olabilir' doz cümlesi §4.2'de olduğu için satır üretmez (K168-2); §4.5 'etkileri azalabilir' -> WARN. §4.2 'Kortikosterodler ile CALCİTRON'un etkileri önlenebilir' aynı yön (§4.5 satırı). Yazılmadı: Ergokalsiferol’den (vitamin D2) geçiş cümlesi (eylemsiz geçiş bilgisi), 'kalsiyum kaynaklı fosfat bağlayıcı alırken hiperkalsemi gelişen hastalarda' (hasta durumu, K156-2), 'oral fosfat tedavilerine devam etmelidir' (tedavi önerisi)."
+  }
+]

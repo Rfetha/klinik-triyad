@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "Endikasyon kronik böbrek yetmezliği/diyaliz; belgede böbrek işlevine bağlı doz eşiği ya da derece yok; bant yazılmadı; measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'maksimum doz 3750 mg' (s.1; 'Sınırlı sayıda hasta ile yapılan klinik çalışmalarda') günlük bağlamda ('günlük 750 mg’dan başlayan dozlar', 'günlük 1500-3000 mg') okundu (K156-8). Doz lantanyum (element) mg cinsinden."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Lantanyum karbonat oktahidrat’a' belgenin ifadesi; paket etkeni 'lantanyum oktahidrat'."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Lab yazılmadı: 'serum fosfat seviyesi ≥1,78 mmol/L' endikasyon ölçütü (kısıt değil); §4.3 'hipofosfatemi durumunda ... kontrendikedir' ve §4.4 'hipofosfatemi gelişirse ANTAX kullanımı kesilmelidir' sayısız."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'ANTAX’ın gebelik sırasında kullanımı önerilmemektedir' -> WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "'2 saat önce veya sonrasına kadar alınmamalıdır' / 'en az 2 saat önce veya 4 saat sonra alınması önerilir' zaman aralığıyla nitelenmiş yasak/öneri -> WARN (K156-4, K157-1 'gerekirse 2 saat ara'). Sınıf + 'örn' üyeleri ayrı partner (K140-3). tetrasiklin/doksisiklin 'teorik olarak mümkündür' ama açık eylem fiili var -> yazıldı (K168-2 yalnız fiilsiz kuramsalı dışlar). 'siprofloksasin' PK cümlesi + 'Oral floksasin içeren ürünler' eylem cümlesi; ikisi ayrı partner (sınıf/üye). 'tiroid hormon replasman tedavisi' (eylem cümlesi) ve 'levotiroksin' (PK cümlesi) sınıf/üye, ikisi kaldı (K141-12)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: sitrat ve yağda çözünen vitaminler ('etkilenmemiştir'), digoksin/varfarin/metoprolol ('klinik olarak anlamlı değişikliklere neden olmadığını'), simüle gastrik sıvı çalışması (varfarin, digoksin, furosemid, fenitoin, metoprolol, enalapril; in vitro, 'potansiyelinin düşük olduğunu'), CYP izoenzimleri (in vitro, inhibe etmez); §4.4 s.2-3 'bu etkileri güçlendirdiği bilinen ilaçlarla birlikte kullanıldığında dikkatli olunmalıdır' GİS obstrüksiyonuna yatkın hasta grubu listesinin parçası (K156-2)."
+  }
+]

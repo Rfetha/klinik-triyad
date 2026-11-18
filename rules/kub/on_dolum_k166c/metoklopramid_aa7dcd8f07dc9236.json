@@ -1,0 +1,293 @@
+{
+  "active_ingredient": "metoklopramid",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 16,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 16,
+      "upper": 61,
+      "action": "WARN",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 61,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 30,
+  "indication": [
+    "Kemoterapinin indüklediği bulantı ve kusmanın önlenmesi",
+    "Radyoterapinin indüklediği bulantı ve kusmanın önlenmesi",
+    "Bulantı ve kusmanın (akut migrenin indüklediği bulantı ve kusma dahil) semptomatik tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "metoklopramid"
+  ],
+  "interactions": [
+    {
+      "partner": "Levodopa",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "dopaminerjik agonistler",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Antikolinerjikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "morfin türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Merkezi sinir sistemi depresanları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "anksiyolitikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sedatif H1 antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "sedatif antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "klonidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "Nöroleptikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "serotonerjik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "SSRI’lar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Mivakuryum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "suksametonyum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "güçlü CYP2D6 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Fluoksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "paroksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Kontrendike kombinasyon: Levodopa veya dopaminerjik agonistler ile metoklopramid, antagonistik etkileşme göstermektedir (bkz. Bölüm 4.3)."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Kontrendike kombinasyon: Levodopa veya dopaminerjik agonistler ile metoklopramid, antagonistik etkileşme göstermektedir (bkz. Bölüm 4.3)."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Kaçınılması gereken kombinasyon: Alkol, metoklopramidin sedatif etkisini güçlendirir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Antikolinerjikler ve morfin türevlerinin metoklopramid ile sindirim sistemi motilitesi üzerinde karşılıklı antagonizması olabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Antikolinerjikler ve morfin türevlerinin metoklopramid ile sindirim sistemi motilitesi üzerinde karşılıklı antagonizması olabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Merkezi sinir sistemi depresanları (morfin türevleri, anksiyolitikler, sedatif H1 antihistaminikler, sedatif antidepresanlar, barbitüratlar, klonidin ve ilgili ilaçlar): Merkezi sinir sistemi depresanlar ve metoklopramid sedatif etkiyi arttırabilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Merkezi sinir sistemi depresanları (morfin türevleri, anksiyolitikler, sedatif H1 antihistaminikler, sedatif antidepresanlar, barbitüratlar, klonidin ve ilgili ilaçlar): Merkezi sinir sistemi depresanlar ve metoklopramid sedatif etkiyi arttırabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Merkezi sinir sistemi depresanları (morfin türevleri, anksiyolitikler, sedatif H1 antihistaminikler, sedatif antidepresanlar, barbitüratlar, klonidin ve ilgili ilaçlar): Merkezi sinir sistemi depresanlar ve metoklopramid sedatif etkiyi arttırabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Merkezi sinir sistemi depresanları (morfin türevleri, anksiyolitikler, sedatif H1 antihistaminikler, sedatif antidepresanlar, barbitüratlar, klonidin ve ilgili ilaçlar): Merkezi sinir sistemi depresanlar ve metoklopramid sedatif etkiyi arttırabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Merkezi sinir sistemi depresanları (morfin türevleri, anksiyolitikler, sedatif H1 antihistaminikler, sedatif antidepresanlar, barbitüratlar, klonidin ve ilgili ilaçlar): Merkezi sinir sistemi depresanlar ve metoklopramid sedatif etkiyi arttırabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Merkezi sinir sistemi depresanları (morfin türevleri, anksiyolitikler, sedatif H1 antihistaminikler, sedatif antidepresanlar, barbitüratlar, klonidin ve ilgili ilaçlar): Merkezi sinir sistemi depresanlar ve metoklopramid sedatif etkiyi arttırabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Nöroleptikler Metoklopramid diğer nöroleptikler ile birlikte ekstrapiramidal bozuklukların oluşma riskini arttırabilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "SSRI’lar gibi serotonerjik ilaçlar ile birlikte metoklopramid kullanılması serotonin sendromu riskini arttırabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "SSRI’lar gibi serotonerjik ilaçlar ile birlikte metoklopramid kullanılması serotonin sendromu riskini arttırabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Metoklopramid digoksin biyoyararlanımını azaltabilir. Digoksin plazma konsantrasyonların dikkatle izlenmesi gereklidir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Siklosporinin plazma konsantrasyonunun dikkatle izlenmesi gereklidir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mivakuryum ve suksametonyum: Metoklopramid enjeksiyonu (plazma kolinesteraz inhibisyonu yoluyla) nöromüsküler bloğunun süresini uzatabilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Mivakuryum ve suksametonyum: Metoklopramid enjeksiyonu (plazma kolinesteraz inhibisyonu yoluyla) nöromüsküler bloğunun süresini uzatabilir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Fluoksetin ve paroksetin gibi güçlü CYP2D6 inhibitörleri ile birlikte uygulandığı zaman metoklopramid maruziyet seviyeleri artmıştır. Klinik önemi belli olmamakla birlikte, hastalar advers reaksiyonlar için izlenmelidir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Fluoksetin ve paroksetin gibi güçlü CYP2D6 inhibitörleri ile birlikte uygulandığı zaman metoklopramid maruziyet seviyeleri artmıştır. Klinik önemi belli olmamakla birlikte, hastalar advers reaksiyonlar için izlenmelidir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "Fluoksetin ve paroksetin gibi güçlü CYP2D6 inhibitörleri ile birlikte uygulandığı zaman metoklopramid maruziyet seviyeleri artmıştır. Klinik önemi belli olmamakla birlikte, hastalar advers reaksiyonlar için izlenmelidir."
+    },
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Son dönem böbrek yetmezliği olan hastalarda (kreatinin klerensi ≤15 mL/dak) günlük doz %75 oranında azaltılmalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Son dönem böbrek yetmezliği olan hastalarda (kreatinin klerensi ≤15 mL/dak) günlük doz %75 oranında azaltılmalıdır."
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Orta ve şiddetli böbrek yetmezliği olanlarda (kreatinin klerensi 15/60 mL/dak) günlük doz %50 oranında azaltılmalıdır."
+    },
+    "bands[2]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif böbrek yetmezliğinde doz ayarlaması gerekmez"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Önerilen maksimum günlük doz 30 mg veya 0,5 mg/kg vücut ağırlığıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "METOKLAMİDE yetişkinlerde aşağıdaki durumlarda endikedir:  Kemoterapinin indüklediği bulantı ve kusmanın önlenmesinde,  Radyoterapinin indüklediği bulantı ve kusmanın önlenmesinde,  Bulantı ve kusmanın (akut migrenin indüklediği bulantı ve kusma dahil) semptomatik tedavisinde."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "Metoklopramid, gebeliğin son döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Bölüm 6.1' de listelenen yardımcı maddelerden herhangi birine ya da etkin maddeye karşı hipersensitivite,"
+    }
+  }
+}

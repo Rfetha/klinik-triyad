@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda doz ayarlamasına gerek yoktur' derecesiz; sayısal ya da sözel derece yok, bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'tek dozluk 180 mg yükleme dozu ... günde iki kez 90 mg ile devam edilir'; 'maksimum' yok, günlük toplam hesap ister (K140-2), null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4 inhibitörleri: §4.3 s.3 kontrendike, §4.5 s.6 'eş zamanlı kullanımları kontrendikedir'. §4.5 'nefazadon' yazımı; §4.3'teki 'nefazodon' yazıldı (K158, K157-2)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): 'bradikardiyi uyardığı bilinen tıbbi ürünler' = §4.5 s.8 'Bradikardi oluşturduğu bilinen tıbbi ürünler' / 'bradikardiyi uyardığı bilinen ilaçlar'; 'hemostazı değiştiren tıbbi ürünler' = s.8 'hemostazı değiştirdiği bilinen tıbbi ürünler'; 'güçlü CYP3A indükleyicileri' = 'Diğer CYP3A indükleyicileri'; 'ASA' = 'Asetilsalisilik asit'. Bradikardi sınıfının PLATO örnekleri (beta blokerler, kalsiyum kanal blokerleri diltiazem ve verapamil, digoksin) aynı cümlede 'klinik açıdan önemli advers reaksiyon kanıtı gözlenmemiştir' dendiği için örnek partner yazılmadı (K142-14); verapamil ve digoksin başka satırlardan WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: orta dereceli CYP3A4 inhibitörleri (diltiazem, amprenavir, aprepitant, eritromisin, flukonazol: 'tikagrelor ile aynı anda uygulanabilir'); greyfurt suyu (gıda); heparin, enoksaparin, desmopresin ('etkisi olmadığını göstermiştir'); atorvastatin ('klinik açıdan anlamlı olmadığı'); 'CYP3A4 ile metabolize olan diğer statinler' ve 'diğer opioidler' (kuramsal, eylem fiilsiz, K168); 'diğer P-gp substratları' (çalışılmamış); tolbutamid, varfarin, oral kontraseptifler (etki yok); 'Diğer eşlik eden tedavi' listesi (etkileşim kanıtı yok); §4.4 'Kanama riskini artıran ilaçları (örn.; NSAİİ’ler, oral antikoagülanlar ve/veya fibrinolitikler) ... kullanan hastalar' ve 'bir anjiyotensin reseptör blokeri (ARB) ile eş zamanlı tedavi alan hastalarda' hasta grubu listesi (K156-2); §4.4 desmopressin ve antifibrinolitik tedavi (kanama yönetimi). §4.2 klopidogrel/prasugrel geçişi (§4.2 satır üretmez)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Morfin: eylemsiz PK azalma -> WARN (K140-6); 'parenteral bir P2Y12 inhibitörünün kullanılması düşünülebilir' alternatif öneri, doz fiili değil. Simvastatin/lovastatin '40 mg’ın üzerindeki ... dozlarıyla ... tavsiye edilmemektedir' doz koşullu -> WARN (K156-4). ASA '300 mg üzerindeki ... yüksek idame dozu ... önerilmemektedir' doz koşullu WARN (§4.4 'Diğer'; endikasyon ASA ile birlikte)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin madde' -> tikagrelor (K140-1)."
+  }
+]
