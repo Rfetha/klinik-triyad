@@ -1,0 +1,263 @@
+{
+ "active_ingredient": "pentoksifilin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Periferik arterlerin tıkayıcı hastalıkları ve arteriyosklerotik veya diyabetik nedenlerden meydana gelen arteriyovenöz dolaşım bozuklukları",
+  "Trofik bozukluklar",
+  "Serebral dolaşım bozuklukları",
+  "Göze ait, dejeneratif vasküler süreç ile seyreden dolaşım bozuklukları"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "pentoksifilin",
+  "metilksantinler"
+ ],
+ "interactions": [
+  {
+   "partner": "insülin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "oral hipoglisemik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "anti-vitamin K",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "antihipertansif ajanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "ketorolak",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "teofilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Siprofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "trombosit agregasyon inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "klopidogrel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "eptifibatid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "tirofiban",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "epoprostenol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "iloprost",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "abciximab",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "anagrelid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "asetilsalisilatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "tiklopidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "dipiridamol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Böbrek fonksiyon bozukluğu olan hastalarda (kreatinin klerensi <30 ml/dak.) dozu yaklaşık %30-50 oranında azaltmak gerekebilir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "gebelikte kullanımıyla ilgili deneyim olmadığından gebelik süresince kullanılmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Periferik arterlerin tıkayıcı hastalıkları ve arteriyosklerotik veya diyabetik nedenlerden meydana gelen arteriyovenöz dolaşım bozuklukları (kesik topallama, istirahat ağrısı gibi)  Trofik bozukluklar (bacak ülseri ve kangren gibi ).  Serebral dolaşım bozuklukları.  Göze ait, dejeneratif vasküler süreç ile seyreden dolaşım bozuklukları."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Böbrek fonksiyon bozukluğu olan hastalarda (kreatinin klerensi <30 ml/dak.) dozu yaklaşık %30-50 oranında azaltmak gerekebilir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Pentoksifiline, diğer metilksantinlere veya diğer yardımcı maddelere aşırı duyarlığı olan hastalar"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Pentoksifiline, diğer metilksantinlere veya diğer yardımcı maddelere aşırı duyarlığı olan hastalar"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Pentoksifilin enjeksiyonunun yüksek dozlarının, nadir vakalarda insülinin ve oral hipoglisemik ajanların hipoglisemik etkisini artırdığı gösterilmiştir. Ancak pentoksifilinin oral uygulamasını takiben insülin salınımı üzerinde herhangi bir etki gözlenmemiştir. Diyabet tedavisi alan hastaların dikkatle izlenmesi önerilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Pentoksifilin enjeksiyonunun yüksek dozlarının, nadir vakalarda insülinin ve oral hipoglisemik ajanların hipoglisemik etkisini artırdığı gösterilmiştir. Ancak pentoksifilinin oral uygulamasını takiben insülin salınımı üzerinde herhangi bir etki gözlenmemiştir. Diyabet tedavisi alan hastaların dikkatle izlenmesi önerilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Pentoksifilin ile anti-vitamin K birlikte tedavi edilen hastalarda, pazarlama sonrası dönemde antikoagülan aktivitede artış vakaları bildirilmiştir. Pentoksifilin başlandığında veya dozu değiştirildiğinde bu hastalarda antikoagülan aktivitenin izlenmesi önerilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Pentoksifilin, antihipertansif ajanların etkisini artırabilir ve bu ilaçların dozunun azaltılması gerekebilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Pentoksifilin, kanama riskinin artması ve/veya protrombin zamanının uzaması nedeniyle ketorolak ile birlikte verilmemelidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Pentoksifilin ile teofilinin birlikte uygulanması bazı hastalarda teofilin düzeylerini artırabilir. Bu nedenle teofilinin istenmeyen etkilerinde artış ve şiddetlenme görülebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Siprofloksasin ile birlikte uygulama bazı hastalarda pentoksifilinin serum konsantrasyonunu artırabilir. Bu nedenle birlikte kullanıma bağlı advers reaksiyonlarda artış ve şiddetlenme görülebilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri ile olası additif etki: Kanama riskinin artması nedeniyle, trombosit agregasyon inhibitörlerinin (klopidogrel, eptifibatid, tirofiban, epoprostenol, iloprost, abciximab, anagrelid, seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar, asetilsalisilatlar (ASA/LAS), tiklopidin, dipiridamol gibi) pentoksifilin ile birlikte uygulanması dikkatle yapılmalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Simetidin ile birlikte uygulama, pentoksifilinin ve aktif metaboliti olan lisofillinin plazma konsantrasyonunu artırabilir."
+  }
+ }
+}

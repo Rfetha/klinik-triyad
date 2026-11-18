@@ -1,0 +1,181 @@
+{
+ "active_ingredient": "ropinirol",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 51,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 24,
+ "indication": [
+  "Parkinson hastalığının tedavisinde levodopa başlanmasını geciktirmek için monoterapi olarak başlangıç tedavisi",
+  "Parkinson hastalığının tedavisinde, levodopanın etkisi azaldığında veya tutarsız hale geldiğinde ve terapötik etkide dalgalanmalar meydana geldiğinde levodopa ile kombinasyon"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "ropinirol"
+ ],
+ "interactions": [
+  {
+   "partner": "Nöroleptikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sülpirid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "metoklopramid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "diğer santral etkili dopamin antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "östrojen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Hormon replasman tedavisi",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP1A2 inhibitörü",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "enoksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "K vitamini antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Hafif-orta şiddette böbrek yetmezliği olan hastalarda (kreatinin klirensi 30-50 ml/dk) ropinirol klirensinde hiçbir değişiklik gözlenmemesi bu popülasyonda doz ayarlaması yapılmasının gerekmediğini göstermektedir."
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Düzenli hemodiyaliz olmadan şiddetli böbrek yetmezliği (kreatinin klirensi <30 ml/dk)."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Hafif-orta şiddette böbrek yetmezliği olan hastalarda (kreatinin klirensi 30-50 ml/dk) ropinirol klirensinde hiçbir değişiklik gözlenmemesi bu popülasyonda doz ayarlaması yapılmasının gerekmediğini göstermektedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ropinirol uzatılmış salımlı tabletin maksimum günlük dozu 24 mg'dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "REQUIP XL, aşağıdaki durumlarda Parkinson hastalığının tedavisinde endikedir: • Levodopa başlanmasını geciktirmek için monoterapi olarak başlangıç tedavisinde"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "REQUIP XL, hasta için potansiyel yarar fetüs için potansiyel riski aşmadığı sürece gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Ropinirole ve ilacın bileşenlerinden herhangi birine karşı aşırı duyarlılık"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Nöroleptikler ve sülpirid veya metoklopramid gibi diğer santral etkili dopamin antagonistleri ropinirolün etkililiğini azaltabilirler. Bu nedenle, bu ilaçların REQUIP XL ile birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Nöroleptikler ve sülpirid veya metoklopramid gibi diğer santral etkili dopamin antagonistleri ropinirolün etkililiğini azaltabilirler. Bu nedenle, bu ilaçların REQUIP XL ile birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Nöroleptikler ve sülpirid veya metoklopramid gibi diğer santral etkili dopamin antagonistleri ropinirolün etkililiğini azaltabilirler. Bu nedenle, bu ilaçların REQUIP XL ile birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Nöroleptikler ve sülpirid veya metoklopramid gibi diğer santral etkili dopamin antagonistleri ropinirolün etkililiğini azaltabilirler. Bu nedenle, bu ilaçların REQUIP XL ile birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Yüksek doz östrojen ile tedavi edilen hastalarda ropinirolün plazma konsantrasyonlarının arttığı gözlenmiştir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hormon replasman tedavisi (HRT) alan hastalarda REQUIP XL tedavisine normal şekilde başlanabilir. Bununla birlikte, ropinirol tedavisi sırasında hormon replasman tedavisi durdurulursa veya başlatılırsa doz ayarlaması gerekli olabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, halen ropinirol alan hastalara CYP1A2 inhibitörü olan siprofloksasin, fluvoksamin veya enoksasin gibi ilaçlara başlandığında veya bu ilaçlar kesildiğinde ropinirol dozunun ayarlanması gerekebilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, halen ropinirol alan hastalara CYP1A2 inhibitörü olan siprofloksasin, fluvoksamin veya enoksasin gibi ilaçlara başlandığında veya bu ilaçlar kesildiğinde ropinirol dozunun ayarlanması gerekebilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, halen ropinirol alan hastalara CYP1A2 inhibitörü olan siprofloksasin, fluvoksamin veya enoksasin gibi ilaçlara başlandığında veya bu ilaçlar kesildiğinde ropinirol dozunun ayarlanması gerekebilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, halen ropinirol alan hastalara CYP1A2 inhibitörü olan siprofloksasin, fluvoksamin veya enoksasin gibi ilaçlara başlandığında veya bu ilaçlar kesildiğinde ropinirol dozunun ayarlanması gerekebilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "K vitamini antagonistleri ve ropinirol kombinasyonu alan hastalarda dengelenmemiş Uluslararası Normalleştirilmiş Oran (INR) vakaları bildirilmiştir. Yakın klinik ve biyolojik (INR) izlem gereklidir."
+  }
+ }
+}

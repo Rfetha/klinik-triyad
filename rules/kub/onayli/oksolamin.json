@@ -1,0 +1,40 @@
+{
+ "active_ingredient": "oksolamin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Soğuk algınlığı ve üst solunum yolu enfeksiyonlarına eşlik eden öksürüğün semptomatik tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "Antikoagülan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  }
+ ],
+ "source": "KÜB §4.6, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "pregnancy": {
+   "section": "4.6",
+   "page": 2,
+   "quote": "Gebe kadınlarda yeterli çalışma bulunmadığından, OKSABRON gebelik dönemi boyunca kullanılmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Soğuk algınlığı ve üst solunum yolu enfeksiyonlarına eşlik eden öksürüğün semptomatik tedavisinde kullanılabilir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "Antikoagülan ilaçlarla tedavi görenler, OKSABRON kullanmadan önce doktora danışmalıdır."
+  }
+ }
+}

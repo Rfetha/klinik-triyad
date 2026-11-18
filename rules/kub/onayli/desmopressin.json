@@ -1,0 +1,159 @@
+{
+ "active_ingredient": "desmopressin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 50,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Tedaviye ya da teşhise yönelik ameliyatlardan önce, uzamış kanama süresinin kısaltılması ve normale döndürülmesi, ya da konjenital ya da ilaca bağlı trombosit disfonksiyonu, üremi, karaciğer sirozu bulunan hastaların ve etiyolojisi bilinmeyen uzamış kanama süreli hastaların kanamalarını kontrol altına alma",
+  "Test dozuna olumlu yanıt veren hafif hemofili A ve von Willebrand hastalığı olan hastaların küçük cerrahi müdahalelerinde kanamanın kontrolü ve proflaksisi"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": null,
+   "upper": 130,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "Na",
+   "uln_multiple": false
+  }
+ ],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "desmopressin"
+ ],
+ "interactions": [
+  {
+   "partner": "Diüretik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "su ve/veya sodyum homeostazını etkileyen diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "seçici serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "non-steroidal antienflamatuar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "klorpromazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sülfonilüre grubundan bazı antidiyabetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.4, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Orta ve ciddi böbrek yetmezliği (kreatinin klerensi < 50 mL/dak) hastalarında önlem alınmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Orta ve ciddi böbrek yetmezliği (kreatinin klerensi < 50 mL/dak) hastalarında önlem alınmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Test dozuna olumlu yanıt veren hafif hemofili A ve von Willebrand hastalığı olan hastaların küçük cerrahi müdahalelerinde kanamanın kontrolü ve proflaksisi."
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Vücut ağırlığında kademeli bir artış varsa ve serum sodyum düzeyi 130 mmol/litre’nin altına veya plazma ozmalalitesi 270 mOsm/kg’nın altına düşerse sıvı alımı hemen azaltılmalı ve OCTOSTIM uygulaması derhal durdurulmalıdır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye veya 6.1 bölümünde verilen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Diüretik ajanlarla tedavinin gerektiği hastalarda aşırı sıvı yüklemesini önlemek için önlemler alınmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen diğer ilaçlarla birlikte verildiği durumlarda dikkat edilmelidir"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen örneğin opioidler seçici serotonin geri alım inhibitörleri (SSRI’ler), trisiklik antidepresanlar (TCA’ler), non-steroidal antienflamatuar ilaçlar (NSAID’ler), klorpromazin, karbamazepin gibi maddeler ve sülfonilüre grubundan bazı antidiyabetiklerle eş zamanlı tedavisinde özellikle dikkat edilmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen örneğin opioidler seçici serotonin geri alım inhibitörleri (SSRI’ler), trisiklik antidepresanlar (TCA’ler), non-steroidal antienflamatuar ilaçlar (NSAID’ler), klorpromazin, karbamazepin gibi maddeler ve sülfonilüre grubundan bazı antidiyabetiklerle eş zamanlı tedavisinde özellikle dikkat edilmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen örneğin opioidler seçici serotonin geri alım inhibitörleri (SSRI’ler), trisiklik antidepresanlar (TCA’ler), non-steroidal antienflamatuar ilaçlar (NSAID’ler), klorpromazin, karbamazepin gibi maddeler ve sülfonilüre grubundan bazı antidiyabetiklerle eş zamanlı tedavisinde özellikle dikkat edilmelidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen örneğin opioidler seçici serotonin geri alım inhibitörleri (SSRI’ler), trisiklik antidepresanlar (TCA’ler), non-steroidal antienflamatuar ilaçlar (NSAID’ler), klorpromazin, karbamazepin gibi maddeler ve sülfonilüre grubundan bazı antidiyabetiklerle eş zamanlı tedavisinde özellikle dikkat edilmelidir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen örneğin opioidler seçici serotonin geri alım inhibitörleri (SSRI’ler), trisiklik antidepresanlar (TCA’ler), non-steroidal antienflamatuar ilaçlar (NSAID’ler), klorpromazin, karbamazepin gibi maddeler ve sülfonilüre grubundan bazı antidiyabetiklerle eş zamanlı tedavisinde özellikle dikkat edilmelidir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen örneğin opioidler seçici serotonin geri alım inhibitörleri (SSRI’ler), trisiklik antidepresanlar (TCA’ler), non-steroidal antienflamatuar ilaçlar (NSAID’ler), klorpromazin, karbamazepin gibi maddeler ve sülfonilüre grubundan bazı antidiyabetiklerle eş zamanlı tedavisinde özellikle dikkat edilmelidir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Desmopressinin su ve/veya sodyum homeostazını etkileyen örneğin opioidler seçici serotonin geri alım inhibitörleri (SSRI’ler), trisiklik antidepresanlar (TCA’ler), non-steroidal antienflamatuar ilaçlar (NSAID’ler), klorpromazin, karbamazepin gibi maddeler ve sülfonilüre grubundan bazı antidiyabetiklerle eş zamanlı tedavisinde özellikle dikkat edilmelidir."
+  }
+ }
+}

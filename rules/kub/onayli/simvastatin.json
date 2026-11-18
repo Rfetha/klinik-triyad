@@ -1,0 +1,466 @@
+{
+ "active_ingredient": "simvastatin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 60,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 80,
+ "indication": [
+  "karma dislipidemi",
+  "primer hiperkolesterolemi",
+  "homozigot ailesel hiperkolesterolemi",
+  "aşikar diabetes mellitusu veya aterosklerotik kardiyovasküler hastalığı olan hastalarda kardiyovasküler mortalite ve morbiditenin azaltılması"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "CK",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "Güçlü CYP3A4 inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "nelfinavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "boceprevir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "telaprevir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "kobisistat",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "Gemfibrozil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "danazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "lomitapid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fibratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Diğer fibratlar (fenofibrat hariç)",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "fenofibrat",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "fusidik asit",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "verapamil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "amlodipin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "daha az güçlü CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "orta derecede CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "niasin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "OATP1B1 taşıyıcı proteini inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kolşisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kumarin türevi antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Orta şiddetteki böbrek yetersizliği olan hastalarda doz ayarlamasına ihtiyaç yoktur. Şiddetli böbrek yetersizliği (kreatinin klirensi <30 mL/dak.) olan hastalara günde 10 mg'ı aşan dozların verilmesi dikkatle değerlendirilmeli ve gerekiyorsa, dikkatle verilmelidir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Gerekirse, doz ayarlamaları en az 4 haftalık aralıklarla yapılarak tek doz şeklinde akşamları verilen maksimum günlük 80 mg doza ulaşılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Diyete ve diğer farmakolojik olmayan tedavilere cevabın (örn; egzersiz, kilo verme) yetersiz kaldığı durumlarda diyete ilave olarak, karma dislipidemi veya primer hiperkolesteroleminin tedavisi."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "LİPVAKOL gebelikte kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Orta şiddetteki böbrek yetersizliği olan hastalarda doz ayarlamasına ihtiyaç yoktur. Şiddetli böbrek yetersizliği (kreatinin klirensi <30 mL/dak.) olan hastalara günde 10 mg'ı aşan dozların verilmesi dikkatle değerlendirilmeli ve gerekiyorsa, dikkatle verilmelidir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Orta şiddetteki böbrek yetersizliği olan hastalarda doz ayarlamasına ihtiyaç yoktur."
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "AST ya da ALT’de ULN’nin 3 katı veya daha fazla kalıcı artış olursa, Simvastatin ile yapılan tedavinin kesilmesi tavsiye edilir."
+  },
+  "lab[1]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "AST ya da ALT’de ULN’nin 3 katı veya daha fazla kalıcı artış olursa, Simvastatin ile yapılan tedavinin kesilmesi tavsiye edilir."
+  },
+  "lab[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Bir statinle tedavi sırasında eğer hastada kas ağrısı, zayıflığı veya kramp oluşursa CK seviyeleri ölçülmelidir. Eğer zorlu bir egzersiz yapılmamışsa ve değerler belirgin olarak yüksek çıktıysa (>5 ULN) tedavi durdurulmalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[8]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[9]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[10]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[11]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[12]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[13]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Güçlü CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 5 katı veya daha fazla artıran ilaçlar) (örn. itrakonazol, ketokonazol, posakonazol, vorikonazol, eritromisin, klaritromisin, telitromisin, HIV proteaz inhibitörleri (örn., nelfinavir), nefazodon, boceprevir, telaprevir ve kobisistat içeren tıbbi ürünler) ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[14]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Gemfibrozil, siklosporin ya da danazol ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[15]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Gemfibrozil, siklosporin ya da danazol ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[16]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Gemfibrozil, siklosporin ya da danazol ile birlikte uygulama (bkz. Bölüm 4.4 ve 4.5)."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle, HoFH’li hastalardan simvastatini lomitapid ile eş zamanlı alanlarda günlük simvastatin dozu 40 mg’ı kesinlikle geçmemelidir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Rabdomiyoliz dahil miyopati riski, fibratlar ile birlikte kullanımda artmaktadır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Diğer fibratlar (fenofibrat hariç) Simvastatinin günlük kullanımı 10 mg’ı geçmemelidir."
+  },
+  "interactions[20]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Her biri tek başına verildiğinde miyopatiye neden olabildiğinden fenofibrat ile birlikte reçetelendirildiğinde dikkatli olunmalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Simvastatin fusidik asid ile birlikte kullanılmamalıdır. Bu kombinasyonun verildiği hastalarda rabdomiyoliz (ölümcül vakalar dahil) rapor edilmiştir (bkz. Bölüm 4.5). Fusidik asit tedavisinin zorunlu olduğunun düşünüldüğü hastalarda, fusidik asit tedavisi süresince statin tedavisine ara verilmelidir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bu nedenle, eş zamanlı olarak amiodaron alan hastalarda simvastatin dozu günde 20 mg'ı aşmamalıdır."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bu nedenle verapamil alan hastalarda simvastatin dozu günlük 20 mg'ı geçmemelidir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle diltiazem alan hastalarda simvastatin dozu günlük 20 mg'ı geçmemelidir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu nedenle amlodipin alan hastalarda simvastatin dozu günlük 20 mg'ı geçmemelidir."
+  },
+  "interactions[26]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Ayrıca simvastatinin bazı diğer, daha az güçlü CYP3A4 inhibitörleri (flukonazol, verapamil, diltiazem) ile birlikte kullanımında da dikkatli olunmalıdır"
+  },
+  "interactions[27]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Ayrıca simvastatinin bazı diğer, daha az güçlü CYP3A4 inhibitörleri (flukonazol, verapamil, diltiazem) ile birlikte kullanımında da dikkatli olunmalıdır"
+  },
+  "interactions[28]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Simvastatin ile birlikte orta derecede CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 2-5 kat artıran) kullanılırken simvastatin dozunun ayarlanması gerekebilir."
+  },
+  "interactions[29]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Bu nedenle, simvastatin ile birlikte niasinin lipid değiştirici dozlarını (≥1 g/gün) veya niasin içeren ürünleri birlikte kullanmayı düşünen hekimler potansiyel faydaları ve riskleri karşılaştırmalı ve özellikle de, her bir ilacın dozunun yükseltildiği tedavinin ilk aylarında hastaları kaslarda ağrı, hassasiyet veya güçsüzlük semptom ve bulguları yönünden dikkatle izlemelidir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "OATP1B1 taşıyıcı proteini inhibitörleri Simvastatin asit, OATP1B1 taşıyıcı proteininin sübstratıdır. OATP1B1 taşıyıcı proteini inhibitörü ilaçların birlikte uygulanması simvastatin asit plazma konsantrasyonlarının ve miyopati riskinin artmasına neden olabilir"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Böbrek yetersizliği olan hastalarda kolşisin ile simvastatinin birlikte uygulanması sırasında miyopati ve rabdomiyoliz vakaları bildirilmiştir. Bu grup hastalarda kolşisin ile simvastatinin birlikte uygulanması sırasında yakın tıbbi takip önerilir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Rifampisin güçlü bir CYP3A4 indükleyicisi olduğundan, uzun süreli rifampisin tedavisi (örn., tüberküloz tedavisi) alan hastalarda simvastatin etkililiğinde azalma görülebilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Oral antikoagülanlar Biri sağlıklı gönüllülerde, diğeri hiperkolesterolemik hastalarda yapılan iki klinik çalışmada, 20-40 mg/kg/gün simvastatin, kumarin türevi antikoagülanların etkisini orta derecede güçlendirmiştir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Biri sağlıklı gönüllülerde, diğeri hiperkolesterolemik hastalarda yapılan iki klinik çalışmada, 20-40 mg/kg/gün simvastatin, kumarin türevi antikoagülanların etkisini orta derecede güçlendirmiştir."
+  },
+  "interactions[35]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Fazla miktarda alkol tüketen ve/veya karaciğer hastalığı geçmişi olan hastalarda ilaç dikkatli kullanılmalıdır."
+  }
+ }
+}

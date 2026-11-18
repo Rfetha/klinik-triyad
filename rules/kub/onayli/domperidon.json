@@ -1,0 +1,719 @@
+{
+ "active_ingredient": "domperidon",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 30,
+ "indication": [
+  "bulantı ve kusma semptomlarının hafifletilmesi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "domperidon"
+ ],
+ "interactions": [
+  {
+   "partner": "QT-aralığını uzatan ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "Güçlü CYP3A4 inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "apomorfin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "Antasit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "antisekretuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Sınıf IA antiaritmikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "disopramid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "hidrokinidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kinidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Sınıf III antiaritmikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "dofetilid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "dronedaron",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ibutilid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sotalol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Bazı antipsikotikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sertindol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Bazı antidepresanlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sitalopram",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "essitalopram",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Bazı antibiyotikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "levofloksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "moksifloksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "spiramisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Bazı antifungal ajanlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "pentamidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Bazı antimalaryal ajanlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "halofantrin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "lumefantrin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Bazı gastrointestinal ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "dolasetron",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "prukaloprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Bazı antihistaminikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "mekuitazin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "mizolastin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Kanser tedavisinde kullanılan bazı ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "toremifen",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "vandetanib",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "vinkamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "bepridil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "difemanil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "metadon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Proteaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "telaprevir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Sistemik azol antifungaller",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Bazı makrolidler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Orta etkili CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Azitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "roksitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "QT aralığında uzama yapan makrolidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "bradikardi ve hipokalemiyi tetikleyen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği durumlarında domperidonun eliminasyon yarı ömrü uzadığı için, tekrarlanan uygulamalarda MOTİS dozunun sıklığı günde bir doz veya iki doz olacak şekilde düşürülür ve yetmezliğin şiddetine bağlı olarak dozun azaltılması gerekebilir"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği durumlarında domperidonun eliminasyon yarı ömrü uzadığı için, tekrarlanan uygulamalarda MOTİS dozunun sıklığı günde bir doz veya iki doz olacak şekilde düşürülür ve yetmezliğin şiddetine bağlı olarak dozun azaltılması gerekebilir"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "MOTİS bulantı ve kusma semptomlarının hafifletilmesinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Bu nedenle MOTİS gebelik sırasında ancak beklenen terapötik yararın doğrulanabileceği durumlarda kullanılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Domperidon veya MOTİS’in içeriğindeki Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birisine karşı bilinen aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Apomorfin hariç QT-aralığını uzatan ilaçlarla birlikte kullanımı durumunda"
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Güçlü CYP3A4 inhibitörleri ile birlikte kullanımı durumunda (QT aralığını uzatıcı etkilerini dikkate almaksızın)"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Apomorfin ile birlikte uygulamanın yararı riskten daha fazla ise ve apomorfin Kısa Ürün Bilgisi’nde (KÜB) belirtilen birlikte kullanım için önerilen önlemler"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Antasit veya antisekretuvar ilaçlar MOTİS ile birlikte kullanıldığında, yemeklerden önce değil sonra alınmalıdırlar; bu ilaçlar domperidon oral formülasyonları ile aynı anda alınmamalıdır"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Antasit veya antisekretuvar ilaçlar MOTİS ile birlikte kullanıldığında, yemeklerden önce değil sonra alınmalıdırlar; bu ilaçlar domperidon oral formülasyonları ile aynı anda alınmamalıdır"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf IA antiaritmikler (ör., disopramid, hidrokinidin, kinidin)"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf IA antiaritmikler (ör., disopramid, hidrokinidin, kinidin)"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf IA antiaritmikler (ör., disopramid, hidrokinidin, kinidin)"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf IA antiaritmikler (ör., disopramid, hidrokinidin, kinidin)"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf III antiaritmikler (ör., amiodaron, dofetilid, dronedaron, ibutilid, sotalol)"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf III antiaritmikler (ör., amiodaron, dofetilid, dronedaron, ibutilid, sotalol)"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf III antiaritmikler (ör., amiodaron, dofetilid, dronedaron, ibutilid, sotalol)"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf III antiaritmikler (ör., amiodaron, dofetilid, dronedaron, ibutilid, sotalol)"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf III antiaritmikler (ör., amiodaron, dofetilid, dronedaron, ibutilid, sotalol)"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sınıf III antiaritmikler (ör., amiodaron, dofetilid, dronedaron, ibutilid, sotalol)"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antipsikotikler (ör., haloperidol, pimozid, sertindol)"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antipsikotikler (ör., haloperidol, pimozid, sertindol)"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antipsikotikler (ör., haloperidol, pimozid, sertindol)"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antipsikotikler (ör., haloperidol, pimozid, sertindol)"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antidepresanlar (ör., sitalopram, essitalopram)"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antidepresanlar (ör., sitalopram, essitalopram)"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antidepresanlar (ör., sitalopram, essitalopram)"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antibiyotikler (ör., eritromisin, levofloksasin, moksifloksasin, spiramisin)"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antibiyotikler (ör., eritromisin, levofloksasin, moksifloksasin, spiramisin)"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antibiyotikler (ör., eritromisin, levofloksasin, moksifloksasin, spiramisin)"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antibiyotikler (ör., eritromisin, levofloksasin, moksifloksasin, spiramisin)"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bazı antibiyotikler (ör., eritromisin, levofloksasin, moksifloksasin, spiramisin)"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antifungal ajanlar (ör., flukonazol, pentamidin)"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antifungal ajanlar (ör., flukonazol, pentamidin)"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antifungal ajanlar (ör., flukonazol, pentamidin)"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antimalaryal ajanlar (ör., özellikle halofantrin, lumefantrin)"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antimalaryal ajanlar (ör., özellikle halofantrin, lumefantrin)"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antimalaryal ajanlar (ör., özellikle halofantrin, lumefantrin)"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı gastrointestinal ilaçlar (ör., sisaprid, dolasetron, prukaloprid)"
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı gastrointestinal ilaçlar (ör., sisaprid, dolasetron, prukaloprid)"
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı gastrointestinal ilaçlar (ör., sisaprid, dolasetron, prukaloprid)"
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı gastrointestinal ilaçlar (ör., sisaprid, dolasetron, prukaloprid)"
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antihistaminikler (ör., mekuitazin, mizolastin)"
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antihistaminikler (ör., mekuitazin, mizolastin)"
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı antihistaminikler (ör., mekuitazin, mizolastin)"
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kanser tedavisinde kullanılan bazı ilaçlar (ör., toremifen, vandetanib, vinkamin)"
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kanser tedavisinde kullanılan bazı ilaçlar (ör., toremifen, vandetanib, vinkamin)"
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kanser tedavisinde kullanılan bazı ilaçlar (ör., toremifen, vandetanib, vinkamin)"
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kanser tedavisinde kullanılan bazı ilaçlar (ör., toremifen, vandetanib, vinkamin)"
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer bazı ilaçlar (ör., bepridil, difemanil, metadon)"
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer bazı ilaçlar (ör., bepridil, difemanil, metadon)"
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer bazı ilaçlar (ör., bepridil, difemanil, metadon)"
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Proteaz inhibitörleri (ör., ritonavir, sakinavir, telaprevir)"
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Proteaz inhibitörleri (ör., ritonavir, sakinavir, telaprevir)"
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Proteaz inhibitörleri (ör., ritonavir, sakinavir, telaprevir)"
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Proteaz inhibitörleri (ör., ritonavir, sakinavir, telaprevir)"
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sistemik azol antifungaller (ör., itrakonazol, ketokonazol, posakonazol, vorikonazol)"
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sistemik azol antifungaller (ör., itrakonazol, ketokonazol, posakonazol, vorikonazol)"
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sistemik azol antifungaller (ör., itrakonazol, ketokonazol, posakonazol, vorikonazol)"
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sistemik azol antifungaller (ör., itrakonazol, ketokonazol, posakonazol, vorikonazol)"
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sistemik azol antifungaller (ör., itrakonazol, ketokonazol, posakonazol, vorikonazol)"
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı makrolidler (ör., klaritromisin, telitromisin, eritromisin)"
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı makrolidler (ör., klaritromisin, telitromisin, eritromisin)"
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı makrolidler (ör., klaritromisin, telitromisin, eritromisin)"
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Orta etkili CYP3A4 inhibitörleri (ör., diltiazem, verapamil ve bazı makrolidler)."
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Orta etkili CYP3A4 inhibitörleri (ör., diltiazem, verapamil ve bazı makrolidler)."
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Orta etkili CYP3A4 inhibitörleri (ör., diltiazem, verapamil ve bazı makrolidler)."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Azitromisin ve roksitromisin (klaritromisin güçlü bir CYP3A4 inhibitörü olduğu için kontrendikedir) gibi QT aralığında uzama yapan makrolidlerle olduğu gibi bradikardi ve hipokalemiyi tetikleyen ilaçlarla birlikte."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Azitromisin ve roksitromisin (klaritromisin güçlü bir CYP3A4 inhibitörü olduğu için kontrendikedir) gibi QT aralığında uzama yapan makrolidlerle olduğu gibi bradikardi ve hipokalemiyi tetikleyen ilaçlarla birlikte."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Azitromisin ve roksitromisin (klaritromisin güçlü bir CYP3A4 inhibitörü olduğu için kontrendikedir) gibi QT aralığında uzama yapan makrolidlerle olduğu gibi bradikardi ve hipokalemiyi tetikleyen ilaçlarla birlikte."
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Azitromisin ve roksitromisin (klaritromisin güçlü bir CYP3A4 inhibitörü olduğu için kontrendikedir) gibi QT aralığında uzama yapan makrolidlerle olduğu gibi bradikardi ve hipokalemiyi tetikleyen ilaçlarla birlikte."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Günlük maksimum doz 30 mL olacak şekilde, günde üç defaya kadar 10 mL (mL’sinde 1 mg domperidon içeren oral süspansiyon)."
+  }
+ }
+}

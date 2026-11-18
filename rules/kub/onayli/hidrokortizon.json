@@ -1,0 +1,515 @@
+{
+ "active_ingredient": "hidrokortizon",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Primer veya sekonder adrenokortikal yetmezlik",
+  "Sistemik lupus eritematozus",
+  "Şiddetli eritema multiforme (Stevens-Johnson sendromu)",
+  "Bronşiyal astım",
+  "anaflaktik reaksiyonlar",
+  "Ülseratif kolit",
+  "Crohn hastalığı",
+  "Mide içeriğinin aspirasyonu",
+  "Adrenokortikal yetmezliğe sekonder şok tedavisinde veya adrenokortikal yetmezlik mevcut olduğunda konvansiyonel tedaviye yanıt vermeyen şok tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "hidrokortizon"
+ ],
+ "interactions": [
+  {
+   "partner": "canlı veya zayıflatılmış canlı aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "Öldürülmüş veya inaktive edilmiş aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "kardiyoaktif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "Digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "Nonsteroidal antienflamatuar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "Aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "rifampin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "CYP3A4 substratları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "İZONİYAZİD",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "APREPİTANT",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "FOSAPREPİTANT",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "HIV-PROTEAZ İNHİBİTÖRLERİ",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "İndinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "KOBİSTAT",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "Diltiazem",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ETİNİLESTRADİOL/ NORETİNDRON",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "SİKLOSPORİN",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "SİKLOFOSFAMİD",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "TAKROLİMUS",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "ERİTROMİSİN",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "TROLEANDOMİSİN",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "Östrojenler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "östrojen içeren oral kontraseptifler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "Antikolinerjikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "NÖROMUSKÜLER BLOKERLER",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "panküronyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "veküronyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "rakip nöromusküler blokerler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "antikolinesterazlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "antidiyabetik ajanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "AMİNOGLUTETİMİD",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kardiyak glikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "potasyum tüketen ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "amfoterisin B",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "ksantinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "beta 2 agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  }
+ ],
+ "source": "KÜB §4.5, s.11",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Endokrin hastalıkları: Primer veya sekonder adrenokortikal yetmezlik, Kollajen doku hastalıkları: Sistemik lupus eritematozus,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 14,
+   "quote": "HİDROZON gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Hidrokortizona veya formülasyonunda bulunan herhangi bir bileşene (Bkz. Bölüm 6.1) karşı bilinen aşırı duyarlılığı olanlarda,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "İmmunosupresif dozda kortikosteroid alan hastalarda canlı veya zayıflatılmış canlı aşıların uygulanması kontrendikedir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Öldürülmüş veya inaktive edilmiş aşılar, immünosüpresif dozda kortikosteroid alan hastalara uygulanabilir; ancak, bu aşılara verilen cevabı azaltabilir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Digoksin gibi kardiyoaktif ilaçlar alan hastalarda steroidin indüklediği elektrolit bozuklukları/potasyum kaybı olabileceğinden dikkatli olunmalıdır"
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Digoksin gibi kardiyoaktif ilaçlar alan hastalarda steroidin indüklediği elektrolit bozuklukları/potasyum kaybı olabileceğinden dikkatli olunmalıdır"
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Nonsteroidal antienflamatuar ilaçlar (NSAİİ'ler) ile birlikte, gastrointestinal ülser gelişme riski artar."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Aspirin ve nonsteroidal anti-enflamatuar ajanlar, kortikosteroidlerle birlikte dikkatlice kullanılmalıdır"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "2. CYP3A4 inhibitörleri: Hepatik klirensi düşürebilir ve plazma hidrokortizon konsantrasyonlarını artırabilir. Bir CYP3A4 inhibitörü (ör. ketokonazol, itrakonazol, klaritromisin ve greyfurt suyu) varlığında, steroid toksisitesinden kaçınılması için hidrokortizon dozu azaltılabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "2. CYP3A4 inhibitörleri: Hepatik klirensi düşürebilir ve plazma hidrokortizon konsantrasyonlarını artırabilir. Bir CYP3A4 inhibitörü (ör. ketokonazol, itrakonazol, klaritromisin ve greyfurt suyu) varlığında, steroid toksisitesinden kaçınılması için hidrokortizon dozu azaltılabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "2. CYP3A4 inhibitörleri: Hepatik klirensi düşürebilir ve plazma hidrokortizon konsantrasyonlarını artırabilir. Bir CYP3A4 inhibitörü (ör. ketokonazol, itrakonazol, klaritromisin ve greyfurt suyu) varlığında, steroid toksisitesinden kaçınılması için hidrokortizon dozu azaltılabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "2. CYP3A4 inhibitörleri: Hepatik klirensi düşürebilir ve plazma hidrokortizon konsantrasyonlarını artırabilir. Bir CYP3A4 inhibitörü (ör. ketokonazol, itrakonazol, klaritromisin ve greyfurt suyu) varlığında, steroid toksisitesinden kaçınılması için hidrokortizon dozu azaltılabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "3. CYP3A4 indükleyicileri: Hepatik klirensi artırabilir ve plazma hidrokortizon konsantrasyonlarını düşürebilir. Bir CYP3A4 indükleyicisi (ör. rifampin, karbamazepin, fenobarbital ve fenitoin) varlığında, hidrokortizon dozu beklenen cevaba ulaşması için artırılabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "3. CYP3A4 indükleyicileri: Hepatik klirensi artırabilir ve plazma hidrokortizon konsantrasyonlarını düşürebilir. Bir CYP3A4 indükleyicisi (ör. rifampin, karbamazepin, fenobarbital ve fenitoin) varlığında, hidrokortizon dozu beklenen cevaba ulaşması için artırılabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "3. CYP3A4 indükleyicileri: Hepatik klirensi artırabilir ve plazma hidrokortizon konsantrasyonlarını düşürebilir. Bir CYP3A4 indükleyicisi (ör. rifampin, karbamazepin, fenobarbital ve fenitoin) varlığında, hidrokortizon dozu beklenen cevaba ulaşması için artırılabilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "3. CYP3A4 indükleyicileri: Hepatik klirensi artırabilir ve plazma hidrokortizon konsantrasyonlarını düşürebilir. Bir CYP3A4 indükleyicisi (ör. rifampin, karbamazepin, fenobarbital ve fenitoin) varlığında, hidrokortizon dozu beklenen cevaba ulaşması için artırılabilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "3. CYP3A4 indükleyicileri: Hepatik klirensi artırabilir ve plazma hidrokortizon konsantrasyonlarını düşürebilir. Bir CYP3A4 indükleyicisi (ör. rifampin, karbamazepin, fenobarbital ve fenitoin) varlığında, hidrokortizon dozu beklenen cevaba ulaşması için artırılabilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "4. CYP3A4 substratları: Başka bir CYP3A4 substratı varlığında, hidrokortizonun hepatik klirensi etkilenebilir, uygun doz ayarlamaları gerekebilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "- İZONİYAZİD"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Antiemetikler - APREPİTANT - FOSAPREPİTANT CYP3A4 inhibitörleri (ve substratları)"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Antiemetikler - APREPİTANT - FOSAPREPİTANT CYP3A4 inhibitörleri (ve substratları)"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Antiviraller - HIV-PROTEAZ İNHİBİTÖRLERİ CYP3A4 inhibitörleri (ve substratları) 1) İndinavir ve ritonavir gibi proteaz inhibitörleri, kortikosteroidlerin plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Antiviraller - HIV-PROTEAZ İNHİBİTÖRLERİ CYP3A4 inhibitörleri (ve substratları) 1) İndinavir ve ritonavir gibi proteaz inhibitörleri, kortikosteroidlerin plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Antiviraller - HIV-PROTEAZ İNHİBİTÖRLERİ CYP3A4 inhibitörleri (ve substratları) 1) İndinavir ve ritonavir gibi proteaz inhibitörleri, kortikosteroidlerin plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "- KOBİSTAT"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kalsiyum Kanal Blokeri - Diltiazem CYP3A4 inhibitörü (ve substrat)"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kontraseptifler (Oral) - ETİNİLESTRADİOL/ NORETİNDRON CYP3A4 inhibitörleri (ve substratları)"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "İmmünosupresan - SİKLOSPORİN CYP3A4 inhibitörleri (ve substratları) Hem siklosporin hem de kortikosteroidlerin aktiviteleri eşzamanlı kullanımlarında artabilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "İmmünosupresan - SİKLOFOSFAMİD - TAKROLİMUS CYP3A4 substratları"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "İmmünosupresan - SİKLOFOSFAMİD - TAKROLİMUS CYP3A4 substratları"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Makrolid Antibakteriyel - KLARİTROMİSİN - ERİTROMİSİN CYP3A4 inhibitörleri (ve substratları)"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Makrolid Antibakteriyel - TROLEANDOMİSİN CYP3A4 inhibitörü"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Östrojenler, transkortin konsantrasyonunu artırarak ve böylece metabolize edilecek hidrokortizon miktarını azaltarak hidrokortizonun etkilerini kuvvetlendirebilir. Hidrokortizonun doz ayarı, östrojenlerin kararlı bir dozaj rejimine eklenmesi veya çıkarılması durumunda gerekli olabilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Östrojenler (östrojen içeren oral kontraseptifler dahil) CYP3A4 inhibitörü (ve substrat) Östrojenler, transkortin konsantrasyonunu artırarak ve böylece metabolize edilecek hidrokortizon miktarını azaltarak hidrokortizonun etkilerini kuvvetlendirebilir. Hidrokortizonun doz ayarı, östrojenlerin kararlı bir dozaj rejimine eklenmesi veya çıkarılması durumunda gerekli olabilir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kortikosteroidlerin oral antikoagülanlar üzerindeki etkileri değişkendir. Antikoagülanların azalmış etkileri yanında kortikosteroidlerle birlikte verildiğinde artmış etki bildirimleri de bulunmaktadır. Bu sebeple, istenen antikoagülan etkilerinin sağlanması için koagülasyon belirtileri izlenmelidir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Antikolinerjikler - NÖROMUSKÜLER BLOKERLER Kortikosteroidler antikolinerjiklerin etkilerini değiştirebilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Antikolinerjikler - NÖROMUSKÜLER BLOKERLER Kortikosteroidler antikolinerjiklerin etkilerini değiştirebilir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "2) Kortikosteroid kullanan hastalarda panküronyum ve veküronyumun nöromusküler bloklama etkilerinin antagonizmi bildirilmiştir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "2) Kortikosteroid kullanan hastalarda panküronyum ve veküronyumun nöromusküler bloklama etkilerinin antagonizmi bildirilmiştir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Bu etkileşim tüm rakip nöromusküler blokerlerda beklenebilir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Steroidler antikolinesterazların myastenia gravis üzerindeki etkilerini azaltabilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Kortikosteroidlerin kan glikoz konsantrasyonlarını artırdığından, antidiyabetik ajanların doz ayarlamaları gereklidir."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "- AMİNOGLUTETİMİD Aminoglutetimid-indükleyici adrenal supresyon uzatılmış glukokortikoid tedavisinden kaynaklanan endokrin değişikliklerini şiddetlendirebilir."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Kortikosteroidlerin kardiyak glikozitlerle eş zamanlı kullanımı aritmi veya hipokalemiye bağlı dijital toksisite olasılıklarını artırır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Kortikosteroidler potasyum tüketen ajanlarla (ör. diüretikler) birlikte kullanıldığında, hastalar hipokalemi gelişmesi açısından yakından izlenmelidir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Kortikosteroidler potasyum tüketen ajanlarla (ör. diüretikler) birlikte kullanıldığında, hastalar hipokalemi gelişmesi açısından yakından izlenmelidir."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Kortikosteroidlerin amfoterisin B, ksantinler veya beta 2 agonistleri ile birlikte kullanımında da ayrıca hipokalemi riski artmaktadır."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Kortikosteroidlerin amfoterisin B, ksantinler veya beta 2 agonistleri ile birlikte kullanımında da ayrıca hipokalemi riski artmaktadır."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Kortikosteroidlerin amfoterisin B, ksantinler veya beta 2 agonistleri ile birlikte kullanımında da ayrıca hipokalemi riski artmaktadır."
+  }
+ }
+}

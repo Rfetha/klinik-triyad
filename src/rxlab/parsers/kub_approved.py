@@ -21,7 +21,7 @@ ON_DOLUM = ROOT / "rules/kub/on_dolum"
 SCOPE_K162 = ROOT / "rules/kub/scope_k162.json"
 ON_DOLUM_K162 = ROOT / "rules/kub/on_dolum_k162"
 # Why: K166 partileri onaydan geçtikçe eklenir (a, b, ...); henüz birleştirilmeyenler listede yok
-K166_PARTIES = ("k166a", "k166b", "k166c")
+K166_PARTIES = ("k166a", "k166b", "k166c", "k166d")
 GOLD = ROOT / "data/gold/human_gold_25.json"
 OUT_DIR = ROOT / "rules/kub/onayli"
 KUB_FILE = ROOT / "rules/kub/kub.json"

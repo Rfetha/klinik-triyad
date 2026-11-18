@@ -1,0 +1,130 @@
+{
+ "active_ingredient": "semaglutid",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "LIMITED_DATA",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 14,
+ "indication": [
+  "Tip 2 diabetes mellitus"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "semaglutid"
+ ],
+ "interactions": [
+  {
+   "partner": "sülfonilüre",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "insülin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "levotiroksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kumarin türevleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "asenokumarol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif, orta veya şiddetli böbrek yetmezliği olan hastalar için doz ayarlaması gerekmemektedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda semaglutidin kullanımı ile ilgili deneyim sınırlıdır."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif, orta veya şiddetli böbrek yetmezliği olan hastalar için doz ayarlaması gerekmemektedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Önerilen maksimum günlük tek semaglutid dozu 14 mg'dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "RYBELSUS®, yeterli düzeyde kontrol altında tutulamayan Tip 2 diabetes mellitusu olan erişkinlerin tedavisinde glisemik kontrolünü iyileştirmek için diyet ve egzersize ek olarak aşağıdaki şekilde endikedir;"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "Bu nedenle, gebelik sırasında RYBELSUS® kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin maddeye veya bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık durumlarında kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Semaglutid tedavisi başladığında sülfonilüre veya insülin dozunun düşürülmesiyle hipoglisemi riski azaltılabilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Semaglutid tedavisi başladığında sülfonilüre veya insülin dozunun düşürülmesiyle hipoglisemi riski azaltılabilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hastalar levotiroksin ile aynı zamanda semaglutid ile tedavi edilirken tiroid parametrelerinin izlenmesi düşünülmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Varfarin veya diğer kumarin türevlerini kullanan hastalarda semaglutid tedavisine başlandığında INR'nin sık sık izlenmesi önerilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Varfarin veya diğer kumarin türevlerini kullanan hastalarda semaglutid tedavisine başlandığında INR'nin sık sık izlenmesi önerilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ancak asenokumarol ve semaglutidin eş zamanlı kullanımı sırasında INR'de azalma vakaları rapor edilmiştir."
+  }
+ }
+}

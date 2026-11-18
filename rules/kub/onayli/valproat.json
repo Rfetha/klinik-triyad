@@ -1,0 +1,560 @@
+{
+ "active_ingredient": "valproat",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 3000,
+ "indication": [
+  "Jeneralize nöbetler",
+  "Fokal nöbetler",
+  "Sekonder jeneralize olan ve olmayan kısmi nöbetler",
+  "komplike febril konvülsiyonlardan sonra nöbetlerin tekrarının önlenmesi (çocuklarda)",
+  "bipolar bozukluklarla ilişkili manik epizodların tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "Valproat",
+  "divalproat",
+  "valpromid"
+ ],
+ "source": "KÜB §4.5, s.16",
+ "conflicts": [
+  "§4.3 s.7 ve §4.4 s.7 / §4.6 s.20 'Valproat, gebelik sırasında bipolar bozukluk tedavisi için kontrendikedir' (CONTRAINDICATED) ile aynı yerlerde epilepside 'uygun bir alternatif tedavi mevcut olduğu sürece gebelik sırasında ... kontrendikedir' (koşullu): en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+ ],
+ "interactions": [
+  {
+   "partner": "östrojen içeren ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "Östrojen içeren hormonal kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "divalproat",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.11"
+  },
+  {
+   "partner": "valpromid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.11"
+  },
+  {
+   "partner": "Karaciğer toksisiteleri ile ilgili olduğu bilinen eşzamanlı tedaviler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.11"
+  },
+  {
+   "partner": "penemler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.13"
+  },
+  {
+   "partner": "karbapenemler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.13"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.15"
+  },
+  {
+   "partner": "K vitamini antagonisti",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.15"
+  },
+  {
+   "partner": "Lamotrijin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "Asetazolamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "Aztreonam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "klozapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "Felbamat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "Metamizol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "nimodipin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "primidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "fosfenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "propofol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "rufinamid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "Rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "Topiramat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "Zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "Zonisamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "proteaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "Lopinavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "majör protein bağlı ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "antiagreganlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "salisilatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "diğer antikonvülzanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "kannabidiol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "potansiyel hepatotoksisiteye sahip diğer antikonvülzanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "pivalat-konjuge tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "sefditoren pivoksil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "adefovir dipivoksil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "pivmesilinam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "pivampisilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "olanzapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.20"
+  },
+  {
+   "partner": "Enzim indükleyici etkiye sahip antiepileptikler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.20"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.20"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.20"
+  },
+  {
+   "partner": "Meflokin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.20"
+  },
+  {
+   "partner": "Simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.20"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.20"
+  },
+  {
+   "partner": "ketiapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.20"
+  }
+ ],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "İstisnai durumlarda, doz günde 3.000 mg’dan fazla olmayacak şekilde artırılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Jeneralize veya fokal nöbetler (yetişkinlerde ve çocuklarda):"
+  },
+  "pregnancy": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Valproat, gebelik sırasında bipolar bozukluk tedavisi için kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "Valproat, divalproat, valpromid veya ilaç içindeki yardımcı maddelere karşı aşırı duyarlılık hikayesi olanlarda"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "Valproat, divalproat, valpromid veya ilaç içindeki yardımcı maddelere karşı aşırı duyarlılık hikayesi olanlarda"
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "Valproat, divalproat, valpromid veya ilaç içindeki yardımcı maddelere karşı aşırı duyarlılık hikayesi olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "İlacı reçete eden hekimler, östrojen içeren ilaçlarla tedaviyi başlatırken veya durdururken, klinik yanıtı takip etmelidir (epilepsi kontrolü veya duygudurum kontrolü)."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Östrojen içeren hormonal kontraseptifler dahil östrojen içeren tıbbi ürünlerle eş zamanlı kullanım, potansiyel olarak valproat etkililiğini azaltabilir (bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 11,
+   "quote": "Bu tıbbi ürün vücutta valproik aside dönüştüğünden, olası bir valproik asit doz aşımını önlemek amacıyla, aynı şekilde dönüşüme uğrayan diğer tıbbi ürünlerle (örn. divalproat, valpromid) birlikte kullanılmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 11,
+   "quote": "Bu tıbbi ürün vücutta valproik aside dönüştüğünden, olası bir valproik asit doz aşımını önlemek amacıyla, aynı şekilde dönüşüme uğrayan diğer tıbbi ürünlerle (örn. divalproat, valpromid) birlikte kullanılmamalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 11,
+   "quote": "Karaciğer toksisiteleri ile ilgili olduğu bilinen eşzamanlı tedaviler değiştirilirse (doz artışı veya yeni tedavi), karaciğer fonksiyon testleri tekrar yapılmalıdır"
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 13,
+   "quote": "Lamotrojin ve/veya penemlerle (karbapenemler) kombine kullanımı önerilmez (bkz. Bölüm 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 13,
+   "quote": "Lamotrojin ve/veya penemlerle (karbapenemler) kombine kullanımı önerilmez (bkz. Bölüm 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 15,
+   "quote": "Sodyum valproatla tedavi sırasında alkol kullanımı önerilmez."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 15,
+   "quote": "Hasta eş zamanlı olarak K vitamini antagonisti alıyorsa INR'nin yakından izlenmesi önerilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Önerilmeyen kombinasyonlar: Lamotrijin: Ciddi deri reaksiyonları (toksik epidermal nekroliz) riskinde artış mevcuttur."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Asetazolamid: Artan ensefalopati riski ile birlikte, hiperamoniyemi riskinde artış mevcuttur. Düzenli olarak klinik takip ve laboratuvar parametrelerinin takibi yapılmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Aztreonam: Valproik asit plazma konsantrasyonunda düşmeye bağlı nöbet riski mevcuttur. Bu antibiyotikle tedavi sırasında ve sonrasında klinik takip, plazma miktar tayini ve olası antikonvülzan doz ayarlaması gereklidir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Karbamazepin: Aşırı doz belirtileri ile karbamazepinin aktif metabolitinin artmış plazma konsantrasyonları. İlaveten, karbamazepin ile artmış hepatik metabolizmaya bağlı olarak azalmış valproik asit plazma konsantrasyonu mevcuttur. Klinik takip, plazma miktar tayini ve her iki antikonvülsanın dozunun ayarlanması gereklidir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Valproat ve klozapinin eş zamanlı kullanımı gerekli ise, bu iki etkinin dikkatli bir şekilde izlenmesi gereklidir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Felbamat ile kombine tedavi sırasında ve kombine tedavi kesildikten sonra, klinik takip, laboratuvar parametrelerinin takibi ve valproik asit dozunun ayarlanması gerekebilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Metamizol, birlikte uygulandığında valproat serum düzeylerini düşürebilir ve bu da valproat klinik etkililiğinin potansiyel olarak azalmasına neden olabilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Bazı vakalarda metotreksat uygulaması sonrasında, konvülziyonlarla birlikte serum valproat seviyelerinde anlamlı bir azalma bildirilmektedir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Plazma nimodipin konsantrasyonlarında % 50 artış riski mevcuttur. Bu yüzden, hipotansif hastalarda nimodipin dozunun azaltılması gerekebilir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Fenobarbital ve primidon: Artan ensefalopati riski ile birlikte, hiperamoniyemi riskinde artış mevcuttur"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Fenitoin ve fosfenitoin: Artan ensefalopati riski ile birlikte, hiperamoniyemi riskinde artış mevcuttur. Düzenli olarak klinik takip ve laboratuvar parametrelerinin takibi yapılmalıdır."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Valproat ile birlikte uygulandığında, propofol dozunda azaltma düşünülmelidir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Özellikle 30 kg altı çocuklarda, rufinamid konsantrasyonunda olası yükselme.30 kg’dan hafif çocuklarda: doz titrasyonundan sonra, toplam günlük doz olarak 600 mg aşılmamalıdır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Rifampisin, valproik asitin kan seviyelerini düşürebilir ve bu da terapötik etkinin azalmasına neden olabilir. Bu nedenle rifampin ile birlikte uygulandığında valproatın dozunun ayarlanması gerekebilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Topiramat: Artan ensefalopati riski ile birlikte, hiperamoniyemi riskinde artış mevcuttur. Düzenli olarak klinik takip ve laboratuvar parametrelerinin takibi yapılmalıdır."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Zidovudin: Metabolize olma oranının valproik asit tarafından azaltılmasına bağlı olarak, başlıca hematolojik etkiler olmak üzere, zidovudinin istenmeyen etki riskinde artış mevcuttur."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Zonisamid: Artan ensefalopati riski ile birlikte, hiperamoniyemi riskinde artış mevcuttur. Düzenli olarak klinik takip ve laboratuvar parametrelerinin takibi yapılmalıdır."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Lopinavir veya ritonavir gibi proteaz inhibitörleriyle eş zamanlı kullanım durumunda valproatın plazma düzeyi azalır."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Lopinavir veya ritonavir gibi proteaz inhibitörleriyle eş zamanlı kullanım durumunda valproatın plazma düzeyi azalır."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Lopinavir veya ritonavir gibi proteaz inhibitörleriyle eş zamanlı kullanım durumunda valproatın plazma düzeyi azalır."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Valproatın majör protein bağlı ilaçlarla (aspirin) birlikte uygulanması serum valproik asit serbest seviyelerinin yükselmesine neden olabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Valproik asit ve asetilsalisilik asit içeren tıbbi ürünler, ateşli rahatsızlığı olan bebek ve çocuklara aynı anda uygulanmamalı ve ateşli rahatsızlığı olan ergenlerde yalnızca doktorun açık talimatıyla uygulanmalıdır."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Valproik asit ve antikoagülanlar veya antiagreganlar içeren tıbbi ürünlerin eş zamanlı uygulanması kanama eğiliminin artmasına neden olabilir. Bu nedenle birlikte kullanım durumunda kan pıhtılaşmasının düzenli olarak izlenmesi tavsiye edilir (ayrıca bkz. Bölüm 4.4)."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Valproik asit ve antikoagülanlar veya antiagreganlar içeren tıbbi ürünlerin eş zamanlı uygulanması kanama eğiliminin artmasına neden olabilir. Bu nedenle birlikte kullanım durumunda kan pıhtılaşmasının düzenli olarak izlenmesi tavsiye edilir (ayrıca bkz. Bölüm 4.4)."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Karaciğer toksisitesi riski nedeniyle 3 yaşın altındaki çocuklarda salisilatların eş zamanlı kullanımından kaçınılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Valproat ve diğer antikonvülzanların eş zamanlı kullanımı, özellikle küçük çocuklarda karaciğer hasarı riskini arttırır (bkz. Bölüm 4.4)."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Valproat, kannabidiol de dahil olmak üzere potansiyel hepatotoksisiteye sahip diğer antikonvülzanlarla eş zamanlı kullanıldığında uygun karaciğer monitörizasyonu yapılmalıdır. Karaciğer parametrelerinde anlamlı anomalilerin olması durumunda dozu azaltma veya tedavinin kesilmesi düşünülmelidir (bkz. Bölüm 4.4)."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Valproat, kannabidiol de dahil olmak üzere potansiyel hepatotoksisiteye sahip diğer antikonvülzanlarla eş zamanlı kullanıldığında uygun karaciğer monitörizasyonu yapılmalıdır. Karaciğer parametrelerinde anlamlı anomalilerin olması durumunda dozu azaltma veya tedavinin kesilmesi düşünülmelidir (bkz. Bölüm 4.4)."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Karnitinde azalma riskinin artması nedeniyle valproat ve pivalat-konjuge tıbbi ürünlerin (sefditoren pivoksil, adefovir dipivoksil, pivmesilinam ve pivampisilin gibi) eş zamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Karnitinde azalma riskinin artması nedeniyle valproat ve pivalat-konjuge tıbbi ürünlerin (sefditoren pivoksil, adefovir dipivoksil, pivmesilinam ve pivampisilin gibi) eş zamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Karnitinde azalma riskinin artması nedeniyle valproat ve pivalat-konjuge tıbbi ürünlerin (sefditoren pivoksil, adefovir dipivoksil, pivmesilinam ve pivampisilin gibi) eş zamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Karnitinde azalma riskinin artması nedeniyle valproat ve pivalat-konjuge tıbbi ürünlerin (sefditoren pivoksil, adefovir dipivoksil, pivmesilinam ve pivampisilin gibi) eş zamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Karnitinde azalma riskinin artması nedeniyle valproat ve pivalat-konjuge tıbbi ürünlerin (sefditoren pivoksil, adefovir dipivoksil, pivmesilinam ve pivampisilin gibi) eş zamanlı uygulamasından kaçınılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Valproik asit olanzapinin plazma konsantrasyonunu azaltabilir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Enzim indükleyici etkiye sahip antiepileptikler (yani fenitoin, fenobarbital, karbamazepin) serum valproik asit konsantrasyonlarını azaltır. İlişkilendirme durumunda dozajı kan düzeylerine ve klinik cevaba göre ayarlanmalıdır."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Enzim indükleyici etkiye sahip antiepileptikler (yani fenitoin, fenobarbital, karbamazepin) serum valproik asit konsantrasyonlarını azaltır. İlişkilendirme durumunda dozajı kan düzeylerine ve klinik cevaba göre ayarlanmalıdır."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Enzim indükleyici etkiye sahip antiepileptikler (yani fenitoin, fenobarbital, karbamazepin) serum valproik asit konsantrasyonlarını azaltır. İlişkilendirme durumunda dozajı kan düzeylerine ve klinik cevaba göre ayarlanmalıdır."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Meflokin, valproik asit metabolizmasını arttırır ve ayrıca konvülsan bir etkiye sahiptir ve bir arada kullanıldığında nöbet riski ortaya çıkabilir."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Simetidin veya eritromisin ile eş zamanlı uygulanması, valproik asitin serum oranlarını artırabilir (hepatik metabolizmanın azalmasına bağlı olarak)."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Simetidin veya eritromisin ile eş zamanlı uygulanması, valproik asitin serum oranlarını artırabilir (hepatik metabolizmanın azalmasına bağlı olarak)."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 20,
+   "quote": "Valproat ve ketiapinin birlikte uygulanması nötropeni/lökopeni riskini artırabilir."
+  }
+ }
+}

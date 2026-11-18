@@ -113,13 +113,13 @@ def test_merge_committed_kub_json_matches_approved_dir():
 
     committed = KubTable.model_validate_json(KUB_FILE.read_bytes())
     assert committed == merge()
-    assert len(committed.rules) == 249
+    assert len(committed.rules) == 296
 
 
-def test_build_all_real_data_distinct_etken_k166abc_sources(tmp_path):
+def test_build_all_real_data_distinct_etken_k166abcd_sources(tmp_path):
     index, _ = build_all(tmp_path / "out")
     kinds = [v["source"] for v in index.values()]
-    assert len(index) == 249
+    assert len(index) == 296
     assert (
         kinds.count("gold"),
         kinds.count("on_dolum"),
@@ -127,5 +127,6 @@ def test_build_all_real_data_distinct_etken_k166abc_sources(tmp_path):
         kinds.count("on_dolum_k166a"),
         kinds.count("on_dolum_k166b"),
         kinds.count("on_dolum_k166c"),
-    ) == (17, 33, 50, 50, 49, 50)
-    assert len(list((tmp_path / "out").glob("[!_]*.json"))) == 249  # kopya etken yok
+        kinds.count("on_dolum_k166d"),
+    ) == (17, 33, 50, 50, 49, 50, 47)
+    assert len(list((tmp_path / "out").glob("[!_]*.json"))) == 296  # kopya etken yok

@@ -1,0 +1,299 @@
+{
+ "active_ingredient": "tofasitinib",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 60,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Romatoid artrit",
+  "Psöriatik artrit",
+  "Ülseratif kolit",
+  "Poliartiküler Juvenil idiopatik artrit",
+  "Ankilozan spondilit"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "tofasitinib"
+ ],
+ "source": "KÜB §4.2, s.10",
+ "conflicts": [],
+ "interactions": [
+  {
+   "partner": "(TNF) antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "interlökin (IL)-1R antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "IL-6R antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "anti-CD20 monoklonal antikorları",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "IL-17 antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "IL-12/IL-23 antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "anti-integrinler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "selektif kostimulan modülatörler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "güçlü immunsüpresan tedaviler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "azatiyoprin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "6-merkaptopürin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "MTX",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "anti-diyabetik ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.18"
+  },
+  {
+   "partner": "Canlı aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.18"
+  },
+  {
+   "partner": "potent CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "potent CYP indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "potent CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "orta derecede CYP3A4 ve potent CYP2C19 (örn. flukonazol) inhibisyonuna sebep olan bir veya birkaç ilaç",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  }
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 10,
+   "quote": "Bu nedenle orta veya şiddetli böbrek yetmezliği olan hastalarda (hemodiyalize giren şiddetli yetmezlik hastalarını da içerir ama bunlarla sınırlı değildir) TOJANTU’nun dozunun ayarlanması önerilmektedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 10,
+   "quote": "Bu nedenle orta veya şiddetli böbrek yetmezliği olan hastalarda (hemodiyalize giren şiddetli yetmezlik hastalarını da içerir ama bunlarla sınırlı değildir) TOJANTU’nun dozunun ayarlanması önerilmektedir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 10,
+   "quote": "Hafif böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 3,
+   "quote": "TOJANTU, erişkinlerde bir veya birden fazla hastalık modifiye edici anti-romatizmal (DMARD) ilaca yetersiz yanıt veren ya da intoleransı olan orta veya şiddetli aktif romatoid artritte (RA) bir veya daha fazla TNF (tümör nekroz faktörü) blokeri kullanımına yetersiz cevap olması veya intolerans olması durumunda endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 20,
+   "quote": "Önlem olarak tofasitinib gebelik döneminde kontrendikedir (bkz. bölüm 4.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 11,
+   "quote": "Etkin maddeye ya da bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık durumunda."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Tofasitinibin, (TNF) antagonistleri, interlökin (IL)-1R antagonistleri, IL-6R antagonistleri, anti- CD20 monoklonal antikorları, IL-17 antagonistleri, IL-12/IL-23 antagonistleri, anti-integrinler, selektif kostimulan modülatörler ve azatiyoprin, 6-merkaptopürin, siklosporin ve takrolimus gibi güçlü immunsüpresan tedavilerle beraber kullanılması denenmemiştir ve artmış immunsüpresyon ve artmış enfeksiyon riski nedeniyle önerilmemektedir."
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Romatoid artrit klinik çalışmalarında, tofasitinibin MTX kombinasyonu ile görülen advers olayların insidansı tofasitinib monoterapisine kıyasla daha yüksektir."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 18,
+   "quote": "Hipogliseminin görülmesi durumunda anti-diyabetik ilaçlarda doz ayarlaması gerekebilir."
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 18,
+   "quote": "Canlı aşıların, tofasitinib ile birlikte eş zamanlı olarak uygulanmaması önerilmektedir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Tofasitinib maruziyeti, potent CYP3A4 inhibitörleri (ketokonazol) ya da orta derecede CYP3A4 ve potent CYP2C19 (örn. flukonazol) inhibisyonuna sebep olan bir veya birkaç ilacın beraber kullanılması ile artar (bkz. bölüm 4.2)."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Tofasitinib maruziyeti, potent CYP3A4 inhibitörleri (ketokonazol) ya da orta derecede CYP3A4 ve potent CYP2C19 (örn. flukonazol) inhibisyonuna sebep olan bir veya birkaç ilacın beraber kullanılması ile artar (bkz. bölüm 4.2)."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Tofasitinib maruziyeti, potent CYP3A4 inhibitörleri (ketokonazol) ya da orta derecede CYP3A4 ve potent CYP2C19 (örn. flukonazol) inhibisyonuna sebep olan bir veya birkaç ilacın beraber kullanılması ile artar (bkz. bölüm 4.2)."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Tofasitinibin potent CYP indükleyicileri (örn. rifampisin) ile birlikte kullanılması klinik cevap alınamamasına veya klinik cevabın azalmasına sebep olabilir (bkz. şekil 1)."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Tofasitinibin potent CYP indükleyicileri (örn. rifampisin) ile birlikte kullanılması klinik cevap alınamamasına veya klinik cevabın azalmasına sebep olabilir (bkz. şekil 1)."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Tofasitinibin potent CYP3A4 indükleyicileri ile birlikte kullanılması önerilmemektedir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Tofasitinib maruziyeti, potent CYP3A4 inhibitörleri (ketokonazol) ya da orta derecede CYP3A4 ve potent CYP2C19 (örn. flukonazol) inhibisyonuna sebep olan bir veya birkaç ilacın beraber kullanılması ile artar (bkz. bölüm 4.2)."
+  }
+ }
+}

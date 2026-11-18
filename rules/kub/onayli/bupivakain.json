@@ -1,0 +1,121 @@
+{
+ "active_ingredient": "bupivakain",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "cerrahi ve obstetrik girişimlerde spinal (subaraknoid) anestezi",
+  "1,5-3 saat süren batın, ürolojik ve alt ekstremite cerrahi girişimleri"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "bupivakain hidroklorür",
+  "amid tipi lokal anestetikler"
+ ],
+ "interactions": [
+  {
+   "partner": "antikoagülan",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "sınıf III antiaritmik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "diğer lokal anestezikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "yapısal olarak lokal anesteziklere benzeyen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Sınıf IB antiaritmik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "İleri derecede karaciğer hastalığı, ileri derecede böbrek fonksiyon bozukluğu olan hastalarda özel dikkat gösterilmelidir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "İleri derecede karaciğer hastalığı, ileri derecede böbrek fonksiyon bozukluğu olan hastalarda özel dikkat gösterilmelidir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "BUVİCAİNE SPİNAL HEAVY, cerrahi ve obstetrik girişimlerde spinal (subaraknoid) anestezide endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "BUVİCAİNE SPİNAL HEAVY gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bupivakain hidroklorüre, amid tipi lokal anestetiklere veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bupivakain hidroklorüre, amid tipi lokal anestetiklere veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Spinal anestezi koagülasyon bozuklukları olan hastalara veya devam eden antikoagülan tedavisi gören hastalara uygulanmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Bupivakainin ve sınıf III antiaritmik ilaçların kullanımı kardiyak etkileri artırabileceğinden sınıf III antiaritmik ilaçlar (örn. amiodaron) ile tedavi edilen hastalar yakından izlenmeli ve EKG verileri dikkate alınmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Bupivakainin ve sınıf III antiaritmik ilaçların kullanımı kardiyak etkileri artırabileceğinden sınıf III antiaritmik ilaçlar (örn. amiodaron) ile tedavi edilen hastalar yakından izlenmeli ve EKG verileri dikkate alınmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bupivakainin diğer lokal anestezikler veya yapısal olarak lokal anesteziklere benzeyen ilaçlar (örn. Sınıf IB antiaritmik ilaçlar) ile toksik etkileri aditif olduğundan birlikte kullanılmaları durumunda dikkatli olunmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bupivakainin diğer lokal anestezikler veya yapısal olarak lokal anesteziklere benzeyen ilaçlar (örn. Sınıf IB antiaritmik ilaçlar) ile toksik etkileri aditif olduğundan birlikte kullanılmaları durumunda dikkatli olunmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bupivakainin diğer lokal anestezikler veya yapısal olarak lokal anesteziklere benzeyen ilaçlar (örn. Sınıf IB antiaritmik ilaçlar) ile toksik etkileri aditif olduğundan birlikte kullanılmaları durumunda dikkatli olunmalıdır."
+  }
+ }
+}

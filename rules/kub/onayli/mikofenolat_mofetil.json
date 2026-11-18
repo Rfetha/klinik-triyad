@@ -1,0 +1,287 @@
+{
+ "active_ingredient": "mikofenolat mofetil",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 25,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 3000,
+ "indication": [
+  "Allojen böbrek nakli alıcısı hastalarda, akut organ reddinin profilaksisi ve ilk veya refrakter organ reddi tedavisi",
+  "Allojen kalp nakli yapılan hastalarda, akut organ reddinin profilaksisi",
+  "Allojen karaciğer nakli yapılan hastalarda akut organ reddinin profilaksisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "mikofenolat mofetil",
+  "mikofenolik asit"
+ ],
+ "interactions": [
+  {
+   "partner": "azatioprin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "canlı zayıflatılmış aşı",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "Enterohepatik resirkülasyonuna etki eden tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siklosporin A",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Bağırsakta β-glukuronidaz üreten bakteriyi elimine eden antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "aminoglikozid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sefalosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "flurokinolon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "penisilin sınıfı antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "amoksisilin/klavulanik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Glukuronidasyonu etkileyen diğer tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "isavukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "telmisartan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "gansiklovir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "valgansiklovir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Sevelamer",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Diğer aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi kronik böbrek işlev yetmezliği olan böbrek transplantasyonu hastalarında (glomerüler filtrasyon hızı <25 mL/dak/1,73 m2) böbrek transplantasyonundan hemen sonraki dönemin dışında günde iki kere 1 g’dan fazla dozların uygulanmasından kaçınılmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi kronik böbrek işlev yetmezliği olan böbrek transplantasyonu hastalarında (glomerüler filtrasyon hızı <25 mL/dak/1,73 m2) böbrek transplantasyonundan hemen sonraki dönemin dışında günde iki kere 1 g’dan fazla dozların uygulanmasından kaçınılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Allojen böbrek nakli alıcısı hastalarda, akut organ reddinin profilaksisi ve ilk veya refrakter organ reddi tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 11,
+   "quote": "MOFECEPT, organ reddini önlemek için uygun bir alternatif tedavi olması durumunda gebelik sırasında kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "MOFECEPT; mikofenolat mofetil, mikofenolik asit veya bölüm 6.1’de listelenmiş olan yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalara uygulanmamalıdır."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "MOFECEPT; mikofenolat mofetil, mikofenolik asit veya bölüm 6.1’de listelenmiş olan yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalara uygulanmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "MOFECEPT’in azatioprinle aynı anda uygulanması önerilmez, çünkü bu tip birlikte uygulamalar üzerinde henüz çalışılmamıştır"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Hastalara, MOFECEPT tedavisi sırasında aşıların daha az etkili olacağı ve canlı zayıflatılmış aşı kullanımından kaçınılması gerektiği söylenmelidir"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Enterohepatik resirkülasyonuna etki eden tıbbi ürünler (ör: kolestiramin, siklosporin A, antibiyotikler) MOFECEPT’in etkililiğini azaltma potansiyellerinden dolayı, enterohepatik resirkülasyona etki eden tıbbi ürünler ile beraber kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Enterohepatik resirkülasyonuna etki eden tıbbi ürünler (ör: kolestiramin, siklosporin A, antibiyotikler) MOFECEPT’in etkililiğini azaltma potansiyellerinden dolayı, enterohepatik resirkülasyona etki eden tıbbi ürünler ile beraber kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Enterohepatik resirkülasyonuna etki eden tıbbi ürünler (ör: kolestiramin, siklosporin A, antibiyotikler) MOFECEPT’in etkililiğini azaltma potansiyellerinden dolayı, enterohepatik resirkülasyona etki eden tıbbi ürünler ile beraber kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Enterohepatik resirkülasyonuna etki eden tıbbi ürünler (ör: kolestiramin, siklosporin A, antibiyotikler) MOFECEPT’in etkililiğini azaltma potansiyellerinden dolayı, enterohepatik resirkülasyona etki eden tıbbi ürünler ile beraber kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bağırsakta β-glukuronidaz üreten bakteriyi elimine eden antibiyotikler (örn: aminoglikozid, sefalosporin, flurokinolon ve penisilin sınıfı antibiyotikler) MPAG/MPA enterohepatik dolaşımı etkileyebilir ve bu şekilde düşük sistemik MPA maruziyetine sebep olabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bağırsakta β-glukuronidaz üreten bakteriyi elimine eden antibiyotikler (örn: aminoglikozid, sefalosporin, flurokinolon ve penisilin sınıfı antibiyotikler) MPAG/MPA enterohepatik dolaşımı etkileyebilir ve bu şekilde düşük sistemik MPA maruziyetine sebep olabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bağırsakta β-glukuronidaz üreten bakteriyi elimine eden antibiyotikler (örn: aminoglikozid, sefalosporin, flurokinolon ve penisilin sınıfı antibiyotikler) MPAG/MPA enterohepatik dolaşımı etkileyebilir ve bu şekilde düşük sistemik MPA maruziyetine sebep olabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bağırsakta β-glukuronidaz üreten bakteriyi elimine eden antibiyotikler (örn: aminoglikozid, sefalosporin, flurokinolon ve penisilin sınıfı antibiyotikler) MPAG/MPA enterohepatik dolaşımı etkileyebilir ve bu şekilde düşük sistemik MPA maruziyetine sebep olabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bağırsakta β-glukuronidaz üreten bakteriyi elimine eden antibiyotikler (örn: aminoglikozid, sefalosporin, flurokinolon ve penisilin sınıfı antibiyotikler) MPAG/MPA enterohepatik dolaşımı etkileyebilir ve bu şekilde düşük sistemik MPA maruziyetine sebep olabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Oral siprofloksasin veya amoksisilin/klavulanik asit başlanmasından hemen sonraki günlerde böbrek nakli hastalarında doz öncesi MPA konsantrasyonlarında % 50 oranında azalma bildirilmiştir. Bu etkiler, antibiyotik kullanımına devam edilmesi ile azalma eğilimi göstermiş, antibiyotik kullanımının bırakılmasından sonra birkaç gün içinde kaybolmuştur. Doz öncesi seviyedeki değişiklikler genel MPA maruziyetindeki değişiklikleri tam olarak temsiletmeyebilir. Bu nedenle, greft disfonksiyonuna ait klinik kanıt olmaması durumunda MOFECEPT dozunda değişiklik yapılmasına gerek yoktur. Ancak kombinasyon tedavisi boyunca ve antibiyotik tedavisinin hemen sonrasında yakın klinik izleme yapılmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Oral siprofloksasin veya amoksisilin/klavulanik asit başlanmasından hemen sonraki günlerde böbrek nakli hastalarında doz öncesi MPA konsantrasyonlarında % 50 oranında azalma bildirilmiştir. Bu etkiler, antibiyotik kullanımına devam edilmesi ile azalma eğilimi göstermiş, antibiyotik kullanımının bırakılmasından sonra birkaç gün içinde kaybolmuştur. Doz öncesi seviyedeki değişiklikler genel MPA maruziyetindeki değişiklikleri tam olarak temsiletmeyebilir. Bu nedenle, greft disfonksiyonuna ait klinik kanıt olmaması durumunda MOFECEPT dozunda değişiklik yapılmasına gerek yoktur. Ancak kombinasyon tedavisi boyunca ve antibiyotik tedavisinin hemen sonrasında yakın klinik izleme yapılmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Glukuronidasyonu etkileyen diğer tıbbi ürünler (örn: isavukonazol, telmisartan) MPA’nın glukuronidasyonunu etkileyen ilaçların birlikte kullanımı, MPA maruziyetini değiştirebilir. Bu nedenle bu ilaçlarla birlikte MOFECEPT kullanıldığında dikkatli olunması önerilmelidir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Glukuronidasyonu etkileyen diğer tıbbi ürünler (örn: isavukonazol, telmisartan) MPA’nın glukuronidasyonunu etkileyen ilaçların birlikte kullanımı, MPA maruziyetini değiştirebilir. Bu nedenle bu ilaçlarla birlikte MOFECEPT kullanıldığında dikkatli olunması önerilmelidir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Glukuronidasyonu etkileyen diğer tıbbi ürünler (örn: isavukonazol, telmisartan) MPA’nın glukuronidasyonunu etkileyen ilaçların birlikte kullanımı, MPA maruziyetini değiştirebilir. Bu nedenle bu ilaçlarla birlikte MOFECEPT kullanıldığında dikkatli olunması önerilmelidir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "MMF ve gansiklovirin veya öncül ilaçlarının (örn. valgansiklovir) birlikte kullanıldığı böbrek yetmezliği olan hastalarda gansiklovir için doz önerileri gözlemlenmeli ve hastalar dikkatlice izlenmelidir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "MMF ve gansiklovirin veya öncül ilaçlarının (örn. valgansiklovir) birlikte kullanıldığı böbrek yetmezliği olan hastalarda gansiklovir için doz önerileri gözlemlenmeli ve hastalar dikkatlice izlenmelidir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Aynı zamanda siklosporin almayan hastalarda, MOFECEPT ve rifampisinin birlikte alımı ile MPA maruziyetinde (EAA0-12) %18 ila %70 arasında bir azalma gözlenmiştir. Bu nedenle ilaçlar birlikte kullanılırken, MPA maruziyet seviyelerinin izlenmesi ve klinik etkinlik sağlanması amacıyla MOFECEPT dozlarının ayarlanması önerilmektedir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Ancak MPA absorbsiyonu etkisini minimize etmek için, MOFECEPT’in sevelamer alımından 1 saat önce veya 3 saat sonra verilmesi tavsiye edilmektedir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "takrolimus alan karaciğer transplantasyonu hastalarına çoklu MOFECEPT dozları (günde iki defa 1,5g) uygulandığında, takrolimus EAA’sında yaklaşık % 20 artış olmuştur."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Diğer aşılara antikor yanıtı da azalmış olabilir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kalp transplantasyonlu hastalarda önerilen doz günde iki kez 1,5 g’dır (günlük doz 3 g)."
+  }
+ }
+}

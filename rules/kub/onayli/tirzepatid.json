@@ -1,0 +1,127 @@
+{
+ "active_ingredient": "tirzepatid",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Tip 2 diabetes mellitus",
+  "Vücut ağırlığı kontrolü"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "tirzepatid"
+ ],
+ "interactions": [
+  {
+   "partner": "insülin salınım artırıcı ajan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "sülfonilüre",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "insülin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "terapötik indeksi dar olan (varfarin, digoksin gibi) oral ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Hızlı etki başlangıcının önemli olduğu oral tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.5, s.4",
+ "conflicts": [
+  "§4.6 s.5 'Gebelikte ... tirzepatid kullanımı önerilmemektedir' (WARN) ile aynı paragrafta 'gebelik meydana gelirse, tirzepatid kesilmelidir' (CONTRAINDICATED, K156-11): en ağır hüküm CONTRAINDICATED esas alındı."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği ve SDBH olan hastalarda tirzepatid kullanımına ilişkin deneyim sınırlıdır. Bu hastaların tirzepatid ile tedavisinde dikkatli olunmalıdır"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği ve SDBH olan hastalarda tirzepatid kullanımına ilişkin deneyim sınırlıdır. Bu hastaların tirzepatid ile tedavisinde dikkatli olunmalıdır"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "MOUNJARO; yeterli düzeyde kontrol altında tutulamayan Tip 2 diabetes mellitusu olan erişkinlerin tedavisinde diyet ve egzersize ek olarak aşağıdaki şekilde endikedir:"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Gebelikte ve doğum kontrol yöntemi kullanmayan çocuk doğurma potansiyeli olan kadınlarda tirzepatid kullanımı önerilmemektedir. Bir hasta gebelik planlıyorsa veya gebelik meydana gelirse, tirzepatid kesilmelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Bir insülin salınım artırıcı ajanı (insülin sekretagoğu, örneğin bir sülfonilüre) veya insülin ile kombinasyon halinde tirzepatid kullanan hastalarda hipoglisemi riski artabilir. Hipoglisemi riski, insülin salınım artırıcı ajanı veya insülin dozunun düşürülmesiyle azaltılabilir"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Bir insülin salınım artırıcı ajanı (insülin sekretagoğu, örneğin bir sülfonilüre) veya insülin ile kombinasyon halinde tirzepatid kullanan hastalarda hipoglisemi riski artabilir. Hipoglisemi riski, insülin salınım artırıcı ajanı veya insülin dozunun düşürülmesiyle azaltılabilir"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Bir insülin salınım artırıcı ajanı (insülin sekretagoğu, örneğin bir sülfonilüre) veya insülin ile kombinasyon halinde tirzepatid kullanan hastalarda hipoglisemi riski artabilir. Hipoglisemi riski, insülin salınım artırıcı ajanı veya insülin dozunun düşürülmesiyle azaltılabilir"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Ancak terapötik indeksi dar olan (varfarin, digoksin gibi) oral ilaçları kullanan hastaların özellikle tirzepatid tedavisinin başlangıcında ve doz artışını takiben izlenmesi önerilmektedir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Ancak terapötik indeksi dar olan (varfarin, digoksin gibi) oral ilaçları kullanan hastaların özellikle tirzepatid tedavisinin başlangıcında ve doz artışını takiben izlenmesi önerilmektedir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Ancak terapötik indeksi dar olan (varfarin, digoksin gibi) oral ilaçları kullanan hastaların özellikle tirzepatid tedavisinin başlangıcında ve doz artışını takiben izlenmesi önerilmektedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Hızlı etki başlangıcının önemli olduğu oral tıbbi ürünler için gecikmiş etki riski de göz önünde bulundurulmalıdır."
+  }
+ }
+}

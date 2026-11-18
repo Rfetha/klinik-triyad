@@ -1,0 +1,88 @@
+{
+ "active_ingredient": "tigesiklin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Diyabetik ayak enfeksiyonları hariç, komplike cilt ve yumuşak doku enfeksiyonları (kCYDE)",
+  "Komplike karın içi enfeksiyonlar (kİAE)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "tigesiklin"
+ ],
+ "interactions": [
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kalsinörin inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "TYGACİL, yetişkinlerde ve sekiz yaşından büyük çocuklarda aşağıdaki enfeksiyonların tedavisinde endikedir (bkz. bölüm 4.4 ve 5.1): • Diyabetik ayak enfeksiyonları hariç, komplike cilt ve yumuşak doku enfeksiyonları (kCYDE) (bkz. bölüm 4.4); • Komplike karın içi enfeksiyonlar (kİAE)."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "TYGACİL gebelikte, klinik durum tigesiklin ile tedavi gerektirmedikçe kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ancak, tigesiklin hem protrombin zamanını (PT) hem de aktive parsiyel tromboplastin zamanını (aPTT) uzatabileceği için, tigesiklin antikoagülanlar ile birlikte uygulandığında ilgili koagülasyon testleri yakından izlenmelidir"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antibiyotiklerin oral kontraseptiflerle eş zamanlı kullanımı, oral kontraseptif etkililiğini azaltabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Takrolimus veya siklosporin gibi kalsinörin inhibitörleri ile tigesiklinin eş zamanlı kullanılması, kalsinörin inhibitörlerinin serum dip konsantrasyonlarında artışa yol açabilir. Bu nedenle, ilaç toksisitesini önlemek için tigesiklin ile tedavi sırasında kalsinörin inhibitörünün serum konsantrasyonları izlenmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Takrolimus veya siklosporin gibi kalsinörin inhibitörleri ile tigesiklinin eş zamanlı kullanılması, kalsinörin inhibitörlerinin serum dip konsantrasyonlarında artışa yol açabilir. Bu nedenle, ilaç toksisitesini önlemek için tigesiklin ile tedavi sırasında kalsinörin inhibitörünün serum konsantrasyonları izlenmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Takrolimus veya siklosporin gibi kalsinörin inhibitörleri ile tigesiklinin eş zamanlı kullanılması, kalsinörin inhibitörlerinin serum dip konsantrasyonlarında artışa yol açabilir. Bu nedenle, ilaç toksisitesini önlemek için tigesiklin ile tedavi sırasında kalsinörin inhibitörünün serum konsantrasyonları izlenmelidir."
+  }
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "active_ingredient": "sitarabin",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Akut myleoid lösemi",
+  "Akut lenfoblastik lösemi",
+  "Kronik myeloid lösemi",
+  "Orta derecede Non-Hodgkin lenfomalar ve yüksek maligniteli Non-Hodgkin lenfomalar",
+  "merkezi sinir sistemindeki lösemilerin tedavisi ve proflaksi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "sitarabin"
+ ],
+ "interactions": [
+  {
+   "partner": "brivudin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "sorivudin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "canlı aşı",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "Ölü ya da inaktif aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "L-asparaginaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kemik iliğine toksik etkisi olabilecek diğer tedavi metodları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sitostatikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "5-fluorositozin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Beta-asetildigoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "gentamisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "intratekal metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siklofosfamid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "daunorubisin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  }
+ ],
+ "source": "KÜB §4.3, s.3",
+ "conflicts": [
+  "§4.6 s.8 'CYTU gebelik döneminde kullanılmamalıdır' (koşulsuz, CONTRAINDICATED) ile aynı sayfada 'özellikle katı bir endikasyonla uygulanmalıdır' ve s.9 'yalnızca olası risk ve yararın dikkatlice değerlendirilmesi sonrasında kullanılabilir' (koşullu, WARN): en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Şiddetli karaciğer ve/veya böbrek fonksiyonunda azalma olanlarda, şiddetli enfeksiyon varlığında, gastro ve peptik ülserleri olanlarda ve yakın zamanda ameliyat geçirmiş hastalarda kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Şiddetli karaciğer ve/veya böbrek fonksiyonunda azalma olanlarda, şiddetli enfeksiyon varlığında, gastro ve peptik ülserleri olanlarda ve yakın zamanda ameliyat geçirmiş hastalarda kontrendikedir."
+  },
+  "bands[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Hafif hepatik ve renal yetmezliği olan hastalarda özel dikkat gereklidir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "CYTU yetişkinlerde ve çocuklarda monoterapi olarak veya diğer kemoterapötiklerle kombine halde aşağıdaki durumlarda kullanılır:"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "CYTU gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sitarabine veya Bölüm 6.1’de yer alan ilacın içeriğindeki yardımcı maddelere aşırı duyarlılığı olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYTU brivudin, sorivudin ve bunların analogları ile birlikte veya tedaviden 4 hafta sonra uygulanmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYTU brivudin, sorivudin ve bunların analogları ile birlikte veya tedaviden 4 hafta sonra uygulanmamalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Sitarabin tedavisi sırasında canlı aşı uygulanmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Ölü ya da inaktif aşılar uygulanabilir fakat bu aşılara verilen yanıt azalabilir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Eş zamanlı fenitoin ve CYTU kullanan hastalar düzenli olarak fenitoin kan düzeyinin yükselmemesi için kontrol edilmelidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Daha önce L-asparaginaz ile tedavi edilmiş hastalarda, sitarabin tedavisi akut pankratite yol açabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Mevcut eşzamanlı ilaç tedavileri düşünüldüğünde, kemik iliğine toksik etkisi olabilecek diğer tedavi metodları ile (özellikle diğer sitostatikler ve radyasyon tedavisi) miyelotoksik etkileşimler beklenmelidir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Mevcut eşzamanlı ilaç tedavileri düşünüldüğünde, kemik iliğine toksik etkisi olabilecek diğer tedavi metodları ile (özellikle diğer sitostatikler ve radyasyon tedavisi) miyelotoksik etkileşimler beklenmelidir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu nedenle 5-fluorositozin sitarabin ile birlikte uygulanmamalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu nedenle benzer kemoterapi kombinasyonu kullanan hastalarda plazma digoksin düzeyi izlenmelidir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Beta-asetildigoksin ve siklofosfamid, vinkristin, prednizon ile sitarabin veya prokarbazin içeren veya içermeyen kemoterapötik tedavi alan hastalarda kararlı hal digoksin düzeyinde ve renal glikozit eliminasyonunda geri dönüşlü azalma gözlenmiştir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Pneumoniae enfeksiyonu için gentamisin kullanan hastalarda gentamisine hızlı yanıt alınamaması antibakteriyel tedavinin yeniden değerlendirilmesini gerektirmiştir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İntravenöz sitarabinin intratekal metotreksat ile eşzamanlı kullanımı baş ağrısı, paralizi, koma ve inme benzeri ataklar gibi şiddetli nörolojik istenmeyen etkilere yol açmıştır."
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Kemik iliği transplantasyonu için hazırlık olarak siklofosfamid ile kombine halde deneysel yüksek doz sitarabin tedavileri ardından ölümle sonlanan kardiyomiyopati olguları bildirilmiştir."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Akut, non-lenfatik lösemi hastalarında yüksek doz sitarabin, daunorubisin ve asparajinaz tedavisi ile konsolidasyon sonrasında periferik motor ve duyusal nöropati ortaya çıkabilir."
+  }
+ }
+}

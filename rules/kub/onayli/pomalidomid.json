@@ -1,0 +1,143 @@
+{
+ "active_ingredient": "pomalidomid",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 4,
+ "indication": [
+  "bortezomib ve deksametazon ile kombinasyon halinde, daha önce lenalidomid de dahil olmak üzere en az bir tedavi rejimi alan, bu tedavilere dirençli veya nüks eden multipl miyelom",
+  "deksametazonla kombinasyon halinde, en az iki dizi tedavi sonrası nüks eden veya bu tedavilere dirençli multipl miyelom"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "pomalidomid"
+ ],
+ "interactions": [
+  {
+   "partner": "Güçlü CYP1A2 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "enoksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "kombine oral kontraseptif haplar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "eritropoietik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.11"
+  },
+  {
+   "partner": "tromboembolik olayların riskini artırabilecek olan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.11"
+  },
+  {
+   "partner": "kanama riskini artırdığı bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "baş dönmesi ve konfüzyona neden olabilecek diğer ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.12"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.13"
+  }
+ ],
+ "source": "KÜB §4.5, s.13",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Önerilen başlangıç dozu, tekrarlanan 21 günlük sikluslar halinde 1 ve 14. günler arası günde bir defa ağızdan alınan 4 mg POMAVİD’dir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 14,
+   "quote": "POMAVİD gebelik döneminde kontrendikedir"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "POMAVİD, bortezomib ve deksametazon ile kombinasyon halinde, daha önce lenalidomid de dahil olmak üzere en az bir tedavi rejimi alan, bu tedavilere dirençli veya nüks eden multipl miyelomlu erişkin hastaların tedavisinde endikedir. POMAVİD, deksametazonla kombinasyon halinde, aşağıda belirtilen koşulları taşıyan multipl miyelom tanılı yetişkin hastaların tedavisinde endikedir: 1. Otolog kök hücre nakline uygun olmayan hastalarda bortezomib ve lenalidomid dahil en az iki dizi tedavi sonrası nüks eden veya bu tedavilere dirençli hastalık varlığında endikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 7,
+   "quote": "Etkin maddeye veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılık"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Güçlü CYP1A2 inhibitörleri (örn., siprofloksasin, enoksasin ve fluvoksamin) pomalidomid ile eşzamanlı olarak uygulanırsa, pomalidomid dozu %50 azaltılmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Güçlü CYP1A2 inhibitörleri (örn., siprofloksasin, enoksasin ve fluvoksamin) pomalidomid ile eşzamanlı olarak uygulanırsa, pomalidomid dozu %50 azaltılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Güçlü CYP1A2 inhibitörleri (örn., siprofloksasin, enoksasin ve fluvoksamin) pomalidomid ile eşzamanlı olarak uygulanırsa, pomalidomid dozu %50 azaltılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Güçlü CYP1A2 inhibitörleri (örn., siprofloksasin, enoksasin ve fluvoksamin) pomalidomid ile eşzamanlı olarak uygulanırsa, pomalidomid dozu %50 azaltılmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "venöz tromboembolizm riskinin artması nedeniyle kombine oral kontraseptif haplar önerilmez"
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 11,
+   "quote": "Bu nedenle, eritropoietik ilaçların yanı sıra tromboembolik olayların riskini artırabilecek olan diğer ilaçlar dikkatle kullanılmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 11,
+   "quote": "Bu nedenle, eritropoietik ilaçların yanı sıra tromboembolik olayların riskini artırabilecek olan diğer ilaçlar dikkatle kullanılmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Hekimler burun kanamaları dahil kanama belirtileri açısından, özellikle de kanama riskini artırdığı bilinen ilaçların eşzamanlı kullanımı sırasında, hastaları gözlemelidir"
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 12,
+   "quote": "Hastalar, baş dönmesi veya konfüzyonun bir sorun oluşturabileceği durumlardan ve tıbbi tavsiye almaksızın baş dönmesi ve konfüzyona neden olabilecek diğer ürünleri almaktan kaçınmalıdırlar."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Deksametazonun, varfarin üzerine olan etkisi bilinmemektedir. Tedavi sırasında varfarin konsantrasyonunun yakından takip edilmesi tavsiye edilir."
+  }
+ }
+}

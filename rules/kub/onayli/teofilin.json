@@ -1,0 +1,717 @@
+{
+ "active_ingredient": "teofilin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "bronşiyal astım, kronik bronşit ve akciğer amfizemine bağlı bronkospazmın önlenmesi ve tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "teofilin"
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "interactions": [
+  {
+   "partner": "Efedrin",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "diüretik",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "steroid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "beta agonist",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "ksantin içeren diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kafein",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Barbitürat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "primidon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sülfinpirazon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "aminoglutetimid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "izoprenalin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "morisizin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "makrolid antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "jozamisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "spiramisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kinolon sınıfı antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "izonikotinik asit hidrazit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "tiyabendazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kalsiyum antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "meksiletin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "tiklopidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "allopürinol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "interferon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "rofekoksib",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "pentoksifilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "viloksazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "disülfiram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "zileuton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenilpropanolamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "karbimazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "nizatidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "oksipentifilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "BCG aşısı",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "İnfluenza aşısı",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ranitidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "asiklovir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "zafirlukast",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "enoksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "grepafloksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klinafloksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "pefloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "pipemidik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Lityum karbonat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "beta reseptör blokörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "adenozin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "benzodiazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "halotan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "lomustin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ketamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "florokinolonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "doksapram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "BRONKOLİN bronşiyal astım, kronik bronşit ve akciğer amfizemine bağlı bronkospazmın önlenmesinde ve tedavisinde kullanılır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Teofilinin gerekli olduğundan emin olunmadıkça hamilelerde kullanılmaması tavsiye edilir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Teofiline veya BRONKOLİN’in içindeki diğer maddelere karşı aşırı duyarlılık durumlarında"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Efedrin tedavisi alan çocuklarda"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Ksantinler; diüretik, steroid, beta agonist ilaç kullanımı ve hipoksi sonucunda oluşan hipokaleminin şiddetini artırabilirler."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Ksantinler; diüretik, steroid, beta agonist ilaç kullanımı ve hipoksi sonucunda oluşan hipokaleminin şiddetini artırabilirler."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Ksantinler; diüretik, steroid, beta agonist ilaç kullanımı ve hipoksi sonucunda oluşan hipokaleminin şiddetini artırabilirler."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "BRONKOLİN, ksantin içeren diğer ilaçlarla, beta sempatomimetiklerle, kafein ve benzer maddelerle sinerjik etki oluşturur."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "BRONKOLİN, ksantin içeren diğer ilaçlarla, beta sempatomimetiklerle, kafein ve benzer maddelerle sinerjik etki oluşturur."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Teofilinin vücutta hızlı metabolize edilmesi ve / veya düşük seviyede biyoyararlanımı ve / veya daha düşük seviyede bir etki göstermesi aşağıdaki durumlarda beklenir. - Sigara içenlerde ve alkol kullananlarda,"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Barbitürat (özellikle feno- ve pento barbitürat), karbamazepin, fenitoin, rifampisin, primidon, sülfinpirazon, ritonavir, kılıç otu (sarı kantaron), aminoglutetimid, izoprenalin,"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "morisizin gibi ilaçlarla birlikte kullanımda. Bu ilaçlardan herhangi biriyle birlikte kullanıldığında kandaki teofilin seviyesi ölçülmeli ve gerektiğinde doz artırımı yapılacak şekilde doz yeniden belirlenmelidir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Teofilinin fluvoksamin ile eş zamanlı kullanımından kaçınılmalıdır. Bunun mümkün olmadığı durumlarda teofilin dozu ikiye bölünmelidir ve teofilin seviyesi kontrol edilmelidir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Oral kontraseptifler, makrolid antibiyotikler, (örn. eritromisin, klaritromisin, jozamisin, spiramisin) kinolon sınıfı antibiyotikler (giraz inhibitörleri), izonikotinik asit hidrazit, tiyabendazol, kalsiyum antagonistleri (örn. verapamil, diltiazem), propranolol, propafenon, meksiletin, tiklopidin, simetidin, allopürinol, interferon, rofekoksib, pentoksifilin, fluvoksamin, viloksazin, disülfiram, zileuton, fenilpropanolamin, karbimazol, flukonazol, metotreksat, nizatidin, oksipentifilin, influenza ve BCG aşısı."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "İnfluenza aşısı ile teofilin potansiyalizasyonu hakkında çelişkili raporlar mevcuttur ve hekimler etkileşim meydana gelebileceğinin bilincinde olmalıdır."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı araştırma sonuçlarına göre, teofilinin tedavi sürecinde ranitidin, asiklovir veya zafirlukast ile birlikte kullanıldığında teofilin aşırı doz belirtileri gözlemlenmiştir. Eş zamanlı kullanımda bireysel olarak gerekli olan teofilin miktarı dikkatli biçimde belirlenmelidir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı araştırma sonuçlarına göre, teofilinin tedavi sürecinde ranitidin, asiklovir veya zafirlukast ile birlikte kullanıldığında teofilin aşırı doz belirtileri gözlemlenmiştir. Eş zamanlı kullanımda bireysel olarak gerekli olan teofilin miktarı dikkatli biçimde belirlenmelidir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bazı araştırma sonuçlarına göre, teofilinin tedavi sürecinde ranitidin, asiklovir veya zafirlukast ile birlikte kullanıldığında teofilin aşırı doz belirtileri gözlemlenmiştir. Eş zamanlı kullanımda bireysel olarak gerekli olan teofilin miktarı dikkatli biçimde belirlenmelidir."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Tavsiye edilen miktarlar; siprofloksasin ile paralel kullanımda en fazla % 60, enoksasin ile en fazla % 30, grepafloksasin veya klinafloksasin ile kullanımında ise % 50 oranlarında azaltılmalıdır."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Tavsiye edilen miktarlar; siprofloksasin ile paralel kullanımda en fazla % 60, enoksasin ile en fazla % 30, grepafloksasin veya klinafloksasin ile kullanımında ise % 50 oranlarında azaltılmalıdır."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Tavsiye edilen miktarlar; siprofloksasin ile paralel kullanımda en fazla % 60, enoksasin ile en fazla % 30, grepafloksasin veya klinafloksasin ile kullanımında ise % 50 oranlarında azaltılmalıdır."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Tavsiye edilen miktarlar; siprofloksasin ile paralel kullanımda en fazla % 60, enoksasin ile en fazla % 30, grepafloksasin veya klinafloksasin ile kullanımında ise % 50 oranlarında azaltılmalıdır."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer kinolonlar da (örn. pefloksasin, pipemidik asit) teofilin içeren ilaçların etkisini artırabilir;"
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer kinolonlar da (örn. pefloksasin, pipemidik asit) teofilin içeren ilaçların etkisini artırabilir;"
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Lityum karbonat, beta reseptör blokörleri, adenozin, benzodiazepin, halotan ve lomustin BRONKOLİN ile eş zamanlı kullanıldığında farmakolojik etkileşim görülebileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Lityum karbonat, beta reseptör blokörleri, adenozin, benzodiazepin, halotan ve lomustin BRONKOLİN ile eş zamanlı kullanıldığında farmakolojik etkileşim görülebileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Lityum karbonat, beta reseptör blokörleri, adenozin, benzodiazepin, halotan ve lomustin BRONKOLİN ile eş zamanlı kullanıldığında farmakolojik etkileşim görülebileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Lityum karbonat, beta reseptör blokörleri, adenozin, benzodiazepin, halotan ve lomustin BRONKOLİN ile eş zamanlı kullanıldığında farmakolojik etkileşim görülebileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Lityum karbonat, beta reseptör blokörleri, adenozin, benzodiazepin, halotan ve lomustin BRONKOLİN ile eş zamanlı kullanıldığında farmakolojik etkileşim görülebileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Lityum karbonat, beta reseptör blokörleri, adenozin, benzodiazepin, halotan ve lomustin BRONKOLİN ile eş zamanlı kullanıldığında farmakolojik etkileşim görülebileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Beta blokörlerle birlikte tedavi bronkodilatasyon antagonizmasına, ketaminle ve belirli florokinolonlarla birlikte tedavi konvülsiyon eşiğinin azalmasına, doksapram ile birlikte tedavi artmış Merkezi Sinir Sistemi (MSS) stimulasyonuna sebep olabilir."
+  },
+  "interactions[66]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Beta blokörlerle birlikte tedavi bronkodilatasyon antagonizmasına, ketaminle ve belirli florokinolonlarla birlikte tedavi konvülsiyon eşiğinin azalmasına, doksapram ile birlikte tedavi artmış Merkezi Sinir Sistemi (MSS) stimulasyonuna sebep olabilir."
+  },
+  "interactions[67]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Beta blokörlerle birlikte tedavi bronkodilatasyon antagonizmasına, ketaminle ve belirli florokinolonlarla birlikte tedavi konvülsiyon eşiğinin azalmasına, doksapram ile birlikte tedavi artmış Merkezi Sinir Sistemi (MSS) stimulasyonuna sebep olabilir."
+  }
+ }
+}

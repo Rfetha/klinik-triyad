@@ -1,0 +1,82 @@
+{
+ "active_ingredient": "alfa lipoik asit",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 600,
+ "indication": [
+  "Periferal (sensomotor) diabetik polinöropati semptomlarının tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "alfa-lipoik asit"
+ ],
+ "interactions": [
+  {
+   "partner": "Sisplatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "İnsülin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "oral antidiyabetikler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.5, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Periferik (sensomotor) diabetik polinöropati semptomu olan erişkin hastalarda günlük 50 ml`lik enjeksiyon çözeltisinin (600 mg/gün alfa-lipoik aside eşdeğer) intravenöz yoldan uygulanması önerilmektedir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Periferal (sensomotor) diabetik polinöropati semptomlarının tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "• Alfa-lipoik aside ve NEWOXA’nın içerdiği maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "NEWOXA ile birlikte kullanıldığında Sisplatin’in etkisi azalabilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "İnsülin ve/veya oral antidiabetik ajanların kan şekerini düşürücü etkileri artabilir. Dolayısıyla, özellikle alfa-lipoik asit ile tedavinin başlangıcında kan glukoz düzeyinin düzenli bir şekilde izlemesi gerekir. Bazı vakalarda, hipoglisemi semptomlarından kaçınmak için insülin ve/veya oral antidiyabetiklerin dozlarının azaltılması gerekli olabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "İnsülin ve/veya oral antidiabetik ajanların kan şekerini düşürücü etkileri artabilir. Dolayısıyla, özellikle alfa-lipoik asit ile tedavinin başlangıcında kan glukoz düzeyinin düzenli bir şekilde izlemesi gerekir. Bazı vakalarda, hipoglisemi semptomlarından kaçınmak için insülin ve/veya oral antidiyabetiklerin dozlarının azaltılması gerekli olabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bu nedenle, diyabetik nöropati şikayeti olan hastaların olabildiğince alkol almaktan kaçınmaları önerilir."
+  }
+ }
+}

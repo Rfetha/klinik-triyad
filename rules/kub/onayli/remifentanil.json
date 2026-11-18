@@ -1,0 +1,108 @@
+{
+ "active_ingredient": "remifentanil",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "genel anestezinin indüksiyonu ve/veya devamı sırasında analjezik ajan",
+  "Mekanik ventilasyonlu 18 yaş ve üzeri yoğun bakım hastalarında analjezi ve sedasyon"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "fentanil analogları"
+ ],
+ "interactions": [
+  {
+   "partner": "benzodiazepinler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "benzeri sedatif ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "SSS depresanı ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "inhalasyon ve i.v anestezikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "kardiyak depresan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "beta-blokörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "kalsiyum kanal blokör ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  }
+ ],
+ "source": "KÜB §4.5, s.14",
+ "conflicts": [],
+ "field_sources": {
+  "pregnancy": {
+   "section": "4.6",
+   "page": 15,
+   "quote": "REMANEST’in gebelikte kullanımı ancak olası faydaların fetüse olası risklerden daha fazla olduğuna karar verilen durumlarda uygundur."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "REMANEST genel anestezinin indüksiyonu ve/veya devamı sırasında yakın gözetim altında, analjezik ajan olarak kullanılır. Mekanik ventilasyonlu 18 yaş ve üzeri yoğun bakım hastalarında analjezi ve sedasyonu sağlamada endikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 12,
+   "quote": "REMANEST preparatın bileşiminde bulunan maddelerden herhangi birine ve diğer fentanil analoglarına aşırı duyarlı olduğu bilinen kişilerde kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Benzodiazepinler veya benzeri sedatif ilaçlar: Opioidlerin benzodiazepinlerle veya benzeri sedatif ilaçlarla birlikte kullanılması, aditif SSS deprese edici etkisi nedeniyle, sedasyon, solunum depresyonu, koma ve ölüm riskini artırır. Birlikte kullanımın dozu ve süresi sınırlı olmalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Benzodiazepinler veya benzeri sedatif ilaçlar: Opioidlerin benzodiazepinlerle veya benzeri sedatif ilaçlarla birlikte kullanılması, aditif SSS deprese edici etkisi nedeniyle, sedasyon, solunum depresyonu, koma ve ölüm riskini artırır. Birlikte kullanımın dozu ve süresi sınırlı olmalıdır"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Diğer opioidlerde olduğu gibi, remifentanil, inhalasyon ve i.v anesteziklerinin ve benzodiazepinlerin anestezi için gereken miktarlarını ve dozlarını azaltır (Bkz. Bölüm 4.2). Bir arada kullanılan SSS depresanı ilaçların dozu azaltılmazsa, hastalarda bu ilaçlarla ilgili yan etki insidansında artış görülebilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Diğer opioidlerde olduğu gibi, remifentanil, inhalasyon ve i.v anesteziklerinin ve benzodiazepinlerin anestezi için gereken miktarlarını ve dozlarını azaltır (Bkz. Bölüm 4.2). Bir arada kullanılan SSS depresanı ilaçların dozu azaltılmazsa, hastalarda bu ilaçlarla ilgili yan etki insidansında artış görülebilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Birlikte beta-blokörler ya da kalsiyum kanal blokör ajanlar gibi kardiyak depresan ilaçlar kullanan hastalarda REMANEST’in kardiyovasküler etkileri (hipotansiyon ve bradikardi) daha şiddetli olarak gözlenebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Birlikte beta-blokörler ya da kalsiyum kanal blokör ajanlar gibi kardiyak depresan ilaçlar kullanan hastalarda REMANEST’in kardiyovasküler etkileri (hipotansiyon ve bradikardi) daha şiddetli olarak gözlenebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Birlikte beta-blokörler ya da kalsiyum kanal blokör ajanlar gibi kardiyak depresan ilaçlar kullanan hastalarda REMANEST’in kardiyovasküler etkileri (hipotansiyon ve bradikardi) daha şiddetli olarak gözlenebilir."
+  }
+ }
+}

@@ -1,0 +1,729 @@
+{
+ "active_ingredient": "indapamid",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 1.5,
+ "indication": [
+  "esansiyel hipertansiyon"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": null,
+   "upper": 3.4,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "K",
+   "uln_multiple": false
+  }
+ ],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "indapamid",
+  "sülfonamidler"
+ ],
+ "interactions": [
+  {
+   "partner": "Lityum",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Torsades de Pointes'i indükleyen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Sınıf Ia antiaritmik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "hidrokinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "disopiramid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Sınıf III antiaritmik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sotalol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "dofetilid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ibutilid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "bretilyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Bazı antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Fenotiyazinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "klorpromazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "siyamemazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "levomepromazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tioridazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "trifluoperazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Benzamidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "amisülpirid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sülpirid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sültopirid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "tiaprid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Butirofenonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "droperidol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "pimozid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "bepridil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sisapirid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "difemanil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "eritromisin IV",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "halofantrin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "mizolastin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "pentamidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sparfloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "moksifloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "vinkamin IV",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "metadon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "astemizol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "terfenadin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "NSAİİ’ler (sistemik)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "selektif COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "yüksek doz asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ADE inhibitörü",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Hipokalemiye neden olan diğer bileşikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amfoterisin B (IV)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "gluko ve mineralakortikoidler (sistemik)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "tetrakosaktid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "stimülan laksatifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Baklofen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "dijitalis preparatları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Allopurinol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amilorid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "spironolakton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "triamteren",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "metformin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "İyot içeren kontrast madde",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "İmipramin benzeri antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "nöroleptikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Kalsiyum (tuzları)",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Ciddi böbrek yetmezliği olan hastalarda (kretinin klirensi 30ml/dk altında ise) tedavi kontrendikedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Tercihen sabah olmak üzere günde bir tablet."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "FLUBEST SR yetişkinlerde esansiyel hipertansiyon tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "FLUBEST SR gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Ciddi böbrek yetmezliği olan hastalarda (kretinin klirensi 30ml/dk altında ise) tedavi kontrendikedir."
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Hipokaleminin başlama riski (< 3,4 mmol/l) belli yüksek risk popülasyonunda önlenmelidir;"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye, diğer sülfonamidlere veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşıaşırı duyarlılık,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye, diğer sülfonamidlere veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşıaşırı duyarlılık,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Lityum: Tuzsuz diyette olduğu gibi, doz aşımı belirtileri göstererek kanda lityum konsantrasyonu artar (lityumun idrarla atılımı azalır). Buna rağmen, diüretik kullanımı tavsiye ediliyorsa, kanda lityum düzeyi ölçülmeli ve doz buna göre ayarlanmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Torsades de Pointes'i indükleyen ilaçlar aşağıdakiler gibidir fakat bunlarla sınırlı değildir:"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf Ia antiaritmik ajanlar (örn. kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf Ia antiaritmik ajanlar (örn. kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf Ia antiaritmik ajanlar (örn. kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf Ia antiaritmik ajanlar (örn. kinidin, hidrokinidin, disopiramid)"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf III antiaritmik ajanlar (örn. amiodaron, sotalol, dofetilid, ibutilid, bretilyum)"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf III antiaritmik ajanlar (örn. amiodaron, sotalol, dofetilid, ibutilid, bretilyum)"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf III antiaritmik ajanlar (örn. amiodaron, sotalol, dofetilid, ibutilid, bretilyum)"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf III antiaritmik ajanlar (örn. amiodaron, sotalol, dofetilid, ibutilid, bretilyum)"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf III antiaritmik ajanlar (örn. amiodaron, sotalol, dofetilid, ibutilid, bretilyum)"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Sınıf III antiaritmik ajanlar (örn. amiodaron, sotalol, dofetilid, ibutilid, bretilyum)"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "• Bazı antipsikotikler:"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Fenotiyazinler (örn. klorpromazin, siyamemazin, levomepromazin, tioridazin, trifluoperazin),"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Fenotiyazinler (örn. klorpromazin, siyamemazin, levomepromazin, tioridazin, trifluoperazin),"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Fenotiyazinler (örn. klorpromazin, siyamemazin, levomepromazin, tioridazin, trifluoperazin),"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Fenotiyazinler (örn. klorpromazin, siyamemazin, levomepromazin, tioridazin, trifluoperazin),"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Fenotiyazinler (örn. klorpromazin, siyamemazin, levomepromazin, tioridazin, trifluoperazin),"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Fenotiyazinler (örn. klorpromazin, siyamemazin, levomepromazin, tioridazin, trifluoperazin),"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Benzamidler (örn. amisülpirid, sülpirid, sültopirid, tiaprid),"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Benzamidler (örn. amisülpirid, sülpirid, sültopirid, tiaprid),"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Benzamidler (örn. amisülpirid, sülpirid, sültopirid, tiaprid),"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Benzamidler (örn. amisülpirid, sülpirid, sültopirid, tiaprid),"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Benzamidler (örn. amisülpirid, sülpirid, sültopirid, tiaprid),"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Butirofenonlar (örn. droperidol, haloperidol),"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Butirofenonlar (örn. droperidol, haloperidol),"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Butirofenonlar (örn. droperidol, haloperidol),"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "– Diğer antipsikotikler (örn. pimozid),"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer maddeler: örn. bepridil, sisapirid, difemanil, eritromisin IV, halofantrin, mizolastin, pentamidin, sparfloksasin, moksifloksasin, vinkamin IV,metadon, astemizol, terfenadin."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "NSAİİ’ler (sistemik), selektif COX-2 inhibitörleri ve yüksek doz asetilsalisilik asit (> 3 g/gün): İndapamidin antihipertansif etkisinin olası azalışı. Dehidrate olan hastalarda (azalmış glomerüler filtrasyon) akut renal yetmezlik riski görülür. Hasta hidrate edilir ve tedavinin başında renal fonksiyon kontrol edilir."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "NSAİİ’ler (sistemik), selektif COX-2 inhibitörleri ve yüksek doz asetilsalisilik asit (> 3 g/gün): İndapamidin antihipertansif etkisinin olası azalışı. Dehidrate olan hastalarda (azalmış glomerüler filtrasyon) akut renal yetmezlik riski görülür. Hasta hidrate edilir ve tedavinin başında renal fonksiyon kontrol edilir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "NSAİİ’ler (sistemik), selektif COX-2 inhibitörleri ve yüksek doz asetilsalisilik asit (> 3 g/gün): İndapamidin antihipertansif etkisinin olası azalışı. Dehidrate olan hastalarda (azalmış glomerüler filtrasyon) akut renal yetmezlik riski görülür. Hasta hidrate edilir ve tedavinin başında renal fonksiyon kontrol edilir."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Konjestif kalp yetmezliğinde, mümkünse potasyum tutucu özelliği olmayan diüretiğin dozunda azaltma yapılarak, çok düşük dozda ADE inhibitörü ile başlanmalıdır."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipokalemiye neden olan diğer bileşikler: amfoterisin B (IV), gluko ve mineralakortikoidler (sistemik), tetrakosaktid, stimülan laksatifler: Hipokalemi riski artar (aditif etki)."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipokalemiye neden olan diğer bileşikler: amfoterisin B (IV), gluko ve mineralakortikoidler (sistemik), tetrakosaktid, stimülan laksatifler: Hipokalemi riski artar (aditif etki)."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipokalemiye neden olan diğer bileşikler: amfoterisin B (IV), gluko ve mineralakortikoidler (sistemik), tetrakosaktid, stimülan laksatifler: Hipokalemi riski artar (aditif etki)."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipokalemiye neden olan diğer bileşikler: amfoterisin B (IV), gluko ve mineralakortikoidler (sistemik), tetrakosaktid, stimülan laksatifler: Hipokalemi riski artar (aditif etki)."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipokalemiye neden olan diğer bileşikler: amfoterisin B (IV), gluko ve mineralakortikoidler (sistemik), tetrakosaktid, stimülan laksatifler: Hipokalemi riski artar (aditif etki)."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Baklofen: Antihipertansif etkiyi arttırır. Hasta hidrate edilmelidir. Tedavi başlangıcında renal fonksiyon izlenmelidir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dijitalis preperatları: Hipokalemi ve/veya hipomagnezemi, dijitallerin toksik etkilerini göstermesine zemin hazırlar. Kanda potasyum, magnezyum ölçümü ve EKG gerekir. Gerekirse tedavi tekrar gözden geçirilir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Allopurinol: Allopurinolün indapamidle birlikte kullanımı allopurinole karşı hipersensitivite reaksiyonlarının insidansını artırabilir."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potasyum tutucu diüretikler (amilorid, spironolakton, triamteren) Bazı hastalarda bu tür rasyonel kombinasyonların kullanılması faydalı olsa da hipokalemi veya hiperkalemi (özellikle böbrek yetmezliği veya diyabeti olan hastalarda) hala oluşabilmektedir. Plazma potasyumu ve EKG izlenmeli, gerekirse tedavi tekrar gözden geçirilmelidir."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potasyum tutucu diüretikler (amilorid, spironolakton, triamteren) Bazı hastalarda bu tür rasyonel kombinasyonların kullanılması faydalı olsa da hipokalemi veya hiperkalemi (özellikle böbrek yetmezliği veya diyabeti olan hastalarda) hala oluşabilmektedir. Plazma potasyumu ve EKG izlenmeli, gerekirse tedavi tekrar gözden geçirilmelidir."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potasyum tutucu diüretikler (amilorid, spironolakton, triamteren) Bazı hastalarda bu tür rasyonel kombinasyonların kullanılması faydalı olsa da hipokalemi veya hiperkalemi (özellikle böbrek yetmezliği veya diyabeti olan hastalarda) hala oluşabilmektedir. Plazma potasyumu ve EKG izlenmeli, gerekirse tedavi tekrar gözden geçirilmelidir."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Potasyum tutucu diüretikler (amilorid, spironolakton, triamteren) Bazı hastalarda bu tür rasyonel kombinasyonların kullanılması faydalı olsa da hipokalemi veya hiperkalemi (özellikle böbrek yetmezliği veya diyabeti olan hastalarda) hala oluşabilmektedir. Plazma potasyumu ve EKG izlenmeli, gerekirse tedavi tekrar gözden geçirilmelidir."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Plazma kreatinin seviyesi erkeklerde 15 mg/l (135 µmol /l) ve kadınlarda 12 mg/l’i (110 µmol /l) geçtiği zaman metformin kullanılmamalıdır."
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "İyot içeren kontrast madde: Diüretiklerden dolayı oluşan dehidratasyonda, özellikle de yüksek dozda iyot içeren kontrast madde kullanıldığı zamanlarda akut renal yetmezlik riski artar. İyotlu bileşiğin tatbikinden önce rehidratasyon önerilir."
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "İmipramin benzeri antidepresanlar, nöroleptikler:"
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "İmipramin benzeri antidepresanlar, nöroleptikler:"
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kalsiyum (tuzları): Üriner kalsiyum eliminasyonundaki azalmadan dolayı hiperkalsemi riski."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Siklosporin, takrolimus: Su/sodyum eksikliği bulunmasa dahi, dolaşımdaki siklosporin düzeylerinde herhangi bir değişiklik olmadan plazma kreatinin düzeylerinde artma riski."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Siklosporin, takrolimus: Su/sodyum eksikliği bulunmasa dahi, dolaşımdaki siklosporin düzeylerinde herhangi bir değişiklik olmadan plazma kreatinin düzeylerinde artma riski."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Kortikosteroidler, tetrakosaktid (sistemik yoldan): Antihipertansif etkide azalma (kortikosteroidlere bağlı su/sodyum tutulumu)."
+  }
+ }
+}

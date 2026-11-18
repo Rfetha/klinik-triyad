@@ -1,0 +1,156 @@
+{
+ "active_ingredient": "meropenem",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 10,
+   "upper": 26,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 26,
+   "upper": 51,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Hastane kökenli ve ventilatörle ilişkili pnömoni dahil ağır pnömoni",
+  "Kistik fibrozisde bronko-pulmoner enfeksiyonlar",
+  "Komplike idrar yolu enfeksiyonları",
+  "Komplike intra-abdominal enfeksiyonlar",
+  "İntra-partum ve post-partum enfeksiyonlar",
+  "Komplike deri ve yumuşak doku enfeksiyonları",
+  "Akut bakteriyel menenjit"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "meropenem",
+  "karbapenem antibiyotik ilaç",
+  "beta-laktam antibiyotik ilaç",
+  "penisilinler",
+  "sefalosporinler"
+ ],
+ "interactions": [
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "valproik asit",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "valpromid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Kreatinin klirensi 51 ml/dakika’dan az olan erişkin ve ergen hastalarda doz aşağıda belirtildiği gibi ayarlanmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "<10 yarım birim doz 24 saatte bir"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "10-25 yarım birim doz 12 saatte bir"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "26-50 1 birim doz 12 saatte bir"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "• Hastane kökenli ve ventilatörle ilişkili pnömoni dahil ağır pnömoni • Kistik fibrozisde bronko-pulmoner enfeksiyonlar • Komplike idrar yolu enfeksiyonları • Komplike intra-abdominal enfeksiyonlar • İntra-partum ve post-partum enfeksiyonlar • Komplike deri ve yumuşak doku enfeksiyonları • Akut bakteriyel menenjit"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Önlem olarak hamile kadınlarda kullanımından kaçınılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin madde veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birisine karşı aşırı duyarlılık"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Diğer herhangi bir karbapenem antibiyotik ilaca karşı aşırı duyarlılık."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Diğer herhangi bir beta-laktam antibiyotik ilaca karşı (örn. penisilinler ya da sefalosporinler) ciddi aşırı duyarlılık (örn. anaflaktik reaksiyon, ciddi deri reaksiyonu)."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Diğer herhangi bir beta-laktam antibiyotik ilaca karşı (örn. penisilinler ya da sefalosporinler) ciddi aşırı duyarlılık (örn. anaflaktik reaksiyon, ciddi deri reaksiyonu)."
+  },
+  "hypersensitivity[4]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Diğer herhangi bir beta-laktam antibiyotik ilaca karşı (örn. penisilinler ya da sefalosporinler) ciddi aşırı duyarlılık (örn. anaflaktik reaksiyon, ciddi deri reaksiyonu)."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Probenesid ile birlikte meropenem verilirse dikkat edilmelidir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Hızlı başlangıç ve düşüşün artması nedeniyle karbapenem türevi ilaçlarla valproik asit/sodyum valproat/valpromidin birlikte uygulanmasının yönetilmesi mümkün değildir ve bundan dolayı birlikte kullanılmamalıdırlar"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Hızlı başlangıç ve düşüşün artması nedeniyle karbapenem türevi ilaçlarla valproik asit/sodyum valproat/valpromidin birlikte uygulanmasının yönetilmesi mümkün değildir ve bundan dolayı birlikte kullanılmamalıdırlar"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Oral antikoagülanlar Varfarin ile antibiyotiklerin eşzamanlı kullanımı antikoagülan etkilerini arttırabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Varfarin ile antibiyotiklerin eşzamanlı kullanımı antikoagülan etkilerini arttırabilir."
+  }
+ }
+}

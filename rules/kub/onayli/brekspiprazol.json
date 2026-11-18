@@ -1,0 +1,219 @@
+{
+ "active_ingredient": "brekspiprazol",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 60,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 3
+  }
+ ],
+ "normal_max_mg_per_day": 4,
+ "indication": [
+  "yetişkin hastalarda şizofreni tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "brekspiprazol"
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "interactions": [
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "güçlü CYP3A4 indükleyicileri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "güçlü CYP2D6 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kinidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "paroksetin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "hem CYP3A4 hem de CYP2D6 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "QT uzamasına veya elektrolit dengesizliğine neden olduğu bilinen tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kreatin fosfokinazını (CPK) arttırdığı bilinen tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "örtüşen advers reaksiyonlara sahip diğer MSS tıbbi ürünleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek yetmezliği: Orta ila şiddetli böbrek bozukluğu olan hastalar için önerilen maksimum doz şizofreni hastaları için günde bir kez 3 mg'a düşürülmelidir (bkz. Bölüm 5.2)."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek yetmezliği: Orta ila şiddetli böbrek bozukluğu olan hastalar için önerilen maksimum doz şizofreni hastaları için günde bir kez 3 mg'a düşürülmelidir (bkz. Bölüm 5.2)."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen günlük maksimum doz 4 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "REBEXİP, yetişkin hastalarda şizofreni tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "REBEXİP kullanımı hamilelikte önerilmez."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Brekspiprazole veya Bölüm 6.1’de listelenen yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP3A4 inhibitörleri (itrakonazol, ketokonazol, ritonavir ve klaritromisin) ile birlikte uygulandığında brekspiprazol dozunun yarıya kadar azaltılarak doz ayarlaması yapılması önerilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP3A4 inhibitörleri (itrakonazol, ketokonazol, ritonavir ve klaritromisin) ile birlikte uygulandığında brekspiprazol dozunun yarıya kadar azaltılarak doz ayarlaması yapılması önerilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP3A4 inhibitörleri (itrakonazol, ketokonazol, ritonavir ve klaritromisin) ile birlikte uygulandığında brekspiprazol dozunun yarıya kadar azaltılarak doz ayarlaması yapılması önerilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP3A4 inhibitörleri (itrakonazol, ketokonazol, ritonavir ve klaritromisin) ile birlikte uygulandığında brekspiprazol dozunun yarıya kadar azaltılarak doz ayarlaması yapılması önerilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP3A4 inhibitörleri (itrakonazol, ketokonazol, ritonavir ve klaritromisin) ile birlikte uygulandığında brekspiprazol dozunun yarıya kadar azaltılarak doz ayarlaması yapılması önerilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Brekspiprazol, güçlü CYP3A4 indükleyicileri (örn. Rifampisin) ile birlikte kullanılırsa, brekspiprazolün toplam günlük doz gereksinimi, önerilen günlük dozun yaklaşık üç katı kadar artar (bkz.Bölüm 4.2)."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Brekspiprazol, güçlü CYP3A4 indükleyicileri (örn. Rifampisin) ile birlikte kullanılırsa, brekspiprazolün toplam günlük doz gereksinimi, önerilen günlük dozun yaklaşık üç katı kadar artar (bkz.Bölüm 4.2)."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP2D6 inhibitörleri (kinidin, paroksetin ve fluoksetin) ile birlikte uygulandığında, brekspiprazolün dozun yarısına ayarlanması önerilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP2D6 inhibitörleri (kinidin, paroksetin ve fluoksetin) ile birlikte uygulandığında, brekspiprazolün dozun yarısına ayarlanması önerilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP2D6 inhibitörleri (kinidin, paroksetin ve fluoksetin) ile birlikte uygulandığında, brekspiprazolün dozun yarısına ayarlanması önerilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Etkileşim çalışmalarının sonuçlarına göre, güçlü CYP2D6 inhibitörleri (kinidin, paroksetin ve fluoksetin) ile birlikte uygulandığında, brekspiprazolün dozun yarısına ayarlanması önerilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Popülasyon farmakokinetik analizinden elde edilen tahminlere göre, hem CYP3A4 hem de CYP2D6 inhibitörleri alan CYP2D6 hızlı metabolizörleri veya güçlü CYP3A4 inhibitörleri alan CYP2D6 zayıf metabolizörleri, brekspiprazol konsantrasyonlarında yaklaşık 4 kat ila 5 kat artışa sebep olabilir ve bu hastalarda brekspiprazol dozunun dörtte birine ayarlanması önerilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Brekspiprazol, QT uzamasına veya elektrolit dengesizliğine neden olduğu bilinen tıbbi ürünlerle birlikte dikkatli kullanılmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Brekspiprazol, kreatin fosfokinazını (CPK) arttırdığı bilinen tıbbi ürünlerle birlikte uygulanırsa, brekspiprazolün indüklediği CPK artışı ile olası ilave etki göz önüne alınmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Brekspiprazolün primer Merkezi Sinir Sistemi (MSS) etkileri göz önüne alındığında, brekspiprazol alkol veya sedasyon gibi örtüşen advers reaksiyonlara sahip diğer MSS tıbbi ürünleri ile birlikte alındığında dikkatli olunmalıdır (bkz. Bölüm 4.8)."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Brekspiprazolün primer Merkezi Sinir Sistemi (MSS) etkileri göz önüne alındığında, brekspiprazol alkol veya sedasyon gibi örtüşen advers reaksiyonlara sahip diğer MSS tıbbi ürünleri ile birlikte alındığında dikkatli olunmalıdır (bkz. Bölüm 4.8)."
+  }
+ }
+}

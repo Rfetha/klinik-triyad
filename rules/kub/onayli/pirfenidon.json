@@ -1,0 +1,294 @@
+{
+ "active_ingredient": "pirfenidon",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 51,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 2400,
+ "indication": [
+  "hafif ila orta İdiyopatik Pulmoner Fibrozis (İPF)"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 3,
+   "upper": 5,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": 5,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  },
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "pirfenidon"
+ ],
+ "interactions": [
+  {
+   "partner": "Fluvoksamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "hem CYP1A2’nin hem de pirfenidon metabolizmasında yer alan bir veya daha fazla diğer CYP izoenziminin (örneğin; CYP2C9, 2C19 ve 2D6) inhibitörü olan diğer tedaviler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP1A2’nin güçlü ve seçici inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "enoksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP1A2’nin diğer orta dereceli inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kloramfenikol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "paroksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP1A2’nin güçlü indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Hem CYP1A2’nin hem de pirfenidon metabolizmasında yer alan diğer CYP izoenzimlerinin güçlü indükleyicisi olarak etki gösteren tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fotosensitiviteye yol açtığı bilinen diğer tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "PARVENOS® orta dereceli böbrek yetmezliği olan (KrKl 30-50 mL/dak) hastalarda dikkatli kullanılmalıdır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "2400 mg/gün üzerindeki dozlar hiçbir hasta için önerilmemektedir"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Önlem olarak, gebelik sırasında PARVENOS® kullanımından kaçınılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "PARVENOS®, erişkinlerde hafif ila orta İdiyopatik Pulmoner Fibrozis (İPF) tedavisinde endikedir."
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği (KrKl<30 mL/dak) veya diyaliz gerektiren terminal dönem böbrek hastalığı olanlarda"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "PARVENOS® orta dereceli böbrek yetmezliği olan (KrKl 30-50 mL/dak) hastalarda dikkatli kullanılmalıdır."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif böbrek yetmezliği olan hastalarda doz ayarlaması gerekmemektedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin maddeye ya da Bölüm 6.1’de yer alan yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı bulunan kişilerde"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Eş zamanlı fluvoksamin kullanan hastalarda PARVENOS® kontrendikedir (bkz. Bölüm 4.3)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "PARVENOS® tedavisi sırasında hem CYP1A2’nin hem de pirfenidon metabolizmasında yer alan bir veya daha fazla diğer CYP izoenziminin (örneğin; CYP2C9, 2C19 ve 2D6) inhibitörü olan diğer tedavilerden kaçınılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "In vitro ve in vivo ekstrapolasyonlar, CYP1A2’nin güçlü ve seçici inhibitörlerinin (örneğin; enoksasin) pirfenidona maruziyeti yaklaşık 2 ila 4 kat arttırma potansiyeline sahip olduğunu göstermektedir. Eğer PARVENOS®’un güçlü ve seçici bir CYP1A2 inhibitörü ile eşzamanlı kullanımı zorunluysa günlük pirfenidon dozu 800 mg’ye (günde dört kez 200 mg bir tablet) düşürülmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "In vitro ve in vivo ekstrapolasyonlar, CYP1A2’nin güçlü ve seçici inhibitörlerinin (örneğin; enoksasin) pirfenidona maruziyeti yaklaşık 2 ila 4 kat arttırma potansiyeline sahip olduğunu göstermektedir. Eğer PARVENOS®’un güçlü ve seçici bir CYP1A2 inhibitörü ile eşzamanlı kullanımı zorunluysa günlük pirfenidon dozu 800 mg’ye (günde dört kez 200 mg bir tablet) düşürülmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Günde iki kez 750 mg dozda siprofloksasin kullanımı zorunluysa, günlük pirfenidon dozu günde 1600 mg’ye (günde dört kez 400 mg bir tablet veya 200 mg iki tablet) düşürülmelidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP1A2’nin diğer orta dereceli inhibitörleri ile (örneğin; amiodaron, propafenon) tedavi edilen hastalarda PARVENOS® dikkatli şekilde kullanılmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP1A2’nin diğer orta dereceli inhibitörleri ile (örneğin; amiodaron, propafenon) tedavi edilen hastalarda PARVENOS® dikkatli şekilde kullanılmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP1A2’nin diğer orta dereceli inhibitörleri ile (örneğin; amiodaron, propafenon) tedavi edilen hastalarda PARVENOS® dikkatli şekilde kullanılmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP1A2 inhibitörlerinin CYP2C9 (örn. amiodaron, flukonazol), 2C19 (örn. kloramfenikol) ve 2D6 (örn. fluoksetin, paroksetin) gibi pirfenidon metabolizmasında yer alan bir veya daha fazla diğer CYP izoenzimlerin güçlü inhibitörleriyle eş zamanlı kullanılması durumunda özellikle dikkatli olunmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP1A2 inhibitörlerinin CYP2C9 (örn. amiodaron, flukonazol), 2C19 (örn. kloramfenikol) ve 2D6 (örn. fluoksetin, paroksetin) gibi pirfenidon metabolizmasında yer alan bir veya daha fazla diğer CYP izoenzimlerin güçlü inhibitörleriyle eş zamanlı kullanılması durumunda özellikle dikkatli olunmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP1A2 inhibitörlerinin CYP2C9 (örn. amiodaron, flukonazol), 2C19 (örn. kloramfenikol) ve 2D6 (örn. fluoksetin, paroksetin) gibi pirfenidon metabolizmasında yer alan bir veya daha fazla diğer CYP izoenzimlerin güçlü inhibitörleriyle eş zamanlı kullanılması durumunda özellikle dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "CYP1A2 inhibitörlerinin CYP2C9 (örn. amiodaron, flukonazol), 2C19 (örn. kloramfenikol) ve 2D6 (örn. fluoksetin, paroksetin) gibi pirfenidon metabolizmasında yer alan bir veya daha fazla diğer CYP izoenzimlerin güçlü inhibitörleriyle eş zamanlı kullanılması durumunda özellikle dikkatli olunmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "PARVENOS® tedavisi sırasında CYP1A2’nin güçlü indükleyicilerinin birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Hem CYP1A2’nin hem de pirfenidon metabolizmasında yer alan diğer CYP izoenzimlerinin güçlü indükleyicisi olarak etki gösteren tıbbi ürünlerin (örneğin; rifampisin) eş zamanlı kullanımı pirfenidonun plazma seviyelerinde anlamlı bir azalma ile sonuçlanabilir. Bu tıbbi ürünlerden mümkün olduğunca kaçınılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Hem CYP1A2’nin hem de pirfenidon metabolizmasında yer alan diğer CYP izoenzimlerinin güçlü indükleyicisi olarak etki gösteren tıbbi ürünlerin (örneğin; rifampisin) eş zamanlı kullanımı pirfenidonun plazma seviyelerinde anlamlı bir azalma ile sonuçlanabilir. Bu tıbbi ürünlerden mümkün olduğunca kaçınılmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Hastalar her gün güneş kremi kullanmaları, güneşten koruyan kıyafetler giymeleri ve fotosensitiviteye yol açtığı bilinen diğer tıbbi ürünlerden kaçınmaları gerektiği konusunda bilgilendirilmelidir."
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Eğer hastada PARVENOS® tedavisine başladıktan sonra ilaca bağlı karaciğer hasarının semptom ve işaretleri ve bilirubin seviyesinde artış olmadan normalin üst sınırının 3 katından fazla ila 5 katından az aminotransferaz yüksekliği oluşursa, diğer nedenler dışlanmalı ve hasta yakından takip edilmelidir. Karaciğer toksisitesi ile ilişkili diğer ilaçların kesilmesi düşünülmelidir. Eğer klinik olarak uygunsa, PARVENOS® dozu azaltılmalı veya kesilmelidir."
+  },
+  "lab[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Eğer hastada normalin üst sınırının 5 katı ve 5 katından fazla aminotransferaz yüksekliği görülürse PARVENOS® tedavisi kalıcı olarak sonlandırılmalı ve tekrar başlatılmamalıdır."
+  },
+  "lab[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Eğer hastada PARVENOS® tedavisine başladıktan sonra ilaca bağlı karaciğer hasarının semptom ve işaretleri ve bilirubin seviyesinde artış olmadan normalin üst sınırının 3 katından fazla ila 5 katından az aminotransferaz yüksekliği oluşursa, diğer nedenler dışlanmalı ve hasta yakından takip edilmelidir. Karaciğer toksisitesi ile ilişkili diğer ilaçların kesilmesi düşünülmelidir. Eğer klinik olarak uygunsa, PARVENOS® dozu azaltılmalı veya kesilmelidir."
+  },
+  "lab[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Eğer hastada normalin üst sınırının 5 katı ve 5 katından fazla aminotransferaz yüksekliği görülürse PARVENOS® tedavisi kalıcı olarak sonlandırılmalı ve tekrar başlatılmamalıdır."
+  }
+ }
+}

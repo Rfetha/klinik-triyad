@@ -1,0 +1,408 @@
+{
+ "active_ingredient": "lornoksikam",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 16,
+ "indication": [
+  "osteoartrit",
+  "romatoid artrit",
+  "ankilozan spondilit",
+  "akut gut artriti",
+  "akut kas iskelet sistemi ağrıları",
+  "postoperatif ağrı",
+  "dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "lornoksikam",
+  "aspirin",
+  "NSAİİ’ler"
+ ],
+ "interactions": [
+  {
+   "partner": "NSAİ ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "selektif siklooksijenaz-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "Tiyazid grubu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "loop diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Ülser gelişimi veya kanama riskini arttırabilecek tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "oral kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "selektif serotonin-geri alınım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "antitrombosit ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "Simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Fenprokumon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "ADE inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Adrenerjik beta blokörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Anjiyotensin II reseptör blokörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Kinolon antibiyotikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "levofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "ofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Sulfonilüreler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Glibenklamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "bilinen CYP2C9 izoenzim indükleyicileri ve inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Pemetreksed",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda lornoksikam kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda lornoksikam kontrendikedir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Hafif ila orta şiddette böbrek yetmezliği olan hastalarda XEFO RAPİD’in doz sıklığının azaltılması önerilmektedir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Tedavinin ilk gününden sonra önerilen maksimum doz günde 16 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulgularının tedavisi ile akut gut artriti, akut kas iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 11,
+   "quote": "Lornoksikam gebeliğin üçüncü trimesterinde kontrendikedir"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Lornoksikama veya bu tıbbi ürünün içeriğindeki bileşenlerinden herhangi birine karşı aşırı duyarlılık durumunda"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Aspirin veya diğer NSAİİ’lerin alımı sonucunda astım, ürtiker veya alerjik tipte reaksiyon görülen hastalara kullanılmamalıdır."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Aspirin veya diğer NSAİİ’lerin alımı sonucunda astım, ürtiker veya alerjik tipte reaksiyon görülen hastalara kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Lornoksikamın selektif siklooksijenaz-2 inhibitörleri gibi NSAİ ilaçlarla birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Lornoksikamın selektif siklooksijenaz-2 inhibitörleri gibi NSAİ ilaçlarla birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "NSAİİ’lerin aspirinle eş zamanlı olarak kullanımı ciddi Gİ olay görülme riskini arttırmaktadır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Tiyazid grubu diüretikler ya da loop diüretikler ile tedavi edilen hastaların NSAİİ’leri kullanırken diüretik tedaviye yanıtları azalabilir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Tiyazid grubu diüretikler ya da loop diüretikler ile tedavi edilen hastaların NSAİİ’leri kullanırken diüretik tedaviye yanıtları azalabilir."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ülser gelişimi veya kanama riskini arttırabilecek tıbbi ürünleri, örneğin: oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin-geri alınım inhibitörleri ya da asetilsalisilik asit gibi antitrombosit ajanları birlikte kullanan hastalarda dikkatli olunması tavsiye edilir"
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ülser gelişimi veya kanama riskini arttırabilecek tıbbi ürünleri, örneğin: oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin-geri alınım inhibitörleri ya da asetilsalisilik asit gibi antitrombosit ajanları birlikte kullanan hastalarda dikkatli olunması tavsiye edilir"
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ülser gelişimi veya kanama riskini arttırabilecek tıbbi ürünleri, örneğin: oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin-geri alınım inhibitörleri ya da asetilsalisilik asit gibi antitrombosit ajanları birlikte kullanan hastalarda dikkatli olunması tavsiye edilir"
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ülser gelişimi veya kanama riskini arttırabilecek tıbbi ürünleri, örneğin: oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin-geri alınım inhibitörleri ya da asetilsalisilik asit gibi antitrombosit ajanları birlikte kullanan hastalarda dikkatli olunması tavsiye edilir"
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ülser gelişimi veya kanama riskini arttırabilecek tıbbi ürünleri, örneğin: oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin-geri alınım inhibitörleri ya da asetilsalisilik asit gibi antitrombosit ajanları birlikte kullanan hastalarda dikkatli olunması tavsiye edilir"
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Ülser gelişimi veya kanama riskini arttırabilecek tıbbi ürünleri, örneğin: oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin-geri alınım inhibitörleri ya da asetilsalisilik asit gibi antitrombosit ajanları birlikte kullanan hastalarda dikkatli olunması tavsiye edilir"
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "NSAİ ilaçlar ve takrolimus ile eşzamanlı tedavi, böbrekte prostasiklin sentezinde azalmadan dolayı nefrotoksisite riskini arttırabilir. Bu nedenle, kombinasyon tedavisi almakta olan hastalarda böbrek fonksiyonu yakından izlenmelidir."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Spinal veya epidural anestezi uygulamasında heparin ve NSAİ ilaç ile birlikte kullanımı spinal/epidural hematom riskini artırır"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Simetidin: Lornoksikamın plazma konsantrasyonlarını ve dolayısıyla advers etki riskini artırır"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Fenprokumon tedavisinin etkisinde azalma görülür."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "ADE inhibitörleri: ADE inhibitörünün antihipertansif etkisi azalabilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Diüretikler: Loop diüretikleri ve tiazid diüretikleri ve potasyum tutucu diüretiklerin diüretik ve antihipertansif etkisinde azalma (hiperkalemi ve nefrotoksisite) görülür."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Diüretikler: Loop diüretikleri ve tiazid diüretikleri ve potasyum tutucu diüretiklerin diüretik ve antihipertansif etkisinde azalma (hiperkalemi ve nefrotoksisite) görülür."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Adrenerjik beta blokörleri: Antihipertansif etkinlikte azalma görülür."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Anjiyotensin II reseptör blokörleri: Antihipertansif etkinlikte azalma görülür."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Digoksinin renal klerensinde azalma, dolayısıyla digoksin toksisitesinde artış görülür."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Kortikosteroidler: Gastrointestinal ülser gelişimi ve kanama riskinde artış görülür"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Kinolon antibiyotikleri (örn: levofloksasin, ofloksasin): Nöbet riskinde artış görülür."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Kinolon antibiyotikleri (örn: levofloksasin, ofloksasin): Nöbet riskinde artış görülür."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Kinolon antibiyotikleri (örn: levofloksasin, ofloksasin): Nöbet riskinde artış görülür."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Metotreksatın serum konsantrasyonunda artış görülür. Toksisitede artışla sonuçlanabilir. Birlikte tedavinin kullanılması gerektiğinde, dikkatli izleme yapılmalıdır."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİ ilaçlar lityumun renal klerensini inhibe eder, dolayısıyla lityumun serum konsantrasyonu toksisite sınırlarının üzerine çıkabilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Siklosporinin serum konsantrasyonunda artış görülür. Renal prostaglandin aracılı etkiler yoluyla siklosporinin nefrotoksisitesi artabilir. Kombinasyon tedavisi sırasında böbrek fonksiyonu izlenmelidir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Sulfonilüreler: (Glibenklamid gibi) Hipoglisemi riskinde artış görülür."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Sulfonilüreler: (Glibenklamid gibi) Hipoglisemi riskinde artış görülür."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "bilinen CYP2C9 izoenzim indükleyicileri ve inhibitörleri ile etkileşim göstermektedir"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİ ilaçlar renal ve gastrointestinal toksisitede artış ve miyelosupresyon ile sonuçlanabilecek pemetreksed renal klerensini azaltabilir."
+  }
+ }
+}
