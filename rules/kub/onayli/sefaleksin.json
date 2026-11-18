@@ -1,0 +1,92 @@
+{
+ "active_ingredient": "sefaleksin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 4000,
+ "indication": [
+  "Solunum yolu enfeksiyonları",
+  "Otitis media",
+  "Cilt ve yumuşak doku enfeksiyonları",
+  "Kemik ve eklem enfeksiyonları",
+  "Ürogenital sistem enfeksiyonları (prostatit dahil)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefaleksin",
+  "sefalosporin grubu antibiyotikler"
+ ],
+ "interactions": [
+  {
+   "partner": "Metformin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Aminoglikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Kombine doğum kontrol hapları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.5, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Sefaleksin ve metformin’in birlikte uygulanması durumunda metformin dozu ayarlanmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Tüm beta laktam antibiyotiklerde olduğu gibi, probenesid eşzamanlı uygulandığında sefaleksinin renal tübüler sekresyonunu azaltıp, plazma konsantrasyonlarını artırabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aminoglikozidler ile birlikte kullanımında nefrotoksistede artış görülebilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Kombine doğum kontrol haplarının etkinliğini azaltabilir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Yetişkin dozu günde 1-4 g arasında değişir; günlük toplam doz bölünerek uygulanır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Sefaleksin, duyarlı mikroorganizmalarla gelişmiş aşağıda sıralanan enfeksiyonların tedavisinde endikedir: - Solunum yolu enfeksiyonları, (Streptococcus pneumoniae ve Streptococcus pyogenes kökenli enfeksiyonlar) [Nazofarenksten S.pyogenes eradikasyonunda etkilidir. Ancak romatizmal ateşin proflaksisi konusunda yeterli veri bulunmamaktadır] - Otitis media, (özellikle Streptococcus pneumoniae, Haemophilus influenzae, Staphylococcus aureus, Streptococcus pyogenes, ve Moraxella catarrhalis kökenli enfeksiyonlar) - Cilt ve yumuşak doku enfeksiyonları, (Staphylococcus aureus ve/veya Streptococcus pyogenes kökenli enfeksiyonlar) - Kemik ve eklem enfeksiyonları, (Staphylococcus aureus ve/veya Proteus mirabilis kökenli enfeksiyonlar) - Ürogenital sistem enfeksiyonları (prostatit dahil) (Escherichia coli, Proteus mirabilis, ve Klebsiella pneumonia kökenli enfeksiyonlar)"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "MAKSİPOR, insanlar üzerinde yapılmış yeterli çalışma olmadığından gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "MAKSİPOR, sefaleksine ve içeriğindeki yardımcı maddelerden herhangi birine veya sefalosporin grubu antibiyotiklere aşırı duyarlı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "MAKSİPOR, sefaleksine ve içeriğindeki yardımcı maddelerden herhangi birine veya sefalosporin grubu antibiyotiklere aşırı duyarlı olduğu bilinen hastalarda kontrendikedir."
+  }
+ }
+}

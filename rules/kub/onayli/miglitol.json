@@ -1,0 +1,134 @@
+{
+ "active_ingredient": "miglitol",
+ "kub_date": null,
+ "measure": "SCr",
+ "bands": [
+  {
+   "lower": 2,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "tip 2 diabetes mellitus"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "miglitol"
+ ],
+ "interactions": [
+  {
+   "partner": "sülfonilüreler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "ranitidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sindirim enzimi preparatları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amilaz",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "pankreatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "intestinal adsorbanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kömür",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi böbrek fonksiyon bozukluğu (serum kreatinin>2 mg/dL) olan diyabetik hastalarda uzun süreli klinik araştırmalar yürütülmemiştir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi böbrek fonksiyon bozukluğu (serum kreatinin>2 mg/dL) olan diyabetik hastalarda uzun süreli klinik araştırmalar yürütülmemiştir. Bu yüzden bu tür hastalarda DİABİG® kullanımı önerilmez."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "DİABİG® tip 2 diabetes mellituslu yetişkinlerde glisemik kontrolün artırılabilmesi için diyet ve egzersize ilave olarak endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "DİABİG® gebelik sırasında gerçekten gerekli ise kullanılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Miglitole veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda,"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Çünkü miglitol’ün sülfonilüreler ile beraber kullanımı kan şekerini düşürmekte ve sülfonilürelerin hipoglisemik potansiyelini artırmaktadır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer sağlıklı gönüllü çalışmalarında miglitol, ranitidin ve propranolol biyoyararlanımlarını sırası ile %60 ve %40 düşürdüğü görülmüştür."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer sağlıklı gönüllü çalışmalarında miglitol, ranitidin ve propranolol biyoyararlanımlarını sırası ile %60 ve %40 düşürdüğü görülmüştür."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Karbonhidrat parçalayıcı enzim (amilaz, pankreatin) içeren sindirim enzimi preparatları ve"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Karbonhidrat parçalayıcı enzim (amilaz, pankreatin) içeren sindirim enzimi preparatları ve"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Karbonhidrat parçalayıcı enzim (amilaz, pankreatin) içeren sindirim enzimi preparatları ve"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "intestinal adsorbanlar (kömür) miglitolün etkisini düşürür. Bu ilaçlar ile birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "intestinal adsorbanlar (kömür) miglitolün etkisini düşürür. Bu ilaçlar ile birlikte kullanımından kaçınılmalıdır."
+  }
+ }
+}

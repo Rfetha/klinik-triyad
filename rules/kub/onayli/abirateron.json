@@ -1,0 +1,479 @@
+{
+ "active_ingredient": "abirateron",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 1000,
+ "indication": [
+  "yeni teşhis edilmiş metastatik hormona duyarlı prostat kanseri (mHDPK)",
+  "metastatik kastrasyon dirençli prostat kanseri (mKDPK)",
+  "yüksek hacimli hastalığı olan metastatik hormona duyarlı prostat kanseri (mHDPK)",
+  "cerrahi uygun olmayan non-metastatik yüksek riskli prostat kanseri"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 20,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 20,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "abirateron asetat"
+ ],
+ "interactions": [
+  {
+   "partner": "Ra-223",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "glukokortikoid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "Miyopati/rabdomiyoliz ile ilişkili olduğu bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "güçlü CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifabutin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifapentin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "dekstrometorfan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "CYP2D6 tarafından aktive veya metabolize edilen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "CYP2D6 tarafından metabolize edilen dar terapötik indekse sahip ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "metoprolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "desipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "venlafaksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "risperidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "flekanid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kodein",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "oksikodon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "CYP2C8 substratı olan dar terapötik aralıklı ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "pioglitazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "repaglinid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "QT aralığını uzattığı bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "antiaritmatik ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "disopiramid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sotalol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "dofetilid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "ibutilid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "metadon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "moksifloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "spironolakton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ancak prostat kanserli ağır böbrek yetmezliği olan hastalarda klinik deneyim bulunmamaktadır. Bu tür hastalarda dikkatli olunması tavsiye edilmektedir"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ancak prostat kanserli ağır böbrek yetmezliği olan hastalarda klinik deneyim bulunmamaktadır. Bu tür hastalarda dikkatli olunması tavsiye edilmektedir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "ARVİLA® günde tek seferde 1.000 mg (dört adet 250 mg tablet) olarak yutulmalı"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ARVİLA®, prednizon veya prednizolon ile birlikte aşağıdaki durumların tedavisinde endikedir: - Yetişkin erkeklerde androjen baskılama tedavisi (ADT) ile birlikte yeni teşhis edilmiş metastatik hormona duyarlı prostat kanserinin (mHDPK) tedavisinde progresyona ya da kabul edilemeyecek yan etki oluşana kadar endikedir. - Kemoterapinin henüz klinik olarak endike olmadığı androjen baskılama tedavisinin başarısızlığından sonra asemptomatik veya hafif semptomatik olan viseral metastazı olmayan yetişkin erkeklerde metastatik kastrasyon dirençli prostat kanserinin (mKDPK) tedavisinde progresyona ya da kabul edilemeyecek yan etki oluşana kadar endikedir. - Dosetaksel bazlı bir kemoterapi tedavisinde veya sonrasında hastalığı ilerleyen yetişkin erkeklerde mKDPK tedavisinde endikedir. - Dosetaksel ve androjen baskılama tedavisi (ADT) ile kombinasyon halinde yüksek hacimli (viseral metastaz ya da en az 1 kemik metastazının vertebra ve pelvis dışı olan ≥ 4 kemik metastazı varlığı) hastalığı olan metastatik hormona duyarlı prostat kanserli (mHDPK) yetişkin erkek hastaların tedavisinde endikedir. - ARVİLA®, cerrahi uygun olmayan non-metastatik yüksek riskli prostat kanserli hastalarda definitif radyoterapi ile birlikte androjen baskılama tedavisi (ADT) ile kombinasyon halinde 2 yıl süreyle kullanımı endikedir."
+  },
+  "lab[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Tedavinin herhangi bir döneminde ağır hepatotoksisite gelişmesi durumunda (ALT ya da AST düzeylerinin normal kabul edilen üst sınırın 20 katı kadar yükselmesi) tedaviye hemen son verilmeli ve ARVİLA® ile yeniden tedavi uygulanmamalıdır."
+  },
+  "lab[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Tedavinin herhangi bir döneminde ağır hepatotoksisite gelişmesi durumunda (ALT ya da AST düzeylerinin normal kabul edilen üst sınırın 20 katı kadar yükselmesi) tedaviye hemen son verilmeli ve ARVİLA® ile yeniden tedavi uygulanmamalıdır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "ARVİLA®, gebelik döneminde kontrendikedir"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Abirateron asetata veya Bölüm 6.1’de listelenen herhangi bir yardımcı maddeye karşı aşırı duyarlılık varsa,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "ARVİLA® ile prednizon veya prednizolon Ra-223 ile kombine kullanımda kontrendikedir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "ARVİLA®’nın bir glukokortikoid ile birlikte kullanımı bu etkiyi arttırabilir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Miyopati/rabdomiyoliz ile ilişkili olduğu bilinen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunması önerilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Başka bir tedavi seçeneği olmadığı sürece tedavi sırasında güçlü CYP3A4 indükleyicilerinden kaçınılmalıdır (örneğin; fenitoin, karbamazepin, rifampisin, rifabutin, rifapentin, fenobarbital, St."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Başka bir tedavi seçeneği olmadığı sürece tedavi sırasında güçlü CYP3A4 indükleyicilerinden kaçınılmalıdır (örneğin; fenitoin, karbamazepin, rifampisin, rifabutin, rifapentin, fenobarbital, St."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Başka bir tedavi seçeneği olmadığı sürece tedavi sırasında güçlü CYP3A4 indükleyicilerinden kaçınılmalıdır (örneğin; fenitoin, karbamazepin, rifampisin, rifabutin, rifapentin, fenobarbital, St."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Başka bir tedavi seçeneği olmadığı sürece tedavi sırasında güçlü CYP3A4 indükleyicilerinden kaçınılmalıdır (örneğin; fenitoin, karbamazepin, rifampisin, rifabutin, rifapentin, fenobarbital, St."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Başka bir tedavi seçeneği olmadığı sürece tedavi sırasında güçlü CYP3A4 indükleyicilerinden kaçınılmalıdır (örneğin; fenitoin, karbamazepin, rifampisin, rifabutin, rifapentin, fenobarbital, St."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Başka bir tedavi seçeneği olmadığı sürece tedavi sırasında güçlü CYP3A4 indükleyicilerinden kaçınılmalıdır (örneğin; fenitoin, karbamazepin, rifampisin, rifabutin, rifapentin, fenobarbital, St."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Başka bir tedavi seçeneği olmadığı sürece tedavi sırasında güçlü CYP3A4 indükleyicilerinden kaçınılmalıdır (örneğin; fenitoin, karbamazepin, rifampisin, rifabutin, rifapentin, fenobarbital, St."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "dekstrometorfanın sistemik maruziyetinin (EAA) yaklaşık 2,9 kat arttığı bildirilmiştir"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "ARVİLA®, özellikle dar terapötik indekse sahip ilaçlar olmak üzere, CYP2D6 tarafından aktive veya metabolize edilen ilaçlarla birlikte alındığında dikkatli olunmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen dar terapötik indekse sahip ilaçların dozunun azaltılması değerlendirilmelidir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 tarafından metabolize edilen ilaçlara örnek olarak metoprolol, propranolol, desipramin, venlafaksin, haloperidol, risperidon, propafenon, flekanid, kodein, oksikodon ve tramadol gösterilebilir"
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2C8 substratı olan dar terapötik aralıklı ilaçlar ile birlikte ARVİLA® kullanılması durumunda hastalar toksisite semptomları açısından izlenmelidir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2C8 tarafından metabolize edilen tıbbi ürün örnekleri arasında pioglitazon ve repaglinid bulunmaktadır"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2C8 tarafından metabolize edilen tıbbi ürün örnekleri arasında pioglitazon ve repaglinid bulunmaktadır"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Androjen azaltma tedavisi QT aralığını uzattığı için, QT aralığını uzattığı bilinen ilaçlar ile ARVİLA® verirken veya sınıf IA (örn. kinidin, disopiramid) gibi Torsades de Pointes indükleyebilecek ya da sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) gibi antiaritmatik ürünler, metadon, moksifloksasin, antipsikotikler gibi ürünler ile verilirken dikkatli olunması önerilir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Spironolakton androjen reseptörüne bağlanır ve prostat spesifik antijen (PSA) seviyelerini artırabilir. ARVİLA® ile kullanımı önerilmez"
+  }
+ }
+}

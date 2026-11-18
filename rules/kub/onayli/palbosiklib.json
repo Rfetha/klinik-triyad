@@ -1,0 +1,416 @@
+{
+ "active_ingredient": "palbosiklib",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 60,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 125,
+ "indication": [
+  "Hormon Reseptörü (HR) pozitif, insan epidermal büyüme faktörü 2 (HER2) negatif pre/peri/postmenopozal metastatik meme kanseri",
+  "Östrojen reseptörü (ER) en az %10 pozitif ve HER2 (-) olan pre/peri/postmenopozal metastatik meme kanseri"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "güçlü CYP3A inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "indinavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "lopinavir/ritonavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "nelfinavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "telaprevir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "güçlü CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "Karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "enzalutamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "rifampin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "rabeprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "proton pompa inhibitörü",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "midazolam",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "terapötik indeksi dar, duyarlı CYP3A substratları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "alfentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "dihidroergotamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ergotamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "everolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "pimozid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "kinidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sirolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "CYP3A4 ve/veya BCRP substratları olan statinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "atorvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.2, s.4",
+ "conflicts": [
+  "Güçlü CYP3A inhibitörleri: §4.5 s.7 'güçlü CYP3A inhibitörleri (...) ile birlikte kullanılmamalıdır' (koşulsuz, CONTRAINDICATED) ile §4.4 s.6 'kaçınılmalıdır ... Eğer hasta güçlü bir CYP3A inhibitörü ile tedavi almak zorunda ise PALBOPOL dozu günde 75 mg’a düşürülmelidir' (WARN/DOSE_LIMIT): ağır eylem CONTRAINDICATED esas alındı (K141-12)."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Hafif, orta veya ciddi böbrek yetmezliği olan hastalar (CrCl ≥15 mL/dak) için PALBOPOL doz ayarlaması gerekli değildir."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "PALBOPOL orta şiddette veya ciddi böbrek yetmezliği olan hastalarda toksisite belirtilerini yakından takip ederek dikkatli kullanılmalıdır"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Hafif, orta veya ciddi böbrek yetmezliği olan hastalar (CrCl ≥15 mL/dak) için PALBOPOL doz ayarlaması gerekli değildir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "PALBOPOL için önerilen doz günde bir kez oral yolla alınan 125 mg kapsüldür."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "PALBOPOL, Hormon Reseptörü (HR) pozitif, insan epidermal büyüme faktörü 2 (HER2) negatif pre/peri/postmenopozal metastatik meme kanseri olan"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 9,
+   "quote": "PALBOPOL gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple palbosiklib güçlü CYP3A inhibitörleri (örn. klaritromisin, indinavir, itrakonazol, ketokonazol, lopinavir/ritonavir, nefazodon, nelfinavir, posakonazol, sakinavir, telaprevir, telitromisin, vorikonazol ve greyfurt veya greyfurt suyu) ile birlikte kullanılmamalıdır"
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Bu nedenle palbosiklibin güçlü CYP3A4 indükleyicileri ile eş zamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, enzalutamid, fenitoin, rifampin, ve sarı kantaron dahil ancak bunlarla sınırlı olmamak üzere güçlü CYP3A indükleyicileri ile eş zamanlı olarak uygulamasından kaçınılmalıdır"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, enzalutamid, fenitoin, rifampin, ve sarı kantaron dahil ancak bunlarla sınırlı olmamak üzere güçlü CYP3A indükleyicileri ile eş zamanlı olarak uygulamasından kaçınılmalıdır"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, enzalutamid, fenitoin, rifampin, ve sarı kantaron dahil ancak bunlarla sınırlı olmamak üzere güçlü CYP3A indükleyicileri ile eş zamanlı olarak uygulamasından kaçınılmalıdır"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Karbamazepin, enzalutamid, fenitoin, rifampin, ve sarı kantaron dahil ancak bunlarla sınırlı olmamak üzere güçlü CYP3A indükleyicileri ile eş zamanlı olarak uygulamasından kaçınılmalıdır"
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Aç karnına birden fazla dozda bir PPİ olan rabeprazol ile tek doz 125 mg palbosiklibin eş zamanlı olarak verilmesi, palbosiklib EAAinf ve Cmaks seviyelerini sırasıyla %62 ve %80’e"
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Tok karnına (orta yağlı bir yemeği takiben) birden fazla dozda bir proton pompa inhibitörü (PPİ) olan rabeprazol ile tek doz 125 mg palbosiklib ile eş zamanlı olarak verilmesi, tek başına verilen tek bir 125 mg palbosiklib dozu ile karşılaştırıldığında, palbosiklib Cmaks seviyesini %41 azaltmıştır"
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Birden fazla dozda palbosiklibin midazolam ile eş zamanlı olarak verilmesi, midazolamın tek başına verilmesi ile karşılaştırıldığında midazolam EAAinf ve Cmaks değerlerini sırasıyla %61’e ve %37’ye kadar arttırmıştır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PALBOPOL bu ilaçların maruz kalınan seviyelerini arttırabileceğinden, PALBOPOL ile eş zamanlı olarak verilirken terapötik indeksi dar, duyarlı CYP3A substratlarının (örneğin alfentanil, siklosporin, dihidroergotamin, ergotamin, everolimus, fentanil, pimozid, kinidin, sirolimus ve takrolimus) dozlarının azaltılması gerekebilir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Palbosiklib'in CYP3A4 ve/veya BCRP substratları olan statinlerle birlikte kullanımı, artan statin plazma konsantrasyonuna bağlı olarak rabdomiyoliz riskini artırabilir. Palbosiklibin simvastatin veya atorvastatin ile birlikte uygulanmasını takiben ölümcül vakalar da dahil olmak üzere rabdomiyoliz vakaları bildirilmiştir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Palbosiklib'in CYP3A4 ve/veya BCRP substratları olan statinlerle birlikte kullanımı, artan statin plazma konsantrasyonuna bağlı olarak rabdomiyoliz riskini artırabilir. Palbosiklibin simvastatin veya atorvastatin ile birlikte uygulanmasını takiben ölümcül vakalar da dahil olmak üzere rabdomiyoliz vakaları bildirilmiştir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Palbosiklib'in CYP3A4 ve/veya BCRP substratları olan statinlerle birlikte kullanımı, artan statin plazma konsantrasyonuna bağlı olarak rabdomiyoliz riskini artırabilir. Palbosiklibin simvastatin veya atorvastatin ile birlikte uygulanmasını takiben ölümcül vakalar da dahil olmak üzere rabdomiyoliz vakaları bildirilmiştir."
+  }
+ }
+}

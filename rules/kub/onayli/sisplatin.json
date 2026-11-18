@@ -1,0 +1,502 @@
+{
+ "active_ingredient": "sisplatin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 60,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "metastatik, non-seminomatöz germ hücreli karsinom",
+  "primer veya ileri evredeki ve refrakter over kanserleri",
+  "ileri evredeki ve refrakter mesane kanserleri",
+  "baş-boyunun skuamöz hücreli kanserleri",
+  "Hodgkin ve non-Hodgkin lenfoma",
+  "nöroblastoma",
+  "sarkoma",
+  "mide, akciğer, ösofagus, serviks ve prostat kanserleri",
+  "miyeloma",
+  "melanoma",
+  "küçük hücreli akciğer kanserleri",
+  "osteosarkoma",
+  "metastatik testiküler kanser"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "sisplatin",
+  "platin içeren diğer maddeler"
+ ],
+ "interactions": [
+  {
+   "partner": "sarı humma aşısı",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "canlı virüs aşısı",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Miyelosupresif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "antihipertansif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "hidralazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "diazoksid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "propranolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sefalosporinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "aminoglikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "amfoterisin B",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kontrast madde",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "başlıca böbreklerle elimine edilen maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "bleomisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "allopurinol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "kolşisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "probenesid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sülfinpirazon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Ototoksik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "kıvrım diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antihistaminikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "buklizin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siklizin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "loksapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "meklizin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fenotiazinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "tioksantenler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "trimetobenzamidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "İfosfamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "piridoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "altretamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "vinblastin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "paklitaksel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "dosetaksel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Antikonvülsif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "şelasyon yapıcı ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Penisilamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "sitostatikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.3, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "böbrek fonksiyon bozukluğu olanlarda (kreatinin klirensi<60 mL/dakika)"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Sisplatin, metastatik, non-seminomatöz germ hücreli karsinom, primer veya ileri evredeki ve refrakter over kanserleri, ileri evredeki ve refrakter mesane kanserleri ve baş-boyunun skuamöz hücreli kanserlerinde, Hodgkin ve non-Hodgkin lenfoma, nöroblastoma, sarkoma, mide, akciğer, ösofagus, serviks ve prostat kanserlerinde, miyeloma, melanoma, küçük hücreli akciğer kanserleri ve osteosarkomanın tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "CISPLATIN-KOÇAK gebelik döneminde kontrendikedir (Bkz. Bölüm 4.3)"
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sisplatin nefrotoksik ve nörotoksik ve özellikle ototoksik olduğundan böbrek fonksiyon bozukluğu olanlarda (kreatinin klirensi<60 mL/dakika) ve işitme sorunu olanlarda."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sisplatine veya platin içeren diğer maddelere aşırı duyarlılığı olanlarda"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sisplatine veya platin içeren diğer maddelere aşırı duyarlılığı olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Fatal sistemik vaksinal hastalık riskinden dolayı sarı humma aşısı kesinlikle kontrendikedir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sisplatin tedavisinin tamamlanmasını takiben üç ay içerisinde canlı virüs aşısı yapılmamalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Fenitoin mevcut tedavi olarak verildiğinde, sisplatin fenitoinin emilimini, dolayısıyla epilepsinin kontrolünü azaltabilir. Sisplatin tedavisi sırasında fenitoinle yeni bir antikonvülsan tedaviye başlanması kesinlikle kontrendikedir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Miyelosupresif ilaçlarla veya radyasyon ile birlikte uygulanması, sisplatinin miyelosupresif etkisini artırabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Sisplatin ile birlikte furosemid, hidralazin, diazoksid ve propranolol içeren antihipertansif ilaçların kullanılması sisplatinin neden olduğu nefrotoksisiteyi şiddetlendirebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Sisplatin ile birlikte furosemid, hidralazin, diazoksid ve propranolol içeren antihipertansif ilaçların kullanılması sisplatinin neden olduğu nefrotoksisiteyi şiddetlendirebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Sisplatin ile birlikte furosemid, hidralazin, diazoksid ve propranolol içeren antihipertansif ilaçların kullanılması sisplatinin neden olduğu nefrotoksisiteyi şiddetlendirebilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Sisplatin ile birlikte furosemid, hidralazin, diazoksid ve propranolol içeren antihipertansif ilaçların kullanılması sisplatinin neden olduğu nefrotoksisiteyi şiddetlendirebilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Sisplatin ile birlikte furosemid, hidralazin, diazoksid ve propranolol içeren antihipertansif ilaçların kullanılması sisplatinin neden olduğu nefrotoksisiteyi şiddetlendirebilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Nefrotoksik (sefalosporinler, aminoglikozidler veya amfoterisin B veya kontrast madde) veya ototoksik (aminoglikozidler) ilaçlarla birlikte kullanılması, sisplatinin bu organlara yapacağı toksik etkiyi güçlendirir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Nefrotoksik (sefalosporinler, aminoglikozidler veya amfoterisin B veya kontrast madde) veya ototoksik (aminoglikozidler) ilaçlarla birlikte kullanılması, sisplatinin bu organlara yapacağı toksik etkiyi güçlendirir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Nefrotoksik (sefalosporinler, aminoglikozidler veya amfoterisin B veya kontrast madde) veya ototoksik (aminoglikozidler) ilaçlarla birlikte kullanılması, sisplatinin bu organlara yapacağı toksik etkiyi güçlendirir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Nefrotoksik (sefalosporinler, aminoglikozidler veya amfoterisin B veya kontrast madde) veya ototoksik (aminoglikozidler) ilaçlarla birlikte kullanılması, sisplatinin bu organlara yapacağı toksik etkiyi güçlendirir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "böbrek eliminasyonu nedeniyle, bleomisin ve metotreksat benzeri sitotoksik ajanlar gibi başlıca böbreklerle elimine edilen maddelerin uygulanmasında dikkatli olunması önerilir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "böbrek eliminasyonu nedeniyle, bleomisin ve metotreksat benzeri sitotoksik ajanlar gibi başlıca böbreklerle elimine edilen maddelerin uygulanmasında dikkatli olunması önerilir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "böbrek eliminasyonu nedeniyle, bleomisin ve metotreksat benzeri sitotoksik ajanlar gibi başlıca böbreklerle elimine edilen maddelerin uygulanmasında dikkatli olunması önerilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatin allopurinol, kolşisin, probenesid veya sülfinpirazon ile birlikte kullanılacaksa, bu ilaçların dozlarının ayarlanması gerekebilir, çünkü sisplatin ürik asit seviyesinde artışa neden olur."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatin allopurinol, kolşisin, probenesid veya sülfinpirazon ile birlikte kullanılacaksa, bu ilaçların dozlarının ayarlanması gerekebilir, çünkü sisplatin ürik asit seviyesinde artışa neden olur."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatin allopurinol, kolşisin, probenesid veya sülfinpirazon ile birlikte kullanılacaksa, bu ilaçların dozlarının ayarlanması gerekebilir, çünkü sisplatin ürik asit seviyesinde artışa neden olur."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatin allopurinol, kolşisin, probenesid veya sülfinpirazon ile birlikte kullanılacaksa, bu ilaçların dozlarının ayarlanması gerekebilir, çünkü sisplatin ürik asit seviyesinde artışa neden olur."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Ototoksik ilaçların (örneğin aminoglikozitler, kıvrım diüretikleri) eşzamanlı kullanılması işitme fonksiyonlarındaki toksik etkiyi arttırır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Ototoksik ilaçların (örneğin aminoglikozitler, kıvrım diüretikleri) eşzamanlı kullanılması işitme fonksiyonlarındaki toksik etkiyi arttırır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin; antihistaminiklerle, buklizin, siklizin, loksapin, meklizin, fenotiazinlerle, tioksantenlerle veya trimetobenzamidlerle birlikte kullanılması ototoksisite semptomlarını (örneğin baş dönmesi ve kulak çınlaması) maskeleyebilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İfosfamid tek başına kullanıldığında ototoksik değildir, sisplatin ifosfamid ile birlikte kullanıldığında ototoksisitenin arttığı bildirilmiştir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İlerlemiş over kanseri olan hastalarla yapılan randomize bir çalışmada, piridoksin ve altretamin (hekzametilmelamin) ile birlikte kullanımı tedaviye verilen cevabı negatif olarak etkilemiştir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İlerlemiş over kanseri olan hastalarla yapılan randomize bir çalışmada, piridoksin ve altretamin (hekzametilmelamin) ile birlikte kullanımı tedaviye verilen cevabı negatif olarak etkilemiştir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Sisplatinin, bleomisin ve vinblastin ile kombine verilmesi Raynaud fenomenine sebep olabilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bulgular, paklitaksel infüzyonundan önce uygulanan sisplatin tedavisinin, paklitaksel klirensini %33 azaltabildiğini ve dolayısıyla nörotoksisitenin şiddetini artırabildiğini göstermiştir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "dosetakselin sisplatin ile kombinasyonu, her iki ilacın benzer dozlarda tek ajan olarak verilmesinden daha ağır nörotoksik etkilere sebep olmuştur"
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sisplatin ile kombine olarak bleomisin ve etoposid tedavisinden sonra birkaç vakada düşük lityum düzeyleri bildirilmiştir. Bu nedenle serum lityum düzeylerinin izlenmesi önerilmektedir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Antikonvülsif ilaçların serum konsantrasyonu sisplatin ile tedavi sırasında muhtemelen subterapötik seviyede kalır."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Penisilamin gibi şelasyon yapıcı ajanlar sisplatinin etkisini azaltabilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Penisilamin gibi şelasyon yapıcı ajanlar sisplatinin etkisini azaltabilir."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Hastalık sırasında koagülabilitenin bireylerarası değişkenliğinin yüksek olması, oral antikoagülanlar ve antikanser ilaçlar arasında etkileşim olasılığı INR (protrombin zamanı) izleme sıklığında bir artışı gerektirir."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sisplatin ve siklosporinin birlikte kullanımında, lenfoproliferasyon riski ile aşırı immunosupresyon hesaba katılmalıdır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Başka sitostatiklerle kombinasyon halinde kullanıldığında miyokard iskemisi belirtileri gözlenmiştir."
+  }
+ }
+}

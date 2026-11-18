@@ -1,0 +1,198 @@
+{
+ "active_ingredient": "sefepim",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 11,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 11,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 51,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Pnömoni ve bronşit dahil alt solunum yolu enfeksiyonları",
+  "Piyelonefrit dahil komplike ve komplike olmayan idrar yolu enfeksiyonları",
+  "Deri ve yumuşak doku enfeksiyonları",
+  "Peritonit ve safra yolu enfeksiyonları dahil batın içi enfeksiyonlar",
+  "Jinekolojik enfeksiyonlar",
+  "Septisemi",
+  "Febril nötropenide ampirik tedavi",
+  "İntra-abdominal ameliyat geçiren hastalarda cerrahi profilakside",
+  "Çocuklarda bakteriyel menenjit"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefalosporin grubu antibiyotikler",
+  "penisilinler",
+  "beta-laktam antibiyotikler"
+ ],
+ "interactions": [
+  {
+   "partner": "nefrotoksik potansiyele sahip ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "Aminoglikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "potent diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "metronidazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "vankomisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "gentamisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "tobramisin sülfat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "netilmisin sülfat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  }
+ ],
+ "source": "KÜB §4.2, s.5",
+ "conflicts": [
+  "Tablo 2 (s.5) '>50' satırı normal idame dozu, '30-50' azaltılmış (§4.4 s.6 '≤ 50 ml/dakika ... dozu ayarlanmalıdır' de aynı eşik); §4.4 Yaşlılarda kullanımı (s.7) 'Kreatin kleransının 60 ml/dakikanın altına indiği hastalarda sefepim dozu mutlaka azaltılmalıdır': tablo (50) esas alındı, 51-59 aralığı bant yazılmadı."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Böbrek yetmezliği olan yetişkin hastalarda kreatinin klerensine göre önerilen idame dozu Tablo 2’de sunulmuştur."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ROXİPİME aşağıdaki belirtilen enfeksiyonların tedavisinde eğer etken organizma duyarlı ise kullanılır. − Pnömoni ve bronşit dahil alt solunum yolu enfeksiyonları − Piyelonefrit dahil komplike ve komplike olmayan idrar yolu enfeksiyonları"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 9,
+   "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "≤10 24 saatte bir 1g 24 saatte bir 500 mg 24 saatte bir 250mg 24 saatte bir 250mg"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "11-29 24 saatte bir 2g 24 saatte bir 1g 24 saatte bir 500mg 24 saatte bir 500mg"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "30-50 12 saatte bir 2g 24 saatte bir 2g 24 saatte bir 1g 24 saatte bir 500mg"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Sefalosporin grubu antibiyotikler, penisilinler ve diğer beta-laktam antibiyotikler veya yardımcı maddelerden herhangi birine karşı alerjisi olanlarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Sefalosporin grubu antibiyotikler, penisilinler ve diğer beta-laktam antibiyotikler veya yardımcı maddelerden herhangi birine karşı alerjisi olanlarda kontrendikedir."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Sefalosporin grubu antibiyotikler, penisilinler ve diğer beta-laktam antibiyotikler veya yardımcı maddelerden herhangi birine karşı alerjisi olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Aminoglikozidler ve potent diüretikler gibi nefrotoksik potansiyele sahip ilaçlar, ROXİPİME ile birlikte uygulandığında böbrek fonksiyonu dikkatle izlenmelidir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Aminoglikozidler ve potent diüretikler gibi nefrotoksik potansiyele sahip ilaçlar, ROXİPİME ile birlikte uygulandığında böbrek fonksiyonu dikkatle izlenmelidir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Aminoglikozidler ve potent diüretikler gibi nefrotoksik potansiyele sahip ilaçlar, ROXİPİME ile birlikte uygulandığında böbrek fonksiyonu dikkatle izlenmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "ROXİPİME çözeltileri pek çok beta-laktam antibiyotikler gibi metronidazol, vankomisin, gentamisin, tobramisin sülfat ve netilmisin sülfat çözeltileri ile etkileşebileceğinden karıştırılmamalıdır, çünkü fiziksel ya da kimyasal geçimsizlik söz konusudur."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "ROXİPİME çözeltileri pek çok beta-laktam antibiyotikler gibi metronidazol, vankomisin, gentamisin, tobramisin sülfat ve netilmisin sülfat çözeltileri ile etkileşebileceğinden karıştırılmamalıdır, çünkü fiziksel ya da kimyasal geçimsizlik söz konusudur."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "ROXİPİME çözeltileri pek çok beta-laktam antibiyotikler gibi metronidazol, vankomisin, gentamisin, tobramisin sülfat ve netilmisin sülfat çözeltileri ile etkileşebileceğinden karıştırılmamalıdır, çünkü fiziksel ya da kimyasal geçimsizlik söz konusudur."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "ROXİPİME çözeltileri pek çok beta-laktam antibiyotikler gibi metronidazol, vankomisin, gentamisin, tobramisin sülfat ve netilmisin sülfat çözeltileri ile etkileşebileceğinden karıştırılmamalıdır, çünkü fiziksel ya da kimyasal geçimsizlik söz konusudur."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "ROXİPİME çözeltileri pek çok beta-laktam antibiyotikler gibi metronidazol, vankomisin, gentamisin, tobramisin sülfat ve netilmisin sülfat çözeltileri ile etkileşebileceğinden karıştırılmamalıdır, çünkü fiziksel ya da kimyasal geçimsizlik söz konusudur."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Probenesid böbrek tübüler sekresyonu azaltır ve bu mekanizma ile atılan sefalosporinlerin eliminasyon ömrünün uzamasına ve toksisite riskinin artmasına neden olur."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer sefalosporin ile furosemid gibi güçlü diüretiklerin birlikte uygulanması ile nefrotoksiste rapor edilmiştir."
+  }
+ }
+}

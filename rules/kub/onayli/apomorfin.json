@@ -1,0 +1,212 @@
+{
+ "active_ingredient": "apomorfin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 100,
+ "indication": [
+  "Parkinsonlu hastalarda oral Parkinson tedavisiyle yeterince kontrol edilemeyen motor dalgalanmaların (“on-off’ fenomeni) tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "apomorfin"
+ ],
+ "interactions": [
+  {
+   "partner": "levodopa",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "dar terapötik aralıklı diğer tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Parkinson hastalığının tedavisi için eş zamanlı ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "nöroleptik tıbbi ürünler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kalp ritmini etkilediği bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amitriptilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "imipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "makrolit antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "azitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Antihipertansif ve Kardiyak Aktif Tıbbi Ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "QT aralığını uzattığı bilinen diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Apomorfin HCl günlük total dozunun 100 mg’ı aşmaması önerilir ve bireysel bolus enjeksiyonlar 10 mg’ı aşmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Parkinsonlu hastalarda oral Parkinson tedavisiyle yeterince kontrol edilemeyen motor dalgalanmaların (“on-off’ fenomeni) tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "PARKOFF açıkça gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "PARKOFF, apomorfine veya bu tıbbi ürünün bileşenlerinden herhangi birine karşı aşırı duyarlılık gösteren kişilere uygulanmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Apomorfin, levodopayla beraber kullanıldığında düzenli aralıklarda hematoloji testleri uygulanmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Apomorfin özellikle dar terapötik aralıklı diğer tıbbi ürünler ile birlikte kullanıldığında dikkat edilmelidir (bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Apomorfin HCl tedavisi için seçilen hastaların, Parkinson hastalığının tedavisi için eş zamanlı ilaçlar alacağı neredeyse kesindir. Apomorfin HCl tedavisinin başlangıcında, hasta olağan dışı yan etkiler ve etkinin potansiyalizasyonu açısından gözlenmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Eğer, dopamin agonistleriyle tedavi gören Parkinson hastalarında nöroleptik tıbbi ürünler kullanılacaksa, mini-pompa veya şırınga sürücüsüyle verildiği durumda apomorfin dozunda dereceli azaltma düşünülebilir"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler (kinidin, amiodaron vb.), trisiklik antidepresanlar (amitriptilin, imipramin vb.) ve makrolit antibiyotikler (eritromisin, azitromisin, klaritromisin vb.) gibi kalp ritmini etkilediği bilinen ilaçlar ile kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antihipertansif ve Kardiyak Aktif Tıbbi Ürünler Domperidon ile birlikte kullanıldığında dahi, apomorfin bu tıbbi ürünlerin antihipertansif etkilerini arttırabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "QT aralığını uzattığı bilinen diğer ilaçlar ile apomorfin uygulanmasından kaçınılması önerilmektedir."
+  }
+ }
+}

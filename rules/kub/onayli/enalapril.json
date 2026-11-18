@@ -1,0 +1,491 @@
+{
+ "active_ingredient": "enalapril",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 11,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 11,
+   "upper": 31,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 2.5
+  },
+  {
+   "lower": 31,
+   "upper": 80,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 10
+  }
+ ],
+ "normal_max_mg_per_day": 40,
+ "indication": [
+  "esansiyel hipertansiyon",
+  "renovasküler hipertansiyon (bilateral renal arter stenozu hariç)",
+  "kalp yetmezliği",
+  "semptomatik kalp yetmezliği",
+  "asemptomatik sol ventrikül disfonksiyonu olan hastalarda semptomatik kalp yetmezliğinin önlenmesi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "enalapril",
+  "ADE inhibitörü"
+ ],
+ "interactions": [
+  {
+   "partner": "sakubitril/valsartan",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "aliskiren",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "anjiyotensin II reseptör blokerleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "ADE-inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "diüretik",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "rasekadotril",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "mTOR inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "sirolimus",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "everolimus",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "temsirolimus",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "vildagliptin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "Oral antidiyabetik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "insülin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "antidiyabetik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "Potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "spironolakton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "eplerenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "triamteren",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "amilorid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "potasyum takviyeleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "potasyum içeren tuz katkıları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "trimetoprim",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ko-trimoksazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "serum potasyumu artıran diğer ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antihipertansif ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Nitrogliserin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "nitratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "vazodilatatörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "anestezik tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "NSAİİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "seçici COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "enjektabl altın",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "sodyum aurotiyomalat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Sempatomimetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Kreatinin klirensi (CrCl) ml/dak Başlangıç dozu mg/gün"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "CrCl ≤ 10 ml/dak Diyalize girilen günlerde 2,5 mg*"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "10 < CrCl ≤ 30 ml/dak 2,5 mg"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "30 < CrCl < 80 ml/dak 5-10 mg"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Maksimum idame dozu günde 40 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "KONVERİL,  Esansiyel hipertansiyonun tüm derecelerinin tedavisinde (bkz. Bölüm 4.3, 4.4, 4.5 ve 5.1),  Renovasküler hipertansiyon (bilateral renal arter stenozu hariç) tedavisinde,  Kalp yetmezliği tedavisinde,  Semptomları hafifletmek ve morbidite ve mortaliteyi azaltmak amacıyla semptomatik kalp yetmezliğinin bütün derecelerinin tedavisinde,  Asemptomatik sol ventrikül disfonksiyonu (ejeksiyon fraksiyonu ≤ %35) olan hastalarda semptomatik kalp yetmezliğinin önlenmesinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "Gebelikte kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Enalaprile, yardımcı maddelerden herhangi birine veya başka bir ADE inhibitörüne karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Enalaprile, yardımcı maddelerden herhangi birine veya başka bir ADE inhibitörüne karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sakubitril/valsartan tedavisiyle birlikte kullanımı kontrendikedir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanılması önerilmez"
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Daha önceden belirgin böbrek hastalığı olmayan bazı hipertansif hastalar, enalapril ile birlikte bir diüretik verildiğinde kan üre ve kreatinin düzeylerinde artışlar yaşamıştır. Enalapril dozunda azaltım ve/veya diüretiğin kesilmesi gerekebilir."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Halihazırda bir ADE inhibitörü alan bir hastada rasekadotril, mTOR inhibitörleri (örn., sirolimus, everolimus, temsirolimus) ve vildagliptin başlatılırken dikkatli olunmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Halihazırda bir ADE inhibitörü alan bir hastada rasekadotril, mTOR inhibitörleri (örn., sirolimus, everolimus, temsirolimus) ve vildagliptin başlatılırken dikkatli olunmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Halihazırda bir ADE inhibitörü alan bir hastada rasekadotril, mTOR inhibitörleri (örn., sirolimus, everolimus, temsirolimus) ve vildagliptin başlatılırken dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Halihazırda bir ADE inhibitörü alan bir hastada rasekadotril, mTOR inhibitörleri (örn., sirolimus, everolimus, temsirolimus) ve vildagliptin başlatılırken dikkatli olunmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Halihazırda bir ADE inhibitörü alan bir hastada rasekadotril, mTOR inhibitörleri (örn., sirolimus, everolimus, temsirolimus) ve vildagliptin başlatılırken dikkatli olunmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Halihazırda bir ADE inhibitörü alan bir hastada rasekadotril, mTOR inhibitörleri (örn., sirolimus, everolimus, temsirolimus) ve vildagliptin başlatılırken dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Oral antidiyabetik ajanlar veya insülin ile tedavi edilen ve bir ADE inhibitörüne başlayan diyabetik hastalara özellikle kombine kullanımın ilk ayında hipoglisemiyi yakından izlemeleri söylenmelidir"
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Oral antidiyabetik ajanlar veya insülin ile tedavi edilen ve bir ADE inhibitörüne başlayan diyabetik hastalara özellikle kombine kullanımın ilk ayında hipoglisemiyi yakından izlemeleri söylenmelidir"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Epidemiyolojik çalışmalar ADE inhibitörleriyle birlikte antidiyabetik ilaçların (insülinler, oral hipoglisemik ajanlar) kullanımının kan glukozunu düşürme etkisinde artışla beraber hipoglisemi riskine yol açabildiğini ortaya koymuştur."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Lityum ve enalapril kombinasyonu genel olarak önerilmez"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potasyum tutucu diüretikler (örn., spironolakton, eplerenon, triamteren veya amilorid) potasyum takviyeleri veya potasyum içeren tuz katkıları serum potasyum düzeylerinde belirgin artışlara neden olabilir. Trimetoprimin amilorid gibi potasyum tutucu diüretik olarak etki ettiği bilindiğinden enalapril, trimetoprim ve ko-trimoksazol (trimetoprim/sülfametoksazol) gibi serum potasyumu artıran diğer ajanlarla birlikte uygulanması durumunda ayrıca dikkatli olunmalıdır. Bu nedenle enalaprilin yukarıda belirtilen tıbbi ürünlerle kombinasyonu önerilmez."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer antihipertansif ajanlar: Bu ajanların eş zamanlı kullanımı enalaprilin hipotansif etkilerini arttırabilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nitrogliserin ve diğer nitratlar ya da diğer vazodilatatörlerle birlikte kullanımı kan basıncını daha da düşürebilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nitrogliserin ve diğer nitratlar ya da diğer vazodilatatörlerle birlikte kullanımı kan basıncını daha da düşürebilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nitrogliserin ve diğer nitratlar ya da diğer vazodilatatörlerle birlikte kullanımı kan basıncını daha da düşürebilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Trisiklik antidepresanlar/Antipsikotikler/Anestezikler/Narkotikler: Belirli anestezik tıbbi ürünler, trisklik antidepresanlar ve antipsikotiklerin ADE inhibitörleri ile birlikte kullanımı kan basıncını daha da düşürebilir"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Trisiklik antidepresanlar/Antipsikotikler/Anestezikler/Narkotikler: Belirli anestezik tıbbi ürünler, trisklik antidepresanlar ve antipsikotiklerin ADE inhibitörleri ile birlikte kullanımı kan basıncını daha da düşürebilir"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Trisiklik antidepresanlar/Antipsikotikler/Anestezikler/Narkotikler: Belirli anestezik tıbbi ürünler, trisklik antidepresanlar ve antipsikotiklerin ADE inhibitörleri ile birlikte kullanımı kan basıncını daha da düşürebilir"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle, anjiyotensin II reseptör antagonistlerinin ya da ADE inhibitörlerinin antihipertansif etkisi, seçici COX-2 inhibitörleri dahil NSAİİ’ler tarafından azaltılabilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle, anjiyotensin II reseptör antagonistlerinin ya da ADE inhibitörlerinin antihipertansif etkisi, seçici COX-2 inhibitörleri dahil NSAİİ’ler tarafından azaltılabilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Nitritoid reaksiyonlar (semptomlar yüzde kızarıklık, bulantı, kusma ve hipotansiyonu içerir) enjektabl altın (sodyum aurotiyomalat) tedavisiyle birlikte enalapril gibi bir ADE inhibitörüyle tedavi alan hastalarda nadiren bildirilmiştir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Nitritoid reaksiyonlar (semptomlar yüzde kızarıklık, bulantı, kusma ve hipotansiyonu içerir) enjektabl altın (sodyum aurotiyomalat) tedavisiyle birlikte enalapril gibi bir ADE inhibitörüyle tedavi alan hastalarda nadiren bildirilmiştir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sempatomimetikler ADE inhibitörlerinin antihipertansif etkilerini azaltabilir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "ADE inhibitörlerinin siklosporinle birlikte kullanımında hiperkalemi oluşabilir. Serum potasyumun takip edilmesi önerilir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "ADE inhibitörlerinin heparinle birlikte kullanımında hiperkalemi oluşabilir. Serum potasyumun takip edilmesi önerilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Alkol ADE inhibitörlerinin hipotansif etkisini arttırır."
+  }
+ }
+}

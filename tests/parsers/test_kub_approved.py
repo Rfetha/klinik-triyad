@@ -66,6 +66,21 @@ def test_build_reports_active_ingredient_diff(tmp_path):
     assert json.loads((out / "aaa.json").read_text())["active_ingredient"] == "AAA"
 
 
+def test_select_sources_doc_id_override_beats_primary(tmp_path):
+    scope, primary, od, gold = _fixture(
+        tmp_path, {"AAA": "h1", "BBB": "h2"}, ["aaa_h1", "aaa_h9"], []
+    )
+    data = json.loads(scope.read_text())
+    data["items"][0]["doc_id_override"] = "h9"  # primary h1'i ezer
+    data["items"][1]["etken"] = "AAA2"
+    data["items"][1]["doc_id_override"] = "h1"
+    primary_data = json.loads(primary.read_text())
+    primary_data["roots"][1]["root"] = "AAA2"
+    primary_data["roots"][1]["doc_id"] = "zz"  # override yoksa bulunamazdı
+    chosen = select_sources(data, primary_data, od, json.loads(gold.read_text()))
+    assert chosen == {"AAA": ("on_dolum", "aaa_h9"), "AAA2": ("on_dolum", "aaa_h1")}
+
+
 def test_select_sources_missing_raises(tmp_path):
     scope, primary, od, gold = _fixture(
         tmp_path, {"AAA": "h1", "BBB": "h2"}, ["aaa_h1"], []
@@ -98,18 +113,19 @@ def test_merge_committed_kub_json_matches_approved_dir():
 
     committed = KubTable.model_validate_json(KUB_FILE.read_bytes())
     assert committed == merge()
-    assert len(committed.rules) == 199
+    assert len(committed.rules) == 249
 
 
-def test_build_all_real_data_distinct_etken_k166ab_sources(tmp_path):
+def test_build_all_real_data_distinct_etken_k166abc_sources(tmp_path):
     index, _ = build_all(tmp_path / "out")
     kinds = [v["source"] for v in index.values()]
-    assert len(index) == 199
+    assert len(index) == 249
     assert (
         kinds.count("gold"),
         kinds.count("on_dolum"),
         kinds.count("on_dolum_k162"),
         kinds.count("on_dolum_k166a"),
         kinds.count("on_dolum_k166b"),
-    ) == (17, 33, 50, 50, 49)
-    assert len(list((tmp_path / "out").glob("[!_]*.json"))) == 199  # kopya etken yok
+        kinds.count("on_dolum_k166c"),
+    ) == (17, 33, 50, 50, 49, 50)
+    assert len(list((tmp_path / "out").glob("[!_]*.json"))) == 249  # kopya etken yok

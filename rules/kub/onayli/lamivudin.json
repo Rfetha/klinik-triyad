@@ -1,0 +1,213 @@
+{
+ "active_ingredient": "lamivudin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 5,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 10
+  },
+  {
+   "lower": 5,
+   "upper": 15,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 15
+  },
+  {
+   "lower": 15,
+   "upper": 30,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 25
+  },
+  {
+   "lower": 30,
+   "upper": 50,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 50
+  }
+ ],
+ "normal_max_mg_per_day": 100,
+ "indication": [
+  "kronik hepatit B’li ve hepatit B virüs (HBV) replikasyonu kanıtı bulunan 2 yaş ve üzeri hastaların tedavisi",
+  "aktif viral replikasyonunun kanıtlanmış olduğu kompanse karaciğer rahatsızlığı, inatçı artış gösteren serum alanin aminotransferaz (ALT) düzeyleri ve aktif karaciğer enflamasyonu ve/veya fibrozisin histolojik bulguları olan yetişkinlerdeki kronik Hepatit B"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "lamivudin"
+ ],
+ "interactions": [
+  {
+   "partner": "lamivudin içeren diğer tıbbi ürünler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "emtrisitabin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "diğer sitidin analogları",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kladribin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "Trimetoprim",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "başlıca eliminasyon şekli organik katyonik transport sistemi aracılığıyla aktif renal sekresyon olan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "sorbitol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "diğer ozmotik polialkol veya monosakkarit alkol içeren ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ksilitol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "mannitol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "laktitol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "maltitol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klerensi 50 ml/dak’dan az olan hastalarda doz azaltılmalıdır (Bkz. Tablo 1 ve Tablo 2)."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "<5 7 mL (35 mg) 2 mL (10 mg)"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "5 - <15 7 mL (35 mg) 3 mL (15 mg)"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "15 - <30 20mL (100 mg) 5 mL (25 mg)"
+  },
+  "bands[3]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "30 - <50 20 mL (100 mg) 10 mL (50 mg)"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen MİVUX dozu günde bir kez 100 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Lamivudin, kronik hepatit B’li ve hepatit B virüs (HBV) replikasyonu kanıtı bulunan 2 yaş ve üzeri hastaların tedavisinde kullanılır. MİVUX, aşağıda belirtilen durumlara sahip olan yetişkinlerdeki kronik Hepatit B tedavisinde endikedir: - aktif viral replikasyonunun kanıtlanmış olduğu kompanse karaciğer rahatsızlığı, inatçı artış gösteren serum alanin aminotransferaz (ALT) düzeyleri ve aktif karaciğer enflamasyonu ve/veya fibrozisin histolojik bulguları."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "MİVUX, gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "MİVUX kullanımı, lamivudine veya preparatın bileşiminde bulunan diğer maddelere aşırı duyarlı olduğu bilinen hastalarda kontrendikedir (bkz. Bölüm 6.1)."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ayrıca MİVUX, lamivudin içeren diğer tıbbi ürünlerle de birlikte kullanılmamalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "MİVUX, lamivudin veya emtrisitabin içeren diğer tıbbi ürünlerle birlikte kullanılmamalıdır (bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "MİVUX, benzerlikleri sebebiyle, emtrisitabin gibi diğer sitidin analogları ile birlikte kullanılmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Lamivudinin, kladribin ile kombinasyonu önerilmemektedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Trimetoprim gibi, özellikle başlıca eliminasyon şekli organik katyonik transport sistemi aracılığıyla aktif renal sekresyon olan diğer ilaçlarla birlikte kullanıldığında, ilaç etkileşimi olasılığı düşünülmelidir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Trimetoprim gibi, özellikle başlıca eliminasyon şekli organik katyonik transport sistemi aracılığıyla aktif renal sekresyon olan diğer ilaçlarla birlikte kullanıldığında, ilaç etkileşimi olasılığı düşünülmelidir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Mümkünse, lamivudinin sorbitol veya diğer ozmotik polialkol veya monosakkarit alkol içeren ilaçlarla kronik birlikte kullanımından kaçınılmalıdır (örneğin; ksilitol, mannitol, laktitol, maltitol)."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Mümkünse, lamivudinin sorbitol veya diğer ozmotik polialkol veya monosakkarit alkol içeren ilaçlarla kronik birlikte kullanımından kaçınılmalıdır (örneğin; ksilitol, mannitol, laktitol, maltitol)."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Mümkünse, lamivudinin sorbitol veya diğer ozmotik polialkol veya monosakkarit alkol içeren ilaçlarla kronik birlikte kullanımından kaçınılmalıdır (örneğin; ksilitol, mannitol, laktitol, maltitol)."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Mümkünse, lamivudinin sorbitol veya diğer ozmotik polialkol veya monosakkarit alkol içeren ilaçlarla kronik birlikte kullanımından kaçınılmalıdır (örneğin; ksilitol, mannitol, laktitol, maltitol)."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Mümkünse, lamivudinin sorbitol veya diğer ozmotik polialkol veya monosakkarit alkol içeren ilaçlarla kronik birlikte kullanımından kaçınılmalıdır (örneğin; ksilitol, mannitol, laktitol, maltitol)."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Mümkünse, lamivudinin sorbitol veya diğer ozmotik polialkol veya monosakkarit alkol içeren ilaçlarla kronik birlikte kullanımından kaçınılmalıdır (örneğin; ksilitol, mannitol, laktitol, maltitol)."
+  }
+ }
+}

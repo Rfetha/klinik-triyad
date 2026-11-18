@@ -1,0 +1,535 @@
+{
+ "active_ingredient": "tolvaptan",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 20,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 20,
+   "upper": 25,
+   "action": "LIMITED_DATA",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 120,
+ "indication": [
+  "otozomal dominant polikistik böbrek hastalığı (ODPBH)"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 8,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 8,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": 8,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": 8,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "tolvaptan",
+  "benzazepin",
+  "benzazepin türevleri"
+ ],
+ "interactions": [
+  {
+   "partner": "Orta dereceli veya güçlü CYP3A inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "amprenavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "aprepitant",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "krizotinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "darunavir/ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fosamprenavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "imatinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "verapamil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "güçlü CYP3A indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "rifabutin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "rifapentin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "serum sodyum konsantrasyonunu arttıran tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "hipertonik salin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "oral sodyum formülasyonları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "yüksek sodyum içerikli tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Efervesan analjezik preparatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "dispepsi için sodyum içeren belirli tedaviler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "loop veya tiazid grubu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "diğer dar terapötik P-gp substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "dabigatran",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "BCRP substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "rosuvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "sülfasalazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "OCT1 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "metformin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "vazopresin analogları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "desmopresin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek fonksiyonları ciddi düzeyde azalmış hastalar için (yani tahmini glomerüler filtrasyon hızı (eGFR) <20) karaciğer hasarı riski artabilir; bu hastalar karaciğer toksisitesi açısından dikkatli bir şekilde izlenmelidir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek fonksiyonları ciddi düzeyde azalmış hastalar için (yani tahmini glomerüler filtrasyon hızı (eGFR) <20) karaciğer hasarı riski artabilir; bu hastalar karaciğer toksisitesi açısından dikkatli bir şekilde izlenmelidir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Geç 4. evre KBY (eGFR <25 mL/dk/1,73 m2) hastaları için kısıtlı veri bulunmaktadır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Bu bölünmüş doz rejimlerine göre, günlük toplam dozlar 60, 90 veya 120 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "JİDREN, hızlı ilerlediği kanıtlanmış 1 ilâ 4. evre kronik böbrek yetmezliği (KBY) olan yetişkinlerde tedavi başlangıcında otozomal dominant polikistik böbrek hastalığı (ODPBH) kistlerinin gelişiminin ve böbrek yetmezliğinin ilerlemesini yavaşlatmak için endikedir"
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "• ALT veya AST > ULN’nin 8 katı,"
+  },
+  "lab[1]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "• ALT veya AST > ULN’nin 8 katı,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 11,
+   "quote": "JİDREN’in gebelerde kullanımı kontrendikedir"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin maddeye ya da bölüm 6.1’de listelenen herhangi bir yardımcı maddeye veya benzazepin veya benzazepin türevlerine (bölüm 4.4’e bakınız) karşı aşırı hassasiyeti olanlarda"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin maddeye ya da bölüm 6.1’de listelenen herhangi bir yardımcı maddeye veya benzazepin veya benzazepin türevlerine (bölüm 4.4’e bakınız) karşı aşırı hassasiyeti olanlarda"
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin maddeye ya da bölüm 6.1’de listelenen herhangi bir yardımcı maddeye veya benzazepin veya benzazepin türevlerine (bölüm 4.4’e bakınız) karşı aşırı hassasiyeti olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Orta dereceli veya güçlü derecede CYP3A inhibitörleri aldıkları süre boyunca hastalara verilen tolvaptanın doz seviyesinin düşürülmesi tavsiye edilir (bölüm 4.2’ye bakınız). Orta dereceli veya güçlü CYP3A inhibitörleri alan hastalar, özellikle de bu inhibitörleri günde bir defadan daha sık alıyorlarsa, dikkatli bir şekilde tedavi edilmelidir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Orta dereceli (örneğin: amprenavir, aprepitant, atazanavir, siprofloksasin, krizotinib, darunavir/ritonavir, diltiazem, eritromisin, flukonazol, fosamprenavir, imatinib, verapamil) veya güçlü (örneğin: itrakonazol, ketokonazol, ritonavir, klaritromisin) CYP3A inhibitörleri olan tıbbi ürünlerle eş zamanlı kullanılması tolvaptan maruziyet düzeyini arttırır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bundan dolayı, tolvaptanın güçlü CYP3A indükleyicileriyle (örneğin; rifampisin, rifabutin, rifapentin, fenitoin, karbamazepin ve sarı kantaron) eşzamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bundan dolayı, tolvaptanın güçlü CYP3A indükleyicileriyle (örneğin; rifampisin, rifabutin, rifapentin, fenitoin, karbamazepin ve sarı kantaron) eşzamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bundan dolayı, tolvaptanın güçlü CYP3A indükleyicileriyle (örneğin; rifampisin, rifabutin, rifapentin, fenitoin, karbamazepin ve sarı kantaron) eşzamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bundan dolayı, tolvaptanın güçlü CYP3A indükleyicileriyle (örneğin; rifampisin, rifabutin, rifapentin, fenitoin, karbamazepin ve sarı kantaron) eşzamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bundan dolayı, tolvaptanın güçlü CYP3A indükleyicileriyle (örneğin; rifampisin, rifabutin, rifapentin, fenitoin, karbamazepin ve sarı kantaron) eşzamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bundan dolayı, tolvaptanın güçlü CYP3A indükleyicileriyle (örneğin; rifampisin, rifabutin, rifapentin, fenitoin, karbamazepin ve sarı kantaron) eşzamanlı kullanılmasından kaçınılmalıdır."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Tolvaptanın serum sodyum konsantrasyonunu arttıran tıbbi ürünlerle eşzamanlı kullanılması, daha yüksek bir hipernatremi geliştirme riskiyle sonuçlanır ve bundan dolayı tavsiye edilmez."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Tolvaptanın hipertonik salin, oral sodyum formülasyonları ve serum sodyum konsantrasyonunu arttıran tıbbi ürünlerle birlikte uygulandığı klinik çalışmalardan elde edilmiş hiçbir deneyim ve bilgi yoktur."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Tolvaptanın hipertonik salin, oral sodyum formülasyonları ve serum sodyum konsantrasyonunu arttıran tıbbi ürünlerle birlikte uygulandığı klinik çalışmalardan elde edilmiş hiçbir deneyim ve bilgi yoktur."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Efervesan analjezik preparatlar gibi yüksek sodyum içerikli tıbbi ürünler ve dispepsi için sodyum içeren belirli tedaviler de serum sodyum konsantrasyonunu arttırabilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Efervesan analjezik preparatlar gibi yüksek sodyum içerikli tıbbi ürünler ve dispepsi için sodyum içeren belirli tedaviler de serum sodyum konsantrasyonunu arttırabilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Efervesan analjezik preparatlar gibi yüksek sodyum içerikli tıbbi ürünler ve dispepsi için sodyum içeren belirli tedaviler de serum sodyum konsantrasyonunu arttırabilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Her ne kadar tolvaptan ile loop veya tiazid grubu diüretiklerin eşzamanlı kullanılmasının bir sinerjik veya aditif etkisi varmış gibi görünmese de, her ilaç sınıfının şiddetli dehidrasyona sebep olma potansiyeli vardır – ki bu da, renal bozukluk açısından bir risk teşkil eder. Dehidrasyon veya renal bozukluk belirgin hâle gelirse, uygun tedbirler alınmalıdır"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bundan dolayı, digoksin veya diğer dar terapötik P-pg substratları (örneğin dabigatran) kullanan hastalar tolvaptan ilacıyla tedavi edildiklerinde dikkatli bir şekilde tedavi edilmeli ve aşırı etkiler açısından değerlendirilmelidir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bundan dolayı, digoksin veya diğer dar terapötik P-pg substratları (örneğin dabigatran) kullanan hastalar tolvaptan ilacıyla tedavi edildiklerinde dikkatli bir şekilde tedavi edilmeli ve aşırı etkiler açısından değerlendirilmelidir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bundan dolayı, digoksin veya diğer dar terapötik P-pg substratları (örneğin dabigatran) kullanan hastalar tolvaptan ilacıyla tedavi edildiklerinde dikkatli bir şekilde tedavi edilmeli ve aşırı etkiler açısından değerlendirilmelidir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Tolvaptan (90 mg) ile rosuvastatin (5 mg) birlikte kullanımıyla, BCRP substratı, rosuvastatin Cmaks değeri %54 ve EAA değeri %69 artmıştır. Eğer BCRP substratları (örneğin, sülfasalazin) tolvaptan ile birlikte kullanılırsa, hastalar dikkatlice takip edilmeli ve bu ilaçların aşırı etkileri açısından değerlendirilmelidir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Tolvaptan (90 mg) ile rosuvastatin (5 mg) birlikte kullanımıyla, BCRP substratı, rosuvastatin Cmaks değeri %54 ve EAA değeri %69 artmıştır. Eğer BCRP substratları (örneğin, sülfasalazin) tolvaptan ile birlikte kullanılırsa, hastalar dikkatlice takip edilmeli ve bu ilaçların aşırı etkileri açısından değerlendirilmelidir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Tolvaptan (90 mg) ile rosuvastatin (5 mg) birlikte kullanımıyla, BCRP substratı, rosuvastatin Cmaks değeri %54 ve EAA değeri %69 artmıştır. Eğer BCRP substratları (örneğin, sülfasalazin) tolvaptan ile birlikte kullanılırsa, hastalar dikkatlice takip edilmeli ve bu ilaçların aşırı etkileri açısından değerlendirilmelidir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Eğer OCT1 substratları (örneğin metformin) tolvaptan ile birlikte uygulanırsa, hastalar dikkatli bir şekilde tedavi edilmeli ve bu ilaçların aşırı etkilerine karşı değerlendirilmelidir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Eğer OCT1 substratları (örneğin metformin) tolvaptan ile birlikte uygulanırsa, hastalar dikkatli bir şekilde tedavi edilmeli ve bu ilaçların aşırı etkilerine karşı değerlendirilmelidir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bundan dolayı, tolvaptanla birlikte uygulandığında, örneğin desmopresin gibi vazopresin analoglarının etkisi, bu tür analogları kanamayı önlemek veya kontrol etmek amacıyla kullanan hastalarda azalabilir. JİDREN’in vazopresin analoglarıyla birlikte uygulanması tavsiye edilmez."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bundan dolayı, tolvaptanla birlikte uygulandığında, örneğin desmopresin gibi vazopresin analoglarının etkisi, bu tür analogları kanamayı önlemek veya kontrol etmek amacıyla kullanan hastalarda azalabilir. JİDREN’in vazopresin analoglarıyla birlikte uygulanması tavsiye edilmez."
+  },
+  "lab[2]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "• ALT veya AST > ULN’nin 3 katı ve (BT>ULN’nin 2 katı ya da Uluslararası Normalize Edilmiş Oran [NR]>1,5),"
+  },
+  "lab[3]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "• ALT veya AST > ULN’nin 3 katı ve (BT>ULN’nin 2 katı ya da Uluslararası Normalize Edilmiş Oran [NR]>1,5),"
+  }
+ }
+}

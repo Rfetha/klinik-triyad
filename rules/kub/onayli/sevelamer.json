@@ -1,0 +1,132 @@
+{
+ "active_ingredient": "sevelamer",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "hemodiyaliz veya periton diyaliz alan yetişkin hastalarda hiperfosfateminin kontrolü",
+  "serum fosfor düzeyi ≥ 5,5 mg/dl (1,78 mmol/l) değerinin üzerinde olup diyaliz almayan erişkin kronik böbrek hastalığında hiperfosfateminin kontrolü"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": null,
+   "upper": 1.78,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "IP",
+   "uln_multiple": false
+  }
+ ],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sevelamer"
+ ],
+ "interactions": [
+  {
+   "partner": "siprofloksasin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "mikofenolat mofetil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "levotiroksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "proton pompası inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Biyoyararlanımının azalmasıyla klinik güvenliliği ve etkililiği değişebilecek bir ilaç",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "LAMERİS, hemodiyaliz veya periton diyaliz alan yetişkin hastalarda hiperfosfateminin kontrolünde endikedir. LAMERİS aynı zamanda serum fosfor düzeyi ≥ 5,5 mg/dl (1,78 mmol/l) değerinin üzerinde olup diyaliz almayan erişkin kronik böbrek hastalığında da hiperfosfateminin kontrolünde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "LAMERİS hamilelerde sadece eğer çok açık ihtiyaç varsa ve anne ve fetüsün her ikisi için de dikkatli bir risk/yarar analizi yapıldıktan sonra kullanılmalıdır."
+  },
+  "lab[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "LAMERİS'in etkililiği ve güvenliliği, kronik böbrek yetmezliği olup serum fosfor düzeyi < 1,78 mmol/l olan ve diyaliz almayan erişkin hastalarda belirlenmemiştir. Bu nedenle bu hastalarda LAMERİS kullanımı henüz önerilmemektedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "-Etkin madde veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılık"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dolayısıyla LAMERİS, siproflaksasin ile eşzamanlı kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Etkileşim olasılığı göz ardı edilmediğinden mikofenolat mofetil, siklosporin ve takrolimus ile kombine kullanımda ve bırakılması sonrasında bu ilaçların kan konsantrasyonlarının yakından takip edilmesi düşünülmelidir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Etkileşim olasılığı göz ardı edilmediğinden mikofenolat mofetil, siklosporin ve takrolimus ile kombine kullanımda ve bırakılması sonrasında bu ilaçların kan konsantrasyonlarının yakından takip edilmesi düşünülmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Etkileşim olasılığı göz ardı edilmediğinden mikofenolat mofetil, siklosporin ve takrolimus ile kombine kullanımda ve bırakılması sonrasında bu ilaçların kan konsantrasyonlarının yakından takip edilmesi düşünülmelidir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle Sevelamer karbonat ve levotiroksini birlikte alan hastaların troid stimüle edici hormon (TSH) seviyelerinin yakından takip edilmesi önerilmektedir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Antiaritmikler ve antikonvülzan ilaçlar: Aritmi kontrolü için anti aritmik ilaçlar alanlar ile nöbetlerin kontrolü için antikonvülzan ilaçları kullanan hastalar klinik çalışmalara dahil edilmemiştir. Dolayısıyla emilimde olası düşüş göz ardı edilemez. Antiaritmik tıbbi ürün LAMERİS’den en az bir saat önce veya üç saat sonra alınmalıdır ve kan değerlerinin takibi değerlendirilebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "LAMERİS ile eş zamanlı olarak tedavi gören hastalara proton pompası inhibitörleri reçete edilirken dikkatli olunmalıdır. Fosfat serum seviyesi takip edilmeli ve LAMERİS dozu bu doğrultuda ayarlanmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Biyoyararlanımının azalmasıyla klinik güvenliliği ve etkililiği değişebilecek bir ilaç alınırken, bu ilaç LAMERİS kullanmadan bir saat önce ya da kullandıktan 3 saat sonra alınmalıdır veya doktor kan düzeylerini izlemeyi göz önünde bulundurmalıdır."
+  }
+ }
+}

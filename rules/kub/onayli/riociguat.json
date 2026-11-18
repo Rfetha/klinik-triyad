@@ -1,0 +1,502 @@
+{
+ "active_ingredient": "riociguat",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 80,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 7.5,
+ "indication": [
+  "inoperabl KTEPH",
+  "cerrahi tedavi sonrasında dirençli veya nükseden KTEPH",
+  "Pulmoner arteriyel hipertansiyon (PAH, DSÖ Grup 1)"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "measure": "ALT",
+   "lower": 3,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "uln_multiple": true
+  },
+  {
+   "measure": "AST",
+   "lower": 3,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "uln_multiple": true
+  },
+  {
+   "measure": "DBil",
+   "lower": 2,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "riociguat"
+ ],
+ "interactions": [
+  {
+   "partner": "PDE-5 inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "sildenafil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "tadalafil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "vardenafil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "Nitratlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "nitrik oksit açığa çıkaran bileşikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "amil nitrit",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "nitrogliserin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Çözünür Guanilat Siklaz Stimülatörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "güçlü, çok yolaklı CYP ve P-gp/BCRP inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "azol antimikotikler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "güçlü CYP1A1 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "erlotinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "siklosporin A",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "güçlü P-gp (P-glikoprotein)/BCRP (meme kanseri direnç proteini) inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "Tirozin kinaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "gefitinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "UDP-Glikoziltransferazlar (UGT) 1A1 ve 1A9 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Üst gastrointestinal pH değerini artıran ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Antiasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "alüminyum hidroksit/magnezyum hidroksit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "bosentan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "güçlü CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fenobarbiton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "HAART",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "abakavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "rilpivirin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "efavirenz",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "kobikistat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "elvitegravir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "darunavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "- PDE-5 inhibitörleri (sildenafil, tadalafil, vardenafil gibi) ile birlikte kullanımında (Bkz. Bölüm 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "- PDE-5 inhibitörleri (sildenafil, tadalafil, vardenafil gibi) ile birlikte kullanımında (Bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "- PDE-5 inhibitörleri (sildenafil, tadalafil, vardenafil gibi) ile birlikte kullanımında (Bkz. Bölüm 4.5)."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "- PDE-5 inhibitörleri (sildenafil, tadalafil, vardenafil gibi) ile birlikte kullanımında (Bkz. Bölüm 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "- Nitratlarla veya nitrik oksit açığa çıkaran bileşikler ile (örn. amil nitrit) herhangi bir formda, bazı keyif verici maddeler de dahil olmak üzere, eşzamanlı uygulanmasında (Bkz. Bölüm 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "- Nitratlarla veya nitrik oksit açığa çıkaran bileşikler ile (örn. amil nitrit) herhangi bir formda, bazı keyif verici maddeler de dahil olmak üzere, eşzamanlı uygulanmasında (Bkz. Bölüm 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "- Nitratlarla veya nitrik oksit açığa çıkaran bileşikler ile (örn. amil nitrit) herhangi bir formda, bazı keyif verici maddeler de dahil olmak üzere, eşzamanlı uygulanmasında (Bkz. Bölüm 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bir klinik çalışmada riociguatın en yüksek dozu, (2,5 mg tablet, günde üç defa), dilaltı nitrogliserinin (0,4 mg) kan basıncı düşürücü etkisini, ilaç alındıktan 4 ve 8 saat sonra güçlendirmiştir. Bu nedenle, DUOPHEAL’in nitratlarla veya nitrik oksit açığa çıkaran bileşikler ile (amil nitrit gibi) herhangi bir formda, bazı keyif verici maddeler de dahil olmak üzere, eşzamanlı uygulanması kontrendikedir (Bkz. Bölüm 4.3)."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Çözünür Guanilat Siklaz Stimülatörleri Riociguatın diğer çözünür guanilat siklaz simülatörleriyle birlikte kullanımı kontrendikedir"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ketokonazol veya itrakonazol gibi güçlü, çok yolaklı CYP ve P-gp/BCRP inhibitörlerinden stabil dozlarda alan hastalarda DUOPHEAL tedavisine başlandığında hipotansiyon riskini azaltmak için günde üç kez 0,5 mg'lık bir riociguat başlangıç dozu düşünülmelidir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ketokonazol veya itrakonazol gibi güçlü, çok yolaklı CYP ve P-gp/BCRP inhibitörlerinden stabil dozlarda alan hastalarda DUOPHEAL tedavisine başlandığında hipotansiyon riskini azaltmak için günde üç kez 0,5 mg'lık bir riociguat başlangıç dozu düşünülmelidir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ketokonazol veya itrakonazol gibi güçlü, çok yolaklı CYP ve P-gp/BCRP inhibitörlerinden stabil dozlarda alan hastalarda DUOPHEAL tedavisine başlandığında hipotansiyon riskini azaltmak için günde üç kez 0,5 mg'lık bir riociguat başlangıç dozu düşünülmelidir."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": " Riociguatın güçlü, çok yolaklı sitokrom P450 (CYP) inhibitörleri ve P-gp (P- glikoprotein)/BCRP (meme kanseri direnç proteini) inhibitörleri gibi azol antimikotikler (örn. ketokonazol, posakonazol, itrakonazol) ya da HIV proteaz inhibitörleri (örn. ritonavir) ile eşzamanlı kullanılması, riociguat maruziyetinde belirgin bir artışla sonuçlanır(Bkz. Bölüm 4.5 ve 5.2).  Güçlü, çok yolaklı CYP inhibitörleri ve P-gp/BCRP inhibitörlerinden stabil dozlarda alan hastalara DUOPHEAL reçete edilmeden önce her hasta için ayrı ayrı fayda-risk analizi yapılmalıdır. Hipotansiyon riskini azaltmak için doz azaltımı ve hipotansiyon belirti ve semptomlarının izlenmesi düşünülmelidir"
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": " Riociguatın güçlü, çok yolaklı sitokrom P450 (CYP) inhibitörleri ve P-gp (P- glikoprotein)/BCRP (meme kanseri direnç proteini) inhibitörleri gibi azol antimikotikler (örn. ketokonazol, posakonazol, itrakonazol) ya da HIV proteaz inhibitörleri (örn. ritonavir) ile eşzamanlı kullanılması, riociguat maruziyetinde belirgin bir artışla sonuçlanır(Bkz. Bölüm 4.5 ve 5.2).  Güçlü, çok yolaklı CYP inhibitörleri ve P-gp/BCRP inhibitörlerinden stabil dozlarda alan hastalara DUOPHEAL reçete edilmeden önce her hasta için ayrı ayrı fayda-risk analizi yapılmalıdır. Hipotansiyon riskini azaltmak için doz azaltımı ve hipotansiyon belirti ve semptomlarının izlenmesi düşünülmelidir"
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": " Riociguatın güçlü, çok yolaklı sitokrom P450 (CYP) inhibitörleri ve P-gp (P- glikoprotein)/BCRP (meme kanseri direnç proteini) inhibitörleri gibi azol antimikotikler (örn. ketokonazol, posakonazol, itrakonazol) ya da HIV proteaz inhibitörleri (örn. ritonavir) ile eşzamanlı kullanılması, riociguat maruziyetinde belirgin bir artışla sonuçlanır(Bkz. Bölüm 4.5 ve 5.2).  Güçlü, çok yolaklı CYP inhibitörleri ve P-gp/BCRP inhibitörlerinden stabil dozlarda alan hastalara DUOPHEAL reçete edilmeden önce her hasta için ayrı ayrı fayda-risk analizi yapılmalıdır. Hipotansiyon riskini azaltmak için doz azaltımı ve hipotansiyon belirti ve semptomlarının izlenmesi düşünülmelidir"
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": " Riociguatın güçlü, çok yolaklı sitokrom P450 (CYP) inhibitörleri ve P-gp (P- glikoprotein)/BCRP (meme kanseri direnç proteini) inhibitörleri gibi azol antimikotikler (örn. ketokonazol, posakonazol, itrakonazol) ya da HIV proteaz inhibitörleri (örn. ritonavir) ile eşzamanlı kullanılması, riociguat maruziyetinde belirgin bir artışla sonuçlanır(Bkz. Bölüm 4.5 ve 5.2).  Güçlü, çok yolaklı CYP inhibitörleri ve P-gp/BCRP inhibitörlerinden stabil dozlarda alan hastalara DUOPHEAL reçete edilmeden önce her hasta için ayrı ayrı fayda-risk analizi yapılmalıdır. Hipotansiyon riskini azaltmak için doz azaltımı ve hipotansiyon belirti ve semptomlarının izlenmesi düşünülmelidir"
+  },
+  "interactions[16]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": " Riociguatın tirozin kinaz inhibitörü erlotinib gibi güçlü CYP1A1 inhibitörleri ve"
+  },
+  "interactions[17]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": " Riociguatın tirozin kinaz inhibitörü erlotinib gibi güçlü CYP1A1 inhibitörleri ve"
+  },
+  "interactions[18]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "immünosupresif ilaç siklosporin A gibi güçlü P-gp (P-glikoprotein)/BCRP (meme kanseri direnç proteini) inhibitörleri ile eşzamanlı kullanılması, riociguat maruziyetini artırabilir (bkz. Bölüm 4.5 ve 5.2). Bu ilaçlar dikkatli kullanılmalıdır. Kan basıncı takip edilmeli ve riociguat dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[19]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "immünosupresif ilaç siklosporin A gibi güçlü P-gp (P-glikoprotein)/BCRP (meme kanseri direnç proteini) inhibitörleri ile eşzamanlı kullanılması, riociguat maruziyetini artırabilir (bkz. Bölüm 4.5 ve 5.2). Bu ilaçlar dikkatli kullanılmalıdır. Kan basıncı takip edilmeli ve riociguat dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Tirozin kinaz inhibitörleri sınıfı,"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP1A1’in potent inhibitörleri olarak tanımlanmış olup, in vitro ortamda erlotinib ve gefitinib en yüksek inhibitör potensi göstermiştir. Buna göre, CYP1A1 inhibisyonuna bağlı ilaç-ilaç etkileşimi (Bkz. Bölüm 5.2), özellikle sigara kullanan kişilerde riociguat maruziyetinde artışa neden olabilir. Bu nedenle güçlü CYP1A1 inhibitörleri dikkatli kullanılmalıdır"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "UDP-Glikoziltransferazlar (UGT) 1A1 ve 1A9 inhibitörleri, farmakolojik olarak aktif olan riociguat metaboliti M1'in maruziyetini potansiyel olarak artırabilir (farmakolojik aktivite: riociguatın 1/10'u ila 1/3'ü). Bu maddelerle birlikte uygulama için doz titrasyonu ile ilgili tavsiyeye uyunuz"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Üst gastrointestinal pH değerini artıran ilaçların bir arada kullanılması, oral biyoyararlanımda azalmaya neden olabilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Antiasitler DUOPHEAL’tan iki saat önce veya en az bir saat sonra alınmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Eşzamanlı antiasit alüminyum hidroksit/magnezyum hidroksit uygulanması, riociguatın ortalama EAA değerini %34 ve ortalama Cmaks değerini %56 düşürmüştür"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP3A4’ün orta düzeyli indükleyicisi olduğu bildirilmiş olan bosentan, PAH hastalarında riociguatın kararlı durumdaki plazma konsantrasyonlarını %27 oranında azaltmıştır; (Bkz. Bölüm 4.1 ve 5.1). Bosentan ile birlikte uygulama için doz titrasyonu ile ilgili tavsiyeye uyunuz"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Riociguatın güçlü CYP3A4 indükleyicileri (örn. fenitoin, karbamazepin, fenobarbiton veya sarı kantaron [St. John’s Wort]) ile eşzamanlı uygulanması da riociguat plazma konsantrasyonunun azalmasına neden olabilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Riociguatın güçlü CYP3A4 indükleyicileri (örn. fenitoin, karbamazepin, fenobarbiton veya sarı kantaron [St. John’s Wort]) ile eşzamanlı uygulanması da riociguat plazma konsantrasyonunun azalmasına neden olabilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Riociguatın güçlü CYP3A4 indükleyicileri (örn. fenitoin, karbamazepin, fenobarbiton veya sarı kantaron [St. John’s Wort]) ile eşzamanlı uygulanması da riociguat plazma konsantrasyonunun azalmasına neden olabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Riociguatın güçlü CYP3A4 indükleyicileri (örn. fenitoin, karbamazepin, fenobarbiton veya sarı kantaron [St. John’s Wort]) ile eşzamanlı uygulanması da riociguat plazma konsantrasyonunun azalmasına neden olabilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Stabil dozlarda güçlü, çok yolaklı CYP (özellikle CYP1A1 CYP3A4) ve P-gp/BCRP inhibitörlerinden alan hastalarda, örneğin HAART'ta bulunduğu gibi DUOPHEAL tedavisi başlandığında hipotansiyon riskini azaltmak için azaltılmış bir başlangıç dozu düşünülmelidir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İn vitro, abakavir, rilpivirin, efavirenz, ritonavir, kobikistat ve elvitegravir, CYP1A1'i ve riociguat metabolizmasını, en güçlü inhibitör olarak abakavir ile listelenen düzeyde inhibe etmiştir. Kobikistat, ritonavir, atazanavir ve darunavir ayrıca CYP3A inhibitörleri olarak sınıflandırılmaktadır."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İn vitro, abakavir, rilpivirin, efavirenz, ritonavir, kobikistat ve elvitegravir, CYP1A1'i ve riociguat metabolizmasını, en güçlü inhibitör olarak abakavir ile listelenen düzeyde inhibe etmiştir. Kobikistat, ritonavir, atazanavir ve darunavir ayrıca CYP3A inhibitörleri olarak sınıflandırılmaktadır."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İn vitro, abakavir, rilpivirin, efavirenz, ritonavir, kobikistat ve elvitegravir, CYP1A1'i ve riociguat metabolizmasını, en güçlü inhibitör olarak abakavir ile listelenen düzeyde inhibe etmiştir. Kobikistat, ritonavir, atazanavir ve darunavir ayrıca CYP3A inhibitörleri olarak sınıflandırılmaktadır."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İn vitro, abakavir, rilpivirin, efavirenz, ritonavir, kobikistat ve elvitegravir, CYP1A1'i ve riociguat metabolizmasını, en güçlü inhibitör olarak abakavir ile listelenen düzeyde inhibe etmiştir. Kobikistat, ritonavir, atazanavir ve darunavir ayrıca CYP3A inhibitörleri olarak sınıflandırılmaktadır."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İn vitro, abakavir, rilpivirin, efavirenz, ritonavir, kobikistat ve elvitegravir, CYP1A1'i ve riociguat metabolizmasını, en güçlü inhibitör olarak abakavir ile listelenen düzeyde inhibe etmiştir. Kobikistat, ritonavir, atazanavir ve darunavir ayrıca CYP3A inhibitörleri olarak sınıflandırılmaktadır."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İn vitro, abakavir, rilpivirin, efavirenz, ritonavir, kobikistat ve elvitegravir, CYP1A1'i ve riociguat metabolizmasını, en güçlü inhibitör olarak abakavir ile listelenen düzeyde inhibe etmiştir. Kobikistat, ritonavir, atazanavir ve darunavir ayrıca CYP3A inhibitörleri olarak sınıflandırılmaktadır."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "İn vitro, abakavir, rilpivirin, efavirenz, ritonavir, kobikistat ve elvitegravir, CYP1A1'i ve riociguat metabolizmasını, en güçlü inhibitör olarak abakavir ile listelenen düzeyde inhibe etmiştir. Kobikistat, ritonavir, atazanavir ve darunavir ayrıca CYP3A inhibitörleri olarak sınıflandırılmaktadır."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi böbrek yetmezliği bulunan hastalardaki (kreatinin klirensi <30 mL/dak) veriler kısıtlıdır ve diyaliz tedavisi görmekte olan hastalar için veri yoktur. Bu nedenle DUOPHEAL’in bu hastalarda kullanılması önerilmemektedir"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi böbrek yetmezliği bulunan hastalardaki (kreatinin klirensi <30 mL/dak) veriler kısıtlıdır ve diyaliz tedavisi görmekte olan hastalar için veri yoktur. Bu nedenle DUOPHEAL’in bu hastalarda kullanılması önerilmemektedir"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Hafif veya orta derecede böbrek yetmezliği bulunan hastalarda (kreatinin klirensi <80 - 30 mL/dak) riociguata maruziyetin daha yüksek olduğu görülmüştür (bkz. Bölüm 5.2). Böbrek yetmezliği olan hastalarda yüksek hipotansiyon riski bulunduğundan, bireysel doz titrasyonu sırasında özellikle dikkatli olunmalıdır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "DUOPHEAL’in maksimum toplam günlük dozu 7,5 mg’dır (günde 3 defa 2,5 mg)."
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Tedavinin başlangıcından önce yükselmiş karaciğer aminotransferaz değerleri (>3 x Normal Üst Sınır (ULN)) veya yükselmiş direkt bilirubin (>2 x ULN) değerleri görülen hastalarda riociguatla klinik deneyim bulunmamaktadır ve bu hastalarda riociguat önerilmez."
+  },
+  "lab[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Tedavinin başlangıcından önce yükselmiş karaciğer aminotransferaz değerleri (>3 x Normal Üst Sınır (ULN)) veya yükselmiş direkt bilirubin (>2 x ULN) değerleri görülen hastalarda riociguatla klinik deneyim bulunmamaktadır ve bu hastalarda riociguat önerilmez."
+  },
+  "lab[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Tedavinin başlangıcından önce yükselmiş karaciğer aminotransferaz değerleri (>3 x Normal Üst Sınır (ULN)) veya yükselmiş direkt bilirubin (>2 x ULN) değerleri görülen hastalarda riociguatla klinik deneyim bulunmamaktadır ve bu hastalarda riociguat önerilmez."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Kronik tromboembolik pulmoner hipertansiyon (KTEPH, Dünya Sağlık Örgütü (DSÖ) Grup 4): DUOPHEAL,  inoperabl KTEPH’li,  cerrahi tedavi sonrasında dirençli veya nükseden KTEPH’li erişkin hastaların tedavisinde egzersiz kapasitesinin ve DSÖ fonksiyonel sınıfının iyileştirilmesinde endikedir. Pulmoner arteriyel hipertansiyon (PAH, DSÖ Grup 1): DUOPHEAL, erişkin PAH hastalarının tedavisinde, egzersiz kapasitesinin ve DSÖ fonksiyonel sınıfının iyileştirilmesinde ve klinik kötüye gidişin geciktirilmesinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "Bu nedenle DUOPHEAL gebelik döneminde kontrendikedir (Bkz. Bölüm 4.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "- Etkin madde ya da bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan kişilerde"
+  }
+ }
+}

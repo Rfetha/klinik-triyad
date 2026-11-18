@@ -21,7 +21,7 @@ ON_DOLUM = ROOT / "rules/kub/on_dolum"
 SCOPE_K162 = ROOT / "rules/kub/scope_k162.json"
 ON_DOLUM_K162 = ROOT / "rules/kub/on_dolum_k162"
 # Why: K166 partileri onaydan geçtikçe eklenir (a, b, ...); henüz birleştirilmeyenler listede yok
-K166_PARTIES = ("k166a", "k166b")
+K166_PARTIES = ("k166a", "k166b", "k166c")
 GOLD = ROOT / "data/gold/human_gold_25.json"
 OUT_DIR = ROOT / "rules/kub/onayli"
 KUB_FILE = ROOT / "rules/kub/kub.json"
@@ -48,7 +48,7 @@ def select_sources(
     chosen, missing = {}, []
     for item in scope["items"]:
         etken = item["etken"]
-        doc_id = root_doc.get(etken)
+        doc_id = item.get("doc_id_override") or root_doc.get(etken)  # K169-1
         key = _hash(doc_id) if doc_id else None  # K162 doc_id'leri "titck_" önekli
         if key in packets:
             chosen[etken] = (label, packets[key])
@@ -153,7 +153,7 @@ def merge(approved_dir: Path = OUT_DIR, gold_path: Path = GOLD) -> KubTable:
     return KubTable(
         meta=TableMeta(
             table="KÜB",
-            source=f"rules/kub/onayli/ ({len(rules)} etken; K153, K159, K162); sürüm tarihi altın meta'sından",
+            source=f"rules/kub/onayli/ ({len(rules)} etken; K153, K159, K162, K166); sürüm tarihi altın meta'sından",
             rule_version_date=meta["rule_version_date"],
             valid_until=None,
         ),

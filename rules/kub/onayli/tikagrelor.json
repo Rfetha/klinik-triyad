@@ -1,0 +1,347 @@
+{
+ "active_ingredient": "tikagrelor",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "akut koroner sendromlu hastalarda trombotik olayların (kardiyovasküler ölüm, miyokard enfarktüsü ve inme) önlenmesi (ASA ile birlikte)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "tikagrelor"
+ ],
+ "interactions": [
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "atazanavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "ASA",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "bradikardiyi uyardığı bilinen tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "güçlü CYP3A indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "güçlü P-glikoprotein (P-gp) inhibitörleri ve orta düzeyde CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "hemostazı değiştiren tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "morfin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "lovastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "dar terapötik indekse sahip CYP3A4 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "ergot alkaloidleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "dar terapötik indeksli ve P-gp bağımlı ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Rosuvastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Selektif serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "paroksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sertralin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sitalopram",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  }
+ ],
+ "source": "KÜB §4.5, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Eş zamanlı uygulama tikagrelore maruziyette belirgin bir artışa neden olabileceği için, güçlü CYP3A4 inhibitörleri (örn.; ketokonazol, klaritromisin, nefazodon, ritonavir ve atazanavir) ile tikagrelorun birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Eş zamanlı uygulama tikagrelore maruziyette belirgin bir artışa neden olabileceği için, güçlü CYP3A4 inhibitörleri (örn.; ketokonazol, klaritromisin, nefazodon, ritonavir ve atazanavir) ile tikagrelorun birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Eş zamanlı uygulama tikagrelore maruziyette belirgin bir artışa neden olabileceği için, güçlü CYP3A4 inhibitörleri (örn.; ketokonazol, klaritromisin, nefazodon, ritonavir ve atazanavir) ile tikagrelorun birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Eş zamanlı uygulama tikagrelore maruziyette belirgin bir artışa neden olabileceği için, güçlü CYP3A4 inhibitörleri (örn.; ketokonazol, klaritromisin, nefazodon, ritonavir ve atazanavir) ile tikagrelorun birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Eş zamanlı uygulama tikagrelore maruziyette belirgin bir artışa neden olabileceği için, güçlü CYP3A4 inhibitörleri (örn.; ketokonazol, klaritromisin, nefazodon, ritonavir ve atazanavir) ile tikagrelorun birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "• Eş zamanlı uygulama tikagrelore maruziyette belirgin bir artışa neden olabileceği için, güçlü CYP3A4 inhibitörleri (örn.; ketokonazol, klaritromisin, nefazodon, ritonavir ve atazanavir) ile tikagrelorun birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "tikagrelor ve 300 mg üzerindeki ASA’nın yüksek idame dozunun eş zamanlı uygulanması önerilmemektedir"
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Ayrıca tikagrelor, bradikardiyi uyardığı bilinen tıbbi ürünlerle eş zamanlı olarak uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Diğer CYP3A indükleyicilerinin (örn.; fenitoin, karbamazepin ve fenobarbital) tikagrelore maruziyeti azaltması beklenir. Tikagrelorun güçlü CYP3A indükleyicileri ile birlikte uygulanması, tikagrelor maruziyetini ve etkililiğini azaltabilir; bu nedenle tikagrelor ile eş zamanlı olarak uygulanmaları tercih edilmez."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Diğer CYP3A indükleyicilerinin (örn.; fenitoin, karbamazepin ve fenobarbital) tikagrelore maruziyeti azaltması beklenir. Tikagrelorun güçlü CYP3A indükleyicileri ile birlikte uygulanması, tikagrelor maruziyetini ve etkililiğini azaltabilir; bu nedenle tikagrelor ile eş zamanlı olarak uygulanmaları tercih edilmez."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Diğer CYP3A indükleyicilerinin (örn.; fenitoin, karbamazepin ve fenobarbital) tikagrelore maruziyeti azaltması beklenir. Tikagrelorun güçlü CYP3A indükleyicileri ile birlikte uygulanması, tikagrelor maruziyetini ve etkililiğini azaltabilir; bu nedenle tikagrelor ile eş zamanlı olarak uygulanmaları tercih edilmez."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Diğer CYP3A indükleyicilerinin (örn.; fenitoin, karbamazepin ve fenobarbital) tikagrelore maruziyeti azaltması beklenir. Tikagrelorun güçlü CYP3A indükleyicileri ile birlikte uygulanması, tikagrelor maruziyetini ve etkililiğini azaltabilir; bu nedenle tikagrelor ile eş zamanlı olarak uygulanmaları tercih edilmez."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisinin tikagrelor ile birlikte uygulanması, tikagrelorun Cmaks ve EAA değerlerini sırasıyla %73 ve %86 azaltmıştır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Tikagrelor ile eş zamanlı olarak siklosporin (600 mg) uygulanması, tikagrelorun Cmaks ve EAA değerlerini sırasıyla 2,3 ve 2,8 kat artırmıştır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Tikagrelorun, güçlü P-glikoprotein (P-gp) inhibitörleri ve orta düzeyde CYP3A4 inhibitörleri (örn.; verapamil, kinidin) olan ve tikagrelor maruziyetini de artırabilecek diğer etkin maddelerle eş zamanlı kullanımına ilişkin veri mevcut değildir. Eğer bu ilişkiden kaçınılamıyorsa eş zamanlı kullanımda dikkatli olunmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Tikagrelorun, güçlü P-glikoprotein (P-gp) inhibitörleri ve orta düzeyde CYP3A4 inhibitörleri (örn.; verapamil, kinidin) olan ve tikagrelor maruziyetini de artırabilecek diğer etkin maddelerle eş zamanlı kullanımına ilişkin veri mevcut değildir. Eğer bu ilişkiden kaçınılamıyorsa eş zamanlı kullanımda dikkatli olunmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Tikagrelorun, güçlü P-glikoprotein (P-gp) inhibitörleri ve orta düzeyde CYP3A4 inhibitörleri (örn.; verapamil, kinidin) olan ve tikagrelor maruziyetini de artırabilecek diğer etkin maddelerle eş zamanlı kullanımına ilişkin veri mevcut değildir. Eğer bu ilişkiden kaçınılamıyorsa eş zamanlı kullanımda dikkatli olunmalıdır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Klinik olarak endike olduğu takdirde, hemostazı değiştiren tıbbi ürünler tikagrelor ile kombinasyon halinde uygulanırken dikkatle kullanılmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Morfinle tedavi uygulanan AKS’li hastalarda tikagrelor ve aktif metabolitinin de aralarında olduğu oral P2Y12 inhibitörlerine gecikmiş ve azalmış maruziyet gözlenmiştir (tikagrelor maruziyetinde %35 azalma)."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Tikagrelorun 40 mg’ın üzerindeki simvastatin veya lovastatin dozlarıyla eş zamanlı olarak uygulanması tavsiye edilmemektedir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Tikagrelorun 40 mg’ın üzerindeki simvastatin veya lovastatin dozlarıyla eş zamanlı olarak uygulanması tavsiye edilmemektedir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Tikagrelor ile dar terapötik indekse sahip CYP3A4 substratlarının (örn.; sisaprid ya da ergot alkaloidleri) eş zamanlı uygulaması önerilmez; çünkü tikagrelor bu tıbbi ürünlere maruziyeti artırabilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Tikagrelor ile dar terapötik indekse sahip CYP3A4 substratlarının (örn.; sisaprid ya da ergot alkaloidleri) eş zamanlı uygulaması önerilmez; çünkü tikagrelor bu tıbbi ürünlere maruziyeti artırabilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Tikagrelor ile dar terapötik indekse sahip CYP3A4 substratlarının (örn.; sisaprid ya da ergot alkaloidleri) eş zamanlı uygulaması önerilmez; çünkü tikagrelor bu tıbbi ürünlere maruziyeti artırabilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple, digoksin gibi dar terapötik indeksli ve P-gp bağımlı ilaçlar tikagrelor ile aynı anda verildiğinde uygun klinik ve/veya laboratuvar takibinin yapılması önerilir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bu sebeple, digoksin gibi dar terapötik indeksli ve P-gp bağımlı ilaçlar tikagrelor ile aynı anda verildiğinde uygun klinik ve/veya laboratuvar takibinin yapılması önerilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Rosuvastatin kullanımının majör kardiyovasküler olayları önlemedeki faydaları ile artan rosuvastatin plazma konsantrasyonlarına bağlı riskler dikkatlice değerlendirilmelidir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Selektif serotonin geri alım inhibitörleri (SSRI) (örn.; paroksetin, sertralin ve sitalopram) ile kutanöz kanama anomalilerini içeren raporlar nedeniyle, kanama riskini artırabileceğinden tikagrelor ile SSRI’lar uygulanırken dikkatli olunması önerilmektedir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Selektif serotonin geri alım inhibitörleri (SSRI) (örn.; paroksetin, sertralin ve sitalopram) ile kutanöz kanama anomalilerini içeren raporlar nedeniyle, kanama riskini artırabileceğinden tikagrelor ile SSRI’lar uygulanırken dikkatli olunması önerilmektedir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Selektif serotonin geri alım inhibitörleri (SSRI) (örn.; paroksetin, sertralin ve sitalopram) ile kutanöz kanama anomalilerini içeren raporlar nedeniyle, kanama riskini artırabileceğinden tikagrelor ile SSRI’lar uygulanırken dikkatli olunması önerilmektedir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Selektif serotonin geri alım inhibitörleri (SSRI) (örn.; paroksetin, sertralin ve sitalopram) ile kutanöz kanama anomalilerini içeren raporlar nedeniyle, kanama riskini artırabileceğinden tikagrelor ile SSRI’lar uygulanırken dikkatli olunması önerilmektedir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Asetilsalisilik asit (ASA) ile birlikte uygulanan BRILINTA, tıbbi gözetimdeki hastalar ve perkütan koroner girişim (PKG) veya koroner arter bypass grefti (KABG) ile tedavi edilen hastalar da dahil olmak üzere, akut koroner sendromlu (stabil olmayan anjina, ST yükselmesiz miyokard enfarktüsü [NSTEMI] veya ST yükselmeli miyokard enfarktüsü [STEMI] olan) hastalarda trombotik olayların (kardiyovasküler ölüm, miyokard enfarktüsü ve inme) önlenmesinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 9,
+   "quote": "Tikagrelor hamilelik sırasında önerilmemektedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "• Etkin madde veya diğer yardımcı maddelere aşırı duyarlılık (bkz. Bölüm 4.8)"
+  }
+ }
+}

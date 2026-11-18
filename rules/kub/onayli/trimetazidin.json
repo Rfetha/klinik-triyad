@@ -1,0 +1,64 @@
+{
+ "active_ingredient": "trimetazidin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 61,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 35
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Birinci basamak antianjinal tedavilerle yeterli şekilde kontrol altına alınamayan veya bu tedavilere intolerans gösteren stabil anjina pektorisli erişkin hastaların semptomatik tedavisi için ekleme tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "trimetazidin"
+ ],
+ "interactions": [],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Ciddi böbrek yetmezliği (kreatinin klerensi <30 mL/dk)."
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Ciddi böbrek yetmezliği (kreatinin klerensi <30 mL/dk)."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Orta derecede böbrek yetmezliği olan hastalarda (kreatinin klerensi 30-60 mL/dk) (bkz. Bölüm 4.4 ve 5.2), tavsiye edilen doz sabah kahvaltıyla günde bir tablettir (1 x 35 mg)."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Birinci basamak antianjinal tedavilerle yeterli şekilde kontrol altına alınamayan veya bu tedavilere intolerans gösteren stabil anjina pektorisli erişkin hastaların semptomatik tedavisi için ekleme tedavisi olarak endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 3,
+   "quote": "VASTAREL gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık,"
+  }
+ }
+}

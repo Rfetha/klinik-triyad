@@ -1,0 +1,832 @@
+{
+ "active_ingredient": "ketokonazol",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 400,
+ "indication": [
+  "sistemik fungal enfeksiyonlar (blastomikozis, koksidioidomikozis, histoplazmozis, kromomikozis ve parakoksidioidomikozis)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "ketokonazol"
+ ],
+ "interactions": [
+  {
+   "partner": "astemizol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "bepridil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "halofantrin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "dizopramid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "dofetilid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "levasetilmetadol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "mizolastin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "kinidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "sertindol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "terfenadin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "domperidon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "triazolam",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "oral midazolam",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "alprazolam",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "CYP3A4 tarafından metabolize edilen HMG-CoA redüktaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "lovastatin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "ergo alkaloidleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Dihidroergotamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "ergometrin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "ergotamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "metilergometrin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Nizoldipin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Eplerenon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "İrinotekan",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Everolimus",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Uzun QT sendromu/Torsades de Pointes’e neden olabilen ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "potansiyel hepatotoksik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "asit nötralize edici ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "alüminyum hidroksit",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "Gastrik asiditeyi azaltan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antimuskarinikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "histamin H2-blokerleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "proton pompa inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "sukralfat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "güçlü enzim indükleyici ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "izoniyazid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "nevirapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Alfentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sulfentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "brotizolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "buspiron",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "silostazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "ebastin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "eletriptan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "IV midazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "ketiapin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "reboksetin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "repaglinid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "rifabutin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "sildenafil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "solifenasin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "tolterodin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "trimetreksat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "amlodipin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "felodipin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "nikardipin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "nifedipin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "bosentan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Bazı immünosüpresif ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "rapamisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "bazı antineoplastik ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Vinka alkaloidleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "büsülfan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "dosetaksel",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "paklitaksel",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "erlotinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "imatinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.3, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Günlük önerilen doz olan 200 mg-400 mg aşılmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 2,
+   "quote": "Ketokonazol süspansiyon, diğer tedavilerin başarısız olduğu veya bu tedavilere tolerans geliştirmiş hastalarda sistemik fungal enfeksiyonların (blastomikozis, koksidioidomikozis, histoplazmozis, kromomikozis ve parakoksidioidomikozis) tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "KETORAL süspansiyon bu nedenle, annede sağlayacağı olası yararlar, fetüste meydana gelebilecek olası zarar riskinin üzerinde olmadıkça gebelikte kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Ketokonazole veya içeriğindeki diğer maddelere aşırı duyarlı olduğu bilinen hastalarda,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[8]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[9]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[10]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[11]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CYP3A4 substratları olan astemizol, bepridil, halofantrin, dizopramid, sisaprid, dofetilid, levasetilmetadol (levometadil), mizolastin, pimozid, kinidin, sertindol ya da terfenadinin KETORAL süspansiyon ile birlikte kullanımı, bu tıbbi ürünlerin plazma konsantrasyonlarının artması sonucunda QT uzamasına ve nadiren Torsades de Pointes'e yol açtığından kontrendikedir."
+  },
+  "interactions[12]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Birlikte domperidon kullanımı (QT uzamasına yol açabilir),"
+  },
+  "interactions[13]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Birlikte triazolam ve oral midazolam ve alprazolam ile birlikte kullanımı (Oral"
+  },
+  "interactions[14]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Birlikte triazolam ve oral midazolam ve alprazolam ile birlikte kullanımı (Oral"
+  },
+  "interactions[15]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Birlikte triazolam ve oral midazolam ve alprazolam ile birlikte kullanımı (Oral"
+  },
+  "interactions[16]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Miyopatiye yol açabileceğinden simvastatin ve lovastatin gibi CYP3A4 tarafından metabolize edilen HMG-CoA redüktaz inhibitörleriyle birlikte kullanımı,"
+  },
+  "interactions[17]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Miyopatiye yol açabileceğinden simvastatin ve lovastatin gibi CYP3A4 tarafından metabolize edilen HMG-CoA redüktaz inhibitörleriyle birlikte kullanımı,"
+  },
+  "interactions[18]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Miyopatiye yol açabileceğinden simvastatin ve lovastatin gibi CYP3A4 tarafından metabolize edilen HMG-CoA redüktaz inhibitörleriyle birlikte kullanımı,"
+  },
+  "interactions[19]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Dihidroergotamin, ergometrin (ergonovin), ergotamin ve metilergometrin (metilergonovin) gibi ergo alkaloidleri ile birlikte kullanımı,"
+  },
+  "interactions[20]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Dihidroergotamin, ergometrin (ergonovin), ergotamin ve metilergometrin (metilergonovin) gibi ergo alkaloidleri ile birlikte kullanımı,"
+  },
+  "interactions[21]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Dihidroergotamin, ergometrin (ergonovin), ergotamin ve metilergometrin (metilergonovin) gibi ergo alkaloidleri ile birlikte kullanımı,"
+  },
+  "interactions[22]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Dihidroergotamin, ergometrin (ergonovin), ergotamin ve metilergometrin (metilergonovin) gibi ergo alkaloidleri ile birlikte kullanımı,"
+  },
+  "interactions[23]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Dihidroergotamin, ergometrin (ergonovin), ergotamin ve metilergometrin (metilergonovin) gibi ergo alkaloidleri ile birlikte kullanımı,"
+  },
+  "interactions[24]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Nizoldipin ile birlikte kullanımı,"
+  },
+  "interactions[25]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Eplerenon ile birlikte kullanımı,"
+  },
+  "interactions[26]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "İrinotekan ile birlikte kullanımı,"
+  },
+  "interactions[27]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Everolimus ile birlikte kullanımı."
+  },
+  "interactions[28]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Uzun QT sendromu/Torsades de Pointes’e neden olabilen ilaçlar ile kullanıldığında uzun QT sendromu veya Torsades de Pointes oluşma riskini arttırabilirler. Bu nedenle bu ilaçlarla birlikte kullanılmamalıdır."
+  },
+  "interactions[29]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Hastalar tedavi esnasında alkol tüketilmemesi konusunda uyarılmalıdır."
+  },
+  "interactions[30]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Eğer mümkünse, diğer potansiyel hepatotoksik ilaçların kullanımından kaçınılmalıdır"
+  },
+  "interactions[31]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Beraberinde asit nötralize edici ilaçlar kullanan hastalarda (örneğin alüminyum hidroksit), bu ilaçlar KETORAL alındıktan en az 2 saat sonra kullanılmalıdır."
+  },
+  "interactions[32]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Beraberinde asit nötralize edici ilaçlar kullanan hastalarda (örneğin alüminyum hidroksit), bu ilaçlar KETORAL alındıktan en az 2 saat sonra kullanılmalıdır."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Gastrik asiditeyi azaltan ilaçlar ketokonazol emilimini bozar"
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ketokonazol ve güçlü enzim indükleyici ilaçların birlikte kullanılması önerilmez."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Rifampisin, rifabutin, karbamazepin, izoniyazid, nevirapin ve fenitoin gibi enzim indükleyici ilaçlar gastrik asit süpresanları (antiasitler, antimuskarinikler, histamin H2-blokerleri, proton pompa inhibitörleri, sukralfat) ketokonazol biyoyararlanımını anlamlı derecede azaltır."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Ritonavir ketokonazol biyoyararlanımını arttırır. Bu nedenle, birlikte kullanıldığında ketokonazol dozunun azaltılması önerilir."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[66]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[67]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer: Alfentanil, sulfentanil,brotizolam, buspiron, karbamazepin, silostazol, ebastin, eletriptan, fentanil, IV midazolam, ketiapin, reboksetin, repaglinid, rifabutin, sildenafil, solifenasin, tolterodin, trimetreksat, amlodipin, felodipin, nikardipin, nifedipin, bosentan, telitromisin."
+  },
+  "interactions[68]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bazı immünosüpresif ilaçlar, örn. Siklosporin, takrolimus, rapamisin (sirolimus-birlikte kullanımı önerilmez),"
+  },
+  "interactions[69]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bazı immünosüpresif ilaçlar, örn. Siklosporin, takrolimus, rapamisin (sirolimus-birlikte kullanımı önerilmez),"
+  },
+  "interactions[70]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bazı immünosüpresif ilaçlar, örn. Siklosporin, takrolimus, rapamisin (sirolimus-birlikte kullanımı önerilmez),"
+  },
+  "interactions[71]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bazı immünosüpresif ilaçlar, örn. Siklosporin, takrolimus, rapamisin (sirolimus-birlikte kullanımı önerilmez),"
+  },
+  "interactions[72]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Vinka alkaloidleri, büsülfan, dosetaksel, paklitaksel, erlotinib ve imatinib gibi bazı antineoplastik ilaçlar,"
+  },
+  "interactions[73]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Vinka alkaloidleri, büsülfan, dosetaksel, paklitaksel, erlotinib ve imatinib gibi bazı antineoplastik ilaçlar,"
+  },
+  "interactions[74]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Vinka alkaloidleri, büsülfan, dosetaksel, paklitaksel, erlotinib ve imatinib gibi bazı antineoplastik ilaçlar,"
+  },
+  "interactions[75]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Vinka alkaloidleri, büsülfan, dosetaksel, paklitaksel, erlotinib ve imatinib gibi bazı antineoplastik ilaçlar,"
+  },
+  "interactions[76]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Vinka alkaloidleri, büsülfan, dosetaksel, paklitaksel, erlotinib ve imatinib gibi bazı antineoplastik ilaçlar,"
+  },
+  "interactions[77]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Vinka alkaloidleri, büsülfan, dosetaksel, paklitaksel, erlotinib ve imatinib gibi bazı antineoplastik ilaçlar,"
+  },
+  "interactions[78]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Vinka alkaloidleri, büsülfan, dosetaksel, paklitaksel, erlotinib ve imatinib gibi bazı antineoplastik ilaçlar,"
+  }
+ }
+}

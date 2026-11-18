@@ -1,0 +1,90 @@
+{
+ "active_ingredient": "fosfomisin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 3000,
+ "indication": [
+  "Yetişkin kadın ve adölesan kızlardaki akut, komplike olmamış sistit",
+  "Yetişkin erkeklerde transrektal prostat biyopsisi sırasında perioperatif antibiyotik profilaksisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "fosfomisin"
+ ],
+ "interactions": [
+  {
+   "partner": "metoklopramid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Gastrointestinal motiliteyi arttıran diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "oral antikoagülan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Eşzamanlı metoklopramid uygulanması fosfomisinin serum ve idrar konsantrasyonlarını düşürebileceğinden birlikte kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Gastrointestinal motiliteyi arttıran diğer ilaçlar benzer etkiler oluşturabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Antibiyotik tedavisi alan hastalarda, çok sayıda oral antikoagülan aktivitede artma vakası bildirilmiştir."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ciddi böbrek yetmezliği (kreatinin klerensi <10 mL /dk) olan hastalarda kullanılmamalıdır"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ciddi böbrek yetmezliği (kreatinin klerensi <10 mL /dk) olan hastalarda kullanılmamalıdır"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Yetişkin kadın ve adölesan kızlardaki (12 yaş üzerindeki) akut, komplike olmamış sistit tedavisinde tek doz (3 g fosfomisin) olarak kullanılır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "URODAY aşağıdaki durumlarda endikedir; • Yetişkin kadın ve adölesan kızlardaki akut, komplike olmamış sistit tedavisi, • Yetişkin erkeklerde transrektal prostat biyopsisi sırasında perioperatif antibiyotik profilaksisi"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Fosfomisine veya üründeki herhangi bir maddeye karşı aşırı duyarlılığı olanlarda"
+  }
+ }
+}

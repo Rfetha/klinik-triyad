@@ -1,0 +1,147 @@
+{
+ "active_ingredient": "kalsitriol",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "kronik renal diyalize giren hastalardaki hipokalseminin tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "kalsitriol"
+ ],
+ "interactions": [
+  {
+   "partner": "vitamin D ve türevleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "Dijital",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "alüminyum içeren fosfat bağlayıcıları",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Magnezyum içeren antiasitler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kardiyak glikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kolestipol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Barbitürat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "antikonvülsan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Tiazid diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "CALCİTRON kronik renal diyalize giren hastalardaki hipokalseminin tedavisinde kullanılır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "CALCİTRON gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "CALCİTRON, kalsitriol veya ilaçta bulunan diğer maddelere karşı, daha önceden aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Kalsitriol, vitamin D'nin mevcut en güçlü metaboliti olduğu için, tedavi sırasında vitamin D ve türevleri kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Dijital tedavisi gören hastalara kalsitriol dikkatle verilmelidir, çünkü bu hastalarda hiperkalsemi kardiyak aritmilere neden olabilir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "İstisnai durumlar dışında, alüminyum içeren fosfat bağlayıcıları kullanılmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Magnezyum içeren antiasitler ve CALCİTRON birlikte kullanılmamalıdır, çünkü böyle bir kullanım hipermagnezemi gelişimine yol açabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Vitamin D analogları ve kardiyak glikozitlerle birlikte kullanımı kardiyak aritmilerle sonuçlanabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kolestiramin ve kolestipol kalsitriol'ün absorpsiyonunu/etkisini azaltır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kolestiramin ve kolestipol kalsitriol'ün absorpsiyonunu/etkisini azaltır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Barbitürat ya da antikonvülsan almakta olan hastalarda vitamin D'nin etkileri azalabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Barbitürat ya da antikonvülsan almakta olan hastalarda vitamin D'nin etkileri azalabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Kortikosteroidler vitamin D analoglarının etkilerini engelleyebilirler."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Tiazid diüretikleri ile birlikte kullanıldığında hiperkalsemi riski artar."
+  }
+ }
+}

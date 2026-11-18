@@ -1,0 +1,91 @@
+{
+ "active_ingredient": "mikafungin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 300,
+ "indication": [
+  "İnvaziv kandidiyazis",
+  "özofageal kandidiyazis",
+  "Aspergillus ve Candida enfeksiyonlarının profilaksisi",
+  "İnvaziv aspergilloz"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "mikafungin",
+  "ekinokandinler"
+ ],
+ "interactions": [
+  {
+   "partner": "amfoterisin B deoksikolat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sirolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "nifedipin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  }
+ ],
+ "source": "KÜB §4.5, s.8",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "100-150 mg/gün (Ağır vakalarda hastanın durumuna göre doz 300 mg/gün’e çıkartılabilir)"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "İnvaziv kandidiyazis tedavisinde,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "MİFUNDEX gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "MİFUNDEX, etkin maddeye, diğer ekinokandinlere veya bileşiminde bulunan yardımcı maddelere karşı aşırı duyarlılığı bulunan hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "MİFUNDEX, etkin maddeye, diğer ekinokandinlere veya bileşiminde bulunan yardımcı maddelere karşı aşırı duyarlılığı bulunan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu artış klinik olarak anlamlı olabileceği için, bu şekilde birlikte tedavi, sadece yararlar risklere göre açık bir şekilde ağır bastığında, amfoterisin B deoksikolat toksisitesinin yakından izlenmesi ile uygulanmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "MİFUNDEX ile kombinasyon halinde sirolimus, nifedipin veya itrakonazol alan hastalar sirolimus, nifedipin veya itrakonazol toksisitesi açısından izlenmeli ve gerekirse sirolimus, nifedipin veya itrakonazol dozu azaltılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "MİFUNDEX ile kombinasyon halinde sirolimus, nifedipin veya itrakonazol alan hastalar sirolimus, nifedipin veya itrakonazol toksisitesi açısından izlenmeli ve gerekirse sirolimus, nifedipin veya itrakonazol dozu azaltılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "MİFUNDEX ile kombinasyon halinde sirolimus, nifedipin veya itrakonazol alan hastalar sirolimus, nifedipin veya itrakonazol toksisitesi açısından izlenmeli ve gerekirse sirolimus, nifedipin veya itrakonazol dozu azaltılmalıdır."
+  }
+ }
+}

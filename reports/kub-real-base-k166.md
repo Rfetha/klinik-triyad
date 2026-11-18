@@ -22,3 +22,17 @@ Notlar:
 
 ## Doğrulama
 `validate_rules` 18 OK / 0 HATA; `pytest tests/tools tests/verifier tests/parsers`: 1540 passed, 6 xfailed (K160 strict xfail'lar, değişmedi); `ruff check` ve `ruff format --check` temiz.
+
+## c sonrası (249 etken: 17 altın + 33 + 50 K162 + 50 K166a + 49 K166b + 50 K166c)
+
+| Ölçü | a+b sonrası (199) | a+b+c sonrası (249) |
+|---|---|---|
+| en az bir etkeni kurallı ürün | 3.291 (%47,3) | 3.660 (%52,6) |
+| tüm etkenleri kurallı ürün | 2.959 (%42,5) | 3.318 (%47,7) |
+| kuralı olan etken kökü | 190 / 1.406 (%13,5) | 235 / 1.394 (%16,9) |
+| etkileşim partneri eşleşmeyen | 2.362 / 4.671 (%50,6) | 3.021 / 5.986 (%50,5) |
+| kimlikte "ilaç adı belirsiz" KÜB etkeni | 10 | 10 (aynı liste) |
+
+Notlar:
+- Trimetazidin esas belgesi (Carmetadin) bozuk OCR olduğu için K169-1 ile Vastarel belgesinden kodlandı; kapsam öğesinde `doc_id_override` (primary.json üretilmiş dosya, dokunulmadı). `kub_scope_batch` yeniden üretilirse bu alan elle geri eklenmeli.
+- Doğrulama: `validate_rules` 18 OK / 0 HATA; `pytest tests/tools tests/verifier tests/parsers` 1541 passed, 6 xfailed; `ruff check` ve `format --check` temiz.

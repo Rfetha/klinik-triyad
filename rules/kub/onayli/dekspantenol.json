@@ -1,0 +1,69 @@
+{
+ "active_ingredient": "dekspantenol",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "intestinal atoniye bağlı konstipasyon",
+  "postoperatif paralitik ileus",
+  "burning feet sendromu (pantotenik asit eksikliğinden kaynaklı)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "dekspantenol"
+ ],
+ "interactions": [
+  {
+   "partner": "neostigmin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "parasempatomimetik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "süksinilkolin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.5, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Cerrahi: İntestinal atoniye bağlı konstipasyon ve postoperatif paralitik ileus tedavisi. Nöroloji: Burning feet sendromunun (pantotenik asit eksikliğinden kaynaklı) tedavisi."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "REXTENOL, gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Dekspantenole veya REXTENOL içeriğindeki herhangi bir bileşene aşırı duyarlılığı olan hastalarda kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Neostigmin ve diğer parasempatomimetik ilaçlardan sonra kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Neostigmin ve diğer parasempatomimetik ilaçlardan sonra kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "REXTENOL ampul, kas gevşetici etki uzayabileceğinden, süksinilkolin uygulaması sonrası bir saat içinde uygulanmamalıdır."
+  }
+ }
+}
