@@ -42,7 +42,7 @@
   {
     "field": "interactions[9]",
     "rule_no": 6,
-    "note": "UÇ: statinler 'statinlerle ilişkili advers reaksiyonlar ve statin dozunun azaltılması ihtiyacı izlenmelidir' -> ana fiil 'izlenmelidir' (K156-3) ile WARN yazıldı. Seçenek b: izlenen şey doz azaltımı ihtiyacı ('gerekebilir' eşdeğeri, K155-1) ve statinler §4.5'te 'OATP1B1 veya BCRP substratları' başlığı altında, aynı başlığın 'doz buna göre ayarlanmalıdır' cümlesi (K168-2 sınıf üyesi) -> DOSE_LIMIT. Simvastatin/rosuvastatin/atorvastatin belgenin adlandırdığı statin üyeleri, statin satırının eylemini alır. Not: rosuvastatin onaylı kaydında roksadustat DOSE_LIMIT (rosuvastatin belgesinin tablosundan)."
+    "note": "Statinler: 'Roksadustat ile eş zamanlı uygulandıklarında ... statinlerle ilişkili advers reaksiyonlar ve statin dozunun azaltılması ihtiyacı izlenmelidir. Her bir hasta için uygun statin dozuna karar verirken statin reçeteleme bilgilerine bakınız.' Doz azaltımı izlem fiilinin yan cümlesi ya da koşulu değil, yönergenin kendi içeriği (koşullu azaltım, 'gerekebilir' eşdeğeri) -> DOSE_LIMIT (K155-1; K156-3 yalnız yan cümle/koşuldaki doz sözcüğü için; k162 C 'doz ayarlaması yapılmasına dikkat edilmelidir' emsali). Simvastatin, rosuvastatin, atorvastatin belgenin adlandırdığı statin üyeleri, eylemsiz PK paragrafları statin satırının eylemini alır (K168-2). 'BCRP veya OATP1B1 substratları olan diğer tıbbi ürünler' statinleri 'diğer' ile dışarıda bırakıyor, gerekçe o satır değil. Önceki taslak WARN idi (karar C, K166d)."
   },
   {
     "field": "interactions[13]",

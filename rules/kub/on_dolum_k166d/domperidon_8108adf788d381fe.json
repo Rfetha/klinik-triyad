@@ -10,7 +10,7 @@
       "max_mg_per_day": null
     }
   ],
-  "normal_max_mg_per_day": null,
+  "normal_max_mg_per_day": 30,
   "indication": [
     "bulantı ve kusma semptomlarının hafifletilmesi"
   ],
@@ -352,7 +352,7 @@
       "source": "KÜB §4.5, s.5"
     }
   ],
-  "source": "KÜB §4.5, s.4",
+  "source": "KÜB §4.2, s.2",
   "conflicts": [],
   "field_sources": {
     "measure": {
@@ -709,6 +709,11 @@
       "section": "4.5",
       "page": 5,
       "quote": "Azitromisin ve roksitromisin (klaritromisin güçlü bir CYP3A4 inhibitörü olduğu için kontrendikedir) gibi QT aralığında uzama yapan makrolidlerle olduğu gibi bradikardi ve hipokalemiyi tetikleyen ilaçlarla birlikte."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Günlük maksimum doz 30 mL olacak şekilde, günde üç defaya kadar 10 mL (mL’sinde 1 mg domperidon içeren oral süspansiyon)."
     }
   }
 }

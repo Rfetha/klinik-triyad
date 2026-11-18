@@ -7,7 +7,7 @@
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "Erişkinde açık 'maksimum' yok (yalnız pediyatride 'günde maksimum 2 g'). Önerilen günlük doz endikasyona göre farklı: böbrek nakli 'günlük doz 2 g', kalp ve karaciğer nakli 'günlük doz 3 g' → null (§4 normal_max, P18 kural 9). Bkz. UÇ (seçenek: K168 genellemesiyle 3000)."
+    "note": "Erişkinde açık 'maksimum' yok; belge günlük dozu kendisi yazıyor: böbrek nakli 'günlük doz 2 g', kalp ve karaciğer nakli 'günlük doz 3 g' (§4.2 s.1-2; yaşlılarda aynı). K168-2: normal_max en yüksek erişkin günlük değer, endikasyona özgü alt değer nota -> 3000 (K140-2 açık maksimum yoksa önerilen günlük doz; hesap yok). Böbrek nakli 2 g ve pediyatrik 'günde maksimum 2 g' nota. Önceki taslak null idi (karar C, K166d)."
   },
   {
     "field": "pregnancy",
@@ -22,7 +22,7 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Telmisartan: §4.5 s.9 'Glukuronidasyonu etkileyen diğer tıbbi ürünler (örn: isavukonazol, telmisartan) ... dikkatli olunması önerilmelidir' (WARN) ama aynı sayfadaki Telmisartan paragrafı 'farmakokinetik ilaç-ilaç etkileşiminin herhangi bir klinik sonucu görülmemiştir'. Belgenin adlandırdığı sınıf üyesi sınıfın eylemini alır (K168) → WARN yazıldı; K156-5 okumasıyla yazılmaz da olabilir (bkz. UÇ)."
+    "note": "Telmisartan: §4.5 s.9 'Glukuronidasyonu etkileyen diğer tıbbi ürünler (örn: isavukonazol, telmisartan) ... dikkatli olunması önerilmelidir' (WARN) ama aynı sayfadaki Telmisartan paragrafı 'farmakokinetik ilaç-ilaç etkileşiminin herhangi bir klinik sonucu görülmemiştir'. Belgenin adlandırdığı sınıf üyesi sınıfın eylemini alır (K168) → WARN yazıldı; K156-5 okumasıyla yazılmaz da olabilir (bkz. UÇ). Karar C (K166d): ONAY WARN; telmisartan eylemli sınıf cümlesinde örnek (K140-3, K168-2); 'klinik sonuç görülmemiştir' yalnız kendi alt başlıklı PK paragrafını dışlar (K156-5; k166c lamivudin emsali)."
   },
   {
     "field": "interactions",

@@ -12,7 +12,7 @@
   {
     "field": "lab[0]",
     "rule_no": 0,
-    "note": "UÇ: §4.4 s.2 'Hipokaleminin başlama riski (< 3,4 mmol/l) belli yüksek risk popülasyonunda önlenmelidir' -> K [null,3.4) WARN ('önlenmelidir' K133; risk popülasyonu koşulu K156-4). §4.3 'Hipokalemi' sayısız kontrendikasyon (sözel, lab'a girmez). Seçenek b: §4.3 CI'yı bu eşikle birleştirip CI; seçenek c: risk popülasyonu koşulu nedeniyle yazmamak."
+    "note": "UÇ: §4.4 s.2 'Hipokaleminin başlama riski (< 3,4 mmol/l) belli yüksek risk popülasyonunda önlenmelidir' -> K [null,3.4) WARN ('önlenmelidir' K133; risk popülasyonu koşulu K156-4). §4.3 'Hipokalemi' sayısız kontrendikasyon (sözel, lab'a girmez). Seçenek b: §4.3 CI'yı bu eşikle birleştirip CI; seçenek c: risk popülasyonu koşulu nedeniyle yazmamak. Karar C (K166d): ONAY WARN; sayı yalnız §4.4 'önlenmelidir' cümlesinde (K133 lab WARN); §4.3 sözel 'Hipokalemi' lab'e girmez ve eşiği yoktur, birleştirmek belgede yazmayan değer üretir (kılavuz §2)."
   },
   {
     "field": "lab",
@@ -37,7 +37,7 @@
   {
     "field": "interactions[1]",
     "rule_no": 0,
-    "note": "'Kullanımında önlem alınması gereken kombinasyonlar' başlığı; TdP listesi fiilsiz, eylem 'Klinik bulgular, plazma elektrolitleri ve EKG izlenmelidir' -> WARN (K155-2, K156-7). Sınıf ve örnekler ayrı partner (K140-3, K142-13). 'Bazı antipsikotikler' -> 'antipsikotikler'; 'Diğer antipsikotikler (örn. pimozid)' eş ad, tek partner (K156-6). 'eritromisin IV' ve 'vinkamin IV' yol partneri tanımlıyor, belgedeki gibi."
+    "note": "'Kullanımında önlem alınması gereken kombinasyonlar' başlığı; TdP listesi fiilsiz, eylem 'Klinik bulgular, plazma elektrolitleri ve EKG izlenmelidir' -> WARN (K155-2, K156-7). Sınıf ve örnekler ayrı partner (K140-3, K142-13). 'Bazı antipsikotikler' belgedeki yazımla (K142-16; onaylı paroksetin/lurasidon emsali); 'Diğer antipsikotikler (örn. pimozid)' eş ad, tek partner, ilk geçen ad yazıldı (K156-6). 'eritromisin IV' ve 'vinkamin IV' yol partneri tanımlıyor, belgedeki gibi."
   },
   {
     "field": "interactions[41]",

@@ -6,7 +6,7 @@
     {
       "lower": null,
       "upper": 30,
-      "action": "CONTRAINDICATED",
+      "action": "WARN",
       "max_mg_per_day": null
     },
     {
@@ -21,7 +21,16 @@
     "relaps ve remisyonla seyreden multipl skleroz (MS)"
   ],
   "condition": null,
-  "lab": [],
+  "lab": [
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    }
+  ],
   "pregnancy": "CONTRAINDICATED",
   "hypersensitivity": [
     "teriflunomid"
@@ -278,7 +287,7 @@
       "source": "KÜB §4.5, s.8"
     }
   ],
-  "source": "KÜB §4.5, s.7",
+  "source": "KÜB §4.2, s.2",
   "conflicts": [],
   "field_sources": {
     "measure": {
@@ -287,9 +296,9 @@
       "quote": "Hafif, orta veya şiddetli böbrek yetmezliğine sahip olup diyalize girmeyen hastalar için doz ayarlaması gerekli değildir."
     },
     "bands[0]": {
-      "section": "4.3",
+      "section": "4.2",
       "page": 2,
-      "quote": "− Bu hasta grubundaki klinik deneyim yetersiz olduğundan şiddetli böbrek yetmezliği olup diyalize giren hastalarda"
+      "quote": "Şiddetli böbrek yetmezliğine sahip olup diyalize giren hastalar değerlendirilmemiştir. Teriflunomid, bu popülasyonda kontrendikedir (bkz. Bölüm 4.3)."
     },
     "bands[1]": {
       "section": "4.2",
@@ -565,6 +574,11 @@
       "section": "4.5",
       "page": 8,
       "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Artan karaciğer enzimleri (NÜL’nin 3 katından fazla) doğrulandığı takdirde teriflunomid tedavisinin kesilmesi düşünülmelidir."
     }
   }
 }
