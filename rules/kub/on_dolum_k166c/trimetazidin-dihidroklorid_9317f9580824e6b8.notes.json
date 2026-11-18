@@ -1,0 +1,42 @@
+[
+  {
+    "field": "source",
+    "rule_no": 0,
+    "note": "Esas belge değişti (K169-1, yazar): OCR'ı bozuk Carmetadin 8da7c0f995a27b11 yerine okunabilir Servier VASTAREL MR 35 mg 9317f9580824e6b8 (primary.json 'TRIMETAZIDIN DIHIDROKLORID' kökünün esas belgesi) baştan okundu; eski taslak ve notları silindi."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "§10 'KÜB’ÜN YENİLENME TARİHİ' başlığı s.9'da boş; yalnız ilk ruhsat 10.12.2009 ve ruhsat yenileme 12.06.2015 (ruhsat tarihi, KÜB tarihi değil) → null (K133). primary.json'daki 2025-01-27 metinde yok."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 5,
+    "note": "§4.2 s.1 'kreatinin klerensi 30-60 mL/dk ... günde bir tablettir (1 x 35 mg)' tamsayı a-b → [30,61) DOSE_LIMIT 35 (günlük doz belgede '1 x 35 mg' tek değer). Aynı derece §4.2 s.1-2 Geriyatrik popülasyon paragrafında aynı dozla tekrar; §4.4 s.3 'dikkatli reçete edilmelidir: − Orta derecede böbrek yetmezliği' (WARN) aynı aralık, ağır eylem DOSE_LIMIT kaldı (K37). [61,null) normal satır, bant yok (K155-3)."
+  },
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.2 sayısal eşik 'kreatinin klerensi <30 mL/dk' kontrendikasyon → [null,30) CONTRAINDICATED; §5.2 s.7 şiddetli böbrek yetmezliğinde maruziyet 3,1 kat (PK, bant kaynağı değil)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'Sabah ve akşam yemeklerle birlikte 1 tablet.' (35 mg MR, §2) günde iki kez → toplam hesap gerekir (2×35), 'maksimum' yok → null (K140-2). §5.1'deki 70/140 mg/gün çalışma dozudur, pozoloji değil."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'Etkin maddeye' diyor → belgenin etken adı (K140-1). §2 'trimetazidin dihidroklorid' tuz adıyla, metnin geri kalanı 'trimetazidin'; paket etkeni 'trimetazidin' yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.3 'Herhangi bir ilaç etkileşimi tanımlanmamıştır.' → []. §4.4 s.2 'Özellikle antihipertansif tedavi alan hastalarda postural instabilite ve hipotansiyona bağlı düşmeler meydana gelebilir' hasta grubu/risk cümlesi, eylem fiili yok, çift sayılmadı (K140-4, K141-10, K156-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.3 'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K131 tablosu). Emzirme 'kullanılmamalıdır' kapsam dışı (K35/K41)."
+  }
+]
