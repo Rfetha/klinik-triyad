@@ -37,6 +37,22 @@
       "max_mg_per_day": null,
       "measure": "AST",
       "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": 8,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": 8,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
     }
   ],
   "pregnancy": "CONTRAINDICATED",
@@ -235,11 +251,6 @@
       "partner": "metformin",
       "action": "WARN",
       "source": "KÜB §4.5, s.10"
-    },
-    {
-      "partner": "anti-hipertansifler",
-      "action": "WARN",
-      "source": "KÜB §4.5, s.11"
     },
     {
       "partner": "vazopresin analogları",
@@ -503,17 +514,22 @@
     "interactions[38]": {
       "section": "4.5",
       "page": 11,
-      "quote": "Diüretik veya diüretik olmayan anti-hipertansifler ilaç(lar) ODPBH hastalarıyla yapılan deneylerde ayakta tansiyon ölçümü rutin olarak yapılmadı; bundan dolayı, tolvaptanla farmakodinamik bir etkileşime bağlı bir ortostatik/postural hipotansiyon riski göz ardı edilemez."
+      "quote": "Bundan dolayı, tolvaptanla birlikte uygulandığında, örneğin desmopresin gibi vazopresin analoglarının etkisi, bu tür analogları kanamayı önlemek veya kontrol etmek amacıyla kullanan hastalarda azalabilir. JİDREN’in vazopresin analoglarıyla birlikte uygulanması tavsiye edilmez."
     },
     "interactions[39]": {
       "section": "4.5",
       "page": 11,
       "quote": "Bundan dolayı, tolvaptanla birlikte uygulandığında, örneğin desmopresin gibi vazopresin analoglarının etkisi, bu tür analogları kanamayı önlemek veya kontrol etmek amacıyla kullanan hastalarda azalabilir. JİDREN’in vazopresin analoglarıyla birlikte uygulanması tavsiye edilmez."
     },
-    "interactions[40]": {
-      "section": "4.5",
-      "page": 11,
-      "quote": "Bundan dolayı, tolvaptanla birlikte uygulandığında, örneğin desmopresin gibi vazopresin analoglarının etkisi, bu tür analogları kanamayı önlemek veya kontrol etmek amacıyla kullanan hastalarda azalabilir. JİDREN’in vazopresin analoglarıyla birlikte uygulanması tavsiye edilmez."
+    "lab[2]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "• ALT veya AST > ULN’nin 3 katı ve (BT>ULN’nin 2 katı ya da Uluslararası Normalize Edilmiş Oran [NR]>1,5),"
+    },
+    "lab[3]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "• ALT veya AST > ULN’nin 3 katı ve (BT>ULN’nin 2 katı ya da Uluslararası Normalize Edilmiş Oran [NR]>1,5),"
     }
   }
 }

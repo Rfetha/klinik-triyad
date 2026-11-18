@@ -20,12 +20,6 @@
       "upper": 51,
       "action": "WARN",
       "max_mg_per_day": null
-    },
-    {
-      "lower": 51,
-      "upper": 60,
-      "action": "WARN",
-      "max_mg_per_day": null
     }
   ],
   "normal_max_mg_per_day": null,
@@ -102,7 +96,7 @@
   ],
   "source": "KÜB §4.2, s.5",
   "conflicts": [
-    "Tablo 2 (s.5) '>50' satırı normal idame dozu, '30-50' azaltılmış; §4.4 Yaşlılarda kullanımı (s.7) 'Kreatin kleransının 60 ml/dakikanın altına indiği hastalarda sefepim dozu mutlaka azaltılmalıdır': tablo bantları esas alındı, 51-59 aralığı §4.4 cümlesinden WARN bant olarak eklendi."
+    "Tablo 2 (s.5) '>50' satırı normal idame dozu, '30-50' azaltılmış (§4.4 s.6 '≤ 50 ml/dakika ... dozu ayarlanmalıdır' de aynı eşik); §4.4 Yaşlılarda kullanımı (s.7) 'Kreatin kleransının 60 ml/dakikanın altına indiği hastalarda sefepim dozu mutlaka azaltılmalıdır': tablo (50) esas alındı, 51-59 aralığı bant yazılmadı."
   ],
   "field_sources": {
     "measure": {
@@ -134,11 +128,6 @@
       "section": "4.2",
       "page": 5,
       "quote": "30-50 12 saatte bir 2g 24 saatte bir 2g 24 saatte bir 1g 24 saatte bir 500mg"
-    },
-    "bands[3]": {
-      "section": "4.4",
-      "page": 7,
-      "quote": "Kreatin kleransının 60 ml/dakikanın altına indiği hastalarda sefepim dozu mutlaka azaltılmalıdır."
     },
     "hypersensitivity[0]": {
       "section": "4.3",

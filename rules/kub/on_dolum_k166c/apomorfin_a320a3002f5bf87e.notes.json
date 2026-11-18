@@ -30,12 +30,7 @@
     "note": "Nöroleptikler: s.4 'antagonistik etki gösterebilir' + s.5 'apomorfin dozunda dereceli azaltma düşünülebilir' (pompa uygulamasında, dopamin agonisti alan hastada) -> DOSE_LIMIT (K155-1, koşullu azaltım). Ad s.5 eylem cümlesindeki yazım (s.4 'Nöroleptik tıbbi ürünler'; K157-2)."
   },
   {
-    "field": "interactions[4]",
-    "rule_no": 0,
-    "note": "UÇ: klozapin 'potansiyel bir etkileşim bulunmaktadır; fakat ... azaltmak için de kullanılabilir' eylem fiilsiz; K168 'kuramsal etkileşim fiilsizse yazılmaz' mı, K140-6 eylemsiz bildirim WARN mı belirsiz. Güvenli seçenek WARN yazıldı; b) yazma."
-  },
-  {
-    "field": "interactions[16]",
+    "field": "interactions[15]",
     "rule_no": 0,
     "note": "§4.5 başlık 'Antihipertansif ve Kardiyak Aktif Tıbbi Ürünler' + 'antihipertansif etkilerini arttırabilir' -> WARN. §4.4 'antihipertansifler gibi vazoaktif ilaç kullanan ve özellikle önceden postural hipotansiyonu olan hastalarda dikkatli kullanılmalıdır' hasta koşulu listesi içinde (kardiyak hastalık, postural hipotansiyon), ayrı çift yazılmadı (K156-2)."
   },
@@ -48,5 +43,10 @@
     "field": "kub_date",
     "rule_no": 0,
     "note": "'KÜB’ÜN YENİLENME TARİHİ' boş -> null."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Karar C (K166c): klozapin yazılmadı. §4.5 s.4 'Apomorfin ve klozapin arası potansiyel bir etkileşim bulunmaktadır; fakat klozapin nöropsikiyatrik komplikasyon semptomlarını azaltmak için de kullanılabilir.' kuramsal ('potansiyel') ve eylem fiilsiz; PK/PD değişikliği bildirmiyor (K168-2, D19; K140-6 PK bildirimi ister). İkinci yarı kullanıma izin veriyor (K167-5 emsali)."
   }
 ]

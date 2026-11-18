@@ -2,7 +2,7 @@
   {
     "field": "bands",
     "rule_no": 0,
-    "note": "UÇ: §4.2 s.1 'dozun kreatinin klerensine göre azaltılması gerekebilir. Bu nedenle LİPHONİS’i böbrek yetmezliği olan hastalarda kullanılmamalıdır' derecesiz yasak (bant olmaz, §5 kapsam dışı); §4.4 s.3 ise 'hafif ila orta dereceli böbrek yetmezliği ... dikkatli kullanılmalıdır' ve 'GFR 30 ila 59 ... doz ayarlanmalıdır' diyor. §4.3/§4.4 dereceli hükümler yazıldı: [null,30) CI, [30,60) WARN (doz ayarı var ama mg yok -> DOSE_LIMIT değil), [60,90) WARN (hafif, sözel K143)."
+    "note": "UÇ: §4.2 s.1 'dozun kreatinin klerensine göre azaltılması gerekebilir. Bu nedenle LİPHONİS’i böbrek yetmezliği olan hastalarda kullanılmamalıdır' derecesiz yasak (bant olmaz, §5 kapsam dışı); §4.4 s.3 ise 'hafif ila orta dereceli böbrek yetmezliği ... dikkatli kullanılmalıdır' ve 'GFR 30 ila 59 ... doz ayarlanmalıdır' diyor. §4.3/§4.4 dereceli hükümler yazıldı: [null,30) CI, [30,60) WARN (doz ayarı var ama mg yok -> DOSE_LIMIT değil), [60,90) WARN (hafif, sözel K143). Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: §4.2 derecesiz yasak bant olmaz (kılavuz §5 kapsam dışı); §4.3/§4.4 dereceli ve sayısal hükümler yazılır. bands[1] mg/gün yok, DOSE_LIMIT olamaz (kılavuz §4 bands), WARN kalır."
   },
   {
     "field": "bands[1]",
@@ -22,7 +22,7 @@
   {
     "field": "hypersensitivity",
     "rule_no": 0,
-    "note": "UÇ: §4.3 'Fibratlar veya ketoprofen ile tedavi sırasında fototoksik reaksiyon veya bilinen fotosensitivite' kontrendikasyon; 'aşırı duyarlılık' ifadesi değil, yazılmadı."
+    "note": "UÇ: §4.3 'Fibratlar veya ketoprofen ile tedavi sırasında fototoksik reaksiyon veya bilinen fotosensitivite' kontrendikasyon; 'aşırı duyarlılık' ifadesi değil, yazılmadı. Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: fotosensitivite öyküsü aşırı duyarlılık maddesi değil, hasta durumu (kılavuz §4 hypersensitivity, K141-10)."
   },
   {
     "field": "interactions[2]",

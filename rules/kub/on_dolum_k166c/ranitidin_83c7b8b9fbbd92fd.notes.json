@@ -20,27 +20,27 @@
     "note": "§4.6 s.7 'zorunlu olmadıkça kullanılmamalıdır' + 'tedbirli olunmalıdır' → WARN (K131)."
   },
   {
-    "field": "interactions[0]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "§4.4 s.6 'Özellikle yaşlı ve peptik ülser hikayesi olan, steroid olmayan antienflamatuar ilaçlarla birlikte ranitidin kullanan hastaların, düzenli kontrolü' 'özellikle' daraltıcı koşul, ana özne NSAİİ kullanımı → WARN (K157-1). Seçenek: K156-2 hasta koşuluna bağlı sayılırsa yazılmaz."
+    "note": "§4.4 s.6 'Özellikle yaşlı ve peptik ülser hikayesi olan, steroid olmayan antienflamatuar ilaçlarla birlikte ranitidin kullanan hastaların, düzenli kontrolü' 'özellikle' daraltıcı koşul, ana özne NSAİİ kullanımı → WARN (K157-1). Seçenek: K156-2 hasta koşuluna bağlı sayılırsa yazılmaz. Karar ajanı (K166c B): NSAİİ satırı silindi: §4.4 cümlesi 'yaşlı ve peptik ülser hikayesi olan ... kullanan hastaların' hasta koşuluna bağlı 'X kullanan hastalar' maddesi (K156-2); izlem önerisi bu hasta grubuna yöneliktir. (Endikasyondaki eş ilaç olması tek başına gerekçe değildir, K166c A ortak karar B.)"
   },
   {
-    "field": "interactions[3]",
+    "field": "interactions[2]",
     "rule_no": 6,
-    "note": "UÇ (okuyucu-3): §4.5 giriş cümlesi 'Değiştirilmiş farmakokinetikleri, etkilenen ilaçların doz ayarlamalarını ya da tedavinin kesilmesini gerektirebilir.' ardından eylemsiz mekanizma alt başlıkları (1-3). Prokainamid, N-asetilprokainamid, triazolam, midazolam, glipizid, ketokonazol, atazanavir, delaviridin, gefitnib kendi cümlelerinde eylem fiilsiz PK → WARN yazıldı (K140-6; giriş cümlesi genel bilgi sayıldı). Seçenek b: giriş başlık cümlesi sayılırsa K155-2 + K164 (eylemsiz alt başlık kapsamı bitirmez) ile DOSE_LIMIT."
+    "note": "UÇ (okuyucu-3): §4.5 giriş cümlesi 'Değiştirilmiş farmakokinetikleri, etkilenen ilaçların doz ayarlamalarını ya da tedavinin kesilmesini gerektirebilir.' ardından eylemsiz mekanizma alt başlıkları (1-3). Prokainamid, N-asetilprokainamid, triazolam, midazolam, glipizid, ketokonazol, atazanavir, delaviridin, gefitnib kendi cümlelerinde eylem fiilsiz PK → WARN yazıldı (K140-6; giriş cümlesi genel bilgi sayıldı). Seçenek b: giriş başlık cümlesi sayılırsa K155-2 + K164 (eylemsiz alt başlık kapsamı bitirmez) ile DOSE_LIMIT. Karar ajanı (K166c B): DOSE_LIMIT yapıldı: §4.5 giriş cümlesi ('Değiştirilmiş farmakokinetikleri, etkilenen ilaçların doz ayarlamalarını ya da tedavinin kesilmesini gerektirebilir.' + 'Etkileşimler aşağıdakileri içeren çeşitli mekanizmalar ile gerçekleşir:') başlık cümlesidir; fiilsiz maddeler başlığın eylemini alır (K155-2), eylemsiz mekanizma alt başlıkları kapsamı bitirmez (K164), 'doz ayarlamalarını ... gerektirebilir' DOSE_LIMIT (K155-1). Kumarin/varfarin kendi fiiliyle WARN; sukralfat ters yön (ranitidin emilimi), başlığın içeriğine girmez, WARN."
   },
   {
-    "field": "interactions[1]",
+    "field": "interactions[0]",
     "rule_no": 0,
     "note": "Kumarin antikoagülanlar: 'protrombin zamanının sıkı biçimde gözlemlenmesi tavsiye edilmektedir' → WARN; varfarin parantez örneği (K140-3)."
   },
   {
-    "field": "interactions[11]",
+    "field": "interactions[10]",
     "rule_no": 0,
     "note": "'gefitnib' belgede yazım hatası; doğru yazım 'gefitinib' belgede geçmiyor → hatalı ad kaldı (K158). 'delaviridin' de belgedeki yazım."
   },
   {
-    "field": "interactions[12]",
+    "field": "interactions[11]",
     "rule_no": 0,
     "note": "Sukralfat: ranitidin emilimi azalır, eylem fiilsiz (K140-6) → WARN; '2 saat sonra alınırsa görülmez' kaçış nota."
   },

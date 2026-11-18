@@ -2,7 +2,7 @@
   {
     "field": "bands",
     "rule_no": 10,
-    "note": "UÇ: §4.2 s.4 'diyaliz gerektiren böbrek yetmezliği bulunan hastalarda ... doz azaltılması gerekmektedir (ör: önerilen dozun yarısı)' (§4.4 s.4 aynı). Sayısal eşik ve sözel derece yok, yalnız diyaliz koşulu; mg/gün yok. Diyaliz ayrı koşul olduğu için bant yazılmadı (§5 kapsam dışı). Seçenek: [null,30) WARN."
+    "note": "UÇ: §4.2 s.4 'diyaliz gerektiren böbrek yetmezliği bulunan hastalarda ... doz azaltılması gerekmektedir (ör: önerilen dozun yarısı)' (§4.4 s.4 aynı). Sayısal eşik ve sözel derece yok, yalnız diyaliz koşulu; mg/gün yok. Diyaliz ayrı koşul olduğu için bant yazılmadı (§5 kapsam dışı). Seçenek: [null,30) WARN. Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: diyaliz dışında derece ya da sayı yok; derece de yoksa bant yazılmaz (kılavuz §4 bands, §5 'ayrı koşulsa not'). Bant yazılsaydı bile mg/gün olmadığı için WARN olurdu."
   },
   {
     "field": "normal_max_mg_per_day",
@@ -22,7 +22,7 @@
   {
     "field": "interactions[4]",
     "rule_no": 0,
-    "note": "UÇ: antikoagülan / trombosit agregasyon inhibitörleri 'kanama riskini artırabilir. Bu durumlarda, iloprost uygulaması durdurulmalıdır.' 'Bu durumlarda' kanama durumunu mu birlikte kullanımı mı gösteriyor belirsiz; koşullu okuma ile WARN (K156-4). Seçenek b: CONTRAINDICATED. 'non- steroid' satır sonu tirelemesi, ad 'non-steroid antiinflamatuvar ilaçlar' yazıldı."
+    "note": "UÇ: antikoagülan / trombosit agregasyon inhibitörleri 'kanama riskini artırabilir. Bu durumlarda, iloprost uygulaması durdurulmalıdır.' 'Bu durumlarda' kanama durumunu mu birlikte kullanımı mı gösteriyor belirsiz; koşullu okuma ile WARN (K156-4). Seçenek b: CONTRAINDICATED. 'non- steroid' satır sonu tirelemesi, ad 'non-steroid antiinflamatuvar ilaçlar' yazıldı. Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: 'Bu durumlarda ... durdurulmalıdır' koşula bağlı hüküm, koşulsuz değil; CI yalnız koşulsuz hükümdür (K156-4). §4.5 ASA premedikasyon çalışması da birlikte kullanımı varsayıyor. WARN kalır."
   },
   {
     "field": "interactions",

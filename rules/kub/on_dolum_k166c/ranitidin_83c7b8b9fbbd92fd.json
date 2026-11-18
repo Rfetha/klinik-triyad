@@ -32,11 +32,6 @@
   "hypersensitivity": [],
   "interactions": [
     {
-      "partner": "steroid olmayan antienflamatuar ilaçlar",
-      "action": "WARN",
-      "source": "KÜB §4.4, s.6"
-    },
-    {
       "partner": "Kumarin antikoagülanlar",
       "action": "WARN",
       "source": "KÜB §4.5, s.6"
@@ -48,47 +43,47 @@
     },
     {
       "partner": "prokainamid",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "N-asetilprokainamid",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "triazolam",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "midazolam",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "glipizid",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "ketokonazol",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "atazanavir",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "delaviridin",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
       "partner": "gefitnib",
-      "action": "WARN",
+      "action": "DOSE_LIMIT",
       "source": "KÜB §4.5, s.6"
     },
     {
@@ -121,9 +116,9 @@
       "quote": "Diğer ilaçlarda olduğu gibi gebelerde zorunlu olmadıkça kullanılmamalıdır. Gebe kadınlara verilirken tedbirli olunmalıdır."
     },
     "interactions[0]": {
-      "section": "4.4",
+      "section": "4.5",
       "page": 6,
-      "quote": "Özellikle yaşlı ve peptik ülser hikayesi olan, steroid olmayan antienflamatuar ilaçlarla birlikte ranitidin kullanan hastaların, düzenli kontrolü önerilmektedir."
+      "quote": "Kumarin antikoagülanlar (varfarin gibi) ile protrombin zamanı değişiklikleri bildirilmiştir. Terapötik indeksin kısıtlılığı nedeniyle, ranitidin ile eşzamanlı tedavi süresince yükselen veya düşen protrombin zamanının sıkı biçimde gözlemlenmesi tavsiye edilmektedir."
     },
     "interactions[1]": {
       "section": "4.5",
@@ -133,7 +128,7 @@
     "interactions[2]": {
       "section": "4.5",
       "page": 6,
-      "quote": "Kumarin antikoagülanlar (varfarin gibi) ile protrombin zamanı değişiklikleri bildirilmiştir. Terapötik indeksin kısıtlılığı nedeniyle, ranitidin ile eşzamanlı tedavi süresince yükselen veya düşen protrombin zamanının sıkı biçimde gözlemlenmesi tavsiye edilmektedir."
+      "quote": "Ranitidinin yüksek dozları (örn. Zollinger- Ellison sendromunun tedavisinde kullanılanlar gibi) prokainamid ve N-asetilprokainamid ekskresyonunu azaltabilir."
     },
     "interactions[3]": {
       "section": "4.5",
@@ -143,7 +138,7 @@
     "interactions[4]": {
       "section": "4.5",
       "page": 6,
-      "quote": "Ranitidinin yüksek dozları (örn. Zollinger- Ellison sendromunun tedavisinde kullanılanlar gibi) prokainamid ve N-asetilprokainamid ekskresyonunu azaltabilir."
+      "quote": "Bu durum absorpsiyonda artışla (örn. triazolam, midazolam, glipizid) ya da azalma ile (örn. ketokonazol, atazanavir, delaviridin, gefitnib) sonuçlanabilir."
     },
     "interactions[5]": {
       "section": "4.5",
@@ -176,11 +171,6 @@
       "quote": "Bu durum absorpsiyonda artışla (örn. triazolam, midazolam, glipizid) ya da azalma ile (örn. ketokonazol, atazanavir, delaviridin, gefitnib) sonuçlanabilir."
     },
     "interactions[11]": {
-      "section": "4.5",
-      "page": 6,
-      "quote": "Bu durum absorpsiyonda artışla (örn. triazolam, midazolam, glipizid) ya da azalma ile (örn. ketokonazol, atazanavir, delaviridin, gefitnib) sonuçlanabilir."
-    },
-    "interactions[12]": {
       "section": "4.5",
       "page": 7,
       "quote": "Yüksek dozda sukralfat (2 g) ranitidin ile birlikte verildiğinde, ranitidinin absorbsiyonu azalabilir. Bu etki, sukralfat ranitidin alımından 2 saat sonra alınırsa görülmez."

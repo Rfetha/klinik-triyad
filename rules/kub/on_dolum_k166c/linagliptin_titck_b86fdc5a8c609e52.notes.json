@@ -27,7 +27,7 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmadı: 'Karbamazepin, fenobarbital ve fenitoin gibi diğer güçlü P-glikoprotein ve CYP3A4 indükleyicileri ile birlikte kullanım çalışılmamıştır.' çalışılmamış ve eylem fiilsiz → K168 (çalışılmamış + eylem fiilsiz yazılmaz) ve D19; sınıf satırının WARN'ı da eylem fiilinden değil PK'dan geliyor."
+    "note": "Yazılmadı: 'Karbamazepin, fenobarbital ve fenitoin gibi diğer güçlü P-glikoprotein ve CYP3A4 indükleyicileri ile birlikte kullanım çalışılmamıştır.' çalışılmamış ve eylem fiilsiz → K168 (çalışılmamış + eylem fiilsiz yazılmaz) ve D19; sınıf satırının WARN'ı da eylem fiilinden değil PK'dan geliyor. Karar ajanı (K166c B): karbamazepin, fenobarbital, fenitoin yazıldı (interactions[4]-[6], WARN): belge onları 'diğer güçlü P-glikoprotein ... indükleyicileri' diye güçlü P-gp indükleyicisi sınıfının üyesi olarak adlandırıyor; sınıf üyesi sınıfın eylemini alır (K168-2, K140-3). 'çalışılmamıştır' sınıfın rifampisinle gösterilen etkisini kaldırmıyor; D19 dışlaması yalnız etkileşimin tek dayanağı çalışılmamış cümleyken uygulanır."
   },
   {
     "field": "interactions",

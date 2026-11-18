@@ -47,7 +47,7 @@
   {
     "field": "interactions[25]",
     "rule_no": 0,
-    "note": "UÇ (okuyucu-3): Tablo 1 s.14 'Makrolid Antibakteriyel - KLARİTROMİSİN - ERİTROMİSİN' satırı metinde siklosporin hücresiyle birleşik; etki hücresi yalnız siklosporini anlatıyor (karşılıklı metabolizma inhibisyonu, advers olay artışı, konvülziyon), eylem fiili yok → WARN (K140-6) yazıldı. Seçenek b: CYP3A4 inhibitörü olarak DOSE_LIMIT; seçenek c: yazılmaz."
+    "note": "UÇ (okuyucu-3): Tablo 1 s.14 'Makrolid Antibakteriyel - KLARİTROMİSİN - ERİTROMİSİN' satırı metinde siklosporin hücresiyle birleşik; etki hücresi yalnız siklosporini anlatıyor (karşılıklı metabolizma inhibisyonu, advers olay artışı, konvülziyon), eylem fiili yok → WARN (K140-6) yazıldı. Seçenek b: CYP3A4 inhibitörü olarak DOSE_LIMIT; seçenek c: yazılmaz. Karar ajanı (K166c B): UÇ yazara gitti (K166c B UÇ 1); taslak WARN kaldı."
   },
   {
     "field": "interactions[32]",
@@ -57,7 +57,7 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "UÇ (okuyucu-3): §4.5 s.16 'Geçimsizlikler': 'IV uygulama yolu ile uygulanan diğer bileşenlerden ayrı olarak uygulanması önerilmektedir' + fiziksel geçimsiz ilaç listesi (allopurinol sodyum, dosakpram hidroklorür, tigesiklin, diltiazem hidroklorür, kalsiyum glukonat, veküronyum bromür, roküronyum bromür, sisatraküryum besilat, glikopirolat, propofol) yazılmadı: çözeltide karıştırma/hazırlama talimatı (bkz. 6.2), listeye yönelik yasak fiili yok. Seçenek b: K164 ampisilin emsali (in vitro + açık fiil) ve K156-7 ile hepsi WARN."
+    "note": "UÇ (okuyucu-3): §4.5 s.16 'Geçimsizlikler': 'IV uygulama yolu ile uygulanan diğer bileşenlerden ayrı olarak uygulanması önerilmektedir' + fiziksel geçimsiz ilaç listesi (allopurinol sodyum, dosakpram hidroklorür, tigesiklin, diltiazem hidroklorür, kalsiyum glukonat, veküronyum bromür, roküronyum bromür, sisatraküryum besilat, glikopirolat, propofol) yazılmadı: çözeltide karıştırma/hazırlama talimatı (bkz. 6.2), listeye yönelik yasak fiili yok. Seçenek b: K164 ampisilin emsali (in vitro + açık fiil) ve K156-7 ile hepsi WARN. Karar ajanı (K166c B): Geçimsizlikler listesi yazıldı (interactions[47]-[54], WARN): yalnız in vitro karışım uyumsuzluğu + açık eylem fiili ('ayrı olarak uygulanması önerilmektedir') K164 ampisilin–aminoglikozit emsaliyle aynı tür; fiilsiz liste önceki cümlenin eylemini alır (K156-7). 'diltiazem hidroklorür' DİLTİAZEM (interactions[22], DOSE_LIMIT), 'veküronyum bromür' veküronyum (interactions[34]) ile aynı etken; ilk geçen ad ve ağır eylem kaldı (K156-6). 'propofolü' hal eki atılarak 'propofol'."
   },
   {
     "field": "interactions",

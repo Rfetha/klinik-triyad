@@ -2,12 +2,12 @@
   {
     "field": "bands",
     "rule_no": 5,
-    "note": "§4.2 s.3 böbrek tablosu aralık değil nokta değerler veriyor (CrCl 60, 50, 40, 30, 20, ≤10 → günlük toplam doz minimum/maksimum, ör. 60 → 300-420 mg, ≤10 → 112,5-157,5 mg); 11-19 gibi aralıklar tanımsız, dozlar formülden (Hedeflenen kan konsantrasyonu × [(1,5 × CrCln) + 30]) hesaplanmış. Bant sınırı uydurmamak için yalnız açık okunan hüküm yazıldı: 'Normal böbrek fonksiyonu ... (kreatinin klirensi ≥ 70 mL/dk)' (s.2) altı + 'Böbrek yetmezliğinde doz ayarlaması gereklidir ... günlük dozun azaltılması gerekir' (s.3) → [null,70) WARN (tek günlük üst sınır yok). Tablonun bantlara açılması UÇ dosyasında. Hemodiyaliz/CAPD/CRRT dozları nota (diyaliz günü 150 mg, diyaliz dışı 105 mg; CAPD 160 mg; CRRT 672 mg)."
+    "note": "§4.2 s.3 böbrek tablosu aralık değil nokta değerler veriyor (CrCl 60, 50, 40, 30, 20, ≤10 → günlük toplam doz minimum/maksimum, ör. 60 → 300-420 mg, ≤10 → 112,5-157,5 mg); 11-19 gibi aralıklar tanımsız, dozlar formülden (Hedeflenen kan konsantrasyonu × [(1,5 × CrCln) + 30]) hesaplanmış. Bant sınırı uydurmamak için yalnız açık okunan hüküm yazıldı: 'Normal böbrek fonksiyonu ... (kreatinin klirensi ≥ 70 mL/dk)' (s.2) altı + 'Böbrek yetmezliğinde doz ayarlaması gereklidir ... günlük dozun azaltılması gerekir' (s.3) → [null,70) WARN (tek günlük üst sınır yok). Tablonun bantlara açılması UÇ dosyasında. Hemodiyaliz/CAPD/CRRT dozları nota (diyaliz günü 150 mg, diyaliz dışı 105 mg; CAPD 160 mg; CRRT 672 mg). Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: nokta değerli tablodan bant sınırı kurmak uydurma olur (kılavuz §2, §6 genel ilke 'en açık okunan hali'); [null,70) WARN kalır."
   },
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "'Önerilen maksimum günlük doz 14.250.000 IU (475 mg)’dır' → 475. Belgedeki mg değerleri kolistin baz aktivitesidir (2. bölüm: 150 mg kolistin bazı = 360 mg kolistimetat sodyum); etken kolistimetat sodyum mg'ı değil. Birim farkı UÇ dosyasında. Kistik fibroz IV doz mg/kg; menenjit intratekal 10 mg/gün."
+    "note": "'Önerilen maksimum günlük doz 14.250.000 IU (475 mg)’dır' → 475. Belgedeki mg değerleri kolistin baz aktivitesidir (2. bölüm: 150 mg kolistin bazı = 360 mg kolistimetat sodyum); etken kolistimetat sodyum mg'ı değil. Birim farkı UÇ dosyasında. Kistik fibroz IV doz mg/kg; menenjit intratekal 10 mg/gün. Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: belge 'maksimum' değeri açıkça veriyor (K156-8); ürün gücü (150 mg/flakon) ve bütün dozlar aynı birimde (kolistin baz aktivitesi), 475 kalır."
   },
   {
     "field": "pregnancy",
@@ -27,7 +27,7 @@
   {
     "field": "interactions[11]",
     "rule_no": 0,
-    "note": "Makrolidler/florokinolonlar: 'miyastenia gravisli hastalarda dikkatli yapılmalıdır' hasta koşuluyla nitelenmiş → WARN (K156-4 kıyası); §4.5 cümlesi olduğu için K156-2 (§4.4) doğrudan uygulanmadı. Yazılıp yazılmayacağı UÇ dosyasında."
+    "note": "Makrolidler/florokinolonlar: 'miyastenia gravisli hastalarda dikkatli yapılmalıdır' hasta koşuluyla nitelenmiş → WARN (K156-4 kıyası); §4.5 cümlesi olduğu için K156-2 (§4.4) doğrudan uygulanmadı. Yazılıp yazılmayacağı UÇ dosyasında. Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: K156-2 yalnız §4.4 içindir; §4.5'teki açık fiilli çift cümlesi hasta koşuluyla nitelenmiş WARN olur (K156-4; K166b B ortak karar 3). 'diğer kolistimetat sodyum formülasyonları' belgedeki grup adıyla kalır (K168-2; K166b B lamotrijin 'başka preparat' emsali)."
   },
   {
     "field": "interactions",

@@ -15,14 +15,14 @@
     "note": "'süksinilkolin uygulaması sonrası bir saat içinde uygulanmamalıdır': yasak zamanla nitelenmiş, bir saat ara kaçış veriyor (K156-4, K157-1 'gerekirse 2 saat ara' emsali) -> WARN. Aynı partner için 'Süksinilkolinin etkilerinin dekspantenol uygulanan kadınlarda daha uzun sürdüğü görülmüştür' (s.3) nota."
   },
   {
-    "field": "interactions[3]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "UÇ: antibiyotikler, narkotikler, barbitüratlar 'yalnız başına veya ... birlikte alındığı zaman alerjik reaksiyonlar gösterebilir' eylemsiz advers olay bildirimi; K156-5 (PK değişmeden advers olay artışı -> WARN) ile WARN yazıldı, ancak cümle olayı 'yalnız başına' da veriyor (artış bildirmiyor)."
+    "note": "UÇ: antibiyotikler, narkotikler, barbitüratlar 'yalnız başına veya ... birlikte alındığı zaman alerjik reaksiyonlar gösterebilir' eylemsiz advers olay bildirimi; K156-5 (PK değişmeden advers olay artışı -> WARN) ile WARN yazıldı, ancak cümle olayı 'yalnız başına' da veriyor (artış bildirmiyor). Karar ajanı (K166c B): antibiyotikler, narkotikler, barbitüratlar silindi: cümle olayı 'yalnız başına veya ... birlikte' veriyor, birlikte kullanımda artış bildirmiyor (K156-5 artış ister); PK ve eylem fiili yok (K140-6, K168-2)."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmadı: 'REXTENOL streptomisin ve salisilatların yan etkilerini azaltmaktadır' (yararlı yön, eylemsiz; UÇ). §4.4 'Hasta eğer enfeksiyon tedavisi alıyorsa dikkatli kullanılmalıdır' (partner ilaç/sınıf adı değil; UÇ). §4.4 adinamik ileus yönetimindeki 'gastrointestinal motiliteyi azalttığı bilinen ilaçlardan kaçınılmasını' hastalık yönetimi tarifi (K164 kolit/peristaltik emsali) yazılmadı. Hemofili 'çok dikkatli' hasta durumu."
+    "note": "Yazılmadı: 'REXTENOL streptomisin ve salisilatların yan etkilerini azaltmaktadır' (yararlı yön, eylemsiz; UÇ). §4.4 'Hasta eğer enfeksiyon tedavisi alıyorsa dikkatli kullanılmalıdır' (partner ilaç/sınıf adı değil; UÇ). §4.4 adinamik ileus yönetimindeki 'gastrointestinal motiliteyi azalttığı bilinen ilaçlardan kaçınılmasını' hastalık yönetimi tarifi (K164 kolit/peristaltik emsali) yazılmadı. Hemofili 'çok dikkatli' hasta durumu. Karar ajanı (K166c B): streptomisin/salisilatlar (yararlı yön, eylemsiz) ve 'enfeksiyon tedavisi' (ilaç ya da sınıf adı değil, hasta durumu; K140-4, K142-16) yazılmaz; kuralla kapandı."
   },
   {
     "field": "kub_date",

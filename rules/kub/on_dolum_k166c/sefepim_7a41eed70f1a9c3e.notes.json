@@ -5,11 +5,6 @@
     "note": "Tablo 2'de her CrCl satırında enfeksiyon şiddetine göre dört farklı günlük doz var (ör. 30-50: 4 g, 2 g, 1 g, 500 mg) -> tek DOSE_LIMIT yazılmadı, WARN (K164). '>50' satırı normal doz, bant değil (K155-3). Hemodiyaliz satırı (500 mg/gün; ilk gün 1 g yükleme, febril nötropenide 1 g) ayrı koşul, [null,11) içinde kaldı. §4.4 '(kreatinin klerensi ≤ 50 ml/dakika) ... dozu ayarlanmalıdır' tabloyla tutarlı."
   },
   {
-    "field": "bands[3]",
-    "rule_no": 5,
-    "note": "UÇ: 51-59 bandı yalnız §4.4 'Yaşlılarda kullanımı' paragrafındaki '<60 ... mutlaka azaltılmalıdır' cümlesinden; tablo >50'yi normal sayıyor. Güvenli seçenek WARN eklendi; tablo esas alınırsa bu bant silinir."
-  },
-  {
     "field": "normal_max_mg_per_day",
     "rule_no": 8,
     "note": "'yetişkinler için önerilen maksimum dozu geçmemelidir (her 8 saatte bir 2 g)' günlük değer hesap gerektirir (3×2 g) -> null (K140-2, kılavuz §2)."
@@ -43,5 +38,10 @@
     "field": "kub_date",
     "rule_no": 0,
     "note": "'KÜB’ÜN YENİLENME TARİHİ' boş -> null."
+  },
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Karar C (K166c): §4.4 s.7 '<60 ... mutlaka azaltılmalıdır' cümlesinden gelen [51,60) WARN bandı silindi. Tablo 2 ve §4.4 s.6 eşiği 50 alıyor; kılavuz §4 conflicts örneği (tablo ile dipnot farklı eşik → tablo esas) uygulandı, çelişki conflicts'ta."
   }
 ]

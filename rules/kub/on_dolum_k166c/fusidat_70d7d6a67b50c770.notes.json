@@ -6,8 +6,8 @@
   },
   {
     "field": "normal_max_mg_per_day",
-    "rule_no": 0,
-    "note": "UÇ (okuyucu-6): 'maksimum/aşmamalı' yok; tek değerli önerilen günlük doz 'toplam 1,5 g/gün' -> 1500 (K140-2). Aynı paragrafta 'Doz enfeksiyonun şiddetine göre 2 katına kadar yükseltilebilir' üst sınır veriyor ama mg değeri yazmıyor (3000 hesap gerektirir, K24): 1500 mü, null mu (K157-3 seftriakson emsali sayı yazılıydı)."
+    "rule_no": 9,
+    "note": "Karar C (K166c): null. §4.2 s.1 'toplam 1,5 g/gün' önerilen doz, ama aynı paragraf 'Doz enfeksiyonun şiddetine göre 2 katına kadar yükseltilebilir' ile açık erişkin üst sınırı veriyor (K157-3 'yükseltilebilir' artış tavanı). K156-8/K168-2: en yüksek erişkin günlük değer yazılır; bu değer (2×1,5 g) hesapsız okunamıyor (K140-2, K24) -> null (k166b B ortak karar 2 'okunamıyorsa null'). 1500 yazılsaydı belgenin izin verdiği doz aşım görünürdü. Akarboz ('3x200 mg’a kadar yükseltilmesi gerekebilir') ile aynı karar."
   },
   {
     "field": "hypersensitivity[0]",

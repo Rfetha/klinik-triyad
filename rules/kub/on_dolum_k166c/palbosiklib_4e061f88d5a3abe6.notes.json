@@ -2,7 +2,7 @@
   {
     "field": "bands",
     "rule_no": 1,
-    "note": "UÇ: §4.2 s.4 'Hafif, orta veya ciddi böbrek yetmezliği olan hastalar (CrCl ≥15 mL/dak) için ... doz ayarlaması gerekli değildir' ile §4.4 s.6 'orta şiddette veya ciddi böbrek yetmezliği olan hastalarda ... dikkatli kullanılmalıdır' aynı derecelere düşüyor. K37 ağır eylem ve rivastigmin emsali (K164: 'doz ayarı gerekmez' + 'yakından takip' -> orta WARN, hafif NO_ISSUE) ile [null,60) WARN, [60,90) NO_ISSUE yazıldı. Seçenek b (sayısal bant önceliği, K143): [15,90) NO_ISSUE + [null,15) WARN. 'Hemodiyaliz gereken hastalarda mevcut veriler ... yetersizdir' diyaliz ayrı koşul, nota."
+    "note": "UÇ: §4.2 s.4 'Hafif, orta veya ciddi böbrek yetmezliği olan hastalar (CrCl ≥15 mL/dak) için ... doz ayarlaması gerekli değildir' ile §4.4 s.6 'orta şiddette veya ciddi böbrek yetmezliği olan hastalarda ... dikkatli kullanılmalıdır' aynı derecelere düşüyor. K37 ağır eylem ve rivastigmin emsali (K164: 'doz ayarı gerekmez' + 'yakından takip' -> orta WARN, hafif NO_ISSUE) ile [null,60) WARN, [60,90) NO_ISSUE yazıldı. Seçenek b (sayısal bant önceliği, K143): [15,90) NO_ISSUE + [null,15) WARN. 'Hemodiyaliz gereken hastalarda mevcut veriler ... yetersizdir' diyaliz ayrı koşul, nota. Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: K164 rivastigmin emsali birebir ('doz ayarı gerekmez' + 'yakından takip' → orta/ciddi WARN, hafif NO_ISSUE); 'CrCl ≥15' doz hükmünün alt sınırı, eylem eşiği değil."
   },
   {
     "field": "normal_max_mg_per_day",
@@ -22,7 +22,7 @@
   {
     "field": "interactions[0]",
     "rule_no": 0,
-    "note": "UÇ: güçlü CYP3A inhibitörleri §4.5 'birlikte kullanılmamalıdır' koşulsuz (CI), §4.4 aynı çift için 'kaçınılmalıdır ... sadece ... değerlendirilmesi sonrası düşünülmelidir ... zorunda ise ... 75 mg’a düşürülmelidir' kaçış veriyor (K157-1 WARN; doz 75 mg DOSE_LIMIT). Ağır eylem CI yazıldı (K141-12), çelişki conflicts'ta. Seçenek b: DOSE_LIMIT. Ad eylem cümlesinden (K157-2); §4.4 'Güçlü CYP3A4 inhibitörleri' eş ad. Greyfurt gıda, yazılmadı (K35)."
+    "note": "UÇ: güçlü CYP3A inhibitörleri §4.5 'birlikte kullanılmamalıdır' koşulsuz (CI), §4.4 aynı çift için 'kaçınılmalıdır ... sadece ... değerlendirilmesi sonrası düşünülmelidir ... zorunda ise ... 75 mg’a düşürülmelidir' kaçış veriyor (K157-1 WARN; doz 75 mg DOSE_LIMIT). Ağır eylem CI yazıldı (K141-12), çelişki conflicts'ta. Seçenek b: DOSE_LIMIT. Ad eylem cümlesinden (K157-2); §4.4 'Güçlü CYP3A4 inhibitörleri' eş ad. Greyfurt gıda, yazılmadı (K35). Karar ajanı (K166c B): Okuyucu UÇ'u kuralla kapandı: §4.5 koşulsuz hüküm CI, §4.4 kaçışı aynı çiftin ikinci hükmü; ağır eylem kalır (K141-12, K37), çelişki conflicts'ta (K166c A dapoksetin PDE5 emsali)."
   },
   {
     "field": "interactions[13]",

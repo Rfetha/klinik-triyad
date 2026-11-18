@@ -42,7 +42,7 @@
   {
     "field": "interactions[20]",
     "rule_no": 12,
-    "note": "UÇ (okuyucu-3): levodopa/diğer dopamin agonistleri 'etkisini antagonize edebilir ... gerekli görülürse, her tedavinin etkili en düşük dozu reçete edilmelidir' → WARN yazıldı (P18 kural 12 'en düşük doz' çözülmemiş; koşullu cümle). Seçenek b: DOSE_LIMIT (K155-1 doz yönergesi)."
+    "note": "UÇ (okuyucu-3): levodopa/diğer dopamin agonistleri 'etkisini antagonize edebilir ... gerekli görülürse, her tedavinin etkili en düşük dozu reçete edilmelidir' → WARN yazıldı (P18 kural 12 'en düşük doz' çözülmemiş; koşullu cümle). Seçenek b: DOSE_LIMIT (K155-1 doz yönergesi). Karar ajanı (K166c B): DOSE_LIMIT yapıldı: ana yönerge 'her tedavinin etkili en düşük dozu reçete edilmelidir' doz kısıtıdır; koşul ('gerekli görülürse') eylemi değiştirmez (K155-1, K156-3; onaylı verapamil–statin 'mümkün olan en düşük dozda başlanmalı' DOSE_LIMIT emsali). P18 kural 12 bant içindir."
   },
   {
     "field": "interactions[28]",
@@ -57,7 +57,7 @@
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmadı: divalproeks sodyum/valproat ('farmakokinetiğini etkilememiştir', 'klinik olarak anlamlı bir etkileşim beklenmemektedir'), lityum ('çalışması gerçekleştirilmemiştir; ... beklenmemektedir'), paroksetin ('klinik olarak anlamlı bir etki göstermemiştir'), sitokrom P450 substratları ('beklenmemektedir'), CYP2D6/CYP3A4 (in vitro). §4.4 'antikolinerjik aktiviteye sahip eş zamanlı ilaç kullanımı' (vücut ısısı risk durumları listesi) ve 'Eş zamanlı olarak santral sinir sistemi depresanı kullanan hastalar' (uyku apnesi hasta grubu listesi) K156-2 gereği yazılmadı. 'alfa 1a-adrenerjik antagonist etkiye sahip tıbbi ürünler' (IFIS) kullanım öyküsünün cerraha bildirilmesi, partner değil."
+    "note": "Yazılmadı: divalproeks sodyum/valproat ('farmakokinetiğini etkilememiştir', 'klinik olarak anlamlı bir etkileşim beklenmemektedir'), lityum ('çalışması gerçekleştirilmemiştir; ... beklenmemektedir'), paroksetin ('klinik olarak anlamlı bir etki göstermemiştir'), sitokrom P450 substratları ('beklenmemektedir'), CYP2D6/CYP3A4 (in vitro). §4.4 'antikolinerjik aktiviteye sahip eş zamanlı ilaç kullanımı' (vücut ısısı risk durumları listesi) ve 'Eş zamanlı olarak santral sinir sistemi depresanı kullanan hastalar' (uyku apnesi hasta grubu listesi) K156-2 gereği yazılmadı. 'alfa 1a-adrenerjik antagonist etkiye sahip tıbbi ürünler' (IFIS) kullanım öyküsünün cerraha bildirilmesi, partner değil. Karar ajanı (K166c B): Ortostatik hipotansiyon cümlesindeki 'bu potansiyeline sahip başka tıbbi ürünler' grup satırı yazılmadı: anaforik ifade tek başına ad değil, belgede tam ad geçmiyor (K142-16); üyeler (diğer antipsikotikler, trisiklikler) yazılı."
   },
   {
     "field": "interactions",
