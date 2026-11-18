@@ -1,0 +1,391 @@
+{
+ "active_ingredient": "ofloksasin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 20,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 20,
+   "upper": 51,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 200
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Akut piyelonefrit ve komplikasyonlu idrar yolu enfeksiyonları",
+  "Bakteriyel prostatit, epididimo-orşit",
+  "Diğer antibakteriyel ajanlarla kombinasyon halinde, pelvik inflamatuvar hastalık",
+  "Komplike olmayan sistit",
+  "Üretrit",
+  "Komplikasyonlu yumuşak doku ve deri enfeksiyonları",
+  "Akut bakteriyel sinüzit",
+  "Kemik ve eklem enfeksiyonları",
+  "Bronşit dahil kronik obstruktif pulmoner hastalığın akut alevlenmesi",
+  "Toplum kökenli pnömoni",
+  "Nötropenik hastalarda bakteriyel enfeksiyonun profilaksisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "ofloksasin",
+  "kinolonlar"
+ ],
+ "interactions": [
+  {
+   "partner": "fenbufen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "steroid olmayan antiinflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "teofilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "serebral nöbet eşiğini düşüren diğer ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "alüminyum veya magnezyum içeren antasitler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sukralfat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "demir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "çinko",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "QT aralığını uzattığı bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Sınıf IA ve III antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "trisiklik ve tetrasiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "makrolidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "imidazol antifungal ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antimalaryal ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "bazı non-sedatif antihistaminikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "astemizol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "terfenadin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ebastine",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "K vitamini antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "glibenklamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "renal tübüler sekresyonu etkileyebilecek ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "alüminyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "magnezyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  }
+ ],
+ "source": "KÜB §4.2, s.4",
+ "conflicts": [],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "<20 ml/dakika** veya hemodiyaliz veya periton diyalizi 100 mg 24 saat 200 mg 48 saat"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "50-20ml/dakika 100-200 mg 24 saat"
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Kreatinin klirensi veya serum kreatinin olarak belirlenen orta ve ciddi şekilde bozulmuş böbrek fonksiyonu olan hastalar için aşağıdaki dozaj önerilmektedir:"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 2,
+   "quote": "OFKOZİN yetişkinlerde aşağıdaki bakteriyel enfeksiyonların tedavisinde kullanılır (bkz. Bölüm 4.4 ve 5.1): • Akut piyelonefrit ve komplikasyonlu idrar yolu enfeksiyonları • Bakteriyel prostatit, epididimo-orşit • Diğer antibakteriyel ajanlarla kombinasyon halinde, pelvik inflamatuvar hastalık OFKOZİN aşağıdaki enfeksiyonların tedavisinde yalnızca, bu enfeksiyonların tedavisi için genel olarak önerilen diğer antibakteriyel ajanların kullanımının uygun bulunmadığı durumlarda kullanılmalıdır (bkz. Bölüm 4.4): • Komplike olmayan sistit • Üretrit • Komplikasyonlu yumuşak doku ve deri enfeksiyonları • Akut bakteriyel sinüzit • Kemik ve eklem enfeksiyonları • Bronşit dahil kronik obstruktif pulmoner hastalığın akut alevlenmesi • Toplum kökenli pnömoni • Nötropenik hastalarda bakteriyel enfeksiyonun profilaksisi"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "Bu sebeple OFKOZİN gebelik döneminde kontrendikedir (bkz. Bölüm 4.3 ve 5.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "• Ofloksasine, diğer kinolonlara veya yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olanlarda"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "• Ofloksasine, diğer kinolonlara veya yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Teofilin, fenbufen veya benzeri steroidal olmayan antiinflamatuvar ilaçlar Klinik bir çalışmada teofilin ile ofloksasinin farmakokinetik etkileşimi bulunmamıştır. Bununla birlikte, kinolonlar teofilin, steroid olmayan antiinflamatuvar ilaçlar veya serebral nöbet eşiğini düşüren diğer ajanlarla eş zamanlı verildiğinde serebral nöbet eşiğinde belirgin bir düşüş meydana gelebilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bununla birlikte, kinolonlar teofilin, steroid olmayan antiinflamatuvar ilaçlar veya serebral nöbet eşiğini düşüren diğer ajanlarla eş zamanlı verildiğinde serebral nöbet eşiğinde belirgin bir düşüş meydana gelebilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bununla birlikte, kinolonlar teofilin, steroid olmayan antiinflamatuvar ilaçlar veya serebral nöbet eşiğini düşüren diğer ajanlarla eş zamanlı verildiğinde serebral nöbet eşiğinde belirgin bir düşüş meydana gelebilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bununla birlikte, kinolonlar teofilin, steroid olmayan antiinflamatuvar ilaçlar veya serebral nöbet eşiğini düşüren diğer ajanlarla eş zamanlı verildiğinde serebral nöbet eşiğinde belirgin bir düşüş meydana gelebilir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Tendinit ve tendon rüptürü riski yaşlı hastalarda, böbrek yetmezliği olan hastalarda, solid organ transplant hastalarında ve eş zamanlı olarak kortikosteroid tedavisi alanlarda artmaktadır. Bu nedenle eş zamanlı kortikosteroid kullanımından kaçınılmalıdır. Tendinitin ilk belirtilerinde (örneğin ağrılı şişlik, inflamasyon) ofloksasin tedavisi durdurulmalı ve alternatif tedavi değerlendirilmelidir. Etkilenmiş uzuv uygun şekilde tedavi edilmelidir (örneğin immobilizasyon). Tendinopati belirtileri oluşursa kortikosteroidler kullanılmamalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eş zamanlı alüminyum veya magnezyum içeren antasitler veya sukralfat alımı OFKOZİN’in etkilerini hafifletebilir. Aynı durum metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar için de geçerlidir. Bu nedenle OFKOZİN, bu tür preparatlardan yaklaşık 2 saat önce alınmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eş zamanlı alüminyum veya magnezyum içeren antasitler veya sukralfat alımı OFKOZİN’in etkilerini hafifletebilir. Aynı durum metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar için de geçerlidir. Bu nedenle OFKOZİN, bu tür preparatlardan yaklaşık 2 saat önce alınmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eş zamanlı alüminyum veya magnezyum içeren antasitler veya sukralfat alımı OFKOZİN’in etkilerini hafifletebilir. Aynı durum metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar için de geçerlidir. Bu nedenle OFKOZİN, bu tür preparatlardan yaklaşık 2 saat önce alınmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eş zamanlı alüminyum veya magnezyum içeren antasitler veya sukralfat alımı OFKOZİN’in etkilerini hafifletebilir. Aynı durum metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar için de geçerlidir. Bu nedenle OFKOZİN, bu tür preparatlardan yaklaşık 2 saat önce alınmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eş zamanlı alüminyum veya magnezyum içeren antasitler veya sukralfat alımı OFKOZİN’in etkilerini hafifletebilir. Aynı durum metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar için de geçerlidir. Bu nedenle OFKOZİN, bu tür preparatlardan yaklaşık 2 saat önce alınmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin, diğer florokinolonlarda olduğu gibi, QT aralığını uzattığı bilinen ilaçları (örneğin Sınıf IA ve III antiaritmikler, trisiklik ve tetrasiklik antidepresanlar, makrolidler, imidazol antifungal ajanlar ve antimalaryal ajanlar, bazı non-sedatif antihistaminikler (örn. astemizol, terfenadin, ebastine), antipsikotikler) alan hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bir K vitamini antagonisti (örn. Varfarin) ile kombinasyon halinde ofloksasin ile tedavi edilen hastalarda, protrombin süresinin uzaması (INR INR’de artış/ PT değerinde azalma) ve / veya kanama artışı bildirilmiştir. Bu tür kanamalar bazen ciddi olabilir. Bu nedenle, K vitamini antagonistleri ile eş zamanlı tedavi gören hastaların pıhtılaşma durumunun yakından izlenmesi önerilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bir K vitamini antagonisti (örn. Varfarin) ile kombinasyon halinde ofloksasin ile tedavi edilen hastalarda, protrombin süresinin uzaması (INR INR’de artış/ PT değerinde azalma) ve / veya kanama artışı bildirilmiştir. Bu tür kanamalar bazen ciddi olabilir. Bu nedenle, K vitamini antagonistleri ile eş zamanlı tedavi gören hastaların pıhtılaşma durumunun yakından izlenmesi önerilir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Ofloksasin glibenklamidin serum seviyelerinde küçük bir artışa neden olabilir. Bu, hipoglisemiye yol açabileceğinden ofloksasin ve glibenklamid eş zamanlı kullanımında kan glukoz seviyelerinin yakından takibi önerilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Ofloksasin ile probenesid, simetidin, furosemid ve metotreksat gibi renal tübüler sekresyonu etkileyebilecek ajanların birlikte kullanımı, serum düzeylerinin yükselmesine ve advers reaksiyonların artmasına neden olabileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Ofloksasin ile probenesid, simetidin, furosemid ve metotreksat gibi renal tübüler sekresyonu etkileyebilecek ajanların birlikte kullanımı, serum düzeylerinin yükselmesine ve advers reaksiyonların artmasına neden olabileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Ofloksasin ile probenesid, simetidin, furosemid ve metotreksat gibi renal tübüler sekresyonu etkileyebilecek ajanların birlikte kullanımı, serum düzeylerinin yükselmesine ve advers reaksiyonların artmasına neden olabileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Ofloksasin ile probenesid, simetidin, furosemid ve metotreksat gibi renal tübüler sekresyonu etkileyebilecek ajanların birlikte kullanımı, serum düzeylerinin yükselmesine ve advers reaksiyonların artmasına neden olabileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Ofloksasin ile probenesid, simetidin, furosemid ve metotreksat gibi renal tübüler sekresyonu etkileyebilecek ajanların birlikte kullanımı, serum düzeylerinin yükselmesine ve advers reaksiyonların artmasına neden olabileceğinden dikkatli kullanılmalıdır."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eş zamanlı alüminyum veya magnezyum içeren antasitler veya sukralfat alımı OFKOZİN’in etkilerini hafifletebilir. Aynı durum metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar için de geçerlidir. Bu nedenle OFKOZİN, bu tür preparatlardan yaklaşık 2 saat önce alınmalıdır."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Eş zamanlı alüminyum veya magnezyum içeren antasitler veya sukralfat alımı OFKOZİN’in etkilerini hafifletebilir. Aynı durum metal iyonları (alüminyum, demir, magnezyum veya çinko) içeren diğer müstahzarlar için de geçerlidir. Bu nedenle OFKOZİN, bu tür preparatlardan yaklaşık 2 saat önce alınmalıdır."
+  }
+ }
+}

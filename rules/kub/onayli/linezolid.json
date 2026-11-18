@@ -1,0 +1,378 @@
+{
+ "active_ingredient": "linezolid",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Vankomisine-dirençli Enterococcus faecium enfeksiyonları",
+  "Nozokomiyal pnömoni",
+  "Deri ve deri yapılarına ait komplike enfeksiyonlar",
+  "Deri ve deri yapılarına ait komplike olmayan enfeksiyonlar",
+  "Toplumdan edinilmiş pnömoni"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "linezolid"
+ ],
+ "interactions": [
+  {
+   "partner": "monoamin oksidaz A veya B’yi inhibe eden ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "fenelzin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "izokarboksazid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "selegilin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "moklobemid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Direkt veya indirekt sempatomimetik etki gösteren ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "adrenerjik bronkodilatörler",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "psödoefedrin",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "fenilpropanolamin",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "vasopressör ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "adrenalin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "norepinefrin",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Dopaminerjik ajanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "vazokonstrüktif etkisi olan ajanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "Dopamin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "dobutamin",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "adrenerjik ajanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "serotonin geri-alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "serotonin 5HT-1 reseptör agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "meperidin",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "buspiron",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "serotonerjik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "rifampin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Miyelosupresan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "insülin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "oral hipoglisemik ajan",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "ZYVOXİD, halen monoamin oksidaz A veya B’yi inhibe eden ilaçlarla (ör: fenelzin, izokarboksazid, selegilin, moklobemid) tedavi gören veya iki hafta öncesine kadar kullanmış olan hastalarda kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "ZYVOXİD, halen monoamin oksidaz A veya B’yi inhibe eden ilaçlarla (ör: fenelzin, izokarboksazid, selegilin, moklobemid) tedavi gören veya iki hafta öncesine kadar kullanmış olan hastalarda kullanılmamalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "ZYVOXİD, halen monoamin oksidaz A veya B’yi inhibe eden ilaçlarla (ör: fenelzin, izokarboksazid, selegilin, moklobemid) tedavi gören veya iki hafta öncesine kadar kullanmış olan hastalarda kullanılmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "ZYVOXİD, halen monoamin oksidaz A veya B’yi inhibe eden ilaçlarla (ör: fenelzin, izokarboksazid, selegilin, moklobemid) tedavi gören veya iki hafta öncesine kadar kullanmış olan hastalarda kullanılmamalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "ZYVOXİD, halen monoamin oksidaz A veya B’yi inhibe eden ilaçlarla (ör: fenelzin, izokarboksazid, selegilin, moklobemid) tedavi gören veya iki hafta öncesine kadar kullanmış olan hastalarda kullanılmamalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Hastanın kan basıncı takip edilmediği takdirde, kontrol altına alınmamış hipertansiyonda, feokromasitomada, tirotoksikozisde ve/veya belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır: Direkt veya indirekt sempatomimetik etki gösteren ajanlar (ör: adrenerjik bronkodilatörler psödoefedrin, fenilpropanolamin), vasopressör ajanlar (ör: epinefrin, norepinefrin), dopaminerjik ajanlar (ör: dopamin, dobutamin) (bkz. Bölüm 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Hastanın kan basıncı takip edilmediği takdirde, kontrol altına alınmamış hipertansiyonda, feokromasitomada, tirotoksikozisde ve/veya belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır: Direkt veya indirekt sempatomimetik etki gösteren ajanlar (ör: adrenerjik bronkodilatörler psödoefedrin, fenilpropanolamin), vasopressör ajanlar (ör: epinefrin, norepinefrin), dopaminerjik ajanlar (ör: dopamin, dobutamin) (bkz. Bölüm 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Hastanın kan basıncı takip edilmediği takdirde, kontrol altına alınmamış hipertansiyonda, feokromasitomada, tirotoksikozisde ve/veya belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır: Direkt veya indirekt sempatomimetik etki gösteren ajanlar (ör: adrenerjik bronkodilatörler psödoefedrin, fenilpropanolamin), vasopressör ajanlar (ör: epinefrin, norepinefrin), dopaminerjik ajanlar (ör: dopamin, dobutamin) (bkz. Bölüm 4.5)."
+  },
+  "interactions[8]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Hastanın kan basıncı takip edilmediği takdirde, kontrol altına alınmamış hipertansiyonda, feokromasitomada, tirotoksikozisde ve/veya belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır: Direkt veya indirekt sempatomimetik etki gösteren ajanlar (ör: adrenerjik bronkodilatörler psödoefedrin, fenilpropanolamin), vasopressör ajanlar (ör: epinefrin, norepinefrin), dopaminerjik ajanlar (ör: dopamin, dobutamin) (bkz. Bölüm 4.5)."
+  },
+  "interactions[9]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Hastanın kan basıncı takip edilmediği takdirde, kontrol altına alınmamış hipertansiyonda, feokromasitomada, tirotoksikozisde ve/veya belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır: Direkt veya indirekt sempatomimetik etki gösteren ajanlar (ör: adrenerjik bronkodilatörler psödoefedrin, fenilpropanolamin), vasopressör ajanlar (ör: epinefrin, norepinefrin), dopaminerjik ajanlar (ör: dopamin, dobutamin) (bkz. Bölüm 4.5)."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Dopamin veya adrenalin gibi adrenerjik ajanların başlangıç dozları düşük tutulmalı ve istenen cevap elde edene kadar titre edilmelidir."
+  },
+  "interactions[11]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Hastanın kan basıncı takip edilmediği takdirde, kontrol altına alınmamış hipertansiyonda, feokromasitomada, tirotoksikozisde ve/veya belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır: Direkt veya indirekt sempatomimetik etki gösteren ajanlar (ör: adrenerjik bronkodilatörler psödoefedrin, fenilpropanolamin), vasopressör ajanlar (ör: epinefrin, norepinefrin), dopaminerjik ajanlar (ör: dopamin, dobutamin) (bkz. Bölüm 4.5)."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Dopaminerjik ajanlar dahil vazokonstrüktif etkisi olan ajanların başlangıç dozları düşük tutulmalı ve istenen cevap elde edilene kadar dikkatle titre edilmelidir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Dopaminerjik ajanlar dahil vazokonstrüktif etkisi olan ajanların başlangıç dozları düşük tutulmalı ve istenen cevap elde edilene kadar dikkatle titre edilmelidir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Dopamin veya adrenalin gibi adrenerjik ajanların başlangıç dozları düşük tutulmalı ve istenen cevap elde edene kadar titre edilmelidir."
+  },
+  "interactions[15]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Hastanın kan basıncı takip edilmediği takdirde, kontrol altına alınmamış hipertansiyonda, feokromasitomada, tirotoksikozisde ve/veya belirtilen ilaçları kullanan hastalarda ZYVOXİD kullanılmamalıdır: Direkt veya indirekt sempatomimetik etki gösteren ajanlar (ör: adrenerjik bronkodilatörler psödoefedrin, fenilpropanolamin), vasopressör ajanlar (ör: epinefrin, norepinefrin), dopaminerjik ajanlar (ör: dopamin, dobutamin) (bkz. Bölüm 4.5)."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Dopamin veya adrenalin gibi adrenerjik ajanların başlangıç dozları düşük tutulmalı ve istenen cevap elde edene kadar titre edilmelidir."
+  },
+  "interactions[17]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Bu nedenle serotonin geri-alım inhibitörleri, trisiklik antidepresanlar, serotonin 5HT-1 reseptör agonistleri (triptanlar), meperidin veya buspiron, doğrudan ya da dolaylı sempatomimetik etkili ajanlar (adrenerjik bronkodilatörler, psödoefedrin ve fenilpropanolamin dahil), vazopressör ajanlar (epinefrin, norepinefrin gibi); dopaminerjik ajanlar (dopamin, dobutamin) ve petidin (bkz. Bölüm 4.5) gibi ilaçlar kullananlarda, karsinoid sendromu olanlarda veya serotonin sendromunun belirti ve bulgularının yakından takip edilemeyeceği durumlarda kullanımından kaçınılmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Bu nedenle serotonin geri-alım inhibitörleri, trisiklik antidepresanlar, serotonin 5HT-1 reseptör agonistleri (triptanlar), meperidin veya buspiron, doğrudan ya da dolaylı sempatomimetik etkili ajanlar (adrenerjik bronkodilatörler, psödoefedrin ve fenilpropanolamin dahil), vazopressör ajanlar (epinefrin, norepinefrin gibi); dopaminerjik ajanlar (dopamin, dobutamin) ve petidin (bkz. Bölüm 4.5) gibi ilaçlar kullananlarda, karsinoid sendromu olanlarda veya serotonin sendromunun belirti ve bulgularının yakından takip edilemeyeceği durumlarda kullanımından kaçınılmalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Bu nedenle serotonin geri-alım inhibitörleri, trisiklik antidepresanlar, serotonin 5HT-1 reseptör agonistleri (triptanlar), meperidin veya buspiron, doğrudan ya da dolaylı sempatomimetik etkili ajanlar (adrenerjik bronkodilatörler, psödoefedrin ve fenilpropanolamin dahil), vazopressör ajanlar (epinefrin, norepinefrin gibi); dopaminerjik ajanlar (dopamin, dobutamin) ve petidin (bkz. Bölüm 4.5) gibi ilaçlar kullananlarda, karsinoid sendromu olanlarda veya serotonin sendromunun belirti ve bulgularının yakından takip edilemeyeceği durumlarda kullanımından kaçınılmalıdır."
+  },
+  "interactions[20]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Bu nedenle serotonin geri-alım inhibitörleri, trisiklik antidepresanlar, serotonin 5HT-1 reseptör agonistleri (triptanlar), meperidin veya buspiron, doğrudan ya da dolaylı sempatomimetik etkili ajanlar (adrenerjik bronkodilatörler, psödoefedrin ve fenilpropanolamin dahil), vazopressör ajanlar (epinefrin, norepinefrin gibi); dopaminerjik ajanlar (dopamin, dobutamin) ve petidin (bkz. Bölüm 4.5) gibi ilaçlar kullananlarda, karsinoid sendromu olanlarda veya serotonin sendromunun belirti ve bulgularının yakından takip edilemeyeceği durumlarda kullanımından kaçınılmalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Bu nedenle serotonin geri-alım inhibitörleri, trisiklik antidepresanlar, serotonin 5HT-1 reseptör agonistleri (triptanlar), meperidin veya buspiron, doğrudan ya da dolaylı sempatomimetik etkili ajanlar (adrenerjik bronkodilatörler, psödoefedrin ve fenilpropanolamin dahil), vazopressör ajanlar (epinefrin, norepinefrin gibi); dopaminerjik ajanlar (dopamin, dobutamin) ve petidin (bkz. Bölüm 4.5) gibi ilaçlar kullananlarda, karsinoid sendromu olanlarda veya serotonin sendromunun belirti ve bulgularının yakından takip edilemeyeceği durumlarda kullanımından kaçınılmalıdır."
+  },
+  "interactions[22]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Bu nedenle serotonin geri-alım inhibitörleri, trisiklik antidepresanlar, serotonin 5HT-1 reseptör agonistleri (triptanlar), meperidin veya buspiron, doğrudan ya da dolaylı sempatomimetik etkili ajanlar (adrenerjik bronkodilatörler, psödoefedrin ve fenilpropanolamin dahil), vazopressör ajanlar (epinefrin, norepinefrin gibi); dopaminerjik ajanlar (dopamin, dobutamin) ve petidin (bkz. Bölüm 4.5) gibi ilaçlar kullananlarda, karsinoid sendromu olanlarda veya serotonin sendromunun belirti ve bulgularının yakından takip edilemeyeceği durumlarda kullanımından kaçınılmalıdır."
+  },
+  "interactions[23]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Selektif serotonin geri alım inhibitörleri (SSRI) ve opioidler gibi antidepresanlar dahil serotonerjik ajanların linezolid ile birlikte alınmasıyla ilişkili olarak serotonin sendromu rapor edilmiştir (bkz. Bölüm 4.5). Bu yüzden çok gerekli olmadıkça linezolid ve serotonerjik ajanların birlikte kullanımı kontrendikedir."
+  },
+  "interactions[24]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Selektif serotonin geri alım inhibitörleri (SSRI) ve opioidler gibi antidepresanlar dahil serotonerjik ajanların linezolid ile birlikte alınmasıyla ilişkili olarak serotonin sendromu rapor edilmiştir (bkz. Bölüm 4.5). Bu yüzden çok gerekli olmadıkça linezolid ve serotonerjik ajanların birlikte kullanımı kontrendikedir."
+  },
+  "interactions[25]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Selektif serotonin geri alım inhibitörleri (SSRI) ve opioidler gibi antidepresanlar dahil serotonerjik ajanların linezolid ile birlikte alınmasıyla ilişkili olarak serotonin sendromu rapor edilmiştir (bkz. Bölüm 4.5). Bu yüzden çok gerekli olmadıkça linezolid ve serotonerjik ajanların birlikte kullanımı kontrendikedir."
+  },
+  "interactions[26]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Sağlıklı gönüllülerde, linezolidin rifampinle beraber verilmesi sonucu linezolidin Cmaks değerinde %21 azalma ve EAA değerinde %32 azalma gözlenmiştir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Kararlı durumda linezolid tedavisine varfarin eklendiğinde, eş zamanlı uygulamayla ortalama maksimum INR’de %10’luk azalmayla birlikte EAA INR’de %5’lik azalma meydana gelmiştir. Varfarin ve linezolid alan hastalara ait veriler, bu bulguların, varsa klinik anlamlılığını değerlendirmek için yetersizdir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "ZYVOXİD ile birlikte tramadol kullanıldığında nöbet riski artar."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Miyelosupresan diğer ilaçlarla birlikte kullanıldığında miyelosupresyon oluşturma riski artar."
+  },
+  "interactions[30]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Linezolid (geri dönüşümlü non selektif MAO inhibitörü) tedavisi ile birlikte insülin veya oral hipoglisemik ajan alan diabetes mellitusu olan hastalarda pazarlama sonrası semptomatik hipoglisemi rapor edilmiştir."
+  },
+  "interactions[31]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Linezolid (geri dönüşümlü non selektif MAO inhibitörü) tedavisi ile birlikte insülin veya oral hipoglisemik ajan alan diabetes mellitusu olan hastalarda pazarlama sonrası semptomatik hipoglisemi rapor edilmiştir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "İleri derecede böbrek yetmezliği (kreatinin klerensi < 30 ml/dk): Doz ayarlamasına gerek yoktur. İleri derecede böbrek yetmezliği olan hastalarda, klinik önemi bilinmemekle beraber, ZYVOXİD’in iki başlıca metabolitine maruz kalma miktarının (10 katına kadar) artması nedeniyle, ZYVOXİD, bu tip hastalarda sadece potansiyel yarar teorik riskin üzerindeyse dikkatle kullanılmalıdır."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "İleri derecede böbrek yetmezliği (kreatinin klerensi < 30 ml/dk): Doz ayarlamasına gerek yoktur. İleri derecede böbrek yetmezliği olan hastalarda, klinik önemi bilinmemekle beraber, ZYVOXİD’in iki başlıca metabolitine maruz kalma miktarının (10 katına kadar) artması nedeniyle, ZYVOXİD, bu tip hastalarda sadece potansiyel yarar teorik riskin üzerindeyse dikkatle kullanılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ZYVOXİD preparatları aşağıda belirtilen mikroorganizmaların duyarlı suşları tarafından oluşturulan aşağıdaki enfeksiyonların tedavisinde endikedir. ZYVOXİD’in Gram negatif patojenlere karşı klinik etkinliği yoktur ve Gram negatif enfeksiyon tedavisinde endike değildir. Eş zamanlı bir Gram negatif patojen saptanırsa ya da şüphelenilirse spesifik bir Gram negatif etkili antibakteriyel tedavi gerekir. ─ Vankomisine-dirençli Enterococcus faecium enfeksiyonları: Bakteriyeminin eşlik ettiği vakalar da dahil olmak üzere. ─ Nozokomiyal pnömoni: Staphylococcus aureus (metisiline duyarlı ve dirençli suşlar) veya Streptococcus pneumoniae (çoklu-ilaç dirençli suşlar [MDRSP] dahil) tarafından oluşturulan."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 10,
+   "quote": "Linezolid, kullanımının sağlayacağı potansiyel fayda teorik riske göre açıkça daha fazla değilse hamilelik sırasında kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "ZYVOXİD formülasyonları, linezolide veya bileşiminde içerdiği maddelerden birine karşı aşırı duyarlılığı olan kişilerde kontrendikedir."
+  }
+ }
+}

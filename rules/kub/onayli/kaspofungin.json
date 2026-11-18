@@ -1,0 +1,135 @@
+{
+ "active_ingredient": "kaspofungin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 70,
+ "indication": [
+  "Ateşli, nötropenik hastalarda şüpheli fungal enfeksiyonların ampirik tedavisi",
+  "Kandidemi ve Candida enfeksiyonları (intra-abdominal apseler, peritonit ve plevra boşluğu enfeksiyonları)",
+  "Özofajiyal kandidiyazis",
+  "Diğer tedavilere yanıt vermeyen veya toleranssız olan erişkinlerde invazif aspergilloz"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "kaspofungin"
+ ],
+ "interactions": [
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "Rifampin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.2, s.3"
+  },
+  {
+   "partner": "Nevirapin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.2, s.3"
+  },
+  {
+   "partner": "efavirenz",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.2, s.3"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.2, s.3"
+  },
+  {
+   "partner": "deksametazon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.2, s.3"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.2, s.3"
+  },
+  {
+   "partner": "metabolik enzimleri indükleyen ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.5, s.7",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Kaspofungin ve siklosporin eş zamanlı uygulandığında karaciğer enzimlerinin yakından takip edilmesi gerektiği göz önüne alınmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Kaspofungin sağlıklı yetişkin gönüllülerde takrolimusun vadi konsantrasyonunu %26 oranında düşürmüştür. Her iki ilacı alan hastalarda takrolimus kan konsantrasyonlarının standart takibi ve takrolimus dozajında uygun ayarlamalar yapılması zorunludur."
+  },
+  "interactions[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Rifampin alan erişkin hastalar günde 70 mg CLAXOM almalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Nevirapin, efavirenz, karbamazepin, deksametazon veya fenitoin alan hastalarda CLAXOM’un günlük dozunun 70 mg’a çıkarılması gerekebilir"
+  },
+  "interactions[4]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Nevirapin, efavirenz, karbamazepin, deksametazon veya fenitoin alan hastalarda CLAXOM’un günlük dozunun 70 mg’a çıkarılması gerekebilir"
+  },
+  "interactions[5]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Nevirapin, efavirenz, karbamazepin, deksametazon veya fenitoin alan hastalarda CLAXOM’un günlük dozunun 70 mg’a çıkarılması gerekebilir"
+  },
+  "interactions[6]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Nevirapin, efavirenz, karbamazepin, deksametazon veya fenitoin alan hastalarda CLAXOM’un günlük dozunun 70 mg’a çıkarılması gerekebilir"
+  },
+  "interactions[7]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Nevirapin, efavirenz, karbamazepin, deksametazon veya fenitoin alan hastalarda CLAXOM’un günlük dozunun 70 mg’a çıkarılması gerekebilir"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Yetişkin hastalarda, kaspofungin metabolik enzimleri indükleyen ilaçlarla eş zamanlı uygulanırken 70 mg yükleme dozunun ardından günlük kaspofungin dozunun 70 mg’a yükseltilmesi düşünülmelidir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "50 mg dozu iyi tolere edilir, fakat yeterli klinik yanıt sağlanamazsa, günlük doz 70 mg’a çıkarılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "CLAXOM erişkinlerde ve pediyatrik hastalarda (3 aylıktan büyük) aşağıdaki durumlar için endikedir: • Ateşli, nötropenik hastalarda şüpheli fungal enfeksiyonların ampirik tedavisi, • Kandidemi ve aşağıdaki Candida enfeksiyonlarının tedavisi: İntra-abdominal apseler, peritonit ve plevra boşluğu enfeksiyonları. CLAXOM, Candida kaynaklı endokardit, osteomiyelit ve menenjitte incelenmemiştir. • Özofajiyal kandidiyazis tedavisi • Diğer tedavilere (amfoterisin B, amfoterisin B’nin lipid formülasyonları, itrakonazol) yanıt vermeyen veya toleranssız olan erişkinlerde invazif aspergilloz tedavisi."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "Gebelik döneminde kaspofungin kesin gereklilik olmadıkça kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  }
+ }
+}

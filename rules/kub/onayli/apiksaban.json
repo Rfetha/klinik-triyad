@@ -1,0 +1,492 @@
+{
+ "active_ingredient": "apiksaban",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 15,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 15,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 20,
+ "indication": [
+  "Geçirilmiş inme veya geçici iskemik atak (GİA), 75 ve üzeri yaş, hipertansiyon, diyabet, semptomatik kalp yetmezliği (NYHA Sınıf II ve üzeri) gibi bir veya daha fazla risk faktörü bulunan nonvalvüler atriyal fibrilasyonlu (NVAF) yetişkin hastalarda inme ve sistemik embolizmin önlenmesi",
+  "Yetişkinlerde derin ven trombozu (DVT) ve pulmoner embolinin (PE) tedavisi ve tekrarlayan DVT ve PE’nin önlenmesi"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 2,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 2,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "AST",
+   "uln_multiple": true
+  },
+  {
+   "lower": 1.5,
+   "upper": null,
+   "action": "WARN",
+   "max_mg_per_day": null,
+   "measure": "TBil",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "apiksaban"
+ ],
+ "interactions": [
+  {
+   "partner": "antikoagülan",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Fraksiyone olmamış heparin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "düşük molekül ağırlıklı heparinler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "enoksaparin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "dalteparin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "heparin türevleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "fondaparinuks",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "varfarin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "rivaroksaban",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "dabigatran",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "antitrombosit ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "selektif serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "serotonin norepinefrin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "non-steroidal anti-inflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "asetil salisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "klopidogrel",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "Azol-antimikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "hem CYP3A4 hem de P-gp’nin güçlü indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "P2Y12 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "GPIIb/IIIa reseptör antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dipiridamol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dekstran",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sülfinpirazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "trombolitik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Aktif kömür",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği (kreatinin klirensi 15-29 mL/dk) olan hastalarda aşağıdaki öneriler geçerlidir (bkz. bölüm 4.4 ve 5.2):"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Kreatinin klerensi <15 mL/dk olan veya diyalize giren hastalarda klinik deneyim olmadığından, bu hastalarda ZAVİONYX tavsiye edilmemektedir (bkz. bölüm 4.4 ve 5.2)."
+  },
+  "bands[1]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Şiddetli böbrek yetmezliği (kreatinin klirensi 15-29 mL/dk) olan hastalarda DVT tedavisi, PE tedavisi, tekrarlayan DVT ve PE önlenmesi için ZAVİONYX dikkatli kullanılmalıdır (bkz. bölüm 4.2 ve 5.2)."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif veya orta böbrek yetmezliği olan hastalarda aşağıdaki öneriler geçerlidir: - DVT tedavisi, PE tedavisi, tekrarlayan DVT ve PE önlenmesi için doz ayarlaması gerekli değildir (bkz. bölüm 5.2)."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Doz şeması Maksimum günlük doz DVT veya PE tedavisi İlk 7 gün günde iki kez 10 mg 20 mg"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Yetişkinlerde derin ven trombozu (DVT) ve pulmoner embolinin (PE) tedavisi ve tekrarlayan DVT ve PE’nin önlenmesi"
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Artmış karaciğer enzimleri (ALT/AST >2xNÜS) veya total bilirubin ≥1,5xNÜS olan hastalar, klinik çalışmalara dahil edilmemiştir. Bu nedenle ZAVİONYX bu popülasyonda dikkatli kullanılmalıdır (bkz. bölüm 5.2)."
+  },
+  "lab[1]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Artmış karaciğer enzimleri (ALT/AST >2xNÜS) veya total bilirubin ≥1,5xNÜS olan hastalar, klinik çalışmalara dahil edilmemiştir. Bu nedenle ZAVİONYX bu popülasyonda dikkatli kullanılmalıdır (bkz. bölüm 5.2)."
+  },
+  "lab[2]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Artmış karaciğer enzimleri (ALT/AST >2xNÜS) veya total bilirubin ≥1,5xNÜS olan hastalar, klinik çalışmalara dahil edilmemiştir. Bu nedenle ZAVİONYX bu popülasyonda dikkatli kullanılmalıdır (bkz. bölüm 5.2)."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "Önlem olarak ZAVİONYX’in gebelik sırasında kullanımından kaçınılması tercih edilir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Etkin bileşen veya bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[8]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[9]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[10]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Fraksiyone olmamış heparin, düşük molekül ağırlıklı heparinler (enoksaparin, dalteparin, vb.), heparin türevleri (fondaparinuks, vb.), oral antikoagülanlar (varfarin, rivaroksaban, dabigatran, vb.) gibi diğer herhangi bir antikoagülan ile birlikte kullanım"
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "ZAVİONYX’in antitrombosit ajanlarla eş zamanlı kullanımı kanama riskini arttırır (bkz. bölüm 4.5)."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Hastalara, selektif serotonin geri alım inhibitörleri (SSRIs), serotonin norepinefrin geri alım inhibitörleri (SNRI) veya asetil salisilik asiti de içeren non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) eş zamanlı uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Hastalara, selektif serotonin geri alım inhibitörleri (SSRIs), serotonin norepinefrin geri alım inhibitörleri (SNRI) veya asetil salisilik asiti de içeren non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) eş zamanlı uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Hastalara, selektif serotonin geri alım inhibitörleri (SSRIs), serotonin norepinefrin geri alım inhibitörleri (SNRI) veya asetil salisilik asiti de içeren non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) eş zamanlı uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Hastalara, selektif serotonin geri alım inhibitörleri (SSRIs), serotonin norepinefrin geri alım inhibitörleri (SNRI) veya asetil salisilik asiti de içeren non-steroidal anti-inflamatuvar ilaçlar (NSAİİ) eş zamanlı uygulandığında dikkatli olunmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "ASA veya ASA ile klopidogrel kombinasyonu alan, birden fazla kardiyak ve kardiyak olmayan komorbidite ile karakterize yüksek riskli post akut koroner sendromlu olup atriyal fibrilasyonu olmayan hastalara ilişkin bir klinik çalışmada, plaseboya (yılda %2,04) kıyasla ZAVİONYX (yılda%5,13) için ISTH majör kanama riskinde anlamlı bir artış bildirilmiştir."
+  },
+  "interactions[17]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[18]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[19]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[20]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[21]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[22]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[23]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[24]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Azol-antimikotikleri (ör. ketokonazol, itrakonazol, vorikonazol ve posakonazol) ve HIV proteaz inhibitörleri (ör. ritonavir) gibi hem CYP3A4 hem de P-gp’nin güçlü inhibitörleri olan ilaçlarla sistemik tedavi alan hastalarda ZAVİONYX kullanımı önerilmemektedir."
+  },
+  "interactions[25]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "ZAVİONYX’in hem CYP3A4 hem de P-gp’nin güçlü indükleyicileri (ör. rifampisin, fenitoin, karbamazepin, fenobarbital veya St. John’s Wort (Hypericum perforatum)) ile eş zamanlı kullanımı ZAVİONYX maruziyetinde yaklaşık %50 oranında azalmaya neden olabilir."
+  },
+  "interactions[26]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "ZAVİONYX’in hem CYP3A4 hem de P-gp’nin güçlü indükleyicileri (ör. rifampisin, fenitoin, karbamazepin, fenobarbital veya St. John’s Wort (Hypericum perforatum)) ile eş zamanlı kullanımı ZAVİONYX maruziyetinde yaklaşık %50 oranında azalmaya neden olabilir."
+  },
+  "interactions[27]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "ZAVİONYX’in hem CYP3A4 hem de P-gp’nin güçlü indükleyicileri (ör. rifampisin, fenitoin, karbamazepin, fenobarbital veya St. John’s Wort (Hypericum perforatum)) ile eş zamanlı kullanımı ZAVİONYX maruziyetinde yaklaşık %50 oranında azalmaya neden olabilir."
+  },
+  "interactions[28]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "ZAVİONYX’in hem CYP3A4 hem de P-gp’nin güçlü indükleyicileri (ör. rifampisin, fenitoin, karbamazepin, fenobarbital veya St. John’s Wort (Hypericum perforatum)) ile eş zamanlı kullanımı ZAVİONYX maruziyetinde yaklaşık %50 oranında azalmaya neden olabilir."
+  },
+  "interactions[29]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "ZAVİONYX’in hem CYP3A4 hem de P-gp’nin güçlü indükleyicileri (ör. rifampisin, fenitoin, karbamazepin, fenobarbital veya St. John’s Wort (Hypericum perforatum)) ile eş zamanlı kullanımı ZAVİONYX maruziyetinde yaklaşık %50 oranında azalmaya neden olabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "SSRI/SNRI’lar, NSAİİ’ler, ASA’lar ve/veya P2Y12 inhibitörleri ile eş zamanlı tedavide ZAVİONYX dikkatli kullanılmalıdır, çünkü bu tıbbi ürünler tipik olarak kanama riskini artırırlar (bkz. bölüm 4.4)."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer trombosit agregasyon inhibitör ajanları (GPIIb/IIIa reseptör antagonistleri, dipiridamol, dekstran veya sülfinpirazon gibi) veya trombolitik ajanlar ile birlikte kullanımı konusunda sınırlı deneyim mevcuttur. Bu ajanların kanama riskini arttırdığından ZAVİONYX ile birlikte kullanımı önerilmemektedir (bkz. bölüm 4.4)."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer trombosit agregasyon inhibitör ajanları (GPIIb/IIIa reseptör antagonistleri, dipiridamol, dekstran veya sülfinpirazon gibi) veya trombolitik ajanlar ile birlikte kullanımı konusunda sınırlı deneyim mevcuttur. Bu ajanların kanama riskini arttırdığından ZAVİONYX ile birlikte kullanımı önerilmemektedir (bkz. bölüm 4.4)."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer trombosit agregasyon inhibitör ajanları (GPIIb/IIIa reseptör antagonistleri, dipiridamol, dekstran veya sülfinpirazon gibi) veya trombolitik ajanlar ile birlikte kullanımı konusunda sınırlı deneyim mevcuttur. Bu ajanların kanama riskini arttırdığından ZAVİONYX ile birlikte kullanımı önerilmemektedir (bkz. bölüm 4.4)."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer trombosit agregasyon inhibitör ajanları (GPIIb/IIIa reseptör antagonistleri, dipiridamol, dekstran veya sülfinpirazon gibi) veya trombolitik ajanlar ile birlikte kullanımı konusunda sınırlı deneyim mevcuttur. Bu ajanların kanama riskini arttırdığından ZAVİONYX ile birlikte kullanımı önerilmemektedir (bkz. bölüm 4.4)."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer trombosit agregasyon inhibitör ajanları (GPIIb/IIIa reseptör antagonistleri, dipiridamol, dekstran veya sülfinpirazon gibi) veya trombolitik ajanlar ile birlikte kullanımı konusunda sınırlı deneyim mevcuttur. Bu ajanların kanama riskini arttırdığından ZAVİONYX ile birlikte kullanımı önerilmemektedir (bkz. bölüm 4.4)."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Aktif kömür uygulaması ZAVİONYX maruziyetini azaltır (bkz. bölüm 4.9)."
+  }
+ }
+}

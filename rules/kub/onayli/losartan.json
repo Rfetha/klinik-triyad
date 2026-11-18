@@ -1,0 +1,314 @@
+{
+ "active_ingredient": "losartan",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 100,
+ "indication": [
+  "hipertansiyon",
+  "sol ventrikül hipertrofisi olan hipertansiyonlu hastalarda inme riskinin azaltılması",
+  "proteinürisi olan tip 2 diyabetli hastalarda renal koruma"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "losartan"
+ ],
+ "interactions": [
+  {
+   "partner": "aliskiren",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "ADE-inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "anjiyotensin II reseptör blokerleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "beta-blokör",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Diğer antihipertansif ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Hipotansiyonu istenmeyen bir reaksiyon olarak indükleyebilen diğer maddeler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "baklofen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amifostin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyum tutan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "amilorid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "triamteren",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "spironolakton",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyum düzeylerini yükseltebilen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "trimetoprim içeren ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyum takviyeleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "potasyumlu tuzlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "NSAİİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "seçici COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "seçici olmayan NSAİİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.5, s.6",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Bazı hastalar dozun günde 100 mg’a yükseltilmesiyle (sabahları) ilave yarar görebilirler."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Hipertansiyon LOXİBİN® hipertansiyon tedavisinde endikedir. Sol ventriküler hipertrofisi olan hipertansif hastalarda inme riskinde azalma LOXİBİN® sol ventrikül hipertrofisi olan hipertansiyonlu hastalarda inme riskini azaltmada endikedir. Proteinürisi olan tip 2 diyabetli hastalarda renal koruma"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "LOXİBİN® gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin madde losartan veya içeriğindeki Bölüm 4.4. ve 6.1’de listelenen yardımcı maddelerden herhangi birine aşırı duyarlılığı olanlarda,"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanımı önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanımı önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "RAAS’ın dual blokajına yol açtığından ADE-inhibitörleri, anjiyotensin II reseptör blokerleri ya da aliskirenin birlikte kullanımı önerilmez (bkz. Bölüm 4.5 ve 5.1)."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Losartan ile bir beta-blokörün kombinasyonu dikkatli kullanılmalıdır (bkz. Bölüm 5.1)."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer antihipertansif ajanlar losartanın hipotansif etkisini güçlendirebilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipotansiyonu istenmeyen bir reaksiyon olarak indükleyebilen diğer maddelerle (trisiklik antidepresanlar, antipsikotikler, baklofen ve amifostin gibi) eş zamanlı kullanımı hipotansiyon"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipotansiyonu istenmeyen bir reaksiyon olarak indükleyebilen diğer maddelerle (trisiklik antidepresanlar, antipsikotikler, baklofen ve amifostin gibi) eş zamanlı kullanımı hipotansiyon"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipotansiyonu istenmeyen bir reaksiyon olarak indükleyebilen diğer maddelerle (trisiklik antidepresanlar, antipsikotikler, baklofen ve amifostin gibi) eş zamanlı kullanımı hipotansiyon"
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipotansiyonu istenmeyen bir reaksiyon olarak indükleyebilen diğer maddelerle (trisiklik antidepresanlar, antipsikotikler, baklofen ve amifostin gibi) eş zamanlı kullanımı hipotansiyon"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hipotansiyonu istenmeyen bir reaksiyon olarak indükleyebilen diğer maddelerle (trisiklik antidepresanlar, antipsikotikler, baklofen ve amifostin gibi) eş zamanlı kullanımı hipotansiyon"
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Klinik bir çalışmada flukonazolün (CYP2C9 inhibitörü) aktif metabolite maruz kalımı yaklaşık %50 azalttığı gösterilmiştir. Losartan ve rifampisini (metabolizma enzimlerini indükleyen bir ilaç) içeren kombine tedavide aktif metabolitin plazma konsantrasyonunda %40 azalma olduğu saptanmıştır. Bu etkinin klinik önemi bilinmemektedir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Klinik bir çalışmada flukonazolün (CYP2C9 inhibitörü) aktif metabolite maruz kalımı yaklaşık %50 azalttığı gösterilmiştir. Losartan ve rifampisini (metabolizma enzimlerini indükleyen bir ilaç) içeren kombine tedavide aktif metabolitin plazma konsantrasyonunda %40 azalma olduğu saptanmıştır. Bu etkinin klinik önemi bilinmemektedir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II’yi veya etkilerini bloke eden diğer ilaçlarda olduğu gibi, potasyum tutan diğer ilaçlar (örn. potasyum tutucu diüretikler: amilorid, triamteren, spironolakton) veya potasyum düzeylerini yükseltebilen ilaçlar (örn. heparin, trimetoprim içeren ürünler), potasyum takviyeleri veya potasyumlu tuzların eş zamanlı kullanımı serum potasyumunda artışlara neden olabilir. Eş zamanlı uygulama önerilmez."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Lityum ve losartan eş zamanlı olarak dikkatle uygulanmalıdır."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II antagonistleri NSAİİ’ler (antiinflamatuvar dozlarda seçici COX-2 inhibitörleri, asetilsalisilik asit ve seçici olmayan NSAİİ’ler) ile birlikte uygulandığında antihipertansif etkide azalma görülebilir. Anjiyotensin II antagonistleri veya diüretiklerin NSAİİ’ler ile eş zamanlı kullanımı özellikle böbrek fonksiyonu zaten bozulmuş hastalarda serum potasyumunda yükselmeye ve böbrek fonksiyonunda kötüleşme riskinde (muhtemel akut böbrek yetmezliği dahil) artışa yol açabilir. Bu kombinasyon özellikle yaşlılara dikkatle uygulanmalıdır."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II antagonistleri NSAİİ’ler (antiinflamatuvar dozlarda seçici COX-2 inhibitörleri, asetilsalisilik asit ve seçici olmayan NSAİİ’ler) ile birlikte uygulandığında antihipertansif etkide azalma görülebilir. Anjiyotensin II antagonistleri veya diüretiklerin NSAİİ’ler ile eş zamanlı kullanımı özellikle böbrek fonksiyonu zaten bozulmuş hastalarda serum potasyumunda yükselmeye ve böbrek fonksiyonunda kötüleşme riskinde (muhtemel akut böbrek yetmezliği dahil) artışa yol açabilir. Bu kombinasyon özellikle yaşlılara dikkatle uygulanmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II antagonistleri NSAİİ’ler (antiinflamatuvar dozlarda seçici COX-2 inhibitörleri, asetilsalisilik asit ve seçici olmayan NSAİİ’ler) ile birlikte uygulandığında antihipertansif etkide azalma görülebilir. Anjiyotensin II antagonistleri veya diüretiklerin NSAİİ’ler ile eş zamanlı kullanımı özellikle böbrek fonksiyonu zaten bozulmuş hastalarda serum potasyumunda yükselmeye ve böbrek fonksiyonunda kötüleşme riskinde (muhtemel akut böbrek yetmezliği dahil) artışa yol açabilir. Bu kombinasyon özellikle yaşlılara dikkatle uygulanmalıdır."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Anjiyotensin II antagonistleri NSAİİ’ler (antiinflamatuvar dozlarda seçici COX-2 inhibitörleri, asetilsalisilik asit ve seçici olmayan NSAİİ’ler) ile birlikte uygulandığında antihipertansif etkide azalma görülebilir. Anjiyotensin II antagonistleri veya diüretiklerin NSAİİ’ler ile eş zamanlı kullanımı özellikle böbrek fonksiyonu zaten bozulmuş hastalarda serum potasyumunda yükselmeye ve böbrek fonksiyonunda kötüleşme riskinde (muhtemel akut böbrek yetmezliği dahil) artışa yol açabilir. Bu kombinasyon özellikle yaşlılara dikkatle uygulanmalıdır."
+  }
+ }
+}

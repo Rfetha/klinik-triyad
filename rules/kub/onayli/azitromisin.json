@@ -1,0 +1,230 @@
+{
+ "active_ingredient": "azitromisin",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 10,
+   "upper": 81,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "bronşit, Streptococcus pneumonia veya Haemophilus influenza'nın neden olduğu hafif şiddette toplumda kazanılmış pnönomi vakaları gibi alt solunum yolu enfeksiyonları",
+  "deri ve yumuşak doku enfeksiyonları",
+  "akut otitis media",
+  "sinüzit dahil üst solunum yolları enfeksiyonları",
+  "Streptococcus pyogenes'in neden olduğu farenjit/tonsilit tedavisinde penisilin alerjisi varlığında",
+  "cinsel temasla bulaşan ve Chlamydia trachomatis'e bağlı, komplike olmayan genital enfeksiyonlar",
+  "Haemophilus ducreyi’ye bağlı yumuşak doku ülseri",
+  "çoğul dirençli olmayan Neisseria gonorrhoeae'ya bağlı komplikasyonsuz genital enfeksiyonlar"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "azitromisin",
+  "makrolid antibiyotikleri",
+  "ketolid antibiyotikleri",
+  "eritromisin"
+ ],
+ "interactions": [
+  {
+   "partner": "ergot türevleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "Hidroksiklorokin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "klorokin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "antasit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "P-glikoprotein substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kolşisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "statinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Rifabutin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "terfenadin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "QT aralığını uzattığı bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kumarin benzeri oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Glomerüler filtrasyon hızı (GFR) 10 - 80 mL/dakika olan hastalarda doz ayarlaması gerekli değildir; ancak GFR'si < 10 mL/dak olan hastalara uygulanırken dikkatli olunmalıdır (bkz. Bölüm 4.4 ve 5.2)."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "ancak GFR'si < 10 mL/dak olan hastalara uygulanırken dikkatli olunmalıdır"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Glomerüler filtrasyon hızı (GFR) 10 - 80 mL/dakika olan hastalarda doz ayarlaması gerekli değildir;"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "AZOMAX, duyarlı organizmalara bağlı enfeksiyonlarda; bu arada, bronşit, Streptococcus pneumonia veya Haemophilus influenza'nın neden olduğu hafif şiddette toplumda kazanılmış pnönomi vakaları gibi alt solunum yolu enfeksiyonlarında; deri ve yumuşak doku enfeksiyonlarında; akut otitis media'da ve sinüzit dahil üst solunum yolları enfeksiyonlarında endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "Azitromisin hamilelik sırasında yalnızca klinik olarak ihtiyaç duyulduğunda ve tedavinin faydasının, mevcut olabilecek küçük risk artışlarından daha ağır basması beklendiğinde kullanılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bu ilacın kullanımı, azitromisin ya da makrolid veya ketolid antibiyotiklerinin herhangi birine, eritromisine ya da bölüm 6.1' de listelenen yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bu ilacın kullanımı, azitromisin ya da makrolid veya ketolid antibiyotiklerinin herhangi birine, eritromisine ya da bölüm 6.1' de listelenen yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bu ilacın kullanımı, azitromisin ya da makrolid veya ketolid antibiyotiklerinin herhangi birine, eritromisine ya da bölüm 6.1' de listelenen yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bu ilacın kullanımı, azitromisin ya da makrolid veya ketolid antibiyotiklerinin herhangi birine, eritromisine ya da bölüm 6.1' de listelenen yardımcı maddelerin herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Teorik olarak ergotizm olasılığı bulunduğundan, azitromisinin ergot türevleriyle birlikte kullanımı önerilmez."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Hidroksiklorokin veya klorokin kullanan herhangi bir hasta için azitromisin reçete etmeden önce, kardiyovasküler olay ve kardiyovasküler mortalite riskinin artma potansiyeli nedeniyle, fayda ve risk dengesi dikkatlice düşünülmelidir (bkz. bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Hidroksiklorokin veya klorokin kullanan herhangi bir hasta için azitromisin reçete etmeden önce, kardiyovasküler olay ve kardiyovasküler mortalite riskinin artma potansiyeli nedeniyle, fayda ve risk dengesi dikkatlice düşünülmelidir (bkz. bölüm 4.5)."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Hem azitromisin hem de antasit alan hastalarda, ilaçlar beraber kullanılmamalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu yüzden, azitromisin ve digoksin gibi P-glikoprotein substratları ile birlikte uygulandığında serum digoksin seviyelerinin artması ihtimali göz önünde bulundurulmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu yüzden, azitromisin ve digoksin gibi P-glikoprotein substratları ile birlikte uygulandığında serum digoksin seviyelerinin artması ihtimali göz önünde bulundurulmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Azitromisin dahil makrolid grubu antibiyotikleri ile digoksin ve kolşisin gibi P-glikoprotein substratlarının birlikte uygulanması sonucu P-glikoprotein substratlarının plazma seviyesinde artış rapor edilmiştir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ancak azitromisin kullanımı, periferik kandaki mononükleer eritrositlerde klinik olarak aktif metabolit olan fosforlanmış zidovudin konsantrasyonlarını arttırmıştır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "HMG-CoA redüktaz inhibitörü (statinler) Atorvastatin (10 mg/gün) ve azitromisinin (500 mg/gün) birlikte kullanımı, atorvastatinin plazma konsantrasyonlarını değiştirmemiştir (HMG CoA-redüktaz inhibisyonu testine dayanılarak). Bununla birlikte, pazarlama sonrası dönemde azitromisin ile birlikte statin alan hastalarda rabdomiyoliz durumu rapor edilmiştir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Eğer aynı zamanda kullanım zorunluysa, siklosporin düzeyleri izlenmeli ve doz gerekli şekilde ayarlanmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Azitromisin ve rifabutini beraber alan hastalarda nötropeni görülmüştür."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Azitromisin ve terfenadin birlikte kullanıldığında dikkatli takip önerilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "QT aralığını uzattığı bilinen ilaçlar (bkz. Bölüm 4.4) Azitromisin, QT aralığını uzattığı bilinen ve kardiyak aritmiyi indükleme potansiyeli olan hidroksiklorokin gibi ilaçları alan hastalarda dikkatle kullanılmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Pazarlama sonrası dönemde, azitromisinin kumarin benzeri oral antikoagülanlar ile beraber uygulanmasının ardından antikoagülan etkinin potansiyalize olduğuna dair raporlar mevcuttur. Kesin bir ilişki ortaya konmamışsa da kumarin benzeri oral antikoagülan alan hastalarda azitromisin kullanılırken protrombin zamanının izlenme sıklığına karar verilmelidir."
+  }
+ }
+}

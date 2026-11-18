@@ -1,0 +1,208 @@
+{
+ "active_ingredient": "nimesulid",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 81,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "akut ağrı",
+  "primer dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "nimesulid",
+  "asetilsalisilik asit",
+  "non-steroid antiinflamatuvar ilaçlar"
+ ],
+ "interactions": [
+  {
+   "partner": "Hepatotoksik potansiyeli olan ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "benzer antikoagülan ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "diğer analjezikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "NSAİİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tiyazidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "ADE-inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ciddi böbrek fonksiyon bozukluğunda (kreatinin klerensi <30ml/dak.) ise nimesulid kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ciddi böbrek fonksiyon bozukluğunda (kreatinin klerensi <30ml/dak.) ise nimesulid kontrendikedir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "orta dereceli böbrek fonksiyon bozukluğu olan (kreatinin klerensi 30- 80 ml/dak.) hastalarda, nimesulidin aynı kinetik profile sahip olduğu gösterilmiştir. Bu hastalarda dozu azaltmaya gerek yoktur."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "COXULİD akut ağrı ve primer dismenorenin semptomatik tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Gebeliğin 3.trimesterinde kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "COXULİD, nimesulide veya içeriğindeki herhangi bir yardımcı maddeye karşı bilinen aşırı duyarlılığı bulunan hastalarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Geçmişinde asetilsalisilik asit veya diğer non-steroid antiinflamatuvar ilaçlara (NSAİİ) karşı hipersensitivite reaksiyonu"
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Geçmişinde asetilsalisilik asit veya diğer non-steroid antiinflamatuvar ilaçlara (NSAİİ) karşı hipersensitivite reaksiyonu"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Hepatotoksik potansiyeli olan ilaçlarla eş zamanlı kullanımı"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Varfarin, benzer antikoagülan ajanlar veya asetilsalisilik asit kullanan hastaların nimesulid kullanmaları halinde kanama komplikasyonlarının riskinde artış görülmektedir. Dolayısıyla bu kombinasyon tavsiye edilmemektedir"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Varfarin, benzer antikoagülan ajanlar veya asetilsalisilik asit kullanan hastaların nimesulid kullanmaları halinde kanama komplikasyonlarının riskinde artış görülmektedir. Dolayısıyla bu kombinasyon tavsiye edilmemektedir"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Varfarin, benzer antikoagülan ajanlar veya asetilsalisilik asit kullanan hastaların nimesulid kullanmaları halinde kanama komplikasyonlarının riskinde artış görülmektedir. Dolayısıyla bu kombinasyon tavsiye edilmemektedir"
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Nimesulid ile tedavi sırasında, hastalar diğer analjezikleri kullanmamaları yönünde uyarılmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Farklı NSAİİ’lerin eşzamanlı kullanımı tavsiye edilmemektedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nimesulid diüretiklerin etkisini antagonize edebilir"
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Bu sebeple, furosemid ve nimesulidin birlikte kullanımı, duyarlı olan böbrek veya kalp hastalarında kullanımda dikkat gerektirir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Sağlıklı deneklerde nimesulid geçici olarak furosemid ve tiyazidlerin sodyum atılımındaki etkisini, daha düşük olarak da potasyum atılımındaki etkisini düşürür ve diüretiğe yanıtı azalır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nimesulid lityum tedavisi gören bir hastaya veriliyorsa, hastanın lityum seviyeleri dikkatle gözlemlenmelidir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nimesulid metotreksat tedavisinden 24 saat geçmeden önce veya sonra kullanılması dikkat gerektirmektedir"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "nimesulid gibi prostaglandin sentetaz inhibitörleri, siklosporin nefrotoksisitesini artırabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Mevcut raporlarda, NSAİİ’lerin ADE-inhibitörlerinin antihipertansif etkisini azaltabileceği belirtilmektedir. Bu etkileşim, NSAİİ’lerin ADE inhibitörleriyle birlikte almakta olan hastalarda dikkate alınmalıdır."
+  }
+ }
+}

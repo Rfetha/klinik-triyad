@@ -1,0 +1,407 @@
+{
+ "active_ingredient": "amikasin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 20,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 20,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 50,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 1500,
+ "indication": [
+  "Ventilatörle ilişkili pnömoni dahil olmak üzere hastane kaynaklı pnömoni",
+  "Piyelonefrit dahil komplike ürogenital sistem enfeksiyonları",
+  "Komplike intraabdominal enfeksiyonlar",
+  "Endokardit (sadece diğer antibiyotiklerle kombinasyon halinde)",
+  "Enfekte yanıklar",
+  "Yukarıda listelenen enfeksiyonlardan herhangi biriyle ilişkili olarak ortaya çıkan veya ilişkili olduğundan şüphelenilen bakteriyemi",
+  "bakteriyel bir enfeksiyona bağlı olduğundan şüphelenilen ateşi olan nötropenik hastaların tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "aminoglikozit"
+ ],
+ "interactions": [
+  {
+   "partner": "anestezik",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "nöromüsküler bloker",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.9"
+  },
+  {
+   "partner": "nörotoksik veya nefrotoksik ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "bazitrasin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "sisplatin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "amfoterisin B",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "sefaloridin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "paromomisin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "viomisin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "polimiksin B",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "kolistin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "vankomisin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "aminoglikozitler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kolistimetat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sefalosporinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "hızlı etkili diüretik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "etakrinik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "Penisilin tipi ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "bifosfonatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "platin bileşikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "tiamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "kas gevşetici ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "d-tubokurarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "süksinilkolin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "dekametonyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "atrakuryum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "roküronyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "vekuronyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "İndometazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.12"
+  }
+ ],
+ "source": "KÜB §4.2, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Kreatinin klirensi 20 mL/dakikadan az olan hastalarda günde bir kez veya uzun aralıklı dozlamadan kaçınılmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Kreatinin klirensi 20 mL/dakikadan az olan hastalarda günde bir kez veya uzun aralıklı dozlamadan kaçınılmalıdır."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Şiddetli böbrek yetmezliğinde, başlangıç dozunun azaltılması gerekebilir."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 5,
+   "quote": "Hafif ila orta derecede böbrek yetmezliği olan hastalarda, dozlama aralığı çukur değerine dayanır"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Maksimum toplam günlük doz olan 1,5 g yetişkin dozu aşılmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Amikasin, yetişkinlerde ve yenidoğanlar da dahil olmak üzere pediatrik hastalarda aşağıdaki enfeksiyonların tedavisinde endikedir (bkz. bölüm 5.1) - Ventilatörle ilişkili pnömoni dahil olmak üzere hastane kaynaklı pnömoni - Piyelonefrit dahil komplike ürogenital sistem enfeksiyonları - Komplike intraabdominal enfeksiyonlar - Endokardit (sadece diğer antibiyotiklerle kombinasyon halinde) - Enfekte yanıklar"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 13,
+   "quote": "Amikasin hamile kadınlarda ve yenidoğanlarda yalnızca kesin olarak endike olduğu durumlarda ve tıbbi gözetim altında kullanılmalıdır (bkz. bölüm 4.4)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 8,
+   "quote": "Bilinen çapraz duyarlılıklar nedeniyle, önceki aşırı duyarlılık reaksiyonları veya herhangi bir aminoglikozit ile ciddi toksik reaksiyonlar, diğer aminoglikozitlerin kullanımı için bir kontrendikasyon olabilir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Uygulama yolundan bağımsız olarak aminoglikozitleri uygularken solunum felci riski, özellikle anestezik veya nöromüsküler bloker alan hastalarda göz önünde bulundurulmalıdır (bkz. bölüm 4.5 “Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri\")."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 9,
+   "quote": "Uygulama yolundan bağımsız olarak aminoglikozitleri uygularken solunum felci riski, özellikle anestezik veya nöromüsküler bloker alan hastalarda göz önünde bulundurulmalıdır (bkz. bölüm 4.5 “Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri\")."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Diğer nörotoksik veya nefrotoksik ürünlerin, özellikle bazitrasin, sisplatin, amfoterisin B, sefaloridin, paromomisin, viomisin, polimiksin B, kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı ve/veya sıralı sistemik, oral veya topikal kullanımından kaçınılmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer nörotoksik, ototoksik veya nefrotoksik ajanların, özellikle bazitrasin, sisplatin, amfoterisin B, siklosporin, takrolimus, sefaloridin, paromomisin, viomisin, polimiksin B, kolistimetat / kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı veya tekrarlanan kullanımından, ilave etki riski nedeniyle sistemik veya lokal uygulamadan kaçınılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer nörotoksik, ototoksik veya nefrotoksik ajanların, özellikle bazitrasin, sisplatin, amfoterisin B, siklosporin, takrolimus, sefaloridin, paromomisin, viomisin, polimiksin B, kolistimetat / kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı veya tekrarlanan kullanımından, ilave etki riski nedeniyle sistemik veya lokal uygulamadan kaçınılmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Diğer nörotoksik, ototoksik veya nefrotoksik ajanların, özellikle bazitrasin, sisplatin, amfoterisin B, siklosporin, takrolimus, sefaloridin, paromomisin, viomisin, polimiksin B, kolistimetat / kolistin, vankomisin veya diğer aminoglikozitlerin eşzamanlı veya tekrarlanan kullanımından, ilave etki riski nedeniyle sistemik veya lokal uygulamadan kaçınılmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Aminoglikozit antibiyotiklerin ve sefalosporinlerin eşzamanlı parenteral uygulamasını takiben artmış nefrotoksisite bildirilmiştir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Amikasin hızlı etkili diüretik ilaçlarla birlikte kullanıldığında, özellikle de diüretik intravenöz olarak uygulandığında, ototoksisite riski artmaktadır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Diüretikler, serum ve dokudaki antibiyotik konsantrasyonlarını değiştirerek aminoglikozit toksisitesini artırabilir. Bu tür ajanlar arasında furosemid ve kendisi de ototoksik bir ajan olan etakrinik asit bulunur."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Diüretikler, serum ve dokudaki antibiyotik konsantrasyonlarını değiştirerek aminoglikozit toksisitesini artırabilir. Bu tür ajanlar arasında furosemid ve kendisi de ototoksik bir ajan olan etakrinik asit bulunur."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Penisilin tipi ilaçların eş zamanlı kullanımı ile aminoglikozitlerin aktivitesinde bir azalma meydana gelebilir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Aminoglikozitler bifosfonatlarla uygulandığında hipokalsemi riski artar."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Aminoglikozitler platin bileşikleri ile uygulandığında nefrotoksisite ve muhtemelen ototoksisite riski artar."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Eşzamanlı olarak uygulanan tiamin (B1 vitamini), amikasin sülfat formülasyonunun reaktif sodyum metabisülfit bileşeni tarafından yok edilebilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anestezik veya kas gevşetici ilaçlar (d-tubokurarin, süksinilkolin, dekametonyum, atrakuryum, roküronyum, vekuronyum gibi) alan hastalarda veya masif sitrat-antikoagüle kan transfüzyonu alan hastalarda nöromüsküler blokaj ve buna bağlı solunum depresyonu oluşabilir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anestezik veya kas gevşetici ilaçlar (d-tubokurarin, süksinilkolin, dekametonyum, atrakuryum, roküronyum, vekuronyum gibi) alan hastalarda veya masif sitrat-antikoagüle kan transfüzyonu alan hastalarda nöromüsküler blokaj ve buna bağlı solunum depresyonu oluşabilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anestezik veya kas gevşetici ilaçlar (d-tubokurarin, süksinilkolin, dekametonyum, atrakuryum, roküronyum, vekuronyum gibi) alan hastalarda veya masif sitrat-antikoagüle kan transfüzyonu alan hastalarda nöromüsküler blokaj ve buna bağlı solunum depresyonu oluşabilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anestezik veya kas gevşetici ilaçlar (d-tubokurarin, süksinilkolin, dekametonyum, atrakuryum, roküronyum, vekuronyum gibi) alan hastalarda veya masif sitrat-antikoagüle kan transfüzyonu alan hastalarda nöromüsküler blokaj ve buna bağlı solunum depresyonu oluşabilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anestezik veya kas gevşetici ilaçlar (d-tubokurarin, süksinilkolin, dekametonyum, atrakuryum, roküronyum, vekuronyum gibi) alan hastalarda veya masif sitrat-antikoagüle kan transfüzyonu alan hastalarda nöromüsküler blokaj ve buna bağlı solunum depresyonu oluşabilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anestezik veya kas gevşetici ilaçlar (d-tubokurarin, süksinilkolin, dekametonyum, atrakuryum, roküronyum, vekuronyum gibi) alan hastalarda veya masif sitrat-antikoagüle kan transfüzyonu alan hastalarda nöromüsküler blokaj ve buna bağlı solunum depresyonu oluşabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "Anestezik veya kas gevşetici ilaçlar (d-tubokurarin, süksinilkolin, dekametonyum, atrakuryum, roküronyum, vekuronyum gibi) alan hastalarda veya masif sitrat-antikoagüle kan transfüzyonu alan hastalarda nöromüsküler blokaj ve buna bağlı solunum depresyonu oluşabilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "İndometazin yenidoğanlarda amikasinin plazma konsantrasyonunu artırabilir."
+  }
+ }
+}

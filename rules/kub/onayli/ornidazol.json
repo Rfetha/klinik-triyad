@@ -1,0 +1,158 @@
+{
+ "active_ingredient": "ornidazol",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Amebiasis",
+  "Ürogenital trikomoiasis",
+  "Giardiasis (lambliasis)",
+  "Duyarlı anaerobik mikroorganizmalarla oluşan tıbbi-cerrahi enfeksiyonların küratif tedavisinde",
+  "Enfeksiyon riskinin yüksek olduğu ameliyatlar sırasında, duyarlı anaerobik mikroorganizmalarla oluşan enfeksiyonlara karşı koruyucu tedavide",
+  "Duyarlı anaerobik mikroorganizmaların neden olduğu enfeksiyonlar için iyileştirici veya önleyici amaçlı tedbir olarak enjekte edilebilir tedavilerin uygulanması"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "ornidazol",
+  "nitroimidazol türevleri"
+ ],
+ "interactions": [
+  {
+   "partner": "alkol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Florourasil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "tegafur",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "kapesitabin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "kumarin-tipi oral antikoagülanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "antiepileptik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "vekuronyum bromür",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.5, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ENTAMEZOL’ün terapötik endikasyonları, duyarlı olarak tanımlanan mikroorganizmaların neden olduğu enfeksiyonlarla sınırlıdır: - Amebiasis, - Ürogenital trikomoiasis, - Giardiasis (lambliasis),"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "Genel bir prensip olarak ENTAMEZOL, gebe kadınlara verilirken tedbirli olunmalı ve gebeliğin erken safhasında (ilk trimester) gerekli olmadıkça verilmemelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "ENTAMEZOL, ornidazole, diğer nitroimidazol türevlerine veya ilacın bileşimindeki maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "ENTAMEZOL, ornidazole, diğer nitroimidazol türevlerine veya ilacın bileşimindeki maddelerden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Ornidazol kullanırken ve ilaç kesildikten sonra en az 3 gün boyunca alkol alınmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Florourasil (ve ekstrapolasyon yoluyla tegafur ve kapesitabin) Azalmış klirens nedeniyle florourasil toksisitesinde artış."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Florourasil (ve ekstrapolasyon yoluyla tegafur ve kapesitabin) Azalmış klirens nedeniyle florourasil toksisitesinde artış."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Florourasil (ve ekstrapolasyon yoluyla tegafur ve kapesitabin) Azalmış klirens nedeniyle florourasil toksisitesinde artış."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Ornidazol kumarin-tipi oral antikoagülanların etkisini potansiyalize eder. Antikoagülanın dozu bu doğrultuda ayarlanmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Simetidin (antihistaminik), fenitoin ve fenobarbital gibi antiepileptik ilaçlar ve lityum ile birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Simetidin (antihistaminik), fenitoin ve fenobarbital gibi antiepileptik ilaçlar ve lityum ile birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Simetidin (antihistaminik), fenitoin ve fenobarbital gibi antiepileptik ilaçlar ve lityum ile birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Simetidin (antihistaminik), fenitoin ve fenobarbital gibi antiepileptik ilaçlar ve lityum ile birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Simetidin (antihistaminik), fenitoin ve fenobarbital gibi antiepileptik ilaçlar ve lityum ile birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Ornidazol, vekuronyum bromürün kas gevşetici etkisini uzatır."
+  }
+ }
+}

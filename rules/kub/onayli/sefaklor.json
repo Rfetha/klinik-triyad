@@ -1,0 +1,98 @@
+{
+ "active_ingredient": "sefaklor",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 10,
+   "upper": 51,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Gonore",
+  "Sinüzit",
+  "Otitis media",
+  "Pnömoni"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefalosporin grubu antibiyotikler"
+ ],
+ "interactions": [
+  {
+   "partner": "magnezyum ya da alüminyum hidroksit içeren antiasit ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bir saat içinde alınan magnezyum ya da alüminyum hidroksit içeren antiasit ilaçlar MAKSİEF emilim oranını azaltırlar."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Bütün diğer beta-laktam antibiyotikleri gibi sefaklorun böbreklerden atılması probenesid ile inhibe edilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Varfarin ve sefakloru birlikte kullanan hastalarda kanama olmasından bağımsız olarak protrombin zamanında uzama olduğunu bildiren bazı çalışmalar vardır."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi <10 mL/dk ise dozun %50’si uygulanır."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 10-50 mL/dk ise dozun %50-%100’ü uygulanır."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Kreatinin klirensi 10-50 mL/dk ise dozun %50-%100’ü uygulanır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "MAKSİSEF, sefaklora duyarlı mikroorganizmaların neden olduğu aşağıda belirtilen enfeksiyonların tedavilerinde endikedir. • Gonore; Neisseria gonorrhoeae’nin neden olduğu enfeksiyonlar."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 4,
+   "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "MAKSİSEF’in, sefalosporin grubu antibiyotiklere veya formülasyonun içeriğinde bulunan maddelere karşı duyarlı kişilerde kullanılması kontrendikedir."
+  }
+ }
+}

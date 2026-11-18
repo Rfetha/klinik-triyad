@@ -1,0 +1,493 @@
+{
+ "active_ingredient": "nebivolol",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 40,
+ "indication": [
+  "Esansiyel hipertansiyon tedavisi",
+  "70 yaş ve üzerindeki hastalarda standart tedavilere ilave olarak stabil, hafif ve orta şiddetteki kronik kalp yetmezliği tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "nebivolol"
+ ],
+ "interactions": [
+  {
+   "partner": "Sınıf I anti-aritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "hidrokinidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sibenzolin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "flekainid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "disopiramid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "lidokain",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "meksiletin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Verapamil ve diltiazem tipi kalsiyum kanal antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Merkezi etkili antihipertansifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klonidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "guanfasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "moksonidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "metildopa",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "rilmenidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Sınıf III anti-aritmik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Anestezikler - uçucu halojenler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Miyokard depresyonuna neden olan bazı anestetikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "İnsülin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "oral antidiyabetik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Baklofen",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amifostin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Dihidropiridin tipi kalsiyum antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amlodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "felodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "lasidipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "nifedipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "nikardipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "nimodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "nitrendipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "trisiklikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "barbitüratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenotiazinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Sempatomimetik ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "paroksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tioridazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [
+  "§4.6 s.6 'Eğer tedavi sırasında hamile kalınırsa, VALENDE kullanımı sonlandırılmalıdır' (CONTRAINDICATED, K156-11) ile §4.6 s.7 'VALENDE gerekli olmadıkça gebelik döneminde kullanılmamalıdır' (WARN): en ağır hüküm CONTRAINDICATED esas alındı."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda, bu ilacın kullanımına dair herhangi bir deneyim"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda, bu ilacın kullanımına dair herhangi bir deneyim"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek yetmezliği olan hipertansif hastalarda önerilen başlangıç dozu günde 2.5 mg'dır. Gerektiğinde, günlük doz 5 mg'a artırılabilir. Kronik kalp yetmezliğine sahip hafif-orta şiddetteki böbrek yetmezliği olan hastalarda maksimum tolere edilebilir doz düzenlemesi yapıldığında doz ayarlamasına gerek yoktur."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Kan basıncında ilave azalma isteyen hastalarda, 2 haftalık aralıklarla doz 40 mg’a kadar çıkartılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Hipertansiyon Esansiyel hipertansiyon tedavisi. Kronik Kalp Yetmezliği (KKY) 70 yaş ve üzerindeki hastalarda standart tedavilere ilave olarak stabil, hafif ve orta şiddetteki kronik kalp yetmezliği tedavisi."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "Eğer tedavi sırasında hamile kalınırsa, VALENDE kullanımı sonlandırılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin maddesine veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Birlikte kullanılması önerilmeyen kombinasyonlar: Sınıf I anti-aritmikler (kinidin, hidrokinidin, sibenzolin, flekainid, disopiramid, lidokain, meksiletin, propafenon): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir ve negatif inotropik etki artabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Verapamil ve diltiazem tipi kalsiyum kanal antagonistleri: Kontraktilite ve atriyoventriküler iletim üzerinde olumsuz etki."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "ß-bloker tedavisi gören hastalara yapılan intravenöz verapamil uygulaması şiddetli hipotansiyona ve atriyoventriküler blok gelişimine neden olabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Merkezi etkili antihipertansifler (klonidin, guanfasin, moksonidin, metildopa, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı kalp hızının ve kalp debisinin azalması, vazodilatasyon gibi merkezi sempatik tonusta meydana gelecek bir azalma ile kalp yetmezliğini şiddetlendirebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Merkezi etkili antihipertansifler (klonidin, guanfasin, moksonidin, metildopa, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı kalp hızının ve kalp debisinin azalması, vazodilatasyon gibi merkezi sempatik tonusta meydana gelecek bir azalma ile kalp yetmezliğini şiddetlendirebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Merkezi etkili antihipertansifler (klonidin, guanfasin, moksonidin, metildopa, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı kalp hızının ve kalp debisinin azalması, vazodilatasyon gibi merkezi sempatik tonusta meydana gelecek bir azalma ile kalp yetmezliğini şiddetlendirebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Merkezi etkili antihipertansifler (klonidin, guanfasin, moksonidin, metildopa, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı kalp hızının ve kalp debisinin azalması, vazodilatasyon gibi merkezi sempatik tonusta meydana gelecek bir azalma ile kalp yetmezliğini şiddetlendirebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Merkezi etkili antihipertansifler (klonidin, guanfasin, moksonidin, metildopa, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı kalp hızının ve kalp debisinin azalması, vazodilatasyon gibi merkezi sempatik tonusta meydana gelecek bir azalma ile kalp yetmezliğini şiddetlendirebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Merkezi etkili antihipertansifler (klonidin, guanfasin, moksonidin, metildopa, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı kalp hızının ve kalp debisinin azalması, vazodilatasyon gibi merkezi sempatik tonusta meydana gelecek bir azalma ile kalp yetmezliğini şiddetlendirebilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sınıf III anti-aritmik ilaçlar (Amiodaron): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sınıf III anti-aritmik ilaçlar (Amiodaron): Atriyoventriküler iletim süresi üzerindeki etki şiddetlenebilir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Anestezikler - uçucu halojenler: Beta-adrenerjik antagonistlerin anesteziklerle birlikte kullanılması refleks taşikardiyi azaltabilir ve hipotansiyon riskini arttırır (bkz. Bölüm 4.4)."
+  },
+  "interactions[20]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Miyokard depresyonuna neden olan bazı anestetikler kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "İnsülin ve oral antidiyabetik ilaçlar: Nebivololün glukoz düzeyini etkilememesine rağmen, eş zamanlı kullanım belirli hipoglisemi semptomlarını maskeleyebilir (çarpıntı, taşikardi)"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "İnsülin ve oral antidiyabetik ilaçlar: Nebivololün glukoz düzeyini etkilememesine rağmen, eş zamanlı kullanım belirli hipoglisemi semptomlarını maskeleyebilir (çarpıntı, taşikardi)"
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Baklofen (antispastik ajan), amifostin (antineoplastik yardımcı ilaç): Antihipertansiflerle birlikte kullanıldığında kan basıncındaki düşme artabilir, bu nedenle antihipertansif ilacın dozu buna göre ayarlanmalıdır."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Baklofen (antispastik ajan), amifostin (antineoplastik yardımcı ilaç): Antihipertansiflerle birlikte kullanıldığında kan basıncındaki düşme artabilir, bu nedenle antihipertansif ilacın dozu buna göre ayarlanmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Dihidropiridin tipi kalsiyum antagonistleri (amlodipin, felodipin, lasidipin, nifedipin, nikardipin, nimodipin, nitrendipin): Eşzamanlı kullanım hipotansiyon riskini artırabilir ve"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antipsikotikler, antidepresanlar (trisiklikler, barbitüratlar ve fenotiazinler): Eş zamanlı kullanım beta-blokörlerin hipotansif etkisini arttırabilir (aditif etki)."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antipsikotikler, antidepresanlar (trisiklikler, barbitüratlar ve fenotiazinler): Eş zamanlı kullanım beta-blokörlerin hipotansif etkisini arttırabilir (aditif etki)."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antipsikotikler, antidepresanlar (trisiklikler, barbitüratlar ve fenotiazinler): Eş zamanlı kullanım beta-blokörlerin hipotansif etkisini arttırabilir (aditif etki)."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antipsikotikler, antidepresanlar (trisiklikler, barbitüratlar ve fenotiazinler): Eş zamanlı kullanım beta-blokörlerin hipotansif etkisini arttırabilir (aditif etki)."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Antipsikotikler, antidepresanlar (trisiklikler, barbitüratlar ve fenotiazinler): Eş zamanlı kullanım beta-blokörlerin hipotansif etkisini arttırabilir (aditif etki)."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Sempatomimetik ajanlar: Eşzamanlı kullanım, beta-adrenerjik antagonistlerin etkisini ortadan kaldırabilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nebivololün metabolizmasında CYP2D6 izoenzimi rol oynadığı için, bu enzimi inhibe edici maddelerle, özellikle de paroksetin, fluoksetin, tioridazin ve kinidin ile eşzamanlı kullanım, aşırı bradikardi ve advers olay riskinde artışa eşlik eden plazma nebivolol düzeylerinin yükselmesine yol açabilir."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nebivololün metabolizmasında CYP2D6 izoenzimi rol oynadığı için, bu enzimi inhibe edici maddelerle, özellikle de paroksetin, fluoksetin, tioridazin ve kinidin ile eşzamanlı kullanım, aşırı bradikardi ve advers olay riskinde artışa eşlik eden plazma nebivolol düzeylerinin yükselmesine yol açabilir."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nebivololün metabolizmasında CYP2D6 izoenzimi rol oynadığı için, bu enzimi inhibe edici maddelerle, özellikle de paroksetin, fluoksetin, tioridazin ve kinidin ile eşzamanlı kullanım, aşırı bradikardi ve advers olay riskinde artışa eşlik eden plazma nebivolol düzeylerinin yükselmesine yol açabilir."
+  }
+ }
+}

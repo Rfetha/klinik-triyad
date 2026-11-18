@@ -1,0 +1,988 @@
+{
+ "active_ingredient": "vorikonazol",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 50,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "İnvazif aspergillozun tedavisinde",
+  "Nötropenik olmayan hastalarda kandidemi tedavisinde",
+  "C. krusei ve özofajiyal ve sistemik Candida enfeksiyonları (hepatosplenik kandidiyazis, yaygın kandidiyazis, kandidemi) dahil, ciddi Candida enfeksiyonlarının tedavisinde",
+  "Scedosporium türleri (S. apiospermum ve S. prolificans) ve Fusarium türlerine bağlı ciddi fungal enfeksiyonların tedavisinde",
+  "Diğer tedavileri tolere edemeyen veya tedaviye direnen, yanıt vermeyen hastalardaki diğer ciddi fungal enfeksiyonların (Aspergillus türleri, C. albicans, Albicans dışı türler [C. krusei ve C. glabrata], S. apiospermum, S. prolificans ve Fusarium türleri) tedavisinde"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "vorikonazol"
+ ],
+ "interactions": [
+  {
+   "partner": "Terfenadin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Astemizol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Sisaprid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Lurasidon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Kinidin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "İvabradin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Ergot alkaloidleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "ergotamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "dihidroergotamin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Sirolimus",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.5"
+  },
+  {
+   "partner": "Naloksegol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.24"
+  },
+  {
+   "partner": "Tolvaptan",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.25"
+  },
+  {
+   "partner": "Finerenon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.22"
+  },
+  {
+   "partner": "Eplerenon",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.22"
+  },
+  {
+   "partner": "Voklosporin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.22"
+  },
+  {
+   "partner": "Rifampisin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.6"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.6"
+  },
+  {
+   "partner": "uzun etkili barbitüratlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.6"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.6"
+  },
+  {
+   "partner": "mefobarbital",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "Venetoklaks",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "efavirenz",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "Ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "Fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "Rifabutin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "QT aralığını uzattığı bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Omeprazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.12"
+  },
+  {
+   "partner": "Flukloksasilin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.13"
+  },
+  {
+   "partner": "Glasdegib",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "Tretinoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.14"
+  },
+  {
+   "partner": "Tirozin kinaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "aksitinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "bosutinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "cabozantinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "seritinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "kobimetinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "dabrafenib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "dasatinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "nilotinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "sunitinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "ibrutinib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "ribosiklib",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "Vinka Alkaloidleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "vinkristin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "vinblastin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "Varfarin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "Diğer oral kumarinler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "fenprokumon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "asenokumarol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "Sülfonilüreler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "tolbutamid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "glipizid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "gliburid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "Flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.11"
+  },
+  {
+   "partner": "HIV Proteaz İnhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "sakinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "amprenavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "nelfinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.17"
+  },
+  {
+   "partner": "NNRTI’ler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "delavirdin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "nevirapin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.18"
+  },
+  {
+   "partner": "Letermovir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "Benzodiazepinler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "Midazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "triazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "alprazolam",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "İvakaftor",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.19"
+  },
+  {
+   "partner": "Siklosporin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.21"
+  },
+  {
+   "partner": "Everolimus",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "Takrolimus",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.21"
+  },
+  {
+   "partner": "Statinler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.22"
+  },
+  {
+   "partner": "lovastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.22"
+  },
+  {
+   "partner": "Steroid olmayan antiinflamatuar ilaçlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.23"
+  },
+  {
+   "partner": "İbuprofen",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.23"
+  },
+  {
+   "partner": "Diklofenak",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.23"
+  },
+  {
+   "partner": "Uzun etkili Opiyatlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.23"
+  },
+  {
+   "partner": "Oksikodon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.23"
+  },
+  {
+   "partner": "hidrokodon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.23"
+  },
+  {
+   "partner": "Metadon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.10"
+  },
+  {
+   "partner": "kısa etkili opiyatlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.24"
+  },
+  {
+   "partner": "Alfentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.24"
+  },
+  {
+   "partner": "fentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.24"
+  },
+  {
+   "partner": "sufentanil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.24"
+  },
+  {
+   "partner": "Oral Kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.24"
+  },
+  {
+   "partner": "Noretisteron/etinilöstradiol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.24"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "budesonid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "intranazal kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "inhale kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "Fotosensitize edici ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "bazı antihistaminikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.12"
+  }
+ ],
+ "source": "KÜB §4.5, s.12",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Orta - ciddi böbrek fonksiyon bozukluğu (kreatinin klerensi < 50 mL/dak) olan hastalarda intravenöz çözücü ajan, sülfobutil eter beta siklodekstrin sodyum (SBECD) birikim yapar. İntravenöz vorikonazol kullanımı, hastaya olan risk/fayda değerlendirmesini haklı çıkarmadıkça, bu hastalara oral vorikonazol verilmelidir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Orta - ciddi böbrek fonksiyon bozukluğu (kreatinin klerensi < 50 mL/dak) olan hastalarda intravenöz çözücü ajan, sülfobutil eter beta siklodekstrin sodyum (SBECD) birikim yapar. İntravenöz vorikonazol kullanımı, hastaya olan risk/fayda değerlendirmesini haklı çıkarmadıkça, bu hastalara oral vorikonazol verilmelidir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "VFEND, geniş spektrumlu, triazol grubuna dahil antifungal bir ajandır ve aşağıda belirtilen mantar enfeksiyonlarının tedavisinde endikedir: İnvazif aspergillozun tedavisinde, Nötropenik olmayan hastalarda kandidemi tedavisinde,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 25,
+   "quote": "VFEND gerekli olmadıkça (anneye olan yararı fetüse olan potansiyel riskten belirgin olarak fazla değilse) gebelik döneminde kullanılmamalıdır"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "Vorikonazole veya VFEND’in içeriğindeki içindeki herhangi bir bileşene aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[6]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[8]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[9]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[10]": {
+   "section": "4.3",
+   "page": 5,
+   "quote": "birlikte uygulanması kontrendikedir (bkz. Bölüm 4.5): - Terfenadin - Astemizol - Sisaprid - Pimozid - Lurasidon - Kinidin - İvabradin - Ergot alkaloidleri (örn. ergotamin, dihidroergotamin) - Sirolimus"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 24,
+   "quote": "Naloksegol [CYP3A4 substratı] Bu konuda çalışma yapılmamıştır; ancak, vorikonazolün naloksegol plazma konsantrasyonlarını önemli ölçüde yükseltmesi olasıdır. Kontrendike"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 25,
+   "quote": "Tolvaptan [CYP3A substratı] Bu konuda çalışma yapılmamıştır; ancak, vorikonazolün tolvaptan plazma konsantrasyonlarını önemli ölçüde yükseltmesi olasıdır. Kontrendike"
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 22,
+   "quote": "Finerenon [CYP3A4 substratı] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün finerenonun plazma konsantrasyonlarını önemli ölçüde yükseltmesi olasıdır. Kontrendike"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 22,
+   "quote": "Eplerenon [CYP3A4 substratı] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün eplerenonun plazma konsantrasyonlarını önemli ölçüde yükseltmesi olasıdır. Kontrendike"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 22,
+   "quote": "Voklosporin Bu konuda çalışma yapılmamıştır; ancak, vorikonazolün voklosporinin plazma konsantrasyonlarını önemli ölçüde yükseltmesi olasıdır. Kontrendike"
+  },
+  "interactions[16]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Rifampisin, karbamazepin ve uzun etkili barbitüratlar (fenobarbital ve St John’s Wort gibi) ile birlikte uygulama (Bkz. Bölüm 4.5)."
+  },
+  "interactions[17]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Rifampisin, karbamazepin ve uzun etkili barbitüratlar (fenobarbital ve St John’s Wort gibi) ile birlikte uygulama (Bkz. Bölüm 4.5)."
+  },
+  "interactions[18]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Rifampisin, karbamazepin ve uzun etkili barbitüratlar (fenobarbital ve St John’s Wort gibi) ile birlikte uygulama (Bkz. Bölüm 4.5)."
+  },
+  "interactions[19]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Rifampisin, karbamazepin ve uzun etkili barbitüratlar (fenobarbital ve St John’s Wort gibi) ile birlikte uygulama (Bkz. Bölüm 4.5)."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Karbamazepin ve uzun etkili barbitüratlar (bunlarla sınırlı olmamak üzere: fenobarbital, mefobarbital) [güçlü CYP450 indükleyicileri] Bu konuda çalışma yapılmamıştır; ancak karbamazepin ve uzun etkili barbitüratların vorikonazol plazma konsantrasyonlarını anlamlı düzeyde düşürme olasılığı vardır. Kontrendike"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Sabit günlük dozlama sırasında venetoklaks ürün bilgilerinde belirtildiği gibi venetoklaks dozunun azaltılması gereklidir;"
+  },
+  "interactions[22]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Vorikonazol efavirenzle birlikte verildiğinde, vorikonazol dozu 12 saatte bir 400 mg’ a yükseltilmeli ve efavirenz dozu 24 saatte bir 300 mg’a düşürülmelidir"
+  },
+  "interactions[23]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Vorikonazol ve düşük doz ritonavirin (günde 2 kez 100 mg) birlikte kullanımından, hasta için yarar/risk değerlendirmesi vorikonazol kullanımını haklı göstermedikçe kaçınılmalıdır"
+  },
+  "interactions[24]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Beklenen yarar riskten fazla değilse, vorikonazol ve fenitoin birlikte kullanılmamalıdır"
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Beklenen yararın riskten fazla olduğu durumlar dışında vorikonazol ve rifabutinin birlikte kullanımından kaçınılmalıdır. Vorikonazolün idame dozu intravenöz olarak günde 5 mg/kg'a veya oral olarak günde 200 mg'dan 350 mg'a (40 kg'dan az hastalarda günde 100 mg'dan 200 mg'a) çıkarılabilir"
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Vorikonazol, QT aralığını uzattığı bilinen ilaçlarla eşzamanlı alan hastalara dikkatle uygulanmalıdır."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "40 mg ya da daha yüksek dozlarda omeprazol almakta olan hastalarda vorikonazol tedavisine başlanırken omeprazol dozunun yarıya indirilmesi tavsiye edilir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 13,
+   "quote": "Vorikonazolün flukloksasilin ile birlikte eş zamanlı uygulanmasından kaçınılamazsa, vorikonazol etkinliğindeki olası kaybı izleyin (örn. terapötik ilaç düzeyi izlemi yoluyla); vorikonazol dozunun arttırılması gerekebilir."
+  },
+  "interactions[29]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Vorikonazolün birlikte uygulanmasının glasdegib plazma konsantrasyonlarını artırması ve QTc uzaması riskini artırması beklenir (bkz. bölüm 4.5). Eşzamanlı kullanımdan kaçınılamazsa, sık EKG takibi önerilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 14,
+   "quote": "Tretinoin [CYP3A4 substratı] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, tretinoin konsantrasyonlarını yükseltebilir ve advers reaksiyon görülme (psödotümör serebri, hiperkalsemi) riskini artırabilir. Vorikonazol ile tedavi sırasında ve tedavi kesildikten sonra tretinoin dozunun ayarlanması önerilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Tirozin kinaz inhibitörleri (bunlarla sınırlı olmamak üzere: aksitinib, bosutinib, cabozantinib, seritinib, kobimetinib, dabrafenib, dasatinib, nilotinib, sunitinib, ibrutinib, ribosiklib) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazol, CYP3A4 ile metabolize edilen tirozin kinaz inhibitörlerinin plazma konsantrasyonlarını yükseltebilir. Eşzamanlı kullanımdan kaçınılamazsa, tirozin kinaz inhibitörünün dozunun azaltılması ve yakın klinik izleme önerilir"
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Vinka Alkaloidleri (bunlarla sınırlı olmamak üzere: vinkristin ve vinblastin) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün vinka alkaloidlerinin plazma konsantrasyonlarını yükseltme ve nörotoksisiteye yol açma olasılığı vardır. Vinka alkaloidlerinin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Vinka Alkaloidleri (bunlarla sınırlı olmamak üzere: vinkristin ve vinblastin) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün vinka alkaloidlerinin plazma konsantrasyonlarını yükseltme ve nörotoksisiteye yol açma olasılığı vardır. Vinka alkaloidlerinin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Vinka Alkaloidleri (bunlarla sınırlı olmamak üzere: vinkristin ve vinblastin) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün vinka alkaloidlerinin plazma konsantrasyonlarını yükseltme ve nörotoksisiteye yol açma olasılığı vardır. Vinka alkaloidlerinin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Varfarin (30 mg tek doz, 300 mg BID vorikonazol ile birlikte uygulama) [CYP2C9 substratı] Diğer oral kumarinler (bunlarla sınırlı olmamak üzere: fenprokumon, asenokumarol) [CYP2C9 ve CYP3A4 substratları] Protrombin zamanındaki maksimum artış yaklaşık 2 kat olmuştur. Bu konuda çalışma yapılmamıştır; ancak vorikonazol, kumarinlerin plazma konsantrasyonlarını yükseltebilir; bu da prothrombin zamanında artışa neden olabilir. Protrombin zamanının ya da diğer uygun antikoagülasyon testlerinin yakından izlenmesi tavsiye edilir. Antikoagülan dozu uygun şekilde ayarlanmalıdır."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Varfarin (30 mg tek doz, 300 mg BID vorikonazol ile birlikte uygulama) [CYP2C9 substratı] Diğer oral kumarinler (bunlarla sınırlı olmamak üzere: fenprokumon, asenokumarol) [CYP2C9 ve CYP3A4 substratları] Protrombin zamanındaki maksimum artış yaklaşık 2 kat olmuştur. Bu konuda çalışma yapılmamıştır; ancak vorikonazol, kumarinlerin plazma konsantrasyonlarını yükseltebilir; bu da prothrombin zamanında artışa neden olabilir. Protrombin zamanının ya da diğer uygun antikoagülasyon testlerinin yakından izlenmesi tavsiye edilir. Antikoagülan dozu uygun şekilde ayarlanmalıdır."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Varfarin (30 mg tek doz, 300 mg BID vorikonazol ile birlikte uygulama) [CYP2C9 substratı] Diğer oral kumarinler (bunlarla sınırlı olmamak üzere: fenprokumon, asenokumarol) [CYP2C9 ve CYP3A4 substratları] Protrombin zamanındaki maksimum artış yaklaşık 2 kat olmuştur. Bu konuda çalışma yapılmamıştır; ancak vorikonazol, kumarinlerin plazma konsantrasyonlarını yükseltebilir; bu da prothrombin zamanında artışa neden olabilir. Protrombin zamanının ya da diğer uygun antikoagülasyon testlerinin yakından izlenmesi tavsiye edilir. Antikoagülan dozu uygun şekilde ayarlanmalıdır."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Varfarin (30 mg tek doz, 300 mg BID vorikonazol ile birlikte uygulama) [CYP2C9 substratı] Diğer oral kumarinler (bunlarla sınırlı olmamak üzere: fenprokumon, asenokumarol) [CYP2C9 ve CYP3A4 substratları] Protrombin zamanındaki maksimum artış yaklaşık 2 kat olmuştur. Bu konuda çalışma yapılmamıştır; ancak vorikonazol, kumarinlerin plazma konsantrasyonlarını yükseltebilir; bu da prothrombin zamanında artışa neden olabilir. Protrombin zamanının ya da diğer uygun antikoagülasyon testlerinin yakından izlenmesi tavsiye edilir. Antikoagülan dozu uygun şekilde ayarlanmalıdır."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Sülfonilüreler (bunlarla sınırlı olmamak üzere: tolbutamid, glipizid, gliburid) [CYP2C9 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün sülfonilürelerin plazma konsantrasyonlarını yükseltme ve hipoglisemiye neden olma olasılığı vardır. Kan glukoz düzeyinin dikkatle izlenmesi tavsiye edilir. Sülfonilürelerin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Sülfonilüreler (bunlarla sınırlı olmamak üzere: tolbutamid, glipizid, gliburid) [CYP2C9 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün sülfonilürelerin plazma konsantrasyonlarını yükseltme ve hipoglisemiye neden olma olasılığı vardır. Kan glukoz düzeyinin dikkatle izlenmesi tavsiye edilir. Sülfonilürelerin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Sülfonilüreler (bunlarla sınırlı olmamak üzere: tolbutamid, glipizid, gliburid) [CYP2C9 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün sülfonilürelerin plazma konsantrasyonlarını yükseltme ve hipoglisemiye neden olma olasılığı vardır. Kan glukoz düzeyinin dikkatle izlenmesi tavsiye edilir. Sülfonilürelerin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Sülfonilüreler (bunlarla sınırlı olmamak üzere: tolbutamid, glipizid, gliburid) [CYP2C9 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün sülfonilürelerin plazma konsantrasyonlarını yükseltme ve hipoglisemiye neden olma olasılığı vardır. Kan glukoz düzeyinin dikkatle izlenmesi tavsiye edilir. Sülfonilürelerin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[54]": {
+   "section": "4.4",
+   "page": 11,
+   "quote": "Sağlıklı kişilerde oral vorikonazolün oral flukonazol ile birlikte uygulanması, vorikonazol Cmaks ve EAA’sında anlamlı bir artışa neden olmuştur. Vorikonazol ve flukonazolün bu etkiyi ortadan kaldıracak olan azaltılmış dozu ve/veya sıklığı henüz saptanmamıştır. Flukonazolün ardından ardışık olarak kullanıldığı takdirde, vorikonazol ile ilişkili istenmeyen etkilerin izlenmesi önerilir"
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Diğer HIV Proteaz İnhibitörleri (bunlarla sınırlı olmamak üzere: sakinavir, amprenavir ve nelfinavir)* [CYP3A4 substratları ve inhibitörleri] Bu konuda klinik çalışma yapılmamıştır. İn vitro çalışmalar, vorikonazolün HIV proteaz inhibitörlerinin metabolizmasını inhibe edebileceğini, ayrıca vorikonazolün metabolizmasının HIV proteaz inhibitörleri tarafından inhibe edilebileceğini göstermektedir. Tüm ilaç toksisitesi olayları ve/veya etkisizlik açısından dikkatle izleme yapılmalıdır ve doz ayarlaması gerekebilir."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Diğer HIV Proteaz İnhibitörleri (bunlarla sınırlı olmamak üzere: sakinavir, amprenavir ve nelfinavir)* [CYP3A4 substratları ve inhibitörleri] Bu konuda klinik çalışma yapılmamıştır. İn vitro çalışmalar, vorikonazolün HIV proteaz inhibitörlerinin metabolizmasını inhibe edebileceğini, ayrıca vorikonazolün metabolizmasının HIV proteaz inhibitörleri tarafından inhibe edilebileceğini göstermektedir. Tüm ilaç toksisitesi olayları ve/veya etkisizlik açısından dikkatle izleme yapılmalıdır ve doz ayarlaması gerekebilir."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Diğer HIV Proteaz İnhibitörleri (bunlarla sınırlı olmamak üzere: sakinavir, amprenavir ve nelfinavir)* [CYP3A4 substratları ve inhibitörleri] Bu konuda klinik çalışma yapılmamıştır. İn vitro çalışmalar, vorikonazolün HIV proteaz inhibitörlerinin metabolizmasını inhibe edebileceğini, ayrıca vorikonazolün metabolizmasının HIV proteaz inhibitörleri tarafından inhibe edilebileceğini göstermektedir. Tüm ilaç toksisitesi olayları ve/veya etkisizlik açısından dikkatle izleme yapılmalıdır ve doz ayarlaması gerekebilir."
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 17,
+   "quote": "Diğer HIV Proteaz İnhibitörleri (bunlarla sınırlı olmamak üzere: sakinavir, amprenavir ve nelfinavir)* [CYP3A4 substratları ve inhibitörleri] Bu konuda klinik çalışma yapılmamıştır. İn vitro çalışmalar, vorikonazolün HIV proteaz inhibitörlerinin metabolizmasını inhibe edebileceğini, ayrıca vorikonazolün metabolizmasının HIV proteaz inhibitörleri tarafından inhibe edilebileceğini göstermektedir. Tüm ilaç toksisitesi olayları ve/veya etkisizlik açısından dikkatle izleme yapılmalıdır ve doz ayarlaması gerekebilir."
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Diğer non-nükleozid reverse transkriptaz inhibitörü (NNRTI’ler) (bunlarla sınırlı olmamak üzere: delavirdin, nevirapin)* [CYP3A4 substratları, inhibitörleri ya da CYP450 indükleyicileri] Bu konuda klinik çalışma yapılmamıştır. İn vitro çalışmalar, vorikonazolün metabolizmasının NNRTI’ler tarafından inhibe edilebileceğini ve vorikonazolün NNRTI’lerin metabolizmasını inhibe edebileceğini göstermektedir. Efavirenzin vorikonazol üzerindeki etkisi hakkındaki bulgular, vorikonazolün metabolizmasının bir NNRTI tarafından indüklenebileceğini düşündürmektedir. Tüm ilaç toksisitesi olayları ve/veya etkisizlik açısından dikkatle izleme yapılmalıdır ve doz ayarlaması gerekebilir."
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Diğer non-nükleozid reverse transkriptaz inhibitörü (NNRTI’ler) (bunlarla sınırlı olmamak üzere: delavirdin, nevirapin)* [CYP3A4 substratları, inhibitörleri ya da CYP450 indükleyicileri] Bu konuda klinik çalışma yapılmamıştır. İn vitro çalışmalar, vorikonazolün metabolizmasının NNRTI’ler tarafından inhibe edilebileceğini ve vorikonazolün NNRTI’lerin metabolizmasını inhibe edebileceğini göstermektedir. Efavirenzin vorikonazol üzerindeki etkisi hakkındaki bulgular, vorikonazolün metabolizmasının bir NNRTI tarafından indüklenebileceğini düşündürmektedir. Tüm ilaç toksisitesi olayları ve/veya etkisizlik açısından dikkatle izleme yapılmalıdır ve doz ayarlaması gerekebilir."
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 18,
+   "quote": "Diğer non-nükleozid reverse transkriptaz inhibitörü (NNRTI’ler) (bunlarla sınırlı olmamak üzere: delavirdin, nevirapin)* [CYP3A4 substratları, inhibitörleri ya da CYP450 indükleyicileri] Bu konuda klinik çalışma yapılmamıştır. İn vitro çalışmalar, vorikonazolün metabolizmasının NNRTI’ler tarafından inhibe edilebileceğini ve vorikonazolün NNRTI’lerin metabolizmasını inhibe edebileceğini göstermektedir. Efavirenzin vorikonazol üzerindeki etkisi hakkındaki bulgular, vorikonazolün metabolizmasının bir NNRTI tarafından indüklenebileceğini düşündürmektedir. Tüm ilaç toksisitesi olayları ve/veya etkisizlik açısından dikkatle izleme yapılmalıdır ve doz ayarlaması gerekebilir."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Vorikonazolün letermovir ile birlikte uygulanmasından kaçınılamıyorsa, vorikonazol etkinliğinin kaybını izleyiniz."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Benzodiazepinlerin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Benzodiazepinler [CYP3A4 substratları] Midazolam (0,05 mg/kg IV tek doz) Midazolam (7,5 mg oral tek doz) Diğer benzodiazepinler (bunlarla sınırlı olmamak üzere: triazolam, alprazolam)"
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Benzodiazepinler [CYP3A4 substratları] Midazolam (0,05 mg/kg IV tek doz) Midazolam (7,5 mg oral tek doz) Diğer benzodiazepinler (bunlarla sınırlı olmamak üzere: triazolam, alprazolam)"
+  },
+  "interactions[66]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "Benzodiazepinler [CYP3A4 substratları] Midazolam (0,05 mg/kg IV tek doz) Midazolam (7,5 mg oral tek doz) Diğer benzodiazepinler (bunlarla sınırlı olmamak üzere: triazolam, alprazolam)"
+  },
+  "interactions[67]": {
+   "section": "4.5",
+   "page": 19,
+   "quote": "İvakaftor dozunun azaltılması önerilir."
+  },
+  "interactions[68]": {
+   "section": "4.5",
+   "page": 21,
+   "quote": "Siklosporin kullanmakta olan hastalarda vorikonazol tedavisine başlanırken siklosporin dozunun yarıya indirilmesi ve siklosporin düzeyinin dikkatle izlenmesi tavsiye edilir."
+  },
+  "interactions[69]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Vorikonazolün everolimus ile birlikte kullanılması önerilmez."
+  },
+  "interactions[70]": {
+   "section": "4.5",
+   "page": 21,
+   "quote": "Takrolimus kullanmakta olan hastalarda vorikonazol tedavisine başlanırken takrolimus dozunun orijinal dozunun üçte birine düşürülmesi ve takrolimus düzeyinin dikkatle izlenmesi tavsiye edilir."
+  },
+  "interactions[71]": {
+   "section": "4.5",
+   "page": 22,
+   "quote": "Statinler (örn. lovastatin) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün CYP3A4 tarafından metabolize edilen statinlerin plazma konsantrasyonlarını yükseltmesi ve rabdomiyolize neden olması olasıdır. Vorikonazolün CYP3A4 tarafından metabolize edilen statinler ile birlikte kullanılmasından kaçınılamazsa, statin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[72]": {
+   "section": "4.5",
+   "page": 22,
+   "quote": "Statinler (örn. lovastatin) [CYP3A4 substratları] Bu konuda çalışma yapılmamıştır; ancak vorikonazolün CYP3A4 tarafından metabolize edilen statinlerin plazma konsantrasyonlarını yükseltmesi ve rabdomiyolize neden olması olasıdır. Vorikonazolün CYP3A4 tarafından metabolize edilen statinler ile birlikte kullanılmasından kaçınılamazsa, statin dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[73]": {
+   "section": "4.5",
+   "page": 23,
+   "quote": "Steroid olmayan antiinflamatuar ilaçlar (NSAİİ'ler) [CYP2C9 substratları] İbuprofen (400 mg tek doz) Diklofenak (50 mg tek doz) S-İbuprofen Cmaks  %20 S-İbuprofen EAA0-  %100 Diklofenak Cmaks  %114 Diklofenak EAA0-  %78 NSAİİ’ler ile ilgili advers olaylar ve toksisite açısından sıklıkla izleme yapılması tavsiye edilir. NSAİİ’lerin dozunun azaltılması gerekebilir."
+  },
+  "interactions[74]": {
+   "section": "4.5",
+   "page": 23,
+   "quote": "Steroid olmayan antiinflamatuar ilaçlar (NSAİİ'ler) [CYP2C9 substratları] İbuprofen (400 mg tek doz) Diklofenak (50 mg tek doz) S-İbuprofen Cmaks  %20 S-İbuprofen EAA0-  %100 Diklofenak Cmaks  %114 Diklofenak EAA0-  %78 NSAİİ’ler ile ilgili advers olaylar ve toksisite açısından sıklıkla izleme yapılması tavsiye edilir. NSAİİ’lerin dozunun azaltılması gerekebilir."
+  },
+  "interactions[75]": {
+   "section": "4.5",
+   "page": 23,
+   "quote": "Steroid olmayan antiinflamatuar ilaçlar (NSAİİ'ler) [CYP2C9 substratları] İbuprofen (400 mg tek doz) Diklofenak (50 mg tek doz) S-İbuprofen Cmaks  %20 S-İbuprofen EAA0-  %100 Diklofenak Cmaks  %114 Diklofenak EAA0-  %78 NSAİİ’ler ile ilgili advers olaylar ve toksisite açısından sıklıkla izleme yapılması tavsiye edilir. NSAİİ’lerin dozunun azaltılması gerekebilir."
+  },
+  "interactions[76]": {
+   "section": "4.5",
+   "page": 23,
+   "quote": "Uzun etkili Opiyatlar [CYP3A4 substratları] Oksikodon (10 mg tek doz) Yayınlanmış olan bağımsız bir çalışmada, Oksikodon Cmaks  1,7-kat Oksikodon EAA0-  3,6-kat Oksikodonun ve CYP3A4 tarafından metabolize edilen diğer uzun etkili opiyatların (örn. hidrokodon) dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[77]": {
+   "section": "4.5",
+   "page": 23,
+   "quote": "Uzun etkili Opiyatlar [CYP3A4 substratları] Oksikodon (10 mg tek doz) Yayınlanmış olan bağımsız bir çalışmada, Oksikodon Cmaks  1,7-kat Oksikodon EAA0-  3,6-kat Oksikodonun ve CYP3A4 tarafından metabolize edilen diğer uzun etkili opiyatların (örn. hidrokodon) dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[78]": {
+   "section": "4.5",
+   "page": 23,
+   "quote": "Uzun etkili Opiyatlar [CYP3A4 substratları] Oksikodon (10 mg tek doz) Yayınlanmış olan bağımsız bir çalışmada, Oksikodon Cmaks  1,7-kat Oksikodon EAA0-  3,6-kat Oksikodonun ve CYP3A4 tarafından metabolize edilen diğer uzun etkili opiyatların (örn. hidrokodon) dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[79]": {
+   "section": "4.4",
+   "page": 10,
+   "quote": "Metadon dozunun azaltılması gerekebilir"
+  },
+  "interactions[80]": {
+   "section": "4.5",
+   "page": 24,
+   "quote": "Alfentanil, fentanil ve yapısal olarak alfentanile benzeyen ve CYP3A4 tarafından metabolize edilen diğer kısa etkili opiyatların (örn. sufentanil) dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[81]": {
+   "section": "4.5",
+   "page": 24,
+   "quote": "Alfentanil, fentanil ve yapısal olarak alfentanile benzeyen ve CYP3A4 tarafından metabolize edilen diğer kısa etkili opiyatların (örn. sufentanil) dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[82]": {
+   "section": "4.5",
+   "page": 24,
+   "quote": "Alfentanil, fentanil ve yapısal olarak alfentanile benzeyen ve CYP3A4 tarafından metabolize edilen diğer kısa etkili opiyatların (örn. sufentanil) dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[83]": {
+   "section": "4.5",
+   "page": 24,
+   "quote": "Alfentanil, fentanil ve yapısal olarak alfentanile benzeyen ve CYP3A4 tarafından metabolize edilen diğer kısa etkili opiyatların (örn. sufentanil) dozunun azaltılması düşünülmelidir."
+  },
+  "interactions[84]": {
+   "section": "4.5",
+   "page": 24,
+   "quote": "Vorikonazol için olanlara ek olarak oral kontraseptiflerle ilgili advers reaksiyonların izlenmesi önerilir."
+  },
+  "interactions[85]": {
+   "section": "4.5",
+   "page": 24,
+   "quote": "Oral Kontraseptifler* [CYP3A4 substratı; CYP2C19 inhibitörü] Noretisteron/etinilöstradiol (1 mg/0,035 mg QD)"
+  },
+  "interactions[86]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Vorikonazol ve kortikosteroidlerle uzun süreli tedavi gören hastalar (örneğin, budesonid ve intranazal kortikosteroidler gibi inhale kortikosteroidler dahil) hem tedavi sırasında hem de vorikonazol tedavisi kesildiğinde, adrenal korteks disfonksiyonu açısından dikkatle izlenmelidir"
+  },
+  "interactions[87]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Vorikonazol ve kortikosteroidlerle uzun süreli tedavi gören hastalar (örneğin, budesonid ve intranazal kortikosteroidler gibi inhale kortikosteroidler dahil) hem tedavi sırasında hem de vorikonazol tedavisi kesildiğinde, adrenal korteks disfonksiyonu açısından dikkatle izlenmelidir"
+  },
+  "interactions[88]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Vorikonazol ve kortikosteroidlerle uzun süreli tedavi gören hastalar (örneğin, budesonid ve intranazal kortikosteroidler gibi inhale kortikosteroidler dahil) hem tedavi sırasında hem de vorikonazol tedavisi kesildiğinde, adrenal korteks disfonksiyonu açısından dikkatle izlenmelidir"
+  },
+  "interactions[89]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Vorikonazol ve kortikosteroidlerle uzun süreli tedavi gören hastalar (örneğin, budesonid ve intranazal kortikosteroidler gibi inhale kortikosteroidler dahil) hem tedavi sırasında hem de vorikonazol tedavisi kesildiğinde, adrenal korteks disfonksiyonu açısından dikkatle izlenmelidir"
+  },
+  "interactions[90]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Fotosensitize edici ajanların (örn. metotreksat, vb.) birlikte kullanımı ile cilt reaksiyonları/toksisite riskinde potansiyel bir artış bulunmaktadır."
+  },
+  "interactions[91]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Fotosensitize edici ajanların (örn. metotreksat, vb.) birlikte kullanımı ile cilt reaksiyonları/toksisite riskinde potansiyel bir artış bulunmaktadır."
+  },
+  "interactions[92]": {
+   "section": "4.5",
+   "page": 12,
+   "quote": "maddelerin (bazı antihistaminikler, kinidin, sisaprid, pimozid ve ivabradin) plazma konsantrasyonlarını yükseltme potansiyelinin de olduğu durumlarda, vorikonazolün bu maddelerle birlikte kullanılması kontrendikedir"
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "active_ingredient": "risedronat",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 5,
+ "indication": [
+  "postmenopozal osteoporoz",
+  "kortikosteroid kullanımına bağlı gelişen osteoporoz"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "risedronat sodyum"
+ ],
+ "interactions": [
+  {
+   "partner": "Polivalan katyonlar içeren tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kalsiyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "magnezyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "demir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "alüminyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Risedronat sodyumun şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi 30 ml/dak.’dan düşük) kullanımı kontrendikedir"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Risedronat sodyumun şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi 30 ml/dak.’dan düşük) kullanımı kontrendikedir"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif ya da orta derecede böbrek yetmezliği olan hastalarda doz ayarlamasına gerek yoktur."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Erişkinler için önerilen günlük doz, bir adet 5 mg tablettir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Postmenopozal osteoporoz ve kortikosteroid kullanımına bağlı gelişen osteoporoz tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "BONEPLUS gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Risedronat sodyum veya formülasyondaki yardımcı maddelerden birine karşı aşırı duyarlılık"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Polivalan katyonlar içeren tıbbi ürünler (kalsiyum, magnezyum, demir ve alüminyum gibi) ile eş zamanlı kullanımı risedronat sodyumun emilimini etkileyecektir"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Polivalan katyonlar içeren tıbbi ürünler (kalsiyum, magnezyum, demir ve alüminyum gibi) ile eş zamanlı kullanımı risedronat sodyumun emilimini etkileyecektir"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Polivalan katyonlar içeren tıbbi ürünler (kalsiyum, magnezyum, demir ve alüminyum gibi) ile eş zamanlı kullanımı risedronat sodyumun emilimini etkileyecektir"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Polivalan katyonlar içeren tıbbi ürünler (kalsiyum, magnezyum, demir ve alüminyum gibi) ile eş zamanlı kullanımı risedronat sodyumun emilimini etkileyecektir"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Polivalan katyonlar içeren tıbbi ürünler (kalsiyum, magnezyum, demir ve alüminyum gibi) ile eş zamanlı kullanımı risedronat sodyumun emilimini etkileyecektir"
+  }
+ }
+}

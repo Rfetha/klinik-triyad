@@ -1,0 +1,202 @@
+{
+ "active_ingredient": "lenalidomid",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 50,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 50,
+   "upper": 60,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "otolog kök hücre transplantasyonu uygulanmış yeni tanı multipl miyelom idame tedavisi",
+  "kök hücre transplanstasyonuna uygun olmayan, daha önceden tedavi olmamış multipl miyelom",
+  "daha önce en az bir tedavi almış multipl miyelom",
+  "izole delesyon 5q sitogenetik anormalliğiyle ilişkili düşük veya orta-1 riskli miyelodisplastik sendromlar nedeniyle transfüzyona bağımlı anemi",
+  "nüks veya dirençli mantle hücreli lenfoma",
+  "daha önce tedavi almış foliküler lenfoma (Derece 1 - 3a)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "lenalidomid"
+ ],
+ "interactions": [
+  {
+   "partner": "eritropoetik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.31"
+  },
+  {
+   "partner": "hormon replasman tedavisi",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.31"
+  },
+  {
+   "partner": "tromboz riskini artırabilen diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.31"
+  },
+  {
+   "partner": "kombine oral kontraseptif haplar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.19"
+  },
+  {
+   "partner": "oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.31"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.31"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.31"
+  },
+  {
+   "partner": "statinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.31"
+  },
+  {
+   "partner": "kanamaya neden olabilen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.22"
+  },
+  {
+   "partner": "miyelosüpresif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.22"
+  },
+  {
+   "partner": "karaciğer fonksiyon bozukluğu ile ilişkili olduğu bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.29"
+  }
+ ],
+ "source": "KÜB §4.2, s.13",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 13,
+   "quote": "Multipl Miyelom Böbrek fonksiyonu (KlKR) Doz ayarlaması Orta derecede böbrek bozukluğunda (30 ≤ KlKR <50 mL/dakika) Günde bir defa 10 mg*1"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 14,
+   "quote": "Ağır derecede böbrek bozukluğunda (KlKR < 30 mL/dakika, diyaliz gerektirmeyen) Günde bir defa 7,5 mg2 veya Gün aşırı 15 mg"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 13,
+   "quote": "Multipl Miyelom Böbrek fonksiyonu (KlKR) Doz ayarlaması Orta derecede böbrek bozukluğunda (30 ≤ KlKR <50 mL/dakika) Günde bir defa 10 mg*1"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 15,
+   "quote": "Orta derecede böbrek bozukluğunda (30 ≤ KlKR <60 mL/dakika) Günde bir defa 10 mg1,2"
+  },
+  "bands[3]": {
+   "section": "4.2",
+   "page": 13,
+   "quote": "Hafif böbrek yetmezlikli multipl miyelomu ve miyelodisplastik sendromu, mantle hücreli lenfoması veya foliküler lenfoması olan hastalarda doz ayarlaması gerekli değildir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "LENATU, otolog kök hücre transplantasyonu uygulanmış olan ve yeni tanı multipl miyelomlu yetişkin hastaların idame tedavisinde monoterapi olarak endikedir. LENATU, kök hücre transplanstasyonuna uygun olmayan, daha önceden tedavi olmamış multipl miyelomlu yetişkin hastalarının tedavisinde deksametazon veya bortezomib ve deksametazon veya melfalan ve prednizon ile kombinasyon halinde endikedir (bkz. Bölüm 4.2). LENATU, daha önce en az bir tedavi almış yetişkin hastalarda multipl miyelomun tedavisi için deksametazon ile kombinasyon halinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 33,
+   "quote": "LENATU gebelik döneminde kontrendikedir (bakınız Bölüm 4.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 17,
+   "quote": "Etkin maddeye veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılık"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 31,
+   "quote": "Eritropoetik ilaçlar veya hormon replasman tedavisi gibi tromboz riskini artırabilen diğer ilaçlar, deksametazon ile birlikte lenalidomid almakta olan multipl miyelom hastalarında dikkatle kullanılmalıdır (bakınız Bölüm 4.4 ve 4.8)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 31,
+   "quote": "Eritropoetik ilaçlar veya hormon replasman tedavisi gibi tromboz riskini artırabilen diğer ilaçlar, deksametazon ile birlikte lenalidomid almakta olan multipl miyelom hastalarında dikkatle kullanılmalıdır (bakınız Bölüm 4.4 ve 4.8)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 31,
+   "quote": "Eritropoetik ilaçlar veya hormon replasman tedavisi gibi tromboz riskini artırabilen diğer ilaçlar, deksametazon ile birlikte lenalidomid almakta olan multipl miyelom hastalarında dikkatle kullanılmalıdır (bakınız Bölüm 4.4 ve 4.8)."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 19,
+   "quote": "Kombine tedavide LENATU alan multipl miyelomlu hastalarda ve daha düşük düzeyde olmak üzere LENATU monoterapisi alan multipl miyelomlu, miyelodisplastik sendromlu ve mantle hücreli lenfomalı hastalarda artan venöz tromboembolizm riski nedeniyle, kombine oral kontraseptif haplar önerilmemektedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 31,
+   "quote": "Tedavi süresince oral kontraseptiflerin etkililiği azalabilir. Gebeliği önlemek için etkili önlemler alınmalıdır"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 31,
+   "quote": "Birden fazla 10 mg dozda lenalidomidin tek doz (25 mg) varfarin ile birlikte uygulanmasının toplam lenalidomidin veya R- ve S- varfarinin farmakokinetiği üzerine herhangi bir etkisi olmamıştır. Bununla birlikte, klinik kullanım sırasında (deksametazon ile birlikte tedavi) bir etkileşim bulunup bulunmadığı bilinmemektedir. Deksametazon zayıf ila orta derecede enzim indükleyicisidir ve varfarin üzerine etkisi bilinmemektedir. Tedavi sırasında varfarin konsantrasyonunun yakın takibi önerilmektedir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 31,
+   "quote": "Günde bir kez lenalidomid 10 mg ile birlikte uygulanması, digoksinin (0,5 mg, tek doz) plazma konsantrasyonunu %90 GA (güven aralığı) ile %14 artırmıştır [%0,52 - %28,2]. Etkinin klinik kullanımda (daha yüksek lenalidomid dozları ve deksametazon ile birlikte tedavi) farklı olup olmayacağı bilinmemektedir. Bu nedenle, lenalidomid tedavisi sırasında digoksin konsantrasyonlarının izlenmesi tavsiye edilmektedir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 31,
+   "quote": "Statinler lenalidomid ile uygulandığında aditif olabilecek, artmış bir rabdomiyoliz riski söz konusudur. Tedavinin ilk haftalarında artırılmış klinik ve laboratuvar takip gerekmektedir."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 22,
+   "quote": "Hastalara ve hekimlere, özellikle kanamaya neden olabilen ilaçların eşzamanlı kullanıldığı hastalarda (bkz. Bölüm 4.8 Hemorajik hastalıklar) peteşi ve epistaksis dahil, kanama belirtileri ve semptomları açısından dikkatli olmaları tavsiye edilmektedir."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 22,
+   "quote": "LENATU’nun diğer miyelosüpresif ilaçlarla birlikte uygulanmasında dikkatli olunmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 29,
+   "quote": "Karaciğer fonksiyonlarının özellikle eşzamanlı viral karaciğer enfeksiyonu ya da öyküsü olan hastalarda ya da lenalidomid, karaciğer fonksiyon bozukluğu ile ilişkili olduğu bilinen ilaçlarla kombine edildiğinde, takip edilmesi önerilmektedir."
+  }
+ }
+}

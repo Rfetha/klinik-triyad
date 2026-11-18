@@ -1,0 +1,143 @@
+{
+ "active_ingredient": "pioglitazon",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": 5,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 45,
+ "indication": [
+  "Tip 2 Diabetes Mellitus"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "pioglitazon"
+ ],
+ "interactions": [
+  {
+   "partner": "insülin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "sülfonilüre",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "steroid olmayan antiinflamatuar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "Selektif COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "sitokrom P4502C8 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "gemfibrozil",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek yetmezliği: Böbrek fonksiyon bozukluğu olan hastalarda (kreatinin klerensi >4 mL/dak) doz ayarlaması gerekli değildir"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Böbrek yetmezliği: Böbrek fonksiyon bozukluğu olan hastalarda (kreatinin klerensi >4 mL/dak) doz ayarlaması gerekli değildir"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Doz kademeli olarak günde bir kez 45 mg’a kadar artırılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Pioglitazon, aşağıda açıklandığı gibi Tip 2 Diabetes Mellitus’un ikinci veya üçüncü basamak tedavisinde endikedir:"
+  },
+  "lab[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Eğer ALT düzeyleri normalin üst sınırının 3 katında kalırsa tedavi kesilmelidir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Pioglitazon gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Artmış insülin duyarlılığı nedeniyle ikili ya da üçlü oral tedavi şeklinde sülfonilüre ile birlikte pioglitazon kullanan ya da insülin ile ikili tedavi gören hastalar doza bağlı hipoglisemi açısından risk altında olabilir ve bu durumda sülfonilüre ya da insülin dozunun azaltılmasına gerek duyulabilir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Artmış insülin duyarlılığı nedeniyle ikili ya da üçlü oral tedavi şeklinde sülfonilüre ile birlikte pioglitazon kullanan ya da insülin ile ikili tedavi gören hastalar doza bağlı hipoglisemi açısından risk altında olabilir ve bu durumda sülfonilüre ya da insülin dozunun azaltılmasına gerek duyulabilir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Selektif COX-2 inhibitörleri de dahil olmak üzere steroid olmayan antiinflamatuar ilaçların pioglitazonla birlikte kullanıldığı hastalarda pazarlama sonrası periferik ödem ve kalp yetmezliği vakaları da rapor edilmiştir."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Selektif COX-2 inhibitörleri de dahil olmak üzere steroid olmayan antiinflamatuar ilaçların pioglitazonla birlikte kullanıldığı hastalarda pazarlama sonrası periferik ödem ve kalp yetmezliği vakaları da rapor edilmiştir."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Pioglitazon, sitokrom P4502C8 inhibitörlerinin (örneğin gemfibrozil) ya da indükleyicilerinin (örn. rifampisin) eş zamanlı uygulanması sırasında dikkatle kullanılmalıdır. Glisemik kontrol yakından izlenmelidir. Önerilen pozoloji içerisinde pioglitazon dozunun ayarlanması ya da diyabet tedavisinde değişiklik yapılması düşünülmelidir (bkz. bölüm 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Doza bağlı advers olaylar artabileceğinden, eş zamanlı olarak gemfibrozil uygulandığı takdirde pioglitazon dozunun azaltılması gerekebilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Eş zamanlı olarak rifampisin uygulandığı takdirde pioglitazon dozunun artırılması gerekebilir."
+  }
+ }
+}

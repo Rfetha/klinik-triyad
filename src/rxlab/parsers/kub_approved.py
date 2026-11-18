@@ -20,6 +20,8 @@ PRIMARY = ROOT / "rules/kub/primary.json"
 ON_DOLUM = ROOT / "rules/kub/on_dolum"
 SCOPE_K162 = ROOT / "rules/kub/scope_k162.json"
 ON_DOLUM_K162 = ROOT / "rules/kub/on_dolum_k162"
+# Why: K166 partileri onaydan geçtikçe eklenir (a, b, ...); henüz birleştirilmeyenler listede yok
+K166_PARTIES = ("k166a", "k166b")
 GOLD = ROOT / "data/gold/human_gold_25.json"
 OUT_DIR = ROOT / "rules/kub/onayli"
 KUB_FILE = ROOT / "rules/kub/kub.json"
@@ -111,13 +113,22 @@ def build(
 
 
 def build_all(out_dir: Path, primary_path=PRIMARY, gold_path=GOLD):
-    """K153 ve K162 kapsamlarını tek dizine yazar; etken iki kapsamda geçerse ValueError."""
+    """K153, K162 ve K166 kapsamlarını tek dizine yazar; etken iki kapsamda geçerse ValueError."""
     gold = _load(gold_path)
     rules, sources, diffs = {}, {}, {}
-    for scope, on_dolum, label in (
+    scopes = [
         (SCOPE, ON_DOLUM, "on_dolum"),
         (SCOPE_K162, ON_DOLUM_K162, "on_dolum_k162"),
-    ):
+        *(
+            (
+                ROOT / f"rules/kub/scope_{p}.json",
+                ROOT / f"rules/kub/on_dolum_{p}",
+                f"on_dolum_{p}",
+            )
+            for p in K166_PARTIES
+        ),
+    ]
+    for scope, on_dolum, label in scopes:
         r, s, d = _collect(scope, primary_path, on_dolum, gold, label)
         if dup := rules.keys() & r.keys():
             raise ValueError(f"etken iki kapsamda: {sorted(dup)}")

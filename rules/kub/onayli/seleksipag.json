@@ -1,0 +1,225 @@
+{
+ "active_ingredient": "seleksipag",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "WHO fonksiyonel sınıfı (FS) II-III olan yetişkin hastalarda pulmoner arteriyel hipertansiyonun (PAH,WHO Grup 1) uzun süreli tedavisinde endotelin reseptör antagonisti (ERA) ve/veya fosfodiesteraz tip 5 (PDE-5) inhibitörü ile tedavinin yetersiz olduğu hastalarda kombinasyon tedavisi şeklinde veya bu tedavileri kullanamayan hastalarda monoterapi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "seleksipag"
+ ],
+ "interactions": [
+  {
+   "partner": "Güçlü CYP2C8 inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "gemfibrozil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "Orta derecede CYP2C8 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "klopidogrel",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "deferasiroks",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "teriflunomid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP2C8 indükleyicileri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Güçlü UGT1A3 ve UGT2B7 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "valproik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "probenesit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ERA",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "PDE-5 inhibitörü",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda başlangıç dozunda herhangi bir değişikliğe gerek yoktur (tahmin edilen glomerüler filtrasyon hızı [eGFR] < 30 mL/dk./1,73 m2); bu hastalarda doz titrasyonu dikkatle yapılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda başlangıç dozunda herhangi bir değişikliğe gerek yoktur (tahmin edilen glomerüler filtrasyon hızı [eGFR] < 30 mL/dk./1,73 m2); bu hastalarda doz titrasyonu dikkatle yapılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Hafif veya orta şiddette böbrek yetmezliği olan hastalarda herhangi bir doz ayarlamasına gerek yoktur."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "SELEGRİ, WHO fonksiyonel sınıfı (FS) II-III olan yetişkin hastalarda pulmoner arteriyel hipertansiyonun (PAH,WHO Grup 1) uzun süreli tedavisinde endotelin reseptör antagonisti (ERA) ve/veya fosfodiesteraz tip 5 (PDE-5) inhibitörü ile tedavinin yetersiz olduğu hastalarda kombinasyon tedavisi şeklinde veya bu tedavileri kullanamayan hastalarda monoterapi olarak endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Gebelerde kullanımı önerilmemektedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Etkin madde veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Güçlü CYP2C8 inhibitörleri ile birlikte kullanımı (ör. gemfibrozil, bkz. Bölüm 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Güçlü CYP2C8 inhibitörleri ile birlikte kullanımı (ör. gemfibrozil, bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Orta derecede CYP2C8 inhibitörleri (ör. klopidogrel, deferasiroks ve teriflunomid) ile birlikte uygulandığında, SELEGRİ dozu günde bir defa olacak şekilde azaltılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Orta derecede CYP2C8 inhibitörleri (ör. klopidogrel, deferasiroks ve teriflunomid) ile birlikte uygulandığında, SELEGRİ dozu günde bir defa olacak şekilde azaltılmalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Orta derecede CYP2C8 inhibitörleri (ör. klopidogrel, deferasiroks ve teriflunomid) ile birlikte uygulandığında, SELEGRİ dozu günde bir defa olacak şekilde azaltılmalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Orta derecede CYP2C8 inhibitörleri (ör. klopidogrel, deferasiroks ve teriflunomid) ile birlikte uygulandığında, SELEGRİ dozu günde bir defa olacak şekilde azaltılmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP2C8 indükleyicileri (ör. rifampisin, karbamazepin, fenitoin) ile birlikte verilmesi durumunda seleksipagın dozunun ayarlanması gerekebilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP2C8 indükleyicileri (ör. rifampisin, karbamazepin, fenitoin) ile birlikte verilmesi durumunda seleksipagın dozunun ayarlanması gerekebilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP2C8 indükleyicileri (ör. rifampisin, karbamazepin, fenitoin) ile birlikte verilmesi durumunda seleksipagın dozunun ayarlanması gerekebilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "CYP2C8 indükleyicileri (ör. rifampisin, karbamazepin, fenitoin) ile birlikte verilmesi durumunda seleksipagın dozunun ayarlanması gerekebilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Güçlü UGT1A3 ve UGT2B7 inhibitörlerinin (valproik asit, probenesit ve flukonazol), seleksipag ve aktif metabolitine maruziyeti üzerindeki etkisi çalışılmamıştır. Bu tıbbi ürünler SELEGRİ ile birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Güçlü UGT1A3 ve UGT2B7 inhibitörlerinin (valproik asit, probenesit ve flukonazol), seleksipag ve aktif metabolitine maruziyeti üzerindeki etkisi çalışılmamıştır. Bu tıbbi ürünler SELEGRİ ile birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Güçlü UGT1A3 ve UGT2B7 inhibitörlerinin (valproik asit, probenesit ve flukonazol), seleksipag ve aktif metabolitine maruziyeti üzerindeki etkisi çalışılmamıştır. Bu tıbbi ürünler SELEGRİ ile birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Güçlü UGT1A3 ve UGT2B7 inhibitörlerinin (valproik asit, probenesit ve flukonazol), seleksipag ve aktif metabolitine maruziyeti üzerindeki etkisi çalışılmamıştır. Bu tıbbi ürünler SELEGRİ ile birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Faz 3 plasebo kontrollü çalışmada PAH hastalarında, hem ERA hem de PDE-5 inhibitörü ile birlikte seleksipag kullanımı, aktif metabolite %30 daha düşük bir maruziyetle sonuçlanmıştır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Faz 3 plasebo kontrollü çalışmada PAH hastalarında, hem ERA hem de PDE-5 inhibitörü ile birlikte seleksipag kullanımı, aktif metabolite %30 daha düşük bir maruziyetle sonuçlanmıştır."
+  }
+ }
+}

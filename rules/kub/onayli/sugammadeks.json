@@ -1,0 +1,144 @@
+{
+ "active_ingredient": "sugammadeks",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Roküronyum ya da veküronyumun neden olduğu nöromüsküler bloğun geriye döndürülmesi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sugammadeks"
+ ],
+ "interactions": [
+  {
+   "partner": "toremifen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "fusidik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "hormonal kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "oral kontraseptif steroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "progestojen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Nöromüsküler bloğu artıran ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "terapötik antikoagülasyon",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "roküronyum",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  },
+  {
+   "partner": "veküronyum",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ağır böbrek yetmezliği olan hastalar için (kreatinin klerensi < 30 mL/dk olan diyalize ihtiyaç duyan hastalar dahil olmak üzere) (bkz. Bölüm 4.4.) tavsiye edilmemektedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ağır böbrek yetmezliği olan hastalar için (kreatinin klerensi < 30 mL/dk olan diyalize ihtiyaç duyan hastalar dahil olmak üzere) (bkz. Bölüm 4.4.) tavsiye edilmemektedir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Roküronyum ya da veküronyumun neden olduğu nöromüsküler bloğun geriye döndürülmesi."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "Sugammadeks gebe kadınlara uygulanırken tedbirli olunmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin madde ya da ilacın içerdiği maddelerden (bkz. Bölüm 6.1) herhangi birine karşı aşırı duyarlılığı olan hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Afinite sabiti ve plazma konsantrasyonları sugammadekse oranla oldukça yüksek olan toremifen için, sugammadeks ile meydana gelen kompleksten veküronyum ya da roküronyumun yer değiştirmesi meydana gelebilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Operasyon öncesi dönemde fusidik asit kullanımı 0,9’a kadar T4/T1 oranının geri kazanımında biraz gecikmeye neden olabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Oral olmayan hormonal kontraseptiflerin kullanılması durumunda hasta, sonraki 7 gün boyunca ilave bir hormonal olmayan kontraseptif yöntem kullanmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bu nedenle, sugammadeksin bolus dozunun uygulanmasının, oral kontraseptif steroidlerin (tek başına ya da kombine progestojen) atlanan bir günlük dozuna eşdeğer olduğu düşünülmektedir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "4 mg/kg sugammadeks ve bir progestojen arasındaki etkileşim, progestojene maruz kalmada (% 34 EAA) oral bir kontraseptifin günlük dozunun 12 saat geç alınmasına (12 saat geç almak, etki azalmasına yol açabilir) benzer bir azalmaya neden olabilmektedir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Nöromüsküler bloğu artıran ilaçlar operasyon sonrası periyodda kullanıldığında, nöromüsküler bloğun yeniden oluşması olasılığına karşı özellikle dikkatli olunmalıdır."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Önceden beri mevcut olan veya komorbid bir durum için terapötik antikoagülasyon alan hastalarda sugammadeks kullanımı düşünülürken dikkatli olunmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Acil geri döndürmeden sonra (16 mg/kg sugammadeks) roküronyum veya veküronyumun yeniden uygulanması: Bunun gerekli olabileceği çok ender durumlarda 24 saatlik bekleme süresi tavsiye edilir."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Acil geri döndürmeden sonra (16 mg/kg sugammadeks) roküronyum veya veküronyumun yeniden uygulanması: Bunun gerekli olabileceği çok ender durumlarda 24 saatlik bekleme süresi tavsiye edilir."
+  }
+ }
+}

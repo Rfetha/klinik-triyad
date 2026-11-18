@@ -1,0 +1,152 @@
+{
+ "active_ingredient": "teikoplanin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 81,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "komplike deri ve yumuşak doku enfeksiyonları",
+  "kemik ve eklem enfeksiyonları",
+  "hastane kökenli pnömoni",
+  "toplum kökenli pnömoni",
+  "komplike idrar yolu enfeksiyonları",
+  "infektif endokardit",
+  "sürekli ayaktan periton diyalizi (SAPD) ile ilişkili peritonit",
+  "yukarıda listelenen endikasyonların herhangi biri ile ilişkili ortaya çıkan bakteriyemi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "teikoplanin"
+ ],
+ "interactions": [
+  {
+   "partner": "nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "aminoglikozidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "kolistin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "amfoterisin B",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sisplatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "etakrinik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Orta dereceli böbrek yetmezliğinde (kreatinin klerensi 30 ila 80 mL/dakika arasında): önerilen normal doz 2 günde bir kez ya da bu dozun yarısı günde bir kez uygulanarak idame dozu yarıya düşürülmelidir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ciddi böbrek yetmezliğinde (kreatinin klerensi 30 mL/dakika’nın altında) ve hemodiyaliz uygulanan hastalarda: önerilen normal doz 3 günde bir kez ya da bu dozun üçte biri günde bir kez uygulanarak idame dozu önerilenin üçte birine düşürülmelidir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Orta dereceli böbrek yetmezliğinde (kreatinin klerensi 30 ila 80 mL/dakika arasında): önerilen normal doz 2 günde bir kez ya da bu dozun yarısı günde bir kez uygulanarak idame dozu yarıya düşürülmelidir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "TİZOLES, yetişkinlerde ve doğumdan itibaren çocuklarda aşağıdaki enfeksiyonların parenteral tedavisinde endikedir"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "Bu nedenle, teikoplanin açıkça gerekli olmadıkça gebelik sırasında kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Etkin madde teikoplanin veya Bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık gösteren hastalarda TİZOLES kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "TİZOLES’i nefrotoksik ve/veya nörotoksik/ototoksik potansiyeli olduğu bilinen diğer ilaçlarla birlikte veya peş peşe kullanırken dikkatli olunmalıdır. Bunlar aminoglikozidler, kolistin, amfoterisin B, siklosporin, sisplatin, furosemid ve etakrinik asiti içerir (bkz. Bölüm 4.4)."
+  }
+ }
+}

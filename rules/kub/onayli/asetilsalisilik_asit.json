@@ -1,0 +1,246 @@
+{
+ "active_ingredient": "asetilsalisilik asit",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 4000,
+ "indication": [
+  "Hafif-orta şiddetteki ağrılar",
+  "Ateş"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "asetilsalisilik asit",
+  "salisilatlar"
+ ],
+ "interactions": [
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "Antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "trombolitikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Trombosit agregasyon inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "tiklodipin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "klopidogrel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "steroidal olmayan antienflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Sistemik glukokortikoidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Antidiyabetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Valproik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Selektif Serotonin Geri Alım Inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Anjiotensin dönüştürücü enzim (ACE) inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ürikozürikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "benzbromaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Şiddetli karaciğer veya böbrek yetmezliği olan hastalarda OPON 500 mg tablet kontrendikedir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Şiddetli karaciğer veya böbrek yetmezliği olan hastalarda OPON 500 mg tablet kontrendikedir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "16 yaş ve üstü adolesanlar ve yetişkinlerde; 4-8 saat aralıklarla 1 defada 1-2 tablet (500-1.000 mg asetilsalisilik aside eşdeğer) olmak üzere günlük maksimum doz 4 g’ı aşmayacak şekilde kullanılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "-  Hafif-orta şiddetteki ağrılar, -  Ateş,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "Bu nedenlerle gebeliğin üçüncü trimesterinde ise asetilsalisilik asit kullanımı kontrendikedir"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Asetilsalisilik aside, diğer salisilatlara veya ilacın herhangi bir bileşenine karşı aşırı duyarlılık,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Asetilsalisilik aside, diğer salisilatlara veya ilacın herhangi bir bileşenine karşı aşırı duyarlılık,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "15 mg/hafta veya daha yüksek dozda metotreksat ile kombine kullanım"
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Antikoagülanlar, trombolitikler: Asetilsalisilik asit trombolitik tedaviden önce alındığında kanama riskini arttırabilir. Bu nedenle, tromboliz ile tedavi edilecek hastalar dış veya iç kanama belirtileri açısından dikkatle izlenmelidir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Antikoagülanlar, trombolitikler: Asetilsalisilik asit trombolitik tedaviden önce alındığında kanama riskini arttırabilir. Bu nedenle, tromboliz ile tedavi edilecek hastalar dış veya iç kanama belirtileri açısından dikkatle izlenmelidir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri (tiklodipin, klopidogrel gibi): Asetilsalisilik asit ile birlikte alındığında kanama riskinde artış olabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri (tiklodipin, klopidogrel gibi): Asetilsalisilik asit ile birlikte alındığında kanama riskinde artış olabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Trombosit agregasyon inhibitörleri (tiklodipin, klopidogrel gibi): Asetilsalisilik asit ile birlikte alındığında kanama riskinde artış olabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Diğer steroidal olmayan antienflamatuvar ilaçlar ile birlikte yüksek dozda (günde 3 g asetilsalisilik asit veya daha fazla dozlarda) asetilsalisilik asit kombinasyonu: Gastrointestinal ülser ve kanama riskinde artış."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Sistemik glukokortikoidler (Morbus Addison hastalığında idame tedavisinde kullanılan hidrokortizon hariç): Gastrointestinal ülser ya da kanama riskinde artış olabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Alkol: Gastrointestinal ülser ya da kanama riskinde artış olabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Digoksin: Digoksinin plazma konsantrasyonunda artışa neden olabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Antidiyabetikler: Kan şekeri seviyesinin düşmesine neden olabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Valproik asit: Salisilatlar tarafından valproik asidin plazma proteine bağlanmasının engellenmesine yol açabilir."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Selektif Serotonin Geri Alım Inhibitörleri (SSRI): Sinerjik etkiye bağlı olarak gastrointestinal kanama riskinde artışa neden olabilir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Etkinin azalması: - Diüretikler (günde 3 g asetilsalisilik asit veya daha fazla dozlarda)"
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Anjiotensin dönüştürücü enzim (ACE) inhibitörleri (günde 3 g asetilsalisilik asit veya daha fazla dozlarda)"
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Probenesid, benzbromaron gibi ürikozürikler:"
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Probenesid, benzbromaron gibi ürikozürikler:"
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Probenesid, benzbromaron gibi ürikozürikler:"
+  }
+ }
+}

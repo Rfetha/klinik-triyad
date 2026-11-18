@@ -1,0 +1,634 @@
+{
+ "active_ingredient": "leflunomid",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 60,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 20,
+ "indication": [
+  "Aktif romatoid artrit",
+  "Aktif psöriyatik artrit"
+ ],
+ "condition": null,
+ "lab": [
+  {
+   "lower": 2,
+   "upper": 3,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 10,
+   "measure": "ALT",
+   "uln_multiple": true
+  },
+  {
+   "lower": 3,
+   "upper": null,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null,
+   "measure": "ALT",
+   "uln_multiple": true
+  }
+ ],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "leflunomid",
+  "teriflunomid"
+ ],
+ "interactions": [
+  {
+   "partner": "Hepatotoksik veya hematotoksik DMARD’lar",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "antimalaryal ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "klorokin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "hidroklorokin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "intramüsküler veya oral altın",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "D-penisilamin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "azatiyoprin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Tümör Nekrozis Faktör alfa-inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "diğer immünosupresif ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "diğer bir DMARD",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "teriflunomid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "hepatotoksik veya hematotoksik tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "canlı atenüe aşılar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "diğer kumarin antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "aktif kömür",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "CYP2C8 ile metabolize edilen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "repaglinid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "paklitaksel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "pioglitazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "rosiglitazon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "kafein",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "CYP1A2 ile metabolize olan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "duloksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "alosetron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "teofilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "tizanidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "OAT3 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sefaklor",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "benzilpenisilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "siprofloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "indometazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ketoprofen",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "furosemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "zidovudin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "rosuvastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Diğer BCRP substratları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "topotekan",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sülfasalazin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "daunorubisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "doksorubisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "HMG-CoA redüktaz inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "OATP ailesi substratları",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "simvastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "atorvastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "pravastatin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "nateglinid",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  }
+ ],
+ "source": "KÜB §4.3, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Bu hasta grubunda yeterli klinik deneyim bulunmadığından, orta dereceli ve şiddetli böbrek yetmezliği olan hastalar,"
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Bu hasta grubunda yeterli klinik deneyim bulunmadığından, orta dereceli ve şiddetli böbrek yetmezliği olan hastalar,"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif böbrek yetmezliği olan hastalarda önerilen bir doz ayarlaması yoktur."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Önerilen idame dozu, hastalığın şiddetine (aktivitesine) göre, günde bir kez 10 mg ila 20 mg leflunomiddir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "REUMİL, aşağıdaki hastalıklara sahip erişkinlerin tedavisinde endikedir: • Aktif romatoid artrit “hastalığı modifiye edici antiromarizmal ilaç” (DMARD) olarak • Aktif psöriyatik artrit."
+  },
+  "lab[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Normal sınırların 2-3 kat üzerinde ALT (SGPT) yükselmeleri için, dozun 20 mg’dan 10 mg’a indirilmesi düşünülebilir."
+  },
+  "lab[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "ALT (SGPT) düzeyleri haftalık olarak izlenmeli; eğer normal sınırların 2 katının üzerinde yükselmeler devam ederse veya normal limitin 3 kat üzerinde ALT yükselmeleri mevcutsa, leflunomid kesilmeli ve arınma işlemleri başlatılmalıdır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 9,
+   "quote": "REUMİL gebelikte kontrendikedir (bkz. Bölüm 4.3)."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Leflunomide (özellikle daha önce geçirilmiş Stevens-Johnson sendromu, toksik epidermal nekroliz, eritema multiforme), temel aktif metabolit teriflunomide ya da tabletlerdeki yardımcı maddelerden (bkz. Bölüm 6.1) herhangi birine karşı aşırı duyarlılığı olan hastalar,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Leflunomide (özellikle daha önce geçirilmiş Stevens-Johnson sendromu, toksik epidermal nekroliz, eritema multiforme), temel aktif metabolit teriflunomide ya da tabletlerdeki yardımcı maddelerden (bkz. Bölüm 6.1) herhangi birine karşı aşırı duyarlılığı olan hastalar,"
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Hepatotoksik veya hematotoksik DMARD’ların (örn. metotreksat) birlikte kullanımı önerilmez."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Potansiyel aditif hepatotoksik etkileri nedeniyle leflunomid tedavisi sırasında alkol kullanımından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Bugüne kadar leflunomidin romatolojik hastalıklarda kullanılan antimalaryal ilaçlarla (örn. klorokin ve hidroklorokin), intramüsküler veya oral altın, D-penisilamin, azatiyoprin ve Tümör Nekrozis Faktör alfa-inhibitörleri dahil diğer immünosupresif ajanlarla (metotreksat haricinde, bkz. Bölüm 4.5) birlikte kullanımı ile ilgili yeterli çalışma yapılmamıştır. Özellikle uzun süreli tedavilerde kombinasyon tedavisi ile bağlantılı riskler bilinmemektedir. Bu tip tedaviler aditif veya hatta sinerjistik toksisiteye neden olabileceğinden (örn. hepato- veya hematotoksisite), diğer bir DMARD (örn. metotreksat) ile kombinasyon önerilmez."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Leflunomid teriflunomidin ana ilacı olduğundan, teriflunomid ile leflunomidin eş zamanlı kullanımı önerilmez."
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Benzer şekilde, hepatotoksik veya hematotoksik tıbbi ürünlerle (örn. metotreksat) yakın zamanda uygulanan medikal tedavi yan etkilerde artışla sonuçlanabilir. Bu nedenle, leflunomid tedavisine başlarken yarar/risk değerlendirilmesi dikkatle yapılmalı ve tedaviye geçişin ilk fazlarında yakın monitorizasyon uygulanmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Ancak canlı atenüe aşılar önerilmemektedir."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Leflunomid ve varfarin eş zamanlı kullanıldığında protrombin zamanı uzamasına ilişkin bildirimler bulunmaktadır. Varfarin ile farmakodinamik bir etkileşim bir klinik farmakoloji çalışmasında A771726 ile gözlenmiştir (aşağı bakınız). Bu nedenle varfarin ile eş zamanlı kullanımda hastanın ve uluslararası normalleştirilmiş oran (INR) değerinin yakından izlenmesi önerilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Varfarin ve diğer kumarin antikoagülanlar Leflunomid ve varfarin eş zamanlı kullanıldığında protrombin zamanı uzamasına ilişkin bildirimler bulunmaktadır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Plazma A771726 konsantrasyonunda hızlı ve belirgin bir düşüşe neden olduğu için, leflunomid alan hastaların kolestiramin veya aktif kömür tozuyla tedavi edilmemesi önerilir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Plazma A771726 konsantrasyonunda hızlı ve belirgin bir düşüşe neden olduğu için, leflunomid alan hastaların kolestiramin veya aktif kömür tozuyla tedavi edilmemesi önerilir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bu etkileşimin oral kontraseptiflerin etkinliğini olumsuz etkilemesi beklenmemekle birlikte, oral kontraseptif tedavi tipine dikkat edilmelidir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon ya da rosiglitazon gibi CYP2C8 ile metabolize edilen ilaçlarla eş zamanlı kullanımda ilaçların yüksek maruziyeti olabileceğinden hastaların izlenmesi önerilir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon ya da rosiglitazon gibi CYP2C8 ile metabolize edilen ilaçlarla eş zamanlı kullanımda ilaçların yüksek maruziyeti olabileceğinden hastaların izlenmesi önerilir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon ya da rosiglitazon gibi CYP2C8 ile metabolize edilen ilaçlarla eş zamanlı kullanımda ilaçların yüksek maruziyeti olabileceğinden hastaların izlenmesi önerilir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon ya da rosiglitazon gibi CYP2C8 ile metabolize edilen ilaçlarla eş zamanlı kullanımda ilaçların yüksek maruziyeti olabileceğinden hastaların izlenmesi önerilir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Tekrarlayan A771726 dozu kafeinin (CYP1A2 substratı) ortalama Cmaks ve EAA değerlerini sırasıyla %18 ve %55 azaltmıştır;"
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle CYP1A2 ile metabolize olan ilaçlar (duloksetin, alosetron, teofilin ve tizanidin gibi) eş zamanlı kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle CYP1A2 ile metabolize olan ilaçlar (duloksetin, alosetron, teofilin ve tizanidin gibi) eş zamanlı kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle CYP1A2 ile metabolize olan ilaçlar (duloksetin, alosetron, teofilin ve tizanidin gibi) eş zamanlı kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle CYP1A2 ile metabolize olan ilaçlar (duloksetin, alosetron, teofilin ve tizanidin gibi) eş zamanlı kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle CYP1A2 ile metabolize olan ilaçlar (duloksetin, alosetron, teofilin ve tizanidin gibi) eş zamanlı kullanıldığında dikkatli olunmalıdır."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bu nedenle sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile eş zamanlı kullanımda dikkatli olunması önerilir."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Birlikte kullanıldıklarında rosuvastatin dozu günde bir kez 10 mg üzerine çıkmamalıdır."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer BCRP substratları (örn. metotreksat, topotekan, sülfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi substratları (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) için eş zamanlı uygulamada dikkatli olunmalıdır. Hastalar ilaçların aşırı maruziyetine ilişkin semptom ve belirtiler açısından yakından izlenmeli ve ilaç dozlarının düşürülmesi düşünülmelidir."
+  }
+ }
+}

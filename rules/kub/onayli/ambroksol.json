@@ -1,0 +1,149 @@
+{
+ "active_ingredient": "ambroksol",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "akut, kronik, astmatiform bronşitler",
+  "silikoz",
+  "bronşial astım",
+  "bronşektazi",
+  "larenjit",
+  "sinüzit",
+  "rinitis sikka"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "bromheksin",
+  "ambroksol"
+ ],
+ "interactions": [
+  {
+   "partner": "antitussif ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "kodein",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "sekresyon azaltan ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "atropin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "amantadin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  },
+  {
+   "partner": "haloperidol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  },
+  {
+   "partner": "antihistaminikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  },
+  {
+   "partner": "prokainamid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  },
+  {
+   "partner": "ipratropium",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.2"
+  }
+ ],
+ "source": "KÜB §4.5, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Mukus salgısının koyu ve yapışkan olması ile birlikte olan akut ve kronik solunum yolu hastalıklarında: akut, kronik, astmatiform bronşitler; silikoz, bronşial astım, bronşektazi, larenjit, sinüzit, rinitis sikka."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 3,
+   "quote": "Yeterli kontrollü klinik çalışma olmadığından gebeliğin ilk üç ayında, ancak zorunlu hallerde, fayda-risk değerlendirmesi yapılarak kullanılabilir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bromheksin veya ambroksole aşırı duyarlığı olanlarda kullanılmaz."
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Bromheksin veya ambroksole aşırı duyarlığı olanlarda kullanılmaz."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Mukusun dışarı atılmasını engelleyebilecek kodein gibi antitussif ilaçlarla ve atropin gibi sekresyon azaltan ilaçlarla birlikte kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Mukusun dışarı atılmasını engelleyebilecek kodein gibi antitussif ilaçlarla ve atropin gibi sekresyon azaltan ilaçlarla birlikte kullanılmamalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Mukusun dışarı atılmasını engelleyebilecek kodein gibi antitussif ilaçlarla ve atropin gibi sekresyon azaltan ilaçlarla birlikte kullanılmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Mukusun dışarı atılmasını engelleyebilecek kodein gibi antitussif ilaçlarla ve atropin gibi sekresyon azaltan ilaçlarla birlikte kullanılmamalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "Ancak atropin ve antimuskarinik etki gösteren amantadin, trisiklik antidepresanlar, haloperidol, antihistaminikler, prokainamid gibi diğer ilaçlar (ipratropium) silier motilite ve mukosilier klerensi azaltarak mukoza salgılarının birikimine yol açabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "Ancak atropin ve antimuskarinik etki gösteren amantadin, trisiklik antidepresanlar, haloperidol, antihistaminikler, prokainamid gibi diğer ilaçlar (ipratropium) silier motilite ve mukosilier klerensi azaltarak mukoza salgılarının birikimine yol açabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "Ancak atropin ve antimuskarinik etki gösteren amantadin, trisiklik antidepresanlar, haloperidol, antihistaminikler, prokainamid gibi diğer ilaçlar (ipratropium) silier motilite ve mukosilier klerensi azaltarak mukoza salgılarının birikimine yol açabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "Ancak atropin ve antimuskarinik etki gösteren amantadin, trisiklik antidepresanlar, haloperidol, antihistaminikler, prokainamid gibi diğer ilaçlar (ipratropium) silier motilite ve mukosilier klerensi azaltarak mukoza salgılarının birikimine yol açabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "Ancak atropin ve antimuskarinik etki gösteren amantadin, trisiklik antidepresanlar, haloperidol, antihistaminikler, prokainamid gibi diğer ilaçlar (ipratropium) silier motilite ve mukosilier klerensi azaltarak mukoza salgılarının birikimine yol açabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 2,
+   "quote": "Ancak atropin ve antimuskarinik etki gösteren amantadin, trisiklik antidepresanlar, haloperidol, antihistaminikler, prokainamid gibi diğer ilaçlar (ipratropium) silier motilite ve mukosilier klerensi azaltarak mukoza salgılarının birikimine yol açabilir."
+  }
+ }
+}

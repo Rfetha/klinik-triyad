@@ -1,0 +1,110 @@
+{
+ "active_ingredient": "pirasetam",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 50,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 50,
+   "upper": 80,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 24000,
+ "indication": [
+  "Hafıza kaybı, dikkat eksikliği ve araç kullanma yeteneğinin kaybı gibi bulgularla seyreden psiko-organik sendromların semptomatik tedavisi",
+  "Kortikal kaynaklı miyoklonus tedavisi (tek başına veya diğer ilaçlarla birlikte)",
+  "Vertigo ve ilişkili denge bozuklukları (vazomotor veya psişik kökenli sersemlik hissi hariç)",
+  "8 yaş ve üzeri çocuklarda konuşma terapisi gibi uygun yaklaşımlar ile birlikte disleksi tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "pirasetam",
+  "pirolidon türevleri"
+ ],
+ "interactions": [
+  {
+   "partner": "Tiroid ekstreleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "asenokumarol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Bu doz tablosunu kullanmak için, hastanın kreatinin klerensinin (CLcr), mL/dak. olarak hesaplanması gerekir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Ağır <30 Genel günlük dozun 1/6’sı 1 tek uygulama"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Orta 30-49 Genel günlük dozun 1/3’ü 2 eşit doza bölünerek"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Hafif 50-79 Genel günlük dozun 2/3’ü 2 veya 3 eşit doza bölünerek"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Günlük doza 7,2 g ile başlanmalı, 24 g’lık maksimum doz elde edilinceye dek her üç veya dört günde bir 4,8 g’lık artışlarla 2 veya 3 eşit doza bölünerek uygulama yapılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Hafıza kaybı, dikkat eksikliği ve araç kullanma yeteneğinin kaybı gibi bulgularla seyreden psiko-organik sendromların semptomatik tedavisi,"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "SETROPİL hamilelikte çok gerekli olmadıkça kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Pirasetam veya diğer pirolidon türevlerine ya da içerdiği yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Pirasetam veya diğer pirolidon türevlerine ya da içerdiği yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda,"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Tiroid ekstreleriyle (T3+T4) eşzamanlı tedavi sırasında, konfüzyon, irritabilite ve uyku bozukluğu bildirilmiştir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Ancak tek başına asenokumarolün gösterdiği etkiler ile karşılaştırıldığında; 9,6 g/gün dozunda eklenen pirasetam, trombosit aggregasyonunu; β- tromboglobulin salınımı; fibrinojen ve von Willebrand faktörlerinin (VIII: C; VIII: vW: Ag; VIII: vW: RCo) düzeylerini ve tam kan ve plazma viskozitesini anlamlı ölçüde düşürmüştür."
+  }
+ }
+}

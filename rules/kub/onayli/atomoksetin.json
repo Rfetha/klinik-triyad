@@ -1,0 +1,472 @@
+{
+ "active_ingredient": "atomoksetin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 100,
+ "indication": [
+  "Dikkat Eksikliği/Hiperaktivite Bozukluğu (DEHB)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "atomoksetin"
+ ],
+ "interactions": [
+  {
+   "partner": "MAOİ’ler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "CYP2D6 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "SSRI’lar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "paroksetin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "kinidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "terbinafin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "CYP2D6 dışındaki diğer etkili sitokrom P450 enzim inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "salbutamol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "beta2 adrenoseptör agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "QT uzamasına yol açan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "nöroleptikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sınıf IA ve III antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "moksifloksasin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metadon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "meflokin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "elektrolit dengesizliğine sebep olan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "tiazid diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Nöbet eşiğini düşürdüğü bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fenotiazinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "butirofenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "klorokin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "buproprion",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "benzodiazepinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antihipertansif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "presör ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "noradrenalini etkileyen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "imipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "venlafaksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "mirtazapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "psödoefedrin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fenilefrin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "dekonjestanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "serotonerjik tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "serotonin norepinefrin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.7"
+  }
+ ],
+ "source": "KÜB §4.5, s.8",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Günlük önerilen maksimum toplam doz 100 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ATOMINEX, 6 yaş ve üzerindeki çocuklarda Dikkat Eksikliği/Hiperaktivite Bozukluğu’nun (DEHB) tedavisinde, ergenlerde ve yetişkinlerde daha kapsamlı bir tedavi programının parçası olarak endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 9,
+   "quote": "Atomoksetinin potansiyel yararı fetusun maruz kalabileceği potansiyel risklerden fazla değil ise gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "İlacın içerdiği etkin madde ya da bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan kişilerde kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "MAOİ’ler: Atomoksetin MAOİ’leri ile birlikte veya MAOİ kullanımı kesildikten sonra 2 hafta süresince kullanılmamalıdır (bkz. bölüm 4.3)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 inhibitörleri (SSRI’lar (örn. fluoksetin, paroksetin), kinidin, terbinafin): Bu ilaçları alan hastalarda, atomoksetin maruziyeti 6-8 kat artmış olabilir ve Css,maks yaklaşık 3-4 kat daha fazladır, çünkü atomoksetin CYP2D6 yoluyla metabolize edilir. Halihazırda CYP2D6 inhibitörü ilaçları kullanan hastalarda atomoksetinin daha yavaş titrasyonu ve daha düşük nihai dozu gerekli olabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 inhibitörleri (SSRI’lar (örn. fluoksetin, paroksetin), kinidin, terbinafin): Bu ilaçları alan hastalarda, atomoksetin maruziyeti 6-8 kat artmış olabilir ve Css,maks yaklaşık 3-4 kat daha fazladır, çünkü atomoksetin CYP2D6 yoluyla metabolize edilir. Halihazırda CYP2D6 inhibitörü ilaçları kullanan hastalarda atomoksetinin daha yavaş titrasyonu ve daha düşük nihai dozu gerekli olabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 inhibitörleri (SSRI’lar (örn. fluoksetin, paroksetin), kinidin, terbinafin): Bu ilaçları alan hastalarda, atomoksetin maruziyeti 6-8 kat artmış olabilir ve Css,maks yaklaşık 3-4 kat daha fazladır, çünkü atomoksetin CYP2D6 yoluyla metabolize edilir. Halihazırda CYP2D6 inhibitörü ilaçları kullanan hastalarda atomoksetinin daha yavaş titrasyonu ve daha düşük nihai dozu gerekli olabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 inhibitörleri (SSRI’lar (örn. fluoksetin, paroksetin), kinidin, terbinafin): Bu ilaçları alan hastalarda, atomoksetin maruziyeti 6-8 kat artmış olabilir ve Css,maks yaklaşık 3-4 kat daha fazladır, çünkü atomoksetin CYP2D6 yoluyla metabolize edilir. Halihazırda CYP2D6 inhibitörü ilaçları kullanan hastalarda atomoksetinin daha yavaş titrasyonu ve daha düşük nihai dozu gerekli olabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 inhibitörleri (SSRI’lar (örn. fluoksetin, paroksetin), kinidin, terbinafin): Bu ilaçları alan hastalarda, atomoksetin maruziyeti 6-8 kat artmış olabilir ve Css,maks yaklaşık 3-4 kat daha fazladır, çünkü atomoksetin CYP2D6 yoluyla metabolize edilir. Halihazırda CYP2D6 inhibitörü ilaçları kullanan hastalarda atomoksetinin daha yavaş titrasyonu ve daha düşük nihai dozu gerekli olabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "CYP2D6 inhibitörleri (SSRI’lar (örn. fluoksetin, paroksetin), kinidin, terbinafin): Bu ilaçları alan hastalarda, atomoksetin maruziyeti 6-8 kat artmış olabilir ve Css,maks yaklaşık 3-4 kat daha fazladır, çünkü atomoksetin CYP2D6 yoluyla metabolize edilir. Halihazırda CYP2D6 inhibitörü ilaçları kullanan hastalarda atomoksetinin daha yavaş titrasyonu ve daha düşük nihai dozu gerekli olabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "İn vivo atomoksetin maruziyetindeki klinik olarak anlamlı artışların bilinmiyor olması riskinden dolayı, atomoksetin ile CYP2D6 dışındaki diğer etkili sitokrom P450 enzim inhibitörleri birlikte kullanılırken, CYP2D6’yı yavaş metabolize eden hastalarda dikkatli olunması tavsiye edilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin ve salbutamolün birlikte uygulanması durumunda kalp atımı ve kan basıncının izlenmesine dikkat edilmeli ve bu ilaçların birlikte uygulanması esnasında kalp hızında veya kan basıncında anlamlı yükselmeler olması durumunda atomoksetin ya da salbutamol (ya da diğer beta2 adrenoseptör agonistleri) için doz ayarlaması yapılabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin ve salbutamolün birlikte uygulanması durumunda kalp atımı ve kan basıncının izlenmesine dikkat edilmeli ve bu ilaçların birlikte uygulanması esnasında kalp hızında veya kan basıncında anlamlı yükselmeler olması durumunda atomoksetin ya da salbutamol (ya da diğer beta2 adrenoseptör agonistleri) için doz ayarlaması yapılabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Atomoksetin, diğer QT uzamasına yol açan ilaçlar (nöroleptikler, sınıf IA ve III antiaritmikler, moksifloksasin, eritromisin, metadon, meflokin, trisiklik antidepresanlar, lityum veya sisaprid gibi), elektrolit dengesizliğine sebep olan ilaçlar (tiazid diüretikleri gibi) ve CYP2D6’yı inhibe eden ilaçlarla birlikte kullanıldığında QT aralığı uzamasında potansiyel artış riski vardır."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nöbet eşiğini düşürdüğü bilinen ilaçlarla (trisiklik antidepresanlar ya da SSRI’lar, nöroleptikler, fenotiazinler, butirofenon, meflokin, klorokin, buproprion veya tramadol gibi) birlikte kullanılırken dikkatli olunması tavsiye edilir (bkz. bölüm 4.4)."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nöbet eşiğini düşürdüğü bilinen ilaçlarla (trisiklik antidepresanlar ya da SSRI’lar, nöroleptikler, fenotiazinler, butirofenon, meflokin, klorokin, buproprion veya tramadol gibi) birlikte kullanılırken dikkatli olunması tavsiye edilir (bkz. bölüm 4.4)."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nöbet eşiğini düşürdüğü bilinen ilaçlarla (trisiklik antidepresanlar ya da SSRI’lar, nöroleptikler, fenotiazinler, butirofenon, meflokin, klorokin, buproprion veya tramadol gibi) birlikte kullanılırken dikkatli olunması tavsiye edilir (bkz. bölüm 4.4)."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nöbet eşiğini düşürdüğü bilinen ilaçlarla (trisiklik antidepresanlar ya da SSRI’lar, nöroleptikler, fenotiazinler, butirofenon, meflokin, klorokin, buproprion veya tramadol gibi) birlikte kullanılırken dikkatli olunması tavsiye edilir (bkz. bölüm 4.4)."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nöbet eşiğini düşürdüğü bilinen ilaçlarla (trisiklik antidepresanlar ya da SSRI’lar, nöroleptikler, fenotiazinler, butirofenon, meflokin, klorokin, buproprion veya tramadol gibi) birlikte kullanılırken dikkatli olunması tavsiye edilir (bkz. bölüm 4.4)."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Nöbet eşiğini düşürdüğü bilinen ilaçlarla (trisiklik antidepresanlar ya da SSRI’lar, nöroleptikler, fenotiazinler, butirofenon, meflokin, klorokin, buproprion veya tramadol gibi) birlikte kullanılırken dikkatli olunması tavsiye edilir (bkz. bölüm 4.4)."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Ek olarak, beraberinde benzodiazepinlerin kullanıldığı durumlarda tedavinin durdurulacağı zaman oluşabilecek potansiyel yoksunluk nöbetleri nedeniyle dikkat edilmesi tavsiye edilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Kan basıncı üzerine olan muhtemel etkileri nedeniyle atomoksetin antihipertansif ilaçlarla birlikte dikkatli bir şekilde kullanılmalıdır."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Kan basıncı üzerine olan muhtemel etkileri nedeniyle, atomoksetin presör ajanlarla veya kan basıncını artıran tedavilerle (salbutamol gibi) birlikte dikkatli bir şekilde kullanılmalıdır."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Potansiyel aditif veya sinerjik farmakolojik etkiler nedeniyle noradrenalini etkileyen ilaçlar atomoksetin ile birlikte uygulanırken dikkatli olunmalıdır."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "İmipramin, venlafaksin ve mirtazapin gibi antidepresanlar ile psödoefedrin veya fenilefrin gibi dekonjestanlar örnek olarak gösterilebilir."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Potansiyel olarak yaşamı tehdit edici bir rahatsızlık olan serotonin sendromu riski arttığından, Atomoksetin serotonerjik tıbbi ürünler, seçici serotonin geri alım inhibitörleri (SSRI’lar), serotonin norepinefrin geri alım inhibitörleri (SNRI’lar), tramadol gibi opioidler ve tetrasiklik veya trisiklik antidepresanlarla kombinasyon halinde dikkatli kullanılmalıdır (bkz. bölüm 4.4)."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Potansiyel olarak yaşamı tehdit edici bir rahatsızlık olan serotonin sendromu riski arttığından, Atomoksetin serotonerjik tıbbi ürünler, seçici serotonin geri alım inhibitörleri (SSRI’lar), serotonin norepinefrin geri alım inhibitörleri (SNRI’lar), tramadol gibi opioidler ve tetrasiklik veya trisiklik antidepresanlarla kombinasyon halinde dikkatli kullanılmalıdır (bkz. bölüm 4.4)."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Potansiyel olarak yaşamı tehdit edici bir rahatsızlık olan serotonin sendromu riski arttığından, Atomoksetin serotonerjik tıbbi ürünler, seçici serotonin geri alım inhibitörleri (SSRI’lar), serotonin norepinefrin geri alım inhibitörleri (SNRI’lar), tramadol gibi opioidler ve tetrasiklik veya trisiklik antidepresanlarla kombinasyon halinde dikkatli kullanılmalıdır (bkz. bölüm 4.4)."
+  },
+  "interactions[42]": {
+   "section": "4.4",
+   "page": 7,
+   "quote": "Atomoksetin’in diğer serotonerjik tıbbi ürünlerle (ör. serotonin-norepinefrin geri alım inhibitörleri [SNRI'ler], seçici serotonin geri alım inhibitörleri [SSRI'ler], diğer SNRI'ler, triptanlar, opioidler ve trisiklik ve tetrasiklik antidepresanlar) eş zamanlı kullanımı gerekirse, serotonin sendromunun belirtilerinin derhal fark edilmesi önemlidir."
+  }
+ }
+}

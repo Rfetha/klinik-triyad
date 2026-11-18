@@ -1,0 +1,458 @@
+{
+ "active_ingredient": "meloksikam",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 26,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 26,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 15,
+ "indication": [
+  "Osteoartrit",
+  "romatoid artrit",
+  "ankilozan spondilit",
+  "akut gut artriti",
+  "akut kas iskelet sistemi ağrıları",
+  "postoperatif ağrı",
+  "dismenore"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "meloksikam",
+  "asetilsalisilik asit",
+  "NSAİ ilaçlar"
+ ],
+ "interactions": [
+  {
+   "partner": "alkol",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "NSAİ ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "siklooksijenaz-2 selektif inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "ülserasyon veya kanama riskini artırabilen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "oral kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "selektif serotonin geri alım inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "anti-platelet ajanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "heparin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Tiyazid",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "kıvrım diüretikleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "antihipertansif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "hiperkalemiye neden olduğu bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.8"
+  },
+  {
+   "partner": "pemetreksed",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "potasyum tuzları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "potasyum tutucu diüretikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "anjiyotensin dönüştürücü enzim (ADE) inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "anjiyotensin II reseptör antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "takrolimus",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "trimetoprim",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "trombolitikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "beta-blokörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "Kalsinörin inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "deferasiroks",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "kolestiramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "CYP 2C9 ve/veya CYP 3A4'ü inhibe ettiği veya metabolize ettiği bilinen tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Oral antidiyabetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sülfonilüreler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nateglinid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif-orta şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi 25 mL/dk’dan büyük) dozun azaltılmasına gerek yoktur"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Bu ilaç, diyalize girmeyen şiddetli böbrek yetmezliği olan hastalarda kontrendikedir"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif-orta şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi 25 mL/dk’dan büyük) dozun azaltılmasına gerek yoktur"
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "GÜNLÜK DOZ 15 mg’ı GEÇMEMELİDİR."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Osteoartrit, romatoid artrit ve ankilozan spondilit belirti ve bulgularının tedavisi ile akut gut artriti, akut kas iskelet sistemi ağrıları, postoperatif ağrı ve dismenore tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 13,
+   "quote": "Sonuç olarak, meloksikam gebeliğin üçüncü trimesteri süresince kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "MELOX’un içeriğindeki etkin madde meloksikama, yardımcı maddelerden herhangi birine veya benzer etkili diğer maddelere (örn. asetilsalisilik asit ve diğer NSAİ ilaçlar) aşırı duyarlı olduğu bilinen kişilerde"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "MELOX’un içeriğindeki etkin madde meloksikama, yardımcı maddelerden herhangi birine veya benzer etkili diğer maddelere (örn. asetilsalisilik asit ve diğer NSAİ ilaçlar) aşırı duyarlı olduğu bilinen kişilerde"
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "MELOX’un içeriğindeki etkin madde meloksikama, yardımcı maddelerden herhangi birine veya benzer etkili diğer maddelere (örn. asetilsalisilik asit ve diğer NSAİ ilaçlar) aşırı duyarlı olduğu bilinen kişilerde"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Gastrik mukozal iritasyon artabileceğinden alkol ile birlikte kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Meloksikam ile siklooksijenaz-2 selektif inhibitörleri de dahil olmak üzere NSAİ ilaçların eş zamanlı kullanımından kaçınılmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Meloksikam ile siklooksijenaz-2 selektif inhibitörleri de dahil olmak üzere NSAİ ilaçların eş zamanlı kullanımından kaçınılmalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da aspirin gibi anti-platelet ajanlar gibi ülserasyon veya kanama riskini artırabilen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da aspirin gibi anti-platelet ajanlar gibi ülserasyon veya kanama riskini artırabilen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da aspirin gibi anti-platelet ajanlar gibi ülserasyon veya kanama riskini artırabilen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da aspirin gibi anti-platelet ajanlar gibi ülserasyon veya kanama riskini artırabilen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da aspirin gibi anti-platelet ajanlar gibi ülserasyon veya kanama riskini artırabilen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da aspirin gibi anti-platelet ajanlar gibi ülserasyon veya kanama riskini artırabilen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Oral kortikosteroidler, varfarin gibi antikoagülanlar, selektif serotonin geri alım inhibitörleri ya da aspirin gibi anti-platelet ajanlar gibi ülserasyon veya kanama riskini artırabilen ilaçlarla eş zamanlı tedavi gören hastalarda dikkatli olunmalıdır (Bkz. Bölüm 4.5)."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Heparin (küratif tedavi olarak ya da geriyatrik hastalarda kullanılan), varfarin gibi antikoagülanlar ve asetilsalisilik asit dahil antienflamatuar dozlarda (tek doz alımda ≥1 g ya da günlük toplam olarak ≥3 g) kullanılan diğer NSAİ ilaçlar gibi ülserasyon veya kanama riskini arttırabilen ilaçları eş zamanlı kullanan hastalarda dikkatli olunmalıdır (bkz. Bölüm 4.5)."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Tiyazid ya da kıvrım diüretikleri kullanan hastalar NSAİ ilaç aldıklarında tedavilerine cevapları bozulabilir."
+  },
+  "interactions[12]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Tiyazid ya da kıvrım diüretikleri kullanan hastalar NSAİ ilaç aldıklarında tedavilerine cevapları bozulabilir."
+  },
+  "interactions[13]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "NSAİ ilaçların kullanımıyla sodyum, potasyum ve su tutulması uyarılabilir ve diüretiklerin natriüretik etkileri ile etkileşim meydana gelebilir."
+  },
+  "interactions[14]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Ayrıca, antihipertansif ilaçların antihipertansif etkilerinde azalma oluşabilir (bkz. Bölüm 4.5)."
+  },
+  "interactions[15]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Diyabet varlığında veya hiperkalemiye neden olduğu bilinen ilaçlarla eş zamanlı tedavi durumunda hiperkalemi gelişimi kolaylaşabilir (bkz. Bölüm 4.5). Bu durumlarda potasyum düzeylerinin düzenli olarak izlenmesi önerilir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi 45 mL/dak'dan az), meloksikam ve pemetreksedin birlikte uygulanması önerilmez."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bazı ilaçlar veya tedavi grupları hiperkalemiyi tetikleyebilir: potasyum tuzları, potasyum tutucu diüretikler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, anjiyotensin II reseptör antagonistleri, steroid olmayan anti-enflamatuar ilaçlar, (düşük molekül ağırlıklı veya fraksiyone olmayan) heparinler, siklosporin, takrolimus ve trimetoprim. Hiperkaleminin başlangıcı, ilişkili faktörlerin olup olmadığına bağlı olabilir. Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bazı ilaçlar veya tedavi grupları hiperkalemiyi tetikleyebilir: potasyum tuzları, potasyum tutucu diüretikler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, anjiyotensin II reseptör antagonistleri, steroid olmayan anti-enflamatuar ilaçlar, (düşük molekül ağırlıklı veya fraksiyone olmayan) heparinler, siklosporin, takrolimus ve trimetoprim. Hiperkaleminin başlangıcı, ilişkili faktörlerin olup olmadığına bağlı olabilir. Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bazı ilaçlar veya tedavi grupları hiperkalemiyi tetikleyebilir: potasyum tuzları, potasyum tutucu diüretikler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, anjiyotensin II reseptör antagonistleri, steroid olmayan anti-enflamatuar ilaçlar, (düşük molekül ağırlıklı veya fraksiyone olmayan) heparinler, siklosporin, takrolimus ve trimetoprim. Hiperkaleminin başlangıcı, ilişkili faktörlerin olup olmadığına bağlı olabilir. Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bazı ilaçlar veya tedavi grupları hiperkalemiyi tetikleyebilir: potasyum tuzları, potasyum tutucu diüretikler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, anjiyotensin II reseptör antagonistleri, steroid olmayan anti-enflamatuar ilaçlar, (düşük molekül ağırlıklı veya fraksiyone olmayan) heparinler, siklosporin, takrolimus ve trimetoprim. Hiperkaleminin başlangıcı, ilişkili faktörlerin olup olmadığına bağlı olabilir. Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bazı ilaçlar veya tedavi grupları hiperkalemiyi tetikleyebilir: potasyum tuzları, potasyum tutucu diüretikler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, anjiyotensin II reseptör antagonistleri, steroid olmayan anti-enflamatuar ilaçlar, (düşük molekül ağırlıklı veya fraksiyone olmayan) heparinler, siklosporin, takrolimus ve trimetoprim. Hiperkaleminin başlangıcı, ilişkili faktörlerin olup olmadığına bağlı olabilir. Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bazı ilaçlar veya tedavi grupları hiperkalemiyi tetikleyebilir: potasyum tuzları, potasyum tutucu diüretikler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, anjiyotensin II reseptör antagonistleri, steroid olmayan anti-enflamatuar ilaçlar, (düşük molekül ağırlıklı veya fraksiyone olmayan) heparinler, siklosporin, takrolimus ve trimetoprim. Hiperkaleminin başlangıcı, ilişkili faktörlerin olup olmadığına bağlı olabilir. Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bazı ilaçlar veya tedavi grupları hiperkalemiyi tetikleyebilir: potasyum tuzları, potasyum tutucu diüretikler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, anjiyotensin II reseptör antagonistleri, steroid olmayan anti-enflamatuar ilaçlar, (düşük molekül ağırlıklı veya fraksiyone olmayan) heparinler, siklosporin, takrolimus ve trimetoprim. Hiperkaleminin başlangıcı, ilişkili faktörlerin olup olmadığına bağlı olabilir. Bu risk, yukarıda belirtilen ilaçlar meloksikam ile birlikte uygulandığında artar."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Kortikosteroidler ile birlikte kullanım, kanama ve gastrointestinal ülserasyon riskinde artmaya yol açacağından dikkat gerektirmektedir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Trombolitikler ve antiplatelet ilaçlar: Platelet fonksiyonun inhibisyonu ve gastroduodenal mukozanın hasara uğraması sonucu gastrointestinal kanama riski artar (bkz. Bölüm 4.4)."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Diğer antihipertansif ilaçlar (örn. beta-blokörler): Vazodilatör etkili prostaglandinlerin inhibisyonuna bağlı olarak beta blokörlerin antihipertansif etkilerinde azalma oluşabilir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Kalsinörin inhibitörleri (örn. siklosporin, takrolimus): Kalsinörin inhibitörlerinin nefrotoksisitesi, NSAİ ilaçlar tarafından renal prostaglandin aracılı etkiye bağlı olarak artabilir. Kombine tedavi boyunca renal fonksiyon ölçülmelidir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Meloksikam ve deferasiroksun birlikte uygulanması, gastrointestinal advers reaksiyon riskini artırabilir. Bu ilaçlar birlikte kullanılırken dikkatli olunması önerilir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "NSAİ ilaçlar ve lityumun eş zamanlı tedavisi tavsiye edilmemektedir (bkz. Bölüm 4.4)."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bu nedenle metotreksatın yüksek dozları (>15 mg/hafta) ile tedavi gören hastalarda, NSAİ ilaçlar ve metotreksatın eş zamanlı kullanımı önerilmemektedir (bkz. Bölüm 4.4)."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Kolestiramin: Kolestramin enterohepatik dolaşımı engelleyerek meloksikam eliminasyonunu hızlandırır böylece meloksikam klerensi %50 artar ve yarılanma ömrü 13 ± 3 saate düşer. Bu etkileşim klinik olarak önemlidir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Meloksikam, CYP 2C9 ve/veya CYP 3A4'ü inhibe ettiği veya metabolize ettiği bilinen tıbbi ürünlerle birlikte uygulandığında farmakokinetik etkileşim oluşma riski göz önünde bulundurulmalıdır."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Oral antidiyabetikler (sülfonilüreler, nateglinid) gibi tıbbi ürünlerle birlikte kullanıldığında CYP 2C9 yoluyla etkileşimler beklenebilir ve bu da bu tıbbi ürünlerin ve meloksikamın plazma konsantrasyonlarında artışa yol açabilir. Meloksikam ile sülfonilüreler veya nateglinid'i eş zamanlı kullanan hastalar hipoglisemi riski açısından dikkatle izlenmelidir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Oral antidiyabetikler (sülfonilüreler, nateglinid) gibi tıbbi ürünlerle birlikte kullanıldığında CYP 2C9 yoluyla etkileşimler beklenebilir ve bu da bu tıbbi ürünlerin ve meloksikamın plazma konsantrasyonlarında artışa yol açabilir. Meloksikam ile sülfonilüreler veya nateglinid'i eş zamanlı kullanan hastalar hipoglisemi riski açısından dikkatle izlenmelidir."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Oral antidiyabetikler (sülfonilüreler, nateglinid) gibi tıbbi ürünlerle birlikte kullanıldığında CYP 2C9 yoluyla etkileşimler beklenebilir ve bu da bu tıbbi ürünlerin ve meloksikamın plazma konsantrasyonlarında artışa yol açabilir. Meloksikam ile sülfonilüreler veya nateglinid'i eş zamanlı kullanan hastalar hipoglisemi riski açısından dikkatle izlenmelidir."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Simetidin, digoksin ve antasitlerin eş zamanlı kullanımı ile klinik olarak ilişkili herhangi bir farmakokinetik ilaç etkileşmesi tayin edilmemiştir, ancak serum digoksin seviyelerinde artış görülebilir."
+  }
+ }
+}

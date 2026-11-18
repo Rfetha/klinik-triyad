@@ -1,0 +1,64 @@
+{
+ "active_ingredient": "levodropropizin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 35,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Çeşitli nedenlere bağlı kuru öksürüğün (nonprodüktif öksürük) semptomatik tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "levodropropizin"
+ ],
+ "interactions": [
+  {
+   "partner": "sedatif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.4, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Ciddi böbrek yetmezliği vakalarında; (kreatinin klerensi <35 mL/dak); fayda-risk oranı göz önüne alınarak dikkatli kullanılmalıdır."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Ciddi böbrek yetmezliği vakalarında; (kreatinin klerensi <35 mL/dak); fayda-risk oranı göz önüne alınarak dikkatli kullanılmalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Çeşitli nedenlere bağlı kuru öksürüğün (nonprodüktif öksürük) semptomatik tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "İlaca karşı bilinen veya şüphelenilen aşırı duyarlılık vakalarında, gebelik ve emzirme dönemlerinde, 2 yaşın altındaki çocuklarda, ağır karaciğer yetmezliği olan kişilerde, bronkore ve mukosiliyer temizlik mekanizmasında azalma olan vakalarda (Kartagener sendromu veya siliyer diskinezi gibi) kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "İlaca karşı bilinen veya şüphelenilen aşırı duyarlılık vakalarında, gebelik ve emzirme dönemlerinde, 2 yaşın altındaki çocuklarda, ağır karaciğer yetmezliği olan kişilerde, bronkore ve mukosiliyer temizlik mekanizmasında azalma olan vakalarda (Kartagener sendromu veya siliyer diskinezi gibi) kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Özellikle duyarlı vakalarda, sedatif ilaçlarla birlikte alındığında dikkatli olunması gerekmektedir."
+  }
+ }
+}

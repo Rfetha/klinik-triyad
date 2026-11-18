@@ -1,0 +1,403 @@
+{
+ "active_ingredient": "repaglinid",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 16,
+ "indication": [
+  "hiperglisemisi diyet, kilo kaybı ve egzersizle yeterli düzeyde kontrol altında tutulamayan, yetişkin Tip 2 Diabetes Mellitus",
+  "tek başına metformin ile yeterli kontrolün sağlanamadığı yetişkin Tip 2 Diabetes Mellitus hastalarında metformin ile kombine kullanım"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "repaglinid"
+ ],
+ "interactions": [
+  {
+   "partner": "Gemfibrozil",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "CYP2C8 ve 3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "OATP1B1’i inhibe eden bileşikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "trimetoprim",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "siklosporin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "deferasiroks",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klopidogrel",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "diğer antidiyabetik bileşikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "monoamin oksidaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "selektif olmayan beta blokörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "anjiyotensin dönüştürücü enzim (ADE) inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "salisilatlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "steroid olmayan antiinflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "oktreotid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "anabolik steroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Diğer indüktörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Beta blokör tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "barbitüratlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tiyazidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kortikosteroidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "danazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tiroid hormonları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "sempatomimetikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "başlıca safra ile atılan diğer tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "metformin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "NPH insülin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "tiyazolidindionlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Günlük maksimum toplam doz 16 mg’ı geçmemelidir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "REPLİC, hiperglisemisi diyet, kilo kaybı ve egzersizle yeterli düzeyde kontrol altında tutulamayan, yetişkin Tip 2 Diabetes Mellitus hastalarında endikedir. REPLİC, tek başına metformin ile yeterli kontrolün sağlanamadığı yetişkin Tip 2 Diabetes Mellitus hastalarında da, metformin ile kombine kullanılır."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 7,
+   "quote": "Gebelik süresince repaglinid kullanımından kaçınılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Repaglinid veya REPLİC’in içermekte olduğu yardımcı maddelerden (Bölüm 6.1’de listelenmiş) herhangi birine aşırı duyarlılık"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Gemfibrozil ile repaglinidin beraber kullanılması kontrendikedir (Bkz. Bölüm 4.3)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Repaglinid ile birlikte CYP2C8 ve 3A4 inhibitörlerinin uygulanması özel dikkat gerektirir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "OATP1B1’i inhibe eden bileşikler, siklosporin ile gösterildiği üzere, repaglinidin plazma konsantrasyonlarını artırma potansiyeline sahiptirler (aşağıya bakınız)."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıda belirtilen maddeler repaglinidin hipoglisemik etkisini artırabilir ve/veya uzatabilirler: Gemfibrozil, klaritromisin, itrakonazol, ketokonazol, trimetoprim, siklosporin, deferasiroks, klopidogrel, diğer antidiyabetik bileşikler, monoamin oksidaz inhibitörleri (MAOİ), selektif"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıda belirtilen maddeler repaglinidin hipoglisemik etkisini artırabilir ve/veya uzatabilirler: Gemfibrozil, klaritromisin, itrakonazol, ketokonazol, trimetoprim, siklosporin, deferasiroks, klopidogrel, diğer antidiyabetik bileşikler, monoamin oksidaz inhibitörleri (MAOİ), selektif"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıda belirtilen maddeler repaglinidin hipoglisemik etkisini artırabilir ve/veya uzatabilirler: Gemfibrozil, klaritromisin, itrakonazol, ketokonazol, trimetoprim, siklosporin, deferasiroks, klopidogrel, diğer antidiyabetik bileşikler, monoamin oksidaz inhibitörleri (MAOİ), selektif"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu kombinasyonun güvenlilik profili, repaglinid için 0,25 mg ve trimetoprim için 320 mg üstündeki dozlarla tespit edilmediğinden, trimetoprim ile repaglinidin beraber kullanımından kaçınılmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "0,25 mg’dan daha yüksek dozlardaki etkileşim belirlenmediğinden, siklosporinin repaglinid ile beraber kullanımından kaçınılmalıdır."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Repaglinid için 0,5 mg’ın üzerindeki dozlar ile etkileşim araştırılmadığından, deferasiroks ve repaglinidin birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Hastalarda, bu ilaçların birlikte kullanımının güvenlilik profili sağlanamamıştır, bu sebeple klopidogrel ve repaglinidin birlikte kullanımından kaçınılmalıdır."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıda belirtilen maddeler repaglinidin hipoglisemik etkisini artırabilir ve/veya uzatabilirler: Gemfibrozil, klaritromisin, itrakonazol, ketokonazol, trimetoprim, siklosporin, deferasiroks, klopidogrel, diğer antidiyabetik bileşikler, monoamin oksidaz inhibitörleri (MAOİ), selektif"
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Aşağıda belirtilen maddeler repaglinidin hipoglisemik etkisini artırabilir ve/veya uzatabilirler: Gemfibrozil, klaritromisin, itrakonazol, ketokonazol, trimetoprim, siklosporin, deferasiroks, klopidogrel, diğer antidiyabetik bileşikler, monoamin oksidaz inhibitörleri (MAOİ), selektif"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "olmayan beta blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, salisilatlar, steroid olmayan antiinflamatuvar ilaçlar (NSAİİ), oktreotid, alkol ve anabolik steroidler."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "olmayan beta blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, salisilatlar, steroid olmayan antiinflamatuvar ilaçlar (NSAİİ), oktreotid, alkol ve anabolik steroidler."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "olmayan beta blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, salisilatlar, steroid olmayan antiinflamatuvar ilaçlar (NSAİİ), oktreotid, alkol ve anabolik steroidler."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "olmayan beta blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, salisilatlar, steroid olmayan antiinflamatuvar ilaçlar (NSAİİ), oktreotid, alkol ve anabolik steroidler."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "olmayan beta blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, salisilatlar, steroid olmayan antiinflamatuvar ilaçlar (NSAİİ), oktreotid, alkol ve anabolik steroidler."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "olmayan beta blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, salisilatlar, steroid olmayan antiinflamatuvar ilaçlar (NSAİİ), oktreotid, alkol ve anabolik steroidler."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "olmayan beta blokörler, anjiyotensin dönüştürücü enzim (ADE) inhibitörleri, salisilatlar, steroid olmayan antiinflamatuvar ilaçlar (NSAİİ), oktreotid, alkol ve anabolik steroidler."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Repaglinid ve rifampisinin birlikte kullanımının bu nedenle, kan glukozu değerlerinin dikkatle monitorize edilerek repaglinid dozunun, rifampisin tedavisinin başlanmasıyla (akut inhibisyon), rifampisin tedavisine eklenmesiyle (inhibisyon ve indüksiyon karışımı), tedaviye son verilmesiyle (sadece indüksiyon) ayarlanması ve bu doza rifampisin tedavisinin kesilmesini takiben, rifampisinin indüksiyon etkisinin sona ereceği 2 hafta boyunca devam edilmesi gereklidir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer indüktörler olan fenitoin, karbamazepin, fenobarbital, St. John's Wort (Sarı Kantaron)’un benzer etkileri olacağı göz ardı edilmemelidir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer indüktörler olan fenitoin, karbamazepin, fenobarbital, St. John's Wort (Sarı Kantaron)’un benzer etkileri olacağı göz ardı edilmemelidir."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer indüktörler olan fenitoin, karbamazepin, fenobarbital, St. John's Wort (Sarı Kantaron)’un benzer etkileri olacağı göz ardı edilmemelidir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Diğer indüktörler olan fenitoin, karbamazepin, fenobarbital, St. John's Wort (Sarı Kantaron)’un benzer etkileri olacağı göz ardı edilmemelidir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Beta blokör tıbbi ürünler hipoglisemi semptomlarını maskeleyebilmektedir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşağıdaki maddeler ise repaglinidin hipoglisemik etkisini azaltabilirler: Oral kontraseptifler, rifampisin, barbitüratlar, karbamazepin, tiyazidler, kortikosteroidler, danazol, tiroid hormonları ve sempatomimetikler."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşağıdaki maddeler ise repaglinidin hipoglisemik etkisini azaltabilirler: Oral kontraseptifler, rifampisin, barbitüratlar, karbamazepin, tiyazidler, kortikosteroidler, danazol, tiroid hormonları ve sempatomimetikler."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşağıdaki maddeler ise repaglinidin hipoglisemik etkisini azaltabilirler: Oral kontraseptifler, rifampisin, barbitüratlar, karbamazepin, tiyazidler, kortikosteroidler, danazol, tiroid hormonları ve sempatomimetikler."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşağıdaki maddeler ise repaglinidin hipoglisemik etkisini azaltabilirler: Oral kontraseptifler, rifampisin, barbitüratlar, karbamazepin, tiyazidler, kortikosteroidler, danazol, tiroid hormonları ve sempatomimetikler."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşağıdaki maddeler ise repaglinidin hipoglisemik etkisini azaltabilirler: Oral kontraseptifler, rifampisin, barbitüratlar, karbamazepin, tiyazidler, kortikosteroidler, danazol, tiroid hormonları ve sempatomimetikler."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşağıdaki maddeler ise repaglinidin hipoglisemik etkisini azaltabilirler: Oral kontraseptifler, rifampisin, barbitüratlar, karbamazepin, tiyazidler, kortikosteroidler, danazol, tiroid hormonları ve sempatomimetikler."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Aşağıdaki maddeler ise repaglinidin hipoglisemik etkisini azaltabilirler: Oral kontraseptifler, rifampisin, barbitüratlar, karbamazepin, tiyazidler, kortikosteroidler, danazol, tiroid hormonları ve sempatomimetikler."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Repaglinid kendisi gibi başlıca safra ile atılan diğer tıbbi ürünlerle birlikte kullanıldığında, bir potansiyel etkileşim olabileceği düşünülmelidir."
+  },
+  "interactions[33]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Repaglinidin metformin ile kombine kullanımında hipoglisemi riskinde artış söz konusudur."
+  },
+  "interactions[34]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "NPH insülin veya tiyazolidindionlarla kombinasyon çalışmaları yapılmıştır. Ancak, diğer kombinasyon tedavileri ile kıyaslandığında risk yarar profilinin değerlendirilmesi gerekir."
+  },
+  "interactions[35]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "NPH insülin veya tiyazolidindionlarla kombinasyon çalışmaları yapılmıştır. Ancak, diğer kombinasyon tedavileri ile kıyaslandığında risk yarar profilinin değerlendirilmesi gerekir."
+  }
+ }
+}

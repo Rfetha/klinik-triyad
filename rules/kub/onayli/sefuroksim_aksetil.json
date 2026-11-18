@@ -1,0 +1,153 @@
+{
+ "active_ingredient": "sefuroksim aksetil",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 10,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": null,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Akut streptokokkal tonsillit ve farenjit",
+  "Akut bakteriyel sinüzit",
+  "Akut otitis media",
+  "Kronik bronşitin akut alevlenmeleri",
+  "Sistit",
+  "Piyelonefrit",
+  "Komplike olmayan cilt ve yumuşak doku enfeksiyonları",
+  "Erken Lyme hastalığı tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sefuroksim",
+  "sefalosporin antibiyotikleri",
+  "beta laktam antibiyotikler",
+  "penisilin",
+  "monobaktamlar",
+  "karbapenemler"
+ ],
+ "interactions": [
+  {
+   "partner": "Mide asiditesini azaltan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kombine oral kontraseptifler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "probenesid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "oral antikoagülan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Böbrek yetmezliği olan hastalarda önerilen dozlar Kreatinin klirensi t 1/2 (saat) Önerilen doz"
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "<10 mL/dakika/1,73 m2 16,8 48 saatte bir verilen standart bireysel doz"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "10-29 mL/dakika/1,73 m2 4,6 24 saatte bir verilen standart bireysel doz"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "≥30 mL/dakika/1,73 m2 1,4-2,4 Doz ayarlaması gerekli değildir"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Akut streptokokkal tonsillit ve farenjit • Akut bakteriyel sinüzit • Akut otitis media • Kronik bronşitin akut alevlenmeleri • Sistit • Piyelonefrit • Komplike olmayan cilt ve yumuşak doku enfeksiyonları • Erken Lyme hastalığı tedavisi"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "AKSEF gebe kadınlara yalnızca olası yararı riskten fazla olduğu durumda reçete edilmelidir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sefuroksim veya ilacın içerdiği diğer yardımcı maddelere karşı aşırı duyarlılığı olanlarda,"
+  },
+  "hypersensitivity[1]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Sefalosporin antibiyotiklerine aşırı duyarlılığı bilinen hastalarda,"
+  },
+  "hypersensitivity[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Beta laktam antibiyotiklere (penisilin, monobaktamlar, karbapenemler gibi) karşı aşırı duyarlılık öyküsü olanlarda kontrendikedir."
+  },
+  "hypersensitivity[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Beta laktam antibiyotiklere (penisilin, monobaktamlar, karbapenemler gibi) karşı aşırı duyarlılık öyküsü olanlarda kontrendikedir."
+  },
+  "hypersensitivity[4]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Beta laktam antibiyotiklere (penisilin, monobaktamlar, karbapenemler gibi) karşı aşırı duyarlılık öyküsü olanlarda kontrendikedir."
+  },
+  "hypersensitivity[5]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Beta laktam antibiyotiklere (penisilin, monobaktamlar, karbapenemler gibi) karşı aşırı duyarlılık öyküsü olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Mide asiditesini azaltan ilaçlar sefuroksim aksetilin açlık durumundaki biyoyararlanımını azaltabilir ve sefuroksim aksetilin yemek sonrası absorpsiyonundaki artışı ortadan kaldırabilir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Diğer antibiyotiklerde de olduğu gibi sefuroksim aksetil bağırsak florasını etkileyerek östrojen reabsorpsiyonunun azalmasına ve kombine oral kontraseptiflerin etkililiğinin azalmasına yol açabilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Sefuroksim glomerüler filtrasyon ve tübüler sekresyon ile atılır. Eş zamanlı probenesid kullanımı önerilmemektedir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Eş zamanlı oral antikoagülan kullanımı, Uluslararası Normalleştirilmiş Oran’ın (INR) artmasına yol açabilir."
+  }
+ }
+}

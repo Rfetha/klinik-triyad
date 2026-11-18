@@ -1,0 +1,108 @@
+{
+ "active_ingredient": "okzaliplatin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 90,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Primer tümörün total rezeksiyonundan sonra evre III (Duke’s C) kolon kanserinin adjuvan tedavisi",
+  "Metastatik kolorektal kanserin tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "okzaliplatin"
+ ],
+ "interactions": [
+  {
+   "partner": "spesifik nörolojik toksisite gösteren diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "rabdomiyoliz ile ilişkili ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "5-fluorourasil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "QT aralık uzamasına neden olduğu bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "source": "KÜB §4.3, s.3",
+ "conflicts": [
+  "§4.6 s.8 'gebelik sırasında ... PLOXAL-S kullanılmamalıdır' (koşulsuz, CONTRAINDICATED) ile ardından gelen 'PLOXAL-S kullanımı ancak fetusa yönelik risk bakımından hastanın uygun bir şekilde bilgilendirilmesi ve rızası ile düşünülmelidir' (koşullu, WARN): en ağır hüküm CONTRAINDICATED esas alındı (K156-11)."
+ ],
+ "field_sources": {
+  "measure": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalar (kreatinin klirensi <30 mL/dk )"
+  },
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği olan hastalar (kreatinin klirensi <30 mL/dk )"
+  },
+  "bands[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Hafif ila orta şiddette böbrek hasarı olan hastalar özel takip altında tutulmalı ve doz toksisiteye göre ayarlanmalıdır (bkz. bölüm 5.2)."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "• Primer tümörün total rezeksiyonundan sonra evre III (Duke’s C) kolon kanserinin adjuvan tedavisi • Metastatik kolorektal kanserin tedavisi"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "Dolayısıyla gebelik sırasında ve korunma önlemleri almayan ve gebe kalma potansiyeli olan kadınlarda PLOXAL-S kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "- Etkin madde okzaliplatine veya bölüm 6.1'de listelenen yardımcı maddelerden herhangi birine karşı bilinen aşırı duyarlılık öyküsü olanlar,"
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Özellikle spesifik nörolojik toksisite gösteren diğer ilaçlarla eş zamanlı olarak uygulandığında, PLOXAL-S’in nörolojik toksisitesi dikkatle takip edilmelidir."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "Okzaliplatin ile eş zamanlı olarak rabdomiyoliz ile ilişkili ilaçlar uygulanıyorsa özel olarak izlenmesi gereklidir (Bkz. Bölüm 4.5 ve 4.8)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "5-fluorourasil (5-FU) ile birlikte kullanımı: 2 haftada bir, 5-FU uygulamasından hemen önce, 85 mg/m2’lik tek bir PLOXAL-S dozu verilen hastalarda, 5-FU’e maruziyet düzeyinde hiçbir değişim olmadığı gözlenmiştir. 3 haftada bir, 130 mg/m2’lik PLOXAL-S dozu verilen hastalarda, 5-FU plazma konsantrasyonları yaklaşık % 20 düzeyinde artmıştır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Okzaliplatin QT aralık uzamasına neden olduğu bilinen ilaçlarla eş zamanlı olarak uygulandığında dikkatli olunması tavsiye edilir."
+  }
+ }
+}

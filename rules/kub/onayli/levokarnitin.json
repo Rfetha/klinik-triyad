@@ -1,0 +1,85 @@
+{
+ "active_ingredient": "levokarnitin",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": null,
+ "indication": [
+  "Primer karnitin yetmezliği",
+  "Sekonder karnitin yetmezliği (hemodiyaliz uygulanan hastalarda görülen karnitin yetmezliği dahil)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "L-karnitin"
+ ],
+ "interactions": [
+  {
+   "partner": "İnsülin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "oral hipoglisemik tedavi",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "kumarin grubu ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.4, s.3",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "T-KARNİT infüzyon çözeltisi, konjestif kalp yetmezliği, şiddetli böbrek yetmezliği olan hastalarda ve tuz tutulumuna bağlı ödem bulunan klinik durumlarda, kortikosteroid veya kortikotropik ilaçlar ile tedavi edilen hastalarda büyük dikkatle"
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "T-KARNİT infüzyon çözeltisi, konjestif kalp yetmezliği, şiddetli böbrek yetmezliği olan hastalarda ve tuz tutulumuna bağlı ödem bulunan klinik durumlarda, kortikosteroid veya kortikotropik ilaçlar ile tedavi edilen hastalarda büyük dikkatle"
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "• Primer karnitin yetmezliği, • Sekonder karnitin yetmezliği (hemodiyaliz uygulanan hastalarda görülen karnitin yetmezliği dahil)."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "T-KARNİT gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "L-karnitine veya ilacın terkibindeki maddelerden birine aşırı hassasiyet gösterenlerde kullanılmaz."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "İnsülin ile veya oral hipoglisemik tedavi alan diyabetik hastalarda T-KARNİT uygulaması hipoglisemiye yol açabilir. Bu nedenle, hastanın plazma glukoz değerleri düzenli olarak takip edilmelidir ve eğer gerekirse hipoglisemi tedavisi uygulanmalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "İnsülin ile veya oral hipoglisemik tedavi alan diyabetik hastalarda T-KARNİT uygulaması hipoglisemiye yol açabilir. Bu nedenle, hastanın plazma glukoz değerleri düzenli olarak takip edilmelidir ve eğer gerekirse hipoglisemi tedavisi uygulanmalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Eş zamanlı olarak L-karnitin ve kumarin grubu ilaçlarla tedavi edilen hastalarda INR (Uluslararası Normalleştirilmiş Oran)’de çok seyrek olarak artış olduğu bildirilmiştir (“4.4 Özel kullanım uyarıları ve önlemleri” ve “4.8 İstenmeyen etkiler” bölümlerine bakınız). Söz konusu antikoagülanları L-karnitin ile birlikte alan hastalarda INR ya da diğer uygun koagülasyon testleri, değerler stabil olana dek haftalık, sonrasında ise aylık olarak kontrol edilmelidir."
+  }
+ }
+}

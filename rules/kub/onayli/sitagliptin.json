@@ -1,0 +1,115 @@
+{
+ "active_ingredient": "sitagliptin",
+ "kub_date": null,
+ "measure": "GFR",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 25
+  },
+  {
+   "lower": 30,
+   "upper": 45,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 50
+  },
+  {
+   "lower": 45,
+   "upper": 60,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 60,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 100,
+ "indication": [
+  "Tip II diyabet"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [],
+ "interactions": [
+  {
+   "partner": "sülfonilüre",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "insülin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "digoksin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Dolayısıyla, hipoglisemi riskini azaltmak için sülfonilürenin veya insülinin daha düşük bir dozunun kullanımı düşünülebilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Dolayısıyla, hipoglisemi riskini azaltmak için sülfonilürenin veya insülinin daha düşük bir dozunun kullanımı düşünülebilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Digoksin için hiçbir doz ayarlaması gerekmez. Ancak digoksin toksisitesi açısından risk taşıyan hastalar sitagliptin ve digoksin eş zamanlı kullanıldığında bu yönden takip edilmelidir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ciddi böbrek bozukluğu olan (eGFR≥15 ila <30 mL/dak) veya hemodiyaliz ya da periton diyalizi gerekenleri de içeren son evre böbrek hastalığı (SEBH) (eGFR <15 mL/dak) olan hastalarda ARLİPTİN® dozu günde bir kez 25 mg’dır."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "[eGFR]≥30 ila <45 mL/dak), ARLİPTİN® dozu günde bir kez 50 mg’dır."
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "[eGFR]≥45 ila <60 mL/dak), ARLİPTİN® dozunda ayarlama yapılması gerekmez."
+  },
+  "bands[3]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif böbrek bozukluğu olan hastalarda (tahmini glomerüler filtrasyon oranı [eGFR]≥60 ila <90 mL/dak), ARLİPTİN® dozunda ayarlama yapılması gerekmez."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Hafif böbrek bozukluğu olan hastalarda (tahmini glomerüler filtrasyon oranı [eGFR]≥60 ila <90 mL/dak), ARLİPTİN® dozunda ayarlama yapılması gerekmez."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "ARLİPTİN® için önerilen doz günde bir kez 100 mg’dır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ARLİPTİN® Tip II diyabet hastalarında; Monoterapi Diyet ve egzersizin tek başına yeterli kontrolü sağlayamadığı ve metformin intoleransı olan ya da metformin kullanımının kontrendike olduğu hastalarda monoterapi olarak glisemik kontrolü geliştirmek için endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "İnsan verilerinin eksikliği nedeniyle ARLİPTİN® gebelik döneminde kullanılmamalıdır."
+  }
+ }
+}

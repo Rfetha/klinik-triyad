@@ -1,0 +1,856 @@
+{
+ "active_ingredient": "sertralin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": 10,
+   "upper": 30,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 61,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 200,
+ "indication": [
+  "depresyon ile birlikte görülen anksiyete semptomları da dahil olmak üzere depresyon",
+  "obsesif kompulsif bozukluk",
+  "obsesif kompulsif bozukluğu olan 6 yaşından büyük pediyatrik hastalar",
+  "agorafobi ile beraber seyreden panik bozukluğu dahil olmak üzere panik bozukluğu",
+  "travma sonrası stres bozukluğu (TSSB)",
+  "sosyal fobi (sosyal anksiyete bozukluğu)",
+  "premenstrüel disforik bozukluk (PMDB)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "sertralin"
+ ],
+ "interactions": [
+  {
+   "partner": "MAO inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "geri dönüşsüz MAO inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "selejilin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "geri dönüşlü, selektif MAO inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "moklobemid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "linezolid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "metilen mavisi",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "Merkezi Sinir Sistemi (MSS) depresanları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "fentanil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "diğer serotonerjik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "diğer serotonerjik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "amfetaminler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "dekstrometorfan",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "tapentadol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "meperidin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "metadon",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "pentazosin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "diğer dopamin antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "triptofan",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "fenfluramin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "5-HT agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "QTc aralığını uzatan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "antibiyotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "metamizol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "sumatriptan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "varfarin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "simetidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.10"
+  },
+  {
+   "partner": "trombosit fonksiyonunu bozduğu bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "atipik antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "fenotiyazinler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "aspirin",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "nonsteroidal antienflamatuvar ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "tiklopidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "kanama riskini artıran diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "mivaküryum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "diğer nöromusküler bloke edici ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "desipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "tipik antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "sınıf 1C antiaritmikleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "flekainid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "dar bir terapötik indekse sahip diğer CYP2D6 substratları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Proteaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "posakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "orta CYP3A4 inhibitörler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "aprepitant",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "eritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "verapamil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "diltiazem",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "CYP3A4 indükleyicileri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "Güçlü CYP2C19 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "omeprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "lansoprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "pantoprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "rabeprazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  },
+  {
+   "partner": "fluvoksamin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.11"
+  }
+ ],
+ "source": "KÜB §4.4, s.8",
+ "conflicts": [],
+ "field_sources": {
+  "measure": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Hafif ve orta şiddette böbrek bozukluğu olanlarda (kreatinin klerensi 30-60 mL/dk) ya da orta şiddette veya ciddi böbrek bozukluğu bulunanlarda (kreatinin klerensi 10-29 mL/dk) tekrarlanan doz farmakokinetik parametreleri (EAA0-24 veya Cmaks) kontrol grubuyla belirgin fark göstermez. Çalışılan grupların tümünde yarılanma ömürleri benzerdir ve plazma proteinlerine bağlanmada hiçbir farklılık yoktur. Bu çalışma göstermiştir ki sertralinin düşük renal atılımından beklendiği gibi sertralin dozu, böbrek yetmezliğinin derecesine bağlı olarak ayarlanmak zorunda değildir."
+  },
+  "bands[0]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Hafif ve orta şiddette böbrek bozukluğu olanlarda (kreatinin klerensi 30-60 mL/dk) ya da orta şiddette veya ciddi böbrek bozukluğu bulunanlarda (kreatinin klerensi 10-29 mL/dk) tekrarlanan doz farmakokinetik parametreleri (EAA0-24 veya Cmaks) kontrol grubuyla belirgin fark göstermez. Çalışılan grupların tümünde yarılanma ömürleri benzerdir ve plazma proteinlerine bağlanmada hiçbir farklılık yoktur. Bu çalışma göstermiştir ki sertralinin düşük renal atılımından beklendiği gibi sertralin dozu, böbrek yetmezliğinin derecesine bağlı olarak ayarlanmak zorunda değildir."
+  },
+  "bands[1]": {
+   "section": "4.4",
+   "page": 8,
+   "quote": "Hafif ve orta şiddette böbrek bozukluğu olanlarda (kreatinin klerensi 30-60 mL/dk) ya da orta şiddette veya ciddi böbrek bozukluğu bulunanlarda (kreatinin klerensi 10-29 mL/dk) tekrarlanan doz farmakokinetik parametreleri (EAA0-24 veya Cmaks) kontrol grubuyla belirgin fark göstermez. Çalışılan grupların tümünde yarılanma ömürleri benzerdir ve plazma proteinlerine bağlanmada hiçbir farklılık yoktur. Bu çalışma göstermiştir ki sertralinin düşük renal atılımından beklendiği gibi sertralin dozu, böbrek yetmezliğinin derecesine bağlı olarak ayarlanmak zorunda değildir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Maksimum doz 200 mg/gün olacak şekilde titrasyon yapılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "MİSOL, depresyon ile birlikte görülen anksiyete semptomları da dahil olmak üzere, depresyon tedavisinde, hastalarda mani hikayesi olsun veya olmasın, endikedir. Tatminkâr bir cevabı takiben, MİSOL tedavisine devam edilmesi, depresyonun başlangıç epizodunun nüksünün veya yeni depresyon epizodlarının oluşmasının engellenmesinde etkilidir. MİSOL, obsesif kompulsif bozukluk tedavisinde endikedir. Başlangıçtaki yanıtı takiben obsesif kompulsif bozukluğun uzun süreli tedavisinde, MİSOL’ün, 2 yıla kadar devamlı etkililiği, güvenliliği ve tolerabilitesi gösterilmiştir. MİSOL, obsesif kompulsif bozukluğu olan 6 yaşından büyük pediyatrik hastaların tedavisinde de endikedir. MİSOL, agorafobi ile beraber seyreden panik bozukluğu dahil olmak üzere, panik bozukluğu tedavisinde endikedir. MİSOL, travma sonrası stres bozukluğu (TSSB) tedavisinde endikedir. MİSOL, sosyal fobinin (sosyal anksiyete bozukluğu) tedavisinde endikedir. Tatminkâr bir cevabı takiben, MİSOL tedavisine devam edilmesi, sosyal fobinin başlangıç epizodunun nüksünün engellenmesinde etkilidir. MİSOL, premenstrüel disforik bozukluk (PMDB) tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 12,
+   "quote": "MİSOL gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "MİSOL, sertraline ya da ilacın içeriğindeki Bölüm 6.1’de listelenen yardımcı maddelere karşı aşırı duyarlılığı olduğu bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Bu nedenle, sertralin MAO inhibitörleri ile kombine olarak veya MAO inhibitörü tedavisinin kesilmesinden sonraki 14 gün içinde kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sertralin, selejilin gibi geri dönüşsüz MAO inhibitörleri ile birlikte kullanılmamalıdır."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Sertralin, selejilin gibi geri dönüşsüz MAO inhibitörleri ile birlikte kullanılmamalıdır."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Serotonin sendromu riski nedeniyle, sertralin ile birlikte moklobemid gibi geri dönüşlü, selektif MAO inhibitörlerinin kullanılmamalıdır."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Serotonin sendromu riski nedeniyle, sertralin ile birlikte moklobemid gibi geri dönüşlü, selektif MAO inhibitörlerinin kullanılmamalıdır."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Linezolid ve metilen mavisi sertralin tedavisi alan hastalara verilmemelidir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Linezolid ve metilen mavisi sertralin tedavisi alan hastalara verilmemelidir."
+  },
+  "interactions[7]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "MİSOL beraberinde pimozid kullanan hastalarda kontrendikedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Aşağıdakilerin sertralinle birlikte uygulanması önerilmemektedir Merkezi Sinir Sistemi (MSS) depresanları ve alkol"
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Bununla birlikte sertralinin alkol ile birlikte kullanımı tavsiye edilmemektedir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Opioidlerle [örneğin, genel anestezide veya kronik ağrı tedavisinde kullanılan fentanil] ve diğer serotonerjik ilaçlarla (diğer serotonerjik antidepresanlar, amfetaminler, triptanlar dahil) birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Opioidlerle [örneğin, genel anestezide veya kronik ağrı tedavisinde kullanılan fentanil] ve diğer serotonerjik ilaçlarla (diğer serotonerjik antidepresanlar, amfetaminler, triptanlar dahil) birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Opioidlerle [örneğin, genel anestezide veya kronik ağrı tedavisinde kullanılan fentanil] ve diğer serotonerjik ilaçlarla (diğer serotonerjik antidepresanlar, amfetaminler, triptanlar dahil) birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Opioidlerle [örneğin, genel anestezide veya kronik ağrı tedavisinde kullanılan fentanil] ve diğer serotonerjik ilaçlarla (diğer serotonerjik antidepresanlar, amfetaminler, triptanlar dahil) birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Opioidlerle [örneğin, genel anestezide veya kronik ağrı tedavisinde kullanılan fentanil] ve diğer serotonerjik ilaçlarla (diğer serotonerjik antidepresanlar, amfetaminler, triptanlar dahil) birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Opioidlerle [örneğin, genel anestezide veya kronik ağrı tedavisinde kullanılan fentanil] ve diğer serotonerjik ilaçlarla (diğer serotonerjik antidepresanlar, amfetaminler, triptanlar dahil) birlikte kullanımında dikkatli olunmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[17]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[18]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[19]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[20]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[21]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[22]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[23]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "SSRI’lar, serotonin (5-HT) metabolizmasını zayıflatan (metilen mavisi gibi MAO inhibitörleri dahil) ilaçlar, antipsikotikler, diğer serotonerjik ilaçlar (örn. triptanlar ve fentanil ve analogları tramadol, dekstrometorfan, tapentadol, meperidin, metadon, pentazosin, amfetaminler), diğer opiatlar ve diğer dopamin antagonistleriyle beraber kullanıldığında SS veya NMS riski artar."
+  },
+  "interactions[24]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Farmakodinamik etkileşim olasılığından dolayı, amfetaminler, triptofan, fenfluramin, 5-HT agonistleri veya bitkisel bir ilaç olan St. John’s Wort (Hypericum perforatum, sarı kantaron) gibi serotonerjik nörotransmisyonun etkilerini artıran ilaçlarla birlikte sertralin alınırken dikkatli olunmalı ve mümkünse bu kombinasyonlardan kaçınılmalıdır."
+  },
+  "interactions[25]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Farmakodinamik etkileşim olasılığından dolayı, amfetaminler, triptofan, fenfluramin, 5-HT agonistleri veya bitkisel bir ilaç olan St. John’s Wort (Hypericum perforatum, sarı kantaron) gibi serotonerjik nörotransmisyonun etkilerini artıran ilaçlarla birlikte sertralin alınırken dikkatli olunmalı ve mümkünse bu kombinasyonlardan kaçınılmalıdır."
+  },
+  "interactions[26]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Farmakodinamik etkileşim olasılığından dolayı, amfetaminler, triptofan, fenfluramin, 5-HT agonistleri veya bitkisel bir ilaç olan St. John’s Wort (Hypericum perforatum, sarı kantaron) gibi serotonerjik nörotransmisyonun etkilerini artıran ilaçlarla birlikte sertralin alınırken dikkatli olunmalı ve mümkünse bu kombinasyonlardan kaçınılmalıdır."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "QTc aralığını uzatan ilaçlar (bazı antipsikotikler ve antibiyotikler gibi) ile eş zamanlı kullanımı, QTc uzaması ve/veya ventriküler aritmilerin (TdP vb.) görülme riskini arttırabilir"
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "QTc aralığını uzatan ilaçlar (bazı antipsikotikler ve antibiyotikler gibi) ile eş zamanlı kullanımı, QTc uzaması ve/veya ventriküler aritmilerin (TdP vb.) görülme riskini arttırabilir"
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Sertralinin lityum ile birlikte kullanımında hastalar uygun şekilde izlenmelidir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bununla birlikte, bazı vaka raporları sertralin kullanan hastalarda yüksek fenitoin maruziyetine neden olduğu için sertralin tedavisine başlanmasının ardından, uygun fenitoin doz ayarlamaları ile plazma fenitoin konsantrasyonlarının izlenmesi tavsiye edilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bu nedenle, metamizol ve sertralin eş zamanlı olarak uygulandığında dikkatli olunması önerilir; klinik yanıt ve/veya ilaç seviyeleri uygun şekilde izlenmelidir."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Sertralin ve sumatriptanın beraber kullanımı klinik açıdan gerekli ise, hastanın uygun şekilde gözlenmesi önerilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Bu nedenle, sertralin tedavisi başlatıldığında veya kesildiğinde protrombin zamanı dikkatlice izlenmelidir."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 10,
+   "quote": "Simetidin ile birlikte verilmesi, sertralin klerensinde anlamlı düşüşlere sebep olmuştur."
+  },
+  "interactions[35]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "SSRI’lar, özellikle trombosit fonksiyonunu bozduğu bilinen ilaçlar (örn. antikoagülanlar, atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların (TSA) çoğu, aspirin ve nonsteroidal antienflamatuvar ilaçlar (NSAI ilaçlar)) ile birlikte kullanımda ve kanama bozukluğu hikayesi olanlarda dikkatli kullanılmalıdır"
+  },
+  "interactions[36]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "SSRI’lar, özellikle trombosit fonksiyonunu bozduğu bilinen ilaçlar (örn. antikoagülanlar, atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların (TSA) çoğu, aspirin ve nonsteroidal antienflamatuvar ilaçlar (NSAI ilaçlar)) ile birlikte kullanımda ve kanama bozukluğu hikayesi olanlarda dikkatli kullanılmalıdır"
+  },
+  "interactions[37]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "SSRI’lar, özellikle trombosit fonksiyonunu bozduğu bilinen ilaçlar (örn. antikoagülanlar, atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların (TSA) çoğu, aspirin ve nonsteroidal antienflamatuvar ilaçlar (NSAI ilaçlar)) ile birlikte kullanımda ve kanama bozukluğu hikayesi olanlarda dikkatli kullanılmalıdır"
+  },
+  "interactions[38]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "SSRI’lar, özellikle trombosit fonksiyonunu bozduğu bilinen ilaçlar (örn. antikoagülanlar, atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların (TSA) çoğu, aspirin ve nonsteroidal antienflamatuvar ilaçlar (NSAI ilaçlar)) ile birlikte kullanımda ve kanama bozukluğu hikayesi olanlarda dikkatli kullanılmalıdır"
+  },
+  "interactions[39]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "SSRI’lar, özellikle trombosit fonksiyonunu bozduğu bilinen ilaçlar (örn. antikoagülanlar, atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların (TSA) çoğu, aspirin ve nonsteroidal antienflamatuvar ilaçlar (NSAI ilaçlar)) ile birlikte kullanımda ve kanama bozukluğu hikayesi olanlarda dikkatli kullanılmalıdır"
+  },
+  "interactions[40]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "SSRI’lar, özellikle trombosit fonksiyonunu bozduğu bilinen ilaçlar (örn. antikoagülanlar, atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların (TSA) çoğu, aspirin ve nonsteroidal antienflamatuvar ilaçlar (NSAI ilaçlar)) ile birlikte kullanımda ve kanama bozukluğu hikayesi olanlarda dikkatli kullanılmalıdır"
+  },
+  "interactions[41]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "SSRI’lar, özellikle trombosit fonksiyonunu bozduğu bilinen ilaçlar (örn. antikoagülanlar, atipik antipsikotikler ve fenotiyazinler, trisiklik antidepresanların (TSA) çoğu, aspirin ve nonsteroidal antienflamatuvar ilaçlar (NSAI ilaçlar)) ile birlikte kullanımda ve kanama bozukluğu hikayesi olanlarda dikkatli kullanılmalıdır"
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trombosit fonksiyonu üzerinde etkili ilaçlarla (örn. non-steroidal antienflamatuvar ilaçlar, asetilsalisilik asit ve tiklopidin) veya kanama riskini artıran diğer ilaçlarla, sertralin dahil SSRI’ların birlikte kullanımı kanama riskini artırabilir"
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Trombosit fonksiyonu üzerinde etkili ilaçlarla (örn. non-steroidal antienflamatuvar ilaçlar, asetilsalisilik asit ve tiklopidin) veya kanama riskini artıran diğer ilaçlarla, sertralin dahil SSRI’ların birlikte kullanımı kanama riskini artırabilir"
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "SSRI’lar plazma kolinesteraz aktivitesini azaltabildiğinden, mivaküryum veya diğer nöromusküler bloke edici ilaçların nöromusküler blok etkisinde uzamaya yol açabilir."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "SSRI’lar plazma kolinesteraz aktivitesini azaltabildiğinden, mivaküryum veya diğer nöromusküler bloke edici ilaçların nöromusküler blok etkisinde uzamaya yol açabilir."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Etkileşim çalışmalarında sertralinin günde 50 mg kronik dozu ile CYP2D6 izoenzim aktivitesinin bir göstergesi olan desipraminin kararlı durum plazma düzeylerinde orta derecede bir yükselme (ortalama %23-37) görülmüştür."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinikle ilgili etkileşimler, özellikle yüksek sertralin doz seviyelerinde trisiklik antidepresanlar, tipik antipsikotikler ve sınıf 1C antiaritmikleri (propafenon, flekainid) gibi dar bir terapötik indekse sahip diğer CYP2D6 substratları ile meydana gelebilir."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinikle ilgili etkileşimler, özellikle yüksek sertralin doz seviyelerinde trisiklik antidepresanlar, tipik antipsikotikler ve sınıf 1C antiaritmikleri (propafenon, flekainid) gibi dar bir terapötik indekse sahip diğer CYP2D6 substratları ile meydana gelebilir."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinikle ilgili etkileşimler, özellikle yüksek sertralin doz seviyelerinde trisiklik antidepresanlar, tipik antipsikotikler ve sınıf 1C antiaritmikleri (propafenon, flekainid) gibi dar bir terapötik indekse sahip diğer CYP2D6 substratları ile meydana gelebilir."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinikle ilgili etkileşimler, özellikle yüksek sertralin doz seviyelerinde trisiklik antidepresanlar, tipik antipsikotikler ve sınıf 1C antiaritmikleri (propafenon, flekainid) gibi dar bir terapötik indekse sahip diğer CYP2D6 substratları ile meydana gelebilir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Klinikle ilgili etkileşimler, özellikle yüksek sertralin doz seviyelerinde trisiklik antidepresanlar, tipik antipsikotikler ve sınıf 1C antiaritmikleri (propafenon, flekainid) gibi dar bir terapötik indekse sahip diğer CYP2D6 substratları ile meydana gelebilir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Sertralin ile tedavi sırasında güçlü CYP3A4 inhibitörlerinin alınması önlenmelidir."
+  },
+  "interactions[53]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[54]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[55]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[56]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[57]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[58]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[59]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[60]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Greyfurt suyu ile etkileşim çalışmasına dayanarak, sertralin ve güçlü CYP3A4 inhibitörlerinin eşzamanlı uygulanmasının, (örn. Proteaz inhibitörleri, ketokonazol, itrakonazol, posakonazol, vorikonazol, klaritromisin, telitromisin ve nefazodon) sertralin plazma düzeylerinde büyük artışlara neden olacağı söylenebilir."
+  },
+  "interactions[61]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu ayrıca, orta CYP3A4 inhibitörler (örn. aprepitant, eritromisin, flukonazol, verapamil ve diltiazem) için de geçerli olacaktır."
+  },
+  "interactions[62]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu ayrıca, orta CYP3A4 inhibitörler (örn. aprepitant, eritromisin, flukonazol, verapamil ve diltiazem) için de geçerli olacaktır."
+  },
+  "interactions[63]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu ayrıca, orta CYP3A4 inhibitörler (örn. aprepitant, eritromisin, flukonazol, verapamil ve diltiazem) için de geçerli olacaktır."
+  },
+  "interactions[64]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu ayrıca, orta CYP3A4 inhibitörler (örn. aprepitant, eritromisin, flukonazol, verapamil ve diltiazem) için de geçerli olacaktır."
+  },
+  "interactions[65]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu ayrıca, orta CYP3A4 inhibitörler (örn. aprepitant, eritromisin, flukonazol, verapamil ve diltiazem) için de geçerli olacaktır."
+  },
+  "interactions[66]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Bu ayrıca, orta CYP3A4 inhibitörler (örn. aprepitant, eritromisin, flukonazol, verapamil ve diltiazem) için de geçerli olacaktır."
+  },
+  "interactions[67]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Fenobarbital, karbamazepin, St. John´s Wort ve rifampisin gibi CYP3A4 indükleyicilerinin sertralin plazma düzeylerinde azalmaya neden olabileceği göz ardı edilemez."
+  },
+  "interactions[68]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Fenobarbital, karbamazepin, St. John´s Wort ve rifampisin gibi CYP3A4 indükleyicilerinin sertralin plazma düzeylerinde azalmaya neden olabileceği göz ardı edilemez."
+  },
+  "interactions[69]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Fenobarbital, karbamazepin, St. John´s Wort ve rifampisin gibi CYP3A4 indükleyicilerinin sertralin plazma düzeylerinde azalmaya neden olabileceği göz ardı edilemez."
+  },
+  "interactions[70]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Fenobarbital, karbamazepin, St. John´s Wort ve rifampisin gibi CYP3A4 indükleyicilerinin sertralin plazma düzeylerinde azalmaya neden olabileceği göz ardı edilemez."
+  },
+  "interactions[71]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü CYP2C19 inhibitörleri ile etkileşim (örn. omeprazol, lansoprazol, pantoprazol, rabeprazol, fluoksetin, fluvoksamin) göz ardı edilemez."
+  },
+  "interactions[72]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü CYP2C19 inhibitörleri ile etkileşim (örn. omeprazol, lansoprazol, pantoprazol, rabeprazol, fluoksetin, fluvoksamin) göz ardı edilemez."
+  },
+  "interactions[73]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü CYP2C19 inhibitörleri ile etkileşim (örn. omeprazol, lansoprazol, pantoprazol, rabeprazol, fluoksetin, fluvoksamin) göz ardı edilemez."
+  },
+  "interactions[74]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü CYP2C19 inhibitörleri ile etkileşim (örn. omeprazol, lansoprazol, pantoprazol, rabeprazol, fluoksetin, fluvoksamin) göz ardı edilemez."
+  },
+  "interactions[75]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü CYP2C19 inhibitörleri ile etkileşim (örn. omeprazol, lansoprazol, pantoprazol, rabeprazol, fluoksetin, fluvoksamin) göz ardı edilemez."
+  },
+  "interactions[76]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü CYP2C19 inhibitörleri ile etkileşim (örn. omeprazol, lansoprazol, pantoprazol, rabeprazol, fluoksetin, fluvoksamin) göz ardı edilemez."
+  },
+  "interactions[77]": {
+   "section": "4.5",
+   "page": 11,
+   "quote": "Güçlü CYP2C19 inhibitörleri ile etkileşim (örn. omeprazol, lansoprazol, pantoprazol, rabeprazol, fluoksetin, fluvoksamin) göz ardı edilemez."
+  }
+ }
+}

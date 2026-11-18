@@ -1,0 +1,117 @@
+{
+ "active_ingredient": "levosetirizin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 10,
+   "action": "CONTRAINDICATED",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 10,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  },
+  {
+   "lower": 30,
+   "upper": 50,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 20,
+ "indication": [
+  "alerjik rinit (intermittan/persistan veya mevsimsel/perennial)",
+  "ürtiker ile ilişkili semptomlar"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": null,
+ "hypersensitivity": [
+  "piperazin türevleri"
+ ],
+ "interactions": [
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "santral sinir sistemi depresanları",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "teofilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  }
+ ],
+ "source": "KÜB §4.2, s.2",
+ "conflicts": [],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Ağır böbrek yetmezliği (kreatinin klerensi 10 ml/dak'nın altında) olan hastalarda kontrendikedir."
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Ağır < 30 Üç günde bir kez 5 mg"
+  },
+  "bands[2]": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Orta 30 - 49 İki günde bir kez 5 mg"
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Bu doz tablosunu kullanmak için, hastanın kreatinin klerensi (CLcr) ml/dak olarak hesaplanmalıdır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Kronik ürtikerli hastalarda standart dozda ikinci kuşak H1-antihistaminik tedavisine yanıt alınamaması durumunda, aynı etkin maddenin dozu hekim tarafından bireysel yarar–risk değerlendirmesi yapılarak ve hasta izlenerek bölünmüş dozlarda 20 mg’a kadar (4 katına kadar) artırılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "ALERİNİT, 6 yaşın üzerindeki hastalarda, alerjik rinit (intermittan/persistan veya mevsimsel/perennial) ve ürtiker ile ilişkili semptomların giderilmesinde endikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "ALERİNİT, herhangi bir piperazin türevi veya içeriğindeki yardımcı maddelerden herhangi birine (Bölüm 6.1’de listelenmiştir) karşı aşırı duyarlılığı olanlarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "Alkol ile birlikte alındığında dikkatli olunması önerilir (Bkz., Bölüm 4.5 Diğer tıbbi ürünler ile etkileşimler ve diğer etkileşim şekilleri)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Hassas hastalarda, alkol veya diğer santral sinir sistemi depresanlarının setirizin veya"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Teofilin (günde bir kez 400 mg) ile yapılan çok dozlu bir çalışmada setirizin klerensinde küçük bir azalma (%16) gözlenmiş; ancak setirizin ile birlikte uygulandığında teofilinin dağılımı değişmemiştir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Ritonavir (günde iki kez 600 mg) ve setirizin (günde bir kez 10 mg) ile yapılan bir çoklu doz çalışmasında, setirizine maruziyet yaklaşık %40 artmış, setirizin ile birlikte uygulandığında ritonavirin dağılımı hafifçe azalmıştır (- %11)."
+  }
+ }
+}

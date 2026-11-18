@@ -1,0 +1,98 @@
+{
+ "active_ingredient": "rabeprazol",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 120,
+ "indication": [
+  "Aktif duodenal ülser",
+  "Aktif benign mide ülseri",
+  "Semptomatik erozif ya da ülseratif gastro-özofajiyal reflü hastalığı (GÖRH)",
+  "Gastro-özofajiyal reflü hastalığının uzun dönemli tedavisi (GÖRH idame)",
+  "Orta derecede ile çok şiddetli gastro-özofajiyal reflü hastalığının semptomatik tedavisi (semptomatik GÖRH)",
+  "Zollinger-Ellison Sendromu",
+  "peptik ülser hastalarında Helicobacter pylori eradikasyonu"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "CONTRAINDICATED",
+ "hypersensitivity": [
+  "rabeprazol sodyum hidrat"
+ ],
+ "interactions": [
+  {
+   "partner": "atazanavir",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "metotreksat",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.4"
+  },
+  {
+   "partner": "Absorbsiyonları pH’ya bağımlı olan bileşikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  }
+ ],
+ "source": "KÜB §4.5, s.5",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Doz, hastaların bireysel ihtiyaçlarına göre 120 mg/gün’e kadar arttırılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "PATRİL tablet, aşağıdaki hastalıkların tedavisinde endikedir:"
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 6,
+   "quote": "PATRİL gebelik süresince kontrendikedir."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "PATRİL, rabeprazol sodyum hidrat ya da formülasyondaki yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı bilinen hastalarda kontrendikedir."
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, rabeprazolün de dahil olduğu PPI’lar atazanavir ile birlikte kullanılmamalıdır"
+  },
+  "interactions[1]": {
+   "section": "4.4",
+   "page": 4,
+   "quote": "Yüksek doz metotreksat uygulamasında, bazı hastalarda PPI’ın geçici bir süre geri çekilmesi düşünülebilir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Absorbsiyonları pH’ya bağımlı olan bileşiklerle bir etkileşme oluşabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, ketokonazol veya itrakonazol PATRİL ile birlikte alındığında, doz ayarlaması gerekip gerekmediğinin kontrolü için hastanın izlenmesi gerekli olabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Bu nedenle, ketokonazol veya itrakonazol PATRİL ile birlikte alındığında, doz ayarlaması gerekip gerekmediğinin kontrolü için hastanın izlenmesi gerekli olabilir."
+  }
+ }
+}

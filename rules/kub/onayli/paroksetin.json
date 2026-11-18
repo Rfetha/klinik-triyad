@@ -1,0 +1,596 @@
+{
+ "active_ingredient": "paroksetin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 30,
+   "action": "WARN",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 60,
+ "indication": [
+  "majör depresif bozukluk",
+  "Obsesif Kompülsif Bozukluk (OKB) semptomlarının tedavisi ve tekrarlamasının önlenmesi",
+  "Agorafobi ile birlikte veya agorafobi olmaksızın Panik Bozukluğu semptomlarının tedavisi ve tekrarlamasının önlenmesi",
+  "Sosyal Anksiyete Bozukluğu/Sosyal Fobi",
+  "Yaygın Anksiyete Bozukluğu semptomlarının tedavisi ve tekrarlamasının önlenmesi",
+  "Post Travmatik Stres Bozukluğu"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "paroksetin"
+ ],
+ "interactions": [
+  {
+   "partner": "monoaminoksidaz (MAO) inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "metilen mavisi",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "moklobemid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "linezolid",
+   "action": "WARN",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "tiyoridazin",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.3"
+  },
+  {
+   "partner": "pimozid",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.4"
+  },
+  {
+   "partner": "serotonin öncü maddeleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "L-triptofan",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "oksitriptan",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "insülin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "oral hipoglisemik ilaç",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.4, s.5"
+  },
+  {
+   "partner": "tamoksifen",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.6"
+  },
+  {
+   "partner": "serotonerjik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "SSRİ’ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "petidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "buprenorfin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "fentanil",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "QTc aralığını uzatan diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "bazı antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "ilaç metabolize eden enzim inhibitörü",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "ilaç metabolize eden enzim indükleyicisi",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "rifampisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fosamprenavir/ritonavir",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "mivakuryum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "suksametonyum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "prosiklidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "klomipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "nortriptilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "desipramin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "fenotiyazin grubu nöroleptikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "perfenazin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "risperidon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "atomoksetin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "Tip1c grubu antiaritmikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "propafenon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "flekainid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "metoprolol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.8"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "NSAİİ",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "trombosit fonksiyonlarını etkilediği ya da kanama riski artışı ile ilişkili olduğu bilinen ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "atipik antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "klozapin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "COX-2 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  },
+  {
+   "partner": "pravastatin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.9"
+  }
+ ],
+ "source": "KÜB §4.2, s.3",
+ "conflicts": [
+  "Linezolid: §4.5 s.7 MAO inhibitörleri kontrendikasyonu parantezde linezolidi kapsıyor (interactions[1] alıntısı), §4.3 s.3 'Bazı özel koşullarda linezolid ... PAXERA® ile kombine olarak verilebilir' koşullu izin veriyor (interactions[3] alıntısı): §4.3 kaçışı esas alındı, WARN (K156-4, K157-1)."
+ ],
+ "field_sources": {
+  "bands[0]": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği (30 ml/dak.’dan düşük kreatinin klirensi) olan hastalarda ya da karaciğer yetmezliği olan hastalarda paroksetin plazma konsantrasyonlarında artış meydana gelmektedir. Bu nedenle dozaj, dozaj aralığının alt sınırı ile kısıtlanmalıdır."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 3,
+   "quote": "Şiddetli böbrek yetmezliği (30 ml/dak.’dan düşük kreatinin klirensi) olan hastalarda ya da karaciğer yetmezliği olan hastalarda paroksetin plazma konsantrasyonlarında artış meydana gelmektedir. Bu nedenle dozaj, dozaj aralığının alt sınırı ile kısıtlanmalıdır."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 2,
+   "quote": "Bazı hastalar günlük dozun maksimum 60 mg olana kadar artırılmasından fayda sağlar."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "PAXERA®, majör depresif bozukluk (MDB) tedavisinde endikedir. Hastaların 1 yıla kadar paroksetin kullandığı çalışmalara ait sonuçlar, depresif semptomların relapsını ve tekrarlamasını engellemede paroksetinin etkili olduğunu göstermektedir. Anksiyete Bozuklukları: Obsesif Kompülsif Bozukluk (OKB) semptomlarının tedavisi ve tekrarlamasının önlenmesi. Agorafobi ile birlikte veya agorafobi olmaksızın Panik Bozukluğu semptomlarının tedavisi ve tekrarlamasının önlenmesi. Sosyal Anksiyete Bozukluğu/Sosyal Fobi tedavisi. Yaygın Anksiyete Bozukluğu semptomlarının tedavisi ve tekrarlamasının önlenmesi. Post Travmatik Stres Bozukluğu tedavisi."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 9,
+   "quote": "PAXERA® gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Paroksetine veya Bölüm 6.1’de listelenen ilacın bileşimindeki maddelerden herhangi birine aşırı duyarlılığı olanlarda kullanılmamalıdır."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "PAXERA®, monoaminoksidaz (MAO) inhibitörleri ile kombine olarak kontrendikedir."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Paroksetin ve MAO inhibitörlerinin (seçici olmayan geri dönüşlü MAO inhibitörü bir antibiyotik olan linezolidi ve metiltiyoniniyum klorürü (metilen mavisi) de kapsayan) eş zamanlı kullanımları serotonin sendromu riski yüzünden kontrendikedir."
+  },
+  "interactions[2]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "- Bir geri dönüşlü MAO inhibitörünün (örneğin; moklobemid, linezolid, metiltiyoninyum klorür (metilen mavisi; seçici olmayan geri dönüşlü bir MAO inhibitörü olan bir preoperatif görüntüleme ajanı) bırakılmasından en az 24 saat sonra."
+  },
+  "interactions[3]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "Bazı özel koşullarda linezolid (seçici olmayan geri dönüşlü MAO inhibitörü olan bir antibiyotik) serotonin sendromu semptomlarının yakından gözlenmesi ve kan basıncının izlenmesi için olanakların bulunması koşuluyla, PAXERA® ile kombine olarak verilebilir (bkz. Bölüm 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.3",
+   "page": 3,
+   "quote": "PAXERA® tiyoridazin ile birlikte kullanılmamalıdır; çünkü CYP450 2D6 hepatik enzimini inhibe eden diğer ilaçlarda olduğu gibi paroksetin, tiyoridazinin plazma düzeylerini yükseltebilir (bkz. Bölüm 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.3",
+   "page": 4,
+   "quote": "Paroksetin, pimozid ile kombinasyon halinde kontrendikedir (bkz. Bölüm 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Serotonerjik sendrom riskinden ötürü, paroksetin serotonin öncü maddeleri (L-triptofan, oksitriptan gibi) ile kombinasyon şeklinde kullanılmamalıdır (bkz. Bölüm 4.3 ve Bölüm 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Serotonerjik sendrom riskinden ötürü, paroksetin serotonin öncü maddeleri (L-triptofan, oksitriptan gibi) ile kombinasyon şeklinde kullanılmamalıdır (bkz. Bölüm 4.3 ve Bölüm 4.5)."
+  },
+  "interactions[8]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Serotonerjik sendrom riskinden ötürü, paroksetin serotonin öncü maddeleri (L-triptofan, oksitriptan gibi) ile kombinasyon şeklinde kullanılmamalıdır (bkz. Bölüm 4.3 ve Bölüm 4.5)."
+  },
+  "interactions[9]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Diyabet hastalarında bir SSRİ ile tedavi glisemik kontrolü değiştirebilir. İnsülin ve/veya oral hipoglisemik ilacın dozunun ayarlanması gerekebilir."
+  },
+  "interactions[10]": {
+   "section": "4.4",
+   "page": 5,
+   "quote": "Diyabet hastalarında bir SSRİ ile tedavi glisemik kontrolü değiştirebilir. İnsülin ve/veya oral hipoglisemik ilacın dozunun ayarlanması gerekebilir."
+  },
+  "interactions[11]": {
+   "section": "4.4",
+   "page": 6,
+   "quote": "CYP2D6’nın güçlü bir inhibitörü olan paroksetin, tamoksifenin en önemli aktif metabolitlerinden biri olan endoksifen konsantrasyonlarında düşüşe neden olabilir. Bu nedenle, mümkün olan tüm durumlarda tamoksifen tedavisi sırasında paroksetin kullanımından kaçınılmalıdır (bkz. Bölüm 4.5)."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Diğer SSRİ’lerde olduğu gibi, serotonerjik ilaçlarla birlikte uygulanması 5- hidroksitriptamine (5-HT) bağlı etkilerin ortaya çıkmasına yol açabilir (Serotonin sendromu: bkz. Bölüm 4.4)."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Eğer serotonerjik, serotonin ve/veya norepinefrinin geri alımını etkileyen veya analjezik ilaçlar (L-triptofan, triptanlar, tramadol, linezolid, metiltiyoniniyum klorürü (metilen mavisi), SSRİ’ler, lityum, petidin, buprenorfin ve St. John's Wort bitkisi -Hypericum perforatum preparatları gibi) paroksetin ile kombine edilirse, serotonerjik sendroma neden olabilir. Bu nedenle dikkatli olunması tavsiye edilmeli ve daha yakın bir klinik gözlem yapılmalıdır."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Eğer serotonerjik, serotonin ve/veya norepinefrinin geri alımını etkileyen veya analjezik ilaçlar (L-triptofan, triptanlar, tramadol, linezolid, metiltiyoniniyum klorürü (metilen mavisi), SSRİ’ler, lityum, petidin, buprenorfin ve St. John's Wort bitkisi -Hypericum perforatum preparatları gibi) paroksetin ile kombine edilirse, serotonerjik sendroma neden olabilir. Bu nedenle dikkatli olunması tavsiye edilmeli ve daha yakın bir klinik gözlem yapılmalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Eğer serotonerjik, serotonin ve/veya norepinefrinin geri alımını etkileyen veya analjezik ilaçlar (L-triptofan, triptanlar, tramadol, linezolid, metiltiyoniniyum klorürü (metilen mavisi), SSRİ’ler, lityum, petidin, buprenorfin ve St. John's Wort bitkisi -Hypericum perforatum preparatları gibi) paroksetin ile kombine edilirse, serotonerjik sendroma neden olabilir. Bu nedenle dikkatli olunması tavsiye edilmeli ve daha yakın bir klinik gözlem yapılmalıdır."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Eğer serotonerjik, serotonin ve/veya norepinefrinin geri alımını etkileyen veya analjezik ilaçlar (L-triptofan, triptanlar, tramadol, linezolid, metiltiyoniniyum klorürü (metilen mavisi), SSRİ’ler, lityum, petidin, buprenorfin ve St. John's Wort bitkisi -Hypericum perforatum preparatları gibi) paroksetin ile kombine edilirse, serotonerjik sendroma neden olabilir. Bu nedenle dikkatli olunması tavsiye edilmeli ve daha yakın bir klinik gözlem yapılmalıdır."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Eğer serotonerjik, serotonin ve/veya norepinefrinin geri alımını etkileyen veya analjezik ilaçlar (L-triptofan, triptanlar, tramadol, linezolid, metiltiyoniniyum klorürü (metilen mavisi), SSRİ’ler, lityum, petidin, buprenorfin ve St. John's Wort bitkisi -Hypericum perforatum preparatları gibi) paroksetin ile kombine edilirse, serotonerjik sendroma neden olabilir. Bu nedenle dikkatli olunması tavsiye edilmeli ve daha yakın bir klinik gözlem yapılmalıdır."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Eğer serotonerjik, serotonin ve/veya norepinefrinin geri alımını etkileyen veya analjezik ilaçlar (L-triptofan, triptanlar, tramadol, linezolid, metiltiyoniniyum klorürü (metilen mavisi), SSRİ’ler, lityum, petidin, buprenorfin ve St. John's Wort bitkisi -Hypericum perforatum preparatları gibi) paroksetin ile kombine edilirse, serotonerjik sendroma neden olabilir. Bu nedenle dikkatli olunması tavsiye edilmeli ve daha yakın bir klinik gözlem yapılmalıdır."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Genel anestezi veya kronik ağrı tedavisinde kullanılan fentanil için de dikkatli olunması önerilmektedir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "QTc aralığını uzatan diğer ilaçlarla (örneğin bazı antipsikotikler) birlikte kullanıldığında QTc uzaması ve/veya ventriküler aritmiler (örn. Torsades de pointes) riski artabilir (bkz. Bölüm"
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "QTc aralığını uzatan diğer ilaçlarla (örneğin bazı antipsikotikler) birlikte kullanıldığında QTc uzaması ve/veya ventriküler aritmiler (örn. Torsades de pointes) riski artabilir (bkz. Bölüm"
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "PAXERA® bilinen bir ilaç metabolize eden enzim inhibitörü ile beraber verilecekse, doz aralığının alt sınırındaki dozlarda verilmesine dikkat edilmelidir."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bilinen bir ilaç metabolize eden enzim indükleyicisi (örneğin; karbamazepin, rifampisin, fenobarbital, fenitoin) veya fosamprenavir/ritonavir ile beraber verilirken PAXERA® için herhangi bir başlangıç dozu ayarlamasına gerek yoktur. Sonradan yapılacak herhangi bir doz ayarlaması (ya enzim indükleyiciye başlanmasından sonra ya da bırakılmasının ardından) klinik etki (tolerabilite ve etkililik) ile yönlendirilmelidir."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bilinen bir ilaç metabolize eden enzim indükleyicisi (örneğin; karbamazepin, rifampisin, fenobarbital, fenitoin) veya fosamprenavir/ritonavir ile beraber verilirken PAXERA® için herhangi bir başlangıç dozu ayarlamasına gerek yoktur. Sonradan yapılacak herhangi bir doz ayarlaması (ya enzim indükleyiciye başlanmasından sonra ya da bırakılmasının ardından) klinik etki (tolerabilite ve etkililik) ile yönlendirilmelidir."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bilinen bir ilaç metabolize eden enzim indükleyicisi (örneğin; karbamazepin, rifampisin, fenobarbital, fenitoin) veya fosamprenavir/ritonavir ile beraber verilirken PAXERA® için herhangi bir başlangıç dozu ayarlamasına gerek yoktur. Sonradan yapılacak herhangi bir doz ayarlaması (ya enzim indükleyiciye başlanmasından sonra ya da bırakılmasının ardından) klinik etki (tolerabilite ve etkililik) ile yönlendirilmelidir."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bilinen bir ilaç metabolize eden enzim indükleyicisi (örneğin; karbamazepin, rifampisin, fenobarbital, fenitoin) veya fosamprenavir/ritonavir ile beraber verilirken PAXERA® için herhangi bir başlangıç dozu ayarlamasına gerek yoktur. Sonradan yapılacak herhangi bir doz ayarlaması (ya enzim indükleyiciye başlanmasından sonra ya da bırakılmasının ardından) klinik etki (tolerabilite ve etkililik) ile yönlendirilmelidir."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bilinen bir ilaç metabolize eden enzim indükleyicisi (örneğin; karbamazepin, rifampisin, fenobarbital, fenitoin) veya fosamprenavir/ritonavir ile beraber verilirken PAXERA® için herhangi bir başlangıç dozu ayarlamasına gerek yoktur. Sonradan yapılacak herhangi bir doz ayarlaması (ya enzim indükleyiciye başlanmasından sonra ya da bırakılmasının ardından) klinik etki (tolerabilite ve etkililik) ile yönlendirilmelidir."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Bilinen bir ilaç metabolize eden enzim indükleyicisi (örneğin; karbamazepin, rifampisin, fenobarbital, fenitoin) veya fosamprenavir/ritonavir ile beraber verilirken PAXERA® için herhangi bir başlangıç dozu ayarlamasına gerek yoktur. Sonradan yapılacak herhangi bir doz ayarlaması (ya enzim indükleyiciye başlanmasından sonra ya da bırakılmasının ardından) klinik etki (tolerabilite ve etkililik) ile yönlendirilmelidir."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "SSRİ’ler, plazma kolinesteraz aktivitesini azaltıp, mivakuryum ve suksametonyumun nöromüsküler bloke edici etkisinin uzamasına yol açabilir."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "SSRİ’ler, plazma kolinesteraz aktivitesini azaltıp, mivakuryum ve suksametonyumun nöromüsküler bloke edici etkisinin uzamasına yol açabilir."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Paroksetinin günlük uygulaması prosiklidin plazma düzeylerini anlamlı ölçüde artırır. Eğer antikolinerjik etkiler görülürse prosiklidin dozu azaltılmalıdır."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "CYP2D6 inhibisyonu, birlikte uygulanan ve bu enzim ile metabolize olan ilaçların plazma konsantrasyonlarının artmasına yol açabilir. Bunlar; bazı trisiklik antidepresanlar (örneğin; klomipramin, nortriptilin ve desipramin), fenotiyazin grubu nöroleptikler (örneğin; perfenazin ve tiyoridazin) (bkz. Bölüm 4.3 ve Bölüm 4.5'teki \"QT Aralığını Uzatan İlaçlar\" paragrafı), risperidon, atomoksetin, bazı Tip1c grubu antiaritmikler (örneğin; propafenon ve flekainid) ve metoprololü içerir ."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Paroksetinin, kalp yetmezliğinde metoprolol ile kombinasyon halinde verilmesi, metoprololün bu endikasyondaki dar terapötik indeksi sebebiyle önerilmez."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 8,
+   "quote": "Diğer psikotropik ilaçlarda olduğu gibi, hastalar paroksetin alırken alkolden uzak durmaları konusunda uyarılmalıdır."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Paroksetin ve oral antikoagülanlar arasında farmakodinamik bir etkileşim ortaya çıkabilir. Paroksetin ve oral antikoagulanların eş zamanlı kullanımı antikoagulan aktivite ve hemorajik risk artışına yol açabilir. Bu nedenle, paroksetin oral antikoagulanlarla tedavi edilen hastalarda dikkatli kullanılmalıdır (bkz. Bölüm 4.4)."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Paroksetin ve NSAİİ/asetilsalisilik asit arasında farmakodinamik bir etkileşim ortaya çıkabilir. Paroksetin ve NSAİİ/asetilsalisilik asit eş zamanlı kullanımı hemorajik risk artışına yol açabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Paroksetin ve NSAİİ/asetilsalisilik asit arasında farmakodinamik bir etkileşim ortaya çıkabilir. Paroksetin ve NSAİİ/asetilsalisilik asit eş zamanlı kullanımı hemorajik risk artışına yol açabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "SSRİ kullanırken eş zamanlı olarak oral antikoagulan (trombosit fonksiyonlarını etkilediği ya da kanama riski artışı ile ilişkili olduğu bilinen ilaçlar (örneğin; klozapin gibi atipik antipsikotikler, fenotiazin, çoğu trisiklik antidepresanlar (TSA), asetilsalisilik asit, NSAİİ, COX-2 inhibitörleri) kullanan ya da kanama bozukluğu öyküsü veya kanamaya neden olabilecek durumları olan hastalarda dikkatli olunması önerilmektedir."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "SSRİ kullanırken eş zamanlı olarak oral antikoagulan (trombosit fonksiyonlarını etkilediği ya da kanama riski artışı ile ilişkili olduğu bilinen ilaçlar (örneğin; klozapin gibi atipik antipsikotikler, fenotiazin, çoğu trisiklik antidepresanlar (TSA), asetilsalisilik asit, NSAİİ, COX-2 inhibitörleri) kullanan ya da kanama bozukluğu öyküsü veya kanamaya neden olabilecek durumları olan hastalarda dikkatli olunması önerilmektedir."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "SSRİ kullanırken eş zamanlı olarak oral antikoagulan (trombosit fonksiyonlarını etkilediği ya da kanama riski artışı ile ilişkili olduğu bilinen ilaçlar (örneğin; klozapin gibi atipik antipsikotikler, fenotiazin, çoğu trisiklik antidepresanlar (TSA), asetilsalisilik asit, NSAİİ, COX-2 inhibitörleri) kullanan ya da kanama bozukluğu öyküsü veya kanamaya neden olabilecek durumları olan hastalarda dikkatli olunması önerilmektedir."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "SSRİ kullanırken eş zamanlı olarak oral antikoagulan (trombosit fonksiyonlarını etkilediği ya da kanama riski artışı ile ilişkili olduğu bilinen ilaçlar (örneğin; klozapin gibi atipik antipsikotikler, fenotiazin, çoğu trisiklik antidepresanlar (TSA), asetilsalisilik asit, NSAİİ, COX-2 inhibitörleri) kullanan ya da kanama bozukluğu öyküsü veya kanamaya neden olabilecek durumları olan hastalarda dikkatli olunması önerilmektedir."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 9,
+   "quote": "Çalışmalarda paroksetin ile pravastatin arasında bir etkileşim görülmüş olup bu bulgu, paroksetin ve pravastatinin bir arada uygulanmasının kan glukoz düzeylerinde artışa yol açabileceğini düşündürmektedir."
+  }
+ }
+}

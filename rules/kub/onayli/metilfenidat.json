@@ -1,0 +1,262 @@
+{
+ "active_ingredient": "metilfenidat",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 72,
+ "indication": [
+  "Dikkat Eksikliği-Hiperaktivite Bozukluğu (DEHB)"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "metilfenidat"
+ ],
+ "interactions": [
+  {
+   "partner": "non-selektif geri dönüşsüz monoamin oksidaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "terapötik aralığı dar olan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "kumarin türevi antikoagülanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "antikonvülzanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "fenobarbital",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "primidon",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "antidepresanlar",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "trisiklikler",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "selektif serotonin geri alım inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "Antihipertansif ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "kan basıncını artırabilen başka ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.15"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "Serotonerjik tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "halojenli anestezikler",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "Santral etkili alfa-2 agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "klonidin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "dopaminerjik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "dopamin agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "DOPA",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  },
+  {
+   "partner": "dopamin antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.16"
+  }
+ ],
+ "source": "KÜB §4.5, s.15",
+ "conflicts": [],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 4,
+   "quote": "Çocuklarda (6-12 yaş) ve adolesanlarda (13-17 yaş) kullanılabilecek maksimum günlük doz 54 mg ve yetişkinlerde (18- 65 yaş) 72 mg’dır. Bu dozların üstüne çıkılmamalıdır."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "CONCERTA Dikkat Eksikliği-Hiperaktivite Bozukluğu’nun (DEHB) tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 17,
+   "quote": "CONCERTA gerekli olmadıkça gebelik döneminde kullanılmamalıdır"
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 6,
+   "quote": "Metilfenidata ya da ürünün Bölüm 6.1’de listelenen diğer bileşenlerinden herhangi birine karşı aşırı duyarlılığı olduğu bilinen hastalarda;"
+  },
+  "interactions[0]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Metilfenidat, olası bir hipertansif kriz nedeniyle, non-selektif geri dönüşsüz monoamin oksidaz inhibitörleriyle (MAOİ) tedavi gören veya önceki 2 hafta boyunca tedavi görmüş hastalarda kullanılmamalıdır (bkz. Bölüm 4.3)."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Bu nedenle metilfenidatı diğer ilaçlarla (özellikle terapötik aralığı dar olan ilaçlar) birlikte kullanırken dikkatli olunması önerilmektedir."
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Ancak, metilfenidatın, kumarin türevi antikoagülanlar ile, antikonvülzanların (örneğin fenobarbital, fenitoin, primidon) ve bazı antidepresanların (trisiklikler ve selektif serotonin geri alım inhibitörleri) metabolizmasını inhibe edebileceğine dair raporlar vardır. Bu ilaçlar ile birlikte metilfenidat uygulanmasına başlarken ya da birlikte uygulanan metilfenidat kesilirken, adı geçen ilaçlar için doz ayarlaması yapmak ve plazmadaki ilaç konsantrasyonlarını (ya da kumarin alınması durumunda pıhtılaşma zamanlarını) izlemek gerekli olabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Antihipertansif ilaçlar Metilfenidat hipertansiyon tedavisi için kullanılan ilaçların etkinliğini azaltabilir."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 15,
+   "quote": "Metilfenidatın kan basıncını artırabilen başka ilaçlarla eş zamanlı kullanımında dikkatli olunmalıdır"
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Bu nedenle hastaların tedavi sırasında alkolden uzak durmaları önerilmektedir."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Serotonerjik tıbbi ürünler ile metilfenidat birlikte uygulandıktan sonra serotonin sendromu vakaları bildirilmiştir."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Ameliyat sırasında halojenli anesteziklerle birlikte kullanımı ile ani kan basıncı ve kalp hızı yükselmesi riski vardır. Ameliyat planlanıyorsa, ameliyat günü metilfenidat kullanılmamalıdır."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Santral etkili alfa-2 agonistleri ile birlikte kullanım (ör. klonidin) Metilfenidat ve klonidinin birlikte kullanımında ani ölüm dahil ciddi advers olaylar bildirilmiştir."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Santral etkili alfa-2 agonistleri ile birlikte kullanım (ör. klonidin) Metilfenidat ve klonidinin birlikte kullanımında ani ölüm dahil ciddi advers olaylar bildirilmiştir."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Metilfenidatın antipsikotikleri de içeren dopaminerjik ilaçlar ile birlikte kullanımı sırasında dikkatli olunması önerilmektedir."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Metilfenidatın antipsikotikleri de içeren dopaminerjik ilaçlar ile birlikte kullanımı sırasında dikkatli olunması önerilmektedir."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Metilfenidat esas olarak ekstraselüler dopamin düzeylerini arttırdığı için doğrudan veya dolaylı dopamin agonistleri (DOPA ve trisiklik antidepresanlar dahil) veya dopamin antagonistleri (antipsikotikler dahil) ile eş zamanlı uygulandığında farmakodinamik etkileşime girebilir."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Metilfenidat esas olarak ekstraselüler dopamin düzeylerini arttırdığı için doğrudan veya dolaylı dopamin agonistleri (DOPA ve trisiklik antidepresanlar dahil) veya dopamin antagonistleri (antipsikotikler dahil) ile eş zamanlı uygulandığında farmakodinamik etkileşime girebilir."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 16,
+   "quote": "Metilfenidat esas olarak ekstraselüler dopamin düzeylerini arttırdığı için doğrudan veya dolaylı dopamin agonistleri (DOPA ve trisiklik antidepresanlar dahil) veya dopamin antagonistleri (antipsikotikler dahil) ile eş zamanlı uygulandığında farmakodinamik etkileşime girebilir."
+  }
+ }
+}

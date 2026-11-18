@@ -1,0 +1,180 @@
+{
+ "active_ingredient": "solifenasin",
+ "kub_date": null,
+ "measure": "CrCl",
+ "bands": [
+  {
+   "lower": null,
+   "upper": 31,
+   "action": "DOSE_LIMIT",
+   "max_mg_per_day": 5
+  },
+  {
+   "lower": 31,
+   "upper": 90,
+   "action": "NO_ISSUE",
+   "max_mg_per_day": null
+  }
+ ],
+ "normal_max_mg_per_day": 10,
+ "indication": [
+  "Aşırı aktif mesane sendromu olan hastalarda görülebilen artmış sıklıkta idrara çıkma ve şiddetli idrar yapma hissi ve/veya sıkışma tipi inkontinans"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "solifenasin"
+ ],
+ "interactions": [
+  {
+   "partner": "Uzun QT sendromu /Torsades de Pointes'e neden olabilen ilaçlar",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.4, s.2"
+  },
+  {
+   "partner": "güçlü CYP3A4 inhibitörleri",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ketokonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "ritonavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "nelfinavir",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "Antikolinerjik özellikleri olan diğer tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "Kolinerjik reseptör agonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.3"
+  },
+  {
+   "partner": "gastro-intestinal sistem motilitesini uyaran tıbbi ürünler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "metoklopramid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  },
+  {
+   "partner": "sisaprid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.4"
+  }
+ ],
+ "source": "KÜB §4.2, s.1",
+ "conflicts": [],
+ "field_sources": {
+  "interactions[0]": {
+   "section": "4.4",
+   "page": 2,
+   "quote": "Uzun QT sendromu /Torsades de Pointes'e neden olabilen ilaçlar ile birlikte kullanıldığında uzun QT sendromu veya Torsades de Pointes oluşma riskini artırabilir. Bu nedenle bu tür ilaçlarla birlikte kullanılmamalıdır."
+  },
+  "interactions[1]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bu nedenle, ketokonazol ya da diğer güçlü CYP3A4 inhibitörlerinin (örneğin; ritonavir, nelfinavir, itrakonazol) terapötik dozları ile eşzamanlı olarak kullanıldığında, maksimum SOLİRON dozu 5 mg olarak sınırlandırılmalıdır"
+  },
+  "interactions[2]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bu nedenle, ketokonazol ya da diğer güçlü CYP3A4 inhibitörlerinin (örneğin; ritonavir, nelfinavir, itrakonazol) terapötik dozları ile eşzamanlı olarak kullanıldığında, maksimum SOLİRON dozu 5 mg olarak sınırlandırılmalıdır"
+  },
+  "interactions[3]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bu nedenle, ketokonazol ya da diğer güçlü CYP3A4 inhibitörlerinin (örneğin; ritonavir, nelfinavir, itrakonazol) terapötik dozları ile eşzamanlı olarak kullanıldığında, maksimum SOLİRON dozu 5 mg olarak sınırlandırılmalıdır"
+  },
+  "interactions[4]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bu nedenle, ketokonazol ya da diğer güçlü CYP3A4 inhibitörlerinin (örneğin; ritonavir, nelfinavir, itrakonazol) terapötik dozları ile eşzamanlı olarak kullanıldığında, maksimum SOLİRON dozu 5 mg olarak sınırlandırılmalıdır"
+  },
+  "interactions[5]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Bu nedenle, ketokonazol ya da diğer güçlü CYP3A4 inhibitörlerinin (örneğin; ritonavir, nelfinavir, itrakonazol) terapötik dozları ile eşzamanlı olarak kullanıldığında, maksimum SOLİRON dozu 5 mg olarak sınırlandırılmalıdır"
+  },
+  "interactions[6]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Antikolinerjik özellikleri olan diğer tıbbi ürünlerle birlikte uygulanması, daha belirgin terapötik etkilere ve istenmeyen etkilere yol açabilir. SOLİRON tedavisinin tamamlanmasının ardından, bir başka antikolinerjik tedaviye başlamadan önce, yaklaşık bir haftalık bir ara verilmesi sağlanmalıdır."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 3,
+   "quote": "Kolinerjik reseptör agonistlerinin birlikte uygulanması, solifenasinin terapötik etkisini azaltabilir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Solifenasin, metoklopramid ve sisaprid gibi gastro-intestinal sistem motilitesini uyaran tıbbi ürünlerin etkisini azaltabilir."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Solifenasin, metoklopramid ve sisaprid gibi gastro-intestinal sistem motilitesini uyaran tıbbi ürünlerin etkisini azaltabilir."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 4,
+   "quote": "Solifenasin, metoklopramid ve sisaprid gibi gastro-intestinal sistem motilitesini uyaran tıbbi ürünlerin etkisini azaltabilir."
+  },
+  "bands[0]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Ciddi böbrek yetmezliği olan hastalar (kreatinin klerensi ≤ 30 mL/dakika) dikkatle tedavi edilmeli ve bu hastalara günde bir kez 5mg'dan daha yüksek dozlar uygulanmamalıdır"
+  },
+  "bands[1]": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Hafif-orta dereceli böbrek yetmezliği (kreatinin klerensi > 30 mL/dakika) olan hastalar için herhangi bir doz ayarlaması gerekli değildir."
+  },
+  "measure": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Hafif-orta dereceli böbrek yetmezliği (kreatinin klerensi > 30 mL/dakika) olan hastalar için herhangi bir doz ayarlaması gerekli değildir."
+  },
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Önerilen solifenasin süksinat dozu günde bir kez 5 mg' dır. Gerekli görüldüğünde solifenasin süksinat dozu günde bir kez 10 mg'a arttırılabilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "Aşırı aktif mesane sendromu olan hastalarda görülebilen artmış sıklıkta idrara çıkma ve şiddetli idrar yapma hissi ve/veya sıkışma tipi inkontinansın semptomatik tedavisinde endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 5,
+   "quote": "SOLİRON, gebe kadınlara reçete edildiğinde dikkatli davranılmalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Etkin maddeye ya da yardımcı maddelerden herhangi birine karşı aşırı duyarlılığı olan hastalar"
+  }
+ }
+}
