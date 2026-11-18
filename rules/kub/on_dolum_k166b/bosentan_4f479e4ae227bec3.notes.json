@@ -12,7 +12,7 @@
   {
     "field": "lab[0]",
     "rule_no": 0,
-    "note": "§4.4 s.4 ALT/AST tablosu (metinde satırlar kaymış: önce üç satırın tavsiye metni, sonra '> 8 x ULN', '>3 ve ≤ 5 x ULN', '> 5 ve ≤ 8 x ULN' etiketleri; alıntı tablonun tamamı). >3-≤5: 'azaltılmış dozda devam edilmesi veya ... durdurulmasına bireysel bazda karar verilmelidir' sayısız doz → WARN [3,5); >5-≤8: 'tedavi durdurulmalı' (değerler dönerse yeniden başlanması değerlendirilir) → CONTRAINDICATED [5,8) (D5); >8: 'Tedavi durdurulmalıdır ve yeniden ... başlanması düşünülmemelidir' → CONTRAINDICATED [8,null). Aralıklar örtüşmez (K141-11), ÜSN katı lower=a (K141-9). §4.3 s.3 'Normalin üst limitinden 3 kat daha fazla olan karaciğer aminotransferaz başlangıç değerleri' kontrendike: başlangıç eşiği (K142-15) olarak lab'e alınmadı; [3,5) WARN mı CONTRAINDICATED mı, bkz. okuyucu-6.md UÇ."
+    "note": "§4.4 s.4 ALT/AST tablosu (metinde satırlar kaymış: önce üç satırın tavsiye metni, sonra '> 8 x ULN', '>3 ve ≤ 5 x ULN', '> 5 ve ≤ 8 x ULN' etiketleri; alıntı tablonun tamamı). >3-≤5: 'azaltılmış dozda devam edilmesi veya ... durdurulmasına bireysel bazda karar verilmelidir' sayısız doz → WARN [3,5); >5-≤8: 'tedavi durdurulmalı' (değerler dönerse yeniden başlanması değerlendirilir) → CONTRAINDICATED [5,8) (D5); >8: 'Tedavi durdurulmalıdır ve yeniden ... başlanması düşünülmemelidir' → CONTRAINDICATED [8,null). Aralıklar örtüşmez (K141-11), ÜSN katı lower=a (K141-9). §4.3 s.3 'Normalin üst limitinden 3 kat daha fazla olan karaciğer aminotransferaz başlangıç değerleri' kontrendike: yasak 'başlangıç değerleri' ile zamanla nitelenmiş (yalnız tedavi öncesi), K156-4/K157-1 gereği WARN gücünde; tablonun [3,5) WARN'ıyla aynı eylem, [3,5) WARN kaldı (karar C.md, K166b)."
   },
   {
     "field": "lab",

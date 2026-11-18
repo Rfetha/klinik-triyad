@@ -1,13 +1,8 @@
 [
   {
-    "field": "bands[0]",
-    "rule_no": 10,
-    "note": "§4.4 s.3 'özellikle kalp yetmezliği olan ve kreatinin klirensi 30-50 mL/dak olan hastalar yakından takip edilmelidir': 'yakından takip' → WARN (K164 rivastigmin emsali), 'özellikle' daraltıcı (K157-1). 'kalp yetmezliği olan VE CrCl 30-50' birleşik koşul mu iki ayrı grup mu belirsiz; hiperkalemi izlem önerisi, doz kademesi değil. 30-50 → [30,51). UÇ (okuyucu-3.md)."
-  },
-  {
     "field": "bands",
     "rule_no": 1,
-    "note": "§4.2 s.2 'Böbrek fonksiyon bozukluğu olan hastalarda ve hemodiyaliz hastalarında başlangıç dozunda ayarlama gerekmez' derecesiz; NO_ISSUE bandı yazılmadı (§5 kapsam dışı). §4.3 'aliskiren ... böbrek yetmezliği (GFR<60 mL/dak/1,73 m2)' etkileşim koşulu, bant değil (valsartan emsali)."
+    "note": "Karar (B): bant yok. §4.4 s.3 'özellikle kalp yetmezliği olan ve kreatinin klirensi 30-50 mL/dak olan hastalar yakından takip edilmelidir' eşiği kalp yetmezliği hasta koşuluna bağlı birleşik grup ve hiperkalemi izlem cümlesi (K156-2); bant olmaz. §4.2 s.2 'Böbrek fonksiyon bozukluğu olan hastalarda ve hemodiyaliz hastalarında başlangıç dozunda ayarlama gerekmez' derecesiz (§5 kapsam dışı). §4.3 aliskiren GFR<60 etkileşim koşulu, bant değil."
   },
   {
     "field": "normal_max_mg_per_day",

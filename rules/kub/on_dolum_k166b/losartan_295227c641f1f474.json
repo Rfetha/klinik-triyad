@@ -1,15 +1,8 @@
 {
   "active_ingredient": "losartan",
   "kub_date": null,
-  "measure": "CrCl",
-  "bands": [
-    {
-      "lower": 30,
-      "upper": 51,
-      "action": "WARN",
-      "max_mg_per_day": null
-    }
-  ],
+  "measure": null,
+  "bands": [],
   "normal_max_mg_per_day": 100,
   "indication": [
     "hipertansiyon",
@@ -162,16 +155,6 @@
   "source": "KÜB §4.5, s.6",
   "conflicts": [],
   "field_sources": {
-    "bands[0]": {
-      "section": "4.4",
-      "page": 3,
-      "quote": "Buna bağlı olarak plazma potasyum konsantrasyonları ve kreatinin klirens değerleri yakından izlenmelidir; özellikle kalp yetmezliği olan ve kreatinin klirensi 30-50 mL/dak olan hastalar yakından takip edilmelidir."
-    },
-    "measure": {
-      "section": "4.4",
-      "page": 3,
-      "quote": "Buna bağlı olarak plazma potasyum konsantrasyonları ve kreatinin klirens değerleri yakından izlenmelidir; özellikle kalp yetmezliği olan ve kreatinin klirensi 30-50 mL/dak olan hastalar yakından takip edilmelidir."
-    },
     "normal_max_mg_per_day": {
       "section": "4.2",
       "page": 1,

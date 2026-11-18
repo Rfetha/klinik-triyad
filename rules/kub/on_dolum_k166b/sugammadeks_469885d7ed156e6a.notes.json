@@ -7,7 +7,7 @@
   {
     "field": "bands",
     "rule_no": 0,
-    "note": "§4.2 s.3 'Hafif ve orta şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi ≥ 30 ile < 80 mL/dk arasında) böbrek yetmezliği olmayan yetişkinler ile aynı doz tavsiyeleri izlenebilir' açık 'doz ayarı gerekmez' kalıbı değil (K155-3); [30,80) NO_ISSUE yazılmadı (UÇ, okuyucu-2.md). §4.4 s.6 hafif/orta böbrek yetmezliğinde roküronyum/veküronyum yeniden kullanımı için 24 saat bekleme önerisi sugammadeks dozu değil."
+    "note": "§4.2 s.3 'Hafif ve orta şiddetli böbrek yetmezliği olan hastalarda (kreatinin klerensi ≥ 30 ile < 80 mL/dk arasında) böbrek yetmezliği olmayan yetişkinler ile aynı doz tavsiyeleri izlenebilir' 'olağan doz' türü ifade, açık 'doz ayarı gerekmez' değil -> [30,80) NO_ISSUE yazılmadı (K155-3). Karar ajanı, K166b A."
   },
   {
     "field": "normal_max_mg_per_day",
@@ -32,16 +32,21 @@
   {
     "field": "interactions[6]",
     "rule_no": 0,
-    "note": "Antikoagülanlar: §4.4 s.5 ve §4.5 s.11 'İn vitro deneylerde K vitamini antagonistleri, fraksiyonlanmamış heparin, molekül ağırlığı düşük heparinoidler, rivaroksaban ve dabigatran ile farmakodinamik bir etkileşim (aPTT ve PT uzaması) kaydedilmiştir' fiilsiz in vitro → bu adlar yazılmadı (K164); 'Rutin postoperatif profilaktik antikoagülasyon alan hastalarda ... klinik yönden önemli değildir' (K142-14). 'terapötik antikoagülasyon alan hastalarda ... dikkatli olunmalıdır' tek eylemli cümle → WARN, partner belgenin ifadesi 'terapötik antikoagülasyon' (UÇ, okuyucu-2.md). 'Kumarin türevleri alan ve INR değeri 3,5’den yüksek olanlar', 'Antikoagülan kullanan ve 16 mg/kg sugammadeks dozunu alan hastalar' artmış kanama riski hasta listesi (K156-2)."
+    "note": "Antikoagülanlar: §4.4 s.5 ve §4.5 s.11 'İn vitro deneylerde K vitamini antagonistleri, fraksiyonlanmamış heparin, molekül ağırlığı düşük heparinoidler, rivaroksaban ve dabigatran ile farmakodinamik bir etkileşim ...' fiilsiz in vitro cümle, örnek bağlacı ('ör./gibi') yok -> adlar ayrı partner yazılmadı (K164, K140-3). 'Rutin postoperatif profilaktik antikoagülasyon ... klinik yönden önemli değildir' (K142-14). Eylemli cümle 'terapötik antikoagülasyon alan hastalarda ... dikkatli olunmalıdır' doz (terapötik) ile nitelenmiş -> WARN (K156-4); hasta grubu listesi değil (K156-2 yalnız ardından gelen 'Aşağıdaki hastalarda' listesine uygulanır). Partner belgenin ifadesi (K142-16); etkenlere eşleme K138 sınıf tablosunun işi (in vitro adlar eşleme için bu notta). Karar ajanı, K166b A."
   },
   {
     "field": "interactions",
     "rule_no": 11,
-    "note": "Yazılmadı: §4.4 s.8 'Süksinilkolin ya da benzilizokuinolinyum bileşikleri gibi steroidal olmayan nöromüsküler bloker ajanların neden olduğu bloğun geriye döndürülmesi için sugammadeks kullanılmamalıdır' ve panküronyum: gerekçe etkililik, eşzamanlı kullanım tehlikesi değil (P18 kural 11). §4.4 s.6-7 sugammadeks sonrası roküronyum/veküronyum yeniden uygulama bekleme süreleri (5 dk-24 saat) endikasyon ilaçlarının dozlama protokolü; partner yazılmadı (UÇ, okuyucu-2.md). Anestezik/opioid ek dozu, atropin tedavisi, progesteron laboratuvar testi etkileşimi kapsam dışı. §4.5 'Toremifen ve fusidik asit için yer değiştirme etkileşimleri dışlanamaz' giriş cümlesi; ayrıntı satırları yazıldı."
+    "note": "Yazılmadı: §4.4 s.8 'Süksinilkolin ya da benzilizokuinolinyum bileşikleri gibi steroidal olmayan nöromüsküler bloker ajanların neden olduğu bloğun geriye döndürülmesi için sugammadeks kullanılmamalıdır' ve panküronyum: eşzamanlı kullanım hükmü değil, endikasyon kapsamı (hangi bloğun geri döndürüleceği) ve gerekçe etkililik (P18 kural 11; K140-4 çift değil). Anestezik/opioid ek dozu, atropin tedavisi, progesteron laboratuvar testi etkileşimi kapsam dışı. §4.5 'Toremifen ve fusidik asit için yer değiştirme etkileşimleri dışlanamaz' giriş cümlesi; ayrıntı satırları yazıldı."
   },
   {
     "field": "kub_date",
     "rule_no": 0,
     "note": "'KÜB’ÜN YENİLENME TARİHİ' boş; ilk ruhsat 03.09.2026 kullanılmadı → null."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Roküronyum/veküronyum: §4.4 s.6-7 sugammadeks sonrası yeniden uygulama için bekleme süresi (Tablo 1: 5 dk-24 saat; acil geri döndürmede 24 saat 'tavsiye edilir'). §4.4 ilaç-ilaç çifti (K140-4), zaman aralığı önerisi -> WARN (K156-4; K162 A no 13 deferasiroks galyum-67 emsali). Endikasyon eşi olması satırı düşürmez (sitagliptin sülfonilüre emsali). s.6 'Daha kısa bir bekleme süresi gerekli olursa ... roküronyum dozu 1,2 mg/kg olmalıdır' seçime bağlı koşullu doz cümlesi, mg/kg; K156-3 gereği DOSE_LIMIT vermez. veküronyum (interactions[8]) aynı. Karar ajanı, K166b A."
   }
 ]

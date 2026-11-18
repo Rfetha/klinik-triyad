@@ -3,7 +3,7 @@
   "kub_date": null,
   "measure": null,
   "bands": [],
-  "normal_max_mg_per_day": null,
+  "normal_max_mg_per_day": 700,
   "indication": [
     "parsiyel nöbetler",
     "tonik-klonik nöbetleri ve Lennox-Gastaut Sendromu ile ilişkili nöbetleri de içeren generalize nöbetler",
@@ -121,11 +121,6 @@
       "partner": "vareniklin",
       "action": "WARN",
       "source": "KÜB §4.5, s.20"
-    },
-    {
-      "partner": "sodyum kanalı blokerleri",
-      "action": "WARN",
-      "source": "KÜB §4.4, s.15"
     },
     {
       "partner": "lamotrijin içeren bir başka preparat",
@@ -259,12 +254,12 @@
     "interactions[21]": {
       "section": "4.4",
       "page": 15,
-      "quote": "Başka sodyum kanalı blokerlerinin eş zamanlı kullanımı proaritmi riskini daha da artırabilir (bkz. Bölüm 5.1)."
-    },
-    "interactions[22]": {
-      "section": "4.4",
-      "page": 15,
       "quote": "PİNRAL, lamotrijin içeren bir başka preparatla tedavi edilen hastalara doktora danışmadan verilmemelidir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Bazı hastalar beklenen cevaba ulaşmak için 700 mg/gün PİNRAL’e ihtiyaç duyarlar."
     }
   }
 }

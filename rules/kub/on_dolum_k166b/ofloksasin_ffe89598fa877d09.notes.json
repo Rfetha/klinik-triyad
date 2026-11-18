@@ -2,17 +2,17 @@
   {
     "field": "bands[0]",
     "rule_no": 0,
-    "note": "Tablo '<20 ml/dakika veya hemodiyaliz veya periton diyalizi → 100 mg/24 saat ya da 200 mg/48 saat': aynı bantta iki rejim (biri gün aşırı), günlük tek mg yok → WARN (K164). Dipnot ** 'Şiddetli böbrek bozukluğu olan hastalarda ya da diyaliz hastalarında ofloksasinin serum konsantrasyonu izlenmelidir'."
+    "note": "Tablo '<20 ml/dakika veya hemodiyaliz veya periton diyalizi → 100 mg/24 saat ya da 200 mg/48 saat': aynı bantta 24 ve 48 saatlik iki rejim, günlük tek mg yok → WARN (onaylı levofloksasin karışık aralık emsali). Dipnot ** 'Şiddetli böbrek bozukluğu olan hastalarda ya da diyaliz hastalarında ofloksasinin serum konsantrasyonu izlenmelidir'."
   },
   {
     "field": "bands[1]",
     "rule_no": 0,
-    "note": "Tablo '50-20 ml/dakika → 100-200 mg/24 saat' + dipnot '*Endikasyona veya doz aralığına göre' ve s.4 'Bireysel vakalarda ... yine de yukarıda verilen dozu artırmak gerekebilir': birim doz endikasyona bağlı, üst sınır kesin değil → tek DOSE_LIMIT yazılmadı, WARN (K164). İstenirse DOSE_LIMIT 200 (aralığın üst ucu, K140-2) okunabilir. Ortak uç 20 '50-20' bandında; [20,51) (a-b → [a,b+1))."
+    "note": "Karar (B): DOSE_LIMIT 200. §4.2 s.4 'doz aşağıdaki gibi azaltılmalıdır' + '50-20ml/dakika 100-200 mg 24 saat': 24 saat aralıklı birim doz günlük mg'dir, aralıkta üst uç (K140-2; onaylı siprofloksasin '24 saatte bir 250-500 mg' → DOSE_LIMIT 500 emsali). 'yine de yukarıda verilen dozu artırmak gerekebilir' bireysel vaka kaçışı, ana yönerge azaltım (K156-3). Ortak uç 20 bu bantta: '50-20' → [20,51); <20 bandı ağır değil (WARN), K140-7."
   },
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "Erişkin dozları 'günde iki kez 200 mg (günde iki kez 400 mg’a yükseltilebilir)', 'doz günde 2 x 400 mg ofloksasine yükseltilebilir' hesap gerektirir (K140-2 null); bağışıklığı baskılanmış hastada profilaksi 'günde 400 ile 600 mg'. Tek 'maksimum/aşmamalı' ifadesi şiddetli karaciğer bozukluğuna özel 'günlük maksimum doz 400 mg'ı (2 tablet) aşmamalıdır'; normal doz 800 mg/gün'e çıktığı için genel üst sınır yazılmadı. UÇ (okuyucu-3.md)."
+    "note": "Erişkin dozları 'günde iki kez 200 mg (günde iki kez 400 mg’a yükseltilebilir)', 'doz günde 2 x 400 mg ofloksasine yükseltilebilir' hesap gerektirir (K140-2 null); bağışıklığı baskılanmış hastada profilaksi 'günde 400 ile 600 mg'. Tek 'maksimum/aşmamalı' ifadesi şiddetli karaciğer bozukluğuna özel 'günlük maksimum doz 400 mg'ı (2 tablet) aşmamalıdır'; normal doz 800 mg/gün'e çıktığı için genel üst sınır yazılmadı. Karar (B): null; karaciğer bozukluğuna özel sınır normal hastanın maksimumu değil (K156-8 koşulları endikasyon/kilo/süre)."
   },
   {
     "field": "pregnancy",
@@ -22,7 +22,7 @@
   {
     "field": "interactions[0]",
     "rule_no": 0,
-    "note": "§4.4 s.7 cümlesi 'yalnızca mevcut MSS lezyonları olan hastalarda ... çok dikkatli' → WARN. §4.5 s.11 'kinolonlar teofilin, steroid olmayan antiinflamatuvar ilaçlar veya serebral nöbet eşiğini düşüren diğer ajanlarla eş zamanlı verildiğinde serebral nöbet eşiğinde belirgin bir düşüş meydana gelebilir' aynı WARN; eş adlar ('steroid olmayan antiinflamatuvar ilaçlar', 'serebral nöbet eşiğini düşüren diğer ajanlar') belgede ilk geçen §4.4 adlarıyla tek partner (K156-6). §4.5 başlığındaki fenbufen fiilsiz, alıntı §4.4. Teofilin PK etkileşimi yok ama nöbet eşiği riski var."
+    "note": "Karar (B): §4.4 s.7 'yalnızca mevcut MSS lezyonları olan hastalarda ... çok dikkatli' cümlesi hasta koşuluna bağlı (K156-2); çift §4.5 s.11 başlık 'Teofilin, fenbufen veya benzeri steroidal olmayan antiinflamatuvar ilaçlar' ve 'nöbet eşiğinde belirgin bir düşüş meydana gelebilir' cümlesinden (eylemsiz PD → WARN). Adlar eylem cümlesindeki yazım (K157-2); §4.4 yazımları 'steroidal olmayan anti-inflamatuvar ilaçlar', 'nöbet eşiğini düşüren tıbbi ürünler' nota. Fenbufen yalnız başlıkta, sınıf örneği (K140-3). Teofilin PK etkileşimi yok ama nöbet eşiği riski var."
   },
   {
     "field": "interactions[4]",
@@ -32,7 +32,7 @@
   {
     "field": "interactions[5]",
     "rule_no": 0,
-    "note": "'yaklaşık 2 saat önce alınmalıdır' zaman ayrımı → WARN (K156-4). §4.2 s.3 'Birlikte antiasid uygulanmasından kaçınılmalıdır' aynı yönde. Metal iyonları parantezinden demir ve çinko ayrı partner (K140-3); alüminyum ve magnezyum antasit satırında."
+    "note": "'yaklaşık 2 saat önce alınmalıdır' zaman ayrımı → WARN (K156-4). §4.2 s.3 'Birlikte antiasid uygulanmasından kaçınılmalıdır' aynı yönde. Metal iyonları parantezindeki dört ad (alüminyum, demir, magnezyum, çinko) ayrı partner (K140-3); \"alüminyum veya magnezyum içeren antasitler\" etken adı değil, alüminyum ve magnezyum ayrıca yazıldı (karar B)."
   },
   {
     "field": "interactions[10]",

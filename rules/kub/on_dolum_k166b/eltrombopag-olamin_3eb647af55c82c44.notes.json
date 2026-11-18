@@ -12,12 +12,12 @@
   {
     "field": "lab[0]",
     "rule_no": 2,
-    "note": "'ALT ... ≥3 katına çıkarsa ... ve aşağıdaki özellikler söz konusu ise eltrombopag kesilmelidir' (progresif, ≥4 hafta, direkt bilirubin artışı, klinik semptom): kes + eşik ama ek özellik koşuluna bağlı → WARN yazıldı (K156-4; UÇ). Önceden yükselmiş hastada 'başlangıç değerinin ≥3 katı ya da >5xULN' göreli eşik kodlanamaz. '≥3' → lower 3."
+    "note": "'ALT ... ≥3 katına çıkarsa ... ve aşağıdaki özellikler söz konusu ise eltrombopag kesilmelidir' (progresif, ≥4 hafta, direkt bilirubin artışı, klinik semptom): kes + eşik ama ek özellik koşuluna bağlı → WARN yazıldı (K156-4; UÇ). Önceden yükselmiş hastada 'başlangıç değerinin ≥3 katı ya da >5xULN' göreli eşik kodlanamaz. '≥3' → lower 3. Okuyucu UÇ'u kuralla kapandı (karar ajanı, K166b B)."
   },
   {
     "field": "lab",
     "rule_no": 0,
-    "note": "Albümin ≤35 g/l (ve MELD ≥10) HCV + interferon alt grubunda 'ancak beklenen yararlar ile riskler dikkatli bir şekilde değerlendirildikten sonra uygulanmalıdır' (s.8): endikasyona bağlı alt grup ve '≤' üst sınırı; lab yazılmadı (UÇ). Trombosit eşikleri Özarda kodu yok."
+    "note": "Albümin ≤35 g/l (ve MELD ≥10) HCV + interferon alt grubunda 'ancak beklenen yararlar ile riskler dikkatli bir şekilde değerlendirildikten sonra uygulanmalıdır' (s.8): endikasyona bağlı alt grup ve '≤' üst sınırı; lab yazılmadı (UÇ). Trombosit eşikleri Özarda kodu yok. Okuyucu UÇ'u kuralla kapandı (karar ajanı, K166b B)."
   },
   {
     "field": "pregnancy",
@@ -37,7 +37,7 @@
   {
     "field": "interactions[10]",
     "rule_no": 0,
-    "note": "s.12 'Eltrombopag, telaprevir veya boseprevir ile birlikte uygulandığında doz ayarlaması gerekli değildir' ama boseprevir için Cmin %32 azalma + 'artan klinik ve laboratuvar izlemesi önerilmektedir' → WARN yazıldı (UÇ). Telaprevir 'plazma telaprevir maruziyetini değiştirmemiştir' yazılmadı."
+    "note": "s.12 'Eltrombopag, telaprevir veya boseprevir ile birlikte uygulandığında doz ayarlaması gerekli değildir' ama boseprevir için Cmin %32 azalma + 'artan klinik ve laboratuvar izlemesi önerilmektedir' → WARN yazıldı (UÇ). Telaprevir 'plazma telaprevir maruziyetini değiştirmemiştir' yazılmadı. Okuyucu UÇ'u kuralla kapandı (karar ajanı, K166b B)."
   },
   {
     "field": "interactions[11]",
@@ -57,7 +57,7 @@
   {
     "field": "interactions[25]",
     "rule_no": 0,
-    "note": "Örnek liste 'kortikosteroidler, danazol ve/veya azatiopirini, intravenöz immünoglobülin (IVIG) ve anti-D immünoglobülin' yalnız klinik çalışmada kullanılanlar olarak anılıyor; ayrı partner yazılmadı. §4.2 s.3 'eşzamanlı olarak kullanılan ITP ürünleri doz rejimini değiştiriniz' (doz fiili, §4.2) DOSE_LIMIT'e taşınmadı (UÇ)."
+    "note": "Örnek liste 'kortikosteroidler, danazol ve/veya azatiopirini, intravenöz immünoglobülin (IVIG) ve anti-D immünoglobülin' yalnız klinik çalışmada kullanılanlar olarak anılıyor; ayrı partner yazılmadı. §4.2 s.3 'eşzamanlı olarak kullanılan ITP ürünleri doz rejimini değiştiriniz' (doz fiili, §4.2) DOSE_LIMIT'e taşınmadı (UÇ). Okuyucu UÇ'u kuralla kapandı (karar ajanı, K166b B)."
   },
   {
     "field": "interactions",

@@ -42,7 +42,7 @@
   {
     "field": "interactions[5]",
     "rule_no": 0,
-    "note": "CYP3A4/5 zayıf indüksiyonu 'in vitro ve in vivo' → eylemsiz PK WARN (K140-6); sınıf örnekleri siklosporin, takrolimus, karbamazepin (K140-3). s.8 'TRİLEPTAL tedavisinin kesilmesi durumunda, eşlik eden ilaçların dozunun azaltılması gerekebilir' partner adı vermiyor; DOSE_LIMIT'e taşınmadı (UÇ)."
+    "note": "CYP3A4/5 zayıf indüksiyonu 'in vitro ve in vivo' → eylemsiz PK WARN (K140-6); sınıf örnekleri siklosporin, takrolimus, karbamazepin (K140-3). s.8 'TRİLEPTAL tedavisinin kesilmesi durumunda, eşlik eden ilaçların dozunun azaltılması gerekebilir' partner adı vermiyor; DOSE_LIMIT'e taşınmadı (UÇ). Okuyucu UÇ'u kuralla kapandı (karar ajanı, K166b B)."
   },
   {
     "field": "interactions[9]",
@@ -70,18 +70,8 @@
     "note": "'dikkatli bir doz ayarlaması ve/veya plazma seviyesi takibi göz önünde bulundurulabilir' koşullu doz ayarı → DOSE_LIMIT (K155-1). Lamotrijin ayrıca 'advers olaylar ... riskinde artış'. §4.2 s.1 'birlikte alınan diğer antiepileptik ilacın/ilaçların dozunu azaltmak ... gerekebilir' aynı sınıf."
   },
   {
-    "field": "interactions[18]",
-    "rule_no": 0,
-    "note": "Eylemsiz, PK bildirmeyen 'teorik olarak mümkündür'; WARN yazıldı (UÇ)."
-  },
-  {
-    "field": "interactions[19]",
-    "rule_no": 0,
-    "note": "Aynı pasajda 'Simetidin, eritromisin, viloksazin, varfarin ve dekstropropoksifenin MHD farmakokinetiği üzerinde etkileri yoktur' ile çelişiyor; %10 artış eylemsiz PK → WARN (UÇ)."
-  },
-  {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmadı: felodipin 'plazma düzeyleri önerilen terapötik aralıkta kalmıştır' (K156-5); verapamil 'klinik açıdan önemli olduğu düşünülmemektedir' (K142-14); simetidin, eritromisin, varfarin, dekstropropoksifen 'etkileri yoktur'; trisiklik antidepresanlar 'klinik açıdan anlamlı etkileşimler gözlenmemiştir'; UDP-glukuronil transferaz substratları in vitro, eylemsiz (D19); §4.2 s.2 ve §4.4 s.8 'Karaciğer enzimini indükleyen ilaçların eşzamanlı kullanımı' MHD izlem durum listesi maddesi (K156-2); §4.6 'valproatı da içeren politerapi' gebelik riski, çift değil."
+    "note": "Yazılmadı: felodipin 'plazma düzeyleri önerilen terapötik aralıkta kalmıştır' (K156-5); verapamil 'klinik açıdan önemli olduğu düşünülmemektedir' (K142-14); simetidin, eritromisin, varfarin, dekstropropoksifen 'etkileri yoktur'; trisiklik antidepresanlar 'klinik açıdan anlamlı etkileşimler gözlenmemiştir'; UDP-glukuronil transferaz substratları in vitro, eylemsiz (D19); §4.2 s.2 ve §4.4 s.8 'Karaciğer enzimini indükleyen ilaçların eşzamanlı kullanımı' MHD izlem durum listesi maddesi (K156-2); §4.6 'valproatı da içeren politerapi' gebelik riski, çift değil. Karar (B): viloksazin yazılmadı; aynı pasajda 'Simetidin, eritromisin, viloksazin, varfarin ve dekstropropoksifenin MHD farmakokinetiği üzerinde etkileri yoktur' (s.9), ardından '%10 artış' küçük değişiklik (K142-14, K156-5). Karar (B): MAOİ'ler yazılmadı; 'Okskarbazepin ve MAOİ'ler arasındaki etkileşim ... yapısal benzerliği nedeni ile teorik olarak mümkündür' (s.9) PK değişikliği, advers olay ya da eylem fiili taşımıyor (K140-6 ve K156-5 karşılanmıyor). Eylemsiz in vitro bulgu bile yazılmıyorsa (K146 D19, K164) yalnız teorik etkileşim de yazılmaz."
   }
 ]

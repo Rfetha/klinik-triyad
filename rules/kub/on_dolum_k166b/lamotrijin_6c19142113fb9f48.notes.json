@@ -7,12 +7,12 @@
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "Erişkinde 'maksimum' ile verilen tek günlük değer bipolar + valproat rejimindeki 'maksimum günlük doz 200 mg' (s.7); indükleyicilerle 400 mg/gün hedef, 'Bazı hastalar ... 500 mg/gün / 700 mg/gün’e ihtiyaç duyarlar' (s.2-3). Doz eşlik eden ilaca ve endikasyona göre değişiyor; null bırakıldı. UÇ (okuyucu-3.md)."
+    "note": "Karar (B, K166b A tenoksikam ilkesiyle tutarlı): 700. Belgedeki en yüksek erişkin günlük doz 'Bazı hastalar beklenen cevaba ulaşmak için 700 mg/gün PİNRAL’e ihtiyaç duyarlar' (s.2, indükleyici AEİ ile ek tedavi; tek değer, hesapsız, K140-2). 'maksimum günlük doz 200 mg'a kadar artırılabilir' (s.7) yalnız bipolar + valproat rejimine özgü, nota (K156-8 koşul nota); 200 yazılsaydı belgenin önerdiği 400-700 mg/gün rejimleri sınırı aşmış görünürdü. Monoterapide 'Bazı hastalar ... 500 mg/gün'; çocuk 'maksimum 400 mg/gün' yazılmadı."
   },
   {
     "field": "interactions[2]",
     "rule_no": 6,
-    "note": "'uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)' ve §4.5 s.16 'Bu ilaçlar için özel dozlama kılavuzu Bölüm 4.2'de verilmiştir': §4.2 rejimleri doz değişikliğidir (valproat eklenince yarıya, kesilince 'iki katına çıkarılmalıdır'); doz ayarı ana yönerge sayılıp DOSE_LIMIT (K155-1). Aynı okuma: indükleyici AEİ'ler, rifampisin, lopinavir/ritonavir, atazanavir/ritonavir. UÇ olarak da işaretlendi."
+    "note": "'uygun tedavi rejimi kullanılmalıdır (bkz. Bölüm 4.2)' ve §4.5 s.16 'Bu ilaçlar için özel dozlama kılavuzu Bölüm 4.2'de verilmiştir': §4.2 rejimleri doz değişikliğidir (valproat eklenince yarıya, kesilince 'iki katına çıkarılmalıdır'); doz ayarı ana yönerge sayılıp DOSE_LIMIT (K155-1). Aynı okuma: indükleyici AEİ'ler, rifampisin, lopinavir/ritonavir, atazanavir/ritonavir. Karar (B): DOSE_LIMIT (K155-1; s.16 \"özel dozlama kılavuzu Bölüm 4.2'de\")."
   },
   {
     "field": "interactions[3]",
@@ -47,16 +47,11 @@
   {
     "field": "interactions[21]",
     "rule_no": 0,
-    "note": "§4.4 kardiyak ileti paragrafı (yapısal kalp hastalığı bağlamı) içinde ama cümle genel eşzamanlı kullanım hükmü; WARN yazıldı. K156-2 okumasıyla düşürülebilir."
-  },
-  {
-    "field": "interactions[22]",
-    "rule_no": 0,
     "note": "Aynı etkeni içeren başka preparat; 'doktora danışmadan verilmemelidir' koşullu → WARN (K156-4)."
   },
   {
     "field": "interactions",
     "rule_no": 0,
-    "note": "Yazılmadı: Tablo 6 'çok az etkisi olan veya bir etkisi olmayan' sütunu (aripiprazol, bupropiyon, felbamat, gabapentin, lakozamid, levetirasetam, lityum, olanzapin, parasetamol, perampanel, pregabalin, zonisamid; okskarbazepin ve topiramat yukarıda kendi gerekçeleriyle) 's.16 Bu gibi ilaçların birlikte uygulanmasının bir klinik etkisinin olması genellikle beklenmez' (K142-14); aynı cümlenin devamı 'özellikle epilepsisi ... duyarlı olan hastalarda dikkatli olunmalıdır' UÇ (okuyucu-3.md). In vitro amitriptilin, bupropiyon, klonazepam, haloperidol, lorazepam, klozapin, fluoksetin, fenelzin, sertralin, trazodon, CYP2D6 (fiilsiz, K146 D19). Lityum, bupropiyon, felbamat, gabapentin (lamotrijin PK'sı), levetirasetam, pregabalin, zonisamid, lakosamid, perampanel ('klinik açıdan önemli olmadığı') etkisiz. 'Beraberinde valproat kullanımı' döküntü risk faktörü listesi (K141-10). 'enzim indükleyicileri ile kombinasyondan alınan cevaplar ... daha az' eylemsiz. 'Lamotrijin ile farmakokinetik etkileşimi henüz bilinmeyen AEİ’lar' yalnız §4.2 doz önerisi."
+    "note": "Yazılmadı: Tablo 6 'çok az etkisi olan veya bir etkisi olmayan' sütunu (aripiprazol, bupropiyon, felbamat, gabapentin, lakozamid, levetirasetam, lityum, olanzapin, parasetamol, perampanel, pregabalin, zonisamid; okskarbazepin ve topiramat yukarıda kendi gerekçeleriyle) 's.16 Bu gibi ilaçların birlikte uygulanmasının bir klinik etkisinin olması genellikle beklenmez' (K142-14); aynı cümlenin devamı 'özellikle epilepsisi ... duyarlı olan hastalarda dikkatli olunmalıdır' UÇ (okuyucu-3.md). In vitro amitriptilin, bupropiyon, klonazepam, haloperidol, lorazepam, klozapin, fluoksetin, fenelzin, sertralin, trazodon, CYP2D6 (fiilsiz, K146 D19). Lityum, bupropiyon, felbamat, gabapentin (lamotrijin PK'sı), levetirasetam, pregabalin, zonisamid, lakosamid, perampanel ('klinik açıdan önemli olmadığı') etkisiz. 'Beraberinde valproat kullanımı' döküntü risk faktörü listesi (K141-10). 'enzim indükleyicileri ile kombinasyondan alınan cevaplar ... daha az' eylemsiz. 'Lamotrijin ile farmakokinetik etkileşimi henüz bilinmeyen AEİ’lar' yalnız §4.2 doz önerisi. Karar (B): §4.4 s.15 'Başka sodyum kanalı blokerlerinin eş zamanlı kullanımı proaritmi riskini daha da artırabilir' 'klinik açıdan önemli yapısal veya fonksiyonel kalp hastalığı bulunan hastalar' paragrafının riskine bağlı ('daha da'); hasta koşuluna bağlı madde, çift değil (K156-2), satır silindi. Okuyucu UÇ'u kuralla kapandı (karar ajanı, K166b B)."
   }
 ]
