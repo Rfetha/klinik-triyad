@@ -2,12 +2,12 @@
   {
     "field": "bands",
     "rule_no": 5,
-    "note": "Tablo 1 (CrCl): 'ClCR ≥ 60 → 4 mg/gün' tablonun normal satırı, bant yazılmadı (K155-3; 4 mg aynı zamanda hipertansiyon başlangıç dozu). '30 < ClCR < 60 → 2 mg/gün' → [31,60) DOSE_LIMIT 2 (K140-7, kesin '>30'). '15 < ClCR < 30 → iki günde bir 2 mg' günlük mg değil → [16,31) WARN (komşu kesin üst uç a+1, K140-7). 'Hemodiyalizli hastalar ClCR < 15 → Diyaliz gününde 2 mg' günlük değil → [null,16) WARN. 15 ve 30 değerleri tabloda iki banda da girmiyor; K140-7 a+1 kuralıyla bitişik yapıldı."
+    "note": "Tablo 1 (CrCl): 'ClCR ≥ 60 → 4 mg/gün' tablonun normal satırı, bant yazılmadı (K155-3; 4 mg aynı zamanda hipertansiyon başlangıç dozu). '30 < ClCR < 60 → 2 mg/gün' → [31,60) DOSE_LIMIT 2 (K140-7, kesin '>30'). '15 < ClCR < 30 → iki günde bir 2 mg' günlük mg değil → [16,31) WARN (komşu kesin üst uç a+1, K140-7). 'Hemodiyalizli hastalar ClCR < 15 → Diyaliz gününde 2 mg' günlük değil → [null,16) WARN. 15 ve 30 değerleri tabloda iki banda da girmiyor; K140-7 a+1 kuralıyla bitişik yapıldı. K166a karar (B, ONAY; review Minor reddedildi): kılavuz §4 bands 'a'dan yüksek / >a tamsayı ölçüde lower = a+1, komşu \"<a\" bandı [null, a+1) olur (K140-7)'; 15 ve 30 böylece boşlukta kalmaz."
   },
   {
     "field": "normal_max_mg_per_day",
     "rule_no": 9,
-    "note": "'maksimum/aşmamalı' yok; endikasyona göre farklı: hipertansiyon 4 mg → 'günde tek seferde 8 mg’a yükseltilebilir', semptomatik kalp yetmezliği 2 → 4 mg, stabil koroner arter hastalığı 8 mg → null (K140-2, K156-8, P18 kural 9)."
+    "note": "K166a karar (B): null → 8. Hipertansiyon 'Başlangıç tedavisinin ilk ayından sonra doz, günde tek seferde 8 mg’a yükseltilebilir' (§4.2 s.2) erişkin üst sınırıdır; K157-3 seftriakson '4 g'a çıkabilir' → 4000 emsali ve K156-8 (en yüksek erişkin değer, endikasyon koşulu nota). Stabil koroner arter hastalığı 'günde bir defa 8 mg’a çıkarılmalıdır' aynı değer; semptomatik kalp yetmezliği 2 → 4 mg ve yaşlılarda kademeli 8 mg nota. Tablo 1 'ClCR ≥ 60 → 4 mg/gün' böbrek tablosunun normal satırı (K155-3), üst sınır değil."
   },
   {
     "field": "pregnancy",

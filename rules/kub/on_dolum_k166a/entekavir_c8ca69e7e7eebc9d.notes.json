@@ -2,7 +2,7 @@
   {
     "field": "bands",
     "rule_no": 8,
-    "note": "Böbrek tablosu (§4.2 s.4) dozları günlük değil (48/72 saatte bir, 5-7 günde bir 0,5 mg) ve aynı bantta iki hasta grubu iki ayrı doz alıyor (nükleosid-naif / lamivudine yanıt vermeyen-dekompanse); günlük mg hesaplanmadı → DOSE_LIMIT yerine WARN (§4 bands, K164). '30-49'→[30,50), '10- 29'→[10,30), '< 10 Hemodiyaliz veya CAPD'→[null,10). '≥50' normal satır, bant yazılmadı (K155-3). 'sınırlı sayıda verinin değerlendirilmesine dayanmaktadır' gerekçe (K149-2)."
+    "note": "Böbrek tablosu (§4.2 s.4) dozları günlük değil (48/72 saatte bir, 5-7 günde bir 0,5 mg) ve aynı bantta iki hasta grubu iki ayrı doz alıyor (nükleosid-naif / lamivudine yanıt vermeyen-dekompanse); günlük mg hesaplanmadı → DOSE_LIMIT yerine WARN (§4 bands, §4 bands: günlük mg yoksa WARN; K162 C no 2 emsali). '30-49'→[30,50), '10- 29'→[10,30), '< 10 Hemodiyaliz veya CAPD'→[null,10). '≥50' normal satır, bant yazılmadı (K155-3). 'sınırlı sayıda verinin değerlendirilmesine dayanmaktadır' gerekçe (K149-2)."
   },
   {
     "field": "normal_max_mg_per_day",

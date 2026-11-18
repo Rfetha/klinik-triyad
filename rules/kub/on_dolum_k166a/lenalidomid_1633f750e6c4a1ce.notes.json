@@ -2,7 +2,7 @@
   {
     "field": "bands",
     "rule_no": 10,
-    "note": "Böbrek tabloları (§4.2 s.13-15) endikasyona göre ayrı: MM ve MHL orta (30 ≤ KlKR <50) günde 10 mg, ağır (<30, diyalizsiz) 7,5 mg/gün veya gün aşırı 15 mg, ESRD 5 mg; MDS orta 5 mg/gün, ağır gün aşırı 5 mg; FL orta (30 ≤ KlKR <60) 10 mg, ağır/ESRD 5 mg. Aynı bantta farklı popülasyonlara farklı doz → DOSE_LIMIT yerine WARN (K164). FL'nin orta bandı 60'a uzandığı ve diğer endikasyonlarda 'hafif'te ayar gerekmediği için [50,60) ayrı WARN bandı. Ağır ve ESRD aynı KlKR < 30 aralığında (diyaliz koşulu) → tek [null,30) bandı."
+    "note": "Böbrek tabloları (§4.2 s.13-15) endikasyona göre ayrı: MM ve MHL orta (30 ≤ KlKR <50) günde 10 mg, ağır (<30, diyalizsiz) 7,5 mg/gün veya gün aşırı 15 mg, ESRD 5 mg; MDS orta 5 mg/gün, ağır gün aşırı 5 mg; FL orta (30 ≤ KlKR <60) 10 mg, ağır/ESRD 5 mg. Aynı bantta farklı popülasyonlara farklı doz → DOSE_LIMIT yerine WARN (§4 bands: günlük mg yoksa WARN; K162 C no 2 emsali). FL'nin orta bandı 60'a uzandığı ve diğer endikasyonlarda 'hafif'te ayar gerekmediği için [50,60) ayrı WARN bandı. Ağır ve ESRD aynı KlKR < 30 aralığında (diyaliz koşulu) → tek [null,30) bandı."
   },
   {
     "field": "bands[3]",

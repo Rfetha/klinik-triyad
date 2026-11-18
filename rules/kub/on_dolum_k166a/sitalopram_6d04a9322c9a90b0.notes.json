@@ -22,12 +22,12 @@
   {
     "field": "interactions[1]",
     "rule_no": 0,
-    "note": "selejilin: §4.3 'günde 10 mg üzeri selejilin' ve §4.5 s.7 'günde 10 mg’dan yüksek dozlarda selejilinin eş zamanlı kullanımı kontrendikedir' doz koşullu yasak → WARN (K156-4, K157-1); §4.5 'günde 10 mg' ile 'klinik olarak belirgin etkileşimler gözlenmemiştir'. UÇ: §4.5 MAOI paragrafında MAOI örneği olarak da geçiyor (Kontrendike kombinasyonlar başlığı)."
+    "note": "selejilin: §4.3 'günde 10 mg üzeri selejilin' ve §4.5 s.7 'günde 10 mg’dan yüksek dozlarda selejilinin eş zamanlı kullanımı kontrendikedir' doz koşullu yasak → WARN (K156-4, K157-1); §4.5 'günde 10 mg' ile 'klinik olarak belirgin etkileşimler gözlenmemiştir'. UÇ (K166a B, yazara): §4.5 s.7 'Kontrendike kombinasyonlar / MAO inhibitörleri' maddesinde eylemsiz rapor cümlesinde MAOI örneği olarak da geçiyor; başlık eylemi CI (K155-2, K140-3) ile K141-12 ağır kalır mı, yoksa etkene özgü doz koşullu hüküm mü (K156-4, K157-1) geçerli? Güvenli seçenek WARN bırakıldı. Not: 'MAOI' sınıf satırı CI; sınıf → etken tablosu selejilini MAOI'ye bağlarsa CI zaten oradan gelir."
   },
   {
     "field": "interactions[2]",
     "rule_no": 0,
-    "note": "linezolid: §4.3 'Kan basıncının yakından gözlenmesi ve izlenmesi için yeterli imkânın olmadığı durumlarda ... kontrendikedir' koşullu (kaçış: izlem imkânı varsa) → WARN (K156-4). UÇ: §4.5 s.7 Kontrendike kombinasyonlar başlığı altında 'geri dönüşümlü MAOI olan linezolid' (eylemsiz rapor; başlık eylemi CONTRAINDICATED)."
+    "note": "linezolid: §4.3 'Kan basıncının yakından gözlenmesi ve izlenmesi için yeterli imkânın olmadığı durumlarda ... kontrendikedir' koşullu (kaçış: izlem imkânı varsa) → WARN (K156-4). UÇ (K166a B, yazara; selejilinle aynı soru): §4.5 s.7 'Kontrendike kombinasyonlar' başlığı altında 'geri dönüşümlü MAOI olan linezolid' (eylemsiz rapor; başlık eylemi CI). Essitalopram (K162 A no 19) emsalinde §4.3 hükmü koşulsuzdu, burada §4.3 koşullu. Güvenli seçenek WARN bırakıldı."
   },
   {
     "field": "interactions[3]",

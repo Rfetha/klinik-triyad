@@ -15,17 +15,17 @@
     "note": "§4.3 gebelerde kontrendike; §4.6 koşullu 'gerekli olmadıkça ... kullanılmamalıdır' ve 'önerilmeyen' → en ağır CONTRAINDICATED (K156-11), conflicts'e yazıldı."
   },
   {
-    "field": "interactions[0]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "Alkol §4.4 hipoglisemi risk faktörü cümlesinde eylemsiz geçiyor → WARN (K156-1: alkol partner, eylemsizse WARN). Aynı cümledeki 'Zorlu fiziksel egzersiz' ilaç değil."
+    "note": "K166a karar (B): alkol satırı silindi. Alkol yalnız §4.4 s.2-3 hipoglisemi risk faktörü cümlesinde geçiyor ('Zorlu fiziksel egzersiz veya alkol alınması, tip 2 diyabetlilerdeki hipoglisemi riskini artıran faktörlerdir'), §4.5'te yok. Risk faktörü listesindeki madde çift değildir (K141-10, K156-2); K156-1 yalnız K35 gıda dışlamasını kaldırır, eylemsiz risk listesini çifte çevirmez (K153 A dapagliflozin, K153 B atorvastatin/rosuvastatin emsali)."
   },
   {
-    "field": "interactions[1]",
+    "field": "interactions[0]",
     "rule_no": 0,
     "note": "Metformin: §4.5 'metformin ya da glibenklamid gibi diğer oral antidiyabetik ilaçlarla klinik önemi olan herhangi bir ilaç-ilaç etkileşimine girmez' (PK), §4.4 metforminle kombinasyon artmış hipoglisemi riski → PK değişmeden advers olay artışı WARN (K156-5). Glibenklamid yalnız 'etkileşime girmez' cümlesinde, ayrı yazılmadı (sınıf 'oral antidiyabetikler' §4.4 WARN)."
   },
   {
-    "field": "interactions[3]",
+    "field": "interactions[2]",
     "rule_no": 0,
     "note": "Eş ad: 'sulfinpirazon' (s.3 AUC %28 artış, K140-6 WARN) ve 'Sülfinpirazon' (güçlü CYP2C9 örnek listesi, WARN); eylem eşit, ilk geçen yazım alındı (K156-6, K157-2)."
   },

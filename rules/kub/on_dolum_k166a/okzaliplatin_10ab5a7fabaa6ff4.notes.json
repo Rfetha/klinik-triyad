@@ -30,17 +30,17 @@
     "note": "§4.4 'Platin bileşiklerine karşı alerjik reaksiyon öyküsü olan hastalar ... takip edilmelidir' §4.3 kontrendikasyonu değil; yazılmadı."
   },
   {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Nefrotoksik ilaçlar yazılmadı (karar A, K166a): s.7 'PLOXAL-S’in nefrotoksik ilaçlarla aynı anda kullanımı klirensini azaltabilir. Bununla birlikte, bu konuda yapılmış bir çalışma yoktur.' Eliminasyon yolundan çıkarılan kuramsal PK, çalışılmamış ('değerlendirilmemiştir' türü), eylem fiili yok → D19/K146. Böbrek riski §4.4 bandında (bands[1])."
+  },
+  {
     "field": "interactions[2]",
     "rule_no": 0,
-    "note": "Nefrotoksik ilaçlar: 'klirensini azaltabilir. Bununla birlikte, bu konuda yapılmış bir çalışma yoktur.' kuramsal PK + çalışma yok; K146 D19 ('değerlendirilmemiştir' / 'in vivo test edilmemiştir') ile K140-6 (eylemsiz PK → WARN) arasında kaldı, WARN yazıldı. UÇ olarak okuyucu-2.md'de."
+    "note": "5-FU: endikasyonun zorunlu kombinasyon eşi (§4.1). §4.5 85 mg/m2'de değişim yok, 130 mg/m2'de 5-FU plazma konsantrasyonu ~%20 artış → eylemsiz PK, WARN (K140-6). §4.4 s.5 5-FU kombinasyonunda diyare/dehidratasyon ve toksisiteye bağlı doz azaltımları toksisite yönetimi (K156-3), DOSE_LIMIT yapılmadı. UÇ olarak okuyucu-2.md'de (endike kombinasyon eşinin WARN partner olması). Karar A (K166a): WARN kalır; kurallarda endikasyon eşi istisnası yok. Lenalidomid-deksametazon 'klinik açıdan anlamlı bir etkisi olmamıştır' ifadesi yüzünden yazılmadı (K142-14), eş olduğu için değil; folinik asit, bevasizumab, kapesitabin için PK cümlesi yok."
   },
   {
     "field": "interactions[3]",
-    "rule_no": 0,
-    "note": "5-FU: endikasyonun zorunlu kombinasyon eşi (§4.1). §4.5 85 mg/m2'de değişim yok, 130 mg/m2'de 5-FU plazma konsantrasyonu ~%20 artış → eylemsiz PK, WARN (K140-6). §4.4 s.5 5-FU kombinasyonunda diyare/dehidratasyon ve toksisiteye bağlı doz azaltımları toksisite yönetimi (K156-3), DOSE_LIMIT yapılmadı. UÇ olarak okuyucu-2.md'de (endike kombinasyon eşinin WARN partner olması)."
-  },
-  {
-    "field": "interactions[4]",
     "rule_no": 0,
     "note": "§4.4 s.6 'QT aralığını uzattığı bilinen ilaçlar kullanmakta olan ... hastaların özel olarak izlenmesi gerekir' hasta grubu listesi (K156-2); §4.5 eylemli cümle yazıldı. Rabdomiyoliz: §4.5 s.7 'rabdomiyoliz ile ilişkili olabilecek diğer ilaçlar ... dikkatli olunması tavsiye edilir' eş ad, §4.4 ilk yazım (K156-6)."
   },

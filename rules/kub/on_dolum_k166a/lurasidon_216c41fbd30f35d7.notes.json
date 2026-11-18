@@ -2,7 +2,7 @@
   {
     "field": "bands[0]",
     "rule_no": 7,
-    "note": "§4.2 s.2 orta (CrCl ≥30 ve <50), şiddetli (>15 ve <30) ve son evre (<15) tek cümlede 'maksimum doz günde bir kez 80 mg’ı geçmemelidir' → [null,50) DOSE_LIMIT 80 (üç satır aynı eylem, tek bant; 15 değeri de kapsandı). Başlangıç dozu 20 mg (titrasyon öncesi) değil, 'maksimum' 80 alındı (K156-8: bantlarda titrasyon öncesi sınır; burada açık maksimum var). UÇ: aynı cümlenin ardından 'Son evre böbrek yetmezliği olgularında ilacın potansiyel faydası riskine göre ağır basmadıkça lurasidon kullanılmamalıdır' (<15 için WARN); K37 sırasıyla DOSE_LIMIT ağır sayıldı, ayrı [null,15) WARN bandı yazılmadı."
+    "note": "§4.2 s.2 orta (CrCl ≥30 ve <50), şiddetli (>15 ve <30) ve son evre (<15) tek cümlede 'maksimum doz günde bir kez 80 mg’ı geçmemelidir' → [null,50) DOSE_LIMIT 80 (üç satır aynı eylem, tek bant; 15 değeri de kapsandı). Başlangıç dozu 20 mg (titrasyon öncesi) değil, 'maksimum' 80 alındı (K156-8: bantlarda titrasyon öncesi sınır; burada açık maksimum var). K166a karar (B, ONAY): son evre WARN cümlesi <15 aralığında DOSE_LIMIT 80 ile örtüşüyor; örtüşen aralıkta tek eylem kalır, K37 sırasıyla ağır olan DOSE_LIMIT (K141-11 örneği; empagliflozinle aynı karar). Son evre 'ağır basmadıkça kullanılmamalıdır' bu notta."
   },
   {
     "field": "bands[1]",
@@ -27,20 +27,20 @@
   {
     "field": "interactions[22]",
     "rule_no": 6,
-    "note": "orta CYP3A4 inhibitörleri: §4.2 'günde bir defa 80 mg'ı geçmemelidir', §4.5 s.22 'başlangıç seviyesinin yarısına düşürülmelidir' → DOSE_LIMIT (K155-1); eş adlar 'Orta CYP3A4 inhibitörleri', 'CYP3A4’ü orta derecede inhibe eden tıbbi ürünler', 'orta CYP3A4 inhibitörleri' (K156-6). Örnek üyeler (diltiazem, atazanavir, eritromisin, flukonazol, verapamil) aynı alt başlık ve aynı alıntı içindeki doz azaltım cümlesinin sınıfına ait → DOSE_LIMIT (K140-3, K155-2). Hafif/orta CYP3A4 indükleyicileri: '... doz ayarlaması gerekebilir' → DOSE_LIMIT; üyeler aynı cümle grubunda (K140-3)."
+    "note": "orta CYP3A4 inhibitörleri: §4.5 s.22 'başlangıç seviyesinin yarısına düşürülmelidir' → DOSE_LIMIT (K155-1). Hafif veya orta CYP3A4 indükleyicileri: §4.5 s.22 'doz ayarlaması gerekebilir' → DOSE_LIMIT. K166a karar (B): iki satırın adı ve kaynağı §4.2 s.2'den ('orta dereceli CYP3A4 inhibitörleri ... 80 mg’ı geçmemelidir', 'Hafif ve orta şiddette CYP3A4 indükleyicileri ... ayarlanması gerekebilir') §4.5'e taşındı; etkileşim kaynağı §4.3-4.5'tir (kılavuz §4, K162 B karboplatin emsali), ad taşınan cümlenin yazımı (K157-2); §4.2 adları ve 'CYP3A4’ü orta derecede inhibe eden tıbbi ürünler' eş ad, nota (K156-6). Örnek üyeler (diltiazem, atazanavir, eritromisin, flukonazol, verapamil; armodafinil ... nafsillin) sınıfın eylemini alır (K140-3)."
   },
   {
     "field": "interactions[39]",
     "rule_no": 0,
-    "note": "QT: §4.4 s.6 'QT aralığını uzattığı düşünülen diğer tıbbi ürünlerle birlikte kullanımında ... dikkat edilmelidir' ilk ad; §4.5 s.21 'QT aralığını uzattığı bilinen tıbbi ilaçlar' eş ad (K156-6); sınıflar ve örnekleri ayrı WARN partner (K140-3). kinidin dar terapötik indeksli CYP3A4 substratı listesinde de (WARN)."
+    "note": "QT: K166a karar (B): ad ve kaynak §4.5 s.21 'QT aralığını uzattığı bilinen tıbbi ilaçlar' (WARN) oldu. §4.4 s.6 'QT aralığını uzattığı düşünülen diğer tıbbi ürünlerle' cümlesi kardiyovasküler hastalık, QT aile öyküsü ve hipokalemi ile aynı hasta grubu listesinde, çift sayılmaz (K156-2), nota. Sınıflar ve örnekleri ayrı WARN partner (K140-3). kinidin dar terapötik indeksli CYP3A4 substratı listesinde de (WARN)."
   },
   {
     "field": "interactions[50]",
     "rule_no": 0,
-    "note": "Serotonerjik: §4.4 s.18 ilk geçiş (eylemsiz risk; s.19 'eşzamanlı tedavi klinik olarak gerekliyse ... dikkatle gözlenmesi tavsiye edilir') ve §4.5 s.21 'dikkatli kullanılmalıdır' aynı adlarla → WARN. 'buprenorfin/opioidler' iki partner olarak yazıldı."
+    "note": "Serotonerjik: §4.4 s.18 ilk geçiş (eylemsiz risk; s.19 'eşzamanlı tedavi klinik olarak gerekliyse ... dikkatle gözlenmesi tavsiye edilir') ve §4.5 s.21 'dikkatli kullanılmalıdır' aynı adlarla → WARN. 'buprenorfin/opioidler' iki partner olarak yazıldı. K166a karar (B): 'SSRI'lar' ve 'SNRI'ler' parantez içi kısaltmalar 'seçici serotonin geri alım inhibitörleri' ve 'serotonin norepinefrin geri alım inhibitörleri'nin eş adı; ayrı satırlar silindi, ilk geçen ad kaldı (K156-6)."
   },
   {
-    "field": "interactions[71]",
+    "field": "interactions[69]",
     "rule_no": 0,
     "note": "dabigatran eteksilat ve BCRP substratları: lurasidon yalnız in vitro P-gp/BCRP inhibitörü, ama açık fiil 'göz ardı edilmemelidir' var → WARN (K164 in vitro + eylem fiili). 'P-gp ve BCRP inhibitörleriyle birlikte uygulanması lurasidon maruziyetini artırabilir' ('in vitro ... in vivo uygunluğu belirsizdir', eylem fiili yok) yazılmadı (K164, D19). midazolam '<1,5 kat artış' eylemsiz PK → WARN (K140-6)."
   },

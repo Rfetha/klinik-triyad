@@ -90,9 +90,9 @@
     "note": "§4.4 s.8 'PROGRAF tedavisine geçilen hastalarda beraberinde anti-lenfosit tedavi uygulanmamalıdır' tedaviye geçiş koşuluyla nitelenmiş → WARN (K156-4)."
   },
   {
-    "field": "interactions[125]",
+    "field": "interactions",
     "rule_no": 0,
-    "note": "Alkol yalnız §4.7 s.18 'PROGRAF alkol ile birlikte alındığında bu etkiler güçlenebilir' eylemsiz → WARN (K156-1 'belgede eylemle geçiyorsa'; eylemsizse WARN). Bölüm §4.5 dışında; kaynak gerçek bölüm."
+    "note": "Alkol yazılmadı (karar A, K166a): tek geçiş §4.7 s.18 'PROGRAF alkol ile birlikte alındığında bu etkiler güçlenebilir'; etkileşim kaynağı §4.3-§4.5'tir (kılavuz §4 interactions, K140-4; K162 A no 24 emsali). K156-1 alkolü partner sayar ama bölüm kapsamını genişletmez."
   },
   {
     "field": "interactions",

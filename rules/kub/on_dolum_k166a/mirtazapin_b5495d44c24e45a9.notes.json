@@ -30,9 +30,9 @@
     "note": "'SSRI’lar' (§4.4, §4.5) 'selektif serotonin geri-alım inhibitörleri' ile eş ad (K156-6). §4.5 'serotonerjik etkin maddelerin' 'serotonerjik aktif maddeler' ile eş ad; §4.4 ilk yazım tutuldu. St. John’s Wort (sarı kantaron) bitkisel, yazılmadı (K35). Lityum ve paroksetin için 'ilişkili herhangi bir farmakokinetik etki göstermemiştir' PK cümlesi; lityum serotonerjik PD listesinde olduğu için WARN kaldı, paroksetin ayrıca yazılmadı (SSRI sınıfında). Amitriptilin ve risperidon: PK etkisi yok, yazılmadı."
   },
   {
-    "field": "interactions[20]",
+    "field": "interactions[19]",
     "rule_no": 0,
-    "note": "Fenitoin ve ketokonazol: kendi cümleleri yalnız PK (WARN, K140-6). Doz cümleleri 'Karbamazepin ya da diğer hepatik metabolizma indükleyicileri (rifampisin gibi) ... dozunun artırılması gerekebilir' ve 'güçlü CYP3A4 inhibitörleri, HIV proteaz inhibitörleri, azol antifungaller, eritromisin, simetidin veya nefazodon ... doz azaltılmalıdır' bu iki etkeni adıyla saymıyor; sınıf etkene açılmadı (K35). UÇ olarak okuyucu-2.md'de. Karbamazepin PK + doz cümlesi: ağır eylem DOSE_LIMIT (K141-12). Simetidin PK + doz cümlesi: DOSE_LIMIT."
+    "note": "CYP3A4 indükleyicileri, fenitoin, ketokonazol → DOSE_LIMIT (karar A, K166a); alıntılar kendi PK cümleleri (s.6). Belge üyeliği kendisi kuruyor: 'CYP3A4 indükleyicileri olan karbamazepin ve fenitoin ... klerensi yaklaşık iki kat artar' ardından aynı paragrafta 'Karbamazepin ya da diğer hepatik metabolizma indükleyicileri (rifampisin gibi) ... dozunun artırılması gerekebilir. Bu ilaçlar ile tedavi kesildiğinde, mirtazapin dozunun azaltılması gerekebilir.' ('diğer' ve 'bu ilaçlar' önceki cümlenin indükleyicilerine döner); 'Güçlü bir CYP3A4 inhibitörü olan ketokonazol' (EAA %50 artış) ve doz cümlesi 'güçlü CYP3A4 inhibitörleri, ... azol antifungaller ... ile ... doz azaltılmalıdır'. Belgenin adlandırdığı sınıf üyesi sınıfın eylemini alır (K140-3), eylemsiz PK satırında ağır eylem kalır (K141-12, K155-1); K162 A no 34 terbinafin emsali. Sınıfı etkene biz açmadık (K35): üyelik belgenin cümlesinde. Karbamazepin ve simetidin PK + doz cümlesi: DOSE_LIMIT."
   },
   {
     "field": "interactions",

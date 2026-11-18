@@ -2,7 +2,7 @@
   {
     "field": "bands[0]",
     "rule_no": 10,
-    "note": "§4.2 s.2 'diyalize girmeyen şiddetli böbrek yetmezliği olan hastalarda kontrendikedir' (§4.3 s.2 'Diyaliz tedavisi görmeyen ağır böbrek yetmezliği') sözel şiddetli → KDIGO [null,30); aynı bölümde sayısal '>25 dozun azaltılmasına gerek yoktur' bandı esas olduğu için üst uç 26 (§5 öncelik). Koşullu kontrendikasyon: diyaliz hastalarında 'günlük doz 7,5 mg’ı geçmemelidir' (§4.2 s.2, §4.4 s.7). Ağır eylem CONTRAINDICATED yazıldı. UÇ (okuyucu-1.md)."
+    "note": "§4.2 s.2 'diyalize girmeyen şiddetli böbrek yetmezliği olan hastalarda kontrendikedir' (§4.3 s.2 'Diyaliz tedavisi görmeyen ağır böbrek yetmezliği') sözel şiddetli → KDIGO [null,30); aynı bölümde sayısal '>25 dozun azaltılmasına gerek yoktur' bandı esas olduğu için üst uç 26 (§5 öncelik). Karar A (K166a): yasak hasta koşuluyla daraltılmış ('diyalize girmeyen'); aynı banttaki diyaliz hastalarında 'günlük doz 7,5 mg’ı geçmemelidir' (§4.2 s.2, §4.4 s.7). K156-4/K157-1: koşulla daraltılmış yasak WARN; şema diyaliz koşulunu ayıramadığı için CI diyaliz hastasında yanlış olurdu, DOSE_LIMIT 7,5 diyalizsiz hastada yanlış olurdu → WARN. Diyaliz koşulu §5 son madde gereği notta. P18 kural 10 kılavuzda karara bağlanmamış; WARN yer tutucu, UÇ yazara (reports/kub-onay-k166a/A.md)."
   },
   {
     "field": "bands[1]",

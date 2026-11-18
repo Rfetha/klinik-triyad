@@ -2,7 +2,7 @@
   {
     "field": "bands[0]",
     "rule_no": 0,
-    "note": "§4.2 s.2 'eGFR'si <60 ... günlük empagliflozin dozu 10 mg'dır' → [null,60) DOSE_LIMIT 10. İç içe eşik: 'Sınırlı deneyim nedeniyle, eGFR <20 mL/dk/1,73 m2 olan hastalarda empagliflozin tedavisine başlanması önerilmez' (WARN bant, K156-10; 'sınırlı deneyim' gerekçe, K149-2) <60 bandının içinde; örtüşen aralıkta K37 sırasıyla ağır olan DOSE_LIMIT tutuldu, ayrı [null,20) WARN bandı yazılmadı. UÇ: okuma b [null,20) WARN + [20,60) DOSE_LIMIT 10."
+    "note": "§4.2 s.2 'eGFR'si <60 ... günlük empagliflozin dozu 10 mg'dır' → [null,60) DOSE_LIMIT 10. İç içe eşik: 'Sınırlı deneyim nedeniyle, eGFR <20 mL/dk/1,73 m2 olan hastalarda empagliflozin tedavisine başlanması önerilmez' (WARN bant, K156-10; 'sınırlı deneyim' gerekçe, K149-2) <60 bandının içinde; örtüşen aralıkta K37 sırasıyla ağır olan DOSE_LIMIT tutuldu, ayrı [null,20) WARN bandı yazılmadı. K166a karar (B, ONAY): örtüşen aralıkta tek eylem kalır ve K37 sırasıyla ağır olan DOSE_LIMIT; K141-11 örneğinde de (ALT [3,5) WARN, [5,null) CI) örtüşen dar aralık ağır eylemi alır. 'Başlanması önerilmez' uyarısı bu notta."
   },
   {
     "field": "bands",
@@ -22,7 +22,7 @@
   {
     "field": "interactions[0]",
     "rule_no": 6,
-    "note": "sülfonilüre/insülin: §4.2 'dozunun düşürülmesi gerekebilir', §4.5 'daha düşük dozda kullanılması gerekebilir' → DOSE_LIMIT (K155-1). Eş ad: §4.5 'sülfonilüreler', 'İnsülin' (K156-6)."
+    "note": "sülfonilüreler/İnsülin: §4.5 s.5 'insülin veya insülin salgılatıcıların daha düşük dozda kullanılması gerekebilir' → DOSE_LIMIT (K155-1). K166a karar (B): partner adı ve kaynak §4.2 s.1'den ('sülfonilüre', 'insülin', 'dozunun düşürülmesi gerekebilir') §4.5'e taşındı; etkileşim kaynağı §4.3-4.5'tir (kılavuz §4, K162 B karboplatin emsali), ad taşınan cümlenin yazımı (K157-2). §4.2 cümlesi nota."
   },
   {
     "field": "interactions[8]",

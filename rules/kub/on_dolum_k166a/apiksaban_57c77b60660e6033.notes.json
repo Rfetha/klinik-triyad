@@ -2,7 +2,7 @@
   {
     "field": "bands",
     "rule_no": 0,
-    "note": "CrCl. <15 veya diyaliz 'klinik deneyim olmadığından ... tavsiye edilmemektedir' → [null,15) WARN (K149-2). 15-29: VTE 'dikkatli kullanılmalıdır', NVAF 'günde iki kez 2,5 mg’lık düşük dozunu almalıdır' (hesap; iki endikasyon) → [15,30) WARN (K164). 'Hafif veya orta böbrek yetmezliği' sözel → [30,90) (K143): VTE 'doz ayarlaması gerekli değildir', NVAF 'Eğer doz azaltımı için diğer kriterler (yaş, vücut ağırlığı) yok ise, doz ayarlaması gerekli değildir' → NO_ISSUE. §5.2 s.20 CrCl aralıkları PK tanımı, sınır olarak kullanılmadı (K146 D20)."
+    "note": "CrCl. <15 veya diyaliz 'klinik deneyim olmadığından ... tavsiye edilmemektedir' → [null,15) WARN (K149-2). 15-29: VTE 'dikkatli kullanılmalıdır', NVAF 'günde iki kez 2,5 mg’lık düşük dozunu almalıdır' (hesap; iki endikasyon) → [15,30) WARN (§4 bands: günlük mg yoksa WARN; K162 C no 2 emsali). 'Hafif veya orta böbrek yetmezliği' sözel → [30,90) (K143): VTE 'doz ayarlaması gerekli değildir', NVAF 'Eğer doz azaltımı için diğer kriterler (yaş, vücut ağırlığı) yok ise, doz ayarlaması gerekli değildir' → NO_ISSUE. §5.2 s.20 CrCl aralıkları PK tanımı, sınır olarak kullanılmadı (K146 D20)."
   },
   {
     "field": "bands",
