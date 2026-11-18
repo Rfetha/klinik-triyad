@@ -12,7 +12,7 @@ Komut: `uv run python -m rxlab.parsers.kub_base_measure` (taban `rules/kub/kub.j
 | benzersiz etken kökü | 1.436 | 1.406 |
 | kuralı olan etken kökü | 93 (%6,5) | 190 (%13,5) |
 | sözel bant etkeni (alt sınır) | 15 / 100 | 39 / 199 |
-| etkileşim partneri eşleşmeyen | 1.264 / 2.543 (%49,7) | 1.465 / 4.671 (%31,4) |
+| etkileşim partneri eşleşmeyen | 1.264 / 2.543 (%49,7) | 2.362 / 4.671 (%50,6) |
 | kimlikte "ilaç adı belirsiz" KÜB etkeni | 3 | 10 |
 
 Notlar:
