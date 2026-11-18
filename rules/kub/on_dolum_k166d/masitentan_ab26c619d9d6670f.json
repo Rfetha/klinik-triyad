@@ -1,0 +1,326 @@
+{
+  "active_ingredient": "masitentan",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 10,
+  "indication": [
+    "WHO Fonksiyonel Sınıfı (FS) II veya III olan pulmoner arteriyel hipertansiyonlu (PAH, WHO Grup 1) yetişkin hastaların uzun süreli tedavisi"
+  ],
+  "condition": null,
+  "lab": [
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "ALT",
+      "uln_multiple": true
+    },
+    {
+      "lower": 3,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null,
+      "measure": "AST",
+      "uln_multiple": true
+    }
+  ],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "masitentan"
+  ],
+  "interactions": [
+    {
+      "partner": "güçlü CYP3A4 indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "güçlü CYP3A4 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "itrakonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "vorikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "klaritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "telitromisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "nefazodon",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "ritonavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "sakinavir",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "orta dereceli ikili CYP3A4 ve CYP2C9 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "flukonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "orta dereceli CYP3A4 inhibitörü",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "siprofloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "eritromisin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "orta dereceli CYP2C9 inhibitörü",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "mikonazol",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.4"
+    }
+  ],
+  "source": "KÜB §4.4, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentanın şiddetli böbrek yetmezliği olan PAH hastalarında kullanımına ilişkin klinik deneyim yoktur. Bu popülasyonda dikkatli olunması önerilmektedir."
+    },
+    "bands[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentanın şiddetli böbrek yetmezliği olan PAH hastalarında kullanımına ilişkin klinik deneyim yoktur. Bu popülasyonda dikkatli olunması önerilmektedir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "MASİTERA, yemekle birlikte veya yemekten bağımsız olarak günde bir kez 10 mg dozunda oral yolla alınır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "MASİTERA, monoterapi veya kombinasyon halinde, WHO Fonksiyonel Sınıfı (FS) II veya III olan pulmoner arteriyel hipertansiyonlu (PAH, WHO Grup 1) yetişkin hastaların uzun süreli tedavisinde endikedir."
+    },
+    "lab[0]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "MASİTERA şiddetli karaciğer yetmezliği veya > 3 × NÜS yüksek aminotransferaz düzeyleri (bkz. bölüm 4.2 ve 4.3) olan hastalarda başlatılmamalıdır"
+    },
+    "lab[1]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "MASİTERA şiddetli karaciğer yetmezliği veya > 3 × NÜS yüksek aminotransferaz düzeyleri (bkz. bölüm 4.2 ve 4.3) olan hastalarda başlatılmamalıdır"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "MASİTERA gebelik sırasında ve güvenilir bir doğum kontrol yöntemi kullanmayan çocuk doğurma potansiyeli olan kadınlarda kontrendikedir"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Etkin madde veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan ile güçlü CYP3A4 indükleyicilerinin (ör. rifampisin, sarı kantaron, karbamazepin ve fenitoin) kombinasyonundan kaçınılmalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan ile güçlü CYP3A4 indükleyicilerinin (ör. rifampisin, sarı kantaron, karbamazepin ve fenitoin) kombinasyonundan kaçınılmalıdır"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan ile güçlü CYP3A4 indükleyicilerinin (ör. rifampisin, sarı kantaron, karbamazepin ve fenitoin) kombinasyonundan kaçınılmalıdır"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan ile güçlü CYP3A4 indükleyicilerinin (ör. rifampisin, sarı kantaron, karbamazepin ve fenitoin) kombinasyonundan kaçınılmalıdır"
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[8]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[9]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[11]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[12]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan güçlü CYP3A4 inhibitörleri (ör. itrakonazol, ketokonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, ritonavir ve sakinavir) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[13]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli ikili CYP3A4 ve CYP2C9 inhibitörleri (ör. flukonazol ve amiodaron) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[14]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli ikili CYP3A4 ve CYP2C9 inhibitörleri (ör. flukonazol ve amiodaron) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[15]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli ikili CYP3A4 ve CYP2C9 inhibitörleri (ör. flukonazol ve amiodaron) ile birlikte uygulandığında dikkatli olunmalıdır"
+    },
+    "interactions[16]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    },
+    "interactions[17]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    },
+    "interactions[18]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    },
+    "interactions[19]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    },
+    "interactions[20]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    },
+    "interactions[21]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    },
+    "interactions[22]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    },
+    "interactions[23]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "Masitentan orta dereceli CYP3A4 inhibitörü (ör. siprofloksasin, siklosporin, diltiazem, eritromisin, verapamil) ve orta dereceli CYP2C9 inhibitörü (ör. mikonazol, piperin) ile birlikte uygulandığında da dikkatli olunmalıdır"
+    }
+  }
+}

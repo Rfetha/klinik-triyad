@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Böbrek/Karaciğer yetmezliği olan hastalar özel çalışma yürütülmemiştir' derecesiz; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'600 mg/gün ... önerilmektedir' tek değerli önerilen günlük doz (K140-2); açık maksimum yok. Oral devamda da günlük 600 mg."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "'insülin ve/veya oral antidiyabetiklerin dozlarının azaltılması gerekli olabilir' -> DOSE_LIMIT (K155-1). Eş ad: ilk cümlede 'oral antidiabetik ajanların'; ad DOSE_LIMIT cümlesindeki yazımdan (K156-6, K157-2)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Alkol: 'alkol almaktan kaçınmaları önerilir' eylemli -> WARN (K156-1, 'kaçınılmalıdır' gücü K133). Gerekçe nöropati risk faktörü, ilaç etkisi değil; nota."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "Belgede 'Alfa-lipoik aside' (tireli); paket etken adı 'alfa lipoik asit'. §4.4/§4.8 'Tioktik asit' eş adı da geçer."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz 'Toplam kg vücut ağırlığı başına 4 mg' (mg/kg, istisnai durumda aşılabilir) ve işlem başına '5-15 ml'; günlük mg değil → null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'kesinlikle gerekli olmadıkça gebelik döneminde kullanılmamalıdır' koşulla izin → WARN (K133)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "'Diğer anesteziklerle bir gün içerisinde kombinasyon ... aditif etkiye yol açma riski vardır' eylem fiilsiz ama klinik risk bildiriyor (kuramsal değil) → WARN (K140-6 emsali). Belge adı aynen."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Böbrek bölümü/eşiği yok. §4.4 alkol/potasyum/sodyum içeriği yardımcı madde bildirimi, etkileşim değil."
+  }
+]

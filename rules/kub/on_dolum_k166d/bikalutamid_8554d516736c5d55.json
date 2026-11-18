@@ -1,0 +1,283 @@
+{
+  "active_ingredient": "bikalutamid",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 150,
+  "indication": [
+    "progresyon riski yüksek olan lokal ileri prostat kanseri olan hastalarda, tek başına veya radikal prostatektomiye veya radyoterapiye adjuvan tedavi",
+    "cerrahi kastrasyonun ya da diğer tıbbi girişimlerin uygun veya kabul edilebilir olmadığı ve uygulanmadığı lokal ileri, metastaz yapmamış prostat kanserinin tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "bikalutamid"
+  ],
+  "interactions": [
+    {
+      "partner": "terfenadin",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.2"
+    },
+    {
+      "partner": "astemizol",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.2"
+    },
+    {
+      "partner": "sisaprid",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.2"
+    },
+    {
+      "partner": "CYP3A4 tarafından metabolize edildiği bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.3"
+    },
+    {
+      "partner": "midazolam",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "kalsiyum kanal blokerleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "ilaç oksidasyonunu inhibe edebilen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "ketokonazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "kumarin antikoagülanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "varfarin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.4"
+    },
+    {
+      "partner": "QT aralığını uzattığı bilinen",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "antiaritmik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "kinidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "disopiramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sotalol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "dofetilid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "ibutilid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "metadon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "moksifloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "antipsikotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Torsades de pointes'i indüklediği bilinen ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    }
+  ],
+  "source": "KÜB §4.5, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Yaşlılar da dahil yetişkin erkeklerde günde 1 defa 1 tablet (150 mg) kullanılır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "PROCALUT 150 mg progresyon riski yüksek olan lokal ileri prostat kanseri olan hastalarda, tek başına veya radikal prostatektomiye veya radyoterapiye adjuvan tedavi olarak kullanılır"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "Gebelik dönemi PROCALUT kadınlarda kontrendikedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "PROCALUT, etkin maddeye veya yardımcı maddelerden herhangi birine karşı aşırı duyarlılık gösterdiği bilinen hiçbir hastada kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "PROCALUT’un terfenadin, astemizol veya sisaprid ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[1]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "PROCALUT’un terfenadin, astemizol veya sisaprid ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[2]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "PROCALUT’un terfenadin, astemizol veya sisaprid ile birlikte kullanımı kontrendikedir"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 3,
+      "quote": "Bikalutamidin sitokrom P450 (CYP3A4) inhibitörü olduğu gösterildiğinden, öncelikle CYP3A4 tarafından metabolize edildiği bilinen ilaçlar ile birlikte dikkatle kullanılmalıdır"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "28 gün boyunca bikalutamid ile birlikte kullanılan midazolam ile ortalama EAA değerinde %80’e varan artışlar kaydedilmiştir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "PROCALUT siklosporin ve kalsiyum kanal blokerleri gibi ilaçlarla birlikte dikkatle kullanılmalıdır. İlacın etkisini arttırdığı veya istenmeyen etkilerinin ortaya çıktığını gösteren kanıtlar varlığında, bu ilaçlarda dozun azaltılması gerekebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "PROCALUT siklosporin ve kalsiyum kanal blokerleri gibi ilaçlarla birlikte dikkatle kullanılmalıdır. İlacın etkisini arttırdığı veya istenmeyen etkilerinin ortaya çıktığını gösteren kanıtlar varlığında, bu ilaçlarda dozun azaltılması gerekebilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Simetidin veya ketokonazol gibi ilaç oksidasyonunu inhibe edebilen ilaçlarla birlikte PROCALUT’un kullanılması sırasında dikkatli olunmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Simetidin veya ketokonazol gibi ilaç oksidasyonunu inhibe edebilen ilaçlarla birlikte PROCALUT’un kullanılması sırasında dikkatli olunmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Simetidin veya ketokonazol gibi ilaç oksidasyonunu inhibe edebilen ilaçlarla birlikte PROCALUT’un kullanılması sırasında dikkatli olunmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bu nedenle PROCALUT, eş zamanlı olarak kumarin antikoagülanlar alan hastalara uygulandığında PT/INR yakından takip edilmeli ve antikoagülan dozunun ayarlanması düşünülmelidir"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Bikalutamid ile birlikte uygulandığında varfarin ve diğer kumarin antikoagülanların etkisinin arttığına ilişkin bildirimler yapılmıştır. Bu nedenle PROCALUT, eş zamanlı olarak kumarin antikoagülanlar alan hastalara uygulandığında PT/INR yakından takip edilmeli ve antikoagülan dozunun ayarlanması düşünülmelidir"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "PROCALUT'un QT aralığını uzattığı bilinen veya sınıf IA (örn. kinidin, disopiramid) veya sınıf III (örn. amiodaron, sotalol, dofetilid, ibutilid) antiaritmik ilaçlar, metadon, moksifloksasin ve antipsikotikler gibi Torsades de pointes'i indüklediği bilinen ilaçlarla birlikte kullanımı dikkatle değerlendirilmelidir"
+    }
+  }
+}

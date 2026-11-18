@@ -1,0 +1,62 @@
+[
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "Böbrek: §4.2 s.2 'Böbrek ve karaciğer bozukluklarında teofilin itrahı yavaşlar, bu tip hastalar daha düşük dozlara ihtiyaç duyarlar, doz yükseltilirken özellikle dikkatli olunmalıdır' ve §4.4 s.3 'Karaciğer ya da böbrek işlevsel bozuklukları olanlar' derecesiz → bant yok, measure null (§5 kapsam dışı)."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 8,
+  "note": "Doz mg/kg/gün (erişkin 11-13 mg/kg/gün) ve tablet sayısı (erişkin 2-3 tablet × 300 mg); açık maksimum yok, günlük mg hesap gerektirir → null (K140-2)."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "§4.6 s.7 'gerekli olduğundan emin olunmadıkça hamilelerde kullanılmaması tavsiye edilir', ilk trimester 'kaçınılmalıdır', 2.-3. trimester yarar/risk; §4.4 s.3 'ancak zorunlu koşullarda ... kullanılır': hepsi WARN (K131, K133)."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 10,
+  "note": "§4.3 'Efedrin tedavisi alan çocuklarda' kullanılmamalıdır: yasak hasta grubu (çocuk) ile nitelenmiş → WARN (K156-4); erişkin için hüküm yok."
+ },
+ {
+  "field": "interactions[1]",
+  "rule_no": 0,
+  "note": "Hipokalemi: §4.4 s.4 'diüretik, steroid, beta agonist' ve §4.5 s.6 'steroidler, diüretikler ve beta-2 agonist' eş adlar; §4.5 s.6 'Teofilin, diüretiklerin idrar söktürücü etkisini artırır' ve §4.5 s.4 'beta sempatomimetiklerle ... sinerjik etki' de aynı partnerlere düşer; hepsi WARN, ilk geçen ad yazıldı (K156-6)."
+ },
+ {
+  "field": "interactions[6]",
+  "rule_no": 0,
+  "note": "Alkol: §4.5 indükleyici başlığında ('alkol kullananlarda'); başlığın doz cümlesi 'Bu ilaçlardan' der, alkol ilaç değil → eylemsiz WARN (K156-1). Sigara partner değil (K169-3)."
+ },
+ {
+  "field": "interactions[7]",
+  "rule_no": 0,
+  "note": "İndükleyiciler: başlık 'Teofilinin metabolizmasını artırıp, plazma düzeyini ve etkinliğini azaltan ilaçlar' eylemsiz; liste sonrası s.5 'Bu ilaçlardan herhangi biriyle birlikte kullanıldığında kandaki teofilin seviyesi ölçülmeli ve gerektiğinde doz artırımı yapılacak şekilde doz yeniden belirlenmelidir' → DOSE_LIMIT (K155-1, K156-7). Liste s.4-s.5'e taşıyor; alıntılar listenin sayfası. 'özellikle feno- ve pento barbitürat' eksiltili alt adlar ayrı partner kurulmadı (K147-3); kılıç otu bitkisel (K35). Fenitoin ayrıca s.6 'fenitoinin kararlı durum düzeyini azaltabilir' (WARN), ağır DOSE_LIMIT kaldı (K141-12)."
+ },
+ {
+  "field": "interactions[17]",
+  "rule_no": 0,
+  "note": "İnhibitörler: başlık 'Teofilinin metabolizmasını azaltıp, plazma düzeyini ve etkinliğini artıran ilaçlar' + 'aşırı doz tehlikesi ve giderek artan yan etki riskleri ... oluşabilir' eylem fiilsiz → liste WARN (K140-6). Örnek adlar ayrı partner (K140-3). 'giraz inhibitörleri' parantez içi eş ad, 'kinolon sınıfı antibiyotikler' ile tek partner; s.5 'Diğer kinolonlar' (WARN) da aynı sınıf (K156-6). 'izonikotinik asit hidrazit' = s.6 'İzoniazid' ('Teofilin seviyesinin kontrol edilmesi gerekir', WARN): eş ad, ilk geçen ad (K156-6). 'influenza ve BCG aşısı' eksiltili; İnfluenza aşısı s.5'teki tam adlı cümleyle, BCG aşısı listeden."
+ },
+ {
+  "field": "interactions[38]",
+  "rule_no": 6,
+  "note": "Fluvoksamin: 'kaçınılmalıdır' (WARN) + 'teofilin dozu ikiye bölünmelidir' (DOSE_LIMIT) → ağır DOSE_LIMIT (K141-12)."
+ },
+ {
+  "field": "interactions[50]",
+  "rule_no": 6,
+  "note": "Ranitidin, asiklovir, zafirlukast: ardından gelen 'Eş zamanlı kullanımda bireysel olarak gerekli olan teofilin miktarı dikkatli biçimde belirlenmelidir' doz ayarı ana yönergesi → DOSE_LIMIT (K155-1). Siprofloksasin, enoksasin, grepafloksasin, klinafloksasin '% ... oranlarında azaltılmalıdır' → DOSE_LIMIT."
+ },
+ {
+  "field": "interactions[60]",
+  "rule_no": 0,
+  "note": "'Beta blokörler' (s.6) = 'beta reseptör blokörleri' eş ad, tek partner (K156-6); propranolol ayrı üye. Belirli florokinolonlar konvülsiyon eşiği WARN; kinolon sınıfından ayrı alt sınıf olarak kaldı."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Yazılmadı: 'Bu enzimi etkileyen diğer ilaçlar' (CYP1A2; anaforik ad, K142-16), 'Tiroid hastalığı veya ilişkili tedavi' (ad yok), 'diğer ilaçlarla uzun süre eş zamanlı kullanılması' genel cümle, elektrokonvulsif tedavi (ilaç değil), kılıç otu (bitkisel), başka uzatılmış salımlı teofilin preparatı (aynı etken). MÜKERRER değil: tabanda teofilin yok; ilaclardb'de teofilin ürünlerinin ham etken alanı 'Sefaklor Monohidrat' yazılı (R03DA04, veri hatası), onaylı sefaklor ile ATC ortaklığı bu hatadan."
+ }
+]

@@ -1,0 +1,47 @@
+{
+  "active_ingredient": "erdostein",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 25,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Patolojik mukusla karakterize farenjit, larenjit, trakeit, bronşit ve bronkopnömoni gibi üst ve alt solunum yolu enfeksiyonları",
+    "kronik bronşit ve kronik obstrüktif akciğer hastalığında (KOAH) solunum yollarında biriken yoğun kıvamlı mukusun atılması"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [],
+  "interactions": [],
+  "source": "KÜB §4.3, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "ERDOVENT, ağır böbrek yetmezliğinde (kreatin klerens <25 mL/dak) veya ağır karaciğer yetmezliğinde"
+    },
+    "bands[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "ERDOVENT, ağır böbrek yetmezliğinde (kreatin klerens <25 mL/dak) veya ağır karaciğer yetmezliğinde"
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Patolojik mukusla karakterize farenjit, larenjit, trakeit, bronşit ve bronkopnömoni gibi üst ve alt solunum yolu enfeksiyonları ve özellikle kronik bronşit ve kronik obstrüktif akciğer hastalığında (KOAH) solunum yollarında biriken yoğun kıvamlı mukusun atılmasında endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 3,
+      "quote": "Hamilelik dönemlerinde erdostein kullanımı ile ilgili yeterli çalışma bulunmadığından, bu dönemlerde önerilmemektedir."
+    }
+  }
+}

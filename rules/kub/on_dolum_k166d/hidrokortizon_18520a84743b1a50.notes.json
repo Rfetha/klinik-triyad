@@ -1,0 +1,62 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.3 'HİDROZON böbrek yetmezliği olan hastalarda dikkatli kullanılmalıdır' ve §4.4 s.8 madde 9 derecesiz ve sayısız; bant yazılmadı (kılavuz §5 kapsam dışı), measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 7,
+    "note": "IV doz '100 mg - 500 mg arasında' ve '2, 4 veya 6 saat aralıklarla tekrar edilebilir'; günlük maksimum yazmıyor, hesap gerektirir (K140-2), null. Çocukta 'günlük doz 25 mg’dan az olmamalıdır' alt sınır."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.14 'HİDROZON gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN; s.15 'yararın ... riskten daha fazla olduğu durumlarda verilmelidir' aynı güçte."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.3 'İmmunosupresif dozda kortikosteroid alan hastalarda canlı veya zayıflatılmış canlı aşıların uygulanması kontrendikedir' hidrokortizon dozuyla nitelenmiş yasak → WARN (K156-4, K157-1; metilprednisolon onaylı emsali). §4.4 s.5 aynı hüküm eş ad. 'Öldürülmüş veya inaktive edilmiş aşılar ... uygulanabilir; ancak ... cevabı azaltabilir' eylemsiz etki → WARN."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 6,
+    "note": "Digoksin §4.4 s.6 ve Tablo 1 'Kardiyak Glikozitler - DİGOKSİN' (s.13) eş ad, ilk geçen ad (K156-6). NSAİİ: §4.4 s.9 'Nonsteroidal antienflamatuar ilaçlar (NSAİİ'ler)', s.10 'nonsteroidal anti-enflamatuar ajanlar', Tablo 1 'NSAİİ (Steroid Olmayan Antiinflammatuvar İlaçlar)' eş ad. Aspirin: Tablo 1 'Yüksek Doz ASPİRİN (Asetilsalisilik asit)' salisilat klirensi PK'sı aynı partner, WARN."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "§4.5 madde 2-4 'hidrokortizon dozu azaltılabilir / artırılabilir / uygun doz ayarlamaları gerekebilir' → DOSE_LIMIT (K155-1). Tablo 1'de 'CYP3A4 inhibitörü/indükleyicisi/substratları' diye adlandırılan üyeler sınıfın eylemini alır (K168, K169; metilprednisolon onaylı emsali): izoniyazid, aprepitant, fosaprepitant, itrakonazol, ketokonazol, HIV-proteaz inhibitörleri (indinavir, ritonavir K140-3), kobistat, diltiazem, etinilestradiol/noretindron, siklosporin, siklofosfamid, takrolimus, klaritromisin, eritromisin, troleandomisin, rifampin, karbamazepin, fenobarbital, fenitoin. Tablodaki büyük harfli eş adlar (KETOKONAZOL, ITRAKONAZOL, KLARİTROMİSİN, RİFAMPİN, KARBAMAZEPİN, FENOBARBİTAL, FENİTOİN) madde 2-3'teki ilk yazımla tek partner (K156-6). Greyfurt suyu gıda (K35), yazılmadı."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "§4.4 s.10 'Kobikistat içeren ürünler de dahil olmak üzere CYP3A inhibitörleri ile birlikte ... kombinasyondan kaçınılmalıdır' (WARN) ile §4.5 'CYP3A4 inhibitörleri' (DOSE_LIMIT) eş ad sayıldı; ağır eylem ve ad DOSE_LIMIT cümlesinden (K156-6, K157-2). 'Kobikistat' (§4.4) ile Tablo 1 'KOBİSTAT' de tek partner; belgede doğru yazım (kobisistat) geçmiyor, tablo yazımı kaldı (K158)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "İZONİYAZİD (s.12) ve KOBİSTAT (s.13): tablo hücresindeki 'CYP3A4 inhibitörü' etiketi önceki sayfada (s.11 / s.12) kaldığı için alıntı tek sayfaya sığan ad satırıyla sınırlı; eylem satırın sınıf etiketinden (K155-2, K169)."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 0,
+    "note": "Tablo 1 antikolinerjik satırı: 'Kortikosteroidler antikolinerjiklerin etkilerini değiştirebilir' + akut miyopati + pankuronyum/veküronyum antagonizmi + 'tüm rakip nöromusküler blokerlerda beklenebilir' eylemsiz etki → WARN. 'nöromusküler bloker ilaçlar' (madde 1) NÖROMUSKÜLER BLOKERLER eş adı. 'Aromataz İnhibitörleri' tablo kategori etiketi, yalnız AMİNOGLUTETİMİD yazıldı."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 6,
+    "note": "'antidiyabetik ajanların doz ayarlamaları gereklidir' → DOSE_LIMIT (K155-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı (belgenin önerdiği/tedavi ilacı, K169): §4.2 'metil prednizolon sodyum süksinat gibi bir kortikosteroid tercih edilmelidir', 'Profilaktik antiasit tedavisi', §4.4 VZIG, intramüsküler immünoglobulin, anti tüberküloz tedavisi/kemoprofilaksi, 'Tuz diyeti ve potasyum takviyesi gerekli olabilir'. §4.4 'İmmün sistemini baskılayan ilaçlar kullanan kişiler' eylemsiz hasta durumu (K141-10). §4.5 madde 1 genel metabolizma cümlesi eylemsiz."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' boş; null."
+  }
+]

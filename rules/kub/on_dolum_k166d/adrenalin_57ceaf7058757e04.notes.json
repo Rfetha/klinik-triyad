@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'aşağıdaki hastalıklara sahip kişilerde dikkatli kullanılmalıdır: ... şiddetli böbrek yetmezliği' sözel derece -> [null,30) WARN (K143); ölçü adı yok -> GFR (K146 D20). §4.2 s.3 böbrek yetmezliği 'Veri bulunmamaktadır' derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'bir defada verilen doz 1 mg’ı geçmemelidir' tek doz sınırı, günlük değil; dozlar tekrarlanabilir (10-15 dk, 20 dk-4 saat aralıklarla). Günlük maksimum yok, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'yalnızca potansiyel yararları ... ağır basıyorsa kullanılmalıdır' -> WARN. 'doğumun ikinci evresinde parenteral adrenalin kullanılmamalıdır' (ve §4.4 'doğumun ikinci aşamasında kullanılmamalıdır') zamanla nitelenmiş yasak -> WARN (K156-4), ağır hüküm değil."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Halojenli hidrokarbon anestezikleri eş adlar: §4.3 'halojenli hidrokarbon türevi anestezik' (CI), §4.4 'halojenli hidrokarbon anesteziklerle' (dikkatli), §4.5 s.7 'halojenli hidrokarbon genel anestezikleri' (aritmi, eylemsiz). Ağır eylemin cümlesindeki ad kaldı (K156-6, K157-2); çelişki conflicts'ta. 'genel anestezide' bağlamı ilacın kullanım ortamı, yasağı daraltan koşul sayılmadı."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-2): Fenotiyazinler §4.3 'fenotiyazinlerin neden olduğu dolaşım kollapsı veya hipertansiyonu önlemek amacıyla kullanımda kontrendikedir' ve §4.5 s.7 '... hipotansiyonu önlemek için kullanılmamalıdır'. Yasak fenotiyazin alan her hastaya değil, fenotiyazine bağlı hipotansiyonun adrenalinle tedavisine (amaç/hasta koşulu) yönelik -> WARN (K156-4); seçenek b: koşulsuz 'kontrendikedir' okunursa CONTRAINDICATED."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Lokal anestezikler: 'karıştırıldığında parmaklarda, kulakta, burunda ve genital bölgelerde kullanılmamalıdır' uygulama bölgesiyle nitelenmiş yasak -> WARN (K156-4). Lokal anesteziklere katılım aynı zamanda endikasyon (§4.1, §4.2); K169-3 endikasyonun eş ilacı satırı WARN kalır."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Sempatomimetik ajanlar: 'diğer sempatomimetik ajanlarla birlikte uygulanmamalıdır' koşulsuz -> CONTRAINDICATED (K131)."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "'kalbi aritmilere karşı duyarlı hale getirebilecek yüksek dozda başka ilaçlar (örn. kardiyak glikozidler) alan hastalarda kullanılmamalıdır' dozla nitelenmiş yasak -> WARN (K156-4, K157-1); sınıf adı belgedeki ifade, örnek ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Fentolamin/alfa blokerler: 'antagonize eder. Bu etki adrenalin doz aşımında faydalı olabilir' eylemsiz etki -> WARN. Guanetidin s.7 'Antihipertansif ajanlar:' altında tekrar geçer (eş satır, nota). Yazılmadı: §4.1 H1 reseptör antagonisti (klorfeniramin) ve sodyum bikarbonat (endikasyon içinde önerilen tedavi, §4.1 satır üretmez); 'Fenotiyazinler alfa-adrenerjik reseptörleri bloke eder' eylemsiz, fenotiyazin satırına dahil."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'adrenaline karşı aşırı duyarlılığı olanlarda ... kontrendikedir' -> adrenalin. Sodyum metabisülfit yardımcı madde, yazılmadı."
+  }
+]

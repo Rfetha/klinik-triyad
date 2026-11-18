@@ -1,0 +1,187 @@
+{
+  "active_ingredient": "roksadustat",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "kronik böbrek hastalığı (KBH) ile ilişkili semptomatik anemi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "roksadustat"
+  ],
+  "interactions": [
+    {
+      "partner": "fosfat bağlayıcılar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "çok değerlikli katyonlar içeren diğer tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "sevelamer karbonat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kalsiyum asetat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kalsiyum, demir, magnezyum veya alüminyum içeren diğer ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Gemfibrozil",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "probenesid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "CYP2C8’in diğer güçlü inhibitörleri veya indükleyicileri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "UGT1A9’un diğer güçlü inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "statinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "simvastatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "rosuvastatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "atorvastatin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "BCRP veya OATP1B1 substratları olan diğer tıbbi ürünler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.9"
+    },
+    {
+      "partner": "ESA’lar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    }
+  ],
+  "source": "KÜB §4.5, s.9",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "ERNEVOD, kronik böbrek hastalığı (KBH) ile ilişkili semptomatik anemisi olan yetişkin hastaların tedavisi için endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 10,
+      "quote": "Roksadustat gebeliğin üçüncü trimesterinde kontrendikedir"
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "ERNEVOD aşağıdaki durumlarda kontrendikedir: • Etkin maddeye, yer fıstığına, soyaya veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Roksadustat, fosfat bağlayıcıların veya çok değerlikli katyonlar içeren diğer tıbbi ürünlerin veya takviyelerin uygulanmasından en az 1 saat sonra alınmalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Roksadustat, fosfat bağlayıcıların veya çok değerlikli katyonlar içeren diğer tıbbi ürünlerin veya takviyelerin uygulanmasından en az 1 saat sonra alınmalıdır"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sağlıklı gönüllülerde roksadustatın fosfat bağlayıcılar sevelamer karbonat veya kalsiyum asetat ile birlikte uygulanması, roksadustat EAA’nı sırasıyla %67 ve %46, Cmaks’ı da sırasıyla %66 ve %52 oranında azaltmıştır. Roksadustat, fosfat bağlayıcılar veya kalsiyum, demir, magnezyum veya alüminyum içeren diğer ürünler gibi çok değerlikli katyonlarla şelat oluşturabilir."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sağlıklı gönüllülerde roksadustatın fosfat bağlayıcılar sevelamer karbonat veya kalsiyum asetat ile birlikte uygulanması, roksadustat EAA’nı sırasıyla %67 ve %46, Cmaks’ı da sırasıyla %66 ve %52 oranında azaltmıştır. Roksadustat, fosfat bağlayıcılar veya kalsiyum, demir, magnezyum veya alüminyum içeren diğer ürünler gibi çok değerlikli katyonlarla şelat oluşturabilir."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Sağlıklı gönüllülerde roksadustatın fosfat bağlayıcılar sevelamer karbonat veya kalsiyum asetat ile birlikte uygulanması, roksadustat EAA’nı sırasıyla %67 ve %46, Cmaks’ı da sırasıyla %66 ve %52 oranında azaltmıştır. Roksadustat, fosfat bağlayıcılar veya kalsiyum, demir, magnezyum veya alüminyum içeren diğer ürünler gibi çok değerlikli katyonlarla şelat oluşturabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Gemfibrozil, probenesid, CYP2C8’in diğer güçlü inhibitörleri veya indükleyicileri veya UGT1A9’un diğer güçlü inhibitörleri ile eş zamanlı tedaviye başlanırken veya tedavi kesilirken Hb düzeyleri izlenmelidir. Hb izlemine göre doz ayarlama kuralları (bkz. Tablo 2) takip edilerek roksadustat dozu ayarlanmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Gemfibrozil, probenesid, CYP2C8’in diğer güçlü inhibitörleri veya indükleyicileri veya UGT1A9’un diğer güçlü inhibitörleri ile eş zamanlı tedaviye başlanırken veya tedavi kesilirken Hb düzeyleri izlenmelidir. Hb izlemine göre doz ayarlama kuralları (bkz. Tablo 2) takip edilerek roksadustat dozu ayarlanmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Gemfibrozil, probenesid, CYP2C8’in diğer güçlü inhibitörleri veya indükleyicileri veya UGT1A9’un diğer güçlü inhibitörleri ile eş zamanlı tedaviye başlanırken veya tedavi kesilirken Hb düzeyleri izlenmelidir. Hb izlemine göre doz ayarlama kuralları (bkz. Tablo 2) takip edilerek roksadustat dozu ayarlanmalıdır."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Gemfibrozil, probenesid, CYP2C8’in diğer güçlü inhibitörleri veya indükleyicileri veya UGT1A9’un diğer güçlü inhibitörleri ile eş zamanlı tedaviye başlanırken veya tedavi kesilirken Hb düzeyleri izlenmelidir. Hb izlemine göre doz ayarlama kuralları (bkz. Tablo 2) takip edilerek roksadustat dozu ayarlanmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Diğer statinler ile etkileşimler de beklenmektedir. Roksadustat ile eş zamanlı uygulandıklarında, bu etkileşim göz önünde bulundurulmalıdır, statinlerle ilişkili advers reaksiyonlar ve statin dozunun azaltılması ihtiyacı izlenmelidir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "200 mg roksadustatın simvastatin ile eş zamanlı uygulanması, sağlıklı gönüllülerde simvastatin EAA ve Cmaks’ını sırasıyla 1,8 kat ve 1,9 kat ve simvastatin asit (simvastatinin aktif metaboliti) EAA ve Cmaks’ını ise sırasıyla 1,9 kat ve 2,8 kat artırmıştır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "200 mg roksadustatın rosuvastatin ile eş zamanlı uygulanması, rosuvastatin EAA ve Cmaks’ını sırasıyla 2,9 kat ve 4,5 kat artırmıştır. 200 mg roksadustatın atorvastatin ile eş zamanlı uygulanması, atorvastatin EAA ve Cmaks’ını sırasıyla 2 kat ve 1,3 kat artırmıştır."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "200 mg roksadustatın rosuvastatin ile eş zamanlı uygulanması, rosuvastatin EAA ve Cmaks’ını sırasıyla 2,9 kat ve 4,5 kat artırmıştır. 200 mg roksadustatın atorvastatin ile eş zamanlı uygulanması, atorvastatin EAA ve Cmaks’ını sırasıyla 2 kat ve 1,3 kat artırmıştır."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 9,
+      "quote": "Roksadustat, BCRP veya OATP1B1 substratları olan diğer tıbbi ürünlerin plazma maruziyetini artırabilir. Eş zamanlı uygulanan tıbbi ürünlerin olası advers reaksiyonları izlenmelidir ve doz buna göre ayarlanmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Roksadustat, ESA’larla kombinasyon halinde incelenmediği için, birlikte uygulanmaları tavsiye edilmez."
+    }
+  }
+}

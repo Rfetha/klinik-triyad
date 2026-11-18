@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan veya hemodiyaliz uygulanmakta olan hastalarda herhangi bir doz ayarlamasına gerek yoktur' derecesiz; sözel derece yok, bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Erişkin: '100 mg’lık başlangıç dozunun ardından ... her 12 saatte bir 50 mg' (12 saatlik doz; günlük değer hesap gerektirir, K140-2) -> null. 'maksimum 50 mg' 8-12 yaş çocuk tek dozu."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Tetrasiklin sınıfı antibiyotiklere karşı aşırı duyarlılık gösteren hastalar, tigesikline karşı aşırı duyarlılık gösterebilir' uyarı cümlesi, kontrendikasyon maddesi değil; yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Antikoagülanlar: §4.4 s.3 'antikoagülan kullanan hastalarda özel bakım önerilmektedir' eş ad (K156-6). Varfarin ayrı partner yazılmadı: PK değişikliği (R/S-varfarin EAA artışı) ile aynı pasajda 'anlamlı INR değişikliklerine yol açabileceğini düşündürmemektedir' (K142-14, K156-5); izlem yönergesi 'antikoagülanlar' sınıfına yazılı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: CYP450 inhibitör/indükleyicileri ('etkilenmesi beklenmemektedir'); digoksin ('doz ayarlamasına gerek yoktur'); P-gp inhibitörleri (ketakonazol, siklosporin) ve P-gp indükleyicileri (rifampisin): in vitro P-gp substratlığına dayanan, eylem fiilsiz 'farmakokinetiğini etkileyebilir' cümlesi (K146 D19, K164)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Sayısal lab eşiği yok. Şiddetli karaciğer yetmezliğinde (Child Pugh C) doz %50 azaltılır (25 mg/12 saat); karaciğer sözel ifadesi lab'e girmez."
+  }
+]

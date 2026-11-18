@@ -1,0 +1,62 @@
+[
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "Böbrek: §4.2 s.6 'Böbrek yetmezliği olan hastalarda dozun azaltılması, hemodiyaliz hastalarında dozun artırılması gerekebilir' ve §4.4 s.14 'doz uygun şekilde azaltılmalıdır' derecesiz ve sayısız → bant yok, measure null (§5 kapsam dışı)."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 9,
+  "note": "3000 mg: bipolar idame 'İstisnai durumlarda, doz günde 3.000 mg’dan fazla olmayacak şekilde artırılabilir' (belgedeki tek mg/gün üst sınır, K156-8). Epilepside doz mg/kg (20-30 mg/kg/gün; '50 mg/kg'ın üzerinde ... yakın takip'), mg/gün maksimum yok."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "Bipolar endikasyonunda koşulsuz kontrendike, epilepside alternatif varsa kontrendike; en ağır CI (K156-11, topiramat emsali). Gebelik Önleme Programı koşulları çocuk doğurma potansiyelli kadın içindir."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 0,
+  "note": "Östrojen: §4.4 s.9 ve §4.5 s.17 aynı içerik; başlık 'Östrojen içeren ilaçlar' ile cümledeki 'östrojen içeren tıbbi ürünler' eş ad, eylem cümlesindeki yazım (K156-6, K157-2). 'Östrojen içeren hormonal kontraseptifler' belgenin 'dahil' ile adlandırdığı üye, ayrı partner (K140-3). Ters yönde 'valproat hormonal kontraseptiflerin etkililiğini azaltmaz' satır üretmez."
+ },
+ {
+  "field": "interactions[2]",
+  "rule_no": 0,
+  "note": "Divalproat/valpromid: koşulsuz 'birlikte kullanılmamalıdır' → CI. 'aynı şekilde dönüşüme uğrayan diğer tıbbi ürünler' anaforik ad, grup satırı kurulmadı (K142-16)."
+ },
+ {
+  "field": "interactions[5]",
+  "rule_no": 0,
+  "note": "Penemler (karbapenemler): §4.4 s.13 'önerilmez' ve §4.5 s.16 'kaçınılmalıdır' → WARN; parantez içi alt sınıf ayrı partner (K140-3). Lamotrijin: §4.4 s.13 yazımı 'Lamotrojin' yazım hatası, §4.5'teki doğru yazım partner adı (K158)."
+ },
+ {
+  "field": "interactions[8]",
+  "rule_no": 0,
+  "note": "§4.4 s.15 'K vitamini antagonisti' ile §4.5 s.19 'K Vitamini antagonistleri' eş ad, ilk geçen yazım (K156-6)."
+ },
+ {
+  "field": "interactions[11]",
+  "rule_no": 6,
+  "note": "DOSE_LIMIT (K155-1): aztreonam 'olası antikonvülzan doz ayarlaması gereklidir', karbamazepin 'her iki antikonvülsanın dozunun ayarlanması gereklidir', felbamat 'valproik asit dozunun ayarlanması gerekebilir', nimodipin 'hipotansif hastalarda nimodipin dozunun azaltılması gerekebilir' (doz ana yönerge, K156-3), propofol 'dozunda azaltma düşünülmelidir', rifampisin 'dozunun ayarlanması gerekebilir' ('rifampin' eş yazım nota), enzim indükleyici antiepileptikler ve örnekleri fenitoin/fenobarbital/karbamazepin 'dozajı ... ayarlanmalıdır'. Fenobarbital ayrıca s.17-18 'fenobarbital dozlarının derhal azaltılması' (cümle iki sayfaya taşıyor; alıntı s.20 indükleyici cümlesi). Fenitoin/fenobarbital hiperamonyemi izlem cümleleri (WARN) ağır DOSE_LIMIT altında (K141-12)."
+ },
+ {
+  "field": "interactions[21]",
+  "rule_no": 0,
+  "note": "Rufinamid: 'dikkatli olunması tavsiye edilir' (WARN) + '30 kg’dan hafif çocuklarda ... toplam günlük doz olarak 600 mg aşılmamalıdır' doz üst sınırı ana yönerge → DOSE_LIMIT (K155-1); sınır yalnız çocuk (<30 kg) için, erişkine uygulanacak doz yok. WARN okuması da mümkün."
+ },
+ {
+  "field": "interactions[30]",
+  "rule_no": 0,
+  "note": "Asetilsalisilik asit: s.19 'aynı anda uygulanmamalı' bebek/çocuk ve ateşli hastalıkla nitelenmiş yasak → WARN (K156-4); 'Asetilsalisilik asit gibi plazma proteinlerine yüksek oranda bağlanan tıbbi ürünler ... serbest valproik asit konsantrasyonunu artırabilir' (WARN). 'aspirin' (s.19 parantez) eş ad nota. Protein bağlı sınıf adları 'Önemli protein sabitleyici ilaçlar' (başlık), 'majör protein bağlı ilaçlar', 'plazma proteinlerine yüksek oranda bağlanan tıbbi ürünler' tek partner (K156-6). Salisilatlar: §4.4 s.12 'salisilat türevlerinin kullanımı da kesilmelidir' (düşük PT koşullu), §4.4 s.15 '3 yaşın altındaki çocuklarda ... salisilat kullanımı ... önerilmemelidir', §4.5 s.19 'kaçınılmalıdır' (çocuk) → WARN (K156-4), eş adlar tek partner. §4.2 s.6 'DEPAKİN ve salisilatlar aynı anda kullanılmamalıdır' koşulsuz ama §4.2 satır kaynağı değil (K168) — §4.4/4.5 hükümleri hep çocuk/koşul nitelikli."
+ },
+ {
+  "field": "interactions[35]",
+  "rule_no": 6,
+  "note": "Kannabidiol ve 'potansiyel hepatotoksisiteye sahip diğer antikonvülzanlar': monitörizasyon + 'anomalilerin olması durumunda dozu azaltma veya tedavinin kesilmesi düşünülmelidir' → DOSE_LIMIT (K155-1; koşullu doz azaltımı). 'diğer antikonvülzanlar' karaciğer hasarı riski eylemsiz → WARN."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Yazılmadı: St. John’s Wort / sarı kantaron (§4.3 ve §4.5 kontrendike, bitkisel ürün K35); lityum ('etkisi yoktur'); hormonal kontraseptif ters yön ('azaltmaz'); §4.4 s.14 hipokarnitinemi risk grubu listesindeki 'pivalat-konjuge tıbbi ürünler veya diğer antiepileptikler' (K156-2; pivalat satırı §4.5 s.19'dan); §4.4 s.12 pankreatit 'çoklu antikonvülzan tedavi' hasta grubu. Topiramat/asetazolamid s.20 'Diğer etkileşimler' tekrarı aynı WARN. Fenobarbital-primidon başlığında primidon yalnız hiperamonyemi WARN."
+ }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 'Orta ve ciddi böbrek yetmezliği (kreatinin klerensi < 50 mL/dak) hastalarında önlem alınmalıdır' sayısal eşik → [null,50) WARN ('önlem alınmalıdır' dikkat gücünde). §4.2 s.2 'orta ve ciddi böbrek yetmezliği hastalarında dikkatli kullanılmalıdır' aynı hüküm; sayısal bant esas (K143)."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 10,
+    "note": "UÇ: §4.4 s.3 'Vücut ağırlığında kademeli bir artış varsa ve serum sodyum düzeyi 130 mmol/litre’nin altına ... düşerse ... OCTOSTIM uygulaması derhal durdurulmalıdır'. D5/K140-5 'durdur + sayısal eşik' CONTRAINDICATED der; eşik ek hasta koşuluna (kilo artışı) bağlı, K156-4/K157-1 koşulla daraltılmış yasağı WARN yapar. Güvenli seçenek WARN yazıldı. Na mmol/L Özarda birimi. Plazma ozmolalitesi 270 mOsm/kg Özarda kodu değil, yazılmadı. §4.3 'Bilinen hiponatremi' sayısız, lab değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz 0,3 mikrogram/kg (vücut ağırlığı), 12-24 saat arayla 1-2 kez tekrarlanabilir; mg/gün değil, null."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.5 'Gebe kadınlara verilirken tedbirli olunmalıdır' → 'dikkatli' gücünde WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin maddeye ... aşırı duyarlılık' (K140-1) ve §4.4 s.4 'desmopressin ... aşırı duyarlılığı olan hastalarda kullanılmamalıdır'; etken adı geçen §4.4 cümlesi alıntılandı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.3 'Diüretik ajanlarla tedavinin gerektiği hastalarda ... önlemler alınmalıdır' tek başına duran ilaç-ilaç uyarısı (liste ya da ek hasta koşulu yok) → WARN. §4.3 'diüretik tedavisi gerektiren bilinen veya şüpheli kalp yetmezliği' hasta durumu tanımı, CI partner yazılmadı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.5 s.4 'su ve/veya sodyum homeostazını etkileyen ... maddeler' eş ad; §4.4'te ilk geçen ad yazıldı (K156-6). Örnek etkenler/sınıflar §4.5 cümlesinden ayrı partner (K140-3); 'seçici serotonin geri alım inhibitörleri (SSRI’ler)', 'trisiklik antidepresanlar (TCA’ler)', 'non-steroidal antienflamatuar ilaçlar (NSAID’ler)' kısaltmaları eş ad."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: hepatik metabolizmayı etkileyen ilaçlar ('etkileşime girmesi olasılık dahilinde değildir'; in vivo çalışma yok, D19); faktör VIII konsantresi (§4.2 tedaviye eklenebilecek ilaç, §4.5 dışı)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' boş; null."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "UÇ: §4.2 s.2 'orta şiddetli böbrek bozukluğu, önerilen dozların değiştirilmesi için bir neden oluşturmaz' 'doz ayarı gerekmez' eşdeğeri sayıldı; 'orta şiddetli' tek derece (orta, KDIGO G3) okundu -> [30,60) NO_ISSUE (K143). Seçenek b: 'orta-şiddetli' birleşik okuma [null,60). Ölçü adı yok -> GFR (K146 D20). Aynı belgede §4.2 s.3 'Böbrek yetmezliği ile ilgili veri mevcut değildir.' derecesiz, bant olmaz (kılavuz §5 kapsam dışı, rule 1)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz m2/mg/kg ve siklus başına (60-75 mg/m2 her 3-4 haftada; haftalık 20 mg/m2; intravezikal 30-50 mg instilasyon); günlük mg yok -> null. Kümülatif 550 mg/m2 azami doz da günlük değil."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Karaciğer: Tablo 1 serum bilirubin '1,2-3,0 mg/100 mL -> normal dozun %50'si', '> 3,0 mg/100 mL -> %25'i' (s.3). Birim mg/100 mL, Özarda TBil µmol/L; dönüştürme yasak, doz yüzde (mg/gün değil) -> lab yazılmadı. BSF retansiyonu Özarda kodu değil. Ciddi karaciğer yetmezliği CI sözel."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'açıkça gerekli olmadığı takdirde gebelik süresince kullanılmamalıdır' koşullu -> WARN (K131/K133). Gebelik kategorisi D."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'diğer antrasiklinlere veya antrasenediyonlara' sınıf adı -> 'antrasiklinler', 'antrasenediyonlar'."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.3 'Doksorubisinin, daunorubisinin, epirubisinin, idarubisinin ve/veya diğer antrasiklinlerin ... maksimum kümülatif dozları ile daha önceden tedavi uygulanmış olması' önceki tedavi öyküsü (hasta durumu), eşzamanlı çift değil -> yazılmadı (K140-4). §4.4 s.5 kardiyak risk faktörü listesindeki 'kardiyak kontraktiliteyi baskılayabilen ilaçlar', 'kardiyotoksik ilaçlar (örneğin, trastuzumab)' risk faktörü (K141-10); trastuzumab ayrı 'kaçınması gereklidir' cümlesinden yazıldı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "'kardiyak fonksiyonu yakından izlenmediği takdirde ... birlikte uygulanmamalıdır' koşullu yasak -> WARN (K156-4/K157-1). Eş ad (K156-6): §4.5 s.8 'potansiyel olarak kardiyotoksik diğer ilaçlar' ('izlenmesini gerektirir', WARN); §4.4 s.5 'trastuzumab gibi uzun yarılanma ömrü olan diğer kardiyotoksik ajanlar' (eylemsiz risk). Ad, en ağır eylem cümlesinden (K157-2)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'mümkünse ... 27 hafta sonrasına kadar ... kaçınması gereklidir' -> WARN (kaçınılmalı K133; 'mümkünse' kaçış K157-1)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "§4.4 'Diğer' paragrafı: 'diğer anti-kanser tedavilerin toksisitesini potensiyalize edebilir' + siklofosfamid/6-merkaptopurin toksisite artışı bildirimi, eylem fiili yok -> PK değişmeden advers olay artışı WARN (K156-5). Radyasyon ilaç değil. 'anti-kanser tedaviler' ile §4.5 'sitotoksik ilaçlar' ayrı adlandırma, ayrı partner bırakıldı (eş ad sayılabilir; inceleme)."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Sitarabin: §4.4 'Gastrointestinal' doksorubisin+sitarabin polikemoterapisiyle kolon ülserasyonu/nekrozu bildirimi, eylemsiz advers olay -> WARN (K156-5). Hasta grubu (lenfatik olmayan akut lösemi, üç ardışık gün) ile nitelenmiş; K156-2 sınırında, inceleme."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Canlı aşı: 'canlı bir aşı ile aşılamadan kaçınılmalıdır' -> WARN (K133). Ad önceki cümledeki 'canlı veya canlılığı azaltılmış aşılar' (eylem cümlesindeki 'canlı bir aşı' alıntıda ad olarak birebir kurulamıyor; iki cümle tek alıntı)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Ölü/inaktive aşılar: 'uygulanabilir, ancak ... yanıt azalabilir' -> etki azalması WARN (onaylı emsal 'inaktif bakteri ve virüs aşıları' WARN)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "Sorafenib: EAA %21 artış, 'klinik anlamı bilinmemektedir' 'klinik önem taşımaz' değil -> eylemsiz PK WARN (K140-6; k166a/b emsali)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: allopurinol (tümör lizis profilaksisi önerisi, etkileşim değil); 'Hepatik fonksiyonda eş zamanlı tedaviler tarafından indüklenen değişimler' (partner adı yok); Paklitaksel sıralama notu ('doksorubisin paklitakselden önce uygulandığında bu artışın daha düşük')."
+  }
+]

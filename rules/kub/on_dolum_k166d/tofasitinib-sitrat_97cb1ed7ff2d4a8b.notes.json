@@ -1,0 +1,52 @@
+[
+ {
+  "field": "bands[0]",
+  "rule_no": 9,
+  "note": "Orta veya şiddetli böbrek yetmezliği (KDIGO [null,60), §5): §4.2 tablolarında endikasyona göre iki farklı günlük doz (RA/PsA/AS/pJİA 'Günde 1 kez 5 mg'; ÜK 'Günde 2 kez 10 mg alınıyorsa günde 2 kez 5 mg'a düşürülmelidir' / 'Günde 2 kez 5 mg alınıyorsa günde 1 kez 5 mg’a') → tek DOSE_LIMIT yazılmadı, WARN (K164). Ölçü adı §4.2'de yok → GFR (K146 D20). Hemodiyaliz [null,30) içinde, ayrı bant yok."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 9,
+  "note": "'Yetişkin hastalarda tavsiye edilen doz, günde 2 kez uygulanan 5 mg film kaplı tablettir. Bu doz aşılmamalıdır.' (RA/PsA/AS) ve §4.6 'maksimum önerilen doz olan günde 2 kez 10 mg' (ÜK başlangıç/idame): günlük değer 2× hesap gerektirir (K140-2, kılavuz §2) → null. Okunan günlük değerler 10 mg (RA) ve 20 mg (ÜK)."
+ },
+ {
+  "field": "lab",
+  "rule_no": 0,
+  "note": "Lenfosit <500/<750 hücre/mm3, ANC <500/<1000, hemoglobin <8/<9 g/dL eşikleri: Özarda kodu yok (lenfosit, nötrofil, Hb) → lab yazılmadı; çoğu başlangıç/ara ver eşiği (K142-15). ALT/AST için sayısal eşik yok ('Yüksek ... seviyeleri olan hastalarda ... dikkatli olunmalıdır')."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "§4.3 s.11 'Hamilelik ve emzirme döneminde' kontrendike ve §4.6 s.20 'gebelik döneminde kontrendikedir' → CI."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 0,
+  "note": "§4.4 s.12 biyolojik ve güçlü immünsüpresan listesi 'önerilmemektedir' → WARN; sınıf ve örnekler ayrı partner (K140-3). '(TNF) antagonistleri' belgedeki yazımla; 'anti-CD20' metinde satır sonu tirelemesiyle 'anti- CD20' (alıntı metindeki gibi). Siklosporin ve takrolimus §4.5 s.19 EAA artışında da geçer (WARN, aynı satır). §4.1 'potent immünosüpresiflerle birlikte kullanılması uygun değildir' cümleleri satır kaynağı değil (K168)."
+ },
+ {
+  "field": "interactions[13]",
+  "rule_no": 0,
+  "note": "MTX: §4.4 s.12 advers olay insidansı artışı → WARN (K156-5; MTX §4.1'de izinli eş ilaç, K169-3). §4.5 MTX PK 'etkisi olmamıştır' ve 'ayarlama yapılmasını gerektirmemektedir' (K142-14). §4.4 s.17 ALT/AST yüksekliği koşullu 'MTX gibi potansiyel hepatotoksik ilaçlar' hasta koşuluna bağlı (K156-2), ayrı satır yok."
+ },
+ {
+  "field": "interactions[14]",
+  "rule_no": 6,
+  "note": "'anti-diyabetik ilaçlarda doz ayarlaması gerekebilir' doz ayarı ana yönerge → DOSE_LIMIT (K155-1)."
+ },
+ {
+  "field": "interactions[16]",
+  "rule_no": 6,
+  "note": "Potent CYP3A4 inhibitörleri / ketokonazol / flukonazol: s.19 maruziyet artışı (bkz. 4.2) + Şekil 1 dipnotu a s.20 'Günde 2 kez 10 mg kullanan hastalarda tofasitinib dozu günde 2 kez 5 mg'a düşürülmelidir...' → DOSE_LIMIT (K155-1; terbinafin emsali: üye alıntısı PK cümlesi). 'orta derecede CYP3A4 ve potent CYP2C19 ... inhibisyonuna sebep olan bir veya birkaç ilaç' adsız grup satırı belgede tek ad olarak geçmediği için kurulmadı; örneği flukonazol yazıldı."
+ },
+ {
+  "field": "interactions[19]",
+  "rule_no": 0,
+  "note": "İndükleyiciler: 'rifampin' (s.19 PK cümlesi) = 'rifampisin' eş ad; eylem (etki azalması) cümlesindeki yazım (K157-2). 'potent CYP indükleyicileri' ve 'potent CYP3A4 indükleyicileri' kapsamı farklı iki sınıf adı olarak ikisi de WARN."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Yazılmadı: fosfodiesteraz 4 inhibitörleri ('klinik çalışma yapılmamıştır', eylemsiz, K168-2); tek başına CYP2C19 / P-glikoprotein inhibitörleri ('değiştirmesi beklenmez'); oral kontraseptifler/levonorgestrel/etinil estradiol ('etkisi olmamıştır'); §4.4 VTE risk faktörü listesindeki kombine hormonal kontraseptif / hormon replasman tedavisi, GI perforasyon ve kırık risk gruplarındaki kortikosteroid / NSAİİ, 'Kortikosteroid alan romatoid artrit hastaları enfeksiyona yatkın olabilir' (K141-10, K156-2); statin (belgenin önerdiği tedavi, K169-3); 'Canlı zoster aşısı' koşullu izin cümlesi canlı aşılar satırı altında."
+ }
+]

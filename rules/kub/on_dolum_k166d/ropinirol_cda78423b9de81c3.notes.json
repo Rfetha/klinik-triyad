@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 10,
+    "note": "§4.3 'Düzenli hemodiyaliz olmadan şiddetli böbrek yetmezliği (kreatinin klirensi <30 ml/dk)' kontrendike, ama aynı aralıkta düzenli diyalizdeki hastalarda 'önerilen en yüksek doz günde 18 mg' (§4.2 s.3). Diyaliz koşuluyla nitelenmiş yasak → WARN (K156-4, K157-1; meloksikam K167-1 emsali, aynı yapı); aynı bantta CI ve 18 mg iki hüküm olduğundan tek DOSE_LIMIT de yazılmadı (K164). §4.2 'kreatinin klirensi <30 ml/dk olup düzenli diyaliz uygulanmayan hastalarda ropinirol kullanımı araştırılmamıştır' aynı popülasyon."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'kreatinin klirensi 30-50 ml/dk ... doz ayarlaması yapılmasının gerekmediğini' → [30,51) NO_ISSUE (a-b → [a, b+1)). [51,∞) için hüküm yok, bant yazılmadı (normal satır)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Ropinirol uzatılmış salımlı tabletin maksimum günlük dozu 24 mg'dır' (K156-8)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'potansiyel yarar fetüs için potansiyel riski aşmadığı sürece gebelik döneminde kullanılmamalıdır' koşullu izin → WARN (K133)."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 6,
+    "note": "Yüksek doz östrojen: eylemsiz PK artışı → WARN (K140-6). HRT: 'durdurulursa veya başlatılırsa doz ayarlaması gerekli olabilir' → DOSE_LIMIT (K155-1); belge iki ayrı ad kullanıyor, ayrı partner bırakıldı."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "'CYP1A2 inhibitörü olan siprofloksasin, fluvoksamin veya enoksasin gibi ilaçlara ... ropinirol dozunun ayarlanması gerekebilir' → DOSE_LIMIT (K155-1); sınıf adı belgedeki tekil yazımıyla (K142-16)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: L-dopa, domperidon ('dozunun ayarlanmasını gerektirecek farmakokinetik bir etkileşim yoktur', K140-6); teofilin ('farmakokinetiğinde değişiklik görülmemiştir'); sigara (K169-3); §4.2'deki levodopa doz azaltımı ve başka dopamin agonistinden geçiş (§4.2 satır üretmez, K168)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Metinde KÜB yenilenme tarihi yok; null."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 4,
+    "note": "§4.2 s.3 'Şiddetli böbrek yetmezliği ve SDBH ... deneyim sınırlıdır. Bu hastaların ... dikkatli olunmalıdır': 'dikkatli' eylem fiili, sınırlı deneyim gerekçe -> WARN (K149-2); şiddetli -> [null,30) (K143); ölçü adı yok -> GFR (K146 D20). Aynı paragraftaki 'SDBH dahil olmak üzere böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir' derecesiz, NO_ISSUE bandı yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "'Maksimum doz haftada bir kez 15 mg/haftadır' haftalık doz; günlük değer değil, null."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.4 s.3 'insülin salınım artırıcı ajanı veya insülin dozunun düşürülmesiyle azaltılabilir' doz azaltımı -> DOSE_LIMIT (K155-1; dapagliflozin/empagliflozin emsali). 'insülin sekretagoğu' parantez içi eş ad (K156-6), nota. §4.2 s.2 'sülfonilüre veya insülin dozunda azaltım yapılması düşünülebilir' ve §4.7 hipoglisemi önlemi satır üretmez (K168-2)."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Partner adı belgedeki ifade aynen: 'terapötik indeksi dar olan (varfarin, digoksin gibi) oral ilaçlar(ı)'; örnekler ayrı partner (K140-3). İzlem önerisi -> WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'eş zamanlı olarak uygulanan oral tıbbi ürünlerde doz ayarlaması gerekmemektedir'; parasetamol ('doz ayarlaması gerekli değildir'); oral kontraseptifler, etinil estradiol, norgestimat, norelgestromin ('klinik açıdan anlamlı kabul edilmemektedir. ... dozunda ayarlama yapılması gerekli değildir'); §4.4 genel anestezi/derin sedasyon işlem, ilaç partneri değil; metformin/SGLT2i §4.2 'mevcut dozuna devam edilebilir'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'kesilmelidir' (gebelik meydana gelirse) -> CONTRAINDICATED (K156-11); 'önerilmemektedir' ile çelişki conflicts'ta."
+  }
+]

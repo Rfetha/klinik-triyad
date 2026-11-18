@@ -1,0 +1,64 @@
+{
+  "active_ingredient": "anidulafungin",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": 100,
+  "indication": [
+    "kandidemi dahil invazif kandidiyazis"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "anidulafungin",
+    "Ekinokandin sınıfı",
+    "kaspofungin"
+  ],
+  "interactions": [
+    {
+      "partner": "anestezik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    }
+  ],
+  "source": "KÜB §4.2, s.4",
+  "conflicts": [],
+  "field_sources": {
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Birinci gün tek bir 200 mg yükleme dozu, ardından da günde 100 mg doz uygulanmalıdır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Yetişkin ve 1 ay-18 yaş arasındaki pediyatrik hastalarda kandidemi dahil invazif kandidiyazis tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 7,
+      "quote": "Anneye yararı fetusun potansiyel riskini açıkça aşmadığı sürece, hamilelik sırasında DULAGİN kullanımı önerilmemektedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Etkin maddeye ya da yardımcı maddelerin herhangi birine aşırı duyarlılık."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ekinokandin sınıfı diğer tıbbi ilaçlara (örn. kaspofungin) aşırı duyarlılık."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Ekinokandin sınıfı diğer tıbbi ilaçlara (örn. kaspofungin) aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Anestezikler ile birlikte uygulandığında klinik dışı çalışmalarda infüzyon ile ilişkili reaksiyonların şiddetlenmesi görülmüştür. Bunun klinik yansıması bilinmemektedir. Buna rağmen anidulafungin anestezik ajanlar ile birlikte kullanılırken dikkatli olunmalıdır."
+    }
+  }
+}

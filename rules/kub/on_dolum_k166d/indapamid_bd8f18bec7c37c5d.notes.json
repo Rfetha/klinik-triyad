@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'kretinin klirensi 30ml/dk altında ise tedavi kontrendikedir' (yazım 'kretinin' metinde böyle) -> [null,30) CI, CrCl. §4.3 'Ciddi böbrek yetmezliği' aynı bant. §4.4 s.3 'Plazma kreatinin seviyesinin erişkinlerde 25 mg/l veya 220 μmol/l altında olduğu durumlarda' tam etkili: etkililik ifadesi, eylem yok (P18 kural 11) -> bant yazılmadı; birim mg/l (mg/dL değil)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde bir tablet' + tablet gücü 1,5 mg (gücü §1/§2'de 'FLUBEST SR 1,5 mg uzatılmış salımlı tablet') -> 1,5 (K140-2; kılavuz §4 'gücü başka yerdeyse not'). 'Yüksek dozlar ... antihipertansif etkisini artırmaz' maksimum değil."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "UÇ: §4.4 s.2 'Hipokaleminin başlama riski (< 3,4 mmol/l) belli yüksek risk popülasyonunda önlenmelidir' -> K [null,3.4) WARN ('önlenmelidir' K133; risk popülasyonu koşulu K156-4). §4.3 'Hipokalemi' sayısız kontrendikasyon (sözel, lab'a girmez). Seçenek b: §4.3 CI'yı bu eşikle birleştirip CI; seçenek c: risk popülasyonu koşulu nedeniyle yazmamak."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Metformin satırındaki plazma kreatinin eşiği (erkek 15 mg/l, kadın 12 mg/l) metforminin yasağı, indapamid lab kuralı değil; ayrıca cinsiyete göre ve CRE Özarda birimi µmol/L (metinde 135/110 µmol/l da var) -> lab yazılmadı, etkileşim WARN."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' -> WARN (K133)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "'Etkin maddeye' -> indapamid (K140-1); 'diğer sülfonamidlere' -> sülfonamidler."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "Lityum 'Önerilmeyen kombinasyonlar' başlığı altında (WARN) ama maddenin kendi cümlesi 'kanda lityum düzeyi ölçülmeli ve doz buna göre ayarlanmalıdır' -> DOSE_LIMIT (K155-1, K155-2)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "'Kullanımında önlem alınması gereken kombinasyonlar' başlığı; TdP listesi fiilsiz, eylem 'Klinik bulgular, plazma elektrolitleri ve EKG izlenmelidir' -> WARN (K155-2, K156-7). Sınıf ve örnekler ayrı partner (K140-3, K142-13). 'Bazı antipsikotikler' -> 'antipsikotikler'; 'Diğer antipsikotikler (örn. pimozid)' eş ad, tek partner (K156-6). 'eritromisin IV' ve 'vinkamin IV' yol partneri tanımlıyor, belgedeki gibi."
+  },
+  {
+    "field": "interactions[41]",
+    "rule_no": 0,
+    "note": "NSAİİ: ad belgedeki 'NSAİİ’ler (sistemik)' (form partneri tanımlıyor, K157-1); asetilsalisilik asit yalnız '> 3 g/gün' yüksek doz için -> ad 'yüksek doz asetilsalisilik asit'. Eylem 'Hasta hidrate edilir ve ... renal fonksiyon kontrol edilir' -> WARN."
+  },
+  {
+    "field": "interactions[44]",
+    "rule_no": 6,
+    "note": "ADE inhibitörleri (başlık s.4 'Anjiotensin dönüştürücü enzim (ADE) inhibitörleri:'): s.5 'diüretiğin dozunda azaltma yapılarak, çok düşük dozda ADE inhibitörü ile başlanmalıdır' ve 'ADE inhibitörü başlangıçta küçük dozda verilir ve doz kademeli olarak arttırılır' doz ana yönergesi -> DOSE_LIMIT (K155-1). Ad eylem cümlesindeki 'ADE inhibitörü' (K157-2); başlıktaki tam ad nota."
+  },
+  {
+    "field": "interactions[45]",
+    "rule_no": 0,
+    "note": "Hipokalemi yapan bileşikler: 'Hipokalemi riski artar' + 'plazma potasyum takibi ... akılda tutulmalıdır' -> WARN. 'gluko ve mineralakortikoidler (sistemik)' belgedeki birleşik ifade tek partner. 'Non-stimülan laksatifler kullanılmalıdır' önerilen alternatif, satır yok (K169-3). Tetrakosaktid s.6 'Kortikosteroidler, tetrakosaktid (sistemik yoldan)' satırında da geçer, tek partner (K141-12)."
+  },
+  {
+    "field": "interactions[51]",
+    "rule_no": 0,
+    "note": "'Dijitalis preperatları:' başlığındaki yazım hatası; belgede doğrusu §4.4 s.2 'dijitalis preparatlarının' geçtiği için partner 'dijitalis preparatları', alıntı değişmedi (K158). 'Dijitalis tedavisi' (s.5 hipokalemi maddesi) eş ad (K156-6). Eylem 'Gerekirse tedavi tekrar gözden geçirilir' doz fiili değil -> WARN."
+  },
+  {
+    "field": "interactions[57]",
+    "rule_no": 0,
+    "note": "Metformin: 'Plazma kreatinin seviyesi ... geçtiği zaman metformin kullanılmamalıdır' lab eşiğiyle koşullu yasak -> WARN (K156-4)."
+  },
+  {
+    "field": "interactions[59]",
+    "rule_no": 0,
+    "note": "'İmipramin benzeri antidepresanlar, nöroleptikler:' başlığı s.5, etki cümlesi ('Antihipertansif etki ve artmış ortostatik hipotansiyon riski (ilave etki)') s.6; alıntı tek sayfa kuralıyla başlık satırına sınırlı. 'Dikkate alınması gereken kombinasyonlar' başlığı -> WARN (K155-2)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.2 'çoklu ilaç tedavisi gören ... sirozlu hastalar' risk popülasyonu (K141-10); §4.4 'dijitalis preparatlarının kardiyak toksisitesini' hipokalemi risk cümlesi (partner §4.5'ten); §4.4 'Sülfonamid veya sülfonamid türevi ilaçlar' ilacın kendi sınıfı; §4.7 'başka bir antihipertansif ilaç eklendiğinde' (§4.7 satır üretmez, K168-2); 'Hipokalemi durumunda, torsades de pointese neden olma dezavantajı olmayan maddeler kullanılmalıdır' önerilen alternatif (K169-3)."
+  }
+]

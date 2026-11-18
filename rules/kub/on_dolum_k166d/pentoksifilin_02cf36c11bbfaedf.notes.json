@@ -1,0 +1,11 @@
+[
+  {"field": "bands[0]", "rule_no": 6, "note": "CrCl <30: §4.2 s.1 'dozu yaklaşık %30-50 oranında azaltmak gerekebilir' ve §4.4 s.2 'günlük dozunun günde bir veya iki tablete düşürülmesi gerekebilir' (400 mg tablet; günlük mg yazmıyor, hesap gerektirir) → DOSE_LIMIT yapılmadı, [null,30) WARN. measure CrCl ('kreatinin klerensi')."},
+  {"field": "normal_max_mg_per_day", "rule_no": 0, "note": "'günde 2 veya 3 defa 1 adet TRENTİLİN® Retard 400 mg' günlük toplam hesap gerektirir (1200 mg), 'maksimum' yok → null (K140-2)."},
+  {"field": "pregnancy", "rule_no": 11, "note": "'gebelikte kullanımıyla ilgili deneyim olmadığından gebelik süresince kullanılmamalıdır' koşulsuz → CONTRAINDICATED; deneyim yokluğu gerekçe (K149-2 ilkesi). Alıntı başındaki 'TRENTİLİN’in' özel karakter (U+F0D2) içerdiği için alıntı 'gebelikte' ile başlatıldı."},
+  {"field": "hypersensitivity[1]", "rule_no": 0, "note": "'diğer metilksantinlere' sınıf adı belgenin ifadesiyle."},
+  {"field": "interactions", "rule_no": 0, "note": "§4.4 s.2 'Aşağıdaki hastalarda dikkatli takip gerekir' listesindeki 'anti-vitamin K veya trombosit agregasyon inhibitörleri / antidiyabetik ilaçlar / siprofloksasin / teofilin kullanan hastalarda' maddeleri hasta grubu listesi → satır yazılmadı (K156-2); aynı partnerler §4.5'teki kendi cümleleriyle yazıldı. 'antidiyabetik ilaçlar' §4.5'te 'insülin' ve 'oral hipoglisemik ajanlar' olarak geçiyor."},
+  {"field": "interactions[0]", "rule_no": 0, "note": "İnsülin/oral hipoglisemik ajanlar: 'oral uygulamasını takiben ... herhangi bir etki gözlenmemiştir' ifadesine karşın aynı pasajda açık eylem 'dikkatle izlenmesi önerilir' var → WARN (K142-14 istisnası eylemsiz PK içindir)."},
+  {"field": "interactions[3]", "rule_no": 6, "note": "'bu ilaçların dozunun azaltılması gerekebilir' → DOSE_LIMIT (K155-1)."},
+  {"field": "interactions[7]", "rule_no": 0, "note": "Trombosit agregasyon inhibitörleri sınıfı ve parantez içindeki her ad ayrı partner (K140-3). NSAİİ üyesi belgedeki ifadeyle 'seçici COX-2 inhibitörleri dışındaki non-steroid antiinflamatuvar ilaçlar'; 'asetilsalisilatlar (ASA/LAS)' tek partner."},
+  {"field": "interactions", "rule_no": 0, "note": "§4.8 dipnotu 'antikoagülanlar veya trombosit agregasyon inhibitörleri ile birlikte kullanılsa da kullanılmasa da ... kanama' (§4.8, K168) satır üretmedi."}
+]

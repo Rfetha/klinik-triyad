@@ -1,0 +1,27 @@
+[
+ {
+  "field": "bands[0]",
+  "rule_no": 0,
+  "note": "'Orta ila şiddetli böbrek bozukluğu' → KDIGO birleşik [null,60) (§5); 'önerilen maksimum doz ... günde bir kez 3 mg'a düşürülmelidir' → DOSE_LIMIT 3. Tek endikasyon (şizofreni). Ölçü adı §4.2'de yok → GFR (K146 D20). Hafif böbrek bozukluğu için hüküm yok."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 0,
+  "note": "'Önerilen günlük maksimum doz 4 mg’dır' (K156-8). Güçlü CYP3A4 indüktörü ile 'günlük doz 12 mg’ı aşmamalıdır' etkileşime özgü üst sınır, normal_max değil (§4.2 s.3)."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 6,
+  "note": "CYP3A4/CYP2D6 inhibitörleri 'dozunun yarıya kadar azaltılarak doz ayarlaması yapılması önerilir' / 'dozun yarısına ayarlanması önerilir' → DOSE_LIMIT; indükleyiciler 'toplam günlük doz gereksinimi ... üç katı kadar artar' (§4.2 s.3 'iki katına kadar arttırılması gerekir') → doz artışı DOSE_LIMIT (K155-1). Örnek adlar ayrı partner (K140-3). §4.2 Tablo 1 'Güçlü/orta CYP3A4 inhibitörleri ile güçlü/orta CYP2D6 inhibitörleri' (çeyrek doz) §4.2'de, satır kaynağı değil (K168); §4.5'teki 'hem CYP3A4 hem de CYP2D6 inhibitörleri' cümlesi yazıldı. CYP2D6 zayıf metabolizör (genotip) koşulu hasta durumudur; güçlü CYP3A4 inhibitörleri satırı zaten DOSE_LIMIT."
+ },
+ {
+  "field": "interactions[14]",
+  "rule_no": 0,
+  "note": "MSS: 'alkol veya sedasyon gibi örtüşen advers reaksiyonlara sahip diğer MSS tıbbi ürünleri ile ... dikkatli olunmalıdır' → alkol partner (K156-1) ve adsız etki grubu belgedeki adla (K168-2), WARN."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Yazılmadı: §4.4 QT cümlesi ('QT aralığını uzattığı düşünülen diğer tıbbi ürünler ile birlikte kullanan hastalarda' kardiyovasküler hastalık, aile öyküsü, elektrolit dengesizliği ile aynı hasta grubu listesinde, K156-2; QT grubu §4.5 cümlesinden yazıldı), §4.4 hipotansiyon risk listelerindeki antihipertansif tıbbi ürünler, vücut ısısı listesindeki antikolinerjik tıbbi ürünler, uyku apnesi cümlesindeki santral sinir sistemi depresanı (K156-2; paliperidon emsali); 'Diğer tıbbi ürünler ile birlikte reçetelendirilirken dikkatli olunmalıdır' (ad yok); CYP450 / BCRP / P-gp substratları ('olasılığı yoktur', 'etkilemez'); §4.2 antipsikotik geçiş talimatları (K168)."
+ }
+]

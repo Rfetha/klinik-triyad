@@ -1,0 +1,219 @@
+{
+  "active_ingredient": "doksorubisin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": 30,
+      "upper": 60,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "meme kanseri",
+    "akciğer kanseri",
+    "mesane kanseri",
+    "tiroid bezi kanseri",
+    "yumurtalık kanseri",
+    "kemik sarkomu",
+    "yumuşak doku sarkomu",
+    "Hodgkin lenfoma",
+    "Hodgkin olmayan lenfomalar",
+    "nöroblastoma",
+    "Wilms’ tümörü",
+    "akut lenfoblastik lösemi",
+    "akut miyeloid lösemi",
+    "yüzeyel mesane tümörleri (intravesikal)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "doksorubisin",
+    "antrasiklinler",
+    "antrasenediyonlar"
+  ],
+  "interactions": [
+    {
+      "partner": "kardiyotoksik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "trastuzumab",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.5"
+    },
+    {
+      "partner": "anti-kanser tedaviler",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "Siklofosfamid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "6-merkaptopurin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.7"
+    },
+    {
+      "partner": "sitarabin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "canlı veya canlılığı azaltılmış aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "Ölü veya inaktive edilmiş aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.8"
+    },
+    {
+      "partner": "siklosporin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sitotoksik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kardiyoaktif bileşenler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "kalsiyum kanal blokerleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Paklitaksel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sorafenib",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "ADRİMİSİN’ in böbrek yoluyla düşük oranda atıldığı göz önüne alındığında, orta şiddetli böbrek bozukluğu, önerilen dozların değiştirilmesi için bir neden oluşturmaz."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "ADRİMİSİN, meme, akciğer, mesane, tiroid bezi, yumurtalık kanserleri, kemik sarkomu ve yumuşak doku sarkomu, Hodgkin ve Hodgkin olmayan lenfomalar, nöroblastoma, Wilms’ tümörü, akut lenfoblastik lösemi, akut miyeloid lösemi gibi çeşitli neoplastik hastalıkların gerilemesinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 9,
+      "quote": "Doksorubisinin embriyo-toksik potansiyelinden ötürü, bu ilaç açıkça gerekli olmadığı takdirde gebelik süresince kullanılmamalıdır."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "ADRİMİSİN’ in böbrek yoluyla düşük oranda atıldığı göz önüne alındığında, orta şiddetli böbrek bozukluğu, önerilen dozların değiştirilmesi için bir neden oluşturmaz."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Doksorubisine veya ürünün diğer bileşenlerine, diğer antrasiklinlere veya antrasenediyonlara karşı aşırı duyarlılık."
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Doksorubisine veya ürünün diğer bileşenlerine, diğer antrasiklinlere veya antrasenediyonlara karşı aşırı duyarlılık."
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "Doksorubisine veya ürünün diğer bileşenlerine, diğer antrasiklinlere veya antrasenediyonlara karşı aşırı duyarlılık."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Doksorubisin dahil antrasiklinler, hastanın kardiyak fonksiyonu yakından izlenmediği takdirde diğer kardiyotoksik ajanlarla birlikte uygulanmamalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 5,
+      "quote": "Bu nedenle, hekimlerin mümkünse trastuzumab tedavisini sonlandırdıktan 27 hafta sonrasına kadar antrasiklin tedavisinden kaçınması gereklidir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Doksorubisin, diğer anti-kanser tedavilerin toksisitesini potensiyalize edebilir. Siklofosfamid ile indüklenen hemorajik sistitin alevlendiği ve 6-merkaptopurin hepatotoksisitesinde artış olduğu bildirilmiştir."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Doksorubisin, diğer anti-kanser tedavilerin toksisitesini potensiyalize edebilir. Siklofosfamid ile indüklenen hemorajik sistitin alevlendiği ve 6-merkaptopurin hepatotoksisitesinde artış olduğu bildirilmiştir."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 7,
+      "quote": "Doksorubisin, diğer anti-kanser tedavilerin toksisitesini potensiyalize edebilir. Siklofosfamid ile indüklenen hemorajik sistitin alevlendiği ve 6-merkaptopurin hepatotoksisitesinde artış olduğu bildirilmiştir."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Doksorubisin ve sitarabin dahil olmak üzere, polikemoterapi ile üç ardışık gün boyunca tedavi edilen lenfatik olmayan akut lösemi hastalarında, kolon ülserasyonu veya nekrozuna rastlanabilir."
+    },
+    "interactions[6]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Doksorubisin dahil kemoterapötik ajanlarla immünitesi zayıflamış olan hastalarda canlı veya canlılığı azaltılmış aşıların uygulanması, ciddi veya ölümcül enfeksiyonlara neden olabilir. Doksorubisin alan hastalarda canlı bir aşı ile aşılamadan kaçınılmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Ölü veya inaktive edilmiş aşılar uygulanabilir, ancak bu gibi aşılara verilen yanıt azalabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Yüksek dozda siklosporin, doksorubisinin serum seviyelerini ve miyelotoksisitesini artırır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Doksorubisin, başlıca diğer sitotoksik ilaçlarla kombinasyon halinde kullanılır. Özellikle kemik iliği/hematolojik ve gastrointestinal etkilere ilişkin aditif bir toksisite oluşabilir"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Doksorubisinin diğer kardiyoaktif bileşenlerle (örneğin, kalsiyum kanal blokerleri) eş zamanlı kullanımının yanı sıra potansiyel olarak kardiyotoksik diğer ilaçlarla kombinasyon kemoterapisinde kullanımı, tedavi süresince kardiyak fonksiyonun izlenmesini gerektirir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Doksorubisinin diğer kardiyoaktif bileşenlerle (örneğin, kalsiyum kanal blokerleri) eş zamanlı kullanımının yanı sıra potansiyel olarak kardiyotoksik diğer ilaçlarla kombinasyon kemoterapisinde kullanımı, tedavi süresince kardiyak fonksiyonun izlenmesini gerektirir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Paklitaksel, doksorubisinden önce verildiğinde doksorubisinin ve/veya metabolitlerinin plazma konsantrasyonlarında artışa neden olabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bir klinik araştırmada, günde iki kez sorafenib 400 mg ile birlikte verildiğinde doksorubisin eğri altı alan değerinde %21’lik bir artış gözlemlenmiştir. Bu bulgunun klinik anlamı bilinmemektedir."
+    }
+  }
+}

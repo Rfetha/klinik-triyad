@@ -1,0 +1,570 @@
+{
+  "active_ingredient": "teriflunomid",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "CONTRAINDICATED",
+      "max_mg_per_day": null
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 14,
+  "indication": [
+    "relaps ve remisyonla seyreden multipl skleroz (MS)"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "teriflunomid"
+  ],
+  "interactions": [
+    {
+      "partner": "Canlılığı azaltılmış aşılar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "leflunomid",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "interferon beta",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "glatiramer asetat",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "natalizumab",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "fingolimod",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "güçlü CYP ve taşıyıcı indükleyicileri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "rifampisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "karbamazepin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenobarbital",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "kolestiramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "aktif kömür",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "repaglinid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "paklitaksel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "pioglitazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "rosiglitazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "CYP2C8 tarafından metabolize edilen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "oral kontraseptifler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "etinilestradiol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "levonorgestrel",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "kafein",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "CYP1A2 tarafından metabolize edilen tıbbi ürünler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "duloksetin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "alosetron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "teofilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "tizanidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "OAT3 substratları",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sefaklor",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "benzilpenisilin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "siprofloksasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "indometazin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "ketoprofen",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "furosemid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "simetidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "metotreksat",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "zidovudin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "rosuvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "Diğer BCRP",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "topotekan",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "sulfasalazin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "daunorubisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "doksorubisin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "HMG-CoA redüktaz inhibitörleri",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "OATP ailesi",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "simvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "atorvastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "pravastatin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    },
+    {
+      "partner": "nateglinid",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "source": "KÜB §4.5, s.7",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif, orta veya şiddetli böbrek yetmezliğine sahip olup diyalize girmeyen hastalar için doz ayarlaması gerekli değildir."
+    },
+    "bands[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "− Bu hasta grubundaki klinik deneyim yetersiz olduğundan şiddetli böbrek yetmezliği olup diyalize giren hastalarda"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hafif, orta veya şiddetli böbrek yetmezliğine sahip olup diyalize girmeyen hastalar için doz ayarlaması gerekli değildir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Yetişkinlerde FLUNOTU’nun önerilen dozu günde bir kez 14 mg'dır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "FLUNOTU, relaps ve remisyonla seyreden multipl sklerozu (MS) olan yetişkin ve 10 yaş ve üzeri –Vücut ağırlığı >40 kg olan pediyatrik hastaların tedavisi için endikedir"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 9,
+      "quote": "Teriflunomid, gebelikte kontrendikedir (bkz. Bölüm 4.3)."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "− Etkin maddeye veya bölüm 6.1’de listelenen yardımcı maddelerden herhangi birine aşırı duyarlılık"
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Canlılığı azaltılmış aşıların kullanımı enfeksiyon riski taşıyabilir ve bu nedenle bu kullanımdan kaçınılmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Leflunomid, teriflunomidin ana bileşiği olduğundan, teriflunomidin leflunomid ile birlikte uygulanması önerilmemektedir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Teriflunomidin eş zamanlı olarak bir yıla kadar interferon beta veya glatiramer asetat ile uygulandığı güvenlilik çalışmaları herhangi bir özel güvenlilik endişesi ortaya çıkarmamıştır; ancak teriflunomid monoterapisi ile karşılaştırıldığında daha yüksek advers reaksiyon oranı gözlenmiştir."
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Teriflunomidin eş zamanlı olarak bir yıla kadar interferon beta veya glatiramer asetat ile uygulandığı güvenlilik çalışmaları herhangi bir özel güvenlilik endişesi ortaya çıkarmamıştır; ancak teriflunomid monoterapisi ile karşılaştırıldığında daha yüksek advers reaksiyon oranı gözlenmiştir."
+    },
+    "interactions[4]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bu nedenle, hastalarda natalizumabdan FLUNOTU’ya geçerken dikkat edilmelidir."
+    },
+    "interactions[5]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bu sürede FLUNOTU’ya başlanması fingolimoda eş zamanlı maruziyete neden olacaktır. Bu, immün sistem üzerinde ilave bir etkiye neden olabilir ve bu nedenle dikkat edilmelidir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin ile karbamazepin, fenobarbital, fenitoin ve St. John Wort gibi diğer bilinen güçlü CYP ve taşıyıcı indükleyicileri, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin ile karbamazepin, fenobarbital, fenitoin ve St. John Wort gibi diğer bilinen güçlü CYP ve taşıyıcı indükleyicileri, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin ile karbamazepin, fenobarbital, fenitoin ve St. John Wort gibi diğer bilinen güçlü CYP ve taşıyıcı indükleyicileri, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Rifampisin ile karbamazepin, fenobarbital, fenitoin ve St. John Wort gibi diğer bilinen güçlü CYP ve taşıyıcı indükleyicileri, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Teriflunomid alan hastaların, kolestiramin veya aktif kömür ile tedavi edilmesi önerilmemektedir, çünkü hızlandırılmış eliminasyon istenmemesi durumunda bu tedavi, plazma konsantrasyonlarında hızlı ve anlamlı bir azalmaya neden olur."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Teriflunomid alan hastaların, kolestiramin veya aktif kömür ile tedavi edilmesi önerilmemektedir, çünkü hızlandırılmış eliminasyon istenmemesi durumunda bu tedavi, plazma konsantrasyonlarında hızlı ve anlamlı bir azalmaya neden olur."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon veya rosiglitazon gibi CYP2C8 tarafından metabolize edilen tıbbi ürünler, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon veya rosiglitazon gibi CYP2C8 tarafından metabolize edilen tıbbi ürünler, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon veya rosiglitazon gibi CYP2C8 tarafından metabolize edilen tıbbi ürünler, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Bu nedenle repaglinid, paklitaksel, pioglitazon veya rosiglitazon gibi CYP2C8 tarafından metabolize edilen tıbbi ürünler, teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Teriflunomidin bu etkileşiminin, oral kontraseptiflerin etkililiğini advers olarak etkilemesi beklenmese de teriflunomid ile kullanılan oral kontraseptif ilaçların türü ve dozu göz önünde bulundurulmalıdır."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Teriflunomidin tekrarlayan dozları sonrasında ortalama etinilestradiol Cmaks ve EAA0-24 değerlerinde (sırasıyla 1,58 ve 1,54 kat) ve levonorgestrel Cmaks ve EAA0-24 değerlerinde (sırasıyla 1,33 ve 1,41 kat) artış olmuştur."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Teriflunomidin tekrarlayan dozları sonrasında ortalama etinilestradiol Cmaks ve EAA0-24 değerlerinde (sırasıyla 1,58 ve 1,54 kat) ve levonorgestrel Cmaks ve EAA0-24 değerlerinde (sırasıyla 1,33 ve 1,41 kat) artış olmuştur."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Teriflunomidin tekrarlayan dozları kafeinin (CYP1A2 substratı) ortalama Cmaks ve EAA değerlerini sırasıyla %18 ve %55 oranında düşürmüş olup; bu da teriflunomidin in vivo olarak CYP1A2'nin zayıf bir indükleyicisi olduğunu göstermektedir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle CYP1A2 tarafından metabolize edilen tıbbi ürünler (duloksetin, alosetron, teofilin ve tizanidin), etkililiklerinde azalma olabileceğinden teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle CYP1A2 tarafından metabolize edilen tıbbi ürünler (duloksetin, alosetron, teofilin ve tizanidin), etkililiklerinde azalma olabileceğinden teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle CYP1A2 tarafından metabolize edilen tıbbi ürünler (duloksetin, alosetron, teofilin ve tizanidin), etkililiklerinde azalma olabileceğinden teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle CYP1A2 tarafından metabolize edilen tıbbi ürünler (duloksetin, alosetron, teofilin ve tizanidin), etkililiklerinde azalma olabileceğinden teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle CYP1A2 tarafından metabolize edilen tıbbi ürünler (duloksetin, alosetron, teofilin ve tizanidin), etkililiklerinde azalma olabileceğinden teriflunomid tedavisi sırasında dikkatli kullanılmalıdır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle varfarin teriflunomid ile birlikte uygulandığında, yakın INR takibi ve izlemesi önerilmektedir."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Bu nedenle teriflunomidin sefaklor, benzilpenisilin, siprofloksasin, indometazin, ketoprofen, furosemid, simetidin, metotreksat, zidovudin gibi OAT3 substratları ile birlikte uygulanması sırasında dikkatli olunması önerilmektedir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Rosuvastatin için teriflunomid ile eş zamanlı uygulamada %50'lik bir doz azaltımı önerilmektedir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[44]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[45]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[46]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[47]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[48]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    },
+    "interactions[49]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Diğer BCRP (örn., metotreksat, topotekan, sulfasalazin, daunorubisin, doksorubisin) ve özellikle HMG-CoA redüktaz inhibitörleri olmak üzere OATP ailesi (örn. simvastatin, atorvastatin, pravastatin, metotreksat, nateglinid, repaglinid, rifampisin) substratları için, teriflunomidin eş zamanlı uygulaması dikkatli bir şekilde yapılmalıdır. Hastalar, tıbbi ilaçlara aşırı maruz kalmaya ilişkin belirti ve semptomlara yönelik olarak yakından izlenmeli ve bu tıbbi ürünlerde doz azaltımı düşünülmelidir."
+    }
+  }
+}

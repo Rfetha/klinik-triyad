@@ -1,0 +1,572 @@
+{
+ "active_ingredient": "vortioksetin",
+ "kub_date": null,
+ "measure": null,
+ "bands": [],
+ "normal_max_mg_per_day": 20,
+ "indication": [
+  "erişkinlerde majör depresif epizotların tedavisi"
+ ],
+ "condition": null,
+ "lab": [],
+ "pregnancy": "WARN",
+ "hypersensitivity": [
+  "vortioksetin"
+ ],
+ "source": "KÜB §4.5, s.6",
+ "conflicts": [],
+ "interactions": [
+  {
+   "partner": "Nonselektif monoaminoksidaz inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "selektif MAO-A inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.3, s.2"
+  },
+  {
+   "partner": "serotonerjik ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "opioidler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "triptanlar",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "antipsikotikler",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "diğer dopamin antagonistleri",
+   "action": "WARN",
+   "source": "KÜB §4.4, s.3"
+  },
+  {
+   "partner": "irreversibl nonselektif MAO inhibitörleri",
+   "action": "CONTRAINDICATED",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "moklobemid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "linezolid",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "irreversibl MAO-B inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "selejilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "rasajilin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "tramadol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "sumatriptan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.5"
+  },
+  {
+   "partner": "Nöbet eşiğini düşürebilecek diğer ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "trisiklik antidepresanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "SSRI",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "SNRI",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "nöroleptikler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenotiyazinler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "tiyoksantenler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "butirofenonlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "meflokin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "güçlü bir CYP2D6 inhibitörü",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "bupropion",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "kinidin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fluoksetin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "paroksetin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Güçlü CYP3A4 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "itrakonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "vorikonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "klaritromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "telitromisin",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "nefazodon",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "konivaptan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "HIV proteaz inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "CYP2C9 inhibitörleri",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "flukonazol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "amiodaron",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "geniş bir sitokrom P450 indükleyicisi",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "Rifampisin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "karbamazepin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "fenitoin",
+   "action": "DOSE_LIMIT",
+   "source": "KÜB §4.5, s.6"
+  },
+  {
+   "partner": "alkol",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "oral antikoagülanlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "antiplatelet ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "ağrı kesici olarak kullanılan ilaçlar",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "asetilsalisilik asit",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "NSAİİ'ler",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "lityum",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  },
+  {
+   "partner": "triptofan",
+   "action": "WARN",
+   "source": "KÜB §4.5, s.7"
+  }
+ ],
+ "field_sources": {
+  "normal_max_mg_per_day": {
+   "section": "4.2",
+   "page": 1,
+   "quote": "Bireysel hasta yanıtına bağlı olarak doz, en fazla 20 mg/gün’e kadar yükseltilebilir veya en az 5 mg/gün’e düşürülebilir."
+  },
+  "indication": {
+   "section": "4.1",
+   "page": 1,
+   "quote": "FONKSERA, erişkinlerde majör depresif epizotların tedavisi için endikedir."
+  },
+  "pregnancy": {
+   "section": "4.6",
+   "page": 8,
+   "quote": "FONKSERA gerekli olmadıkça gebelik döneminde kullanılmamalıdır."
+  },
+  "hypersensitivity[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Vortioksetine veya formüldeki diğer maddelerden herhangi birine karşı hipersensitivite (bkz. Bölüm 6.1)."
+  },
+  "interactions[0]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Nonselektif monoaminoksidaz inhibitörleri (MAOI) veya selektif MAO-A inhibitörleri ile birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[1]": {
+   "section": "4.3",
+   "page": 2,
+   "quote": "Nonselektif monoaminoksidaz inhibitörleri (MAOI) veya selektif MAO-A inhibitörleri ile birlikte kullanımı (bkz. Bölüm 4.5)."
+  },
+  "interactions[2]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "SS ve NMS riski, opioidler ve triptanlar dahil serotonerjik ilaçlarla, serotonin metabolizmasını bozan (MAOI dahil) ilaçlarla, antipsikotiklerle ve diğer dopamin antagonistleriyle birlikte kullanılma durumunda artar. Hastalar, SS ve NMS semptomlarının ortaya çıkışı açısından izlenmelidir (bkz. Bölüm 4.3 ve 4.5)."
+  },
+  "interactions[3]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "SS ve NMS riski, opioidler ve triptanlar dahil serotonerjik ilaçlarla, serotonin metabolizmasını bozan (MAOI dahil) ilaçlarla, antipsikotiklerle ve diğer dopamin antagonistleriyle birlikte kullanılma durumunda artar. Hastalar, SS ve NMS semptomlarının ortaya çıkışı açısından izlenmelidir (bkz. Bölüm 4.3 ve 4.5)."
+  },
+  "interactions[4]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "SS ve NMS riski, opioidler ve triptanlar dahil serotonerjik ilaçlarla, serotonin metabolizmasını bozan (MAOI dahil) ilaçlarla, antipsikotiklerle ve diğer dopamin antagonistleriyle birlikte kullanılma durumunda artar. Hastalar, SS ve NMS semptomlarının ortaya çıkışı açısından izlenmelidir (bkz. Bölüm 4.3 ve 4.5)."
+  },
+  "interactions[5]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "SS ve NMS riski, opioidler ve triptanlar dahil serotonerjik ilaçlarla, serotonin metabolizmasını bozan (MAOI dahil) ilaçlarla, antipsikotiklerle ve diğer dopamin antagonistleriyle birlikte kullanılma durumunda artar. Hastalar, SS ve NMS semptomlarının ortaya çıkışı açısından izlenmelidir (bkz. Bölüm 4.3 ve 4.5)."
+  },
+  "interactions[6]": {
+   "section": "4.4",
+   "page": 3,
+   "quote": "SS ve NMS riski, opioidler ve triptanlar dahil serotonerjik ilaçlarla, serotonin metabolizmasını bozan (MAOI dahil) ilaçlarla, antipsikotiklerle ve diğer dopamin antagonistleriyle birlikte kullanılma durumunda artar. Hastalar, SS ve NMS semptomlarının ortaya çıkışı açısından izlenmelidir (bkz. Bölüm 4.3 ve 4.5)."
+  },
+  "interactions[7]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Serotonin sendromu riski nedeniyle vortioksetinin, irreversibl nonselektif MAO inhibitörleri ile herhangi bir kombinasyonu kontrendikedir."
+  },
+  "interactions[8]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Vortioksetinin, moklobemid gibi bir reversibl selektif MAO-A inhibitörü ile kombinasyonu kontrendikedir (bkz. Bölüm 4.3). Eğer kombinasyon kullanımının gerekliliği ispatlanmışsa, eklenen ilaç en düşük dozda verilmeli hasta serotonin sendromu açısından yakından izlenmelidir (bkz. Bölüm 4.4)."
+  },
+  "interactions[9]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Vortioksetinin bir antibiyotik olan linezolid gibi zayıf reversibl ve nonselektif MAO inhibitörleri ile kombinasyonu kontrendikedir (bkz. Bölüm 4.3). Eğer kombinasyon kullanımının gerekliliği ispatlanmışsa, eklenen ilaç en düşük dozda verilmeli ve hasta serotonin sendromu açısından yakından izlenmelidir (bkz. Bölüm 4.4)."
+  },
+  "interactions[10]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "MAO-A inhibitörleri ile karşılaştırıldığında, selektif MAO-B inhibitörleri ile serotonin sendromu riski daha düşük olsa da, vortioksetinin selejilin veya rasajilin gibi irreversibl MAO-B inhibitörleri ile birlikte kullanılması halinde dikkatli olunmalıdır."
+  },
+  "interactions[11]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "MAO-A inhibitörleri ile karşılaştırıldığında, selektif MAO-B inhibitörleri ile serotonin sendromu riski daha düşük olsa da, vortioksetinin selejilin veya rasajilin gibi irreversibl MAO-B inhibitörleri ile birlikte kullanılması halinde dikkatli olunmalıdır."
+  },
+  "interactions[12]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "MAO-A inhibitörleri ile karşılaştırıldığında, selektif MAO-B inhibitörleri ile serotonin sendromu riski daha düşük olsa da, vortioksetinin selejilin veya rasajilin gibi irreversibl MAO-B inhibitörleri ile birlikte kullanılması halinde dikkatli olunmalıdır."
+  },
+  "interactions[13]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Serotonerjik etkili ilaçlarla (Örn: Opioidler (tramadol dahil), triptanlar (sumatriptan dahil)) eşzamanlı kullanılması serotonin sendromuna neden olabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[14]": {
+   "section": "4.5",
+   "page": 5,
+   "quote": "Serotonerjik etkili ilaçlarla (Örn: Opioidler (tramadol dahil), triptanlar (sumatriptan dahil)) eşzamanlı kullanılması serotonin sendromuna neden olabilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[15]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[16]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[17]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[18]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[19]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[20]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[21]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[22]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[23]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[24]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Nöbet eşiğini düşürebilecek diğer ilaçlarla [Ör: Antidepresanlar (trisiklik antidepresanlar, SSRI ve SNRI ilaçlar), nöroleptikler (fenotiyazinler, tiyoksantenler ve butirofenonlar), meflokin, bupropion, tramadol)] eşzamanlı kullanılması halinde dikkatli olunması tavsiye edilir (bkz. Bölüm 4.4)."
+  },
+  "interactions[25]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine güçlü bir CYP2D6 inhibitörü (bupropion, kinidin, fluoksetin, paroksetin gibi) eklenecekse, hastanın bireysel yanıtına bağlı olarak, daha düşük bir vortioksetin dozu düşünülebilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[26]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine güçlü bir CYP2D6 inhibitörü (bupropion, kinidin, fluoksetin, paroksetin gibi) eklenecekse, hastanın bireysel yanıtına bağlı olarak, daha düşük bir vortioksetin dozu düşünülebilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[27]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine güçlü bir CYP2D6 inhibitörü (bupropion, kinidin, fluoksetin, paroksetin gibi) eklenecekse, hastanın bireysel yanıtına bağlı olarak, daha düşük bir vortioksetin dozu düşünülebilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[28]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine güçlü bir CYP2D6 inhibitörü (bupropion, kinidin, fluoksetin, paroksetin gibi) eklenecekse, hastanın bireysel yanıtına bağlı olarak, daha düşük bir vortioksetin dozu düşünülebilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[29]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine güçlü bir CYP2D6 inhibitörü (bupropion, kinidin, fluoksetin, paroksetin gibi) eklenecekse, hastanın bireysel yanıtına bağlı olarak, daha düşük bir vortioksetin dozu düşünülebilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[30]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[31]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[32]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[33]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[34]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[35]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[36]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[37]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[38]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[39]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[40]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Güçlü CYP3A4 inhibitörleri (itrakonazol, vorikonazol, klaritromisin, telitromisin, nefazodon, konivaptan ve HIV proteaz inhibitörlerinin birçoğu) ve CYP2C9 inhibitörlerinin (flukonazol ve amiodaron gibi), CYP2D6 zayıf metabolize edicilere eş zamanlı verilmesi (bkz. Bölüm 5.2) spesifik olarak araştırılmamıştır."
+  },
+  "interactions[41]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine geniş bir sitokrom P450 indükleyicisi (Örn: Rifampisin, karbamazepin, fenitoin) eklendiğinde, hastanın bireysel yanıtına bağlı olarak, bir doz ayarlaması gerekli olabilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[42]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine geniş bir sitokrom P450 indükleyicisi (Örn: Rifampisin, karbamazepin, fenitoin) eklendiğinde, hastanın bireysel yanıtına bağlı olarak, bir doz ayarlaması gerekli olabilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[43]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine geniş bir sitokrom P450 indükleyicisi (Örn: Rifampisin, karbamazepin, fenitoin) eklendiğinde, hastanın bireysel yanıtına bağlı olarak, bir doz ayarlaması gerekli olabilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[44]": {
+   "section": "4.5",
+   "page": 6,
+   "quote": "Vortioksetin tedavisine geniş bir sitokrom P450 indükleyicisi (Örn: Rifampisin, karbamazepin, fenitoin) eklendiğinde, hastanın bireysel yanıtına bağlı olarak, bir doz ayarlaması gerekli olabilir (bkz. Bölüm 4.2)."
+  },
+  "interactions[45]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bununla birlikte antidepresan tedavisi sırasında alkol alınması önerilmez."
+  },
+  "interactions[46]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Ancak vortioksetin oral antikoagülanlarla veya antiplatelet ilaçlarla veya ağrı kesici olarak kullanılan ilaçlarla (Ör: asetilsalisilik asit (ASA) veya NSAİİ'ler) kombine edildiğinde dikkatli olunmalıdır."
+  },
+  "interactions[47]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Ancak vortioksetin oral antikoagülanlarla veya antiplatelet ilaçlarla veya ağrı kesici olarak kullanılan ilaçlarla (Ör: asetilsalisilik asit (ASA) veya NSAİİ'ler) kombine edildiğinde dikkatli olunmalıdır."
+  },
+  "interactions[48]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Ancak vortioksetin oral antikoagülanlarla veya antiplatelet ilaçlarla veya ağrı kesici olarak kullanılan ilaçlarla (Ör: asetilsalisilik asit (ASA) veya NSAİİ'ler) kombine edildiğinde dikkatli olunmalıdır."
+  },
+  "interactions[49]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Ancak vortioksetin oral antikoagülanlarla veya antiplatelet ilaçlarla veya ağrı kesici olarak kullanılan ilaçlarla (Ör: asetilsalisilik asit (ASA) veya NSAİİ'ler) kombine edildiğinde dikkatli olunmalıdır."
+  },
+  "interactions[50]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Ancak vortioksetin oral antikoagülanlarla veya antiplatelet ilaçlarla veya ağrı kesici olarak kullanılan ilaçlarla (Ör: asetilsalisilik asit (ASA) veya NSAİİ'ler) kombine edildiğinde dikkatli olunmalıdır."
+  },
+  "interactions[51]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bununla birlikte, serotonerjik etkili antidepresanların lityum veya triptofan ile birlikte kullanılması halinde etkinin arttığını bildiren raporlar mevcuttur. Bu nedenle, vortioksetin bu ilaçlarla birlikte kullanılırken dikkatli olunmalıdır."
+  },
+  "interactions[52]": {
+   "section": "4.5",
+   "page": 7,
+   "quote": "Bununla birlikte, serotonerjik etkili antidepresanların lityum veya triptofan ile birlikte kullanılması halinde etkinin arttığını bildiren raporlar mevcuttur. Bu nedenle, vortioksetin bu ilaçlarla birlikte kullanılırken dikkatli olunmalıdır."
+  }
+ }
+}

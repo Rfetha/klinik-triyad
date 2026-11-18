@@ -1,0 +1,219 @@
+{
+  "active_ingredient": "propiverin",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 30,
+  "indication": [
+    "aşırı aktif mesaneye bağlı ani idrar sıkışması ve sık idrara çıkma ve/veya idrar tutamama problemlerinin semptomatik tedavisi"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "propiverin"
+  ],
+  "interactions": [
+    {
+      "partner": "Trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "imipramin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "trankilizanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "benzodiazepinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "antikolinerjikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "amantadin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "nöroleptikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "fenotiyazinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "beta-adrenoseptör agonistler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "Kolinerjik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "İzoniazid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "prokinetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "metoklopramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "Potent CYP 3A4/5 inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "potent flavin-içeren monoksijenaz (FMO) inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    },
+    {
+      "partner": "metimazol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.3"
+    }
+  ],
+  "source": "KÜB §4.2, s.1",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Hafif ve orta derecede böbrek yetmezliği olan hastalarda, doz ayarlaması gerekmemektedir"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Hafif ve orta derecede böbrek yetmezliği olan hastalarda, doz ayarlaması gerekmemektedir"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Yetişkinler: Standart bir doz olarak, günde bir kapsül (=30 mg propiverin hidroklorür) tavsiye edilir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "INCONT SR Uzatılmış Salımlı Sert Kapsül, aşırı aktif mesaneye bağlı ani idrar sıkışması ve sık idrara çıkma ve/veya idrar tutamama problemlerinin semptomatik tedavisinde, endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 4,
+      "quote": "Propiverin kullanımı hamilelik süresince önerilmemektedir."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 2,
+      "quote": "Etkin madde propiverine veya kapsül bileşiminde yer alan yardımcı maddelerden herhangi birine karşı duyarlı olduğu bilinen kişilerde,"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Trisiklik antidepresanlar (örn: imipramin), trankilizanlar (örn: benzodiazepinler), antikolinerjikler (sistemik uygulandığında), amantadin, nöroleptikler (örn: fenotiyazinler) ve beta-adrenoseptör agonistler (beta-sempatomimetikler) ile birlikte kullanıldığında, propiverinin etkisi artar."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Kolinerjik ilaçlarla birlikte kullanıldığında, propiverinin etkisi azalır."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "İzoniazid ile tedavi edilen hastalara propiverin uygulandığında, kan basıncında azalma görülür."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Propiverin, metoklopramid gibi prokinetiklerin etkisini azaltabilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Propiverin, metoklopramid gibi prokinetiklerin etkisini azaltabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Potent CYP 3A4/5 inhibitörleriyle metimazol gibi potent flavin-içeren monoksijenaz (FMO) inhibitörlerini kombine kullanan hastalarda, tedavi 15 mg/ gün dozu ile başlamalıdır. Doz daha sonra yükseltilebilir. Ancak dikkatli kullanılmalıdır ve doktorlar hastaları yan etkiler açısından dikkatlice izlemelidir"
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Potent CYP 3A4/5 inhibitörleriyle metimazol gibi potent flavin-içeren monoksijenaz (FMO) inhibitörlerini kombine kullanan hastalarda, tedavi 15 mg/ gün dozu ile başlamalıdır. Doz daha sonra yükseltilebilir. Ancak dikkatli kullanılmalıdır ve doktorlar hastaları yan etkiler açısından dikkatlice izlemelidir"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 3,
+      "quote": "Potent CYP 3A4/5 inhibitörleriyle metimazol gibi potent flavin-içeren monoksijenaz (FMO) inhibitörlerini kombine kullanan hastalarda, tedavi 15 mg/ gün dozu ile başlamalıdır. Doz daha sonra yükseltilebilir. Ancak dikkatli kullanılmalıdır ve doktorlar hastaları yan etkiler açısından dikkatlice izlemelidir"
+    }
+  }
+}

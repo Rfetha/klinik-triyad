@@ -1,0 +1,37 @@
+[
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "Böbrek: §4.2 s.2 'Böbrek yetmezliği olan hastalarda doksazosin farmakokinetiği değişmediği için ... bu hastalarda mutad dozlar kullanılabilir' derecesiz ve sayısız → bant yok, measure null (§5 kapsam dışı; NO_ISSUE için derece gerekir)."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 9,
+  "note": "Hipertansiyon 'mutad günlük doz sınırları günde 1-16 mg' ve 'günde 4 mg, 8 mg ve 16 mg’a çıkarılabilir' → en yüksek erişkin günlük değer 16 (K156-8, K168-2). BPH 'önerilen en yüksek doz olan 8 mg' endikasyona özgü alt sınır, nota."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "Hipertansiyon endikasyonu için 'sadece ... potansiyel faydaları muhtemel risklerinden fazla ise kullanılmalıdır' → WARN (K131); BPH için 'uygulanabilir değildir'."
+ },
+ {
+  "field": "hypersensitivity[1]",
+  "rule_no": 0,
+  "note": "§4.3 'Etkin maddeye veya diğer kinazolin tiplerine (örn. prazosin, terazosin)': etken adı (K140-1), sınıf belgedeki ifadeyle 'kinazolin tipleri' ve örnek etkenler."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 12,
+  "note": "PDE-5 inhibitörleri: §4.4 s.3 ve §4.5 s.4 'dikkatli olunmalıdır' → WARN; 'PDE-5 (...)' kısaltması ve §4.5 'PDE-5 İnhibitörleri' eş ad (K156-6). §4.4 'PDE-5 inhibitörü ile tedaviye mümkün olan en düşük dozla başlanması ve doksazosin alımını takiben 6 saatlik bir zaman aralığı bırakılması tavsiye edilir': partnerin 'en düşük doz' ile başlatılması P18 kural 12 → WARN bırakıldı (UÇ, okuyucu-4)."
+ },
+ {
+  "field": "interactions[4]",
+  "rule_no": 0,
+  "note": "Güçlü CYP3A4 inhibitörleri: in vitro substrat bilgisi + açık eylem 'dikkatli olunmalıdır' → WARN (K164 ilkesi); sınıf belgedeki yazımla 'güçlü bir CYP3A4 inhibitörü', örnekler ayrı partner (K140-3)."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Yazılmadı: digoksin, fenitoin, varfarin, indometazin (in vitro 'bir etkisi olmadığını'); tiazid diüretikler, furosemid, beta blokör ilaçlar, NSAİİ, antibiyotikler, oral hipoglisemik ilaçlar, ürikozürik ajanlar, antikoagülanlar ('herhangi bir advers ilaç etkileşmesi görülmemiştir'); simetidin (EAA %10 artış 'kişisel özelliklere bağlı farklılıkların dahilindedir', K142-14; §4.2 simetidin sınırlı veri cümlesi satır kaynağı değil, K168); tamsulosin/alfa 1 blokerler IFIS (cerrahi uyarısı, ilaç-ilaç çifti değil); §4.1 kombinasyon ilaçları (izin cümlesi)."
+ }
+]

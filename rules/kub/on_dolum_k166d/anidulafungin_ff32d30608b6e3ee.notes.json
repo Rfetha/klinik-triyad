@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "UÇ: §4.2 s.4 'Diyalize girenler de dahil herhangi bir derecede böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir' sayısız; 'herhangi bir derecede' tek tek derece adı vermiyor -> derecesiz sayılıp bant yazılmadı (kılavuz §5 kapsam dışı), measure null. Seçenek b: hafif+orta+şiddetli birleşik [null,90) NO_ISSUE (K143 birleşik ifade)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Erişkin için 'maksimum' yok; idame 'günde 100 mg' tek değer -> 100 (K140-2; yükleme emsali). Birinci gün 200 mg yükleme dozu yazılmadı. '200 mg’ı aşmamalıdır'/'100 mg’ı aşmamalıdır' yalnız pediyatrik mg/kg bağlamında."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yararı ... açıkça aşmadığı sürece ... önerilmemektedir' -> WARN (K133)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "'Etkin maddeye' -> anidulafungin (K140-1); 'Ekinokandin sınıfı diğer tıbbi ilaçlara (örn. kaspofungin)' sınıf adı ve örnek ayrı öğe (K140-3 benzetmesi; inceleme)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Anestezikler: yalnız klinik dışı (hayvan) bulgu, 'klinik yansıması bilinmemektedir', ama açık eylem 'dikkatli olunmalıdır' -> WARN (K164 genel ilke). Ad eylem cümlesindeki 'anestezik ajanlar' (K157-2); 'Anestezikler' eş ad."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5: siklosporin, vorikonazol, takrolimus, amfoterisin B, rifampisin ile 'doz ayarlaması önerilmemektedir' -> yazılmadı (doz ayarı gerekmez). CYP450 substrat/inhibitör değil."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Hepatik enzim artışında 'takip edilmeli' sayısal eşik yok -> lab yok."
+  }
+]

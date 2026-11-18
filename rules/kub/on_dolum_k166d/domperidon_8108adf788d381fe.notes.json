@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 sözel 'Şiddetli böbrek yetmezliği' → [null,30) (K143); doz sıklığı günde 1-2'ye düşürülür ve 'dozun azaltılması gerekebilir', günlük mg yazılı değil (10 mL x 1-2 hesap gerektirir) → WARN. Bölümde ölçü adı yok → GFR (K146 D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'Günlük maksimum doz 30 mL olacak şekilde, günde üç defaya kadar 10 mL (mL’sinde 1 mg domperidon içeren oral süspansiyon)': maksimum mL cinsinden; mg/gün (30) yalnız mL x mg/mL çarpımıyla okunuyor (hesap yasağı, §2) → null. Bkz. UÇ (seçenek: K140-2 kapsül gücü emsaliyle 30)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'ancak beklenen terapötik yararın doğrulanabileceği durumlarda kullanılmalıdır' koşulla izin → WARN (K133)."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Apomorfin: §4.4 s.3 'apomorfin dahil QT aralığını uzatan ilaçlarla birlikte kullanımı kontrendikedir' ancak hemen ardından 'yararı riskten daha fazla ise ... birlikte kullanılabilir'; §4.3 'Apomorfin hariç'; §4.5 s.5 'yararı risklerden ağır basmadığı sürece birlikte kullanılmaz'. Kaçış veren koşullu yasak → WARN (K157-1)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.5 s.4 'QTc’yi uzatan ilaçlar (torsades de pointes riski)' ve §4.4 'QT aralığını uzatan ilaçlar' §4.3'teki 'QT-aralığını uzatan ilaçlar' ile eş ad (K156-6); hepsi CI, ilk geçen ad yazıldı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.5 s.5 'Güçlü CYP3A4 inhbitörleri' yazım hatalı; §4.3'teki doğru yazım 'Güçlü CYP3A4 inhibitörleri' kullanıldı (K158). §4.5 s.4 'bu enzimi önemli ölçüde inhibe eden ilaçlar' (eylemsiz PK) aynı sınıfın eşi sayıldı, ayrı satır yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Tekrarlar: eritromisin 'Bazı antibiyotikler' ve 'Bazı makrolidler' listelerinde (ikisi CI, tek satır); 'bazı makrolidler' orta etkili CYP3A4 (WARN) listesinde de geçiyor, ağır eylem CI ('Bazı makrolidler') kaldı (K141-12). 'Diğer bazı ilaçlar' sınıf adı anlamsız grup olduğundan yazılmadı, örnek etkenleri (bepridil, difemanil, metadon) CI yazıldı. Azitromisin/roksitromisin ve 'QT aralığında uzama yapan makrolidler' belge 'dikkat gerektirir' başlığında açıkça adlandırdığı için WARN; QT uzatan ilaçlar sınıfı CI olsa da sınıf ile üyesi ayrı partnerdir (K141-12)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: levodopa ('levodopa dozunda bir ayarlama yapılması gerekli görülmese de' plazma artışı; doz ayarı gerekmez, K140-6); §4.4 '60 yaşından büyük ... QT’yi uzatan ilaç ya da CYP3A4 inhibitörü kullanan hastalarda yüksek bir risk' eylemsiz risk faktörü (K141-10); §4.4 sorbitol/fruktoz içeren ürünlerle aditif etki yardımcı madde uyarısı (bkz. UÇ)."
+  }
+]

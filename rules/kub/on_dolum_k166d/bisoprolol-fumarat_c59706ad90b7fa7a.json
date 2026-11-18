@@ -1,0 +1,504 @@
+{
+  "active_ingredient": "bisoprolol",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 20,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 10
+    },
+    {
+      "lower": 30,
+      "upper": 90,
+      "action": "NO_ISSUE",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 20,
+  "indication": [
+    "Hipertansiyon",
+    "Koroner kalp hastalığı (anjina pektoris)",
+    "Stabil kronik orta ila şiddetli kalp yetersizliği (ADE inhibitörlerine, diüretiklere ve tercihe bağlı olarak kardiyak glikozitlere ek olarak)",
+    "Stabil kronik kalp yetersizliği",
+    "Atriyal fibrilasyonda (Preeksitasyon eşlik eden durumlar hariç) kalp hızının azaltılması"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "bisoprolol"
+  ],
+  "interactions": [
+    {
+      "partner": "verapamil ve diltiazem tipi kalsiyum antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "verapamil",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "Sınıf I antiaritmik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "kinidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "disopiramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "lidokain",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "fenitoin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "flekainid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "propafenon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "merkezi etkili antihipertansif ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.6"
+    },
+    {
+      "partner": "klonidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "metildopa",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "moksonodin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "rilmenidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "Dihidropridin tipi kalsiyum antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "felodipin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "amlodipin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Sınıf III antiaritmikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Parasempatomimetik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Topikal beta blokerler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "İnsülin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "oral antidiyabetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Anestezikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Dijital glikozidler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Nonsteroidal antienflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Beta sempatomimetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "izoprenalin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "dobutamin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Beta ve alfa adrenoseptörleri aktive eden sempatomimetikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "norepinefrin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "epinefrin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Sempatomimetik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Kan basıncını düşürme potansiyeli olan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "fenotiazinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Moksisilat",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Meflokin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Monoamin oksidaz inhibitörleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.7"
+    },
+    {
+      "partner": "Ergotamin türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.8"
+    }
+  ],
+  "source": "KÜB §4.2, s.3",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Ciddi böbrek yetersizliği (kreatinin klirensi <20 mL/dakika)"
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Ciddi böbrek yetersizliği (kreatinin klirensi <20 mL/dakika) ve ciddi karaciğer fonksiyon bozukluğu olan hastalarda önerilen maksimum günlük doz 10 mg'lık"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "Hafif ile orta dereceli karaciğer veya böbrek fonksiyon bozukluğu olan hastalarda, normalde dozaj ayarlaması gerekmemektedir."
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 1,
+      "quote": "Önerilen maksimum doz, günde bir kez 20 mg bisoprolol fumarattır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "• Hipertansiyon tedavisinde, • Koroner kalp hastalığı (anjina pektoris) tedavisinde,"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 8,
+      "quote": "KARDORİTM, kesin olarak gerekli olmadıkça gebelik sırasında kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 4,
+      "quote": "KARDORİTM bisoprolol veya yardımcı maddelerden (bkz. Bölüm 6.1) herhangi birine aşırı duyarlı olan hastalarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bisoprololün verapamil ve diltiazem tipi kalsiyum antagonistleri, Sınıf I antiaritmik ilaçlar ve merkezi etkili antihipertansif ilaçlarla kombinasyonu genellikle önerilmez"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bisoprololün verapamil ve diltiazem tipi kalsiyum antagonistleri, Sınıf I antiaritmik ilaçlar ve merkezi etkili antihipertansif ilaçlarla kombinasyonu genellikle önerilmez"
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bisoprololün verapamil ve diltiazem tipi kalsiyum antagonistleri, Sınıf I antiaritmik ilaçlar ve merkezi etkili antihipertansif ilaçlarla kombinasyonu genellikle önerilmez"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bisoprololün verapamil ve diltiazem tipi kalsiyum antagonistleri, Sınıf I antiaritmik ilaçlar ve merkezi etkili antihipertansif ilaçlarla kombinasyonu genellikle önerilmez"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sınıf I antiaritmik ilaçlar (örn.; kinidin, disopiramid; lidokain, fenitoin; flekainid, propafenon): Atriyo-ventriküler ileti süresini uzatabilir ve negatif inotropik etkiyi artırabilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sınıf I antiaritmik ilaçlar (örn.; kinidin, disopiramid; lidokain, fenitoin; flekainid, propafenon): Atriyo-ventriküler ileti süresini uzatabilir ve negatif inotropik etkiyi artırabilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sınıf I antiaritmik ilaçlar (örn.; kinidin, disopiramid; lidokain, fenitoin; flekainid, propafenon): Atriyo-ventriküler ileti süresini uzatabilir ve negatif inotropik etkiyi artırabilir."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sınıf I antiaritmik ilaçlar (örn.; kinidin, disopiramid; lidokain, fenitoin; flekainid, propafenon): Atriyo-ventriküler ileti süresini uzatabilir ve negatif inotropik etkiyi artırabilir."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sınıf I antiaritmik ilaçlar (örn.; kinidin, disopiramid; lidokain, fenitoin; flekainid, propafenon): Atriyo-ventriküler ileti süresini uzatabilir ve negatif inotropik etkiyi artırabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Sınıf I antiaritmik ilaçlar (örn.; kinidin, disopiramid; lidokain, fenitoin; flekainid, propafenon): Atriyo-ventriküler ileti süresini uzatabilir ve negatif inotropik etkiyi artırabilir."
+    },
+    "interactions[10]": {
+      "section": "4.4",
+      "page": 6,
+      "quote": "Bisoprololün verapamil ve diltiazem tipi kalsiyum antagonistleri, Sınıf I antiaritmik ilaçlar ve merkezi etkili antihipertansif ilaçlarla kombinasyonu genellikle önerilmez"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Merkezi etkili antihipertansif ilaçlar (örn.; klonidin, metildopa, moksonodin, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı merkezi sempatik tonusu daha da düşürerek kalp hızında ve kardiyak debide azalmaya ve vazodilatasyona yol açabilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Merkezi etkili antihipertansif ilaçlar (örn.; klonidin, metildopa, moksonodin, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı merkezi sempatik tonusu daha da düşürerek kalp hızında ve kardiyak debide azalmaya ve vazodilatasyona yol açabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Merkezi etkili antihipertansif ilaçlar (örn.; klonidin, metildopa, moksonodin, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı merkezi sempatik tonusu daha da düşürerek kalp hızında ve kardiyak debide azalmaya ve vazodilatasyona yol açabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Merkezi etkili antihipertansif ilaçlar (örn.; klonidin, metildopa, moksonodin, rilmenidin): Merkezi etkili antihipertansif ilaçların eşzamanlı kullanımı merkezi sempatik tonusu daha da düşürerek kalp hızında ve kardiyak debide azalmaya ve vazodilatasyona yol açabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Dihidropridin tipi kalsiyum antagonistleri (örn.; felodipin ve amlodipin): Eşzamanlı kullanımda hipotansiyon riskinde artış ve kalp yetersizliği olan hastalarda ventriküler pompa fonksiyonunun bozulmasında artış olasılığı dışlanamaz."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Dihidropridin tipi kalsiyum antagonistleri (örn.; felodipin ve amlodipin): Eşzamanlı kullanımda hipotansiyon riskinde artış ve kalp yetersizliği olan hastalarda ventriküler pompa fonksiyonunun bozulmasında artış olasılığı dışlanamaz."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Dihidropridin tipi kalsiyum antagonistleri (örn.; felodipin ve amlodipin): Eşzamanlı kullanımda hipotansiyon riskinde artış ve kalp yetersizliği olan hastalarda ventriküler pompa fonksiyonunun bozulmasında artış olasılığı dışlanamaz."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Sınıf III antiaritmikler (örn.; amiodaron): Atriyo-ventriküler ileti zamanı uzayabilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Sınıf III antiaritmikler (örn.; amiodaron): Atriyo-ventriküler ileti zamanı uzayabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Parasempatomimetik ilaçlar: Eşzamanlı kullanım atriyo-ventriküler ileti süresini ve bradikardi riskini arttırabilir."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Topikal beta blokerler (örn. glokom tedavisinde kullanılan göz damlaları) bisoprololün sistemik etkisini arttırabilir."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "İnsülin ve oral antidiyabetikler: Kan şekerini düşürme etkisinin artması beta- adrenoseptörlerinin blokajı hipoglisemi semptomlarını maskeleyebilir."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "İnsülin ve oral antidiyabetikler: Kan şekerini düşürme etkisinin artması beta- adrenoseptörlerinin blokajı hipoglisemi semptomlarını maskeleyebilir."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Anestezikler: Refleks taşikardinin zayıflaması ve hipotansiyon riskini arttırabilir,"
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Alkol: Alkol beta blokerlerin hipotansif etkisini artırabilir."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Dijital glikozidler: Atriyo-ventriküler ileti süresinin artması ile kalp hızının azalması."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Nonsteroidal antienflamatuvar ilaçlar (NSAID): Bisoprololün hipotansif etkisini azaltabilirler."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta sempatomimetikler (örn.; izoprenalin, dobutamin): Bisoprolol ile birlikte kullanıldığında her iki ajanın da etkisi azalabilir."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta sempatomimetikler (örn.; izoprenalin, dobutamin): Bisoprolol ile birlikte kullanıldığında her iki ajanın da etkisi azalabilir."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta sempatomimetikler (örn.; izoprenalin, dobutamin): Bisoprolol ile birlikte kullanıldığında her iki ajanın da etkisi azalabilir."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta ve alfa adrenoseptörleri aktive eden sempatomimetikler (örn.; norepinefrin, epinefrin): Bisoprolol ile birlikte kullanımları, bu ajanların alfa adrenoseptör etkili damar daraltıcı etkilerini maskeleyerek kan basıncını arttırabilir"
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Beta ve alfa adrenoseptörleri aktive eden sempatomimetikler (örn.; norepinefrin, epinefrin): Bisoprolol ile birlikte kullanımları, bu ajanların alfa adrenoseptör etkili damar daraltıcı etkilerini maskeleyerek kan basıncını arttırabilir"
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Sempatomimetik ajanlar: Bisoprolol ile kombinasyon her iki ajanın etkisini azaltabilir. Alerjik reaksiyonların tedavisi için daha yüksek dozlarda epinefrin gerekli olabilir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Sempatomimetik ajanlar: Bisoprolol ile kombinasyon her iki ajanın etkisini azaltabilir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Kan basıncını düşürme potansiyeli olan (örn.; trisiklik antidepresanlar, barbitüratlar, fenotiazinler) ilaçların antihipertansif ajanlar ile birlikte kullanımı hipotansiyon riskini arttırabilir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Kan basıncını düşürme potansiyeli olan (örn.; trisiklik antidepresanlar, barbitüratlar, fenotiazinler) ilaçların antihipertansif ajanlar ile birlikte kullanımı hipotansiyon riskini arttırabilir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Kan basıncını düşürme potansiyeli olan (örn.; trisiklik antidepresanlar, barbitüratlar, fenotiazinler) ilaçların antihipertansif ajanlar ile birlikte kullanımı hipotansiyon riskini arttırabilir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Kan basıncını düşürme potansiyeli olan (örn.; trisiklik antidepresanlar, barbitüratlar, fenotiazinler) ilaçların antihipertansif ajanlar ile birlikte kullanımı hipotansiyon riskini arttırabilir."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Moksisilat: Şiddetli postural hipotansiyona neden olması muhtemeldir."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Meflokin: Bradikardi riskini arttırabilir."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 7,
+      "quote": "Monoamin oksidaz inhibitörleri (MAO-B inhibitörleri hariç): Beta-blokörlerin hipotansif etkisinde artış, ama aynı zamanda hipertansif kriz riski"
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 8,
+      "quote": "Ergotamin türevleri: Periferik dolaşım sorunlarının alevlenmesi"
+    }
+  }
+}

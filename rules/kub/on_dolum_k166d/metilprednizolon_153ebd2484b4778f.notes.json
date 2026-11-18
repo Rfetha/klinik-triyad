@@ -1,0 +1,72 @@
+[
+  {
+    "field": "active_ingredient",
+    "rule_no": 0,
+    "note": "MÜKERRER (aynı belge): sources/kub/txt/metilprednizolon_153ebd2484b4778f.txt, onaylı tabandaki metilprednisolon belgesiyle (metilprednisolon_4bf5fd971a1b8403, PREDNOL-L 40 mg IM/IV) BAYT BAYT AYNI metin (md5 907a0352...). Aynı etken, aynı ATC H02AB04. Okuyucu-6 §4.1-4.6'yı okudu, onaylı kayıtla (K169-2 düzeltmeleri dahil) fark bulmadı; kayıt onaylı rules/kub/onayli/metilprednisolon.json'dan alındı, yalnız active_ingredient paket değeri 'metilprednizolon'. Aşağıdaki notlar K166c ön-dolum/karar notlarıdır (sayfa ve indeksler aynı)."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.4 'böbrek ve karaciğer yetmezliği olan hastalarda kontrol altında tutularak kullanılmalıdır' ve §4.4 s.10 'Böbrek yetersizliği olan hastalarda ... özel dikkat' derecesiz; bant yok, measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Açık 'maksimum/aşmamalı' yok (K156-8). Doz endikasyona göre: yüksek doz 30 mg/kg IV (mg/kg), diğer endikasyonlarda başlangıç 10-40 mg, MS akut atak günlük 160 mg, lupus nefriti günde 1 g; tek değerli genel günlük doz yok → null (K140-2, P18 kural 8-9)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.17 'ancak kesin bir tıbbi gereksinim varsa kullanılmalıdır' ve s.16 'sadece anne ve çocuk için faydalar risklere ağır bastığında reçete edilmelidir' koşullu izin → WARN (K131)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "Belgede etken 'metilprednizolon' (z) yazımıyla geçer; active_ingredient paket değeri. 'diğer glukokortikoidlere' sınıf adı 'glukokortikoidler' yazıldı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.5 'İmmunosüpresif kortikosteroid dozu alan hastalarda, canlı veya zayıflatılmış canlı aşıların uygulanması kontrendikedir' doz koşuluyla nitelenmiş yasak → WARN (K156-4, K157-1). §4.4 s.5 'İmmün duyarlılığı bozulmuş kişilere canlı aşılar verilmemelidir' hasta koşullu, aynı partner (K156-6), nota."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "NSAİİ eş adları tek partner (K156-6): §4.4 s.10 'NSAİİ’lerle ... risk artar', §4.4 s.11 'non-steroidal anti-enflamatuvar ajanlar ... dikkatle kullanılmalıdır', §4.5 s.15 'NSAİİ’ler (non-steroidal anti-enflamatuvar ilaçlar) ... gastrointestinal kanama ve ülserasyon insidansında artış görülebilir'; hepsi WARN, ilk geçen ad."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 0,
+    "note": "Asetilsalisilik asit: §4.4 s.11 'dikkatle kullanılmalıdır' WARN; §4.5 s.15 'yüksek dozlu asetilsalisilik asit' klirens artışı ve kesilince salisilat toksisitesi (WARN) aynı partner, nota."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 6,
+    "note": "§4.4 s.11 'Kobisistat içeren ürünler dahil CYP3A inhibitörleri ... kombinasyondan kaçınılmalıdır' (WARN) ile §4.5 s.12 'CYP3A4 İNHİBİTÖRLERİ ... dozunun ... titre edilmesi gerekebilir' (DOSE_LIMIT, K155-1) eş ad sayıldı; ağır eylem DOSE_LIMIT, ad DOSE_LIMIT cümlesinden (K156-6, K157-2). 'Kobisistat içeren ürünler' (§4.4 WARN) ile Tablo 1 'KOBİSİSTAT' (DOSE_LIMIT) da tek partner."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 6,
+    "note": "Tablo 1 (s.13-15) satırları sütun kaymasıyla birleşik; her ilaç satırın kendi 'Etki' hücresindeki eylemi alır: CYP3A4 inhibitörü/indükleyici/substrat satırlarında 'titre edilmesi gerekebilir', 'doz artış gerektirebilir', 'Doz ayarlaması gerekebilir' → DOSE_LIMIT (K155-1). Aprepitant, fosaprepitant, itrakonazol, ketokonazol, HIV-proteaz inhibitörleri, kobisistat, diltiazem, etinil estradiol/noretisteron aynı 'CYP3A4 İNHİBİTÖRLERİ (ve SUBSTRATLARI)' hücresinin 'Doz ayarlaması gerekebilir' eylemini alır (K156-7); alıntılar adın geçtiği tablo satırı. İndinavir ve ritonavir 'proteaz inhibitörleri' örneği (K140-3), aynı hücre; 'proteaz inhibitörleri' HIV-PROTEAZ İNHİBİTÖRLERİ eş adı (K156-6). Greyfurt suyu gıda, yazılmadı (K35). Tablo adları belgedeki büyük harf yazımıyla (K142-16)."
+  },
+  {
+    "field": "interactions[25]",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-3): Tablo 1 s.14 'Makrolid Antibakteriyel - KLARİTROMİSİN - ERİTROMİSİN' satırı metinde siklosporin hücresiyle birleşik; etki hücresi yalnız siklosporini anlatıyor (karşılıklı metabolizma inhibisyonu, advers olay artışı, konvülziyon), eylem fiili yok → WARN (K140-6) yazıldı. Seçenek b: CYP3A4 inhibitörü olarak DOSE_LIMIT; seçenek c: yazılmaz. Karar ajanı (K166c B): UÇ yazara gitti (K166c B UÇ 1); taslak WARN kaldı. Yazar kararı (K169-2): siklosporin, klaritromisin, eritromisin DOSE_LIMIT. s.14 satırı s.13'teki 'CYP3A4 İNHİBİTÖRLERİ (ve SUBSTRATLARI)' hücresinin sayfa sonunda bölünmüş devamıdır; eylem o hücrenin 'Doz ayarlaması gerekebilir' cümlesinden gelir (K155-1, K156-7). Alıntı partner adının geçtiği s.14 satırı kaldı (s.13 eylem cümlesinde partner adı yok; alıntı tek sayfa). interactions[24] siklosporin ve [26] eritromisin için de geçerli."
+  },
+  {
+    "field": "interactions[32]",
+    "rule_no": 0,
+    "note": "Nöromüsküler blokerler: tablo başlığı '-NÖROMÜSKÜLER BLOKERLER' ve hücre 'nöromüsküler bloke edici ajanlar' eş ad; akut miyopati bildirimi (advers olay) → WARN (K156-5). 'yarışmalı nöromüsküler blokerler' alt sınıf, ayrı partner (K141-12)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-3): §4.5 s.16 'Geçimsizlikler': 'IV uygulama yolu ile uygulanan diğer bileşenlerden ayrı olarak uygulanması önerilmektedir' + fiziksel geçimsiz ilaç listesi (allopurinol sodyum, dosakpram hidroklorür, tigesiklin, diltiazem hidroklorür, kalsiyum glukonat, veküronyum bromür, roküronyum bromür, sisatraküryum besilat, glikopirolat, propofol) yazılmadı: çözeltide karıştırma/hazırlama talimatı (bkz. 6.2), listeye yönelik yasak fiili yok. Seçenek b: K164 ampisilin emsali (in vitro + açık fiil) ve K156-7 ile hepsi WARN. Karar ajanı (K166c B): Geçimsizlikler listesi yazıldı (interactions[47]-[54], WARN): yalnız in vitro karışım uyumsuzluğu + açık eylem fiili ('ayrı olarak uygulanması önerilmektedir') K164 ampisilin–aminoglikozit emsaliyle aynı tür; fiilsiz liste önceki cümlenin eylemini alır (K156-7). 'diltiazem hidroklorür' DİLTİAZEM (interactions[22], DOSE_LIMIT), 'veküronyum bromür' veküronyum (interactions[34]) ile aynı etken; ilk geçen ad ve ağır eylem kaldı (K156-6). 'propofolü' hal eki atılarak 'propofol'."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'Özel popülasyonlar/Pediyatrik: Hiçbir özel etkileşim çalışması yapılmamıştır'; §4.4 VZIG, immünoglobulin (tedavi önerisi); §4.6 rahim içi araç (ilaç değil); §4.2 'oral bir preparat' (K168)."
+  }
+]

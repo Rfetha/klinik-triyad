@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.4 (ve §4.2 s.2) 'böbrek yetmezliği olan hastalarda dikkatle kullanılmalıdır' derecesiz (bant yok); 'son evre böbrek yetmezliği bulunan hastalarda sadece öngörülen fayda, olası risklerden fazla olduğunda kullanılmalıdır' koşullu izin -> WARN; son evre §5 gereği [null,30) içinde kalır, ölçü adı yok -> GFR (K146 D20). 'Günde 5 mg’dan fazla oral baklofen dozu alan böbrek bozukluğu olan hastalarda ... toksik ensefalopati gözlenmiştir' gözlem, doz sınırı yönergesi değil; DOSE_LIMIT yazılmadı. Hemodiyaliz toksisite tedavisi seçeneği."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'maksimum günlük dozun 100 mg'dan fazla olması tavsiye edilmez' (K156-8); koşul 'hasta dikkatli tıbbi gözetim altında hastanede yatmadığı sürece'. Optimum 30-80 mg/gün. Çocuk: <8 yaş maks 40 mg, >8 yaş maks 60 mg."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 6,
+    "note": "§4.4 s.4 'günlük dozu ayarlanmalıdır' doz ayarı ana yönerge -> DOSE_LIMIT (K155-1); cümle böbrek yetmezliği alt başlığı altında ama hasta koşuluna bağlı değil (K156-2 dışı). §4.5 s.6 'Böbrek fonksiyonlarını önemli ölçüde etkileyecek diğer ilaçlar baklofen atılımını azaltarak toksik etkilere sebep olabilirler' eş ad (WARN), nota. §4.2 s.2 aynı yönerge satır üretmez (K168-2)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "'eşzamanlı kullanılan ilacın dozu buna göre ayarlanmalıdır' -> DOSE_LIMIT (K155-1). Başlıktaki 'Antihipertansifler' ve cümledeki 'kan basıncını düşüren ilaçlar' ayrı adlandırılmış gruplar; §4.4 s.4 'antihipertansif tedavi alanlarda çok dikkatli kullanılmalıdır' eş ad (WARN), nota."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Morfin: 'Ek olarak, morfin ve intratekal baklofen ile eşzamanlı kullanım ile hipotansiyon bildirilmiştir' cümlesi s.5-s.6'ya taşıyor; alıntı s.5 kısmıyla sınırlı (eylemsiz bildirim -> WARN). İntratekal baklofen bu (oral) ürünün formu değil; nota."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Tizanidin iki yerde: SSS depresanı örneği (s.5) ve 'Tizanidin gibi eklem iltihabı veya ağrı için kullanılan ilaçlar ... dikkatli olunmalıdır' (s.6); ikisi WARN, tek partner."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 epilepside 'yeterli anti-konvülsif tedavi sürdürüldüğü takdirde kullanılabilir' (önerilen eş tedavi, eylem yok); §4.4 alkol kullanım bozukluğu intihar risk faktörü (hasta öyküsü). §4.7 araç kullanımı satır üretmez."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'yalnızca hayati bir zorunluluk varsa kullanılmalıdır' ve 'ancak tedaviden beklenen yarar fetus için olası riske ağır bastığında kullanılmalıdır' koşullu izin -> WARN."
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.3 s.2 'ağır böbrek yetmezliğinde (kreatin klerens <25 mL/dak) ... kontrendikedir' → [null,25) CONTRAINDICATED ('kreatin klerens' yazımı kreatinin klirensi, CrCl). Cümle maddeler halinde, 'kontrendikedir' fiili son maddede ('Aktif peptik ülserli hastalarda kontrendikedir.'); alıntı madde satırı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.1 'Ağır karaciğer ve böbrek yetmezliğinde kullanımı önerilmez' sözel; belge 'ağır'ı §4.3'te sayıyla (<25) tanımladığından sözel KDIGO bandı yazılmadı (K143 öncelik); [25,30) boş kaldı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Erişkin 'sabah/akşam 10 mL (2 ölçek)' (175 mg/5 mL) mg/gün hesabı gerektirir (K140-2), açık maksimum yok; null. Hafif karaciğer bozukluğunda 'günde 300 mg’lık dozu aşmaları önerilmez' karaciğere özgü, normal maksimum değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 4,
+    "note": "'yeterli çalışma bulunmadığından, bu dönemlerde önerilmemektedir' → eylem fiili 'önerilmemektedir', WARN (K149-2)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 yalnız 'içerdiği maddelerden herhangi birine karşı aşırı duyarlılığı olanlarda' kalıbı; etken adı ya da 'etkin madde' geçmiyor, yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 'Advers etkileşim bildirilmemiştir'; §4.3-§4.4'te ilaç-ilaç çifti yok. Boş."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' boş; null."
+  }
+]

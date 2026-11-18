@@ -1,0 +1,47 @@
+[
+ {
+  "field": "bands",
+  "rule_no": 1,
+  "note": "Böbrek: §4.2 s.2 'Böbrek veya karaciğer fonksiyonlarına bağlı olarak doz ayarlamasına gerek yoktur' ve §4.4 s.5 'Böbrek veya karaciğer yetmezliği olan hastalar ... dikkatli olunmalıdır' derecesiz (hafif/orta/şiddetli yok) → bant yok, measure null (§5 kapsam dışı). İki ifade ayrıca birbirine zıt (NO_ISSUE / WARN)."
+ },
+ {
+  "field": "normal_max_mg_per_day",
+  "rule_no": 0,
+  "note": "'en fazla 20 mg/gün’e kadar yükseltilebilir' (K156-8). 65 yaş üstü 10 mg üzeri dikkat nota."
+ },
+ {
+  "field": "pregnancy",
+  "rule_no": 0,
+  "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' ve s.9 'yalnızca fetus için beklenen yarar potansiyel riske ağır basarsa kullanılmalıdır' → WARN (K131)."
+ },
+ {
+  "field": "interactions[0]",
+  "rule_no": 0,
+  "note": "MAO inhibitörleri: §4.3 'Nonselektif monoaminoksidaz inhibitörleri (MAOI) veya selektif MAO-A inhibitörleri' koşulsuz CI ('MAOI' parantez içi kısaltma eş ad, K156-6); §4.5 'irreversibl nonselektif MAO inhibitörleri' CI (14 gün pencere, K157-1). Moklobemid ve linezolid: §4.5 'kontrendikedir' ama 'Eğer kombinasyon kullanımının gerekliliği ispatlanmışsa, eklenen ilaç en düşük dozda verilmeli' kaçışı → WARN (K157-1; K167-2 sitalopram selejilin/linezolid emsali). Sınıf satırları §4.3'ün koşulsuz hükmüyle CI kaldı; üye kaçışı belgede sınıf hükmünden ayrı yazılı. 'reversibl selektif MAO-A inhibitörü' / 'zayıf reversibl ve nonselektif MAO inhibitörleri' alt sınıfları §4.3 sınıflarının eş kapsamı, ayrı satır yok."
+ },
+ {
+  "field": "interactions[2]",
+  "rule_no": 0,
+  "note": "§4.4 s.3 SS/NMS cümlesi 'izlenmelidir' → WARN; §4.5 s.5 'Serotonerjik etkili ilaçlar' = 'serotonerjik ilaçlar' eş ad, ilk geçen (K156-6). 'serotonin metabolizmasını bozan (MAOI dahil) ilaçlar' metinde kesintisiz geçmediği için ayrı ad kurulmadı (MAOI satırları zaten CI). St. John’s Wort bitkisel (K35)."
+ },
+ {
+  "field": "interactions[25]",
+  "rule_no": 6,
+  "note": "Güçlü CYP2D6 inhibitörü ve örnekleri: 'daha düşük bir vortioksetin dozu düşünülebilir' → DOSE_LIMIT (K155-1). Partner adı belgedeki yazımla 'güçlü bir CYP2D6 inhibitörü' (başlık 'CYP2D6 inhibitörleri'). Bupropion ayrıca nöbet eşiği listesinde (WARN), ağır DOSE_LIMIT kaldı (K141-12). P450 indükleyicileri 'bir doz ayarlaması gerekli olabilir' → DOSE_LIMIT."
+ },
+ {
+  "field": "interactions[30]",
+  "rule_no": 0,
+  "note": "CYP2D6 zayıf metabolize edicilerde güçlü CYP3A4 / CYP2C9 inhibitörleri: 'spesifik olarak araştırılmamıştır' + 'Bireysel hasta yanıtına bağlı olarak, CYP2D6 zayıf metabolize ediciler ile birlikte güçlü bir CYP3A4 veya CYP2C9 inhibitörü kullanılırsa daha düşük bir vortioksetin dozu düşünülebilir' (s.6). Hasta koşullu (genotip) cümle → WARN yazıldı (UÇ, okuyucu-4: DOSE_LIMIT okuması K155-1). Ketokonazol/flukonazol genel popülasyonda 'Doz ayarlaması gerekmez' (yazılmaz); flukonazol yalnız PM cümlesinden."
+ },
+ {
+  "field": "interactions[46]",
+  "rule_no": 0,
+  "note": "Antikoagülan/antiplatelet: §4.5 s.7 'dikkatli olunmalıdır' → WARN; varfarin ve ASA PK/PD 'belirgin bir etki gözlenmemiştir' ama ASA cümlede örnek olarak geçiyor. §4.4 s.4 hemoraji cümlesindeki örnekler (atipik antipsikotikler, fenotiyazinler, trisiklik antidepresanların çoğunluğu, NSAİİ, ASA) 've kanama eğilimi/bozukluğu olduğu bilinen hastalarda' hasta grubu cümlesi (K156-2), ayrı satır yok."
+ },
+ {
+  "field": "interactions",
+  "rule_no": 0,
+  "note": "Yazılmadı: ketokonazol (normal metabolizörde 'Doz ayarlaması gerekmez'), omeprazol, CYP substratları (omeprazol, diazepam, etinil estradiol, midazolam, tolbutamid, S-varfarin, kafein, dekstrometorfan; 'inhibitör bir etki gözlenmemiştir'), diazepam, kombine oral kontraseptif ('anlamlı bir etki gözlenmemiştir'), St. John’s Wort (bitkisel), EKT (ilaç değil), metadon idrar testi (laboratuvar etkileşimi), §4.4 hiponatremi risk grubundaki 'hiponatremiye yol açtığı bilinen ilaçlar' (K156-2)."
+ }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Böbrek kademeleri §4.2 s.3'te 'Sadece hipertansiyon veya anjina pektoris için' başlığı altında. <20 mL/dk 'önerilen maksimum günlük doz 10 mg'lık bisoprolol fumaratı aşmamalıdır' (cümle s.4'e taşıyor; alıntı s.3 kısmıyla sınırlı) → DOSE_LIMIT 10. Kalp yetersizliği endikasyonunda böbrek dozu verilmiyor ('doz titrasyonu özel dikkat gösterilerek yapılmalıdır', derecesiz); KY'de de genel maksimum 10 mg olduğundan bantta tek günlük doz var (K164 'iki günlük doz' durumu değil). Diyaliz: 'doz rejiminin değiştirilmesini gerektiren hiçbir kanıt bulunmamaktadır', bant yazılmadı."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "Sözel 'Hafif ile orta dereceli ... böbrek fonksiyon bozukluğu ... normalde dozaj ayarlaması gerekmemektedir' → KDIGO birleşik [30,90) NO_ISSUE (K143); ölçü aynı paragraftaki kreatinin klirensi. [20,30) aralığı belgede ne sayıyla ne dereceyle karşılanıyor (belge 'ciddi'yi <20 tanımlıyor), boş kaldı."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.4 s.5 kalp yetersizliği alt grup listeleri: CIBIS II 'Böbrek yetmezliği (serum kreatinin ≥ 300 mikromol/L)' ve CIBIS III 'Ciddi böbrek yetmezliği' için 'yeterli terapötik çalışma yapılmamıştır' (eylem fiilsiz). SCr birimi mikromol/L (mg/dL değil), dönüştürülmedi; ciddi derece belgede §4.2'de sayıyla (<20) verildiğinden sözel bant yazılmadı (K143 öncelik); tek measure CrCl."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Hipertansiyon/anjina 'Önerilen maksimum doz, günde bir kez 20 mg' en yüksek erişkin değer (K156-8); kalp yetersizliği (CIBIS II/III) maksimumu 10 mg, atriyal fibrilasyon 2,5-10 mg nota."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.8 'Gerekli olmadıkça kullanılmamalıdır' ve 'kesin olarak gerekli olmadıkça gebelik sırasında kullanılmamalıdır' → WARN (K131/K133)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.6 'genellikle önerilmez' (verapamil/diltiazem tipi kalsiyum antagonistleri, Sınıf I antiaritmikler, merkezi etkili antihipertansifler) ve §4.5 'Önerilmeyen kombinasyonlar' başlığı → WARN. §4.5'teki eş adlar 'Verapamil ve daha düşük ölçüde diltiazem gibi kalsiyum antagonistleri' ve 'Merkezi etkili antihipertansif ilaçlar' tek partner (K156-6, ilk geçen §4.4 adı). Sınıf I antiaritmikler §4.5'te KY için 'önerilmeyen', HT/anjina için 'dikkatle' başlığında iki kez; ikisi de WARN, tek satır."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 6,
+    "note": "Epinefrin: 'Alerjik reaksiyonların tedavisi için daha yüksek dozlarda epinefrin gerekli olabilir' doz artışı fiili → DOSE_LIMIT (K155-1); aynı partner 'Beta ve alfa adrenoseptörleri aktive eden sempatomimetikler (örn.; norepinefrin, epinefrin)' satırında WARN, ağır olan kaldı (K141-12). §4.4 s.5 desensitizasyon maddesindeki 'Epinefrin, bu vakalarda her zaman istenen terapötik etkiyi sağlamaz' hasta koşuluna bağlı, satır değil."
+  },
+  {
+    "field": "interactions[35]",
+    "rule_no": 0,
+    "note": "'Kan basıncını düşürme potansiyeli olan (örn.; ...) ilaçların' adı belgede bölünmüş; partner kırpılmış haliyle yazıldı (K147-3, ad kurulmadı). Aynı cümledeki 'antihipertansif ajanlar' bisoprololün kendi sınıfı, ayrı partner yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: Rifampisin ('Normalde doz ayarlaması gerekli değildir', K140-6); §4.4 s.6 astımda 'beta 2 uyarıcıların dozunun artırılması gerekebilir' ve 'birlikte bronkodilatör tedavisi uygulanması önerilir' hasta koşuluna bağlı (K156-2) ve belgenin önerdiği tedavi (K169); §4.4 genel anestezi/feokromositoma (alfa reseptör blokajı) hasta durumu cümleleri. 'Verapamil tipi kalsiyum antagonistlerinin intravenöz yoldan uygulanması' cümlesi aynı partnerin WARN satırında kaldı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB'ÜN YENİLENME TARİHİ' başlığı boş; null."
+  }
+]

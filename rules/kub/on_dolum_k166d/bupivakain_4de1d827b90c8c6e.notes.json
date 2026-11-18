@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Sözel 'ileri derecede böbrek fonksiyon bozukluğu olan hastalarda özel dikkat gösterilmelidir' (§4.2 s.2; §4.4 s.3'te de aynı) → 'ileri' şiddetli [null,30) (K146 D21), 'dikkat' → WARN; bölümde ölçü adı yok → GFR (D20). 'Böbrek/karaciğer yetmezliği olan hastalarda ... güvenliliği ve etkililiği incelenmemiştir' derecesiz, bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Tek seferlik spinal enjeksiyon dozu (tablo 7,5-15 mg ve 15-20 mg; '20 mg’ın üzerindeki bupivakainin spinal uygulanmasının etkileri araştırılmamıştır'); günlük doz değil, null."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "§4.3 'devam eden antikoagülan tedavisi gören hastalara uygulanmamalıdır' koşulsuz → CONTRAINDICATED (K140-4: §4.3 ilaç-ilaç çifti)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "§4.4 'sınıf III antiaritmik ilaçlar (örn. amiodaron) ... yakından izlenmeli' ve §4.5 s.4 'Lokal anestezikler ve sınıf III antiaritmikler (örn. amiodaron) ile ilgili etkileşim çalışmaları mevcut değildir; fakat kullanımında dikkatli olunması önerilmektedir' eş ad, tek partner (K156-6, ilk geçen ad)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4'te hipotansiyon tedavisi için önerilen vazopresör, intravenöz sempatomimetik, efedrin ve kristaloid/kolloid çözeltiler (belgenin önerdiği tedavi, K169)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN; gebeliğin geç evresinde doz azaltımı nota."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' boş; null."
+  }
+]

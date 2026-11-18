@@ -1,0 +1,102 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.2 'Şiddetli böbrek yetersizliği (kreatinin klirensi <30 mL/dak.) olan hastalara günde 10 mg'ı aşan dozların verilmesi dikkatle değerlendirilmeli ve gerekiyorsa, dikkatle verilmelidir' kesin üst sınır değil ('gerekiyorsa' 10 mg üstüne izin) -> 'dikkatle' WARN (K131); DOSE_LIMIT 10 yazılmadı (inceleme: seçenek DOSE_LIMIT 10)."
+  },
+  {
+    "field": "bands[1]",
+    "rule_no": 0,
+    "note": "'Orta şiddetteki böbrek yetersizliği ... doz ayarlamasına ihtiyaç yoktur' sözel orta -> [30,60) NO_ISSUE (K143); ölçü bölümdeki CrCl (K146 D20). Hafif derece yazılmamış."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'maksimum günlük 80 mg' (K156-8). Lomitapid/HoFH 40, fibrat 10, amiodaron vb. 20 mg etkileşim sınırları; pediyatrik en yüksek 40 mg nota."
+  },
+  {
+    "field": "lab[0]",
+    "rule_no": 0,
+    "note": "ALT/AST: §4.4 s.7 'ULN’nin 3 katı veya daha fazla kalıcı artış olursa ... tedavinin kesilmesi tavsiye edilir' kes + sayısal eşik -> [3,null) CONTRAINDICATED, uln (D5, K140-5); §4.3 'serum transaminazlarında açıklanamayan kalıcı yükselme' sözel. 'orta dereceli (ULN’nin 3 katından az) yükselmeler ... tedavinin durdurulmasını gerektirmemiştir' eylemsiz."
+  },
+  {
+    "field": "lab[2]",
+    "rule_no": 0,
+    "note": "CK: §4.4 s.5 kas semptomu ve egzersiz yokluğu koşullu '>5 ULN tedavi durdurulmalıdır' -> koşullu kesme WARN (K156-4; onaylı atorvastatin [5,10) WARN ve rosuvastatin [5,null) WARN emsali). 'Eğer CK seviyeleri başlangıca göre belirgin olarak yükselmişse (>5 ULN) tedaviye başlanılmamalıdır' risk faktörlü hastada başlangıç eşiği, aynı bant. '>5 x ULN ... 5 ila 7 gün sonra tekrar ölçüm' izlem. Miyopati tanımındaki 'ULN on kat' eylemsiz."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Diyabet: 'Risk altındaki hastalar (açlık glukozu 5,6-6,9 mmol/L ...) ... takip edilmelidir' izlem önerisi; aynı paragraf 'statin tedavisini durdurmak için bir neden oluşturmamaktadır' -> kısıt değil, GLU lab yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik ve laktasyon' ve §4.6 'LİPVAKOL gebelikte kontrendikedir' -> CONTRAINDICATED. Kategori X."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'LİPVAKOL’ün içerdiği maddelerden herhangi birine karşı aşırı duyarlılık' bileşenler kalıbı, etken adı ya da 'etkin madde' yok -> yazılmadı (kılavuz §4 hypersensitivity)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Güçlü CYP3A4 inhibitörleri ve örnekleri §4.3 s.3 (ayrıca §4.4 s.5 'Bu tıbbi ürünlerin kullanımı kontrendikedir', §4.5 tablo s.9 ve s.10) -> CI; örnekler ayrı partner (K140-3, K142-13). 'kobisistat içeren tıbbi ürünler' -> 'kobisistat'. §4.5 s.9 'ketokonozol' yazım hatası, doğrusu 'ketokonazol' §4.3'te (K158; partner adı zaten doğrusu). 'Eğer güçlü CYP3A4 inhibitörleri ... ile tedavi kaçınılmazsa ... simvastatine ara verilmelidir' kaçış CI'yı değiştirmez (§4.3 koşulsuz)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "Lomitapid: §4.3 'HoFH’li hastalarda, lomitapidin 40 mg’dan yüksek simvastatin dozlarıyla eş zamanlı uygulanması' doz ve hasta koşullu CI -> WARN (K156-4); §4.5 s.11 '40 mg’ı kesinlikle geçmemelidir' doz üst sınırı -> DOSE_LIMIT ağır olan kalır (K141-12). §4.4 s.6 'kaçınılmalıdır' (doz koşullu) nota."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Fibratlar: §4.5 s.8 'fibratlar ile birlikte kullanımda artmaktadır' eylemsiz risk -> WARN. 'Diğer fibratlar (fenofibrat hariç)' tablo s.9 '10 mg’ı geçmemelidir' (§4.4 s.6 'fenofibrat hariç diğer fibratları kullanan hastalarda simvastatin dozu günde 10 mg'ı aşmamalıdır') -> DOSE_LIMIT; kapsamı farklı (fenofibrat dışı) ayrı partner bırakıldı. Fenofibrat §4.4 'dikkatli olunmalıdır' WARN; §4.5 'riskin ... toplamından fazla olduğuna dair bir kanıt yoktur' nota."
+  },
+  {
+    "field": "interactions[21]",
+    "rule_no": 0,
+    "note": "Fusidik asit: §4.4 s.6 'Simvastatin fusidik asid ile birlikte kullanılmamalıdır' koşulsuz -> CONTRAINDICATED (K157-1 iki statin emsali). Tablo s.9 'önerilmemektedir' ve 'uzun süreli sistemik fusidik asit kullanımı gerektiren özel durumlarda ... vaka bazında' nota (ağır satır kalır, K141-12). Alıntıdaki 'asid' yazımı; partner adı belgede de geçen 'fusidik asit' (K158)."
+  },
+  {
+    "field": "interactions[22]",
+    "rule_no": 0,
+    "note": "Amiodaron, verapamil, diltiazem, amlodipin: §4.5 'simvastatin dozu günde/günlük 20 mg'ı aşmamalıdır/geçmemelidir' -> DOSE_LIMIT. Verapamil ve diltiazem ayrıca §4.4 'daha az güçlü CYP3A4 inhibitörleri' örnekleri (WARN); 'Diltiazem gibi bazı orta derece CYP3A4 inhibitörlerinde tavsiye edilen maksimum simvastatin dozu 20 mg'; ağır olan DOSE_LIMIT kalır (K141-12). 'Kalsiyum Kanal Blokörleri' başlığı s.10 eylemsiz alt başlık, ayrı satır yazılmadı."
+  },
+  {
+    "field": "interactions[26]",
+    "rule_no": 0,
+    "note": "'daha az güçlü CYP3A4 inhibitörleri (flukonazol, verapamil, diltiazem)' 'dikkatli olunmalıdır' WARN; 'orta derecede CYP3A4 inhibitörleri (EAA’yı yaklaşık olarak 2-5 kat artıran)' 'simvastatin dozunun ayarlanması gerekebilir' DOSE_LIMIT (K155-1; §4.5 s.11 'CYP3A4 Orta dereceli inhibitörleri ... doz ayarlaması gerekebilir' aynı). İki ifade farklı tanımlı, ayrı partner bırakıldı (eş ad sayılabilir; inceleme). Flukonazol §4.5 'nadir rabdomiyoliz vakaları' de WARN."
+  },
+  {
+    "field": "interactions[29]",
+    "rule_no": 0,
+    "note": "Niasin (nikotinik asit) lipid değiştirici dozlar (≥1 g/gün): §4.4 'dikkatle izlemelidir' WARN; 'Asyalı hastalarda ... önerilmez' (hasta grubu koşullu) ve tablo 'Asyalı hastalarda ... önerilmemektedir' WARN. 'nikotinik asit', 'niasin içeren ürünler' eş ad (K156-6). Asipimoks: 'çalışılmamış olmasına rağmen ... niasin’e benzer olabilir' kuramsal ve fiilsiz -> yazılmadı (K168-2)."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 0,
+    "note": "Kolşisin: böbrek yetersizliği hasta koşullu 'yakın tıbbi takip önerilir' §4.5 -> WARN (K169-3)."
+  },
+  {
+    "field": "interactions[32]",
+    "rule_no": 0,
+    "note": "Rifampisin: etkililik azalması ve EAA %93 azalma, eylem fiili yok -> WARN (K140-6)."
+  },
+  {
+    "field": "interactions[33]",
+    "rule_no": 0,
+    "note": "'Oral antikoagülanlar' başlığı ve 'kumarin türevi antikoagülanlar': etki güçlenmesi + 'Kumarin alan hastalarda ... protrombin zamanı ölçümü yapılarak ... emin olunmalıdır' -> WARN. Başlık ile kumarin türevi farklı kapsam, ikisi kaldı (inceleme)."
+  },
+  {
+    "field": "interactions[35]",
+    "rule_no": 0,
+    "note": "Alkol: §4.4 s.7 (ve §4.2 s.2) 'Fazla miktarda alkol tüketen ... hastalarda ilaç dikkatli kullanılmalıdır' -> WARN (K156-1). §4.4 s.5 risk listesi 'Aşırı alkol' nota."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.2 safra asidi sekestranları (2 saat önce/4 saat sonra; §4.2 satır üretmez, K168-2; §4.5'te geçmiyor); §4.4 ezetimib (yalnız çalışma bağlamı, eylem yok); 'nikotinik asit/laropiprant' (çalışma kolu); greyfurt suyu (gıda, K35); §4.4 'etkileşim olan ilaçlar (örn. siklosporin)' OATP cümlesi (siklosporin zaten CI); §4.5 'sitokrom P4503A4 ile metabolize olan maddelerin plazma konsantrasyonunu etkilemesi beklenmez' (etkileşim yok)."
+  }
+]

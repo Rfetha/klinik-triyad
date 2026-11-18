@@ -1,0 +1,242 @@
+{
+  "active_ingredient": "dalteparin",
+  "kub_date": null,
+  "measure": "SCr",
+  "bands": [
+    {
+      "lower": 1.7,
+      "upper": null,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Akut derin ven trombozu tedavisinde",
+    "Akciğer embolisinin tedavisinde",
+    "Akut veya kronik böbrek yetersizliği ile ilişkili olarak, hemodiyaliz ve hemofiltrasyon sırasında ekstrakorporeal sistemdeki pıhtılaşmanın önlenmesinde",
+    "Kararsız angina ve ST elevasyonu olmayan miyokart infarktüsünde",
+    "Cerrahi ile bağlantılı tromboprofilakside",
+    "Medikal tedavi gören ve hastalıkları nedeniyle hareketleri kısıtlanmış olan hastalarda DVT profilaksisinde",
+    "Venöz tromboemboli geçirmiş kanserli hastaların venöz tromboemboli tedavisinde ve uzun dönem profilaksisinde"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "dalteparin",
+    "diğer düşük molekül ağırlıklı heparinler",
+    "heparinler"
+  ],
+  "interactions": [
+    {
+      "partner": "Hemostazı etkileyen trombotik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "antitrombotikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "aspirin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "dipridamol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "K vitamini antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "diğer antikoagülan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "nonsteroid antiinflamatuvar ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "indometasin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sitostatikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "dekstran",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "sülfinpirazon",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "probenesid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "etakrinik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "Antihistaminikler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "kardiyak glikozitler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "tetrasiklinler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    },
+    {
+      "partner": "askorbik asit",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.10"
+    }
+  ],
+  "source": "KÜB §4.4, s.8",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "azalmış böbrek fonksiyonu söz konusuysa (serum-kreatinin ≥1,7 mg/dl [S-kreatinin >150 mol/l] ), dozun azaltılması düşünülmelidir."
+    },
+    "bands[0]": {
+      "section": "4.4",
+      "page": 8,
+      "quote": "Kararsız koroner arter hastalığının uzun süreli tedavisinde (örneğin revaskülarizasyon öncesinde), azalmış böbrek fonksiyonu söz konusuysa (serum-kreatinin ≥1,7 mg/dl [S-kreatinin >150 mol/l] ), dozun azaltılması düşünülmelidir."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Akut derin ven trombozu tedavisinde;"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 11,
+      "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "Dalteparine, diğer düşük molekül ağırlıklı heparinlere ve/veya heparinlere karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "Dalteparine, diğer düşük molekül ağırlıklı heparinlere ve/veya heparinlere karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+    },
+    "hypersensitivity[2]": {
+      "section": "4.3",
+      "page": 6,
+      "quote": "Dalteparine, diğer düşük molekül ağırlıklı heparinlere ve/veya heparinlere karşı aşırı duyarlılığı olduğu bilinen hastalarda,"
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Hemostazı etkileyen trombotik ajanlar, antitrombotikler (aspirin, dipridamol), K vitamini antagonistleri ve diğer antikoagülan ilaçlar, nonsteroid antiinflamatuvar ilaçlar (indometasin vb), sitostatikler, dekstran, sülfinpirazon, probenesid ve etakrinik asit gibi ilaçlarla birlikte kullanıldığında antikoagülan etkide artış olabilir"
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antihistaminikler, kardiyak glikozitler, tetrasiklinler ve askorbik asitle birlikte kullanıldığında antikoagülan etki azalabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antihistaminikler, kardiyak glikozitler, tetrasiklinler ve askorbik asitle birlikte kullanıldığında antikoagülan etki azalabilir."
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antihistaminikler, kardiyak glikozitler, tetrasiklinler ve askorbik asitle birlikte kullanıldığında antikoagülan etki azalabilir."
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 10,
+      "quote": "Antihistaminikler, kardiyak glikozitler, tetrasiklinler ve askorbik asitle birlikte kullanıldığında antikoagülan etki azalabilir."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 5,
+    "note": "Tablo 1 s.2 (OCR, sütunlar ayrık): '50 / 30-49 / 5-29' -> '400 / 200 / 100 mg' her 24 saat. İlk satırdaki karşılaştırma işareti metinde kayıp ('50'); olağan doz satırı bant yazılmadı (K155-3). 30-49 -> [30,50) DOSE_LIMIT 200, 5-29 -> [5,30) DOSE_LIMIT 100 (a-b -> [a,b+1)). CrCl <5 için bilgi yok. Doz sıklığı seçeneği (400 mg 48/96 saatte bir) ve hemodiyaliz (seans sonu 400 mg) nota; §4.4 'dozunun ayarlanması gerekebilir' derecesiz."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Erişkin dozu metinde 'erişkin dozu (400 mg)' olarak geçer (s.3); erişkin doz cümlesi s.1-2 arasında OCR'da kayıp görünüyor. Tablo 1'de olağan böbrek işlevinde 'Her 24 saat için ... 400 mg'. 'maksimum günlük doz 400 mg' ve 'günde en fazla 400 mg' çocuk dozu (9 mg/kg/gün) için. Tek değerli erişkin doz 400 yazıldı (K140-2); erişkin için açık 'maksimum' yok."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: alüminyum magnezyum hidroksit antiasiti, ranitidin, intravenöz teofilin ('belirgin bir ilaç etkileşimi oluşmamıştır'); oral teofilin ('etkileri bilinmemektedir', D19); ekzojen Vitamin K (önerilen tedavi, K169-3). §4.4 penisilin alerjisi / 'Hem penisilin hem de sefalosporin alan bireylerde ... anaflaksi' hasta alerji öyküsü, ilaç-ilaç çifti değil (K140-4)."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Oral antikoagülan: 'protrombin zamanını uzatabilir' + 'INR izlenmelidir' -> WARN. Partner adı belgedeki 'oral antikoagülan (tedavisi)'."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Gebe kadınlara verilirken tedbirli olunmalıdır' 'dikkatli' gücünde -> WARN."
+  }
+]

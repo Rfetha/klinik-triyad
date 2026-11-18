@@ -1,0 +1,487 @@
+{
+  "active_ingredient": "esmolol",
+  "kub_date": null,
+  "measure": null,
+  "bands": [],
+  "normal_max_mg_per_day": null,
+  "indication": [
+    "Supraventriküler taşikardi (preeksitasyon sendromları hariç)",
+    "düzeltilebilir nedenlere bağlı olmayan sinüs taşikardisi",
+    "perioperatif, postoperatif dönemdeki atriyal fibrilasyon ve atriyal flutterli hastalarda ventrikül hızının süratli kontrolü",
+    "kompanse olmamış sinüs taşikardisi",
+    "Perioperatif dönemde oluşan taşikardi ve hipertansiyon"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "CONTRAINDICATED",
+  "hypersensitivity": [
+    "esmolol",
+    "beta blokörler"
+  ],
+  "interactions": [
+    {
+      "partner": "verapamil",
+      "action": "CONTRAINDICATED",
+      "source": "KÜB §4.3, s.7"
+    },
+    {
+      "partner": "beta-2-reseptör stimülan ajan",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "antidiyabetik ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.9"
+    },
+    {
+      "partner": "epinefrin",
+      "action": "WARN",
+      "source": "KÜB §4.4, s.10"
+    },
+    {
+      "partner": "antihipertansif ajanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "bradikardiye neden olabilen diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "kalsiyum antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "diltiazem",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Dihidropiridin türevi (ör. nifedipin) kalsiyum antagonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "nifedipin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "sınıf 1 anti-aritmik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "dizopiramid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "kinidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "amiodaron",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "insülin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "oral antidiyabetik ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "Anestezi ilaçları",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "beta blokör ajan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "İnhalasyon anestezi ajanları",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.11"
+    },
+    {
+      "partner": "gangliyon bloke edici ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Steroid olmayan antiinflamatuvar ilaçlar (NSAİİ)",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "floktafenin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "amisulprid",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Trisiklik antidepresanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "imipramin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "amitriptilin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "barbitüratlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "fenotiyazinler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "klorpromazin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "antipsikotik ajanlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "klozapin",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "beta adrenerjik agonist aktiviteye sahip sempatomimetik ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "Katekolamin boşalmasına yol açan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "rezerpin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "moksonidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "alfa-2-agonistleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "klonidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "ergot türevleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.12"
+    },
+    {
+      "partner": "varfarin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "digoksin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "Dijital glikozitleri",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "morfin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "suksametonyum klorür",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    },
+    {
+      "partner": "mivakuryum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.13"
+    }
+  ],
+  "source": "KÜB §4.5, s.11",
+  "conflicts": [],
+  "field_sources": {
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "Supraventriküler taşikardi (preeksitasyon sendromları hariç) veya düzeltilebilir nedenlere bağlı olmayan sinüs taşikardisi ESMORATE perioperatif, postoperatif dönemdeki atriyal fibrilasyon ve atriyal flutterli hastalarda ventrikül hızının süratli kontrolünde ya da ventrikül hızının kısa etkili bir ajanla kısa süreli kontrolünün istendiği diğer durumlarda endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 14,
+      "quote": "ESMORATE gebelik döneminde kullanılmamalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "Etkin maddeye, yardımcı maddelerden herhangi birine veya diğer beta blokörlere (beta blokörler arası çapraz duyarlılık mümkündür) aşırı duyarlılık durumu,"
+    },
+    "hypersensitivity[1]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "Etkin maddeye, yardımcı maddelerden herhangi birine veya diğer beta blokörlere (beta blokörler arası çapraz duyarlılık mümkündür) aşırı duyarlılık durumu,"
+    },
+    "interactions[0]": {
+      "section": "4.3",
+      "page": 7,
+      "quote": "Eş zamanlı ya da yakın zamanda intravenöz yoldan verapamil kullanımı. ESMORATE, verapamil kesilmesinden sonraki 48 saat içinde uygulanmamalıdır"
+    },
+    "interactions[1]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Hasta zaten bir beta-2-reseptör stimülan ajan kullanıyorsa, bu ajanın dozunun yeniden değerlendirilmesi gerekebilir."
+    },
+    "interactions[2]": {
+      "section": "4.4",
+      "page": 9,
+      "quote": "Beta blokörlerle antidiyabetik ajanların eş zamanlı kullanımı antidiyabetik ajanların hipoglisemik (kan şekeri düşürücü) etkisinde artışa yol açabilir"
+    },
+    "interactions[3]": {
+      "section": "4.4",
+      "page": 10,
+      "quote": "Beta blokör kullanan hastalar anafilaktik ya da anafilaktoid reaksiyonların tedavisinde kullanılan olağan dozlarda epinefrine yanıt vermeyebilir"
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ESMORATE diğer antihipertansif ajanlar veya bradikardiye neden olabilen diğer ilaçlarla birlikte kullanıldığında daima dikkatli olunmalıdır: ESMORATE’in etkileri artabilir veya hipotansiyon veya bradikardi yan etkileri şiddetlenebilir."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ESMORATE diğer antihipertansif ajanlar veya bradikardiye neden olabilen diğer ilaçlarla birlikte kullanıldığında daima dikkatli olunmalıdır: ESMORATE’in etkileri artabilir veya hipotansiyon veya bradikardi yan etkileri şiddetlenebilir."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Verapamil gibi kalsiyum antagonistleri ve daha düşük düzeyde diltiazem kontraktilitede ve AV iletiminde negatif bir etkiye sahiptir. Bu kombinasyon iletim anomalileri olan hastalara uygulanmamalı"
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Verapamil gibi kalsiyum antagonistleri ve daha düşük düzeyde diltiazem kontraktilitede ve AV iletiminde negatif bir etkiye sahiptir. Bu kombinasyon iletim anomalileri olan hastalara uygulanmamalı"
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Dihidropiridin türevi (ör. nifedipin) kalsiyum antagonistleri hipotansiyon riskini artırabilir."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Dihidropiridin türevi (ör. nifedipin) kalsiyum antagonistleri hipotansiyon riskini artırabilir."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Esmolol hidroklorür ve sınıf 1 anti-aritmik ilaçların (ör, dizopiramid, kinidin) ve amiodaronun eş zamanlı kullanımı atriyal iletim süresinde güçlendirici etkiye sahip olabilir ve negatif inotropik etkiye neden olabilir."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Esmolol hidroklorür ve sınıf 1 anti-aritmik ilaçların (ör, dizopiramid, kinidin) ve amiodaronun eş zamanlı kullanımı atriyal iletim süresinde güçlendirici etkiye sahip olabilir ve negatif inotropik etkiye neden olabilir."
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Esmolol hidroklorür ve sınıf 1 anti-aritmik ilaçların (ör, dizopiramid, kinidin) ve amiodaronun eş zamanlı kullanımı atriyal iletim süresinde güçlendirici etkiye sahip olabilir ve negatif inotropik etkiye neden olabilir."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Esmolol hidroklorür ve sınıf 1 anti-aritmik ilaçların (ör, dizopiramid, kinidin) ve amiodaronun eş zamanlı kullanımı atriyal iletim süresinde güçlendirici etkiye sahip olabilir ve negatif inotropik etkiye neden olabilir."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ESMORATE ve insülin veya oral antidiyabetik ilaçların eş zamanlı kullanımı kan şekeri düşürücü etkiyi artırabilir"
+    },
+    "interactions[15]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "ESMORATE ve insülin veya oral antidiyabetik ilaçların eş zamanlı kullanımı kan şekeri düşürücü etkiyi artırabilir"
+    },
+    "interactions[16]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Anestezi ilaçları: Hastaların hacim durumunun belirsiz olduğu veya eş zamanlı antihipertansif ilaçların kullanıldığı durumlarda refleks taşikardide azalma veya hipotansiyon riskinde artış görülebilir. Beta blokaja devam edilmesi indüksiyon ve entübasyon sırasında aritmi riskini azaltır. Hastaya ESMORATE’e ek olarak bir beta blokör ajan verilirken anestezist bilgilendirilmelidir. İnhalasyon anestezi ajanlarının hipotansif etkileri ESMORATE varlığında artabilir. Her bir ajanın dozu istenen hemodinamik parametrelerin korunması için değiştirilebilir."
+    },
+    "interactions[17]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "Hastaya ESMORATE’e ek olarak bir beta blokör ajan verilirken anestezist bilgilendirilmelidir."
+    },
+    "interactions[18]": {
+      "section": "4.5",
+      "page": 11,
+      "quote": "İnhalasyon anestezi ajanlarının hipotansif etkileri ESMORATE varlığında artabilir. Her bir ajanın dozu istenen hemodinamik parametrelerin korunması için değiştirilebilir."
+    },
+    "interactions[19]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "ESMORATE ile gangliyon bloke edici ilaçların kombinasyonu hipotansif etkiyi artırabilir."
+    },
+    "interactions[20]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Steroid olmayan antiinflamatuvar ilaçlar (NSAİİ) ile birlikte kullanıldıklarında beta blokörlerin hipotansif etkileri azalır."
+    },
+    "interactions[21]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Beta blokörlerle eş zamanlı olarak floktafenin veya amisulprid kullanılırken özellikle dikkatli olunmalıdır."
+    },
+    "interactions[22]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Beta blokörlerle eş zamanlı olarak floktafenin veya amisulprid kullanılırken özellikle dikkatli olunmalıdır."
+    },
+    "interactions[23]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[24]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[25]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[26]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[27]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[28]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[29]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[30]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Trisiklik antidepresanların (imipramin ve amitriptilin gibi), barbitüratların ya da fenotiyazinlerin (klorpromazin gibi) yanında diğer antipsikotik ajanların (klozapin gibi) birlikte uygulanımı kan basıncını azaltıcı etkiyi artırabilir. Beklenmeyen bir hipotansif durumdan kaçınmak için birlikte kullanımda ESMORATE dozu azaltılmalıdır."
+    },
+    "interactions[31]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "ESMORATE’in etkileri eş zamanlı uygulandığında beta adrenerjik agonist aktiviteye sahip sempatomimetik ilaçlara bağlı olarak azalabilir. Her bir ajanın dozunun hasta yanıtına göre ayarlanması veya alternatif terapötik ajanların kullanımının düşünülmesi gerekebilir."
+    },
+    "interactions[32]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Katekolamin boşalmasına yol açan ilaçlar (ör., rezerpin) beta blokör ilaçlarla birlikte verildiğinde aditif bir etki gösterebilirler. ESMORATE ile eş zamanlı olarak katekolamin boşalmasına yol açan ilaç tedavisi alan hastalar vertigo, senkop veya postüral hipotansiyon ile sonuçlanabilen hipotansiyon ve önemli bradikardi belirtileri açısından yakından izlenmelidir."
+    },
+    "interactions[33]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Katekolamin boşalmasına yol açan ilaçlar (ör., rezerpin) beta blokör ilaçlarla birlikte verildiğinde aditif bir etki gösterebilirler. ESMORATE ile eş zamanlı olarak katekolamin boşalmasına yol açan ilaç tedavisi alan hastalar vertigo, senkop veya postüral hipotansiyon ile sonuçlanabilen hipotansiyon ve önemli bradikardi belirtileri açısından yakından izlenmelidir."
+    },
+    "interactions[34]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Beta blokörlerin, moksonidin veya alfa-2-agonistleriyle (klonidin gibi) bir arada kullanımı çekilmeye bağlı ribaund hipertansiyon riskini artırır. Klonidin veya moksonidin bir beta blokörle birlikte kullanılacaksa ve daha sonra her iki ilaç da kesilecekse, ilk olarak beta blokör kesilmeli, klonidin veya moksonidin birkaç gün sonra kesilmelidir."
+    },
+    "interactions[35]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Beta blokörlerin, moksonidin veya alfa-2-agonistleriyle (klonidin gibi) bir arada kullanımı çekilmeye bağlı ribaund hipertansiyon riskini artırır. Klonidin veya moksonidin bir beta blokörle birlikte kullanılacaksa ve daha sonra her iki ilaç da kesilecekse, ilk olarak beta blokör kesilmeli, klonidin veya moksonidin birkaç gün sonra kesilmelidir."
+    },
+    "interactions[36]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Beta blokörlerin, moksonidin veya alfa-2-agonistleriyle (klonidin gibi) bir arada kullanımı çekilmeye bağlı ribaund hipertansiyon riskini artırır. Klonidin veya moksonidin bir beta blokörle birlikte kullanılacaksa ve daha sonra her iki ilaç da kesilecekse, ilk olarak beta blokör kesilmeli, klonidin veya moksonidin birkaç gün sonra kesilmelidir."
+    },
+    "interactions[37]": {
+      "section": "4.5",
+      "page": 12,
+      "quote": "Beta blokörlerin ergot türevleriyle bir arada kullanımı ciddi periferik vazokonstriksiyon ve hipertansiyonla sonuçlanabilir."
+    },
+    "interactions[38]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum ile yapılan çalışmalarda gözlenen etkileşimler klinik açıdan çok önemli olmamakla birlikte ESMORATE eş zamanlı olarak varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum uygulanan hastalarda titrasyon dikkatli yapılmalıdır."
+    },
+    "interactions[39]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum ile yapılan çalışmalarda gözlenen etkileşimler klinik açıdan çok önemli olmamakla birlikte ESMORATE eş zamanlı olarak varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum uygulanan hastalarda titrasyon dikkatli yapılmalıdır."
+    },
+    "interactions[40]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Dijital glikozitleriyle ESMORATE kombinasyonu AV ileti süresini uzatabilir."
+    },
+    "interactions[41]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum ile yapılan çalışmalarda gözlenen etkileşimler klinik açıdan çok önemli olmamakla birlikte ESMORATE eş zamanlı olarak varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum uygulanan hastalarda titrasyon dikkatli yapılmalıdır."
+    },
+    "interactions[42]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum ile yapılan çalışmalarda gözlenen etkileşimler klinik açıdan çok önemli olmamakla birlikte ESMORATE eş zamanlı olarak varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum uygulanan hastalarda titrasyon dikkatli yapılmalıdır."
+    },
+    "interactions[43]": {
+      "section": "4.5",
+      "page": 13,
+      "quote": "Varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum ile yapılan çalışmalarda gözlenen etkileşimler klinik açıdan çok önemli olmamakla birlikte ESMORATE eş zamanlı olarak varfarin, digoksin, morfin, suksametonyum klorür veya mivakuryum uygulanan hastalarda titrasyon dikkatli yapılmalıdır."
+    }
+  }
+}

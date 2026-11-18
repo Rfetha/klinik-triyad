@@ -1,0 +1,77 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.6 'Böbrek yetmezliği olan hastalarda ... infüzyonla ESMORATE uygulandığında dikkatli olunması gerekir' derecesiz -> bant yok; 'son evre böbrek hastalığı'nda asit metabolit yarı ömrü ~10 kat (PK bilgisi, eylem yok). measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz mikrogram/kg/dk infüzyon (idame 50-200, en çok 300 mcg/kg/dk; 'Önerilen maksimum doz' başlığı da mcg/kg/dk); intraoperatif 80 mg bolus tek doz. Günlük mg yok -> null."
+  },
+  {
+    "field": "indication",
+    "rule_no": 0,
+    "note": "'Perioperatif dönemde oluşan taşikardi ve hipertansiyon' s.2'de (alıntı s.1 kısmıyla sınırlı, kılavuz §3 tek sayfa)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'ESMORATE gebelik döneminde kullanılmamalıdır.' koşulsuz -> CONTRAINDICATED. Aynı bölümde 'Gebelikte ESMORATE tedavisi gerekli olursa, uteroplasental kan akımı ve fetal büyüme izlenmelidir' izleme cümlesi (izin/izlem; daha hafif); en ağır hüküm (K156-11). Kategori C/D (2. ve 3. trimester)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "'Etkin maddeye' -> esmolol (K140-1); 'diğer beta blokörlere' -> beta blokörler."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Verapamil: §4.3 'intravenöz yoldan verapamil' + 'kesilmesinden sonraki 48 saat içinde uygulanmamalıdır' yol partneri tanımlıyor ve zaman penceresi yasağı uzatıyor -> CONTRAINDICATED (K157-1). §4.5 s.11 'Verapamil gibi kalsiyum antagonistleri ... iletim anomalileri olan hastalara uygulanmamalı ve ESMORATE verapamil kesildikten sonraki 48 saatte verilmemelidir' aynı yasak (ağır satır kalır, K141-12)."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 6,
+    "note": "'bu ajanın dozunun yeniden değerlendirilmesi gerekebilir' doz ana yönergesi -> DOSE_LIMIT (K155-1). Bronkospastik hastalık paragrafının ardında ayrı cümle."
+  },
+  {
+    "field": "interactions[6]",
+    "rule_no": 0,
+    "note": "Kalsiyum antagonistleri/diltiazem: 'Bu kombinasyon iletim anomalileri olan hastalara uygulanmamalı' hasta koşuluyla nitelenmiş yasak -> WARN (K156-4). Aynı pasajda 'Kalp yetmezliği için kalsiyum antagonisti ile tedavi gören hastalara beta blokör uygulanması kalp yetmezliğine neden olabilir. ESMORATE’in dikkatle titre edilerek uygun hemodinamik monitorizasyonu önerilir.' de WARN."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "Ad belgenin ifadesiyle parantezli örnekle birlikte (onaylı emsal 'metal iyonları (alüminyum, ...) içeren diğer müstahzarlar'); nifedipin ayrı partner (K140-3)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 6,
+    "note": "'Anestezi ilaçları:' başlıklı paragraf; paragraf sonu 'Her bir ajanın dozu istenen hemodinamik parametrelerin korunması için değiştirilebilir' doz fiili -> DOSE_LIMIT (K155-1/K155-2); inhalasyon anestezi ajanları aynı. 'eş zamanlı antihipertansif ilaçlar' antihipertansif ajanlar satırında (WARN)."
+  },
+  {
+    "field": "interactions[17]",
+    "rule_no": 0,
+    "note": "'ek olarak bir beta blokör ajan verilirken anestezist bilgilendirilmelidir' açık eylem fiili -> WARN (inceleme: eylem bilgilendirme)."
+  },
+  {
+    "field": "interactions[23]",
+    "rule_no": 0,
+    "note": "Trisiklik antidepresanlar, barbitüratlar, fenotiyazinler, antipsikotik ajanlar ve örnekleri: 'birlikte kullanımda ESMORATE dozu azaltılmalıdır' -> DOSE_LIMIT; örnekler ayrı partner (K140-3, K142-13)."
+  },
+  {
+    "field": "interactions[31]",
+    "rule_no": 6,
+    "note": "Sempatomimetikler: 'Her bir ajanın dozunun ... ayarlanması ... gerekebilir' -> DOSE_LIMIT (K155-1). §4.4 'beta-2-reseptör stimülan ajan' ayrı adlandırma (alt küme), ayrı partner bırakıldı."
+  },
+  {
+    "field": "interactions[38]",
+    "rule_no": 0,
+    "note": "Varfarin, digoksin, morfin, suksametonyum klorür, mivakuryum: PK/etki değişiklikleri 'klinik açıdan çok önemli olmamakla birlikte ... titrasyon dikkatli yapılmalıdır' açık eylem fiili -> WARN (K140-6 istisnası yalnız eylemsiz PK için). Morfin: esmolol düzeyi %46 artış; varfarin: esmolol konsantrasyonu daha yüksek; digoksin %10-20 artış."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.8 'Hastada hemodinamik bozukluk bulunduğunda veya hasta aşağıdaki parametrelerin birini veya tümünü azaltan diğer ilaçları kullanıyorsa ... dikkatli olunmalıdır' hasta koşuluyla birlikte sayılan madde (K156-2; benzer kapsam §4.5 antihipertansif/bradikardi satırlarında); §4.4 'Propranolol ve metoprolol gibi beta blokörler' ve 'selektif olmayan beta blokörler' ilacın kendi sınıfı; §4.2 'alternatif ilaçlara (antiaritmikler veya kalsiyum antagonistleri gibi) geçiş' (§4.2 satır üretmez, K168-2); §4.5 'alerjen maruziyeti' ilaç değil; §6.2 geçimsizlikler kapsam dışı."
+  }
+]

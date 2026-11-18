@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "§4.2 s.5 'böbrek veya karaciğer yetmezliği olan hastalarda kullanımı ile ilgili bilgi yoktur' derecesiz; bant yazılmadı."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Tek seferlik i.v. bolus ve mcg/kg/dakika infüzyon; günlük doz yok. 'Genellikle 15 mg’ın üzerindeki dozlara gerek kalmaz' maksimum ifadesi değil; null."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin madde' -> adenozin (K140-1). 'Daha önce adenozine karşı advers reaksiyon' aynı etken, ayrıca yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Dipiridamol: §4.3 s.5 'Yalnızca infüzyonlar için − Dipiridamolle eş zamanlı tedavi' kontrendikasyonu adenozinin uygulama biçimiyle (infüzyon) nitelenmiş -> WARN (K156-4; K157-1'deki CI istisnası yol/form partneri tanımladığında). §4.5 'önerilmemektedir; eğer adenozin kullanımı gerekliyse ... dipiridamol kesilmeli veya adenozin dozu büyük ölçüde azaltılmalıdır' doz azaltımı -> DOSE_LIMIT (K155-1); ağır olan DOSE_LIMIT kaldı. 'Adenozin dipiridamol, kafein ve teofilinle etkileşir' aynı partner, nota."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Teofilin/aminofilin/diğer ksantinler: 'adenozin kullanımından 24 saat önce kullanımı durdurulmalıdır' koşulsuz, zaman penceresi yasağı uzatıyor -> CONTRAINDICATED (K157-1). Teofilin ilk cümlede ('etkileşir', 'daha yüksek bir doza ihtiyaç ... etki görülebilir') de geçer; ağır olan kaldı."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Kafein: 'etkileşir' eylemsiz -> WARN. 'kafeinli yiyecek ve içecekler alınmamalıdır' ve 'ksantin içeren yiyecek ve içeceklerin (çay, kahve, çikolata ve kola)' gıda, yazılmadı (K35)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Hekim ilacın yararının potansiyel risklerden daha fazla olduğunu düşünmüyorsa ... tavsiye edilmez' koşullu -> WARN."
+  }
+]

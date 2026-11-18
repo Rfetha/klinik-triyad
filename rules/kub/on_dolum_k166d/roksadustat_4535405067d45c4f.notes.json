@@ -1,0 +1,57 @@
+[
+  {
+    "field": "active_ingredient",
+    "rule_no": 0,
+    "note": "Paket belgesi 4535405067d45c4f (ERNEVOD, Saba); scope.json'daki ROKSADUSTAT kökünün doc_id'si 4d82a368d37250c2 (farklı belge). Tabanda (rules/kub/onayli/) roksadustat ya da aynı ATC B03XA05 yok; mükerrer değil."
+  },
+  {
+    "field": "bands",
+    "rule_no": 0,
+    "note": "Endikasyon KBH anemisi; böbrek işlevine bağlı sayısal ya da sözel doz kademesi yok. §4.2 s.4 'Roksadustat tedavisi sırasında diyalize başlayan KBH hastaları için spesifik bir doz ayarlamasına gerek yoktur' diyaliz durumu (eşiksiz, derecesiz) -> bant yazılmadı; measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz haftada üç kez (başlangıç 70/100 mg; idame 20-400 mg); 'Önerilen maksimum doz' haftada üç kez 3 mg/kg ya da 300 mg (diyalize girmeyen) / 400 mg (diyalizde), 'hangisi daha düşükse' -> günlük değil, mg/kg koşullu -> null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Hb hedefi/doz algoritması (Tablo 2; Hb 13 g/dL üstü dozu verme) Özarda kodu değil -> lab yok. Karaciğer Child-Pugh sınıfı sayısal lab değil."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "Trimestere göre: 3. trimester kontrendike (§4.3 s.6 ve §4.6 s.10); 1. ve 2. trimester 'tavsiye edilmemektedir'; 'gebelik meydana gelirse, tedavi durdurulmalı' (K156-11 CI). En ağır -> CONTRAINDICATED (K133)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "'Etkin maddeye' -> roksadustat (K140-1). Yer fıstığı ve soya yardımcı madde (soya lesitini) kaynaklı, yazılmadı."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Fosfat bağlayıcılar/çok değerlikli katyonlar: 'en az 1 saat sonra alınmalıdır' zaman aralığıyla nitelenmiş kısıt -> WARN (K156-4). Ad K157-2 ile eylem cümlesinden; başlık 'Fosfat bağlayıcılar ve çok değerlikli katyonlar içeren diğer ürünler' eş ad. Sevelamer karbonat ve kalsiyum asetat belgenin adlandırdığı fosfat bağlayıcı üyeleri (EAA %67/%46 azalma) sınıfın eylemini alır (K168-2). 'Bu kısıtlama lantan karbonat için geçerli değildir ... klinik olarak anlamlı bir değişikliğe yol açmamıştır' -> lantan karbonat yazılmadı."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "Gemfibrozil/probenesid ve CYP2C8/UGT1A9 sınıfları: 'Hb izlemine göre ... roksadustat dozu ayarlanmalıdır' -> DOSE_LIMIT (K155-1). 'CYP2C8’in diğer güçlü inhibitörleri veya indükleyicileri' belgedeki birleşik ifade tek partner. §4.2 s.4 'indükleyicileri (örn. rifampisin)' örneği yalnız §4.2'de geçiyor; §4.2 etkileşim satırı üretmez (K168-2) -> rifampisin yazılmadı."
+  },
+  {
+    "field": "interactions[9]",
+    "rule_no": 6,
+    "note": "UÇ: statinler 'statinlerle ilişkili advers reaksiyonlar ve statin dozunun azaltılması ihtiyacı izlenmelidir' -> ana fiil 'izlenmelidir' (K156-3) ile WARN yazıldı. Seçenek b: izlenen şey doz azaltımı ihtiyacı ('gerekebilir' eşdeğeri, K155-1) ve statinler §4.5'te 'OATP1B1 veya BCRP substratları' başlığı altında, aynı başlığın 'doz buna göre ayarlanmalıdır' cümlesi (K168-2 sınıf üyesi) -> DOSE_LIMIT. Simvastatin/rosuvastatin/atorvastatin belgenin adlandırdığı statin üyeleri, statin satırının eylemini alır. Not: rosuvastatin onaylı kaydında roksadustat DOSE_LIMIT (rosuvastatin belgesinin tablosundan)."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 6,
+    "note": "'Eş zamanlı uygulanan tıbbi ürünlerin olası advers reaksiyonları izlenmelidir ve doz buna göre ayarlanmalıdır' -> DOSE_LIMIT (K155-1). Ad eylem cümlesindeki yazım (K157-2); başlık 'OATP1B1 veya BCRP substratları' eş ad."
+  },
+  {
+    "field": "interactions[14]",
+    "rule_no": 0,
+    "note": "ESA'lar 'birlikte uygulanmaları tavsiye edilmez' -> WARN. §4.2/§4.4 ESA'dan geçiş yönetimi (tedavi geçişi) etkileşim satırı değil."
+  }
+]

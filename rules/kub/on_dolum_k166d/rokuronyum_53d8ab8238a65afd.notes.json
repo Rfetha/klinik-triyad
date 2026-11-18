@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.4 ve §4.4 s.5 'klinik olarak belirgin / klinik açıdan önemli ... böbrek yetmezliği olan hastalarda dikkatli kullanılmalıdır' derecesiz ve sayısız; bant yazılmadı (§5 kapsam dışı)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Bütün dozlar mg/kg ve mg/kg/saat (entübasyon 0,6-1,0 mg/kg, 2 mg/kg'a kadar); günlük mg değeri yok, null."
+  },
+  {
+    "field": "hypersensitivity[0]",
+    "rule_no": 0,
+    "note": "§4.3 'Roküronyuma veya bromür iyonuna' : yalnız etken adı yazıldı; 'bromür iyonu' tuz iyonu, ilaç/sınıf adı değil. §4.4 s.5 diğer nöromüsküler bloke edici ajanlara çapraz duyarlılık ('sadece kesinlikle gerekli olduğunda') §4.3'te değil, hypersensitivity'ye girmedi."
+  },
+  {
+    "field": "interactions[0]",
+    "rule_no": 0,
+    "note": "Kortikosteroidler §4.5 s.6 'Kortikosteroidlerin ve ROCUREX’in yoğun bakım ünitesinde uzun süreli eşlik eden kullanımı ... miyopatiye yol açabilir' de geçer (WARN); eş ad, tek partner (K156-6). Eylem 'kullanım süresi sınırlı tutulmalıdır' doz değil süre sınırı, WARN."
+  },
+  {
+    "field": "interactions[1]",
+    "rule_no": 0,
+    "note": "Suksametonyum: §4.4 'uyanmasına kadar geciktirilmelidir' zamanlama, yasak değil -> WARN (K156-4); §4.5 s.6 'Suksametonyum ile entübasyon sonrası' (etki artışı) ve s.7 'ROCUREX’in uygulamasından sonra verilen suksametonyum ... kuvvetlenmesine ya da zayıflamasına' aynı partner, nota."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "Halojenize uçucu anestetikler için doz ayarı §4.2 s.1-2'de ('ROCUREX doz ayarlamaları ... daha küçük idame dozları') geçer; §4.2 etkileşim satırı üretmez (K168-2), §4.5 cümlesi eylemsiz etki artışı -> WARN."
+  },
+  {
+    "field": "interactions[3]",
+    "rule_no": 0,
+    "note": "Antibiyotik listesi: 'antibiyotikler:' iki nokta ile tanımlanan alt sınıflar yazıldı, genel 'antibiyotikler' satırı açılmadı (örnek değil, kapsam tanımı). s.7 'Aminoglikozid, linkozamid, polipeptit ve açilamino-penisilin antibiyotikler, kinidin, kinin ve magnezyum tuzlarının ameliyat sonrasında uygulamasından sonra rekürirazasyon bildirilmiştir' eş yazımlar, ilk geçen ad kaldı (K156-6). s.6 'açilamino-\\npenisilin antibiyotikleri' satır sonunda bölündüğü için partner adı ve alıntı s.7 cümlesinden ('açilamino-penisilin antibiyotikler')."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Magnezyum tuzları §4.6 s.8 Not 2 (gebelik toksemisi) 'ROCUREX dozu azaltılmalı': §4.6 etkileşim satırı üretmez (K168-2), §4.5 WARN kaldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 s.6 'Antikolinesteraz inhibitörleri ile bloğun geri dönmesi engellenebilir' (halojenize anestetik maddesinin içinde; asetilkolinesteraz inhibitörleri §4.4'te geri döndürücü ajan olarak öneriliyor, K169-3 benzeri; UÇ okuyucu-2). §4.4 sugammadeks/asetilkolinesteraz inhibitörleri önerilen geri döndürücü ajan, satır almaz (K169-3). §4.4 'diüretik tedavi sonrası' hipokalemi hasta durumu (K140-4)."
+  },
+  {
+    "field": "interactions[16]",
+    "rule_no": 0,
+    "note": "Fenitoin iki yerde: etki artışı (akut uygulama, s.7) ve etki azalması (kronik uygulama, s.7 'kronik uygulamasından önce' metinde böyle); ikisi de eylemsiz WARN, tek partner. Lidokain s.7 'ROCUREX, lidokain ile kombine olarak; lidokainin etkisini daha hızlı başlangıcına neden olabilir' aynı partner, nota."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 'Hamile kadınlara ROCUREX verilirken dikkatli olunmalıdır' -> WARN. Sezeryanda 0,6 mg/kg güvenli bulunmuş; nota."
+  }
+]

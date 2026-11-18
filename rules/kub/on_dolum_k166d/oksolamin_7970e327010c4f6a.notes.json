@@ -1,0 +1,7 @@
+[
+  {"field": "bands", "rule_no": 0, "note": "§4.2 s.1 'Böbrek/karaciğer yetmezliği olan hastalarda kullanımına ilişkin özel bir durum bulunmamaktadır' derecesiz ve sayısız; bant yazılmadı (NO_ISSUE için sayısal/sözel derece yok)."},
+  {"field": "normal_max_mg_per_day", "rule_no": 0, "note": "Erişkin 'Yetişkinlerde: 15 ml’lik 1 ölçek, Günde 4 kere' (50 mg/5 ml şurup): günlük mg hesap gerektirir, belgede yazmıyor → null (K140-2)."},
+  {"field": "pregnancy", "rule_no": 11, "note": "'Gebe kadınlarda yeterli çalışma bulunmadığından, OKSABRON gebelik dönemi boyunca kullanılmamalıdır' koşulsuz 'kullanılmamalıdır' → CONTRAINDICATED; 'yeterli çalışma bulunmadığından' gerekçe, eylemi değiştirmez (K149-2 ilkesi)."},
+  {"field": "hypersensitivity", "rule_no": 0, "note": "§4.3 yalnız 'OKSABRON’un içindeki maddelerden birine' diyor (bileşen kalıbı; 'etkin madde' ifadesi yok, K140-1 uygulanmadı) → boş."},
+  {"field": "interactions[0]", "rule_no": 0, "note": "'Antikoagülan ilaçlarla tedavi görenler, OKSABRON kullanmadan önce doktora danışmalıdır' yasak değil, dikkat → WARN."}
+]

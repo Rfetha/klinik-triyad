@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 1,
+    "note": "Sözel 'şiddetli böbrek yetmezliği' → [null,30) (K143). §4.2 s.2 'klinik deneyim yoktur' eylemsiz (LIMITED_DATA) ama §4.4 s.4 aynı ifadeyi 'Bu popülasyonda dikkatli olunması önerilmektedir' ile bağlıyor → WARN (K149-2; ağır olan). 'Diyalize giren hastalarda ... önerilmemektedir' aynı bantta WARN. §4.2 'böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir' derecesiz, NO_ISSUE bandı yazılmadı (§5 kapsam dışı). Ölçü adı yok → GFR."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde bir kez 10 mg' tek değerli önerilen doz (K140-2)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 10,
+    "note": "§4.3 'Hepatik aminotransferaz başlangıç değerleri (> 3 × NÜS ... AST ve/veya ALT)' kontrendike ve §4.2/§4.4 '> 3 × NÜS ... başlatılmamalıdır': başlangıç eşiği ama 'ertelenir' türü değil, başlama yasağı; K156-10 ve bosentan onaylı emsali (K166b, başlangıç değeri yasağı zamanla nitelenmiş → WARN gücünde) gereği ALT/AST [3,null) ÜSN katı WARN. Tedavi sırasında 'aminotransferaz artışları ... bilirubin düzeyinde > 2 × NÜS artışla ... birlikte izlenirse ... sonlandırılmalıdır' birleşik koşul (ALT artışı VE TBil >2×), tek başına TBil eşiği değil → yazılmadı (P18 kural 10)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'Gebelik' ve §4.6 s.7 'gebelik sırasında ... kontrendikedir' koşulsuz → CI."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Fıstık ya da soyaya alerji durumunda kullanılmamalıdır' yardımcı madde (soya lesitini), yazılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.4 güçlü/orta CYP3A4 ve CYP2C9 cümleleri §4.5'te aynen tekrar ediyor (flukonazol, ketokonazol, rifampisin, güçlü CYP3A4 indükleyicileri), tek satır. Flukonazol: §4.5 'aktif metabolitine maruziyette klinik olarak anlamlı değişiklik gözlenmemiştir' ama aynı pasaj 'dikkatli olunmalıdır' eylem fiili taşıyor → WARN (K156-5 yalnız eylemsiz PK için). Sarı kantaron ve piperin bitkisel/gıda kökenli → yazılmadı (K35)."
+  },
+  {
+    "field": "interactions[18]",
+    "rule_no": 0,
+    "note": "Siklosporin: §4.4 s.4 orta dereceli CYP3A4 inhibitörü örneği olarak 'dikkatli olunmalıdır' (WARN); §4.5 s.6 'siklosporin A ... maruziyeti klinik olarak anlamlı ölçüde değiştirmemiştir'. Belge içi çelişki; güvenli seçenek WARN yazıldı (bkz. UÇ)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: varfarin (etki yok), sildenafil ('klinik olarak anlamlı kabul edilmemektedir'), BCRP substratları riosiguat/rosuvastatin (etkilememiştir), hormonal kontraseptifler/noretisteron/etinil östradiol (etkilememiştir), in vitro taşıyıcı/enzim cümleleri (D19)."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 10,
+    "note": "UÇ (okuyucu-2): §4.2 s.2 'Hafif, orta veya şiddetli böbrek yetmezliğine sahip olup diyalize girmeyen hastalar için doz ayarlaması gerekli değildir' (NO_ISSUE, [null,90)) ile §4.3 s.2 'şiddetli böbrek yetmezliği olup diyalize giren hastalarda' kontrendike (ve §4.2 'bu popülasyonda kontrendikedir') aynı sözel dereceye ([null,30)) düşer; ayrım diyaliz koşulu (P18 kural 10). §5 öncelik kuralıyla (K37) ağır olan [null,30) CONTRAINDICATED yazıldı, [30,90) NO_ISSUE. Diyalize girmeyen şiddetli böbrek yetmezliğinde belge 'doz ayarı gerekmez' diyor; koşul kodda ifade edilemiyor. Ölçü adı yok -> GFR (K146 D20)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "UÇ (okuyucu-2): §4.4 s.3 'Artan karaciğer enzimleri (NÜL’nin 3 katından fazla) doğrulandığı takdirde teriflunomid tedavisinin kesilmesi düşünülmelidir.' Ölçü 'karaciğer enzimleri' (aynı bölümde izlenen ALT/SGPT), eylem koşullu 'kesilmesi düşünülmelidir'; ALT [3,null) uln CI ya da WARN yazılabilir, ölçü ve eylem belgede açık değil -> lab yazılmadı. 'NÜL 2 ve 3 katı ALT artışları için haftalık izleme' izlem, eylem değil. Tedavi öncesi değerlendirme listeleri kür öncesi (K142-15)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'önerilen dozu günde bir kez 14 mg' tek değerli önerilen doz (K140-2); açık maksimum yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 ve §4.6 s.9 kontrendike; gebelik kategorisi X."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı (K156-2, K141-10): §4.4 s.3 'karaciğer enzim artışı ve DILI riski, önceden karaciğer bozukluğu olan hastalarda, diğer hepatotoksik ilaçlarla eş zamanlı tedavide ve/veya önemli miktarlarda alkol tüketiminde daha yüksek olabilir. Dolayısıyla hastalar ... yakından izlenmelidir' hasta koşulu ile birlikte risk faktörü listesi (alkol de bu listede; K156-1 ile çakışıyor, UÇ okuyucu-2); s.3 'öncesinde karaciğer bozukluğu olan hastalara diğer potansiyel hepatotoksik ilaçlarla birlikte verildiğinde ... ek izlem düşünülmelidir' hasta koşuluna bağlı. s.5 'eş zamanlı miyelosüpresif tedavi kesilmeli' ve 'bağlantılı olabilecek tüm diğer tedaviler kesilmeli' advers reaksiyon yönetimi. 'antineoplastik veya immunosüpresif terapilerin birlikte uygulanması değerlendirilmemiştir' (D19). s.6 '5 yarılanma ömrü aralığı sırasında diğer terapilere başlanması ... dikkat edilmelidir' adsız 'diğer terapiler', partner yok. St. John Wort bitkisel (K35). İyonize kalsiyum ölçümü lab testi etkileşimi."
+  },
+  {
+    "field": "interactions[2]",
+    "rule_no": 0,
+    "note": "İnterferon beta / glatiramer asetat: 'özel güvenlilik endişesi ortaya çıkarmamıştır; ancak ... daha yüksek advers reaksiyon oranı' PK yok, advers olay artışı -> WARN (K156-5). Geçişte 'bekleme süresi gerekli değildir' (s.6) nota."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Rifampisin: §4.5 s.7 indükleyici cümlesi 'dikkatli kullanılmalıdır' (WARN) ve s.8 OATP ailesi örnek listesi + 'bu tıbbi ürünlerde doz azaltımı düşünülmelidir' (DOSE_LIMIT, K155-1); ağır olan kaldı (K141-12). Aynı şekilde repaglinid (CYP2C8 WARN / OATP DOSE_LIMIT) ve metotreksat (OAT3 WARN / BCRP ve OATP DOSE_LIMIT). Sınıf adı 'güçlü CYP ve taşıyıcı indükleyicileri' eylem cümlesindeki yazım; başlık 'Güçlü sitokrom P450 (CYP) ve taşıyıcı indükleyicileri' eş ad (K157-2)."
+  },
+  {
+    "field": "interactions[39]",
+    "rule_no": 0,
+    "note": "'Diğer BCRP (örn., ...) ve ... OATP ailesi (örn. ...) substratları': 'substratları' iki sınıfa ortak; partner adları belgede aynen geçen 'Diğer BCRP' ve 'OATP ailesi' olarak yazıldı (KÜB'de aynen geçmeyen ad kurulmadı). Doz azaltımı ikinci cümlede ('bu tıbbi ürünlerde doz azaltımı düşünülmelidir') -> DOSE_LIMIT (K155-1); alıntı iki cümle."
+  },
+  {
+    "field": "interactions[19]",
+    "rule_no": 0,
+    "note": "Etinilestradiol ve levonorgestrel: başlıkta adı geçen test ilaçları, PK artışı bildirimi (K140-6 WARN); eylem cümlesi 'oral kontraseptif ilaçların türü ve dozu göz önünde bulundurulmalıdır' doz ayarı ana yönergesi değil -> oral kontraseptifler WARN (K156-3). §4.6 s.9 kolestiramin/aktif kömürün oral kontraseptif emilimini etkilemesi §4.6, satır üretmez (K168-2)."
+  },
+  {
+    "field": "interactions[11]",
+    "rule_no": 0,
+    "note": "Kolestiramin ve aktif kömür §4.4 ve §4.6'da hızlandırılmış eliminasyon için önerilir; §4.5 'hızlandırılmış eliminasyon istenmemesi durumunda' tedavi önerilmez -> WARN (koşullu, K156-4)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Mükerrer değil: teriflunomid (L04AK02) tabandaki leflunomid'in (onayli/leflunomid.json) aktif metabolitidir, ATC farklı; §4.4/§4.5 metinleri leflunomid KÜB'üyle büyük ölçüde örtüşür."
+  }
+]

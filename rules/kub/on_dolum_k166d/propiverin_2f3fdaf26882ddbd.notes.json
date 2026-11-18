@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "Sözel 'Hafif ve orta derecede böbrek yetmezliği ... doz ayarlaması gerekmemektedir' → KDIGO [30,90) NO_ISSUE (K143); §4.2'de ölçü adı yok → GFR (D20; §5.2'deki 'Kreatinin klerensi < 30' sayılmaz). Şiddetli derece için §4.2'de hüküm yok; §4.4 'böbrek yetmezliği ... olan hastalarda dikkatle kullanılmalıdır' derecesiz, bant değil."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık 'maksimum' yok; 'günde bir kapsül (=30 mg propiverin hidroklorür)' tek değerli önerilen doz (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Propiverin kullanımı hamilelik süresince önerilmemektedir' → WARN."
+  },
+  {
+    "field": "interactions[8]",
+    "rule_no": 0,
+    "note": "'beta-adrenoseptör agonistler (beta-sempatomimetikler)' parantez içi eş ad, tek partner (K156-6). Satırların eylemi eylemsiz etki bildirimi ('propiverinin etkisi artar/azalır', 'kan basıncında azalma görülür', 'etkisini azaltabilir') → WARN."
+  },
+  {
+    "field": "interactions[13]",
+    "rule_no": 0,
+    "note": "UÇ: §4.5 s.3 (§4.2 s.2'de de aynı) 'Potent CYP 3A4/5 inhibitörleriyle metimazol gibi potent flavin-içeren monoksijenaz (FMO) inhibitörlerini kombine kullanan hastalarda, tedavi 15 mg/ gün dozu ile başlamalıdır. Doz daha sonra yükseltilebilir. Ancak dikkatli kullanılmalıdır'. Doz yönergesi (K155-1 → DOSE_LIMIT) yalnız iki grubun BİRLİKTE kullanımına bağlı ve başlangıç dozu (sonra yükseltilebilir); tek partnerli satır kombinasyon koşulunu taşıyamıyor. Güvenli seçenek WARN ('dikkatli kullanılmalıdır') yazıldı; seçenek b DOSE_LIMIT."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: 'CYP 3A4 ile metabolize olan diğer ilaçlar' ('çok belirgin artış beklenmemektedir', K142-14); ketokonazol/greyfurt suyu karşılaştırma cümlesi; 'azol antifungallar (örn: ketokonazol, itrakonazol) ya da makrolid antibiyotikler (örn: eritromisin, klaritromisin) gibi güçlü CYP 3A4 inhibitörleri' 'farmakokinetik çalışmalar yapılmamıştır' eylemsiz (D19). Bu güçlü inhibitörler yukarıdaki 'Potent CYP 3A4/5 inhibitörleri' satırının kapsamına giriyor ama belge onları o cümlede adlandırmadığı için ayrı satır açılmadı."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "Metinde KÜB yenilenme tarihi bulunamadı; null."
+  }
+]

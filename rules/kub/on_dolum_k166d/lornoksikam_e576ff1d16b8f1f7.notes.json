@@ -1,0 +1,42 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.3 s.2 'Ağır böbrek fonksiyon bozukluğunda (serum kreatinin > 700 µmol/L)' ve §4.4 s.5 hafif 'serum kreatinin 150-300 µmol/L', orta '300-700 µmol/L' 'dikkatli' sayısal eşikleri µmol/L; SCr bandı mg/dL ister, dönüştürülmedi. Bu yüzden §4.2 sözel dereceler KDIGO'ya çevrildi (K143): şiddetli [null,30) CI; 'Hafif ila orta ... doz sıklığının azaltılması önerilmektedir' [30,90), günlük mg yok → WARN. §4.4 s.5 'ilerlemiş böbrek hastalığı ... önerilmemektedir' (WARN) aynı [null,30) dereceye düşüyor, ağır olan CI kaldı. §4.2'de ölçü adı yok → GFR (K146 D20)."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'Tedavinin ilk gününden sonra önerilen maksimum doz günde 16 mg’dır' (K156-8). İlk gün 16 mg + 12 saat sonra 8 mg verilebilir (hesapla 24 mg), belgede maksimum olarak yazılmadığı için alınmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 ve §4.6 s.11 üçüncü trimesterde kontrendike; 1. ve 2. trimesterde 'kullanılmamalıdır' / 'açıkça gerekli olmadıkça ... verilmemelidir' → en ağır trimester CI (K133, K156-11)."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Aspirin veya diğer NSAİİ’lerin alımı sonucunda astım, ürtiker veya alerjik tipte reaksiyon' kontrendikasyonu aşırı duyarlılık maddesi olarak yazıldı (ibuprofen/meloksikam onaylı emsali)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6, hepsi WARN, ilk geçen ad yazıldı): §4.5 'Diğer NSAİ ilaçlar' → 'NSAİ ilaçlar' (§4.4); §4.5 'Loop diüretikleri' → 'loop diüretikler', 'tiazid diüretikleri' → 'Tiyazid grubu diüretikler'; §4.5 'Antikoagülanlar' ve 'varfarin' → §4.4 adları; §4.5 'Antitrombosit ajanlar' → §4.4 'antitrombosit ajanlar'; §4.5 'Selektif serotonin reuptake inhibitörleri (SSRI’lar)' → §4.4 'selektif serotonin-geri alınım inhibitörleri'; §4.4 'asetilsalisilik asit' / 'asetilsalisik asit' → 'aspirin'; §4.5 'Takrolimus' ve 'Heparin' maddeleri §4.4 satırlarıyla aynı. 'oral kortikosteroidler' (§4.4) ile 'Kortikosteroidler' (§4.5) ayrı partner bırakıldı (yol partneri daraltıyor, K157-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 başlığı 'Lornoksikamın aşağıdaki ilaçlarla birlikte kullanıldığı durumlar;' fiilsiz; maddelerdeki eylemsiz risk/etki bildirimleri WARN (K140-6). 'bilinen CYP2C9 izoenzim indükleyicileri ve inhibitörleri' belgede tek ifade, tek partner (OKT1 ve OKT2 emsali)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: ranitidin ve antasitler ('hiçbir etkileşim gösterilmemiştir'); yiyecekler (K35); §4.4 Gİ kanama risk faktörleri listesi (oral kortikosteroidler, antikoagülanlar, sigara, alkol; eylemsiz, K141-10; alkol eylemle geçmiyor, K156-1 uygulanmadı); 'düşük doz asetilsalisik asit veya gastrointestinal riski arttıran diğer ilaçları birlikte kullanması gereken hastalarda' koruyucu ajan önerisi (misoprostol, proton pompa inhibitörleri belgenin önerdiği ilaç, K169); renal bölümde 'diüretik ve ADE inhibitörü kullananlar' risk grubu ve 'Böbrek bozukluğuna neden olduğu bilinen veya şüphelenilen ilaçlarla birlikte diüretiklerin alınması durumunda kardiyak bozukluğu olan hastalarda' hasta koşullu cümle (K156-2); 'antikoagülan kullanan ... hastalar dikkatle izlenmelidir' hasta grubu (K156-2); kortikosteroid tedavisinin yerine geçmeme uyarısı etkileşim değil."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "'ALT ve AST aktivitelerinde ciddi artışlar (normal düzeyin üst limitinin üç katı veya daha fazla)' insidans bildirimi, eylem eşiği değil; 'karaciğer fonksiyon testleri ... kötüleşirse ... durdurulmalı' sayısız. Lab yazılmadı."
+  }
+]

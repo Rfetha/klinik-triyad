@@ -1,0 +1,57 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.2 'Böbrek yetmezliği olan hastalarda doz ayarlaması gerekli değildir.' derecesiz ve sayısız; KDIGO bandı yazılmadı (kılavuz §5 kapsam dışı), measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "Açık 'maksimum' yok; tek değerli önerilen doz 'günde 1 defa 1 tablet (150 mg)' (K140-2)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "§4.4 s.3 karaciğer değişiklikleri 'şiddetliyse ... durdurulmalıdır' sayısal eşik yok; PSA yüksekliğinde kesme Özarda kodu değil; lab yazılmadı."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3 'kadınlar ve çocuklarda kontrendikedir' ve §4.6 'PROCALUT kadınlarda kontrendikedir' (gebelik kategorisi X) → CONTRAINDICATED."
+  },
+  {
+    "field": "interactions[4]",
+    "rule_no": 0,
+    "note": "Midazolam: eylemsiz PK (EAA %80 artış) → WARN (K140-6). Aynı pasajdaki 'terapötik indeksi dar olan ilaçlarda önemli olabilir' eylemsiz, ayrı partner yazılmadı; antipirin cümlesi etkileşim göstermiyor, yazılmadı."
+  },
+  {
+    "field": "interactions[5]",
+    "rule_no": 6,
+    "note": "Siklosporin ve kalsiyum kanal blokerleri: 'dikkatle kullanılmalıdır' + 'bu ilaçlarda dozun azaltılması gerekebilir' → DOSE_LIMIT (K155-1; dozu azaltılan partner ilacı)."
+  },
+  {
+    "field": "interactions[7]",
+    "rule_no": 0,
+    "note": "Simetidin/ketokonazol/ilaç oksidasyonu inhibitörleri: 'teorik olarak' ama açık eylem 'dikkatli olunmalıdır' var → WARN (K168 fiilsiz kuramsal dışlaması uygulanmaz)."
+  },
+  {
+    "field": "interactions[10]",
+    "rule_no": 6,
+    "note": "Kumarin antikoagülanlar ve varfarin: 'PT/INR yakından takip edilmeli ve antikoagülan dozunun ayarlanması düşünülmelidir' → DOSE_LIMIT (K155-1). §4.4 s.3 aynı uyarıda 'kumarinin' yazımı geçiyor; eş ad, tek partner (K156-6)."
+  },
+  {
+    "field": "interactions[12]",
+    "rule_no": 0,
+    "note": "QT cümlesi eksiltili: 'QT aralığını uzattığı bilinen veya ... Torsades de pointes'i indüklediği bilinen ilaçlarla'; partner adı belgedeki eksiltili haliyle yazıldı (K147-3, düzeltilmedi). 'sınıf IA' ve 'sınıf III' alt sınıfları ayrı ad olarak bütün geçmediği için 'antiaritmik ilaçlar' sınıf satırında birleşti; örnek etkenler ayrı partner (K140-3). Eylem 'dikkatle değerlendirilmelidir' → WARN."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.4 s.3 'QT uzamasına yönelik risk faktörleri bulunan ve QT aralığını uzatabilen eş zamanlı ilaçlar alan hastalarda' hasta koşuluna bağlı (K156-2); §4.5 in vitro CYP2C9/2C19/2D6 cümlesi fiilsiz (K164)."
+  },
+  {
+    "field": "kub_date",
+    "rule_no": 0,
+    "note": "'10. KÜB’ÜN YENİLENME TARİHİ' başlığı boş; ruhsat tarihi kullanılmadı (K133)."
+  }
+]

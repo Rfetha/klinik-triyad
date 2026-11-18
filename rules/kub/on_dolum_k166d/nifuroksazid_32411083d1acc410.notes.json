@@ -1,0 +1,7 @@
+[
+  {"field": "bands", "rule_no": 0, "note": "§4.2 s.1 'Böbrek/karaciğer fonksiyonlarında yetmezlik olan hastalar ... herhangi bir klinik çalışma bulunmamaktadır' derecesiz; §5.2 'böbrek yetmezliği olan hastalarda ilacın farmakokinetiği farklı değildir' eylemsiz. Bant ve measure yazılmadı."},
+  {"field": "normal_max_mg_per_day", "rule_no": 0, "note": "UÇ: belgede erişkin dozu yok (ürün çocuklara yönelik; §4.6 'Bu tıbbi ürün çocuklarda kullanıma yöneliktir'). Tek günlük mg değeri '6 yaşından büyük çocuklar: Günde 3-4 defa 5 mL (600 mg-800 mg)' (s.1; 7 yaş üstü aynı). K156-8 'en yüksek erişkin değer' der; K140-2 aralığın üst ucunu (800) önerir. Güvenli seçenek null; karar yazara (reports/kub-onay-k166d/okuyucu-1.md)."},
+  {"field": "pregnancy", "rule_no": 0, "note": "'Gerekli olmadıkça gebelik döneminde kullanılmamalıdır' → WARN (K131)."},
+  {"field": "hypersensitivity[0]", "rule_no": 0, "note": "§4.3 'Nitrofuran türevlerine' sınıf adı belgenin ifadesiyle; etken adı ayrıca geçmiyor."},
+  {"field": "interactions", "rule_no": 0, "note": "§4.5 tek cümle: iki sınıf 'önerilmez' → WARN. Ürünün içerdiği etil alkol (§4.4) yardımcı madde bildirimi, etkileşim değil."}
+]

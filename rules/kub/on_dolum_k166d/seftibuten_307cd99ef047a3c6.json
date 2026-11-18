@@ -1,0 +1,82 @@
+{
+  "active_ingredient": "seftibuten",
+  "kub_date": null,
+  "measure": "CrCl",
+  "bands": [
+    {
+      "lower": 5,
+      "upper": 30,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 100
+    },
+    {
+      "lower": 30,
+      "upper": 50,
+      "action": "DOSE_LIMIT",
+      "max_mg_per_day": 200
+    }
+  ],
+  "normal_max_mg_per_day": 400,
+  "indication": [
+    "Üst solunum yolu enfeksiyonları: Farenjit, tonsilit, sinüzit, kızıl, otitis media",
+    "Alt solunum yolları enfeksiyonları: Akut bronşit, kronik bronşitin akut alevlenmeleri ve oral tedavi görmesi uygun olan hastalarda akut pnömoni",
+    "Üriner sistem enfeksiyonları: Akut ve kronik piyelit, sistopiyelit, sistit, üretrit"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "sefalosporinler"
+  ],
+  "interactions": [
+    {
+      "partner": "oral antikoagülan",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.4"
+    }
+  ],
+  "source": "KÜB §4.2, s.2",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Erişkin hastalar: Kreatinin klerensi değerleri 50 mlldak'nrn altına inmedikçe, BUCEF'in farmakokinetikleri doz ayar|amasını gerektirecek seviyede etkilenmemektedir."
+    },
+    "bands[0]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin Klerensi mLldak. Her 24 saat için BUCEF Dozu 50 30-49 5-29 400 mg 200 mg 100 mg"
+    },
+    "bands[1]": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Kreatinin Klerensi mLldak. Her 24 saat için BUCEF Dozu 50 30-49 5-29 400 mg 200 mg 100 mg"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 3,
+      "quote": "45 kg ve 10 yaşından büyük çocuklarda erişkin dozu (400 mg) kullanılır."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "BUCEF duyarlı mikroorganizmalar tarafindan oluşturulan enfeksiyonların tedavisinde endikedir."
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 5,
+      "quote": "Gebe kadınlara verilirken tedbirli olunmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "BUCEF sefalosporinlere Veya bileşimindeki herhangi bir maddeye alerjik olanlarda kontrendikedir."
+    },
+    "interactions[0]": {
+      "section": "4.5",
+      "page": 4,
+      "quote": "Seyrek olarak seftibuten dahil sefalosporinler, özellikle önceden oral antikoagülan tedavisi stabilize hastalarda protrombin aktivitesini azaltarak protrombin zamantntn uzamaslna neden olabilir."
+    }
+  }
+}

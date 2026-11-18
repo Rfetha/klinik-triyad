@@ -1,0 +1,211 @@
+{
+  "active_ingredient": "baklofen",
+  "kub_date": null,
+  "measure": "GFR",
+  "bands": [
+    {
+      "lower": null,
+      "upper": 30,
+      "action": "WARN",
+      "max_mg_per_day": null
+    }
+  ],
+  "normal_max_mg_per_day": 100,
+  "indication": [
+    "Multipl sklerozda iskelet kaslarının spastisitesi",
+    "Enfeksiyöz, dejeneratif, travmatik, neoplastik veya etyolojisi bilinmeyen omurilik hastalıklarında ortaya çıkan spastik durumlar",
+    "Serebrovasküler olaylardan sonra veya neoplastik ya da dejeneratif beyin hastalığı varlığında görülen serebral orijinli kas spazmları"
+  ],
+  "condition": null,
+  "lab": [],
+  "pregnancy": "WARN",
+  "hypersensitivity": [
+    "baklofen"
+  ],
+  "interactions": [
+    {
+      "partner": "böbrek fonksiyonlarını önemli ölçüde etkileyecek diğer ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.4, s.4"
+    },
+    {
+      "partner": "Antihipertansifler",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "kan basıncını düşüren ilaçlar",
+      "action": "DOSE_LIMIT",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "levodopa",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "karbidopa",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "DDC inhibitörü",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "SSS depresyonuna neden olan diğer ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "diğer kas gevşeticiler",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "tizanidin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "sentetik opiyatlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "alkol",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "morfin",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.5"
+    },
+    {
+      "partner": "Trisiklik antidepresanlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "lityum",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    },
+    {
+      "partner": "eklem iltihabı veya ağrı için kullanılan ilaçlar",
+      "action": "WARN",
+      "source": "KÜB §4.5, s.6"
+    }
+  ],
+  "source": "KÜB §4.5, s.5",
+  "conflicts": [],
+  "field_sources": {
+    "measure": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "LİORESAL böbrek yetmezliği olan hastalarda dikkatle kullanılmalıdır ve son evre böbrek yetmezliği bulunan hastalarda sadece öngörülen fayda, olası risklerden fazla olduğunda kullanılmalıdır"
+    },
+    "bands[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "LİORESAL böbrek yetmezliği olan hastalarda dikkatle kullanılmalıdır ve son evre böbrek yetmezliği bulunan hastalarda sadece öngörülen fayda, olası risklerden fazla olduğunda kullanılmalıdır"
+    },
+    "normal_max_mg_per_day": {
+      "section": "4.2",
+      "page": 2,
+      "quote": "Hasta dikkatli tıbbi gözetim altında hastanede yatmadığı sürece maksimum günlük dozun 100 mg'dan fazla olması tavsiye edilmez."
+    },
+    "indication": {
+      "section": "4.1",
+      "page": 1,
+      "quote": "- Multipl sklerozda iskelet kaslarının spastisitesi tedavisinde,"
+    },
+    "pregnancy": {
+      "section": "4.6",
+      "page": 6,
+      "quote": "LİORESAL, gebelik sırasında, özellikle de ilk 3 ayda, yalnızca hayati bir zorunluluk varsa kullanılmalıdır."
+    },
+    "hypersensitivity[0]": {
+      "section": "4.3",
+      "page": 3,
+      "quote": "Baklofene ya da yardımcı maddelerden herhangi birine karşı aşırı duyarlığı olanlarda, peptik ülseri bulunan veya peptik ülser öyküsü olan hastalarda kullanılmamalıdır."
+    },
+    "interactions[0]": {
+      "section": "4.4",
+      "page": 4,
+      "quote": "LİORESAL, böbrek fonksiyonlarını önemli ölçüde etkileyecek diğer ilaçlarla birlikte kullanılırken özellikle dikkatli olunmalıdır. Böbrek fonksiyonu yakından takip edilmeli ve baklofen toksisitesini önlemek için LİORESAL’in günlük dozu ayarlanmalıdır."
+    },
+    "interactions[1]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antihipertansifler ve kan basıncını düşürdüğü bilinen diğer ilaçlar: LİORESAL’in kan basıncını düşüren ilaçlarla birlikte kullanımı kan basıncındaki düşüşü artırabileceğinden, eşzamanlı kullanılan ilacın dozu buna göre ayarlanmalıdır."
+    },
+    "interactions[2]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Antihipertansifler ve kan basıncını düşürdüğü bilinen diğer ilaçlar: LİORESAL’in kan basıncını düşüren ilaçlarla birlikte kullanımı kan basıncındaki düşüşü artırabileceğinden, eşzamanlı kullanılan ilacın dozu buna göre ayarlanmalıdır."
+    },
+    "interactions[3]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL ile birlikte levodopa (tek başına veya DDC inhibitörü karbidopa ile birlikte) tedavisi gören Parkinson hastalarında mental konfüzyon, halüsinasyonlar, baş ağrıları, bulantı ve ajitasyon bildirilmiştir. Ayrıca Parkinsonizm semptomlarında kötüleşme de bildirilmiştir. Bu nedenle, LİORESAL ile levodopa/karbidopanın eşzamanlı uygulaması sırasında dikkatli olunmalıdır."
+    },
+    "interactions[4]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL ile birlikte levodopa (tek başına veya DDC inhibitörü karbidopa ile birlikte) tedavisi gören Parkinson hastalarında mental konfüzyon, halüsinasyonlar, baş ağrıları, bulantı ve ajitasyon bildirilmiştir. Ayrıca Parkinsonizm semptomlarında kötüleşme de bildirilmiştir. Bu nedenle, LİORESAL ile levodopa/karbidopanın eşzamanlı uygulaması sırasında dikkatli olunmalıdır."
+    },
+    "interactions[5]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL ile birlikte levodopa (tek başına veya DDC inhibitörü karbidopa ile birlikte) tedavisi gören Parkinson hastalarında mental konfüzyon, halüsinasyonlar, baş ağrıları, bulantı ve ajitasyon bildirilmiştir. Ayrıca Parkinsonizm semptomlarında kötüleşme de bildirilmiştir. Bu nedenle, LİORESAL ile levodopa/karbidopanın eşzamanlı uygulaması sırasında dikkatli olunmalıdır."
+    },
+    "interactions[6]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL, diğer kas gevşeticiler (örn. tizanidin) dahil SSS depresyonuna neden olan diğer ilaçlarla, sentetik opiyatlar veya alkol ile birlikte alındığında sedasyonda artış görülebilir (bkz. Bölüm 4.7). Ayrıca solunum depresyonu riski de artar."
+    },
+    "interactions[7]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL, diğer kas gevşeticiler (örn. tizanidin) dahil SSS depresyonuna neden olan diğer ilaçlarla, sentetik opiyatlar veya alkol ile birlikte alındığında sedasyonda artış görülebilir (bkz. Bölüm 4.7). Ayrıca solunum depresyonu riski de artar."
+    },
+    "interactions[8]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL, diğer kas gevşeticiler (örn. tizanidin) dahil SSS depresyonuna neden olan diğer ilaçlarla, sentetik opiyatlar veya alkol ile birlikte alındığında sedasyonda artış görülebilir (bkz. Bölüm 4.7). Ayrıca solunum depresyonu riski de artar."
+    },
+    "interactions[9]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL, diğer kas gevşeticiler (örn. tizanidin) dahil SSS depresyonuna neden olan diğer ilaçlarla, sentetik opiyatlar veya alkol ile birlikte alındığında sedasyonda artış görülebilir (bkz. Bölüm 4.7). Ayrıca solunum depresyonu riski de artar."
+    },
+    "interactions[10]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL, diğer kas gevşeticiler (örn. tizanidin) dahil SSS depresyonuna neden olan diğer ilaçlarla, sentetik opiyatlar veya alkol ile birlikte alındığında sedasyonda artış görülebilir (bkz. Bölüm 4.7). Ayrıca solunum depresyonu riski de artar."
+    },
+    "interactions[11]": {
+      "section": "4.5",
+      "page": 5,
+      "quote": "LİORESAL, diğer kas gevşeticiler (örn. tizanidin) dahil SSS depresyonuna neden olan diğer ilaçlarla, sentetik opiyatlar veya alkol ile birlikte alındığında sedasyonda artış görülebilir (bkz. Bölüm 4.7). Ayrıca solunum depresyonu riski de artar. Ek olarak, morfin"
+    },
+    "interactions[12]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Trisiklik antidepresanlar ile eşzamanlı kullanım LİORESAL’ in etkisini artırabilir ve belirgin kas hipotonisine neden olur."
+    },
+    "interactions[13]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Bu nedenle, LİORESAL ile lityum eşzamanlı kullanılırken dikkatli olunmalıdır."
+    },
+    "interactions[14]": {
+      "section": "4.5",
+      "page": 6,
+      "quote": "Tizanidin gibi eklem iltihabı veya ağrı için kullanılan ilaçlar ile birlikte baklofen kullanılırken dikkatli olunmalıdır."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.4 s.8 SCr ≥1,7 mg/dl 'dozun azaltılması düşünülmelidir' kararsız koroner arter hastalığının uzun süreli tedavisine özgü; günlük mg yok → DOSE_LIMIT değil WARN (§4 bands). [1.7,null) ondalık ölçü, lower=a. Aynı cümledeki '>150 mol/l' (µ kayıp) dönüştürülmedi."
+  },
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.5 'Ciddi böbrek yetmezliğinde (kreatinin düzeyi> normal değerin 3 katı)' doz anti-faktör Xa düzeyine göre ayarlanır, mg yok; eşik ÜSN katı kreatinin (mg/dL değil) olduğundan ayrı bant yazılmadı; sözel 'ciddi' KDIGO [null,30) GFR bandı tek measure (SCr) kuralıyla birleşmediği için yazılmadı. Eylem WARN düzeyinde ve SCr ≥1,7 WARN bandı bu aralığı kapsıyor."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 8,
+    "note": "Doz IU cinsinden ('Günlük tek doz 18.000 IU’yu geçmemelidir', 200 IU/kg); mg/gün yok → null."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Trombosit eşikleri (<50.000/mm3 kullanım son verilmeli; 50.000-100.000 doz düşürülmeli) Özarda kodu yok, yazılmadı. Potasyum için sayısal eşik yok."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.6 s.11 'Gebe kadınlara verilirken tedbirli olunmalıdır', 'ancak gerçekten gerekli ise kullanılmalıdır', prostetik kapaklı gebede 'önerilmemektedir' → WARN. 'Yüksek doz antikoagülanlarla tedavi edilen kadınlarda doğum sırasında epidural anestezi tamamen kontrendikedir' doz ve işleme bağlı koşullu yasak (K156-4), gebelik hükmü CI sayılmadı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 s.10 NSAİİ/ASA ikinci maddesi ('Renal yetersizliği olan hastalara NSAİİ’ler veya yüksek doz asetilsalisilik asit ile birlikte dalteparin uygulanırken özel dikkat gösterilmelidir') WARN; 'NSAİİ’ler' ve 'Nonsteroid antiinflamatuvar ilaçlar' ilk maddedeki 'nonsteroid antiinflamatuvar ilaçlar' ile, 'asetilsalisilik asit' ilk maddedeki 'aspirin' ile eş ad (K156-6), eylem aynı (WARN), ilk geçen ad yazıldı."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: §4.5 'Heparinin intravenöz nitrogliserin; yüksek doz penisilin, kinin ve tütün içimi ile etkileştiği gösterildiğinden; bu durum dalteparin için göz ardı edilemez' heparinden aktarılmış, eylem fiilsiz kuramsal etkileşim (K168); tütün partner olmaz (K169). §4.4 'aynı zamanda antikoagulan/ antitrombosit ajan kullanan hastalarda ... dikkatli olunması önerilir' hasta grubu listesi içinde (K156-2); epidural bölümündeki NSAİİ/trombosit inhibitörü/antikoagülan risk faktörü listesi eylemsiz (K141-10); 'potasyum tutucu ilaçlar alan hastalarda' hiperkalemi risk faktörü listesi (K141-10); 'başka bir düşük molekül ağırlıklı heparin ile tedaviye geçişten kaçınılmalıdır' birlikte kullanım değil ürün değişimi; >5000 IU'da diğer ilaçların i.m. enjeksiyonundan kaçınma uygulama yolu, partner değil; §4.3 spinal/epidural ve lokal/bölgesel anestezi yasakları işlem; §4.4 kararsız KAH'ta düşük doz ASA 'verilmelidir' önerilen eş tedavi, aspirin satırı §4.5'ten zaten WARN."
+  }
+]

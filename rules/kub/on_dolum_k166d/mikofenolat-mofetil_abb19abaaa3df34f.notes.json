@@ -1,0 +1,37 @@
+[
+  {
+    "field": "bands[0]",
+    "rule_no": 0,
+    "note": "§4.2 s.3 GFR <25 mL/dak/1,73 m2 (böbrek transplantasyonu hastası) 'günde iki kere 1 g’dan fazla dozların uygulanmasından kaçınılmalıdır'; günlük üst sınır yalnız hesapla (2 x 1 g) okunuyor (hesap yasağı, §2) ve yasak 'hemen sonraki dönemin dışında' zamanla nitelenmiş (K156-4) → DOSE_LIMIT değil WARN [null,25). Kalp/karaciğer naklinde ciddi böbrek yetmezliği için veri yok (not). 'böbrek greft işlevi geciken hastalarda hiçbir doz ayarlamasına gerek yoktur' sayısız."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 9,
+    "note": "Erişkinde açık 'maksimum' yok (yalnız pediyatride 'günde maksimum 2 g'). Önerilen günlük doz endikasyona göre farklı: böbrek nakli 'günlük doz 2 g', kalp ve karaciğer nakli 'günlük doz 3 g' → null (§4 normal_max, P18 kural 9). Bkz. UÇ (seçenek: K168 genellemesiyle 3000)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "§4.3/§4.4/§4.6 'organ reddini önlemek için uygun bir alternatif tedavi olması durumunda gebelik sırasında kontrendikedir': yasak 'alternatif varsa' koşuluyla daraltılmış, alternatif yoksa kullanım açık (kaçış) → WARN (K156-4, K157-1). Belge 'güçlü bir insan teratojenidir' diyor; gebelik testi negatif olmadan başlanmaz (kür öncesi koşul)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Eş adlar (K156-6): §4.4 s.6 'MPA’nın enterohepatik döngüsü ile etkileşen diğer sınıflara ait ilaçlar (örn. kolestiramin) ... dikkatle kullanılmalıdır' ve §4.5 s.8 'Kolestiramin ... dikkatli olunmalıdır' → 'kolestiramin' tek satır; §4.4 'immünosupresanlar (örn. siklosporin)' ve §4.5 'Siklosporin A' PK maddesi → 'siklosporin A'; §4.5 s.10 'Canlı aşılar: Yetersiz bağışıklık yanıtı olan hastalara canlı aşılar verilmemelidir' hasta koşullu, §4.4 'canlı zayıflatılmış aşı' ile aynı partner (WARN). Antibiyotik alt sınıfları belgenin enterohepatik sınıf üyesi (K168). Rifampisin 'dozlarının ayarlanması önerilmektedir' ana yönerge → DOSE_LIMIT (K155-1, K156-3); 'siklosporin almayan hastalarda' koşulu eylemi değiştirmez. Sevelamer '1 saat önce veya 3 saat sonra' zamanla nitelenmiş → WARN (K156-4). Gansiklovir: 'MMF doz ayarlamasına gerek yoktur' ama böbrek yetmezliğinde 'dikkatlice izlenmelidir' hasta koşullu dikkat cümlesi → WARN (K169). Siprofloksasin/amoksisilin-klavulanik asit: 'doz değişikliği gerek yoktur' ama 'yakın klinik izleme yapılmalıdır' açık fiil → WARN. Takrolimus: karaciğer naklinde takrolimus EAA %20 artış, eylemsiz PK → WARN (K140-6)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Telmisartan: §4.5 s.9 'Glukuronidasyonu etkileyen diğer tıbbi ürünler (örn: isavukonazol, telmisartan) ... dikkatli olunması önerilmelidir' (WARN) ama aynı sayfadaki Telmisartan paragrafı 'farmakokinetik ilaç-ilaç etkileşiminin herhangi bir klinik sonucu görülmemiştir'. Belgenin adlandırdığı sınıf üyesi sınıfın eylemini alır (K168) → WARN yazıldı; K156-5 okumasıyla yazılmaz da olabilir (bkz. UÇ)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "Yazılmadı: asiklovir/valasiklovir (MPAG değişikliği 'klinik olarak önemli kabul edilmemektedir'; böbrek yetmezliğinde 'artma potansiyeli' eylemsiz kuramsal, K142-14/K168); antiasitler (magnezyum ve alüminyum hidroksit) ve proton pompası inhibitörleri (lansoprazol, pantoprazol) (MPA azalması var ama 'nakil reddi oranında veya greft kaybı oranında belirgin değişiklikler gözlenmemiştir', K156-5); norfloksasin/metronidazol (ayrı ayrı 'önemli bir etkileşim gözlenmemiştir'; yalnız ikisinin kombinasyonu MPA %30 azaltıyor, eylemsiz; norfloksasin flurokinolon sınıf satırında); trimetoprim/sülfametoksazol (etki yok); oral kontraseptifler (etkilenmemiştir); sevelamer dışındaki fosfat bağlayıcıları (veri yok); probenesid (yalnız maymun verisi, fiilsiz, K164) ve 'Böbrekten tübüler sekresyonla atıldığı bilinen diğer ilaçlar' ('Potansiyel etkileşimler', kuramsal ve fiilsiz, K168); §4.4 sirolimus ('yarar/risk oranı saptanmamıştır', eylemsiz); §4.4 immünosupresan rejimleri arasında geçişte dikkat (takrolimus, sirolimus, belatacept etkileşmeyen ajan örnekleri; geçiş uyarısı); 'diğer immünosupresan ilaçlarla kombinasyon' hipogammaglobulinemi/bronşektazi/PRCA bildirimleri (endikasyonun gerektirdiği kombinasyonda advers olay raporları, belirli partner yok); influenza aşısı (öneri)."
+  },
+  {
+    "field": "lab",
+    "rule_no": 0,
+    "note": "Nötropeni eşiği ('mutlak nötrofil sayısı <1,3 X 103mcL' ara verilmeli veya kesilmeli) Özarda kodu yok; yazılmadı."
+  }
+]

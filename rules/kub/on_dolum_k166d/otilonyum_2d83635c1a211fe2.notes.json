@@ -1,0 +1,27 @@
+[
+  {
+    "field": "bands",
+    "rule_no": 1,
+    "note": "§4.2 s.1 'böbrek ve karaciğer Disfonksiyonundan etkilenmez. Bu sebeple, bu hastalarda SPANOL® için doz ayarlamasına gerek yoktur' derecesiz 'doz ayarı gerekmez' -> sözel derece yok, bant yazılmadı (kılavuz §5 kapsam dışı); measure null."
+  },
+  {
+    "field": "normal_max_mg_per_day",
+    "rule_no": 0,
+    "note": "'günde 2-3 defa bir tablet' (40 mg) ve §4.5 'tavsiye edilen günde 40 mg 2 veya 3 kez' hesap gerektirir, 'maksimum' yok -> null (K140-2)."
+  },
+  {
+    "field": "pregnancy",
+    "rule_no": 0,
+    "note": "'Gebe kadınlara verilirken tedbirli olunmalıdır' 'dikkatli' gücünde -> WARN (K131). Kategori B."
+  },
+  {
+    "field": "hypersensitivity",
+    "rule_no": 0,
+    "note": "§4.3 'Etkin madde' -> belgenin etken adı 'otilonyum bromür' (K140-1)."
+  },
+  {
+    "field": "interactions",
+    "rule_no": 0,
+    "note": "§4.5 'Otilonyum bromür ve diğer ilaçlarla hiçbir etkileşim çalışması yapılmamıştır'; oral eşzamanlı ilaçların emilimiyle ilişki yok; §4.6 'kontraseptiflerle etkileşim potansiyeli olması beklenmez' -> etkileşim satırı yok (D19, K142-14)."
+  }
+]
