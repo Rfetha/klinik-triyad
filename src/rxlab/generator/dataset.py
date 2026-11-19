@@ -6,16 +6,46 @@ karşılanmamış bir bulgu türü taşıyan aday kabul edilir: asgariler kotan�
 kalan boş yerlere sığmamazlık yaşanmasın. Doğrulayıcı ve etiketleyici davranışı değişmez (K110).
 """
 
+import argparse
+import hashlib
+import json
 import random
+import subprocess
+import sys
 import time
 from collections import Counter
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+from enum import StrEnum
+from pathlib import Path
+
+import jsonschema
 
 from rxlab.contracts.enums import CheckType, DecisionLabel
-from rxlab.generator.feasibility import error_key, problem_kinds
-from rxlab.generator.labeler import LabeledCase, label_case
-from rxlab.generator.note_generator import Case
+from rxlab.contracts.reading import Reading
+from rxlab.contracts.reading_schema import reading_schema
+from rxlab.generator.feasibility import (
+    KUB_FILE,
+    ROOT,
+    error_key,
+    load_real_rule_base,
+    problem_kinds,
+)
+from rxlab.generator.hard_case import HardCaseType, generate_hard_case
+from rxlab.generator.labeler import (
+    LabeledCase,
+    decision_target,
+    label_case,
+    reading_target,
+)
+from rxlab.generator.note_generator import (
+    Case,
+    GeneratorConfig,
+    NoteStyle,
+    generate_case,
+)
+from rxlab.generator.perturbation import VariantKind, _style_of, make_variant
+from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.rule_base import RuleBase
 
 # Why: K37 sırası; kota kalanı bu sırayla ilk etiketlere +1 verilir
@@ -159,3 +189,353 @@ def _require_complete(room: Counter, minimums, have: Counter) -> None:
     ]
     if missing:
         raise ValueError(f"tohum aralığı bitti, eksik: {', '.join(missing)}")
+
+
+# --- tohum aralıkları ve küme tanımları ---------------------------------------------------
+
+# Why: mühendislik sabiti, tezde belirtilmemiş; kümeler ayrık (§4.3)
+SFT_SEEDS = range(1_000_000)
+DOGRULAMA_SEEDS = range(1_000_000, 2_000_000)
+GRPO_SEEDS = range(2_000_000, 3_000_000)  # yalnız sabit, dosya yok (K170-5)
+TEST_ID_SEEDS = range(3_000_000, 4_000_000)
+TEST_OOD_SEEDS = range(4_000_000, 5_000_000)
+SEED_RANGES = {
+    "sft": SFT_SEEDS,
+    "dogrulama": DOGRULAMA_SEEDS,
+    "grpo": GRPO_SEEDS,
+    "test_id": TEST_ID_SEEDS,
+    "test_ood": TEST_OOD_SEEDS,
+}
+
+DATASET_VERSION = "faz10-v1"
+_VARIANT_TRIES = (
+    8  # varyant türü başına en çok deneme (rng her seferinde farklı çıktı verir)
+)
+_TEST_MINIMUMS = {
+    CheckType.LAB: 100,
+    CheckType.ALLERGY: 100,
+    CheckType.INTERACTION: 100,
+}
+_NO_TABLE = GeneratorConfig(excluded_styles=frozenset({NoteStyle.TABLE}))
+_ONLY_TABLE = GeneratorConfig(
+    excluded_styles=frozenset({NoteStyle.PLAIN, NoteStyle.UNITLESS})
+)
+
+
+class SubsetKind(StrEnum):
+    NORMAL = "NORMAL"
+    HARD = "HARD"
+    VARIANT = "VARIANT"  # kaynak normal vaka + türü başına bir ek yazım
+
+
+@dataclass(frozen=True)
+class SubsetSpec:
+    name: str
+    kind: SubsetKind
+    target: int
+    config: GeneratorConfig
+    hard_kind: HardCaseType | None = None
+    fills: CheckType | None = None
+
+
+@dataclass(frozen=True)
+class SplitSpec:
+    name: str
+    seeds: range
+    size: int
+    subsets: tuple[SubsetSpec, ...]
+    minimums: dict[CheckType, int] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class SplitResult:
+    records: list[dict]
+    stats: SamplingStats
+    spec: SplitSpec
+
+
+def _spread(total: int, parts: int) -> list[int]:
+    base, extra = divmod(total, parts)
+    return [base + (i < extra) for i in range(parts)]
+
+
+def _hard_subsets(
+    total: int, config: GeneratorConfig, fills_lab: bool
+) -> list[SubsetSpec]:
+    return [
+        SubsetSpec(
+            f"hard:{kind}",
+            SubsetKind.HARD,
+            n,
+            config,
+            kind,
+            CheckType.LAB
+            if fills_lab and kind is HardCaseType.LAB_NEAR_THRESHOLD
+            else None,
+        )
+        for kind, n in zip(HardCaseType, _spread(total, len(HardCaseType)), strict=True)
+    ]
+
+
+def _train_like(name: str, seeds: range, size: int) -> SplitSpec:
+    normal, hard, variant = (round(size * x) for x in (0.6, 0.2, 0.2))
+    subsets = (
+        SubsetSpec("normal", SubsetKind.NORMAL, normal, _NO_TABLE),
+        *_hard_subsets(hard, _NO_TABLE, fills_lab=False),
+        SubsetSpec("variant", SubsetKind.VARIANT, variant, _NO_TABLE),
+    )
+    return SplitSpec(name, seeds, size, subsets)
+
+
+def _test_id() -> SplitSpec:
+    lab = SubsetSpec(
+        f"hard:{HardCaseType.LAB_NEAR_THRESHOLD}",
+        SubsetKind.HARD,
+        0,
+        _NO_TABLE,
+        HardCaseType.LAB_NEAR_THRESHOLD,
+        CheckType.LAB,
+    )
+    normal = SubsetSpec("normal", SubsetKind.NORMAL, 2500, _NO_TABLE)
+    return SplitSpec("test_id", TEST_ID_SEEDS, 2500, (normal, lab), _TEST_MINIMUMS)
+
+
+def _test_ood() -> SplitSpec:
+    default = GeneratorConfig()
+    table, hard, variant = _spread(2500, 3)
+    subsets = (
+        SubsetSpec("table", SubsetKind.NORMAL, table, _ONLY_TABLE),
+        *_hard_subsets(hard, default, fills_lab=True),
+        SubsetSpec("variant", SubsetKind.VARIANT, variant, default),
+    )
+    return SplitSpec("test_ood", TEST_OOD_SEEDS, 2500, subsets, _TEST_MINIMUMS)
+
+
+SPLITS = {
+    "sft": _train_like("sft", SFT_SEEDS, 600),
+    "dogrulama": _train_like("dogrulama", DOGRULAMA_SEEDS, 400),
+    "test_id": _test_id(),
+    "test_ood": _test_ood(),
+}
+
+
+# --- aday üretimi, kayıt, son kapı ---------------------------------------------------------
+
+
+def _make_variants(
+    seed: int,
+    source: Case,
+    config: GeneratorConfig,
+    rule_base: RuleBase,
+    resolver: IdentityResolver,
+) -> list[Member]:
+    """Kaynak + türü başına en çok bir varyant; karar (etiket, eksik) kaynakla aynı olmalı.
+
+    # Why: variant_cases türü seçtirmez ve döndürmez; K175 "her türden bir" ve kayıt `variant:<TÜR>` ister"""
+    expected = label_case(source, rule_base).decision
+    members = [Member("variant_source", source, None)]
+    seen = {source.note_text}
+    for kind in VariantKind:
+        rng = random.Random(f"variant:{seed}:{kind}")
+        for _ in range(_VARIANT_TRIES):
+            v = make_variant(source, kind, rng, rule_base, resolver, config)
+            if v is None or v.note_text in seen:
+                continue
+            d = label_case(v, rule_base).decision
+            if (d.label, d.missing) == (expected.label, expected.missing):
+                seen.add(v.note_text)
+                members.append(Member(f"variant:{kind}", v, seed))
+                break
+    return members
+
+
+def _subset_maker(
+    spec: SubsetSpec, rule_base: RuleBase
+) -> Callable[[int], list[Member]]:
+    config = spec.config
+    resolver = IdentityResolver(rule_base)
+    match spec.kind:
+        case SubsetKind.NORMAL:
+            return lambda seed: [
+                Member("normal", generate_case(seed, config, rule_base), None)
+            ]
+        case SubsetKind.HARD:
+            kind = spec.hard_kind
+            return lambda seed: [
+                Member(
+                    f"hard:{kind}",
+                    generate_hard_case(seed, kind, config, rule_base),
+                    None,
+                )
+            ]
+        case SubsetKind.VARIANT:
+            return lambda seed: _make_variants(
+                seed,
+                generate_case(seed, config, rule_base),
+                config,
+                rule_base,
+                resolver,
+            )
+
+
+def _record(spec: SplitSpec, s: Sampled) -> dict:
+    case = s.member.case
+    # Why: gold_reading, reading_target ile aynı (Türkçe takma adlı) JSON'dır
+    gold = json.loads(case.gold_reading.model_dump_json())
+    Reading.model_validate(gold)
+    jsonschema.validate(gold, reading_schema(case.note_text))
+    return {
+        "split": spec.name,
+        "dataset_version": DATASET_VERSION,
+        "seed": s.seed,
+        "case_type": s.member.case_type,
+        "source_seed": s.member.source_seed,
+        "style": _style_of(case.note_text).value,
+        "note_text": case.note_text,
+        "gold_reading": gold,
+        "decision_label": s.labeled.decision.label.value,
+        "problem_kinds": sorted(k.value for k in s.kinds),
+        "reading_target": reading_target(case),
+        "decision_target": decision_target(s.labeled),
+    }
+
+
+def _check_gates(spec: SplitSpec, sampled: list[Sampled]) -> None:
+    """Son kapı: dışlanan stil hiçbir kayıtta yok (K173; OOD tablo alt kümesinde bu yalnız TABLE
+    demektir); ek yazım kaynağıyla aynı etiketi taşır (değişmezlik)."""
+    excluded = {s.name: s.config.excluded_styles for s in spec.subsets}
+    source_label: dict[int, DecisionLabel] = {}
+    for s in sampled:
+        style = _style_of(s.member.case.note_text)
+        if style in excluded[s.subset]:
+            raise ValueError(
+                f"{spec.name}: tohum {s.seed} ({s.subset}) dışlanan stil {style} yazmış"
+            )
+        if s.member.case_type == "variant_source":
+            source_label[s.seed] = s.labeled.decision.label
+    for s in sampled:
+        src = s.member.source_seed
+        if src is not None and source_label.get(src) != s.labeled.decision.label:
+            raise ValueError(
+                f"{spec.name}: ek yazım (tohum {s.seed}) kaynağından farklı karar etiketi"
+            )
+
+
+def build_split(spec: SplitSpec, rule_base: RuleBase) -> SplitResult:
+    """Aynı (spec, taban) → aynı kayıtlar (süre hariç). Hata: kota/asgari doldurulamadı, kapı ihlali."""
+    subsets = [
+        Subset(s.name, s.target, _subset_maker(s, rule_base), s.fills)
+        for s in spec.subsets
+    ]
+    sampled, stats = sample_quota(
+        spec.seeds, subsets, label_quotas(spec.size), spec.minimums, rule_base
+    )
+    _check_gates(spec, sampled)
+    return SplitResult([_record(spec, s) for s in sampled], stats, spec)
+
+
+# --- yazım, manifest, CLI -------------------------------------------------------------------
+
+
+def jsonl_bytes(records: list[dict]) -> bytes:
+    lines = (json.dumps(r, sort_keys=True, ensure_ascii=False) for r in records)
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def _git_head() -> str:
+    return subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
+def _spec_json(spec: SplitSpec) -> dict:
+    return {
+        "name": spec.name,
+        "size": spec.size,
+        "minimums": {str(k): v for k, v in spec.minimums.items()},
+        "label_quota": {str(k): v for k, v in label_quotas(spec.size).items()},
+        "subsets": [
+            {
+                "name": s.name,
+                "kind": str(s.kind),
+                "target": s.target,
+                "fills": str(s.fills) if s.fills else None,
+                "config": {
+                    **{
+                        k: v
+                        for k, v in asdict(s.config).items()
+                        if k != "excluded_styles"
+                    },
+                    "excluded_styles": sorted(str(x) for x in s.config.excluded_styles),
+                },
+            }
+            for s in spec.subsets
+        ],
+    }
+
+
+def build_manifest(
+    split: str,
+    spec: dict,
+    file_bytes: bytes,
+    rows: int,
+    sampling: SamplingStats | None = None,
+) -> dict:
+    """K170-5 alanları; GRPO havuzu da aynı işlevle (spec = GRPO'nun kendi ayarı) yazılır."""
+    seeds = SEED_RANGES[split]
+    return {
+        "split": split,
+        "dataset_version": DATASET_VERSION,
+        "seed_range": [seeds.start, seeds.stop],
+        "git_commit": _git_head(),
+        "kub_sha256": hashlib.sha256(KUB_FILE.read_bytes()).hexdigest(),
+        "python_version": sys.version.split()[0],
+        "rows": rows,
+        "file_sha256": hashlib.sha256(file_bytes).hexdigest(),
+        "spec": spec,
+        "sampling": None
+        if sampling is None
+        else {
+            "scanned": sampling.scanned,
+            "accepted": sampling.accepted,
+            "rejected": dict(sorted(sampling.rejected.items())),
+            "seconds": round(sampling.seconds, 1),  # dosya hash'ine girmez
+        },
+    }
+
+
+def write_split(result: SplitResult, out: Path) -> Path:
+    """`out` JSONL'ini ve yanına `<ad>.manifest.json`'u yazar; manifest yolunu döndürür."""
+    data = jsonl_bytes(result.records)
+    out.write_bytes(data)
+    manifest = build_manifest(
+        result.spec.name,
+        _spec_json(result.spec),
+        data,
+        len(result.records),
+        result.stats,
+    )
+    path = out.with_suffix(".manifest.json")
+    path.write_text(
+        json.dumps(manifest, sort_keys=True, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("split", choices=sorted(SPLITS))
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    result = build_split(SPLITS[args.split], load_real_rule_base())
+    manifest = write_split(result, args.out)
+    print(f"{len(result.records)} satır -> {args.out}; manifest {manifest}")
+
+
+if __name__ == "__main__":
+    main()
