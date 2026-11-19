@@ -8,7 +8,13 @@ import random
 from enum import StrEnum
 
 from rxlab.contracts.reading import DrugReading, LabResult, Reading
-from rxlab.generator.note_generator import Case, NoteStyle, make_case, render_note
+from rxlab.generator.note_generator import (
+    Case,
+    GeneratorConfig,
+    NoteStyle,
+    make_case,
+    render_note,
+)
 from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.rule_base import RuleBase
 from rxlab.tools.tool_output import run_checks
@@ -30,6 +36,8 @@ _DIAGNOSIS_SYNONYMS = (
 # Alan adı sözcükleri (değer değil); "kreatin" pilot gerçek gürültüsüdür (sonuc.md §2)
 _TYPOS = (("Kreatinin", "kreatin"), ("Tetkik:", "Tetkk:"), ("Branş:", "Brans:"),
           ("Reçete tarihi:", "Recete tarihi:"), ("Alerji", "Alerjı"))  # fmt: skip
+
+_DEFAULT_CONFIG = GeneratorConfig()
 
 
 def _style_of(note_text: str) -> NoteStyle:
@@ -82,8 +90,10 @@ def make_variant(
     rng: random.Random,
     rule_base: RuleBase,
     resolver: IdentityResolver | None = None,
+    config: GeneratorConfig = _DEFAULT_CONFIG,
 ) -> Case | None:
-    """Tek ek yazım; bu vakada uygulanamazsa None. Karar denetimi çağıranındır."""
+    """Tek ek yazım; bu vakada uygulanamazsa None (FORMAT'ta dışlanmamış başka stil yoksa da).
+    Karar denetimi çağıranındır."""
     resolver = resolver or IdentityResolver(rule_base)
     reading, style = case.gold_reading, _style_of(case.note_text)
     if kind is VariantKind.DRUG_NAME and reading.drugs:
@@ -97,13 +107,16 @@ def make_variant(
     elif kind is VariantKind.FORMAT:
         # Why: birimsiz değerler mg/dL ölçeğinde okunur; µmol/L değer çevrilmeden birimsiz yazılamaz
         micromolar = reading.creatinine_unit == "µmol/L"
-        style = rng.choice(
-            [
-                s
-                for s in NoteStyle
-                if s is not style and not (micromolar and s is NoteStyle.UNITLESS)
-            ]
-        )
+        others = [
+            s
+            for s in NoteStyle
+            if s is not style
+            and s not in config.excluded_styles
+            and not (micromolar and s is NoteStyle.UNITLESS)
+        ]
+        if not others:
+            return None
+        style = rng.choice(others)
         if (
             style is NoteStyle.UNITLESS
         ):  # birimsiz biçim birim yazmaz; altın da yazanı yansıtır
@@ -141,7 +154,13 @@ def _decision(reading: Reading, rule_base: RuleBase):
     return d.label, d.missing
 
 
-def variant_cases(case: Case, n: int, seed: int, rule_base: RuleBase) -> list[Case]:
+def variant_cases(
+    case: Case,
+    n: int,
+    seed: int,
+    rule_base: RuleBase,
+    config: GeneratorConfig = _DEFAULT_CONFIG,
+) -> list[Case]:
     """En çok n ek yazım; metni özgünden ve birbirinden farklı, kararı özgünle aynı.
 
     Tohum aynıysa çıktı aynıdır. Üretilemeyen kadarı eksik döner (tekrarla doldurulmaz)."""
@@ -151,7 +170,7 @@ def variant_cases(case: Case, n: int, seed: int, rule_base: RuleBase) -> list[Ca
     for _ in range(10 * n):
         if len(out) == n:
             break
-        v = make_variant(case, rng.choice(kinds), rng, rule_base, resolver)
+        v = make_variant(case, rng.choice(kinds), rng, rule_base, resolver, config)
         if v is None or v.note_text in seen:
             continue
         seen.add(v.note_text)

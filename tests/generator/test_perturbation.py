@@ -194,7 +194,7 @@ def test_variant_cases_returns_fewer_without_silent_repeat(
     monkeypatch.setattr(
         pt,
         "make_variant",
-        lambda c, k, rng, rb, resolver=None: ng.Case(
+        lambda c, k, rng, rb, resolver=None, config=None: ng.Case(
             "tek ek yazım", c.gold_reading, None
         ),
     )

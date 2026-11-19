@@ -6,6 +6,7 @@ Yazım kalıpları `pilots/dergipark/sonuc.md` §2'den alınmıştır.
 """
 
 import random
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 from enum import StrEnum
@@ -46,6 +47,18 @@ class GeneratorConfig:
     date_span_days: int = (
         90  # reçete tarihi: tabloların başlangıcından sonraki gün sayısı
     )
+    # Why: K173 OOD şablonu; tezde belirtilmemiş
+    excluded_styles: frozenset[NoteStyle] = frozenset()
+
+
+def allowed_styles(
+    options: Sequence[NoteStyle], config: GeneratorConfig
+) -> list[NoteStyle]:
+    """`options` içinden dışlanmayanlar (sırası korunur); hiçbiri kalmazsa ValueError."""
+    allowed = [s for s in options if s not in config.excluded_styles]
+    if not allowed:
+        raise ValueError(f"tüm stiller dışlandı: {sorted(options)}")
+    return allowed
 
 
 @dataclass(frozen=True)
@@ -371,11 +384,13 @@ def _draw_reading(
     # Why: biçim ve kreatinin birimi birlikte çekilir: birimsiz formatta birim yoktur ve değer mg/dL ölçeğindedir
     kind = rng.random()
     if kind < config.umol_share:
-        unit, style = "µmol/L", rng.choice((NoteStyle.PLAIN, NoteStyle.TABLE))
+        unit = "µmol/L"
+        style = rng.choice(allowed_styles((NoteStyle.PLAIN, NoteStyle.TABLE), config))
     elif kind < config.umol_share + config.unitless_share:
-        unit, style = None, NoteStyle.UNITLESS
+        unit, (style,) = None, allowed_styles((NoteStyle.UNITLESS,), config)
     else:
-        unit, style = "mg/dL", rng.choice((NoteStyle.PLAIN, NoteStyle.TABLE))
+        unit = "mg/dL"
+        style = rng.choice(allowed_styles((NoteStyle.PLAIN, NoteStyle.TABLE), config))
 
     age = rng.randint(18, 90) if rng.random() < 0.9 else None
     sex = rng.choice(("K", "E")) if rng.random() < 0.92 else None

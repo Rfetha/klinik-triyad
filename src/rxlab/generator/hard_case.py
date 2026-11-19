@@ -361,15 +361,19 @@ def _matched_diagnosis(
     return {}
 
 
-def _style(reading: Reading, rng: random.Random):
+def _style(reading: Reading, rng: random.Random, config: ng.GeneratorConfig):
     """Birimsiz biçim yalnız hiçbir değerin birimi yoksa (P13); kreatinini birimsiz vaka bunu seçer."""
     unitless = reading.creatinine_unit is None and all(
         l.unit is None for l in reading.lab
     )
     if unitless and reading.creatinine is not None:
-        return ng.NoteStyle.UNITLESS
+        return ng.allowed_styles((ng.NoteStyle.UNITLESS,), config)[0]
     choices = [ng.NoteStyle.PLAIN, ng.NoteStyle.TABLE]
-    return rng.choice([*choices, ng.NoteStyle.UNITLESS] if unitless else choices)
+    return rng.choice(
+        ng.allowed_styles(
+            [*choices, ng.NoteStyle.UNITLESS] if unitless else choices, config
+        )
+    )
 
 
 def generate_hard_case(
@@ -391,5 +395,5 @@ def generate_hard_case(
         }
     reading = Reading.model_validate(base.model_copy(update=updates).model_dump())
     return ng.make_case(
-        ng.render_note(reading, _style(reading, rng), rng), reading, kind
+        ng.render_note(reading, _style(reading, rng, config), rng), reading, kind
     )
