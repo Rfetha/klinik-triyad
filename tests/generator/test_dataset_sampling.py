@@ -4,6 +4,7 @@ import pytest
 
 from rxlab.contracts.enums import CheckType, DecisionLabel
 from rxlab.generator import dataset as ds
+from rxlab.generator.feasibility import problem_kinds
 from rxlab.generator.labeler import label_case
 from rxlab.generator.note_generator import GeneratorConfig, generate_case
 
@@ -109,3 +110,76 @@ def test_sample_quota_no_acceptance_for_too_long_raises(rule_base, monkeypatch):
     )
     with pytest.raises(ValueError, match="art arda kabulsüz"):
         ds.sample_quota(range(1000), [only_ask], {L.APPROVE: 1}, {}, rule_base)
+
+
+@pytest.fixture(scope="module")
+def pool(rule_base):
+    """Fikstür tabanda ilk 150 tohumun (vaka, etiketli vaka) çiftleri."""
+    cases = [generate_case(s, GeneratorConfig(), rule_base) for s in range(150)]
+    return [(c, label_case(c, rule_base)) for c in cases]
+
+
+def _from_pool(name, pool, pred, target, fills=None):
+    """Havuzdan `pred`i sağlayan vakaları tohuma göre döndüren sentetik alt küme."""
+    chosen = [c for c, lc in pool if pred(lc)]
+    return ds.Subset(
+        name,
+        target,
+        lambda seed, _o: [ds.Member(name, chosen[seed % len(chosen)], None)],
+        fills,
+    )
+
+
+def test_sample_quota_targeted_subset_stuck_on_full_label_does_not_hang(
+    rule_base, pool, monkeypatch
+):
+    # K176 kilitlenmesi: kota APPROVE'da açık, zor alt küme yalnız ASK üretir (hedef odadan büyük)
+    monkeypatch.setattr(ds, "MAX_BARREN_SEEDS", 30)
+    only_ask = _from_pool("ask", pool, lambda lc: lc.decision.label is L.ASK, 5)
+    approve = _from_pool("all", pool, lambda lc: True, None)
+    with pytest.raises(ValueError, match="art arda kabulsüz"):
+        ds.sample_quota(
+            range(150), [only_ask, approve], {L.ASK: 2, L.APPROVE: 2}, {}, rule_base
+        )
+
+
+def test_sample_quota_phases_run_targets_before_remainder(rule_base, pool):
+    only_ask = _from_pool("ask", pool, lambda lc: lc.decision.label is L.ASK, 2)
+    rest = _from_pool("rest", pool, lambda lc: True, None)
+    quota = {L.ASK: 3, L.APPROVE: 2, L.DEFER: 2}
+    out, _ = ds.sample_quota(range(150), [rest, only_ask], quota, {}, rule_base)
+    assert [s.subset for s in out[:2]] == ["ask", "ask"]
+    assert sum(s.subset == "ask" for s in out) == 2 and len(out) == 7
+    assert Counter(s.labeled.decision.label for s in out) == Counter(quota)
+
+
+def test_sample_quota_minimum_phase_runs_first_and_fills_subset_has_priority(
+    rule_base, pool
+):
+    allergy = _from_pool(
+        "allergy",
+        pool,
+        lambda lc: CheckType.ALLERGY in problem_kinds(lc),
+        0,
+        CheckType.ALLERGY,
+    )
+    only_ask = _from_pool("ask", pool, lambda lc: lc.decision.label is L.ASK, 2)
+    rest = _from_pool("rest", pool, lambda lc: True, None)
+    out, _ = ds.sample_quota(
+        range(150),
+        [rest, only_ask, allergy],
+        _QUOTA,
+        {CheckType.ALLERGY: 2},
+        rule_base,
+    )
+    assert out[0].subset == "allergy" and CheckType.ALLERGY in out[0].kinds
+
+
+def test_sample_quota_progress_line_is_reported_every_interval(
+    rule_base, pool, monkeypatch
+):
+    monkeypatch.setattr(ds, "PROGRESS_EVERY", 5)
+    lines = []
+    rest = _from_pool("rest", pool, lambda lc: True, None)
+    ds.sample_quota(range(150), [rest], _QUOTA, {}, rule_base, lines.append)
+    assert lines and lines[0].startswith("taranan 5,")

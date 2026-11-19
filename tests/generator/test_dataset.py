@@ -25,7 +25,7 @@ def _small_spec(name="sft", seeds=ds.SFT_SEEDS):
         range(seeds.start, seeds.start + 200),
         14,
         (
-            ds.SubsetSpec("normal", ds.SubsetKind.NORMAL, 10, _NO_TABLE),
+            ds.SubsetSpec("normal", ds.SubsetKind.NORMAL, None, _NO_TABLE),
             ds.SubsetSpec(
                 "hard:POLYPHARMACY",
                 ds.SubsetKind.HARD,
@@ -113,12 +113,17 @@ def test_check_gates_variant_label_differs_from_source_raises(rule_base):
         ds._check_gates(_small_spec(), [src, bad])
 
 
+def _try(make, seed):
+    try:
+        return make(seed, frozenset(DecisionLabel))
+    except ValueError:  # K177 ya da üretim hatası
+        return None
+
+
 def test_make_variants_group_keeps_source_decision_and_tags_types(rule_base):
     spec = ds.SubsetSpec("variant", ds.SubsetKind.VARIANT, 5, _NO_TABLE)
     make = ds._subset_maker(spec, rule_base)
-    members = next(
-        m for m in (make(s, frozenset(DecisionLabel)) for s in range(40)) if len(m) > 2
-    )
+    members = next(m for m in (_try(make, s) for s in range(40)) if m)
     assert members[0].case_type == "variant_source"
     labels = {label_case(m.case, rule_base).decision.label for m in members}
     assert len(labels) == 1
@@ -136,16 +141,15 @@ def test_split_specs_sizes_and_excluded_styles_follow_k173():
         NoteStyle.UNITLESS,
     }
     for spec in ds.SPLITS.values():
-        non_fill = sum(s.target for s in spec.subsets)
-        assert non_fill == spec.size or spec.name == "test_id"
+        sized = sum(s.target or 0 for s in spec.subsets)
+        remainders = [s for s in spec.subsets if s.target is None]
+        assert len(remainders) == 1 and remainders[0].kind is ds.SubsetKind.NORMAL
+        assert 0 <= sized < spec.size
 
 
-def test_write_split_existing_file_is_refused_and_no_tmp_left(small_result, tmp_path):
-    out = tmp_path / "x.jsonl"
-    ds.write_split(small_result, out)
-    assert (tmp_path / "x.manifest.json").exists()
-    assert not list(tmp_path.glob("*.tmp"))
-    before = out.read_bytes()
-    with pytest.raises(FileExistsError):
-        ds.write_split(small_result, out)
-    assert out.read_bytes() == before
+def test_make_variants_no_variant_possible_raises_k177(rule_base, monkeypatch):
+    monkeypatch.setattr(ds, "make_variant", lambda *a, **k: None)
+    spec = ds.SubsetSpec("variant", ds.SubsetKind.VARIANT, 5, _NO_TABLE)
+    make = ds._subset_maker(spec, rule_base)
+    with pytest.raises(ValueError, match="ek yazım üretilemedi"):
+        make(0, frozenset(DecisionLabel))

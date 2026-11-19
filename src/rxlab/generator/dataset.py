@@ -61,6 +61,7 @@ LABEL_ORDER = (
 
 # Why: mühendislik sabiti, tezde belirtilmemiş; art arda bu kadar kabulsüz tohum = örnekleme ilerlemiyor
 MAX_BARREN_SEEDS = 20_000
+PROGRESS_EVERY = 1_000
 
 REJECT_LABEL_FULL = "etiket kotası dolu"
 REJECT_DUPLICATE_NOTE = "tekrar eden not metni"
@@ -83,10 +84,11 @@ class Subset:
     """Alt küme: `make(seed, open_labels)` aday grubunu (bir ya da daha çok Member) üretir;
     `open_labels` odası kalan etiketlerdir (üretici boşuna iş yapmasın diye).
 
-    `fills` verilirse o bulgu türünün asgarisi karşılanmayana dek bu alt küme öncelikle çekilir."""
+    `fills` verilirse o bulgu türünün asgarisi karşılanmayana dek bu alt küme öncelikle çekilir.
+    `target` None = "kalan": alt küme kalan etiket kotasını doldurur (K176 evre 3)."""
 
     name: str
-    target: int
+    target: int | None
     make: Callable[[int, frozenset[DecisionLabel]], list[Member]]
     fills: CheckType | None = None
 
@@ -114,18 +116,31 @@ def label_quotas(size: int) -> dict[DecisionLabel, int]:
     return {label: base + (i < extra) for i, label in enumerate(LABEL_ORDER)}
 
 
+PHASE_MINIMUM, PHASE_TARGETS, PHASE_REMAINDER = "asgari", "hedefler", "kalan"
+
+
 def _pick_subset(
     seed: int,
     subsets: Sequence[Subset],
     taken: Counter,
     unmet: set[CheckType],
-) -> Subset:
-    for s in subsets:
-        if s.fills in unmet:
-            return s
-    deficits = [max(s.target - taken[s.name], 0) for s in subsets]
-    weights = deficits if any(deficits) else [max(s.target, 1) for s in subsets]
-    return random.Random(f"subset:{seed}").choices(subsets, weights)[0]
+) -> tuple[Subset, str]:
+    """K176 evreleri: (1) karşılanmamış asgariyi dolduran alt küme, yoksa kalan alt küme;
+    (2) hedefi dolmamış alt kümeler (açığa orantılı, tohumdan deterministik); (3) kalan alt küme."""
+    remainder = next((s for s in subsets if s.target is None), None)
+    if unmet:
+        fills = next((s for s in subsets if s.fills in unmet), None)
+        if fills or remainder:
+            return fills or remainder, PHASE_MINIMUM
+    sized = [s for s in subsets if s.target is not None]
+    deficits = [max(s.target - taken[s.name], 0) for s in sized]
+    if any(deficits):
+        pick = random.Random(f"subset:{seed}").choices(sized, deficits)[0]
+        return pick, PHASE_TARGETS
+    if remainder:
+        return remainder, PHASE_REMAINDER
+    weights = [max(s.target, 1) for s in sized]
+    return random.Random(f"subset:{seed}").choices(sized, weights)[0], PHASE_TARGETS
 
 
 def sample_quota(
@@ -134,8 +149,9 @@ def sample_quota(
     label_quota: dict[DecisionLabel, int],
     minimums: dict[CheckType, int],
     rule_base: RuleBase,
+    progress: Callable[[str], None] | None = None,
 ) -> tuple[list[Sampled], SamplingStats]:
-    """Aynı girdi → aynı çıktı. Alt küme seçimi tohumdan deterministiktir (açığa orantılı).
+    """Aynı girdi → aynı çıktı. Alt küme seçimi evreli ve tohumdan deterministiktir (`_pick_subset`).
 
     Aday grubu bütün olarak kabul ya da red. Üretim ValueError'ı tohumu atlatır ve nedenine göre
     sayılır; etiketleme hatası yükselir. Aralık kota ya da asgariyi doldurmadan biterse ValueError."""
@@ -157,7 +173,9 @@ def sample_quota(
         barren += 1
         stats.scanned += 1
         open_labels = frozenset(k for k, v in room.items() if v > 0)
-        subset = _pick_subset(seed, subsets, taken, unmet)
+        subset, phase = _pick_subset(seed, subsets, taken, unmet)
+        if progress and stats.scanned % PROGRESS_EVERY == 0:
+            progress(f"taranan {stats.scanned}, kabul {stats.accepted}, evre {phase}")
         try:
             members = subset.make(seed, open_labels)
         except ValueError as error:
@@ -246,7 +264,7 @@ class SubsetKind(StrEnum):
 class SubsetSpec:
     name: str
     kind: SubsetKind
-    target: int
+    target: int | None  # None = kalan (K176)
     config: GeneratorConfig
     hard_kind: HardCaseType | None = None
     fills: CheckType | None = None
@@ -292,9 +310,9 @@ def _hard_subsets(
 
 
 def _train_like(name: str, seeds: range, size: int) -> SplitSpec:
-    normal, hard, variant = (round(size * x) for x in (0.6, 0.2, 0.2))
+    hard = variant = round(size * 0.2)  # K174; kalan (~%60) normal
     subsets = (
-        SubsetSpec("normal", SubsetKind.NORMAL, normal, _NO_TABLE),
+        SubsetSpec("normal", SubsetKind.NORMAL, None, _NO_TABLE),
         *_hard_subsets(hard, _NO_TABLE, fills_lab=False),
         SubsetSpec("variant", SubsetKind.VARIANT, variant, _NO_TABLE),
     )
@@ -310,15 +328,15 @@ def _test_id() -> SplitSpec:
         HardCaseType.LAB_NEAR_THRESHOLD,
         CheckType.LAB,
     )
-    normal = SubsetSpec("normal", SubsetKind.NORMAL, 2500, _NO_TABLE)
+    normal = SubsetSpec("normal", SubsetKind.NORMAL, None, _NO_TABLE)
     return SplitSpec("test_id", TEST_ID_SEEDS, 2500, (normal, lab), _TEST_MINIMUMS)
 
 
 def _test_ood() -> SplitSpec:
     default = GeneratorConfig()
-    table, hard, variant = _spread(2500, 3)
+    _, hard, variant = _spread(2500, 3)  # K175; üçüncüsü TABLE normal = kalan
     subsets = (
-        SubsetSpec("table", SubsetKind.NORMAL, table, _ONLY_TABLE),
+        SubsetSpec("table", SubsetKind.NORMAL, None, _ONLY_TABLE),
         *_hard_subsets(hard, default, fills_lab=True),
         SubsetSpec("variant", SubsetKind.VARIANT, variant, default),
     )
@@ -365,6 +383,10 @@ def _make_variants(
                 seen.add(v.note_text)
                 members.append(Member(f"variant:{kind}", v, seed, lv))
                 break
+    if len(members) == 1:
+        raise ValueError(
+            "ek yazım üretilemedi"
+        )  # K177: varyantsız kaynak ek yazım sayılmaz
     return members
 
 
@@ -441,14 +463,18 @@ def _check_gates(spec: SplitSpec, sampled: list[Sampled]) -> None:
             )
 
 
-def build_split(spec: SplitSpec, rule_base: RuleBase) -> SplitResult:
+def build_split(
+    spec: SplitSpec,
+    rule_base: RuleBase,
+    progress: Callable[[str], None] | None = None,
+) -> SplitResult:
     """Aynı (spec, taban) → aynı kayıtlar (süre hariç). Hata: kota/asgari doldurulamadı, kapı ihlali."""
     subsets = [
         Subset(s.name, s.target, _subset_maker(s, rule_base), s.fills)
         for s in spec.subsets
     ]
     sampled, stats = sample_quota(
-        spec.seeds, subsets, label_quotas(spec.size), spec.minimums, rule_base
+        spec.seeds, subsets, label_quotas(spec.size), spec.minimums, rule_base, progress
     )
     _check_gates(spec, sampled)
     return SplitResult([_record(spec, s) for s in sampled], stats, spec)
@@ -482,7 +508,7 @@ def _spec_json(spec: SplitSpec) -> dict:
             {
                 "name": s.name,
                 "kind": str(s.kind),
-                "target": s.target,
+                "target": "kalan" if s.target is None else s.target,
                 "fills": str(s.fills) if s.fills else None,
                 "config": {
                     **{
@@ -571,7 +597,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     refuse_existing(args.out)  # uzun üretimden önce
-    result = build_split(SPLITS[args.split], load_real_rule_base())
+    result = build_split(SPLITS[args.split], load_real_rule_base(), print)
     manifest = write_split(result, args.out)
     print(f"{len(result.records)} satır -> {args.out}; manifest {manifest}")
 
