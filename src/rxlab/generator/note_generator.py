@@ -152,9 +152,47 @@ def kub_drug_name(
     return None
 
 
+# Why: K170-6 ad çözümlemesi belirsiz; reports/kimlik-belirsiz-k162.md
+_AMBIGUOUS_NAME_INGREDIENTS = frozenset(
+    {
+        "atropin", "benzidamin", "budesonid", "fentanil", "flurbiprofen",
+        "lidokain", "metotreksat", "metronidazol", "ornidazol", "salbutamol",
+    }
+)  # fmt: skip
+
+
+def _has_solo_product(
+    ingredient: str, rule_base: RuleBase, resolver: IdentityResolver
+) -> bool:
+    """Etkenin en az bir ürün adı resolver'da tam `(ingredient,)`'a çözülür mü (`kub_drug_name` ön koşulu).
+
+    normalize_name büyük/küçük harfi eşitler; `_display_name` seçimi sonucu değiştirmez."""
+    return any(
+        resolver.resolve(
+            DrugReading(name=p.name_normalized, dose_mg=None, times_per_day=None)
+        ).ingredients
+        == (ingredient,)
+        for p in rule_base.drug_identity_raw.products
+        if len(p.name_normalized) >= 3
+        and any(ingredient in normalize_name(i) for i in _ingredients(rule_base, p))
+    )
+
+
 def generator_ingredients(rule_base: RuleBase, resolver: IdentityResolver) -> list[str]:
-    """Üretici etken havuzu (sıralı, çağıran için yeni liste); etken seçen her yer buradan çeker."""
-    return sorted(rule_base.kub_ingredients())
+    """Üretici etken havuzu (sıralı, çağıran için yeni liste); etken seçen her yer buradan çeker.
+
+    K170-6 etkenleri ve hiçbir ürünü tek etkene çözülmeyenler dışlanır. Tohumdan bağımsızdır;
+    hesap pahalı (gerçek tabanda ~4 sn) olduğundan sonuç `rule_base` örneğine bağlanır
+    (global durum yok; `resolver`, `rule_base`'ten kurulmuş olmalı)."""
+    pool = rule_base.__dict__.get("_generator_pool")
+    if pool is None:
+        pool = tuple(
+            i
+            for i in sorted(rule_base.kub_ingredients() - _AMBIGUOUS_NAME_INGREDIENTS)
+            if _has_solo_product(i, rule_base, resolver)
+        )
+        object.__setattr__(rule_base, "_generator_pool", pool)
+    return list(pool)
 
 
 def _draw_drugs(
@@ -168,6 +206,7 @@ def _draw_drugs(
     count = rng.choices(range(1, config.max_drugs + 1), weights=weights)[0]
     ingredients = generator_ingredients(rule_base, resolver)
     all_products = rule_base.drug_identity_raw.products
+    excluded = _AMBIGUOUS_NAME_INGREDIENTS & rule_base.kub_ingredients()
     drugs: list[tuple[DrugReading, str | None]] = []
     used: set[str] = set()
     while len(drugs) < count:
@@ -184,6 +223,8 @@ def _draw_drugs(
         times = rng.choices((1, 2, 3, 4, None), weights=[4, 5, 3, 1, 1])[0]
         drug = DrugReading(name=name, dose_mg=strength, times_per_day=times)
         resolution = resolver.resolve(drug)
+        if excluded & set(resolution.ingredients):
+            continue
         keys = set(resolution.ingredients) or {normalize_name(name)}
         if keys & used:
             continue
