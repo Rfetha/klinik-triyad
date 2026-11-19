@@ -39,13 +39,31 @@ def _report(tmp_path):
         {
             "name": "normal",
             "kind": "NORMAL",
-            "target": 4,
+            "target": "kalan",
             "fills": None,
             "config": {"excluded_styles": []},
-        }
+        },
+        {
+            "name": "hard:X",
+            "kind": "HARD",
+            "target": 1,
+            "fills": None,
+            "config": {"excluded_styles": []},
+        },
     ]
+    sampling = {
+        "subsets": {
+            "normal": {"target": "kalan", "taken": 3, "trimmed_at": None},
+            "hard:X": {"target": 5, "taken": 1, "trimmed_at": 1},
+        }
+    }
     manifests = {
-        n: {"git_commit": "abc", "dataset_version": "v", "spec": {"subsets": sub}}
+        n: {
+            "git_commit": "abc",
+            "dataset_version": "v",
+            "spec": {"subsets": sub},
+            "sampling": sampling,
+        }
         for n in ("test_id", "test_ood")
     }
     return render_report(
@@ -120,4 +138,6 @@ def test_render_report_leg_counts_and_subset_actuals(tmp_path):
     text = _report(tmp_path)
     assert "| T2 | 2 | 0 | 2 |" in text
     assert "| T3 | 0 | 1 | 1 |" in text
-    assert "| test_id | normal | NORMAL | 4 | 3 | [] | None |" in text
+    assert "| test_id | normal | NORMAL | kalan | 3 | - | [] | None |" in text
+    assert "| test_id | hard:X | HARD | 5 | 1 | kısıldı (1) | [] | None |" in text
+    assert "art arda 200" in text

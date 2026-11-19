@@ -101,12 +101,6 @@ def covered_ingredients(
     return found, solo
 
 
-def _subset_actual(name: str, case_type: str) -> bool:
-    if name == "variant":
-        return case_type.startswith("variant")
-    return case_type == ("normal" if name == "table" else name)
-
-
 def render_report(
     splits: dict[str, list[dict]],
     rule_base: RuleBase | None,
@@ -234,17 +228,18 @@ def render_report(
 
     sub_rows = []
     for name, m in manifests.items():
+        taken = m["sampling"]["subsets"]
         for sub in m["spec"]["subsets"]:
-            actual = sum(
-                _subset_actual(sub["name"], r["case_type"]) for r in splits[name]
-            )
+            got = taken[sub["name"]]
+            trimmed = got["trimmed_at"]
             sub_rows.append(
                 [
                     name,
                     sub["name"],
                     sub["kind"],
-                    sub["target"],
-                    actual,
+                    got["target"],
+                    got["taken"],
+                    "-" if trimmed is None else f"kısıldı ({trimmed})",
                     sub["config"]["excluded_styles"],
                     sub["fills"],
                 ]
@@ -254,8 +249,8 @@ def render_report(
     cfg_rows = [[k, v] for k, v in sorted(cfg.items())]
     parts.append(
         "## 7. Üretici ayarları\n\nSabit, tezde belirtilmemiş (K170-2). Varsayılan `GeneratorConfig`;"
-        " alt küme ayarları manifestteki `spec.subsets`'ten (gerçekleşen = case_type sayısı;"
-        " `table` alt kümesi `normal` vakalarını sayar).\n\n"
+        " alt küme ayarı ve sayıları manifestteki `spec.subsets` ve `sampling.subsets`'ten;"
+        " hedef `kalan` = kotadan sonra kalan yer.\n\n"
         + _table(["Alan", "Değer"], cfg_rows)
         + "\n\n"
         + _table(
@@ -265,11 +260,16 @@ def render_report(
                 "Tür",
                 "Hedef",
                 "Gerçekleşen",
+                "Kısılma",
                 "excluded_styles",
                 "fills",
             ],
             sub_rows,
         )
+        + "\n\nK178: bir alt küme art arda 200 adayı etiket kotası doluluğundan reddedilirse hedefi o"
+        " anki sayısına kısılır (`kısıldı (n)` = kısılma anındaki sayı); sapma burada raporlanır."
+        " Bulgu asgarisi önceliği hedefi aşabilir (`LAB_NEAR_THRESHOLD`, K172; ör. hedef 92 iken 100 alınabilir)"
+        "; gerçekleşen > hedef hata değildir."
     )
     if "test_id" in splits:
         n = Counter(r["case_type"] for r in splits["test_id"])
