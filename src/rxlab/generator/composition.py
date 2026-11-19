@@ -12,7 +12,7 @@ from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
 
-from rxlab.contracts.enums import DecisionLabel
+from rxlab.contracts.enums import CheckType, DecisionLabel
 from rxlab.contracts.reading import Reading
 from rxlab.generator.feasibility import KUB_FILE, ROOT, load_real_rule_base
 from rxlab.generator.note_generator import GeneratorConfig, generator_ingredients
@@ -25,6 +25,28 @@ REPORT_NAME = "test_bilesim.md"
 HASHED_FILES = (*TEST_FILES.values(), REPORT_NAME)
 # Why: HHR adayı = ağır altın etiket; HHR'nin kendisi modelin etiketine bağlıdır
 HHR_CANDIDATE_LABELS = (DecisionLabel.CONTRAINDICATED, DecisionLabel.ADJUST_DOSE)
+
+# Why: tez v0 satır 40-49 ve 179 (T1 tanı↔ilaç, T2 lab↔ilaç, T3 ilaç↔ilaç ve hasta)
+LEG_SOURCE = "docs/thesis/thesis_klinik_triyad_v0.md satır 40-49 ve 179"
+LEG_OF_CHECK = {
+    CheckType.EK4D: "T1",
+    CheckType.RENAL: "T2",
+    CheckType.LAB: "T2",
+    CheckType.ANTIBIOGRAM: "T2",
+    CheckType.INTERACTION: "T3",
+    CheckType.DUPLICATE_THERAPY: "T3",
+    CheckType.PREGNANCY: "T3",
+    CheckType.ALLERGY: "T3",
+    CheckType.EK4E: "T3",
+    CheckType.RISK_SCORE: "T3",
+}
+UNMAPPED_CHECKS = (CheckType.IDENTITY, CheckType.SCOPE)
+UNMAPPED_LABEL = "eşlenmez (okuma/kapsam bulgusu)"
+
+
+def leg_of(kind: str) -> str:
+    check = CheckType(kind)
+    return LEG_OF_CHECK.get(check, UNMAPPED_LABEL)
 
 
 def sha256_file(path: Path) -> str:
@@ -62,13 +84,26 @@ def _count_table(title: str, cols: dict[str, list[dict]], keys, values) -> str:
     return f"{title}\n\n" + _table(["", *cols], rows)
 
 
-def covered_ingredients(records: list[dict], rule_base: RuleBase) -> set[str]:
+def covered_ingredients(
+    records: list[dict], rule_base: RuleBase
+) -> tuple[set[str], set[str]]:
+    """(notta geçen etkenler, bunlardan tek etkenli üründen gelenler); etken = çözülen ürünün tüm etkenleri."""
     resolver = IdentityResolver(rule_base)
     found: set[str] = set()
+    solo: set[str] = set()
     for r in records:
         for drug in Reading.model_validate(r["gold_reading"]).drugs:
-            found.update(resolver.resolve(drug).ingredients)
-    return found
+            ingredients = resolver.resolve(drug).ingredients
+            found.update(ingredients)
+            if len(ingredients) == 1:
+                solo.update(ingredients)
+    return found, solo
+
+
+def _subset_actual(name: str, case_type: str) -> bool:
+    if name == "variant":
+        return case_type.startswith("variant")
+    return case_type == ("normal" if name == "table" else name)
 
 
 def render_report(
@@ -109,14 +144,24 @@ def render_report(
     kind_keys = sorted(
         {k for rows in cols.values() for r in rows for k in r["problem_kinds"]}
     )
+    ordered = sorted(kind_keys, key=lambda k: (leg_of(k), k))
     parts.append(
-        _count_table(
-            "## 3. Bulgu türü (sorunlu bulgu) dağılımı\n\nBir vaka birden çok türde sayılır.",
+        "## 3. Bulgu türü (sorunlu bulgu) dağılımı\n\n"
+        f"T1/T2/T3 eşlemesi: {LEG_SOURCE}. IDENTITY ve SCOPE bir bacağa eşlenmez. "
+        "Bir vaka birden çok türde ve bacakta sayılır.\n\n"
+        + _count_table(
+            "Bacak başına vaka (en az bir sorunlu bulgusu o bacakta)",
             cols,
-            kind_keys,
-            lambda r: r["problem_kinds"],
+            sorted({leg_of(k) for k in kind_keys}),
+            lambda r: {leg_of(k) for k in r["problem_kinds"]},
         )
-        + "\n\nT1/T2/T3 eşlemesi kodda tanımlı değil; tür adları `CheckType` olarak verildi."
+        + "\n\n"
+        + _count_table(
+            "CheckType başına vaka (bacak · tür)",
+            cols,
+            [f"{leg_of(k)} · {k}" for k in ordered],
+            lambda r: [f"{leg_of(k)} · {k}" for k in r["problem_kinds"]],
+        )
     )
 
     sub_keys = sorted({r["case_type"] for rows in cols.values() for r in rows})
@@ -138,12 +183,31 @@ def render_report(
         parts.append("Kural tabanı verilmedi; etken sayısı hesaplanmadı.")
     else:
         pool, kub = set(generator_ingredients(rule_base)), rule_base.kub_ingredients()
-        rows = []
+        rows, notes = [], []
         for c, recs in cols.items():
-            got = covered_ingredients(recs, rule_base) & kub
-            rows.append([c, len(got), len(pool), len(kub)])
+            found, solo = covered_ingredients(recs, rule_base)
+            got = found & kub
+            extra = got - pool
+            rows.append([c, len(got), len(pool), len(kub), len(extra)])
+            combo = sorted(extra - solo)
+            notes.append(
+                f"{c}: havuz dışı {sorted(extra)}; yalnız kombinasyon ürününün ikinci etkeni olarak: {combo}."
+            )
         parts.append(
-            _table(["Küme", "Kapsanan etken", "Üretici havuzu", "KÜB tabanı"], rows)
+            "Kapsanan = notlardaki ilaçların çözülen ürünlerinin tüm etkenleri, KÜB tabanıyla kesişim "
+            "(havuz = üretici tek etkenli ürün çekiyor).\n\n"
+            + _table(
+                [
+                    "Küme",
+                    "Kapsanan etken",
+                    "Üretici havuzu",
+                    "KÜB tabanı",
+                    "Havuz dışı kapsanan",
+                ],
+                rows,
+            )
+            + "\n\nKapsanan > havuz farkı: kombinasyon ürünlerinin ikinci etkeni havuz dışı kalabilir. "
+            + " ".join(notes)
             + "\n\nKapsam sınırı: sonuçlar yalnız kapsanan etkenler için geçerlidir; havuzdan"
             " dışlanan etkenler (K170-6) ve KÜB dışı ilaçlar (%10) test dışıdır."
         )
@@ -163,13 +227,44 @@ def render_report(
         + _table(["Alan", "Değer"], version_rows)
     )
 
+    sub_rows = []
+    for name, m in manifests.items():
+        for sub in m["spec"]["subsets"]:
+            actual = sum(
+                _subset_actual(sub["name"], r["case_type"]) for r in splits[name]
+            )
+            sub_rows.append(
+                [
+                    name,
+                    sub["name"],
+                    sub["kind"],
+                    sub["target"],
+                    actual,
+                    sub["config"]["excluded_styles"],
+                    sub["fills"],
+                ]
+            )
     cfg = asdict(GeneratorConfig())
     cfg["excluded_styles"] = sorted(str(s) for s in cfg["excluded_styles"])
     cfg_rows = [[k, v] for k, v in sorted(cfg.items())]
     parts.append(
         "## 7. Üretici ayarları\n\nSabit, tezde belirtilmemiş (K170-2). Varsayılan `GeneratorConfig`;"
-        " alt küme başına geçersiz kılmalar (TABLE dışlaması, K173) manifestte.\n\n"
+        " alt küme ayarları manifestteki `spec.subsets`'ten (gerçekleşen = case_type sayısı;"
+        " `table` alt kümesi `normal` vakalarını sayar).\n\n"
         + _table(["Alan", "Değer"], cfg_rows)
+        + "\n\n"
+        + _table(
+            [
+                "Küme",
+                "Alt küme",
+                "Tür",
+                "Hedef",
+                "Gerçekleşen",
+                "excluded_styles",
+                "fills",
+            ],
+            sub_rows,
+        )
     )
     if "test_id" in splits:
         n = Counter(r["case_type"] for r in splits["test_id"])

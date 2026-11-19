@@ -1,6 +1,13 @@
 import json
 
-from rxlab.generator.composition import build_hashes, render_report, sha256_file
+from rxlab.contracts.enums import CheckType
+from rxlab.generator.composition import (
+    LEG_OF_CHECK,
+    UNMAPPED_CHECKS,
+    build_hashes,
+    render_report,
+    sha256_file,
+)
 
 
 def _rec(label, kinds, case_type="normal", style="PLAIN"):
@@ -26,8 +33,17 @@ def _report(tmp_path):
         _rec("APPROVE", []),
     ]
     ood_rows = [_rec("WARN", ["ALLERGY"], "variant:FORMAT", "TABLE")]
+    sub = [
+        {
+            "name": "normal",
+            "kind": "NORMAL",
+            "target": 4,
+            "fills": None,
+            "config": {"excluded_styles": []},
+        }
+    ]
     manifests = {
-        n: {"git_commit": "abc", "dataset_version": "v"}
+        n: {"git_commit": "abc", "dataset_version": "v", "spec": {"subsets": sub}}
         for n in ("test_id", "test_ood")
     }
     return render_report(
@@ -41,7 +57,7 @@ def test_render_report_label_hhr_and_kind_counts_are_correct(tmp_path):
     assert "| CONTRAINDICATED | 1 | 0 | 1 |" in text
     assert "| test_id | 4 | 2 | 50.0% |" in text
     assert "| test_id+test_ood | 5 | 2 | 40.0% |" in text
-    assert "| LAB | 2 | 0 | 2 |" in text
+    assert "| T2 · LAB | 2 | 0 | 2 |" in text
     assert "| variant:FORMAT | 0 | 1 | 1 |" in text
     assert "| TABLE | 0 | 1 | 1 |" in text
     assert "normal 3, hard:LAB_NEAR_THRESHOLD 1" in text
@@ -76,3 +92,15 @@ def test_build_hashes_mismatched_generator_commits_raises(tmp_path):
         "test_ood_2500.jsonl",
         "test_bilesim.md",
     }
+
+
+def test_every_check_type_is_mapped_to_a_leg_or_listed_unmapped():
+    assert set(CheckType) == set(LEG_OF_CHECK) | set(UNMAPPED_CHECKS)
+    assert not set(LEG_OF_CHECK) & set(UNMAPPED_CHECKS)
+
+
+def test_render_report_leg_counts_and_subset_actuals(tmp_path):
+    text = _report(tmp_path)
+    assert "| T2 | 2 | 0 | 2 |" in text
+    assert "| T3 | 0 | 1 | 1 |" in text
+    assert "| test_id | normal | NORMAL | 4 | 3 | [] | None |" in text
