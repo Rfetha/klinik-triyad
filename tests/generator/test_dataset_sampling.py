@@ -130,7 +130,7 @@ def _from_pool(name, pool, pred, target, fills=None):
     )
 
 
-def test_sample_quota_targeted_subset_stuck_on_full_label_does_not_hang(
+def test_sample_quota_targeted_subset_stuck_on_full_label_fails_fast_with_value_error(
     rule_base, pool, monkeypatch
 ):
     # K176 kilitlenmesi: kota APPROVE'da açık, zor alt küme yalnız ASK üretir (hedef odadan büyük)
@@ -183,3 +183,26 @@ def test_sample_quota_progress_line_is_reported_every_interval(
     rest = _from_pool("rest", pool, lambda lc: True, None)
     ds.sample_quota(range(150), [rest], _QUOTA, {}, rule_base, lines.append)
     assert lines and lines[0].startswith("taranan 5,")
+
+
+def test_sample_quota_no_variant_error_is_counted_as_production_reject(
+    rule_base, pool, monkeypatch
+):
+    # K177: varyantsız kaynak make'te "ek yazım üretilemedi" ValueError'ı; ayrı red nedeni
+    monkeypatch.setattr(ds, "MAX_BARREN_SEEDS", 25)
+    rest = _from_pool("rest", pool, lambda lc: True, None)
+
+    def fails(seed, _open):
+        raise ValueError("ek yazım üretilemedi")
+
+    variant = ds.Subset("variant", 5, fails)
+    with pytest.raises(ValueError, match="üretim: ek yazım üretilemedi"):
+        ds.sample_quota(range(150), [variant, rest], _QUOTA, {}, rule_base)
+
+
+def test_sample_quota_remainder_phase_terminates_when_targets_are_met(rule_base, pool):
+    only_ask = _from_pool("ask", pool, lambda lc: lc.decision.label is L.ASK, 1)
+    rest = _from_pool("rest", pool, lambda lc: True, None)
+    out, stats = ds.sample_quota(range(150), [only_ask, rest], _QUOTA, {}, rule_base)
+    assert len(out) == sum(_QUOTA.values()) and stats.accepted == len(out)
+    assert out[-1].subset == "rest"
