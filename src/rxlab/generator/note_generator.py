@@ -152,6 +152,11 @@ def kub_drug_name(
     return None
 
 
+def generator_ingredients(rule_base: RuleBase, resolver: IdentityResolver) -> list[str]:
+    """Üretici etken havuzu (sıralı, çağıran için yeni liste); etken seçen her yer buradan çeker."""
+    return sorted(rule_base.kub_ingredients())
+
+
 def _draw_drugs(
     rng: random.Random,
     config: GeneratorConfig,
@@ -161,7 +166,7 @@ def _draw_drugs(
     """(ilaç, çözülen ATC); aynı etken iki kez yazılmaz (istemsiz mükerrer bulgu olmasın)."""
     weights = ([7, 7, 4, 2] + [1] * max(0, config.max_drugs - 4))[: config.max_drugs]
     count = rng.choices(range(1, config.max_drugs + 1), weights=weights)[0]
-    ingredients = sorted(rule_base.kub_ingredients())
+    ingredients = generator_ingredients(rule_base, resolver)
     all_products = rule_base.drug_identity_raw.products
     drugs: list[tuple[DrugReading, str | None]] = []
     used: set[str] = set()
