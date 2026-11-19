@@ -128,6 +128,25 @@ def _ingredients(rule_base: RuleBase, product) -> list[str]:
     return corrected.ingredients if corrected else product.ingredients
 
 
+def _ingredient_products(ingredient: str, rule_base: RuleBase) -> list:
+    """Adı ≥ 3 harf, etken alanında `ingredient` alt dizgisi geçen ürünler (ürün sırasıyla).
+
+    Normalize edilmiş etken alanları ve etken başına sonuç `rule_base` örneğine önbelleklenir."""
+    cache = rule_base.__dict__.setdefault("_generator_product_cache", ({}, []))
+    by_ingredient, normalized = cache
+    if not normalized:
+        normalized.extend(
+            (p, [normalize_name(i) for i in _ingredients(rule_base, p)])
+            for p in rule_base.drug_identity_raw.products
+            if len(p.name_normalized) >= 3
+        )
+    if ingredient not in by_ingredient:
+        by_ingredient[ingredient] = [
+            p for p, names in normalized if any(ingredient in n for n in names)
+        ]
+    return by_ingredient[ingredient]
+
+
 def kub_drug_name(
     ingredient: str,
     rule_base: RuleBase,
@@ -137,11 +156,7 @@ def kub_drug_name(
     """Etkenin bir ürününden (ad, tablet gücü mg); ad `resolver` ile aynı etkene çözülür.
 
     None: bu etken için çözülen ad bulunamadı (çağıran başka etken seçer)."""
-    products = [
-        p for p in rule_base.drug_identity_raw.products
-        if any(ingredient in normalize_name(i) for i in _ingredients(rule_base, p))
-        and len(p.name_normalized) >= 3
-    ]  # fmt: skip
+    products = list(_ingredient_products(ingredient, rule_base))
     rng.shuffle(products)
     for p in products[:8]:
         name = _display_name(p.name_normalized, rng)
@@ -172,9 +187,7 @@ def _has_solo_product(
             DrugReading(name=p.name_normalized, dose_mg=None, times_per_day=None)
         ).ingredients
         == (ingredient,)
-        for p in rule_base.drug_identity_raw.products
-        if len(p.name_normalized) >= 3
-        and any(ingredient in normalize_name(i) for i in _ingredients(rule_base, p))
+        for p in _ingredient_products(ingredient, rule_base)
     )
 
 
