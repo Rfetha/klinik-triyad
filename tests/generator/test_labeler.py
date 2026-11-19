@@ -2,6 +2,7 @@
 
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -26,12 +27,14 @@ from rxlab.generator.hard_case import HardCaseType, generate_hard_case
 from rxlab.generator.labeler import (
     _antibiogram,
     _Context,
+    _lab,
     _max_dose,
     approx,
     decision_target,
     label_case,
     reading_target,
 )
+from rxlab.tools.rule_base import RuleBase
 from rxlab.tools.rule_checks import _RENAL_RELATED_MISSING
 
 _EMPTY = {
@@ -296,3 +299,25 @@ def test_label_case_label_comes_from_note_faithful_gold_reading_k137(rule_base):
         case = ng.generate_case(seed, ng.GeneratorConfig(), rule_base)
         expected = decide(run_checks(case.gold_reading, rule_base).findings)
         assert label_case(case, rule_base).decision == expected, seed
+
+
+def test_lab_sentence_rule_missing_without_value_names_test_and_drug():
+    finding = Finding(
+        check=CheckType.LAB, drugs=["pembrolizumab"], rule="CRE: birim çevrilemedi",
+        source="rules/ozarda.json", action_set=[FindingAction.RULE_MISSING], missing_fields=[],
+    )  # fmt: skip
+    assert (
+        _lab(finding, None)
+        == "CRE birimi çevrilemedi, pembrolizumab için KÜB lab kuralı denetlenemedi"
+    )
+
+
+def test_label_case_lab_near_threshold_seed_900024_unit_unconvertible_does_not_crash():
+    root = Path("rules")
+    rb = RuleBase.load(
+        root, root / "kub/kub.json", root / "drug_class_ingredient.json",
+        Path("data/drug_identity.json"),
+    )  # fmt: skip
+    case = generate_hard_case(900024, HardCaseType.LAB_NEAR_THRESHOLD, CONFIG, rb)
+    labeled = label_case(case, rb)
+    assert "birimi çevrilemedi" in labeled.rationale_target

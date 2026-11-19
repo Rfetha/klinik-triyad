@@ -126,7 +126,12 @@ def _renal(f: Finding, ctx) -> str:
 
 
 def _lab(f: Finding, ctx) -> str:
-    # Why: Finding.value araçta "<kod> <değer> <birim>" biçiminde yazılır (rule_checks)
+    if f.value is None:
+        # Why: birimi çevrilemeyen değerde rule_checks value yazmaz; kural "<test>: birim çevrilemedi"
+        test = f.rule.split(": ", 1)[0]
+        return (
+            f"{test} birimi çevrilemedi, {_drugs(f)} için KÜB lab kuralı denetlenemedi"
+        )
     # Why: rule_checks Finding.value'yu "<kod> <değer> <birim>" yazar; o biçime bağlı
     code, value, unit = re.fullmatch(r"(\S+) (\S+) (.+)", f.value).groups()
     return f"{code} {num(float(value))} {unit}, {_drugs(f)} için KÜB lab kuralı"
