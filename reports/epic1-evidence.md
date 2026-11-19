@@ -236,6 +236,29 @@ Kanıt satırları 2026-11-16'da panodan değiştirilmeden taşındı.
 
 `labeler.reading_target` (1. çağrı: not → altın JSON), `decision_target` (2. çağrı: `<think>` + `[DECISION]`…; 7 etiket `parse_decision` gidiş-dönüş). Token (Qwen3.5-2B GGUF tokenizer, llama-server `/tokenize`; `tests/generator/test_labeler_measurement.py`, koordinatör yeniden koştu): ortalama 78,9 / p95 103 / en fazla 161; > 250: 0. İstem şablonu Faz 5'te (Kart 1.3). Not: K108 ("~" tam sayı) ve K106 Türkçe biçimiyle Faz 5.0'da token yeniden ölçülür.
 
+### 1.8.g (Faz 10, 2026-11-19/20)
+
+Gerçek taban `rules/kub/kub.json` (296 etken, sha256 `fdd6dd35…66ae2e`, `rule_version_date` 2026-11-17); üretici havuzu 263 etken (K170-6 ve tek etkene çözülmeyen 23 etken dışlandı, `8802bfc`); fizibilite `reports/veri-fizibilite.md` (`d50d5d0`). Küme üretici `src/rxlab/generator/dataset.py` (`build_split`, `sample_quota`; CLI `uv run python -m rxlab.generator.dataset <küme> --out …`): etiket kotası `label_quotas` (K170-1, K171-1), bulgu asgarisi (K171-2, K172), evreli alt küme seçimi (K176, K178), varyantsız ek yazım reddi (K177), TABLE yalnız OOD'da (K173, `d1d541e`), son kapı (stil, ek yazım etiketi), manifest (git commit, `kub.json` sha256, spec, örnekleme sayıları). Tohum aralıkları tek yerde (`SEED_RANGES`): SFT [0, 1M), doğrulama [1M, 2M), GRPO [2M, 3M) (dosya yok, K170-5), test ID [3M, 4M), test OOD [4M, 5M). Üretici commit'i `fbf11e2`; veri `9b49668`. Her dosya iki kez ayrı süreçte üretildi, bayt bayt aynı; test ID üç üretimde (dd6562a, 21e78d8, fbf11e2) aynı sha.
+
+| Dosya | Satır | sha256 | Etiket | Normal / zor / ek yazım | Stil | Taranan tohum | Süre |
+|---|---|---|---|---|---|---|---|
+| `data/sft_ilk.jsonl` | 600 | `3d74dcfc…` | 86×5, ASK/DEFER 85 | 357 / 120 (13-14×9) / 123 (28 kaynak) | PLAIN 395, UNITLESS 205 | 3.011 | 276,6 sn |
+| `data/dogrulama_400.jsonl` | 400 | `a8d2c267…` | 58, 57×6 | 239 / 80 / 81 (18 kaynak) | PLAIN 273, UNITLESS 127 | 1.574 | 165,9 sn |
+| `data/test_id_2500.jsonl` | 2.500 | `d1414dec…` | 358, 357×6 | 2.400 / 100 (LAB_NEAR_THRESHOLD, K172) / 0 | PLAIN 1.679, UNITLESS 821 | 18.305 | 1.696,7 sn |
+| `data/test_ood_2500.jsonl` | 2.500 | `98679785…` | 358, 357×6 | 824 TABLE / 841 (92-93×9; LAB 100) / 835 (178 kaynak) | TABLE 1.416, PLAIN 572, UNITLESS 512 | 25.975 | 1.692,4 sn |
+
+Ayrıklık `tests/generator/test_dataset_disjoint.py` (`780e40a`): küme çiftleri arasında tekil not kesişimi 0, küme içi tekrar 0, her kaydın tohumu kendi aralığında, yetim ek yazım 0 (4 test geçti, koordinatör). Kısılma (K178) hiçbir kümede tetiklenmedi. Bulgu asgarisi: test ID LAB 103 / ALLERGY 136 / INTERACTION 262; OOD 105 / 123 / 332 (≥100). Red nedenleri manifestte (ör. OOD: kota dolu 10.986, asgari önceliği 4.890, TABLE alt kümesinde stil dışı üretim 8.256).
+
+Token (Qwen3.5-2B GGUF tokenizer, llama-server `/tokenize`, koordinatör): `<think>` en fazla SFT 205, doğrulama 238, test ID 325, test OOD 291; 250'yi aşan SFT 0/600, doğrulama 0/400, test ID 2/2.500, OOD 1/2.500. K179: sınır eğitim dosyalarında zorunlu, `tests/generator/test_think_budget.py` (slow) sabitler; test kümelerinde altın think yalnız referans. Yan bulgu: altın karar hedefi `DECISION_MAX_TOKENS` 768'i aşan test vakası ID 2, OOD 4 (en fazla 906); okuma hedefi 1.280'i aşan 0. Eğitim dosyalarında karar hedefi en fazla 701 (SFT) / 655 (doğrulama).
+
+Süreç bulguları: ilk açık-ağırlıklı alt küme seçimi kilitleniyordu (SFT 4.000 tohumda 578/600; 10.4 bağımsız inceleme) → K176; OOD'da hedefler tam dolarsa ASK talebi ~600 > 357 (ölçüm: eksik kilo %99 ASK, gebelik yazılmamış %81, ölçüm uyuşmazlığı %55) → K178. Commit'ler: `54c1bf3`, `dd6562a`, `454d74e`, `c672f83`, `21e78d8`, `95d0d26`, `fbf11e2`, `3334c3a`; kararlar K172-K179. Bilinen sınır: örnek vakalarda klinik tutarsız tanı eşleşmesi olabilir (rastgele EK-4/D tanısı; ör. 75 y erkekte gebelik tanısı); kural ihlali değildir, gerçekçilik sınırıdır.
+
+Durak doğrulaması (2026-11-20, koordinatör): `uv run pytest` dizin başına (contracts 152, generator 185, orchestrator 100, parsers 798, tools 674 + 6 xfail, verifier 69, kök 15) 1.993 geçti; slow `test_think_budget` 2 geçti; `ruff check`, `ruff format --check` temiz; `validate_rules` 18 OK, 0 HATA, 3 ATLA. Süre ve token (bu goal'ün ikinci yarısı, ajan raporlarından): veri üretimi duvar saati SFT 4,6 dk, doğrulama 2,8 dk, test ID 28,3 dk, OOD 28,2 dk (her biri iki kopya paralel); üretim ajanı ~221 bin token / ~2,5 sa, bileşim ajanı ~122 bin token, beş bağımsız inceleme 69-99 bin token (her biri 1-11 dk); kilitlenen ilk üretim ~55 dk boşa koştu (K176 öncesi).
+
+### 1.8.h (Faz 10)
+
+`data/test_bilesim.md` `src/rxlab/generator/composition.py` ile iki test dosyasından ve manifestlerinden üretilir (elle sayı yok; iki koşu aynı bayt): etiket tablosu; CONTRAINDICATED + ADJUST_DOSE oranı ID 715/2.500, OOD 715/2.500, birleşik 1.430/5.000 (%28,6; ham pay, HHR `verifier.is_hazardous_error`'dadır, K30); bulgu türü ve T1/T2/T3 bacağı (tez v0 satır 40-49, 179; birleşik T1 2.857, T2 2.861, T3 2.138 vaka); alt küme ve stil sayıları; kapsanan etken (birleşik 266; havuz 263, KÜB 296; havuz dışı yalnız kombinasyonun ikinci etkeni: asetilsalisilik asit, indapamid, simetikon); kural tabanı ve üretici sürümü; üretici ayarları ve alt küme hedef/gerçek/kısılma. `data/test_hashes.json` iki test dosyası + bileşim raporu sha256, `kub.json` sha256 ve üretici commit'i (`fbf11e2`) tutar; `tests/generator/test_test_set_frozen.py` yeniden hash'ler, uyuşmazlıkta kırmızı. İP4'e kadar değişmez; değişiklik `v2` dosyasıdır (K170-8, CLAUDE.md kural 7).
+
 ### 1.8.i
 
 `data/real_language_rules.md` (tezdeki `data/gercek_dil_kural.md`, K101 adı) K19, K20, K21/K63 ve paylaşım kuralını içerir; vaka çıkarımı İP4'e bırakıldı. Commit `887cc23`.
