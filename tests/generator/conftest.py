@@ -17,3 +17,14 @@ def rule_base() -> RuleBase:
         fikstur / "drug_class_ingredient_fixture.json",
         ROOT / "data" / "drug_identity.json",
     )
+
+
+@pytest.fixture(scope="session")
+def real_rule_base() -> RuleBase:
+    """Gerçek taban (rules/kub/kub.json); tests/tools/conftest.py `real_rule_base` ile aynı yollar."""
+    return RuleBase.load(
+        ROOT / "rules",
+        ROOT / "rules" / "kub" / "kub.json",
+        ROOT / "rules" / "drug_class_ingredient.json",
+        ROOT / "data" / "drug_identity.json",
+    )

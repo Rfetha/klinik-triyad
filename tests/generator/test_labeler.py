@@ -2,7 +2,6 @@
 
 import json
 import re
-from pathlib import Path
 
 import pytest
 
@@ -34,8 +33,7 @@ from rxlab.generator.labeler import (
     label_case,
     reading_target,
 )
-from rxlab.tools.rule_base import RuleBase
-from rxlab.tools.rule_checks import _RENAL_RELATED_MISSING
+from rxlab.tools.rule_checks import _RENAL_RELATED_MISSING, _convert
 
 _EMPTY = {
     "age": None, "sex": None, "weight_kg": None, "pregnancy": None, "allergies": [],
@@ -312,12 +310,16 @@ def test_lab_sentence_rule_missing_without_value_names_test_and_drug():
     )
 
 
-def test_label_case_lab_near_threshold_seed_900024_unit_unconvertible_does_not_crash():
-    root = Path("rules")
-    rb = RuleBase.load(
-        root, root / "kub/kub.json", root / "drug_class_ingredient.json",
-        Path("data/drug_identity.json"),
-    )  # fmt: skip
-    case = generate_hard_case(900024, HardCaseType.LAB_NEAR_THRESHOLD, CONFIG, rb)
-    labeled = label_case(case, rb)
-    assert "birimi çevrilemedi" in labeled.rationale_target
+def test_label_case_lab_near_threshold_unconvertible_unit_names_unit_not_crash(
+    real_rule_base,
+):
+    case = generate_hard_case(
+        0, HardCaseType.LAB_NEAR_THRESHOLD, CONFIG, real_rule_base
+    )
+    assert case.gold_reading.lab, "LAB_NEAR_THRESHOLD vakasında lab satırı olmalı"
+    lab = case.gold_reading.lab[0].model_copy(update={"unit": "xyz/qq"})
+    test = next(t for t in real_rule_base.ozarda.tests if t.code == lab.test)
+    assert _convert(lab.value, lab.unit, test) is None
+    reading = case.gold_reading.model_copy(update={"lab": [lab]})
+    broken = ng.make_case(case.note_text, reading, case.hard_case_type)
+    assert "birimi çevrilemedi" in label_case(broken, real_rule_base).rationale_target

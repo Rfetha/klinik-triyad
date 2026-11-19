@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import pytest
 
 from rxlab.generator.hard_case import HardCaseType, generate_hard_case
@@ -9,20 +7,6 @@ from rxlab.generator.note_generator import (
     generator_ingredients,
 )
 from rxlab.tools.identity import IdentityResolver
-from rxlab.tools.rule_base import RuleBase
-
-ROOT = Path(__file__).resolve().parents[2]
-
-
-@pytest.fixture(scope="module")
-def real_rule_base() -> RuleBase:
-    """tests/tools/conftest.py `real_rule_base` ile aynı yollar (gerçek taban)."""
-    return RuleBase.load(
-        ROOT / "rules",
-        ROOT / "rules" / "kub" / "kub.json",
-        ROOT / "rules" / "drug_class_ingredient.json",
-        ROOT / "data" / "drug_identity.json",
-    )
 
 
 def test_generator_ingredients_fixture_base_equals_sorted_kub_ingredients(rule_base):
