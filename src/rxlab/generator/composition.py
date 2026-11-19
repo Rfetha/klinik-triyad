@@ -268,8 +268,8 @@ def render_report(
         )
         + "\n\nK178: bir alt küme art arda 200 adayı etiket kotası doluluğundan reddedilirse hedefi o"
         " anki sayısına kısılır (`kısıldı (n)` = kısılma anındaki sayı); sapma burada raporlanır."
-        " Bulgu asgarisi önceliği hedefi aşabilir (`LAB_NEAR_THRESHOLD`, K172; ör. hedef 92 iken 100 alınabilir)"
-        "; gerçekleşen > hedef hata değildir."
+        " Gerçekleşen hedefi aşabilir: bulgu asgarisi önceliği (`LAB_NEAR_THRESHOLD`, K172) ve"
+        " ek yazım grubunun (kaynak + ek yazımlar) bütün alınması (K177); bu bir hata değildir."
     )
     if "test_id" in splits:
         n = Counter(r["case_type"] for r in splits["test_id"])

@@ -141,3 +141,5 @@ def test_render_report_leg_counts_and_subset_actuals(tmp_path):
     assert "| test_id | normal | NORMAL | kalan | 3 | - | [] | None |" in text
     assert "| test_id | hard:X | HARD | 5 | 1 | kısıldı (1) | [] | None |" in text
     assert "art arda 200" in text
+    assert "K172" in text and "K177" in text
+    assert "hedef 92" not in text
