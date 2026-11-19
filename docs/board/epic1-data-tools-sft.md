@@ -27,18 +27,12 @@
   - [x] **1.1.k** `rules/score_guideline.md` · kanıt: `epic1-evidence.md` §1.1.k
   - [x] **1.1.l** `validate_rules.py` · kanıt: `epic1-evidence.md` §1.1.l
   - [x] **1.1.m** Birleşik ilaç kimlik veri seti `data/drug_identity.json` (K89, K96) · kanıt: `epic1-evidence.md` §1.1.m
-  - [x] **1.1.n** 'Denetlenmedi' etken zenginleştirme (K86, K100, K102): 815 + 60 etken yazıldı, 624 ürün `rules/archive/drug_unsourced_approved.json`'a işaretlendi; review-k86 kritik 0 · kanıt: `4c83a13`, `30269ba`, `32833ee`, `9ba6c5f`, `37c1989`, `baf70c1`, `135d18b`
-    - Faz 9.9 (2026-11-16; K124 (2), K128, K132): etkeni boş 2.072 ürünün 2.071'i ele alındı (onaylı etken düzeltmesi 1.351 → 1.521, 405 ek işaret, POLIVIT DEVRET) · kanıt: `f85c9ac`, `fe39c1f`, `bdfa9e4`, `task-9.9-review.md` APPROVED; no_ingredient 1.448 → 1.043, `tests/parsers` 715 geçti, `validate_rules` 16 OK / 0 HATA.
-- **Kabul Kriteri (DoD):**
-  - Tüm çıktılar Kart 1.5 şemalarıyla %100 uyumlu.
-  - Pilot sayımları (1.1.a-c) üretim betiğiyle yeniden üretilir (sapma gerekçeli).
-  - 126 sınıf maddesi elle eşlenmiş (DoD'deki eski "78" sayısı K161-1 ile düzeltildi; şemasız 3 ve sürüm tarihsiz 2 elle girdi kabul); her JSON'da `rule_version_date` dolu (K31).
-  - EUCAST tek sürüm, skor kılavuzu tek sürüm olarak sabit.
+  - [x] **1.1.n** 'Denetlenmedi' etken zenginleştirme (K86, K100, K102; Faz 9.9 K124, K128, K132): 815 + 60 etken; etkeni boş 2.072 ürünün 2.071'i ele alındı (POLIVIT DEVRET), no_ingredient 1.448 → 1.043 · kanıt: `4c83a13`, `30269ba`, `32833ee`, `9ba6c5f`, `37c1989`, `baf70c1`, `135d18b`, `f85c9ac`, `fe39c1f`, `bdfa9e4`
 
 ---
 
 ### [x] 📝 KART 1.2: Python Araç Katmanı (Tool Layer) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161; bağımlılık 1.1 ve 1.7 bu turda sağlandı) — 1.2.a-l hepsi `[x]`. Sonradan kimlik düzeltmeleri: K163 (aynı ad birden çok ATC'ye düşünce topikal S, D, M02 önekleri elenir, `227a1e1`; siprofloksasin antibiyogram satırları fikstüre özgü işaretten çıktı) ve K165 (kombinasyon ayırıcısı + D01B sistemik istisnası, `f8117e5`; belirsiz etken 7 → 3: budesonid, flurbiprofen, metotreksat). K165 yan etkisi: ampisilin-sulbaktam EK-4/E eşleşmesi kayboldu; onarım (`rule_checks.py`, iki bileşenli kombinasyon tek bileşenli satırla sözcük kümesi eşitliğinde eşleşir) commit'li `9e3eb3f`, onarım ajanı çalışıyor, tamamlandığı bu pano güncellenirken doğrulanmadı. Doğrulandı (2026-11-19): `uv run pytest tests/tools -k "ek4e or sulbact or ampi or combination or tarka or verap"` 77 geçti, 1 xfail; `test_rule_checks_t3.py::test_ek4e_real_table_single_string_combination_sulbactam_not_linked_to_ampicillin_row` geçer. Aşağıdaki test sayıları 2026-11-17 durak tarihlidir. Kanıt (`reports/faz9-durak-kanit.md`): `uv run pytest tests/tools tests/verifier tests/contracts -q -rx` 869 geçti, 9 xfailed; `tests/verifier` 69 geçti; `ruff check` temiz. Tez örnek satırları fikstürle 31/31 (`[fixture]` 33/33); gerçek tabanda 24/33 geçer, 9 strict xfail negatif bulgu (K160; tezin beklentisi gerçek KÜB tabanında tutmuyor, `reports/kub-real-base.md`); "31/31" ifadesi fikstürle okunur (K161-1). 9.6/K138 aracın sınıf eşleşmesini değiştirdi; tez satırları ve HHR testleri 9.10'da gerçek tabanla koşuldu (`a75fdd8`, `reports/kub-real-base.md`; 9 tez satırı fikstüre özgü, strict xfail, K160). Ayrıntı (8.4 antibiyogram, K95, K97 adları): `reports/epic1-evidence.md` §Pano metinleri (2026-11-16), §Kart 1.2 geçmiş ve git geçmişi.
+- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161) — 1.2.a-l `[x]`. Kanıt (`reports/faz9-durak-kanit.md`): `uv run pytest tests/tools tests/verifier tests/contracts -q -rx` 869 geçti, 9 xfail; `ruff check` temiz. Tez örnek satırları fikstürle 31/31; gerçek tabanda 24/33, 9 strict xfail negatif bulgu (K160, K161-1; `reports/kub-real-base.md`, `a75fdd8`). Sonraki kimlik düzeltmeleri: K163 topikal ATC önekleri (`227a1e1`), K165 kombinasyon ayırıcısı + D01B (`f8117e5`; belirsiz etken 7 → 3); K165 yan etkisi EK-4/E ampisilin-sulbaktam onarımı `9e3eb3f`, doğrulandı 2026-11-19 (`pytest tests/tools -k "ek4e or sulbact or ampi or combination or tarka or verap"` 77 geçti, 1 xfail). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.2 ve git geçmişi.
 - **Tez referansı / Hedef:** §3.1, §3.2, §3.3 (b), §3.5, §5.2, K25, K26: kararı değil değerleri ve kuralı döndüren deterministik Python araç motoru (`src/rxlab/tools/`, `tests/tools/`; tek giriş `run_checks`).
   - [x] **1.2.a** `lab_engine.py` birim çevirici · kanıt: `epic1-evidence.md` §1.2.a
   - [x] **1.2.b** `lab_engine.py` CKD-EPI 2021 · kanıt: `epic1-evidence.md` §1.2.b
@@ -52,12 +46,6 @@
   - [x] **1.2.j** `score_engine.py` · kanıt: `epic1-evidence.md` §1.2.j
   - [x] **1.2.k** `tool_output.py` (`run_checks`), §3.5'in 13 öğesi · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
   - [x] **1.2.l** Tez T1-T3 örnek satırları 31/31 testli · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
-- **Bağımlılıklar:** KART 1.1, 1.5, 1.7 (üçü `[DONE]`).
-- **Kabul Kriteri (DoD):**
-  - Tez §3.1-3.2'deki 31 örnek satırın tamamında araç çıktısı "Araç verir" sütunuyla uyumlu (eGFR CKD-EPI 2021) (fikstürle 31/31; gerçek tabanda 9 strict xfail negatif bulgu, K160, K161-1).
-  - P13'ün 12 vakalık okuma+araç testinde doğru eGFR 12/12.
-  - Araç yolu hiçbir vakada kesilme/zaman aşımı üretmez (deterministik).
-  - Eksik alanda aralık dönen her vakada çıktı aralık sınırlarını ve "karar kümesi tek mi" bilgisini içerir (K26).
 
 ---
 
@@ -132,6 +120,7 @@
   - [x] **1.5.c** `tool_output.schema.json` · kanıt: `epic1-evidence.md` §1.5.c
   - [x] **1.5.d** karar biçimi `schemas/decision.regex.md` · kanıt: `epic1-evidence.md` §1.5.d
   - [x] **1.5.e** doğrulama komutu `rxlab.contracts.validate` · kanıt: `epic1-evidence.md` §1.5.e
+
 ---
 
 ### [x] 📝 KART 1.6: İnsan Altın Standardı Tablosu (K24) — ✅ BİTTİ
@@ -147,40 +136,17 @@
 ---
 
 ### [x] 📝 KART 1.7: KÜB Kural Tabanı (Büyük Model Taslak + Onay, K14/K38) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161) — 1.7.a-i hepsi `[x]`. Kanıt (`reports/faz9-durak-kanit.md`): `validate_rules` `kub.json` OK; `rules/kub/onayli/` 50 etken, `kub.json` 50 kural; `kub_extract validate` 33/33 şema, metinde bulunmayan alıntı 0; 4 senaryo testi (`tests/tools/test_real_base_scenarios.py`) geçti. Sonuç açık: K14 negatif (etkileşim %42,9, lab %22,2; `reports/kub-k14.md`), kapsam ~50 etken (K152), etken kapsamı 43/1.461 = %2,9; etkenli ürünlerin ~%83'ü RENAL RULE_MISSING → DEVRET. **Kapsam kararı K162 ile verildi (taban 100 etken); K166 ile 296 etkene genişletildi (2026-11-18; 4 mükerrer düştü; ürün kapsamı %31,8 → %56,0, `reports/kub-real-base-k166.md`, `4bb6857`; uç kararları K167-K169). Faz 10 10.0 kararları K170.** `rules/kub/`: `scope.json`, `frequency_sample.json`, `primary.json`, `textless.json` (DEVRET 69), `conflicts.json`, `taslak/`, `onayli/` (296 etken, K162+K166), `kub.json` (gerçek taban, 296 kural). KÜB indirme/metin hattı: TİTCK 15.858 kayıt, eksik 12.956'nın 12.950'si indi (`sources/kub/manifest_birlesik.json`; 6 kalıcı eksik: HTTP 500 ×1, 403 ×1, 0 baytlık PDF ×4; `c958948`), metinli 14.674, taranmış 1.067, hatalı 27. K97/K101: hat kodu ve JSON anahtarları İngilizce (`docs/thesis/mapping.md` §9). `reports/2.8-kub-sampling.*` tarihsel kayıt (K103).
-- **Güncel (2026-11-17, K162-K166):** K162 taban +50 etken (toplam 100): kapsam `scope_k162.json`, ön-dolum `on_dolum_k162/` (validate 50/50), 3 sonnet inceleme + 3 opus karar (`reports/kub-onay-k162/`), 5 uç K164 ile karara bağlandı, onaylı taban `onayli/` 100 etken, `kub.json` 100 kural (`4c9b1bb`); ölçüm `reports/kub-real-base-k162.md`: ürün kapsamı %17,3 → %31,8, DEVRET %82,7 → %68,2, etken kökü kapsamı 43/1.461 → 93/1.436. **K166 (bitti, 2026-11-18):** taban 296 etken (+196; dört parti `k166a-d`, 4 mükerrer düştü), `kub.json` 296 kural; ürün kapsamı %31,8 → %56,0, tüm etkenleri kurallı %51,2, etken kökü 278/1.384; uç kararları K167-K169 (trimetazidin K169-1 ile Vastarel belgesinden, `doc_id_override`); ölçüm `reports/kub-real-base-k166.md` (`4bb6857`). Faz 10 10.0 kararları K170-K171.
-- **Önceki (2026-11-17, `epic1-final`; 50 etkenli taban):** 1.7.f K14 negatif (`reports/kub-k14.md`, `06fea48`): böbrek 80/94 %85,1; lab 2/9 %22,2; gebelik 25/25 %100; aşırı duyarlılık 26/30 %86,7; etkileşim 200/466 %42,9; eşik %85 (K135); ölçülen model Claude ajanlarıdır, Qwen değil. Karar K152/K153: ~50 ilaç, elle kodlama. 1.7.g `rules/kub/onayli/` 50 etken (`5d515d9`; 4 onay, 29 düzeltme, 0 ret; K155-K159; `reports/kub-onay-k153/`). 1.7.h K159-1 senaryo testi `a75fdd8`. 1.7.i token ve süre `reports/kub-onay-k153/README.md`, dolar ölçülmedi. 9.10: `rules/kub/kub.json` (`a75fdd8`, `b980bc0`, `13eb244`; `reports/kub-real-base.md`; etken kapsamı 43/1.461 = %2,9).
-  - Geçmiş: `reports/epic1-evidence.md` §Kart 1.7 geçmiş ve git geçmişi
-- **Tez referansı:** §3.2 (KÜB kural tabanı, P9, P10, P18), §4.1, §5.2 (45-90 + ilgili kalemler), K7, K8, K14, K38, K35, R14; §8 2027-01 kontrol noktası.
-- **Hedef:** Sık yazılan ~200-300 (K152 ile ~50 etkene indi; K162 ile 100, K166 ile 296) sistemik küçük molekül için KÜB'den böbrek bantları, lab eşikleri, gebelik, aşırı duyarlılık ve etkileşim çiftlerini içeren JSON kural tabanını kurmak (büyük model taslağı + yazar onayı).
-- **Bağlam / Neden:** Regex yalnız 9/36 (%25) alanı P10'da yakaladı ve 5 ilaca aşırı uymuştu; bu yüzden K14 çıkarımı büyük modele bıraktı. P10: rastgele 40 etken maddede sayısal böbrek eşiği %37,5 (15/40), bunların 9'unda (%22,5) eşiğe bağlı eylem var; yalnız sözel %35. Bütün kataloğu elle/regex'le dökmenin emeği ~170-390 saat (tahmin) olduğundan K7 kapsamı sıklığa göre daraltıldı. Aynı etken maddede en güncel KÜB esas, firma çelişkileri ayrı listede (K8).
-- **Girdiler:** HF `turkiye-ilac-katalogu` (15.723 ürün; 15.655 tekil KÜB linki; 1.699 sistemik kök); KÜB PDF'leri; P9/P10 metin ve altın dosyaları; Kart 1.6 insan altını; Kart 1.5 `kub.schema.json`; ilaç sıklık listesi (sık yazılan ~200-300 etken madde; seçim yöntemi tezde belirtilmemiş — "sıklık ağırlıklı KÜB örneklemi" pilotu bunu ölçecek).
-- **Çıktılar** (önerilen yollar): `rules/kub/liste_200_300.json` (kapsam), `sources/kub/pdf/`, `sources/kub/txt/`, `rules/kub/taslak/*.json` (model taslağı), `rules/kub/onayli/*.json` (yazar onaylı), `rules/kub/cakisma.json` (K8 firma çelişkileri), `rules/kub/sinif_etken.json` (sınıf → etken madde tablosu, elle), `reports/kub/dogruluk.md` (K14 ölçümü).
-- **Görevler:**
-  - [x] **1.7.a** Kapsam listesi + sıklık örneklemi (K123, K124, K126, K129, K130) · kanıt: `rules/kub/scope.json` (254 kök), `frequency_sample.json` (40 kök); sayısal eşik 21/39 (%54) vs P10 15/40 (%37,5), `reports/kub-frequency-sample.md`; `10a26ed`, `bc078b8`, `5043419`, `task-9.1c-review.md` APPROVED
-  - [x] **1.7.b** İndirme + metin hattı: pilot `indir.py`/`metin.py`'yi listeye uygula (PDF başına ~1,77 sn, 0,68 MB; tüm sistemik katalog ~50 dk/~1,2 GB). Metin katmanı olmayan taramalar (P9: 2/17, ikisi de 2015 öncesi) ayrı işaretlenir. → verify: listedeki her etken madde için en güncel KÜB metni var; metin katmanı olmayan belgeler listelenmiş (sayı raporlanır). *Not (2026-11-14 akşam):* TİTCK tam listesi (15.858) alındı; eksik KÜB'ler paralel indiriliyor (Kart Durum satırı); DoD kanıtı indirme ve metin çıkarma sonrası.
-    - Kapandı (2026-11-17, K161-2): Kart 1.1'den devralınan ürünler DEVRET, kabul (K84/K88/K102). Önceki durum (2026-11-16): indirme + metin hattı bitti: 12.956 hedefin 12.950'si indi (6 kalıcı eksik), metinli 14.674, taranmış 1.067, hatalı 27 (yukarıdaki Durum). Açık: 1.7.a listesi yok (verify "listedeki her etken" ona bağlı); 1.067 taranmış belge için OCR/dışlama kararı; kesik PDF'ler. Kart 1.1'den devralınanlar: NEOVEN, KLOGEL-A 75/75, PREDNOL ×2, RESOURCE GLUTAMINE, AYRA PLUS KÜB'ü, KÜB ayrıştırıcı çöp jetonları (22 kombinasyon ürünü), 3 bitkisel takviye, 50 grup adlı ürün (kaynaksız).
-  - [x] **1.7.c** Esas KÜB seçimi + firma çelişkileri (K8, K133 (5); `kub_primary.choose_primary`) · kanıt: `rules/kub/primary.json`, `textless.json` (DEVRET 69), `conflicts.json`
-  - [x] **1.7.d** Taslak çıkarım istemi ve 25 altın belgede taslak (K121, K122, K131, K133) · kanıt: kılavuz `src/rxlab/parsers/prompts/kub_extract.md` (`d13438b`), taslaklar `rules/kub/taslak/` (`9c1bc45`); şemadan geçen 25/25, metinde bulunmayan alıntı 0 (alt sınır; yanlış değer bağlamayı K14 ölçer); maliyet `reports/kub-extract-cost.json` (1.008 sn, 690 bin token)
-  - [x] **1.7.e** Sınıf → etken tablosu `rules/drug_class_ingredient.json` (59 sınıf; `517d382`; K138 `ccb11bf`, `ce8aa05` APPROVED; validate_rules 17 OK, 0 HATA); sınıfla çözülen etkileşim 116 = %9,1, etkenle 508 = %39,7 · kanıt: `reports/kub-real-base.md`
+- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161; taban K162 ile 100, K166 ile 296 etken, 2026-11-18) — 1.7.a-i `[x]`. Kanıt: `validate_rules` `kub.json` OK; `rules/kub/onayli/` 296 etken, `kub.json` 296 kural; ürün kapsamı %17,3 → %31,8 (K162, `4c9b1bb`, `reports/kub-real-base-k162.md`) → %56,0 (K166, `4bb6857`, `reports/kub-real-base-k166.md`; uç kararları K167-K169). İlk 50 etkenli taban (`5d515d9`, `a75fdd8`, `13eb244`; `reports/faz9-durak-kanit.md`): `kub_extract validate` 33/33 şema, metinde bulunmayan alıntı 0, 4 senaryo testi geçti. K14 negatif (etkileşim %42,9, lab %22,2; `reports/kub-k14.md`) → kapsam elle (K152, K153). `reports/2.8-kub-sampling.*` tarihsel kayıt (K103). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.7 ve git geçmişi.
+- **Tez referansı / Hedef:** §3.2 (P9, P10, P18), §4.1, §5.2, §8 2027-01, K7, K8, K14, K35, K38, R14: sık yazılan sistemik etkenler için KÜB'den böbrek bantları, lab eşikleri, gebelik, aşırı duyarlılık ve etkileşim çiftlerini içeren JSON kural tabanı (büyük model taslağı + yazar onayı; hedef ~200-300, K152 ile ~50, K162 ile 100, K166 ile 296).
+  - [x] **1.7.a** Kapsam listesi + sıklık örneklemi (K123, K124, K126, K129, K130) · kanıt: `rules/kub/scope.json` (254 kök), `frequency_sample.json` (40 kök); sayısal eşik 21/39 (%54), `reports/kub-frequency-sample.md`
+  - [x] **1.7.b** İndirme + metin hattı: TİTCK 15.858 kayıt, eksik 12.956'nın 12.950'si indi (6 kalıcı eksik), metinli 14.674, taranmış 1.067, hatalı 27; Kart 1.1'den devralınanlar DEVRET (K161-2) · kanıt: `sources/kub/manifest_birlesik.json`, `c958948`
+  - [x] **1.7.c** Esas KÜB seçimi + firma çelişkileri (K8, K133) · kanıt: `rules/kub/primary.json`, `textless.json` (DEVRET 69), `conflicts.json`
+  - [x] **1.7.d** Taslak çıkarım istemi ve 25 altın belgede taslak (K121, K122, K131, K133) · kanıt: `src/rxlab/parsers/prompts/kub_extract.md` (`d13438b`), `rules/kub/taslak/` (`9c1bc45`); şemadan geçen 25/25, metinde bulunmayan alıntı 0
+  - [x] **1.7.e** Sınıf → etken tablosu `rules/drug_class_ingredient.json` (59 sınıf; K138) · kanıt: `517d382`, `ccb11bf`; `reports/kub-real-base.md`
   - [x] **1.7.f** K14 ölçümü, 2027-01 kontrol noktası: negatif · kanıt: `reports/kub-k14.md`, `06fea48`
   - [x] **1.7.g** Yazar onay turu: `rules/kub/onayli/` 50 etken (K153-K159) · kanıt: `5d515d9`
-  - [x] **1.7.h** Sözel eşikli ilaç → DEVRET: K159-1, K143 ile karşılandı · kanıt: senaryo testi `a75fdd8`
-  - [x] **1.7.i** API maliyeti ve süre → verify: token + süre (dolar ölçülmedi, K161-2); ön-dolum turu kaydı kurtarılamadı · kanıt: `reports/kub-onay-k153/README.md` (inceleme 909.404 token, 1.330 sn)
-- **Bağımlılıklar:** KART 1.5 (şema), KART 1.6 (insan altını; 1.7.f için zorunlu), API erişimi, Kart 1.1.d (ilaç kimlik tablosu, etken madde listesi için).
-- **Kabul Kriteri (DoD):**
-  - Kural tabanı seçilen etken maddeler için (K152/K153: ~50; K162: 100; K166: tez hedefi ~300'e tamamlanıyor; başlangıçtaki ~200-300 hedefi K14 negatif olduğu için tez §8 yedeğiyle ~50'ye inmişti) şemadan %100 geçer ve her kural kaynak (KÜB bölüm/sayfa) ile izlenebilir; tez §3.2 şema alanlarının hepsi mevcut (K38).
-  - K14 doğruluğu İnsan Altın Standardı Tablosuyla alan bazında ölçülmüş ve 2027-01'de raporlanmış; karar (tam kapsam / ~50 ilaç) kayıtlı.
-  - Belgede olmayan değer uydurma sayısı 0 olarak raporlanır; kapsam dışı etken (`RULE_MISSING`) ve "veri sınırlı" (`LIMITED_DATA`) DEVRET; sözel eşik KDIGO bandına çevrilir (K143, K159-1).
-  - Firma çelişkileri ayrı listede (K8).
-- **Riskler / Notlar:**
-  - K14 doğruluğu düşük çıkarsa 2027-01'de kapsam ~50 ilaca iner ve elle kodlanır (§8); bu EPIC'in en büyük takvim riski.
-  - R14: etkileşim çiftleri eksik/hatalı çıkabilir; metin sözel, sınıfla veriliyor, iki KÜB farklı şiddet verebilir.
-  - P18: iii/ii-U sınır kuralı (Kart 1.6.b) kılavuzda olmazsa DEFER/APPROVE kararı tutarsız olur.
-  - Sentetik/kamu veri: KÜB'ler TİTCK kamu belgeleridir; API'ye gönderilen yalnız ilaç belgesi (hasta verisi yok), KVKK m.9 sorunu tezde yalnız sentetik vakalar için ele alınmış (§3.4); KÜB için ayrı hukuki not tezde belirtilmemiş.
-  - Windows indirmede `curl --ssl-no-revoke` gerekir (P9).
-  - Model seçimi (GLM/Qwen ailesi, OpenRouter, açık ağırlıklı) İP1'de yapılır (§3.4); aynı model ileride çekişmeli zor vaka (K22) için de kullanılabilir.
-- **Tahmini efor:** KÜB kural tabanı (~200-300 ilaç; taslak + onay) 45-90 saat (§5.2). Yeni alan kalemleri (K38) ayrıca: lab → ilaç kuralları 20-40, gebelik + aşırı duyarlılık 10-20, etkileşim çiftleri 20-40 (bu üç kalem Kart 1.2 ile ortak). API ~$10-40 (tahmin).
+  - [x] **1.7.h** Sözel eşikli ilaç → DEVRET (K159-1, K143) · kanıt: senaryo testi `a75fdd8`
+  - [x] **1.7.i** API maliyeti ve süre (token + süre; dolar ölçülmedi, K161-2) · kanıt: `reports/kub-onay-k153/README.md`
 
 ---
 
