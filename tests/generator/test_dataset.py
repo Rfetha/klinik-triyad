@@ -116,7 +116,9 @@ def test_check_gates_variant_label_differs_from_source_raises(rule_base):
 def test_make_variants_group_keeps_source_decision_and_tags_types(rule_base):
     spec = ds.SubsetSpec("variant", ds.SubsetKind.VARIANT, 5, _NO_TABLE)
     make = ds._subset_maker(spec, rule_base)
-    members = next(m for m in (make(s) for s in range(40)) if len(m) > 2)
+    members = next(
+        m for m in (make(s, frozenset(DecisionLabel)) for s in range(40)) if len(m) > 2
+    )
     assert members[0].case_type == "variant_source"
     labels = {label_case(m.case, rule_base).decision.label for m in members}
     assert len(labels) == 1

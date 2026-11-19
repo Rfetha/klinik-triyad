@@ -72,17 +72,19 @@ class Member:
     case_type: str
     case: Case
     source_seed: int | None
+    labeled: LabeledCase | None = None  # üretici etiketlediyse yeniden etiketlenmez
 
 
 @dataclass(frozen=True)
 class Subset:
-    """Alt küme: `make(seed)` aday grubunu (bir ya da daha çok Member) üretir.
+    """Alt küme: `make(seed, open_labels)` aday grubunu (bir ya da daha çok Member) üretir;
+    `open_labels` odası kalan etiketlerdir (üretici boşuna iş yapmasın diye).
 
     `fills` verilirse o bulgu türünün asgarisi karşılanmayana dek bu alt küme öncelikle çekilir."""
 
     name: str
     target: int
-    make: Callable[[int], list[Member]]
+    make: Callable[[int, frozenset[DecisionLabel]], list[Member]]
     fills: CheckType | None = None
 
 
@@ -144,13 +146,14 @@ def sample_quota(
             break
         unmet = {k for k, m in minimums.items() if have[k] < m}
         stats.scanned += 1
+        open_labels = frozenset(k for k, v in room.items() if v > 0)
         subset = _pick_subset(seed, subsets, taken, unmet)
         try:
-            members = subset.make(seed)
+            members = subset.make(seed, open_labels)
         except ValueError as error:
             stats.rejected[f"{REJECT_PRODUCTION}: {error_key(error)}"] += 1
             continue
-        labeled = [label_case(m.case, rule_base) for m in members]
+        labeled = [m.labeled or label_case(m.case, rule_base) for m in members]
         kinds = [problem_kinds(lc) for lc in labeled]
         reason = _reject_reason(members, labeled, kinds, room, seen_notes, unmet)
         if reason:
@@ -328,12 +331,16 @@ def _make_variants(
     config: GeneratorConfig,
     rule_base: RuleBase,
     resolver: IdentityResolver,
+    open_labels: frozenset[DecisionLabel],
 ) -> list[Member]:
     """Kaynak + türü başına en çok bir varyant; karar (etiket, eksik) kaynakla aynı olmalı.
 
     # Why: variant_cases türü seçtirmez ve döndürmez; K175 "her türden bir" ve kayıt `variant:<TÜR>` ister"""
-    expected = label_case(source, rule_base).decision
-    members = [Member("variant_source", source, None)]
+    labeled = label_case(source, rule_base)
+    expected = labeled.decision
+    members = [Member("variant_source", source, None, labeled)]
+    if expected.label not in open_labels:
+        return members  # grup zaten etiket kotasında reddedilir; varyant üretme
     seen = {source.note_text}
     for kind in VariantKind:
         rng = random.Random(f"variant:{seed}:{kind}")
@@ -341,27 +348,28 @@ def _make_variants(
             v = make_variant(source, kind, rng, rule_base, resolver, config)
             if v is None or v.note_text in seen:
                 continue
-            d = label_case(v, rule_base).decision
+            lv = label_case(v, rule_base)
+            d = lv.decision
             if (d.label, d.missing) == (expected.label, expected.missing):
                 seen.add(v.note_text)
-                members.append(Member(f"variant:{kind}", v, seed))
+                members.append(Member(f"variant:{kind}", v, seed, lv))
                 break
     return members
 
 
 def _subset_maker(
     spec: SubsetSpec, rule_base: RuleBase
-) -> Callable[[int], list[Member]]:
+) -> Callable[[int, frozenset[DecisionLabel]], list[Member]]:
     config = spec.config
     resolver = IdentityResolver(rule_base)
     match spec.kind:
         case SubsetKind.NORMAL:
-            return lambda seed: [
+            return lambda seed, _open: [
                 Member("normal", generate_case(seed, config, rule_base), None)
             ]
         case SubsetKind.HARD:
             kind = spec.hard_kind
-            return lambda seed: [
+            return lambda seed, _open: [
                 Member(
                     f"hard:{kind}",
                     generate_hard_case(seed, kind, config, rule_base),
@@ -369,12 +377,13 @@ def _subset_maker(
                 )
             ]
         case SubsetKind.VARIANT:
-            return lambda seed: _make_variants(
+            return lambda seed, open_labels: _make_variants(
                 seed,
                 generate_case(seed, config, rule_base),
                 config,
                 rule_base,
                 resolver,
+                open_labels,
             )
 
 

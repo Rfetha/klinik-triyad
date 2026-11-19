@@ -15,7 +15,7 @@ def _normal(rule_base):
     return ds.Subset(
         "normal",
         10,
-        lambda seed: [
+        lambda seed, _open: [
             ds.Member("normal", generate_case(seed, config, rule_base), None)
         ],
     )
@@ -59,7 +59,7 @@ def test_sample_quota_unreachable_minimum_raises(rule_base):
 
 
 def test_sample_quota_production_value_error_skips_seed_and_is_counted(rule_base):
-    def make(seed):
+    def make(seed, _open):
         if seed % 2:
             raise ValueError(f"etken{seed}: çözülen ürün adı bulunamadı")
         return [
