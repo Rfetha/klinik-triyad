@@ -6,16 +6,15 @@ from rxlab.generator.note_generator import (
     GeneratorConfig,
     generator_ingredients,
 )
-from rxlab.tools.identity import IdentityResolver
 
 
 def test_generator_ingredients_fixture_base_equals_sorted_kub_ingredients(rule_base):
-    pool = generator_ingredients(rule_base, IdentityResolver(rule_base))
+    pool = generator_ingredients(rule_base)
     assert pool == sorted(rule_base.kub_ingredients())
 
 
 def test_generator_ingredients_real_base_excludes_k170_ambiguous_names(real_rule_base):
-    pool = generator_ingredients(real_rule_base, IdentityResolver(real_rule_base))
+    pool = generator_ingredients(real_rule_base)
     assert not set(pool) & _AMBIGUOUS_NAME_INGREDIENTS
     assert _AMBIGUOUS_NAME_INGREDIENTS <= real_rule_base.kub_ingredients()
 

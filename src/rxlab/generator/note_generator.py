@@ -164,9 +164,9 @@ _AMBIGUOUS_NAME_INGREDIENTS = frozenset(
 def _has_solo_product(
     ingredient: str, rule_base: RuleBase, resolver: IdentityResolver
 ) -> bool:
-    """Etkenin en az bir ürün adı resolver'da tam `(ingredient,)`'a çözülür mü (`kub_drug_name` ön koşulu).
+    """Etkenin bir ürün adı resolver'da tam `(ingredient,)`'a çözülür mü (`kub_drug_name` ön koşulu).
 
-    normalize_name büyük/küçük harfi eşitler; `_display_name` seçimi sonucu değiştirmez."""
+    normalize_name harf boyutunu eşitler; `_display_name` seçimi sonucu değiştirmez."""
     return any(
         resolver.resolve(
             DrugReading(name=p.name_normalized, dose_mg=None, times_per_day=None)
@@ -178,19 +178,18 @@ def _has_solo_product(
     )
 
 
-def generator_ingredients(rule_base: RuleBase, resolver: IdentityResolver) -> list[str]:
-    """Üretici etken havuzu (sıralı, çağıran için yeni liste); etken seçen her yer buradan çeker.
-
-    K170-6 etkenleri ve hiçbir ürünü tek etkene çözülmeyenler dışlanır. Tohumdan bağımsızdır;
-    hesap pahalı (gerçek tabanda ~4 sn) olduğundan sonuç `rule_base` örneğine bağlanır
-    (global durum yok; `resolver`, `rule_base`'ten kurulmuş olmalı)."""
+def generator_ingredients(rule_base: RuleBase) -> list[str]:
+    """Üretici etken havuzu (sıralı, yeni liste): K170-6 etkenleri ve tek etkene çözülen ürünü
+    olmayanlar dışlanır. Tohumdan bağımsızdır; sonuç `rule_base` örneğine önbelleklenir."""
     pool = rule_base.__dict__.get("_generator_pool")
     if pool is None:
+        resolver = IdentityResolver(rule_base)
         pool = tuple(
             i
             for i in sorted(rule_base.kub_ingredients() - _AMBIGUOUS_NAME_INGREDIENTS)
             if _has_solo_product(i, rule_base, resolver)
         )
+        # Why: RuleBase donuk; rule_base.py __post_init__ da aynı yolla alan yazar
         object.__setattr__(rule_base, "_generator_pool", pool)
     return list(pool)
 
@@ -204,7 +203,7 @@ def _draw_drugs(
     """(ilaç, çözülen ATC); aynı etken iki kez yazılmaz (istemsiz mükerrer bulgu olmasın)."""
     weights = ([7, 7, 4, 2] + [1] * max(0, config.max_drugs - 4))[: config.max_drugs]
     count = rng.choices(range(1, config.max_drugs + 1), weights=weights)[0]
-    ingredients = generator_ingredients(rule_base, resolver)
+    ingredients = generator_ingredients(rule_base)
     all_products = rule_base.drug_identity_raw.products
     excluded = _AMBIGUOUS_NAME_INGREDIENTS & rule_base.kub_ingredients()
     drugs: list[tuple[DrugReading, str | None]] = []

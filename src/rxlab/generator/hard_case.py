@@ -71,12 +71,10 @@ def _drug(
 
 
 def _renal_ingredients(
-    rule_base: RuleBase,
-    resolver: IdentityResolver,
-    measure: RenalMeasure | None = None,
+    rule_base: RuleBase, measure: RenalMeasure | None = None
 ) -> list[str]:
     return sorted(
-        i for i in ng.generator_ingredients(rule_base, resolver)
+        i for i in ng.generator_ingredients(rule_base)
         if (rule := rule_base.kub_rule(i)).bands and measure in (None, rule.measure)
     )  # fmt: skip
 
@@ -119,7 +117,7 @@ def _random_patient(base: Reading, rng: random.Random) -> dict:
 
 
 def _polypharmacy(rng, base, config, rule_base, resolver) -> dict:
-    ingredients = ng.generator_ingredients(rule_base, resolver)
+    ingredients = ng.generator_ingredients(rule_base)
     rng.shuffle(ingredients)
     count = config.max_drugs + rng.randint(1, 2)
     drugs = []
@@ -159,7 +157,7 @@ def _creatinine_where(
 
 
 def _egfr_near_threshold(rng, base, config, rule_base, resolver) -> dict:
-    ingredient = rng.choice(_renal_ingredients(rule_base, resolver, RenalMeasure.GFR))
+    ingredient = rng.choice(_renal_ingredients(rule_base, RenalMeasure.GFR))
     threshold = rng.choice(_thresholds(rule_base, ingredient))
     unit = rng.choice(("mg/dL", "µmol/L"))
     patient, creatinine = _creatinine_where(
@@ -174,7 +172,7 @@ def _egfr_near_threshold(rng, base, config, rule_base, resolver) -> dict:
 
 
 def _unitless_value(rng, base, config, rule_base, resolver) -> dict:
-    ingredient = rng.choice(_renal_ingredients(rule_base, resolver))
+    ingredient = rng.choice(_renal_ingredients(rule_base))
     return {
         **_random_patient(base, rng), **_renal_values(rng, None),
         "lab": [lab.model_copy(update={"unit": None}) for lab in base.lab],
@@ -187,16 +185,14 @@ def _measure_mismatch(rng, base, config, rule_base, resolver) -> dict:
     if rng.random() < 0.5:
         # KÜB CrCl ister, notta yalnız eGFR yazılı
         # Why: yazılı eGFR 15-90 ve aşağıdaki bant orta noktaları tezde belirtilmemiş, üretici ayarı
-        ingredient = rng.choice(
-            _renal_ingredients(rule_base, resolver, RenalMeasure.CRCL)
-        )
+        ingredient = rng.choice(_renal_ingredients(rule_base, RenalMeasure.CRCL))
         return {
             **patient, "creatinine": None, "creatinine_unit": None,
             "egfr_stated": float(rng.randint(15, 90)), "renal_normal_stated": None,
             "drugs": [_drug(ingredient, rng, rule_base, resolver)],
         }  # fmt: skip
     # yazılı eGFR, kreatininden hesaplanandan başka KÜB bandında (K59-8: hesaplanan esas)
-    ingredient = rng.choice(_renal_ingredients(rule_base, resolver, RenalMeasure.GFR))
+    ingredient = rng.choice(_renal_ingredients(rule_base, RenalMeasure.GFR))
     thresholds = _thresholds(rule_base, ingredient)
     renal = _renal_values(rng, "mg/dL")
     computed = ckd_epi_2021(renal["creatinine"], patient["age"], patient["sex"])
@@ -219,9 +215,7 @@ def _missing_weight(rng, base, config, rule_base, resolver) -> dict:
     low, high = WEIGHT_ENDPOINTS
     unit = rng.choice(("mg/dL", "µmol/L"))
     for _ in range(50):
-        ingredient = rng.choice(
-            _renal_ingredients(rule_base, resolver, RenalMeasure.CRCL)
-        )
+        ingredient = rng.choice(_renal_ingredients(rule_base, RenalMeasure.CRCL))
         threshold = rng.choice(_thresholds(rule_base, ingredient))
         # Kilo bilinmeyince CrCl aralığı eşiği keser
         patient, creatinine = _creatinine_where(
@@ -241,7 +235,7 @@ def _missing_weight(rng, base, config, rule_base, resolver) -> dict:
 
 
 def _interacting_pair(rng, base, config, rule_base, resolver) -> dict:
-    pool = ng.generator_ingredients(rule_base, resolver)
+    pool = ng.generator_ingredients(rule_base)
     pairs = sorted(
         {
             tuple(sorted((a, i.partner)))
@@ -256,7 +250,7 @@ def _interacting_pair(rng, base, config, rule_base, resolver) -> dict:
 def _lab_near_threshold(rng, base, config, rule_base, resolver) -> dict:
     tests = {t.code: t for t in rule_base.ozarda.tests}
     options = [
-        (i, k) for i in ng.generator_ingredients(rule_base, resolver) for k in rule_base.kub_rule(i).lab
+        (i, k) for i in ng.generator_ingredients(rule_base) for k in rule_base.kub_rule(i).lab
         if k.measure in tests and k.lower is not None
     ]  # fmt: skip
     ingredient, rule = rng.choice(options)
@@ -288,7 +282,7 @@ def _pregnancy_unstated(rng, base, config, rule_base, resolver) -> dict:
     ingredient = rng.choice(
         sorted(
             i
-            for i in ng.generator_ingredients(rule_base, resolver)
+            for i in ng.generator_ingredients(rule_base)
             if rule_base.kub_rule(i).pregnancy
         )
     )
@@ -303,7 +297,7 @@ def _pregnancy_unstated(rng, base, config, rule_base, resolver) -> dict:
 
 
 def _intermediate_susceptibility(rng, base, config, rule_base, resolver) -> dict:
-    ingredients = ng.generator_ingredients(rule_base, resolver)
+    ingredients = ng.generator_ingredients(rule_base)
     rng.shuffle(ingredients)
     for ingredient in ingredients:
         try:
