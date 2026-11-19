@@ -487,7 +487,9 @@ def test_label_distribution_over_1000_seeds_k137(rule_base):
     )
     # Why: K137 etiket notta yazılandan türetilir; K127 öncesi dağılım ADJUST_DOSE 46, APPROVE 236,
     # ASK 176, CONTRAINDICATED 162, DEFER 263, REGULATORY_MISMATCH 81, WARN 36 idi (46 tohum değişti)
+    # Why: K165 (f8117e5) Tarka/Verapin'i verapamil + trandolapril olarak çözer; fikstürde trandolapril
+    # yok, ürünler havuzdan çıktı: 76 tohumun notu değişti, önceki 46/222/211/162/258/68/33 idi.
     assert counts == {
-        "ADJUST_DOSE": 46, "APPROVE": 222, "ASK": 211, "CONTRAINDICATED": 162,
-        "DEFER": 258, "REGULATORY_MISMATCH": 68, "WARN": 33,
+        "ADJUST_DOSE": 45, "APPROVE": 223, "ASK": 212, "CONTRAINDICATED": 163,
+        "DEFER": 261, "REGULATORY_MISMATCH": 60, "WARN": 36,
     }  # fmt: skip
