@@ -119,7 +119,7 @@ def pool(rule_base):
     return [(c, label_case(c, rule_base)) for c in cases]
 
 
-def _from_pool(name, pool, pred, target, fills=None):
+def _from_pool(name, pool, pred, target, fills=None, priority=0):
     """Havuzdan `pred`i sağlayan vakaları tohuma göre döndüren sentetik alt küme."""
     chosen = [c for c, lc in pool if pred(lc)]
     return ds.Subset(
@@ -127,6 +127,7 @@ def _from_pool(name, pool, pred, target, fills=None):
         target,
         lambda seed, _o: [ds.Member(name, chosen[seed % len(chosen)], None)],
         fills,
+        priority,
     )
 
 
@@ -206,3 +207,27 @@ def test_sample_quota_remainder_phase_terminates_when_targets_are_met(rule_base,
     out, stats = ds.sample_quota(range(150), [only_ask, rest], _QUOTA, {}, rule_base)
     assert len(out) == sum(_QUOTA.values()) and stats.accepted == len(out)
     assert out[-1].subset == "rest"
+
+
+def test_sample_quota_target_stuck_on_full_label_is_trimmed_and_reported(
+    rule_base, pool, monkeypatch
+):
+    monkeypatch.setattr(ds, "TRIM_AFTER_LABEL_FULL", 5)
+    only_ask = _from_pool("ask", pool, lambda lc: lc.decision.label is L.ASK, 5)
+    rest = _from_pool("rest", pool, lambda lc: True, None)
+    quota = {L.ASK: 2, L.APPROVE: 2, L.DEFER: 2}
+    out, stats = ds.sample_quota(range(150), [only_ask, rest], quota, {}, rule_base)
+    assert len(out) == 6
+    assert stats.subsets["ask"] == {"target": 5, "taken": 2, "trimmed_at": 2}
+    assert stats.subsets["rest"]["trimmed_at"] is None
+
+
+def test_sample_quota_hard_subsets_fill_before_variant_tier(rule_base, pool):
+    hard = _from_pool("hard", pool, lambda lc: lc.decision.label is L.APPROVE, 2)
+    late = _from_pool(
+        "late", pool, lambda lc: lc.decision.label is L.DEFER, 2, priority=1
+    )
+    rest = _from_pool("rest", pool, lambda lc: True, None)
+    quota = {L.APPROVE: 3, L.DEFER: 3}
+    out, _ = ds.sample_quota(range(150), [late, hard, rest], quota, {}, rule_base)
+    assert [s.subset for s in out[:4]] == ["hard", "hard", "late", "late"]

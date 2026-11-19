@@ -61,6 +61,9 @@ LABEL_ORDER = (
 
 # Why: mühendislik sabiti, tezde belirtilmemiş; art arda bu kadar kabulsüz tohum = örnekleme ilerlemiyor
 MAX_BARREN_SEEDS = 20_000
+# Why: mühendislik sabiti, tezde belirtilmemiş (K178); evre 2'de bir alt küme art arda bu kadar adayı
+# "etiket kotası dolu" nedeniyle reddedilirse hedefi o anki sayısına iner
+TRIM_AFTER_LABEL_FULL = 200
 PROGRESS_EVERY = 1_000
 
 REJECT_LABEL_FULL = "etiket kotası dolu"
@@ -91,6 +94,7 @@ class Subset:
     target: int | None
     make: Callable[[int, frozenset[DecisionLabel]], list[Member]]
     fills: CheckType | None = None
+    priority: int = 0  # evre 2'de küçük olan önce (K178: zor 0, ek yazım 1)
 
 
 @dataclass(frozen=True)
@@ -108,6 +112,8 @@ class SamplingStats:
     accepted: int = 0
     rejected: Counter = field(default_factory=Counter)  # neden -> aday sayısı
     seconds: float = 0.0  # dosya içeriğine girmez
+    # alt küme -> {target (None = kalan), taken, trimmed_at (kısılma anındaki sayı ya da None)}
+    subsets: dict[str, dict] = field(default_factory=dict)
 
 
 def label_quotas(size: int) -> dict[DecisionLabel, int]:
@@ -123,23 +129,29 @@ def _pick_subset(
     seed: int,
     subsets: Sequence[Subset],
     taken: Counter,
+    targets: dict[str, int | None],
     unmet: set[CheckType],
 ) -> tuple[Subset, str]:
-    """K176 evreleri: (1) karşılanmamış asgariyi dolduran alt küme, yoksa kalan alt küme;
-    (2) hedefi dolmamış alt kümeler (açığa orantılı, tohumdan deterministik); (3) kalan alt küme."""
-    remainder = next((s for s in subsets if s.target is None), None)
+    """K176/K178 evreleri: (1) karşılanmamış asgariyi dolduran alt küme, yoksa kalan alt küme;
+    (2) hedefi dolmamış alt kümeler, `priority` sırasıyla (zor, sonra ek yazım; kendi içinde açığa
+    orantılı, tohumdan deterministik); (3) kalan alt küme. `targets` kısılmış hedeflerdir."""
+    remainder = next((s for s in subsets if targets[s.name] is None), None)
     if unmet:
         fills = next((s for s in subsets if s.fills in unmet), None)
         if fills or remainder:
             return fills or remainder, PHASE_MINIMUM
-    sized = [s for s in subsets if s.target is not None]
-    deficits = [max(s.target - taken[s.name], 0) for s in sized]
-    if any(deficits):
-        pick = random.Random(f"subset:{seed}").choices(sized, deficits)[0]
-        return pick, PHASE_TARGETS
+    sized = [s for s in subsets if targets[s.name] is not None]
+    deficit = {s.name: max(targets[s.name] - taken[s.name], 0) for s in sized}
+    for tier in sorted({s.priority for s in sized}):
+        group = [s for s in sized if s.priority == tier and deficit[s.name]]
+        if group:
+            weights = [deficit[s.name] for s in group]
+            return random.Random(f"subset:{seed}").choices(group, weights)[
+                0
+            ], PHASE_TARGETS
     if remainder:
         return remainder, PHASE_REMAINDER
-    weights = [max(s.target, 1) for s in sized]
+    weights = [max(targets[s.name], 1) for s in sized]
     return random.Random(f"subset:{seed}").choices(sized, weights)[0], PHASE_TARGETS
 
 
@@ -159,6 +171,9 @@ def sample_quota(
     seen_notes: set[str] = set()
     out: list[Sampled] = []
     stats = SamplingStats()
+    targets = {s.name: s.target for s in subsets}
+    label_full_streak: Counter = Counter()
+    trimmed: dict[str, int] = {}
     barren = 0
     start = time.perf_counter()
     for seed in seeds:
@@ -173,7 +188,7 @@ def sample_quota(
         barren += 1
         stats.scanned += 1
         open_labels = frozenset(k for k, v in room.items() if v > 0)
-        subset, phase = _pick_subset(seed, subsets, taken, unmet)
+        subset, phase = _pick_subset(seed, subsets, taken, targets, unmet)
         if progress and stats.scanned % PROGRESS_EVERY == 0:
             progress(f"taranan {stats.scanned}, kabul {stats.accepted}, evre {phase}")
         try:
@@ -186,7 +201,12 @@ def sample_quota(
         reason = _reject_reason(members, labeled, kinds, room, seen_notes, unmet)
         if reason:
             stats.rejected[reason] += 1
+            if reason == REJECT_LABEL_FULL and phase == PHASE_TARGETS:
+                label_full_streak[subset.name] += 1
+                if label_full_streak[subset.name] >= TRIM_AFTER_LABEL_FULL:
+                    targets[subset.name] = trimmed[subset.name] = taken[subset.name]
             continue
+        label_full_streak[subset.name] = 0
         for m, lc, k in zip(members, labeled, kinds, strict=True):
             room[lc.decision.label] -= 1
             have.update(k)
@@ -196,6 +216,14 @@ def sample_quota(
         barren = 0
         stats.accepted += len(members)
     stats.seconds = time.perf_counter() - start
+    stats.subsets = {
+        s.name: {
+            "target": s.target,
+            "taken": taken[s.name],
+            "trimmed_at": trimmed.get(s.name),
+        }
+        for s in subsets
+    }
     _require_complete(room, minimums, have)
     return out, stats
 
@@ -470,7 +498,13 @@ def build_split(
 ) -> SplitResult:
     """Aynı (spec, taban) → aynı kayıtlar (süre hariç). Hata: kota/asgari doldurulamadı, kapı ihlali."""
     subsets = [
-        Subset(s.name, s.target, _subset_maker(s, rule_base), s.fills)
+        Subset(
+            s.name,
+            s.target,
+            _subset_maker(s, rule_base),
+            s.fills,
+            int(s.kind is SubsetKind.VARIANT),
+        )
         for s in spec.subsets
     ]
     sampled, stats = sample_quota(
@@ -549,6 +583,10 @@ def build_manifest(
             "scanned": sampling.scanned,
             "accepted": sampling.accepted,
             "rejected": dict(sorted(sampling.rejected.items())),
+            "subsets": {
+                k: {**v, "target": "kalan" if v["target"] is None else v["target"]}
+                for k, v in sampling.subsets.items()
+            },
             "seconds": round(sampling.seconds, 1),  # dosya hash'ine girmez
         },
     }
