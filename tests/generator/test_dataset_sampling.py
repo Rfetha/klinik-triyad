@@ -4,6 +4,7 @@ import pytest
 
 from rxlab.contracts.enums import CheckType, DecisionLabel
 from rxlab.generator import dataset as ds
+from rxlab.generator.labeler import label_case
 from rxlab.generator.note_generator import GeneratorConfig, generate_case
 
 L = DecisionLabel
@@ -86,3 +87,25 @@ def test_sample_quota_note_texts_are_unique(rule_base):
     out, _ = _sample(rule_base)
     notes = [s.member.case.note_text for s in out]
     assert len(set(notes)) == len(notes)
+
+
+def _label_cases(rule_base, label, n=40):
+    """Fikstür tabanda `label` etiketli ilk n vaka (sentetik alt küme girdisi)."""
+    found = []
+    for seed in range(400):
+        case = generate_case(seed, GeneratorConfig(), rule_base)
+        if label_case(case, rule_base).decision.label is label:
+            found.append(case)
+            if len(found) == n:
+                break
+    return found
+
+
+def test_sample_quota_no_acceptance_for_too_long_raises(rule_base, monkeypatch):
+    monkeypatch.setattr(ds, "MAX_BARREN_SEEDS", 10)
+    ask = _label_cases(rule_base, L.ASK)
+    only_ask = ds.Subset(
+        "ask", 10, lambda seed, _o: [ds.Member("hard:X", ask[seed % len(ask)], None)]
+    )
+    with pytest.raises(ValueError, match="art arda kabulsüz"):
+        ds.sample_quota(range(1000), [only_ask], {L.APPROVE: 1}, {}, rule_base)

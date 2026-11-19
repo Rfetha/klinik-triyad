@@ -138,3 +138,14 @@ def test_split_specs_sizes_and_excluded_styles_follow_k173():
     for spec in ds.SPLITS.values():
         non_fill = sum(s.target for s in spec.subsets)
         assert non_fill == spec.size or spec.name == "test_id"
+
+
+def test_write_split_existing_file_is_refused_and_no_tmp_left(small_result, tmp_path):
+    out = tmp_path / "x.jsonl"
+    ds.write_split(small_result, out)
+    assert (tmp_path / "x.manifest.json").exists()
+    assert not list(tmp_path.glob("*.tmp"))
+    before = out.read_bytes()
+    with pytest.raises(FileExistsError):
+        ds.write_split(small_result, out)
+    assert out.read_bytes() == before

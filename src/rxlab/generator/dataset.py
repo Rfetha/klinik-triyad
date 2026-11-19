@@ -59,6 +59,9 @@ LABEL_ORDER = (
     DecisionLabel.DEFER,
 )
 
+# Why: mühendislik sabiti, tezde belirtilmemiş; art arda bu kadar kabulsüz tohum = örnekleme ilerlemiyor
+MAX_BARREN_SEEDS = 20_000
+
 REJECT_LABEL_FULL = "etiket kotası dolu"
 REJECT_DUPLICATE_NOTE = "tekrar eden not metni"
 REJECT_MINIMUM_PRIORITY = "bulgu asgarisi önceliği"
@@ -140,11 +143,18 @@ def sample_quota(
     seen_notes: set[str] = set()
     out: list[Sampled] = []
     stats = SamplingStats()
+    barren = 0
     start = time.perf_counter()
     for seed in seeds:
         if not sum(room.values()):
             break
         unmet = {k for k, m in minimums.items() if have[k] < m}
+        if barren >= MAX_BARREN_SEEDS:
+            raise ValueError(
+                f"{barren} tohum art arda kabulsüz (kalan oda: {dict(room)}, "
+                f"red nedenleri: {dict(stats.rejected)})"
+            )
+        barren += 1
         stats.scanned += 1
         open_labels = frozenset(k for k, v in room.items() if v > 0)
         subset = _pick_subset(seed, subsets, taken, unmet)
@@ -165,6 +175,7 @@ def sample_quota(
             seen_notes.add(m.case.note_text)
             out.append(Sampled(seed, subset.name, m, lc, k))
         taken[subset.name] += len(members)
+        barren = 0
         stats.accepted += len(members)
     stats.seconds = time.perf_counter() - start
     _require_complete(room, minimums, have)
@@ -517,10 +528,29 @@ def build_manifest(
     }
 
 
+def _manifest_path(out: Path) -> Path:
+    return out.with_suffix(".manifest.json")
+
+
+def refuse_existing(out: Path) -> None:
+    for path in (out, _manifest_path(out)):
+        if path.exists():
+            raise FileExistsError(
+                f"{path} var; üzerine yazılmaz (sil ya da başka yol ver)"
+            )
+
+
+def _write_atomic(path: Path, data: bytes) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+
+
 def write_split(result: SplitResult, out: Path) -> Path:
-    """`out` JSONL'ini ve yanına `<ad>.manifest.json`'u yazar; manifest yolunu döndürür."""
+    """`out` JSONL'ini ve yanına `<ad>.manifest.json`'u yazar (önce JSONL; ikisi de tmp → rename);
+    var olan dosyanın üzerine yazmaz. Manifest yolunu döndürür."""
+    refuse_existing(out)
     data = jsonl_bytes(result.records)
-    out.write_bytes(data)
     manifest = build_manifest(
         result.spec.name,
         _spec_json(result.spec),
@@ -528,11 +558,10 @@ def write_split(result: SplitResult, out: Path) -> Path:
         len(result.records),
         result.stats,
     )
-    path = out.with_suffix(".manifest.json")
-    path.write_text(
-        json.dumps(manifest, sort_keys=True, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    _write_atomic(out, data)
+    path = _manifest_path(out)
+    text = json.dumps(manifest, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
+    _write_atomic(path, text.encode("utf-8"))
     return path
 
 
@@ -541,6 +570,7 @@ def main() -> None:
     parser.add_argument("split", choices=sorted(SPLITS))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    refuse_existing(args.out)  # uzun üretimden önce
     result = build_split(SPLITS[args.split], load_real_rule_base())
     manifest = write_split(result, args.out)
     print(f"{len(result.records)} satır -> {args.out}; manifest {manifest}")
