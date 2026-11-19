@@ -14,6 +14,7 @@ from pathlib import Path
 
 from rxlab.contracts.enums import CheckType, DecisionLabel
 from rxlab.contracts.reading import Reading
+from rxlab.generator.dataset import label_quotas
 from rxlab.generator.feasibility import KUB_FILE, ROOT, load_real_rule_base
 from rxlab.generator.note_generator import GeneratorConfig, generator_ingredients
 from rxlab.tools.identity import IdentityResolver
@@ -126,8 +127,11 @@ def render_report(
             lambda r: [r["decision_label"]],
         )
     )
+    quota = sorted({q for n in splits.values() for q in label_quotas(len(n)).values()})
     parts.append(
-        "REGULATORY_MISMATCH sayısı küçükse (K171) betimsel okunur; tam dengeli kota hedefi ~357'şerdir."
+        "REGULATORY_MISMATCH sayısı küçükse (K171) betimsel okunur; etiket başına kota hedefi: "
+        + "/".join(map(str, quota))
+        + "."
     )
 
     hhr_rows = []
@@ -209,7 +213,8 @@ def render_report(
             + "\n\nKapsanan > havuz farkı: kombinasyon ürünlerinin ikinci etkeni havuz dışı kalabilir. "
             + " ".join(notes)
             + "\n\nKapsam sınırı: sonuçlar yalnız kapsanan etkenler için geçerlidir; havuzdan"
-            " dışlanan etkenler (K170-6) ve KÜB dışı ilaçlar (%10) test dışıdır."
+            " dışlanan etkenler (K170-6) ve KÜB dışı ilaçlar "
+            f"(%{100 * GeneratorConfig().no_kub_drug_share:.0f}) test dışıdır."
         )
 
     meta = json.loads(kub_file.read_text("utf-8"))["meta"]
@@ -301,6 +306,11 @@ def build_hashes(data_dir: Path = DATA, kub_file: Path = KUB_FILE) -> dict:
         raise ValueError(
             f"test kümeleri farklı üretici commit'leriyle üretilmiş: {sorted(commits)}"
         )
+    for f, m in zip(TEST_FILES.values(), manifests):
+        if m["file_sha256"] != sha256_file(data_dir / f):
+            raise ValueError(f"{f}: manifest file_sha256 dosyayla uyuşmuyor")
+        if m["kub_sha256"] != sha256_file(kub_file):
+            raise ValueError(f"{f}: manifest kub_sha256 kub.json ile uyuşmuyor")
     return {
         "files": {f: sha256_file(data_dir / f) for f in HASHED_FILES},
         "generator_commit": commits.pop(),

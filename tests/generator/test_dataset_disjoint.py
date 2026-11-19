@@ -49,6 +49,33 @@ def orphan_variants(splits) -> dict[str, int]:
     return out
 
 
+def seeds_out_of_range(splits) -> dict[str, int]:
+    return {
+        n: sum(r["seed"] not in SEED_RANGES[n] for r in rows)
+        for n, rows in splits.items()
+    }
+
+
+def _rec(seed, note, case_type="normal", source_seed=None):
+    return {
+        "seed": seed,
+        "note_text": note,
+        "case_type": case_type,
+        "source_seed": source_seed,
+    }
+
+
+def test_helpers_catch_overlap_duplicates_orphans_and_bad_seeds():
+    splits = {
+        "sft": [_rec(1, "a"), _rec(2, "a"), _rec(3, "v", "variant:FORMAT", 9)],
+        "test_id": [_rec(3_000_001, "a"), _rec(5, "z")],
+    }
+    assert overlap_table(splits) == {("sft", "test_id"): 1}
+    assert inner_duplicates(splits) == {"sft": 1, "test_id": 0}
+    assert orphan_variants(splits) == {"sft": 1, "test_id": 0}
+    assert seeds_out_of_range(splits) == {"sft": 0, "test_id": 1}
+
+
 def test_seed_ranges_are_pairwise_disjoint():
     for (a, ra), (b, rb) in itertools.combinations(SEED_RANGES.items(), 2):
         assert not (ra.start < rb.stop and rb.start < ra.stop), f"{a} ve {b} çakışıyor"
@@ -69,3 +96,4 @@ def test_splits_notes_disjoint_and_unique_and_variants_closed(capsys):
     assert not any(table.values()), table
     assert not any(inner_duplicates(splits).values()), inner_duplicates(splits)
     assert not any(orphan_variants(splits).values()), orphan_variants(splits)
+    assert not any(seeds_out_of_range(splits).values()), seeds_out_of_range(splits)

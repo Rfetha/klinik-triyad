@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from rxlab.contracts.enums import CheckType
 from rxlab.generator.composition import (
     LEG_OF_CHECK,
@@ -67,23 +69,28 @@ def test_render_report_same_input_gives_same_bytes(tmp_path):
     assert _report(tmp_path) == _report(tmp_path)
 
 
-def test_build_hashes_mismatched_generator_commits_raises(tmp_path):
-    for name, commit in (("test_id_2500", "a"), ("test_ood_2500", "b")):
-        (tmp_path / f"{name}.jsonl").write_text("x\n")
-        (tmp_path / f"{name}.manifest.json").write_text(
-            json.dumps({"git_commit": commit})
-        )
-    (tmp_path / "test_bilesim.md").write_text("r\n")
+def _write_split(tmp_path, kub, name, commit, **override):
+    data = f"{name} satırı\n"
+    (tmp_path / f"{name}.jsonl").write_text(data)
+    manifest = {
+        "git_commit": commit,
+        "file_sha256": sha256_file(tmp_path / f"{name}.jsonl"),
+        "kub_sha256": sha256_file(kub),
+        **override,
+    }
+    (tmp_path / f"{name}.manifest.json").write_text(json.dumps(manifest))
+
+
+def _hash_setup(tmp_path, ood_commit="a", **ood_override):
     kub = _kub(tmp_path)
-    try:
-        build_hashes(tmp_path, kub)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("commit uyuşmazlığı ValueError vermeli")
-    (tmp_path / "test_ood_2500.manifest.json").write_text(
-        json.dumps({"git_commit": "a"})
-    )
+    (tmp_path / "test_bilesim.md").write_text("r\n")
+    _write_split(tmp_path, kub, "test_id_2500", "a")
+    _write_split(tmp_path, kub, "test_ood_2500", ood_commit, **ood_override)
+    return kub
+
+
+def test_build_hashes_consistent_inputs_returns_hashes(tmp_path):
+    kub = _hash_setup(tmp_path)
     out = build_hashes(tmp_path, kub)
     assert out["generator_commit"] == "a"
     assert out["kub_sha256"] == sha256_file(kub)
@@ -92,6 +99,16 @@ def test_build_hashes_mismatched_generator_commits_raises(tmp_path):
         "test_ood_2500.jsonl",
         "test_bilesim.md",
     }
+
+
+@pytest.mark.parametrize(
+    "ood_commit, override",
+    [("b", {}), ("a", {"file_sha256": "0"}), ("a", {"kub_sha256": "0"})],
+)
+def test_build_hashes_inconsistent_manifest_raises(tmp_path, ood_commit, override):
+    kub = _hash_setup(tmp_path, ood_commit, **override)
+    with pytest.raises(ValueError):
+        build_hashes(tmp_path, kub)
 
 
 def test_every_check_type_is_mapped_to_a_leg_or_listed_unmapped():
