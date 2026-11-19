@@ -1,0 +1,88 @@
+{
+  "dataset_version": "faz10-v1",
+  "file_sha256": "d1414decd2899516e1e548dbb9e7c93f3a4e80983fdc6787d4a44c7b9fa80989",
+  "git_commit": "fbf11e27b7c49a667cd47ede4419e1f6d8baae01",
+  "kub_sha256": "fdd6dd35a5bea1312f8861a8726da322be30c077e4fc95119a2aa7c54466ae2e",
+  "python_version": "3.12.3",
+  "rows": 2500,
+  "sampling": {
+    "accepted": 2500,
+    "rejected": {
+      "bulgu asgarisi önceliği": 5157,
+      "etiket kotası dolu": 10648
+    },
+    "scanned": 18305,
+    "seconds": 1687.9,
+    "subsets": {
+      "hard:LAB_NEAR_THRESHOLD": {
+        "taken": 100,
+        "target": 0,
+        "trimmed_at": null
+      },
+      "normal": {
+        "taken": 2400,
+        "target": "kalan",
+        "trimmed_at": null
+      }
+    }
+  },
+  "seed_range": [
+    3000000,
+    4000000
+  ],
+  "spec": {
+    "label_quota": {
+      "ADJUST_DOSE": 357,
+      "APPROVE": 357,
+      "ASK": 357,
+      "CONTRAINDICATED": 358,
+      "DEFER": 357,
+      "REGULATORY_MISMATCH": 357,
+      "WARN": 357
+    },
+    "minimums": {
+      "ALLERGY": 100,
+      "INTERACTION": 100,
+      "LAB": 100
+    },
+    "name": "test_id",
+    "size": 2500,
+    "subsets": [
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "NORMAL",
+        "name": "normal",
+        "target": "kalan"
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": "LAB",
+        "kind": "HARD",
+        "name": "hard:LAB_NEAR_THRESHOLD",
+        "target": 0
+      }
+    ]
+  },
+  "split": "test_id"
+}

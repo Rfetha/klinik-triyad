@@ -1,0 +1,281 @@
+{
+  "dataset_version": "faz10-v1",
+  "file_sha256": "a8d2c26775e9c348babce8f75e70e99a104abe7ec0254032651a1b848f71d5af",
+  "git_commit": "fbf11e27b7c49a667cd47ede4419e1f6d8baae01",
+  "kub_sha256": "fdd6dd35a5bea1312f8861a8726da322be30c077e4fc95119a2aa7c54466ae2e",
+  "python_version": "3.12.3",
+  "rows": 400,
+  "sampling": {
+    "accepted": 400,
+    "rejected": {
+      "etiket kotası dolu": 1237
+    },
+    "scanned": 1574,
+    "seconds": 165.9,
+    "subsets": {
+      "hard:EGFR_NEAR_THRESHOLD": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "hard:INTERACTING_PAIR": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "hard:INTERMEDIATE_SUSCEPTIBILITY": {
+        "taken": 8,
+        "target": 8,
+        "trimmed_at": null
+      },
+      "hard:LAB_NEAR_THRESHOLD": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "hard:MEASURE_MISMATCH": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "hard:MISSING_WEIGHT": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "hard:POLYPHARMACY": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "hard:PREGNANCY_UNSTATED": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "hard:UNITLESS_VALUE": {
+        "taken": 9,
+        "target": 9,
+        "trimmed_at": null
+      },
+      "normal": {
+        "taken": 239,
+        "target": "kalan",
+        "trimmed_at": null
+      },
+      "variant": {
+        "taken": 81,
+        "target": 80,
+        "trimmed_at": null
+      }
+    }
+  },
+  "seed_range": [
+    1000000,
+    2000000
+  ],
+  "spec": {
+    "label_quota": {
+      "ADJUST_DOSE": 57,
+      "APPROVE": 57,
+      "ASK": 57,
+      "CONTRAINDICATED": 58,
+      "DEFER": 57,
+      "REGULATORY_MISMATCH": 57,
+      "WARN": 57
+    },
+    "minimums": {},
+    "name": "dogrulama",
+    "size": 400,
+    "subsets": [
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "NORMAL",
+        "name": "normal",
+        "target": "kalan"
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:POLYPHARMACY",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:EGFR_NEAR_THRESHOLD",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:UNITLESS_VALUE",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:MEASURE_MISMATCH",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:MISSING_WEIGHT",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:INTERACTING_PAIR",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:LAB_NEAR_THRESHOLD",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:PREGNANCY_UNSTATED",
+        "target": 9
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "HARD",
+        "name": "hard:INTERMEDIATE_SUSCEPTIBILITY",
+        "target": 8
+      },
+      {
+        "config": {
+          "date_span_days": 90,
+          "diagnosis_match_share": 0.8,
+          "excluded_styles": [
+            "TABLE"
+          ],
+          "max_drugs": 4,
+          "no_kub_drug_share": 0.1,
+          "umol_share": 0.3333333333333333,
+          "unitless_share": 0.3333333333333333
+        },
+        "fills": null,
+        "kind": "VARIANT",
+        "name": "variant",
+        "target": 80
+      }
+    ]
+  },
+  "split": "dogrulama"
+}
