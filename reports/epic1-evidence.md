@@ -263,6 +263,16 @@ Durak doğrulaması (2026-11-20, koordinatör): `uv run pytest` dizin başına (
 
 `data/real_language_rules.md` (tezdeki `data/gercek_dil_kural.md`, K101 adı) K19, K20, K21/K63 ve paylaşım kuralını içerir; vaka çıkarımı İP4'e bırakıldı. Commit `887cc23`.
 
+
+## Kart 1.4 ve 1.3 kapanışı (2026-11-20, K185)
+
+- **İlk SFT koşusu** `runs/sft-20261120-1034/` (`train_sft.py` `627d287`, `ac7076e`; veri `sft_ilk` 600 kayıt → 1.200 örnek, `sft_data.py` `f1c4e36`; K180 max_length 3.072): 150 adım, 1.624,5 sn, tepe VRAM 8,67 GB, son kayıp 0,0077, kesilen 0; LoRA 186 dil modeli katmanı, görsel kule 0, adaptör 372 anahtar.
+- **Değerlendirme** `reports/egitim/sft_rapor.{json,md}` (`eval_sft.py` `95e5328`, önbellek düzeltmesi `8ab428a`; `dogrulama_400`, ID; rapor + koşu `9c3fff4`):
+  - Okuma: geçerli 398/400 (şema hatası 2, JSON hatası 0, kesilme 0); tamamen doğru 383/400; ilaç ad 0,994, etken 0,994, günlük doz 0,989.
+  - Karar (altın okumadan istem): 299/400 (0,748), kesilme 0, biçim hatası 0; think ort 71,6, en fazla 269 (≤250 oranı 0,9975). Etiket başına: REGULATORY_MISMATCH 0,965, APPROVE 0,877, DEFER 0,877, CONTRAINDICATED 0,724, ASK 0,684, WARN 0,614, ADJUST_DOSE 0,491 (14'ü DEFER). P16 32/40 (eski tek çağrı biçimi) eşdeğer değil.
+- **K184 sonucu: negatif.** Kesilme %0 tuttu; biçim %100 (okuma şema hatası 2), think ≤250 (1 vaka 269) ve karar doğruluğu ≥ %80 (%74,8) tutmadı. Bu adaptör ckpt1 değildir.
+- **Kapanış (K185, kullanıcı):** Kart 1.4 negatif sonuçla, Kart 1.3 a-f ile kapandı; açık kalanlar (ikinci SFT, ckpt1 + GGUF = 1.4.g, ÇK.4.b ckpt1 VRAM ölçümü, 1.3.g-h) Kart 1.11'e geçti. Hazır araçlar: `merge_sft.py` `502d41f` (GGUF dumanı geçti), `grpo_vram.py` `e8a3872` (K182; taban modelle 2.048 dumanı: adım 270,4 / 244,9 sn, kart tepesi 11,91 / 11,91 GB).
+- **Yol boyunca bulunan hata:** `eval_sft` önbelleği (kind, seed) ile eşliyordu; ek yazım varyantları kaynak tohumunu taşıdığı için 81 vaka yanlış cevap aldı; düzeltme (kind, seed, case_type) `8ab428a`, 81 vaka yeniden üretildi.
 ## Pano metinleri (2026-11-16'da değiştirilmeden taşındı)
 
 Kart özetleri kısaltılırken panodan çıkan tam metinler.
