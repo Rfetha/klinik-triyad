@@ -78,7 +78,7 @@ def test_summarize_reading_counts_statuses(records, resolver):
 
 
 def _dec(records, output, truncated=False):
-    return score_decision(output, truncated, records[0], lambda s: len(s.split()))
+    return score_decision(output, truncated, 7, records[0], lambda s: len(s.split()))
 
 
 def test_score_decision_gold_target_is_correct(records):
@@ -110,7 +110,7 @@ def test_score_decision_truncated_is_never_correct(records):
 def test_summarize_decision_confusion_and_errors(records):
     good = records[0]["decision_target"].removeprefix("<think>")
     rs = [_dec(records, good), _dec(records, "x"), _dec(records, good, True)]
-    s = summarize_decision(rs, [5])
+    s = summarize_decision(rs, [5], [9])
     lab = records[0]["decision_label"]
     assert s["correct"] == 1 and s["truncated"] == 1
     assert s["format_errors"] == {"THINK_NOT_CLOSED": 1}
@@ -121,3 +121,21 @@ def test_summarize_decision_confusion_and_errors(records):
 def test_split_think_without_close_returns_no_answer():
     assert split_think("<think>abc") == ("abc", "")
     assert split_think("a</think>\nb") == ("a", "\nb")
+
+
+def test_score_decision_truncated_unclosed_think_counts_think_and_no_format_error(
+    records,
+):
+    r = _dec(records, "uzun düşünce sürüyor", truncated=True)
+    assert r["think_tokens"] == 3 and r["format_error"] is None
+
+
+def test_summarize_decision_think_limit_rate_uses_all_cases_as_denominator(records):
+    long_think = "kelime " * 300
+    rs = [
+        _dec(records, records[0]["decision_target"].removeprefix("<think>")),
+        _dec(records, long_think, truncated=True),
+    ]
+    s = summarize_decision(rs, [5], [9])
+    assert s["think_tokens"]["within_250"] == 0.5
+    assert s["format_errors"] == {} and s["total_tokens_mean"] == 7

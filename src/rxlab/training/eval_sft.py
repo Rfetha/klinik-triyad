@@ -10,7 +10,6 @@ Karar istemi altın okumadan kurulur (SFT biçimi); uçtan uca zincir Faz 11'de.
 
 import argparse
 import json
-import logging
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -92,7 +91,7 @@ def score_reading(output: str, truncated: bool, record: dict, resolver) -> dict:
         except (jsonschema.ValidationError, ValidationError):
             status = "schema_error"
     if truncated:
-        status = "truncated"
+        status, model = "truncated", None
     gold = Reading.model_validate(record["gold_reading"])
     at_limit = lists_at_limit(model) if model else []
     if model is None:
@@ -122,7 +121,11 @@ def split_think(text: str) -> tuple[str, str]:
 
 
 def score_decision(
-    output: str, truncated: bool, record: dict, count_tokens: Callable[[str], int]
+    output: str,
+    truncated: bool,
+    n_generated: int,
+    record: dict,
+    count_tokens: Callable[[str], int],
 ) -> dict:
     """`output` istemin `<think>\\n`'inin devamıdır; çıkarım istemcisi gibi `<think>` öne eklenir."""
     text = "<think>" + output
@@ -137,10 +140,11 @@ def score_decision(
         "seed": record["seed"],
         "gold_label": gold_label,
         "pred_label": pred,
-        "format_error": error,
+        "format_error": None if truncated else error,
         "truncated": truncated,
         "correct": pred == gold_label and not truncated,
-        "think_tokens": count_tokens(think.strip()) if not error or answer else None,
+        "total_tokens": n_generated,
+        "think_tokens": count_tokens(think.strip()),
         "answer_tokens": count_tokens(answer.strip()) if answer else None,
         "gold_target": record["decision_target"],
         "output": output,
@@ -171,7 +175,9 @@ def summarize_reading(results: list[dict]) -> dict:
     }
 
 
-def summarize_decision(results: list[dict], gold_answer_tokens: list[int]) -> dict:
+def summarize_decision(
+    results: list[dict], gold_answer_tokens: list[int], gold_total_tokens: list[int]
+) -> dict:
     n = len(results)
     labels = sorted({r["gold_label"] for r in results})
     matrix: dict[str, Counter] = {label: Counter() for label in labels}
@@ -182,7 +188,8 @@ def summarize_decision(results: list[dict], gold_answer_tokens: list[int]) -> di
             else r["pred_label"] or f"FORMAT:{r['format_error']}"
         )
         matrix[r["gold_label"]][col] += 1
-    thinks = [r["think_tokens"] for r in results if r["think_tokens"] is not None]
+    thinks = [r["think_tokens"] for r in results]
+    totals = [r["total_tokens"] for r in results]
     answers = [r["answer_tokens"] for r in results if r["answer_tokens"] is not None]
     return {
         "n": n,
@@ -197,27 +204,29 @@ def summarize_decision(results: list[dict], gold_answer_tokens: list[int]) -> di
         },
         "confusion": {label: dict(c) for label, c in matrix.items()},
         "format_errors": dict(
-            Counter(r["format_error"] for r in results if r["format_error"])
+            Counter(
+                r["format_error"] for r in results if r["format_error"]
+            )  # kesilenler hariç
         ),
         "truncated": sum(r["truncated"] for r in results),
         "think_tokens": {
             "mean": mean(thinks) if thinks else None,
             "max": max(thinks, default=None),
             f"within_{THINK_LIMIT_TOKENS}": (
-                sum(t <= THINK_LIMIT_TOKENS for t in thinks) / len(thinks)
-                if thinks
-                else None
+                sum(t <= THINK_LIMIT_TOKENS for t in thinks) / n
             ),
         },
         "answer_tokens_mean": mean(answers) if answers else None,
         "gold_answer_tokens_mean": mean(gold_answer_tokens),
+        "total_tokens_mean": mean(totals),
+        "gold_total_tokens_mean": mean(gold_total_tokens),
     }
 
 
 def generate_all(
     adapter: Path, device: str, batch_size: int, examples: list[SftExample]
 ):
-    """Her örnek için (üretilen metin, kesildi mi, istem metni); açgözlü, sol dolgulu toplu üretim."""
+    """Her örnek için (üretilen metin, kesildi mi, üretilen token sayısı; EOS hariç); açgözlü, sol dolgulu toplu üretim."""
     import torch
     from peft import PeftModel
     from transformers import AutoTokenizer
@@ -226,29 +235,15 @@ def generate_all(
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, padding_side="left")
     base = load_base_model()
-    peft_warnings: list[str] = []
-
-    class _Collect(logging.Handler):
-        def emit(self, record):
-            peft_warnings.append(record.getMessage())
-
-    handler = _Collect(level=logging.WARNING)
-    logging.getLogger("peft").addHandler(handler)
     model = PeftModel.from_pretrained(base, str(adapter))
-    logging.getLogger("peft").removeHandler(handler)
-    # R19: eksik/beklenmeyen LoRA anahtarı = hata
-    bad = [
-        w for w in peft_warnings if "missing" in w.lower() or "unexpected" in w.lower()
-    ]
-    if bad:
-        raise ValueError(f"adaptör yüklemesinde anahtar uyarısı: {bad[:2]}")
+    # R19: eksik/fazla LoRA anahtarı = ValueError (peft yüklemede fazla anahtarı bildirmez)
     verify_adapter_keys(adapter, model)
     model = model.merge_and_unload().to(device).eval()
 
     prompts = [render(ex, tokenizer)["prompt"] for ex in examples]
     max_new = {"reading": READING_MAX_TOKENS, "decision": DECISION_MAX_TOKENS}
-    stop = {tokenizer.eos_token_id, tokenizer.pad_token_id}
-    out: list[tuple[str, bool, str] | None] = [None] * len(examples)
+    stop = tokenizer.convert_tokens_to_ids(["<|im_end|>", "<|endoftext|>"])
+    out: list[tuple[str, bool, int] | None] = [None] * len(examples)
     # Why: aynı türü bir arada gruplamak max_new_tokens'ı sabit tutar; uzunluğa göre sıralamak dolguyu azaltır
     for kind in ("reading", "decision"):
         idx = sorted(
@@ -265,6 +260,7 @@ def generate_all(
                     **enc,
                     do_sample=False,
                     max_new_tokens=max_new[kind],
+                    eos_token_id=stop,
                     pad_token_id=tokenizer.pad_token_id,
                 )
             for i, row in zip(
@@ -275,7 +271,7 @@ def generate_all(
                 out[i] = (
                     tokenizer.decode(ids, skip_special_tokens=False),
                     cut is None,
-                    prompts[i],
+                    len(ids),
                 )
             print(f"{kind} {min(s + batch_size, len(idx))}/{len(idx)}", flush=True)
     return out, tokenizer
@@ -296,7 +292,8 @@ def render_md(report: dict) -> str:
     return f"""# SFT değerlendirme raporu
 
 Adaptör: `{report["adapter"]}` · veri: `{report["data"]}` · vaka: {report["n_cases"]} · süre: {report["seconds"]} sn
-Test kümeleri (test_id/test_ood) kullanılmadı. Tezde geçme eşiği yok. Bilinen: test kümelerinde 6 vakanın altın karar metni 768 token'dan uzun (Faz 11).
+Test kümeleri (test_id/test_ood) kullanılmadı. Tezde geçme eşiği yok. Bilinen (K179, docs/decisions.md): test kümelerinde 6 vakanın (ID 2, OOD 4) altın karar hedefi 768 token'dan uzun (Faz 11).
+Not: HF serbest üretim; llama-server json_schema dilbilgisi yok, JSON/şema hata oranı üretim akışından kötü olabilir.
 {P16}.
 
 ## Okuma (düşünme KAPALI, max {READING_MAX_TOKENS} token)
@@ -310,7 +307,8 @@ Test kümeleri (test_id/test_ood) kullanılmadı. Tezde geçme eşiği yok. Bili
 
 ## Karar (düşünme AÇIK, altın okumadan istem, max {DECISION_MAX_TOKENS} token)
 - Doğruluk: {d["correct"]}/{d["n"]} ({d["accuracy"]:.3f}) · kesilme {d["truncated"]} · biçim hataları {json.dumps(d["format_errors"])}
-- think token: ort {t["mean"]} · en fazla {t["max"]} · <= {THINK_LIMIT_TOKENS} oranı {t[f"within_{THINK_LIMIT_TOKENS}"]}
+- think token (kapanmamış/kesilen dahil): ort {t["mean"]} · en fazla {t["max"]} · <= {THINK_LIMIT_TOKENS} oranı (n={d["n"]} üzerinden) {t[f"within_{THINK_LIMIT_TOKENS}"]}
+- Toplam üretim token (düşünme + cevap; P16'nın 63,9'u bu ölçüde): model ort {d["total_tokens_mean"]} · altın hedef ort {d["gold_total_tokens_mean"]}
 - Cevap token ortalaması: model {d["answer_tokens_mean"]} · altın hedef {d["gold_answer_tokens_mean"]}
 
 | Etiket | n | Doğruluk | Dağılım |
@@ -337,6 +335,8 @@ def main(
         ROOT / "data" / "drug_identity.json",
     )
     records = load_records(data)[:limit]
+    if bad := {r["split"] for r in records} - {"dogrulama"}:
+        raise ValueError(f"yalnız doğrulama kümesi değerlendirilir; split: {bad}")
     examples = build_examples(records, rule_base)
     generated, tokenizer = generate_all(adapter, device, batch_size, examples)
     resolver = IdentityResolver(rule_base)
@@ -348,9 +348,10 @@ def main(
     for i, rec in enumerate(records):
         text, trunc, _ = generated[2 * i]
         reading.append(score_reading(text, trunc, rec, resolver))
-        text, trunc, _ = generated[2 * i + 1]
-        decision.append(score_decision(text, trunc, rec, count))
+        text, trunc, n_tokens = generated[2 * i + 1]
+        decision.append(score_decision(text, trunc, n_tokens, rec, count))
     gold_tokens = [count(split_think(r["decision_target"])[1].strip()) for r in records]
+    gold_totals = [count(r["decision_target"].removeprefix("<think>")) for r in records]
     try:
         shown = str(adapter.resolve().relative_to(ROOT))
     except ValueError:
@@ -361,7 +362,7 @@ def main(
         "n_cases": len(records),
         "seconds": round(time.time() - t0, 1),
         "reading": summarize_reading(reading),
-        "decision": summarize_decision(decision, gold_tokens),
+        "decision": summarize_decision(decision, gold_tokens, gold_totals),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "sft_rapor.md").write_text(render_md(report), encoding="utf-8")
