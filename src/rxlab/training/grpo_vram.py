@@ -7,7 +7,6 @@ anlık üretilir (K170-5). Yan etki: `<out>/config.json` ve `<out>/summary.json`
 """
 
 import argparse
-import functools
 import json
 import subprocess
 import sys
@@ -183,11 +182,16 @@ def main(model_path: str, max_model_len: int, out: Path) -> None:
         [{"prompt": by_seed[s][0], "label": by_seed[s][2]} for s in chosen_seeds]
     )
 
-    # Why: TRL 1.16 LLM(...) çağrısına language_model_only geçirecek bir ayar sunmuyor
-    # (vllm_generation.py:347); Qwen3.5 görsel kulesini yüklemesin diye pilot gibi LLM sarılır (R19, §3.7 ayar 4).
-    vllm_generation.LLM = functools.partial(
-        vllm_generation.LLM, language_model_only=VLLM_LANGUAGE_MODEL_ONLY
-    )
+    # Why: K182 — TRL 1.16 LLM(...) çağrısı language_model_only/enforce_eager sunmaz ve max_num_batched_tokens'i 4096'ya
+    # sabitler (vllm_generation.py:347-361); §3.7 dört ayarı sabit kalır, yalnız vLLM ek yükü kısılır. max_num_seqs TRL'de
+    # zaten per_device × steps_per_generation = 64 (grpo_trainer.py:1124).
+    vllm_overrides = {
+        "language_model_only": VLLM_LANGUAGE_MODEL_ONLY,
+        "enforce_eager": True,
+        "max_num_batched_tokens": max_model_len,
+    }
+    original_llm = vllm_generation.LLM
+    vllm_generation.LLM = lambda **kw: original_llm(**{**kw, **vllm_overrides})
 
     args = GRPOConfig(
         output_dir=str(out / "trainer"),
@@ -237,6 +241,7 @@ def main(model_path: str, max_model_len: int, out: Path) -> None:
         "prompt_tokens": [by_seed[s][1] for s in chosen_seeds],
         "candidates": len(rows),
         "unfit_prompts": unfit,
+        "vllm_overrides": vllm_overrides,
         "args": args.to_dict(),
         "git_head": _git_head(),
         "versions": {
