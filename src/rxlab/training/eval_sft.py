@@ -2,6 +2,8 @@
 
 Kullanım: uv run --group ml python -m rxlab.training.eval_sft --adapter runs/<koşu>/adapter
           [--data data/dogrulama_400.jsonl] [--limit N] [--device cuda] [--batch-size 8] [--out-dir reports/egitim]
+          HF yolu (varsayılan, --engine hf). Deneme: --engine llama --llama-url http://127.0.0.1:8080 --gguf <bf16.gguf>
+          [--adapter <bilgi için>] — llama-server /completion, istemler HF ile aynı render + token dizisi.
 Yan etki: `<out-dir>/sft_rapor.json` ve `sft_rapor.md` yazar. Test kümelerine (test_id/test_ood) dokunmaz.
 
 Saf kısım (puanlama, toplama) transformers import etmez; model yükleme/üretim `generate_all`'dadır.
@@ -15,9 +17,11 @@ import os
 import time
 from collections import Counter
 from collections.abc import Callable
+from enum import StrEnum
 from pathlib import Path
 from statistics import mean
 
+import httpx
 import jsonschema
 from pydantic import ValidationError
 
@@ -33,6 +37,13 @@ from rxlab.training.sft_data import SftExample, build_examples, load_records, re
 
 ROOT = Path(__file__).resolve().parents[3]
 FIELDS = list(Reading.model_fields)
+STOP_TOKENS = ["<|im_end|>", "<|endoftext|>"]
+LLAMA_TIMEOUT_S = 600.0
+
+
+class Engine(StrEnum):
+    HF = "hf"
+    LLAMA = "llama"
 
 
 def _canon(value):
@@ -228,13 +239,38 @@ def summarize_decision(
     }
 
 
-def cache_key(adapter: Path, data: Path, batch_size: int) -> dict:
-    """Önbellek satırı anahtarı: başka adaptör/veri/token sınırı/parti boyutu koşusunun satırı karışmasın."""
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while block := f.read(1 << 20):
+            h.update(block)
+    return h.hexdigest()
+
+
+def cache_key(
+    adapter: Path | None,
+    data: Path,
+    batch_size: int | None,
+    *,
+    engine: Engine = Engine.HF,
+    gguf_sha256: str | None = None,
+) -> dict:
+    """Önbellek satırı anahtarı: başka adaptör/veri/token sınırı/parti boyutu/motor koşusunun satırı karışmasın.
+
+    hf: eski anahtar BİREBİR (mevcut önbellekler geçerli kalır; `engine` alanı yok = hf).
+    llama: `engine`, `gguf_sha256` (adaptör yerine); `adapter` ve `batch_size` anahtarda YOK, çünkü
+    üretimi etkilemez (adaptör GGUF'a birleşmiş, istekler sıralı); raporda batch_size null yazılır.
+    """
+    base = {
+        "data_sha256": file_sha256(data),
+        "max_new_tokens": [READING_MAX_TOKENS, DECISION_MAX_TOKENS],
+    }
+    if engine is Engine.LLAMA:
+        return {"engine": "llama", "gguf_sha256": gguf_sha256, **base}
     return {
         "adapter": str(adapter.resolve()),
         "batch_size": batch_size,
-        "data_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
-        "max_new_tokens": [READING_MAX_TOKENS, DECISION_MAX_TOKENS],
+        **base,
     }
 
 
@@ -390,6 +426,82 @@ def generate_all(
     return out, tokenizer
 
 
+def complete_tokens(
+    client: httpx.Client, prompt_ids: list[int], n_predict: int, stop: list[int]
+) -> tuple[list[int], bool]:
+    """llama-server `/completion`: (üretilen token kimlikleri EOS hariç, kesildi mi); açgözlü, HTTP hatası yükselir.
+
+    Kaynak (tools/server, rxlab-llama.cpp): `tokens` yalnız `return_tokens` ile dolar ve EOS token'ını da
+    içerir (server-context.cpp:2143 process_token, EOS kontrolü :2254 `llama_vocab_is_eog`; Qwen'de
+    `<|im_end|>` ve `<|endoftext|>` EOG kümesinde: src/llama-vocab.cpp:3272-3279). `stop_type`:
+    "eos" | "limit" (server-task.cpp:243); `truncated` alanı yalnız İSTEM kırpılması demek, bu yüzden
+    kesilme `stop_type == "limit"` (n_predict ya da bağlam tükenmesi) alınır. Metin çağıranda HF
+    tokenizer ile `skip_special_tokens=False` çözülür: içerik alanındaki özel-token yazımına bağımlı değil.
+    `cache_prompt: false`: önceki isteğin KV'sinden devam sonucu sayısal olarak değiştirebilir.
+    """
+    response = client.post(
+        "/completion",
+        json={
+            "prompt": prompt_ids,
+            "temperature": 0,
+            "n_predict": n_predict,
+            "cache_prompt": False,
+            "return_tokens": True,
+            "stream": False,
+        },
+    )
+    response.raise_for_status()
+    body = response.json()
+    tokens, stop_type = body["tokens"], body["stop_type"]
+    if stop_type == "limit":
+        return tokens, True
+    if stop_type != "eos" or not tokens or tokens[-1] not in stop:
+        raise ValueError(
+            f"beklenmeyen llama-server durumu: stop_type={stop_type!r}, son token={tokens[-1:]}"
+        )
+    return tokens[:-1], False
+
+
+def generate_llama(
+    client: httpx.Client,
+    examples: list[SftExample],
+    cache: Path,
+    key: dict,
+):
+    """`generate_all` ile aynı dönüş; istekler sıralı (tek istek uçuşta). Önbellek satırı her istekte yazılır."""
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+    cached = load_cache(cache, key)
+    max_new = {"reading": READING_MAX_TOKENS, "decision": DECISION_MAX_TOKENS}
+    stop = tokenizer.convert_tokens_to_ids(STOP_TOKENS)
+    out = []
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with cache.open("a", encoding="utf-8") as f:
+        for n, ex in enumerate(examples, 1):
+            ck = case_key(ex.kind, ex.seed, ex.case_type)
+            if ck not in cached:
+                ids = tokenizer(render(ex, tokenizer)["prompt"])["input_ids"]
+                gen, cut = complete_tokens(client, ids, max_new[ex.kind], stop)
+                cached[ck] = (
+                    tokenizer.decode(gen, skip_special_tokens=False),
+                    cut,
+                    len(gen),
+                )
+                row = {
+                    "kind": ex.kind,
+                    "seed": ex.seed,
+                    "case_type": ex.case_type,
+                    "text": cached[ck][0],
+                    "truncated": cut,
+                    "n_tokens": len(gen),
+                }
+                append_cache(f, key, [row])
+                print(f"{n}/{len(examples)}", flush=True)
+            out.append(cached[ck])
+    return out, tokenizer
+
+
 # Pilot (P16): eski tek çağrı biçimi, yalnız böbrek; yan yana yalnız bağlam için.
 P16 = "P16 pilot: 600 örnek, 40 vaka, 32/40 doğru, kesilme 0, ortalama 63,9 token (eski tek çağrı biçimi, yalnız böbrek)"
 
@@ -404,7 +516,7 @@ def render_md(report: dict) -> str:
     dr, t = r["drugs"], d["think_tokens"]
     return f"""# SFT değerlendirme raporu
 
-Adaptör: `{report["adapter"]}` · veri: `{report["data"]}` · vaka: {report["n_cases"]} · süre: {report["seconds"]} sn · OOM bölünmesi: {report["oom_splits"]} · GDN yolu: {report["gdn_path"]}
+Motor: {report["engine"]} · adaptör: `{report["adapter"]}` · GGUF: `{report["gguf"]}` · veri: `{report["data"]}` · vaka: {report["n_cases"]} · süre: {report["seconds"]} sn · OOM bölünmesi: {report["oom_splits"]} · GDN yolu: {report["gdn_path"] or "yok (llama.cpp)"}
 Test kümeleri (test_id/test_ood) kullanılmadı. Tezde geçme eşiği yok. Bilinen (K179, docs/decisions.md): test kümelerinde 6 vakanın (ID 2, OOD 4) altın karar hedefi 768 token'dan uzun (Faz 11).
 Not: HF serbest üretim; llama-server json_schema dilbilgisi yok, JSON/şema hata oranı üretim akışından kötü olabilir.
 {P16}.
@@ -438,6 +550,11 @@ def main(
     batch_size: int,
     out_dir: Path,
     cache: Path,
+    *,
+    engine: Engine = Engine.HF,
+    llama_url: str | None = None,
+    gguf: Path | None = None,
+    transport: httpx.BaseTransport | None = None,
 ):
     from rxlab.tools.rule_base import RuleBase
 
@@ -445,8 +562,11 @@ def main(
     # modülü import edilirken yapılır; main başı en erken nokta ve modül import'una dokunmadığı için
     # eval_sft'i import eden testler fla'yı kaybetmez. Doğrulama üretimden ÖNCE: yol yanlışsa
     # fla yolundan üretilmiş satırlar önbelleğe yazılmaz.
-    block_fla()
-    gdn_path = require_reference_gdn()
+    # llama motorunda GDN'i llama.cpp çekirdeği koşar; fla/referans yolu kavramı yok (gdn_path null).
+    gdn_path = None
+    if engine is Engine.HF:
+        block_fla()
+        gdn_path = require_reference_gdn()
     t0 = time.time()
     rule_base = RuleBase.load(
         ROOT / "rules",
@@ -459,15 +579,24 @@ def main(
         raise ValueError(f"yalnız doğrulama kümesi değerlendirilir; split: {bad}")
     examples = build_examples(records, rule_base)
     stats: Counter = Counter()
-    generated, tokenizer = generate_all(
-        adapter,
-        device,
-        batch_size,
-        examples,
-        cache,
-        cache_key(adapter, data, batch_size),
-        stats,
-    )
+    gguf_sha256 = None
+    if engine is Engine.LLAMA:
+        gguf_sha256 = file_sha256(gguf)
+        key = cache_key(adapter, data, None, engine=engine, gguf_sha256=gguf_sha256)
+        with httpx.Client(
+            base_url=llama_url, timeout=LLAMA_TIMEOUT_S, transport=transport
+        ) as client:
+            generated, tokenizer = generate_llama(client, examples, cache, key)
+    else:
+        generated, tokenizer = generate_all(
+            adapter,
+            device,
+            batch_size,
+            examples,
+            cache,
+            cache_key(adapter, data, batch_size),
+            stats,
+        )
     resolver = IdentityResolver(rule_base)
 
     def count(s: str) -> int:
@@ -481,12 +610,18 @@ def main(
         decision.append(score_decision(text, trunc, n_tokens, rec, count))
     gold_tokens = [count(split_think(r["decision_target"])[1].strip()) for r in records]
     gold_totals = [count(r["decision_target"].removeprefix("<think>")) for r in records]
-    try:
-        shown = str(adapter.resolve().relative_to(ROOT))
-    except ValueError:
-        shown = str(adapter)
+    shown = None
+    if adapter is not None:
+        try:
+            shown = str(adapter.resolve().relative_to(ROOT))
+        except ValueError:
+            shown = str(adapter)
     report = {
+        "engine": engine.value,
         "adapter": shown,
+        "gguf": str(gguf) if gguf else None,
+        "gguf_sha256": gguf_sha256,
+        "batch_size": batch_size if engine is Engine.HF else None,
         "data": str(data),
         "n_cases": len(records),
         "seconds": round(time.time() - t0, 1),
@@ -504,17 +639,53 @@ def main(
     print(render_md(report))
 
 
-if __name__ == "__main__":
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser()
-    p.add_argument("--adapter", type=Path, required=True)
+    p.add_argument("--engine", type=Engine, choices=list(Engine), default=Engine.HF)
+    p.add_argument(
+        "--adapter",
+        type=Path,
+        help="hf: zorunlu (yüklenir); llama: yalnız rapor için (GGUF'a birleşmiş adaptör)",
+    )
+    p.add_argument("--llama-url", help="llama: zorunlu, ör. http://127.0.0.1:8080")
+    p.add_argument(
+        "--gguf", type=Path, help="llama: zorunlu (sha256 önbellek anahtarına girer)"
+    )
     p.add_argument("--data", type=Path, default=ROOT / "data" / "dogrulama_400.jsonl")
     p.add_argument("--limit", type=int)
     p.add_argument("--device", default="cuda")
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument(
-        "--cache", type=Path, help="varsayılan: <adapter>/../eval_cache.jsonl"
+        "--cache",
+        type=Path,
+        help="varsayılan: hf <adapter>/../eval_cache.jsonl; llama <gguf>.eval_cache.jsonl",
     )
     p.add_argument("--out-dir", type=Path, default=ROOT / "reports" / "egitim")
-    ns = p.parse_args()
-    cache = ns.cache or ns.adapter.resolve().parent / "eval_cache.jsonl"
-    main(ns.adapter, ns.data, ns.limit, ns.device, ns.batch_size, ns.out_dir, cache)
+    ns = p.parse_args(argv)
+    required = {Engine.HF: ["adapter"], Engine.LLAMA: ["llama_url", "gguf"]}
+    if missing := [n for n in required[ns.engine] if getattr(ns, n) is None]:
+        p.error(
+            f"--engine {ns.engine} için zorunlu: "
+            + ", ".join(f"--{n.replace('_', '-')}" for n in missing)
+        )
+    return ns
+
+
+if __name__ == "__main__":
+    ns = parse_args()
+    if ns.engine is Engine.LLAMA:
+        cache = ns.cache or ns.gguf.with_name(ns.gguf.name + ".eval_cache.jsonl")
+    else:
+        cache = ns.cache or ns.adapter.resolve().parent / "eval_cache.jsonl"
+    main(
+        ns.adapter,
+        ns.data,
+        ns.limit,
+        ns.device,
+        ns.batch_size,
+        ns.out_dir,
+        cache,
+        engine=ns.engine,
+        llama_url=ns.llama_url,
+        gguf=ns.gguf,
+    )

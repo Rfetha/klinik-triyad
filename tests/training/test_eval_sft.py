@@ -4,15 +4,19 @@ import weakref
 from collections import Counter
 from pathlib import Path
 
+import httpx
 import pytest
 import torch
 
 from rxlab.tools.identity import IdentityResolver
 from rxlab.training.eval_sft import (
+    Engine,
     append_cache,
     cache_key,
+    complete_tokens,
     generate_split,
     load_cache,
+    parse_args,
     score_decision,
     score_reading,
     split_think,
@@ -328,3 +332,89 @@ def test_kernels_require_reference_gdn_after_fla_import_raises():
     )
     assert r.returncode != 0
     assert "torch_reference" in r.stderr and "RuntimeError" in r.stderr
+
+
+STOP = [7, 8]
+
+
+def _server(response: dict, seen: list):
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json=response)
+
+    return httpx.Client(base_url="http://llama", transport=httpx.MockTransport(handler))
+
+
+def test_complete_tokens_eos_strips_eos_and_sends_greedy_token_prompt():
+    seen: list = []
+    client = _server({"tokens": [1, 2, 8], "stop_type": "eos"}, seen)
+    assert complete_tokens(client, [5, 6], 1280, STOP) == ([1, 2], False)
+    assert seen == [
+        {
+            "prompt": [5, 6],
+            "temperature": 0,
+            "n_predict": 1280,
+            "cache_prompt": False,
+            "return_tokens": True,
+            "stream": False,
+        }
+    ]
+
+
+def test_complete_tokens_limit_is_truncated_and_keeps_all_tokens():
+    client = _server({"tokens": [1, 2, 3], "stop_type": "limit"}, [])
+    assert complete_tokens(client, [5], 3, STOP) == ([1, 2, 3], True)
+
+
+def test_complete_tokens_eos_with_foreign_last_token_raises():
+    client = _server({"tokens": [1, 2], "stop_type": "eos"}, [])
+    with pytest.raises(ValueError, match="beklenmeyen"):
+        complete_tokens(client, [5], 3, STOP)
+
+
+def test_complete_tokens_http_error_raises():
+    client = httpx.Client(
+        base_url="http://llama",
+        transport=httpx.MockTransport(lambda r: httpx.Response(500)),
+    )
+    with pytest.raises(httpx.HTTPStatusError):
+        complete_tokens(client, [5], 3, STOP)
+
+
+def test_cache_key_engine_differs_and_other_engine_cache_raises(tmp_path):
+    data = tmp_path / "d.jsonl"
+    data.write_text("x", encoding="utf-8")
+    hf = cache_key(tmp_path / "a", data, 8)
+    llama = cache_key(None, data, None, engine=Engine.LLAMA, gguf_sha256="ab")
+    assert hf != llama and llama["engine"] == "llama"
+    path = tmp_path / "c.jsonl"
+    with path.open("a", encoding="utf-8") as f:
+        append_cache(f, hf, [_row(1)])
+    with pytest.raises(ValueError, match="başka koşuya ait"):
+        load_cache(path, llama)
+
+
+def test_cache_key_llama_gguf_differs_keys_differ(tmp_path):
+    data = tmp_path / "d.jsonl"
+    data.write_text("x", encoding="utf-8")
+    a = cache_key(None, data, None, engine=Engine.LLAMA, gguf_sha256="a")
+    b = cache_key(None, data, None, engine=Engine.LLAMA, gguf_sha256="b")
+    assert a != b
+
+
+def test_parse_args_llama_without_url_or_gguf_errors(capsys):
+    with pytest.raises(SystemExit):
+        parse_args(["--engine", "llama", "--llama-url", "http://x"])
+    assert "--gguf" in capsys.readouterr().err
+
+
+def test_parse_args_hf_without_adapter_errors():
+    with pytest.raises(SystemExit):
+        parse_args([])
+
+
+def test_parse_args_llama_complete_without_adapter_ok():
+    ns = parse_args(
+        ["--engine", "llama", "--llama-url", "http://x", "--gguf", "m.gguf"]
+    )
+    assert ns.engine is Engine.LLAMA and ns.adapter is None
