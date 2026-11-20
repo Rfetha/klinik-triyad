@@ -4,6 +4,7 @@ Kullanım: uv run --group ml python -m rxlab.training.merge_sft --adapter runs/<
 """
 
 import argparse
+import filecmp
 import json
 import shutil
 from pathlib import Path
@@ -11,8 +12,9 @@ from pathlib import Path
 from rxlab.selected_config import MODEL_ID
 from rxlab.training.train_sft import load_base_model, verify_adapter_keys
 
-# Why: tabanda olup HF modelinin yüklemediği dosyalar (ör. preprocessor_config.json, chat_template.jinja)
-# çıkışta eksik kalmasın; ağırlık, dizin ve belge dosyaları kopyalanmaz.
+# Why: SFT tokenizer'ı ve mimariyi değiştirmez; save_pretrained config/tokenizer'ı yeniden yazar
+# (tokenizer_class=Qwen3_5Tokenizer, eski transformers'lı GGUF dönüştürücüsü tanımaz). Ağırlık dışı
+# her dosya tabandan bayt bayt kopyalanır; ağırlık, dizin ve belge dosyaları kopyalanmaz.
 _SKIP_COPY = (".", "model.safetensors", "README.md", "LICENSE")
 
 
@@ -36,15 +38,19 @@ def _safetensors_keys(directory: Path) -> set[str]:
     return keys
 
 
-def _copy_missing_base_files(snapshot: Path, out: Path) -> list[str]:
-    copied = []
-    for src in snapshot.iterdir():
-        if src.name.startswith(_SKIP_COPY) or src.name.endswith(".index.json"):
-            continue
-        if not (out / src.name).exists():
-            shutil.copyfile(src, out / src.name)
-            copied.append(src.name)
-    return copied
+def _copy_base_files(snapshot: Path, out: Path) -> list[str]:
+    """Taban dosyalarını (üzerine yazarak) kopyalar; sonra bayt eşitliğini denetler, fark = ValueError."""
+    names = [
+        src.name
+        for src in snapshot.iterdir()
+        if not src.name.startswith(_SKIP_COPY) and not src.name.endswith(".index.json")
+    ]
+    for name in names:
+        shutil.copyfile(snapshot / name, out / name)
+    diff = [n for n in names if not filecmp.cmp(snapshot / n, out / n, shallow=False)]
+    if diff:
+        raise ValueError(f"taban dosyaları bayt bayt aynı değil: {diff}")
+    return names
 
 
 def _add_mtp_head(snapshot: Path, out: Path) -> int:
@@ -56,7 +62,7 @@ def _add_mtp_head(snapshot: Path, out: Path) -> int:
     tensors = {}
     for f in sorted(snapshot.glob("*.safetensors")):
         with safe_open(f, "pt") as st:
-            tensors |= {k: st.get_tensor(k) for k in st if k.startswith("mtp.")}
+            tensors |= {k: st.get_tensor(k) for k in st.keys() if k.startswith("mtp.")}  # noqa: SIM118 safe_open yinelenemez
     # Why: dönüştürücü "model*.safetensors" ile arar; dizin dosyası varsa ona da girmelidir
     save_file(tensors, out / "model-mtp.safetensors", metadata={"format": "pt"})
     index = out / "model.safetensors.index.json"
@@ -80,9 +86,8 @@ def merge(adapter: Path, out: Path) -> None:
     model = model.merge_and_unload()
     out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(out, safe_serialization=True)
+    copied = _copy_base_files(snapshot, out)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    tokenizer.save_pretrained(out)
-    copied = _copy_missing_base_files(snapshot, out)
     n_mtp = _add_mtp_head(snapshot, out)
 
     # Why: tabanda generation_config yok, config eos <|endoftext|>; SFT <|im_end|> ile bitirmeyi öğretti
@@ -93,7 +98,7 @@ def merge(adapter: Path, out: Path) -> None:
 
     check_weight_keys(_safetensors_keys(out), _safetensors_keys(snapshot))
     print(
-        f"birleştirildi: {out} (taban dosyalardan kopyalanan {copied}, mtp tensörü {n_mtp}, eos {eos})"
+        f"birleştirildi: {out} (taban dosyaları {copied}, mtp tensörü {n_mtp}, eos {eos})"
     )
 
 
