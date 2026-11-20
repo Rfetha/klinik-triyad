@@ -1,0 +1,209 @@
+"""SFT ısınması (Kart 1.4 / Faz 6.3b): TRL SFTTrainer + LoRA, yalnız dil modeli doğrusal katmanları.
+
+Kullanım: uv run --group ml python -m rxlab.training.train_sft --out runs/sft-<YYYYMMDD-HHMM> [--max-steps N]
+Yan etki: `<out>/` altına config.json, summary.json ve adapter/ yazar (adapter/ git dışı).
+"""
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from rxlab.selected_config import MODEL_CLASS, MODEL_ID
+from rxlab.training.sft_data import build_examples, load_records, render
+
+ROOT = Path(__file__).resolve().parents[3]
+DATA = ROOT / "data" / "sft_ilk.jsonl"
+
+# Why: K180 — ölçüm: en uzun örnek 3.072'ye sığıyor, kesilen 0.
+SFT_MAX_LENGTH = 3072
+SEED = 42
+PER_DEVICE_BATCH = (
+    4  # Why: ölçüm (en uzun batch): 8×1 tepe 10,64 GB, 4×2 7,5 GB (12 GB kart)
+)
+GRAD_ACCUM = 2  # etkin batch 8 = PER_DEVICE_BATCH × GRAD_ACCUM
+LORA_R = 16
+LORA_ALPHA = 32
+# Why: `all-linear` görsel kuleye de takılır, SFT adaptörü sessizce yanlış yüklenir (R19); bu desen
+# yalnız model.language_model altındaki bütün nn.Linear'leri (tam dikkat + DeltaNet + MLP) seçer, lm_head'i seçmez.
+LORA_TARGET_REGEX = (
+    r"model\.language_model\.layers\.\d+\."
+    r"(self_attn\.(q|k|v|o)_proj|linear_attn\.(in_proj_qkv|in_proj_z|in_proj_a|in_proj_b|out_proj)"
+    r"|mlp\.(gate|up|down)_proj)"
+)
+
+
+def lora_config():
+    from peft import LoraConfig
+
+    # lora_dropout verilmez: pilot de vermedi, peft varsayılanı (0.0).
+    return LoraConfig(
+        r=LORA_R,
+        lora_alpha=LORA_ALPHA,
+        target_modules=LORA_TARGET_REGEX,
+        task_type="CAUSAL_LM",
+    )
+
+
+def check_lengths(examples, rendered: list[dict[str, str]], tokenizer) -> list[int]:
+    """Her örneğin token sayısı; SFT_MAX_LENGTH'i aşan ya da prompt'u önek olmayan varsa ValueError."""
+    lengths, too_long, not_prefix = [], [], []
+    for ex, r in zip(examples, rendered, strict=True):
+        prompt_ids = tokenizer(r["prompt"])["input_ids"]
+        full_ids = tokenizer(r["prompt"] + r["completion"])["input_ids"]
+        lengths.append(len(full_ids))
+        if len(full_ids) > SFT_MAX_LENGTH:
+            too_long.append(ex.seed)
+        if full_ids[: len(prompt_ids)] != prompt_ids:
+            not_prefix.append(ex.seed)
+    if too_long or not_prefix:
+        raise ValueError(
+            f"kesilen {len(too_long)} (tohumlar {too_long}); prompt önek değil {len(not_prefix)} "
+            f"(tohumlar {not_prefix})"
+        )
+    return lengths
+
+
+def verify_adapter_keys(adapter_dir: Path, peft_model) -> int:
+    """Kaydedilen adaptör anahtarları = eğitilen modelin LoRA parametreleri; fark ya da görsel kule = ValueError (R19)."""
+    from safetensors import safe_open
+
+    with safe_open(adapter_dir / "adapter_model.safetensors", "pt") as f:
+        saved = set(f.keys())
+    trained = {
+        n.replace(".default", "")
+        for n, _ in peft_model.named_parameters()
+        if "lora_" in n
+    }
+    if saved != trained or not saved:
+        raise ValueError(
+            f"adaptör anahtarları tutmuyor: dosyada fazla {sorted(saved - trained)[:3]}, "
+            f"eksik {sorted(trained - saved)[:3]}"
+        )
+    if any(".visual." in k or "lm_head" in k for k in saved):
+        raise ValueError("adaptörde görsel kule ya da lm_head anahtarı var")
+    return len(saved)
+
+
+def _git_head() -> str:
+    return subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
+def main(out: Path, max_steps: int) -> None:
+    import peft
+    import torch
+    import transformers
+    import trl
+    from datasets import Dataset
+    from transformers import AutoTokenizer
+    from trl import SFTConfig, SFTTrainer
+
+    from rxlab.tools.rule_base import RuleBase
+
+    rule_base = RuleBase.load(
+        ROOT / "rules",
+        ROOT / "rules" / "kub" / "kub.json",
+        ROOT / "rules" / "drug_class_ingredient.json",
+        ROOT / "data" / "drug_identity.json",
+    )
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+    examples = build_examples(load_records(DATA), rule_base)
+    rendered = [render(ex, tokenizer) for ex in examples]
+    lengths = check_lengths(examples, rendered, tokenizer)
+    dataset = Dataset.from_list(rendered).shuffle(seed=SEED)
+
+    model = getattr(transformers, MODEL_CLASS).from_pretrained(
+        MODEL_ID, dtype=torch.bfloat16
+    )
+    args = SFTConfig(
+        output_dir=str(out / "trainer"),
+        num_train_epochs=1,
+        max_steps=max_steps,
+        learning_rate=2e-4,
+        bf16=True,
+        gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
+        max_length=SFT_MAX_LENGTH,
+        per_device_train_batch_size=PER_DEVICE_BATCH,
+        gradient_accumulation_steps=GRAD_ACCUM,
+        seed=SEED,
+        logging_steps=5,
+        report_to="none",
+        save_strategy="no",
+    )
+    trainer = SFTTrainer(
+        model=model,
+        args=args,
+        train_dataset=dataset,
+        processing_class=tokenizer,
+        peft_config=lora_config(),
+    )
+    out.mkdir(parents=True, exist_ok=True)
+    config = {
+        "args": args.to_dict(),
+        "lora": {
+            "r": LORA_R,
+            "alpha": LORA_ALPHA,
+            "dropout": trainer.model.peft_config["default"].lora_dropout,
+            "target_regex": LORA_TARGET_REGEX,
+        },
+        "data": str(DATA.relative_to(ROOT)),
+        "data_sha256": hashlib.sha256(DATA.read_bytes()).hexdigest(),
+        "git_head": _git_head(),
+        "versions": {
+            "torch": torch.__version__,
+            "transformers": transformers.__version__,
+            "trl": trl.__version__,
+            "peft": peft.__version__,
+        },
+    }
+    (out / "config.json").write_text(
+        json.dumps(config, indent=2, default=str), encoding="utf-8"
+    )
+
+    torch.cuda.reset_peak_memory_stats()
+    t0 = time.time()
+    result = trainer.train()
+    seconds = time.time() - t0
+    adapter_dir = out / "adapter"
+    trainer.save_model(str(adapter_dir))
+    n_keys = verify_adapter_keys(adapter_dir, trainer.model)
+
+    log = trainer.state.log_history
+    losses = [e["loss"] for e in log if "loss" in e]
+    summary = {
+        "examples": len(dataset),
+        "steps": trainer.state.global_step,
+        "seconds": round(seconds, 1),
+        "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1024**3, 2),
+        "last_loss": losses[-1] if losses else None,
+        "train_loss": result.training_loss,
+        "truncated": 0,
+        "max_tokens": max(lengths),
+        "per_device_batch": PER_DEVICE_BATCH,
+        "grad_accum": GRAD_ACCUM,
+        "completion_only_loss": trainer.completion_only_loss,
+        "adapter_keys": n_keys,
+        "log_history": log,
+    }
+    (out / "summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(json.dumps({k: v for k, v in summary.items() if k != "log_history"}))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--max-steps", type=int, default=-1)
+    ns = p.parse_args(sys.argv[1:])
+    main(ns.out, ns.max_steps)
