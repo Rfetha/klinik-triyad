@@ -4,6 +4,7 @@
 **Okuma kılavuzu.**
 - Yol notasyonu: tezdeki `PILOT/` kısaltması = `pilots/`. Bütün yollar repo köküne görelidir. Ağaç ve `src/rxlab` alt paket haritası proje kökündeki `CLAUDE.md`'de; panonun ilk sürümündeki yolların karşılıkları `README.md` → Yol eşleme tablosunda.
 - Ad notu (K97, K101): kod, dosya, JSON anahtarı ve enum adları İngilizcedir; tez adı ↔ kod adı eşlemesi `docs/thesis/mapping.md`'dedir. `data/altin/`, `rules/kub/{taslak,onayli}/`, `reports/kontrol/` ve kartlarda geçen `reports/<konu>/` alt klasörleri henüz yok; ilgili kart açılırken İngilizce yazılır (envanter önerisi, bağlayıcı değil: draft/approved, gold, checkpoint). Planlanan modül adlarından K97 adı belli olmayanlar (`zor_vaka.py`, `perturbasyon.py`, `etiketleyici.py`) kart açılırken adlandırılır.
+- Biten kartlar kısa tutulur; tam metin: `git show de36efb:docs/board/epic1-data-tools-sft.md`.
 - Kart 1.1-1.4 mevcut panodaki kimlikleri korur (EPIC 2 bağımlılıkları bozulmasın diye). Kart 1.5-1.9 tezde dayanağı olup panoda eksik olan işlerdir.
 - **Önerilen yürütme sırası:** 1.5 (şemalar) → 1.6 (altın tablo; 1.1 ile paralel) → 1.1 → 1.7 → 1.8 + 1.2 → 1.3 → 1.4 → 1.9.
 - **Kontrol noktaları (tez §8):** 2027-01 = K14 taslak doğruluğu (Kart 1.7); 2027-02 = SFT sonrası OOD, kesilme, uçtan uca akış, okuma sinyalli grup oranı (Kart 1.9).
@@ -12,41 +13,13 @@
 ---
 
 ### [x] 📝 KART 1.1: Veri Ayrıştırıcılar (Parsers) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161) — 1.1.a-n bitti (kalan tek ürün POLIVIT DEVRET). Kanıt (`reports/faz9-durak-kanit.md`): `uv run pytest tests/parsers -q` 784 geçti; `validate_rules` 18 OK, 0 HATA, 3 ATLA; `ruff check` temiz. Notlarla kabul (K161-1): DoD'deki "78 sınıf" gerçekte 126 sınıf maddesi (DoD metni düzeltildi); 3 şemasız elle girdi ve `rule_version_date` taşımayan 2 elle girdi "kabul"; `not_audited` 1.905 ve etkensiz 1.043 ürün DEVRET. İlaç kimliği `data/drug_identity.json` (7.987 ürün). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.1.
-- **Tez referansı / Hedef:** §3.2, §4.1, §5.2, P4-P7, K28, K39, K40: SUT EK-4/D, EK-4/E, EK-4/A, ilaclardb, Özarda 2014 ve EUCAST kaynaklarını sürüm tarihli, şemaya uyan JSON kural tabanlarına dönüştürmek (`rules/`, `src/rxlab/parsers/`).
-  - [x] **1.1.a** EK-4/D → `rules/ek4d.json` · kanıt: `epic1-evidence.md` §1.1.a
-  - [x] **1.1.b** EK-4/E → `rules/ek4e.json`, `ek4e_manual.json` · kanıt: `epic1-evidence.md` §1.1.b
-  - [x] **1.1.c** EK-4/A → `rules/ek4a.json` · kanıt: `epic1-evidence.md` §1.1.c
-  - [x] **1.1.d** ilaclardb → `rules/archive/drug_ilaclardb_raw.json` · kanıt: `epic1-evidence.md` §1.1.d
-  - [x] **1.1.e** EK-4/D yaprak → ATC: `rules/ek4d_atc.json`, `ek4d_unmatched.json` · kanıt: `epic1-evidence.md` §1.1.e
-  - [x] **1.1.f** 126 sınıf maddesi → `rules/drug_class_mapping_ek4d.json` · kanıt: `epic1-evidence.md` §1.1.f
-  - [x] **1.1.g** Özarda → `rules/ozarda.json` · kanıt: `epic1-evidence.md` §1.1.g
-  - [x] **1.1.h** EUCAST sürümü (v16.1) ve sık 10 etken için kural sayısı · kanıt: `epic1-evidence.md` §1.1.h
-  - [x] **1.1.i** EUCAST → `rules/eucast.json`, `eucast_name_mapping.json`, `expected_resistance_manual.json` · kanıt: `epic1-evidence.md` §1.1.i
-  - [x] **1.1.j** `rules/spectrum_table.json` · kanıt: `epic1-evidence.md` §1.1.j
-  - [x] **1.1.k** `rules/score_guideline.md` · kanıt: `epic1-evidence.md` §1.1.k
-  - [x] **1.1.l** `validate_rules.py` · kanıt: `epic1-evidence.md` §1.1.l
-  - [x] **1.1.m** Birleşik ilaç kimlik veri seti `data/drug_identity.json` (K89, K96) · kanıt: `epic1-evidence.md` §1.1.m
-  - [x] **1.1.n** 'Denetlenmedi' etken zenginleştirme (K86, K100, K102; Faz 9.9 K124, K128, K132): 815 + 60 etken; etkeni boş 2.072 ürünün 2.071'i ele alındı (POLIVIT DEVRET), no_ingredient 1.448 → 1.043 · kanıt: `4c83a13`, `30269ba`, `32833ee`, `9ba6c5f`, `37c1989`, `baf70c1`, `135d18b`, `f85c9ac`, `fe39c1f`, `bdfa9e4`
-
+- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161): 1.1.a-n `[x]` (POLIVIT DEVRET). Kanıt `reports/faz9-durak-kanit.md` (`pytest tests/parsers` 784 geçti; `validate_rules` 18 OK); ayrıntı `reports/epic1-evidence.md` §Kart 1.1.
+- **Üretilen:** EK-4/D, EK-4/E, EK-4/A, ilaclardb, Özarda, EUCAST kural tabanları (`rules/`), `validate_rules.py`, birleşik ilaç kimliği `data/drug_identity.json` (7.987 ürün). Tez §3.2, §4.1, P4-P7, K28, K39, K40.
 ---
 
 ### [x] 📝 KART 1.2: Python Araç Katmanı (Tool Layer) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161) — 1.2.a-l `[x]`. Kanıt (`reports/faz9-durak-kanit.md`): `uv run pytest tests/tools tests/verifier tests/contracts -q -rx` 869 geçti, 9 xfail; `ruff check` temiz. Tez örnek satırları fikstürle 31/31; gerçek tabanda 24/33, 9 strict xfail negatif bulgu (K160, K161-1; `reports/kub-real-base.md`, `a75fdd8`). Sonraki kimlik düzeltmeleri K163 (`227a1e1`), K165 (`f8117e5`); EK-4/E ampisilin-sulbaktam onarımı `9e3eb3f` (2026-11-19: `pytest tests/tools -k "ek4e or sulbact or ampi or combination or tarka or verap"` 77 geçti, 1 xfail). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.2.
-- **Tez referansı / Hedef:** §3.1, §3.2, §3.3 (b), §3.5, §5.2, K25, K26: kararı değil değerleri ve kuralı döndüren deterministik Python araç motoru (`src/rxlab/tools/`, `tests/tools/`; tek giriş `run_checks`).
-  - [x] **1.2.a** `lab_engine.py` birim çevirici · kanıt: `epic1-evidence.md` §1.2.a
-  - [x] **1.2.b** `lab_engine.py` CKD-EPI 2021 · kanıt: `epic1-evidence.md` §1.2.b
-  - [x] **1.2.c** `lab_engine.py` Cockcroft-Gault · kanıt: `epic1-evidence.md` §1.2.c
-  - [x] **1.2.d** Değişmezlik (b), böbrek alanları · kanıt: `epic1-evidence.md` §1.2.d
-  - [x] **1.2.e** Değişmezlik (b), böbrek dışı alanlar (gebelik K43, risk skoru K41, kültür K40) · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
-  - [x] **1.2.f** `rule_checks.py` KÜB bant uygulayıcı · kanıt: `epic1-evidence.md` §1.2.f
-  - [x] **1.2.g** `rule_checks.py` lab → ilaç · kanıt: `epic1-evidence.md` §1.2.g
-  - [x] **1.2.h** `rule_checks.py` T3 kontrolleri · kanıt: `epic1-evidence.md` §1.2.h
-  - [x] **1.2.i** `antibiogram_engine.py` (K40) · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
-  - [x] **1.2.j** `score_engine.py` · kanıt: `epic1-evidence.md` §1.2.j
-  - [x] **1.2.k** `tool_output.py` (`run_checks`), §3.5'in 13 öğesi · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
-  - [x] **1.2.l** Tez T1-T3 örnek satırları 31/31 testli · kanıt: `epic1-evidence.md` §Kart 1.2.e-l DoD kanıtı
-
+- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161): 1.2.a-l `[x]`. Kanıt `reports/faz9-durak-kanit.md` (869 geçti, 9 xfail); tez satırları fikstürle 31/31, gerçek tabanda 24/33 (9 strict xfail, K160); sonraki düzeltmeler K163 `227a1e1`, K165 `f8117e5`, EK-4/E `9e3eb3f`. Ayrıntı `reports/epic1-evidence.md` §Kart 1.2.
+- **Üretilen:** `src/rxlab/tools/` (lab, değişmezlik b, KÜB bant, T1-T3, antibiyogram, skor; tek giriş `run_checks`). Tez §3.1-§3.5, K25, K26.
 ---
 
 ### [~] 📝 KART 1.3: İkili Çağrı Motoru (Orchestrator) — 🔄 DEVAM EDİYOR
@@ -113,75 +86,24 @@
 ---
 
 ### [x] 📝 KART 1.5: Şema Sözleşmeleri (JSON Schema) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-12; adlar K97 ile İngilizce, 2026-11-16) — Modeller `src/rxlab/contracts/`, 22 şema `schemas/*.schema.json` (`generate_schemas.py`, eşitlik testi var), `schemas/examples/`, `schemas/decision.regex.md`, `validate.py`. Kanıt: `uv run pytest` 1.392 geçti (2026-11-16); `uv run pytest -m slow tests/contracts/test_reading_llama.py` 1 passed (2026-11-12, ckpt0 Q4_0); `uv run ruff check` temiz. Tezden sapmalar: K47, K52.
-- **Tez referansı / Hedef:** §3.2, §3.5, K26, K27, K31, K38: bütün bileşenlerin ortak kullandığı JSON Schema dosyalarını tek yerde tanımlamak (bağımlılık yok, ilk iş; ayrı saat kalemi yok, iki çağrılı akış kalemi 5-10 saat içinde).
-  - [x] **1.5.a** `kub.schema.json` · kanıt: `epic1-evidence.md` §1.5.a
-  - [x] **1.5.b** `reading.schema.json` · kanıt: `epic1-evidence.md` §1.5.b
-  - [x] **1.5.c** `tool_output.schema.json` · kanıt: `epic1-evidence.md` §1.5.c
-  - [x] **1.5.d** karar biçimi `schemas/decision.regex.md` · kanıt: `epic1-evidence.md` §1.5.d
-  - [x] **1.5.e** doğrulama komutu `rxlab.contracts.validate` · kanıt: `epic1-evidence.md` §1.5.e
-
+- **Durum:** `[DONE]` (2026-11-12; adlar K97 ile İngilizce): 1.5.a-e `[x]`. Kanıt `reports/epic1-evidence.md` §Kart 1.5; sapmalar K47, K52.
+- **Üretilen:** `src/rxlab/contracts/`, 22 şema `schemas/*.schema.json` (`generate_schemas.py`), `schemas/decision.regex.md`, `validate.py`. Tez §3.2, §3.5, K26, K27, K31, K38.
 ---
 
 ### [x] 📝 KART 1.6: İnsan Altın Standardı Tablosu (K24) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-17, goal `gold-1.6`; DoD K139 + K148). Kanıt: `data/gold/human_gold_25.json` (25 belge, `gold_selection validate` çıkış 0), `human_gold_25.notes.json` (211 not), kaynak %100 (498 alan, `kub_evidence_check` hata 0), `data/gold/p18_comparison.md`; `ab0bc7f`, kod `1fe8cfc`. 1.6.b: 4 belge tek sınıfa düşmüyor (emicizumab, pembrolizumab; risdiplam, etanersept bantsız; P18 kural 1 açık). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.6 ve git geçmişi.
-- **Tez referansı / Hedef:** §3.2, §5.1, §5.2, K14, K24, K38, P18: yazarın 25 KÜB'ü elle doldurduğu insan altını (K139: opus ön-dolum + üç sonnet incelemesi + yazar onayı, K146-K149); büyük model taslağının doğruluğunu ölçer (K150: K14 bu altınla ölçüldü).
-  - [x] **1.6.a** 25 belge seçimi (5 P18 + tohumlu 20) ve boş şablon `data/gold/` (K115, K116) · kanıt: `epic1-evidence.md` §1.6.a
-  - [x] **1.6.b** (K143, D17) Kılavuza iii/ii-U sınır kuralı (`kub_extract.md` §5; sözel derece → KDIGO) · kanıt: kural kılavuzda; 4 tür-sınırı belgesi için Kapanış kanıtı
-  - [x] **1.6.c** Böbrek alanları 25/25 dolu ya da notlu null (K139, K144) · kanıt: `data/gold/human_gold_25.json`, `.notes.json`
-  - [x] **1.6.d** K38 alanları (lab, gebelik, aşırı duyarlılık, etkileşim) dolu ya da notlu boş; K144 denetimi temiz · kanıt: `data/gold/human_gold_25.json`
-  - [x] **1.6.e** Her alan için kaynak (`field_sources`, K122) · kanıt: kaynak %100, 498 alan, hata 0
-  - [x] **1.6.f** Şema doğrulaması + P18 karşılaştırması (K145) · kanıt: `gold_selection validate data/gold/human_gold_25.json` çıkış 0; `parsers/gold_compare.py` → `data/gold/p18_comparison.md`
-
+- **Durum:** `[DONE]` (2026-11-17, goal `gold-1.6`; DoD K139 + K148): 1.6.a-f `[x]`. Kanıt `data/gold/human_gold_25.json` (25 belge, kaynak %100, 498 alan, hata 0), `data/gold/p18_comparison.md`; süreç `reports/gold-1.6/`; ayrıntı `reports/epic1-evidence.md` §Kart 1.6.
+- **Not:** 4 belge tek sınıfa düşmüyor (emicizumab, pembrolizumab; risdiplam, etanersept bantsız; P18 kural 1 açık). Tez §3.2, §5.1, K14, K24, P18.
 ---
 
 ### [x] 📝 KART 1.7: KÜB Kural Tabanı (Büyük Model Taslak + Onay, K14/K38) — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161; taban K162 ile 100, K166 ile 296 etken, 2026-11-18) — 1.7.a-i `[x]`. Kanıt: `validate_rules` `kub.json` OK; `rules/kub/onayli/` 296 etken, `kub.json` 296 kural; ürün kapsamı %17,3 → %31,8 (K162, `4c9b1bb`, `reports/kub-real-base-k162.md`) → %56,0 (K166, `4bb6857`, `reports/kub-real-base-k166.md`; uç kararları K167-K169). İlk 50 etkenli taban: `5d515d9`, `a75fdd8`, `13eb244` (`reports/faz9-durak-kanit.md`). K14 negatif (etkileşim %42,9, lab %22,2; `reports/kub-k14.md`) → kapsam elle (K152, K153). `reports/2.8-kub-sampling.*` tarihsel kayıt (K103). Ayrıntı: `reports/epic1-evidence.md` §Kart 1.7 ve git geçmişi.
-- **Tez referansı / Hedef:** §3.2 (P9, P10, P18), §4.1, §5.2, §8 2027-01, K7, K8, K14, K35, K38, R14: sık yazılan sistemik etkenler için KÜB'den böbrek bantları, lab eşikleri, gebelik, aşırı duyarlılık ve etkileşim çiftlerini içeren JSON kural tabanı (büyük model taslağı + yazar onayı; hedef ~200-300, K152 ile ~50, K162 ile 100, K166 ile 296).
-  - [x] **1.7.a** Kapsam listesi + sıklık örneklemi (K123, K124, K126, K129, K130) · kanıt: `rules/kub/scope.json` (254 kök), `frequency_sample.json` (40 kök); sayısal eşik 21/39 (%54), `reports/kub-frequency-sample.md`
-  - [x] **1.7.b** İndirme + metin hattı: TİTCK 15.858 kayıt, eksik 12.956'nın 12.950'si indi (6 kalıcı eksik), metinli 14.674, taranmış 1.067, hatalı 27; Kart 1.1'den devralınanlar DEVRET (K161-2) · kanıt: `sources/kub/manifest_birlesik.json`, `c958948`
-  - [x] **1.7.c** Esas KÜB seçimi + firma çelişkileri (K8, K133) · kanıt: `rules/kub/primary.json`, `textless.json` (DEVRET 69), `conflicts.json`
-  - [x] **1.7.d** Taslak çıkarım istemi ve 25 altın belgede taslak (K121, K122, K131, K133) · kanıt: `src/rxlab/parsers/prompts/kub_extract.md` (`d13438b`), `rules/kub/taslak/` (`9c1bc45`); şemadan geçen 25/25, metinde bulunmayan alıntı 0
-  - [x] **1.7.e** Sınıf → etken tablosu `rules/drug_class_ingredient.json` (59 sınıf; K138) · kanıt: `517d382`, `ccb11bf`; `reports/kub-real-base.md`
-  - [x] **1.7.f** K14 ölçümü, 2027-01 kontrol noktası: negatif · kanıt: `reports/kub-k14.md`, `06fea48`
-  - [x] **1.7.g** Yazar onay turu: `rules/kub/onayli/` 50 etken (K153-K159) · kanıt: `5d515d9`
-  - [x] **1.7.h** Sözel eşikli ilaç → DEVRET (K159-1, K143) · kanıt: senaryo testi `a75fdd8`
-  - [x] **1.7.i** API maliyeti ve süre (token + süre; dolar ölçülmedi, K161-2) · kanıt: `reports/kub-onay-k153/README.md`
-
+- **Durum:** `[DONE]` (2026-11-17, Faz 9 durağı, K161; taban K162 ile 100, K166 ile 296 etken): 1.7.a-i `[x]`. `rules/kub/kub.json` 296 kural; ürün kapsamı %56,0 (`reports/kub-real-base-k166.md`, K167-K169). K14 negatif → kapsam elle (`reports/kub-k14.md`, K152, K153). Ayrıntı `reports/epic1-evidence.md` §Kart 1.7.
+- **Tez:** §3.2 (P9, P10, P18), §4.1, §8 2027-01, K7, K8, K14, K35, K38, R14.
 ---
 
 ### [x] 📝 KART 1.8: Not Üreticisi, Zor Vakalar, Pertürbasyon ve Değişmezlik Etiketleyicisi — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-20, Faz 10 durağı) — 1.8.a-i `[x]`; 1.8.j koşullu `[ ]` kalır (K22, 1.9.e karar verir). Dört veri dosyası (`data/sft_ilk.jsonl` 600, `dogrulama_400.jsonl` 400, `test_id_2500.jsonl`, `test_ood_2500.jsonl`; `9b49668`, üretici `fbf11e2`), test bileşimi ve hash `57d3eb2` (İP4'e kadar değişmez); kararlar K170-K179. Ayrıntı ve kanıt: `reports/epic1-evidence.md` §1.8.g-h; Faz 4 dönemi ve pilot dayanağı §Pano metinleri (2026-11-16).
-- **Tez referansı:** §4.2 (Sentetik üretim), §3.3 (değişmezlik a/b), §3.4 (zor vakalar K12; K22 koşullu), §4.3 (test katmanları), §4.4 (veri bütçesi), §5.2 (15-25 + 5-10 saat), K4, K10, K12, K27, K30.
-- **Hedef:** Şablon Türkçe not üreticisini genişletip altın okuma alanlarıyla birlikte vaka üretmek; zor vaka ve pertürbasyon motorlarını kurmak; etiketleyiciyi (doğrulayıcı + değişmezlik b) tamamlamak ve test bileşimini sabitlemek.
-- **Bağlam / Neden:** Üreticinin kendi alanları 1. çağrının altın okuma etiketidir (okuma ödülü, K27; "altın alanlar şablon üreticisinden bedava gelir"). P17'de GRPO gruplarının %70'i sıfır varyanslıydı, çünkü şablon vakalar SFT'den sonra kolay geliyor; çözüm olarak zor vaka (K12) ve (koşullu) çekişmeli vaka (K22) planlanıyor. Test bileşimi İP1'de sabitlenir ve raporlanır (§4.3).
-- **Girdiler:** Kart 1.1 (EK-4/D tanı adları, ilaclardb, Özarda aralıkları, EUCAST), Kart 1.2 (doğrulayıcı/araç mantığı), Kart 1.7 (KÜB kural tabanı), DergiPark yazım tarzı örnekleri `pilots/dergipark/ornekler.json` (P19; makale metni yayımlanmaz, §4.1).
-- **Çıktılar** (önerilen yollar): `src/rxlab/generator/note_generator.py`, `zor_vaka.py`, `perturbasyon.py`, `etiketleyici.py`, `data/sft_*.jsonl`, `data/grpo_*.jsonl`, `data/test_id_2500.jsonl`, `test_ood_2500.jsonl`, `data/test_bilesim.md`.
-- **Görevler:**
-  - [x] **1.8.a** Not üreticisi ve altın okuma (`generate_case`); tekil not 5.000/5.000 · kanıt: `epic1-evidence.md` §1.8.a
-  - [x] **1.8.b** Yazım tarzı (3 format, birim çeşitliliği); 20 notta okuma hatası 0 · kanıt: `epic1-evidence.md` §1.8.b
-  - [x] **1.8.c** Zor vaka üreteci (K12), 9 tür; çelişkili KÜB 1.7.c sonrasına (K104-3) · kanıt: `epic1-evidence.md` §1.8.c
-  - [x] **1.8.d** Pertürbasyon motoru (4 tür); kararı değişen ek yazım atılır, 1.000 tohumda atılan 0 · kanıt: `epic1-evidence.md` §1.8.d
-  - [x] **1.8.e** Etiketleyici (`label_case`); tez §3.5 çok bulgulu örneği geçer; K137: etiket `gold_reading`'ten türetilir (`e33e5db`), 1.000 tohumda 46 etiket değişti (ADJUST_DOSE 46, APPROVE 222, ASK 211, CONTRAINDICATED 162, DEFER 258, REGULATORY_MISMATCH 68, WARN 33) · kanıt: `epic1-evidence.md` §1.8.e
-  - [x] **1.8.f** Eğitim hedefleri (`reading_target`, `decision_target`); token 78,9 / 103 / 161, 250 üstü 0 · kanıt: `epic1-evidence.md` §1.8.f
-  - [x] **1.8.g** Veri bölünmesi: SFT (600-3.000), GRPO (10.000-50.000 hedefi, İP2; üretim bedava), test ID (~2.500, eğitimden **ayrık tohumlarla**), test OOD (~2.500: pertürbasyon + zor vakalar + eğitimde görülmeyen şablonlar). → verify: ayrık tohum kontrolü: SFT/GRPO/test kümeleri arasında tekil not kesişimi 0. · kanıt: `tests/generator/test_dataset_disjoint.py` 4 geçti (kesişim 0, tohum kendi aralığında, yetim ek yazım 0); GRPO yalnız tohum aralığı [2M, 3M) (K170-5); `epic1-evidence.md` §1.8.g
-  - [x] **1.8.h** **Test bileşimini sabitle ve raporla (§4.3):** altını CONTRAINDICATED ya da ADJUST_DOSE olan vaka oranı ve kontrol türlerine göre dağılım; HHR iddiası ~5.000 vaka üzerinden kurulacağı için bileşim burada dondurulur (K30: HHR yanında DMR). → verify: `test_bilesim.md` etiket ve kontrol türü dağılımı tabloları içerir; dosya hash'i İP4'e kadar değişmez. · kanıt: `data/test_bilesim.md` (CONTRAINDICATED+ADJUST_DOSE 1.430/5.000 = %28,6; T1/T2/T3 tabloları), `data/test_hashes.json`, `tests/generator/test_test_set_frozen.py` geçti (`57d3eb2`); `epic1-evidence.md` §1.8.h
-  - [x] **1.8.i** Gerçek dil seti kuralları `data/real_language_rules.md` (K19, K20; vaka çıkarımı İP4) · kanıt: `epic1-evidence.md` §1.8.i
-  - [ ] **1.8.j** (Koşullu; K22) Çekişmeli zor vaka üretecini yalnız 1.9 sonrası GRPO'da sinyalli adım oranı düşükse aç: büyük model yalnız vaka metni/alan yazar; metin–alan tutarlılık denetimi otomatik (ilaç, doz, birim, lab değerleri); etiketi doğrulayıcı verir. → verify: bu görev başlatılmadığı sürece `[ ]` kalır; açılırsa tutmayan vaka atılır ve vaka başına API maliyeti ölçülür.
-- **Bağımlılıklar:** KART 1.1 (kural tabanları), KART 1.2 (doğrulayıcı/araç; etiket için), KART 1.5 (şemalar). KÜB tabanlı kurallar için KART 1.7 (ilk sürümde P9/P10 altın eşikleri ve 5 ilaçlık mini tabanla başlanabilir).
-- **Kabul Kriteri (DoD):**
-  - Üretici, her vaka için okuma altınını (şemadan geçen JSON) ve etiketi (7'li enum + çok bulgulu `[RATIONALE]` bulguları) üretir.
-  - ID (~2.500) ve OOD (~2.500) test kümeleri eğitimden ayrık tohumlarla sabitlenmiş; test bileşimi (CONTRAINDICATED/ADJUST_DOSE oranı, kontrol türü dağılımı) yazılı.
-  - Pertürbasyonlu vakaların doğrulayıcı kararı hepsinde aynı.
-  - SFT veri seti Kart 1.4'ün gereken biçimine hazır (600-3.000 örnek).
-- **Riskler / Notlar:**
-  - Pilot üreticisi sade (47 karakter ortalama not); gerçek dilden uzaklık yalnız 3. katmanda ölçülür; 2027-02 yedeği: "üretici çeşitlendirilir, SFT örneği artırılır" (§8).
-  - Şablon vakalar SFT sonrası modele kolay geliyor (P17: sinyalsiz grup %70); zor vaka ve dinamik örnekleme (İP2) bunu hafifletir.
-  - P16 testi aynı üreticiden: ID sonucu; OOD ayrı ölçülmeli.
-  - Pano orijinaline göre fazladan kart; tezde İP1 kalemi olarak açıkça var (§5.1: not üreticisi, zor vakalar, pertürbasyon motoru, değişmezlik etiketleyicisi).
-  - Kişisel veri yok (sentetik); API'ye gönderilen vakalar KVKK m.9 kapsamına girmez (§3.4).
-- **Tahmini efor:** Not üreticisi + zor vakalar + pertürbasyon 15-25 saat; değişmezlik etiketleyicisi 5-10 saat (§5.2; pilot var, P11). Test setleri üretimi (ID/OOD) 12-24 saat kalemi İP4'te (DergiPark elle çıkarımıyla birlikte).
-
+- **Durum:** `[DONE]` (2026-11-20, Faz 10 durağı): 1.8.a-i `[x]`. Veri `9b49668` (üretici `fbf11e2`): `data/sft_ilk.jsonl` 600, `dogrulama_400.jsonl`, `test_id_2500.jsonl`, `test_ood_2500.jsonl`; test bileşimi ve hash `57d3eb2` (İP4'e kadar donmuş; değişiklik = v2, K170-8). Kararlar K170-K179. Kanıt `reports/epic1-evidence.md` §1.8.g-h.
+- **Tez:** §4.2-§4.4, §3.3, §3.4, K4, K10, K12, K27, K30.
+  - [ ] **1.8.j** (Koşullu; K22) Çekişmeli zor vaka üreteci yalnız 1.9 sonrası GRPO'da sinyalli adım oranı düşükse açılır (1.9.e karar verir); açılırsa metin–alan tutarlılık denetimi otomatik, etiketi doğrulayıcı verir, vaka başına API maliyeti ölçülür.
 ---
 
 ### [ ] 📝 KART 1.9: Kontrol Noktası 2027-02 (ckpt1 Değerlendirme ve Karar) — ⏳ SIRADA
