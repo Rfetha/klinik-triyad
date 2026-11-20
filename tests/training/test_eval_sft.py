@@ -5,6 +5,9 @@ import pytest
 
 from rxlab.tools.identity import IdentityResolver
 from rxlab.training.eval_sft import (
+    append_cache,
+    cache_key,
+    load_cache,
     score_decision,
     score_reading,
     split_think,
@@ -139,3 +142,59 @@ def test_summarize_decision_think_limit_rate_uses_all_cases_as_denominator(recor
     s = summarize_decision(rs, [5], [9])
     assert s["think_tokens"]["within_250"] == 0.5
     assert s["format_errors"] == {} and s["total_tokens_mean"] == 7
+
+
+def _key(tmp_path, adapter="a"):
+    data = tmp_path / "d.jsonl"
+    data.write_text("x", encoding="utf-8")
+    return cache_key(tmp_path / adapter, data)
+
+
+def _row(seed):
+    return {
+        "kind": "reading",
+        "seed": seed,
+        "text": "t",
+        "truncated": False,
+        "n_tokens": 3,
+    }
+
+
+def test_load_cache_missing_file_is_empty(tmp_path):
+    assert load_cache(tmp_path / "c.jsonl", _key(tmp_path)) == {}
+
+
+def test_load_cache_roundtrip_returns_appended_rows(tmp_path):
+    key, path = _key(tmp_path), tmp_path / "c.jsonl"
+    with path.open("a", encoding="utf-8") as f:
+        append_cache(f, key, [_row(1), _row(2)])
+    assert load_cache(path, key) == {
+        ("reading", 1): ("t", False, 3),
+        ("reading", 2): ("t", False, 3),
+    }
+
+
+def test_load_cache_other_run_key_raises_value_error(tmp_path):
+    path = tmp_path / "c.jsonl"
+    with path.open("a", encoding="utf-8") as f:
+        append_cache(f, _key(tmp_path, "a"), [_row(1)])
+    with pytest.raises(ValueError, match="başka koşu"):
+        load_cache(path, _key(tmp_path, "b"))
+
+
+def test_load_cache_partial_last_line_is_skipped(tmp_path, capsys):
+    key, path = _key(tmp_path), tmp_path / "c.jsonl"
+    with path.open("a", encoding="utf-8") as f:
+        append_cache(f, key, [_row(1)])
+        f.write('{"key": {"ada')
+    assert list(load_cache(path, key)) == [("reading", 1)]
+    assert "yarım son satır" in capsys.readouterr().out
+
+
+def test_load_cache_partial_middle_line_raises(tmp_path):
+    key, path = _key(tmp_path), tmp_path / "c.jsonl"
+    path.write_text(
+        '{"bad\n' + json.dumps({"key": key, **_row(1)}) + "\n", encoding="utf-8"
+    )
+    with pytest.raises(json.JSONDecodeError):
+        load_cache(path, key)

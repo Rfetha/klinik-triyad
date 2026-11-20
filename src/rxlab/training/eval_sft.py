@@ -9,7 +9,9 @@ Karar istemi altın okumadan kurulur (SFT biçimi); uçtan uca zincir Faz 11'de.
 """
 
 import argparse
+import hashlib
 import json
+import os
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -223,8 +225,53 @@ def summarize_decision(
     }
 
 
+def cache_key(adapter: Path, data: Path) -> dict:
+    """Önbellek satırı anahtarı: başka adaptör/veri/token sınırı koşusunun satırı karışmasın."""
+    return {
+        "adapter": str(adapter.resolve()),
+        "data_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
+        "max_new_tokens": [READING_MAX_TOKENS, DECISION_MAX_TOKENS],
+    }
+
+
+def load_cache(path: Path, key: dict) -> dict[tuple[str, int], tuple[str, bool, int]]:
+    """(kind, seed) → (metin, kesildi, token). Anahtar uyuşmazlığı ValueError; yarım SON satır atlanır."""
+    if not path.exists():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    cached = {}
+    for n, line in enumerate(lines):
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            if n < len(lines) - 1:
+                raise
+            print(f"önbellek: yarım son satır atlandı ({path})", flush=True)
+            continue
+        if row["key"] != key:
+            raise ValueError(f"önbellek başka koşuya ait (satır {n + 1}): {path}")
+        cached[(row["kind"], row["seed"])] = (
+            row["text"],
+            row["truncated"],
+            row["n_tokens"],
+        )
+    return cached
+
+
+def append_cache(f, key: dict, rows: list[dict]) -> None:
+    for row in rows:
+        f.write(json.dumps({"key": key, **row}, ensure_ascii=False) + "\n")
+    f.flush()
+    os.fsync(f.fileno())
+
+
 def generate_all(
-    adapter: Path, device: str, batch_size: int, examples: list[SftExample]
+    adapter: Path,
+    device: str,
+    batch_size: int,
+    examples: list[SftExample],
+    cache: Path,
+    key: dict,
 ):
     """Her örnek için (üretilen metin, kesildi mi, üretilen token sayısı; EOS hariç); açgözlü, sol dolgulu toplu üretim."""
     import torch
@@ -234,20 +281,29 @@ def generate_all(
     from rxlab.training.train_sft import load_base_model, verify_adapter_keys
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, padding_side="left")
+    cached = load_cache(cache, key)
+    done = [(ex.kind, ex.seed) in cached for ex in examples]
+    print(f"önbellekte {sum(done)}/{len(examples)} üretim", flush=True)
+    prompts = [render(ex, tokenizer)["prompt"] for ex in examples]
+    if all(done):
+        return [cached[(ex.kind, ex.seed)] for ex in examples], tokenizer
     base = load_base_model()
     model = PeftModel.from_pretrained(base, str(adapter))
     # R19: eksik/fazla LoRA anahtarı = ValueError (peft yüklemede fazla anahtarı bildirmez)
     verify_adapter_keys(adapter, model)
     model = model.merge_and_unload().to(device).eval()
 
-    prompts = [render(ex, tokenizer)["prompt"] for ex in examples]
     max_new = {"reading": READING_MAX_TOKENS, "decision": DECISION_MAX_TOKENS}
     stop = tokenizer.convert_tokens_to_ids(["<|im_end|>", "<|endoftext|>"])
-    out: list[tuple[str, bool, int] | None] = [None] * len(examples)
+    out: list[tuple[str, bool, int] | None] = [
+        cached.get((ex.kind, ex.seed)) for ex in examples
+    ]
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    f = cache.open("a", encoding="utf-8")
     # Why: aynı türü bir arada gruplamak max_new_tokens'ı sabit tutar; uzunluğa göre sıralamak dolguyu azaltır
     for kind in ("reading", "decision"):
         idx = sorted(
-            (i for i, ex in enumerate(examples) if ex.kind == kind),
+            (i for i, ex in enumerate(examples) if ex.kind == kind and not done[i]),
             key=lambda i: len(prompts[i]),
         )
         for s in range(0, len(idx), batch_size):
@@ -273,7 +329,22 @@ def generate_all(
                     cut is None,
                     len(ids),
                 )
+            append_cache(
+                f,
+                key,
+                [
+                    {
+                        "kind": kind,
+                        "seed": examples[i].seed,
+                        "text": out[i][0],
+                        "truncated": out[i][1],
+                        "n_tokens": out[i][2],
+                    }
+                    for i in chunk
+                ],
+            )
             print(f"{kind} {min(s + batch_size, len(idx))}/{len(idx)}", flush=True)
+    f.close()
     return out, tokenizer
 
 
@@ -324,6 +395,7 @@ def main(
     device: str,
     batch_size: int,
     out_dir: Path,
+    cache: Path,
 ):
     from rxlab.tools.rule_base import RuleBase
 
@@ -338,7 +410,9 @@ def main(
     if bad := {r["split"] for r in records} - {"dogrulama"}:
         raise ValueError(f"yalnız doğrulama kümesi değerlendirilir; split: {bad}")
     examples = build_examples(records, rule_base)
-    generated, tokenizer = generate_all(adapter, device, batch_size, examples)
+    generated, tokenizer = generate_all(
+        adapter, device, batch_size, examples, cache, cache_key(adapter, data)
+    )
     resolver = IdentityResolver(rule_base)
 
     def count(s: str) -> int:
@@ -380,6 +454,10 @@ if __name__ == "__main__":
     p.add_argument("--limit", type=int)
     p.add_argument("--device", default="cuda")
     p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument(
+        "--cache", type=Path, help="varsayılan: <adapter>/../eval_cache.jsonl"
+    )
     p.add_argument("--out-dir", type=Path, default=ROOT / "reports" / "egitim")
     ns = p.parse_args()
-    main(ns.adapter, ns.data, ns.limit, ns.device, ns.batch_size, ns.out_dir)
+    cache = ns.cache or ns.adapter.resolve().parent / "eval_cache.jsonl"
+    main(ns.adapter, ns.data, ns.limit, ns.device, ns.batch_size, ns.out_dir, cache)
