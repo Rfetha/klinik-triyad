@@ -28,6 +28,7 @@ from rxlab.orchestrator.orchestrator import DECISION_MAX_TOKENS, READING_MAX_TOK
 from rxlab.selected_config import MODEL_ID, THINK_LIMIT_TOKENS
 from rxlab.text import normalize_name
 from rxlab.tools.identity import IdentityResolver
+from rxlab.training.kernels import block_fla, require_reference_gdn
 from rxlab.training.sft_data import SftExample, build_examples, load_records, render
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -403,7 +404,7 @@ def render_md(report: dict) -> str:
     dr, t = r["drugs"], d["think_tokens"]
     return f"""# SFT değerlendirme raporu
 
-Adaptör: `{report["adapter"]}` · veri: `{report["data"]}` · vaka: {report["n_cases"]} · süre: {report["seconds"]} sn · OOM bölünmesi: {report["oom_splits"]}
+Adaptör: `{report["adapter"]}` · veri: `{report["data"]}` · vaka: {report["n_cases"]} · süre: {report["seconds"]} sn · OOM bölünmesi: {report["oom_splits"]} · GDN yolu: {report["gdn_path"]}
 Test kümeleri (test_id/test_ood) kullanılmadı. Tezde geçme eşiği yok. Bilinen (K179, docs/decisions.md): test kümelerinde 6 vakanın (ID 2, OOD 4) altın karar hedefi 768 token'dan uzun (Faz 11).
 Not: HF serbest üretim; llama-server json_schema dilbilgisi yok, JSON/şema hata oranı üretim akışından kötü olabilir.
 {P16}.
@@ -440,6 +441,12 @@ def main(
 ):
     from rxlab.tools.rule_base import RuleBase
 
+    # K191: değerlendirme referans PyTorch GDN yolunda (eğitim fla). Why: seçim transformers'ın Qwen3.5
+    # modülü import edilirken yapılır; main başı en erken nokta ve modül import'una dokunmadığı için
+    # eval_sft'i import eden testler fla'yı kaybetmez. Doğrulama üretimden ÖNCE: yol yanlışsa
+    # fla yolundan üretilmiş satırlar önbelleğe yazılmaz.
+    block_fla()
+    gdn_path = require_reference_gdn()
     t0 = time.time()
     rule_base = RuleBase.load(
         ROOT / "rules",
@@ -484,6 +491,7 @@ def main(
         "n_cases": len(records),
         "seconds": round(time.time() - t0, 1),
         "oom_splits": stats["oom_splits"],
+        "gdn_path": gdn_path,
         "reading": summarize_reading(reading),
         "decision": summarize_decision(decision, gold_tokens, gold_totals),
     }

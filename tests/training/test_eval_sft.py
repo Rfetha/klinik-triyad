@@ -294,3 +294,37 @@ def test_generate_split_oom_frees_failed_frames_before_retry():
     finally:
         gc.enable()
     assert alive_at_retry == [False]
+
+
+def _run(code: str):
+    import subprocess
+    import sys
+
+    return subprocess.run(
+        [sys.executable, "-c", code],
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+
+
+def test_kernels_block_fla_in_fresh_process_resolves_gdn_to_torch_reference():
+    pytest.importorskip("fla")
+    r = _run(
+        "from rxlab.training.kernels import block_fla, require_reference_gdn\n"
+        "block_fla()\nprint(require_reference_gdn())"
+    )
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.strip().splitlines()[-1] == "torch_reference"
+
+
+def test_kernels_require_reference_gdn_after_fla_import_raises():
+    pytest.importorskip("fla")
+    r = _run(
+        "from transformers.models.qwen3_5 import modeling_qwen3_5\n"
+        "from rxlab.training.kernels import block_fla, require_reference_gdn\n"
+        "block_fla()\nrequire_reference_gdn()"
+    )
+    assert r.returncode != 0
+    assert "torch_reference" in r.stderr and "RuntimeError" in r.stderr
