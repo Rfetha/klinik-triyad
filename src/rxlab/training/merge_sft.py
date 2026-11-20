@@ -15,27 +15,59 @@ from rxlab.training.train_sft import load_base_model, verify_adapter_keys
 # Why: SFT tokenizer'ı ve mimariyi değiştirmez; save_pretrained config/tokenizer'ı yeniden yazar
 # (tokenizer_class=Qwen3_5Tokenizer, eski transformers'lı GGUF dönüştürücüsü tanımaz). Ağırlık dışı
 # her dosya tabandan bayt bayt kopyalanır; ağırlık, dizin ve belge dosyaları kopyalanmaz.
+# Ağırlıklar tabandan türetilir (mtp.* ve F32 tensörler dahil): ckpt0 GGUF'uyla aynı yapı (block_count 25,
+# nextn 1); `--no-mtp` ile gerekmezdi, llama-server MTP'yi yalnız spekülatif kod çözmede yükler.
 _SKIP_COPY = (".", "model.safetensors", "README.md", "LICENSE")
 
 
-def check_weight_keys(saved: set[str], base: set[str]) -> None:
-    """Birleştirilmiş ağırlık anahtarları tabanınkiyle aynı ve `lora_` içermez; fark = ValueError."""
-    lora = sorted(k for k in saved if "lora_" in k)
-    if lora or saved != base:
-        raise ValueError(
-            f"birleştirilmiş anahtarlar tabanla uyuşmuyor: lora {lora[:3]}, "
-            f"fazla {sorted(saved - base)[:3]}, eksik {sorted(base - saved)[:3]}"
-        )
+def target_weights(adapter_keys: set[str]) -> set[str]:
+    """Adaptör anahtarlarından (`base_model.model.<modül>.lora_A.weight`) LoRA hedef ağırlık adları (`<modül>.weight`)."""
+    return {
+        k.removeprefix("base_model.model.").rsplit(".lora_", 1)[0] + ".weight"
+        for k in adapter_keys
+    }
 
 
-def _safetensors_keys(directory: Path) -> set[str]:
+def _tensor_files(files: list[Path]) -> dict[str, Path]:
     from safetensors import safe_open
 
-    keys: set[str] = set()
-    for f in sorted(directory.glob("*.safetensors")):
-        with safe_open(f, "np") as st:
-            keys |= set(st.keys())
-    return keys
+    owner: dict[str, Path] = {}
+    for f in files:
+        with safe_open(f, "pt") as st:
+            owner |= dict.fromkeys(st.keys(), f)
+    return owner
+
+
+def check_merge_effect(
+    base_files: list[Path], out_files: list[Path], targets: set[str]
+) -> None:
+    """Anahtar kümesi taban ile aynı (`lora_` yok); hedef tensörler tabandan farklı, diğerleri dtype/shape/bit dahil aynı."""
+    import torch
+    from safetensors import safe_open
+
+    base, out = _tensor_files(base_files), _tensor_files(out_files)
+    if set(out) != set(base) or any("lora_" in k for k in out):
+        raise ValueError(
+            f"anahtarlar tabanla uyuşmuyor: fazla {sorted(set(out) - set(base))[:3]}, "
+            f"eksik {sorted(set(base) - set(out))[:3]}"
+        )
+    if missing := sorted(targets - set(base)):
+        raise ValueError(f"hedef ağırlık tabanda yok: {missing[:3]}")
+    bad = []
+    for key in base:
+        with safe_open(base[key], "pt") as sb, safe_open(out[key], "pt") as so:
+            b, o = sb.get_tensor(key), so.get_tensor(key)
+        same = b.dtype == o.dtype and b.shape == o.shape and torch.equal(b, o)
+        if (
+            (key in targets) == same
+            or key in targets
+            and (b.dtype != o.dtype or b.shape != o.shape)
+        ):  # hedef değişmemiş ya da hedef dışı değişmiş
+            bad.append(key)
+    if bad:
+        raise ValueError(
+            f"birleştirme etkisi beklenenden farklı: {len(bad)} tensör, ör. {bad[:3]}"
+        )
 
 
 def _copy_base_files(snapshot: Path, out: Path) -> list[str]:
@@ -53,52 +85,61 @@ def _copy_base_files(snapshot: Path, out: Path) -> list[str]:
     return names
 
 
-def _add_mtp_head(snapshot: Path, out: Path) -> int:
-    """Tabandaki `mtp.*` tensörlerini (eğitilmedi) ekler: HF sınıfı bunları yüklemez, GGUF dönüştürücüsü
-    config'deki mtp_num_hidden_layers yüzünden ister (ckpt0 GGUF'u 25 blok, nextn=1)."""
+def _write_weights(
+    base_files: list[Path], merged: dict, targets: set[str], out: Path
+) -> None:
+    """Taban tensörlerinin hepsi özgün dtype'ıyla yazılır; yalnız hedefler birleştirilmiş değerle değişir (mtp.*, F32 dahil)."""
     from safetensors import safe_open
     from safetensors.torch import save_file
 
     tensors = {}
-    for f in sorted(snapshot.glob("*.safetensors")):
+    for f in base_files:
         with safe_open(f, "pt") as st:
-            tensors |= {k: st.get_tensor(k) for k in st.keys() if k.startswith("mtp.")}  # noqa: SIM118 safe_open yinelenemez
-    # Why: dönüştürücü "model*.safetensors" ile arar; dizin dosyası varsa ona da girmelidir
-    save_file(tensors, out / "model-mtp.safetensors", metadata={"format": "pt"})
-    index = out / "model.safetensors.index.json"
-    if index.exists():
-        data = json.loads(index.read_text())
-        data["weight_map"] |= dict.fromkeys(tensors, "model-mtp.safetensors")
-        index.write_text(json.dumps(data, indent=2))
-    return len(tensors)
+            for k in st.keys():  # noqa: SIM118 safe_open yinelenemez
+                t = st.get_tensor(k)
+                tensors[k] = merged[k].to(t.dtype).contiguous() if k in targets else t
+    save_file(tensors, out / "model.safetensors", metadata={"format": "pt"})
 
 
 def merge(adapter: Path, out: Path) -> None:
     from huggingface_hub import snapshot_download
     from peft import PeftModel
+    from safetensors import safe_open
     from transformers import AutoTokenizer
 
+    if out.exists() and any(out.iterdir()):
+        raise ValueError(
+            f"çıkış klasörü boş değil, yeniden yazmayı reddediyorum: {out}"
+        )
     snapshot = Path(snapshot_download(MODEL_ID, local_files_only=True))
+    base_files = sorted(snapshot.glob("*.safetensors"))
     model = PeftModel.from_pretrained(load_base_model(), adapter)
-    verify_adapter_keys(
-        adapter, model
-    )  # Why: birleştirmeden ÖNCE; sonra lora_ anahtarları silinir
-    model = model.merge_and_unload()
+    # Why: birleştirmeden ÖNCE; sonra lora_ anahtarları silinir
+    verify_adapter_keys(adapter, model)
+    with safe_open(adapter / "adapter_model.safetensors", "pt") as st:
+        keys = set(st.keys())
+        if not any(st.get_tensor(k).abs().max() > 0 for k in keys if ".lora_B." in k):
+            raise ValueError(
+                "tüm lora_B sıfır: adaptör eğitilmemiş, birleştirmenin etkisi olmaz"
+            )
+    targets = target_weights(keys)
+    merged = model.merge_and_unload().state_dict()
     out.mkdir(parents=True, exist_ok=True)
-    model.save_pretrained(out, safe_serialization=True)
+    _write_weights(base_files, merged, targets, out)
     copied = _copy_base_files(snapshot, out)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    n_mtp = _add_mtp_head(snapshot, out)
+    tokenizer = AutoTokenizer.from_pretrained(snapshot)
 
     # Why: tabanda generation_config yok, config eos <|endoftext|>; SFT <|im_end|> ile bitirmeyi öğretti
     eos = [tokenizer.convert_tokens_to_ids(t) for t in ("<|im_end|>", "<|endoftext|>")]
     (out / "generation_config.json").write_text(
         json.dumps({"eos_token_id": eos, "pad_token_id": eos[1]}, indent=2)
     )
-
-    check_weight_keys(_safetensors_keys(out), _safetensors_keys(snapshot))
+    try:
+        check_merge_effect(base_files, [out / "model.safetensors"], targets)
+    except ValueError as e:
+        raise ValueError(f"{e}; {out} yarım/hatalı, silin") from e
     print(
-        f"birleştirildi: {out} (taban dosyaları {copied}, mtp tensörü {n_mtp}, eos {eos})"
+        f"birleştirildi: {out} ({len(targets)} hedef tensör, taban dosyaları {copied}, eos {eos})"
     )
 
 
