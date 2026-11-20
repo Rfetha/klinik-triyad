@@ -15,7 +15,7 @@ Okunan alanlardan değerleri hesaplayan ve kural tablolarını uygulayan determi
 _Avoid_: fonksiyon çağrısı, tool seçimi
 
 **Karar (2. çağrı)**:
-Kod: `Decision`, `DecisionOutput`. Çıktı satırları `[DECISION]`, `[RATIONALE]`, `[LAB]`, `[MISSING: alan_adı]` (tezde `[AKSIYON]`, `[GEREKÇE]`, `[EKSİK]`).
+Kod: `Decision`, `DecisionOutput`. Modelin yazdığı çıktı satırları tezdeki gibi Türkçedir: `[AKSIYON]`, `[GEREKÇE]`, `[LAB]`, `[EKSİK: alan_adı]`; kodda `[DECISION]`, `[RATIONALE]`, `[LAB]`, `[MISSING]` karşılıklarıyla tutulur, çeviri model sınırındadır (K106, K113).
 Modelin okumayı ve araç çıktısını görüp kısa düşünme ile karar etiketi, gerekçe, lab ve eksik bilgi satırlarını yazdığı çağrı.
 
 **Yazım denetimi**:
@@ -83,14 +83,14 @@ Kod: `is_regulatory_finding`, `REGULATORY_CHECKS`. SGK koşulunun sağlanmadığ
 ## Karar
 
 **Karar etiketi**:
-Kod: `DecisionLabel`. Kararın `[DECISION]` satırındaki yedi değerden biri: APPROVE, WARN, ADJUST_DOSE, CONTRAINDICATED, REGULATORY_MISMATCH, ASK, DEFER (tezde ONAYLA, UYAR, DOZ_DÜZELT, KONTRENDİKASYON, MEVZUAT_UYUMSUZ, SOR, DEVRET).
+Kod: `DecisionLabel`. Kararın `[AKSIYON]` satırındaki (kodda `[DECISION]`) yedi değerden biri: APPROVE, WARN, ADJUST_DOSE, CONTRAINDICATED, REGULATORY_MISMATCH, ASK, DEFER (tezde ONAYLA, UYAR, DOZ_DÜZELT, KONTRENDİKASYON, MEVZUAT_UYUMSUZ, SOR, DEVRET).
 _Avoid_: eylem
 
 **Doğrulayıcı**:
 Kod: `verifier` (`decide`). Tezde: `doğrulayıcı`, `karar_ver`. Bulguları tek bir karar etiketine çeviren kural: en ağır klinik bulgu seçilir, klinik bulgu yoksa mevzuat bulgusu; eylem kümesi belirsizse ASK, kural eksikse DEFER. Tehlikeli hata (HHR) tanımı da buradadır (`is_hazardous_error`).
 
 **Etiketleyici**:
-Kod: `generator` paketinde (henüz açılmadı). Doğrulayıcıyı not üreticisinin vakalarına uygulayıp altın karar etiketini üreten bileşen.
+Kod: `label_case` (`generator/labeler.py`). Doğrulayıcıyı not üreticisinin vakalarına uygulayıp altın karar etiketini üreten bileşen.
 
 **Klinik ağırlık sırası**:
 Kod: `_CLINICAL_WEIGHT`, `PRIORITY` (`verifier.py`). Karar etiketlerinin ağırlık sırası her yerde aynıdır: CONTRAINDICATED > ADJUST_DOSE > WARN > APPROVE, REGULATORY_MISMATCH (tezde KONTRENDİKASYON > DOZ_DÜZELT > UYAR > ONAYLA, MEVZUAT_UYUMSUZ). Çok bulgulu vakada `[DECISION]` en ağır klinik bulguyu, `[RATIONALE]` sorunlu bütün bulguları yazar (K37, K42, K109).
@@ -101,7 +101,7 @@ ONAYLA, UYAR, DOZ_DÜZELT, KONTRENDİKASYON ya da MEVZUAT_UYUMSUZ denen vaka; SO
 ## Değişmezlik
 
 **Değişmezlik (b)**:
-Eksik bilginin bütün geçerli değerleriyle denenmesi. Eylem kümesi tek elemanlı değilse karar ASK olur ve istenen bilgi `[MISSING: alan_adı]` satırına (Okuma alan adıyla) yazılır.
+Eksik bilginin bütün geçerli değerleriyle denenmesi. Eylem kümesi tek elemanlı değilse karar ASK olur ve istenen bilgi `[EKSİK: alan_adı]` satırına Okuma alanının Türkçe adıyla yazılır (kodda `[MISSING]`, K113).
 _Avoid_: eksik veri tahmini, varsayılan değer atama
 
 **Değişmezlik (a)**:
@@ -110,7 +110,7 @@ Aynı vakanın ek yazımlarında modelin kararının aynı kalması. Değişirse
 ## Veri
 
 **Not üreticisi**:
-Kod: `generator` paketinde (henüz açılmadı). Şablonla sentetik Türkçe poliklinik notu ve o notun altın okumasını birlikte üreten bileşen.
+Kod: `generate_case`, `Case` (`generator/note_generator.py`). Şablonla sentetik Türkçe poliklinik notu ve o notun altın okumasını birlikte üreten bileşen.
 
 **Altın okuma**:
 Kod: `Reading` biçiminde. Not üreticisinin bildiği, notun doğru okuma JSON'u.
