@@ -1,0 +1,123 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from rxlab.tools.identity import IdentityResolver
+from rxlab.training.eval_sft import (
+    score_decision,
+    score_reading,
+    split_think,
+    summarize_decision,
+    summarize_reading,
+)
+from rxlab.training.sft_data import load_records
+
+DATA = Path(__file__).resolve().parents[2] / "data" / "dogrulama_400.jsonl"
+
+
+@pytest.fixture(scope="module")
+def records() -> list[dict]:
+    return load_records(DATA)[:20]
+
+
+@pytest.fixture(scope="module")
+def resolver(real_rule_base):
+    return IdentityResolver(real_rule_base)
+
+
+def _score(record, output, resolver, truncated=False):
+    return score_reading(output, truncated, record, resolver)
+
+
+def test_score_reading_gold_output_is_all_correct(records, resolver):
+    r = _score(records[0], records[0]["reading_target"], resolver)
+    assert r["status"] == "ok" and r["all_fields"]
+    assert r["drugs"]["ingredient"] == r["drugs"]["dose"] == r["drugs"]["gold"]
+
+
+def test_score_reading_shuffled_drug_order_still_matches(records, resolver):
+    rec = next(r for r in records if len(r["gold_reading"]["ilaclar"]) > 1)
+    g = json.loads(rec["reading_target"])
+    g["ilaclar"].reverse()
+    assert _score(rec, json.dumps(g), resolver)["all_fields"]
+
+
+def test_score_reading_changed_dose_fails_dose_not_ingredient(records, resolver):
+    rec = records[0]
+    g = json.loads(rec["reading_target"])
+    g["ilaclar"][0]["doz_mg"] += 1
+    r = _score(rec, json.dumps(g), resolver)
+    assert not r["fields"]["drugs"] and not r["all_fields"]
+    assert r["drugs"]["ingredient"] == r["drugs"]["gold"]
+    assert r["drugs"]["dose"] == r["drugs"]["gold"] - 1
+
+
+def test_score_reading_broken_json_is_json_error(records, resolver):
+    r = _score(records[0], '{"yas": ', resolver)
+    assert r["status"] == "json_error" and not any(r["fields"].values())
+
+
+def test_score_reading_schema_violation_is_schema_error(records, resolver):
+    r = _score(records[0], '{"yas": "x"}', resolver)
+    assert r["status"] == "schema_error"
+
+
+def test_score_reading_truncated_flag_wins(records, resolver):
+    r = _score(records[0], records[0]["reading_target"][:50], resolver, truncated=True)
+    assert r["status"] == "truncated"
+
+
+def test_summarize_reading_counts_statuses(records, resolver):
+    rs = [
+        _score(records[0], records[0]["reading_target"], resolver),
+        _score(records[1], "{", resolver),
+    ]
+    s = summarize_reading(rs)
+    assert (s["n"], s["ok"], s["json_error"], s["all_fields_correct"]) == (2, 1, 1, 1)
+
+
+def _dec(records, output, truncated=False):
+    return score_decision(output, truncated, records[0], lambda s: len(s.split()))
+
+
+def test_score_decision_gold_target_is_correct(records):
+    # istem `<think>\n`'i verir; hedefin "<think>" sonrası kalanı üretilen metindir
+    out = records[0]["decision_target"].removeprefix("<think>")
+    r = _dec(records, out)
+    assert r["correct"] and r["format_error"] is None and r["think_tokens"] > 0
+
+
+def test_score_decision_wrong_label_is_not_correct(records):
+    out = records[0]["decision_target"].removeprefix("<think>")
+    wrong = out.replace(
+        f"[AKSIYON: {out.split('[AKSIYON: ')[1].split(']')[0]}]", "[AKSIYON: ONAYLA]"
+    )
+    r = _dec(records, wrong)
+    assert r["pred_label"] == "APPROVE" and not r["correct"]
+
+
+def test_score_decision_missing_think_close_is_format_error(records):
+    r = _dec(records, "uzun düşünce")
+    assert r["format_error"] == "THINK_NOT_CLOSED" and not r["correct"]
+
+
+def test_score_decision_truncated_is_never_correct(records):
+    out = records[0]["decision_target"].removeprefix("<think>")
+    assert not _dec(records, out, truncated=True)["correct"]
+
+
+def test_summarize_decision_confusion_and_errors(records):
+    good = records[0]["decision_target"].removeprefix("<think>")
+    rs = [_dec(records, good), _dec(records, "x"), _dec(records, good, True)]
+    s = summarize_decision(rs, [5])
+    lab = records[0]["decision_label"]
+    assert s["correct"] == 1 and s["truncated"] == 1
+    assert s["format_errors"] == {"THINK_NOT_CLOSED": 1}
+    assert s["confusion"][lab] == {lab: 1, "FORMAT:THINK_NOT_CLOSED": 1, "TRUNCATED": 1}
+    assert s["per_label"][lab]["n"] == 3
+
+
+def test_split_think_without_close_returns_no_answer():
+    assert split_think("<think>abc") == ("abc", "")
+    assert split_think("a</think>\nb") == ("a", "\nb")
