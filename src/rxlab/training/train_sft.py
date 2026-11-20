@@ -1,7 +1,9 @@
 """SFT ısınması (Kart 1.4 / Faz 6.3b): TRL SFTTrainer + LoRA, yalnız dil modeli doğrusal katmanları.
 
 Kullanım: uv run --group ml python -m rxlab.training.train_sft --out runs/sft-<YYYYMMDD-HHMM> [--max-steps N]
-Yan etki: `<out>/` altına config.json, summary.json ve adapter/ yazar (adapter/ git dışı).
+          [--save-steps N] [--resume]
+Yan etki: `<out>/` altına config.json, summary.json, checkpoints/ (K190 ara kayıt) ve adapter/ yazar (ikisi git dışı).
+`--resume` en son checkpoint'ten devam eder; checkpoint varken `--resume` yoksa ya da yokken varsa hata verir.
 """
 
 import argparse
@@ -10,6 +12,7 @@ import json
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 from rxlab.selected_config import MODEL_CLASS, MODEL_ID
@@ -25,6 +28,7 @@ PER_DEVICE_BATCH = (
     4  # Why: ölçüm (en uzun batch): 8×1 tepe 10,64 GB, 4×2 7,5 GB (12 GB kart)
 )
 GRAD_ACCUM = 2  # etkin batch 8 = PER_DEVICE_BATCH × GRAD_ACCUM
+SAVE_STEPS = 25  # K190: ara kayıt aralığı (adım)
 LORA_R = 16
 LORA_ALPHA = 32
 # Why: `all-linear` görsel kuleye de takılır, SFT adaptörü sessizce yanlış yüklenir (R19); bu desen
@@ -132,7 +136,52 @@ def _git_head() -> str:
     ).stdout.strip()
 
 
-def main(out: Path, max_steps: int) -> None:
+def checkpoint_resume_step(checkpoints: Path, resume: bool) -> int | None:
+    """`--resume` ile en son checkpoint adımı; devam yoksa None. Checkpoint durumu bayrakla çelişirse ValueError
+    (sessiz baştan başlama ya da üzerine yazma yok)."""
+    steps = [
+        int(p.name.removeprefix("checkpoint-"))
+        for p in checkpoints.glob("checkpoint-*")
+        if p.name.removeprefix("checkpoint-").isdigit()
+    ]
+    if resume and not steps:
+        raise ValueError(f"--resume verildi ama checkpoint yok: {checkpoints}")
+    if steps and not resume:
+        raise ValueError(
+            f"checkpoint var ({checkpoints}); devam için --resume, yeni koşu için başka --out ver"
+        )
+    return max(steps) if resume else None
+
+
+_RESUME_ARG_KEYS = (
+    "learning_rate",
+    "per_device_train_batch_size",
+    "gradient_accumulation_steps",
+    "seed",
+    "max_length",
+    "max_steps",
+    "save_steps",
+)
+
+
+def merge_resume_config(old: dict, new: dict, entry: dict) -> dict:
+    """Devamda eğitim sonucunu belirleyen alanlar (veri özeti, lr/batch/seed/uzunluk/adım, LoRA) başlangıç
+    config'iyle aynı olmalı, yoksa ValueError; aynıysa eski config'e `resumes` kaydı eklenir."""
+    new = json.loads(json.dumps(new, default=str))
+    pairs = {
+        "data_sha256": (old["data_sha256"], new["data_sha256"]),
+        "lora": (old["lora"], new["lora"]),
+        **{k: (old["args"][k], new["args"][k]) for k in _RESUME_ARG_KEYS},
+    }
+    diff = {k: v for k, v in pairs.items() if v[0] != v[1]}
+    if diff:
+        raise ValueError(
+            f"devam config'i başlangıçtakiyle uyuşmuyor (eski, yeni): {diff}"
+        )
+    return {**old, "resumes": [*old.get("resumes", []), entry]}
+
+
+def main(out: Path, max_steps: int, save_steps: int, resume: bool) -> None:
     import peft
     import torch
     import transformers
@@ -149,6 +198,7 @@ def main(out: Path, max_steps: int) -> None:
         ROOT / "rules" / "drug_class_ingredient.json",
         ROOT / "data" / "drug_identity.json",
     )
+    resumed_from_step = checkpoint_resume_step(out / "checkpoints", resume)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     examples = build_examples(load_records(DATA), rule_base)
     rendered = [render(ex, tokenizer) for ex in examples]
@@ -157,7 +207,7 @@ def main(out: Path, max_steps: int) -> None:
 
     model = load_base_model()
     args = SFTConfig(
-        output_dir=str(out / "trainer"),
+        output_dir=str(out / "checkpoints"),
         num_train_epochs=1,
         max_steps=max_steps,
         learning_rate=2e-4,
@@ -170,7 +220,11 @@ def main(out: Path, max_steps: int) -> None:
         seed=SEED,
         logging_steps=5,
         report_to="none",
-        save_strategy="no",
+        save_strategy="steps",
+        save_steps=save_steps,
+        save_total_limit=2,
+        # Why: True olursa optimizer/RNG yazılmaz, tam devam olmaz
+        save_only_model=False,
     )
     trainer = SFTTrainer(
         model=model,
@@ -199,13 +253,21 @@ def main(out: Path, max_steps: int) -> None:
             "peft": peft.__version__,
         },
     }
-    (out / "config.json").write_text(
-        json.dumps(config, indent=2, default=str), encoding="utf-8"
-    )
+    config_path = out / "config.json"
+    if resume:
+        entry = {
+            "git_head": config["git_head"],
+            "git_dirty": config["git_dirty"],
+            "time": datetime.now().isoformat(timespec="seconds"),
+        }
+        config = merge_resume_config(
+            json.loads(config_path.read_text(encoding="utf-8")), config, entry
+        )
+    config_path.write_text(json.dumps(config, indent=2, default=str), encoding="utf-8")
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    result = trainer.train()
+    result = trainer.train(resume_from_checkpoint=resume or None)
     seconds = time.time() - t0
     adapter_dir = out / "adapter"
     trainer.save_model(str(adapter_dir))
@@ -216,7 +278,9 @@ def main(out: Path, max_steps: int) -> None:
     summary = {
         "examples": len(dataset),
         "steps": trainer.state.global_step,
-        "seconds": round(seconds, 1),
+        # Why: devamda train_loss ve süre yalnız bu oturumu kapsar (transformers); log_history tüm koşudur
+        "resumed_from_step": resumed_from_step,
+        "session_seconds": round(seconds, 1),
         "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1024**3, 2),
         "last_loss": losses[-1] if losses else None,
         "train_loss": result.training_loss,
@@ -238,5 +302,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--max-steps", type=int, default=-1)
+    p.add_argument("--save-steps", type=int, default=SAVE_STEPS)
+    p.add_argument("--resume", action="store_true")
     ns = p.parse_args(sys.argv[1:])
-    main(ns.out, ns.max_steps)
+    main(ns.out, ns.max_steps, ns.save_steps, ns.resume)
