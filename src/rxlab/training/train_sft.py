@@ -67,11 +67,14 @@ def check_lengths(examples, rendered: list[dict[str, str]], tokenizer) -> list[i
     return lengths
 
 
+_ADAPTER_KEY_PREFIX = "base_model.model.model.language_model.layers."
+
+
 def verify_adapter_keys(adapter_dir: Path, peft_model) -> int:
-    """Kaydedilen adaptör anahtarları = eğitilen modelin LoRA parametreleri; fark ya da görsel kule = ValueError (R19)."""
+    """Kaydedilen adaptör anahtarları = eğitilen modelin LoRA parametreleri ve MODEL_CLASS biçiminde (R19)."""
     from safetensors import safe_open
 
-    with safe_open(adapter_dir / "adapter_model.safetensors", "pt") as f:
+    with safe_open(adapter_dir / "adapter_model.safetensors", "np") as f:
         saved = set(f.keys())
     trained = {
         n.replace(".default", "")
@@ -83,9 +86,40 @@ def verify_adapter_keys(adapter_dir: Path, peft_model) -> int:
             f"adaptör anahtarları tutmuyor: dosyada fazla {sorted(saved - trained)[:3]}, "
             f"eksik {sorted(trained - saved)[:3]}"
         )
-    if any(".visual." in k or "lm_head" in k for k in saved):
-        raise ValueError("adaptörde görsel kule ya da lm_head anahtarı var")
+    bad = sorted(k for k in saved if not k.startswith(_ADAPTER_KEY_PREFIX))
+    if bad:
+        raise ValueError(
+            f"{len(bad)} adaptör anahtarı {_ADAPTER_KEY_PREFIX!r} ile başlamıyor: {bad[:3]}"
+        )
     return len(saved)
+
+
+def load_base_model(device=None):
+    """Taban modeli MODEL_CLASS ile yükler; eşleşmeyen ağırlık (eksik/fazla/uyumsuz) varsa ValueError (R19)."""
+    import torch
+    import transformers
+
+    model, info = getattr(transformers, MODEL_CLASS).from_pretrained(
+        MODEL_ID, dtype=torch.bfloat16, output_loading_info=True
+    )
+    problems = {k: v for k, v in info.items() if v}
+    if problems:
+        raise ValueError(
+            f"taban model yüklemesi eşleşmeyen ağırlık bildirdi: {problems}"
+        )
+    return model if device is None else model.to(device)
+
+
+def _git_dirty() -> bool:
+    return bool(
+        subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    )
 
 
 def _git_head() -> str:
@@ -121,9 +155,7 @@ def main(out: Path, max_steps: int) -> None:
     lengths = check_lengths(examples, rendered, tokenizer)
     dataset = Dataset.from_list(rendered).shuffle(seed=SEED)
 
-    model = getattr(transformers, MODEL_CLASS).from_pretrained(
-        MODEL_ID, dtype=torch.bfloat16
-    )
+    model = load_base_model()
     args = SFTConfig(
         output_dir=str(out / "trainer"),
         num_train_epochs=1,
@@ -159,6 +191,7 @@ def main(out: Path, max_steps: int) -> None:
         "data": str(DATA.relative_to(ROOT)),
         "data_sha256": hashlib.sha256(DATA.read_bytes()).hexdigest(),
         "git_head": _git_head(),
+        "git_dirty": _git_dirty(),
         "versions": {
             "torch": torch.__version__,
             "transformers": transformers.__version__,
@@ -187,7 +220,7 @@ def main(out: Path, max_steps: int) -> None:
         "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1024**3, 2),
         "last_loss": losses[-1] if losses else None,
         "train_loss": result.training_loss,
-        "truncated": 0,
+        "truncated": sum(n > SFT_MAX_LENGTH for n in lengths),
         "max_tokens": max(lengths),
         "per_device_batch": PER_DEVICE_BATCH,
         "grad_accum": GRAD_ACCUM,
