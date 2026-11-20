@@ -24,6 +24,7 @@ ml = [
     "peft==0.19.1",
     "vllm==0.33.0",
     "causal-conv1d==1.7.0",
+    "fla-core==0.6.0",
 ]
 
 # Why: vLLM 0.33 resmi olarak transformers<5.21 ister; proje 5.22.2 ile çalıştı (CLAUDE.md kural 8, R7, P20)
