@@ -6,7 +6,7 @@
 - Ad notu (K97, K101): kod, dosya, JSON anahtarı ve enum adları İngilizcedir; tez adı ↔ kod adı eşlemesi `docs/thesis/mapping.md`'dedir. `data/altin/`, `rules/kub/{taslak,onayli}/`, `reports/kontrol/` ve kartlarda geçen `reports/<konu>/` alt klasörleri henüz yok; ilgili kart açılırken İngilizce yazılır (envanter önerisi, bağlayıcı değil: draft/approved, gold, checkpoint). Planlanan modül adlarından K97 adı belli olmayanlar (`zor_vaka.py`, `perturbasyon.py`, `etiketleyici.py`) kart açılırken adlandırılır.
 - Biten kartlar kısa tutulur; tam metin: `git show de36efb:docs/board/epic1-data-tools-sft.md`.
 - Kart 1.1-1.4 mevcut panodaki kimlikleri korur (EPIC 2 bağımlılıkları bozulmasın diye). Kart 1.5-1.9 tezde dayanağı olup panoda eksik olan işlerdir.
-- **Önerilen yürütme sırası:** 1.5 (şemalar) → 1.6 (altın tablo; 1.1 ile paralel) → 1.1 → 1.7 → 1.8 + 1.2 → 1.3 → 1.4 → 1.9.
+- **Önerilen yürütme sırası:** 1.5 (şemalar) → 1.6 (altın tablo; 1.1 ile paralel) → 1.1 → 1.7 → 1.8 + 1.2 → 1.3 → 1.4 → 1.11 → 1.9; 1.10 Epic 1 sonrası (K183).
 - **Kontrol noktaları (tez §8):** 2027-01 = K14 taslak doğruluğu (Kart 1.7); 2027-02 = SFT sonrası OOD, kesilme, uçtan uca akış, okuma sinyalli grup oranı (Kart 1.9).
 - **İP1 saat kalemi toplamı (tez §5.2, tahmin):** altın tablo 2-4 + KÜB kural tabanı 45-90 + SUT ayrıştırıcıları 5-10 + lab aracı 8-15 + lab bacağı 8-15 + lab→ilaç kuralları 20-40 + gebelik/aşırı duyarlılık 10-20 + mükerrer 3-5 + etkileşim 20-40 + antibiyogram 50-80 + risk skorları 15-25 + not üreticisi 15-25 + değişmezlik etiketleyicisi 5-10 + iki çağrılı akış 5-10 + SFT 5-10 = **~216-399 saat**. Taşma önlemi (K34): antibiyogram (K40) süre taşarsa ilk düşen, risk skorları (K41) ikinci düşen çekirdek kalemdir.
 
@@ -53,12 +53,19 @@
   - [ ] **1.8.j** (Koşullu; K22) Çekişmeli zor vaka üreteci yalnız 1.9 sonrası GRPO'da sinyalli adım oranı düşükse açılır (1.9.e karar verir); açılırsa metin–alan tutarlılık denetimi otomatik, etiketi doğrulayıcı verir, vaka başına API maliyeti ölçülür.
 ---
 
+### [ ] 📝 KART 1.11: 2. SFT Eğitimi — ⏳ SIRADA
+- **Durum:** `[TODO]` (açıldı 2026-11-20, K185). İçerik ve adımlar kullanıcıdan gelecek; kart kart ilerlenir.
+- **Önceki kartlardan açık kalan:** ikinci SFT sürümü (1.4.f), ckpt1 + GGUF Q4_0 + llama-server tek vaka (1.4.g), ÇK.4.b ckpt1 ile VRAM ölçümü (K181: 2.048 ve 3.072), 1.3.g süre ölçümü, 1.3.h 20 vakalık duman testi. Kabul ölçütü K184.
+- **Dayanak:** ilk koşu `runs/sft-20261120-1034/`, rapor `reports/egitim/sft_rapor.md`; günlük `.is-gunlugu/sft-train-2.md` (git dışı).
+
+---
+
 ### [ ] 📝 KART 1.9: Kontrol Noktası 2027-02 (ckpt1 Değerlendirme ve Karar) — ⏳ SIRADA
 - **Durum:** `[TODO]` — Dayanak: kontrol noktası tezde tanımlı (§5.1 checkpoint tablosu, §8 2027-02 satırları, K27); P17 sinyalli grup oranı tek ölçüm (%30, pilot ayarı).
 - **Tez referansı:** §5.1 (ckpt1), §8 (2027-02 kontrol noktaları, R15), K27, §3.4 (dinamik örnekleme, K22 eşiği).
 - **Hedef:** SFT ısınması sonrası ckpt1'i iki ölçütle değerlendirip İP2'ye geçmeden kararları vermek: OOD doğruluğu / kesilme / uçtan uca akış, okuma GRPO'da kalacak mı.
 - **Bağlam / Neden:** İP2 (GRPO) ckpt1'den başlar; ckpt1 kötüyse bütün zincir etkilenir. Sorun geç görülürse zinciri yeniden koşmaya vakit yok.
-- **Girdiler:** ckpt1 (Kart 1.4), OOD test seti (Kart 1.8), orkestratör (Kart 1.3), araç (Kart 1.2), P17 `pilots/pilot/grpo_smoke.py` ve `pilots/model_kiyas/grpo_secilen.json` (GRPO duman testi referansı).
+- **Girdiler:** ckpt1 (Kart 1.11; K185), OOD test seti (Kart 1.8), orkestratör (Kart 1.3), araç (Kart 1.2), P17 `pilots/pilot/grpo_smoke.py` ve `pilots/model_kiyas/grpo_secilen.json` (GRPO duman testi referansı).
 - **Çıktılar** (önerilen yollar): `reports/kontrol/2027-02_rapor.md`, `reports/kontrol/ood_sonuc.json`, `reports/kontrol/grpo_sinyal_oran.json`.
 - **Görevler:**
   - [ ] **1.9.a** ckpt1'i OOD test setinde (~2.500) çalıştır; doğruluk, kesilme oranı ve etiket başına dağılım raporla; hataları okuma hatası / karar hatası diye ayır (K30 ruhuyla). → verify: OOD doğruluğu ve kesilme sayıları `ood_sonuc.json` içinde; pilot P16 ID sonucu (32/40) ile yan yana.
@@ -78,20 +85,9 @@
 
 ---
 
----
-
----
-
 ### [ ] 📝 KART 1.10: Etkileşim partneri eşleme iyileştirmesi — ⏳ SIRADA
 - **Durum:** `[TODO]` — açıldı (K161-4, 2026-11-17). **K183 (2026-11-20, kullanıcı):** Epic 1 sonrasına ertelendi; SFT verisi + test v2 + yeniden SFT ile birlikte, Epic 2 verisi kurulmadan önce yapılır; K165 ayırıcısı (Grafalon, Tioform) bu karta eklendi; teofilin "Sefaklor" kalemi kapandı (çalışma anında doğru, regresyon testi). K162 sonrası ölçüm: eşleşmeyen partner 1.264/2.543 (%49,7; `reports/kub-real-base-k162.md`). K166 sonrası (296 etken): 3.522/6.969 (%50,5; `reports/kub-real-base-k166.md`). Ek kimlik bulguları: teofilin ürünlerinin ilaclardb ham etken alanında "Sefaklor Monohidrat" yazıyor (R03DA04; `reports/kub-onay-k166d/B.md`); K165 ayırıcısı Grafalon ve Tioform'u yanlış bölüyor.
 - **Hedef:** Gerçek tabanda etkileşim partnerlerinin %51,3'ü (50 etkenli tabanda 656/1.280; 100 etkenli tabanda 1.264/2.543 = %49,7) ne etkene ne sınıf tablosuna eşleşiyor (`reports/kub-real-base.md`). Sınıf tablosunu (`rules/drug_class_ingredient.json`, 59 sınıf), etken adı eşlemeyi ve yazım hatalı partner adlarını (krizonitib, fostamatnib, febukstat, nevirafin, diflünizal, kolostiramin) iyileştirmek.
 - **Görevler:**
   - [ ] **1.10.a** Eşleşmeyen partner oranını iyileştir. → verify: eşleşmeyen partner oranı `kub_base_measure` ile ölçülür, önce/sonra rapora yazılır; hedef sayı tezde belirtilmemiş, kullanıcıya sor.
 - **Bağımlılıklar:** KART 1.7 `[DONE]`, KART 1.2. Faz 10 ile paralel yürüyebilir; K166 taban genişletmesi sürerken başlatılmaz (taban değişir), önceliğini kullanıcı verir.
-
----
-
-### [ ] 📝 KART 1.11: 2. SFT Eğitimi — ⏳ SIRADA
-- **Durum:** `[TODO]` (açıldı 2026-11-20, K185). İçerik ve adımlar kullanıcıdan gelecek; kart kart ilerlenir.
-- **Önceki kartlardan açık kalan:** ikinci SFT sürümü (1.4.f), ckpt1 + GGUF Q4_0 + llama-server tek vaka (1.4.g), ÇK.4.b ckpt1 ile VRAM ölçümü (K181: 2.048 ve 3.072), 1.3.g süre ölçümü, 1.3.h 20 vakalık duman testi. Kabul ölçütü K184.
-- **Dayanak:** ilk koşu `runs/sft-20261120-1034/`, rapor `reports/egitim/sft_rapor.md`; günlük `.is-gunlugu/sft-train-2.md` (git dışı).
