@@ -9,7 +9,7 @@ uv sync
 uv run pytest
 ```
 
-Python 3.12, paket yöneticisi [uv](https://docs.astral.sh/uv/). ML yığını henüz ortamda yok (pano ÇK.4).
+Python 3.12, paket yöneticisi [uv](https://docs.astral.sh/uv/). ML yığını (torch, transformers, TRL, vLLM) ayrı gruptadır: `uv sync --group ml`; sürümler ve ön koşullar [`reports/environment.md`](reports/environment.md).
 
 ## Belgeler
 
