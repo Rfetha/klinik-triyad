@@ -1,0 +1,156 @@
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]Loading weights:   6%|▌         | 34/617 [00:00<00:01, 326.60it/s]Loading weights:  11%|█         | 67/617 [00:00<00:01, 314.80it/s]Loading weights:  17%|█▋        | 104/617 [00:00<00:01, 338.60it/s]Loading weights:  24%|██▎       | 146/617 [00:00<00:01, 365.38it/s]Loading weights:  30%|███       | 186/617 [00:00<00:01, 377.16it/s]Loading weights:  36%|███▋      | 224/617 [00:00<00:01, 345.17it/s]Loading weights:  42%|████▏     | 259/617 [00:00<00:01, 330.06it/s]Loading weights:  49%|████▉     | 305/617 [00:00<00:00, 367.16it/s]Loading weights:  56%|█████▌    | 343/617 [00:00<00:00, 367.46it/s]Loading weights:  62%|██████▏   | 381/617 [00:01<00:00, 349.08it/s]Loading weights:  68%|██████▊   | 418/617 [00:01<00:00, 354.62it/s]Loading weights:  74%|███████▎  | 455/617 [00:01<00:00, 355.90it/s]Loading weights: 100%|██████████| 617/617 [00:01<00:00, 468.03it/s]
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+reading 16/400
+reading 32/400
+reading 48/400
+reading 64/400
+reading 80/400
+reading 96/400
+reading 112/400
+reading 128/400
+reading 144/400
+reading 160/400
+reading 176/400
+reading 192/400
+reading 208/400
+reading 224/400
+reading 240/400
+reading 256/400
+reading 272/400
+reading 288/400
+reading 304/400
+reading 320/400
+reading 336/400
+reading 352/400
+reading 368/400
+reading 384/400
+reading 400/400
+decision 16/400
+decision 32/400
+decision 48/400
+decision 64/400
+decision 80/400
+decision 96/400
+decision 112/400
+decision 128/400
+decision 144/400
+decision 160/400
+decision 176/400
+decision 192/400
+decision 208/400
+decision 224/400
+decision 240/400
+decision 256/400
+decision 272/400
+decision 288/400
+decision 304/400
+decision 320/400
+decision 336/400
+decision 352/400
+decision 368/400
+decision 384/400
+[W1120 13:17:38.458426045 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 484442112 bytes (free: 0, total: 12792037376).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 385, in <module>
+    main(ns.adapter, ns.data, ns.limit, ns.device, ns.batch_size, ns.out_dir)
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 341, in main
+    generated, tokenizer = generate_all(adapter, device, batch_size, examples)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 259, in generate_all
+    gen = model.generate(
+          ^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3000, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3200, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 4312, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1850, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1643, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1279, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 876, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 554, in forward
+    mixed_qkv = self.in_proj_qkv(hidden_states)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Sticky error detected
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuMemFree_v2
+
+
+EXIT=1

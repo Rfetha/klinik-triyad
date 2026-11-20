@@ -1,0 +1,113 @@
+önbellekte 314/800 üretim
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]Loading weights:   8%|▊         | 47/617 [00:00<00:01, 468.85it/s]Loading weights:  15%|█▌        | 94/617 [00:00<00:01, 458.07it/s]Loading weights:  23%|██▎       | 140/617 [00:00<00:01, 441.19it/s]Loading weights:  31%|███       | 189/617 [00:00<00:00, 459.63it/s]Loading weights:  39%|███▊      | 239/617 [00:00<00:00, 470.38it/s]Loading weights:  47%|████▋     | 289/617 [00:00<00:00, 475.85it/s]Loading weights:  55%|█████▍    | 337/617 [00:00<00:00, 474.12it/s]Loading weights:  62%|██████▏   | 385/617 [00:00<00:00, 464.25it/s]Loading weights:  70%|███████   | 432/617 [00:00<00:00, 452.12it/s]Loading weights:  78%|███████▊  | 480/617 [00:01<00:00, 456.22it/s]Loading weights: 100%|██████████| 617/617 [00:01<00:00, 570.72it/s]
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+reading 8/86
+reading 16/86
+reading 24/86
+reading 32/86
+reading 40/86
+reading 48/86
+reading 56/86
+reading 64/86
+reading 72/86
+reading 80/86
+reading 86/86
+decision 8/400
+decision 16/400
+decision 24/400
+decision 32/400
+decision 40/400
+decision 48/400
+decision 56/400
+decision 64/400
+decision 72/400
+decision 80/400
+decision 88/400
+decision 96/400
+decision 104/400
+decision 112/400
+decision 120/400
+decision 128/400
+decision 136/400
+decision 144/400
+decision 152/400
+decision 160/400
+decision 168/400
+decision 176/400
+decision 184/400
+decision 192/400
+decision 200/400
+decision 208/400
+decision 216/400
+decision 224/400
+decision 232/400
+decision 240/400
+decision 248/400
+decision 256/400
+decision 264/400
+decision 272/400
+decision 280/400
+decision 288/400
+decision 296/400
+decision 304/400
+decision 312/400
+decision 320/400
+decision 328/400
+decision 336/400
+decision 344/400
+decision 352/400
+decision 360/400
+decision 368/400
+decision 376/400
+decision 384/400
+decision 392/400
+decision 400/400
+# SFT değerlendirme raporu
+
+Adaptör: `runs/sft-20261120-1034/adapter` · veri: `/home/ersoy/code/klinik-triyad/data/dogrulama_400.jsonl` · vaka: 400 · süre: 1785.5 sn
+Test kümeleri (test_id/test_ood) kullanılmadı. Tezde geçme eşiği yok. Bilinen (K179, docs/decisions.md): test kümelerinde 6 vakanın (ID 2, OOD 4) altın karar hedefi 768 token'dan uzun (Faz 11).
+Not: HF serbest üretim; llama-server json_schema dilbilgisi yok, JSON/şema hata oranı üretim akışından kötü olabilir.
+P16 pilot: 600 örnek, 40 vaka, 32/40 doğru, kesilme 0, ortalama 63,9 token (eski tek çağrı biçimi, yalnız böbrek).
+
+## Okuma (düşünme KAPALI, max 1280 token)
+- Geçerli: 398/400 · JSON hatası 0 · şema hatası 2 · kesilme 0 · liste sınırında 0
+- Tamamen doğru (bütün alanlar eşit): 353/400
+- İlaç (790 altın ilaç): ad karşılığı 0.965 · etken 0.994 · günlük doz 0.990
+
+| Alan | Tam eşleşme |
+|---|---|
+| age | 0.995 |
+| sex | 0.988 |
+| weight_kg | 0.995 |
+| pregnancy | 0.995 |
+| allergies | 0.990 |
+| creatinine | 0.995 |
+| creatinine_unit | 0.978 |
+| egfr_stated | 0.995 |
+| lab | 0.980 |
+| culture | 0.990 |
+| diagnosis | 0.983 |
+| diagnosis_icd10 | 0.995 |
+| drugs | 0.927 |
+| physician_specialty | 0.995 |
+| prescription_date | 0.995 |
+| pregnancy_weeks | 0.995 |
+| renal_normal_stated | 0.995 |
+
+## Karar (düşünme AÇIK, altın okumadan istem, max 768 token)
+- Doğruluk: 299/400 (0.748) · kesilme 0 · biçim hataları {}
+- think token (kapanmamış/kesilen dahil): ort 71.54 · en fazla 269 · <= 250 oranı (n=400 üzerinden) 0.9975
+- Toplam üretim token (düşünme + cevap; P16'nın 63,9'u bu ölçüde): model ort 188.145 · altın hedef ort 187.1725
+- Cevap token ortalaması: model 113.605 · altın hedef 115.5375
+
+| Etiket | n | Doğruluk | Dağılım |
+|---|---|---|---|
+| ADJUST_DOSE | 57 | 0.491 | {"ADJUST_DOSE": 28, "CONTRAINDICATED": 4, "ASK": 2, "WARN": 6, "DEFER": 14, "REGULATORY_MISMATCH": 2, "APPROVE": 1} |
+| APPROVE | 57 | 0.877 | {"APPROVE": 50, "CONTRAINDICATED": 1, "WARN": 2, "ADJUST_DOSE": 3, "ASK": 1} |
+| ASK | 57 | 0.684 | {"ASK": 39, "WARN": 5, "DEFER": 5, "APPROVE": 3, "REGULATORY_MISMATCH": 1, "CONTRAINDICATED": 3, "ADJUST_DOSE": 1} |
+| CONTRAINDICATED | 58 | 0.724 | {"CONTRAINDICATED": 42, "ASK": 11, "WARN": 3, "DEFER": 1, "ADJUST_DOSE": 1} |
+| DEFER | 57 | 0.877 | {"DEFER": 50, "WARN": 2, "ASK": 4, "REGULATORY_MISMATCH": 1} |
+| REGULATORY_MISMATCH | 57 | 0.965 | {"ASK": 1, "REGULATORY_MISMATCH": 55, "CONTRAINDICATED": 1} |
+| WARN | 57 | 0.614 | {"ASK": 8, "WARN": 35, "REGULATORY_MISMATCH": 8, "CONTRAINDICATED": 1, "APPROVE": 3, "ADJUST_DOSE": 2} |
+
