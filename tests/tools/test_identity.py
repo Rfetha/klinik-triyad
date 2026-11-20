@@ -1,3 +1,4 @@
+import json
 import shutil
 from math import inf
 from types import SimpleNamespace
@@ -442,3 +443,26 @@ def test_resolve_k165_real_base_combination_and_d01b_resolved(
 def test_resolve_k165_real_base_still_ambiguous_no_silent_pass(real_rule_base, name):
     c = _resolve(IdentityResolver(real_rule_base), name)
     assert c.atc is None and c.findings
+
+
+def test_resolve_sefaklor_ham_etkenli_teofilin_ve_tenofovir_urunleri_dogru_etkene_cozulur(
+    real_rule_base,
+):
+    """K183(3): ilaclardb ham etkeni 'Sefaklor' olan R03DA04/J05AF07 ürünleri onaylı düzeltmeyle çözülür."""
+    products = json.loads((ROOT / "data" / "drug_identity.json").read_text("utf-8"))[
+        "products"
+    ]
+    by_atc = {"R03DA04": "teofilin", "J05AF07": "tenofovir"}
+    cases = [
+        (p["name"], by_atc[p["atc"]])
+        for p in products
+        if p["atc"] in by_atc
+        and any("sefaklor" in r.lower() for r in p["raw_ingredients"])
+    ]
+    assert cases, "ham 'Sefaklor' etkenli teofilin/tenofovir ürünü bulunamadı"
+    resolver = IdentityResolver(real_rule_base)
+    for name, expected in cases:
+        c = _resolve(resolver, name)
+        assert not c.findings, name
+        assert any(i.lower().startswith(expected) for i in c.ingredients), name
+        assert not any("sefaklor" in i.lower() for i in c.ingredients), name
