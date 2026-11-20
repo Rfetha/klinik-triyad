@@ -22,9 +22,7 @@ def test_render_real_template_matches_full_chat_template_bytes(
         full = tokenizer.apply_chat_template(
             [*ex.messages, {"role": "assistant", "content": ex.target}], tokenize=False
         )
-        assert (r["prompt"] + r["completion"]).removesuffix(
-            "<|im_end|>"
-        ) + "<|im_end|>" == full.rstrip("\n"), ex.kind
+        assert r["prompt"] + r["completion"] == full.rstrip("\n"), ex.kind
 
 
 def test_render_real_tokenizer_has_exactly_one_im_end(tokenizer, real_rule_base):

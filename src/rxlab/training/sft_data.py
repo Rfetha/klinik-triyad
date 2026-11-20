@@ -108,7 +108,6 @@ def main(jsonl: Path) -> None:
     from transformers import AutoTokenizer
 
     from rxlab.selected_config import MODEL_ID
-    from rxlab.tools.rule_base import RuleBase
 
     root = Path(__file__).resolve().parents[3]
     rule_base = RuleBase.load(
