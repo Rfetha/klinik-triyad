@@ -33,6 +33,7 @@ class SftExample:
     target: str
     thinking: Thinking
     seed: int
+    case_type: str
 
 
 def load_records(path: Path) -> list[dict]:
@@ -55,6 +56,7 @@ def _decision_example(record: dict, rule_base: RuleBase) -> SftExample:
         record["decision_target"],
         DECISION_THINKING,
         record["seed"],
+        record["case_type"],
     )
 
 
@@ -69,6 +71,7 @@ def build_examples(records: list[dict], rule_base: RuleBase) -> list[SftExample]
                 r["reading_target"],
                 READING_THINKING,
                 r["seed"],
+                r["case_type"],
             )
         )
         examples.append(_decision_example(r, rule_base))

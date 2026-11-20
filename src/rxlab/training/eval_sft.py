@@ -106,6 +106,7 @@ def score_reading(output: str, truncated: bool, record: dict, resolver) -> dict:
         drugs = score_drugs(gold.drugs, model.drugs, resolver)
     return {
         "seed": record["seed"],
+        "case_type": record["case_type"],
         "status": status,
         "lists_at_limit": at_limit,
         "fields": fields,
@@ -140,6 +141,7 @@ def score_decision(
     think, answer = split_think(text)
     return {
         "seed": record["seed"],
+        "case_type": record["case_type"],
         "gold_label": gold_label,
         "pred_label": pred,
         "format_error": None if truncated else error,
@@ -234,8 +236,16 @@ def cache_key(adapter: Path, data: Path) -> dict:
     }
 
 
-def load_cache(path: Path, key: dict) -> dict[tuple[str, int], tuple[str, bool, int]]:
-    """(kind, seed) → (metin, kesildi, token). Anahtar uyuşmazlığı ValueError; yarım SON satır atlanır."""
+def case_key(kind: str, seed: int, case_type: str) -> tuple[str, int, str]:
+    # Why: seed tekil değil; ek yazım varyantları kaynak vakanın tohumunu taşır, (seed, case_type) tekildir
+    return (kind, seed, case_type)
+
+
+def load_cache(
+    path: Path, key: dict
+) -> dict[tuple[str, int, str], tuple[str, bool, int]]:
+    """(kind, seed, case_type) → (metin, kesildi, token). Anahtar uyuşmazlığı ve eski biçim ValueError;
+    yarım SON satır atlanır; aynı anahtar tekrarlanırsa SON satır kazanır."""
     if not path.exists():
         return {}
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -250,7 +260,11 @@ def load_cache(path: Path, key: dict) -> dict[tuple[str, int], tuple[str, bool, 
             continue
         if row["key"] != key:
             raise ValueError(f"önbellek başka koşuya ait (satır {n + 1}): {path}")
-        cached[(row["kind"], row["seed"])] = (
+        if "case_type" not in row:
+            raise ValueError(
+                f"önbellek eski biçimde (case_type yok, satır {n + 1}): yeniden üret ya da taşı: {path}"
+            )
+        cached[case_key(row["kind"], row["seed"], row["case_type"])] = (
             row["text"],
             row["truncated"],
             row["n_tokens"],
@@ -282,11 +296,13 @@ def generate_all(
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, padding_side="left")
     cached = load_cache(cache, key)
-    done = [(ex.kind, ex.seed) in cached for ex in examples]
+    done = [case_key(ex.kind, ex.seed, ex.case_type) in cached for ex in examples]
     print(f"önbellekte {sum(done)}/{len(examples)} üretim", flush=True)
     prompts = [render(ex, tokenizer)["prompt"] for ex in examples]
     if all(done):
-        return [cached[(ex.kind, ex.seed)] for ex in examples], tokenizer
+        return [
+            cached[case_key(ex.kind, ex.seed, ex.case_type)] for ex in examples
+        ], tokenizer
     base = load_base_model()
     model = PeftModel.from_pretrained(base, str(adapter))
     # R19: eksik/fazla LoRA anahtarı = ValueError (peft yüklemede fazla anahtarı bildirmez)
@@ -296,7 +312,7 @@ def generate_all(
     max_new = {"reading": READING_MAX_TOKENS, "decision": DECISION_MAX_TOKENS}
     stop = tokenizer.convert_tokens_to_ids(["<|im_end|>", "<|endoftext|>"])
     out: list[tuple[str, bool, int] | None] = [
-        cached.get((ex.kind, ex.seed)) for ex in examples
+        cached.get(case_key(ex.kind, ex.seed, ex.case_type)) for ex in examples
     ]
     cache.parent.mkdir(parents=True, exist_ok=True)
     f = cache.open("a", encoding="utf-8")
@@ -336,6 +352,7 @@ def generate_all(
                     {
                         "kind": kind,
                         "seed": examples[i].seed,
+                        "case_type": examples[i].case_type,
                         "text": out[i][0],
                         "truncated": out[i][1],
                         "n_tokens": out[i][2],

@@ -150,11 +150,12 @@ def _key(tmp_path, adapter="a"):
     return cache_key(tmp_path / adapter, data)
 
 
-def _row(seed):
+def _row(seed, case_type="c", text="t"):
     return {
         "kind": "reading",
         "seed": seed,
-        "text": "t",
+        "case_type": case_type,
+        "text": text,
         "truncated": False,
         "n_tokens": 3,
     }
@@ -169,8 +170,8 @@ def test_load_cache_roundtrip_returns_appended_rows(tmp_path):
     with path.open("a", encoding="utf-8") as f:
         append_cache(f, key, [_row(1), _row(2)])
     assert load_cache(path, key) == {
-        ("reading", 1): ("t", False, 3),
-        ("reading", 2): ("t", False, 3),
+        ("reading", 1, "c"): ("t", False, 3),
+        ("reading", 2, "c"): ("t", False, 3),
     }
 
 
@@ -187,7 +188,7 @@ def test_load_cache_partial_last_line_is_skipped(tmp_path, capsys):
     with path.open("a", encoding="utf-8") as f:
         append_cache(f, key, [_row(1)])
         f.write('{"key": {"ada')
-    assert list(load_cache(path, key)) == [("reading", 1)]
+    assert list(load_cache(path, key)) == [("reading", 1, "c")]
     assert "yarım son satır" in capsys.readouterr().out
 
 
@@ -198,3 +199,34 @@ def test_load_cache_partial_middle_line_raises(tmp_path):
     )
     with pytest.raises(json.JSONDecodeError):
         load_cache(path, key)
+
+
+def test_load_cache_same_seed_different_case_type_keeps_own_answers(tmp_path):
+    key, path = _key(tmp_path), tmp_path / "c.jsonl"
+    with path.open("a", encoding="utf-8") as f:
+        append_cache(
+            f,
+            key,
+            [
+                _row(7, "variant_source", "kaynak"),
+                _row(7, "variant:FORMAT", "varyant"),
+            ],
+        )
+    cached = load_cache(path, key)
+    assert cached[("reading", 7, "variant_source")][0] == "kaynak"
+    assert cached[("reading", 7, "variant:FORMAT")][0] == "varyant"
+
+
+def test_load_cache_row_without_case_type_raises_value_error(tmp_path):
+    key, path = _key(tmp_path), tmp_path / "c.jsonl"
+    old = {k: v for k, v in _row(1).items() if k != "case_type"}
+    path.write_text(json.dumps({"key": key, **old}) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="eski biçim"):
+        load_cache(path, key)
+
+
+def test_load_cache_duplicate_key_last_row_wins(tmp_path):
+    key, path = _key(tmp_path), tmp_path / "c.jsonl"
+    with path.open("a", encoding="utf-8") as f:
+        append_cache(f, key, [_row(1, text="eski"), _row(1, text="yeni")])
+    assert load_cache(path, key)[("reading", 1, "c")][0] == "yeni"

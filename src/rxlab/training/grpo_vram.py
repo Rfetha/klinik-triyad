@@ -137,6 +137,7 @@ def build_prompts(tokenizer):
             decision_target(labeled),
             DECISION_THINKING,
             seed,
+            "grpo_candidate",
         )
         prompt = render(example, tokenizer)["prompt"]
         n_tokens = len(tokenizer(prompt)["input_ids"])

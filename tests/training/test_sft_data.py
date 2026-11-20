@@ -60,14 +60,16 @@ class FakeTokenizer:
 
 
 def test_render_decision_completion_continues_open_think_block():
-    ex = SftExample("decision", [], "<think>X</think>\n[AKSIYON: SOR]", Thinking.ON, 1)
+    ex = SftExample(
+        "decision", [], "<think>X</think>\n[AKSIYON: SOR]", Thinking.ON, 1, "t"
+    )
     r = render(ex, FakeTokenizer())
     assert r["prompt"].endswith("<think>\n")
     assert r["completion"] == "X\n</think>\n\n[AKSIYON: SOR]<|im_end|>"
 
 
 def test_render_reading_completion_is_target_plus_eos():
-    ex = SftExample("reading", [], '{"a": 1}', Thinking.OFF, 1)
+    ex = SftExample("reading", [], '{"a": 1}', Thinking.OFF, 1, "t")
     r = render(ex, FakeTokenizer())
     assert r["prompt"].endswith("</think>\n\n")
     assert r["completion"] == '{"a": 1}<|im_end|>'
