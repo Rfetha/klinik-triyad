@@ -1,12 +1,17 @@
+import gc
 import json
+import weakref
+from collections import Counter
 from pathlib import Path
 
 import pytest
+import torch
 
 from rxlab.tools.identity import IdentityResolver
 from rxlab.training.eval_sft import (
     append_cache,
     cache_key,
+    generate_split,
     load_cache,
     score_decision,
     score_reading,
@@ -144,10 +149,10 @@ def test_summarize_decision_think_limit_rate_uses_all_cases_as_denominator(recor
     assert s["format_errors"] == {} and s["total_tokens_mean"] == 7
 
 
-def _key(tmp_path, adapter="a"):
+def _key(tmp_path, adapter="a", batch_size=8):
     data = tmp_path / "d.jsonl"
     data.write_text("x", encoding="utf-8")
-    return cache_key(tmp_path / adapter, data)
+    return cache_key(tmp_path / adapter, data, batch_size)
 
 
 def _row(seed, case_type="c", text="t"):
@@ -230,3 +235,62 @@ def test_load_cache_duplicate_key_last_row_wins(tmp_path):
     with path.open("a", encoding="utf-8") as f:
         append_cache(f, key, [_row(1, text="eski"), _row(1, text="yeni")])
     assert load_cache(path, key)[("reading", 1, "c")][0] == "yeni"
+
+
+def test_cache_key_batch_size_differs_load_cache_raises(tmp_path):
+    path = tmp_path / "c.jsonl"
+    with path.open("a", encoding="utf-8") as f:
+        append_cache(f, _key(tmp_path, batch_size=8), [_row(1)])
+    with pytest.raises(ValueError, match="başka koşuya ait"):
+        load_cache(path, _key(tmp_path, batch_size=4))
+
+
+def _oom_above(limit, calls):
+    def run(chunk):
+        calls.append(list(chunk))
+        if len(chunk) > limit:
+            raise torch.OutOfMemoryError("sahte")
+        return [x * 10 for x in chunk]
+
+    return run
+
+
+def test_generate_split_no_oom_single_call():
+    calls, stats = [], Counter()
+    assert generate_split(_oom_above(8, calls), [1, 2, 3], stats) == [10, 20, 30]
+    assert len(calls) == 1 and stats["oom_splits"] == 0
+
+
+def test_generate_split_oom_halves_and_keeps_order():
+    calls, stats = [], Counter()
+    out = generate_split(_oom_above(2, calls), [1, 2, 3, 4, 5], stats)
+    assert out == [10, 20, 30, 40, 50]
+    assert stats["oom_splits"] == 2  # 5 → 2+3, 3 → 1+2
+
+
+def test_generate_split_single_example_oom_raises():
+    with pytest.raises(torch.OutOfMemoryError):
+        generate_split(_oom_above(0, []), [1], Counter())
+
+
+def test_generate_split_oom_frees_failed_frames_before_retry():
+    class Big:
+        pass
+
+    refs, alive_at_retry = [], []
+
+    def run(chunk):
+        alive_at_retry.extend(r() is not None for r in refs)
+        refs.clear()
+        if len(chunk) > 1:
+            big = Big()
+            refs.append(weakref.ref(big))
+            raise torch.OutOfMemoryError("sahte")
+        return chunk
+
+    gc.disable()  # döngüsüz referans: yalnız traceback tutarsa canlı kalır
+    try:
+        generate_split(run, [1, 2], Counter())
+    finally:
+        gc.enable()
+    assert alive_at_retry == [False]

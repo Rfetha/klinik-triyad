@@ -227,10 +227,11 @@ def summarize_decision(
     }
 
 
-def cache_key(adapter: Path, data: Path) -> dict:
-    """Önbellek satırı anahtarı: başka adaptör/veri/token sınırı koşusunun satırı karışmasın."""
+def cache_key(adapter: Path, data: Path, batch_size: int) -> dict:
+    """Önbellek satırı anahtarı: başka adaptör/veri/token sınırı/parti boyutu koşusunun satırı karışmasın."""
     return {
         "adapter": str(adapter.resolve()),
+        "batch_size": batch_size,
         "data_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
         "max_new_tokens": [READING_MAX_TOKENS, DECISION_MAX_TOKENS],
     }
@@ -279,6 +280,25 @@ def append_cache(f, key: dict, rows: list[dict]) -> None:
     os.fsync(f.fileno())
 
 
+def generate_split(run: Callable[[list], list], chunk: list, stats: Counter) -> list:
+    """`run(chunk)` bellek yetmezse (OOM) parti ikiye bölünüp yarılar sırayla yeniden denenir (K190); sıra korunur.
+    Tek örnekte OOM yükselir. Her bölünme `stats["oom_splits"]`e sayılır."""
+    import torch
+
+    try:
+        return run(chunk)
+    except torch.OutOfMemoryError:
+        if len(chunk) == 1:
+            raise
+    # Why: except bloğu bitmeden istisnanın traceback'i run çerçevelerini (KV önbelleği) canlı tutar; bölme dışarıda
+    torch.cuda.empty_cache()
+    stats["oom_splits"] += 1
+    mid = len(chunk) // 2
+    return generate_split(run, chunk[:mid], stats) + generate_split(
+        run, chunk[mid:], stats
+    )
+
+
 def generate_all(
     adapter: Path,
     device: str,
@@ -286,8 +306,10 @@ def generate_all(
     examples: list[SftExample],
     cache: Path,
     key: dict,
+    stats: Counter,
 ):
-    """Her örnek için (üretilen metin, kesildi mi, üretilen token sayısı; EOS hariç); açgözlü, sol dolgulu toplu üretim."""
+    """Her örnek için (üretilen metin, kesildi mi, üretilen token sayısı; EOS hariç); açgözlü, sol dolgulu toplu üretim.
+    OOM bölünmeleri `stats["oom_splits"]`e yazılır."""
     import torch
     from peft import PeftModel
     from transformers import AutoTokenizer
@@ -324,20 +346,22 @@ def generate_all(
         )
         for s in range(0, len(idx), batch_size):
             chunk = idx[s : s + batch_size]
-            enc = tokenizer(
-                [prompts[i] for i in chunk], return_tensors="pt", padding=True
-            ).to(device)
-            with torch.no_grad():
-                gen = model.generate(
-                    **enc,
-                    do_sample=False,
-                    max_new_tokens=max_new[kind],
-                    eos_token_id=stop,
-                    pad_token_id=tokenizer.pad_token_id,
-                )
-            for i, row in zip(
-                chunk, gen[:, enc["input_ids"].shape[1] :].tolist(), strict=True
-            ):
+
+            def run(part: list[int], kind=kind) -> list[list[int]]:
+                enc = tokenizer(
+                    [prompts[i] for i in part], return_tensors="pt", padding=True
+                ).to(device)
+                with torch.no_grad():
+                    gen = model.generate(
+                        **enc,
+                        do_sample=False,
+                        max_new_tokens=max_new[kind],
+                        eos_token_id=stop,
+                        pad_token_id=tokenizer.pad_token_id,
+                    )
+                return gen[:, enc["input_ids"].shape[1] :].tolist()
+
+            for i, row in zip(chunk, generate_split(run, chunk, stats), strict=True):
                 cut = next((k for k, t in enumerate(row) if t in stop), None)
                 ids = row if cut is None else row[:cut]
                 out[i] = (
@@ -379,7 +403,7 @@ def render_md(report: dict) -> str:
     dr, t = r["drugs"], d["think_tokens"]
     return f"""# SFT değerlendirme raporu
 
-Adaptör: `{report["adapter"]}` · veri: `{report["data"]}` · vaka: {report["n_cases"]} · süre: {report["seconds"]} sn
+Adaptör: `{report["adapter"]}` · veri: `{report["data"]}` · vaka: {report["n_cases"]} · süre: {report["seconds"]} sn · OOM bölünmesi: {report["oom_splits"]}
 Test kümeleri (test_id/test_ood) kullanılmadı. Tezde geçme eşiği yok. Bilinen (K179, docs/decisions.md): test kümelerinde 6 vakanın (ID 2, OOD 4) altın karar hedefi 768 token'dan uzun (Faz 11).
 Not: HF serbest üretim; llama-server json_schema dilbilgisi yok, JSON/şema hata oranı üretim akışından kötü olabilir.
 {P16}.
@@ -427,8 +451,15 @@ def main(
     if bad := {r["split"] for r in records} - {"dogrulama"}:
         raise ValueError(f"yalnız doğrulama kümesi değerlendirilir; split: {bad}")
     examples = build_examples(records, rule_base)
+    stats: Counter = Counter()
     generated, tokenizer = generate_all(
-        adapter, device, batch_size, examples, cache, cache_key(adapter, data)
+        adapter,
+        device,
+        batch_size,
+        examples,
+        cache,
+        cache_key(adapter, data, batch_size),
+        stats,
     )
     resolver = IdentityResolver(rule_base)
 
@@ -452,6 +483,7 @@ def main(
         "data": str(data),
         "n_cases": len(records),
         "seconds": round(time.time() - t0, 1),
+        "oom_splits": stats["oom_splits"],
         "reading": summarize_reading(reading),
         "decision": summarize_decision(decision, gold_tokens, gold_totals),
     }
