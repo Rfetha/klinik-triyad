@@ -65,7 +65,7 @@ Bu kartlar belirli bir Epic'e ait değildir; birden çok Epic'te ilerler. Yalnı
 - **Tahmini efor:** Yayın 1 yazımı 20-40 saat (isteğe bağlı); Yayın 2 ve tez yazımı için ayrı saat kalemi tezde belirtilmemiş (§5.2).
 
 ### 📝 KART ÇK.4: Ortam ve Tekrarlanabilirlik
-- **Durum:** `[IN PROGRESS]` (2026-11-20, Faz 6) — ÇK.4.a `[x]`; SFT ortam dosyasıyla çalıştı (`runs/sft-20261120-1034/`, DoD'nin ana koşulu; kapanış Faz 6 durağında). ÇK.4.b sürüyor: `grpo_vram.py` `e8a3872` (K181 iki bağlam, K182 vLLM ek yükü kısılır); taban modelle 2.048 dumanı geçti (kart tepesi 11,91 / 11,91 GB), ckpt1 ile 2.048 ve 3.072 ölçümü sırada.
+- **Durum:** `[IN PROGRESS]` (2026-11-20) — ÇK.4.a `[x]`; SFT ortam dosyasıyla çalıştı (`runs/sft-20261120-1034/`, DoD'nin ana koşulu). Kalan ÇK.4.b (ckpt1 ile VRAM ölçümü) Kart 1.11'de yapılır (K185); kart onunla kapanır. ÇK.4.b sürüyor: `grpo_vram.py` `e8a3872` (K181 iki bağlam, K182 vLLM ek yükü kısılır); taban modelle 2.048 dumanı geçti (kart tepesi 11,91 / 11,91 GB), ckpt1 ile 2.048 ve 3.072 ölçümü sırada.
 - **Güncel (2026-11-17):** 6.1 tamam (`72fbce0`): `ml` grubu, peft 0.19.1, causal-conv1d 1.7.0 kaynaktan (sm_120, CUDA 13.0); duman testi 2 geçti, 1 atlandı; temiz ortam kurulumu önbellekle 1,1 s'de geçti (önbelleksiz derleme ~9 dk denenmedi). Bağımsız inceleme: Critical yok; açık: duman testi GPU makinesinde fail etmeli ve torch/CUDA sürümünü doğrulamalı (Important), environment.md'de ölçülmemiş iddialar işaretlenmeli (Minor). ÇK.4 kapanışı (DoD: temiz ortamda SFT çalışıyor) Kart 1.4'ü bekler; altın gelene kadar duraklatıldı; `epic1-final` Faz 6'yı Faz 10 veri kümelerinden sonra koşar (sıra: plandaki "Final koşu sırası").
 - **Güncel (2026-11-17 gece):** Goal `gold-1.6` bitti (Kart 1.6 `[DONE]`); ÇK.4'te bu goal'de iş yapılmadı; 6.1'in açık bulguları ve 6.2 `epic1-final`'in 1. sırasında kalır.
 - **Tez referansı:** R7, R19, P20, §3.7, §5.3, K16
@@ -75,7 +75,7 @@ Bu kartlar belirli bir Epic'e ait değildir; birden çok Epic'te ilerler. Yalnı
 - **Görevler:**
   - [x] ÇK.4.a Sürümleri sabitle ve ortam dosyasını repoya koy.
     - Kanıt (2026-11-16, K136): `b65ea1b`. Sürümler: torch 2.14.0+cu130 (yalnız torch için açık pytorch-cu130 index), transformers 5.22.2, trl 1.16.0, vllm 0.33.0. vLLM'in `transformers<5.21` kısıtı `override-dependencies` ile geçersiz kılındı (gerekçe `# Why:` ile yazılı). Önceden kurulu 27 paketin sürümü değişmedi; `uv sync --locked` temiz. Ortam dosyası: `uv.lock` ve `reports/environment.md` ML bölümü. Duman testi `tests/test_ml_environment.py` (slow) RTX 5070 Ti'da 2 geçti, 1 atlandı (HF checkpoint yok). Bağımsız inceleme APPROVED; küçük düzeltmeler `49beb72`: torchvision PyPI sürümü, GPU yoksa test atlanıyor, Modal L40S için aynı kilit henüz doğrulanmadı. SFT koşulmadı; DoD'nin SFT ısınması kısmı Kart 1.4'e bağlı.
-  - [ ] ÇK.4.b (sürüyor: ckpt1 ile ölçüm sırada) Gerçek koşu ayarının (8 soru × 8 cevap) VRAM'ini ölç; tezde ölçülmedi (§5.3).
+  - [ ] ÇK.4.b (Kart 1.11'de: ckpt1 ile ölçüm) Gerçek koşu ayarının (8 soru × 8 cevap) VRAM'ini ölç; tezde ölçülmedi (§5.3).
 - **Bağımlılıklar:** Yok (KART 1.4'ten önce yapılmalı).
 - **DoD:** Temiz ortamda ortam dosyasıyla SFT ısınması çalışıyor.
 - **Riskler / Notlar:** R7. Bu kart tezde ayrı bir iş kalemi olarak sayılmamıştır; saat tahmini tezde belirtilmemiş.
