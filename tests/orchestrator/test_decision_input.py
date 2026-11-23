@@ -231,6 +231,7 @@ def test_decision_messages_lab_line_shows_value_bands_and_no_action_label(
     user = decision_messages(reading, output, rule_base)[1]["content"]
     (line,) = [x for x in _section(user, "Bulgular:") if x.startswith("- lab ")]
     assert "K 5,9 mmol/L" in line and "KONTRENDİKASYON" in line and "× ÜSN" in line
+    assert re.search(r"\(ÜSN [\d,]+ mmol/L\)", line)
     assert not _ACTION_IN_PARENS.search(line)
 
 

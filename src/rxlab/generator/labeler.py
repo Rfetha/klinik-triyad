@@ -28,6 +28,7 @@ from rxlab.contracts.reading import Reading
 from rxlab.contracts.tool_output import Finding, Range, ToolOutput
 from rxlab.generator.note_generator import Case
 from rxlab.tools.rule_base import RuleBase
+from rxlab.tools.rule_checks import _lab_measurements
 from rxlab.tools.tool_output import run_checks
 from rxlab.verifier.verifier import Decision, decide
 
@@ -305,6 +306,18 @@ def _rationale(reading: Reading, tool_output: ToolOutput, rule_base: RuleBase) -
     return "; ".join(items) or _NO_PROBLEM_RATIONALE
 
 
+def uln_text(
+    reading: Reading, rule_base: RuleBase, code: str, value: str
+) -> str | None:
+    """Lab değerinin ÜSN'si (Özarda üst sınırı); cinsiyet bilinmiyorsa iki cinsiyetin değeri "35-41"."""
+    # Why: lab_findings ÜSN'yi aynı satırlardan alır (`_lab_measurements`); kopya hesap yok
+    for o in _lab_measurements(rule_base, reading):
+        if o.code == code and f"{o.value:g}" == value:
+            ulns = sorted({u for _, u in o.rows})
+            return "-".join(dict.fromkeys(num(u) for u in (ulns[0], ulns[-1])))
+    return None
+
+
 def _interval_compare(measure: str, b: Band, suffix: str = "") -> str:
     """Ölçünün düştüğü bant, girdideki bant yazımıyla aynı sınırlarla: "CrCl ~20 < 30", "eGFR ~32 ≥ 15"."""
     if b.lower is None:
@@ -325,7 +338,9 @@ def _daily_dose(ingredient: str, tool_output: ToolOutput) -> Range | None:
     )
 
 
-def _band_step(f: Finding, tool_output: ToolOutput, rule_base: RuleBase) -> str | None:
+def _band_step(
+    f: Finding, reading: Reading, tool_output: ToolOutput, rule_base: RuleBase
+) -> str | None:
     """Kesin sonuçlu böbrek/lab bulgusunda modelin yapacağı bant karşılaştırması ve sonucu (H1).
 
     Yalnız araç çıktısındaki ölçü, bant ve doz gösterilir; bandı tek başına çözemeyen bulguda None."""
@@ -342,8 +357,12 @@ def _band_step(f: Finding, tool_output: ToolOutput, rule_base: RuleBase) -> str 
         if len(bands) != 1 or action is FindingAction.DOSE_LIMIT:
             return None
         b = bands[0]
-        suffix = " × ÜSN" if b.uln_multiple else ""
-        measure_text = f"{code} {num(float(value))} {unit}"
+        uln = uln_text(reading, rule_base, code, value) if b.uln_multiple else None
+        if uln:  # girdideki "ÜSN 35 U/L" ile aynı sayı: bant katı açıkça çarpılır
+            measure_text, suffix = f"{code} {num(float(value))}", f" × {uln} {unit}"
+        else:
+            measure_text = f"{code} {num(float(value))} {unit}"
+            suffix = " × ÜSN" if b.uln_multiple else ""
         return f"{f.drugs[0]} {_interval_compare(measure_text, b, suffix)} {outcome}"
     measure_text, measure = (
         _renal_measure(rule.measure, tool_output) if rule.bands else (None, None)
@@ -371,6 +390,7 @@ def _band_step(f: Finding, tool_output: ToolOutput, rule_base: RuleBase) -> str 
 
 def _think(
     decision: Decision,
+    reading: Reading,
     tool_output: ToolOutput,
     rule_base: RuleBase,
     has_missing_marker: bool,
@@ -391,7 +411,9 @@ def _think(
     ]
     if doses:
         parts.append("Günlük doz: " + ", ".join(doses) + ".")
-    steps = [s for f in determining if (s := _band_step(f, tool_output, rule_base))]
+    steps = [
+        s for f in determining if (s := _band_step(f, reading, tool_output, rule_base))
+    ]
     if steps:
         parts.append("Bant: " + "; ".join(steps) + ".")
     if determining:
@@ -441,6 +463,7 @@ def label_case(case: Case, rule_base: RuleBase) -> LabeledCase:
         tool_output,
         _think(
             decision,
+            case.gold_reading,
             tool_output,
             rule_base,
             _has_missing_marker(case.gold_reading, tool_output, rule_base, decision),

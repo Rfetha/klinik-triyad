@@ -30,6 +30,7 @@ from rxlab.generator.labeler import (
     num,
     range_text,
     short_source,
+    uln_text,
 )
 from rxlab.orchestrator.reading_input import load_prompt
 from rxlab.tools.invariance import renal_ranges
@@ -174,6 +175,10 @@ def _band_finding_line(
         bands = [b for b in rule.lab if b.measure == code]
         suffix = " × ÜSN" if any(b.uln_multiple for b in bands) else ""
         measure_text = f"{code} {num(float(value))} {unit}"
+        if suffix and (uln := uln_text(reading, rule_base, code, value)):
+            measure_text += (
+                f" (ÜSN {uln} {unit})"  # cinsiyet yoksa iki cinsiyetin aralığı
+            )
         if suffix and reading.sex is None:
             measure_text += _missing_text(["sex"])  # ÜSN cinsiyete göre değişir
         parts += [

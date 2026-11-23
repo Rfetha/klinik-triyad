@@ -356,3 +356,30 @@ def test_think_missing_sentence_only_when_not_ask_and_input_has_missing_marker(m
             assert "Eksik: " not in think
             said += "Eksik bilgi kararı değiştirmez." in think
     assert said > 10
+
+
+def _tolvaptan(real_rule_base, sex):
+    from rxlab.generator.labeler import _band_step
+    from rxlab.orchestrator.decision_input import decision_messages
+
+    reading = _reading(
+        [("Samsca", 15, 2)], sex=sex, lab=[LabResult(test="ALT", value=171, unit="U/L")]
+    )
+    out = label_case(_case(reading), real_rule_base).tool_output
+    user = decision_messages(reading, out, real_rule_base)[1]["content"]
+    (line,) = [x for x in user.splitlines() if x.startswith("- lab ")]
+    (finding,) = [f for f in out.findings if f.check is CheckType.LAB]
+    return line, _band_step(finding, reading, out, real_rule_base)
+
+
+def test_uln_lab_line_and_band_step_use_same_numbers_when_sex_known(real_rule_base):
+    line, step = _tolvaptan(real_rule_base, "E")
+    assert "ALT 171 U/L (ÜSN 57 U/L), bantlar: ≥8 × ÜSN KONTRENDİKASYON" in line
+    assert step == "tolvaptan ALT 171 ∈ 3-<8 × 57 U/L → UYAR"
+
+
+def test_uln_lab_line_without_sex_shows_both_sexes_range_and_missing_marker(
+    real_rule_base,
+):
+    line, _ = _tolvaptan(real_rule_base, None)
+    assert "(ÜSN 28-57 U/L) (eksik: cinsiyet)" in line
