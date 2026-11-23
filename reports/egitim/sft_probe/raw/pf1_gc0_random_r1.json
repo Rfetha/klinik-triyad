@@ -1,0 +1,25 @@
+{
+  "padding_free": true,
+  "gradient_checkpointing": false,
+  "longest_first": false,
+  "steps_requested": 20,
+  "gdn_path": "fla",
+  "oom": {
+    "step": 3,
+    "message": "CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nThe CUDA driver logged these messages,"
+  },
+  "step_seconds": [
+    81.99,
+    54.7
+  ],
+  "first_step_s": 81.99,
+  "mean_s_per_step": 54.7,
+  "peak_allocated_gb": 18.08,
+  "peak_reserved_gb": 22.31,
+  "peak_after_oom_allocated_gb": 19.74,
+  "peak_after_oom_reserved_gb": 25.89,
+  "losses": [
+    1.2092689275741577,
+    0.9202132821083069
+  ]
+}

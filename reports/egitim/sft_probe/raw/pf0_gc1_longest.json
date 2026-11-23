@@ -1,0 +1,30 @@
+{
+  "padding_free": false,
+  "gradient_checkpointing": true,
+  "longest_first": true,
+  "steps_requested": 6,
+  "gdn_path": "fla",
+  "oom": null,
+  "step_seconds": [
+    27.09,
+    8.82,
+    8.54,
+    8.14,
+    7.95,
+    7.54
+  ],
+  "first_step_s": 27.09,
+  "mean_s_per_step": 8.2,
+  "peak_allocated_gb": 7.23,
+  "peak_reserved_gb": 7.73,
+  "peak_after_oom_allocated_gb": 7.23,
+  "peak_after_oom_reserved_gb": 7.73,
+  "losses": [
+    0.4312126338481903,
+    0.34282708168029785,
+    0.2743435204029083,
+    0.21197259426116943,
+    0.19247442483901978,
+    0.17651531100273132
+  ]
+}

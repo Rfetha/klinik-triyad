@@ -1,0 +1,130 @@
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 81/617 [00:00<00:00, 797.31it/s]Loading weights:  26%|██▌       | 161/617 [00:00<00:00, 688.71it/s]Loading weights:  37%|███▋      | 231/617 [00:00<00:00, 650.36it/s]Loading weights:  48%|████▊     | 298/617 [00:00<00:00, 655.50it/s]Loading weights:  59%|█████▉    | 364/617 [00:00<00:00, 631.84it/s]Loading weights:  70%|███████   | 432/617 [00:00<00:00, 646.56it/s]Loading weights:  81%|████████  | 501/617 [00:00<00:00, 657.90it/s]Loading weights: 100%|██████████| 617/617 [00:00<00:00, 719.52it/s]
+Adding EOS to train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]Adding EOS to train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 12751.13 examples/s]
+Tokenizing train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]Tokenizing train dataset:   3%|▎         | 37/1200 [00:00<00:03, 362.22 examples/s]Tokenizing train dataset:   8%|▊         | 92/1200 [00:00<00:03, 357.95 examples/s]Tokenizing train dataset:  12%|█▏        | 143/1200 [00:00<00:03, 343.47 examples/s]Tokenizing train dataset:  15%|█▌        | 180/1200 [00:00<00:02, 347.24 examples/s]Tokenizing train dataset:  18%|█▊        | 218/1200 [00:00<00:02, 355.67 examples/s]Tokenizing train dataset:  22%|██▎       | 270/1200 [00:00<00:02, 345.13 examples/s]Tokenizing train dataset:  25%|██▌       | 305/1200 [00:00<00:02, 343.25 examples/s]Tokenizing train dataset:  30%|██▉       | 355/1200 [00:01<00:02, 336.06 examples/s]Tokenizing train dataset:  32%|███▏      | 389/1200 [00:01<00:02, 332.42 examples/s]Tokenizing train dataset:  37%|███▋      | 446/1200 [00:01<00:01, 389.20 examples/s]Tokenizing train dataset:  42%|████▏     | 503/1200 [00:01<00:01, 381.39 examples/s]Tokenizing train dataset:  46%|████▌     | 554/1200 [00:01<00:01, 363.53 examples/s]Tokenizing train dataset:  51%|█████     | 610/1200 [00:01<00:01, 362.49 examples/s]Tokenizing train dataset:  55%|█████▌    | 663/1200 [00:01<00:01, 357.81 examples/s]Tokenizing train dataset:  60%|█████▉    | 717/1200 [00:02<00:01, 354.10 examples/s]Tokenizing train dataset:  63%|██████▎   | 757/1200 [00:02<00:01, 361.70 examples/s]Tokenizing train dataset:  67%|██████▋   | 807/1200 [00:02<00:01, 351.13 examples/s]Tokenizing train dataset:  71%|███████▏  | 855/1200 [00:02<00:01, 337.43 examples/s]Tokenizing train dataset:  74%|███████▍  | 892/1200 [00:02<00:00, 342.77 examples/s]Tokenizing train dataset:  77%|███████▋  | 927/1200 [00:02<00:00, 341.49 examples/s]Tokenizing train dataset:  80%|████████  | 963/1200 [00:02<00:00, 340.07 examples/s]Tokenizing train dataset:  83%|████████▎ | 1000/1200 [00:03<00:01, 161.43 examples/s]Tokenizing train dataset:  86%|████████▌ | 1033/1200 [00:03<00:00, 186.23 examples/s]Tokenizing train dataset:  89%|████████▉ | 1066/1200 [00:03<00:00, 210.81 examples/s]Tokenizing train dataset:  92%|█████████▏| 1103/1200 [00:03<00:00, 239.96 examples/s]Tokenizing train dataset:  95%|█████████▍| 1135/1200 [00:03<00:00, 255.01 examples/s]Tokenizing train dataset:  97%|█████████▋| 1168/1200 [00:03<00:00, 269.39 examples/s]Tokenizing train dataset: 100%|██████████| 1200/1200 [00:03<00:00, 256.87 examples/s]Tokenizing train dataset: 100%|██████████| 1200/1200 [00:03<00:00, 304.71 examples/s]
+Building labels for train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]Building labels for train dataset:  26%|██▋       | 315/1200 [00:00<00:00, 3107.53 examples/s]Building labels for train dataset:  53%|█████▎    | 635/1200 [00:00<00:00, 3153.74 examples/s]Building labels for train dataset:  79%|███████▉  | 952/1200 [00:00<00:00, 3152.40 examples/s]Building labels for train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 1680.04 examples/s]
+Truncating train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]Truncating train dataset:  49%|████▉     | 592/1200 [00:00<00:00, 5857.80 examples/s]Truncating train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 2798.79 examples/s]Truncating train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 3013.65 examples/s]
+Dropping fully masked examples from train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]Dropping fully masked examples from train dataset:  83%|████████▎ | 1000/1200 [00:00<00:00, 7446.00 examples/s]Dropping fully masked examples from train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 7663.12 examples/s]
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [01:37<30:47, 97.26s/it]                                                5%|▌         | 1/20 [01:37<30:47, 97.26s/it][W1121 00:20:48.080021809 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 169869312 bytes (free: 0, total: 12792037376).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/sft_probe.py", line 560, in <module>
+    run_train(ns.json, ns.steps, ns.padding_free, ns.gc, ns.longest_first)
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/sft_probe.py", line 387, in run_train
+    trainer.train()
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1559, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1643, in _inner_training_loop
+    self._run_epoch(
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1889, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/trl/trainer/sft_trainer.py", line 1693, in training_step
+    return super().training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 2062, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/trl/trainer/sft_trainer.py", line 1611, in compute_loss
+    outputs = model(**inputs, fused_lm_head=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/accelerate/utils/operations.py", line 943, in forward
+    return model_forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/accelerate/utils/operations.py", line 931, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/peft/peft_model.py", line 1993, in forward
+    return self.base_model(
+           ^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 330, in forward
+    return self.model.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/trl/trainer/utils.py", line 1616, in _fused_forward
+    backbone_outputs = getattr(self, backbone_attr)(*args, **kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1643, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1279, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 898, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 823, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/peft/tuners/lora/layer.py", line 967, in forward
+    x = self._cast_input_dtype(x, lora_A.weight.dtype)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 1702, in _cast_input_dtype
+    return x.to(dtype=dtype)
+           ^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuMemFree_v2
+
+
+{'loss': '1.21', 'grad_norm': '2.846', 'learning_rate': '0.0002', 'entropy': '0.9903', 'mean_token_accuracy': '0.7841', 'num_tokens': '7580', 'epoch': '0.006667'}
+  5%|▌         | 1/20 [01:59<37:43, 119.16s/it]
