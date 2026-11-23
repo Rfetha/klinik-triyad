@@ -6,7 +6,7 @@ import pytest
 from rxlab.selected_config import DECISION_THINKING, READING_THINKING, Thinking
 from rxlab.training.sft_data import SftExample, build_examples, load_records, render
 
-DATA = Path(__file__).resolve().parents[2] / "data" / "sft_ilk.jsonl"
+DATA = Path(__file__).resolve().parents[2] / "data" / "sft_v2_1200.jsonl"
 
 
 @pytest.fixture(scope="module")
@@ -19,10 +19,10 @@ def examples(records, real_rule_base) -> list[SftExample]:
     return build_examples(records, real_rule_base)
 
 
-def test_build_examples_real_data_gives_600_reading_and_600_decision(examples):
-    assert len(examples) == 1200
-    assert sum(e.kind == "reading" for e in examples) == 600
-    assert sum(e.kind == "decision" for e in examples) == 600
+def test_build_examples_real_data_gives_1200_reading_and_1200_decision(examples):
+    assert len(examples) == 2400
+    assert sum(e.kind == "reading" for e in examples) == 1200
+    assert sum(e.kind == "decision" for e in examples) == 1200
 
 
 def test_build_examples_thinking_follows_selected_config(examples):

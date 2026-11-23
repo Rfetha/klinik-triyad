@@ -19,7 +19,7 @@ from rxlab.selected_config import MODEL_CLASS, MODEL_ID
 from rxlab.training.sft_data import build_examples, load_records, render
 
 ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / "data" / "sft_ilk.jsonl"
+DATA = ROOT / "data" / "sft_v2_1200.jsonl"
 
 # Why: K180 — ölçüm: en uzun örnek 3.072'ye sığıyor, kesilen 0.
 SFT_MAX_LENGTH = 3072
@@ -208,7 +208,7 @@ def main(out: Path, max_steps: int, save_steps: int, resume: bool) -> None:
     model = load_base_model()
     args = SFTConfig(
         output_dir=str(out / "checkpoints"),
-        num_train_epochs=1,
+        num_train_epochs=2,
         max_steps=max_steps,
         learning_rate=2e-4,
         bf16=True,
