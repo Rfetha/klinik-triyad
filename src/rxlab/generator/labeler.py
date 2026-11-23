@@ -388,6 +388,16 @@ def _band_step(
     return None
 
 
+def _think_drugs(f: Finding, tool_output: ToolOutput) -> list[str]:
+    """Antibiyogram bulgusu okunan ürün adı taşır; think'te etken adı yazılır (K199).
+
+    Kimliği çözülememişse (etken yok) okunan ad kalır, `_antibiogram` cümlesiyle aynı."""
+    if f.check is not CheckType.ANTIBIOGRAM:
+        return f.drugs
+    by_read = {d.read_name: d.active_ingredient for d in tool_output.drugs}
+    return [by_read[name] or name for name in f.drugs]  # KeyError = araç tutarsızlığı
+
+
 def _think(
     decision: Decision,
     reading: Reading,
@@ -420,7 +430,9 @@ def _think(
         parts.append(
             "Belirleyen bulgular: "
             + "; ".join(
-                " ".join([CHECK_TR[f.check], *f.drugs, actions_text(f)])
+                " ".join(
+                    [CHECK_TR[f.check], *_think_drugs(f, tool_output), actions_text(f)]
+                )
                 for f in determining
             )
             + "."

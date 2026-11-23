@@ -30,6 +30,7 @@ from rxlab.generator.labeler import (
     _max_dose,
     approx,
     decision_target,
+    is_problematic,
     label_case,
     reading_target,
 )
@@ -383,3 +384,20 @@ def test_uln_lab_line_without_sex_shows_both_sexes_range_and_missing_marker(
 ):
     line, _ = _tolvaptan(real_rule_base, None)
     assert "(ÜSN 28-57 U/L) (eksik: cinsiyet)" in line
+
+
+def test_think_antibiogram_finding_names_active_ingredient_not_product(many):
+    seen = 0
+    for labeled in many:
+        for f in labeled.decision.determining_findings:
+            if f.check is not CheckType.ANTIBIOGRAM or not is_problematic(f):
+                continue
+            by_read = {
+                d.read_name: d.active_ingredient for d in labeled.tool_output.drugs
+            }
+            for name in f.drugs:
+                if by_read[name] and by_read[name] != name:
+                    seen += 1
+                    assert f"antibiyogram {by_read[name]}" in labeled.think_target
+                    assert name not in labeled.think_target
+    assert seen > 0
