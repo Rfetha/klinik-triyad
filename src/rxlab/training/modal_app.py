@@ -32,12 +32,12 @@ OLD_APP = Path("/app_old")
 VENV_PY = "/opt/venv/bin/python"
 # Why: kapta modül /root/modal_app.py olarak içe aktarılır; yol yalnız yerelde (imaj tanımı için) gerekir
 REPO = Path(__file__).resolve().parents[3] if modal.is_local() else Path("/")
-# Why: desen yalnız eğitim/doğrulama kümelerini yakalar; test_id_*, test_ood_* imaja asla girmez
+# Why: desen yalnız sft/ ve dogrulama/ altındaki kümeleri yakalar; data/test/ imaja asla girmez
 DATA_FILES = [
     "drug_identity.json",
     *(
-        p.name
-        for pat in ("sft_*.jsonl", "dogrulama_*.jsonl")
+        p.relative_to(REPO / "data").as_posix()
+        for pat in ("sft/**/*.jsonl", "dogrulama/**/*.jsonl")
         for p in sorted((REPO / "data").glob(pat))
     ),
 ]
@@ -132,7 +132,7 @@ def train(out: str, max_steps: int = -1, resume: bool = False):
 @app.function(timeout=2 * 3600, **GPU)
 def evaluate(
     adapter: str,
-    data: str = "data/dogrulama_400_v2.jsonl",
+    data: str = "data/dogrulama/v2/dogrulama_400_v2.jsonl",
     out_dir: str = "runs/eval",
     cache: str = "",
     limit: int = 0,
@@ -167,9 +167,9 @@ import torch, fla, transformers, trl, peft
 from pathlib import Path
 from rxlab.training.train_sft import ROOT
 print("ROOT", ROOT, "cuda_build", torch.version.cuda)
-print("data", sorted(p.name for p in (ROOT / "data").iterdir()))
+print("data", sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "data").rglob("*") if p.is_file()))
 print("rules", sorted(p.name for p in (ROOT / "rules").iterdir()))
-print("test dosyası var mı:", [p.name for p in (ROOT / "data").glob("test_*")])
+print("test dosyası var mı:", [p.name for p in (ROOT / "data").rglob("test*")])
 try:
     import causal_conv1d; print("causal_conv1d import ok")
 except Exception as e: print("causal_conv1d import (CPU):", type(e).__name__, e)

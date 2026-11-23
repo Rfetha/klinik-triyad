@@ -25,7 +25,13 @@ from rxlab.training.eval_sft import (
 )
 from rxlab.training.sft_data import load_records
 
-DATA = Path(__file__).resolve().parents[2] / "data" / "dogrulama_400.jsonl"
+DATA = (
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "dogrulama"
+    / "v1"
+    / "dogrulama_400.jsonl"
+)
 
 
 @pytest.fixture(scope="module")

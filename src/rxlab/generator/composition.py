@@ -1,8 +1,8 @@
 """Test bileşim raporu (10.12) ve test hash dosyası (10.13).
 
 Rapor küme JSONL dosyalarından betikle üretilir (elle sayı yok); aynı girdi → aynı bayt.
-CLI: `python -m rxlab.generator.composition --out data/test_bilesim.md` ve
-`python -m rxlab.generator.composition --hashes data/test_hashes.json`.
+CLI: `python -m rxlab.generator.composition --out data/test/v1/test_bilesim.md` ve
+`python -m rxlab.generator.composition --hashes data/test/v1/test_hashes.json`.
 """
 
 import argparse
@@ -21,6 +21,7 @@ from rxlab.tools.identity import IdentityResolver
 from rxlab.tools.rule_base import RuleBase
 
 DATA = ROOT / "data"
+TEST_DIR = DATA / "test" / "v1"
 TEST_FILES = {"test_id": "test_id_2500.jsonl", "test_ood": "test_ood_2500.jsonl"}
 REPORT_NAME = "test_bilesim.md"
 HASHED_FILES = (*TEST_FILES.values(), REPORT_NAME)
@@ -282,7 +283,7 @@ def render_report(
 
 
 def build_report(
-    names: list[str], data_dir: Path = DATA, with_rule_base: bool = True
+    names: list[str], data_dir: Path = TEST_DIR, with_rule_base: bool = True
 ) -> str:
     splits = {n: load_jsonl(data_dir / TEST_FILES[n]) for n in names}
     manifests = {
@@ -296,7 +297,7 @@ def build_report(
     )
 
 
-def build_hashes(data_dir: Path = DATA, kub_file: Path = KUB_FILE) -> dict:
+def build_hashes(data_dir: Path = TEST_DIR, kub_file: Path = KUB_FILE) -> dict:
     manifests = [
         json.loads((data_dir / f).with_suffix(".manifest.json").read_text("utf-8"))
         for f in TEST_FILES.values()

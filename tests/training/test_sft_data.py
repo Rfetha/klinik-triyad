@@ -6,7 +6,7 @@ import pytest
 from rxlab.selected_config import DECISION_THINKING, READING_THINKING, Thinking
 from rxlab.training.sft_data import SftExample, build_examples, load_records, render
 
-DATA = Path(__file__).resolve().parents[2] / "data" / "sft_v2_1200.jsonl"
+DATA = Path(__file__).resolve().parents[2] / "data" / "sft" / "v2" / "sft_v2_1200.jsonl"
 
 
 @pytest.fixture(scope="module")

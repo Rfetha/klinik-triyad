@@ -19,7 +19,7 @@ from rxlab.selected_config import MODEL_CLASS, MODEL_ID
 from rxlab.training.sft_data import build_examples, load_records, render
 
 ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / "data" / "sft_v2_1200.jsonl"
+DATA = ROOT / "data" / "sft" / "v2" / "sft_v2_1200.jsonl"
 
 # Why: K180 — ölçüm: en uzun örnek 3.072'ye sığıyor, kesilen 0.
 SFT_MAX_LENGTH = 3072

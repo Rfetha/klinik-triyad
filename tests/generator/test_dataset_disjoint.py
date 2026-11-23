@@ -7,10 +7,10 @@ from rxlab.generator.composition import DATA
 from rxlab.generator.dataset import SEED_RANGES
 
 SPLIT_FILES = {
-    "sft": "sft_ilk.jsonl",
-    "dogrulama": "dogrulama_400.jsonl",
-    "test_id": "test_id_2500.jsonl",
-    "test_ood": "test_ood_2500.jsonl",
+    "sft": "sft/v1/sft_ilk.jsonl",
+    "dogrulama": "dogrulama/v1/dogrulama_400.jsonl",
+    "test_id": "test/v1/test_id_2500.jsonl",
+    "test_ood": "test/v1/test_ood_2500.jsonl",
 }
 
 

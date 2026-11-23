@@ -15,7 +15,9 @@ _THINK = re.compile(r"<think>(.*?)</think>", re.DOTALL)
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("name", ["sft_ilk.jsonl", "dogrulama_400.jsonl"])
+@pytest.mark.parametrize(
+    "name", ["sft/v1/sft_ilk.jsonl", "dogrulama/v1/dogrulama_400.jsonl"]
+)
 def test_training_files_targets_fit_token_budgets(name):
     client = LlamaServerClient(LLAMA_URL, timeout=60)
     too_long = []

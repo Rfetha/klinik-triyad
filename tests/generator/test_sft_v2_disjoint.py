@@ -11,12 +11,12 @@ from rxlab.generator.dataset import (
     label_quotas,
 )
 
-V2 = "sft_v2_1200.jsonl"
+V2 = "sft/v2/sft_v2_1200.jsonl"
 OTHERS = (
-    "sft_ilk.jsonl",
-    "dogrulama_400.jsonl",
-    "test_id_2500.jsonl",
-    "test_ood_2500.jsonl",
+    "sft/v1/sft_ilk.jsonl",
+    "dogrulama/v1/dogrulama_400.jsonl",
+    "test/v1/test_id_2500.jsonl",
+    "test/v1/test_ood_2500.jsonl",
 )
 
 
@@ -31,7 +31,7 @@ def test_sft_v2_has_1200_rows_with_v2_split_and_version():
 
 
 def test_sft_v2_seeds_start_after_sft_ilk_and_stay_in_sft_range():
-    ilk_max = max(r["seed"] for r in _load("sft_ilk.jsonl"))
+    ilk_max = max(r["seed"] for r in _load("sft/v1/sft_ilk.jsonl"))
     seeds = [r["seed"] for r in _load(V2)]
     assert SFT_V2_SEEDS.start == ilk_max + 1 == 3011
     assert all(s in SFT_V2_SEEDS and s in SFT_SEEDS and s >= 3011 for s in seeds)
@@ -57,7 +57,7 @@ def test_sft_v2_seed_case_type_pairs_are_unique():
     assert len(pairs) == len(set(pairs))
 
 
-DOGRULAMA_V2 = "dogrulama_400_v2.jsonl"
+DOGRULAMA_V2 = "dogrulama/v2/dogrulama_400_v2.jsonl"
 
 
 def test_seed_ranges_of_sft_v2_dogrulama_v2_grpo_and_tests_are_pairwise_disjoint():

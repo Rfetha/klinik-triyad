@@ -48,7 +48,7 @@
 ---
 
 ### [x] 📝 KART 1.8: Not Üreticisi, Zor Vakalar, Pertürbasyon ve Değişmezlik Etiketleyicisi — ✅ BİTTİ
-- **Durum:** `[DONE]` (2026-11-20, Faz 10 durağı): 1.8.a-i `[x]`. Veri `9b49668` (üretici `fbf11e2`): `data/sft_ilk.jsonl` 600, `dogrulama_400.jsonl`, `test_id_2500.jsonl`, `test_ood_2500.jsonl`; test bileşimi ve hash `57d3eb2` (İP4'e kadar donmuş; değişiklik = v2, K170-8). Kararlar K170-K179. Kanıt `reports/epic1-evidence.md` §1.8.g-h.
+- **Durum:** `[DONE]` (2026-11-20, Faz 10 durağı): 1.8.a-i `[x]`. Veri `9b49668` (üretici `fbf11e2`): `data/sft/v1/sft_ilk.jsonl` 600, `data/dogrulama/v1/dogrulama_400.jsonl`, `data/test/v1/test_id_2500.jsonl`, `data/test/v1/test_ood_2500.jsonl` (veri ağacı küme/sürüm düzenine taşındı; `data/README.md`); test bileşimi ve hash `57d3eb2` (İP4'e kadar donmuş; değişiklik = v2, K170-8). Kararlar K170-K179. Kanıt `reports/epic1-evidence.md` §1.8.g-h.
 - **Tez:** §4.2-§4.4, §3.3, §3.4, K4, K10, K12, K27, K30.
   - [ ] **1.8.j** (Koşullu; K22) Çekişmeli zor vaka üreteci yalnız 1.9 sonrası GRPO'da sinyalli adım oranı düşükse açılır (1.9.e karar verir); açılırsa metin–alan tutarlılık denetimi otomatik, etiketi doğrulayıcı verir, vaka başına API maliyeti ölçülür.
 ---

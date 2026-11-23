@@ -1,4 +1,4 @@
-"""SFT örnek kurucu (Kart 1.4 / Faz 6.3a): data/sft_*.jsonl → kayıt başına bir okuma + bir karar örneği.
+"""SFT örnek kurucu (Kart 1.4 / Faz 6.3a): data/sft/v*/sft_*.jsonl → kayıt başına bir okuma + bir karar örneği.
 
 Saf kısım (`build_examples`) transformers import etmez; şablonlama (`render`) tokenizer'ı
 argüman alır. Karar örneğinin araç çıktısı altın okumadan `run_checks` ile yeniden üretilir ve

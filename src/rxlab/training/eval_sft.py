@@ -1,7 +1,7 @@
 """SFT değerlendirmesi (Kart 1.4 / Faz 6.4): doğrulama kümesinde okuma ve karar ölçümü.
 
 Kullanım: uv run --group ml python -m rxlab.training.eval_sft --adapter runs/<koşu>/adapter
-          [--data data/dogrulama_400.jsonl] [--limit N] [--device cuda] [--batch-size 8] [--out-dir reports/egitim]
+          [--data data/dogrulama/v1/dogrulama_400.jsonl] [--limit N] [--device cuda] [--batch-size 8] [--out-dir reports/egitim]
           HF yolu (varsayılan, --engine hf). Deneme: --engine llama --llama-url http://127.0.0.1:8080 --gguf <bf16.gguf>
           [--adapter <bilgi için>] — llama-server /completion, istemler HF ile aynı render + token dizisi.
 Yan etki: `<out-dir>/sft_rapor.json` ve `sft_rapor.md` yazar. Test kümelerine (test_id/test_ood) dokunmaz.
@@ -653,7 +653,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument(
         "--gguf", type=Path, help="llama: zorunlu (sha256 önbellek anahtarına girer)"
     )
-    p.add_argument("--data", type=Path, default=ROOT / "data" / "dogrulama_400.jsonl")
+    p.add_argument(
+        "--data",
+        type=Path,
+        default=ROOT / "data" / "dogrulama" / "v1" / "dogrulama_400.jsonl",
+    )
     p.add_argument("--limit", type=int)
     p.add_argument("--device", default="cuda")
     p.add_argument("--batch-size", type=int, default=8)

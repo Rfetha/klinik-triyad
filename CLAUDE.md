@@ -18,7 +18,7 @@ Bütün yollar repo köküne görelidir. Tezdeki `PILOT/` = `pilots/`. Repo LF'd
 | `tests/` | `src/rxlab` alt paketleriyle aynı yapı (`tests/contracts`, `tools`, `verifier`, `parsers`); ortak veri `tests/fixtures/` | evet |
 | `rules/` | üretilen kural tabanları; `rules/archive/` ilaç kimliği kaynak tabloları; `rules/kub/{taslak,on_dolum,onayli}/` (`onayli/` 296 etken, K166) ve `rules/kub/kub.json` (gerçek taban) | evet |
 | `schemas/` | JSON Schema'lar; `schemas/examples/` | evet |
-| `data/` | SFT, GRPO, test ve damıtma setleri; `data/drug_identity.json` birleşik ilaç kimlik dosyası (ürün başına bir satır; kaynak tablolar `rules/archive/`'de) | evet |
+| `data/` | SFT, GRPO, test ve damıtma setleri (`data/<küme>/v<n>/`, test ve doğrulama ayrı kümedir; bkz. `data/README.md`); `data/drug_identity.json` birleşik ilaç kimlik dosyası (ürün başına bir satır; kaynak tablolar `rules/archive/`'de) | evet |
 | `runs/` | koşu başına config ve değerlendirme çıktısı | evet (`*/adapter/` hariç) |
 | `reports/` | kontrol noktası, ölçüm ve sonuç raporları | evet |
 | `scripts/` | kabuk betikleri | evet |

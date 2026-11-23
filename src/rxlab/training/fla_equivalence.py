@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ADAPTER = ROOT / "runs" / "sft-20261120-1034" / "adapter"
-DATA = ROOT / "data" / "sft_ilk.jsonl"
+DATA = ROOT / "data" / "sft" / "v1" / "sft_ilk.jsonl"
 KERNEL_T = (512, 1024, 2048, 3072)
 KERNEL_B = 4
 RECURRENT_STEPS = 64
