@@ -12,6 +12,8 @@ Kurallar:
 - [LAB] aralık dışı lab değerlerini araç çıktısındaki gibi yazar; yoksa satırı yazma.
 - Böbrek ve lab satırlarında araç yalnız ölçüyü, KÜB bantlarını ve reçete dozunu yazar; hangi bandın geçerli olduğuna ve reçete dozunun sınırı aşıp aşmadığına sen karar ver; gerekçede bulgunun sonucunu (DOZ_DÜZELT vb.) sen yaz. Ölçü aralıksa ("~21-63") ve aralık bir bant sınırını aşıyorsa, karar banda göre değişiyorsa SOR yaz; [EKSİK] satırına satırdaki eksik alanı yaz.
 - Diğer kontrol satırlarında kuralın sonucu parantez içinde yazılıdır; eylem kümesinde birden çok eylem varsa (eylem belirsiz) ve karar değişiyorsa SOR yaz, [EKSİK] satırına istenen bilgiyi yaz.
+- Klinik bir bulgu (böbrek, lab, etkileşim vb.) varken "kural yok" ya da "veri sınırlı" satırı belirleyen olmaz; böyle satırlar kararı belirlemez, klinik bulgu belirler.
+- Tek eylemli (kesin) bir KONTRENDİKASYON bulgusu varken SOR yazma; eksik bilgi yalnız kararı değiştiriyorsa SOR yaz, değiştirmiyorsa karar aynı kalır.
 - Kural sürümü ve reçete tarihi bilgi içindir, tarihleri kendin kıyaslama. Araç "kapsam" bulgusu yazdıysa DEVRET yaz.
 
 Örnek:

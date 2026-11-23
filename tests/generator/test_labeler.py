@@ -323,3 +323,36 @@ def test_label_case_lab_near_threshold_unconvertible_unit_names_unit_not_crash(
     reading = case.gold_reading.model_copy(update={"lab": [lab]})
     broken = ng.make_case(case.note_text, reading, case.hard_case_type)
     assert "birimi çevrilemedi" in label_case(broken, real_rule_base).rationale_target
+
+
+def test_think_dose_limit_finding_writes_band_step_with_dose_and_limit(rule_base):
+    reading = _reading(
+        [("Glifor", 1000, 2)],
+        age=72, sex="E", creatinine=1.8, creatinine_unit="mg/dL",
+    )  # fmt: skip
+    think = label_case(_case(reading), rule_base).think_target
+    assert "Bant: metformin 2000 > 1000 mg/gün → DOZ_DÜZELT." in think
+
+
+def test_think_band_step_has_compare_arrow_outcome_pairs(many):
+    steps = 0
+    for labeled in many:
+        step = re.search(r"Bant: (.*?)\. (?:Belirleyen|Sorunlu)", labeled.think_target)
+        if step:
+            steps += 1
+            assert re.fullmatch(r"[^→;]+ → [^→;]+(; [^→;]+ → [^→;]+)*", step[1]), step[
+                1
+            ]
+    assert steps > 10
+
+
+def test_think_missing_sentence_only_when_not_ask_and_input_has_missing_marker(many):
+    said = 0
+    for labeled in many:
+        think = labeled.think_target
+        if labeled.decision.label is DecisionLabel.ASK:
+            assert "Eksik: " in think and "değiştirmez" not in think
+        else:
+            assert "Eksik: " not in think
+            said += "Eksik bilgi kararı değiştirmez." in think
+    assert said > 10

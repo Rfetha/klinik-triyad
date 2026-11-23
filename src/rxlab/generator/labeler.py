@@ -301,7 +301,85 @@ def _rationale(reading: Reading, tool_output: ToolOutput, rule_base: RuleBase) -
     return "; ".join(items) or _NO_PROBLEM_RATIONALE
 
 
-def _think(decision: Decision, tool_output: ToolOutput) -> str:
+def _interval_compare(measure: str, b: Band, suffix: str = "") -> str:
+    """Ölçünün düştüğü bant, girdideki bant yazımıyla aynı sınırlarla: "CrCl ~20 < 30", "eGFR ~32 ≥ 15"."""
+    if b.lower is None:
+        return f"{measure} < {num(b.upper)}{suffix}"
+    if b.upper is None:
+        return f"{measure} ≥ {num(b.lower)}{suffix}"
+    return f"{measure} ∈ {num(b.lower)}-<{num(b.upper)}{suffix}"
+
+
+def _hit_bands(bands: list[Band], r: Range) -> list[Band]:
+    return [
+        b
+        for b in bands
+        if (b.lower is None or b.lower <= r.upper)
+        and (b.upper is None or r.lower < b.upper)
+    ]
+
+
+def _daily_dose(ingredient: str, tool_output: ToolOutput) -> Range | None:
+    return next(
+        (
+            i.daily_dose_mg
+            for i in tool_output.drugs
+            if i.active_ingredient and ingredient in i.active_ingredient.split(" + ")
+        ),
+        None,
+    )
+
+
+def _band_step(f: Finding, tool_output: ToolOutput, rule_base: RuleBase) -> str | None:
+    """Kesin sonuçlu böbrek/lab bulgusunda modelin yapacağı bant karşılaştırması ve sonucu (H1).
+
+    Yalnız araç çıktısındaki ölçü, bant ve doz gösterilir; bandı tek başına çözemeyen bulguda None."""
+    if f.check not in (CheckType.RENAL, CheckType.LAB) or len(f.action_set) != 1:
+        return None
+    action = f.action_set[0]
+    rule = rule_base.kub_rule(f.drugs[0])
+    if rule is None or action in (FindingAction.RULE_MISSING, FindingAction.NO_ISSUE):
+        return None
+    outcome = f"→ {ACTION_TR[action]}"
+    if f.check is CheckType.LAB:
+        code, value, unit = re.fullmatch(r"(\S+) (\S+) (.+)", f.value).groups()
+        bands = [b for b in rule.lab if b.measure == code and b.action is action]
+        if len(bands) != 1 or action is FindingAction.DOSE_LIMIT:
+            return None
+        b = bands[0]
+        suffix = " × ÜSN" if b.uln_multiple else ""
+        measure_text = f"{code} {num(float(value))} {unit}"
+        return f"{f.drugs[0]} {_interval_compare(measure_text, b, suffix)} {outcome}"
+    measure_text, measure = (
+        _renal_measure(rule.measure, tool_output) if rule.bands else (None, None)
+    )
+    hit = _hit_bands(rule.bands, measure) if measure else []
+    dose = _daily_dose(f.drugs[0], tool_output)
+    if action is FindingAction.DOSE_LIMIT:
+        if not dose:
+            return None
+        if len(hit) == 1 and hit[0].action is FindingAction.DOSE_LIMIT:
+            limit = hit[0].max_mg_per_day
+        elif not rule.bands or (measure is not None and not hit):
+            limit = rule.normal_max_mg_per_day
+        else:
+            return None
+        if limit is None:
+            return None
+        return f"{f.drugs[0]} {range_text(dose)} > {num(limit)} mg/gün {outcome}"
+    if len(hit) == 1 and hit[0].action is action:
+        return f"{f.drugs[0]} {_interval_compare(measure_text, hit[0])} {outcome}"
+    if len(hit) > 1 and all(b.action is action for b in hit):
+        return f"{f.drugs[0]} {measure_text}, tüm bantlar {outcome}"
+    return None
+
+
+def _think(
+    decision: Decision,
+    tool_output: ToolOutput,
+    rule_base: RuleBase,
+    has_missing_marker: bool,
+) -> str:
     parts = []
     renal = tool_output.renal
     values = [
@@ -318,6 +396,9 @@ def _think(decision: Decision, tool_output: ToolOutput) -> str:
     ]
     if doses:
         parts.append("Günlük doz: " + ", ".join(doses) + ".")
+    steps = [s for f in determining if (s := _band_step(f, tool_output, rule_base))]
+    if steps:
+        parts.append("Bant: " + "; ".join(steps) + ".")
     if determining:
         parts.append(
             "Belirleyen bulgular: "
@@ -338,8 +419,22 @@ def _think(decision: Decision, tool_output: ToolOutput) -> str:
         parts.append(
             "Eksik: " + ", ".join(MISSING_FIELD_TR[m] for m in decision.missing) + "."
         )
+    elif has_missing_marker:
+        parts.append("Eksik bilgi kararı değiştirmez.")
     parts.append(f"Karar: {DECISION_LABEL_TR[decision.label]}.")
     return " ".join(parts)
+
+
+def _has_missing_marker(
+    reading: Reading, tool_output: ToolOutput, rule_base: RuleBase, decision: Decision
+) -> bool:
+    """Karar ASK değilken modele giden araç metninde `eksik:` işareti var mı (H2)."""
+    if decision.label is DecisionLabel.ASK:
+        return False
+    # Why: işaret tek yerde (decision_input) üretilir; döngüsel içe aktarmayı önlemek için geç içe aktarım
+    from rxlab.orchestrator.decision_input import _tool_text
+
+    return "eksik:" in _tool_text(reading, tool_output, rule_base)
 
 
 def label_case(case: Case, rule_base: RuleBase) -> LabeledCase:
@@ -349,7 +444,12 @@ def label_case(case: Case, rule_base: RuleBase) -> LabeledCase:
         case,
         decision,
         tool_output,
-        _think(decision, tool_output),
+        _think(
+            decision,
+            tool_output,
+            rule_base,
+            _has_missing_marker(case.gold_reading, tool_output, rule_base, decision),
+        ),
         _rationale(case.gold_reading, tool_output, rule_base),
     )
 
