@@ -75,6 +75,15 @@ def _drugs(finding: Finding) -> str:
     return " + ".join(finding.drugs)
 
 
+def _hit_bands(bands: list[Band], r: Range) -> list[Band]:
+    return [
+        b
+        for b in bands
+        if (b.lower is None or b.lower <= r.upper)
+        and (b.upper is None or r.lower < b.upper)
+    ]
+
+
 def _max_dose(
     bands: list[Band], normal_max: float | None, measure: Range | None
 ) -> float | None:
@@ -83,12 +92,7 @@ def _max_dose(
         return normal_max
     if measure is None:
         return None
-    hit = [
-        b
-        for b in bands
-        if (b.lower is None or b.lower <= measure.upper)
-        and (b.upper is None or measure.lower < b.upper)
-    ]
+    hit = _hit_bands(bands, measure)
     if len(hit) != 1 or hit[0].action is not FindingAction.DOSE_LIMIT:
         return None  # DOSE_LIMIT dışı bantla kesişen aralıkta azami doz belirsizdir
     return hit[0].max_mg_per_day
@@ -308,15 +312,6 @@ def _interval_compare(measure: str, b: Band, suffix: str = "") -> str:
     if b.upper is None:
         return f"{measure} ≥ {num(b.lower)}{suffix}"
     return f"{measure} ∈ {num(b.lower)}-<{num(b.upper)}{suffix}"
-
-
-def _hit_bands(bands: list[Band], r: Range) -> list[Band]:
-    return [
-        b
-        for b in bands
-        if (b.lower is None or b.lower <= r.upper)
-        and (b.upper is None or r.lower < b.upper)
-    ]
 
 
 def _daily_dose(ingredient: str, tool_output: ToolOutput) -> Range | None:
