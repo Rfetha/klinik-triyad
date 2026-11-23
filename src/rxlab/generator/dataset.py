@@ -256,6 +256,8 @@ def _require_complete(room: Counter, minimums, have: Counter) -> None:
 # Why: mühendislik sabiti, tezde belirtilmemiş; kümeler ayrık (§4.3)
 SFT_SEEDS = range(1_000_000)
 DOGRULAMA_SEEDS = range(1_000_000, 2_000_000)
+# Why: K194; sft_ilk'in en büyük tohumu 3010, v2 ondan sonra başlar (sft_ilk ile kesişim 0)
+SFT_V2_SEEDS = range(3011, SFT_SEEDS.stop)
 GRPO_SEEDS = range(2_000_000, 3_000_000)  # yalnız sabit, dosya yok (K170-5)
 TEST_ID_SEEDS = range(3_000_000, 4_000_000)
 TEST_OOD_SEEDS = range(4_000_000, 5_000_000)
@@ -305,6 +307,9 @@ class SplitSpec:
     size: int
     subsets: tuple[SubsetSpec, ...]
     minimums: dict[CheckType, int] = field(default_factory=dict)
+    dataset_version: str = (
+        DATASET_VERSION  # kayıt ve manifest değeri (K194: v2 "sft-v2")
+    )
 
 
 @dataclass(frozen=True)
@@ -337,14 +342,16 @@ def _hard_subsets(
     ]
 
 
-def _train_like(name: str, seeds: range, size: int) -> SplitSpec:
+def _train_like(
+    name: str, seeds: range, size: int, dataset_version: str = DATASET_VERSION
+) -> SplitSpec:
     hard = variant = round(size * 0.2)  # K174; kalan (~%60) normal
     subsets = (
         SubsetSpec("normal", SubsetKind.NORMAL, None, _NO_TABLE),
         *_hard_subsets(hard, _NO_TABLE, fills_lab=False),
         SubsetSpec("variant", SubsetKind.VARIANT, variant, _NO_TABLE),
     )
-    return SplitSpec(name, seeds, size, subsets)
+    return SplitSpec(name, seeds, size, subsets, dataset_version=dataset_version)
 
 
 def _test_id() -> SplitSpec:
@@ -373,6 +380,7 @@ def _test_ood() -> SplitSpec:
 
 SPLITS = {
     "sft": _train_like("sft", SFT_SEEDS, 600),
+    "sft_v2": _train_like("sft", SFT_V2_SEEDS, 1200, "sft-v2"),  # kayıtta split "sft"
     "dogrulama": _train_like("dogrulama", DOGRULAMA_SEEDS, 400),
     "test_id": _test_id(),
     "test_ood": _test_ood(),
@@ -456,7 +464,7 @@ def _record(spec: SplitSpec, s: Sampled) -> dict:
     jsonschema.validate(gold, reading_schema(case.note_text))
     return {
         "split": spec.name,
-        "dataset_version": DATASET_VERSION,
+        "dataset_version": spec.dataset_version,
         "seed": s.seed,
         "case_type": s.member.case_type,
         "source_seed": s.member.source_seed,
@@ -564,12 +572,14 @@ def build_manifest(
     file_bytes: bytes,
     rows: int,
     sampling: SamplingStats | None = None,
+    seeds: range | None = None,
+    dataset_version: str = DATASET_VERSION,
 ) -> dict:
     """K170-5 alanları; GRPO havuzu da aynı işlevle (spec = GRPO'nun kendi ayarı) yazılır."""
-    seeds = SEED_RANGES[split]
+    seeds = seeds or SEED_RANGES[split]
     return {
         "split": split,
-        "dataset_version": DATASET_VERSION,
+        "dataset_version": dataset_version,
         "seed_range": [seeds.start, seeds.stop],
         "git_commit": _git_head(),
         "kub_sha256": hashlib.sha256(KUB_FILE.read_bytes()).hexdigest(),
@@ -621,6 +631,8 @@ def write_split(result: SplitResult, out: Path) -> Path:
         data,
         len(result.records),
         result.stats,
+        result.spec.seeds,
+        result.spec.dataset_version,
     )
     _write_atomic(out, data)
     path = _manifest_path(out)
