@@ -30,6 +30,7 @@ from rxlab.generator.labeler import (
     _max_dose,
     approx,
     decision_target,
+    is_problematic,
     label_case,
     reading_target,
 )
@@ -323,3 +324,97 @@ def test_label_case_lab_near_threshold_unconvertible_unit_names_unit_not_crash(
     reading = case.gold_reading.model_copy(update={"lab": [lab]})
     broken = ng.make_case(case.note_text, reading, case.hard_case_type)
     assert "birimi çevrilemedi" in label_case(broken, real_rule_base).rationale_target
+
+
+def test_think_dose_limit_finding_writes_band_step_with_dose_and_limit(rule_base):
+    reading = _reading(
+        [("Glifor", 1000, 2)],
+        age=72, sex="E", creatinine=1.8, creatinine_unit="mg/dL",
+    )  # fmt: skip
+    think = label_case(_case(reading), rule_base).think_target
+    assert "Bant: metformin 2000 > 1000 mg/gün → DOZ_DÜZELT." in think
+
+
+def test_think_band_step_has_compare_arrow_outcome_pairs(many):
+    steps = 0
+    for labeled in many:
+        step = re.search(r"Bant: (.*?)\. (?:Belirleyen|Sorunlu)", labeled.think_target)
+        if step:
+            steps += 1
+            assert re.fullmatch(r"[^→;]+ → [^→;]+(; [^→;]+ → [^→;]+)*", step[1]), step[
+                1
+            ]
+    assert steps > 10
+
+
+def test_think_missing_sentence_only_when_not_ask_and_input_has_missing_marker(many):
+    said = 0
+    for labeled in many:
+        think = labeled.think_target
+        if labeled.decision.label is DecisionLabel.ASK:
+            assert "Eksik: " in think and "değiştirmez" not in think
+        else:
+            assert "Eksik: " not in think
+            said += "Eksik bilgi kararı değiştirmez." in think
+    assert said > 10
+
+
+def _tolvaptan(real_rule_base, sex):
+    from rxlab.generator.labeler import _band_step
+    from rxlab.orchestrator.decision_input import decision_messages
+
+    reading = _reading(
+        [("Samsca", 15, 2)], sex=sex, lab=[LabResult(test="ALT", value=171, unit="U/L")]
+    )
+    out = label_case(_case(reading), real_rule_base).tool_output
+    user = decision_messages(reading, out, real_rule_base)[1]["content"]
+    (line,) = [x for x in user.splitlines() if x.startswith("- lab ")]
+    (finding,) = [f for f in out.findings if f.check is CheckType.LAB]
+    return line, _band_step(finding, reading, out, real_rule_base)
+
+
+def test_uln_lab_line_and_band_step_use_same_numbers_when_sex_known(real_rule_base):
+    line, step = _tolvaptan(real_rule_base, "E")
+    assert "ALT 171 U/L (ÜSN 57 U/L), bantlar: ≥8 × ÜSN KONTRENDİKASYON" in line
+    assert step == "tolvaptan ALT 171 ∈ 3-<8 × 57 U/L → UYAR"
+
+
+def test_uln_lab_line_without_sex_shows_both_sexes_range_and_missing_marker(
+    real_rule_base,
+):
+    line, _ = _tolvaptan(real_rule_base, None)
+    assert "(ÜSN 28-57 U/L) (eksik: cinsiyet)" in line
+
+
+def test_think_antibiogram_finding_names_active_ingredient_not_product(many):
+    seen = 0
+    for labeled in many:
+        for f in labeled.decision.determining_findings:
+            if f.check is not CheckType.ANTIBIOGRAM or not is_problematic(f):
+                continue
+            by_read = {
+                d.read_name: d.active_ingredient for d in labeled.tool_output.drugs
+            }
+            for name in f.drugs:
+                if by_read[name] and by_read[name] != name:
+                    seen += 1
+                    assert f"antibiyogram {by_read[name]}" in labeled.think_target
+                    assert name not in labeled.think_target
+    assert seen > 0
+
+
+def test_max_dose_normal_max_applies_inside_no_issue_and_warn_bands_only_when_exceeded():
+    clean = Band(lower=26, upper=None, action=FindingAction.NO_ISSUE)
+    inside = Range(lower=40, upper=40)
+    assert _max_dose([clean], 15, inside, Range(lower=30, upper=30)) == 15
+    assert _max_dose([clean], 15, inside, Range(lower=15, upper=15)) is None
+    dose_band = Band(
+        lower=26, upper=None, action=FindingAction.DOSE_LIMIT, max_mg_per_day=1000
+    )
+    assert _max_dose([dose_band], 500, inside, Range(lower=800, upper=800)) == 500
+    assert _max_dose([dose_band], 2000, inside, Range(lower=1500, upper=1500)) == 1000
+    warn = Band(lower=None, upper=26, action=FindingAction.WARN)
+    wide = Range(lower=16, upper=48)  # iki banda düşen ölçü; azami doz yine normal_max
+    assert _max_dose([warn, clean], 15, wide, Range(lower=30, upper=30)) == 15
+    kontr = Band(lower=26, upper=None, action=FindingAction.CONTRAINDICATED)
+    assert _max_dose([kontr], 15, inside, Range(lower=30, upper=30)) is None

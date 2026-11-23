@@ -30,6 +30,7 @@ from rxlab.generator.labeler import (
     num,
     range_text,
     short_source,
+    uln_text,
 )
 from rxlab.orchestrator.reading_input import load_prompt
 from rxlab.tools.invariance import renal_ranges
@@ -144,7 +145,7 @@ def _dose_text(ingredient: str, reading: Reading, tool_output: ToolOutput):
 def _band_finding_line(
     f: Finding, reading: Reading, tool_output: ToolOutput, rule_base: RuleBase
 ) -> str:
-    """Böbrek/lab bulgusu: değer + KÜB bantları + reçete dozu; sonuç etiketi yok (K118, K26).
+    """Böbrek/lab bulgusu: etken adı + değer + KÜB bantları + reçete dozu; sonuç etiketi yok (K118, K26, K195).
 
     Eksik alan, ölçü aralıksa ve ilgili okuma alanı boşsa her zaman yazılır (aralığın bant
     sınırını aşıp aşmaması fark etmez); Finding.missing_fields SOR'u ele verir, kullanılmaz."""
@@ -168,19 +169,24 @@ def _band_finding_line(
                 "bantlar: " + "; ".join(map(_band_text, rule.bands)),
             ]
         if rule.normal_max_mg_per_day is not None:
-            parts.append(f"bant dışı en fazla {num(rule.normal_max_mg_per_day)} mg/gün")
+            parts.append(f"genel en fazla {num(rule.normal_max_mg_per_day)} mg/gün")
     else:
         code, value, unit = re.fullmatch(r"(\S+) (\S+) (.+)", f.value).groups()
         bands = [b for b in rule.lab if b.measure == code]
         suffix = " × ÜSN" if any(b.uln_multiple for b in bands) else ""
         measure_text = f"{code} {num(float(value))} {unit}"
+        if suffix and (uln := uln_text(reading, rule_base, code, value)):
+            measure_text += (
+                f" (ÜSN {uln} {unit})"  # cinsiyet yoksa iki cinsiyetin aralığı
+            )
         if suffix and reading.sex is None:
             measure_text += _missing_text(["sex"])  # ÜSN cinsiyete göre değişir
         parts += [
             measure_text,
             "bantlar: " + "; ".join(_band_text(b, suffix) for b in bands),
         ]
-    return f"- {CHECK_TR[f.check]}: {short_source(f)}: {', '.join([*parts, dose_text])}"
+    head = f"- {CHECK_TR[f.check]} {' + '.join(f.drugs)}: {short_source(f)}"
+    return f"{head}: {', '.join([*parts, dose_text])}"
 
 
 def _is_band_finding(f: Finding) -> bool:
