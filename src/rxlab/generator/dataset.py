@@ -382,6 +382,8 @@ SPLITS = {
     "sft": _train_like("sft", SFT_SEEDS, 600),
     "sft_v2": _train_like("sft", SFT_V2_SEEDS, 1200, "sft-v2"),  # kayıtta split "sft"
     "dogrulama": _train_like("dogrulama", DOGRULAMA_SEEDS, 400),
+    # K200: azami doz düzeltmesinden sonra aynı spec; kayıtta split "dogrulama"
+    "dogrulama_v2": _train_like("dogrulama", DOGRULAMA_SEEDS, 400, "dogrulama-v2"),
     "test_id": _test_id(),
     "test_ood": _test_ood(),
 }

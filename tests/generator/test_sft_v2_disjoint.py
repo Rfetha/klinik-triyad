@@ -55,3 +55,39 @@ def test_sft_v2_label_counts_follow_equal_quota():
 def test_sft_v2_seed_case_type_pairs_are_unique():
     pairs = [(r["seed"], r["case_type"]) for r in _load(V2)]
     assert len(pairs) == len(set(pairs))
+
+
+DOGRULAMA_V2 = "dogrulama_400_v2.jsonl"
+
+
+def test_seed_ranges_of_sft_v2_dogrulama_v2_grpo_and_tests_are_pairwise_disjoint():
+    from rxlab.generator.dataset import (
+        DOGRULAMA_SEEDS,
+        TEST_ID_SEEDS,
+        TEST_OOD_SEEDS,
+    )
+
+    ranges = [SFT_V2_SEEDS, DOGRULAMA_SEEDS, GRPO_SEEDS, TEST_ID_SEEDS, TEST_OOD_SEEDS]
+    for i, a in enumerate(ranges):
+        for b in ranges[i + 1 :]:
+            assert not (a.start < b.stop and b.start < a.stop), (a, b)
+
+
+def test_dogrulama_v2_has_400_rows_in_dogrulama_range_with_equal_quota():
+    from rxlab.generator.dataset import DOGRULAMA_SEEDS
+
+    rows = _load(DOGRULAMA_V2)
+    assert len(rows) == 400
+    assert {(r["split"], r["dataset_version"]) for r in rows} == {
+        ("dogrulama", "dogrulama-v2")
+    }
+    assert all(r["seed"] in DOGRULAMA_SEEDS for r in rows)
+    counts = Counter(r["decision_label"] for r in rows)
+    assert dict(counts) == {k.value: n for k, n in label_quotas(400).items()}
+    pairs = [(r["seed"], r["case_type"]) for r in rows]
+    assert len(pairs) == len(set(pairs))
+
+
+def test_dogrulama_v2_notes_disjoint_from_sft_v2():
+    notes = {r["note_text"] for r in _load(DOGRULAMA_V2)}
+    assert not notes & {r["note_text"] for r in _load(V2)}
