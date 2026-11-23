@@ -418,3 +418,37 @@ def test_parse_args_llama_complete_without_adapter_ok():
         ["--engine", "llama", "--llama-url", "http://x", "--gguf", "m.gguf"]
     )
     assert ns.engine is Engine.LLAMA and ns.adapter is None
+
+
+class _GuardPassed(Exception):
+    pass
+
+
+def _run_main_on_split(split, tmp_path, monkeypatch, records):
+    from rxlab.training import eval_sft
+
+    data = tmp_path / "d.jsonl"
+    data.write_text(json.dumps({**records[0], "split": split}) + "\n", encoding="utf-8")
+
+    def stop(*_):
+        raise _GuardPassed
+
+    monkeypatch.setattr(eval_sft, "build_examples", stop)
+    eval_sft.main(
+        None, data, None, "cpu", 1, tmp_path, tmp_path / "c.jsonl",
+        engine=Engine.LLAMA, llama_url="http://x", gguf=tmp_path / "m.gguf",
+    )  # fmt: skip
+
+
+@pytest.mark.parametrize("split", ["dogrulama", "sft"])
+def test_main_split_validation_or_sft_passes_guard(
+    split, tmp_path, monkeypatch, records
+):
+    with pytest.raises(_GuardPassed):
+        _run_main_on_split(split, tmp_path, monkeypatch, records)
+
+
+@pytest.mark.parametrize("split", ["test_id", "test_ood"])
+def test_main_split_test_sets_raises_value_error(split, tmp_path, monkeypatch, records):
+    with pytest.raises(ValueError, match="split"):
+        _run_main_on_split(split, tmp_path, monkeypatch, records)

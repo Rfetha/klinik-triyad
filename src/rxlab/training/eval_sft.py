@@ -575,8 +575,10 @@ def main(
         ROOT / "data" / "drug_identity.json",
     )
     records = load_records(data)[:limit]
-    if bad := {r["split"] for r in records} - {"dogrulama"}:
-        raise ValueError(f"yalnız doğrulama kümesi değerlendirilir; split: {bad}")
+    if bad := {r["split"] for r in records} - {"dogrulama", "sft"}:
+        raise ValueError(
+            f"yalnız doğrulama ve eğitim (sft) kümesi değerlendirilir; split: {bad}"
+        )
     examples = build_examples(records, rule_base)
     stats: Counter = Counter()
     gguf_sha256 = None
