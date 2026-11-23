@@ -30,17 +30,24 @@ OLD_CODE = "34eea84"  # K194-5: v1 adaptörü eski decision.txt / decision_input
 APP = Path("/app")
 OLD_APP = Path("/app_old")
 VENV_PY = "/opt/venv/bin/python"
-# Why: verisi yalnız eğitim/doğrulama; test_id_*, test_ood_* imaja asla girmez
-DATA_FILES = ["sft_ilk.jsonl", "dogrulama_400.jsonl", "drug_identity.json"]
-
 # Why: kapta modül /root/modal_app.py olarak içe aktarılır; yol yalnız yerelde (imaj tanımı için) gerekir
 REPO = Path(__file__).resolve().parents[3] if modal.is_local() else Path("/")
+# Why: desen yalnız eğitim/doğrulama kümelerini yakalar; test_id_*, test_ood_* imaja asla girmez
+DATA_FILES = [
+    "drug_identity.json",
+    *(
+        p.name
+        for pat in ("sft_*.jsonl", "dogrulama_*.jsonl")
+        for p in sorted((REPO / "data").glob(pat))
+    ),
+]
+
 runs_volume = modal.Volume.from_name("rxlab-runs", create_if_missing=True)
 hf_volume = modal.Volume.from_name("rxlab-hf-cache", create_if_missing=True)
 
-old_src = Path(tempfile.gettempdir()) / f"rxlab-old-{OLD_CODE}"
-if modal.is_local() and not old_src.exists():
-    old_src.mkdir()
+# Why: tahmin edilebilir paylaşımlı yol yerine her çalıştırmada 0700 yeni dizin (yabancı kod girmesin)
+old_src = Path(tempfile.mkdtemp(prefix="rxlab-old-"))
+if modal.is_local():
     archive = subprocess.run(
         ["git", "archive", OLD_CODE, "src"], cwd=REPO, check=True, capture_output=True
     ).stdout
@@ -125,7 +132,7 @@ def train(out: str, max_steps: int = -1, resume: bool = False):
 @app.function(timeout=2 * 3600, **GPU)
 def evaluate(
     adapter: str,
-    data: str = "data/dogrulama_400.jsonl",
+    data: str = "data/dogrulama_400_v2.jsonl",
     out_dir: str = "runs/eval",
     cache: str = "",
     limit: int = 0,
