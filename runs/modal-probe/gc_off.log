@@ -1,0 +1,251 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rfetha/main/ap-vZ8gVgKQsCZaj93AySU1h3
+✓ Created objects.
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/src/rxlab/training/modal_app.py
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/pyproject.toml
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/uv.lock
+├── ✓ Created Function build_causal_conv1d.
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/src
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/rules
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/data/drug_identity.json
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/data/sft_ilk.jsonl
+├── ✓ Uploaded /home/ersoy/code/klinik-triyad/data/dogrulama_400.jsonl
+├── ✓ Uploaded /tmp/rxlab-old-k728nrm_/src
+├── ✓ Created Function train.
+├── ✓ Created Function evaluate.
+├── ✓ Created Function probe.
+└── ✓ Created Function check.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.3
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+Mon Nov 23 20:54:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:3C:00.0 Off |                    0 |
+| N/A   35C    P8             34W /  350W |       9MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+[1ALoading weights:   0%|          | 0/617 [00:00<?, ?it/s]
+[1ALoading weights:   5%|▌         | 33/617 [00:00<00:02, 254.00it/s]
+[1ALoading weights:  10%|▉         | 59/617 [00:00<00:02, 224.46it/s]
+[1ALoading weights:  17%|█▋        | 103/617 [00:00<00:01, 308.79it/s]
+[1ALoading weights:  26%|██▌       | 160/617 [00:00<00:01, 391.11it/s]
+[1ALoading weights:  33%|███▎      | 201/617 [00:00<00:01, 362.85it/s]
+[1ALoading weights:  39%|███▊      | 239/617 [00:00<00:01, 310.76it/s]
+[1ALoading weights:  45%|████▍     | 275/617 [00:00<00:01, 318.61it/s]
+[1ALoading weights:  52%|█████▏    | 322/617 [00:00<00:00, 355.54it/s]
+[1ALoading weights:  65%|██████▍   | 400/617 [00:01<00:00, 471.54it/s]
+[1ALoading weights:  81%|████████  | 498/617 [00:01<00:00, 607.41it/s]Loading weights: 100%|██████████| 617/617 [00:01<00:00, 505.92it/s]
+
+[1AAdding EOS to train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]Adding EOS to train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 17917.61 examples/s]
+
+[1ATokenizing train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]
+[1ATokenizing train dataset:   5%|▌         | 60/1200 [00:00<00:01, 587.03 examples/s]
+[1ATokenizing train dataset:  12%|█▏        | 143/1200 [00:00<00:01, 552.19 examples/s]
+[1ATokenizing train dataset:  17%|█▋        | 201/1200 [00:00<00:01, 561.92 examples/s]
+[1ATokenizing train dataset:  24%|██▍       | 286/1200 [00:00<00:01, 558.82 examples/s]
+[1ATokenizing train dataset:  30%|███       | 366/1200 [00:00<00:01, 541.30 examples/s]
+[1ATokenizing train dataset:  35%|███▌      | 424/1200 [00:00<00:01, 549.45 examples/s]
+[1ATokenizing train dataset:  40%|████      | 484/1200 [00:00<00:01, 561.95 examples/s]
+[1ATokenizing train dataset:  48%|████▊     | 570/1200 [00:01<00:01, 562.56 examples/s]
+[1ATokenizing train dataset:  55%|█████▍    | 655/1200 [00:01<00:00, 559.12 examples/s]
+[1ATokenizing train dataset:  60%|█████▉    | 717/1200 [00:01<00:00, 568.37 examples/s]
+[1ATokenizing train dataset:  67%|██████▋   | 803/1200 [00:01<00:00, 563.78 examples/s]
+[1ATokenizing train dataset:  73%|███████▎  | 881/1200 [00:01<00:00, 545.05 examples/s]
+[1ATokenizing train dataset:  78%|███████▊  | 939/1200 [00:01<00:00, 550.03 examples/s]
+[1ATokenizing train dataset:  83%|████████▎ | 995/1200 [00:01<00:00, 548.71 examples/s]
+[1ATokenizing train dataset:  88%|████████▊ | 1054/1200 [00:02<00:00, 313.71 examples/s]
+[1ATokenizing train dataset:  93%|█████████▎| 1111/1200 [00:02<00:00, 356.63 examples/s]
+[1ATokenizing train dataset:  97%|█████████▋| 1162/1200 [00:02<00:00, 386.55 examples/s]
+[1ATokenizing train dataset: 100%|██████████| 1200/1200 [00:02<00:00, 481.18 examples/s]
+
+[1ABuilding labels for train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]
+[1ABuilding labels for train dataset:  31%|███▏      | 377/1200 [00:00<00:00, 3731.01 examples/s]
+[1ABuilding labels for train dataset:  70%|███████   | 845/1200 [00:00<00:00, 3311.91 examples/s]
+[1ABuilding labels for train dataset:  99%|█████████▊| 1183/1200 [00:00<00:00, 1909.37 examples/s]
+[1ABuilding labels for train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 2104.85 examples/s]
+
+[1ATruncating train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]
+[1ATruncating train dataset:  63%|██████▎   | 760/1200 [00:00<00:00, 7495.66 examples/s]Truncating train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 4405.80 examples/s]
+
+[1ADropping fully masked examples from train dataset:   0%|          | 0/1200 [00:00<?, ? examples/s]
+[1ADropping fully masked examples from train dataset:  83%|████████▎ | 1000/1200 [00:00<00:00, 7699.40 examples/s]
+[1ADropping fully masked examples from train dataset: 100%|██████████| 1200/1200 [00:00<00:00, 7994.95 examples/s]
+[RANK 0] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+
+[1A  0%|          | 0/20 [00:00<?, ?it/s]
+[1A  5%|▌         | 1/20 [01:15<23:45, 75.01s/it]
+[1A                                              
+[1A
+[1A  5%|▌         | 1/20 [01:15<23:45, 75.01s/it]
+[1A 10%|█         | 2/20 [01:16<09:30, 31.72s/it]
+[1A                                              
+[1A
+[1A 10%|█         | 2/20 [01:16<09:30, 31.72s/it]
+[1A 15%|█▌        | 3/20 [01:36<07:30, 26.52s/it]
+[1A                                              
+[1A
+[1A 15%|█▌        | 3/20 [01:36<07:30, 26.52s/it]
+[1A 20%|██        | 4/20 [01:37<04:23, 16.49s/it]                                              
+[1A
+[1A 20%|██        | 4/20 [01:37<04:23, 16.49s/it]
+[1A 25%|██▌       | 5/20 [01:39<02:44, 10.95s/it]                                              
+[1A
+[1A 25%|██▌       | 5/20 [01:39<02:44, 10.95s/it]
+[1A 30%|███       | 6/20 [01:40<01:48,  7.72s/it]                                              
+[1A
+[1A 30%|███       | 6/20 [01:40<01:48,  7.72s/it][W1123 20:57:08.683093428 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 130023424 bytes (free: 160628736, total: 47719186432).
+
+[1A 35%|███▌      | 7/20 [01:42<01:17,  5.94s/it]                                              
+[1A
+[1A 35%|███▌      | 7/20 [01:42<01:17,  5.94s/it]
+[1A 40%|████      | 8/20 [01:43<00:53,  4.44s/it]
+[1A                                              
+[1A
+[1A 40%|████      | 8/20 [01:43<00:53,  4.44s/it]
+[1A 45%|████▌     | 9/20 [01:45<00:37,  3.39s/it]                                              
+[1A
+[1A 45%|████▌     | 9/20 [01:45<00:37,  3.39s/it]
+[1A 50%|█████     | 10/20 [01:46<00:27,  2.70s/it]
+[1A                                               
+[1A
+[1A 50%|█████     | 10/20 [01:46<00:27,  2.70s/it]
+[1A 55%|█████▌    | 11/20 [01:47<00:19,  2.19s/it]                                               
+[1A
+[1A 55%|█████▌    | 11/20 [01:47<00:19,  2.19s/it]
+[1A 60%|██████    | 12/20 [01:48<00:15,  1.92s/it]                                               
+[1A
+[1A 60%|██████    | 12/20 [01:48<00:15,  1.92s/it]
+[1A 65%|██████▌   | 13/20 [01:49<00:11,  1.66s/it]                                               
+[1A
+[1A 65%|██████▌   | 13/20 [01:49<00:11,  1.66s/it]
+[1A 70%|███████   | 14/20 [01:51<00:10,  1.75s/it]
+[1A                                               
+[1A
+[1A 70%|███████   | 14/20 [01:51<00:10,  1.75s/it]
+[1A 75%|███████▌  | 15/20 [02:11<00:35,  7.12s/it]
+[1A                                               
+[1A
+[1A 75%|███████▌  | 15/20 [02:11<00:35,  7.12s/it]
+[1A 80%|████████  | 16/20 [02:12<00:21,  5.33s/it]                                               
+[1A
+[1A 80%|████████  | 16/20 [02:12<00:21,  5.33s/it]
+[1A 85%|████████▌ | 17/20 [02:13<00:12,  4.06s/it]                                               
+[1A
+[1A 85%|████████▌ | 17/20 [02:13<00:12,  4.06s/it]
+[1A 90%|█████████ | 18/20 [02:14<00:06,  3.20s/it]
+[1A                                               
+[1A
+[1A 90%|█████████ | 18/20 [02:14<00:06,  3.20s/it]
+[1A 95%|█████████▌| 19/20 [02:16<00:02,  2.69s/it]
+[1A                                               
+[1A
+[1A 95%|█████████▌| 19/20 [02:16<00:02,  2.69s/it]
+[1A100%|██████████| 20/20 [02:17<00:00,  2.26s/it]
+[1A                                               
+[1A
+[1A100%|██████████| 20/20 [02:17<00:00,  2.26s/it]
+[1A                                               
+[1A
+[1A100%|██████████| 20/20 [02:17<00:00,  2.26s/it]100%|██████████| 20/20 [02:17<00:00,  6.87s/it]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/app/src/rxlab/training/sft_probe.py", line 563, in <module>
+    run_train(ns.json, ns.steps, ns.padding_free, ns.gc, ns.longest_first)
+  File "/app/src/rxlab/training/sft_probe.py", line 422, in run_train
+    out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+  File "/usr/local/lib/python3.12/pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/probe/gc_off.json'
+{'loss': '1.21', 'grad_norm': '2.868', 'learning_rate': '0.0002', 'entropy': '0.9914', 'mean_token_accuracy': '0.7848', 'num_tokens': '7580', 'epoch': '0.006667'}
+{'loss': '0.9213', 'grad_norm': '1.639', 'learning_rate': '0.00019', 'entropy': '1.028', 'mean_token_accuracy': '0.8088', 'num_tokens': '1.543e+04', 'epoch': '0.01333'}
+{'loss': '0.5219', 'grad_norm': '1.223', 'learning_rate': '0.00018', 'entropy': '0.7139', 'mean_token_accuracy': '0.8888', 'num_tokens': '2.456e+04', 'epoch': '0.02'}
+{'loss': '0.4372', 'grad_norm': '1.247', 'learning_rate': '0.00017', 'entropy': '0.6051', 'mean_token_accuracy': '0.9057', 'num_tokens': '3.236e+04', 'epoch': '0.02667'}
+{'loss': '0.3594', 'grad_norm': '1.463', 'learning_rate': '0.00016', 'entropy': '0.5138', 'mean_token_accuracy': '0.9105', 'num_tokens': '3.975e+04', 'epoch': '0.03333'}
+{'loss': '0.2694', 'grad_norm': '1.184', 'learning_rate': '0.00015', 'entropy': '0.3747', 'mean_token_accuracy': '0.9358', 'num_tokens': '4.71e+04', 'epoch': '0.04'}
+{'loss': '0.1561', 'grad_norm': '0.938', 'learning_rate': '0.00014', 'entropy': '0.239', 'mean_token_accuracy': '0.9609', 'num_tokens': '5.675e+04', 'epoch': '0.04667'}
+{'loss': '0.1443', 'grad_norm': '1.168', 'learning_rate': '0.00013', 'entropy': '0.2022', 'mean_token_accuracy': '0.9629', 'num_tokens': '6.434e+04', 'epoch': '0.05333'}
+{'loss': '0.156', 'grad_norm': '1.239', 'learning_rate': '0.00012', 'entropy': '0.187', 'mean_token_accuracy': '0.9663', 'num_tokens': '7.256e+04', 'epoch': '0.06'}
+{'loss': '0.1212', 'grad_norm': '1.093', 'learning_rate': '0.00011', 'entropy': '0.1767', 'mean_token_accuracy': '0.9728', 'num_tokens': '8.007e+04', 'epoch': '0.06667'}
+{'loss': '0.07736', 'grad_norm': '0.9793', 'learning_rate': '0.0001', 'entropy': '0.1053', 'mean_token_accuracy': '0.9801', 'num_tokens': '8.682e+04', 'epoch': '0.07333'}
+{'loss': '0.08853', 'grad_norm': '0.9476', 'learning_rate': '9e-05', 'entropy': '0.08249', 'mean_token_accuracy': '0.9801', 'num_tokens': '9.415e+04', 'epoch': '0.08'}
+{'loss': '0.05517', 'grad_norm': '0.929', 'learning_rate': '8e-05', 'entropy': '0.08296', 'mean_token_accuracy': '0.9857', 'num_tokens': '1.011e+05', 'epoch': '0.08667'}
+{'loss': '0.07357', 'grad_norm': '0.8564', 'learning_rate': '7e-05', 'entropy': '0.08091', 'mean_token_accuracy': '0.9784', 'num_tokens': '1.104e+05', 'epoch': '0.09333'}
+{'loss': '0.03773', 'grad_norm': '0.7', 'learning_rate': '6e-05', 'entropy': '0.05053', 'mean_token_accuracy': '0.9929', 'num_tokens': '1.163e+05', 'epoch': '0.1'}
+{'loss': '0.1017', 'grad_norm': '1.159', 'learning_rate': '5e-05', 'entropy': '0.1108', 'mean_token_accuracy': '0.972', 'num_tokens': '1.251e+05', 'epoch': '0.1067'}
+{'loss': '0.05015', 'grad_norm': '1.031', 'learning_rate': '4e-05', 'entropy': '0.06678', 'mean_token_accuracy': '0.984', 'num_tokens': '1.331e+05', 'epoch': '0.1133'}
+{'loss': '0.04886', 'grad_norm': '0.7942', 'learning_rate': '3e-05', 'entropy': '0.05328', 'mean_token_accuracy': '0.9873', 'num_tokens': '1.401e+05', 'epoch': '0.12'}
+{'loss': '0.05657', 'grad_norm': '0.9284', 'learning_rate': '2e-05', 'entropy': '0.06719', 'mean_token_accuracy': '0.9847', 'num_tokens': '1.496e+05', 'epoch': '0.1267'}
+{'loss': '0.06528', 'grad_norm': '1.213', 'learning_rate': '1e-05', 'entropy': '0.07433', 'mean_token_accuracy': '0.9832', 'num_tokens': '1.579e+05', 'epoch': '0.1333'}
+{'train_runtime': '137.4', 'train_samples_per_second': '1.165', 'train_steps_per_second': '0.146', 'train_loss': '0.2476', 'epoch': '0.1333'}
+Mon Nov 23 20:58:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:3C:00.0 Off |                    0 |
+| N/A   30C    P8             25W /  350W |       9MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[modal_app] rxlab.training.sft_probe kod=current duvar süresi: 240 sn (çıkış 1)
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_app.py", line 160, in probe
+    run_cli("rxlab.training.sft_probe", shlex.split(args))
+  File "/root/modal_app.py", line 121, in run_cli
+    raise RuntimeError(f"{module} çıkış kodu {proc.returncode}")
+RuntimeError: rxlab.training.sft_probe çıkış kodu 1
+Stopping app - uncaught exception raised in remote container: RuntimeError('rxlab.training.sft_probe çıkış kodu 1').
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ rxlab.training.sft_probe çıkış kodu 1                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯

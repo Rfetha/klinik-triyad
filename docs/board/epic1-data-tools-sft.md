@@ -53,8 +53,8 @@
   - [ ] **1.8.j** (Koşullu; K22) Çekişmeli zor vaka üreteci yalnız 1.9 sonrası GRPO'da sinyalli adım oranı düşükse açılır (1.9.e karar verir); açılırsa metin–alan tutarlılık denetimi otomatik, etiketi doğrulayıcı verir, vaka başına API maliyeti ölçülür.
 ---
 
-### [ ] 📝 KART 1.11: 2. SFT Eğitimi — ⏳ SIRADA
-- **Durum:** `[TODO]` (açıldı 2026-11-20, K185). İçerik ve adımlar kullanıcıdan gelecek; kart kart ilerlenir.
+### [ ] 📝 KART 1.11: 2. SFT Eğitimi — 🔄 SÜRÜYOR
+- **Durum:** `[IN PROGRESS]` (açıldı 2026-11-20, K185; başladı 2026-11-23, ön koşul K192 `34eea84` origin/main'de). İçerik ve adımlar kullanıcıdan gelecek; kart kart ilerlenir.
 - **Önceki kartlardan açık kalan:** ikinci SFT sürümü (1.4.f), ckpt1 + GGUF Q4_0 + llama-server tek vaka (1.4.g), ÇK.4.b ckpt1 ile VRAM ölçümü (K181: 2.048 ve 3.072), 1.3.g süre ölçümü, 1.3.h 20 vakalık duman testi. Kabul ölçütü K184.
 - **Dayanak:** ilk koşu `runs/sft-20261120-1034/`, rapor `reports/egitim/sft_rapor.md`; günlük `.is-gunlugu/sft-train-2.md` (git dışı).
 
@@ -82,6 +82,7 @@
 - **Riskler / Notlar:**
   - Bu kart tezde ayrı saat kalemi içermez; kontrol noktası işi İP1 kalemlerine (SFT, iki çağrılı akış) ve İP2 dinamik örnekleme kalemine yayılmıştır.
   - Kapasite uyarısı (K34): 2027-06'daki saat kontrolü İP1-İP2 tahminini (~248-452 saat) aştıysa isteğe bağlı işler düşer; bu karttaki harcanan saat kaydı oraya girdi sağlar.
+  - **Test v2 borcu (K200, 2026-11-24):** K200 azami doz düzeltmesinden sonra diskteki `test_id`/`test_ood` etiketleri araçla uyuşmayabilir (`dogrulama_400` için 10/384 ortak kayıtta etiket değişti); ayrıca zor vaka üreticisi araç kararına bağlı seçim yaptığından aynı tohumlar artık farklı zor vaka üretir (`tests/generator/test_excluded_styles.py` sha sabiti yenilendi, kullanıcı onayı). 1.9.a'dan önce test v2 (K170-8) ele alınır; kullanıcıya sorulur.
 - **Tahmini efor:** Tezde belirtilmemiş (ilgili kalemler: SFT ısınması 5-10, iki çağrılı akış 5-10, dinamik örnekleme 5-10 saat).
 
 ---

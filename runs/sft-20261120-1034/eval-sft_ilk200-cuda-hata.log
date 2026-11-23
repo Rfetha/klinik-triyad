@@ -1,0 +1,87 @@
+önbellekte 0/400 üretim
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]Loading weights:   6%|▌         | 35/617 [00:00<00:01, 348.33it/s]Loading weights:  14%|█▍        | 86/617 [00:00<00:01, 442.85it/s]Loading weights:  28%|██▊       | 175/617 [00:00<00:00, 643.91it/s]Loading weights:  44%|████▎     | 269/617 [00:00<00:00, 759.94it/s]Loading weights:  61%|██████▏   | 379/617 [00:00<00:00, 878.53it/s]Loading weights: 100%|██████████| 617/617 [00:00<00:00, 1048.40it/s]
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+reading 8/200
+reading 16/200
+reading 24/200
+reading 32/200
+reading 40/200
+reading 48/200
+reading 56/200
+reading 64/200
+reading 72/200
+reading 80/200
+reading 88/200
+reading 96/200
+reading 104/200
+reading 112/200
+reading 120/200
+reading 128/200
+reading 136/200
+reading 144/200
+reading 152/200
+reading 160/200
+reading 168/200
+reading 176/200
+reading 184/200
+reading 192/200
+reading 200/200
+decision 8/200
+decision 16/200
+decision 24/200
+decision 32/200
+decision 40/200
+decision 48/200
+decision 56/200
+decision 64/200
+decision 72/200
+decision 80/200
+decision 88/200
+decision 96/200
+decision 104/200
+decision 112/200
+decision 120/200
+decision 128/200
+decision 136/200
+decision 144/200
+decision 152/200
+decision 160/200
+decision 168/200
+decision 176/200
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 682, in <module>
+    main(
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 593, in main
+    generated, tokenizer = generate_all(
+                           ^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 401, in generate_all
+    for i, row in zip(chunk, generate_split(run, chunk, stats), strict=True):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 326, in generate_split
+    return run(chunk)
+           ^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/src/rxlab/training/eval_sft.py", line 392, in run
+    gen = model.generate(
+          ^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3000, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3281, in _sample
+    this_peer_finished = stop_check(unfinished_sequences, next_tokens, input_ids.shape[1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ersoy/code/klinik-triyad/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 396, in __call__
+    return bool(unfinished_sequences.max() == 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Sticky error detected
+Returning 999 (CUDA_ERROR_UNKNOWN) from cuStreamSynchronize
+
+
