@@ -413,5 +413,8 @@ def test_max_dose_normal_max_applies_inside_no_issue_and_warn_bands_only_when_ex
     )
     assert _max_dose([dose_band], 500, inside, Range(lower=800, upper=800)) == 500
     assert _max_dose([dose_band], 2000, inside, Range(lower=1500, upper=1500)) == 1000
+    warn = Band(lower=None, upper=26, action=FindingAction.WARN)
+    wide = Range(lower=16, upper=48)  # iki banda düşen ölçü; azami doz yine normal_max
+    assert _max_dose([warn, clean], 15, wide, Range(lower=30, upper=30)) == 15
     kontr = Band(lower=26, upper=None, action=FindingAction.CONTRAINDICATED)
     assert _max_dose([kontr], 15, inside, Range(lower=30, upper=30)) is None

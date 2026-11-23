@@ -92,15 +92,20 @@ def _max_dose(
     dose: Range | None = None,
 ) -> float | None:
     """Gerekçedeki azami doz: ölçünün düştüğü tek DOSE_LIMIT bandı ve reçete dozunun aştığı
-    normal_max'ın küçüğü (K200); bant belirsiz ya da KONTRENDİKASYON ise None."""
+    normal_max'ın küçüğü (K200); KONTRENDİKASYON ya da belirsiz DOSE_LIMIT bandında None."""
     if not bands:
         return normal_max
     if measure is None:
         return None
     hit = _hit_bands(bands, measure)
-    if len(hit) > 1 or any(b.action is FindingAction.CONTRAINDICATED for b in hit):
-        return None  # birden çok bant ya da kontrendikasyon: azami doz belirsiz
-    limits = [b.max_mg_per_day for b in hit if b.action is FindingAction.DOSE_LIMIT]
+    dose_bands = [b for b in hit if b.action is FindingAction.DOSE_LIMIT]
+    if any(b.action is FindingAction.CONTRAINDICATED for b in hit) or (
+        len(hit) > 1 and dose_bands
+    ):
+        return (
+            None  # kontrendikasyon ya da birden çok bantta farklı azami doz: belirsiz
+        )
+    limits = [b.max_mg_per_day for b in dose_bands]
     if normal_max is not None and (not hit or (dose and dose.lower > normal_max)):
         limits.append(normal_max)
     return min(limits, default=None)
