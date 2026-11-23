@@ -48,24 +48,19 @@ def _finding(check, drugs, rule, source, actions, missing=(), value=None) -> Fin
 def _point_action(
     bands: Sequence[Band], normal_max: float | None, x: float, dose: float
 ) -> FindingAction:
-    """x ölçü değerindeki eylem. Bant [alt, ust); bantların dışı NO_ISSUE, normal_max_mg_per_day aşımı DOSE_LIMIT (D8, K59-10)."""
-    matched = [
-        b for b in bands
+    """x ölçü değerindeki eylem. Bant [alt, ust); bantların dışı NO_ISSUE. normal_max_mg_per_day
+    aşımı bant ne derse desin DOSE_LIMIT'tir ve bant eylemleriyle en ağırı alınır (D8, K59-10, K200)."""
+    actions = [
+        FindingAction.NO_ISSUE
+        if b.action is FindingAction.DOSE_LIMIT and dose <= b.max_mg_per_day
+        else b.action
+        for b in bands
         if (b.lower is None or x >= b.lower) and (b.upper is None or x < b.upper)
-    ]  # fmt: skip
-    if not matched:
-        overshoot = normal_max is not None and dose > normal_max
-        return FindingAction.DOSE_LIMIT if overshoot else FindingAction.NO_ISSUE
+    ]
+    if normal_max is not None and dose > normal_max:
+        actions.append(FindingAction.DOSE_LIMIT)
     # Why: örtüşen bantta en ağır eylem alınır (FindingAction sırası ağırdan hafife)
-    return min(
-        (
-            FindingAction.NO_ISSUE
-            if b.action is FindingAction.DOSE_LIMIT and dose <= b.max_mg_per_day
-            else b.action
-            for b in matched
-        ),
-        key=list(FindingAction).index,
-    )
+    return min(actions or [FindingAction.NO_ISSUE], key=list(FindingAction).index)
 
 
 def _set(

@@ -86,17 +86,24 @@ def _hit_bands(bands: list[Band], r: Range) -> list[Band]:
 
 
 def _max_dose(
-    bands: list[Band], normal_max: float | None, measure: Range | None
+    bands: list[Band],
+    normal_max: float | None,
+    measure: Range | None,
+    dose: Range | None = None,
 ) -> float | None:
-    """Böbrek ölçü aralığının tek bir banda düştüğü ve o bandın DOSE_LIMIT olduğu durumda azami doz; belirsizse None."""
+    """Gerekçedeki azami doz: ölçünün düştüğü tek DOSE_LIMIT bandı ve reçete dozunun aştığı
+    normal_max'ın küçüğü (K200); bant belirsiz ya da KONTRENDİKASYON ise None."""
     if not bands:
         return normal_max
     if measure is None:
         return None
     hit = _hit_bands(bands, measure)
-    if len(hit) != 1 or hit[0].action is not FindingAction.DOSE_LIMIT:
-        return None  # DOSE_LIMIT dışı bantla kesişen aralıkta azami doz belirsizdir
-    return hit[0].max_mg_per_day
+    if len(hit) > 1 or any(b.action is FindingAction.CONTRAINDICATED for b in hit):
+        return None  # birden çok bant ya da kontrendikasyon: azami doz belirsiz
+    limits = [b.max_mg_per_day for b in hit if b.action is FindingAction.DOSE_LIMIT]
+    if normal_max is not None and (not hit or (dose and dose.lower > normal_max)):
+        limits.append(normal_max)
+    return min(limits, default=None)
 
 
 def _renal_measure(rule_measure, tool_output: ToolOutput) -> tuple[str, Range | None]:
@@ -120,7 +127,12 @@ def _renal(f: Finding, ctx) -> str:
     measure_text, measure = (
         _renal_measure(rule.measure, ctx.tool_output) if rule.bands else (None, None)
     )
-    limit = _max_dose(rule.bands, rule.normal_max_mg_per_day, measure)
+    limit = _max_dose(
+        rule.bands,
+        rule.normal_max_mg_per_day,
+        measure,
+        _daily_dose(f.drugs[0], ctx.tool_output),
+    )
     if limit is not None:
         tail = f"{drug} en fazla {num(limit)} mg/gün"
     elif set(f.action_set) == {FindingAction.CONTRAINDICATED}:
@@ -372,12 +384,7 @@ def _band_step(
     if action is FindingAction.DOSE_LIMIT:
         if not dose:
             return None
-        if len(hit) == 1 and hit[0].action is FindingAction.DOSE_LIMIT:
-            limit = hit[0].max_mg_per_day
-        elif not rule.bands or (measure is not None and not hit):
-            limit = rule.normal_max_mg_per_day
-        else:
-            return None
+        limit = _max_dose(rule.bands, rule.normal_max_mg_per_day, measure, dose)
         if limit is None:
             return None
         return f"{f.drugs[0]} {range_text(dose)} > {num(limit)} mg/gün {outcome}"

@@ -193,3 +193,35 @@ def test_renal_findings_normal_written_no_creatinine_crcl_rule_not_definitely_co
     o = make_reading([("Neurontin", 600, 3)], renal_normal_stated=True)  # 1800 mg/gün
     (b,) = _renal(rule_base, o)
     assert len(b.action_set) > 1 and "creatinine" in b.missing_fields
+
+
+def _band(lower, upper, action, max_mg=None):
+    from rxlab.contracts.kub import Band
+
+    return Band(lower=lower, upper=upper, action=action, max_mg_per_day=max_mg)
+
+
+def test_point_action_warn_band_and_dose_above_normal_max_is_dose_limit_k59_10():
+    from rxlab.tools.rule_checks import _point_action
+
+    bands = [_band(None, 26, FindingAction.WARN)]
+    assert _point_action(bands, 15, 40, 30) is FindingAction.DOSE_LIMIT
+    assert _point_action(bands, 15, 40, 15) is FindingAction.NO_ISSUE
+    clean = [_band(26, None, FindingAction.NO_ISSUE)]
+    assert _point_action(clean, 15, 40, 30) is FindingAction.DOSE_LIMIT
+
+
+def test_point_action_dose_limit_band_respected_but_normal_max_still_applies():
+    from rxlab.tools.rule_checks import _point_action
+
+    bands = [_band(30, 60, FindingAction.DOSE_LIMIT, 1000)]
+    assert _point_action(bands, 500, 40, 800) is FindingAction.DOSE_LIMIT
+    assert _point_action(bands, 500, 40, 400) is FindingAction.NO_ISSUE
+    assert _point_action(bands, 2000, 40, 900) is FindingAction.NO_ISSUE
+
+
+def test_point_action_contraindicated_band_stays_heavier_than_normal_max_overshoot():
+    from rxlab.tools.rule_checks import _point_action
+
+    bands = [_band(None, 30, FindingAction.CONTRAINDICATED)]
+    assert _point_action(bands, 15, 20, 30) is FindingAction.CONTRAINDICATED

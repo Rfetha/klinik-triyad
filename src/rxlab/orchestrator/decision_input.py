@@ -169,7 +169,7 @@ def _band_finding_line(
                 "bantlar: " + "; ".join(map(_band_text, rule.bands)),
             ]
         if rule.normal_max_mg_per_day is not None:
-            parts.append(f"bant dışı en fazla {num(rule.normal_max_mg_per_day)} mg/gün")
+            parts.append(f"genel en fazla {num(rule.normal_max_mg_per_day)} mg/gün")
     else:
         code, value, unit = re.fullmatch(r"(\S+) (\S+) (.+)", f.value).groups()
         bands = [b for b in rule.lab if b.measure == code]

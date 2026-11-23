@@ -6,9 +6,9 @@ from rxlab.generator.hard_case import HardCaseType, generate_hard_case
 from rxlab.generator.note_generator import GeneratorConfig, NoteStyle, generate_case
 from rxlab.generator.perturbation import _style_of, variant_cases
 
-# generate_case 0-299 + 9 tür × generate_hard_case 0-29 not metinlerinin sha256'sı, K173 öncesi (gerçek taban)
+# generate_case 0-299 + 9 tür × generate_hard_case 0-29 not metinlerinin sha256'sı, K173 öncesi (gerçek taban); K200 azami doz düzeltmesi zor vaka seçimini değiştirdi, sha yenilendi
 _DEFAULT_NOTES_SHA256 = (
-    "5ea5047f483acd7b32600e77afdc1d2048b4cfda92d511ca932021a746cc3847"
+    "7f6bd9037ccdc208c3c24a50ce64d96e698b25bb475c25213c71467254b2636d"
 )
 _NO_TABLE = GeneratorConfig(excluded_styles=frozenset({NoteStyle.TABLE}))
 

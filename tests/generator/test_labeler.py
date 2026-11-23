@@ -401,3 +401,17 @@ def test_think_antibiogram_finding_names_active_ingredient_not_product(many):
                     assert f"antibiyogram {by_read[name]}" in labeled.think_target
                     assert name not in labeled.think_target
     assert seen > 0
+
+
+def test_max_dose_normal_max_applies_inside_no_issue_and_warn_bands_only_when_exceeded():
+    clean = Band(lower=26, upper=None, action=FindingAction.NO_ISSUE)
+    inside = Range(lower=40, upper=40)
+    assert _max_dose([clean], 15, inside, Range(lower=30, upper=30)) == 15
+    assert _max_dose([clean], 15, inside, Range(lower=15, upper=15)) is None
+    dose_band = Band(
+        lower=26, upper=None, action=FindingAction.DOSE_LIMIT, max_mg_per_day=1000
+    )
+    assert _max_dose([dose_band], 500, inside, Range(lower=800, upper=800)) == 500
+    assert _max_dose([dose_band], 2000, inside, Range(lower=1500, upper=1500)) == 1000
+    kontr = Band(lower=26, upper=None, action=FindingAction.CONTRAINDICATED)
+    assert _max_dose([kontr], 15, inside, Range(lower=30, upper=30)) is None
