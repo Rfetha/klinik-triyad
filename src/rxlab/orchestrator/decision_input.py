@@ -144,7 +144,7 @@ def _dose_text(ingredient: str, reading: Reading, tool_output: ToolOutput):
 def _band_finding_line(
     f: Finding, reading: Reading, tool_output: ToolOutput, rule_base: RuleBase
 ) -> str:
-    """Böbrek/lab bulgusu: değer + KÜB bantları + reçete dozu; sonuç etiketi yok (K118, K26).
+    """Böbrek/lab bulgusu: etken adı + değer + KÜB bantları + reçete dozu; sonuç etiketi yok (K118, K26, K195).
 
     Eksik alan, ölçü aralıksa ve ilgili okuma alanı boşsa her zaman yazılır (aralığın bant
     sınırını aşıp aşmaması fark etmez); Finding.missing_fields SOR'u ele verir, kullanılmaz."""
@@ -180,7 +180,8 @@ def _band_finding_line(
             measure_text,
             "bantlar: " + "; ".join(_band_text(b, suffix) for b in bands),
         ]
-    return f"- {CHECK_TR[f.check]}: {short_source(f)}: {', '.join([*parts, dose_text])}"
+    head = f"- {CHECK_TR[f.check]} {' + '.join(f.drugs)}: {short_source(f)}"
+    return f"{head}: {', '.join([*parts, dose_text])}"
 
 
 def _is_band_finding(f: Finding) -> bool:

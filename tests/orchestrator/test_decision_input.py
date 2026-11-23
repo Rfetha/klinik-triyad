@@ -121,7 +121,7 @@ def test_decision_messages_renal_and_lab_lines_carry_no_finding_action_label(
         lines = [
             line
             for line in _section(_user(case, rule_base), "Bulgular:")
-            if line.startswith(("- böbrek:", "- lab:"))
+            if line.startswith(("- böbrek ", "- lab "))
             and "kural yok" not in line.split(": ", 1)[1][-12:]
         ]
         for line in lines:
@@ -143,7 +143,7 @@ def _metformin_user(rule_base, make_reading, **field) -> str:
 
 
 def _renal_line(user: str) -> str:
-    (line,) = [x for x in _section(user, "Bulgular:") if x.startswith("- böbrek:")]
+    (line,) = [x for x in _section(user, "Bulgular:") if x.startswith("- böbrek ")]
     return line
 
 
@@ -229,7 +229,7 @@ def test_decision_messages_lab_line_shows_value_bands_and_no_action_label(
     if not any(f.check is CheckType.LAB for f in output.findings):
         pytest.skip("fikstürde Aldactone spironolaktona eşlenmiyor")
     user = decision_messages(reading, output, rule_base)[1]["content"]
-    (line,) = [x for x in _section(user, "Bulgular:") if x.startswith("- lab:")]
+    (line,) = [x for x in _section(user, "Bulgular:") if x.startswith("- lab ")]
     assert "K 5,9 mmol/L" in line and "KONTRENDİKASYON" in line and "× ÜSN" in line
     assert not _ACTION_IN_PARENS.search(line)
 
