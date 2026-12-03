@@ -5,7 +5,7 @@ Yüksek lisans tezi (Dokuz Eylül Üniversitesi, Bilgisayar Bilimleri): `Qwen/Qw
 ## Belge önceliği
 
 1. `docs/thesis/thesis_klinik_triyad_v0.md`: tez önerisi, **donmuş**. §, P, R ve K1-K45 atıfları bu metne aittir. Üzerine yazılmaz; revizyon gerekirse yanına `v1` eklenir. Tez Türkçe adlarla yazılıdır, kod İngilizcedir; iki ad kümesi arasındaki eşleme `docs/thesis/mapping.md`'dedir (K97, K99).
-2. `docs/decisions.md`: tezden sonra alınan kararlar (K46+). Tezle birlikte esas metindir; ikisi çelişirse daha yeni karar geçerlidir.
+2. `docs/decisions.md`: tezden sonra alınan kararlar (K46-K206 numaralı; sonrakiler numarasız, kısa Türkçe tireli adla `[ad]`, ör. `[hedef-cihaz]`). Tezle birlikte esas metindir; ikisi çelişirse daha yeni karar geçerlidir.
 3. `docs/board/`: iş panosu. 1. ya da 2. maddeyle çelişirse onlar geçerlidir; çelişkiyi karta not düş. Yeni karar gerekiyorsa kullanıcıya sor, onaylanınca `decisions.md`'ye yaz.
 
 ## Harita
