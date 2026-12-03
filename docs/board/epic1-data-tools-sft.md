@@ -57,6 +57,7 @@
 - **Durum:** `[IN PROGRESS]` (açıldı 2026-11-20, K185; başladı 2026-11-23, ön koşul K192 `34eea84` origin/main'de). İçerik ve adımlar kullanıcıdan gelecek; kart kart ilerlenir.
 - **Önceki kartlardan açık kalan:** ikinci SFT sürümü (1.4.f), ckpt1 + GGUF Q4_0 + llama-server tek vaka (1.4.g), ÇK.4.b ckpt1 ile VRAM ölçümü (K181: 2.048 ve 3.072), 1.3.g süre ölçümü, 1.3.h 20 vakalık duman testi. Kabul ölçütü K184.
 - **Dayanak:** ilk koşu `runs/sft-20261120-1034/`, rapor `reports/egitim/sft_rapor.md`; günlük `.is-gunlugu/sft-train-2.md` (git dışı).
+- **Durum notu (2026-12-03):** v2 2 epok (`runs/sft-20261124-v2`) `dogrulama_400_v2`'de karar %92, ama K184'ün iki maddesi tam geçmedi (biçim 396/400, think en fazla 252; K203). Kullanıcı: veri düzelt, yeniden eğit → `[sft-veri-düzeltmesi]` (yazılmadı; eğik çizgili belirsiz eylem yazımı, think önlemi, v2 hata analizi bulguları ve K205 veri hijyeni tek yeniden üretimde; K206-1: şablonla, dil modeli yok). Önce `[test-v2-borcu]` kararı (Kart 1.9 notu). 1.3.g süre ölçümünün yöntemi `[hedef-cihaz]` ışığında B8'de sorulur.
 
 ---
 

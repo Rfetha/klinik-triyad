@@ -267,6 +267,7 @@
 - **Kabul Kriteri (DoD):** Üretilen her vakanın metin-alan denetimi geçmiş ve etiketi doğrulayıcıdan; vaka başına maliyet ölçülmüş; kapı kararı (aç/kapa) yazılı.
 - **Riskler / Notlar:**
   - Vakalar sentetik ve kişisel veri içermez; yurt dışı API'ye gönderim KVKK m.9 kapsamına girmez (§3.4).
+  - Aday model (K206-1, 2026-12-03): MedGemma 2 (`google/medgemma-2-26B-A4B-it`, bf16 80 GB+ GPU), önce küçük bir Türkçe pilotla ölçülür (Türkçe kalitesi, 2.9.c metin-alan denetimi geçme oranı, maliyet). Türkçe desteği model kartında belirtilmemiş; lisans HAI-DEF: MedGemma çıktısıyla üretilmiş veriyle eğitilen model "Model Derivative" sayılır, dağıtımda şartlar doğar. Seçim yine İP1 kuralıyla, kullanıcıda.
   - Koşul gerçekleşmezse kart `[DONE-N/A]` olarak kapatılır ve harcanan efor yazılır.
   - Büyük model öğretmen veya damıtma kaynağı DEĞİLDİR; bu sınırı ihlal eden her şey tez dışı.
 - **Tahmini efor:** 5-10 saat (Koşullu, §5.2; yalnız sinyalli adım oranı düşük kalırsa)

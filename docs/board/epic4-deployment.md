@@ -157,7 +157,7 @@
   - [ ] **4.7.d** Kural motoru gecikmesi (4.5.d) ile birleştir. → verify: tek tablo.
 - **Bağımlılıklar:** KART 4.1, 4.2, 4.5.
 - **Kabul Kriteri (DoD):** §3.6 ve §6.3'teki tahminli değerlerin hepsi ölçümle değiştirilmiş ya da "tahmin" etiketi korunarak gerekçelendirilmiş.
-- **Riskler / Notlar:** Tezde ayrı bir eşik yok. Ölçüm donanımı P3 ile aynı değilse (Ryzen 9 9955HX, 16 iş parçacığı) karşılaştırılamaz.
+- **Riskler / Notlar:** Tezde ayrı bir eşik yok. Ölçüm donanımı P3 ile aynı değilse (Ryzen 9 9955HX, 16 iş parçacığı) karşılaştırılamaz. `[hedef-cihaz]` (2026-12-03): kurgusal demo hedefi 8 GB Jetson sınıfı kart (cihazda deneme yok; geliştirme RTX 5070 Ti Laptop 12 GB); ölçüm yöntemi (CPU Q4_0 mı, 8 GB bütçeli GPU Q4 mü) Kart 1.11 B8'de karara bağlanır, bu kart ona uyar.
 - **Tahmini efor:** Tezde ayrı kalem olarak belirtilmemiş (4.1/4.2 demo kalemine yakın; tahmin yok).
 
 ---

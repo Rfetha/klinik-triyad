@@ -1,6 +1,6 @@
 # Plan B: SFT yeterliyse tez içi pivot (HBYS modülleri)
 
-**Durum:** TASLAK. Karar değildir; onaylanınca `docs/decisions.md`'ye K olarak yazılır. Tez v0 donmuş, pivot kesinleşirse `thesis_klinik_triyad_v1.md` açılır.
+**Durum:** TASLAK. Karar değildir; onaylanınca `docs/decisions.md`'ye kısa adla (`[ad]`, `[karar-adları]`) yazılır. Tez v0 donmuş, pivot kesinleşirse `thesis_klinik_triyad_v1.md` açılır.
 
 ## Tetik (kullanıcı, 2026-11-24)
 
