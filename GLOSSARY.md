@@ -246,7 +246,7 @@ _Avoid_: checkpoint
 ## Değerlendirme
 
 **ID ve OOD test**:
-Kod: `data/test_id_2500.jsonl`, `data/test_ood_2500.jsonl`. ID (dağılım içi): şablon üreticisi, eğitimden ayrık tohumlarla, ~2.500 vaka. OOD (dayanıklılık): TABLE stili (K173), zor vakalar ve ek yazımlarla, ~2.500 vaka. HHR iddiası ikisinin toplamı (~5.000) üzerinden kurulur; üçüncü katman gerçek dil dilimidir. Test bileşimi `data/test_bilesim.md`'de sabitlenir, hash'i `data/test_hashes.json`'dadır (tez §4.3, K171, K175).
+Kod: `data/test/v1/test_id_2500.jsonl`, `data/test/v1/test_ood_2500.jsonl`. ID (dağılım içi): şablon üreticisi, eğitimden ayrık tohumlarla, ~2.500 vaka. OOD (dayanıklılık): TABLE stili (K173), zor vakalar ve ek yazımlarla, ~2.500 vaka. HHR iddiası ikisinin toplamı (~5.000) üzerinden kurulur; üçüncü katman gerçek dil dilimidir. Test bileşimi `data/test/v1/test_bilesim.md`'de sabitlenir, hash'i `data/test/v1/test_hashes.json`'dadır (tez §4.3, K171, K175).
 _Avoid_: test seti (tek başına; doğrulama kümesi test değildir)
 
 **Gerçek dil dilimi**:
