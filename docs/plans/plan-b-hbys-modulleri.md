@@ -37,7 +37,7 @@ Sütun "Örtüşme": bugünkü `src/rxlab` karşılığı. "Yeni": karşılığ�
 1. İlk modül: 7 (OCR giriş adaptörü).
 2. OCR gürültüsü: `variant` pertürbasyon türü olarak eklenir (metin düzeyi simülasyon; ayrı sentetik görüntü üretimi yok).
 3. Tezin ana katkısı ve ölçütleri (HHR üst sınırı, RS1-RS3): şimdi karar verilmez, Kart 1.9 sonucundan sonra.
-4. 12. satır tez katkısı olacak (mühendislik katmanı değil).
+~~4.~~ **Geçersiz (K206: satır 11-12 kapsam dışı).** 12. satır tez katkısı olacak (mühendislik katmanı değil).
 5. Model yapısı: tek final model; modül başına kalıcı adaptör yok. Eğitimin ağırlık merkezi çoklu ayrı dalları birleştiren damıtma: MOPD ve co-evolving policy distillation gibi yöntemler (tez RS1'in yerine geçen ana yöntem). Dallar SFT ile eğitilmiş modül uzmanları da olabilir (GRPO gerekmezse).
 
 6. Hedef: bütün modüller tek final modelde toplanır ve model Türkiye mevzuatına göre çalışan egemen (sovereign) yapay zekâ modeli olarak konumlanır (yerel çıkarım, Türkçe, KÜB/SUT/EUCAST/KVKK uyumu). "Sovereign" tanımı ve ölçütü tezde belirtilmemiş; yazılmadan önce netleşmeli.
@@ -54,9 +54,9 @@ Sütun "Örtüşme": bugünkü `src/rxlab` karşılığı. "Yeni": karşılığ�
 - **Yok:** 2B + LoRA + tek GPU denemesi, bellek rakamı, çok görevli SFT ile MOPD'un doğrudan kıyası, SFT'li uzmanlarda MOPD üstünlüğü.
 - **Asgari kıyas önerisi (Yorum, ölçülmedi):** (a) çok görevli SFT, (b) LoRA task arithmetic/TIES birleşimi, (c) (b)'den başlatılan MOPD.
 
-10. 12. satır (iş akışı) çıktı biçimi (kullanıcı, 2026-11-24): yapılandırılmış işlem komutu (JSON); klinik modüllerdeki `[DECISION]/[RATIONALE]` biçimi yerine geçer. Örnek şema yalnız gösterim amaçlıdır (`{"islem":"randevu_olustur",...}`), alanlar uydurmadır, kesin şema karar sonrası yazılır. Doğrulayıcı komutun şemasını ve iş kuralını denetler. Ölçüt ve devretme davranışının (SOR/DEVRET) bu biçimde nasıl yer alacağı açık.
+~~10.~~ **Geçersiz (K206: satır 11-12 kapsam dışı).** 12. satır (iş akışı) çıktı biçimi (kullanıcı, 2026-11-24): yapılandırılmış işlem komutu (JSON); klinik modüllerdeki `[DECISION]/[RATIONALE]` biçimi yerine geçer. Örnek şema yalnız gösterim amaçlıdır (`{"islem":"randevu_olustur",...}`), alanlar uydurmadır, kesin şema karar sonrası yazılır. Doğrulayıcı komutun şemasını ve iş kuralını denetler. Ölçüt ve devretme davranışının (SOR/DEVRET) bu biçimde nasıl yer alacağı açık.
 
-11. Kapsam büyürse (kullanıcı, 2026-11-24): ilaç domaini tek başına küçük kalırsa ve proje tüm HBYS'e büyürse çıktı biçimi ilaç denetiminin `[DECISION]/[RATIONALE]` biçiminden farklı, genel bir JSON işlem biçimine kayar. Geçiş eşiği ve şema tezde belirtilmemiş.
+~~11.~~ **Geçersiz (K206: satır 11-12 kapsam dışı).** Kapsam büyürse (kullanıcı, 2026-11-24): ilaç domaini tek başına küçük kalırsa ve proje tüm HBYS'e büyürse çıktı biçimi ilaç denetiminin `[DECISION]/[RATIONALE]` biçiminden farklı, genel bir JSON işlem biçimine kayar. Geçiş eşiği ve şema tezde belirtilmemiş.
 
 ## HBYS agentic SLM literatürü (2026-11-24; tam rapor `reports/egitim/hbys_agentic_slm_literatur.md`)
 
@@ -89,6 +89,14 @@ Yöntem sınırı: sayfalar özetleyici model üzerinden okundu, çoğu kaynak y
 - 9 (epikriz) için doğrulayıcı tanımı nasıl olur?
 - 10 ve 11 için kural kaynağı (mevzuat) hangisi?
 - Eksik adaylar: triyaj, radyoloji/patoloji rapor özeti, hasta bilgilendirme metni, reçete ↔ stok.
+
+## Kapsam sınırı (K206, kullanıcı, 2026-12-03)
+
+- Kapsam içi: yalnız klinik karar destek ve doğrulama (satır 1-10). Kapsam dışı: satır 11 (provizyon/SUT geri ödeme) ve 12 (randevu, kayıt, stok, faturalama, ameliyathane).
+- Mevcut EK-4/D-E kontrolü ve `REGULATORY_MISMATCH` kalır (tez çekirdeği).
+- Hedef: doktorun yerel cihazında küçük yerel model; hastane sunucusunda büyük sürüm bu çalışmanın dışında. Hedef cihaz açık.
+- Çalışma başlığı (resmî değil): "çok modlu klinik karar destek dil modeli".
+- Omurga Qwen3.5-2B; MedGemma 2 E4B yalnız değerlendirme kıyası.
 
 ## Dokunulmayanlar
 
