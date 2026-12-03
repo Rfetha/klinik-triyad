@@ -94,7 +94,7 @@ Yöntem sınırı: sayfalar özetleyici model üzerinden okundu, çoğu kaynak y
 
 - Kapsam içi: yalnız klinik karar destek ve doğrulama (satır 1-10). Kapsam dışı: satır 11 (provizyon/SUT geri ödeme) ve 12 (randevu, kayıt, stok, faturalama, ameliyathane).
 - Mevcut EK-4/D-E kontrolü ve `REGULATORY_MISMATCH` kalır (tez çekirdeği).
-- Hedef: doktorun yerel cihazında küçük yerel model; hastane sunucusunda büyük sürüm bu çalışmanın dışında. Hedef cihaz açık.
+- Hedef: doktorun yerel cihazında küçük yerel model; hastane sunucusunda büyük sürüm bu çalışmanın dışında. Hedef cihaz: 8 GB Jetson sınıfı (kurgusal demo; geliştirme 12 GB RTX 5070 Ti Laptop), `[hedef-cihaz]`.
 - Çalışma başlığı (resmî değil): "çok modlu klinik karar destek dil modeli".
 - Omurga Qwen3.5-2B; MedGemma 2 E4B yalnız değerlendirme kıyası.
 
